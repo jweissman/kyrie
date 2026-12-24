@@ -22,7 +22,8 @@ export class Telling {
   static readonly turns = '{Actor} turns to you.';
   static readonly authored: Record<string, string> = { join: 'joining', part: 'parting', greet: 'greeting',
     address: 'greeting', farewell: 'farewelling' };
-  static tell(campaign: CampaignView, event: CampaignEvent): Voiced[] {
+  // unsaid: the world's words held back as heard lately (RuleWords.tell), which nobody has just said.
+  static tell(campaign: CampaignView, event: CampaignEvent, unsaid: string[] = []): Voiced[] {
     const company = campaign.playerActor ?? 'party', past = campaign.history.filter(e => e !== event)
       .flatMap(e => e.voiced ?? []);
     const used = Editor.recency(past.map(v => v.id)), pairs = new Set(past.map(v => `${v.kind}:${v.actor ?? ''}`));
@@ -59,10 +60,11 @@ export class Telling {
     // And the night sky, watched for its own sake (see NightSkies).
     // And an answer, as given again where it is (see Answers).
     const asking = new Set(RuleWords.askers(campaign.module, event.perceptions).values());
+    const spoke = RuleWords.speakers({ ...event, unsaid });
     const told: Voiced[] = [...Journeys.tell(campaign, event, used), ...Days.tell(campaign, event, used),
       ...NightSkies.tell(campaign, event, used), ...Answers.tell(campaign, event, used)];
     for (const h of happenings) {
-      const said = this.say(campaign, h, { used, pairs, asking,
+      const said = this.say(campaign, h, { used, pairs, asking, spoke,
         key: `${campaign.readout.seed}:${event.elapsed}:${h.kind}:${h.actor ?? ''}` });
       if (said) { told.push(said); Editor.said(used, said.id); }
     }
@@ -153,7 +155,8 @@ export class Telling {
       ? ObservationText.label(campaign.world, id) : all);
   }
   private static say(campaign: CampaignView, h: Happening,
-    memory: { used: Set<string>; pairs: Set<string>; key: string; asking?: ReadonlySet<string> }): Voiced | undefined {
+    memory: { used: Set<string>; pairs: Set<string>; key: string; asking?: ReadonlySet<string>;
+      spoke?: ReadonlySet<string> }): Voiced | undefined {
     // Someone with a question of theirs unanswered asks it again as the company turns to them again, before any other
     // greeting, or remarks on it as it takes its leave (OR-10821). Not the one they have just put.
     const actor = h.actor ?? '', question = Telling.asks.has(h.kind) && !memory.asking?.has(actor)
@@ -169,7 +172,9 @@ export class Telling {
     if (mine.length && !own) { return undefined; }
     // One who greets the company with a question of their own (RuleWords.askers) is not given the tables' greeting
     // before it: "'Now then! A new face. What can I do for you?'" had followed "'What brings you up to the woods?'".
-    if (!own && (h.kind === 'greet' || h.kind === 'address') && memory.asking?.has(actor)) { return undefined; }
+    // Nor one who has just spoken (a line of the world's `said by` them): "'Yes?' says Eamon" had followed "'Work?'".
+    if (!own && !question && (h.kind === 'greet' || h.kind === 'address')
+      && [memory.asking, memory.spoke].some(s => s?.has(actor))) { return undefined; }
     // A farewell of their own is theirs every time; a joining or a parting the first time, and after it, nothing from
     // the tables in another voice (the Grand Tour's 12: a second joining in the tables' words).
     if (own && (context.moment === 'first' || h.kind === 'farewell')) {

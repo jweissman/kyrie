@@ -12,4 +12,4 @@
   Objective work when not acquainted(keeper, party) toward keeper "Ask at {inn} after work: there is work in {home} for one who will do what others will not.".
 --- unhired notice if told
   Entity notice: fact "What the notice on the well-post says".
-  Rule work_told when acquainted(keeper, party) and not knows(party, notice) says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Ask after any of them in here or round the town.’" teaches notice { }
+  Rule work_told when acquainted(keeper, party) and not knows(party, notice) says "‘Work?’ says {!host}. ‘The notice on the well-post has jobs on it, every one of them still wanting a body. Ask after any of them in here or round the town.’" said by keeper teaches notice { }

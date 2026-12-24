@@ -127,6 +127,20 @@ describe('a row of the four titled by a question', () => {
     // And her question is hers: never a row of the company's, to be asked again.
     expect([...seen].filter(l => l.startsWith('Nell asks'))).toEqual([]);
   });
+  // One who speaks as the company comes up has opened the talk (OR-10832): the innkeeper of Riverview said "Work?" and
+  // told of the notice, and then "Yes?", without hurry. Come back to later, she greets it as anyone does.
+  it('has no greeting of the tables after what she says first', async () => {
+    const speaks = porch.replace(/says "Nell looks at your boots\."/, `says "'Boots off,' says Nell." said by nell`)
+      .replace(/ {2}Topic nell_asks[^]*?\n {2}}\n {2}Topic nell_herbs[^]*?\n {2}}\n {2}Topic nell_none[^]*?\n {2}}\n/, '');
+    const t = await Tiny.start(speaks, { horizon: [] });
+    const said = async (label: string) => {
+      await t.perform(t.campaign.offered().find(a => a.name.startsWith(label))!.id);
+      return t.leaf.exchange!.lines.map(l => l.text);
+    };
+    expect(await said('Talk to Nell')).toEqual(['‘Boots off,’ says Nell.']);
+    await said('Take your leave');
+    expect((await said('Talk to Nell')).join(' ')).toMatch(/Nell/);
+  });
   // What bears a colour is on the page her own row's colour promised, in the turn's place (test/thread-census: Finnan's
   // two answers had put his blue question a page on).
   it('keeps what bears a colour beside two answers, and the rest until she is answered', async () => {
