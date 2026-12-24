@@ -23,7 +23,7 @@ describe('the fiddle over the settle', () => {
     s = await RunnerFind.act(r, s, /^Tune the fiddle/);
     s = await RunnerFind.act(r, s, /^Try a tune on the fiddle/);
     expect(s.scene.lines.join(' ')).toContain('as a goose would sing it');
-    s = await RunnerFind.act(r, s, /^Try the tune again, slower/);
+    s = await RunnerFind.act(r, s, /try the tune again, slower/i);
     expect(s.scene.lines.join(' ')).toContain('it starts to sound like yours');
     s = said(await r.ask(JSON.stringify({ act: 'go(region__s1_inn_door,region__s1_green)' })));
     expect(s.scene.lines.join(' ')).toContain("with your wrong note in the same place");

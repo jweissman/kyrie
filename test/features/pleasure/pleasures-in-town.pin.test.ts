@@ -27,11 +27,11 @@ describe('three pleasant things on Edderwick\'s green', () => {
     const look = Green.text(r.said('look'));
     expect(look).toContain('holds a needle up to the light, and misses the eye again');
     await Green.take(r, /^Thread the old man's needle for him/);
-    expect(await Green.take(r, /^Watch him sew/)).toContain('Good as it was, nearly');
+    expect(await Green.take(r, /^The old man's needle: watch him sew/)).toContain('Good as it was, nearly');
     await Green.take(r, /^Pick up the smallest puppy/);
-    expect(await Green.take(r, /^Let it fall asleep/)).toContain('it does not wake');
-    await Green.take(r, /^Help wring out a sheet/);
-    expect(await Green.take(r, /^Sing the chorus with them/)).toContain('sing it your way');
+    expect(await Green.take(r, /^The box of puppies: let it fall asleep/)).toContain('it does not wake');
+    await Green.take(r, /^The washing at the trough: help wring out a sheet/);
+    expect(await Green.take(r, /^The washing at the trough: sing the chorus with them/)).toContain('sing it your way');
     // Nothing paid, and no aim made of any of it.
     expect(gold()).toBe(coin);
     expect((r.said().aims ?? []).filter(a => /needle|pupp|wash|sing/i.test(a.text))).toEqual([]);

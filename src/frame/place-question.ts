@@ -17,6 +17,7 @@ import { WayBack } from './way-back';
 import { OnwardRows, type Laid } from './onward-rows';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { Doable } from '../presentation/doable';
+import { ThingAsked } from './thing-asked';
 import { DoableJourneys } from '../presentation/doable-journeys';
 import type { Owed } from '../presentation/speech-turns';
 
@@ -104,7 +105,7 @@ export class PlaceQuestion {
     page = 0): PlaceAsked | undefined {
     const menu = frame.menu;
     if (!menu || frame.combat) { return undefined; }
-    const scene = menu.scene, opener = this.opener(menu, id);
+    const scene = menu.scene, opener = ThingAsked.opener(menu, id);
     if (!opener) { return undefined; }
     // A thing looked at is asked here too, in the one frame (OR-8669: looking at cards had drawn a page of its own),
     // what it is said above its acts.
@@ -123,30 +124,6 @@ export class PlaceQuestion {
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
     return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
       ...says ? { says: this.unsaid(frame, says) } : {} });
-  }
-  // A thing's look (Attending's opener): asked in place of the four where it holds more than one act (OR-8669).
-  static readonly look = /#look$/;
-  // The row that asks a thing's acts in place of the four, by the session's own command (no time): the one frame's,
-  // never a page of the client's own (OR-8669).
-  // Whether a row asks a focus in place of the four (focus:ask: a riddle's words, a thing's acts), which a client
-  // performs as the engine's, never a page of its own (the engine reads its own ids: OR-5200).
-  static asks(c: Choice): boolean { return !!c.command?.startsWith('focus:ask:'); }
-  // The row a client does for a choice of its menu: the choice where it asks a focus already, else the question's own
-  // row by the same id where that asks one (a thing's look drawn by the menu with no command, pressed by its keys:
-  // the hole's standard on its contact sheet, OR-8669); none where neither asks.
-  static askedBy(place: PlaceAsked | undefined, c: Choice): Choice | undefined {
-    return this.asks(c) ? c : place?.rows.find(r => r.id === c.id && this.asks(r));
-  }
-  private static opener(menu: MenuNode, id: string): Choice | undefined {
-    const scene = menu.scene;
-    const tops = [...scene.subjects.flatMap(x => x.choices), ...scene.near, ...scene.far, ...scene.you];
-    return Attending.all(tops)
-      .find(c => c.id === id && (c.focus || this.look.test(c.id)) && c.children?.length);
-  }
-  static looked(c: Choice): Choice {
-    const row = { ...c, command: `focus:ask:${c.id}` };
-    delete row.children;
-    return row;
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';
@@ -192,6 +169,10 @@ export class PlaceQuestion {
     }
     return !way && (spent.has(c.id) || (!!c.command && spent.has(c.command)));
   }
+  // Whether a row has its place already, among the four, or none, being spent (gone).
+  private static had(c: Choice, at: { led: ReadonlySet<string>; spent: ReadonlySet<string>; own: Choice[] }): boolean {
+    return at.led.has(c.id) || (!!c.command && at.led.has(c.command)) || this.gone(at.spent, c, at.own);
+  }
   // Of the waits, an hour first; the others after the rest of yourself, on its own pages (the lead's call, 10 Dec.).
   private static waits(c: Choice): number {
     return ChoiceKind.waits.has(c.does ?? '') && c.does !== 'wait_hour' ? 1 : 0;
@@ -208,7 +189,7 @@ export class PlaceQuestion {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const chosen = offer.primary.map(o => this.alone(frame, menu, this.chosen(frame, all, o), o));
+    const chosen = offer.primary.map(o => ThingAsked.row(frame, menu, this.chosen(frame, all, o), o.command));
     const led = new Set(chosen.flatMap(c => [c.id, c.command ?? '']));
     // The way the company came takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
     const came = WayBack.of(frame, menu);
@@ -217,8 +198,11 @@ export class PlaceQuestion {
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
-    const kept0 = own.filter(c => !led.has(c.id) && !(c.command && led.has(c.command))
-      && !far.has(c.command ?? c.id) && !this.gone(spent, c, own) && !this.idle(frame, menu, c, led));
+    // Each thing there the act it holds, or the row that asks its acts, on whichever page it comes to stand (OR-8049),
+    // and so off the pages where that act is among the four or spent.
+    const at = { led, spent, own };
+    const kept0 = own.filter(c => !this.had(c, at) && !far.has(c.command ?? c.id) && !this.idle(frame, menu, c, led))
+      .map(c => ThingAsked.row(frame, menu, c)).filter(c => !this.had(c, at));
     // With every lens out (OR-8629; the diamond stands where two or more are offered, OR-8296), the four are all the
     // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
     // the rest a lens away; and the aim's next step stands among them (see gilt).
@@ -337,10 +321,7 @@ export class PlaceQuestion {
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
       command: `focus:page:${mine ? 0 : chain}`, on: mine } : undefined;
-    // A look after More needs the same session focus as a promoted look (OR-10346).
-    // The menu keeps its children on the subject, away from the displayed row.
-    const rows = shown.rows.map(c => !c.command && this.look.test(c.id) && this.opener(menu, c.id)
-      ? this.looked(c) : c);
+    const rows = [...shown.rows];
     // The company's own, and pages a row turned to, turn on by a counted More…, never a control beside four (rule 2).
     if (turn && own) { rows.push({ ...turn, label: 'More…' }); }
     if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
@@ -489,29 +470,6 @@ export class PlaceQuestion {
     const map = !row?.chart && all.find(c => c.id === 'view:map');
     if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
-  }
-  // A thing at hand that holds one act is that act, in its words and by its command, as the page draws it (Doable's
-  // only: "Lead the horse while he heaves", never "the cart" with the act a press under it), so that every client
-  // reading the question says and does it alike (OR-2080). It keeps the thing's id, which its marks and depths are by.
-  private static alone(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, c: Choice, o: Offered): Choice {
-    const g = frame.leaf.glance, kids = c.children ?? Attending.all(menu.scene.subjects.flatMap(s => s.choices))
-      .find(k => k.id === c.id)?.children;
-    if (c.command || c.focus || !kids?.length || !g) { return c; }
-    const row = Doable.one(g, frame.screen, c.id, o.command);
-    const kid = row.only && row.does ? Attending.all(kids).find(k => k.command === row.does && !k.children?.length)
-      : undefined;
-    if (!kid) { return this.look.test(c.id) ? this.looked(c) : c; }
-    // And what that act asks before it is done (Grave.asks), so that the question finds it armed when chosen once
-    // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
-    // again, never said nor done).
-    const { grave, risk, about, marks } = kid;
-    // In the engine's words for it standing alone (Doable's: "Collect a silver penny for Sibyl", as the page says it),
-    // never the act's bare word under its thing ("Take": the census's rest phantoms, OR-8098).
-    const thing = { ...c, drawnAs: kid.id, label: row.called ?? row.label ?? kid.label, command: kid.command!,
-      ...grave ? { grave } : {}, ...risk ? { risk } : {},
-      ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
-    delete thing.children;
-    return thing;
   }
   // The page shown as every client does it (OR-1494: one projection): each row that does something by a command, with
   // the Atlas aspects its mark bears, the question's controls apart (next, back); a thing's page (opened, not done) and

@@ -113,7 +113,7 @@ export class RunnerOffer {
   // One opening the map at where it goes (Row.chart) is the offer's journey there, by the map's id.
   private static row(r: Row, at: At,
     entry: Glanced | undefined = at.entries.get(r.id) ?? at.entries.get(`travel:${r.chart}`)): Offered[] {
-    if (r.for && at.names.has(r.for)) {
+    if (r.for && !this.thing(r) && at.names.has(r.for)) {
       return [this.made(r.id, r.called ?? at.names.get(r.for)!, entry, { does: r.for })];
     }
     if (!r.opens) { return [this.one(r, at, entry, entry)].flatMap(o => o ?? []); }
@@ -122,6 +122,8 @@ export class RunnerOffer {
     const who = /^(.+)#talk$/.exec(r.id)?.[1], turn = who ? { does: `focus:talk:${who}` } : {};
     return opens.length ? [{ ...this.made(r.id, r.label, entry, turn), opens, ...r.says ? { says: r.says } : {} }] : [];
   }
+  // A thing that is its one act: the engine's words for it, which say what it is done to (ThingTitle), as the page's.
+  private static thing(r: Row): boolean { return !!r.only && r.id.endsWith('#look'); }
   private static leaves(r: Row): Row[] { return r.opens ? r.opens.flatMap(k => this.leaves(k)) : [r]; }
   // A row done by its command (Doable makes none that does what nothing here offers: Doable.made, so none is
   // refused here; an aim to follow, follow:, had been, as no choice of the world's): called by the offer's words where
@@ -132,8 +134,8 @@ export class RunnerOffer {
     if (!id) { return undefined; }
     // One that is an opener's one act is called by that act's whole words ("Ask the apprentice about the old drain").
     const whole = at.names.get(id), own = entry ?? at.byDoes.get(id);
-    const label = r.only ? (whole && ChoiceWords.whole(whole)) ?? r.label
-      : entry ? r.label : own?.label ?? at.names.get(id) ?? r.label;
+    const label = r.only && !this.thing(r) ? (whole && ChoiceWords.whole(whole)) ?? r.label
+      : entry || r.only ? r.label : own?.label ?? at.names.get(id) ?? r.label;
     return { ...this.made(r.id, label, own, { does: id, minutes: r.minutes }),
       ...own || !opener ? {} : { type: opener.type }, ...r.note ? { note: Typography.plain(r.note) } : {},
       ...r.step ? { step: r.step, to: r.to } : {}, ...r.leaves ? { leaves: r.leaves } : {} };
