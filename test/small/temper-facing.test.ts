@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleWriter, type Change, type Predicate, type World, type WorldRule } from 'kyr-lang';
+import { ModuleWriter, WorldReads, type Change, type Predicate, type World, type WorldRule } from 'kyr-lang';
 import { CampaignTick } from '../../src/campaign/campaign-tick';
 import { Tiny } from '../support/tiny';
 
@@ -27,7 +27,7 @@ const world = `
   Goal false.`;
 const call = ModuleWriter.call;
 // A condition without facing(?g), as each rule was asked before.
-const who: Record<string, string> = { faced: 'facing', waylaid: 'waylaying' };
+const who: Record<string, string> = { faced: 'facing', waylaid: 'waylaying', implored: 'imploring' };
 const binds = (p: Predicate) => p.kind === 'call' && Object.values(who).includes(p.name);
 const without = (p: Predicate): Predicate => p.kind !== 'and' ? p
   : binds(p.left) ? without(p.right) : binds(p.right) ? without(p.left)
@@ -63,5 +63,78 @@ describe('a temperament\'s rules asked of whom the company faces (OR-9140)', () 
       }
     }
     expect(fired).toBeGreaterThan(0);
+  }, 30000);
+});
+
+// A band that begs (temper_yields), asked of who stands where the company does (OR-10286): the condition had asked
+// which bargaining bands of the whole country are outmatched, and by any group in it, before it said the company, so
+// that each step set every such band against every member of every group.
+const band = (id: string, at: string) => `
+  Person ${id} "the ${id}" at ${at} { Role "two cutpurses". Ancestry human. Calling thief. Level 1. Numbers 2.
+    Temperament territorial. }
+  Initially Assert bargains(${id}). Initially Assert plea(${id}, no_fight).`;
+const begging = (far: number) => `
+  Place yard "the yard" is room at 0, 0.
+  Place hall "the hall" is room at 1, 0.
+  Place den "the den" is room at 2, 0.
+  Passage arch "the arch" is doorway between yard and hall taking 1 minute.
+  Passage crawl "the crawl" is doorway between hall and den taking 1 minute.
+  Entity no_fight: fact "'No fight,' says one of them. 'You pass.'".
+  ${band('gang', 'den')}${Array.from({ length: far }, (_, i) => band(`far_${i}`, 'den')).join('')}
+  Person crew "the crew" at den { Role "a crew". Ancestry human. Calling thief. Level 1. Numbers 2. Temperament tame. }
+  Initially Assert plea(crew, no_fight).
+  Relation comeIn(group). Initially Assert restful(hall). Initially Set quantity(party, rations) to 5.
+  Rule gang_comes when watch(clock) >= 4 and not comeIn(gang) { Assert comeIn(gang). Assert at(gang, hall). }
+  Rule crew_comes when watch(clock) >= 9 and not comeIn(crew) { Assert comeIn(crew). Assert at(crew, hall). }
+  Rule crew_breaks when watch(clock) >= 14 and not yielded(crew, party) { Assert routed(crew). }
+  Company party "You" of 1 at yard.
+  Goal false.`;
+const started = (far: number) => Tiny.start(begging(far), { horizon: ['inhabitants', 'care', 'canon'], seed: 'b1',
+  party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', level: 3 }] });
+const yields = (w: World) => w.module.rules!.find(r => r.id === 'temper_yields')!;
+// Its condition as it was asked before: whom it is of last.
+const before = (rule: WorldRule): Predicate => {
+  const all = conjuncts(rule.when), named = (p: Predicate, ...names: string[]) => p.kind === 'call' && names.includes(p.name);
+  const either = all.find(p => p.kind === 'or')!, rest = all.filter(p => p !== either);
+  return [either, ...rest.filter(p => !named(p, 'implored', 'imploring'))].reduce((left, right) => ({ kind: 'and', left, right }));
+};
+const read = (when: Predicate, w: World) => {
+  const { reads, picks } = WorldReads.apart(() => [...w.solve(when, {})]);
+  return (reads ?? []).reduce((n, name) => n + (picks?.get(name)?.size ?? 1), 0);
+};
+describe('a band that begs, asked of who stands where the company does (OR-10286)', () => {
+  it('reads no more as the country\'s bargaining bands grow, where it had read each of them', async () => {
+    const [few, many] = [(await started(1)).world, (await started(8)).world];
+    const of = (w: World) => ({ now: read(yields(w).when, w), was: read(before(yields(w)), w) });
+    expect(of(many).now).toBe(of(few).now);
+    expect(of(many).was).toBeGreaterThan(of(few).was);
+  }, 30000);
+  // Every watch of four rests that bands break, and of the way to them, as the game plays them, and as they were with
+  // every rule asked afresh in every pass and this one asked as it was before: the world at every watch, what fired,
+  // and each command's record. One band comes in where no one stood; the other
+  // breaks where it stands, with no one moving.
+  it('yields in the same watch, and breaks a rest with the same words, as every rule asked afresh', async () => {
+    const played = async (afresh: boolean) => {
+      const t = await started(2), out: string[] = [], rule = yields(t.world), when = rule.when;
+      CampaignTick.afresh = afresh; if (afresh) { rule.when = before(rule); }
+      CampaignTick.witness = (rule, changes) => { out.push(`${rule}: ${changes.join(' ')}`); };
+      CampaignTick.ruled = w => { out.push(w.describe().join(' ')); };
+      try {
+        for (const c of ['go(t__arch,t__hall)', ...Array<string>(4).fill('rest(party,t__hall)')]) {
+          await t.perform(c); out.push(JSON.stringify(t.campaign.history.at(-1)));
+        }
+      } finally {
+        rule.when = when;
+        CampaignTick.afresh = false; CampaignTick.witness = undefined; CampaignTick.ruled = undefined;
+      }
+      return { out, yielded: t.world.related('yielded').map(r => r.args[0]),
+        told: t.campaign.history.map(h => h.response) };
+    };
+    const kept = await played(false), fresh = await played(true);
+    expect(kept.out).toEqual(fresh.out);
+    expect(kept.yielded).toEqual(['t__gang', 't__crew']);
+    const plea = 'Your rest is broken. \'No fight,\' says one of them. \'You pass.\'';
+    expect(kept.told).toEqual([undefined, 'Your rest is broken. The gang comes where you are.', plea,
+      'Your rest is broken. The crew comes where you are.', plea]);
   }, 30000);
 });
