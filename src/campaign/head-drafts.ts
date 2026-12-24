@@ -35,16 +35,12 @@ export class HeadDrafts {
   static readonly id = 'heads';
   // Given by each root (NodeBoot: HeadsFile; the page's worker: what its engine was built with).
   static built?: HeadsBuilt;
-  // The heads a world being drawn was told were made ahead, until they are joined to it. A start reads them once: read
-  // again as they were joined, in a tree changed meanwhile, they had been refused, and the whole of an adventure, asked
-  // for in their place, is no head (OR-10827).
-  private static told?: string;
-  private static parts(text = this.built?.read()): HeadParts { return text ? HeadsText.read(text) : {}; }
-  // The installations whose heads were made ahead, so that none of their files is asked for (AdventureHeads.drawn).
-  static ahead(): ReadonlySet<string> {
-    this.told = this.built?.read();
-    return new Set(Object.keys(this.parts(this.told ?? '')));
+  private static parts(): HeadParts {
+    const text = this.built?.read();
+    return text ? HeadsText.read(text) : {};
   }
+  // The installations whose heads were made ahead, so that none of their files is asked for (AdventureHeads.drawn).
+  static ahead(): ReadonlySet<string> { return new Set(Object.keys(this.parts())); }
   // One request for all the heads among a world's.
   static request(modules: readonly BundleRequest[]): BundleRequest {
     const heads = modules.filter(m => m.head);
@@ -58,8 +54,7 @@ export class HeadDrafts {
       source), { id: this.id }) : ModuleBundle.load(request, at, source);
   }
   static async of(requests: readonly BundleRequest[], world: Joining, source: BundleSource): Promise<ModuleDraft> {
-    const parts = this.parts(this.told), missing = requests.filter(r => !(r.id in parts));
-    this.told = undefined;
+    const parts = this.parts(), missing = requests.filter(r => !(r.id in parts));
     if (missing.length) {
       Object.assign(parts, await this.made(missing, world, source));
       this.built?.write?.(HeadsText.of(parts));
