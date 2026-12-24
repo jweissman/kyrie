@@ -28,9 +28,9 @@
 --- tracks
   Observe {t}_tracks{i} at {way} as sign when not at({t}, {way}) and journeysTo({t}, {back}_green) and hour(clock) >= 15 {!seen}.
 --- talk
-  Topic {t}_going{i} with {t} {!going} when journeysTo({t}, {to}_green) { Says {!goes}. }
-  Topic {t}_news{i} with {t} {!news} when journeysTo({t}, {to}_green) and at({t}, {way}) { Says {!told}. }
-  Topic {t}_rested{i} with {t} {!rested} when journeysTo({t}, {to}_green) and not at({t}, {way}) { Says {!heard}. }
+  Topic {t}_going{i} with {t} {!going} when journeysTo({t}, {to}_green) once { Says {!goes}. }
+  Topic {t}_news{i} with {t} {!news} when journeysTo({t}, {to}_green) and at({t}, {way}) once { Says {!told}. }
+  Topic {t}_rested{i} with {t} {!rested} when journeysTo({t}, {to}_green) and not at({t}, {way}) once { Says {!heard}. }
 --- deeds
   Topic {t}_deeds with {t} {!ask} when renowned(party){!unraised} once { Says {!says}. }
 --- heart

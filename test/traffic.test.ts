@@ -46,6 +46,8 @@ describe('who is on the roads', () => {
     const news = PlayerView.choices(s.campaign).find(c => / for news of /.test(c.choice.name))!;
     expect(news.choice.name).toContain(road.from.name);
     expect((await Played.leg(s, news.choice.id)).response).toContain(road.from.name);
+    // And asked once: a life with nothing else to follow had asked one of them the same thing for ever (OR-11115).
+    expect(PlayerView.choices(s.campaign).some(c => c.choice.id === news.choice.id)).toBe(false);
     // By evening (a cart in the ditch sorted, if it went in) they are at the other end, and the road shows which way
     // they went.
     GeneratedWorld.put(s, safe);
