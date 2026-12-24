@@ -421,6 +421,8 @@ Feature: Countries and regions
       and a led life enters 0 (s0, s4) or 1 (s7). The leads cross hexes while compactification hides the map, so the
       standard experience reaches almost none. The lead's recommendation: bring the nearest dozen into the hex first
       (inHex, absent and entered as the measure), then lift compactification and unhide the map for the rest.
+    Note: 28 Dec, measured again: inHex 59 of 59, absent 0, and every led life of twelve on s0, s4 and s7 is in an
+      adventure by its 67th move (test/adventures-entered; OR-8125 closed).
     Note: 15 Dec, the architecture review (asks/2026-12-15-architecture-review-3.md (archived: docs-decisions-2026-12-28)): compactification's model is lazy
       activation: module descriptors kept, bodies installed by proximity or discovery (eager kernel, eager local, lazy
       placed), identities stable whatever the order, save and replay and campaign isolation proved; the same change

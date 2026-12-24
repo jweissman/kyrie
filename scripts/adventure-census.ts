@@ -28,8 +28,8 @@ import { ReferenceSettlement } from '../src/world/reference-settlement';
 // the frontier knows an installed country: Frontier.holds) is in the world before anyone plays and its way in is in
 // the reference hex. Read of a world started (AdventureCensus.absent), so held by test/aims-across-the-hex in CI's
 // suite, a count that only falls (adventure-census.<seed>.absent).
-// Entered (a led life's), the census's third count, is walked (test/gold-rounds). Held by test/small/adventure-census
-// as ratchets that only rise (ratchets.json, adventure-census.<seed>.<count>).
+// Entered (a led life's), the census's third count, is walked (test/adventures-entered). Held by
+// test/small/adventure-census as ratchets that only rise (ratchets.json, adventure-census.<seed>.<count>).
 //   bun scripts/adventure-census.ts [seed ...]
 export interface Placed { corpus: number; placed: number; inHex: number; near: number; findable: number; open: number;
   second: number }
@@ -78,12 +78,10 @@ export class AdventureCensus {
       return !host || !said!.includes(`{${host}}`) || names.some(w => !name.includes(w.replace(/[^\w]+$/, '')));
     }).map(([, , id]) => id!) };
   }
-  // The provinces a life has entered: each installed the first time the company stands at its way in
-  // (Frontier.province), by its installation's id; never one whose head alone the world was drawn with
-  // (AdventureHeads).
-  static entered(installed: readonly { id: string; head?: boolean }[]): string[] {
-    const ids = new Set(installed.filter(i => !i.head).map(i => i.id));
-    return Countries.provinces.map(c => c.id).filter(id => ids.has(Provinces.install(id)));
+  // The adventure a place is within, which a life stood there has gone into: a place of its own, never its way in on
+  // the first country's land.
+  static inside(place: string): string | undefined {
+    return Countries.provinces.map(c => c.id).find(id => place.startsWith(`${Provinces.install(id)}__`));
   }
 }
 
