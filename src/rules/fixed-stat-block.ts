@@ -8,8 +8,11 @@ import type { Fighter } from '../model';
 // A kind with a fixed stat block (Hit Dice, which no level grows) makes each at the block's number, whatever its
 // scores and the level it is met at: no level bonus is added again. A save's family is its score's: Constitution
 // and Strength (poison, disease, paralysis) Fortitude, Dexterity Reflex, the rest Will. A blow at the SRD's bonus B
-// hits SRD AC A on d20 + B ≥ A; Westernesse's AC is 21 − A, so its to-hit is B − 1 − ⌊level / 2⌋. Ordinary
-// creatures keep the saves and blows their level and scores give them.
+// hits SRD AC A on d20 + B ≥ A. A person's armour class is worked out from what they wear and their Dexterity (10 less
+// each), so it is 20 − A, and the block's to-hit is B − ⌊level / 2⌋ (OR-11018: read as 21 − A, every foe's blow had
+// landed one time in twenty too seldom). A block's own armour class is written 21 − A: the one better is the SRD's
+// first point of attack, which a warrior's level does not give at the first. Ordinary creatures keep the saves and
+// blows their level and scores give them.
 type Saves = { fortitude: number; reflex: number; will: number };
 interface Block { saves?: Saves; attackBonus?: number }
 export class FixedStatBlock {
@@ -45,7 +48,7 @@ export class FixedStatBlock {
     if (bonus !== undefined) { return this.converted(bonus, f.level); }
     return scores ? this.natural(f, scores) : undefined;
   }
-  private static converted(bonus: number, level: number): number { return bonus - 1 - Math.floor(level / 2); }
+  private static converted(bonus: number, level: number): number { return bonus - Math.floor(level / 2); }
   // A beast or monster of no calling strikes with its natural weapons as the SRD's stat blocks do (the danger round of
   // 5 December): its proficiency for its level (2, one more each four levels) and the better of its Strength and
   // Dexterity, never below the score's modifier Orsino's level gives it. Without it a zombie of Strength 10 struck a

@@ -2775,6 +2775,7 @@
     "test/small/gold-fetched.test.ts": 1700,
     "test/small/gold-homeward.test.ts": 3100,
     "test/small/gold-escort.test.ts": 1900,
-    "test/features/world/a-deal-to-the-sale.pin.test.ts": 2000
+    "test/features/world/a-deal-to-the-sale.pin.test.ts": 2000,
+    "test/small/foes-hit-as-the-srd.test.ts": 700
   }
 }

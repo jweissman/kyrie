@@ -8,8 +8,8 @@ import type { EffectContext } from '../src/effects';
 import { SrdRoutinePrototype as Prototype } from './support/srd-routine-prototype';
 
 const mark = (ac: number): Combatant => ({ level: 1, strength: 10, dexterity: 10,
-  armorAc: Math.max(0, ac - 11), weapon: { id: 'fist', name: 'fist', damage: '1d3', type: 'bludgeoning' },
-  modifiers: { ac: Math.max(0, 11 - ac) } });
+  armorAc: Math.max(0, ac - 10), weapon: { id: 'fist', name: 'fist', damage: '1d3', type: 'bludgeoning' },
+  modifiers: { ac: Math.max(0, 10 - ac) } });
 
 describe('staged SRD routines, not installed creatures', () => {
   it('preserves every extracted strike at multiple ranks and ACs, without secondary-strength double counting', () => {
@@ -92,7 +92,7 @@ describe('staged SRD routines, not installed creatures', () => {
         strength: 21, dexterity: 15, level: 4, traits: [], statuses: [],
         equipment: { body: null, armorAc: 0, modifiers: {}, hooks: {}, weapon: routine[0]!, routine } };
       const target = { ...content.character('warrior', 'mark', 'fighters'), dexterity: 10, traits: [], statuses: [],
-        hp: 1000, maxHp: 1000, equipment: { body: null, armorAc: 4, modifiers: {}, hooks: {},
+        hp: 1000, maxHp: 1000, equipment: { body: null, armorAc: 5, modifiers: {}, hooks: {},
           weapon: { id: 'fist', name: 'fist', damage: '1d3', type: 'bludgeoning' } } };
       const expressions = new Expressions(seed), context: EffectContext = { actor, fighters: [actor, target],
         turn: 1, events: [], content, abilities: [], retreat: false, location: null, expressions };
