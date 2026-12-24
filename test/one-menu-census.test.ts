@@ -14,6 +14,7 @@ import { TownCensus } from './support/town-census';
 import { PageCensus, type Kind, type Page } from './support/page-census';
 import { PageWalks } from './support/page-walks';
 import { MarkedLeft } from '../scripts/marked-left';
+import { Wounded } from './support/wounded';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -38,6 +39,10 @@ describe('every resting page of the census walks', () => {
     it(`${w.name}: one menu, the engine's rows, four promoted at most, the lenses' acts reached`, async () => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', w.as]));
       const s = journey.session, r = new Runner(s), honest = new HonestPlayer(s), wrong: string[] = [];
+      // The wolves and the hounds of Redkeep worn down for the gold's walk: on the SRD's blows (OR-11018) they are
+      // beyond a lone warrior, who turns back at the gate and stands the rest of her eighty steps in the taproom. The
+      // walk is of the pages, those of the keep among them.
+      if (!w.lines) { for (const band of ['region__w5_wolves', 'region__w5_denned']) { Wounded.at(s.campaign, band); } }
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
       const pages: Counted[] = [], paged: { at: string; of: number; top: number }[] = [];
       let across = 0;

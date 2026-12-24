@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { TwoExpeditions } from '../../support/two-expeditions';
+import { Wounded } from '../../support/wounded';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The second expedition (the owner's focus
 // strike, 29 November, late night: "make the second expedition categorically different from the first";
@@ -26,6 +27,9 @@ describe('World › The second expedition', () => {
       expect(w.told.stands).toMatch(/One of two/);
       expect(w.holds(P('kit'), 'party')).toBe(true);
       expect(w.holds(P('blessed'), 'party')).toBe(choice === 'bless');
+      // The dead at the stair's foot worn down first: on the SRD's blows (OR-11018) they put down a company that comes
+      // straight back with Thea at four of fifteen, and this is of the trip they are met on, not of that fight's odds.
+      Wounded.at(w.campaign, P('ud_halls_stair_foot_dwellers'), 3);
       // The second descent: the way walked chalked on the board, gone down in one act; far fewer routine presses.
       await w.second(choice);
       expect(w.count('two')).toBeLessThan(w.count('one') / 2);
