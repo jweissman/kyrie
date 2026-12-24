@@ -3,6 +3,7 @@ import type { ReaderApp } from './reader-app';
 import { ReaderOptions, type Options } from './reader-options';
 import { OpeningPages, type PageAct, type PageRow } from '../../src/creation/opening-pages';
 import { PageBall } from './page-ball';
+import { SerialSet } from './serial-set';
 
 // What a row before play does, as the engine says it (PageRow.act, OR-2410), sent by both of the page's clients alike
 // (the painted page's title, New Game, Options and the end of a life; the Spectrum's pages of them): no client maps a
@@ -40,6 +41,7 @@ export class PageActs {
       case 'copy': PageBall.copy(app); return;
       case 'record': PageBall.record(app); return;
       case 'export': app.download(); return;
+      case 'serial': SerialSet.take(app, act); return;
     }
   }
   private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {

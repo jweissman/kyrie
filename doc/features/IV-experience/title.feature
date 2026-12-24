@@ -47,10 +47,10 @@ Feature: The title and Play
       are the engine's rail (OpeningPages.rail), drawn at the corner by both clients (the Spectrum's as cells of its
       graphics in the console line); Quit is the terminal's own (TerminalPlay.quit)
 
-  Scenario: is drawn as those rows and its rail's two marks, and nothing else to press
+  Scenario: is drawn as those rows and its rail's three marks, and nothing else to press
     Spec: test/features/interface/title-four.pin.test.ts
     In: Interface › The title's two
-    Test: is drawn as those rows and its rail's two marks, and nothing else to press
+    Test: is drawn as those rows and its rail's three marks, and nothing else to press
 
   Scenario: takes Quit honestly where it is still offered: the game put away, kept, and a way back to the title
     Spec: test/features/interface/title-four.pin.test.ts
@@ -167,10 +167,10 @@ Feature: The title and Play
     In: Interface › The first five seconds
     Test: fades only the embers up from the dark behind it, and hides the page under the stab
 
-  Scenario: offers nothing it cannot yet use: its two rows at most and the rail's two marks, each a way somewhere
+  Scenario: offers nothing it cannot yet use: its two rows at most and the rail's three marks, each a way somewhere
     Spec: test/features/interface/first-seconds.pin.test.ts
     In: Interface › The first five seconds
-    Test: offers nothing it cannot yet use: its two rows at most and the rail's two marks, each a way somewhere
+    Test: offers nothing it cannot yet use: its two rows at most and the rail's three marks, each a way somewhere
 
   Scenario: hangs the curtain with no light at all: the embers on a flat dark
     Spec: test/features/interface/embers-particles.pin.test.ts

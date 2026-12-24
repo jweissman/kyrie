@@ -27,12 +27,12 @@ describe('Interface › The first five seconds', () => {
     expect(rules.find(r => r.selector === '.beat-reveal .motes')?.body).toMatch(/animation: fade-in/);
     expect(rules.find(r => r.selector === '.beat-ident :is(.title-main, .title-rail)')?.body).toMatch(/visibility: hidden/);
   });
-  it('offers nothing it cannot yet use: its two rows at most and the rail\'s two marks, each a way somewhere', () => {
+  it('offers nothing it cannot yet use: its two rows at most and the rail\'s three marks, each a way somewhere', () => {
     const app = { state: { phase: 'title', options: {} }, props: { query: new URLSearchParams() },
       opening: { way: () => undefined, kept: () => undefined } } as never;
     const html = renderToStaticMarkup(createElement(TitlePage.View, { app }));
     const pressed = [...html.matchAll(/<button\b[^>]*data-action="([^"]+)"/g)].map(m => m[1]).filter(a => a !== 'skip');
-    expect(pressed).toEqual(['begin', 'options', 'encyclopedia']);
+    expect(pressed).toEqual(['begin', 'serial', 'options', 'encyclopedia']);
     for (const row of [...OpeningPages.title().rows, ...OpeningPages.rail]) {
       expect([row.id, row.act.kind === 'quit']).toEqual([row.id, false]);
     }

@@ -44,11 +44,12 @@ export class EngineAside {
   }
   // A fight that has ended is held on the frame that ended it alone, until the player goes on: told again with the
   // frame for a command of the focus, the fight's page came back after it was left (the owner's play on the
-  // Spectrum, 29 November: "looped back into a fight that was over").
+  // Spectrum, 29 November: "looped back into a fight that was over"). So is an episode an act put on (Frame.serial).
   private static over(frame?: Frame): Frame | undefined {
-    if (!frame?.combat?.outcome) { return frame; }
+    if (!frame?.combat?.outcome && !frame?.serial) { return frame; }
     const rest = { ...frame };
-    delete rest.combat;
+    delete rest.serial;
+    if (frame.combat?.outcome) { delete rest.combat; }
     return rest;
   }
   private static spoken(frame: Frame, text: string): Frame {

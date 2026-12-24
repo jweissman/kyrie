@@ -9,6 +9,7 @@ import { ZxScreen } from './zx-screen';
 import { ZxPages } from './zx-pages';
 import { ZxCreation } from './zx-creation';
 import { ZxOpening } from './zx-opening';
+import { ZxSerial } from './zx-serial';
 import { ZxPlay } from './zx-play';
 import { ZxMap } from './zx-map';
 import { ZxSides } from './zx-sides';
@@ -109,6 +110,7 @@ export class Spectrum {
       case 'begin': case 'closed': case 'ball': return <ZxScreen.View parts={ZxPages.begin(app)} />;
       case 'options': return <ZxScreen.View parts={ZxPages.options(app)} />;
       case 'book': return <ZxScreen.View parts={ZxPages.book(app)} />;
+      case 'serial': return <ZxSerial.View app={app} />;
       case 'company': return <ZxCreation.View app={app} />;
       case 'loading': return <ZxScreen.View parts={ZxPages.loading(app)} />;
       default: return <Spectrum.Play app={app} />;

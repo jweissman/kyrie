@@ -165,6 +165,27 @@ Feature: Perks that make possible what was impossible
       a fake bonus; a fragment spec for owl, otter, mole, crow and hedgehog; the perk map counting the family
     When: M22-beta, World
 
+  @OR-11094 @P2 @requirement
+  Scenario: A perk for each trait of the persona, offered to whoever has it
+    Wanted: A perk for each of the persona's twenty-six traits (verve to justice: src/ports/persona.ts), offered only to
+      one whose own word stands in the scale's upper half, the offer saying the word it comes from; each giving
+      something to do or to notice on what the rules hold already, never a small bonus alone; one that must wait for a
+      seam named as waiting | the owner, 28 December (asks/2026-12-28-perk-for-each-trait.md; DR-394)
+    Status: open (28 Dec)
+    How: the persona's measure read by the Perk form's `offered when`; the effects from the perk map; two lives of one
+      calling and different words offered different perks, on a fragment
+    When: M22-beta, Game
+
+  @OR-11095 @P2 @requirement
+  Scenario: A standing trait for each of the sixteen archetypes
+    Wanted: Each of the sixteen roles, by the four temperaments (champion, healer, teacher, counselor; inventor,
+      architect, fieldmarshal, mastermind; performer, composer, persuader, crafter; provider, protector, supervisor,
+      inspector), one trait held from the start and drawn with the person, read in the people met as in the player's
+      own | the owner, 28 December ("We could also have traits for the archetypes"; DR-394)
+    Status: open (28 Dec): after OR-11094
+    How: the role a world fact of the person beside the persona's words; the town natures' temperament the same fact
+    When: M22-beta, Game
+
   @OR-7422 @P3 @direction
   Scenario: The mystery attribute, the persona's two highest words together, with an arc and perks of its own
     Wanted: A mystery attribute each character has but does not see at first. It is named by the combination of their

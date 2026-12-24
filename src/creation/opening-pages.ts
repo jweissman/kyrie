@@ -5,6 +5,7 @@ import { Prologue } from '../presentation/prologue';
 import type { Figure } from './protocol';
 import type { BookLeaf } from './book-pages';
 import { Words } from '../presentation/words';
+import { SerialPage } from './serial-page';
 
 // The pages before play as the engine's (the owner's ruling on OR-382, 24 November: "every screen in the app is just
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
@@ -49,7 +50,9 @@ export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { k
   // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
   | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' }
   // The game in play as a file to keep (among what Options keeps: OpeningPages.held).
-  | { kind: 'export' };
+  | { kind: 'export' }
+  // The serial (SerialPage, DR-393): put on, held, gone on with, watched again, or turned off.
+  | { kind: 'serial'; to: 'on' | 'hold' | 'go' | 'again' | 'off' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
 // every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
@@ -67,7 +70,7 @@ export interface PageRow {
 // paused; the encyclopedia earned in it (read); the page served by the author's own server (local).
 export type OptionsAt = 'page' | 'dice' | 'saves' | 'more';
 export interface OptionsSeen { at?: OptionsAt; paused?: boolean; read?: boolean; local?: boolean }
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball' | 'serial';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -98,6 +101,8 @@ export interface Settings {
   // An author's (OR-9994): whether the books offer the way to each entry's line in the editor. Offered only where the
   // page is served by the author's own server (scripts/author-serve.ts), which tells where the checkout is.
   sources?: 'hidden' | 'shown';
+  // Whether the serial is read aloud by the browser's own voice (SerialPage's mark sets it), off until asked for.
+  voice?: 'off' | 'on';
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone. local: shown only where the page is served by the author's own server.
@@ -147,7 +152,7 @@ export class OpeningPages {
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the client, the letters, the dice, a save file', act: { kind: 'options' } };
-  static readonly rail: readonly PageRow[] = [OpeningPages.tools, OpeningPages.book];
+  static readonly rail: readonly PageRow[] = [SerialPage.mark, OpeningPages.tools, OpeningPages.book];
   // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {
     const step = FirstChoice.step(where);
@@ -261,7 +266,9 @@ export class OpeningPages {
     only: 'spectrum' },
     // The owner's rope-works (24 December, OR-9994): the encyclopedia taking its author to the line it reads.
     { key: 'sources', label: 'Sources', values: [{ id: 'hidden', label: 'Hidden', note: '' },
-      { id: 'shown', label: 'Shown', note: 'each entry of the books opens its line in the editor' }], local: true }];
+      { id: 'shown', label: 'Shown', note: 'each entry of the books opens its line in the editor' }], local: true },
+    // The serial's, set by its own page's mark and in no part of Options.
+    { key: 'voice', label: 'Read aloud', values: [{ id: 'off', label: 'Off', note: '' }, { id: 'on', label: 'On', note: '' }] }];
   // The application's theme, as its settings make it: the Spectrum's dress where Options sets it, which the frame
   // applies to every page (OR-2222); else none, and each page's own hints stand.
   static theme(now: Partial<Settings>): Theme | undefined {

@@ -16,7 +16,7 @@ describe('a Kyrie TV line as it is heard', () => {
   });
   // The stage (DR-392): what is told of a place, then the choice where it is answered, and whoever is there speaking
   // their own words out of the telling, cut out where they were painted for it.
-  it('stages the place, the player\'s part and each speaker\'s own words, and holds its pictures within it', () => {
+  it('stages the place, the player\'s part and each speaker\'s own words', () => {
     const at = { focus: 30, across: 50 }, wagoner = { src: '', large: 'paintings/large/jester.webp', ...at };
     const amice = { src: '', large: 'paintings/large/sitting-reader.webp', cut: 'paintings/cut/sitting-reader.webp', ...at };
     const beat = { place: 'the road', day: 0, fight: false, painting: 'scene-apothecary',
@@ -31,8 +31,7 @@ describe('a Kyrie TV line as it is heard', () => {
       ['narration', '', 'A cart is in the ditch.', undefined], ['choice', '', 'Help him.', undefined],
       ['line', 'THE WAGONER', 'A share?', [50, 30]], ['narration', '', 'You push.', undefined],
       ['line', 'AMICE GODSELL', 'The lockwrights’ ledger is his.', amice.cut]]);
-    const page = TvEpisode.page('The cart', cues);
-    expect([page.includes('{{'), /(?:src|url)\W+(?:https?:|paintings)/.test(page), page.includes('<b>The cart</b>')])
-      .toEqual([false, false, true]);
+    expect(TvEpisode.episode([], 'A fever on the green!')).toEqual({ id: 'a_fever_on_the_green',
+      title: 'A fever on the green!', cues: [] });
   });
 });

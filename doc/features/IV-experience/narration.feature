@@ -409,7 +409,7 @@ Feature: Narration
   Scenario: Kyrie TV, slice 1: an autoplay life watched as an illustrated serial
     Spec: test/small/tv-heard.test.ts
     In: a Kyrie TV line as it is heard
-    Test: stages the place, the player's part and each speaker's own words, and holds its pictures within it
+    Test: stages the place, the player's part and each speaker's own words
     Wanted: An autoplay life through the oubliette and the first town played from its typed trace as an illustrated serial:
       paintings, portraits, speakers' lines, the consequences told (OR-8131), the browser's speech synthesis to begin;
       its raw trace and dialogue-only script kept beside it; meant to show the deficiencies, not to wait for them | the
@@ -419,8 +419,25 @@ Feature: Narration
       scenes, finding transitions, staging participants and writing the dialogue that expresses their intentions | the
       owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, K01).
     Status: closed (28 Dec): `bun scripts/teleplay.ts --curious 14 --world kite --as human/warrior/Oswin --out <dir/name>`
-      plays a life through its first town and writes its three scripts and one file that plays anywhere: paintings,
+      plays a life through its first town and writes its three scripts and its episode, which the game's own player shows (DR-393): paintings,
       portraits, each speaker's lines, the browser's voice (scripts/tv/stage.html; DR-392).
+
+  @OR-11092
+  Scenario: An episode of the serial put on from the title's corner, staged by the engine for both clients
+    Spec: test/small/serial-stage.test.ts
+    In: the serial on the set
+    Test: stands whoever speaks in the place, the other across from them, a third in place of who spoke longer ago
+
+  Scenario: The serial's marks while it plays, and its two rows at its end
+    Spec: test/small/serial-stage.test.ts
+    In: the serial on the set
+    Test: is the title's own mark, and a page of marks while it plays and two rows at its end
+
+  @OR-11093
+  Scenario: Westernesse on the set over the bar in Tethys, put on by the act that watches it
+    Spec: test/small/serial-stage.test.ts
+    In: the serial on the set
+    Test: is put on by the act that watches it in Tethys, and by no other
 
   @OR-8138 @P2 @requirement
   Scenario: A day's reckoning told at rest

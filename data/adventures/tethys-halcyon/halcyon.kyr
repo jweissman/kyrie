@@ -81,6 +81,27 @@ Module halcyon "Tethys: The Ship That Answered" {
     Greets "Sully polishes a glass that has been clean since the war. 'Varga drinks with Malvane on Tuesdays,' he says, to nobody. 'Today is Tuesday.'".
   }
 
+  // Westernesse, on the set over the bar (DR-393; the owner, 28 December: "Westernesse is a show in the tethys universe
+  // (or an actual historical account!)"): watched, the episode is the player's own page of it (Frame.serial), by the
+  // fact's name; and that it was watched is kept, and read by Sully and in the Gloriana's last hail.
+  Thing bar_set "the set over the bar" at comet {
+    State on "Westernesse is on, with the sound down: a cart in a ditch, and a horse standing quiet.".
+  }
+  Relation viewed(group, fact).
+  Entity a_fever_on_the_green: fact "In an old episode of Westernesse, a traveller sits up with a sick child until the fever breaks.".
+  Entity westernesse_record: fact "Sully holds that Westernesse is no story, but the record of the first landing, kept by people who had lost the ship's words for things.".
+  Initially Assert state(bar_set, on).
+  Action watch_westernesse(actor: group, site: place) "Watch Westernesse on the set over the bar" {
+    Requires able(actor) and at(actor, site) and at(actor, comet).
+    Time 3.
+    On success { Assert viewed(actor, a_fever_on_the_green). }
+    Result "Sully turns the sound down again. Half the bar had stopped talking for the fever, and nobody mentions it.".
+  }
+  Topic sully_westernesse with barkeep "Ask Sully whether Westernesse was ever a real place" when viewed(actor, a_fever_on_the_green) once {
+    Says "'My grandmother had it from hers that it's the record of the first landing,' Sully says, 'kept by people who had lost the ship's words for things. A lockwright was a systems engineer. The fever was the fever.' He looks up at the set. 'The studio says it's made up. The studio paid a lot of lawyers to say it.'".
+    On discuss { Assert knows(actor, westernesse_record). }
+  }
+
   // One aim at a time, each led to its next step from the first frame (OR-8620): the outpost's had stood from the start
   // with its way shut by the clamp, and nothing led to lifting it.
   Objective clamped when state(shuttle, clamped) and not knows(party, okafor_timers) and not asked(party) toward malvane "Get Malvane's clamp off your shuttle's hatch.".
@@ -114,8 +135,12 @@ Module halcyon "Tethys: The Ship That Answered" {
     On discuss { Increase quantity(actor, gold) by 25. Assert sold(actor). }
   }
   // The cliffhanger: once the relay is reported, the dead liner's hail changes, and this time no timer explains it.
-  Rule the_hail_changes when reported(party) and not state(shuttle, hailed)
+  Rule the_hail_changes when reported(party) and not state(shuttle, hailed) and not viewed(party, a_fever_on_the_green)
     says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Then the docking ring's lights go out. To be continued." {
+    Assert state(shuttle, hailed).
+  }
+  Rule the_hail_plays when reported(party) and not state(shuttle, hailed) and viewed(party, a_fever_on_the_green)
+    says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Behind it, faint, someone aboard has a set on: a dog barks at the first house, and a man says to take the horse's head, if you're stopping. Then the docking ring's lights go out. To be continued." {
     Assert state(shuttle, hailed).
   }
   Goal state(shuttle, hailed).

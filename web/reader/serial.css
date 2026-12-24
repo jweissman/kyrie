@@ -1,0 +1,56 @@
+/* ---- The serial (DR-393): a place full frame, whoever speaks standing in it, their words at its foot. What is on the
+   stage is the engine's, moment by moment (SerialStage); this is how it is lit. ---- */
+.shell.phase-serial { --frame-w: var(--vw); --frame-h: var(--vh); }
+.shell.phase-serial .frame { background: transparent; border: 0; box-shadow: none; }
+.shell.phase-serial .frame::after { display: none; }
+/* The place, a little nearer than the resting page has it; someone speaking, it falls out of focus and lower behind. */
+.shell.scene-full.phase-serial .ambient { filter: brightness(.9) saturate(.92); transition: filter 1.1s ease; }
+.shell.scene-full.phase-serial:has(.speaking) .ambient { filter: blur(3px) brightness(.56) saturate(.8); }
+.shell.scene-full.phase-serial .ambient::after { background: none; }
+.serial { position: absolute; inset: 0; overflow: hidden; }
+/* The light falls off toward the foot, where the words are. */
+.serial-shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 12, 16, .28), transparent 22%, transparent 46%, rgba(11, 12, 16, .74) 78%, rgba(11, 12, 16, .94)); }
+.serial-figure { position: absolute; bottom: -14%; height: 116%; aspect-ratio: 3 / 4; max-width: 100%;
+  transition: filter .8s ease; animation: serial-stand .9s ease both; }
+.serial-figure img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.serial-figure.left { left: -6%; } .serial-figure.right { right: -6%; }
+.serial-figure.silent { filter: brightness(.42) saturate(.7); }
+@keyframes serial-stand { from { opacity: 0; } }
+/* An old master's sitter brings a wall of their own, often a lit one: their head and shoulders out of the same dark as
+   the rest, the light on that wall gone before the picture ends. */
+.serial-figure.whole { --head: ellipse 50% 50% at var(--x) calc(var(--y) + 12%); height: 104%; bottom: -6%;
+  aspect-ratio: 4 / 5; translate: 0 calc(36% - var(--y)); mask-composite: intersect;
+  mask-image: radial-gradient(var(--head), #000 42%, rgba(0, 0, 0, .5) 72%, transparent 100%),
+    linear-gradient(180deg, transparent 1%, #000 20%); }
+.serial-figure.whole img { object-fit: cover; object-position: 50% 0; filter: brightness(.88) saturate(.9); }
+.serial-figure.whole::after { content: ''; position: absolute; inset: 0;
+  background: radial-gradient(var(--head), transparent 42%, rgba(11, 12, 16, .5) 66%, rgba(11, 12, 16, .92) 90%); }
+/* Clear of the marks at the corner, which stand under them. */
+.serial-words { position: absolute; z-index: 1; bottom: calc(max(var(--safe-y, 24px), var(--safe-b)) + 66px); left: 50%; width: min(860px, 80%);
+  transform: translateX(-50%); text-align: center; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .8); }
+.serial-words.by-left { left: auto; right: max(6%, var(--safe-r)); width: min(640px, 46%); transform: none; text-align: left; }
+.serial-words.by-right { left: max(6%, var(--safe-l)); width: min(640px, 46%); transform: none; text-align: left; }
+.serial-words p { margin: 0; }
+.serial-words .who { margin-bottom: 12px; font: 500 13px/1 var(--do); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--dim); }
+.serial-words .said { font: 400 clamp(20px, 2.1vw, 30px)/1.42 var(--told); color: var(--ivory); }
+.serial-words.aside .said { font-size: 19px; font-style: italic; color: var(--dim); }
+.serial-where { position: absolute; z-index: 1; top: max(5%, var(--safe-t)); left: max(5%, var(--safe-l)); margin: 0;
+  font: 500 13px/1.6 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 10px #000; }
+.serial-card { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 18px; padding: 0 24px;
+  text-align: center; background: rgba(11, 12, 16, .66); animation: serial-stand 1.2s ease both; }
+.serial-card p { margin: 0; font: 500 13px/1.4 var(--do); letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
+.serial-card h1 { margin: 0; font: 300 clamp(38px, 5.6vw, 76px)/1.08 var(--told); color: var(--ivory); }
+.serial-menu { position: absolute; z-index: 2; left: 50%; bottom: max(12%, calc(var(--safe-b) + 24px)); transform: translateX(-50%); }
+/* Upright, one at a time, in the middle, going down into the dark the words stand on. */
+@media (max-width: 800px), (orientation: portrait) {
+  .serial-figure, .serial-figure.left, .serial-figure.right { left: 50%; right: auto; bottom: 22%; height: 68%; max-width: none;
+    translate: -50% 0; }
+  .serial-figure:not(.whole) { mask-image: linear-gradient(180deg, #000 62%, transparent 98%); }
+  .serial-figure.whole { height: 60%; bottom: 28%; translate: -50% calc(36% - var(--y)); }
+  .serial-figure.silent { display: none; }
+  .serial-words, .serial-words.by-left, .serial-words.by-right { left: var(--safe-l); right: var(--safe-r); width: auto;
+    bottom: calc(var(--safe-b) + 76px); transform: none; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .serial-figure, .serial-card { animation: none; } }
