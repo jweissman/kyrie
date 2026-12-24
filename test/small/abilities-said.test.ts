@@ -16,8 +16,9 @@ describe('every catalog ability as an effect sentence', () => {
     // standing for Orsino's at the SRD's level or school (OR-9874);
     // 512 with the SRD's breadth of 28 December (the ability-score enhancements, the mass cures, the inflictions, the
     // protections, the first-level schools and the high levels); 513 with Dispel Magic; 519 with six of
-    // Orsino's techniques and cantrips adapted by hand (OR-10499).
-    expect(census.total).toBe(519);
+    // Orsino's techniques and cantrips adapted by hand (OR-10499);
+    // 528 with the eight heavy blows and the guard that turns one (OR-3304).
+    expect(census.total).toBe(528);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

@@ -9,8 +9,9 @@ describe('Conflict › Fights that cost', () => {
     const counts = SrdConditionManifest.counts(entries), held = Ratchets.group('srd-conditions');
     expect(entries).toHaveLength(38);
     expect(entries.every(entry => entry.difference.length > 0)).toBe(true);
-    // Sixty-four since Divine Power has a condition of its own (OR-10411); eighty-two with the SRD's breadth of spells.
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(86);
+    // Sixty-four since Divine Power has a condition of its own (OR-10411); eighty-two with the SRD's breadth of spells;
+    // eighty-eight with the guard that turns a heavy blow, and what it leaves its striker (OR-3304).
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(88);
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'dazed'))
       .toMatchObject({ srd: [{ id: 'dazed', grade: 'faithful' }] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'srd_shaken'))

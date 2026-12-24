@@ -44,6 +44,8 @@ export class EncyclopediaProse {
       const of = e.rulesOf![i] ?? '';
       if (!of.startsWith('ability:')) { return line; }
       const id = of.slice('ability:'.length), told = HandbookText.mechanics(id, { link });
+      // A heavy blow (HeavyBlow), which many kinds have, is told once, on its own page.
+      if (Abilities.of(id)?.windup) { return `${HandbookText.ability(id)}, gathered first.`; }
       return told ? `${HandbookText.ability(id)}: ${told}` : line;
     });
     return { ...e, ...rules ? { rules } : {}, ...e.text ? { text: this.untemplated(e) } : {} };

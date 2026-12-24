@@ -20,7 +20,8 @@ describe('the last blow of a fight lost', () => {
         { seed, party: [{ name: 'Ama', raceId: 'human', classId: 'mage' }], horizon: ['inhabitants'] });
       const r = new Runner(t.session); r.said();
       await r.ask(JSON.stringify({ act: 'attack(t__bear)' }));
-      await r.ask(JSON.stringify({ act: 'fight:through' }));
+      // Pressed on past each stop (PressOn): she may guard against a heavy blow and live to be asked again (OR-3304).
+      for (let i = 0; i < 20 && t.campaign.running; i++) { await r.ask(JSON.stringify({ act: 'fight:through' })); }
       if (t.campaign.running) { continue; }
       const last = [...t.campaign.history].reverse().find(e => e.combat.some(c => c.type === 'death'))!;
       const blow = [...last.combat].reverse().find((c): c is Extract<CombatEvent, { type: 'damage' | 'heal' }> =>

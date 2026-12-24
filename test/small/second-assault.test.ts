@@ -28,6 +28,9 @@ const howe = (thane = 1) => `
     Warns "The thane by the seat turns his skull toward you.".
   }
   Goal false.`;
+// How each fight won is told: Ama guards against what the dead gather, and comes out of it whole (OR-3304).
+const king = 'The fight is won without a wound: the barrow-king has fallen.';
+const dead = 'The fight is won without a wound: the barrow-thane has fallen.';
 const warned = async (thane?: number) => {
   const t = await Tiny.start(howe(thane), { horizon: ['inhabitants', 'belongings'],
     party: [{ name: 'Ama', raceId: 'human', classId: 'warrior' }] });
@@ -50,10 +53,10 @@ describe('a band that comes at the company as it fights another', () => {
     expect(event.prelude?.onsets).toEqual([{ fought: expect.any(Number), told: ['The barrow-thane comes at you.'] }]);
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
     expect(said[0]).toBe('You light a candle. The barrow-king comes at you.');
-    const king = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
-    expect(king).toBeGreaterThan(0);
-    expect(thane).toBeGreaterThan(king);
-    expect(said.indexOf('The fight is won: the barrow-thane has fallen.')).toBeGreaterThan(thane);
+    const won = said.indexOf(king), thane = said.indexOf('The barrow-thane comes at you.');
+    expect(won).toBeGreaterThan(0);
+    expect(thane).toBeGreaterThan(won);
+    expect(said.indexOf(dead)).toBeGreaterThan(thane);
     expect(said.filter(l => l.includes('comes at you'))).toHaveLength(2);
   });
   // The campaign's own command, outside any session, meets both too.
@@ -79,8 +82,8 @@ describe('a command of several fights', () => {
   };
   it('tells a fight won and the next lost each in its place, and is lost', async () => {
     const { said, ended, feedback } = await lit(12);
-    expect(ended).toEqual(['The fight is won: the barrow-king has fallen.', 'The fight is lost.']);
-    const won = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
+    expect(ended).toEqual([king, 'The fight is lost.']);
+    const won = said.indexOf(king), thane = said.indexOf('The barrow-thane comes at you.');
     expect(won).toBeGreaterThan(0);
     expect(thane).toBeGreaterThan(won);
     expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('You fall.'));
@@ -90,13 +93,13 @@ describe('a command of several fights', () => {
   });
   it('tells two fights won each with its own end', async () => {
     const { said, ended, event, feedback } = await lit();
-    // Each in its own words, over whom it was won (FightEnd); never "without a wound", Ama cut by each and mended in it
-    // (OR-10181: the fight's record has the wound).
-    expect(ended).toEqual(['The fight is won: the barrow-king has fallen.', 'The fight is won: the barrow-thane has fallen.']);
-    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf('The fight is won: the barrow-thane has fallen.');
-    expect(said.indexOf('The fight is won: the barrow-king has fallen.')).toBeLessThan(thane);
+    // Each in its own words, over whom it was won (FightEnd): "without a wound" where Ama guarded against each heavy
+    // blow (OR-3304), and never where the fight's record has a wound (OR-10181).
+    expect(ended).toEqual([king, dead]);
+    const thane = said.indexOf('The barrow-thane comes at you.'), last = said.indexOf(dead);
+    expect(said.indexOf(king)).toBeLessThan(thane);
     expect(last).toBeGreaterThan(thane);
-    expect(feedback.result).toBe('The fight is won over the barrow-thane.');
+    expect(feedback.result).toBe('The fight is won over the barrow-thane without a wound.');
     // And what each gave, though it gave the same (OR-10309), in the story's entry as on the page. What a thing gives
     // is by its measured challenge, and a revenant is a lone warrior's match since her body is the SRD's (OR-1396).
     expect(said.filter(l => l === 'You gain 330 experience.')).toHaveLength(2);

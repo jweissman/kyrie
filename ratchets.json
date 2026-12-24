@@ -28,7 +28,7 @@
   "book-links.lives": {"direction":"min","value":1},
   "book-links.perks": {"direction":"min","value":2},
   "book-repetition.arms": {"direction":"min","value":114},
-  "book-repetition.creatures": {"direction":"min","value":200},
+  "book-repetition.creatures": {"direction":"min","value":178},
   "book-repetition.gods": {"direction":"min","value":3},
   "book-repetition.lands": {"direction":"min","value":54},
   "book-repetition.lives": {"direction":"min","value":7},

@@ -31,7 +31,9 @@ export class EncyclopediaEmblems {
     [/augur|foresight|insight|wisdom|know|mind|clever|cunning/i, 'sight'],
     [/water|wave|flood|tide|drench|aquatic|ocean/i, 'frost'], [/air|wind|gust|storm/i, 'thunder'],
     [/earth|quake|dust/i, 'craft'], [/bell|bronze|forge|foundry/i, 'craft'],
-    [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse']];
+    [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse'],
+    [/blaze/i, 'light'], [/grave/i, 'drain'], [/defending/i, 'ward'], [/overreach|leap/i, 'move'],
+    [/maul|swing|blow|stab|coils|crushing/i, 'harm']];
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.
   private static readonly kinds: [RegExp, string][] = [[/^devices$/, 'orders:construct'],
     [/^tongues-all$/, 'mundane:scroll'], [/^(?:makers|successors|traditions)$/, 'ontology:god'],
