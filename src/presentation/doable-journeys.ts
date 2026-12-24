@@ -90,7 +90,9 @@ export class DoableJourneys {
     // A way out of here says itself whether it crosses (ExitRow.crosses); a journey further, by where it goes.
     const exit = screen.exits.find(e => e.id === r.id);
     const crosses = exit ? !!exit.crosses : !!to && this.crosses(screen, to);
-    if (!to || about.has(to) || about.has(r.does!) || !crosses) { return r; }
+    // A walk about the town, or the way out of a site, is walked; a way whose own exit crosses is the map's all the
+    // same (the way out of the ruin at region__w5 is the road over in the next hex: 28 December).
+    if (!to || !crosses || (!exit && (about.has(to) || about.has(r.does!)))) { return r; }
     // Said as what it does: the way leaves the hex, so the step is opening the map, gold as the aim's step is (the
     // owner, 25 November: ways to another hex appear only on the map; one act had carried a company from a town
     // across several hexes without the map opened).
