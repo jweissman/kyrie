@@ -1,5 +1,6 @@
-import type { World } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
 import type { Choice } from './choice-list';
+import { Knowing } from './knowing';
 
 // Layer: the generic player (presentation). A sale worth leading to, by one reading of it (the owner, 24 December: a
 // deal's mark "seemingly lost"; OR-11189): something the company carries that someone here has named a price for
@@ -9,12 +10,13 @@ import type { Choice } from './choice-list';
 // of its own, and none held the first: a dealer asking for grave rings, met with one in the pack, bore no mark.
 export class Deals {
   static readonly schemas: readonly string[] = ['sell', 'sell_valuable'];
-  static is(w: World, schema: string | undefined, item: string | undefined): boolean {
-    return !!item && this.schemas.includes(schema ?? '') && !(w.relates('wearing') && !!w.one('wearing', item));
+  static is(campaign: CampaignView, schema: string | undefined, item: string | undefined): boolean {
+    return !!item && this.schemas.includes(schema ?? '') && !Knowing.worn(campaign, item);
   }
   // The sales worth leading to among the rows, by their acts' schemas and what each is bound to.
-  static among(w: World, schema: ReadonlyMap<string, string>, args: ReadonlyMap<string, string[]>): Set<string> {
-    return new Set([...schema].filter(([id, name]) => this.is(w, name, args.get(id)?.[0])).map(([id]) => id));
+  static among(campaign: CampaignView, schema: ReadonlyMap<string, string>, args: ReadonlyMap<string, string[]>):
+    Set<string> {
+    return new Set([...schema].filter(([id, name]) => this.is(campaign, name, args.get(id)?.[0])).map(([id]) => id));
   }
   // The one that fetches most, of the rows here.
   static best(leaves: readonly Choice[], deals: ReadonlySet<string> | undefined): Choice | undefined {

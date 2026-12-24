@@ -141,7 +141,7 @@ export class GoldRounds {
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
   // for up to sixty moves (forty, before there was a day's exploring by the town), until the map is had and a journey
   // set out on (see test/gold-rounds-b). Or, till 'in', for
-  // up to two hundred, until the company stands within the work (its _floor, whatever its way in wants,
+  // up to a hundred and sixty, until the company stands within the work (its _floor, whatever its way in wants,
   // OR-8980); within: the move it came there, or -1; far: whether what keeps it was said before (OR-10761).
   static async mapless(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: number; set: boolean;
     within: number; far: boolean; breaches: string[]; log: string[] }> {
@@ -164,7 +164,7 @@ export class GoldRounds {
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
     let mapped = -1, set = false, within = -1;
-    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 200 : 60;
+    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 60;
     for (let n = 0; n < most && c.running && !(till === 'in' ? within >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);

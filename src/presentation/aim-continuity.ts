@@ -442,7 +442,8 @@ export class AimContinuity {
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
-    if (!step) { return this.besaid(campaign, at, said); }
+    if (!step) { return { ...this.besaid(campaign, at, said),
+      ...AimFriend.out(at.acts, this.nearer(at.acts), () => this.townward(campaign, at)) }; }
     const rest = at.acts.filter(a => a.choice !== step.choice).map(a => AimBesides.plain(a));
     return { acts: Promotion.continued([step, ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: step.choice, said } };

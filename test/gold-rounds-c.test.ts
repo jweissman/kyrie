@@ -9,6 +9,8 @@ import { GoldRounds } from './support/gold-rounds';
 // healer, Laucian down, had been gold on the crossing's enchanted object with Tam going first, and Tam fell (P73-P75);
 // the ore bin's frontier said nothing on the page (P107); and with no aim left, the spring's head led nothing and said
 // nothing (GoldSaid.quiet).
+// A foe's blow worked out as a person's is, more of the adit is beyond her: told there to ask Thamior in the town, she
+// is led out to the stair, where Laucian goes along, and to him (test/small/gold-out-to-help).
 describe('the gold on talirawe, a warrior from the oubliette', () => {
   it('leads round nowhere, into no risk that could kill, and never stops without a word', async () => {
     const life = { seed: 'talirawe', standing: 'hero', calling: 'warrior', opening: 'oubliette',
