@@ -972,5 +972,10 @@ Feature: Fights that cost
       different ends, and a fight with none is told in a line and not played out | the owner's play, 28 December ("Fights are
       dull"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
     Status: open (28 Dec): the heavy blow (OR-3304) gives a choice every third round, and one easily won is told in a line
-      (OR-11031); the count of rounds with two choices worth making is not read yet; active time is OR-10930
+      (OR-11031). Not shown to be most. The combat study plays whole fights and does not try both choices at a round: in
+      s0's deep, where a fight is not reckoned deadly, 61% of the rounds asked are in fights that the best play and the
+      plain blow end differently (35% before), and the best play on other dice does so in 70%; none where it is slight or
+      fair. It closes on a reading by the round: at each round asked, over many seeds, each of two choices tried from
+      the same moment and the fight played on alike, over the same dice, more than half ending differently. Active time
+      is OR-10930
     When: M22-beta, Game
