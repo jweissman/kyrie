@@ -1,5 +1,7 @@
 // The Orsino registry and the catalogs, tables and inventory generated from it (bin/kyrie orsino <command>).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { AtomicFile } from './atomic-file';
 import { OrsinoCorpus } from './orsino-corpus';
 import { Options } from './options';
 import { OrsinoExtract } from '../registry/orsino-extract';
@@ -17,7 +19,7 @@ import { OrsinoWorldBuild } from './orsino-world-build';
 type Snapshot = { entries: RegistryEntry[] };
 export class OrsinoRegistryTool {
   static readonly usage = 'usage: bin/kyrie orsino generate|report|check|catalog|bestiary|world|variants|inventory'
-    + ' [--source ../orsino] [--out data/sources/orsino/registry.json]';
+    + ' [--source ../orsino] [--out data/sources/orsino/registry.json] [--root .]';
   static async main(args: string[]): Promise<number> {
     const [command = 'generate', ...rest] = args, options = new Options(rest);
     switch (command) {
@@ -27,7 +29,7 @@ export class OrsinoRegistryTool {
       case 'variants': await OrsinoVariantsBuild.write(process.cwd(), true); return 0;
       case 'bestiary': this.bestiary(); return 0;
       case 'world': await OrsinoWorldBuild.write(process.cwd(), true); return 0;
-      case 'inventory': await this.inventory(); return 0;
+      case 'inventory': await this.inventory(options.get('root', '.')); return 0;
       default: console.error(this.usage); return 1;
     }
   }
@@ -67,13 +69,15 @@ export class OrsinoRegistryTool {
     for (const [id, s] of Object.entries(missing)) { console.log(`${id}: ${s.source.orsino ?? ''}\n${JSON.stringify(s, null, 1)}`); }
     console.log(`bestiary: ${Object.keys(missing).length} of Orsino's kinds have no authored record`);
   }
-  // Where every Orsino entry went in Kyr, computed from what Kyr has and draws (run after world and catalog).
-  private static async inventory() {
+  // Where every Orsino entry went in Kyr, computed from what Kyr has and draws (run after world and catalog), written
+  // under a root: a spec's own, since a new file under data/ is another tree to all that is kept by its hash
+  // (OR-10827).
+  private static async inventory(root: string) {
     const { OrsinoInventory } = await import('../registry/orsino-inventory');
     const { OrsinoInventoryReport } = await import('../registry/orsino-inventory-report');
     const inventory = new OrsinoInventory(this.registry()).build();
-    writeFileSync('data/sources/orsino/inventory.json', `${JSON.stringify(inventory, null, 1)}\n`);
-    writeFileSync('doc/architecture/orsino-inventory.md', OrsinoInventoryReport.render(inventory));
+    AtomicFile.writeSync(join(root, 'data/sources/orsino/inventory.json'), `${JSON.stringify(inventory, null, 1)}\n`);
+    AtomicFile.writeSync(join(root, 'doc/architecture/orsino-inventory.md'), OrsinoInventoryReport.render(inventory));
     for (const p of OrsinoInventory.placements) {
       console.log(`${p}: ${inventory.entries.filter(e => e.status === p).length}`);
     }
