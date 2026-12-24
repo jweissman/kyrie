@@ -12,7 +12,9 @@
   Relation {t}_rented(group). Measure {t}_rent_until(group). Relation {t}_room_away(group) private. Measure {t}_room_left(group) private.
   Relation {t}_room_kept(group). Relation {t}_keeper_saw(group).
   Place {t}_room "{roomname}" is room within {within} at {roomat} indoors.
-  Passage {t}_room_stair "{roomway}" is steps between {under} and {t}_room opening when {t}_rented(party) "The stair is for those who have a room here.".
+  // Shut to whoever has no room here, never to a company still up in it when the week runs out, which comes down: with
+  // the rent lapsed about its ears it had been shut in, no way out and no journey to be made (OR-10849).
+  Passage {t}_room_stair "{roomway}" is steps between {under} and {t}_room opening when {t}_rented(party) or at(party, {t}_room) "The stair is for those who have a room here.".
   Observe {t}_room_scene at {t}_room when true "{roomscene}".
   Thing {t}_room_chest "the chest at the foot of your bed" at {t}_room {
     State kept "A plain chest stands at the foot of the bed, its lid worn smooth by other people's elbows.".

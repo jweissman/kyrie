@@ -6,6 +6,7 @@ import { RuleWords } from '../../src/narrative/rule-words';
 import { ScreenModel } from '../../src/ui/screen-model';
 import { EngagedRows } from '../support/engaged-rows';
 import { Glanced } from '../support/glanced';
+import { CommandRefused } from '../../src/campaign/command-refused';
 
 // The hard scan's own fragment
 // (doc/architecture/rca/2026-11-30-ambiguous-command.md (archived: docs-compact-2026-12-28)): what the kept worlds'
@@ -56,6 +57,11 @@ const shells = `
   Rule walked when engaged_in(party, game) and not at(party, stall) { Retract engaged_in(party, game). Retract state(game, dealt). Assert state(game, idle). }
   Company party "You" of 1 at stall.
   Goal false.`;
+// News asked after at the stair-head until the company has been to the foot (OR-10720): offered as the scan reads the
+// head, gone once it has stood everywhere.
+const news = stair.replace('  Goal false.', `
+  Action ask_foot "Ask what lies at the foot of the stair" at top { Requires not been(party, foot). Time 1. Result "Dust.". }
+  Goal false.`);
 const start = () => Tiny.start(stair, { party, horizon: ['probing', 'belongings'] });
 describe('the hard scan', () => {
   it('stands the company everywhere with every means, presents and performs each act, and finds nothing here', async () => {
@@ -65,6 +71,16 @@ describe('the hard scan', () => {
     expect(r.performed).toBeGreaterThan(1);
     expect(ActScan.said(r.found)).toEqual([]);
     expect(t.journey.holds('state', 'gear', 'seized')).toBe(true);
+  });
+  it('takes an offer outlived by standing everywhere as gone, and one offered and refused as a throw', async () => {
+    const t = await Tiny.start(news, { party, horizon: ['probing', 'belongings'] }), r = await ActScan.scan(t.journey);
+    expect([r.gone, ActScan.said(r.found)]).toEqual([['t__ask_foot'], []]);
+    const s = await start(), real = s.session.command.bind(s.session);
+    s.session.command = (given, controller) => given.key.includes('free')
+      ? Promise.reject(CommandRefused.of(s.journey.campaign, given.key, 'command')) : real(given, controller);
+    const refused = await ActScan.scan(s.journey);
+    expect(refused.gone).toEqual([]);
+    expect(ActScan.said(refused.found)).toEqual([expect.stringMatching(/Unavailable command: .*free/)]);
   });
   it('reads the question an occasion leaves: its moves the four, no row idle (OR-6160)', async () => {
     const t = await Tiny.start(shells, { party, horizon: ['inhabitants', 'probing', 'belongings'] }), r = await ActScan.scan(t.journey);
