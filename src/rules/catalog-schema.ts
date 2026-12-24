@@ -72,10 +72,11 @@ export interface Triggers {
 }
 // Standing bonuses a perk gives outside the modifier vocabulary: longer statuses the holder applies, more gold from
 // every source, extra finds when searching, more damage from one ability, sharper searching, and the hours longer a
-// flame the holder lights burns (a torch, a candle, a lantern: the Lantern's gift, OR-118).
+// flame the holder lights burns (a torch, a candle, a lantern: the Lantern's gift, OR-118). And hit points, given once,
+// as the holder is made or takes it up (the SRD's Toughness, OR-11016).
 export interface Bonuses {
   spellDuration?: number; goldMultiplier?: number; loot?: number; abilityDamage?: Record<string, number>;
-  search?: number; light?: number;
+  search?: number; light?: number; hitPoints?: number;
 }
 // One of a trait's statuses (Orsino's trait.statuses): its modifiers, triggers and bonuses, and where or with what it
 // holds (Orsino's whileEnvironment and condition.weapon).
