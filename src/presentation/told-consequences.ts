@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, ToldWitness, JourneyLeg, type CampaignEvent, type ActConsequence, type Held, type Thing } from '../record';
- import { Delta } from 'kyr-lang';
+ import { Delta, EntityIndex } from 'kyr-lang';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
 import { Words } from './words';
@@ -118,16 +118,17 @@ export class ToldConsequences {
     const text = parts.join('; ');
     return `${text.charAt(0).toUpperCase()}${text.slice(1)}.`;
   }
+  // The one who plays, by the entity whose body the company's first is.
+  private static playing({ module, readout }: CampaignView): string | undefined {
+    return EntityIndex.of(module.entities).bodied(readout.partyIds[0] ?? '')?.id;
+  }
   // Things by who has them now (or had them), each said once with its count ("two bone combs").
   private static owned(campaign: CampaignView, things: readonly Thing[], verbs: [string, string], solo: boolean) {
     const by = new Map<string, { owner: string; names: string[] }>();
     for (const c of things) { by.set(c.by, { owner: c.owner, names: [...by.get(c.by)?.names ?? [], c.name] }); }
     return [...by].map(([who, { owner, names }]) => {
-      const you = solo || who === campaign.playerActor;
-      // Said of one of the company by name, a thing called "your" is "the": "Gytha gathers your shortbow" had mixed
-      // the persons (careful-reader-v3-3, P41: OR-10129).
-      const named = you ? names : names.map(n => n.replace(/^your /i, 'the '));
-      return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(named))}`;
+      const you = solo || who === campaign.playerActor || who === this.playing(campaign);
+      return `${you ? 'you' : owner} ${you ? verbs[0] : verbs[1]} ${Words.listed(this.counted(names))}`;
     });
   }
   private static many(c: Held): string {
@@ -154,9 +155,8 @@ export class ToldConsequences {
     for (const c of left) {
       if (c.kind === 'learned') { by.set(c.who, { owner: c.owner ?? c.who, names: [...by.get(c.who)?.names ?? [], c.name ?? c.what] }); }
     }
-    const first = campaign.readout.partyIds[0];
     return [...by].map(([who, { owner, names }]) => {
-      const you = solo || campaign.module.entities.find(e => e.id === who)?.creatureId === first;
+      const you = solo || who === this.playing(campaign);
       return `${you ? 'you learn' : `${owner} learns`} ${Words.listed(names)}`;
     });
   }

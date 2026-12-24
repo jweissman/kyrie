@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.8.5: words are said to the one who plays by who stands in each of their places (`SecondPerson`: a mark where they stand, worded once as "you", "your" and "yourself", the verb with it; `ObservationText.read` and `ActionParts.account` take `you`, an entity's id), and an entity is found by whose body it has (`EntityIndex.bodied`).
 - 0.8.4: a parse is copied as plain data (`PlainCopy.of`), what structuredClone gives of it in a third of the time or less.
 - 0.8.3: a law may say what the ways of every place under it are, in a Passage's own words (`Entity open_sky: law "the open sky" one way down unless updraft(?place).`; `Entity.law`, a `LawSpec`), lowered by `WayLaws` into what each way would have said once a module's files are joined; an opening's two halves are asked for apart (`WorldConstructs.opens`, `WorldConstructs.shut`).
 - 0.8.2: a state of an item may name the kind of thing it is while in that state (`State keen "The edge is bright." is longsword/fine.`; `StateSpec.kind`, lowered to `stateKind`), one that names none being of the item's own; and an item may be of a kind named by its path (`Item sword is longsword/fine at yard`), as a species is.

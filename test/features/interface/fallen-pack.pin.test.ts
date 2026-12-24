@@ -41,6 +41,6 @@ describe('a fallen companion\'s pack', () => {
     const rope = elen.choices.find(c => c.label === 'A coil of rope')!;
     expect(rope.children?.map(c => c.label)).toEqual(['Take for Bran', 'Take for Dori']);
     const done = await r.ask(JSON.stringify({ act: rope.children![0]!.command }));
-    expect('error' in done ? done.error : done.scene.prose.join(' ')).toContain('Bran takes a coil of rope from Elen');
+    expect('error' in done ? done.error : done.scene.prose.join(' ')).toContain('Bran takes a coil of rope from you');
   }, 120000);
 });

@@ -36,7 +36,8 @@ export class FightBegun {
     const checks = combat.slice(0, fought < 0 ? combat.length : fought).filter(e => e.type === 'check');
     if (!checks.length) { return []; }
     const ids = checks.flatMap(e => 'actor' in e && e.actor ? [e.actor] : []);
-    const state = { combatants: ids.map(id => ({ id, name: this.named(campaign, id) })) } as unknown as BattleState;
+    const state = { you: campaign.readout?.partyIds[0], combatants: ids.map(id => ({ id,
+      name: this.named(campaign, id) })) } as unknown as BattleState;
     // A sentence, as the narrator draws it: "the pedlar makes …" opens one with "The" (OR-10120).
     return checks.map(e => CombatPresenter.format(e, state)).map(l => `${l.charAt(0).toUpperCase()}${l.slice(1)}`);
   }

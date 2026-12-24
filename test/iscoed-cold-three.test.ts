@@ -94,6 +94,6 @@ describe('the first reference-loop cold round', () => {
     const told = [...at.values()].flatMap(x => x.scene.lines).join(' ');
     expect([told.includes('Pressed out of their order, they would all spring back'),
       told.includes('Nothing else comes of it: the order begins again'), told.includes('wisdom fades'),
-      told.includes('The wisdom that came to Hawise wears off')]).toEqual([true, true, false, true]);
+      told.includes('The wisdom that came to you wears off')]).toEqual([true, true, false, true]);
   }, 240000);
 });

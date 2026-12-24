@@ -60,7 +60,7 @@ describe('a rest', () => {
     expect(handled(of)).toEqual(expect.arrayContaining(['spent told', 'level told', 'health covered', 'condition told']));
     const once = (r: RegExp) => expect(flow.filter(l => r.test(l)), String(r)).toHaveLength(1);
     once(/^You eat a ration \(none left\)\.$/); once(/^You reach level 2\.$/); once(/no longer weary/);
-    once(/^Tam recovers .*HP/);
+    once(/^You recover .*HP/);
   }, 20000);
 });
 
@@ -87,11 +87,11 @@ describe('a light', () => {
       out.push(...flow.filter(l => /torch gutters out/.test(l)));
       by.push(...of.flatMap(c => c.kind === 'condition' && c.handled === 'covered' ? [c.witness] : []));
     }
-    expect([out, by]).toEqual([['Tam’s torch gutters out.'], ['fight:expire:t__party_1:torchlit']]);
+    expect([out, by]).toEqual([['Your torch gutters out.'], ['fight:expire:t__party_1:torchlit']]);
   }, 20000);
   it('put out by another lit in its place is told by the engine, never as burnt down', async () => {
     const { flow } = await played(await start(), 'light_item(t__party_1__candle)');
-    expect(flow.filter(l => /torch/.test(l))).toEqual(['Tam’s torch is put out.']);
+    expect(flow.filter(l => /torch/.test(l))).toEqual(['Your torch is put out.']);
   }, 20000);
   it('put out by hand is told by the act alone', async () => {
     const { of, flow } = await played(await start(), 'douse_light(t__member_party_1)');
@@ -113,7 +113,7 @@ describe('what a companion loses once a fight is over', () => {
       witness: `fight:expire:${who}:wisdom` };
     const told = (combat: unknown[], consequences: unknown[] = [lost]) => ActionFeedbackView.lapses(t.campaign,
       { action: 'attack', elapsed: 1, changes: [], result: 'success', combat, consequences } as unknown as CampaignEvent);
-    expect(told([end, gone])).toEqual(['The wisdom that came to Tam wears off, and leaves Tam as before.']);
+    expect(told([end, gone])).toEqual(['The wisdom that came to you wears off, and leaves you as before.']);
     expect(told([gone, end])).toEqual([]);
     expect(told([end, gone], [])).toEqual([]);
   }, 20000);

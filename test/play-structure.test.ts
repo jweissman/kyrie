@@ -153,7 +153,7 @@ describe('a risk that fails', () => {
       }`);
     const risk = PlayerView.choices(s.campaign).find(c => /^Risk deep water.*; Ama goes first/.test(c.choice.name))!;
     const done = await Steps.leg(s, risk.choice.id);
-    expect(done.response).toContain('The torrent brings Ama down, and the company does not cross.');
+    expect(done.response).toContain('The torrent brings you down, and the company does not cross.');
     expect(done.response).not.toContain('exposed adventurer');
   }, 60000);
 });

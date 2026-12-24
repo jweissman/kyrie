@@ -1,5 +1,5 @@
 {
- "version": "0.8.4",
+ "version": "0.8.5",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -14,7 +14,7 @@
   "Count": "interface { kind, of }",
   "DeclaredReads": "class { static during, static optional, static saw, static told? }",
   "Delta": "class { static facts, static has, static joined, static line, static lines, static made, static named, static none }",
-  "EntityIndex": "class { aliased, at, byId, exitsFrom, held, ordered, roled, size, static of, typed, within }",
+  "EntityIndex": "class { aliased, at, bodied, byId, exitsFrom, held, ordered, roled, size, static of, typed, within }",
   "FactJoin": "class { static holds, static of, static sized }",
   "JoinedFacts": "interface { parts }",
   "Kept": "interface { picks?, reads, stamped, value, was? }",
@@ -254,6 +254,7 @@
   "ScriptLine": "interface { column, kind, line, text }",
   "Seam": "interface { error?, file, kind, line, text, wants }",
   "SeamKind": "type 'narration' | 'camera' | 'montage' | 'interstitial' | 'heard' | 'name' | 'time' | 'cut' | 'direction'",
+  "SecondPerson": "class { static called, static mark, static of, static spoken, static their, static verb, static who, static whose, static worded }",
   "SemanticInput": "type { kind: 'route'; spec: RouteSpec; } | { kind: 'occasion'; spec: OccasionSpec; } | { kind: 'promise'; spec: PromiseSpec; } | { kind: 'staging'; spec: StagingSpec; } | { kind: 'situation'; spec: SituationSpec; } | { kind: 'riddle'; spec: Omit<RiddleSpec, 'transitions'>; } | { kind: 'inference'; spec: InferenceSpec; } | { kind: 'expansion'; spec: ExpansionSource; }",
   "SemanticInputs": "class { static read }",
   "SemanticKind": "type 'route' | 'promise' | 'occasion' | 'situation' | 'staging' | 'expansion' | 'riddle' | 'inference'",

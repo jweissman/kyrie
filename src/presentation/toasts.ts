@@ -31,7 +31,7 @@ export class Toasts {
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
     const out = [...this.held(of), ...this.things(of, drawn), ...this.grown(of, party),
-      ...this.bodies(of, party.length === 1), ...this.people(of), ...this.regard(of),
+      ...this.bodies(of, party), ...this.people(of), ...this.regard(of),
       ...this.noted(units), ...this.rolled(units)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));
   }
@@ -83,7 +83,7 @@ export class Toasts {
   private static grown(of: readonly Come[], party: readonly string[]): Toast[] {
     const measured = (['experience', 'mana'] as const).flatMap((kind): Toast[] => {
       const mine = of.flatMap(c => c.kind === kind ? [c] : []), by = new Map<string, { name: string; n: number }>();
-      for (const c of mine) { by.set(c.who, { name: c.name, n: (by.get(c.who)?.n ?? 0) + c.amount }); }
+      for (const c of mine) { by.set(c.who, { name: this.whom(party, c), n: (by.get(c.who)?.n ?? 0) + c.amount }); }
       const all = [...by.values()].filter(x => x.n), [first] = all;
       if (!first) {
         const back = mine.reduce((n, c) => n + Math.max(0, c.amount), 0);
@@ -96,17 +96,21 @@ export class Toasts {
     });
     return [...measured, ...of.flatMap((c): Toast[] => c.kind === 'level' || c.kind === 'level-ready'
       ? [{ id: `${c.kind}:${c.who}`, kind: 'growth', of: [c],
-        text: `${c.name}: ${c.kind === 'level' ? 'level' : 'ready for level'} ${c.level}` }] : [])];
+        text: `${this.whom(party, c)}: ${c.kind === 'level' ? 'level' : 'ready for level'} ${c.level}` }] : [])];
   }
-  private static bodies(of: readonly Come[], one: boolean): Toast[] {
+  // The one who plays is said "You", anyone else by name.
+  private static whom(party: readonly string[], c: { who: string; name: string }): string {
+    return c.who === party[0] ? 'You' : c.name;
+  }
+  private static bodies(of: readonly Come[], party: readonly string[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'health' ? [{ id: `health:${c.who}`, kind: 'body', of: [c],
-      text: `${c.name} ${this.signed(c.amount)} hit point${Math.abs(c.amount) === 1 ? '' : 's'}, ${c.left} of ${c.most}` }]
+      text: `${this.whom(party, c)} ${this.signed(c.amount)} hit point${Math.abs(c.amount) === 1 ? '' : 's'}, ${c.left} of ${c.most}` }]
       : c.kind === 'condition' ? [{ id: `condition:${c.who}:${c.condition}`, kind: 'body', of: [c],
-        text: this.condition(c, one) }] : []);
+        text: this.condition(c, party) }] : []);
   }
   // In the condition's own words (ToldBodies); the company's weariness and hunger, that it is so or no longer.
-  private static condition(c: Parameters<typeof ToldBodies.condition>[0], one: boolean): string {
-    return ToldBodies.condition(c) ?? `${one ? 'You are' : 'The company is'} ${c.gained ? '' : 'no longer '}${c.condition}`;
+  private static condition(c: Parameters<typeof ToldBodies.condition>[0], party: readonly string[]): string {
+    return ToldBodies.condition(c, party) ?? `${party.length === 1 ? 'You are' : 'The company is'} ${c.gained ? '' : 'no longer '}${c.condition}`;
   }
   private static people(of: readonly Come[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'joined' || c.kind === 'parted' ? [{ id: `${c.kind}:${c.who}`,

@@ -5,7 +5,6 @@ import { NarratorWords } from './narrator-words';
 import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, type CampaignEvent } from '../record';
-import { SecondPerson } from './second-person';
 import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
 import { PlaceShelter } from '../narrative/place-shelter';
 import type { Screen, TargetRow } from './screen-types';
@@ -515,12 +514,12 @@ export class Narrator {
     // A fight that fell on the company is not an activity it began (its action is the attack it was drawn into: "You
     // begin to attack the wheel-keeper" was told of a company that walked into the wheel-room and fled).
     const operator = campaign.operator(event.action), act = operator?.schema;
-    const begun = event.cut && !event.prelude && operator?.name, me = SecondPerson.alone(campaign);
+    const begun = event.cut && !event.prelude && operator?.name;
     const revealed = this.revealed(campaign, event);
     // Condensed only where the one who plays had a turn in it, and so saw it blow by blow: paralysed by the first blow
     // of the keeper of the vault, Wenna never moved, and was told only the last of four rounds (cold play 6, CL-51).
-    const turned = Readings.revealing(Narration.tidied(unique, fight && FightSeen.acted(campaign, event)).map(l => me && ['telling', 'event', 'change'].includes(l.kind)
-      ? Narration.said(l, SecondPerson.turn(l.text, me)) : Narration.said(l)), revealed, NarratorWords.plain,
+    const tidied = Narration.tidied(unique, fight && FightSeen.acted(campaign, event));
+    const turned = Readings.revealing(tidied.map(l => Narration.said(l)), revealed, NarratorWords.plain,
       ContestedOpening.holds(campaign));
     // Each speech its own paragraph, a speaker's turn three sentences, the rest owed (OR-2103: SpeechOwed).
     const { lines: out, owed } = this.spoken(campaign, turned, { ...event, informant, fight });

@@ -80,7 +80,6 @@ export class EngineWordWide {
     ['src/presentation/question-title.ts', /./, 'row-by-label'],
     ['src/presentation/scene.ts', /Make much of/, 'shaping'],
     ['src/presentation/screen-economy.ts', /./, 'word-review'],
-    ['src/presentation/second-person.ts', /./, 'agreement'],
     ['src/presentation/sentences.ts', /./, 'shaping'],
     ['src/presentation/source-links.ts', /'\/'/, 'typed-in'],
     ['src/presentation/speech-prose.ts', /./, 'word-review'],

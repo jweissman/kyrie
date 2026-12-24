@@ -7,7 +7,7 @@ import { LineMoments } from '../presentation/line-moments';
 import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from 'kyr-lang';
+import { ItemNames, SecondPerson } from 'kyr-lang';
 import { ToldApart } from './told-apart';
 
 // One exchange: what was told, the dice behind it, the round it fell in, and who acted (if anyone did); told as one
@@ -71,7 +71,7 @@ export class CombatTelling {
   private static barker(state: BattleState, said?: ReadonlyMap<string, string>): Barks {
     const fighters = [...state.combatants, ...state.departed ?? []];
     return new Barks(fighters, fighters.map(f => f.id).join(','), said,
-      { ...state.barked ? { before: state.barked } : {}, bout: !!state.bout });
+      { ...state.barked ? { before: state.barked } : {}, bout: !!state.bout, ...state.you ? { you: state.you } : {} });
   }
   // Each exchange: an act and what follows from it, in the round it fell in.
   private static groups(events: CombatEvent[]): { round: number; at: number; events: CombatEvent[] }[] {
@@ -98,7 +98,7 @@ export class CombatTelling {
   private static tell(g: Group, round: number, all: CombatTelling, bark?: string): Telling {
     const apart = ToldApart.of(g.events, all.state), told = apart.names.length
       ? new CombatTelling(apart.state, all.unsaid) : all;
-    const t = this.telling(g, round, told, bark), names = apart.names, { cause, effect, parted } = t;
+    const t = this.addressed(this.telling(g, round, told, bark)), names = apart.names, { cause, effect, parted } = t;
     if (told === all) { return t; }
     const after = names.filter(n => !new RegExp(n, 'i').test(cause ?? ''));
     return { ...t, text: ToldApart.introduced(t.text, names),
@@ -106,6 +106,13 @@ export class CombatTelling {
       ...parted ? { parted: { told: ToldApart.introduced(parted.told, names),
         logged: ToldApart.introduced(parted.logged, names) } } : {},
       ...effect ? { effect: ToldApart.introduced(effect, after) } : {} };
+  }
+  // Told to the one who plays: "you" wherever they stand in it (BattleState.you).
+  private static addressed(t: Telling): Telling {
+    const said = SecondPerson.worded.bind(SecondPerson), { cause, effect, parted } = t;
+    return { ...t, text: said(t.text), ...cause ? { cause: said(cause) } : {},
+      ...effect ? { effect: said(effect) } : {},
+      ...parted ? { parted: { told: said(parted.told), logged: said(parted.logged) } } : {} };
   }
   private static telling(g: Group, round: number, told: CombatTelling, bark?: string): Telling {
     const group = g.events, [first, ...rest] = group;
@@ -217,8 +224,11 @@ export class CombatTelling {
   private fighter(id: string): Fighter | undefined {
     return [...this.state.combatants, ...(this.state.departed ?? []) as Fighter[]].find(f => f.id === id);
   }
-  // A creature named in a sentence: "a reedbank boar" is "the reedbank boar" once it is in the fight.
-  private name(id: string): string { return (this.fighter(id)?.name ?? id).replace(/^an? /, 'the '); }
+  // A creature named in a sentence: "a reedbank boar" is "the reedbank boar" once it is in the fight; and the one who
+  // plays, the mark that is said "you" (SecondPerson, worded in tell).
+  private name(id: string): string {
+    return SecondPerson.called((this.fighter(id)?.name ?? id).replace(/^an? /, 'the '), id === this.state.you);
+  }
   private weapon(id: string): string {
     const w = this.fighter(id)?.equipment?.weapon;
     return w ? w.name.toLowerCase() : '';
@@ -338,16 +348,20 @@ export class CombatTelling {
       case 'death': return `${this.name(e.actor)} falls.`;
       case 'defend': return `${this.name(e.actor)} stands on guard.`;
       case 'flee': return e.success ? `${this.name(e.actor)} gets away.` : `${this.name(e.actor)} tries to get away, and cannot.`;
-      case 'expire': return CombatPresenter.told(e.detail, 'ends')?.replaceAll('{target}', this.name(e.target));
+      case 'expire': return this.words(CombatPresenter.told(e.detail, 'ends'), this.name(e.target));
       // A state its holder's own act ends (the hidden, seen as they strike) is told as it ends: Hidden had gone with
       // the blow unsaid, and Backstab stood refused "only while hidden" with nothing to say why (OR-8045). One lifted
       // by another's cure is left to the cure's own telling.
       case 'remove': return e.actor === e.target
-        ? CombatPresenter.told(e.detail, 'ends')?.replaceAll('{target}', this.name(e.target)) : undefined;
+        ? this.words(CombatPresenter.told(e.detail, 'ends'), this.name(e.target)) : undefined;
       case 'end': case 'attack': case 'action': case 'initiative': return undefined;
       case 'resist': return CombatPresenter.format(e, this.state, false);
       default: return CombatPresenter.format(e, this.state);
     }
+  }
+  // A condition's own words, said of whoever it is on.
+  private words(own: string | undefined, name: string): string | undefined {
+    return own && SecondPerson.of(own, '{target}', name);
   }
   // A save that held: what it held against, when the blow would have left a condition ("shrugs off the bleeding").
   private saved(e: Of<'save'>): string | undefined {
@@ -375,7 +389,7 @@ export class CombatTelling {
     // was never told (cold play 4, CL-48); "Wenna's armour is cut, but holds." ("does not tear" beside a hit for 9
     // had read as no harm done: OR-9894).
     const held = e.against ? CombatPresenter.told(e.against, 'held') : undefined;
-    if (held) { return held.replaceAll('{target}', who); }
+    if (held) { return this.words(held, who); }
     // A state held off is said of the blow that would have laid it, as the bleeding is: "The old buck rat is not
     // stunned." had read as news when nothing was told trying to stun it (cold play 5, CL-37).
     return !what ? `${who} turns the worst of it aside.` : state ? `${who} is not ${what} by it.` : `${who} shrugs off the ${what}.`;
@@ -394,8 +408,8 @@ export class CombatTelling {
     infected: "{t}'s wound festers." };
   // "The boar is bleeding", in the condition's own words when it has them.
   private condition(target: string, id: string): string {
-    const own = CombatPresenter.told(id, 'begins');
-    if (own) { return own.replaceAll('{target}', this.name(target)); }
+    const own = this.words(CombatPresenter.told(id, 'begins'), this.name(target));
+    if (own) { return own; }
     const phrase = CombatTelling.phrases[id];
     if (phrase) { return phrase.replace(/\{t\}'s (\w+)/, (_, w: string) => CombatTelling.whose(this.name(target), w)).replace('{t}', this.name(target)); }
     const name = ConditionSense.name(id).toLowerCase();

@@ -89,8 +89,8 @@ export class FictionalTime {
     return day === 'Day 1' ? time! : `${time!} on ${day!.toLowerCase()}`;
   }
   static prose(text: string): string {
-    return text.replace(/(?:at )?about watch (\d+)/gi, (_, n: string) => `about ${this.clock(Number(n))}`)
-      .replace(/watch (\d+)/gi, (_, n: string) => this.at(Number(n)))
+    return text.replace(/\b(?:at )?about watch (\d+)/gi, (_, n: string) => `about ${this.clock(Number(n))}`)
+      .replace(/\bwatch (\d+)/gi, (_, n: string) => this.at(Number(n)))
       .replace(/at the thirtieth watch/gi, `at ${this.at(30)}`).replace(/([ap]\.m\.)\./g, '$1');
   }
 }

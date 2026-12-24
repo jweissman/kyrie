@@ -6,6 +6,7 @@ import { CombatPresenter } from './combat-presenter';
 import { Words } from './words';
 import { FightEnd } from '../fight-end';
 import type { BattleState, CombatEvent } from '../model';
+import { SecondPerson } from 'kyr-lang';
 
 // Experience gained as its line says it (CombatPresenter.gained): who, how much, and what for (": the fever, seen
 // through", or nothing). Set on the line as it is made (Narration.gain), so that several who each gain the same are
@@ -76,7 +77,7 @@ export class Narration {
   // words (OR-5203).
   static gain(e: CombatEvent, state: BattleState): { gained?: Gained } {
     if (e.type !== 'gain') { return {}; }
-    const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
+    const who = SecondPerson.who(CombatPresenter.called(state, e.target));
     const gained = CombatPresenter.experience(e, who);
     return gained ? { gained } : {};
   }
@@ -130,8 +131,8 @@ export class Narration {
       .map(l => this.made(l.bare === undefined ? l : this.other(l.bare))));
   }
   // Who a fight left down, as its end says them ("Wenna is down.", "Wenna and Bran are down.").
-  private static downed(down: string[]): string {
-    return `${down.join(', ')} ${down.length === 1 ? 'is' : 'are'} down.`;
+  static downed(down: string[]): string {
+    return `${this.sentence(down.join(', '))} ${down.length === 1 && down[0] !== 'you' ? 'is' : 'are'} down.`;
   }
   // A line as it is made again: in its sentence's case, its counts and dice as the telling says them (see told). Its
   // who set so too where only its case changed; where its words changed, it is no longer what it was.
@@ -188,8 +189,8 @@ export class Narration {
       if (m && prior && prior.amount === m.amount && prior.what === m.what && out.at(-1)!.bout === line.bout) {
         // A name was capitalised as the start of its own sentence ("The Ninth Assessor gains…"); inside a list it is
         // not.
-        names = [...names, m.who.replace(/^(The|A|An) /, w => w.toLowerCase())];
-        const was = out.at(-1)!.ended, who = `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+        names = [...names, m.who.replace(/^(The|A|An) |^You$/, w => w.toLowerCase())];
+        const was = out.at(-1)!.ended, who = this.sentence(`${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
         out[out.length - 1] = this.other(`${who} each gain ${m.amount} experience${m.what}.`,
           { gained: { ...m, who }, update: true, ...line.bout === undefined ? {} : { bout: line.bout },
             ...was && line.ended ? { ended: { ...was, who, gain: 'each gain' } } : {} });

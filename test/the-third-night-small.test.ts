@@ -15,7 +15,7 @@ describe('The Third Night: the Liberty', () => {
     await g.fixture('liberty', 'bears');
     expect(g.holds('robinHome', 'robin')).toBe(true);
     expect(g.at('robin')).toBe(w('tull_shop'));
-    expect(g.page).toMatch(/takes the Tull knife/);
+    expect(g.page).toMatch(/You take the Tull knife/);
     // A drover who owes you speaks for the city when the captain comes.
     await g.until(360);
     expect(g.holds('hamSpoke', 'ham')).toBe(true);

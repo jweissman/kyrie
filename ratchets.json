@@ -227,7 +227,6 @@
   "knowledge-door.[\"src/presentation/readings.ts\",\"rules\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/refusal-reading.ts\",\"facts\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/refusal-reading.ts\",\"world\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/presentation/second-person.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/services.ts\",\"facts\"]": {"direction":"min","value":3},
   "knowledge-door.[\"src/presentation/services.ts\",\"world\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/shut.ts\",\"world\"]": {"direction":"min","value":2},

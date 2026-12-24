@@ -1,4 +1,4 @@
-import { Happenings, type Happening } from './happening';
+import { Membership } from './membership'; import { Happenings, type Happening } from './happening';
 import type { Operators } from './operators';
 import { FictionalTime, type Night } from '../time/fictional-time';
 import { Calendar, type CalendarStart } from '../time/calendar';
@@ -35,6 +35,7 @@ interface Idle {
 }
 export interface TickHost {
   readonly world: World; readonly module: Module; readonly playerActor: string | undefined;
+  readonly partyIds?: readonly string[];
   readonly operators: Operators;
   readonly tickState: { definition: CampaignDefinition; creatures: CreatureStore;
     current: { seed: string; elapsed: number; minutes?: number; world: WorldState;
@@ -376,7 +377,7 @@ export class CampaignTick {
       if (rule.say && this.heard(host, rule, [began, prior, next], binding)) {
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
         happenings.push(Happenings.heard(instance, this.telling(host, rule, instance), rule,
-          { prior, next, effects, player: host.playerActor, binding }));
+          { prior, next, effects, player: host.playerActor, binding, you: Membership.you(host) }));
       }
     }
   }

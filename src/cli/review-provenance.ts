@@ -3,7 +3,7 @@
 // perception of the step's events carries the declaration that made it (an Observe, a Rule, a Discovery's source),
 // each voiced line its table and entry, the act's result its action; the scene's observations and who is here carry
 // theirs. A line is made of them when it is exactly one of them, or several in order, as the narrator turns them
-// (second person, the hour in words, a sentence's capital, cut to its first sentences by the scene's budget): one way
+// (the hour in words, a sentence's capital, cut to its first sentences by the scene's budget): one way
 // only. Some of what the engine keeps relays another's words, and is set aside where the maker is also there: a voiced
 // answer or a rule's words kept as told (the Topic's result, the Rule's say), what someone here is seen as (the
 // observation about them), the glance's relaying of what changed and who is here, and a Discovery learned (resulting
@@ -13,7 +13,6 @@ import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record/command-event';
 import { FictionalTime } from '../time/fictional-time';
 import { Narration } from '../presentation/narration';
-import { SecondPerson } from '../presentation/second-person';
 import { Sentences } from '../presentation/sentences';
 import { Typography } from '../presentation/typography';
 import type { ExchangeLine, Leaf } from '../presentation/narrator';
@@ -26,7 +25,6 @@ type Found = { exact: Exactness; sources: SourceRef[] };
 
 export class ReviewProvenance {
   private readonly types = new Map<string, string>();
-  private readonly me?: string;
   constructor(private readonly campaign: Campaign) {
     const m = campaign.module;
     for (const o of m.observations ?? []) { this.types.set(o.id, 'Observe'); }
@@ -36,8 +34,6 @@ export class ReviewProvenance {
       for (const id of [a.schema ?? a.id, a.id]) { if (!this.types.has(id)) { this.types.set(id, a.topic ? 'Topic' : 'Action'); } }
     }
     for (const e of m.entities) { if (!this.types.has(e.id)) { this.types.set(e.id, e.type); } }
-    const ids = campaign.readout.partyIds;
-    this.me = ids.length === 1 ? campaign.readout.creatures.find(c => c.id === ids[0])?.name : undefined;
   }
   // A declaration by its id: the namespace it was installed under (drove__owain: drove), its id, and its type.
   kyr(id: string, via: string): SourceRef {
@@ -88,7 +84,7 @@ export class ReviewProvenance {
   private add(out: Unit[], text: string, source: SourceRef, relay = false) {
     const forms = new Set<string>();
     for (const t of [text, FictionalTime.prose(text)]) {
-      for (const u of [t, Narration.sentence(t), this.me ? SecondPerson.turn(t, this.me) : t]) {
+      for (const u of [t, Narration.sentence(t)]) {
         const parts = Sentences.split(u);
         for (let n = 1; n <= parts.length; n++) { forms.add(ReviewProvenance.key(parts.slice(0, n).join(' '))); }
         forms.add(ReviewProvenance.key(u));

@@ -317,8 +317,8 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(told()).toContain('past the deepest level you have walked');
     await j.perform(`put_in(${P('ud_barrow_back_stone_find0')},${P('room_shelf')})`);
     // Told once, by the act that sets it there (OR-7861).
-    expect(told()).toMatch(/sets a broken dagger on the shelf over the bed\./);
-    expect(told()).not.toMatch(/in the shelf|You set a broken dagger/);
+    expect(told()).toMatch(/You set a broken dagger on the shelf over the bed\./);
+    expect(told()).not.toMatch(/in the shelf|You set a broken dagger[\s\S]*You set a broken dagger/);
   }, 120000);
 });
 
@@ -338,7 +338,7 @@ describe('the contested opening, the oubliette under the mill', () => {
     await j.play('Attack');
     expect([grate(j, 'raised'), grate(j, 'rebolted'), aledFree(j)]).toEqual([false, true, false]);
     // Two of the three down, the thief come up from the rats' bout with a little life among them (OR-8733).
-    expect(j.latest).toMatch(/falls\.[\s\S]*falls\.[\s\S]*You are beaten, and yield/);
+    expect(j.latest).toMatch(/falls\.[\s\S]*You fall\.[\s\S]*You are beaten, and yield/);
     expect([pit(j), j.holds('captured', 'oubliette__captain', 'party'), j.holds('travelsWith', 'oubliette__miller', 'party')]).toEqual([true, true, false]);
     // Searched, it has nothing left on it, and Kell, bound with his own belt on the way out, is loosed as it is thrown
     // back past him: it is he who lets it out (OR-10876; a bound man walks no one out, OR-8902).

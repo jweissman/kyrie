@@ -334,7 +334,7 @@ describe('The Wet Stage: the Lampoon', () => {
     expect(o.measure('bd_mood', 'party')).toBe(1);
     expect(o.page).toContain('The Candid enters, in a mask of no mask');
     // Tamsin is human, a Fast Learner: a tenth more than the night's 75 (FieldUse.learned).
-    expect(o.page).toContain('Tamsin gains 83 experience');
+    expect(o.page).toContain('You gain 83 experience');
     // The manager gives the company the Moth's tongue and a lesson, once.
     await o.play('>ombra__stage_pit', '^Talk to Madame Orme', 'Ask her how the house took it');
     expect(o.carries('bd_tongue')).toBe(true);
@@ -376,7 +376,7 @@ describe('The Wet Stage: the Lampoon', () => {
     expect(o.holds('bd_flopped', 'party')).toBe(true);
     expect(o.holds('bd_candid_weak', 'party')).toBe(false);
     expect(o.page).toContain('The first laugh does not come');
-    expect(o.page).not.toContain('Tamsin gains 75 experience');
+    expect(o.page).not.toContain('You gain 75 experience');
     await o.play('>ombra__stage_pit', '^Talk to Madame Orme', 'Ask her how the house took it');
     expect(o.page).toContain('A play is a thing that can be played again');
     expect(o.carries('bd_tongue')).toBe(false);

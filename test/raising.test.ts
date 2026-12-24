@@ -49,7 +49,9 @@ describe('a fallen companion', () => {
     expect(given.some(id => id.startsWith('transfer_item(region__party_2__'))).toBe(true);
     const take = Fallen.choice(s, /^Take a coil of rope from Elen for Bran$/);
     expect(take).toBeDefined();
-    expect((await Played.leg(s, take!.choice.id) as { response?: string }).response).toContain('Bran takes a coil of rope from Elen');
+    // Elen is the one who plays: taken from "you", fallen as standing (OR-10936).
+    const taken = await Played.leg(s, take!.choice.id) as { response?: string };
+    expect(taken.response).toContain('Bran takes a coil of rope from you');
     const gold = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     const raise = Fallen.choice(s, /^Ask .* to raise Elen from the dead/)!;
     expect(raise).toBeDefined();

@@ -77,8 +77,8 @@ describe('World › The loft kept', () => {
     // Told once, on the shelf, by the act that sets it there (OR-7861: "Aud puts a broken dagger in the shelf over the
     // bed. You set a broken dagger on the shelf over the bed.").
     const shelved = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
-    expect(shelved).toMatch(/sets a battleaxe on the shelf over the bed\./);
-    expect(shelved).not.toMatch(/in the shelf|You set/);
+    expect(shelved).toMatch(/You set a battleaxe on the shelf over the bed\./);
+    expect(shelved).not.toMatch(/in the shelf|You set[\s\S]*You set/);
     expect(holds(ModuleWriter.call('inside', find, 't__n_room_shelf'))).toBe(true);
     // Down under the stones a week, past the old rent, and home.
     await t.play('>t__n_ud', '==+1100', '>t__n_taproom', '>t__n_room');

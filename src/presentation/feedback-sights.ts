@@ -10,16 +10,17 @@ import type { ActionFeedback } from './action-feedback';
 // says it; never read back from the lines' words (the page had read a panorama's bearings and its parts out of them).
 export class FeedbackSights {
   // What was found only with a skill says whose it was (the free play of M16 read the Mower's breastplate by a
-  // scribe's lore, and nothing said so): "Hild's lore makes it out." One who has come alone is told it is
-  // theirs (see SecondPerson).
+  // scribe's lore, and nothing said so): "Hild's lore makes it out." Where it was the one
+  // who plays, it is "your lore".
   // named: a skill by its name (the canon's).
   static credit(campaign: CampaignView, when: Predicate, named: (skill: string) => string | undefined):
     string | undefined {
     const skills = this.capabilities(when), live = campaign.readout;
     const members = live.creatures.filter(c => live.partyIds.includes(c.id));
     for (const skill of skills) {
-      const who = PartyCapabilities.providers(campaign.catalog, skill, members).map(c => c.name);
-      const name = named(skill)?.toLowerCase(), whose = members.length === 1 ? ['your'] : who.map(n => `${n}'s`);
+      const who = PartyCapabilities.providers(campaign.catalog, skill, members);
+      const name = named(skill)?.toLowerCase(), whose = members.length === 1 ? ['your']
+        : who.map(c => c.id === live.partyIds[0] ? 'your' : `${c.name}'s`);
       if (who.length && name) {
         const by = this.list(whose);
         return `${by.charAt(0).toUpperCase()}${by.slice(1)} ${name} makes it out.`;

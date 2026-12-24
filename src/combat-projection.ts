@@ -55,7 +55,7 @@ export class CombatProjection {
   static told(catalog: ItemCatalog, creatures: readonly Creature[], party: readonly string[],
     called?: ReadonlyMap<string, string>): BattleState {
     const ours = new Set(party);
-    return { combatants: creatures.map(c => ({ ...this.fighter(catalog, c, ours.has(c.id) ? 'fighters' : 'goblins'),
+    return { ...party[0] ? { you: party[0] } : {}, combatants: creatures.map(c => ({ ...this.fighter(catalog, c, ours.has(c.id) ? 'fighters' : 'goblins'),
       ...called?.get(c.id) ? { name: called.get(c.id)! } : {} })), turn: 0, actor: '', outcome: null };
   }
   // One of the company carries into a fight what it can use up there (see ItemCatalog.stock), each kind an ability

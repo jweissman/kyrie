@@ -27,7 +27,7 @@ describe('a torch running out', () => {
     const lines = Narrator.leaf(c, ScreenModel.build(c), { event, feedback: ActionFeedbackView.read(c, event, before),
       said: 'Search the nest', moved: false }).exchange!.lines;
     // And the line carries what it tells, so that it is held behind nothing (OR-10395).
-    expect(lines).toContainEqual({ kind: 'event', text: 'Ralf’s torch gutters out.', consequences:
+    expect(lines).toContainEqual({ kind: 'event', text: 'Your torch gutters out.', consequences:
       [expect.objectContaining({ kind: 'condition', condition: 'torchlit', gained: false, handled: 'covered' })] });
   }, 120000);
 });

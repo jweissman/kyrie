@@ -1,23 +1,37 @@
 import { describe, expect, it } from 'bun:test';
-import { SecondPerson } from '../src/presentation/second-person';
+import { SecondPerson } from 'kyr-lang';
 import { Scenery } from '../src/ui/scenery';
 import type { Screen } from '../src/presentation/screen-types';
 
-// One who has come alone is "you" in the telling of their own acts (Mission 17's fresh play heard "Ilse pays Dain,
-// and takes a torch"); and the country a chapter opens on is painted for the season it is.
-describe('the telling of one who has come alone', () => {
-  it('turns their own acts to the second person, and nobody else\'s', () => {
-    expect(SecondPerson.turn('Ilse pays Dain, and takes a torch.', 'Ilse')).toBe('You pay Dain, and take a torch.');
-    expect(SecondPerson.turn('Ilse readies the shortbow. Dain watches.', 'Ilse')).toBe('You ready the shortbow. Dain watches.');
-    expect(SecondPerson.turn('Ilse is weary.', 'Ilse')).toBe('You are weary.');
-    expect(SecondPerson.turn('Dain pays Ilse.', 'Ilse')).toBe('Dain pays Ilse.');
-    expect(SecondPerson.turn('Ilse meets Dain and his son.', 'Ilse')).toBe('You meet Dain and his son.');
-    expect(SecondPerson.turn('Ilse often waits.', 'Ilse')).toBe('Ilse often waits.');
-    expect(SecondPerson.turn('Ilse carries the lamp and goes in.', 'Ilse')).toBe('You carry the lamp and go in.');
-    expect(SecondPerson.turn("Ilse's dog barks.", 'Ilse')).toBe("Ilse's dog barks.");
-    // The coin is the company's: the merchant is paid, and who it was bought for takes it (GTR-19).
-    expect(SecondPerson.turn('Dain is paid, and Ilse takes a torch.', 'Ilse')).toBe('Dain is paid, and you take a torch.');
-    expect(SecondPerson.turn('Dain is paid, and Chert takes a torch.', 'Ilse')).toBe('Dain is paid, and Chert takes a torch.');
+// The one who plays is "you" in every telling of them, alone or in company (Mission 17's fresh play heard "Ilse pays
+// Dain, and takes a torch"; OR-10936: "Sibyl takes your sister's cloak pin"); and the country a chapter
+// opens on is painted for the season it is.
+const you = SecondPerson.mark;
+describe('the one who plays, in a telling (SecondPerson)', () => {
+  it('is "you" where they act, each verb joined to theirs said of them too, and nobody else\'s', () => {
+    const said = (words: string) => SecondPerson.worded(words.replaceAll('*', you), true);
+    expect(said('* takes {find}.')).toBe('You take {find}.');
+    expect(said('{merchant} is paid, and * takes {find}.')).toBe('{merchant} is paid, and you take {find}.');
+    expect(said('* fills {vessel} and tests its wick.')).toBe('You fill {vessel} and test its wick.');
+    expect(said('* studies {gift} until {lesson} comes easily.')).toBe('You study {gift} until {lesson} comes easily.');
+    expect(said('{carrier} hands {cargo} to *.')).toBe('{carrier} hands {cargo} to you.');
+    expect(said('* uses {technique} on *.')).toBe('You use {technique} on yourself.');
+    expect(said("* has carried {card} long enough. What it gave is *'s own now."))
+      .toBe('You have carried {card} long enough. What it gave is your own now.');
+  });
+  it('reads no verb in a thing\'s name once a sentence is filled', () => {
+    expect(SecondPerson.worded(`${you} takes a coil of rope and arrows.`)).toBe('You take a coil of rope and arrows.');
+    expect(SecondPerson.worded(`${you} strikes at the rat and misses.`)).toBe('You strike at the rat and miss.');
+  });
+  it('says a condition of whoever it is on, their own pronouns with them', () => {
+    const on = (words: string) => [SecondPerson.of(words, '{target}', you), SecondPerson.of(words, '{target}', 'Bran')];
+    expect(on("{target}'s torch is put out.")).toEqual(['Your torch is put out.', "Bran's torch is put out."]);
+    expect(on('The curse on {target} lifts.')).toEqual(['The curse on you lifts.', 'The curse on Bran lifts.']);
+    expect(on('{target} grows to twice their size.')).toEqual(['You grow to twice your size.', 'Bran grows to twice their size.']);
+  });
+  it('leaves what is said in quotation marks', () => {
+    const said = "‘Take it, Ilse,’ says the reeve, and Ilse's friend's dog barks.";
+    expect([SecondPerson.spoken(said, 10), SecondPerson.spoken(said, 40)]).toEqual([true, false]);
   });
 });
 describe('the country a chapter opens on', () => {

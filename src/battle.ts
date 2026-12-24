@@ -144,6 +144,7 @@ export class Battle {
   get acting(): string { return this.outcome ? '' : this.order[this.cursor]!; }
   private read(combatants: Fighter[]): BattleState {
     return { combatants, turn: this.turn, ...this.terms.yields ? { bout: true as const } : {},
+      ...this.you ? { you: this.you } : {},
       actor: this.acting, outcome: this.outcome,
       ...(this.intents.size ? { intents: Object.fromEntries([...this.intents].map(([id, c]) => [id, { ...c }])) } : {}),
       order: this.order.slice(this.cursor), ...this.barked.length ? { barked: [...this.barked] } : {},
@@ -154,6 +155,8 @@ export class Battle {
   // Engagement.next), whose telling this one's goes on from, its rounds counted on (OR-10210: a slump's fight gave onto
   // a blasting charge's, the round going back from two to one, the slump's last blow never shown: impatient-presser).
   previous?: { battle: Battle; onset: readonly string[] };
+  // The one who plays, where one does (BattleState.you).
+  you?: string;
   get events(): CombatEvent[] { return structuredClone(this.history); }
   // What happened, uncopied, to be read only (three copies of a rehearsal's events had been a tenth of its cost).
   get record(): readonly CombatEvent[] { return this.history; }

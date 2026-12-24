@@ -7,6 +7,7 @@ import { Reads } from './reads'; import { WorldReads } from './world-reads';
 import { KeptReading, type Kept } from './kept-reading';
 import { KyrText } from './kyr-text';
 import { AskedEntities, type Asked } from './asked-entities';
+import { SecondPerson } from './second-person';
 
 // How a measure in a text asks to be said: in words ("one", not "1"), as a time of day, and with the one of two forms
 // of a phrase that agrees with it.
@@ -241,9 +242,10 @@ export class ObservationText {
     return this.read(text, world, binding, { capitalize });
   }
   // Collect place references during the same substitution that gives the player their names.
+  // you: the one who plays, said "you" wherever a place of the words holds them (SecondPerson).
   static read(text: string, world: World, binding: Record<string, string>,
-    { places, capitalize = true }: { places?: string[]; capitalize?: boolean }): string {
-    const rendered = this.map(this.pronouns(text, world, binding),
+    { places, capitalize = true, you }: { places?: string[]; capitalize?: boolean; you?: string }): string {
+    const rendered = this.map(this.pronouns(you ? this.addressed(text, binding, you) : text, world, binding),
       (call, said) => this.say(world.number(call, binding), said), id => {
         const bound = binding[id] ?? id;
         if (places && this.entity(world, bound)?.type === 'place') { places.push(bound); }
@@ -253,6 +255,18 @@ export class ObservationText {
     const told = rendered.replaceAll(KyrText.brace[0], '{').replaceAll(KyrText.brace[1], '}')
       .replace(/([ap]\.m\.)\./g, '$1');
     return capitalize ? this.sentences(told) : told;
+  }
+  // Words with the one who plays in some of their places: those said to them, before any other place is filled, so that
+  // every verb there is an author's own ("{recipient} takes {find}": "You take {find}"); not what is said in quotation
+  // marks, where whoever speaks calls them by name.
+  private static addressed(text: string, binding: Record<string, string>, you: string): string {
+    return SecondPerson.worded(text.replace(this.pattern, (whole, reference: string, at: number) => {
+      const p = this.pronounRef.exec(reference.trim()), id = p?.[2] ?? reference.trim();
+      if ((binding[id] ?? id) !== you || SecondPerson.spoken(text, at) || /^calling$/i.test(p?.[1] ?? '')) {
+        return whole;
+      }
+      return p?.[1]!.toLowerCase() === 'their' ? SecondPerson.their : SecondPerson.mark;
+    }), true);
   }
   static readonly counts = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
     'eleven', 'twelve'];

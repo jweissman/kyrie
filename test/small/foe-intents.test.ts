@@ -55,7 +55,7 @@ describe("the other side's intents", () => {
     const pressed = first.moment === 'fight' ? said(await r.ask(JSON.stringify({ act: RunnerFight.through }))) : first;
     expect(pressed.moment).toBe('fight');
     expect(pressed.scene.lines.join(' ')).toMatch(/Choose again\./);
-    expect([...first.scene.lines, ...pressed.scene.lines].join(' ')).toMatch(/reaches for Ama|at Ama/);
+    expect([...first.scene.lines, ...pressed.scene.lines].join(' ')).toMatch(/reaches for you|at you/);
   });
 });
 

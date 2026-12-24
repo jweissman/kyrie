@@ -35,7 +35,7 @@ describe('a company taken and searched', () => {
     // Beaten after, whoever took it gives up the rest.
     say(t, ['yieldsUp', 't__captor', 'party']);
     await t.play('Wait a while');
-    expect(t.journey.latest).toMatch(/now carries the sack of silver/);
+    expect(t.journey.latest).toMatch(/You now carry the sack of silver/);
     expect([worn(t), purse(t)]).toEqual([had, [12, 2]]);
   });
 });

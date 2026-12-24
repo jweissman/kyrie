@@ -184,12 +184,15 @@ describe('a bargain struck', () => {
 // "the pedlar makes the persuasion check" had been read as untold beside the narrator's "The pedlar makes …").
 describe('a roll made', () => {
   it('is said as a sentence, one of the company named in lower case or not', () => {
-    const c = { readout: { creatures: [{ id: 'p', name: 'the pedlar' }] }, module: { entities: [] } } as unknown as
-      Parameters<typeof FightBegun.rolls>[0];
+    // By a companion, named; by the one who plays, "you" (OR-10936).
+    const by = (partyIds: string[]) => ({ readout: { creatures: [{ id: 'p', name: 'the pedlar' }], partyIds },
+      module: { entities: [] } }) as unknown as Parameters<typeof FightBegun.rolls>[0];
     const check = { type: 'check', turn: 0, actor: 'p', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
       success: true, stat: 'charisma', modifier: 2, trained: 0 };
-    expect(FightBegun.rolls(c, { combat: [check] } as unknown as CampaignEvent))
-      .toEqual(['The pedlar makes the persuasion check (d20 20 + charisma 2 = 22 against 13).']);
+    const said = (partyIds: string[]) =>
+      FightBegun.rolls(by(partyIds), { combat: [check] } as unknown as CampaignEvent);
+    expect(said(['a', 'p'])).toEqual(['The pedlar makes the persuasion check (d20 20 + charisma 2 = 22 against 13).']);
+    expect(said(['p', 'a'])).toEqual(['You make the persuasion check (d20 20 + charisma 2 = 22 against 13).']);
   });
 });
 

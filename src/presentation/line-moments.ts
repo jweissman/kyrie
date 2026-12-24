@@ -1,7 +1,7 @@
 import { CombatPresenter } from './combat-presenter';
 import type { BattleState, CombatEvent } from '../model';
 import { Conditions } from '../ports/conditions';
-import { ObservationText, World, type ObservationView } from 'kyr-lang';
+import { ObservationText, SecondPerson, World, type ObservationView } from 'kyr-lang';
 
 // What a line of the telling is, said by the engine that wrote it, so that no client reads it back from its words
 // (AR-05, MT-18's remainder: the page had read "seen through", "reaches level", a roll's sum and a panorama's bearings
@@ -68,6 +68,10 @@ export interface Typed {
   used?: string;
 }
 export class LineMoments {
+  // Who fell, as a line says them: the company's first is the one who plays, said "you".
+  static fell(after: { party: { id: string; name: string }[] }, p: { id: string; name: string }): string {
+    return p.id === after.party[0]?.id ? 'you' : p.name;
+  }
   // Whether the next event is the same law felt again by the same one, in the same way, or one more thing they learn:
   // told with it in one line.
   static again(e: CombatEvent, next: CombatEvent | undefined): boolean {
@@ -141,18 +145,16 @@ export class LineMoments {
       || (e.type === 'revive' && e.detail === 'yields');
   }
   private static called(state: BattleState, id: string): string {
-    return [...state.combatants, ...state.departed ?? []].find(f => f.id === id)?.name ?? id;
+    return SecondPerson.who(CombatPresenter.called(state, id));
   }
   private static made(e: CombatEvent, state: BattleState): Typed {
     const roll = this.thrown(e, state);
     if (e.type === 'death') {
-      const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.actor);
       const ours = state.combatants.find(f => f.id === e.actor)?.team === 'fighters';
-      return { fell: who?.name ?? e.actor, ...ours ? { ours: true as const } : {} };
+      return { fell: this.called(state, e.actor), ...ours ? { ours: true as const } : {} };
     }
     if (e.type === 'gain') {
-      const target = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
-      const got = CombatPresenter.got(e, target);
+      const got = CombatPresenter.got(e, this.called(state, e.target));
       if (got) { return { got, ...this.gained(e, state) }; }
     }
     return roll ? { roll } : this.concluded(e) ? { concluded: true, ...this.won(e) } : this.gained(e, state);
@@ -171,17 +173,15 @@ export class LineMoments {
   // ("Hild gains 300 experience: the fever, seen through.", Progression: its `seen`).
   private static gained(e: CombatEvent, state: BattleState): Typed {
     if (e.type !== 'gain' || e.amount === undefined) { return {}; }
-    const who = [...state.combatants, ...state.departed ?? []].find(f => f.id === e.target)?.name ?? e.target;
+    const who = this.called(state, e.target);
     if (!who) { return {}; }
     if (e.detail.startsWith('level ')) { return { levelled: { who, level: e.detail.slice(6), hp: String(e.amount) } }; }
     return e.seen && e.detail === `experience: ${e.seen}, seen through`
-      ? { ended: { who, gain: 'gains', amount: String(e.amount), what: e.seen } } : {};
+      ? { ended: { who, gain: who === 'you' ? 'gain' : 'gains', amount: String(e.amount), what: e.seen } } : {};
   }
   static thrown(e: CombatEvent, state: BattleState): Throw | undefined {
     if (e.type !== 'check' && e.type !== 'save') { return undefined; }
-    const known = [...state.combatants, ...state.departed ?? []];
-    const who = known.find(f => f.id === (e.type === 'check' ? e.actor : e.target))?.name
-      ?? (e.type === 'check' ? e.actor : e.target);
+    const who = this.called(state, e.type === 'check' ? e.actor : e.target);
     if (e.type === 'check') {
       if (!e.actor) { return undefined; }
       const what = this.named(e.skill);

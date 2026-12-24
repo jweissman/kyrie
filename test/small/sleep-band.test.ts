@@ -117,7 +117,7 @@ describe('Sleep cast over a band outside a fight', () => {
     expect(band(t).some(c => c.state.conditions.some(s => s.id === 'asleep'))).toBe(false);
     // The fight they began, there and then, after the casting is said (CL-10: it had been put over by the onset).
     expect(t.campaign.events.find(e => /lull/.test(e.action))!.response)
-      .toBe('Ysabel speaks the words of Sleep over the run. The barrow dead come at you!');
+      .toBe('You speak the words of Sleep over the run. The barrow dead come at you!');
     expect(fell(t)).toBe(true);
   });
 });

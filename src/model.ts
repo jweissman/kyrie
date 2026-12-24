@@ -141,6 +141,8 @@ export interface BattleState {
   departed?: { id: string; name: string }[];
   // The lines fighters said in the fights before this one, last within their interval (see Barks.before).
   barked?: string[];
+  // The one who plays, by id: "you" in whatever is told of the fight (SecondPerson). None in a fight of no life's.
+  you?: string;
   // A bout: no one in it is killed (its terms' yields, Morale.yielded), so no blow in it is told as a kill.
   bout?: true;
 }

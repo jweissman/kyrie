@@ -1,3 +1,4 @@
+import { ToldYou } from './told-you';
 import { Delta, ModuleWriter, type World } from 'kyr-lang';
 import { EventDelta } from '../../src/record/event-delta';
 import type { ActConsequence } from '../../src/record/act-consequence';
@@ -68,7 +69,8 @@ import { CaptureContract } from './capture-contract';
 // after), read by values; a fall told is followed by what comes of a fall (a company spared lifted to one: Mercy),
 // told as its own. And the body by the delta too (BodyContract, OR-10210): experience, mana and coin moved, each told,
 // and a level earned said.
-export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold';
+// - named: a line that is not speech names the one who plays, who is "you" (ToldYou, OR-10936).
+export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold' | 'named';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
 interface Fight { act: string; label: string; reckoned?: NonNullable<Act['reckoned']>; fell: boolean; after: boolean }
@@ -119,7 +121,11 @@ export class ToldContract {
       const feedback = ActionFeedbackView.read(c, event, at.snapshot);
       const leaf = Narrator.leaf(c, screen, { event, feedback, moved }), lines = ToldContract.glanced(leaf);
       all.push(...lines);
-      return [...this.event(c, event, { lines, screen, noted, toasts: leaf.toasts ?? [] }),
+      const every = [...leaf.exchange?.lines ?? [], ...[...leaf.situation, ...leaf.presence, ...leaf.changed,
+        ...(leaf.toasts ?? []).map(t => t.text)].map(text => ({ text }))];
+      return [...ToldYou.named(c, every).map(text => ({ kind: 'named' as const, act: event.action,
+        change: 'the one who plays, by name', telling: [text] })),
+      ...this.event(c, event, { lines, screen, noted, toasts: leaf.toasts ?? [] }),
         ...ToldContract.rested(c, event, lines), ...ToldFight.breaches(c, event, lines),
         ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];

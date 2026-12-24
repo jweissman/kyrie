@@ -49,7 +49,7 @@ describe('a band that comes at the company as it fights another', () => {
     expect(event.combat.filter(e => e.type === 'end')).toHaveLength(2);
     expect(event.prelude?.onsets).toEqual([{ fought: expect.any(Number), told: ['The barrow-thane comes at you.'] }]);
     const said = (t.leaf.exchange?.lines ?? []).map(l => l.text);
-    expect(said[0]).toBe('Ama lights a candle. The barrow-king comes at you.');
+    expect(said[0]).toBe('You light a candle. The barrow-king comes at you.');
     const king = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
     expect(king).toBeGreaterThan(0);
     expect(thane).toBeGreaterThan(king);
@@ -83,8 +83,8 @@ describe('a command of several fights', () => {
     const won = said.indexOf('The fight is won: the barrow-king has fallen.'), thane = said.indexOf('The barrow-thane comes at you.');
     expect(won).toBeGreaterThan(0);
     expect(thane).toBeGreaterThan(won);
-    expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('Ama falls.'));
-    expect(said.indexOf('Ama falls.')).toBeGreaterThan(thane);
+    expect(said.indexOf('The fight is lost.')).toBeGreaterThan(said.indexOf('You fall.'));
+    expect(said.indexOf('You fall.')).toBeGreaterThan(thane);
     expect(feedback.ended).toBe(true);
     expect(feedback.result).toStartWith('The fight is lost.');
   });
@@ -99,10 +99,10 @@ describe('a command of several fights', () => {
     expect(feedback.result).toBe('The fight is won over the barrow-thane.');
     // And what each gave, though it gave the same (OR-10309), in the story's entry as on the page. What a thing gives
     // is by its measured challenge, and a revenant is a lone warrior's match since her body is the SRD's (OR-1396).
-    expect(said.filter(l => l === 'Ama gains 330 experience.')).toHaveLength(2);
+    expect(said.filter(l => l === 'You gain 330 experience.')).toHaveLength(2);
     const story = PlayTranscript.entry(event, feedback, { id: 1, said: 'Light', move: false, moved: false, place: 't__throne',
       placeName: 'the high chamber', elapsed: 0 });
-    expect(story.lines.filter(l => l === 'Ama gains 330 experience.')).toHaveLength(2);
+    expect(story.lines.filter(l => l === 'You gain 330 experience.')).toHaveLength(2);
   });
   // Who came at the company as it lit a candle is the act's last words and the world's own event too: the story's entry
   // told it twice, once in each (OR-10531).

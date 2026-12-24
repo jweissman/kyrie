@@ -29,14 +29,14 @@ describe('a journey, for a test', () => {
       j.roll(outcome);
       await j.play('Talk to Will', 'Ask Will to light the hearth');
       expect(j.holds('consented', 'will')).toBe(outcome === 'pass');
-      expect(j.latest).toContain(outcome === 'pass' ? 'makes the persuasion check (d20 20'
-        : 'fails the persuasion check (d20 1');
+      expect(j.latest).toContain(outcome === 'pass' ? 'You make the persuasion check (d20 20'
+        : 'You fail the persuasion check (d20 1');
       j.roll();
       expect(j.campaign.forced).toBeUndefined();
     }
     const lines: string[] = [];
     await PlayTool.main([roll, '--seed', 'r', '--roll', 'fail', 'Talk to Will', 'Ask Will to light'], l => lines.push(l));
-    expect(lines.some(l => l.includes('fails the persuasion check (d20 1'))).toBe(true);
+    expect(lines.some(l => l.includes('You fail the persuasion check (d20 1'))).toBe(true);
   }, 60000);
   it('waits by the days of a module installed late, counted from the first morning after', async () => {
     const files: Record<string, string> = {

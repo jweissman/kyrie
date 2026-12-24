@@ -370,7 +370,7 @@
    "ends": "{target} stops running."
   },
   "truesight": {
-   "begins": "{target} sees things as they are.",
+   "begins": "{target} sees what is truly there.",
    "ends": "{target}'s true sight fades."
   },
   "second_sight": {

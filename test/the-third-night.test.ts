@@ -57,7 +57,7 @@ describe('The Third Night', () => {
     await g.until(440);
     expect(g.ending()).toEqual([w('earth')]);
     // Joan is human, a Fast Learner: a tenth more than the burial's 600 (FieldUse.learned).
-    expect(g.page).toMatch(/gains 660 experience: saw the three buried/);
+    expect(g.page).toMatch(/You gain 660 experience: saw the three buried/);
   }, 240000);
 
   it('by night, and taking Kit\'s place: the reeve lets him go and the company is put out of the lord\'s country', async () => {

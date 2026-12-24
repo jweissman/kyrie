@@ -28,7 +28,7 @@ describe('the golden route, after the sixth cold play', () => {
     // who draws them (OR-6302) its first exchange is a bared tooth, not the touch, so the one read is the first she had
     // no turn in.
     const text = (s: Said) => s.scene.lines.join(' ');
-    for (let n = 0; n < 12 && last!.moment === 'fight' && !text(last!).includes('Wenna cannot move.'); n++) {
+    for (let n = 0; n < 12 && last!.moment === 'fight' && !text(last!).includes('You cannot move.'); n++) {
       const rows = [...last!.offer.primary, ...last!.offer.rest];
       const guard = ['fight:defend', 'fight:wait'].map(x => rows.find(o => o.id.startsWith(x))).find(Boolean);
       const s = await r.ask(JSON.stringify({ act: guard?.id ?? 'fight:auto' }));
@@ -36,8 +36,8 @@ describe('the golden route, after the sixth cold play', () => {
       last = s;
     }
     const told = text(last!);
-    expect(told).toContain('Wenna cannot move.');
-    expect(told).toContain('The claws of the keeper of the vault catch Wenna');
+    expect(told).toContain('You cannot move.');
+    expect(told).toContain('The claws of the keeper of the vault catch you');
   }, 240000);
   // CL-54, CL-55 and CL-56, by the play's own lines to the book read and the undercroft lit: talk says something and is
   // one step; the man with the black candle has a question; the dead man's clues make an aim; his book is read; and

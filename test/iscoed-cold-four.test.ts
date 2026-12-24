@@ -59,7 +59,7 @@ describe('the golden route, after the fourth cold play', () => {
     const fights = told.filter(s => s.moment === 'fight'), barrow = told.findIndex(s => s.at === 'region__w8');
     const opened = /^You talk it over with two footpads, and get nowhere.*Two footpads come at you\.$/;
     // Its roll said first, as a word said is (OR-10120: a try failed into a fight had opened on no roll).
-    expect(fights[0]?.scene.lines.slice(0, 2)).toEqual([expect.stringMatching(/^Wenna fails the persuasion check \(/),
+    expect(fights[0]?.scene.lines.slice(0, 2)).toEqual([expect.stringMatching(/^You fail the persuasion check \(/),
       expect.stringMatching(opened)]);
     expect(fights[0]?.scene.lines.filter(l => l.includes('Two footpads come at you.'))).toHaveLength(1);
     // The barrow's first now the hall of the bones' ghouls (its lich until 28 December, the challenges
@@ -76,7 +76,7 @@ describe('the golden route, after the fourth cold play', () => {
     // (It gives out in the search at the stair's foot now, before the lich's fight, on the longer way down.)
     const after = told.find(s => s.at === 'region__w8_halls_stair_foot' && s.moment === 'outcome'
       && text(s).includes('gutters out'));
-    expect(text(after)).toMatch(/Wenna.s torch gutters out\.[\s\S]*It is pitch dark/);
+    expect(text(after)).toMatch(/Your torch gutters out\.[\s\S]*It is pitch dark/);
   });
   // CL-44, defects 22–24: no label before the king's own paragraph; his crown lifted, he comes; and the way out of
   // the barrow is one act, not seven.
@@ -86,7 +86,7 @@ describe('the golden route, after the fourth cold play', () => {
     expect(hall).toContain('A dead body bound in brown linen');
     const taken = told.at(-1)!;
     expect([taken.moment, taken.scene.lines[0]]).toEqual(['fight',
-      "Wenna takes the crown of the first king. The crown comes up off the king's head, and his dry hands close on the air where it was. Then he is off the bier and coming for you."]);
+      "You take the crown of the first king. The crown comes up off the king's head, and his dry hands close on the air where it was. Then he is off the bier and coming for you."]);
     // The way out a row of the engine's offer, the last of the four inside (OR-188), done in one act.
     const back = at('region__w8_barrow_back_stone')?.offer;
     expect([...back?.primary ?? [], ...back?.rest ?? []].find(o => o.label === 'Out to Holyking')?.id)

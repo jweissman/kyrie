@@ -2725,6 +2725,7 @@
     "test/small/way-past-a-band.test.ts": 2330,
     "test/small/fight-threshold.test.ts": 1200,
     "test/small/party-aside.test.ts": 1000,
-    "test/small/exploring.test.ts": 3930
+    "test/small/exploring.test.ts": 3930,
+    "test/small/told-to-you.test.ts": 1100
   }
 }

@@ -13,7 +13,7 @@ import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
 import type { BattleState, CombatEvent, Fighter } from '../model';
-import { type ArenaAbility, ItemNames } from 'kyr-lang';
+import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
 import { CombatChoices } from './combat-choices';
 import { Unusable } from './unusable';
 import { CombatPresenter } from '../presentation/combat-presenter';
@@ -275,40 +275,41 @@ export class CombatModel {
   }
   // Readable consequences first; the dice arithmetic stays available in the developer chronicle.
   static line(e: CombatEvent, state: BattleState): string {
-    const line = this.said(e, state);
+    const line = SecondPerson.worded(this.said(e, state));
     return line && line.charAt(0).toUpperCase() + line.slice(1);
   }
   private static said(e: CombatEvent, state: BattleState): string {
     if (e.type === 'attack') {
       const verb = e.success ? e.critical ? 'critically hits' : 'hits' : e.evaded ? 'is evaded by' : 'misses';
-      const what = `${e.image ? 'an image of ' : ''}${this.name(state, e.target)}`;
-      return `${this.name(state, e.actor)} ${verb} ${what} (rolled ${e.die}, needed ${e.need}).`;
+      const what = `${e.image ? 'an image of ' : ''}${CombatPresenter.called(state, e.target)}`;
+      return `${CombatPresenter.called(state, e.actor)} ${verb} ${what} (rolled ${e.die}, needed ${e.need}).`;
     }
-    if (e.type === 'initiative') { return `The order: ${e.order.map(o => this.name(state, o.id)).join(', ')}.`; }
+    if (e.type === 'initiative') { return `The order: ${e.order.map(o => CombatPresenter.called(state, o.id)).join(', ')}.`; }
     if (e.type === 'damage') {
       const kind = e.damageType ? ` ${e.damageType}` : '';
       const resistance = e.modifiers?.resistance ?? 0;
-      if (resistance === 1) { return `${this.name(state, e.target)} is immune to${kind} damage → ${e.hp} HP.`; }
+      if (resistance === 1) { return `${CombatPresenter.called(state, e.target)} is immune to${kind} damage → ${e.hp} HP.`; }
       const defense = resistance > 0 ? `; resists ${Math.round(resistance * 100)}%`
         : resistance < 0 ? `; vulnerable +${Math.round(-resistance * 100)}%` : '';
       const adjustment = `${e.modifiers?.critical ? `; critical ×${e.modifiers.critical}` : ''}`
         + `${e.modifiers?.halfSave ? '; save halves' : ''}`
         // A killing blow is told by its weight; the roll beyond what was left is said, not lost.
         + `${e.hp === 0 && !resistance && e.rolled > e.amount ? `; ${e.amount} was all it had left` : ''}`;
-      return `${this.name(state, e.target)} takes ${e.amount}${kind} damage (roll ${e.rolled}${adjustment}${defense}) → ${e.hp} HP.`;
+      return `${CombatPresenter.called(state, e.target)} takes ${e.amount}${kind} damage (roll ${e.rolled}${adjustment}${defense}) → ${e.hp} HP.`;
     }
-    if (e.type === 'heal') { return `${this.name(state, e.target)} recovers ${e.amount} → ${e.hp} HP.`; }
+    if (e.type === 'heal') { return `${CombatPresenter.called(state, e.target)} recovers ${e.amount} → ${e.hp} HP.`; }
     if (e.type === 'save') {
       const against = e.kind && e.kind !== e.stat ? ` the ${e.kind} save` : '';
-      return `${this.name(state, e.target)} ${e.success ? 'resists' : 'fails to resist'}${against} (${e.stat ?? 'save'} ${e.rolled} vs ${e.difficulty}).`;
+      return `${CombatPresenter.called(state, e.target)} ${e.success ? 'resists' : 'fails to resist'}${against} (${e.stat ?? 'save'} ${e.rolled} vs ${e.difficulty}).`;
     }
     if (e.type === 'action' && e.source?.kind !== 'trap') { return this.act(e.command, state); }
     return CombatPresenter.format(e, state);
   }
   // What someone did, as a sentence: "Nell strikes at Nettle with the dagger", "Hulda uses Cleave on Gristle".
   private static act(command: { actor: string; ability: string; target?: string }, state: BattleState): string {
-    const actor = state.combatants.find(f => f.id === command.actor), name = this.name(state, command.actor);
-    const target = command.target && command.target !== command.actor ? this.name(state, command.target) : '';
+    const actor = state.combatants.find(f => f.id === command.actor);
+    const name = CombatPresenter.called(state, command.actor);
+    const target = command.target && command.target !== command.actor ? CombatPresenter.called(state, command.target) : '';
     const weapon = this.weapon(actor);
     if (command.ability === 'melee') { return `${name} strikes at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
     if (command.ability === 'ranged') { return `${name} shoots at ${target}${weapon ? ` with the ${weapon}` : ''}`; }
