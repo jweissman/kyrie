@@ -92,7 +92,7 @@ describe('trade\'s question', () => {
   it('keeps the trade\'s page through a thing bought, and goes back to the first on Back', () => {
     const focus: Focus = { kind: 'talk', with: 'levan', page: 2, trading: true };
     const op = { id: 'buy_item(spike,p1)', schema: 'buy_item', bindings: { merchant: 'levan' } };
-    const campaign = { running: true, offered: () => [op] } as never;
+    const campaign = { running: true, offered: () => [op], changed: () => ({ changes: [] }) } as never;
     const conversation = { with: 'levan', since: 0, at: 0, lines: [], asked: [], turned: [],
       untold: { opening: false, exchange: false } };
     const bought = Focusing.after({ focus, conversation, op: op as never, command: op.id,
