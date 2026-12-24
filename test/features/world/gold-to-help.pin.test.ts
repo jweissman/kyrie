@@ -8,6 +8,7 @@ import { Attest } from '../../../src/presentation/attest';
 import { Undertakings } from '../../../src/presentation/undertakings';
 import { ModuleWriter } from 'kyr-lang';
 import { ImpatientWalk } from '../../support/impatient-walk';
+import { refused } from '../../support/mill-journey';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { Fold } from '../../../src/presentation/fold';
 import { LensQuestion } from '../../../src/frame/lens-question';
@@ -226,7 +227,9 @@ describe('World › The banner said true, back at the shrine', () => {
 it('marks Look by what it opens, not by the gold row the four already draw', async () => {
   const j = await ImpatientWalk.tam();
   for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
-    ['Ask Wenna how to get out', 'pass']] as const) { j.roll(roll); await j.play(step); j.roll(); }
+    ...refused.map(r => [r, undefined] as const), ['Ask Wenna how to get out', 'pass']] as const) {
+    j.roll(roll); await j.play(step); j.roll();
+  }
   const host = new EngineHost(() => undefined), frame = host.adopt(j.session), place = frame.question!.place!;
   const four = place.rows.slice(0, place.promoted).map(r => r.label);
   expect(four[0]).toMatch(/^Bank the fire/);
@@ -244,13 +247,14 @@ it('marks Look by what it opens, not by the gold row the four already draw', asy
 it('says the way the aim goes on by, and nothing where none of the ways from here is it', async () => {
   const j = await ImpatientWalk.tam();
   for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
-    ['Ask Wenna how to get out', 'pass'], ['Bank the fire'], ['Take Kell as he steps off the ladder', 'pass']] as const) {
+    ...refused.map(r => [r] as const), ['Ask Wenna how to get out', 'pass'], ['Bank the fire'],
+    ['Take Kell as he steps off the ladder', 'pass']] as const) {
     j.roll(roll); await j.play(step); j.roll();
   }
   const host = new EngineHost(() => undefined);
   let frame = host.adopt(j.session);
   const said = frame.leaf.glance?.lenses?.places?.said;
-  expect(said).toBe("The compass points your aim's way: To the wheel-race cellar.");
+  expect(said).toBe("The compass points your aim's way: To the wheel cellar.");
   const asked = frame.question?.lenses?.places;
   expect(asked && LensQuestion.shown(asked)?.says).toBe(frame.leaf.glance?.lenses?.places?.said);
   await host.letGo();

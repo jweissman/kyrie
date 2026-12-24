@@ -61,7 +61,7 @@ describe('the way from Set out now to the first scene', () => {
         ?? page.state.setting?.origins?.[0])?.opening?.beats ?? [];
       expect(beats.length).toBeGreaterThan(0);
       expect(beats.length).toBeLessThanOrEqual(2);
-      expect(beats.at(-1)).toStartWith('\'Wake up,\'');
+      expect(beats.at(-1)).toStartWith('\'Wake up!\'');
       const asked = frame.question?.opening;
       expect([asked?.told.dark, asked?.told.beats, asked?.page?.kind])
         .toEqual([true, beats.map(b => Typography.curl(b)), 'beat']);
@@ -97,7 +97,7 @@ describe('the way from Set out now to the first scene', () => {
       expect(told.length).toBeGreaterThan(0);
       expect([...new Set(told.map(o => `${o.opening?.title}: ${o.opening?.beats.at(-1)?.slice(0, 19)} (${o.opening?.dark})`))])
         // Wenna's whisper from the wet pen, as the script tells it (OR-8097: speech as lines).
-        .toEqual(["The mill at the ford: 'Wake up,' says Wen (true)"]);
+        .toEqual(["The mill at the ford: 'Wake up!' says Wen (true)"]);
       await page.host.idle();
     }, 120000);
 });

@@ -59,6 +59,11 @@ Feature: Authoring forms and their lint
     In: the adit's three statements, in the script dialect
     Test: lowers a risk to an act that takes one of the company, its hazard declared where it is written
 
+  Scenario: A question theirs to put and its answers, a hoist, a harm and what holds from the start, in the script's words (OR-11080)
+    Spec: test/small/scene-questions.test.ts
+    In: a question put, in the script dialect
+    Test: lowers the question, its answers, the hoist, the harm and what holds from the start
+
   Scenario: A risk mis-said or beside a check, and a thing's line no word reads, refused at the script's line (OR-9162)
     Spec: test/small/scene-risks.test.ts
     In: the adit's three statements, in the script dialect

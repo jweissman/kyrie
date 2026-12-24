@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { refused } from './support/mill-journey';
 
 // The opening's pages are read before they go (OR-7269; the owner's play, 2 December: the opening's last page "says
 // something but I completely miss it; it's way too quick but clearly different screen/options"). In a1, painted, at a
@@ -57,7 +58,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
 
   // OR-9898 and OR-10023. These are deliberately short presses. MonoDriver.enter would hold a held row.
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
-    it(`keeps the pit date and shows each item taken under threat at ${size.width}`, async () => {
+    it(`keeps the pit date and shows each item taken at ${size.width}`, async () => {
       const { page, driver, errors } = await MonoBrowser.page(browser, size, { site, pointer: true, query: '' });
       const life = { campaign: 'world', seed: 'talirawe', origin: 'debt', opening: 'oubliette',
         party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger', weapon: 'shortbow', armor: 'leather' }] };
@@ -78,19 +79,22 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
       const turn = page.locator('[data-choice]:visible', { hasText: 'Turn your back to the draught' }).first();
       await turn.tap();
       await driver.settle();
-      expect(await page.locator('.world-page').innerText()).toContain('You crouch with your back');
+      expect(await page.locator('.world-page').innerText()).toContain('You crouch, your coat held open');
       expect(await date()).toBe(before);
-      // OR-10041. Through Search in the order of the cold run, including the redraw under the rats' warning.
+      // OR-10041. Through Search in the order of the cold run. Its rats come up the race now and never to the heap
+      // (OR-11019), so what is read after each item is the item's own telling.
       for (let n = 0; n < 3 && (await driver.inspect()).choices.some(c => c.label.startsWith('Strike a match')); n++) {
         await driver.choose('Strike a match');
       }
+      // Morrow, come to the grate for the light, is refused on his own page before Wenna is asked.
+      await driver.choose(...refused);
       await driver.askAtPlace('Ask Wenna how to get out');
       await driver.away();
       await driver.choose('Bank the fire', 'Take Kell as he steps off the ladder');
-      for (let n = 0; n < 8 && await page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count(); n++) {
-        await driver.choose('Climb to the grate');
-      }
-      await driver.choose('To the wheel-race cellar');
+      // Missed, he is fought; beaten, he is tied in the straw and the ladder stands (a loss puts back the bolt, and
+      // the reading ends there said).
+      if (await page.locator('.fight').count()) { await driver.fight(); }
+      await driver.choose('To the wheel cellar');
       for (const item of ['shortbow', 'leather armor', 'bedroll']) {
         const row = await driver.inLens('look', 'Collect your ' + item);
         if (!await row.count()) {
@@ -103,7 +107,6 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
         const response = page.locator('[data-id="response"]');
         const words = await response.innerText();
         expect(words).toContain('You take your ' + item);
-        if (item === 'leather armor') { expect(words).toContain('rats are watching you'); }
         // A result below the clipped column reads as silence, even though innerText includes it.
         await page.waitForFunction(() => {
           const first = document.querySelector('[data-id="response"] p')?.getBoundingClientRect();
