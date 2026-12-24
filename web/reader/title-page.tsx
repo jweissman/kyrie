@@ -3,6 +3,7 @@ import type { ReaderApp } from './reader-app';
 import { Toast } from './toast';
 import { Identity } from '../../src/presentation/identity';
 import { Ident } from './ident';
+import { TitlePlate } from './title-plate';
 import { createPortal } from 'react-dom';
 import { ChoiceRow } from './stage/choice-row';
 import { PageFrame } from './page-frame';
@@ -22,7 +23,7 @@ type Beat = 'ident' | 'reveal' | 'ready';
 // options before the rest of the UI faded in … animation should be sparing and transparency double so — fine to fade
 // the painting from black"; OR-4852), and only the embers come up out of the dark behind it. The title is the engine's
 // page (OpeningPages.title, OR-382), drawn in the one frame as any page is: the embers its backdrop, in the frame's
-// menu column the game's name, small (OR-501), over its two rows, New Game and Continue where a kept game can be
+// menu column the game's plate and name (TitlePlate) over its two rows, New Game and Continue where a kept game can be
 // taken up (OR-4850: "New and Continue should be the stars of the show"), each a row of the game's own (see ChoiceRow),
 // lit at once by its mark when the hand or the keys are on it; a kept game that could not be opened said under them in
 // a plain line; and on the rail at the corner, where a player's book sits in play, the engine's two quiet marks, Options
@@ -51,19 +52,12 @@ export class TitlePage {
       attrs={{ 'data-mode': over ? s.phase : 'title' }}
       body="title-main" hidden={beat === 'ident'}
       backdrop={beat !== 'ident' ? asked.hints.backdrop : undefined}
-      background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} />}
-      // No hero (OR-501, the owner, 24 November: "it doesn't need a huge 'Westernesse'"): the game's name, the page's
-      // heading, small in the frame's own type at the head of the ways in, at the hard right, the studio's emblem
-      // beside it and the page's line under it (OR-529); the embers keep the space. How a new game begins asks in its place (BeginMenu), the name not kept over it.
-      // The hero (the owner, 17 December, M22's menu laboratory: "a huge stylized 'westernesse.' hero text and centered
-      // menu items ... a 'heroic' version of the menu action item rack that's extra large and centered"): the game's name
-      // in lower case with its stop, across the page, the ways in a large rack under it; no light behind either.
-      menu={over ? <BeginMenu.View app={app} /> : <nav className={`title-menu${page.hints.heading === 'hero' ? ' hero' : ''}`}
-        aria-label={page.ask}>
-        {page.hints.heading && <TitlePage.Sigil studio={named.studio} />}
-        {page.hints.heading && <h1 className="mark" aria-label={Identity.spoken(named.game)}>
-          <span>{page.hints.heading === 'hero' ? `${named.game.toLowerCase()}.` : named.game}</span></h1>}
-        {page.line && <p className="title-line">{page.line}</p>}
+      background={beat === 'ident' && !TitlePage.early() && <Ident.View game={named.game} studio={named.studio} />}
+      // The game's plate (TitlePlate, OR-11138), its name under it, and the ways in a rack of the plate's own width (the
+      // owner, 17 December: "a 'heroic' version of the menu action item rack that's extra large and centered"). How a
+      // new game begins asks in its place (BeginMenu), the name not kept over it.
+      menu={over ? <BeginMenu.View app={app} /> : <nav className="title-menu plated" aria-label={page.ask}>
+        {page.hints.heading === 'plate' && <TitlePlate.View game={named.game} line={page.line} edition={page.edition} />}
         <ul>{page.rows.map(row => <li key={row.id}>{TitlePage.row(app, row, item)}</li>)}</ul>
         {page.told && <p className="title-told" data-id="refused" role="status">{page.told}</p>}
       </nav>}
@@ -72,13 +66,6 @@ export class TitlePage {
         {page.rail.map(row => TitlePage.mark(app, row, item))}</nav> : undefined}
       over={<>{beat === 'ident' && <TitlePage.Skip skip={skip} />}
         <Toast.View app={app} /></>} />;
-  }
-  // The title's sigil (the owner, 2 December: "a purely graphic emblem or sigil at the top … I don't want us to
-  // introduce meaningless ornamentation"): the game's own mark, the tallest tower and its light (Ident.Glyph, OR-529),
-  // which had stood small beside the name, given the column's head alone, a hairline drawing in the name's ink. It is
-  // no new device: the identity the stab and the name already bear, set where the eye begins.
-  static Sigil({ studio }: { studio: string }) {
-    return <span className="title-sigil" aria-hidden="true"><Ident.Glyph studio={studio} /></span>;
   }
   // A row of the title's page as the engine gives it, a way in, sending its act (PageActs); what it does said to a
   // pointer and a reader only, never a line of its own.

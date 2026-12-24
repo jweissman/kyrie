@@ -29,16 +29,16 @@ describe('Interface › Pages the engine draws', () => {
     expect(OpeningPages.title().rows.map(r => r.id)).toEqual(['begin']);
     const page = OpeningPages.title(kept);
     expect(page.rows.map(r => r.id)).toEqual(['begin', 'continue']);
-    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'hero' });
+    expect(page.hints).toEqual({ backdrop: 'embers', heading: 'plate' });
     // And its rail (OR-4850, DR-393): the serial, Options and the encyclopedia, the engine's rows with their own acts.
     expect(page.rail).toEqual([SerialPage.mark, OpeningPages.tools, OpeningPages.book]);
-    // Its line under the name, the engine's words (OR-529), drawn under the heading; the studio's emblem the column's
-    // sigil over the name (OR-7192: the owner, 2 December, "a purely graphic emblem or sigil at the top").
+    // Its line, the engine's words (OR-529), and its edition, in the plate its name stands under (OR-11138).
     expect(page.line).toBe(Identity.line);
     const drawn = renderToStaticMarkup(createElement(TitlePage.View, { app: app('title') }));
     expect(drawn).toContain(`<p class="title-line">${Identity.line}</p>`);
-    expect(drawn).toMatch(/<span class="title-sigil" aria-hidden="true"><svg class="mark-glyph"[^]*<\/span>/);
-    expect(drawn).toMatch(/<\/svg><\/span><h1 class="mark"/);
+    expect(page.edition).toEqual(Identity.edition);
+    expect([...drawn.matchAll(/<text class="edition"[^>]*>([^<]*)</g)].map(m => m[1])).toEqual([...Identity.edition]);
+    expect(drawn).toMatch(/<\/svg><h1 class="mark"/);
     expect(OpeningPages.begin().rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(OpeningPages.begin({ kept: 'bakelo' }).rows.map(r => r.id)).toEqual(['build', 'set-out-now', 'back']);
     // No map asked (OR-1271): the acts that set out say the saved game is replaced then.

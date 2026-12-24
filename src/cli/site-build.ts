@@ -187,7 +187,8 @@ export class SiteBuild {
   // read beneath it (the owner, 16 November: a blank screen, then a long wait, before the mark); the title takes it up
   // where it has got to (TitlePage.useBeat). Where it is not to be played, a few words of script put it away before
   // anything is painted, by the engine's own rule (OpeningPages.stabbed: seen already this session, less motion asked
-  // for, automation), or where another name for the game is asked for (?name=: the page draws the stab with it).
+  // for, automation), or where another name for the game or its studio is asked for (?name=, ?studio=:
+  // the page draws the stab with it).
   static mark(): string {
     return renderToStaticMarkup(createElement(Ident.View, {}))
       .replace('<div class="ident"', '<div class="ident" id="pre-ident"');
@@ -200,7 +201,7 @@ export class SiteBuild {
     + 'try{seen=sessionStorage.getItem("kyrie.ident")==="1";}catch(e){}'
     + `var play=(${OpeningPages.stabbed.toString()})({starting:true,seen:seen,asked:a,`
     + 'still:matchMedia("(prefers-reduced-motion: reduce)").matches,automation:!!navigator.webdriver});'
-    + 'if(!play||/[?&]name=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
+    + 'if(!play||/[?&](name|studio)=/.test(q)){document.documentElement.className+=" no-pre-ident";}'
     + `try{var w=new Worker("${EngineClient.script}");w.onerror=function(){w.${EngineClient.failed}=true;};`
     + `window.${EngineClient.begun}=w;}catch(e){}})();</script>`;
   static async serve(out: string, request: Request): Promise<Response> {

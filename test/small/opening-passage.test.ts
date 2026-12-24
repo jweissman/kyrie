@@ -9,22 +9,17 @@ import { EmberField } from '../../web/reader/ember-field';
 import { ColourCensus } from '../support/colour-census';
 
 // The opening passage, the studio's stab into the title into creation (TO-03), as the owner asked it on 25 November.
-// The stab is the prismatic wizard alone (the owner, 30 November, night; OR-4851), every tone of the Atlas in it, its
-// prism turning slowly by layers crossed by their opacity, never a light that flows or flashes (OR-2510); the title's
-// embers are tilted cool and kept on one clock, so that each page that draws them carries them on, the choosing's
-// curtain among them (OR-530, OR-1800).
+// The stab is the wizard and his ring (OR-11139), in one ink, never a light that flows or flashes (OR-2510); the
+// title's embers are tilted cool and kept on one clock, so that each page that draws them carries them on, the
+// choosing's curtain among them (OR-530, OR-1800).
 const frame = readFileSync('web/reader/frame.css', 'utf8');
 
 describe('the opening passage', () => {
-  it('draws the stab as the wizard in every tone, its prism turned by layers, nothing flowing or flashing', () => {
+  it('draws the stab in one ink, its ring turned to rest, nothing flowing or flashing', () => {
     const html = renderToStaticMarkup(createElement(Ident.View, {}));
-    const layers = [...html.matchAll(/<linearGradient id="ident-prism-(\d)"[^>]*>([^]*?)<\/linearGradient>/g)];
-    expect(layers.map(l => Number(l[1]))).toEqual(Ident.turns.map((_, i) => i));
-    for (const [, , stops] of layers) {
-      expect([...stops!.matchAll(/stop-color:var\(--tone-(\w+)\)/g)].map(m => m[1])).toEqual([...Ident.tones]);
-    }
-    // No light flows through it: its colours are crossed by the layers' opacity alone (frame.css: prism-turn).
-    expect(/@keyframes prism-turn \{([^@]*?)\}\s*\n/.exec(frame)?.[1]).not.toMatch(/color|background|filter|shadow/);
+    expect(html).not.toMatch(/gradient|--tone-/i);
+    // What moves is where it stands and how much of it is there, never a colour or a light (frame.css: ring-struck).
+    expect(/@keyframes ring-struck \{([^@]*?)\}\s*\n/.exec(frame)?.[1]).not.toMatch(/color|background|filter|shadow/);
     expect(frame).not.toContain('@keyframes indicator-flow');
   });
   it('tilts the embers cool, within grey', () => {

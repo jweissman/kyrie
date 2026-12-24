@@ -37,10 +37,6 @@ describe("the game's name and the studio's", () => {
     // A name that is also a word every object knows is only a name.
     expect(Identity.named(new URLSearchParams('?studio=constructor')).studio).toBe('CONSTRUCTOR');
   });
-  it("light the studio mark's seventh light as the name has it", () => {
-    const studios = [Identity.studio, 'FREEHAVEN', 'SEVEN LAMPS'];
-    expect(studios.map(s => Identity.seventh(s))).toEqual(['star', 'star', 'lamp']);
-  });
   it('are said as words where a sentence or a tab has them', () => {
     expect(Identity.spoken('KYRIE')).toBe('Kyrie');
     expect(Identity.spoken('SEVEN LAMPS')).toBe('Seven Lamps');

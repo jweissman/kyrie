@@ -30,7 +30,7 @@ export type Instrument = 'stars' | 'emblems';
 // is its own light application, the folio's form on the books' parchment (Folio.ink), its rubrics red; set once for
 // every page of the books, never page by page, while the title, play and Options keep the dark glass.
 export type Theme = 'folio' | 'spectrum' | 'books';
-export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'name' | 'hero'; theme?: Theme;
+export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; heading?: 'plate'; theme?: Theme;
   present?: 'cards';
   sky?: { signs: { id: string; at: number }[]; zenith?: string } }
 // What a row before play does (OR-2410), the engine's to say and every client's to send as it is, never a row's id
@@ -77,6 +77,8 @@ export interface EnginePage {
   told?: string;
   // A line set under the page's heading, small: the title's, what the game is (Identity.line, OR-529).
   line?: string;
+  // The volume and the issue its heading bears: the title's (Identity.edition, OR-11138).
+  edition?: readonly [string, string];
   // What a page that cannot yet go on says of it, plainly: that it waits, its row standing under it until it can be
   // taken (OR-2104).
   waits?: string;
@@ -136,8 +138,8 @@ export class OpeningPages {
   // its heading and its line under it, the embers behind it.
   static title(kept?: Kept): EnginePage {
     const step = FirstChoice.title(kept);
-    return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'hero' },
-      line: Identity.line,
+    return { id: 'title', ask: step.ask, chosen: step.chosen, hints: { backdrop: 'embers', heading: 'plate' },
+      line: Identity.line, edition: Identity.edition,
       rows: step.cards.map(c => ({ id: c.id, label: c.name, said: c.said,
         act: c.id === 'begin' ? { kind: 'new' } as const : { kind: 'continue' } as const,
         ...c.id === 'begin' ? { every: true as const } : {} })),

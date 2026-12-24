@@ -129,32 +129,31 @@ Feature: The title and Play
 
   Scenario: is played only while the engine is starting, once a session, never to less motion
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the prismatic wizard
+    In: Interface › The studio's stab, the wizard and his ring
     Test: is played only while the engine is starting, once a session, never to less motion
 
   Scenario: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the prismatic wizard
+    In: Interface › The studio's stab, the wizard and his ring
     Test: is decided by the page's first words of script by the engine's rule itself, which begin the engine there
 
   @OR-4851 @P1 @requirement
-  Scenario: draws the mage's figure alone, in the five tones, the game's name under it and no studio's mark
+  Scenario: draws the mage's figure in one ink, the studio's name and the game's in a ring about him
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the prismatic wizard
-    Test: draws the mage's figure alone, in the five tones, the game's name under it and no studio's mark
+    In: Interface › The studio's stab, the wizard and his ring
+    Test: draws the mage's figure in one ink, the studio's name and the game's in a ring about him
     Status: closed (30 Nov, title-1130): the owner, 30 November ("The wizard is aces; we should make that the entire
-      studio stab (Westernesse guy, maybe some juice around some of it)"): the Kyr studio's indicator, its console and
-      sparks, and the Spectrum's boot are gone; the wizard comes up slowly out of the dark, twice its sheet's pixels,
-      its prism turning by layers crossed by their opacity, and goes out to the dark; one stab for both clients
+      studio stab (Westernesse guy, maybe some juice around some of it)"): one stab for both clients. Made again 28
+      December (OR-11139): the prism he was drawn in gone, a ring struck about him
 
-  Scenario: turns its prism slowly, a layer at a time, and goes out to the dark before the title is cut to
+  Scenario: strikes the ring once he has come up, and leaves him alone where the title's plate has him
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the prismatic wizard
-    Test: turns its prism slowly, a layer at a time, and goes out to the dark before the title is cut to
+    In: Interface › The studio's stab, the wizard and his ring
+    Test: strikes the ring once he has come up, and leaves him alone where the title's plate has him
 
   Scenario: moves every part by its opacity and transform alone, which no script beneath it can hold
     Spec: test/features/interface/identity-stabs.pin.test.ts
-    In: Interface › The studio's stab, the prismatic wizard
+    In: Interface › The studio's stab, the wizard and his ring
     Test: moves every part by its opacity and transform alone, which no script beneath it can hold
 
   Scenario: cuts to the title whole: nothing of its name, rows or rail rises, fades or comes after another
@@ -562,19 +561,26 @@ Feature: The title and Play
     When: M22-gamma, Game
 
   @OR-11138 @P2 @direction
-  Scenario: The title as an edition: a stamped name, its line down the side
+  Scenario: The title as an edition: a plate, the name under it, its line down the side
     Wanted: The game's name drawn as an identity, a royal stamp or the masthead of a pulp serial ("Vol 1 | Iss 1"
       somewhere on it), and "A History of Emprise" set down its left side (vertical-rl) in place of under it; tried as
-      several compositions side by side in the lookbook at 1280 and 390, one kept | the owner, 28 December
+      several compositions side by side at 1280 and 390, one kept | the owner, 28 December
       (asks/2026-12-28-title-as-an-edition.md, DR-399)
-    Status: open (28 Dec)
-    How: the lookbook kept live (OR-11137); no light behind the title (DR-047), nothing that flashes; both clients
-    When: M22-beta, Game
+    Spec: test/title-restraint-browser.test.ts
+    In: the title, heroic and composed
+    Test: keeps its plate, its name and its rack one column at ${w}×${h}, its line down the side
+    Status: closed (28 Dec): eleven studies at both sizes (a line beside the old name, a masthead, stamps with and without
+      their teeth); kept, after the owner's "maybe we lose the corrugated stamp guttering": an engraved plate straight to
+      its edge, the game's wizard in the middle of its rays, Vol. 1 and Iss. 1 in its corners (Identity.edition), the name
+      under it as wide as the plate and the ways in under both (TitlePlate); the tower's sigil gone
 
   @OR-11139 @P2 @direction
   Scenario: The studio's stab made again
     Wanted: The stab before the title made new ("the studio stabs too which seem a bit tired to me now"), of a piece with
       the title it goes out into | the owner, 28 December (asks/2026-12-28-title-as-an-edition.md, DR-399)
-    Status: open (28 Dec)
-    How: beside OR-7765 (the stab and the title one field) and OR-9684 (the field first): the three taken as one design
-    When: M22-beta, Game
+    Spec: test/features/interface/identity-stabs.pin.test.ts
+    In: Interface › The studio's stab, the wizard and his ring
+    Test: strikes the ring once he has come up, and leaves him alone where the title's plate has him
+    Status: closed (28 Dec): the wizard in one ivory, where he stands in the title's plate; the studio's name and the
+      game's in a ring turning to rest about him; the ring goes, and the plate is cut to about him. The embers begun on
+      the stab stay OR-7765's, the field before the identity OR-9684's

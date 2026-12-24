@@ -157,8 +157,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
   it('plays the studio mark when asked, a stray key passing it by and Escape going straight to the ways in', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 1440, height: 900 }, { site, query: '?ident' });
     await page.waitForSelector('.ident', { timeout: 30000 });
-    // The studio's stab is the prismatic wizard alone, no studio's name (OR-4851, 7bd2af995).
-    expect([await page.locator('.ident .game-figure').count(), await page.locator('.ident .studio').count()]).toEqual([1, 0]);
+    // The studio's stab is the wizard and the ring of names about him (OR-11139).
+    expect([await page.locator('.ident .game-figure').count(), await page.locator('.ident .ring').count()]).toEqual([1, 1]);
     expect(await page.locator('[data-action="begin"]').isVisible()).toBe(false);
     // A stray key leaves the mark playing (PA-01: it is skipped on purpose only); Escape skips it.
     await page.keyboard.press('Space');
@@ -227,9 +227,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
   it('shows the names the address asks for, and spares one who asks for less motion the mark', async () => {
     const { page, errors } = await MonoBrowser.page(browser, { width: 390, height: 844 },
       { site, pointer: true, query: '?ident&name=Seven%20Lamps' });
-    // The stab names the game asked for under the wizard; no studio's name is drawn any longer (OR-4851).
+    // The stab names the game asked for in the wizard's ring (OR-11139).
     await page.waitForSelector('.ident', { timeout: 30000 });
-    expect(await page.textContent('.ident .game')).toBe('SEVEN LAMPS');
+    expect(await page.textContent('.ident .ring')).toContain('SEVEN LAMPS');
     await page.touchscreen.tap(30, 30);
     await page.waitForSelector('.ident', { state: 'detached', timeout: 5000 });
     // The title's name in lower case with its stop, heroic (the owner, 17 December, OR-8688).

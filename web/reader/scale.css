@@ -87,8 +87,6 @@
   .shell.scene-full .told-col .life, .shell.scene-full .told-col .happened p { font-size: 18.5px; }
   .world-bar .place { font-size: 44px; }
   /* The title: its mark, its line and its rows at a tablet's size, standing in the lower middle of the screen. */
-  .title-menu .mark { font-size: 14px; }
-  .title-menu .title-line { font-size: 18px; }
   :root .title-menu .way-in.choice-row.choice-row { height: 64px; }
   :root .title-menu .way-in.choice-row.choice-row > .row-label { font-size: 18px; }
   .title-menu .title-told, .begin-menu .begin-line { font-size: 18px; }

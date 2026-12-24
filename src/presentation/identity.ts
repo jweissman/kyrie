@@ -12,6 +12,9 @@ export class Identity {
   // The line set with the game's name on the title, small, under it: what the game is (the owner, 25 November, OR-529:
   // "some real text there again: 'A History of Emprise' or similar").
   static readonly line = 'A History of Emprise';
+  // The edition its plate bears (TitlePlate; the owner, 28 December: "an edition of a pulp serial of some kind"): the
+  // volume, this first telling of Imbar, and the issue, the beta's.
+  static readonly edition: readonly [string, string] = ['Vol. 1', 'Iss. 1'];
   // The books' own name, wherever they are read (the owner, 5 December: "The Imbarion Cyclopaedia"; 21 December: "a
   // clearer brand identity … perhaps it's the 'Imbarion'"; OR-7720), and the line set under it.
   static readonly books = 'The Imbarion';
@@ -45,8 +48,5 @@ export class Identity {
     return name.toLocaleLowerCase('en').replace(/(^|[\s-])(\p{L})/gu,
       (_, before: string, first: string) => before + first.toLocaleUpperCase('en'));
   }
-  // The seventh light the studio's mark kindles over its tallest tower: the star, or a lamp for a studio whose name is
-  // its lamps (SEVEN LAMPS shows seven lamps, not six and a star).
-  static seventh(studio: string): 'star' | 'lamp' { return /\bLAMPS\b/.test(studio) ? 'lamp' : 'star'; }
   private static slug(raw: string): string { return raw.trim().toLowerCase().replace(/[\s_]+/g, '-'); }
 }
