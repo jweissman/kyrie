@@ -106,10 +106,11 @@ export class HeldLead {
   // Matched by the aim's act as AimSaid reads it (HeldActs.saidOf), the row itself saying it as a decision.
   // Where the aim followed waits, another held, always as a decision of its own (other).
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
-    const pull = this.pull(campaign, screen) ?? this.other(campaign, screen, at);
+    const first = this.pull(campaign, screen), pull = first ?? this.other(campaign, screen, at);
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
     const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story) : at.acts;
-    return { ...this.folded(campaign, { ...at, acts }, screen, pull), elsewhere: !!story && !!of && of !== story };
+    const before = story && of && of !== story ? HeldActs.bare : first ? undefined : HeldActs.idle;
+    return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {} };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,
     pull?: Promoted): Held {
