@@ -337,7 +337,7 @@ export class TalkStage {
   // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
   private static beside(c: Choice, asked?: boolean): ReactNode {
     const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
-    return said && <RowAside.View>{`· ${Typography.curl(said)}`}</RowAside.View>;
+    return said && <RowAside.View {...c.cast ? { brief: `· ${c.cast.brief}` } : {}}>{`· ${Typography.curl(said)}`}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.
