@@ -94,11 +94,16 @@ export class ModuleMade {
   }
   // A parse kept by its Kyr, handed to a reader: its references to acts said written in that reader's file (OR-8409),
   // as CompiledModules.filed says a compiled module's records; one script lowers to the same Kyr whichever name it was
-  // read by (relative, absolute), and the parse kept had kept its first reader's.
+  // read by (relative, absolute), and the parse kept had kept its first reader's. And placed as this reader knows the
+  // lowering, where its first knew no script for it (OR-10972: the lint's, its map let go among some hundreds of them).
   static filed(module: Module, text: string): void {
-    const file = SceneMap.of(text)?.file;
+    const file = SceneMap.of(text)?.file, acts = module.bound?.acts ?? [];
     if (!file) { return; }
-    for (const act of module.bound?.acts ?? []) { if (act.authored) { act.authored = { ...act.authored, file }; } }
+    if (acts.some(a => a.span?.line && !a.authored)) {
+      module.bound = ActionIdentities.references(module, SymbolReferences.of(module), this.authored.bind(this, text));
+      return;
+    }
+    for (const act of acts) { if (act.authored) { act.authored = { ...act.authored, file }; } }
   }
   // The line its author wrote of a line and column of a lowered script's Kyr (SceneMap), where the Kyr is one.
   private static authored(text: string, line: number, column: number, named?: string) {
