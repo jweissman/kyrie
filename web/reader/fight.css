@@ -532,23 +532,21 @@
    and the bar on one line, what it means to do under them; the hand keeps the room for its rows. */
 @media (max-width: 600px) {
   :root .fight.layout-field .foes .fighter.faced.faced { display: flex; flex-wrap: wrap; align-items: center;
-    column-gap: 10px; row-gap: 2px; }
-  :root .fight.layout-field .foes .fighter.faced > .n { flex: 0 1 auto; margin: 0; }
+    column-gap: 10px; row-gap: 2px; height: 54px; min-height: 0; padding: 4px 10px 4px calc(var(--plate) + 10px); }
+  :root .fight.layout-field .foes .fighter.faced > :is(.n, .hp, .intent) { margin: 0; }
+  :root .fight.layout-field .foes .fighter.faced > .n { flex: 0 1 auto; }
   :root .fight.layout-field .foes .fighter.faced > .hp { flex: 1 1 40px; }
   :root .fight.layout-field .foes .fighter.faced > :is(.tags, .intent, .intent-held) { flex: 0 0 100%; }
   :root .fight.layout-field .foes .fighter.faced > :is(.tags:not(:has(.part)), .intent-held) { display: none; }
-  :root .fight.layout-field .foes .fighter.faced.faced { height: 54px; min-height: 0;
-    padding: 4px 10px 4px calc(var(--plate) + 10px); }
   /* Four or more stand two and two, so that six are in view over the hand: the bar alone says how hurt. */
-  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) { display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); --plate: 46px; }
-  :root .fight .foes:has(> .fighter:nth-child(4))::before { grid-column: 1 / -1; }
-  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .n { flex: 0 0 100%; font-size: 14px; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) { flex-flow: row wrap; --plate: 46px; }
+  :root .fight .foes:has(> .fighter:nth-child(4))::before { flex: 0 0 100%; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter.faced { flex: 0 0 calc(50% - 2px); }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > :is(.n, .hp) { flex: 0 0 100%; font-size: 14px; }
   :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .n > .hurt { display: none; }
-  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .hp { flex: 0 0 100%; height: 5px; margin: 0; }
-  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .intent { margin: 0; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; }
   /* At whom alone: with what had run past half a phone's width ("venomous bite", cut across). */
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .intent { white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; }
   :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .intent > .what { display: none; }
 }
 /* The company's line on the dark at every size, as the foes' cards are (one down, its name in the dim ink, had stood at
