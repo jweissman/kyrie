@@ -47,6 +47,12 @@ describe('the frame\'s geometry census', () => {
     expect(found.breaches).toEqual([{ kind: 'stray', slots: ['narrative'], where: 'narrative touch div "A candle"' }]);
     expect(Pressable.allowed.filter(([, why]) => why.length < 20)).toEqual([]);
   });
+  // A line cut across its middle at a column's foot, nothing saying it goes on (OR-9801).
+  it('names a line cut by its own box with nothing to say there is more', () => {
+    const found = SheetGeometry.breaches({ pieces: [piece('narrative', 'text', [80, 700, 300, 24]),
+      { ...piece('narrative', 'text', [80, 724, 300, 11]), cut: true, text: 'and did not come out' }] });
+    expect(found.breaches).toEqual([{ kind: 'cut', slots: ['narrative'], where: 'narrative text div "and did not come out"' }]);
+  });
   // A row's words one line, and the rows of one menu one height (OR-8558, OR-8485).
   it('names a row\'s words on two lines, and rows of one list of unequal height, a quiet control apart', () => {
     const line = (node: number, top: number): Piece => ({ ...piece('menu', 'text', [660, top, 300, 20]), node, title: true });
