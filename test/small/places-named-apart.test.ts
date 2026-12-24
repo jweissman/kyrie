@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { Glob } from 'bun';
 import { WorldDrawings } from '../../src/world/world-drawings';
 import { RegionWriter } from '../../src/world/region-writer';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -47,5 +49,14 @@ describe('a country\'s places', () => {
       expect([seed, named.length > 20]).toEqual([seed, true]);
       expect([seed, twins]).toEqual([seed, []]);
     }
+  });
+  // The adventures' own countries besides: each one's first page is in every world from its start (OR-9541), so two
+  // that called a road alike had every start name a place twice (main's nightly of 28 December, none of a hundred).
+  it('are each called by a name of their own across the adventures, whose countries every world holds', () => {
+    const files = [...new Glob('data/adventures/*/*.kyr').scanSync('.')].filter(f => !f.endsWith('placed.kyr'));
+    const named = files.flatMap(f => places(readFileSync(f, 'utf8')).map(p => ({ at: `${f.split('/')[2]!}:${p.id}`, name: p.name })));
+    const twins = named.filter(p => named.some(o => o.at !== p.at && o.name === p.name)).map(p => `${p.name} ${p.at}`);
+    expect(named.length).toBeGreaterThan(200);
+    expect(twins.sort()).toEqual([]);
   });
 });

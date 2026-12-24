@@ -122,6 +122,13 @@
         "label": "the fen-reiver",
         "role": "the leader of reivers out of the fen, who keep their plunder here",
         "temperament": "territorial"
+      },
+      {
+        "species": "crocodile",
+        "count": 1,
+        "label": "the young crocodile",
+        "role": "a crocodile come in up the drain",
+        "temperament": "territorial"
       }
     ],
     "mountain": [
@@ -212,6 +219,20 @@
         "count": 2,
         "label": "the fell-hounds",
         "role": "shepherds' dogs gone wild on the fells, grown big and grey, that keep the lower hall",
+        "temperament": "territorial"
+      },
+      {
+        "species": "ridge_goat",
+        "count": 1,
+        "label": "the great ridge-goat",
+        "role": "a ridge-goat that charges whoever comes near the way down",
+        "temperament": "territorial"
+      },
+      {
+        "species": "dog",
+        "count": 1,
+        "label": "the stray",
+        "role": "a herd-dog gone wild, that keeps the way down",
         "temperament": "territorial"
       }
     ],

@@ -7,7 +7,7 @@ Module sennet "The Grand Tour" {
   // anchor chain, above the hole it came out of; under it, under the water, is the Whelm.
   Place sennet_bay "the Bay of Sennet" is region.
   Initially Assert terrain(sennet_bay, marsh).
-  Place downs "the coast road" is wilderness within sennet_bay at 2, 0.
+  Place downs "the Sennet downs" is wilderness within sennet_bay at 2, 0.
   Place sennet_town "Sennet" is settlement within sennet_bay at 2, 1.
   Place cloudgate "Cloudgate" is settlement within sennet_bay at 1, 0.
   Place whelm "the Whelm" is wilderness within sennet_bay at 1, 1.

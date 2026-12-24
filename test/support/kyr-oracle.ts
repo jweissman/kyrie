@@ -72,6 +72,13 @@ export class KyrOracle {
     oracle.compare(world, 'the start');
     return oracle;
   }
+  // Asked before each step: where the fragment's facts are no longer as the last step left them, the spec has put them
+  // so itself (Journey.assert, Campaign.commitWorld), which the reference has no act for: outside it from then on.
+  before(world: World) {
+    if (this.differs || !this.difference(world, 'the spec')) { return; }
+    this.differs = "the spec's own hand on the world"; this.left = true;
+    this.compare(world, 'the spec');
+  }
   // A step played on the host, taken on the reference where it is the fragment's own act (by its words); another (the
   // host's wait, a way of the kernel's) is the host's alone.
   // came: whether the host's act came off (its event's result), which a check of the reference's is drawn as.
