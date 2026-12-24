@@ -2,9 +2,11 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import type { Journey } from '../src/session/journey';
+import type { Portrait } from '../src/ports/presentation-resources';
 import type { Said } from '../src/session/said-record';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Scenery } from '../src/ui/scenery';
+import { SpokenWords } from './tv/spoken-words';
 import { TvEpisode } from './tv-episode';
 
 // A played run as a radio script (the owner, 6 December: "backwards from the teleplay"; "Westernesse Radio"): one run
@@ -19,16 +21,26 @@ import { TvEpisode } from './tv-episode';
 // name in capitals as a speaker is tagged (Kyrie TV, OR-8137: the serial's pictures, read from the screen, none made).
 export interface Beat {
   turn: number; chose: string; said: Said; place: string; day: number; talk?: string; fight: boolean;
-  painting?: string; faces?: Record<string, string>;
+  painting?: string; faces?: Record<string, Portrait>; title?: string;
 }
+// What the runner answers, as far as a script reads it: where the page stands, and what it tells of the place.
+type Answer = { moment?: string; led?: string[]; offer?: { primary?: Row[]; rest?: Row[] };
+  scene?: { lines?: string[]; prose?: string[] }; aims?: { story?: string }[] };
 type Row = { id: string; label: string; does?: string };
 export class Teleplay {
+  private readonly runner: Runner;
+  private readonly beats: Beat[] = [];
+  // What the page has told already, so that a place come back to is not described twice.
+  private readonly told = new Set<string>();
+  private constructor(private readonly j: Journey) { this.runner = new Runner(j.session); }
+  private static async begun(args: string[]): Promise<Teleplay> {
+    return new Teleplay((await PlayTool.start(PlayTool.parse(args))).journey);
+  }
   static async play(lines: string[], args: string[]): Promise<Beat[]> {
-    const { journey: j } = await PlayTool.start(PlayTool.parse(args));
-    const runner = new Runner(j.session), beats: Beat[] = [];
-    let offer = this.offered(await runner.ask('{"look":true}'));
+    const played = await this.begun(args);
+    let said = await played.opened();
     for (const line of lines) {
-      const from = j.session.campaign.history.length;
+      const offer = this.offered(said);
       let act: string | undefined;
       // A recording that no longer replays on today's tree stops where it stops, said, and what it played is kept.
       try { act = line.startsWith('{') ? line : this.asked(line, offer); } catch (error) {
@@ -36,41 +48,65 @@ export class Teleplay {
       }
       if (!act) { continue; }
       const id = JSON.parse(act) as { act?: string; follow?: string };
-      let said = await runner.ask(act);
-      // A fight begun by a label is fought through, as a player who leaves it to the company does (fight-reading).
-      while (!line.startsWith('{') && (said as { moment?: string }).moment === 'fight') {
-        said = await runner.ask('{"act":"fight:through"}');
-      }
-      const asked = id.act ?? `follow:${id.follow ?? ''}`, chose = this.label(offer, asked);
-      offer = this.offered(said);
-      beats.push(...this.beats(j, from, chose));
+      said = await played.act(act, this.label(offer, id.act ?? `follow:${id.follow ?? ''}`), !line.startsWith('{'));
     }
-    return beats;
+    return played.beats;
   }
   // A life followed by the engine's own lead for so many moves (Kyrie TV, OR-8137: an autoplay life watched): each
   // turn the first of the four led toward the aim's next step (the runner's led), else the first offered; a fight
   // fought through; stopped where nothing is offered. No recording to go stale.
-  static async follow(moves: number, args: string[]): Promise<Beat[]> {
-    const { journey: j } = await PlayTool.start(PlayTool.parse(args));
-    const runner = new Runner(j.session), beats: Beat[] = [];
-    let said = await runner.ask('{"look":true}');
-    for (let n = 0; n < moves && j.session.campaign.running; n++) {
-      const offer = this.offered(said), led = (said as { led?: string[] }).led ?? [];
-      const id = led[0] ?? offer[0]?.id;
+  // Curious (--curious), the same life by someone who stops to ask: whoever is met first spoken with, and what they can
+  // be asked asked, before the lead is taken up again (the owner, 28 December: "another round of westernesse tv").
+  static async follow(moves: number, args: string[], curious = false): Promise<Beat[]> {
+    const played = await this.begun(args), asked: string[] = [];
+    let said = await played.opened();
+    for (let n = 0; n < moves && played.j.session.campaign.running; n++) {
+      const offer = this.offered(said), id = curious && this.toAsk(offer, asked) || (said.led?.[0] ?? offer[0]?.id);
       if (!id) { break; }
-      const from = j.session.campaign.history.length, chose = this.label(offer, id);
-      said = await runner.ask(JSON.stringify({ act: id }));
-      while ((said as { moment?: string }).moment === 'fight') { said = await runner.ask('{"act":"fight:through"}'); }
-      beats.push(...this.beats(j, from, chose));
+      asked.push(id);
+      said = await played.act(JSON.stringify({ act: id }), this.label(offer, id), true);
     }
-    return beats;
+    return played.beats;
+  }
+  // The first page, as the player reads it: its title, what it tells of how they came there, and the place about them.
+  private async opened(): Promise<Answer> {
+    const said = await this.runner.ask('{"look":true}') as Answer, lines = said.scene?.lines ?? [];
+    const until = lines.findIndex(l => / · .* · /.test(l)), page = lines.slice(1, Math.max(1, until));
+    const title = said.aims?.[0]?.story ?? (until > 0 ? lines[0] : undefined);
+    this.beats.push({ ...this.stage(), turn: -1, chose: '', fight: false,
+      said: this.fresh([...page, ...said.scene?.prose ?? []]), ...title ? { title } : {} });
+    return said;
+  }
+  // One act, and what was told of it; coming to a place, what the page tells there too. A fight begun by a label is
+  // fought through, as a player who leaves it to the company does (fight-reading).
+  private async act(act: string, chose: string, through: boolean): Promise<Answer> {
+    const from = this.j.session.campaign.history.length;
+    let said = await this.runner.ask(act) as Answer;
+    while (through && said.moment === 'fight') { said = await this.runner.ask('{"act":"fight:through"}') as Answer; }
+    const made = this.since(from, chose), last = made.at(-1);
+    const known = new Set(made.flatMap(b => b.said.map(l => l.text)));
+    if (last && said.moment === 'arrive') {
+      last.said = [...this.fresh((said.scene?.prose ?? []).filter(l => !known.has(l))), ...last.said];
+    }
+    this.beats.push(...made);
+    return said;
+  }
+  private fresh(lines: string[]): Said {
+    return lines.filter(l => !/^\[.*\]$/.test(l) && ![...this.told].some(t => t.startsWith(l)) && !!this.told.add(l))
+      .map(text => ({ kind: 'place', text }));
+  }
+  // The next thing a curious player asks: a question not yet put to whoever they are speaking with, three at most; else
+  // someone here not yet spoken with, two at a place. Nothing bought, and no one asked twice.
+  private static toAsk(offer: Row[], asked: string[]): string | undefined {
+    const last = asked.at(-1)?.split(/[#/]/)[0], put = asked.filter(id => id.startsWith(`${last}/`)).length;
+    const question = offer.find(o => put < 3 && o.id.startsWith(`${last}/`) && !asked.includes(o.id));
+    const met = offer.filter(o => o.id.endsWith('#talk') && !/^Buy/.test(o.label)), fresh = met.find(o => !asked.includes(o.id));
+    return (/#talk$|\//.test(asked.at(-1) ?? '') ? question?.id : undefined)
+      ?? (met.length - met.filter(o => !asked.includes(o.id)).length < 2 ? fresh?.id : undefined);
   }
   // A led way may be the command under the row. Use the same resolution as the act itself.
   static label(offer: Row[], id: string): string { return Runner.row(offer, id)?.label ?? id; }
-  private static offered(said: unknown): Row[] {
-    const o = (said as { offer?: { primary?: Row[]; rest?: Row[] } }).offer;
-    return [...o?.primary ?? [], ...o?.rest ?? []];
-  }
+  private static offered({ offer: o }: Answer): Row[] { return [...o?.primary ?? [], ...o?.rest ?? []]; }
   // A label, as a player reads it, asked as the runner's act of the row it names (a ?label is passed over when no row
   // matches it, as `kyrie play` passes it).
   private static asked(line: string, offer: { id: string; label: string }[]): string | undefined {
@@ -81,16 +117,21 @@ export class Teleplay {
     if (!row && !optional) { throw new Error(`No row ${line} among ${offer.map(o => o.label).join(' | ')}`); }
     return row && JSON.stringify({ act: row.id });
   }
-  private static beats(j: Journey, from: number, chose: string): Beat[] {
-    const c = j.session.campaign, place = c.world.one('at', 'party') ?? '';
-    const day = Math.floor((j.watch() * 10 + 8 * 60) / 1440), screen = ScreenModel.build(c);
-    const painting = Scenery.seen(screen), faces = Object.fromEntries([...screen.people, ...screen.party]
-      .filter(p => p.portrait).map(p => [p.name.split(', ')[0]!.toUpperCase(), p.portrait!.src]));
-    return c.history.slice(from).map((e, i) => {
-      const talk = this.named(j, e.speaker);
-      return { turn: from + i, chose: i ? '' : chose, said: j.session.said(from + i) ?? [], place: this.named(j, place) ?? place,
-        day, fight: e.combat.some(x => x.type === 'initiative'), ...talk ? { talk } : {}, ...painting ? { painting } : {},
-        faces };
+  // The page as it stands: the place, the day, its painting, and who is there with a likeness.
+  private stage(): Pick<Beat, 'place' | 'day' | 'painting' | 'faces'> {
+    const { j } = this, c = j.session.campaign, place = c.world.one('at', 'party') ?? '';
+    const screen = ScreenModel.build(c), painting = Scenery.seen(screen);
+    const there = [...screen.people, ...screen.party].flatMap(({ name, portrait }) =>
+      portrait ? [[name.split(', ')[0]!.toUpperCase(), portrait] as const] : []);
+    return { place: Teleplay.named(j, place) ?? place, day: Math.floor((j.watch() * 10 + 8 * 60) / 1440),
+      faces: Object.fromEntries(there), ...painting ? { painting } : {} };
+  }
+  private since(from: number, chose: string): Beat[] {
+    const { j } = this, stage = this.stage();
+    return j.session.campaign.history.slice(from).map((e, i) => {
+      const talk = Teleplay.named(j, e.speaker);
+      return { ...stage, turn: from + i, chose: i ? '' : chose, said: j.session.said(from + i) ?? [],
+        fight: e.combat.some(x => x.type === 'initiative'), ...talk ? { talk } : {} };
     });
   }
   private static named(j: Journey, id?: string): string | undefined {
@@ -100,19 +141,11 @@ export class Teleplay {
   static full(beats: Beat[]): string {
     return beats.map(b => [...b.chose ? [`> ${b.chose}`] : [], ...b.said.map(l => l.text)].join('\n')).join('\n\n');
   }
-  // A speech's words, lifted out of its quotation marks; what is around them (the "says Finnan", an act between) is
-  // returned apart, as a bracketed indication.
-  static lifted(text: string): { words: string; around: string } {
-    const words = [...text.matchAll(/‘([^’]*(?:’\w[^’]*)*)’/g)].map(m => m[1]!.trim().replace(/,$/, '.')).join(' ');
-    const around = text.replace(/‘[^’]*(?:’\w[^’]*)*’/g, ' ')
-      .replace(/(?:^|[\s,.])(?:\w+ )?(?:says|asks|calls|whispers)(?: (?:the )?[A-Za-z]\w*(?: [A-Z]\w*)?)?(?:[,.]|$)/g, ' ').replace(/\s+/g, ' ').trim();
-    return { words: words || text, around: words ? around.replace(/^[,.\s]+/, '') : '' };
-  }
   private static readonly observable = new Set(['event', 'change', 'arrival', 'combat', 'sound', 'roll', 'telling', 'revelation']);
   private static spoken(b: Beat, l: Said[number], indications: boolean): string[] {
     // Speech, or a line revealed that someone said (Morrow's threat, OR-7919: by its speaker).
     if (l.kind === 'speech' || (l.by && /^‘/.test(l.text))) {
-      const { words, around } = this.lifted(l.text), who = (l.by ?? b.talk ?? 'VOICE').toUpperCase();
+      const { words, around } = SpokenWords.lifted(l.text), who = (l.by ?? b.talk ?? 'VOICE').toUpperCase();
       return [`${who}. ${words}`, ...indications && around ? [`[${around}]`] : []];
     }
     if (!indications) { return [`NARRATOR. ${l.text}`]; }
@@ -163,11 +196,13 @@ export class Teleplay {
 
 if (import.meta.main) {
   const [file, ...rest] = process.argv.slice(2);
-  // `--gold <moves>` in place of the steps: the life followed by the engine's lead (Teleplay.follow).
-  const gold = file === '--gold' ? Number(rest.shift()) : undefined;
+  // `--gold <moves>` in place of the steps: the life followed by the engine's lead (Teleplay.follow); `--curious
+  // <moves>`, the same by someone who stops to ask.
+  const followed = file === '--gold' || file === '--curious' ? Number(rest.shift()) : undefined;
   const at = rest.indexOf('--out'), out = at >= 0 ? rest[at + 1] : undefined;
   const args = at >= 0 ? [...rest.slice(0, at), ...rest.slice(at + 2)] : rest;
-  const lines = gold === undefined
+  const lines = followed === undefined
     ? readFileSync(file!, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
-  Teleplay.write(gold === undefined ? await Teleplay.play(lines, args) : await Teleplay.follow(gold, args), out);
+  Teleplay.write(followed === undefined ? await Teleplay.play(lines, args)
+    : await Teleplay.follow(followed, args, file === '--curious'), out);
 }
