@@ -299,7 +299,8 @@
     State hurt "His leg is tied up in a shirt, and the shirt is red.". State bandaged "His leg is properly bandaged.".
     Greets "'It was a very good bet,' says the woodcutter's brother, and shuts his eyes.".
   }
-  Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). }
+  Initially Assert suits(brother, treating).
+  Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). Retract suits(brother, treating). }
   Observe meeting near woodcutter when not answered(party) "A woodcutter is pulling a door along the road by a rope. Her brother lies on it under two coats, a shirt tied round his leg. 'He went down underground for a bet,' she says. 'Something down there had hold of him.'".
   Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
   Entity brother_tended: fact "On the way into {home} you saw to the wound of a woodcutter's brother.".
@@ -317,7 +318,7 @@
     Requires able(actor) and company(actor) and at(actor, site) and at(woodcutter, site) and not answered(actor).
     Time 10 minutes.
     Resolve check(actor, mending, dc_fair).
-    On success { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). Assert state(brother, bandaged). Give lantern to actor. }
+    On success { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). Assert state(brother, bandaged). Retract suits(brother, treating). Give lantern to actor. }
     On failure { Assert answered(actor). Assert wayIn(brother_tended). Assert knows(actor, brother_tended). }
     Result "The teeth went in on both sides and came out clean. You wash it and bind it tight, and his colour comes back. 'He won't be wanting this again,' says the woodcutter, and gives you the lantern he took down with him.".
     Otherwise "You do what you can. It is still bleeding when you have done, though not as much. The woodcutter picks up her rope. 'Well, you stopped,' she says.".

@@ -147,7 +147,9 @@ export class SpellFidelity {
   private static lasts(a: Ability): string {
     const laid = a.effects?.find(e => e.kind === 'apply');
     if (laid?.kind !== 'apply') { return 'instant'; }
-    return this.duration(this.levels.map(level => Lasting.at(laid.duration, level)));
+    // On the world's clock a turn is a watch, ten minutes: a hundred rounds.
+    const each = laid.clock === 'world-time' ? 100 : 1;
+    return this.duration(this.levels.map(level => each * Lasting.at(laid.duration, level)));
   }
   private static theirs(s: SrdSpell): string {
     const d = s.duration.toLowerCase();

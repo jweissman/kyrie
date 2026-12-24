@@ -370,7 +370,8 @@ export class Doable {
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       ...asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
-      ...c?.cast ? { cast: c.cast } : {},
+      // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
+      ...under?.cast ? { cast: under.cast, ...under.note ? { note: under.note } : {} } : {},
       ...at.parents?.get(id) && !at.opening
         ? { within: at.parents.get(id)! } : {} }, legal = at.legal ?? new Set<string>();
     const kids = c?.children ?? [];

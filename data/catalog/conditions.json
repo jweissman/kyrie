@@ -233,6 +233,58 @@
         "notes": "A torch burns about an hour: light in unlit places, and a flame for what needs burning."
       }
     },
+    "misted": {
+      "name": "In the Mist",
+      "description": "Fog goes where they go, and they go by in it unseen.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": [
+        "stealth"
+      ],
+      "begins": "Fog comes up out of the ground about {target}.",
+      "ends": "The fog about {target} thins, and is gone.",
+      "source": {
+        "kyr": true,
+        "notes": "What Obscuring Mist lays: the world's stealth, as lettered is its lore."
+      }
+    },
+    "unremarked": {
+      "name": "Behind an Image",
+      "description": "A likeness of nobody being there stands before them, and they go by behind it.",
+      "lifetime": "persistent",
+      "modifiers": {},
+      "grants": [
+        "stealth"
+      ],
+      "begins": "Before {target} stands the likeness of nobody being there.",
+      "ends": "The likeness before {target} is gone.",
+      "source": {
+        "kyr": true,
+        "notes": "What Silent Image lays: the world's stealth, as lettered is its lore."
+      }
+    },
+    "enlarged": {
+      "name": "Enlarged",
+      "description": "Twice their height: stronger, slower on their feet, and easier to hit.",
+      "lifetime": "persistent",
+      "modifiers": {
+        "attributes": {
+          "strength": 2,
+          "dexterity": -2
+        },
+        "toHit": -1,
+        "ac": 1
+      },
+      "grants": [
+        "brawn"
+      ],
+      "begins": "{target} stands up, and goes on standing up, to twice their height.",
+      "ends": "{target} is their own height again.",
+      "source": {
+        "kyr": true,
+        "notes": "What Enlarge Person lays: the SRD's +2 Strength, -2 Dexterity, and a Large body's -1 to hit and to Armor Class; and the world's brawn, as lettered is its lore."
+      }
+    },
     "lettered": {
       "name": "Lettered",
       "description": "Old letters and strange tongues read plainly for a while.",
@@ -872,7 +924,7 @@
     "mage_armored": {
       "name": "Mage-Armored",
       "description": "An unseen armour of force: as good as a mail coat, worn over nothing.",
-      "lifetime": "encounter",
+      "lifetime": "persistent",
       "modifiers": {
         "force": 4
       },
