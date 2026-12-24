@@ -23,7 +23,7 @@ import { Alternatives } from './alternatives'; import { CompanyRecall } from './
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides';
-import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves';
+import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves'; import { AimWords } from './aim-words';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -342,10 +342,11 @@ export class Glance {
     const def = Undertakings.followed(campaign), here = screen.place.id;
     return def && Processes.of(campaign, def).words.places.includes(here) ? [here] : [];
   }
+  // Nor whoever a promise was made to (AimWords.promised): it is kept by its deed, and the way back to them is no step.
   private static names(campaign: CampaignView, def: Objective): Set<string> {
     let kept = this.namings.get(campaign.module);
     if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
-    if (!kept.has(def.id)) { kept.set(def.id, Processes.of(campaign, def).about); }
+    if (!kept.has(def.id)) { kept.set(def.id, AimWords.promised(def) ? new Set() : Processes.of(campaign, def).about); }
     return new Set([...kept.get(def.id)!, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
