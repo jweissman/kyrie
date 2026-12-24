@@ -41,6 +41,9 @@ describe('an aim across the hex with no map carried', () => {
 // Before, the foot said "Nothing here bears on your aim now" and the gold wandered the fells. What keeps the tower
 // is far beyond a lone commoner: that is said before the journey is led, what the town has to do leads first, and
 // within, the way up to it is not led (OR-10761; it had been, to the ring-room).
+// In at move 176 of 200 (28 December, OR-8560), where main's was 87 of 120: what is nearer leads, and the woods above
+// the town have finds in them now; and a hundred of those moves are between the store and the stones, two aims held
+// leading to each other (OR-10869, open: fixed, the bound comes down).
 describe('an aim at a tower whose way in wants what the company has not got', () => {
   it('leads to whoever sells it and on in, what keeps it told of first (pufopude)', async () => {
     const r = await GoldRounds.mapless({ seed: 'pufopude', standing: 'commoner', calling: '' }, 'in');
