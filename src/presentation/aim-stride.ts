@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import type { AimLead } from './aim-lead';
@@ -36,21 +36,32 @@ export class AimStride {
     }
     return undefined;
   }
-  // Where a row goes: a way out's place, or a walk's about the town.
+  // Where a row comes to: a way out's place, a walk's about the town, or the last place of a journey, which is named by
+  // the whole it goes to (to Wrayford Bridge, its end under the gatehouse: the aim stopped there, and every street of
+  // the town had led back to it, eleven times in a cleric's last thirty moves).
   static to(screen: Screen, row: Pick<Candidate, 'exit' | 'choice'>): string | undefined {
-    return screen.exits.find(e => e.id === row.exit)?.destination.id
-      ?? (screen.around ?? []).find(d => row.choice === `travel:${d.id}`)?.id;
+    const journey = [...screen.around ?? [], ...screen.destinations ?? []].find(d => row.choice === `travel:${d.id}`);
+    return screen.exits.find(e => e.id === row.exit)?.destination.id ?? journey?.stops?.at(-1) ?? journey?.id;
   }
-  // The places on the known way to the lead's step, the first first: where the company knows it to be, or, a room of a
-  // site no way it knows reaches, into the site (AimLeading.mouth); by the way the gold leads by (KnownWays.led).
+  // The places on the known way to the lead's step, the first first: where the company knows it to be, or, where no way
+  // it knows comes there, into the site it is a room of (AimLeading.mouth), or as near as the building or settlement
+  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
   static way(campaign: CampaignView, here: string, lead: AimLead): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
     const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
     const known = this.known(campaign, here, id => [...step].some(s => KnownWays.within(byId, id, s)));
-    return known.length || sites.has(SiteOutsides.siteOf(byId, here) ?? '') ? known
-      : this.known(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? ''));
+    if (known.length || sites.has(SiteOutsides.siteOf(byId, here) ?? '')) { return known; }
+    if (sites.size) { return this.known(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '')); }
+    for (const whole of [...step].flatMap(id => Spatial.ancestry(byId, id).slice(1))) {
+      if (!whole.space || !this.held.has(whole.space.kind)) { continue; }
+      if (KnownWays.within(byId, here, whole.id)) { return []; }
+      const near = this.known(campaign, here, id => KnownWays.within(byId, id, whole.id));
+      if (near.length) { return near; }
+    }
+    return [];
   }
+  private static readonly held = new Set<string>(['building', 'settlement']);
   private static known(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
     const way = KnownWays.way(campaign, here, to, { able: true, clear: true })
       ?? KnownWays.way(campaign, here, to, { able: true });
