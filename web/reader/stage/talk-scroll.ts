@@ -30,8 +30,9 @@ export class TalkScroll {
     const box = TalkScroll.box(said ?? end), leave = box?.querySelector<HTMLElement>('.leave .choice-row');
     if (!box) { return; }
     if (leave && reply) {
-      box.removeAttribute('data-long');
-      box.toggleAttribute('data-long', leave.getBoundingClientRect().bottom - reply.getBoundingClientRect().top
+      const likeness = box.querySelector('.sitter');
+      likeness?.removeAttribute('data-goes');
+      likeness?.toggleAttribute('data-goes', leave.getBoundingClientRect().bottom - reply.getBoundingClientRect().top
         > TalkScroll.foot(box) - TalkScroll.head(box));
     }
     if (said) { box.scrollTop += said.getBoundingClientRect().top - TalkScroll.head(box); }

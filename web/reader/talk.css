@@ -109,7 +109,7 @@
 .recruit { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--edge-strong);
   box-shadow: inset 2px 0 0 var(--edge-strong); }
 .recruit .summary { margin: 0 0 4px; font: 500 15px var(--do); color: var(--ivory); }
-.recruit .bearing, .recruit .qualities-line, .recruit .skills-line { margin: 4px 0; color: var(--dim); font: 400 14px/1.45 var(--do); }
+.recruit .bearing, .recruit .skills-line { margin: 4px 0; color: var(--dim); font: 400 14px/1.45 var(--do); }
 
 .close { all: unset; cursor: pointer; position: absolute; top: var(--safe-y, var(--safe-t));
   right: var(--safe-x, var(--safe-r)); width: 44px; height: 44px; display: grid; place-items: center;
@@ -243,7 +243,7 @@
   .sitter:not(.unpainted) { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
   /* An answer too long to stand beneath it with its replies and the leave takes it up with the page (TalkScroll.settle),
      and what goes by then goes under the clearance's ground, never under the marks at the head. */
-  .talk[data-long] .sitter:not(.unpainted) { position: relative; }
+  .sitter[data-goes]:not(.unpainted) { position: relative; }
   .talk:has(.sitter:not(.unpainted))::before { content: ''; flex: none; position: sticky; top: 0; z-index: 1;
     height: var(--page-safe-t, 0px); margin-bottom: calc(-1 * var(--page-safe-t, 0px)); background: var(--ground); }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
@@ -251,8 +251,6 @@
   /* What goes on below the foot fades there, never a row cut through its letters. */
   .talk::after { content: ''; flex: none; position: sticky; bottom: 0; height: 24px; margin-top: -24px; pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--ground)); }
-  /* What someone would bring in two lines: their six qualities are read on their own page, once they are along. */
-  .recruit .qualities-line { display: none; }
   /* The page's own foot is clear of the glass's already. */
   .talk .dialogue { flex: none; max-height: none; overflow: visible;
     padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }

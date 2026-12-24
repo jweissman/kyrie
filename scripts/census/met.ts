@@ -1,6 +1,6 @@
 import type { CampaignView } from '../../src/campaign-view';
 import { Canon } from '../../src/canon/canon';
-import { PlayerView } from '../../src/presentation/player-view';
+import { SkillReading } from '../../src/presentation/skill-reading';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
 
@@ -8,12 +8,14 @@ import { HonestPlayer } from '../../test/support/honest-player';
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
 // of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
 //   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
-//   things    carried, offered or sold; deeds    the kinds of act done;
-//   places    stood in, and the sites of the country they are of.
+//   things    carried, or named by an act the page draws; deeds    the kinds of act done;
+//   places    stood in, and the sites of the country they are of;
+//   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; foes: string[]; things: string[]; places: number; sites: string[];
   deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
+  asked: Record<string, number>;
 }
 export class Met {
   static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
@@ -21,11 +23,16 @@ export class Met {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
+    const asked = new Map<string, Set<string>>();
     let stopped: string | undefined, n = 0;
     for (; n < moves && c.running; n++) {
-      places.add(c.world.one('at', 'party') ?? '');
-      for (const id of PlayerView.choices(c).map(r => r.choice.id)) {
-        for (const x of Met.named(c, id)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
+      const here = c.world.one('at', 'party') ?? '';
+      places.add(here);
+      for (const { skill } of SkillReading.read(c).wanting) {
+        (asked.get(skill) ?? asked.set(skill, new Set()).get(skill)!).add(here);
+      }
+      for (const [, id] of JSON.stringify(h.glanced.screen).matchAll(/"command":"([^"]+)"/g)) {
+        for (const x of Met.named(c, id!)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
       }
       for (const i of h.glanced.screen.items) { things.add(i.kind); }
       const from = c.history.length;
@@ -43,7 +50,8 @@ export class Met {
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, foes: [...foes], things: [...things],
       places: places.size, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
-      known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast] };
+      known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
+      asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }
   // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
   static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {
@@ -75,4 +83,5 @@ export class Met {
     }
   }
 }
-if (import.meta.main) { await Met.main(process.argv.slice(2)); }
+// The host goes on making the country ready after the last life: the reading is over with its last line.
+if (import.meta.main) { await Met.main(process.argv.slice(2)); process.exit(0); }

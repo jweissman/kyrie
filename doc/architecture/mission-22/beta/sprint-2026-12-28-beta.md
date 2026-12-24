@@ -53,7 +53,9 @@ the parse store is what was made (OR-11010); painted sitters in conversations, a
 title page and on the set at Tethys; the floors below the makers' works drawn by shape (OR-10951, OR-10952); a heavy blow
 that is gathered and can be answered, and a fight easily won told in a line (OR-3304, DR-386).
 
-**The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
+**The next:** the content push (DR-395): what a led life meets is read first, spells answer what is asked (OR-11101),
+the deep has an aim for whoever goes down (OR-11099), and what stands on the way is multiplied from tables (OR-11103);
+and the adventures distilled into story bricks, written as scenes (DR-396, OR-11104, of DR-344's OR-9211).
 
 **Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896), a fight in active time (OR-10930);
 the architecture no unmet condition waits on (OR-10602, OR-10785, OR-2801, OR-8714, the planner's building);
