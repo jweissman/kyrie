@@ -30,7 +30,8 @@ describe('an engine host let go as a spec ends', () => {
     await past();
     expect(taken).not.toHaveBeenCalled();
     await host.handle({ kind: 'perform', command: 'wait' });
-    await past();
+    // Waited for, not timed: on a loaded shard the take-up came later than the grace and a moment (51523520283).
+    for (let i = 0; i < 50 && !taken.mock.calls.length; i++) { await past(); }
     expect(taken).toHaveBeenCalledTimes(1);
   });
 });
