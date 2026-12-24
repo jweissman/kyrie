@@ -110,6 +110,17 @@ describe('the four, by obligation', () => {
     expect(FourWhys.of([...full, keeper], at, Promotion.pick([...full, keeper], at)).conflict?.map(c => c.duty))
       .toEqual(['keeper']);
   });
+  // Whoever warns the company off waits so long and no longer (Patience): a look, or an act of the place's own, that
+  // would spend the last of it is not led, though it is offered (OR-8125: at the Rim Gauge the one row led had been the
+  // channel head, set back before the Guild's bailiffs, and a commoner led there was cut down). What answers them is.
+  it('lead no look and no act of the place that spends the last patience of who warns the company off', () => {
+    const spends = [{ kind: 'warned' as const, said: 'the bailiffs will not wait for it' }];
+    const head = cand('head', 'act', ['own'], { subject: 'head', marks: spends }), s = { ...at, warned: true };
+    const answer = cand('bailiffs#talk', 'talk', ['danger'], { subject: 'bailiffs' });
+    expect(four([head, answer], s)).toEqual(['bailiffs#talk']);
+    expect(four([{ ...head, marks: [] }, answer], s)).toContain('head');
+    expect(four([head, answer])).toContain('head');
+  });
   it('say of every row why it is led or not, and the led rows above it', () => {
     const cands = [...busy().filter(c => c.choice !== 'door'),
       cand('aldred#talk', 'talk', ['keeper'], { subject: 'aldred' }),
