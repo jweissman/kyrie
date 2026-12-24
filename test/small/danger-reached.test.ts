@@ -50,7 +50,7 @@ describe('someone who means the company harm', () => {
   it('is fought from the page in the dark, the light led first', async () => {
     const frame = await met(false);
     expect(frame.leaf.glance?.rail?.lenses).toEqual([]);
-    expect(rows(frame)).toEqual([expect.stringMatching(/light a torch$/), 'Ask who he is', face, 'Back to the crypt']);
+    expect(rows(frame)).toEqual(['Light a torch', 'Ask who he is', face, 'Back to the crypt']);
     expect(rows(frame, 1)[0]).toBe('Attack the man with the black candle');
     expect(MenuCensus.presses(frame).get('attack(t__raiser)')).toBe(2);
     expect(MenuCensus.unfaced(frame)).toEqual([]);
