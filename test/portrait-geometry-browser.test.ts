@@ -84,6 +84,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await to('region__s2_u_warren'); await to('region__s2_u_nest');
     await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
     for (let i = 0; i < 200 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
+    await d.engage();
     faces.push(...await measure('a fight'));
     const where = new Set(faces.map(f => f.where.split(':')[0]!.replace(/ at \d+x\d+$/, '')));
     // Measured at both sizes, wherever a face is drawn at one.

@@ -12,12 +12,14 @@ import type { Battle } from '../../src/battle';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The fight page's head made coherent (OR-8024, the owner, 8 December: "the top rail is chaos (round, location, hps,
-// and then the literal text 'the fight so far' related to nothing …)"). The page as it is first drawn, headless:
+// and then the literal text 'the fight so far' related to nothing …)"). The page as it is first drawn once engaged
+// (OR-10899; its threshold is test/small/fight-threshold's), headless:
 // 1. the head one line, the round and the place, the round in the engine's words, as the telling's rounds are said;
-// 2. the company a block of its own under the foes, a face, numbers and a bar each, the one acting marked by a tick;
+// 2. the company a block of its own beside the orders, a face, numbers and a bar each, the one acting marked by a tick;
 // 3. the reckoning the telling's first line, said on a phone too (Fresh), never hidden there;
 // 4. the way to the whole fight on the telling's own heading, not in the head;
-// 5. on a wide screen the telling over the rows, in the menu column, whose turn on the rows;
+// 5. on a wide screen the telling over the rows, in the orders' column at the left, whose turn on the rows, and the
+//    foes at the right (DR-378);
 // 6. who acts this round under the head, in the field too, said as this round's.
 const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
@@ -35,7 +37,7 @@ const fight = async (): Promise<Frame> => {
 const app = (frame: Frame, fight?: object) =>
   ({ state: { frame, fight }, menu: { choices: [], sections: [] } } as unknown as ReaderApp);
 const page = (frame: Frame, fight?: object) =>
-  renderToStaticMarkup(createElement(FightStage.View, { app: app(frame, fight) }));
+  renderToStaticMarkup(createElement(FightStage.Fought, { app: app(frame, fight), across: false }));
 // A region of the page's markup: from the element opening with the mark to the slot's end.
 const region = (html: string, mark: string): string => {
   const at = html.indexOf(mark);
@@ -57,10 +59,10 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     const header = region(html, 'data-slot="header"');
     expect(header).not.toMatch(/data-region="(company|standing|reckoning)"|<button/);
   });
-  it('draws the company in a block of its own under the foes, a face, numbers and a bar each, the acting ticked', () => {
-    const field = region(html, 'class="field');
-    expect(field.indexOf('class="side foes"')).toBeGreaterThan(-1);
-    expect(field.indexOf('data-region="company"')).toBeGreaterThan(field.indexOf('class="side foes"'));
+  it('draws the company in a block of its own beside the orders, a face, numbers and a bar each, the acting ticked', () => {
+    expect(region(html, 'class="field')).toContain('class="side foes"');
+    expect(region(html, 'class="field').split('</ul>')[0]).not.toContain('data-region="company"');
+    const field = region(html, 'data-region="company"');
     for (const a of frame.combat!.allies) {
       const m = field.slice(field.indexOf(`data-fighter="${a.id}"`, field.indexOf('data-region="company"')));
       expect(m).toMatch(/^[^>]*>\s*<span class="face/);
@@ -94,15 +96,18 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     expect(html.match(/data-action="fight-log"/g)).toHaveLength(1);
     expect(telling.indexOf('class="telling-head"')).toBeLessThan(telling.indexOf('class="beat"'));
   });
-  it('sets the telling over the rows in the menu column on a wide screen, whose turn on the rows', () => {
+  it('sets the orders at the left on a wide screen, the telling over the rows, and the foes at the right', () => {
     const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --cols: 1;'));
     const block = wide.slice(0, wide.indexOf('\n}\n'));
-    expect(block).toContain('grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr)');
-    expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{ grid-column: 2;/);
-    expect(block).toContain('.telling > .telling-head { grid-row: 3;');
-    expect(block).toContain('.telling > .beat { grid-row: 4;');
-    expect(block).toMatch(/> \.turn \{ grid-column: 2; grid-row: 5;/);
-    expect(block).toMatch(/> \.moves \{ grid-column: 2; grid-row: 6;/);
+    expect(block).toContain('grid-template-rows: auto auto auto auto var(--tell-h) auto minmax(0, 1fr)');
+    expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{\s*grid-column: 1;/);
+    expect(block).toContain('> .company { grid-row: 3;');
+    expect(block).toContain('.telling > .telling-head { grid-row: 4;');
+    expect(block).toContain('.telling > .beat { grid-row: 5;');
+    expect(block).toMatch(/:is\(\.turn, \.moves\) \{ grid-column: 1;/);
+    expect(block).toContain('> .turn { grid-row: 6; }');
+    expect(block).toContain('> .moves { grid-row: 7;');
+    expect(block).toContain('.sides > .field { grid-column: 2; grid-row: 1 / -1;');
     // Whose turn at the foot of its region, on the rows.
     expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }');
   });

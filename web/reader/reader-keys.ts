@@ -11,6 +11,7 @@ import { CompassStage } from './stage/compass-stage';
 import { Folded } from './stage/folded-rail';
 import { SceneRail } from './stage/scene-rail';
 import { Act } from './stage/act';
+import { FightAtThreshold } from './stage/fight-at-threshold';
 import { PressGuard } from './press-guard';
 import { DigitSettle } from './digit-settle';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -44,7 +45,9 @@ export class ReaderKeys {
     if ((e.key === 'Enter' || e.key === ' ') && !this.app.state.keyed
       && target?.closest('button[data-act], button[data-choice]')) { return; }
     const handled = this.app.state.phase !== 'play' ? this.page(e.key)
-      : Stage.prologue(this.app) ? this.prologue(e.key, e.repeat) : this.play(e.key);
+      : Stage.prologue(this.app) ? this.prologue(e.key, e.repeat)
+        // A fight's threshold: Engage and the way out, and none of the fight's own moves behind them (OR-10899).
+        : FightAtThreshold.key(e.key) ?? this.play(e.key);
     if (handled) { e.preventDefault(); }
   };
   private play(key: string): boolean {

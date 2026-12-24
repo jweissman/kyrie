@@ -45,6 +45,7 @@ describe('a fight that fits its window', () => {
     await page.waitForTimeout(400);
     if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
     await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
+    await d.engage();
     expect([await page.locator('.fight .company .member').count(), await page.locator('.fight .foes .fighter').count()])
       .toEqual([company, foes]);
     const faults: string[] = [];

@@ -439,6 +439,9 @@ export interface CombatScreen {
   // Why a fight pressed on was handed back to the player before this turn (see PressOn): "Wenna could fall to the
   // hobgoblin's next blow."
   halted?: string;
+  // The fight stands at its threshold (FightThreshold, OR-10899): none of the company has acted in it, and who stands
+  // against them is said in a sentence.
+  threshold?: { against: string };
   // What the other side means to do before the company's turn comes round again, in words (see FoeIntents).
   coming?: string[];
   foes: CombatantRow[]; allies: CombatantRow[];

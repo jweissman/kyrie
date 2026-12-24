@@ -14,7 +14,9 @@ import { FightSave } from './support/fight-save';
 // row"). Three banshees in the hall of the bones (it had been the rats under Fenkeep's corn-store), at a laptop's 1280
 // by 800 and an iPad upright: every card, the hand and each row of its menu keep their boxes from choosing, through a
 // kind opened and put away, aiming and moving the reticle from foe to foe, to after the blow; the menu is a column;
-// nothing is outside the safe zone.
+// nothing is outside the safe zone. The threshold stands before it (OR-10899, DR-378): its rows in the menu's column as
+// every page's do; engaged, on a wide screen, the page has gone to the left, the rows at its left edge and the foes at
+// its right, each a row of a fifth to a sixth of the frame's height.
 type Box = [number, number, number, number];
 class Walk {
   static async boxes(page: Page): Promise<Record<string, Box>> {
@@ -56,6 +58,17 @@ class Walk {
       const r = document.querySelector('.fight .hand-menu > button')!.getBoundingClientRect();
       return { x: r.left - px(shell.getPropertyValue('--menu-x')),
         width: r.width - px(shell.getPropertyValue('--menu-rows')) };
+    });
+  }
+  // The fight's sides once engaged, on a wide screen: where the hand's rows end, where the foes begin and end, and each
+  // foe's height as a share of the frame's.
+  static async turned(page: Page): Promise<{ rows: [number, number]; foes: [number, number]; shares: number[] }> {
+    return page.evaluate(() => {
+      const row = document.querySelector('.fight .hand-menu > button')!.getBoundingClientRect();
+      const foes = [...document.querySelectorAll('.fight .foes .fighter')].map(f => f.getBoundingClientRect());
+      const frame = document.querySelector('.fight')!.getBoundingClientRect().height;
+      return { rows: [row.left, row.right], shares: foes.map(f => f.height / frame),
+        foes: [Math.min(...foes.map(f => f.left)), Math.max(...foes.map(f => f.right))] };
     });
   }
   static moved(a: Record<string, Box>, b: Record<string, Box>): string[] {
@@ -101,6 +114,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
         await page.waitForTimeout(30);
       }
     };
+    // The threshold: Engage first and the way out, in a column, in the frame's menu column on a wide screen, hard
+    // right, where every page's rows are (the owner, 25 November: "a page like any other"), at its width.
+    await d.settle(); await page.waitForTimeout(600);
+    expect(await page.locator('.fight.threshold .hand-menu > button').allInnerTexts().then(t => t.map(x => x.split('\n')[0])))
+      .toEqual(expect.arrayContaining(['Engage']));
+    expect(await Walk.column(page)).toBe(true);
+    if (width > 900) {
+      const off = await Walk.columned(page);
+      expect([Math.abs(off.x) < 2, Math.abs(off.width) < 2]).toEqual([true, true]);
+    }
+    await d.engage();
     const first = await still(), moved: string[] = [];
     const states: string[] = [];
     const seen = (state: string, b: Record<string, Box>, cards = false) => {
@@ -109,12 +133,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
       moved.push(...Walk.moved(Object.fromEntries(keys.map(k => [k, first[k]!])), b).map(m => `${state}: ${m}`));
     };
     expect(await Walk.column(page)).toBe(true);
-    // On a wide screen the hand's rows stand in the frame's menu column, hard right, where every page's do (the owner,
-    // 25 November: "a page like any other"), at its width.
-    if (width > 900) {
-      const off = await Walk.columned(page);
-      expect([Math.abs(off.x) < 2, Math.abs(off.width) < 2]).toEqual([true, true]);
-    }
+    // Engaged, on a wide screen: the rows at the left, the foes at the right, each a fifth to a sixth of the frame.
+    const rowsAt = async () => {
+      const t = await Walk.turned(page);
+      expect([t.rows[1] < t.foes[0], t.rows[0] < width * .1, t.foes[1] > width * .9]).toEqual([true, true, true]);
+      return t;
+    };
+    if (width > 900) { expect((await rowsAt()).shares.filter(s => s < 1 / 6.5 || s > 1 / 4.8)).toEqual([]); }
     // A kind opened (the category): its moves in place of the hand's, never a list beside it (ruling 2); and put away.
     await page.click('.fight .hand-menu [data-action="panel"] >> nth=0');
     expect([await page.locator('.fight .hand-menu [data-action="move"]').count() <= 4,
@@ -143,12 +168,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a fight that holds still', () => {
     // And asked in place of the hand's rows, one row for each (OR-116, OR-1296): clicking a card is not the only way.
     expect(await page.locator('.fight .hand .whom [data-action="whom"]').count()).toBe(await targets.count());
     expect(await page.locator('.fight .hand-menu:not(.whom)').count()).toBe(0);
-    // Where the hand's rows stood: the menu's column, hard right on a wide screen (OR-1563: they had been at the left).
+    // Where the hand's rows stood (OR-1563), at the left of a wide screen.
     expect(await Walk.column(page)).toBe(true);
-    if (width > 900) {
-      const off = await Walk.columned(page);
-      expect([Math.abs(off.x) < 2, Math.abs(off.width) < 2]).toEqual([true, true]);
-    }
+    if (width > 900) { await rowsAt(); }
     for (let i = 0; i < await targets.count(); i++) {
       await targets.nth(i).hover(); seen(`the reticle on foe ${i + 1}`, await still(), true);
     }

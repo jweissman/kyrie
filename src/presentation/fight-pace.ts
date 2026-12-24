@@ -1,5 +1,6 @@
 import type { Choice, Section } from './choice-list';
 import type { CombatScreen } from './screen-types';
+import { FightThreshold } from './fight-threshold';
 
 export class FightPace {
   // The fight's pace, as acts like any other (CN-04, CN-06: they had been the page's own buttons): the one whose turn
@@ -8,7 +9,7 @@ export class FightPace {
   static of(c: CombatScreen): Section[] {
     const choices: Choice[] = [{ id: 'fight:auto', label: `Let ${c.actorName} fight this turn`, tone: 'ability',
       command: 'fight:auto', note: 'by your own tactics' },
-    ...this.on(c, this.opened(c))];
+    ...this.on(c, FightThreshold.acted(c))];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
   }
   // The fight fought on, offered once the company has made its opening choice (opened): OR-10893, the owner's B03 of 21
@@ -21,11 +22,6 @@ export class FightPace {
     const won = this.decided(c);
     return won || opened ? [{ id: 'fight:through', label: won ? 'Press on to the end' : 'Fight on', tone: 'ability',
       command: 'fight:through', note: won ? 'as good as won' : 'until something changes' }] : [];
-  }
-  // Whether one of the company has acted in the fight.
-  private static opened(c: CombatScreen): boolean {
-    const ours = new Set(c.allies.map(a => a.id));
-    return (c.exchanges ?? []).some(e => !!e.actor && ours.has(e.actor));
   }
   // As good as won: every foe standing at half or less, every one of the company at more than half.
   static decided(c: Record<'foes' | 'allies', readonly { hp: number; maxHp: number }[]>): boolean {

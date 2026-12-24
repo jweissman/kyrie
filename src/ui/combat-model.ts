@@ -28,6 +28,7 @@ import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 import { FightChange } from '../fight-change';
 import { FightRecord } from './fight-record';
+import { FightThreshold } from '../presentation/fight-threshold';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
@@ -50,7 +51,7 @@ export class CombatModel {
     const foes = state.combatants.filter(f => f.team !== 'fighters')
       .map(f => this.row(battle.catalog, f, state,
         { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id), yielded: yielded.has(f.id) }));
-    return {
+    const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
       // A creature by its kind's painting (a summoned hawk, a den's wolves), as one of the company by their portrait.
@@ -89,6 +90,8 @@ export class CombatModel {
       exchanges: this.exchanged(battle, called, said),
       ...state.outcome ? { cost: this.cost(battle.events, state) } : {},
     };
+    const threshold = FightThreshold.of(screen);
+    return threshold ? { ...screen, threshold } : screen;
   }
   // The fight's telling as shown, kept (FightRecord): a fight met after another in the same command goes on from that
   // one's telling whole, its last blows among it, its rounds counted on (RoundsTold.before, OR-10210), so that what

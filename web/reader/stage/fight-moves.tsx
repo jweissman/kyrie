@@ -31,7 +31,8 @@ export class FightMoves {
     // The page of a level opened, held here so that aiming from it and putting the aim aside comes back to the same
     // page.
     const [leaf, turn] = useState(leafAt), [whom, turnWhom] = useState(0);
-    const first = FightHand.page(hand, FightHand.top, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
+    const at = panel === FightHand.threshold ? panel : FightHand.top;
+    const first = FightHand.page(hand, at, 0), onward = sections.find(s => s.id === 'onward')?.choices[0];
     if (onward) {
       return <div className="hand ended"><div className="hand-menu" role="toolbar" aria-label="What you can do">
         <ChoiceRow.Act choice={onward} draw={Act.draw(app)} className="move main"
@@ -55,7 +56,7 @@ export class FightMoves {
         aim={a => { turnWhom(0); aim(a); }} room={room} page={whom} turn={turnWhom} /></div>;
     }
     const go = (node?: string) => { aim(); turn(0); open(node === FightHand.top ? undefined : node); };
-    const level = panel ? FightHand.page(hand, panel, leaf) : undefined;
+    const level = panel && panel !== at ? FightHand.page(hand, panel, leaf) : undefined;
     if (panel && level) {
       return <div className="hand opened"><FightMoves.Kind key={panel} level={level} take={take} note={note}
         go={go} more={() => turn(leaf + 1)} room={room} said={said} /></div>;
@@ -66,6 +67,11 @@ export class FightMoves {
       <div className="hand-menu" role="toolbar" aria-label="What you can do">
         {(first?.rows ?? []).map(c => {
           const to = first!.to[c.id];
+          // Engage begins the fight: a blow's mark, as an attack's row has (OR-10899).
+          if (c.id === FightHand.engage) {
+            return <ChoiceRow.Button key={c.id} className="move main" data={{ action: 'engage', choice: c.id }}
+              onClick={() => go(to)} plain="blow" label={c.label} />;
+          }
           if (to) { return <FightMoves.KindRow key={c.id} row={c} to={to} go={go} />; }
           if (c.id === strike?.id) {
             return <ChoiceRow.Button key={c.id} className="move main" data={{ action: 'attack', choice: c.id }} act={c.id}
@@ -73,9 +79,10 @@ export class FightMoves {
           }
           // Words (a call to yield: ChoiceList's words), and the way out where the fight is reckoned grave or deadly
           // (OR-1391), rows of the hand's own beside the blow, never in a kind.
-          if (words.has(c.id)) {
+          if (words.has(c.id) || at === FightHand.threshold) {
             return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
-              onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))} />;
+              onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
+              {...at === FightHand.threshold && c.note ? { aside: Typography.curl(c.note) } : {}} />;
           }
           // The fight's pace, the contract's own acts (FightPace.of): the fight fought on, a row beside the blow that
           // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot.
@@ -95,7 +102,7 @@ export class FightMoves {
   }
   // The hand as the engine asks it (Question.hand), else as the engine works it out from the fight's sections.
   static hand(app: ReaderApp): Hand {
-    return app.state.frame?.question?.hand ?? FightHand.of(app.menu.sections);
+    return app.state.frame?.question?.hand ?? FightHand.of(app.menu.sections, !!app.state.frame?.combat?.threshold);
   }
   // Whom to aim at, asked in place of the hand's rows (OR-1296; OR-116's targets beside the act had become a second
   // menu under the first): each the act's own target, with how likely it is, as well as the reticle on its card. The

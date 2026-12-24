@@ -35,6 +35,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s rows hold still', () =
     await d.settle();
     await d.pick(c => /^light:.*candle/.test(c.id), 'a candle');
     await page.waitForSelector('.fight .hand-menu > button', { timeout: 30000 });
+    await d.engage();
     const seen: [string, number[]][] = [];
     const read = async (state: string) => {
       await d.settle(); await page.waitForTimeout(600); seen.push([state, await slots(page)]);

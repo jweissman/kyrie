@@ -51,7 +51,7 @@ const long = (): Frame => {
 describe('the newest lines in the turn\'s own room, never under the telling\'s heading', () => {
   it('draws the heading in the telling and the newest lines in the turn, over whose turn', () => {
     const app = { state: { frame: long() }, menu: { choices: [], sections: [] } } as unknown as ReaderApp;
-    const html = renderToStaticMarkup(createElement(FightStage.View, { app }));
+    const html = renderToStaticMarkup(createElement(FightStage.Fought, { app, across: true }));
     const head = html.indexOf('class="telling-head"'), turn = html.indexOf('<div class="turn">');
     expect(head).toBeGreaterThan(0);
     expect(turn).toBeGreaterThan(head);
