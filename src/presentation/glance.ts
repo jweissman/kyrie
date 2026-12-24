@@ -18,7 +18,7 @@ import { Engaged } from './engaged'; import { AimCare } from './aim-care'; impor
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
+import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { AimStops } from './aim-stops'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -119,7 +119,7 @@ export class Glance {
       ...Spent.said(cands), ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
       rail: Surfaces.rail(screen, lenses, offer) }),
-      () => { LedAgain.led(campaign, acts, cands); LedUnchosen.led(campaign, here, offer.primary, cands); });
+      () => { AimStops.led(campaign, acts, cands, next); LedUnchosen.led(campaign, here, offer.primary, cands); });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
   private static after(campaign: CampaignView, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {

@@ -2770,6 +2770,7 @@
     "test/small/roles-read.test.ts": 4400,
     "test/small/spell-asked-for.test.ts": 4051,
     "test/small/first-hour-spells.test.ts": 4260,
-    "test/small/gold-strides.test.ts": 1800
+    "test/small/gold-strides.test.ts": 1800,
+    "test/small/gold-stops.test.ts": 1500
   }
 }
