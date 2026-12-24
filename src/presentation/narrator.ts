@@ -113,7 +113,7 @@ export class Narrator {
   }
   // The page the player is shown, by the client that draws it: its leaf, and what it leads with remembered against the
   // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages).
-  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(a[0], this.leaf(...a)); }
+  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(this.leaf(...a)); }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
