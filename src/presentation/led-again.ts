@@ -43,12 +43,12 @@ export class LedAgain {
   private static readonly leads = new WeakMap<readonly CampaignEvent[], Map<number, Map<string, Set<Why>>>>();
   // And the aim followed then, by the same place (none: '').
   private static readonly aims = new WeakMap<readonly CampaignEvent[], Map<number, string>>();
-  // Where the company stands, the attention paid it in passing, and its body's own hours (hungry, weary, slept): no
-  // part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own bodies and packs
-  // (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds beside the
-  // world's: what is led again is read from the world's story, as it was before they were joined to it.
+  // Where the company stands, the attention paid it in passing, and its body's own hours (hungry, weary, slept, when it
+  // eats next): no part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own
+  // bodies and packs (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds
+  // beside the world's: what is led again is read from the world's story, as it was before they were joined to it.
   static readonly passing = new Set(['at', 'stoodAt', 'tookWay', 'arrivedAt', 'lingered', 'warned', 'patience',
-    'hungry', 'weary', 'lastSlept', ...CreatureDelta.names]);
+    'hungry', 'nextMeal', 'weary', 'lastSlept', ...CreatureDelta.names]);
   // The reasons that are the aim's (see Why).
   private static readonly aimed = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help']);
   // What is led for the time it takes (a wait for the day, a night's camp): its time is what changes.
@@ -131,12 +131,19 @@ export class LedAgain {
     return (!!c.command && this.again(place, c.command, c.whys))
       || (!!leaves.length && leaves.every(a => this.again(place, a, c.whys)));
   }
+  private taken(place: string, c: Candidate): boolean {
+    const done = c.command && (c.kind === 'way' || c.kind === 'travel') ? [...this.r.done.get(place) ?? []] : [];
+    return done.some(([led, d]) => d.mark === this.r.mark && CompanyRecall.same(c.command!, led));
+  }
   // The candidates, those led round held: never led, not even bare, though each is still where it is drawn (Go…, the
   // lenses). What a talk is led for is what is done again, not the talk: held when all it could be led for is.
+  // And a way taken once as it was led, nothing having happened since, is the last of the bare ways to lead again
+  // (taken): the store, nothing left to do in it, had been led to over and over from the landing, the first of them.
   static hold(campaign: CampaignView, place: string, cands: Candidate[]): Candidate[] {
     if (!campaign.history.length) { return cands; }
     const led = this.of(campaign);
-    return cands.map(c => led.round(place, c) && !this.timed.has(c.kind) ? { ...c, held: true } : c);
+    return cands.map(c => led.round(place, c) && !this.timed.has(c.kind) ? { ...c, held: true }
+      : led.taken(place, c) ? { ...c, taken: true } : c);
   }
   private static company(campaign: CampaignView, actor: string): Set<string> {
     const w = campaign.world;
@@ -200,6 +207,9 @@ export class LedAgain {
   private static story(c: Changed, moved: boolean, company: Set<string>): boolean {
     const args = c.args;
     if (this.passing.has(c.name) || args.includes('clock')) { return false; }
+    // Nor a ration eaten on the road as the meal comes round: each had been the story moving on, so that a walk of a
+    // day or more was led round for good (the landing and the barrow, three times over, a mage's first hour on s0).
+    if (moved && c.name === 'quantity' && args[1] === 'rations') { return false; }
     return !moved || args.some(a => company.has(a));
   }
 }

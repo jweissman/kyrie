@@ -31,8 +31,9 @@ export interface Candidate {
   order: number; marks: Mark[];
   minutes?: number; risk?: boolean; own?: boolean;
   // Never led, not even bare: a way into a keeper beyond the company, met there, its aim set aside (AimAside); an act
-  // done here with nothing happened since (LedAgain, OR-417).
-  held?: true;
+  // done here with nothing happened since (LedAgain, OR-417). taken: a way led and taken from here once with nothing
+  // happened since, the last of the bare ways to lead again.
+  held?: true; taken?: true;
   // Led turn after turn and passed over (LedUnchosen, OR-5440): not led, and never filling the four either; still the
   // aim's way where it is one.
   passed?: true;
@@ -392,13 +393,13 @@ export class Promotion {
   // Led plain for one reason: that it is the way on (AimContinuity.townward), a bed (EmptyBelow), a snare's safe act
   // (SnareRound).
   static ledFor(c: Candidate, why: Why): Promoted { return this.promoted(c, why, [why]); }
-  // Where nothing is led with, the ways on, two at most, by the order the quiet row keeps (the way the aim goes, a way
-  // the lines name, one not yet taken, then the rest): a gallery with nothing more to do in it had shown nothing at
-  // all, and the way up was only under Go… (round 7, both players).
+  // Where nothing is led with, the ways on, two at most, one not led and taken from here already first, then by the
+  // order the quiet row keeps (the way the aim goes, a way the lines name, one not yet taken, then the rest): a gallery
+  // with nothing more to do in it had shown nothing at all, and the way up was only under Go… (round 7, both players).
   private static bare(cands: Candidate[]): Promoted[] {
     return cands.filter(c => !c.barred && !c.held && (c.kind === 'way' || c.kind === 'travel'))
-      .sort((a, b) => this.placed(a) - this.placed(b) || a.order - b.order).slice(0, 2)
-      .map(c => this.promoted(c, 'way', ['way']));
+      .sort((a, b) => Number(!!a.taken) - Number(!!b.taken) || this.placed(a) - this.placed(b) || a.order - b.order)
+      .slice(0, 2).map(c => this.promoted(c, 'way', ['way']));
   }
   // Of what is led with, the one that carries the followed aim on, where any does: the first of the aim's, as ranked
   // (the owner's play of 11 November: exactly one prominent choice is the truthful continuation of the aim followed,

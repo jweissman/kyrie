@@ -480,10 +480,15 @@ Feature: Aims and the gold thread
     In: World › Gold to the deep
     Test: leads the Spectrum's walk to the stair under the fallen stones, and to a fight below it
 
-  Scenario: says what stands, never gold, once the sister's cloak-pin is found and nothing is followed
+  Scenario: goes on into what the sister's cloak-pin tells of, once it is found, and says that the aim is met
     Spec: test/features/world/gold-past-the-errand.pin.test.ts
     In: World › Gold past the errand
-    Test: says what stands, never gold, once the sister's cloak-pin is found and nothing is followed
+    Test: goes on into what the sister's cloak-pin tells of, once it is found, and says that the aim is met
+
+  Scenario: is said to be met alone where it opened none, and no other is followed for the player
+    Spec: test/small/aim-met-said.test.ts
+    In: an aim met
+    Test: is said to be met alone where it opened none, and no other is followed for the player
 
   Scenario: claims no seasoning nor want of a healer the world does not bear out, back at the shrine
     Spec: test/features/world/gold-to-help.pin.test.ts
