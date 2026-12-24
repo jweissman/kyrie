@@ -7,6 +7,7 @@ import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
 import { AimMeans } from './aim-means';
+import { AimWords } from './aim-words';
 import { CompanySenses } from './company-senses';
 import { Passages } from './passages';
 import { PlayerRevision } from './player-revision';
@@ -84,6 +85,12 @@ export class AimLeading {
     const within = this.within(campaign, stand, def);
     // The aim's place shut to the company, and what would open it to be had: that first (AimMeans.unshut, OR-172).
     const unshut = AimMeans.unshut(campaign, stand, def, named);
+    // A promise is kept by the deed it names, not with whoever it was made to, who was there to hear it: the way back
+    // to them is no step (OR-8125: in Quillet, promised the seven names cast on the bell, Maudlin Greave's cottage had
+    // been gold from the inn the company had come from it to, and there nothing bore on the aim).
+    if (AimWords.promised(def)) {
+      return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'here', next: [stand.here] };
+    }
     const among = this.among(campaign, stand, this.addressed(campaign, def, named));
     if (!among && !this.entered(campaign, stand, named)) {
       return unshut ?? within ?? AimMeans.lead(campaign, def, named) ?? { aim, source: 'toward', next: [...named] };

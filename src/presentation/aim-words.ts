@@ -83,7 +83,7 @@ export class AimWords {
   // Where someone keeps, as their author set them (CompanySenses.kept).
   private static kept(world: World, id: string): string | undefined { return CompanySenses.kept(world.module, id); }
   // Whether the aim is a promise the company made (see Promises.lower).
-  private static promised(o: Objective): boolean {
+  static promised(o: Objective): boolean {
     let made = false;
     ModuleWriter.conditionCalls(o.when, call => { made ||= call.name === 'promiseMade'; return call; });
     return made;
