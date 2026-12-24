@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.9.1: a staging may ask for any situation that fits, by its order, its stakes and its ground (`Stage snag "…" of any complication about belonging on lake at hut`; `StagingSpec.any`), made one by name once its host has picked (`StagingRoles.named`); and a script's front matter says what it needs of where it stands, by kind (`bound: home (the house, a place), snag (a complication of belonging)`; `SceneSockets`, `Socket`), and which kind of brick it is (`order:`, `stakes:`; `Brick`).
 - 0.9.0: a Mercy perk may let its holder do an act of the fight's by its id (`Grant second_wind.`) and throw again the 1s of their d20s (`Reroll ones.`): two more of `PerkVerb`, which a reader of a perk's rules has to answer.
 - 0.8.6: whether so many minutes at a place go into the dark with something about there that comes only by night, by its own rule (`Goers.abroad`), its fortune for the night never told.
 - 0.8.5: words are said to the one who plays by who stands in each of their places (`SecondPerson`: a mark where they stand, worded once as "you", "your" and "yourself", the verb with it; `ObservationText.read` and `ActionParts.account` take `you`, an entity's id), and an entity is found by whose body it has (`EntityIndex.bodied`).

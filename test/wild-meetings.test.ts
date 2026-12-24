@@ -39,6 +39,10 @@ class Wild {
     lines: { heard: ['who brings in the fish', 'the lines are parted'], acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
       'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
       'Tell {who} about the stake'], after: /I was too angry/, left: /waits for word of the fishing lines/ },
+    // What turns the market's man is the brick his staging drew: of those there are, the scarf (OR-11110).
+    tokens: { heard: ['who minds the market', 'the market\'s man found nobody'], acts: ['Ask {who} what the market\'s man wants',
+      'Talk to the market\'s man', 'Ask the market\'s man who knitted', 'Show the market\'s man the scarf'],
+    after: /Lead tokens hang by the door/, left: /market's man still sits at/ },
     dish: { heard: ['where the flour comes from', 'the second rim is off'], acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
       after: /a cart has come into the yard/, left: /wheel still stands idle/ },
     peat: { heard: ['whether anyone is missing', 'the man in the peat is a stranger'], acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
@@ -84,7 +88,9 @@ class Wild {
     GeneratedWorld.put(s, RegionTracts.id(cell));
     await t.play('Wait a while', ways[0]!);
     // The story is no part of the world until they come to it, and the command that comes there says it came in.
-    expect(EventDelta.of(s.campaign.history.at(-1)!).installed).toEqual([expect.stringMatching(new RegExp(`${story}$`))]);
+    // (With it comes the brick its staging drew for a socket, the staging's own name first: OR-11110.)
+    const [came, ...held] = EventDelta.of(s.campaign.history.at(-1)!).installed!;
+    expect([came!.endsWith(story), held.filter(x => !x.startsWith(came!))]).toEqual([true, []]);
     await t.play(...ways.slice(1));
     expect(s.campaign.world.one('at', 'party')).toBe(`region__${home}`);
     // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
@@ -225,6 +231,7 @@ describe('somebody living by a lake', () => {
   it('is come to, asked, and helped: the lamp', () => Wild.helped('lamp', hut), 30000);
   it('is come to, asked, and helped: the bell', () => Wild.helped('bell', hut), 30000);
   it('is come to, asked, and helped: the lines', () => Wild.helped('lines', hut), 30000);
+  it('is come to, asked, and helped: the false tokens', () => Wild.helped('tokens', hut), 30000);
 });
 
 // The land's second chain, written as data alone (OR-10482): a mill on a river, come to the same way.

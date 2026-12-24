@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ModuleParser, ModuleSource, type Parts } from 'kyr-lang';
 import picayunes from '../../data/generation/wild/picayunes.json';
-import type { BundleManifest } from '../../src/campaign/module-bundle';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { StagedSituations } from '../../src/campaign/staged-situations';
 import { KyrLint } from '../../src/cli/kyr-lint';
 import { ElementDeclarations } from '../../src/world/element-declarations';
@@ -143,8 +143,8 @@ describe('a chain of elements read as data', () => {
   it('stages only what the library has, its roles as their own manifests say them', async () => {
     expect(Object.keys(picayunes.stages).length).toBeGreaterThan(2);
     for (const [id, stage] of Object.entries(picayunes.stages)) {
-      const m = await Bun.file(StagedSituations.path(id)).json() as BundleManifest;
-      const { imports, types, at, drawn, optional } = StagedSituations.roles(m);
+      const { manifest } = (await StagedSituations.manifest(id, NodeBundleSource.shared))!;
+      const { imports, types, at, drawn, optional } = StagedSituations.roles(manifest);
       expect([id, at, types, drawn, optional]).toEqual([id, stage.at, { party: 'group', ...stage.roles }, [],
         stage.optional]);
       expect([id, [...imports].sort()]).toEqual([id, Object.keys(types).sort()]);

@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { type Change, type Module, WorldMade } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
-import type { BundleManifest } from '../campaign/module-bundle';
+import { BundleManifests } from '../campaign/bundle-manifests';
 import { ModuleExports } from '../campaign/module-exports';
 import { WhySources, type SourceLine } from './why-sources';
 import { WhyWriter } from './why-writer';
@@ -88,7 +88,7 @@ export class WhyDependents {
       for (const [local, ref] of Object.entries(r.imports ?? {})) {
         const [from, name] = ref.split('.'), exporter = requests.find(x => x.id === from);
         if (!exporter || !name) { continue; }
-        const manifest = JSON.parse(await sources!.source.read(exporter.bundle)) as BundleManifest;
+        const manifest = await BundleManifests.read(exporter.bundle, sources!.source);
         if (`${from}__${ModuleExports.locals(manifest.exports)[name]}` === id) { out.push(`${r.id}'s ${local} (${ref})`); }
       }
     }

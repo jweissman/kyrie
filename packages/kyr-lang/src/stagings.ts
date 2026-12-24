@@ -18,6 +18,9 @@ export interface StagingSpec {
   id: string; title: string; of: string; at: string; bindings: Record<string, string>; given: Record<string, string>;
   conditions?: Record<string, Predicate>; found?: Record<string, string>; when?: Predicate; span?: Span;
   written?: Call[];
+  // any: no situation named, but a brick of the library of an order, for what is at stake and the ground: which one is
+  // drawn as the module that asks is installed, by the staging's identity (Bricks), and `of` is then its.
+  any?: { order: string; about?: string; on?: string };
 }
 interface StagePart { call?: Call; role?: string; condition?: Predicate; found?: string; key?: string; value?: string }
 
@@ -31,6 +34,7 @@ interface StagePart { call?: Call; role?: string; condition?: Predicate; found?:
 //     due bound to secondDay() and hour(clock) >= 17.
 //     Given terrain "marsh".
 //   }
+// Or it asks for any that fits (Stage trouble "a trouble at the hut" of any situation about livelihood on lake at hut).
 // One that says when (at green when told(sount, party)) is not there from the start: it comes into the world after the
 // command that makes that so, and that command's result says it was brought in (AwaitedStagings; OR-10481).
 // A role bound to a variable (at hall when at(?who, hall) and owes(?who, party) { guest bound to ?who. }) is whoever or
@@ -43,6 +47,7 @@ interface StagePart { call?: Call; role?: string; condition?: Predicate; found?:
 // situation after it (StagedSituations).
 export class Stagings {
   static readonly actions = { Stage: Stagings.parse, StageHead: Stagings.head, StageOf: Stagings.of,
+    StageWhich_any: Stagings.any, StageWhich_named: Stagings.named, StageAbout: Stagings.word, StageOn: Stagings.word,
     StageAt: Stagings.at, StageWhen: Stagings.awaited, StageBody: Stagings.body,
     StageBinding_name: Stagings.binding, StageBinding_found: Stagings.foundBy, FoundBinding: Stagings.variable,
     StageBinding_condition: Stagings.condition, ConditionBinding: Stagings.holds, StageGiven: Stagings.given };
@@ -56,11 +61,21 @@ export class Stagings {
   static head(id: Node, title: Node, of: Node) {
     return { id: id.sourceString, title: Stagings.ast(title) as string, ...Stagings.ast(of) as object };
   }
-  // StageOf = "of" ident StageAt
-  static of(_of: Node, situation: Node, at: Node) {
+  // StageOf = "of" StageWhich StageAt
+  static of(_of: Node, which: Node, at: Node) {
     const { place, ...begun } = Stagings.ast(at) as { place: Call; when?: Predicate };
-    return { of: situation.sourceString, at: place.args[0]!, place, ...begun };
+    return { ...Stagings.ast(which) as Pick<StagingSpec, 'of' | 'any'>, at: place.args[0]!, place, ...begun };
   }
+  // StageWhich_any = "any" ident StageAbout? StageOn?
+  static any(_any: Node, order: Node, about: Node, on: Node): Pick<StagingSpec, 'of' | 'any'> {
+    const [stake] = about.children, [ground] = on.children;
+    return { of: 'any', any: { order: order.sourceString, ...stake ? { about: Stagings.ast(stake) as string } : {},
+      ...ground ? { on: Stagings.ast(ground) as string } : {} } };
+  }
+  // StageWhich_named = ident
+  static named(situation: Node): Pick<StagingSpec, 'of' | 'any'> { return { of: situation.sourceString }; }
+  // StageAbout = "about" ident, StageOn = "on" ident
+  static word(_said: Node, word: Node): string { return word.sourceString; }
   // StageAt = "at" ident StageWhen?
   static at(word: Node, place: Node, when: Node): { place: Call; when?: Predicate } {
     const [begun] = when.children;

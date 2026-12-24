@@ -105,6 +105,7 @@ export { SceneLowering, type LoweredScene, type SceneCounts, type SceneLowered, 
 } from './scene-lowering';
 export { SceneModules, type SceneReader } from './scene-modules';
 export { SceneNames } from './scene-names';
+export { SceneSockets, type Brick, type Socket } from './scene-sockets';
 export { SceneTold, type Told } from './scene-told';
 export { SceneScript } from './scene-script';
 export type { Beat, PageKind, PersonaParts, PersonaWritten, SceneAct, SceneFile, ScenePage, Seam, SeamKind

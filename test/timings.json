@@ -2481,7 +2481,7 @@
     "test/wild-boar.test.ts": 10769,
     "test/wild-country.test.ts": 23701,
     "test/wild-features.test.ts": 32797,
-    "test/wild-meetings.test.ts": 48000,
+    "test/wild-meetings.test.ts": 53000,
     "test/windfall-placed.test.ts": 13140,
     "test/windfall.test.ts": 20210,
     "test/winter-in-carth-callings.test.ts": 15733,
@@ -2750,6 +2750,7 @@
     "test/small/perks-read.test.ts": 3400,
     "test/small/perks-in-a-fight.test.ts": 1860,
     "test/small/walker-warned-off.test.ts": 1255,
-    "test/small/aim-besides.test.ts": 900
+    "test/small/aim-besides.test.ts": 900,
+    "test/small/bricks.test.ts": 3100
   }
 }

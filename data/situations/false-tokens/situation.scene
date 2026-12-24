@@ -1,0 +1,75 @@
+---
+id: false-tokens
+title: The false tokens
+order: situation
+stakes: livelihood, legitimacy
+unclocked: the market's man may search no house, and sits there until somebody talks
+bound: home (the house, a place), keeper (the keeper), near (somebody in the town, or nobody), snag (a complication of belonging)
+cast: against (the market's man)
+flags: named, buried, aside, unsettled
+facts: tokens told ({keeper} casts false market tokens for farms that cannot pay for a stall.), stalls kept (The market's man went home from {keeper}'s with no name. Nine farms still have their stalls.), stalls lost (The market has shut {keeper}'s lead-pot. Nine farms have lost their stalls.)
+---
+// From Quittance's Mark-Forger: somebody makes a false mark for people who cannot pay for a true one, and the man paid
+// to find the maker sits within earshot. What might turn him is the complication's to say (snag).
+## Glossary
+you know who casts them: knows(you, tokens_told)
+the maker is named: named(keeper)
+the tokens are buried: buried(keeper)
+the farms keep their stalls: buried(keeper) or aside(against)
+it is settled: named(keeper) or buried(keeper) or aside(against)
+it is open: not named(keeper) and not buried(keeper) and not aside(against)
+the market's man is gone: not at(against, home)
+you have gone: knows(you, tokens_told) and not at(you, home)
+it is left open: unsettled(keeper)
+---
+## Stakes
+THE TOKENS: The false tokens (at home)
+    maker: who casts the tokens; of keeper; resolved when you know who casts them
+    core search: the market's man at the door; of the market's man; after maker; resolved when it is settled
+    turn: you know who casts the tokens; when you know who casts them
+    done when it is settled or it is left open
+    left: The market's man still sits at {keeper}'s door.; toward home
+---
+## Cast
+THE MARKET'S MAN: the market's man, a man in a good coat with a magnifying glass (at home)
+    a human; he; peaceable; grim
+    seen when it is open: The market's man sits by the door, turning a lead token under his glass. The bill beside him says TEN COINS FOR THE MAKER OF THESE.
+---
+SCENE THE DOOR at home
+[as feature] [when the maker is named] *The lead-pot by the door has a seal on it in red wax.*
+[as feature] [when the farms keep their stalls] *Lead tokens hang by the door on a string, nine of them.*
+* Rake ash over the tokens while the market's man looks at the road [stealth against his eyes 12; when it is open and you know who casts them; 5 minutes]
+    success: *He looks into the hearth, finds ash, and walks back to town.* (the tokens are buried)
+    failure: *He is standing behind you. He picks a token out of the ash.* (the maker is named)
+---
+SCENE AT THE POT with keeper
+> [once] [when it is open] Ask {keeper} what the market's man wants
+KEEPER. Me. A stall costs four coins. Nine farms have not got four coins.
+(you know who casts them)
+> [once] [when the farms keep their stalls] Tell {keeper} the market's man has gone
+KEEPER. Then there will be nine stalls. Take some bread.
+(+2 rations)
+> [once] [when the maker is named] Ask {keeper} about the seal
+KEEPER. I have other work. The farms had only the stalls.
+---
+SCENE UNDER THE GLASS with against
+> [when it is open and you know who casts them] Tell the market's man that {keeper} casts them
+*He counts ten coins into your hand, and goes in without knocking.*
+(+10 gold) (the maker is named)
+---
+SCENE IN TOWN with near
+> [when the farms keep their stalls] [if you have yet to tell near of stalls kept] Tell {near} the market's man found nobody
+NEAR. Good. I buy my eggs at two of those stalls.
+(you tell near of stalls kept)
+> [when the maker is named] [if you have yet to tell near of stalls lost] Tell {near} that {keeper}'s lead-pot is shut
+NEAR. Then eggs will be six coins.
+(you tell near of stalls lost)
+---
+EVENT kept at home when the farms keep their stalls
+(the market's man is gone) (the shops hear of stalls kept) (near will hear of stalls kept from you)
+---
+EVENT lost at home when the maker is named
+(the market's man is gone) (the shops hear of stalls lost) (near will hear of stalls lost from you)
+---
+EVENT gone when you have gone and it is open
+(it is left open)

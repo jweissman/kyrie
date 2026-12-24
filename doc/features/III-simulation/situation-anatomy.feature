@@ -56,3 +56,15 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; Stage and its roles (OR-2152), the land's stories (OR-10375); a table of stakes as its index
       (OR-9689)
     When: M22-beta, World
+
+  @OR-11110
+  Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
+    Spec: test/small/bricks.test.ts
+    In: a brick
+    Test: has its socket filled by a complication, which ends it another way and leaves its own mark
+
+  @OR-11111
+  Scenario: A brick distilled from an adventure is heard of in a generated country, come to, and ended (OR-11111)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living by a lake
+    Test: is come to, asked, and helped: the false tokens

@@ -16,7 +16,7 @@ import { ModuleCanon } from './module-canon';
 import { FictionalTime } from '../time/fictional-time';
 import { ManifestEntries, Realiser, type Realised, type ManifestEntry } from '../ports/realiser';
 import { ModuleExports, type ExportEntry } from './module-exports';
-import { ModuleFiles } from './module-files';
+import { ModuleFiles } from './module-files'; import { BundleManifests } from './bundle-manifests';
 import { StandardRules } from './standard-rules'; import { ModuleSymbols } from './module-symbols';
 import { ActionBinding } from './action-binding';
 import { StoryCasts } from './story-casts'; import { PendingPlacements } from './pending-placements';
@@ -81,7 +81,8 @@ export interface CampaignManifest {
 // A module manifest: the Kyr source files it consists of, the rule modules it is written against, what it imports
 // and exports, and optional DEEM generation. Every region, site, situation and institution is such a module.
 export interface BundleManifest {
-  roles?: Record<string, RoleContract>;
+  // at: the role the place a staging is at binds, where a situation's places are more than one (StagedSituations).
+  roles?: Record<string, RoleContract>; at?: string;
   version: 1; source: string | string[]; rules: string | string[]; globals?: string[]; imports?: string[];
   // Beside a source file, what a generator declared for it as values (ModuleSource), by the file's name: lowered into
   // its module where it stands, never parsed (AX-04, generated-ir.md).
@@ -101,6 +102,8 @@ export interface BundleManifest {
   experience?: number;
   // Why a going-on keeps no clock, when it keeps none: it waits on the company, and grows no worse for it (PT-29).
   unclocked?: string;
+  // A brick of the library (Bricks): its order, and what is at stake in it.
+  order?: string; stakes?: string[];
   // A region's land, for its map (see LandChart): its own ids, which installing it prefixes.
   chart?: import('kyr-lang').LandChart;
 }
@@ -322,7 +325,7 @@ export class ModuleBundle {
   // Reads and parses a module's files ahead of its loading (a country while its protagonist is chosen), one file at a
   // time with a pause between, so that whatever else is asked meanwhile is answered; its loading then finds them.
   static async warm(context: VocabularyContext, path: string, source: BundleSource): Promise<void> {
-    const manifest = JSON.parse(await source.read(path)) as BundleManifest;
+    const manifest = await BundleManifests.read(path, source);
     const { situations, rules } = await StandardRules.paths(manifest, path, source);
     await this.read(context, [...situations, ...rules], source, { own: situations.length,
       values: await this.sources(manifest, path, source) });
@@ -332,7 +335,7 @@ export class ModuleBundle {
   // the kinds of the files before it put in for it alone, so a country never gone to leaves none behind.
   static async prepare(context: VocabularyContext, path: string, source: BundleSource): Promise<void> {
     const local = context.fork();
-    const manifest = JSON.parse(await source.read(path)) as BundleManifest;
+    const manifest = await BundleManifests.read(path, source);
     const { situations, rules } = await StandardRules.paths(manifest, path, source), read: Ahead[] = [];
     // Its scene scripts lowered first, as its loading lowers them (ModuleFiles.scenes): read raw, a script had parsed
     // as nothing, and the journey to it had lowered and parsed them all cold (test/prepared-toward, OR-8672).
@@ -419,7 +422,7 @@ export class ModuleBundle {
     unbound?: boolean;
   }, source: BundleSource): Promise<ModuleDraft> {
     if (!/^[A-Za-z][A-Za-z0-9-]*$/.test(request.id)) { throw new Error('Invalid module installation ID'); }
-    const path = source.resolve(request.bundle), manifest = JSON.parse(await source.read(path)) as BundleManifest;
+    const path = source.resolve(request.bundle), manifest = await BundleManifests.read(path, source);
     ModuleBundle.check(manifest);
     const canon = ModuleCanon.is(path, source) ? undefined : await ModuleCanon.declarations(source, options.vocabulary);
     // Its own files first, each read among every kind they declare (see `own`), and then the shared rules; or its own
@@ -428,7 +431,7 @@ export class ModuleBundle {
     const ruleSources = rules.map(f => ({ file: f.path, module: this.uncopied(options.vocabulary.fork(), f) }));
     const vocabulary = options.vocabulary.withRuleSources(ruleSources);
     const { key, kept, mine, sources, read } = await this.reading(vocabulary, own, rules, { manifest, path, source });
-    const host = ModuleExtension.of(request, options);
+    const host = ModuleExtension.of(request, options), id = host?.record.id ?? request.id;
     const seed = host?.record.seed ?? this.seeded(options.seed, kept?.id ?? mine[0]!.id, request);
     const generated = { ...this.generated(manifest, texts.slice(-2) as [string, string], seed,
       StoryCasts.context(manifest, request, { names: options.names, now: options.elapsed })),
@@ -443,7 +446,7 @@ export class ModuleBundle {
     const told = made.told;
     // Each act it names bound among its own and the shared rules', or refused where it was written (OR-7968).
     ModuleBundle.sized(composed, options.party); ActionBinding.of(request.id, host, composed, combined);
-    const staged = await StagedSituations.read(composed, source, own, { manifest, rules: combined });
+    const staged = await StagedSituations.read(composed, source, own, { manifest, rules: combined, seed, id });
     // What it names of the canon is given it, and bound as the world's own (see ModuleCanon).
     const given = ModuleCanon.give(composed, manifest.canon ?? [], canon, path);
     const bound = given.length ? { ...manifest, globals: [...manifest.globals ?? [], ...given] } : manifest;
@@ -462,7 +465,7 @@ export class ModuleBundle {
         host ? options.installed?.filter(m => m !== host.record) : options.installed, instance.module);
       // What its stagings are bound to is exported for them, a relation bound as a role among it (KX-03).
       const exports = StagedSituations.exports(ModuleExports.locals(manifest.exports), staged);
-      draft = new ModuleNamespace(instance, combined, { id: host?.record.id ?? request.id, seed, imports,
+      draft = new ModuleNamespace(instance, combined, { id, seed, imports,
         globals: bound.globals ?? [], exports, kinds: options.kinds }).draft();
       ModuleExtension.drafted(draft, { host, rolled: rolled.n, compiled: instance.module, own: composed, request });
       ModuleSymbols.prepare(draft, { id: draft.id, context: vocabulary, imports, source, module: instance.module,

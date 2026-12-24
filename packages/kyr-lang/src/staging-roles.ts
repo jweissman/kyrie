@@ -20,6 +20,22 @@ export class StagingRoles {
     return { ...roles.imports.includes('party') ? { party: 'party' } : {},
       ...roles.at ? { [roles.at]: spec.at } : {}, ...spec.bindings };
   }
+  // A staging that asks for any that fits, given the one it is to be (of, its roles): its roles bound to what it binds
+  // or, where it does not say, to the module's own of that name and type, and what that one has no role for let go; or
+  // the role nothing fills.
+  static named(module: Module, spec: StagingSpec, of: string, roles: SituationRoles): StagingSpec | string {
+    const named = { ...spec }, sought = spec.found ?? {};
+    const bindings: Record<string, string> = {}, found: Record<string, string> = {};
+    delete named.any; delete named.found;
+    for (const role of roles.imports.filter(r => r !== 'party' && r !== roles.at)) {
+      const own = module.entities.find(e => e.id === role)?.type ?? this.word(role, module);
+      if (spec.bindings[role]) { bindings[role] = spec.bindings[role]; }
+      else if (sought[role]) { found[role] = sought[role]; }
+      else if (own && own === roles.types[role]) { bindings[role] = role; }
+      else if (!roles.optional?.includes(role)) { return role; }
+    }
+    return { ...named, of, bindings, ...Object.keys(found).length ? { found } : {} };
+  }
   // The first thing wrong with a staging, as Kyr says it, or nothing.
   static wrong(module: Module, spec: StagingSpec, roles: SituationRoles): string | undefined {
     const bound = this.bindings(spec, roles);

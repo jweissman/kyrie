@@ -117,6 +117,20 @@
     On discuss { Assert knows(actor, {e}_told). }
   }
   Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
+--- fisherman_story tokens
+  // From Quittance's Mark-Forger: lead cast for net weights, and for market tokens. What may turn the market's man is
+  // drawn for the staging, from the table of bricks (OR-11110).
+  Stage {e}_tokens "the false tokens" of false-tokens at {hut} when been(party, {lakeside}) {
+    keeper bound to {e}.
+    near bound to {innkeeper}.
+  }
+  Entity {e}_told: fact "The market's man went out to {name}'s on the {water}, and he is still there.".
+  Initially Assert leadsTo({e}_told, {hut}).
+  Topic {e}_word with {innkeeper} "Ask {{innkeeper}} who minds the market" when toldMatter({innkeeper}, actor) and not been(party, {hut}) once {
+    Says "'Nobody,' says {{innkeeper}}. 'Its man is out at {name}'s on the {water}, with his glass.'".
+    On discuss { Assert knows(actor, {e}_told). }
+  }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "{{e}_told}".
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
 --- mill
