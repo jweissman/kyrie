@@ -9,6 +9,7 @@ import { Guarded } from './guarded';
 import { VisitedPlaces } from './visited-places';
 import { CompanySenses } from './company-senses';
 import { CompanyLight } from './company-light';
+import { LedAgain } from './led-again';
 import type { CompanyRecall } from './company-recall';
 import { Engaged } from './engaged';
 import type { Glance } from './glance-types';
@@ -56,7 +57,10 @@ export class LeadsOn {
     // Nor into the dark with nothing to see by (a lone warrior's candle had burned out in the ore pass: the gold led
     // out to the adit's mouth, and there the page led on into the dark again, five times over: the led lives' reading).
     const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p))
-      || !!CompanyLight.of(campaign, screen).dark?.has(on[0]!);
+      || !!CompanyLight.of(campaign, screen).dark?.has(on[0]!)
+      // Nor past a place whose own page said that what the aim waits on past it is beyond the company
+      // (LedAgain.stopped).
+      || on.some(p => LedAgain.of(campaign).stopped(p)?.held);
     return choice && !held ? { on: new Map([[choice, said]]),
       legs: { [choice]: on.length - (walk ? on.indexOf(walk) : 0) } } : {};
   }
