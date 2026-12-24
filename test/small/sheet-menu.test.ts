@@ -7,6 +7,7 @@ import { MenuModel } from '../../src/frame/menu-model';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { SheetMenu, type SheetPage } from '../../src/frame/sheet-menu';
 import { CharacterPage } from '../../web/reader/character-page';
+import { ReaderKeys } from '../../web/reader/reader-keys';
 import { SheetRows } from '../../web/reader/sheet-rows';
 import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
 import { Glanced } from '../support/glanced';
@@ -94,5 +95,19 @@ describe('the sheet\'s menu', () => {
     const fixed = carries.rows.length - carries.list!;
     const turned = [0, 1].map(page => ZxScreen.paged(zx, { per: 4, page, fixed }));
     expect(turned.every(p => p.rows.at(-1)!.id === SheetMenu.scene.id && p.rows.length <= 6)).toBe(true);
+  });
+  // C, then I, had put the character away and shown the place: I is what they carry, whichever page is open.
+  it('turns to what they carry by I from any page of theirs, and puts it away by I again', () => {
+    const state: Record<string, unknown> = { phase: 'play', view: 'company', frame: { screen: {} }, keyed: false };
+    const app = { state, setState: (s: object) => { Object.assign(state, s); }, show: () => { state.view = 'here'; } };
+    const g = globalThis as { document?: unknown }, before = g.document;
+    g.document = { querySelector: () => null, querySelectorAll: () => [], activeElement: null,
+      documentElement: { dataset: {} } };
+    const pressed = [1, 2].map(() => {
+      new ReaderKeys(app as never).press({ key: 'i', target: null, preventDefault: () => undefined } as never);
+      return [state.view, state.sheet];
+    });
+    g.document = before;
+    expect(pressed).toEqual([['company', 'carries'], ['here', 'carries']]);
   });
 });
