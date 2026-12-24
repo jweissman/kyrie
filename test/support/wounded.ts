@@ -1,6 +1,7 @@
 import type { Journey } from '../../src/session/journey';
 import type { TickHost } from '../../src/campaign/campaign-tick';
 
+type Hurt = { name: string; state: { hp: number }; base: { maxHp: number } };
 // Hit points set by a spec, written through the store, a lease committed (a record lent lies frozen: OR-10220).
 export class Wounded {
   // A band brought to a wound's edge before it is fought: for a spec whose subject is what comes of the fight won, so
@@ -19,11 +20,10 @@ export class Wounded {
     return [...members];
   }
   // The company's, each as given.
-  static company(campaign: Journey['campaign'], hp: (c: { name: string; state: { hp: number } }) => number): void {
+  static company(campaign: Journey['campaign'], hp: (c: Hurt) => number): void {
     this.set(campaign, [...campaign.readout.partyIds], hp);
   }
-  private static set(campaign: Journey['campaign'], ids: string[],
-    hp: (c: { name: string; state: { hp: number }; base: { maxHp: number } }) => number) {
+  private static set(campaign: Journey['campaign'], ids: string[], hp: (c: Hurt) => number) {
     const lease = (campaign as unknown as TickHost).tickState.creatures.acquire(ids);
     try {
       for (const c of lease.creatures) { c.state.hp = hp(c); }
