@@ -2758,7 +2758,7 @@
     "test/small/mill-led.test.ts": 7600,
     "test/small/mill-round.test.ts": 3700,
     "test/small/mill-endings.test.ts": 7600,
-    "test/small/mill-page-words.test.ts": 3000,
+    "test/small/mill-page-words.test.ts": 7000,
     "test/small/mill-colours.test.ts": 4900,
     "test/small/scene-questions.test.ts": 1200,
     "test/opening-adit.test.ts": 21000,
