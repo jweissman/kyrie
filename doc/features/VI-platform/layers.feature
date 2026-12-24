@@ -391,6 +391,8 @@ Feature: Architecture and layers
     How: acceptance: a retention map beside the performance map (each lifetime, its examples and its bound), and a
       repeated-turn and repeated-expedition heap plateau held by a spec, with retained-object attribution when it
       fails (OR-1740's FinalizationRegistry pin is the first, for one life)
+    Note: The memory lane (OR-9665) answers for this map (28 Dec, DR-385): the country, an installation, the frame and work
+      done ahead, each with its owner and its bound, read over repeated expeditions and a game taken up again
     When: M22-beta, Instruments
 
   @OR-2055 @P2 @requirement
@@ -403,6 +405,8 @@ Feature: Architecture and layers
     How: acceptance: bounded refusals recorded on demand at each boundary (a missing fact, unknown to the player, an
       unmet capability, out of the question's scope, an unchanged dependency), read by the dev oracle and a spec;
       nothing in normal play
+    Note: First case (28 Dec, DR-385), with the crossing (OR-8750): one way not offered is told apart as withheld by a rule of
+      the world, unknown to the player, passed over by the page, or stale when it was sent
     When: M22-beta, Instruments
 
   @OR-2056 @P2 @requirement
@@ -414,6 +418,8 @@ Feature: Architecture and layers
     How: acceptance: for each optional instrument, three properties held by a spec: it contributes no controls, its
       projection is not computed, its dependencies need not be installed (the owner's ruling that a life begins with
       nothing)
+    Note: First case (28 Dec, DR-385), with OR-8471: the allotment society's vote run with one optional instrument left out,
+      the three properties held
     When: M22-beta, Instruments
 
   @OR-2241 @P2 @requirement
