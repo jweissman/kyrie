@@ -32,6 +32,9 @@ describe('Interface › Your notes, your encyclopedia', () => {
       ['word', ['At the inn at Lowmouth']]]);
     expect(Notebook.all(notes).find(n => n.id === 'bask')?.facts).toEqual([{ text: 'Bask sells salt by the green.',
       how: 'Bask told you' }]);
+    // The line under a title begins with a word, never with the stop its title ended at.
+    const dark = Notebook.of(screen({ aims: [{ id: 'light', text: 'Pitch dark. Make a light.', followed: true }] } as never));
+    expect(Notebook.all(dark)[0]).toMatchObject({ title: 'Pitch dark', say: 'Make a light.' });
     // Nothing learned, nothing set down.
     expect(Notebook.of(screen({ objectives: [], aims: [], knowledge: [] })).groups).toEqual([]);
   });

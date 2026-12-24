@@ -112,7 +112,7 @@ export class Notebook {
   }
   // The words after a title, as a line under it: "At the inn at Lowmouth" heads "Cyril, a pedlar, is looking…".
   private static rest(text: string, title: string): string | undefined {
-    const rest = text.slice(title.length).replace(/^[\s,;:—–-]+/, '').trim();
-    return rest && rest !== '.' ? Words.upper(rest) : undefined;
+    const rest = text.slice(title.length).replace(/^[\s.!?,;:—–-]+/, '').trim();
+    return rest ? Words.upper(rest) : undefined;
   }
 }
