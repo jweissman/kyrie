@@ -83,18 +83,24 @@ export class RegionMeetings {
       .sort((a, b) => a.d - b.d)[0]?.s;
   }
   private static write(region: Region, m: Meeting): string[] {
-    const land = RegionGeography.atlas(region).land, W = land.width, id = `wm${m.cell}`;
-    const draw = new Draw(`${RegionKey.of(region)}:meeting:${m.cell}:who`), she = draw.chance(0.5);
-    const town = [...region.settlements].filter(s => s.cell !== undefined)
-      .sort((a, b) => Terrain.distance(land, a.cell!, m.cell) - Terrain.distance(land, b.cell!, m.cell))[0];
-    const values: Record<string, string> = { m: id, tract: RegionTracts.id(m.cell), folk: region.ancestry,
-      town: town?.name ?? region.name, he: she ? 'she' : 'he', his: she ? 'her' : 'his', him: she ? 'her' : 'him' };
-    if (m.lead) {
-      const at = m.lead.site.cell!;
-      Object.assign(values, { site: m.lead.site.id, seen: RegionSites.seenAs(m.lead, region),
-        toward: Vantage.bearing(at % W - m.cell % W, Math.floor(at / W) - Math.floor(m.cell / W)) });
-    }
+    const she = new Draw(`${RegionKey.of(region)}:meeting:${m.cell}:who`).chance(0.5);
+    const values = { m: `wm${m.cell}`, tract: RegionTracts.id(m.cell), ...this.who(region, m.cell, she),
+      ...m.lead ? this.toward(region, m.cell, m.lead) : {} };
     const base = this.template.sections.filter(s => s.group === 'base');
     return KyrTemplates.declared([...base, m.section].flatMap(s => s.lines), values, 'meetings');
+  }
+  // Whoever is met out in the country, on a cell of its land: their people, the town nearest, and he or she.
+  static who(region: Region, cell: number, she: boolean): Record<string, string> {
+    const land = RegionGeography.atlas(region).land;
+    const town = region.settlements.filter(s => s.cell !== undefined)
+      .sort((a, b) => Terrain.distance(land, a.cell!, cell) - Terrain.distance(land, b.cell!, cell))[0];
+    return { folk: region.ancestry, town: town?.name ?? region.name, he: she ? 'she' : 'he', his: she ? 'her' : 'his',
+      him: she ? 'her' : 'him' };
+  }
+  // The site they lead to: its id, how it looks to a stranger, and which way it lies from there.
+  static toward(region: Region, cell: number, lead: Seat): Record<string, string> {
+    const W = RegionGeography.atlas(region).land.width, at = lead.site.cell!;
+    return { site: lead.site.id, seen: RegionSites.seenAs(lead, region),
+      toward: Vantage.bearing(at % W - cell % W, Math.floor(at / W) - Math.floor(cell / W)) };
   }
 }

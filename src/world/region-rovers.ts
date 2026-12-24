@@ -5,9 +5,7 @@ import { Terrain, type Land } from './land/terrain';
 import { KyrTemplates } from './kyr-template';
 import { RegionGeography } from './region-geography';
 import { RegionTracts } from './region-tracts';
-import { RegionSites } from './region-sites';
 import { RegionMeetings } from './region-meetings';
-import { Vantage } from './vantage';
 import type { Region } from './region-writer';
 import { RegionKey } from './region-key';
 import { RegionBorders } from './region-borders';
@@ -82,23 +80,15 @@ export class RegionRovers {
     return busy.every(o => Terrain.distance(land, o, c) >= 2);
   }
   private static write(region: Region, home: number, ranges: number[], away: (c: number) => boolean): string[] {
-    const land = RegionGeography.atlas(region).land, W = land.width, lead = RegionMeetings.lead(region, home);
-    const danger = away(home);
+    const lead = RegionMeetings.lead(region, home), danger = away(home);
     const options = this.template.sections.filter(s => s.group === 'any' && (lead || !s.said.includes('lead'))
       && (danger || !s.said.includes('danger')));
     if (!options.length) { return []; }
     const draw = new Draw(`${RegionKey.of(region)}:rover:${home}`), section = draw.weighted(options.map(o => [o, o.weight] as const));
     // A danger goes about only where it may be met: away from the roads and the towns.
     const where = section.said.includes('danger') ? ranges.filter(away) : ranges, she = draw.chance(0.5);
-    const town = region.settlements.filter(s => s.cell !== undefined)
-      .sort((a, b) => Terrain.distance(land, a.cell!, home) - Terrain.distance(land, b.cell!, home))[0];
-    const values: Record<string, string> = { r: `wr${home}`, home: RegionTracts.id(home), folk: region.ancestry,
-      town: town?.name ?? region.name, he: she ? 'she' : 'he', his: she ? 'her' : 'his', him: she ? 'her' : 'him' };
-    if (lead && section.said.includes('lead')) {
-      const at = lead.site.cell!;
-      Object.assign(values, { site: lead.site.id, seen: RegionSites.seenAs(lead, region),
-        toward: Vantage.bearing(at % W - home % W, Math.floor(at / W) - Math.floor(home / W)) });
-    }
+    const values = { r: `wr${home}`, home: RegionTracts.id(home), ...RegionMeetings.who(region, home, she),
+      ...lead && section.said.includes('lead') ? RegionMeetings.toward(region, home, lead) : {} };
     return [...KyrTemplates.declared(section.lines, values, 'roving'),
       ...where.map(c => this.roams(`wr${home}`, c))];
   }
