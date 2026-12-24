@@ -81,11 +81,11 @@ Three things in this table surprise newcomers:
 into it (`test/small/lang-entry.test.ts`). Others stay behind the extraction gate (DR-012, DR-247); the layers above
 are the boundary they would be cut along.
 
-**What the player reads of the runtime.** Three directories are the runtime's named contracts, each imported by the
+**The runtime's contracts with the player.** Three directories are the runtime's named contracts, each imported by the
 player through its `index.ts` alone, with its exports listed by name in `scripts/player-contract.ts`:
 
-- `src/record`: what a command left (`CampaignEvent`, `ActConsequence`, `CreatureDelta`, `InertAct`, the legs of a
-  journey, the places told).
+- `src/record`: the record of each command (`CampaignEvent`, `ActConsequence`, `CreatureDelta`, `InertAct`, the legs of
+  a journey, the places told).
 - `src/time`: the clock, the calendar, how long an act takes.
 - `src/process`: the campaign's processes as values (ways and their bars, keepers, comings, contested openings, why an
   act is refused). It reads the campaign's view; `record` and `time` stand beneath the campaign and import none of it.
@@ -280,7 +280,7 @@ assault after it (`Engagement`), each further fight is a further part. Any throw
 - compute **`delta = after.delta(before)`** once, the `WorldDelta`;
 - build the event: `ActConsequences.on(...)` for typed consequences, `EventDelta.said(delta)` for the durable
   text and whom it introduced, the visible combat events, the response words;
-- settle what was perceived (`Perceptions.settle`) and what the rules did in answer;
+- settle the perceptions (`Perceptions.settle`) and the rules that answered;
 - hand it to `CommandResult.act`, with the creature stores before and after and `CommandLineage.of(...)`.
 
 ### 3.4 What a command result holds
@@ -543,7 +543,7 @@ refuses if play goes somewhere else.
 | a fight and its rules | `src/battle.ts`, `src/rules/`, `src/tactics.ts`, `src/campaign/encounters.ts` |
 | what a command records | `src/record/`, `src/campaign/command-result.ts`, `act-consequences.ts`, `command-lineage.ts` |
 | the command lifecycle | `src/session/play-session.ts`, `command-coordinator.ts`, `command-carrier.ts`, `open-command.ts` |
-| what the player reads of the runtime | `src/process/`, `src/record/`, `src/time/`, `scripts/player-contract.ts` |
+| the runtime's contracts with the player | `src/process/`, `src/record/`, `src/time/`, `scripts/player-contract.ts` |
 | which four rows lead, and why | `src/presentation/affordances.ts`, `promotion.ts`, `offer.ts`, `glance.ts` |
 | the aim's gold | `src/presentation/aim-lead.ts`, `aim-continuity.ts`, `undertakings.ts`, `src/session/pursuit.ts` |
 | the menu, the focus, the question | `src/frame/menu-tree.ts`, `question-asked.ts`, `src/session/focus.ts`, `session-focus.ts` |

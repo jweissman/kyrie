@@ -180,7 +180,7 @@ Builders dispatch `ci.yml` only.
 | Stage | Jobs |
 |---|---|
 | 1 | `suite`: the `all` lane in 16 shards |
-| 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (what led lives come upon, below); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
+| 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |
 | outside the funnel | `start-shield` (the badge of the start's time); `loops` ([five-loops.ts](../../scripts/five-loops.ts), the five colours over a week; only where `only` names it); `health` (the health page and the exit page, committed to main as health.json, health.md and STATUS.md's head). Windows, never gates. |
@@ -190,10 +190,10 @@ whatever the others do. Other scheduled workflows are [soak.yml](../../.github/w
 each calling's longest life), [contact-sheets.yml](../../.github/workflows/contact-sheets.yml) (09:30 UTC) and
 [haystack-shadow.yml](../../.github/workflows/haystack-shadow.yml) (informational).
 
-### Led lives: what a player would meet
+### Led lives
 
-Three readings play lives by the page's own leads, with no knowledge of the world. What they do not meet, a player does
-not either.
+Three readings play lives by the page's own leads, with no knowledge of the world. Content they never meet, a player
+does not meet either.
 
 | Reading | What it plays | Held by |
 |---|---|---|
@@ -283,11 +283,11 @@ labels.
 
 | Contract | Mechanism |
 |---|---|
-| **The told contract**: what an act's telling says matches what the act did. Its breaches are a change of note left untold, a false state drawn, and a row's promise broken. | [test/support/told-contract.ts](../../test/support/told-contract.ts), walked at every turn by the golden walks, HonestPlayer and GoldRounds. It is held by `test/small/told-contract` and many `*-told` specs, and counted by the quality gate's `told` measure (0). |
+| **The told contract**: what an act's telling says matches the changes the act made. Its breaches are a change of note left untold, a false state drawn, and a row's promise broken. | [test/support/told-contract.ts](../../test/support/told-contract.ts), walked at every turn by the golden walks, HonestPlayer and GoldRounds. It is held by `test/small/told-contract` and many `*-told` specs, and counted by the quality gate's `told` measure (0). |
 | **The gold contract**: with an aim followed, every turn has exactly one of a witnessed gold step, a grave but led step, or a stated frontier. | `GoldRounds.breach` ([test/support/gold-rounds.ts](../../test/support/gold-rounds.ts)), held by `test/small/gold-contract` and `test/gold-rounds*`. |
 | **Client parity**: the page's engine host and the terminal session, given the same commands from one world, offer the same things for the same reasons. | `test/client-parity`, `test/client-parity-fight`, `test/focus-parity`, `test/offer-parity`. The health page reports parity. |
 | **The Atlas census**: every coloured row or likeness has a ground the company has. | [scripts/atlas-census.ts](../../scripts/atlas-census.ts) `[--strict]`, `test/atlas-epistemology` (suite) and `test/small/atlas-grounds`. The nightly's health job runs the strict pass as a window. |
-| **The Atlas's honesty**: a mark led with, pressed, does what it promised. | [scripts/atlas-honesty.ts](../../scripts/atlas-honesty.ts), the night's `honesty` (`atlas-honesty.all`). |
+| **The Atlas's honesty**: a mark led with keeps its promise when pressed. | [scripts/atlas-honesty.ts](../../scripts/atlas-honesty.ts), the night's `honesty` (`atlas-honesty.all`). |
 
 `test/support/told-contract.ts` is one of the hot files that every branch touches. When several branches edit it,
 rebase each later branch onto the earlier branch's head.
@@ -583,7 +583,7 @@ mechanism each has.
 | A row is placed on a real feature; features.json stays in key order | `test/small/register-tickets` |
 | A closure cites its proving spec and answers each clause; no row is "partly" | `test/small/closure-lint`, `register-tickets` |
 | Generated files are never committed; doc links resolve; entry points carry no dates | `test/small/doc-links` |
-| One projection; an act's telling matches what it did; the gold is continuous | the trust contracts (section 4) |
+| One projection; an act's telling matches its changes; the gold is continuous | the trust contracts (section 4) |
 | Colour belongs to indicators; nothing flashes | `test/small/colour-grammar`, `test/small/no-flash` |
 
 ### Enforced in part: know what is not caught
