@@ -1216,7 +1216,16 @@ Feature: Rows, lenses and the frame
   @OR-8545 @P0 @defect
   Scenario: Menu rows are the frame's alone: no quasi-rows on the character sheet
     Wanted: The character sheet draws quasi-menu rows of its own. Menu rows are on every page, embedded by the page's frame; there are no other interactive items, and they are never hidden by a fold or a scroll (as a component: an absurd number of options may scroll within it). Acceptance: no interactive element outside the frame's menu on any page, held by a contact-sheet census and the design-system check (OR-8547) | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/sheet-menu.test.ts
+    In: the sheet's menu
+    Test: is drawn beside a sheet with nothing on it to press, and its way back never scrolled away
+    Status: closed (28 Dec, defects-1228): the character's page, the notes and the log are read, and what is done
+      from them is the engine's own menu (SheetMenu), drawn by the frame beside them and always in view: four rows a
+      page at most with its way back the last, a longer list hinted as one and scrolled in its own room, the company
+      by their faces its rail. No interactive element stands outside the frame's menu and its named places on any
+      page: the contact sheets' census (their stray breach, by test/support/pressable.ts, which names each other
+      thing that may be pressed and why) found none on the pages walked at 1280 and 390, and
+      test/small/page-controls holds the same of the page's source · before: open (13 Dec)
     How: a census of interactive elements outside the frame's menu (scripts/contact-sheet-geometry.ts' row breach, widened); the sheet's own controls made the frame's rows
     When: M22-beta, Game
 
