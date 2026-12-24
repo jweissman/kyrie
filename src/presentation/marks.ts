@@ -85,17 +85,22 @@ export class Marks {
   // Whether a fight is asked before it is begun: one that could be lost, or one in which the one who plays fell in a
   // fight the reckoning played out (DangerSense's mortal; OR-322). The quantity gate's census reads this one rule.
   static asks(r: { danger: string; mortal?: boolean }): boolean {
-    return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal;
+    return this.beyond(r) || !!r.mortal;
   }
-  // A way into a room whose dwellers, drawn out, the company reckons could end it (by its acts: the draw-out's fight
-  // asks) is never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
+  // Whether it is beyond the company: more likely lost than it should risk, however it goes for the one who plays.
+  private static beyond(r: { danger: string }): boolean { return r.danger === 'grave' || r.danger === 'deadly'; }
+  // A way into a room whose dwellers, drawn out, the company reckons beyond it (by its acts: the draw-out's fight) is
+  // never led, as a fight the page asks of is not (OR-412): gone round, or in by the company's own choice. A
   // lone mage of four hit points come over the hills had been led into the robbers' camp, "unvisited", and the
   // forecourt's dead killed her there (OR-2092).
   // A way into a band heard from here that falls on whoever comes in is marked so (heard) and reckoned on its going,
   // but still led: withheld, the aim led back to it from outside, round and round (OR-2761); a ward is led before it.
-  static dreaded(acts: readonly Act[]): boolean {
-    return acts.some(a => a.children?.length ? this.dreaded(a.children)
-      : !!a.command && a.does === 'draw_out' && !!a.reckoned && this.asks(a.reckoned));
+  static dreaded(acts: readonly Act[]): boolean { return this.drawn(acts, r => this.beyond(r)); }
+  // As dreaded, of a fight there that would be asked before it is begun, a hard one too: what a ward is raised before.
+  static braced(acts: readonly Act[]): boolean { return this.drawn(acts, r => this.asks(r)); }
+  private static drawn(acts: readonly Act[], is: (r: NonNullable<Act['reckoned']>) => boolean): boolean {
+    return acts.some(a => a.children?.length ? this.drawn(a.children, is)
+      : !!a.command && a.does === 'draw_out' && !!a.reckoned && is(a.reckoned));
   }
   // An act that meets what is heard in there: drawing it out, or going in to it (a going reckoned: ChoiceFight).
   private static meets(a: Act): boolean {
