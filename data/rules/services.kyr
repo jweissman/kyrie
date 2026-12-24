@@ -57,25 +57,27 @@ Module world_services "Lodging, goods and camping" {
     Result "You fetch water, carry kegs up from the cellar and scrub the long table, and {host} says the bed and supper are yours tonight.".
   }
   // One whose word is good has a bed on it, in place of working for one (Good for It: OR-11094), and owes the house for
-  // the night until it is settled there; a house still owed gives no second.
-  Measure owedBed(group, group).
+  // the night until it is settled there; a house still owed gives no second. That it is owed is a fact beside how much,
+  // so that settling is asked of whoever owes and of nobody else.
+  Relation owesBed(group, group). Measure owedBed(group, group).
   Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
     Description "A night under a roof, to be paid for when you can.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0 and owedBed(host, actor) == 0
+      and serviceOf(service, lodging) and fee(service) > 0 and not owesBed(host, actor)
       and companyHolds(actor, good_for_it).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
-    On success { Set owedBed(host, actor) to fee(service). Retract hungry(actor). Increase nextMeal(actor) by 144.
+    On success { Assert owesBed(host, actor). Set owedBed(host, actor) to fee(service).
+      Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
     Result "{host} puts it on the slate. You eat, and sleep long, under a roof.".
   }
   Action settle_bed(actor: group, host: group, site: place) "Settle with {host} for the bed" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
-      and owedBed(host, actor) >= 1 and quantity(actor, gold) >= owedBed(host, actor).
+      and owesBed(host, actor) and quantity(actor, gold) >= owedBed(host, actor).
     Time 1 minute.
     On success { Decrease quantity(actor, gold) by owedBed(host, actor). Increase quantity(host, gold) by owedBed(host, actor).
-      Set owedBed(host, actor) to 0. }
+      Set owedBed(host, actor) to 0. Retract owesBed(host, actor). }
     Result "{host} wipes the slate clean.".
   }
   Action sing_supper(actor: group, host: group, service: service, site: place) "Sing for your supper at {host}'s" {

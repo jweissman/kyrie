@@ -96,7 +96,8 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // the player's company alone (CreatureFacts), though anyone may be named. Each perk a rule goes by is named here, as
   // it is declared there (test/small/perks-read), and each act or rule that goes by it asks it last.
   Kind perk. Relation holdsPerk(entity, perk).
-  Query companyHolds(c: group, p: perk) means memberOf(?m, c) and awake(?m) and holdsPerk(?m, p).
+  // Who holds it is asked first, so that a company nobody of whom does is not asked again as people join it and sleep.
+  Query companyHolds(c: group, p: perk) means holdsPerk(?m, p) and memberOf(?m, c) and awake(?m).
   Entity iron_gut: perk "Iron Gut". Entity purse_first: perk "Purse First".
   Entity smooth_it_over: perk "Smooth It Over". Entity word_carries: perk "Word Carries".
   Entity dares_a_bout: perk "Challenge". Entity good_for_it: perk "Good for It".
