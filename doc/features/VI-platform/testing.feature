@@ -105,7 +105,8 @@ Feature: Testing instruments
       plan's eager-equal installs)
     Note: First case (28 Dec, DR-385): one short walk's commands played cold and warm, with an Outcome inspected and not, and with
       the start's work done in the background and before the page: the same offers, receipts, world digest and next keyed
-      draw; and a game begun while another's save or preparation is under way is published into by neither
+      draw; and a game begun while another's save or preparation is under way is published into by neither.
+      The last half is held (28 Dec, OR-11012: test/small/keep-failed)
     When: M22-beta, Instruments
 
   @OR-2190 @P2 @requirement

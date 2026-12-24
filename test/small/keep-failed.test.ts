@@ -72,6 +72,30 @@ describe('a game that could not be kept', () => {
     pack.mockRestore();
     expect(said.map(m => m.kind).filter(k => k === 'unkept' || k === 'saved')).toEqual(['unkept', 'saved']);
   });
+  // Work begun for one game never publishes into the next (OR-2052's first case, DR-385): a game left while it was
+  // being packed had been kept over the one begun meanwhile, under that one's place and name.
+  it('left for another while it was being kept, is never kept over the one begun', async () => {
+    const [old, next] = [await Tiny.start(kyr, { horizon: [] }), await Tiny.start(kyr.replaceAll('lane', 'mill'),
+      { horizon: [] })], said: Message[] = [], packed = SaveCodec.pack.bind(SaveCodec);
+    const host = new EngineHost(m => { said.push(m); });
+    (host as unknown as { session: PlaySession }).session = old.session;
+    let go: () => void = () => undefined;
+    const held = new Promise<void>(r => { go = r; });
+    const pack = spyOn(SaveCodec, 'pack').mockImplementationOnce(async text => { await held; return packed(text); });
+    const row = PlayerFrame.of(old.campaign).rows.find(r => /hall/i.test(r.choice.name))!.choice.id;
+    const kept = () => said.filter(m => m.kind === 'saved');
+    try {
+      await host.handle({ kind: 'perform', command: row });
+      for (let i = 0; i < 200 && !pack.mock.calls.length; i++) { await new Promise(r => setTimeout(r, 5)); }
+      host.adopt(next.session);
+      for (let i = 0; i < 200 && !kept().length; i++) { await new Promise(r => setTimeout(r, 5)); }
+      go(); await turns(20); await new Promise(r => setTimeout(r, 40));
+      expect(kept()).toHaveLength(1);
+      // The one begun, where it stands, nothing done in it yet: the one left had gone to the hall.
+      expect(kept()[0]!.summary.where).toBe('The mill');
+      expect(await SaveCodec.unpack(kept()[0]!.save)).toContain('"steps":[]');
+    } finally { pack.mockRestore(); }
+  });
   it('lays its notice over the page taking no tap but its own control\'s', () => {
     const css = readFileSync('web/reader/reader.css', 'utf8');
     expect(css).toMatch(/\.toast \{[^}]*pointer-events: none;/);
