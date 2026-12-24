@@ -161,3 +161,8 @@ Feature: Engagements and warnings
     Spec: test/features/conflict/parley.pin.test.ts
     In: Conflict › A band answered more ways than one
     Test: bargains, outmatched, and lets the company by; a match for the company, warns as before
+
+  Scenario: draws no one out down a drop the company stands under and could not go up by (OR-10951)
+    Spec: test/features/conflict/heard-below.pin.test.ts
+    In: Conflict › A band heard below, reckoned on the way down
+    Test: draws no one out down a drop the company stands under and could not go up by (OR-10951)
