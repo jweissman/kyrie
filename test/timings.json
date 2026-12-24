@@ -1900,6 +1900,7 @@
     "test/small/page-acts.test.ts": 375,
     "test/small/page-commanded.test.ts": 840,
     "test/small/page-controls.test.ts": 17,
+    "test/small/page-read-only.test.ts": 900,
     "test/small/page-slots.test.ts": 11,
     "test/small/page-template-census.test.ts": 367,
     "test/small/page-typed-reads.test.ts": 2500,

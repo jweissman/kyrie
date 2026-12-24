@@ -47,7 +47,7 @@ export class TerminalScene {
     const first = !this.opened && !told && !campaign.history.length;
     this.opened = true;
     const opening = first ? Prologue.of(campaign, screen, Prologue.title(campaign, screen)) : undefined;
-    const leaf = Narrator.leaf(campaign, screen, told, opening?.opening);
+    const leaf = Narrator.shown(campaign, screen, told, opening?.opening);
     return opening ? { ...leaf, prologue: opening.told } : leaf;
   }
   // An act's telling by what came of it, in a conversation as anywhere, as every client tells it (a check's dice are

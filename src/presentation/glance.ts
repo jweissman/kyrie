@@ -17,7 +17,7 @@ import { Engaged } from './engaged'; import { AimCare } from './aim-care'; impor
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
+import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -104,12 +104,12 @@ export class Glance {
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
-    LedAgain.led(campaign, acts, cands); const lenses = Promotion.lenses(cands, scene, s, acts);
+    const lenses = Promotion.lenses(cands, scene, s, acts);
     const offer = Offers.scene(acts, ways, cands, { campaign, out, screen,
       aside: HeldActs.aside(folded.acts, folded.pull, screen) });
-    LedUnchosen.led(campaign, here, offer.primary, cands);
     // Each aspect drawn only on the company's grounds for it (Grounds: the Atlas epistemology census).
-    return Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
+    // What it leads with is kept beside it, and remembered only where it is shown (LedPages).
+    return LedPages.with(Grounds.apply(campaign, screen, scene, { arrival, ...asks.length ? { asks } : {},
       ...GlanceLines.said(lines), acts, ways, offer,
       ...this.aimed(campaign, screen, reading, { continuance, helped }), ...TellingPoints.said(campaign, screen, told),
       ...Threshold.leads(campaign, screen, reading.named),
@@ -117,7 +117,7 @@ export class Glance {
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands), ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
-      rail: Surfaces.rail(screen, lenses, offer) });
+      rail: Surfaces.rail(screen, lenses, offer) }), { here, acts, cands, four: offer.primary });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
   private static after(campaign: CampaignView, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {

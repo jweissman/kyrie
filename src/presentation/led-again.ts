@@ -37,12 +37,12 @@ interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed
 interface Stepped { here: string; step: string; was?: Done; journey: readonly [string, Set<Why>]; aim: string }
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
   done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped }
+interface Shown { acts: Map<string, Set<Why>>; aim: string }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
-  // What the page led with before each command, by the command's place in the log: each act and its reasons.
-  private static readonly leads = new WeakMap<readonly CampaignEvent[], Map<number, Map<string, Set<Why>>>>();
-  // And the aim followed then, by the same place (none: '').
-  private static readonly aims = new WeakMap<readonly CampaignEvent[], Map<number, string>>();
+  // What the page led with before each command, by the command's place in the log: each act and its reasons, and the
+  // aim followed then (none: '').
+  private static readonly leads = new WeakMap<readonly CampaignEvent[], Map<number, Shown>>();
   // Where the company stands, the attention paid it in passing, and its body's own hours (hungry, weary, slept, when it
   // eats next): no part of its story (a need come on is a reason of its own, see again). Nor are its creatures' own
   // bodies and packs (CreatureDelta, OR-10214: a wound, a slot spent, a thing carried), which a command's delta holds
@@ -56,17 +56,17 @@ export class LedAgain {
   // A command that lets time pass and does nothing else.
   private static readonly idle = /^(wait|rest|camp)\w*\(/;
   private constructor(private readonly r: Read, private readonly aim = '') {}
-  // What the page leads with now, kept against the next command (see Glance): each act, what it is led for, and every
-  // reason its candidate had.
+  // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
+  // and every reason its candidate had.
   static led(campaign: CampaignView, acts: readonly Promoted[], cands: readonly Candidate[]) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
     const whys = new Map<string, Why[]>();
     for (const c of cands) { whys.set(c.choice, [...whys.get(c.choice) ?? [], ...c.whys]); }
-    (this.aims.get(log) ?? this.aims.set(log, new Map()).get(log)!).set(log.length, this.following(campaign));
-    by.set(log.length, new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
-      .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))));
+    by.set(log.length, { aim: this.following(campaign),
+      acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
+        .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
   }
   private static following(campaign: CampaignView): string {
     const f = campaign.following;
@@ -86,8 +86,8 @@ export class LedAgain {
     for (; r.read < log.length; r.read++) {
       const event = log[r.read]!;
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
-        whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read),
-        aim: this.aims.get(log)?.get(r.read) ?? '' });
+        whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read)?.acts,
+        aim: leads?.get(r.read)?.aim ?? '' });
     }
     r.last = log[r.read - 1];
     return new LedAgain(r, this.following(campaign));

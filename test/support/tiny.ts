@@ -116,7 +116,7 @@ export class Tiny {
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     // Charted, as the page's frame is (Itineraries.charted): the page draws the map from it.
     this.screen = Itineraries.charted(c, ScreenModel.build(c));
-    this.leaf = Narrator.leaf(c, this.screen, { event, feedback: ActionFeedbackView.read(c, event, before),
+    this.leaf = Narrator.shown(c, this.screen, { event, feedback: ActionFeedbackView.read(c, event, before),
       said: command, moved });
     return this;
   }
@@ -125,7 +125,7 @@ export class Tiny {
   // an aim followed, which moves neither the world nor the record the journey keeps its screen by.
   look(drawn = false): this {
     this.screen = drawn ? this.journey.screen() : Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
-    this.leaf = Narrator.leaf(this.campaign, this.screen);
+    this.leaf = Narrator.shown(this.campaign, this.screen);
     return this;
   }
 }

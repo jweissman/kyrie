@@ -29,7 +29,7 @@ export class Glanced {
   leaf: Leaf; screen: Screen; told?: Told;
   private constructor(readonly s: PlaySession) {
     this.screen = ScreenModel.build(s.campaign);
-    this.leaf = Narrator.leaf(s.campaign, this.screen);
+    this.leaf = Narrator.shown(s.campaign, this.screen);
   }
   // A generated country, come into by the kin origin, by a warrior alone.
   // library: the scenarios drawn from, where a spec is of one the seed's own rank may not draw (OR-10361).
@@ -61,13 +61,13 @@ export class Glanced {
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     this.screen = ScreenModel.build(c);
     this.told = { event, feedback: ActionFeedbackView.read(c, event, before), said: command, moved };
-    this.leaf = Narrator.leaf(c, this.screen, this.told);
+    this.leaf = Narrator.shown(c, this.screen, this.told);
     return this.glance;
   }
   // The page drawn again where the company now stands, with nothing done (a journey made leg by leg, outside it).
   look(): View {
     this.screen = ScreenModel.build(this.s.campaign); this.told = undefined;
-    this.leaf = Narrator.leaf(this.s.campaign, this.screen);
+    this.leaf = Narrator.shown(this.s.campaign, this.screen);
     return this.glance;
   }
   // The command whose id matches.

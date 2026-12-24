@@ -93,6 +93,11 @@ Feature: Testing instruments
       the walk back to the place made sure), so that the next compression is chosen by measure
     When: M22-beta, Instruments
 
+  Scenario: a reading of the page changes nothing: what the player is led by next goes by the pages shown (OR-2052)
+    Spec: test/small/page-read-only.test.ts
+    In: a reading of the page
+    Test: never changes the next page, whoever reads it
+
   @OR-2052 @P2 @requirement
   Scenario: Determinism is proved by seeded replay only, not by schedule independence
     Wanted: Determinism is proved by seeded replay only, not by schedule independence: no suite proves that inspecting
@@ -107,6 +112,11 @@ Feature: Testing instruments
       the start's work done in the background and before the page: the same offers, receipts, world digest and next keyed
       draw; and a game begun while another's save or preparation is under way is published into by neither.
       The last half is held (28 Dec, OR-11012: test/small/keep-failed)
+    Note: Held in the glance too (28 Dec, DR-387: test/small/page-read-only): a reading of the page writes nothing. What was led
+      had been remembered as the page was worked out, so that a card opened, or the page read ahead while the player
+      read, put an opening's rows in that memory in place of those shown, on 15 of 51 turns of kite, and on none of 80
+      since; no next page had changed in those walks. Left: cold and warm, inspected and not, over a walk's offers,
+      receipts, digest and next draw
     When: M22-beta, Instruments
 
   @OR-2190 @P2 @requirement

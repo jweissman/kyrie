@@ -35,7 +35,7 @@ export class Serve {
   // The view of a session, as one is answered (and as the parity measure reads it: scripts/client-parity.ts).
   static of(session: PlaySession, told?: Told, done?: Commanded) {
     const c = session.campaign, frame = session.framed(done), screen = ScreenModel.of(frame);
-    const glance = Narrator.leaf(c, screen, told).glance;
+    const glance = Narrator.shown(c, screen, told).glance;
     const rows = glance ? Doable.flat(Doable.of(glance, screen)) : [];
     // An act by its own row's words; a talk led for it is the four's, not the act's (its label, not what it is called).
     // And what a row is led for (a talk led for a question asks it: TB-01).

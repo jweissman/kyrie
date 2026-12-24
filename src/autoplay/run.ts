@@ -160,7 +160,7 @@ export class AutoplayRun {
     return to ? `travel:${to}` : command;
   }
   private static led(s: PlaySession, prefer?: Aspect): string[] {
-    const screen = ScreenModel.build(s.campaign), glance = Narrator.leaf(s.campaign, screen).glance;
+    const screen = ScreenModel.build(s.campaign), glance = Narrator.shown(s.campaign, screen).glance;
     const acts = [...glance?.acts ?? []]
       .sort((a, b) => Number(!this.prefers(a, prefer)) - Number(!this.prefers(b, prefer)));
     // A conversation it leads with is opened as the page opens it, by talking to them; what it is led for in it is

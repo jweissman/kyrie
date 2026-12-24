@@ -79,7 +79,7 @@ export class FirstQuarter {
       // the vault, reckoned deadly): a player reads that and follows another.
       const aims = Undertakings.held(c), was = out.slice(-4).map(x => x.place);
       const fro = was.length === 4 && was[0] === was[2] && was[1] === was[3] && was[0] !== was[1];
-      const glance = Narrator.leaf(c, ScreenModel.build(c)).glance, stands = glance?.continuance;
+      const glance = Narrator.shown(c, ScreenModel.build(c)).glance, stands = glance?.continuance;
       const between = stands?.kind === 'frontier' && !!stands.need;
       // Unless the need names someone to take along, and the page leads to them: a player reads that, and goes to ask
       // (OR-417: the Hall cellar's rats beyond a mage and the hand, Carlin in the taproom).
