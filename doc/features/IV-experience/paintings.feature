@@ -405,6 +405,18 @@ Feature: Paintings and portraits
     Status: open (28 Dec, split from OR-8556)
     When: M22-beta, Game
 
+  @OR-11136 @P2 @requirement
+  Scenario: Whoever is in the room stands in its painting, and a talk goes closer to one of them
+    Wanted: The people of a place stand in its painting as cut sitters, in its light, each where they would be and none over
+      the words; to talk is to go closer to one, the others and the room falling soft behind, with no page turned and the
+      same one scene to come back to | the owner's play, 28 December ("compose people in the room already with
+      compose-able sitting portraits into the space if we can, so that conversation is just zooming in on one portrait and
+      blurring the others?"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec): the one talked with stands in the place since DR-389
+    How: two and three sitters in one painting tried first on six places at 1280 and 390, looked at whole; a place's floor
+      line and light from its painting's own record; whoever has no cut portrait stays a likeness beside (OR-11015)
+    When: M22-beta, Game
+
   @OR-8557 @P2 @direction
   Scenario: Big heads while speaking, in every renderer
     Wanted: TV's staging (the one who speaks large on the scene) taken back into the other renderers as a dialogue modality, above all for several speakers; the two-party conversation page, one of the only screens the owner truly likes, kept and evolved from, never replaced | the owner, 13 December, night (asks/2026-12-13-tv-portraits.md (archived: docs-decisions-2026-12-28))

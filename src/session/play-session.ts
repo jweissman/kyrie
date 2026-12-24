@@ -454,16 +454,14 @@ export class PlaySession {
   private follow(aim: string): CampaignEvent {
     // `follow:` alone lets the aim go (none is followed again); else the aim must be one held now (a stale one is
     // refused).
-    if (aim && !Undertakings.held(this.campaign).some(o => o.id === aim)) { throw new Error(`No aim ${aim} is held`); }
+    const held = aim ? Undertakings.held(this.campaign).find(o => o.id === aim) : undefined;
+    if (aim && !held) { throw new Error(`No aim ${aim} is held`); }
     Pursuit.follow(this.campaign, aim || undefined);
     this.steps.push({ command: `follow:${aim}`, digest: Digest.of(this.campaign) });
-    // Told as the act it is, a decision, not by the aim's words again: the row taken said them, and the menu leads
-    // toward it in gold (the owner, 29 November: "If we're letting you take up that aim, and it's in the recommended
-    // action list, why also mention it in narration?"). Said as taking up an aim (HeldActs.made), never as a deed
-    // ("You set your mind to it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it
-    // (OR-91).
+    // Told as the act it is, a decision, by the aim it takes up (HeldActs.made), never as a deed ("You set your mind to
+    // it" beside "Ask Owain how many head came down": OR-8003). Nor is a screen built for it (OR-91).
     return { action: 'follow', elapsed: 0, changes: [], result: 'success', combat: [],
-      response: aim ? HeldActs.made : 'You set your mind to nothing in particular.' };
+      response: held ? HeldActs.made(held.text) : 'You set your mind to nothing in particular.' };
   }
   // A command of the session's own, no act of the world: an aim followed (follow:), or the focus (focus:…), whose
   // steps are kept as follow:'s are, so that a replay reaches the same focus; told as no event of the world.

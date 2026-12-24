@@ -47,6 +47,8 @@ export interface Peopled {
 export interface SittingResources {
   painted(campaign: Peopled, id: string): boolean;
   of(campaign: Peopled, id: string): string | undefined;
+  // Each of a band in its fight by a painting of their own, by member (BandFaces).
+  band(campaign: Peopled, id: string, called?: string): ReadonlyMap<string, string>;
   // Everyone of the world as it stands given their painting, ahead of the first page to show anyone: a few at a step.
   ready(campaign: Peopled): Iterable<void>;
 }
@@ -108,6 +110,7 @@ export class PresentationResources {
   // No one is painted.
   private static unready(): Iterable<void> { return []; }
   private static noSitting(): string | undefined { return undefined; }
+  private static noBand(): ReadonlyMap<string, string> { return new Map(); }
   private static noItem(): Portrait | undefined { return undefined; }
   private static noKind(): Portrait | undefined { return undefined; }
   private static sameTerrain(terrain: string): string { return terrain; }
@@ -142,7 +145,7 @@ export class PresentationResources {
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
       companyPortraits: { said: this.noSaid, member: this.noMember },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
-      sittings: { painted: this.unpainted, of: this.noSitting, ready: this.unready },
+      sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready },
       itemPlates: { of: this.noItem, kind: this.noKind },
       scenery: { views: {}, within: {}, approaches: {}, winter: [], spring: [], summer: [], autumn: [], winterOpen: [],
         places: {}, kinds: [], generic: [] },

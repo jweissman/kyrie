@@ -637,7 +637,9 @@ Feature: Start-up and loading
       country's texts written 2.0 s (its lines 1.0, its deep places 0.35, its files cut 0.18), its modules composed and
       checked 1.0, its files parsed 0.65, the memory given back 0.58, the first frame 0.49, the world begun 0.48, and
       no one function of the game's own above 3 parts in a hundred
-    How: the country drawn once, its texts made from the first drawing; then its people placed as they are come to
+    Note: the country is written once and its count again (RegionUntold, 3 December), not twice whole: timed at the
+      terminal on 28 December for s0, s4 and kite, on a busy machine, 2.3, 1.7 and 1.1 s and then 0.34, 0.34 and 0.57
+    How: the first writing, by its largest parts; its people placed as they are come to; then what is left of the second
     When: M22-beta, Instruments
 
   @OR-10491 @P2 @requirement

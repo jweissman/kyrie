@@ -9916,7 +9916,7 @@
    "age": "adult",
    "station": "labouring",
    "face": 27,
-   "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide"
+   "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide footpad poacher brigand"
   },
   "sitting-earl": {
    "form": "portrait",
@@ -10066,7 +10066,7 @@
    "age": "young",
    "station": "labouring",
    "face": 29,
-   "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper"
+   "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper footpad brigand highwayman cutthroat ruffian raider bully lookout"
   },
   "sitting-noblewoman": {
    "form": "portrait",
@@ -10156,7 +10156,7 @@
    "age": "young",
    "station": "middling",
    "face": 32,
-   "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot"
+   "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot footpad brigand highwaywoman cutthroat raider lookout"
   },
   "sitting-scholar": {
    "form": "portrait",
@@ -10206,7 +10206,7 @@
    "age": "adult",
    "station": "martial",
    "face": 29,
-   "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master"
+   "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master brigand raider levyman lancer lookout bailiff-man bully"
   },
   "sitting-tailor": {
    "form": "portrait",
@@ -10246,7 +10246,7 @@
    "age": "young",
    "station": "middling",
    "face": 30,
-   "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler"
+   "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler lookout wrecker"
   },
   "sitting-uncle": {
    "form": "portrait",

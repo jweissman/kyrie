@@ -431,14 +431,14 @@ Feature: Fights that cost
       doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28)
     When: M22-beta, Instruments
 
-  @OR-6124 @P2 @requirement
+  @OR-6124 @P2 @requirement @deferred
   Scenario: One or two combats a game day off the core loop
     Wanted: The world gate's band (OR-6121) reads 2.18 combats a game day over the census walks, above the owner's one
       or two (1 December): the first hours are dense (a1's gold-follower meets 3 in its first 6.6 hours, iscoed's 3 in
       16), the long walks thin (thorn's 4 in 72 hours). Read what each walk's fights are (a road band, a place's, a
       story's) and even the first days out, so that the pooled rate comes within the band without either the dense
       start or the empty road being the whole of it | the meter-1201 builder, 1 December (scripts/quantity/days.ts)
-    Status: open (1 Dec)
+    Status: deferred (28 Dec): overruled: the owner asks for ten times the fights (DR-397, OR-11133), and the band has a floor alone
     When: M22-beta, World
 
   Scenario: a fight's last blow, told with the harm it did, is said with each fall, its harm alone left to the log
@@ -989,4 +989,44 @@ Feature: Fights that cost
     Status: open (28 Dec): the remainder of the aside's measure, left while the fight's page is being changed
     How: web/reader/fight.css's two rules of --life take --hp, the token goes, and test/small/colour-grammar's list of
       what draws --hp has them
+    When: M22-beta, Game
+
+  @OR-11108 @P1
+  Scenario: is numbered and told of by what its name calls each of them (OR-11108)
+    Spec: test/small/band-named.test.ts
+    In: a band of people whose role is a sentence
+    Test: is numbered and told of by what its name calls each of them
+    Sources: OR-11108 (the owner's play, 28 December: two thieves on the road were "Human 1" and "Human 2"; asks/2026-12-28-playtest-footpads-more-combat.md)
+    Status: closed (28 Dec)
+
+  Scenario: is painted each in a face of their own, by their trade and as they are said to be, and the same every time
+    Spec: test/small/band-named.test.ts
+    In: a band of people whose role is a sentence
+    Test: is painted each in a face of their own, by their trade and as they are said to be, and the same every time
+    Sources: OR-11108
+
+  @OR-11132 @P1 @requirement
+  Scenario: A fight's rows are portraits with a fight beside them
+    Wanted: Each foe's picture fills its row's whole height at the left edge, no border and no plate round it, its name,
+      its health and what it is about to do beside it; the rows closer, so that the whole field is seen at once at 390
+      and 1280; blows land on the picture as they are struck, and between the player's own choices the fight goes on by
+      itself | the owner's play, 28 December ("pictures should take up the entire height and be pinned to the lhs -- no
+      borders … more compact, more tense, more active, happening on their own"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec)
+    How: the row first, looked at on a contact sheet beside today's; then the pace, which is active time's (OR-10930)
+    When: M22-beta, Game
+
+  @OR-11133 @P1 @requirement
+  Scenario: A life meets ten times the fights, and they are harder
+    Wanted: A led life of a hundred moves fights ten times where it fought once, whatever its calling, on the road, in the
+      wild and below, against five kinds of foe or more, and is hurt by them: the median fight costs a quarter of the
+      company's hit points, one in five is more than it should stand and fight, and a way out is always said. A foe's
+      numbers are the SRD's, and so are the traits that blunt them (OR-11016, OR-11017, OR-11018) | the owner's play, 28
+      December ("I want more combat, this really does need to be 10x-ed and it needs to be more challenging"; asks/2026-12-28-playtest-footpads-more-combat.md,
+      DR-397)
+    Status: open (28 Dec): read over sixteen led lives (scripts/census/met.ts), the median life strikes in one fight in a
+      hundred moves and meets one kind of foe; a warrior in four to ten. The page's gold goes round whatever is reckoned
+      beyond a company of one, and most rooms and all roads by day hold nobody
+    How: what comes to a life (the road, the camp, the rooms gone back through), then who stands in the rooms, then their
+      numbers, then whom a life has beside it; each read by the nightly's met lane before the next
     When: M22-beta, Game

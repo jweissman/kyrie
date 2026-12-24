@@ -16,7 +16,7 @@ export class PresentationInstall {
       companyPortraits: { said: PresentationInstall.said, member: PresentationInstall.member },
       creaturePortraits: { face: PresentationInstall.face, of: PresentationInstall.creature },
       sittings: { painted: PresentationInstall.painted, of: PresentationInstall.sitting,
-        ready: PresentationInstall.cast },
+        band: PresentationInstall.band,        ready: PresentationInstall.cast },
       itemPlates: { of: PresentationInstall.item, kind: PresentationInstall.kind },
       // Which painting for which kind of place (data/paintings/scenery.json).
       scenery: scenery as unknown as SceneryTable,
@@ -31,6 +31,7 @@ export class PresentationInstall {
   static creature(...args: Parameters<typeof CreaturePortraits.of>) { return CreaturePortraits.of(...args); }
   static painted(...args: Parameters<typeof Sittings.painted>) { return Sittings.painted(...args); }
   static sitting(...args: Parameters<typeof Sittings.of>) { return Sittings.of(...args); }
+  static band(...args: Parameters<typeof Sittings.band>) { return Sittings.band(...args); }
   static cast(...args: Parameters<typeof Sittings.ready>) { return Sittings.ready(...args); }
   static item(...args: Parameters<typeof ItemPlates.of>) { return ItemPlates.of(...args); }
   static kind(...args: Parameters<typeof ItemPlates.kind>) { return ItemPlates.kind(...args); }

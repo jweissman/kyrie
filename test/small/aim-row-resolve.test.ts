@@ -6,7 +6,8 @@ import { Doable } from '../../src/presentation/doable';
 // The row that takes an aim up says it is a decision, in its own words, never the deed it bids (OR-8003). In the
 // customs-house, Owain out on the landing, the first of the four had read "Ask Owain how many head came down"; pressed,
 // it only took up the aim ("You set your mind to it."), and its note "take it up as your aim" was dropped at 390 wide.
-// Pressed, it is told as taking up an aim, never as the deed, and not by the aim's words again (the row said them).
+// Pressed, it is told as taking up an aim, and which, never as the deed (the owner, 28 December: "make _what_ your
+// aim?").
 const world = (aim: string) => `
   Place house "the customs-house" is room at 0, 0.
   Place landing "the landing" is room at 1, 0 outdoors.
@@ -26,15 +27,16 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(t.glance.acts.filter(a => a.label === 'Ask Owain how many head came down')).toEqual([]);
     await t.perform(take!.command!);
     const told = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
-    expect(told).toContain(HeldActs.made);
-    expect(told).not.toMatch(/set your mind|how many head/);
+    expect(told).toContain('You make it your aim to ask Owain how many head came down.');
+    expect(told).not.toMatch(/set your mind/);
   });
   it('is said by taking it up where the aim says how things stand, its words beside it', async () => {
     const t = await Tiny.start(world('Fifty coin by market day, owed to Owain.'), { horizon: ['probing', 'inhabitants'] });
     const take = t.glance.acts.find(a => a.command === 'follow:t__head');
     expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
     await t.perform(take!.command!);
-    expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain(HeldActs.made);
+    expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '))
+      .toContain('You take up an aim: Fifty coin by market day.');
   });
 });
 

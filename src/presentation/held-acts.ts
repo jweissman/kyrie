@@ -155,9 +155,13 @@ export class HeldActs {
   // The row that takes up an aim said by what it bids: a decision, never the deed.
   static resolving(act: string): string { return `Resolve to ${act.charAt(0).toLowerCase()}${act.slice(1)}`; }
   // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
-  // it" had read as doing it, OR-8003), and not the aim's words again: the row pressed said them (the owner, 29
-  // November; the screen census's doubled aims, held at none).
-  static readonly made = 'You make it your aim.';
+  // it" had read as doing it, OR-8003), and which: "You make it your aim." had left the player to ask what (the owner,
+  // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.
+  static made(aim: string): string {
+    const act = AimSaid.act(aim);
+    return act ? `You make it your aim to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
+      : `You take up an aim: ${AimSaid.short(aim)}.`;
+  }
   // The aim by id, among the screen's, as its row says it (said).
   static saidOf(screen: Pick<Screen, 'aims' | 'map'>, aim?: string): string | undefined {
     const held = aim ? screen.aims?.find(a => a.id === aim) : undefined;

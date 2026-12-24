@@ -302,8 +302,8 @@ export class Promotion {
       at.byChoice);
     const out = four.slice(0, this.all - kept.length), rest = [...four.slice(out.length), ...others];
     const aspects = Emphasis.order.filter(a => out.some(p => p.aspects.includes(a)));
-    return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {},
-      ...lens === 'places' ? { said: CompassBearing.of([...four, ...others], at.next, at.s.aimed) } : {} };
+    const said = lens === 'places' ? CompassBearing.of([...four, ...others], at.next) : undefined;
+    return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {}, ...said ? { said } : {} };
   }
   // What is done at a thing on a way (a tripwire, a portcullis, a riddle door's words), not going by it: the things
   // lens's, with the thing as its subject, or the way where it names none (round 13's lens gap, the aesthetic line's
