@@ -4,10 +4,10 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Each calling with something of its own
 
-  Scenario: as a warrior: down under the stones, sweeping and cleaving
+  Scenario: as a warrior: down under the stones, and out on the town's word
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a warrior: down under the stones, sweeping and cleaving
+    Test: as a warrior: down under the stones, and out on the town's word
 
   Scenario: as a mage: down under the stones, with Light to see by
     Spec: test/features/character/first-hour.pin.test.ts
@@ -194,11 +194,6 @@ Feature: Each calling with something of its own
       (asks/2026-12-28-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game
-
-  Scenario: as a warrior: down under the stones, and out on the town's word
-    Spec: test/features/character/first-hour.pin.test.ts
-    In: Character › Each calling's first hour
-    Test: as a warrior: down under the stones, and out on the town's word
 
   Scenario: sweeps and cleaves in the barrow's fight
     Spec: test/features/character/the-warrior-first-hour.pin.test.ts
