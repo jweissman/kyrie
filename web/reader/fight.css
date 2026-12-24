@@ -683,9 +683,13 @@
 }
 @media (max-width: 600px) {
   .fight .hand-detail, .fight .hand-detail:not(:has(.aiming, .whom)) { display: grid; min-height: 40px; }
-  /* A fight's hand takes the most of the page's foot, which had stood empty under a fourth row half out of view (three
-     against two, six against four; OR-11132). */
-  :root .fight.layout-field > .slot > .moves { margin-bottom: max(4vh, calc(env(safe-area-inset-bottom) + 8px)); }
+  /* The hand ends at the page's safe foot while there is room; in a crowded fight (three against two, six against
+     four) the most of that foot is its rows', which had stood half out of view over it (OR-11132): the foot is the
+     last of what the hand scrolls, and so the first to go under. */
+  :root .fight.layout-field > .slot > .moves { --foot: max(4vh, calc(env(safe-area-inset-bottom) + 8px));
+    margin-bottom: var(--foot); }
+  :root .fight.layout-field > .slot > .moves::after { content: ''; display: block;
+    height: calc(var(--safe-b) - var(--foot)); }
 }
 
 /* ---- The fight's threshold (OR-10899, DR-378): the place's composition, until the fight is engaged. On a wide screen
