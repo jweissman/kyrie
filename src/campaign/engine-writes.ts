@@ -9,10 +9,10 @@ export class EngineWrites {
   // Each name here is one the engine asserts as play goes (test/engine-writes.test.ts reads the engine for them): a
   // fire exposing a place, a witness to an attack, a band routed, a company captured, what was told and read (the
   // architecture review's M1: exposedTo and witnessedAttack were missing, and defeated and ended, which nothing
-  // writes, were listed).
+  // writes, were listed); and who spoke to the company first, come to it with something to ask (Comers).
   static readonly names: ReadonlySet<string> = new Set([...CreatureFacts.written, 'at', 'knows', 'established',
     'keeps', 'owns', 'state', 'cleared', 'travelsWith', 'joinedAs', 'following', 'cameHome',
     'grateful', 'willing', 'been', 'tried', 'distinct', 'within', 'sees', 'dark', 'recorded', 'witnessed', 'exposedTo', 'witnessedAttack',
     'routed', 'felled', 'captured', 'toldBy', 'readIn', 'itemKind', 'asleep', 'yielded',
-    'shedAt']);
+    'shedAt', 'addressed', 'acquainted']);
 }
