@@ -23,3 +23,15 @@
   Observe {room}_hears_all at {room} when tried({room}_hears, listening) "{heard}".
 --- carried
   Observe {id}_carried_{room}_{at} at {at} when tried({at}_hears, listening) and able({id}) and at({id}, {room}) {!said}.
+--- quiet
+  // Told at a parting of the ways before one is taken, on a level drawn as a shape (src/world/deep/deep-forks.ts;
+  // OR-10896): {at} is where the ways part, {room} one they lead to. A band that is loud, or lies in wait, tells itself.
+  Observe {at}_{room}_quiet at {at} as sound when not stirs({room}, party) "No sound comes from {{room}}.".
+--- soft
+  Observe {at}_{room}_soft at {at} as sound when able({band}) and at({band}, {room}) "From {{room}} come soft steps that stop to listen.".
+--- met_heard
+  // What a shaped level's arrival ({from}) shows of its end ({to}) and what keeps it ({warden}).
+  Observe {to}_far at {from} as sound when able({warden}) and at({warden}, {to}) "Far in, where both ways go, a great weight drags over stone and stops.".
+--- met_seen
+  Observe {to}_over at {from} as fixture when not been(party, {to}) "Over your head a worn chute comes out of the rock, too steep and smooth to climb.".
+  Observe {to}_over_known at {from} as fixture when been(party, {to}) "The worn chute overhead is the way down from {{to}}.".

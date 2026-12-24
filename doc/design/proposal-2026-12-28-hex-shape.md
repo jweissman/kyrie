@@ -81,25 +81,31 @@ the compass points outdoors within a bound of ways. A place's page keeps its fou
 
 B1 lands alone, B2 a purpose or a level at a time, and C whole. Nothing is put behind a switch.
 
-## B1, before it was built: what it moves
+## B1: what it was to move, said before it was built, and what it moved
 
 The floors under the makers' works are on every first deep, three to a world, far past the first hour, and no gear
 nor story of the makers is laid out in them, so the way of drawing is proved there. Each is now one line of four rooms
 with stubs, an outlying camp among them. Read on the ten seeds' thirty floors:
 
-| Measure | Before | What would show it worked |
-|---|---|---|
-| dead ends within a floor | 69 | none |
-| floors gone round: in by one way and home by another, no room between crossed twice | 0 of 30 | 30 of 30 |
-| floors with a choice of way before their way down | 9 of 30 | 30 of 30 |
-| and something told of each of its ways before one is taken | 5 of 30 | 30 of 30 |
-| the way home from the deepest place, all ten deeps | 241 ways | 210 or fewer |
-| of those, gone along on the way in | 231 | 200 or fewer |
-| ways walked again, seeing everything | 582 | 530 or fewer |
+| Measure | Before | What would show it worked | Built |
+|---|---|---|---|
+| dead ends within a floor | 69 | none | none |
+| floors gone round: in by one way and home by another, no room between crossed twice | 0 of 30 | 30 of 30 | 30 of 30 |
+| floors with a choice of way before their way down | 9 of 30 | 30 of 30 | 30 of 30 |
+| and something told of each of its ways before one is taken | 5 of 30 | 30 of 30 | 30 of 30 |
+| the way home from the deepest place, all ten deeps | 241 ways | 210 or fewer | 215 |
+| of those, gone along on the way in | 231 | 200 or fewer | 187 |
+| ways walked again, seeing everything | 582 | 530 or fewer | 456 |
+
+The way home missed its mark by five ways: the deepest place is now a room on the ring's far arm, not the den.
 
 Two shapes: a **ring** (two arms from the arrival to the warden's den, one short and held, one long, by the camp) and
 a **gauntlet** (a line to the den with a side arm, and a drop from the den back to the arrival, seen from under it at
 the start and gone down at the end). The hub waits for a way that a key opens.
+
+Because of the drop, one rule of the setting changed: a noise draws a dweller out only by a way the company could go in
+by itself (data/rules/inhabitants.kyr). Before that, a company at the foot of the stair could call the floor's warden
+down the drop.
 
 ## Calls made, each of which can be taken back
 

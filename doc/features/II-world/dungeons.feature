@@ -19,6 +19,16 @@ Feature: Dungeons and sites
     In: a way below ground
     Test: joins no two authored places whose depths differ by more than one
 
+  Scenario: A floor below the makers' works is drawn as a shape by Deem, gone into by one way and home by another (OR-10951)
+    Spec: test/small/deep-shapes.test.ts
+    In: a floor below the makers' works
+    Test: is gone into by one way and home by another, with no dead end, and is never shaped as the floor above
+
+  Scenario: Something is told of each way through such a floor before one is taken, and its end is shown where it begins (OR-10951)
+    Spec: test/small/deep-shapes.test.ts
+    In: the ways through a floor below the makers' works, on ten seeds
+    Test: part before its way down, something told of each before one is taken, and its end shown where it begins
+
   Scenario: What shapes the first hex and its deep are, read as places and ways, is counted on ten seeds and grows no worse (OR-10896)
     Spec: test/small/place-shapes.test.ts
     In: the first hex and its deep, on ten seeds
@@ -684,7 +694,10 @@ Feature: Dungeons and sites
       the page no longer than now | the owner, 28 December (asks/2026-12-28-defects-openings-loops.md)
     Status: open (28 Dec): designed (doc/design/proposal-2026-12-28-hex-shape.md) and counted before it is built, on
       ten seeds (scripts/place-shapes.ts): 9 to 13 dead ends in 36 to 49 rooms, the way home from the deepest place 21
-      to 28 rooms, 231 of 241 of them gone along on the way in
+      to 28 rooms, 231 of 241 of them gone along on the way in. 28 Dec: the way of drawing is built and proved on the
+      three floors below the makers' works (OR-10951: a ring and a gauntlet, data/generation/deep/shapes.json; 72 dead
+      ends where the ten deeps had 104, the way home 215 rooms where it was 241, 187 of them gone along already); left
+      are the makers' own levels, the first level last, and the hub with keys
     How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World

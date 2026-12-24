@@ -401,8 +401,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   }
   // What can be heard from the next room can be drawn out of it, and met where the company waits for it, ready: the
   // first blow is the company's (see Environment). The follow-up review met a banshee as a fight the moment its room
-  // was entered, with no say in how. A place says which of its dwellers will come (drawable). The company awaits what
-  // it drew out until it is met: once they part, or it can fight no more, the waiting is over.
+  // was entered, with no say in how. A place says which of its dwellers will come (drawable). Only by a way the company
+  // could go in by: never down a drop it stands under, which had brought a floor's warden to the foot of its stair
+  // (OR-10951). The company awaits what it drew out until it is met: once they part, or it can fight no more, the
+  // waiting is over.
   Relation drawable(group). Relation awaits(group, group).
   // What lies in wait in a place, whose sign shows at the mouth of each way to it (the deep sites' ambushes): the page
   // marks the way red to a company that can see it (OR-12).
@@ -414,11 +416,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // haulage, its pump's dwellers and the newcomers come in where the cave hounds fell (OR-1950).
   Query drawnFirst(lurker: group, whence: place) means not deepHeld(lurker, whence)
     or not (drawable(?o) and able(?o) and not routed(?o) and at(?o, whence) and not deepHeld(?o, whence)).
+  // A query and not a plain fact among the act's needs, which the engine would join with where the company stands and
+  // ask again at more of its moves (SchemaAsks; the reads census, 2,498 -> 2,502).
+  Query goesIn(way: passage, site: place, whence: place) means connects(way, site, whence).
   Action draw_out(actor: group, lurker: group, whence: place, way: passage, site: place) "Draw out what is in {whence}, and wait for it here" {
     Description "Make a noise at the way in, and step back to meet whatever comes, weapons out.".
     Requires able(actor) and company(actor) and at(actor, site) and drawable(lurker) and able(lurker) and not routed(lurker)
       and at(lurker, whence) and drawnFirst(lurker, whence) and connects(way, whence, site) and visibleTo(way, actor)
-      and passable(way, lurker).
+      and goesIn(way, site, whence) and passable(way, lurker).
     Time 5 minutes.
     On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
     Result "You make a noise at the way into {whence}, and step back to wait, weapons out. Something comes.".
