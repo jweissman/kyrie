@@ -22,7 +22,8 @@ import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
-import { AimStand, type Standing } from './aim-stand';
+import { AimStand, type AimWays, type Standing } from './aim-stand';
+import { LedAgain } from './led-again';
 import { Processes } from '../process';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
@@ -166,7 +167,14 @@ export class AimAside {
   }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
   static standing(campaign: CampaignView, screen: { place: { id: string } }, lead: AimLead): AimStand {
-    return new AimStand(AimLeading.stand(campaign, screen), lead, AimAside.standingOf.bind(AimAside, campaign));
+    return new AimStand(AimLeading.stand(campaign, screen), lead, this.ways(campaign, lead),
+      AimAside.standingOf.bind(AimAside, campaign));
+  }
+  private static ways(campaign: CampaignView, lead: AimLead): AimWays {
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
+    return { byId: EntityIndex.of(campaign.module.entities).byId, been: been.has.bind(been),
+      from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
+      stopped: led.stopped.bind(led) };
   }
   private static standingOf(campaign: CampaignView, kind: keyof Standing, stand: Stand, lead: AimLead):
     Standing[keyof Standing] {

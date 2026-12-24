@@ -7,6 +7,7 @@ import type { Screen } from './screen-types';
 import { Companions } from './companions';
 import { DangerSense } from './danger-sense';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
@@ -30,15 +31,18 @@ export class Outmatched {
   }
   // The bands an aim names, or that stand where it names, that could be beyond a company going alone.
   private static bands(campaign: CampaignView, o: Objective, alone = true): string[] {
-    const w = campaign.world, actor = campaign.playerActor, read = campaign.readout;
-    if (!actor || alone && (read.partyIds.length > 1 || (w.relates('travelsWith') && w.related('travelsWith').length))) {
-      return [];
-    }
+    const w = campaign.world, actor = campaign.playerActor;
+    if (!actor || (alone && !this.alone(campaign))) { return []; }
     const byId = EntityIndex.of(campaign.module.entities).byId, named = [...Processes.of(campaign, o).about];
     return [...new Set(named.flatMap(id => byId.get(id)?.space ? w.related('at').filter(r => r.args[1] === id)
       .map(r => r.args[0]!) : [id]).filter(id => id !== actor && byId.get(id)?.type === 'group'
       && w.test(ModuleWriter.call('able', id))
       && !w.test(ModuleWriter.call('letsBe', id, actor))))];
+  }
+  // Whether the one who plays goes alone: no one of the company, nor travelling with it, besides.
+  static alone(campaign: CampaignView): boolean {
+    const w = campaign.world;
+    return campaign.readout.partyIds.length <= 1 && !(w.relates('travelsWith') && w.related('travelsWith').length);
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: ContestedLead).
@@ -104,8 +108,8 @@ export class Outmatched {
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881).
   static asked(campaign: CampaignView, who: string): string {
-    const w = campaign.world, at = CompanyRecall.where(campaign, who);
-    return `ask ${ObservationText.label(w, who)}${at ? `, at ${ObservationText.label(w, at)},` : ''} to go with you.`;
+    const at = CompanyRecall.where(campaign, who);
+    return `ask ${CompanySenses.label(campaign, who)}${at ? `, at ${CompanySenses.label(campaign, at)},` : ''} to go with you.`;
   }
   // Someone who could go with the company: of those who could join it, the first.
   static help(campaign: CampaignView): string | undefined { return [...Companions.possible(campaign)][0]; }
