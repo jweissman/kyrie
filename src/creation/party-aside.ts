@@ -5,7 +5,7 @@ import type { Leaf } from '../presentation/fold';
 import type { RailLens } from '../presentation/glance-types';
 import { AimSaid } from '../presentation/aim-said';
 import { Words } from '../presentation/words';
-import { FictionalTime } from '../time/fictional-time';
+import { FictionalTime } from '../time';
 import { RailMarks, type Framed, type RailMark } from '../frame/rail-marks';
 import { OpeningPages, type PageRow } from './opening-pages';
 
