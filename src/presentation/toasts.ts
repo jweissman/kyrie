@@ -31,7 +31,8 @@ export class Toasts {
     const units = ToldConsequences.units(campaign, event).map((e): Unit => ({ event: e,
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
-    const out = [...DungeonCrossed.of(campaign, units.map(u => u.event)), ...this.held(of),
+    const out = [...DungeonCrossed.of(campaign.module, units.map(u => u.event), e => campaign.changed(e)),
+      ...this.held(of),
       ...this.things(of, drawn), ...this.grown(of, party), ...this.bodies(of, party), ...this.people(of),
       ...this.regard(of), ...this.noted(units), ...this.rolled(units)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));

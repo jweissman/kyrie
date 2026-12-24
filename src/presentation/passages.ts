@@ -33,7 +33,7 @@ export class Passages {
   private relations(name: string) { return this.world.related(name); }
   place(id: string): PlaceRef {
     const e = this.entities.get(id);
-    const depth = Depth.of(this.entities, this.world, id);
+    const depth = Depth.of(this.entities, this.world.module, id);
     return { id, name: e?.name ?? id, kind: e?.space?.kind ?? 'place',
       ...e?.space?.shelter === 'underground' ? { underground: true } : {},
       ...e?.space?.shelter === 'outdoors' ? { open: true } : {}, ...e?.space?.shelter === 'indoors' ? { indoors: true } : {},
@@ -77,7 +77,7 @@ export class Passages {
     return a < 0 || b < 0 ? 'level' : b > a ? 'descend' : 'ascend';
   }
   // How many storeys under the ground a place is (Depth): none above it.
-  private depth(id: string): number { return Depth.of(this.entities, this.world, id) ?? 0; }
+  private depth(id: string): number { return Depth.of(this.entities, this.world.module, id) ?? 0; }
   // Whether a place is underground: a room by its shelter, a level by its rooms.
   private under(id: string, level = false): boolean {
     if (!level) { return this.entities.get(id)?.space?.shelter === 'underground'; }

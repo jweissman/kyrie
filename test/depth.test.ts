@@ -12,7 +12,7 @@ describe('depth under the ground', () => {
     const w = await WorldAssembler.assemble('kite', NodeBundleSource.shared,
       { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const c = (await PlaySession.start(w.path, 'kite', w.source)).campaign;
-    const byId = EntityIndex.of(c.module.entities).byId, of = (id: string) => Depth.of(byId, c.world, id);
+    const byId = EntityIndex.of(c.module.entities).byId, of = (id: string) => Depth.of(byId, c.module, id);
     expect(['region__s1_green', 'region__s1_u_store', 'region__s1_u_cellar', 'region__s1_u_nest', 'region__s1_u_vault']
       .map(of)).toEqual([undefined, undefined, 1, 2, 3]);
     // The levels under the vault: each a storey further down than the one above it.

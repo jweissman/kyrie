@@ -186,7 +186,6 @@
   "knowledge-door.[\"src/presentation/danger-sense.ts\",\"creatures\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/danger-sense.ts\",\"facts\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/danger-sense.ts\",\"world\"]": {"direction":"min","value":3},
-  "knowledge-door.[\"src/presentation/depth.ts\",\"facts\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/engagement.ts\",\"facts\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/engagement.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/fight-help.ts\",\"facts\"]": {"direction":"min","value":2},

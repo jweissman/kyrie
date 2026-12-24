@@ -1,7 +1,5 @@
-import { Delta, EntityIndex } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
-import { EventDelta } from '../record/event-delta';
-import type { CampaignEvent } from '../record/command-event';
+import { Delta, type Module, type WorldDelta } from 'kyr-lang';
+import type { CampaignEvent } from '../record';
 import { Depth } from './depth';
 import type { Toast } from './toasts';
 
@@ -10,23 +8,18 @@ import type { Toast } from './toasts';
 // the dungeon proper"). Read from where the act, or a journey's first leg, set out and where it came to, by the
 // record's own changes: once for a journey, whatever it went through.
 export class DungeonCrossed {
-  static of(campaign: Pick<CampaignView, 'world' | 'module'>, legs: readonly CampaignEvent[]): Toast[] {
+  static of(module: Module, legs: readonly CampaignEvent[], changed: (e: CampaignEvent) => WorldDelta): Toast[] {
     const came = legs.flatMap(e => e.consequences ?? []).flatMap(c => c.kind === 'moved' ? [c.to] : []), to = came.at(-1);
     if (!to) { return []; }
     // Whoever came to the first of the places is the company; where it set out from is where they were.
-    const went = legs.flatMap(e => [...Delta.named(EventDelta.of(e), 'at')]);
+    const went = legs.flatMap(e => [...Delta.named(changed(e), 'at')]);
     const who = went.find(c => c.sign === '+' && c.args[1] === came[0])?.args[0];
     const from = went.find(c => c.sign === '-' && c.args[0] === who)?.args[1];
-    const text = from ? this.said(this.level(campaign, from), this.level(campaign, to)) : undefined;
+    const text = from ? this.said(Depth.level(module, from), Depth.level(module, to)) : undefined;
     return text ? [{ id: 'ground', kind: 'ground', text, of: [] }] : [];
   }
   static said(from: number | undefined, to: number | undefined): string | undefined {
     return from === to ? undefined : !to ? 'Out of the dungeon' : !from ? `Into the dungeon, level ${to}`
       : `${to > from ? 'Down' : 'Up'} to level ${to}`;
-  }
-  // Which of a dungeon's levels a place is on; none, for any other ground.
-  private static level(campaign: Pick<CampaignView, 'world' | 'module'>, id: string): number | undefined {
-    const { byId } = EntityIndex.of(campaign.module.entities);
-    return Depth.dungeon(byId, id) ? Depth.of(byId, campaign.world, id) : undefined;
   }
 }
