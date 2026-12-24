@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
 import type { Screen } from './screen-types';
+import { Leaves } from './leaves';
 import type { Candidate } from './promotion';
 
 // Where a company that needs a bed is led: one a step from here it can pay for, at night or hurt; and a hurt company in
@@ -46,6 +47,8 @@ export class CompanyLodging {
   private static reason(needs: Abed): keyof typeof CompanyLodging.words {
     return needs.night ? 'night' : needs.emptied && !needs.weary && !needs.hurt.size ? 'emptied' : 'weary';
   }
+  // Whoever lets a bed, led to for the bed itself, never for the next thing there is to ask them (OR-10347).
+  static letting(c: Candidate): Candidate { return c.leaves?.night ? Leaves.word(c, c.leaves.night) : c; }
   // A rest that rests: not one with nothing to eat (care.kyr's rest_unfed), which only says that it cannot be had. It
   // had been led to over and over: at Lugh's shrine, 28 times running (the repetition census's s0 gold-follower), and
   // in the pit under the mill, once Morrow's men had the company's food (OR-10885).

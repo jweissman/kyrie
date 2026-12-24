@@ -9,6 +9,7 @@ import { KnownWays } from './known-ways';
 import { Knowing } from './knowing';
 import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides';
+import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
 import type { Screen } from './screen-types';
@@ -86,8 +87,9 @@ export class AimWaits {
     if (!wait) { return this.opening(campaign, at); }
     const off = AimBesides.of(at.acts);
     const open = wait.sleep ? at.cands.filter(c => !c.barred && !c.held) : [];
-    const bed = open.find(c => c.whys.includes('night'))
-      ?? (wait.said === this.light ? open.find(c => c.does === 'wait_for_light') : undefined);
+    const night = open.find(c => c.whys.includes('night'));
+    const bed = night ? CompanyLodging.letting(night)
+      : wait.said === this.light ? open.find(c => c.does === 'wait_for_light') : undefined;
     if (!bed) { return { acts: off, continuance: { kind: 'frontier', said: wait.said, need: true } }; }
     const rest = off.filter(a => a.choice !== bed.choice);
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
@@ -117,7 +119,7 @@ export class AimWaits {
   static rested(campaign: CampaignView, screen: Pick<Screen, 'expedition'>, at: { acts: Promoted[]; cands: Candidate[] }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     if (!screen.expedition.weary || this.of(campaign)?.sleep) { return undefined; }
-    const bed = at.cands.find(c => !c.barred && !c.held && c.whys.includes('night'));
+    const bed = at.cands.filter(c => !c.barred && !c.held && c.whys.includes('night')).map(CompanyLodging.letting)[0];
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
     if (!bed || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === bed.choice) {
       return undefined;

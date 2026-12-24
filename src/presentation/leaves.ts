@@ -23,6 +23,12 @@ export class Leaves {
     const all = choices.filter(c => c.command && !c.disabled && r.willing?.has(c.command) && !r.done.has(c.command));
     return all.find(c => r.enlists?.has(c.command!)) ?? all.find(c => !c.risk) ?? all[0];
   }
+  // A talk led for one word of it (the bed let there, who drew the map): that word is what it is gold for inside too,
+  // and before what else there is to ask. A company that followed the gold to the priest for his pallet, weary, had
+  // put eight questions to him first, and four to Finnan before the map's (OR-10347, OR-11102).
+  static word(c: Candidate, command: string): Candidate {
+    return { ...c, for: command, leaves: { ...c.leaves, advance: command } };
+  }
   // What the aim followed waits on, where it is this act and it is not done yet: the aim's step (Reading.advances).
   static advance(c: Choice, r: Reading): Why[] {
     return c.command && r.advances?.has(c.command) && !r.done.has(c.command) ? ['advance'] : [];

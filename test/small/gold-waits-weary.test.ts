@@ -72,6 +72,18 @@ describe('an aim weariness does not bar', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.rest });
   }, 30000);
+  // For the bed itself: the repetition census's gold-follower had put eight questions to the priest first (OR-10347).
+  it('leads to the bed let, never to what else there is to ask its keeper', async () => {
+    const t = assert(await (await Tiny.start(barrow.replace('  Goal false.', `
+      Entity news: fact "The ford is up.".
+      Topic asked with keeper "Ask Branwen for news" when true once {
+        Says "'The ford is up,' says Branwen.". On discuss { Assert knows(actor, news). }
+      }
+      Goal false.`), { horizon: ['services', 'needs'] })).follow('delve'), 'weary', 'party');
+    await t.play('To the inn');
+    const [talk] = t.gold;
+    expect([talk?.for, talk?.inside?.[0]?.command]).toEqual(Array(2).fill(expect.stringMatching(/^take_lodging\(/)));
+  }, 30000);
 });
 // The gold round the owner met (OR-8094; a commoner's life walked on a fresh seed): the day's hire, done once, had
 // counted as done at the store, so the store led nothing for the aim; the page led away, the aim led back, and round
