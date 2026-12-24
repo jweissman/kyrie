@@ -37,7 +37,7 @@
     Known as {!called} when not knows(party, {id}_known).
     State primed dangerous {!sign}.
     State sprung "The {mechanism} has gone off, and is spent.".
-    State made_safe "The {mechanism} is made safe. Whoever goes by now goes by unharmed.".
+    State made_safe "The {mechanism} is made safe.".
     State drawn "The {mechanism} has been set off from a pole's length away, and is spent.".
 --- way
     Change {change} {!label} from primed to {to} needing {needing} after learning {id}_known.

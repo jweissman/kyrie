@@ -32,7 +32,7 @@ describe('the meetings on the road in, before the choice', () => {
       expect([m.who, /…|\.\.\./.test(m.text)]).toEqual([m.who, false]);
       expect(m.text.toLowerCase()).toContain(m.name.replace(/^the /, ''));
       expect(m.text.split(/\s+/).length).toBeLessThanOrEqual(90);
-      expect(m.text).toMatch(/[.!?]$/);
+      expect(m.text).toMatch(/[.!?]['’]?$/);
     }
   });
   it('offer three answers or more, each whole, short and said as an act', () => {

@@ -16,7 +16,7 @@
 // The wager won, whoever held the money says what is at the bottom, which nobody has laid money on.
 --- wager
   Entity story: fact "{story}".
-  Rule wager_story when wagerPaid(party) and not knows(party, story) says "‘The bell is only the door,’ says {keeper}. ‘What is at the bottom of it is {short}. Nobody has ever put money on that.’" said by keeper teaches story { }
+  Rule wager_story when wagerPaid(party) and not knows(party, story) says "‘The bell is only the door,’ says {keeper}. ‘At the bottom of it is {short}.’" said by keeper teaches story { }
 // The brothers' copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505): the jar of day,
 // under a barrow.
 // The way told with the letter is the way to the stones, up the old ride and the slope under the beeches: told only of

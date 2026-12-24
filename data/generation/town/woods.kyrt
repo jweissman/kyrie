@@ -146,7 +146,7 @@
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'{herb}, then,' says {{dealer}}. '{grows} Bring it here for a price.'".
+    Says "'{herb}, then: I pay for it,' says {{dealer}}. '{grows}'".
     On discuss { Assert knows(actor, {t}_wood_wort). }
   }
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when true {
