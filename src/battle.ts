@@ -276,6 +276,7 @@ export class Battle {
     AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
     this.spend(actor, ability.id);
+    for (const { foe, by } of HeavyBlow.goaded(this.fighters)) { HeavyBlow.lose(foe, this.kit, this.context(), by); }
     if (landing) { HeavyBlow.overreached(actor, start, this.context(actor)); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }
     // One foe of several getting away leaves the fight alone, and the rest fight on; the last, or the company, ends
