@@ -1,4 +1,4 @@
-import { SceneScript, SceneSockets } from 'kyr-lang';
+import { SceneModules, SceneScript, SceneSockets } from 'kyr-lang';
 import type { BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
 
@@ -11,7 +11,7 @@ export class BundleManifests {
     return this.of(await source.read(path), path);
   }
   static of(text: string, path: string): BundleManifest {
-    return path.endsWith('.scene') ? this.scene(text, path) : JSON.parse(text) as BundleManifest;
+    return SceneModules.is(path) ? this.scene(text, path) : JSON.parse(text) as BundleManifest;
   }
   private static scene(text: string, path: string): BundleManifest {
     const { front } = SceneScript.read(text, path), sockets = SceneSockets.of(front.bound).filter(s => !s.any);
