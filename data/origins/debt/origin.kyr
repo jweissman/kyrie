@@ -74,7 +74,7 @@ Module origin "What is owed" {
   }
   Topic pay with creditor "Pay {creditor} your debt" when owed(loan) > 0 and quantity(actor, gold) >= owed(loan)
     and not refusesService(creditor, actor) once {
-    Says "{creditor} counts it twice, and sweeps it into the drawer. 'We're square.' For the first time, a smile.{after}".
+    Says "{creditor} counts it twice, and for the first time smiles. 'We're square.'{after}".
     On discuss { Decrease quantity(actor, gold) by owed(loan). Set owed(loan) to 0. Retract inDebtTo(actor, creditor). Assert squared(actor).
       Assert knows(actor, named). Assert knows(actor, found). }
   }
