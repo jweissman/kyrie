@@ -5,6 +5,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { Narrator } from '../../src/presentation/narrator';
 import { Doable, type Row } from '../../src/presentation/doable';
 import { Played } from '../support/played';
+import { Glanced } from '../support/glanced';
+import { MenuTree } from '../../src/frame/menu-tree';
 
 // One row opens the map, never two (the owner's playtest, 25 November, OR-804: the first town's landing offered "Open
 // the map", a way into the next hex led as a filler of the four, beside "Open the world map"). The aim's way across in
@@ -26,6 +28,17 @@ const fen = `
   Passage t0_mouth "the mound's foot" is path between t0 and mouth.
   Company party "You" of 1 at green.
   Relation looked(entity). Objective mound when not looked(barrow) toward barrow "Look into the long mound.".
+  Goal false.`;
+// Out on the moor past the town's own hex, the one way on the way back over into it.
+const moor = `
+  Place region "the Reedlands" is region.
+  Place t0 "the fen about Hythe" is wilderness within region at 0, 0.
+  Place t1 "the high moor" is wilderness within region at 1, 0.
+  Place hythe "Hythe" is settlement within region at 0, 0.
+  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Passage green_out "the town's end" is path between green and t0.
+  Passage t0_t1 "the moor road" is path between t0 and t1.
+  Company party "You" of 1 at green.
   Goal false.`;
 const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {},
   places: { t0: 0, t1: 1, hythe: 1, barrow: 0 } };
@@ -53,5 +66,19 @@ describe('the map', () => {
     const led = maps(await rows('t__mound'));
     expect(led.map(r => r.does)).toEqual(['view:map:t__barrow']);
     expect(led[0]!.witnesses.some(w => w.aspects.includes('undertaking'))).toBe(true);
+  });
+  // Where all the scene leads with goes beyond the hex, the question had offered the crossing itself (28 December: out
+  // of a ruin on iscoed, "To the north-west road over the woods", the map in hand and never opened).
+  it('is the one way across in the place\'s question, on every page of it', async () => {
+    const places = { t0: 0, t1: 1, hythe: 0 };
+    const t = await Tiny.start(moor, { horizon: [], chart: { ...chart, places }, earned: true });
+    for (const way of ['green_out', 't0_t1']) {
+      await Played.leg(t.session, PlayerView.choices(t.campaign).find(r => r.choice.id.includes(way))!.choice.id);
+    }
+    const frame = Glanced.of(t.session).frame();
+    expect(frame.leaf.glance!.offer!.primary.map(o => o.command)).toEqual(['travel:t__t0']);
+    const pages = Array.from({ length: frame.question!.place!.page.of }, (_, page) =>
+      MenuTree.question(frame, { kind: 'place', page }).place!.rows).flat();
+    expect(pages.filter(r => /^(view:map|travel:)/.test(r.command ?? '')).map(r => r.command)).toEqual(['view:map']);
   });
 });

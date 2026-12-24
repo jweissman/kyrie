@@ -10,6 +10,7 @@ import type { Operator } from 'kyr-lang';
 import { Crossing } from '../../src/campaign/crossing';
 import { HexBoundary } from '../../src/hex-boundary';
 import { PlayerView } from '../../src/presentation/player-view';
+import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { WorldStage } from '../../web/reader/stage/world-stage';
@@ -84,13 +85,14 @@ export class MenuCensus {
     const acts = lenses.flatMap(l => [...l.promoted, ...l.rest, ...Object.values(l.leaves ?? {}).flat(),
       ...l.kept ?? []]);
     // A way into another hex is the map's, earned by a map found (the owner, 25 November): not the menu's to reach.
-    const crossing = new Set(frame.screen.exits.filter(e => e.crosses).map(e => e.id));
+    // Nor is a journey set out on across it (travel:, DoableJourneys.beyond), which the map's own rows hold.
     // Nor what is spent here, off the pages until it is renewed (OR-8098), but a way, which is always there.
     const spent = new Set((frame.leaf.glance?.spent ?? []).filter(x => !/^(exit|travel):/.test(x)));
     // Nor a walk to a place of the town further than a step that no aim names: no place's way (OR-7989), reached by
     // the ways between, as PlaceQuestion.far keeps it off every client's rows.
     const far = PlaceQuestion.far(frame);
-    return [...new Set(acts.filter(a => !crossing.has(a.choice) && !far.has(a.command ?? a.choice)
+    return [...new Set(acts.filter(a => !DoableJourneys.beyond(frame.screen, { command: a.command, exit: a.choice })
+      && !far.has(a.command ?? a.choice)
       && !spent.has(a.choice) && !(a.command && spent.has(a.command))
       && !far.has(a.choice) && !MenuCensus.reached(ids, a))
       .map(a => `${a.choice} (${a.label})`))];
