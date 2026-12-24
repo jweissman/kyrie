@@ -62,6 +62,20 @@ describe('how the aim followed goes on', () => {
     t.follow('in');
     expect(t.glance.acts[0]).toMatchObject({ command: 'go(t__track,t__door)', marks: [{ kind: 'lurks' }] });
   });
+  // A drop with no coming back, something lying in wait below it, is never gold, looked down first or not: the aim to
+  // find a deep's bottom had been gold down an ore pass, feet first (talirawe's warrior; OR-11099).
+  it('is never gold down a drop with something lying in wait below it', async () => {
+    const one = spiders('crack', 'hall').replace('Species spider', 'Species rat').replace('Numbers 6. Level 6', 'Numbers 1. Level 1');
+    const t = await Tiny.start(hold('Objective end when not been(party, crack) toward crack "Find the end of {hold}.".', one)
+      .replace('is path between hall and crack', 'is shaft between hall and crack one way'),
+    { horizon: ['probing', 'inhabitants', 'canon'] });
+    await t.follow('end').play('To the hall');
+    if (t.journey.offers('Look down')) { await t.play('Look down a cleft in the wall first'); }
+    const drop = t.glance.acts.find(a => a.command === 'go(t__cleft,t__crack)');
+    expect(drop?.marks.map(m => m.kind)).toEqual(expect.arrayContaining(['one-way', 'lurks']));
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance).toMatchObject({ kind: 'led', said: expect.stringContaining('at a risk') });
+  });
   // A bar across the way to the step: what is done to it is the step, gold (b2's strongroom door, with nothing to do
   // to it, says "… bars the way, and nothing here opens it yet": scripts/gold-continuity.ts).
   it('is gold on what bars the way to the step', async () => {
