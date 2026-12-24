@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
+import { Leaves } from './leaves';
 import type { Candidate } from './promotion';
 import { EntityIndex, Spatial, type Predicate } from 'kyr-lang';
 import { PlayerFrame } from './player-frame';
@@ -79,7 +80,7 @@ export class MapEarned {
     if (own) { return own; }
     const legal = new Set(PlayerFrame.of(campaign).rows.map(r => r.choice.id));
     const talk = open.find(c => c.kind === 'talk' && !!c.subject && legal.has(`buy_survey(${c.subject})`));
-    return talk && { ...talk, for: `buy_survey(${talk.subject})` };
+    return talk && Leaves.word(talk, `buy_survey(${talk.subject})`);
   }
   // Where the map of the land is to be had, but the company does not yet know the way there (OR-8852: the first town's
   // surveyor, whose stair is found only once it is known where they are): the gold goes to finding out, never to a stop
@@ -111,7 +112,7 @@ export class MapEarned {
       if (own) { return own; }
       const teller = by.get(r.action.schema ?? r.action.id)?.teller;
       const talk = open.find(c => c.kind === 'talk' && !!c.subject && c.subject === teller);
-      if (talk) { return { ...talk, for: r.choice.id }; }
+      if (talk) { return Leaves.word(talk, r.choice.id); }
     }
     return undefined;
   }

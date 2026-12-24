@@ -61,7 +61,9 @@ describe('an aim across the hex, the map-maker\'s loft not yet known', () => {
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimContinuity.unmapped });
     await t.perform(gold(t)!.command!);
     // There, the talk with the innkeeper, for the asking.
+    // It is the aim's step inside the talk too, before what else there is to ask (Leaves.word; OR-11102).
     expect(gold(t)).toMatchObject({ subject: 't__brann', for: 't__asked' });
+    expect(gold(t)!.inside?.[0]).toMatchObject({ command: 't__asked', whys: expect.arrayContaining(['advance']) });
     await t.perform('t__asked');
     await t.perform('go(t__inn_door,t__green)');
     expect(gold(t)?.command).toBe('go(t__loft_stair,t__loft)');

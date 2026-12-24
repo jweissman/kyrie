@@ -27,7 +27,7 @@ export class AimHurt {
     // The host may offer more than one service. Lead the lodging itself through the talk.
     const host = open.find(c => c.leaves?.night);
     const home = !into || screen.path.some(p => p.kind === 'site');
-    const rest = host ? { ...host, for: host.leaves!.night } : home || !into.visited
+    const rest = host ? CompanyLodging.letting(host) : home || !into.visited
       ? open.find(c => CompanyLodging.mends(c)) ?? open.find(c => c.whys.includes('night')) ?? (home ? bed() : undefined)
       : undefined;
     if (!rest || rest.choice === gold!.choice) { return undefined; }

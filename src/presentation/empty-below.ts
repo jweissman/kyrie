@@ -1,6 +1,7 @@
 import { type Entity, EntityIndex, Spatial } from 'kyr-lang';
 import { AimAside } from './aim-aside';
 import { AimLeading } from './aim-lead';
+import { CompanyLodging } from './company-lodging';
 import { CompanyRecall } from './company-recall';
 import { DangerSense } from './danger-sense';
 import type { PlayerRevision } from './player-revision';
@@ -72,7 +73,7 @@ export class EmptyBelow {
     const open = emptied && !acts.some(a => a.continues) ? cands.filter(c => !c.barred && !c.held && c.whys.includes('night')) : [];
     const bed = open.find(c => this.let(c)) ?? open[0];
     if (!bed) { return acts; }
-    const led = Promotion.ledFor(bed.leaves?.night ? { ...bed, for: bed.leaves.night } : bed, 'night');
+    const led = Promotion.ledFor(CompanyLodging.letting(bed), 'night');
     return [led, ...acts.filter(a => a.choice !== led.choice)].slice(0, Promotion.all);
   }
   private static let(c: Candidate): boolean { return !c.exit && c.kind !== 'travel'; }
