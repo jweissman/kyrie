@@ -25,6 +25,6 @@ describe('a rest and a meal', () => {
     const t = await Tiny.start(shrine, { horizon: ['care', 'needs', 'belongings'] });
     expect(about(t, /^Rest/)).toContain('strength and mana back, and bleeding is stopped; poison is not mended');
     await t.play('^Take');
-    expect(about(t, /^Eat/)).toBe('Eaten now, it is the company\'s meal: hunger lifts, and no ration is eaten for a day. It mends no wound.');
+    expect(about(t, /^Eat/)).toBe('The company\'s meal: hunger lifts, and no ration is eaten for a day. It mends no wound.');
   });
 });
