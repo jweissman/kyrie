@@ -188,7 +188,7 @@ describe('Behind the Wainscot: builds and smaller stories', () => {
     await g.fixture('ranger');
     expect(g.holds('deedTaken', 'party')).toBe(true);
     expect(g.holds('catAway', 'bishop')).toBe(true);
-    expect(g.page).toMatch(/rolling, kneading the air/);
+    expect(g.page).toMatch(/rolling, with a sound like a cart going over cobbles/);
   }, 300000);
 
   it('the Jarl\'s poison, learned of at the Nail and told to Mrs Pyecroft: the sugar goes on the fire', async () => {
