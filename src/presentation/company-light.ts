@@ -13,9 +13,9 @@ export class CompanyLight {
   // way: the first of the known way from here to the nearest place that answers (KnownWays.first), for lit.
   static of(campaign: CampaignView, screen: Screen, way?: (to: (id: string) => boolean) => string | undefined):
     { unlit?: Set<string>; dark?: Set<string>; sellers?: Set<string>; shops?: Set<string>; lit?: string } {
-    const w = campaign.world, party = campaign.playerActor;
-    if (!party || !w.relates('lightsUp') || !w.relates('ownedItem')) { return {}; }
-    if (this.carried.of(w, party)) { return {}; }
+    const without = this.without(campaign);
+    if (!without) { return {}; }
+    const { w } = without;
     const lights = new Set(w.related('lightsUp').map(r => r.args[0]!));
     // Only from somewhere lit: in the dark already, the way out is through it (fled to the undercroft with the candle
     // gone, the way up toward Mik had not been gold: the laboratory's lost turns).
@@ -37,10 +37,14 @@ export class CompanyLight {
   }
   // In the dark with nothing to see by, what would be somewhere to see again; none where it can see, or has a light.
   static wanted(campaign: CampaignView, here: string): ((id: string) => boolean) | undefined {
+    const without = this.without(campaign);
+    return without && Ways.dark(without.w, without.party) ? this.seen.bind(this, without.w, here) : undefined;
+  }
+  // The world to look for a light in, where there is such a thing as a light and the company carries none.
+  private static without(campaign: CampaignView): { w: World; party: string } | undefined {
     const w = campaign.world, party = campaign.playerActor;
-    if (!party || !w.relates('lightsUp') || !w.relates('ownedItem') || !Ways.dark(w, party)
-      || this.carried.of(w, party)) { return undefined; }
-    return this.seen.bind(this, w, here);
+    return party && w.relates('lightsUp') && w.relates('ownedItem') && !this.carried.of(w, party)
+      ? { w, party } : undefined;
   }
   private static seen(w: CampaignView['world'], here: string, id: string): boolean {
     return id !== here && !this.unlit(w, id);

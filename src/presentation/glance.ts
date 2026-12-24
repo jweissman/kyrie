@@ -244,7 +244,7 @@ export class Glance {
       ...back ? { back } : {}, here, signs: this.signs(campaign, screen, recall), ...at.life ? { life: at.life } : {},
       pointed: at.pointed, marvels: Knowing.marvels(campaign, seen), ...AimAside.reading(campaign, screen),
       ...Home.reading(campaign, screen),
-      done: this.done(campaign, commands, { recall, here, advances }), ...TalkingWith.of(campaign, at.told),
+      done: this.done(campaign, commands, { recall, here, advances }), ...TalkingWith.of(at.told),
       ...Acquainted.of(campaign, screen, recall), idle,
       needs: { hungry: screen.expedition.hungry, rations: screen.purse.rations, weary: !!screen.expedition.weary,
         hurt: new Set(screen.party.filter(m => m.hp < m.maxHp / 2).map(m => m.id)),
