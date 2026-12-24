@@ -21,7 +21,11 @@ describe('the corpus entered by led lives on the reference seeds', () => {
       for (const [standing, calling] of lives) {
         const r = await GoldRounds.until({ seed, standing, calling }, moves, p => !!AdventureCensus.inside(p));
         const into = AdventureCensus.inside(r.at);
-        if (into) { entered.add(into); } else { left.push(`${r.life}: at ${r.at}`); }
+        // Each life's furthest step toward an adventure, and the move it came to it (DR-385); of one that enters none,
+        // where it stopped, after how many moves.
+        const far = `${r.life}: ${r.step} at move ${r.since}${into ? `, ${into}` : `; stopped at ${r.at}, move ${r.moves}`}`;
+        console.log(far);
+        if (into) { entered.add(into); } else { left.push(far); }
       }
       expect(left).toEqual([]);
       expect(entered.size).toBeGreaterThanOrEqual(ledger[`adventure-census.${seed}.entered`]!.value);
