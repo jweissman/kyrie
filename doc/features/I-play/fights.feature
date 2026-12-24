@@ -1016,6 +1016,15 @@ Feature: Fights that cost
     How: the row first, looked at on a contact sheet beside today's; then the pace, which is active time's (OR-10930)
     When: M22-beta, Game
 
+  @OR-11151 @P1 @defect
+  Scenario: What readies a company comes before the way into a hard fight
+    Spec: test/small/readied.test.ts
+    In: a hard fight ahead
+    Test: is led to after a fight here that should be won, or else another way on with none
+    Status: closed (28 Dec): a first-level thief and her friend, going as the page led, passed fights they would easily win,
+      went a level down into the restless dead and on by the hardest of three doors, and fell within forty moves on
+      three countries of four; the first quarter's thief stands again (test/features/character/first-hour.pin.test.ts)
+
   @OR-11133 @P1 @requirement
   Scenario: A life meets ten times the fights, and they are harder
     Wanted: A led life of a hundred moves fights ten times where it fought once, whatever its calling, on the road, in the

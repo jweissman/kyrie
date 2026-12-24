@@ -50,10 +50,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at rest, and the pack', () 
       await Rest.count(page, '[aria-modal="true"]')]).toEqual([1, 0, 0]);
     expect(await page.locator('.glance .lens').innerText()).not.toMatch(/look closely/i);
     expect(await Rest.touchable(page)).toBe(true);
-    // The cart's one act, after the cart's name (ThingTitle): "The cart: heave the wheel out with him".
-    const shoulder = page.locator('.glance .lens [data-act] >> text=/^The cart: heave the wheel out/');
-    await LensPages.seek(page, '.glance .lens [data-act]:has-text("heave the wheel out")');
-    await shoulder.first().click(); await d.settle();
+    // The cart is one row of the things here, and its acts are on the scene itself, its words with them (DR-397: "it
+    // should all just be options on the one screen").
+    await LensPages.seek(page, '.glance .lens [data-act]:has-text("the cart")');
+    await page.locator('.glance .lens [data-act]:has-text("the cart")').first().click(); await d.settle();
+    expect(await Rest.count(page, '.explorer')).toBe(0);
+    await page.locator('.glance [data-act] >> text=/heave the wheel out/i').first().click(); await d.settle();
     // Done, it is not offered again, what came of it is told on the place, and the wagoner is owed.
     expect(await Rest.count(page, '.glance [data-act] >> text=/heave the wheel out/i')).toBe(0);
     expect(await page.locator('.focus').innerText()).toMatch(/The cart is back on the road|cart out of the ditch/);

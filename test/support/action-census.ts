@@ -35,7 +35,7 @@ export class ActionCensus {
   // extra large and centered") is the one rack of its own height.
   // A note of the company's own encyclopedia is a card of its book, as the encyclopedia's four are (Notebook, OR-5141).
   static readonly shaped = '.card, .figure-card, .note-card, .person, .creature, .lens-tile, details.how > summary, '
-    + '.title-menu.hero .way-in';
+    + '.title-menu.plated .way-in';
   static uneven(page: Page, surface: string): Promise<Stray[]> {
     return page.evaluate(({ surface, shaped }) => {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--choice-h')) || 46;

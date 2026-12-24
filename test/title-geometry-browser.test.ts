@@ -17,7 +17,8 @@ import { MonoBrowser } from './support/mono-browser';
 // KYRIE_BROWSER=1.
 interface Box { x: number; y: number; width: number; height: number }
 class Title {
-  static async boxes(page: Page): Promise<{ rows: Box[]; texts: string[]; mark: Box; menu: Box; save?: Box;
+  static async boxes(page: Page): Promise<{ rows: Box[]; texts: string[]; plate: Box; mark: Box; menu: Box;
+    save?: Box;
     whys: number; view: { w: number; h: number } }> {
     return page.evaluate(() => {
       const box = (e: Element) => {
@@ -27,6 +28,7 @@ class Title {
       const rows = [...document.querySelectorAll('.title-menu .way-in')];
       const save = document.querySelector('.title-menu .save-line');
       return { rows: rows.map(box), texts: rows.map(r => (r as HTMLElement).innerText.trim()),
+        plate: box(document.querySelector('.title-plate')!),
         mark: box(document.querySelector('.title-page .mark')!), menu: box(document.querySelector('.title-menu ul')!),
         ...save ? { save: box(save) } : {}, whys: document.querySelectorAll('.title-menu .way-in .why').length,
         view: { w: window.innerWidth, h: window.innerHeight } };
@@ -53,8 +55,11 @@ class Title {
     expect(t.mark.height).toBeGreaterThan(36);
     expect(t.mark.y + t.mark.height).toBeLessThanOrEqual(first.y);
     expect(Math.abs(t.mark.x + t.mark.width / 2 - centre)).toBeLessThan(2);
-    // The name and the ways in are one composition about the screen's middle.
-    const top = t.mark.y, bottom = t.menu.y + t.menu.height;
+    // The plate, the name and the ways in are one composition about the screen's middle (measured from the plate's top
+    // since the name stands under it, OR-11138), and the name within the plate's width.
+    expect(t.mark.y).toBeGreaterThan(t.plate.y);
+    expect(t.mark.x).toBeGreaterThanOrEqual(t.plate.x - 1);
+    const top = t.plate.y, bottom = t.menu.y + t.menu.height;
     expect(Math.abs((top + bottom) / 2 - t.view.h / 2)).toBeLessThan(t.view.h * 0.12);
     if (t.save) { expect(t.save.y).toBeGreaterThanOrEqual(t.menu.y + t.menu.height); }
   }

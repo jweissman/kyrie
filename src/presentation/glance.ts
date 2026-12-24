@@ -9,6 +9,7 @@ import { Knowing } from './knowing'; import { Attending } from './attending'; im
 import { GlanceSituation } from './glance-situation';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
+import { Readied } from './readied';
 import { Promotion } from './promotion';
 import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene } from './scene';
@@ -83,8 +84,8 @@ export class Glance {
         cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led, s, continuance }, screen);
-    const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded, screen)),
-      Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)), true);
+    const acts = Readied.led(DoableJourneys.within(screen, Charge.once(LedWords.with(campaign,
+      HeldActs.with(folded, screen)), Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)), true));
     const ways = Promotion.ways(cands, acts, s);
     // The aim this place is about, if one is; said on coming somewhere new, at the opening and on resuming, and when
     // the aims have changed, not on every page (the owner, OWN-53: restrained, and only what is truly held).
