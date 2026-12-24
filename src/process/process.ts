@@ -37,8 +37,9 @@ export class Process implements ProcessView {
   }
   get about(): ReadonlySet<string> {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|about`, () => {
-      const at = this.waitsOn.fetched;
-      return at.length ? new Set(at) : ProcessNaming.about(this.at.module, this.at.world, this.of);
+      const { fetched, calls } = this.waitsOn;
+      return fetched.length ? new Set(fetched)
+        : ProcessNaming.escorted(this.at, ProcessNaming.about(this.at.module, this.at.world, this.of), calls);
     });
   }
   private get apart(): ProcessNames { return ProcessNaming.apart(this.at.module, this.about); }

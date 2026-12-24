@@ -1,6 +1,6 @@
-import { type Module, type Objective, type World, EntityIndex, ModuleWriter, ObservationText, Spatial } from 'kyr-lang';
+import { type Call, type Module, type Objective, type World, EntityIndex, ModuleWriter, ObservationText, Spatial } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
-import type { ProcessNames, ProcessTarget } from './process-view';
+import type { ProcessNames, ProcessSource, ProcessTarget } from './process-view';
 
 // Whom and what a process names, and what of that it is about.
 export class ProcessNaming {
@@ -17,6 +17,21 @@ export class ProcessNaming {
     if (o.toward?.length) { return new Set(o.toward); }
     const said = this.said(module, o), addresses = this.addresses(module, world, said);
     return new Set([...said].filter(id => !addresses.has(id)));
+  }
+  // Someone it waits on to come home is first to come along: until they do it is about them and not their home, and
+  // about their home and not them once they go with the company. A shepherd's boy untied in the hobs' pit, to be taken
+  // home: he beside them, the aim had been here wherever they stood; he left behind, out of the pit toward home and
+  // back down to him (OR-11106).
+  static escorted({ world: w, module, playerActor }: ProcessSource, named: ReadonlySet<string>, calls: readonly Call[]):
+    ReadonlySet<string> {
+    const who = [...new Set(calls.filter(c => c.name === 'cameHome' && !c.args[0]!.startsWith('?')).map(c => c.args[0]!))];
+    if (!who.length) { return named; }
+    const along = new Set(who.filter(id => w.test(ModuleWriter.call('following', id, playerActor ?? 'party'))));
+    const homes = who.flatMap(id => w.related('home', id).map(r => r.args[1]!)), waiting = along.size < who.length;
+    const byId = EntityIndex.of(module.entities).byId;
+    const off = new Set([...along, ...waiting ? homes.flatMap(h => Spatial.ancestry(byId, h).map(e => e.id)) : []]);
+    const rest = [...named].filter(id => !off.has(id));
+    return rest.length ? new Set(rest) : waiting ? named : new Set(homes);
   }
   // The places named only as where something else named stands: those holding another thing named, or the place
   // someone named is at.
