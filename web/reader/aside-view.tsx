@@ -25,6 +25,11 @@ export class AsideView {
     const s = app.state;
     return PartyAside.of(s.phase === 'play' ? s.frame : undefined, s.exploring ?? (s.talking ? 'talk' : undefined));
   }
+  // Words as the page's dress draws them: the Spectrum's face has no curled quote.
+  static words(this: void, s: string): string {
+    const zx = typeof document !== 'undefined' && document.documentElement.dataset.render === 'spectrum';
+    return zx ? Typography.plain(s).replace(/[\u2018\u2019]/g, '\'') : Typography.curl(s);
+  }
   static View({ app }: { app: ReaderApp }) {
     const over = AsideStands.use(app) === 'over';
     if (!AsideStands.open(app)) { return null; }
@@ -35,7 +40,7 @@ export class AsideView {
       {...over ? { role: 'dialog', 'aria-modal': true } : {}}>
       <GameMark.View app={app} within />
       <header className="aside-head">
-        {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{Typography.curl(shown.when.day)}</p>}</header>
+        {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
       <div className="aside-in">
         {lead && <div onClick={taken}>
           <AsideView.Lead m={lead} draw={draw} />
@@ -43,7 +48,7 @@ export class AsideView {
             <AsideView.Other m={m} draw={draw} /></li>)}</ul>}
         </div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
-        {shown.aim && <div className="aside-aim"><p>{shown.aim.label}</p><p>{Typography.curl(shown.aim.text)}</p></div>}
+        {shown.aim && <div className="aside-aim"><p>{shown.aim.label}</p><p>{AsideView.words(shown.aim.text)}</p></div>}
         {shown.rows.length > 0 && <ol className="aside-rows" onClick={taken}>{shown.rows.map(r => <li key={r.choice.id}>
           <AsideView.Row app={app} row={r} draw={draw} /></li>)}</ol>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
@@ -62,8 +67,8 @@ export class AsideView {
       <AsideView.Opens m={m} draw={draw} className="aside-who">
         <span className="aside-round">
           <AsideView.Face m={m} /><AsideView.Ring m={m} /></span>
-        <span className="aside-name">{Typography.curl(m.name)}</span>
-        <span className="aside-line">{Typography.curl(m.line)}</span>
+        <span className="aside-name">{AsideView.words(m.name)}</span>
+        <span className="aside-line">{AsideView.words(m.line)}</span>
       </AsideView.Opens>
       <AsideView.How m={m} />
     </section>;
@@ -73,7 +78,7 @@ export class AsideView {
       <AsideView.Opens m={m} draw={draw} className="aside-who">
         <span className="aside-round">
           <AsideView.Face m={m} /><AsideView.Ring m={m} /></span>
-        <span className="aside-name">{Typography.curl(m.name)}</span>
+        <span className="aside-name">{AsideView.words(m.name)}</span>
       </AsideView.Opens>
       <AsideView.How m={m} />
     </div>;
@@ -93,12 +98,12 @@ export class AsideView {
   // How they are in words: their health, or that they are down and why, and what ails them.
   static How({ m }: { m: AsideMember }) {
     return <p className="aside-how"><b>{m.said}</b>
-      {m.ails.length > 0 && <span>{Typography.curl(m.ails.join(', '))}</span>}
-      {m.down && <span className="aside-why">{Typography.curl(m.down)}</span>}</p>;
+      {m.ails.length > 0 && <span>{AsideView.words(m.ails.join(', '))}</span>}
+      {m.down && <span className="aside-why">{AsideView.words(m.down)}</span>}</p>;
   }
   static Fact({ f }: { f: AsideFact }) {
     return <div data-fact={f.id} className={f.pressing ? 'pressing' : undefined}><dt>{f.label}</dt>
-      <dd>{Typography.curl(f.value)}{f.note && <span>{Typography.curl(f.note)}</span>}</dd></div>;
+      <dd>{AsideView.words(f.value)}{f.note && <span>{AsideView.words(f.note)}</span>}</dd></div>;
   }
   static Row({ app, row, draw }: { app: ReaderApp; row: AsideRow; draw: Draw }) {
     return <ChoiceRow.Act choice={row.choice} draw={draw} className={row.on ? 'pressed' : undefined} label={row.choice.label}
@@ -114,7 +119,7 @@ export class AsideView {
       <ul>{drawn.map(r => <li key={r.id}><BeginMenu.Row lit={lit === r.id} consider={consider}
         row={over && leaving.has(r.id) ? { ...r, go: () => { app.aside(); r.go(); } } : r} /></li>)}</ul>
       <SaidLine.View className="aside-said" said={drawn.find(r => r.id === lit)?.say ?? ''} all={drawn.map(r => r.say)}
-        render={Typography.curl} />
+        render={AsideView.words} />
     </div>;
   }
   // Whether the mark that unfolds it has something to say of what is in it: news unread in the book, or an opportunity

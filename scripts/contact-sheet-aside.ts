@@ -77,7 +77,10 @@ export class SheetAside {
     });
     await cam.step('fight-engaged', 'A fight engaged, the aside open or put away', async () => {
       if (await page.locator('[data-aside="over"]').count()) { await Rail.aside(page, false); }
-      await page.locator('button', { hasText: /^\s*Engage/ }).first().click(); await page.waitForTimeout(1500);
+      // The Spectrum's fight has no threshold (OR-10899): its hand is there already.
+      const engage = page.locator('button', { hasText: /^\s*Engage/ }).first();
+      if (await engage.count()) { await engage.click(); }
+      await page.waitForTimeout(1500);
     });
   }
   private static async before(this: void, cam: SheetCamera, page: Page, d: MonoDriver) {
