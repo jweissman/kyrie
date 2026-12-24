@@ -58,7 +58,7 @@ describe('a check of the company', () => {
     expect(plea(t)).not.toMatch(/tries it/);
   });
   it('says that failing means a fight, where a word takes the last of a warner\'s patience', async () => {
-    const t = await Tiny.start(held, { party: party(12, 6).slice(0, 1), pages: true });
+    const t = await Tiny.start(held, { party: party(12, 6).slice(0, 1), pages: true, horizon: ['conflict', 'inhabitants'] });
     await t.play('To the yard');
     const warned = Patience.of(t.campaign).warned!;
     const row = (label: string) => PlayerView.choices(t.campaign).find(r => r.choice.name.startsWith(label))!;

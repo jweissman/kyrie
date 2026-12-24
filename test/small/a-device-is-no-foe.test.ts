@@ -19,7 +19,7 @@ const room = (d: Device) => `
 ${DeepRooms.placed(d, 'hall', 2).join('\n')}
   Goal false.`;
 const start = async (d: Device) => {
-  const t = await Tiny.start(room(d), { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], pages: true });
+  const t = await Tiny.start(room(d), { horizon: ['conflict', 'probing'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], pages: true });
   return { t, walk: new ToldWalk(t.journey) };
 };
 const acts = (t: Tiny) => [...t.glance.offer!.primary, ...t.glance.offer!.rest].map(o => o.label);
@@ -40,7 +40,7 @@ describe('a device a site sets in a room', () => {
   it('a charge is made safe, and says so', async () => {
     const { t, walk } = await start(charge);
     await walk.played(['Draw the fuse of the blasting charge', 'pass']);
-    expect(t.journey.page).toContain('leave the halves on the floor');
+    expect(t.journey.page).toContain('lies in two halves');
     expect([state(t, 'made_safe'), state(t, 'gone_off')]).toEqual([true, false]);
     expect(walk.breaches).toEqual([]);
   });

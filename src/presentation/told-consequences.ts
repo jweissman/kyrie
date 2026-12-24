@@ -32,17 +32,17 @@ export class ToldConsequences {
     const solo = campaign.readout.partyIds.length === 1, verb = event.act?.declaration === 'take_pile' ? 'gather' : 'take';
     // What came at once is told together, whichever way it came (a resolution's gain, or the act's own write), each
     // thing once, counted by its name and whose it is: "Ilse takes a lantern and two flasks of lamp oil".
-    const search = ToldSearch.of(campaign, event, left);
-    const things = left.filter(ConsequencesRead.thing).filter(c => !search.told.includes(c));
+    const search = ToldSearch.of(campaign.changed(event), left);
+    const things = left.filter(ConsequencesRead.thing).filter(c => !search.told.has(c));
     const came = things.filter(c => c.kind === 'acquired');
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
       ...search.parts, ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
-    const counts = left.filter(ConsequencesRead.held).filter(c => !search.told.includes(c));
+    const counts = left.filter(ConsequencesRead.held).filter(c => !search.told.has(c));
     const eaten = ToldConsequences.eaten(campaign, event, counts);
     const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
-    const rest = left.filter(c => (search.told.includes(c) || !ConsequencesRead.held(c)) && !ToldBodies.is(c)
+    const rest = left.filter(c => (search.told.has(c) || !ConsequencesRead.held(c)) && !ToldBodies.is(c)
       && !ToldRegard.is(c));
     const told = { told: [...folded, ...rest], folds: folded.map(c => c.item) };
     return [...parts.length ? [{ text: this.sentence(parts), ...told }] : [],
@@ -131,7 +131,7 @@ export class ToldConsequences {
     });
   }
   private static many(c: Held): string {
-    return /(^|__)rations$/.test(c.of) ? Words.many(c.quantity, 'ration') : `${c.quantity} ${c.name}`;
+    return ToldSearch.food(c.of) ? Words.many(c.quantity, 'ration') : `${c.quantity} ${c.name}`;
   }
   private static held(held: readonly Held[]): string[] {
     const gained = held.filter(c => c.kind === 'acquired').map(c => this.many(c));
@@ -165,7 +165,7 @@ export class ToldConsequences {
   // OR-10184). Eaten: rations gone by anything but their sale or gift.
   static eaten(campaign: CampaignView, event: CampaignEvent, held: readonly Held[]): Held[] {
     const given = ['realize', 'drop', 'transfer_item', 'give'].includes(campaign.operator(event.action)?.resolve?.name ?? '');
-    return given ? [] : held.filter(c => c.kind === 'spent' && /(^|__)rations$/.test(c.of));
+    return given ? [] : held.filter(c => c.kind === 'spent' && ToldSearch.food(c.of));
   }
   private static ways(left: readonly ActConsequence[]): string[] {
     const ways = left.flatMap(c => c.kind === 'opened' ? [c.name] : []);

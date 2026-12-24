@@ -193,7 +193,7 @@
   Hazard {id}_blast "the blast" means "Deal ({harm}) fire damage to ally unless dexterity save against (12).".
   Thing {id} {!label} at {room} {
     State primed {!seen}.
-    State made_safe "{called} lies in two halves with its fuse beside it. It will not go off now.".
+    State made_safe "{called} lies in two halves with its fuse beside it.".
     State gone_off "The floor is black where {the} went off, and there is stone all over it.".
   }
   Action {id}_draw(actor: group) "Draw the fuse of {the}" {
@@ -203,21 +203,21 @@
     Resolve check(actor, trapwork, dc_fair).
     On success { Assert state({id}, made_safe). }
     On failure { Assert state({id}, gone_off). Assert strikes({id}_blast, actor). }
-    Result "The fuse comes out a finger's breadth at a time, and nothing happens. You take {the} apart and leave the halves on the floor.".
-    Otherwise "The fuse catches. There is time to turn away and no more, and {the} goes off.".
+    Result "The fuse comes out a finger's breadth at a time, and nothing happens.".
+    Otherwise "The fuse catches, and {the} goes off.".
   }
   Action {id}_fire(actor: group) "Set {the} off from outside the room" {
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
     Time 1.
     On success { Assert state({id}, gone_off). }
-    Result "You go back out of the room and throw stones until one hits it. {called} goes off. When the dust has come down you go in again.".
+    Result "You go back out and throw stones until one hits it. When the dust has come down you go in again.".
   }
 --- vessel
   Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".
   Thing {id} {!label} at {room} {
     State whole {!seen}.
-    State bound "{called} is shut with the words for it. The air round it is only air.".
-    State broken "{called} is broken. What is left of it is black silver and a smell of cold ash.".
+    State bound "{called} is shut, and the cold is gone.".
+    State broken "{called} is broken, all black silver and a smell of cold ash.".
   }
   Action {id}_break(actor: group) "Break {the}" {
     Description "A blow that fails lets out what is in it.".

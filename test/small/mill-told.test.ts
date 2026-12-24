@@ -71,7 +71,7 @@ describe('the mill told true again', () => {
     expect(lowered).not.toMatch(/the riders laugh/);
   });
   it('teaches the threat by what is heard: the whisper in the dark and Morrow at the grate (OR-10046)', () => {
-    expect(lowered).toMatch(/Observe pit_dark_2 at pit as sound [^\n]*teaches threat\./);
+    expect(lowered).toMatch(/Observe pit_dark_2 at pit of wenna as sound [^\n]*teaches threat\./);
     expect(lowered).toMatch(/Event light_down_there_good_hear_me [^\n]*said by captain teaches threat/);
   });
 });

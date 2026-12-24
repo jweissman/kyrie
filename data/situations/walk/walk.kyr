@@ -35,7 +35,7 @@ Module walk "The Walk of the Milestones" {
   Relation gaunt_down(group). Relation gaunt_parleyed(group). Relation curate_gone(group). Relation duel_settled(group). Relation round_led(group).
   Relation names_spoken(group). Relation grant_shown(group). Relation ledger_shown(group). Relation stewards_set(group). Relation lads_allied(group).
   Relation kept(group). Relation interdict(group). Relation roll_lost(group). Relation patron_ready(group). Relation bench_read(group).
-  Relation cough_tended(group). Relation strife_counted(group). Relation gate_held(group). Relation mob_loosed(group).
+  Relation cough_tended(group). Relation strife_counted(group). Relation gate_held(group).
   Initially Assert patron_ready(walk).
 
   Entity rumour: fact "A company of the barefoot is walking the old road from town to town, chalking the milestones and calling out their numbers, and the Bench does not like it.".

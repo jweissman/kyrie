@@ -106,8 +106,8 @@ export class Consequences {
         : Items.take(creatures, taker, { id: item, definition: kind, label }, !!own);
       // Searched or given back, all of it is told at once by what came of it (ToldConsequences), not a thing at a time.
       const searched = Consequences.held(world, 'takenOff').filter(r => r.args[0] === item);
-      if (!searched.length) { combat.push(...moved); }
-      if (own) { changes.push(...searched.map(r => this.retract(r))); }
+      for (const e of searched.length ? [] : moved) { combat.push(e); }
+      for (const r of own ? searched : []) { changes.push(this.retract(r)); }
       // A thing made as it is given is a thing of the world as a kit's is, of its kind: held, it opens what needs its
       // kind (a key given with a job had opened nothing: the owner's town quests, 3 November). It comes into the world
       // with the facts of it, by the command that gives it, and is gone from it with that command undone (OR-10482).
