@@ -14,6 +14,7 @@ import type { Depth } from './row-depth';
 import { QuestionPages, type Group, type Page } from './question-pages';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { Doable } from '../presentation/doable';
+import { DoableJourneys } from '../presentation/doable-journeys';
 import type { Owed } from '../presentation/speech-turns';
 
 // The place's question (the owner's playtest of 27 November, OR-1490: "one page, one menu, strict four"): what can be
@@ -432,8 +433,7 @@ export class PlaceQuestion {
   // dangerous on the picture), so that with no lens earned nothing they gave is out of reach (OR-1491); never a way
   // into another hex, which is the map's (the owner, 25 November: ways to another hex appear only on the map).
   private static lensed(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode): Choice[] {
-    const lenses = frame.leaf.glance?.lenses ?? {}, crossing = new Set(frame.screen.exits.filter(e => e.crosses)
-      .map(e => e.id));
+    const lenses = frame.leaf.glance?.lenses ?? {};
     // A row of the scene that does nothing (PlaceQuestion.idle: a way whose acts are not the scene's) holds nothing:
     // the lens's act by that way stands in its place (OR-6160).
     const had = new Set([...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))]
@@ -441,7 +441,8 @@ export class PlaceQuestion {
     const tones = { places: 'way', people: 'person', things: 'thing', time: 'company' } as const;
     const all = Object.entries(lenses) as [string, Lensed][];
     return all.flatMap(([lens, l]) => [...l.promoted, ...l.rest].map(a => ({ a: a as LensAct, lens })))
-      .filter(({ a }) => !!a.command && !had.has(a.choice) && !had.has(a.command) && !crossing.has(a.choice))
+      .filter(({ a }) => !!a.command && !had.has(a.choice) && !had.has(a.command)
+        && !DoableJourneys.beyond(frame.screen, { command: a.command, exit: a.choice }))
       .filter(({ a }, i, all) => all.findIndex(x => x.a.choice === a.choice) === i)
       .map(({ a, lens }) => ({ id: a.choice, label: a.label, command: a.command!,
         tone: tones[lens as keyof typeof tones] ?? 'company', ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} }));
@@ -479,6 +480,10 @@ export class PlaceQuestion {
     const held = all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command);
     if (held) { return held; }
     const row = frame.leaf.glance && Doable.one(frame.leaf.glance, frame.screen, o.choice, o.command);
+    // Led with beyond the hex and not the aim's own: the map's one row, as the engine has it (DoableJourneys.charting).
+    const over = !row?.chart && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })
+      && all.find(c => c.id === 'view:map');
+    if (over) { return over; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
   // A thing at hand that holds one act is that act, in its words and by its command, as the page draws it (Doable's
