@@ -92,7 +92,9 @@ export class SchemaAsks {
     const here = facts.filter(f => f.args.some(a => sites.has(a)));
     const named = facts.filter(f => !here.includes(f) && !f.args.some(a => a === 'actor' || a.startsWith('?')));
     const others = facts.filter(f => !here.includes(f) && !named.includes(f)), apart = this.ordered(others);
-    const place = here.length ? this.ordered([...here, ...others]) : [];
+    // What stands there before where the actor does, so that a move elsewhere, which leaves the one, wakes nothing.
+    const [moving, standing] = [true, false].map(m => here.filter(f => f.args.includes('actor') === m));
+    const place = here.length ? this.ordered([...standing!, ...moving!, ...others]) : [];
     const asked: [Predicate | undefined, JoinedFacts | undefined][] = [[this.joined(named), FactJoin.of(named)],
       [this.joined(closed), undefined], [this.joined(apart), FactJoin.of(apart)], [this.joined(place),
         FactJoin.of(place)]];
