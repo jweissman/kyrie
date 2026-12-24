@@ -19,15 +19,20 @@ export class GlanceSituation {
   // And hurt in a town with still nothing led: a rest here, or the way out it came by (HurtRest).
   // Only where nothing within the hex leads at all (a site hexes off, the aim seen through), a way beyond it, which
   // every client draws as the map opened on it (DoableJourneys.mapped): never nothing.
-  static fallback(scopes: Candidate[][], needs: { hurt: Set<string>; settled: boolean },
+  // And where the aim followed waits, its own ways, led by nothing (AimContinuity.besides), had held the two places the
+  // four have for ways: what the place has besides them leads (a mage in Quillet, her aim's fight beyond her: the way
+  // home and the way to the barrow taken off, and the cottage and the green never led: the-first-level-led-on).
+  static fallback(scopes: Candidate[][],
+    at: { hurt: Set<string>; settled: boolean; leadable: Candidate[]; s: Situation },
     townward: (cands: Candidate[]) => Promoted[]): Promoted[] {
     for (const scope of scopes) {
       const cands = scope.filter(c => !c.held);
       const home = townward(cands);
       if (home.length) { return home; }
-      const rest = CompanyLodging.rest(cands, needs, Promotion);
+      const rest = CompanyLodging.rest(cands, at, Promotion);
       if (rest.length) { return rest; }
     }
-    return [];
+    return Promotion.pick(at.leadable.filter(c => !c.whys.some(w => Promotion.continuing.includes(w))), at.s)
+      .filter(a => a.why !== 'way');
   }
 }
