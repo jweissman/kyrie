@@ -2,12 +2,12 @@
 
 This guide is for a capable engineer new to Kyrie, or an AI builder starting cold. It explains how the code is
 layered, how Kyr source becomes a running campaign, what happens to one command from the press to the page, and
-where to look when you want to change something. It was checked against the code, not only the notes. Where a note
-and the code disagree, the code wins, and the footnotes at the end say where.
+where to look when you want to change something. Where a page and the code disagree, the code wins and the page is
+corrected.
 
 Read [AGENTS.md](../../AGENTS.md) first: it holds the owner's standing rulings, and this guide explains the code that
-carries them out. Two companion guides are written beside this one: [workflow.md](workflow.md) (testing, landing, the
-register, CI) and [authoring.md](authoring.md) (Kyr, scene scripts, data, Deem). The language has its own books in
+carries them out. The companion guides are [workflow.md](workflow.md) (testing, landing, the register, CI) and
+[authoring.md](authoring.md) (Kyr, scene scripts, data, Deem). The language has its own books in
 [packages/kyr-lang](../../packages/kyr-lang/README.md).
 
 A note on reading the code: almost every class opens with a long comment that says why it exists, and it usually
@@ -46,13 +46,12 @@ layout and input.
 
 Four units, each importing only from those beneath it, with the clients over all of them. The rule is mechanical:
 `scripts/layers.ts` classifies every file under `packages/kyr-lang/src`, `src` and `web/engine`, and
-`test/small/layers.test.ts` fails on any import that goes the wrong way. The baseline of tolerated edges lives in
-`ratchets.json` and may only shrink. Today it is **zero edges**.
+`test/small/layers.test.ts` fails on any import that goes the wrong way. **No edge is tolerated.**
 
 | Unit | Rank | Directories (as `Layers.of` reads them) | May import |
 |---|---|---|---|
 | **lang** | 0 | `packages/kyr-lang/src` | ohm-js and Deem only, nothing of Kyrie |
-| **runtime** | 1 | `src/campaign`, `src/process` (its processes as values), `src/record` (what a command left: its entry, its consequences) and `src/time` (the clock, the calendar, how long an act takes), the named contracts the player reads (`scripts/player-contract.ts`), `src/rules`, `src/ports`, `src/kept`, `src/topology` (places and the ways between them, with no position: what a hex or a deep is drawn as), and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
+| **runtime** | 1 | `src/campaign`, `src/process`, `src/record`, `src/time`, `src/rules`, `src/blows`, `src/ports`, `src/kept`, `src/topology` (places and the ways between them, with no position), and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
 | **player** | 2 | `src/session`, `src/presentation`, `src/ui`, `src/frame`, `src/narrative`, `src/creation` | lang, runtime |
 | **setting** | 3 | `src/world`, `src/canon`, `src/paintings`, `src/registry`, `data/` | lang, runtime (never the player) |
 | **client** | 4 | `src/cli`, `src/autoplay`, `src/handbook`, `src/composition`, `src/boot`, `src/Kyrie.ts`, `web/` | anything |
@@ -61,25 +60,38 @@ Three things in this table surprise newcomers:
 
 - **The setting sits beside the player, not under it.** The setting (Westernesse) may use the runtime, but the
   player may not import the setting. So the setting gives its parts to the lower layers through **ports**
-  (`src/ports/`): `SettingPort`, `Installed`, `Realiser`, `PresentationResources` and others. The runtime declares
-  what it needs; the setting fills the ports at boot.
+  (`src/ports/`): the catalog, the vocabulary, the creatures, the realiser, the presentation's resources and others.
+  Each is a `Port<T>` (`port.ts`): the runtime declares what it needs, the setting gives it at boot, and a port asked
+  before it is given throws and names who should have given it.
 - **The composition root is a client.** `src/Kyrie.ts` is the one composition root. `Kyrie.boot()` gives, once and
   in order, the configuration, the setting's parts (`src/canon/setting-install.ts`), the paintings
-  (`src/paintings/presentation-install.ts`), the realiser, the async installation carrier and the parse store. The
-  roots that call it are `src/boot/node-boot.ts` (terminal, scripts, specs via `src/boot/preload.ts` and
-  `bunfig.toml`), `web/engine/worker-boot.ts` and `web/page-boot.ts`. Shared code never imports `Kyrie`
-  (`test/small/kyrie-boot.test.ts`)[^kyrie-imports].
+  (`src/paintings/presentation-install.ts`), the realiser, what the screen reads of the world's making
+  (`ScreenReadings`), the async installation carrier and the parse store. The roots that call it are
+  `src/boot/node-boot.ts` (terminal, scripts, and specs through `src/boot/preload.ts` and `bunfig.toml`),
+  `web/engine/worker-boot.ts` and `web/page-boot.ts`. Shared code never imports `Kyrie`
+  (`test/small/kyrie-boot.test.ts`).
 - **"Westernesse" is not a directory.** It is the setting layer: the ontology and catalogs (`src/canon`,
   `data/catalog`), country generation (`src/world`), the canon of Imbar installed first in every world
   (`data/imbar`), the shared rule modules (`data/rules`), adventures and campaigns (`data/adventures`,
   `data/campaigns`). **Tethys** is a campaign, not a code module: `data/campaigns/tethys.campaign.json` with
   `"canon": false` and one adventure, `data/adventures/tethys-halcyon`. It runs on the same runtime and shared
-  catalogs; only the canon is left out[^tethys].
+  catalogs; only the canon is left out.
 
-**Packages.** Only one package exists today: `packages/kyr-lang`, imported everywhere by its name `kyr-lang`, never
-by a path into it (`test/small/lang-entry.test.ts`). The `kyrie-runtime` and `kyrie-player` packages that AGENTS.md
-names are a direction, held behind the extraction gate, not code: the layers above are the boundary they will be cut
-along[^packages].
+**Packages.** Only one package exists: `packages/kyr-lang`, imported everywhere by its name `kyr-lang`, never by a path
+into it (`test/small/lang-entry.test.ts`). Others stay behind the extraction gate (DR-012, DR-247); the layers above
+are the boundary they would be cut along.
+
+**What the player reads of the runtime.** Three directories are the runtime's named contracts, each imported by the
+player through its `index.ts` alone, with its exports listed by name in `scripts/player-contract.ts`:
+
+- `src/record`: what a command left (`CampaignEvent`, `ActConsequence`, `CreatureDelta`, `InertAct`, the legs of a
+  journey, the places told).
+- `src/time`: the clock, the calendar, how long an act takes.
+- `src/process`: the campaign's processes as values (ways and their bars, keepers, comings, contested openings, why an
+  act is refused). It reads the campaign's view; `record` and `time` stand beneath the campaign and import none of it.
+
+The number of player files that reach into `src/campaign` itself only falls (`test/small/player-contract.test.ts`): put
+what a presenter needs into one of the three.
 
 **Inside the runtime.** The runtime holds one omniscient state per campaign:
 
@@ -90,7 +102,8 @@ along[^packages].
   code that needs only the world says `World<WorldDefinition>`. `introduce` is the one way anyone or anything comes into
   it in play as itself: a new definition that declares them, never a push onto the shared list, so that undoing the
   command takes them out again. An author's `Make { … }` comes to it: a change that carries what it makes
-  (`Change.makes`, lowered by `Makings`), brought in as `apply` makes the change (`WorldMade`). The campaign checks them as they are committed (`CommittedWorld.commit`).
+  (`Change.makes`, lowered by `Makings`), brought in as `apply` makes the change (`WorldMade`). The campaign checks them
+  as they are committed (`CommittedWorld.commit`).
 - `CreatureStore` (`src/creature-store.ts`): bodies. Hit points, mana, conditions, slots and possessions live here,
   not in the world. The world sees them only as facts projected from the store (`src/campaign/projection.ts`,
   `CreatureFacts`). Each creature has its own version, bumped by every write to it.
@@ -107,14 +120,14 @@ action's, which `CommandLedger` (`src/campaign/command-ledger.ts`) counts beside
 ### 2.1 The language: parse, lower, compile
 
 `packages/kyr-lang` has five Ohm grammars (`KyrCore`, `KyrEffect`, `Kyr`, `KyrQuick`, `Mercy`) plus `Scene.ohm` for
-scene scripts. Each is loaded from a generated `*.recipe.json`; after editing a `.ohm`, run
-`bun packages/kyr-lang/scripts/grammar-recipes.ts`. The package README is the reference; this section only gives the
-pipeline.
+scene scripts. Each is loaded from a generated `*.recipe.json` (`KyrCore` within `KyrEffect`'s); after editing a `.ohm`,
+run `bun packages/kyr-lang/scripts/grammar-recipes.ts`, or `test/grammar-recipes` of the package fails. The package
+README is the reference; this section only gives the pipeline.
 
 1. **Parse.** `ModuleParser.parse(text)` (`module-parser.ts`) matches the grammar and lowers the match, each
-   rule by its action (`module-grammar.ts`), into a `Module`: entities, relations, measures, actions, rules. Parses are cached by `ParseCache`. A Node process keeps
-   them on disk (`src/campaign/parse-store.ts`); the browser keeps them in IndexedDB (`web/engine/parse-keep.ts`)
-   and is shipped a prebuilt pack of parses (`web/engine/parse-pack.ts`).
+   rule by its action (`module-grammar.ts`), into a `Module`: entities, relations, measures, actions, rules. Parses are
+   cached by `ParseCache`. A Node process keeps them on disk (`src/campaign/parse-store.ts`); the browser keeps them in
+   IndexedDB (`web/engine/parse-keep.ts`) and is shipped a prebuilt pack of parses (`web/engine/parse-pack.ts`).
 2. **Lower the high-level forms.** Scene scripts (`.scene`) are lowered to World Kyr by `SceneLowering`
    (`scene-lowering.ts`, through Mercy phrases in `data/rules/scene.mercy`); `bin/kyrie scene lower` prints the
    result. Situations, Occasions, Promises and Routes are lowered into core rules and facts by `Situations.lower`
@@ -126,7 +139,13 @@ pipeline.
    declared signatures (`src/campaign/runtime-capabilities.ts`).
 
 `KyrInterpreter` is the language's own reference interpreter. The runtime is held to it by
-`test/small/kyr-reference.test.ts`.
+`test/small/kyr-reference.test.ts`, and nightly by `scripts/kyr-oracle.ts --check`.
+
+**Changing the language's public surface.** The package's exports and their members are listed in `exports.json`, held
+by its `test/public-exports`. A change to them lands with a new version in `package.json`, one line in
+[CHANGELOG.md](../../packages/kyr-lang/CHANGELOG.md) (a minor version took something away or changed it; a patch only
+added), and `bun packages/kyr-lang/scripts/public-exports.ts --write`. The package's own specs are `bun run test:lang`;
+`bun run test:lang:corpus` holds what the whole corpus compiles to, and lints it.
 
 ### 2.2 Installing modules into a campaign
 
@@ -143,9 +162,12 @@ order. `Campaign.load` (`src/campaign/campaign.ts`) is cached by `LoadCache`: lo
    for example `region__member_party_1`). Catalog-backed kinds (callings, ancestries, wonders, standing) keep one shared
    id in every installation. A module installed as part of another (`ModuleExtension`) takes its host's namespace.
 4. Placements far from the start may be **held back** until the company nears them (`PendingPlacements`, with
-   `JoinOrder` remembering where each would have joined). This is the lazy country.
-5. When the last module is in: project every actor's facts, check the joined whole
-   (`ModuleInstallations.check`), then **begin**: fire the rules that fire as a game begins, before anyone acts.
+   `JoinOrder` remembering where each would have joined). This is the lazy country. The adventures' **heads** (what is
+   heard of each before anyone goes there) are in every world from its start, installed as one draft (`HeadDrafts`,
+   made ahead by `scripts/heads-build.ts`).
+5. When the last module is in: project every actor's facts, check the joined whole (`ModuleInstallations.check`), then
+   **begin**: fire the rules that fire as a game begins, before anyone acts. A `Stage … when` waits beside the world
+   until its condition holds (`AwaitedStagings`).
 
 Each campaign owns its **installation** (`src/ports/installed.ts`, `OwnInstallation`): the rules and catalogs it
 runs under. Every campaign operation runs inside `Installed.within(...)`, carried through awaits by
@@ -160,9 +182,9 @@ three steps:
 1. **Draw the country:** `WorldAssembler.assemble` (`src/world/world-assembler.ts`). Deem generates the region
    (`data/generation`); scenarios are selected from the library by the contexts they declare; each is bound to the
    region's places, given the sites it needs (kits placed by `src/world/compose/composer.ts`), and spread by word of
-   mouth. The output is an ordinary campaign manifest over generated and authored modules. Countries are cached per
-   seed (`CountryCache`), so a second life on the same seed installs only the company's part.
-2. **Compose the campaign:** `PlaySession.start` → `Campaign.load` → `CampaignAssembly` (2.2).
+   mouth. The output is an ordinary campaign manifest over generated and authored modules.
+2. **Compose the campaign:** `PlaySession.start` → `Campaign.load` → `CampaignAssembly` (2.2). The country's part is
+   cached per seed (`CountryCache`), so a second life on the same seed installs only the company's.
 3. **Ready the borders:** attach a `Frontier` (`src/world/frontier.ts`) as the session's expander, which draws the
    country beyond a march as the company crosses it. That drawing happens inside a command, so a replay draws the
    same world.
@@ -173,25 +195,17 @@ restored in a fraction of the time.
 
 ### 2.4 Where the time goes at the start
 
-`src/costs.ts` times each stage (`Costs.timed('world')`, `'campaign'`, `'session'`, parse, install, bind…). The
-quality gate's walk (`scripts/quality/walk-timings.ts`) reports them, and the nightly writes them to
-[doc/architecture/health.json](../architecture/health.json). From the nightly of 21 December (warrior golden walk,
-headless):
+`src/costs.ts` times each stage (`Costs.timed('world')`, `'campaign'`, `'session'`, parse, install, bind…). A start is
+mostly drawing the country and composing the campaign. Read the numbers, never quote them:
 
-| Measure | ms | What it is |
-|---|---:|---|
-| `start` | 4,953 | a new life to its first frame (target 1,000) |
-| `country` | 2,212 | the country drawn (`WorldAssembler`) |
-| `compose` | 2,081 | the campaign composed, installs included |
-| `compile` | 1,119 | within compose: modules loaded and compiled |
-| `bind` | 4.3 | installations' symbols bound |
-| `decision` | 22 (p95 58) | an act and the legal actions after it (target 15) |
-| `still` | 86 (p95 157) | a turn that sets out on no journey (target 30) |
-| `leg` | 29.5 (p95 70) | one journey leg (target 5) |
+- `scripts/support health` prints the last nightly's (from
+  [doc/architecture/health.json](../architecture/health.json));
+- `bun scripts/performance/start-stages.ts [--kept|--countries|--title|--frame] [--runs n]` times a start's stages here;
+- `bun run performance` writes the map of costs by layer.
 
-So the start is roughly half drawing the country and half composing the campaign. The targets come from the mission
-brief; doc/architecture/performance.md (archived: docs-prune-2026-12-28) has the method. Read the live numbers from
-`health.json`, not from this table.
+Beta's targets ([BRIEF.md](../architecture/mission-22/beta/BRIEF.md)): input acknowledged within 100 ms; a browser
+action within 300 ms at p95; a decision (an act and the legal actions after it) 15 ms median; a turn that sets out on no
+journey 30 ms; one journey leg 5 ms; a new life's first frame under a second. An unmet target is said to be unmet.
 
 ## 3. One command's life
 
@@ -202,14 +216,15 @@ terminal, the runner and the specs. It holds the `Campaign`, the transcript of s
 the player attends to) and the said-record. A client acts in exactly one way:
 
 ```ts
-const done: Commanded = await session.command({ key, act?, movement?, quiet?, unsealed? }, controller?);
+const done: Commanded = await session.command({ key, act?, at?, movement?, quiet?, unsealed? }, controller?);
 ```
 
-`Given` (`src/session/command-coordinator.ts`) carries the row's id (`key`), optionally the grounded act the row
-carries (`act`, which skips resolving it through the frame), and how it is carried (`movement`: `'local'`, a
-journey `{ leg }`, or `'kept'` for a replayed step). `quiet` means the client tells nothing (a replay, a bot), so no
-before-perception is read. `test/small/one-lifecycle.test.ts` fails if any client calls the old ways in, or rebuilds
-what came of an act from the campaign itself.
+`Given` (`src/session/command-coordinator.ts`) carries the row's id (`key`), optionally the grounded act the row carries
+(`act`, which skips resolving it through the frame), and how it is carried (`movement`: `'local'`, a journey `{ leg }`,
+or `'kept'` for a replayed step). `at` is the revision the row was offered at (`Frame.revision`): an offer gone stale is
+refused, never carried out as something else (`src/session/stale-offer.ts`). `quiet` means the client tells nothing (a
+replay, a bot), so no before-perception is read. `test/small/one-lifecycle.test.ts` fails if any client calls the old
+ways in, or rebuilds what came of an act from the campaign itself.
 
 The path through the session:
 
@@ -238,9 +253,10 @@ One act and everything that comes of it, kept whole or undone whole (`src/sessio
 1. `campaign.executeAsync(act, fight)`: the world's act. If it begins a fight, each of the company's turns is put to
    the `CombatController` (the page waits on the player; replays use `PlaySession.scripted`; bots use
    `PlaySession.auto`). Every chosen command is checked against `battle.legalCommands()`.
-2. `after`: the expander draws the country beyond (if any); `RuleWords.tell` and `Telling.tell` voice what is told;
-   `ToldNames.keep` marks names told; `Pursuit.after` settles the aims; `Digest.of` takes the step's checksum. If any
-   of these throws, `campaign.undo()` rolls the whole command back.
+2. `after`, in order: the expander draws the country beyond (if any); `Digest.of` takes the step's checksum;
+   `RuleWords.tell` and `Telling.tell` voice what is told and `ToldPlaces.places` finds the places it named, and the
+   command's result is **closed** with them; `Pursuit.after` settles the aims. If any of these throws,
+   `campaign.undo()` rolls the whole command back.
 3. The receipt is written (`OpenCommand.receipt`), with `inert` and `wordsOnly` flags from `InertAct` (3.5).
 
 The session pushes the step and receipt, then `campaign.closeCommand()` commits for good. Until then no save and no
@@ -278,7 +294,7 @@ with the telling: `CommandRecord.append` then keeps them together, each frozen, 
 | world delta | `WorldDelta`, `packages/kyr-lang/src/world-delta.ts` | each fact or measure come (+) or gone (−), by relation, args and value, with the sets of relations, entities and measures touched. Made by `World.delta` (`WorldDiff`). What came into the world with it: an installation by its id (`installed`, `CampaignEvent.installed`); who and what none brought, as entities (`introduced`). |
 | creature delta | `CreatureDelta`, `src/record/creature-delta.ts` | the store's changes as the same `Changed` values, names beginning `creature` (`creatureHp`, `creatureXp`, `creatureCarries`…), read only from creatures whose version moved. Joined into the event's changes. |
 | changes (text) | `EventDelta`, `src/record/event-delta.ts` | the delta's durable text lines (`+ knows(party, x)`), with the live delta attached to the array by a symbol. Engine code reads `EventDelta.of(event)`, the player `CampaignView.changed(event)`, neither the text. Only a restored history parses the text back (`WorldChange.delta`). |
-| consequences | `ActConsequence[]`, `src/record/act-consequence.ts`, made in `src/campaign/act-consequences.ts` and `body-consequences.ts` | typed: acquired, spent, joined, parted, opened, learned, moved, condition, fight-ended, experience, mana, health, level-ready; each `handled: 'told' \| 'covered'`. |
+| consequences | `ActConsequence[]`, `src/record/act-consequence.ts`, made in `src/campaign/act-consequences.ts`, `body-consequences.ts` and `regard-consequences.ts` | typed: acquired, spent, joined, parted, opened, learned, moved, condition, fight-ended, experience, mana, health, level-ready, level, regard; each `handled: 'told' \| 'covered'`, a cover naming its witness. |
 | lineage | `Lineage`, `src/record/command-event.ts`, made in `src/campaign/command-lineage.ts` | what the act was within the Kyr: who it bound, which Situation incidents it served or resolved, which semantic records' phases it moved. Stable ids only. |
 | perceptions | `src/campaign/perceptions.ts` | what the company perceived happen, discover, or see of the place now. |
 | combat, voiced, response | | the fight's visible events; the lines voiced (barks, rule words, telling); the act's own words. |
@@ -332,12 +348,16 @@ Affordances.of        every top-level choice as a Candidate, with every reason (
     → Offers.scene      exactly four primary where four or more are had, each a different kind; the rest kept
 ```
 
-`Promotion.all = 4`. The four are four different intentions (`Offers`' `ActType`: talk, fight, act, search, go,
-journey, light, wait, care, study, other). Rows spent, passed over or held (`Spent`, `LedUnchosen`, `LedAgain`)
-never fill the four.
+`Promotion.all = 4`: four different intentions (`Offers`' `ActType`: talk, fight, act, search, go, journey, light, wait,
+care, study, other). A kind not yet shown comes first, then any row with a reason; where fewer have one, fewer are shown
+rather than filler, and never two lights, two fights or two risks where something else can be done. Rows spent, passed
+over, stranded or held (`Spent`, `LedUnchosen`, `Stranded`, `LedAgain`) never fill the four. On the page, Back and More…
+count among the four (DR-267). Reading the page changes nothing: what was led is remembered only where a page is shown
+(`LedPages`, `Narrator.shown`). A lens the player opens is the session's, kept across acts and in the save.
 
 **Gold** means only "this continues the aim you follow". `AimLeading` (`src/presentation/aim-lead.ts`) resolves
-where the aim's next step is (`route`, `toward`, `hidden`, `barred`, `means`, `here`…). `AimContinuity` makes it a
+where the aim's next step is (`route`, `toward`, `hidden`, `taught`, `beyond`, `barred`, `deeper`, `means`, `here`,
+`placed`), read from where the company stands (`Stand`), never from the page's rows. `AimContinuity` makes it a
 contract: every frame with an aim followed is one of `step` (one of the four is the step, gold), `gilded` (an offered
 act acts on the step, led and gold), `led` (the step is grave, led but never gold), or `frontier` (nothing here acts
 on it, and the frame says what stands in the way). Gold never vanishes silently. The `gold-*` specs in `test/small`
@@ -357,17 +377,18 @@ they never change the world.
 - `QuestionAsked` (`src/frame/question-asked.ts`) asks the frame's **question** from the session's **focus**
   (`src/session/focus.ts`: the place, a talk, or the opening; fights, creation and the ending are derived). This is
   what "the engine owns the question" means in code. The step machine is `SessionFocus`, kept in the session (and in
-  its save), never in a client. Commands like `focus:talk:<id>` and `focus:page:2` change it and are kept as
-  transcript steps.
+  its save), never in a client. Commands like `focus:talk:<id>`, `focus:page:2` and `focus:arm:<command>` change it and
+  are kept as transcript steps.
 - `FourWords` (`src/frame/four-words.ts`) and `RowDepths` give each of the four its words at three depths, so a
   narrow client draws the engine's words and not its own.
-- The wire type is `Frame` in `src/creation/protocol.ts`: `screen`, `leaf` (what is told), `question`, `combat`,
-  `travel`, `bound`, `repeat`, `atmosphere`, `transcript`. The page draws a `Frame`. It does not compute one.
+- The wire type is `Frame` in `src/creation/protocol.ts`: `screen`, `leaf` (what is told), `question`, `revision`,
+  `combat`, `travel`, `bound`, `repeat`, `atmosphere`, `ending`, `serial`, `transcript` and others. The page draws a
+  `Frame`. It does not compute one.
 
 **One projection.** `test/small/one-projection.test.ts` holds that the page, the terminal and the runner lead with
 the same four acts in the same order, each done by the same command. `scripts/client-parity.ts` measures divergence
 nightly (zero allowed). `scripts/client-decisions.ts` counts places in `web/` that compose, page or remember rows
-for themselves (`test/small/client-decisions.test.ts`; the counts may only fall).
+for themselves (`test/small/client-decisions.test.ts`; the counts may only fall, kept with `--write`).
 
 ### 4.4 Forecasts: `DangerSense`
 
@@ -413,17 +434,20 @@ The doctrine is incremental computation, not a language port. The building block
 - **KeptReading** (`packages/kyr-lang/src/kept-reading.ts`, `world-reads.ts`): runs a computation while recording
   which names (and which picks of them) it read, and keeps the result while none of them was written.
 - **Per-creature versions** (`CreatureStore.versionOf`, `moved`): one process-wide counter, bumped by every write
-  to a creature. The command's `CreatureDelta` reads only moved creatures; forecasts are kept by what they read of the fighters.
+  to a creature. The command's `CreatureDelta` reads only moved creatures; forecasts are kept by what they read of the
+  fighters.
   Mutating a creature record in place, unseen by its version, throws.
 - **The legal actions:** `KeptGroundings` (`src/campaign/kept-groundings.ts`) keeps each schema's grounding filed by
   the keys it read, so only schemas whose inputs the command's delta touched are grounded again.
+- **The idle rules:** a rule that did not hold sleeps until something it reads is written (`RuleWakes`, `RuleHolds`,
+  `RulePass` in `src/campaign`).
 - **KeptParts** (`src/presentation/kept-parts.ts`): a part of the page kept from one world to the next while
   nothing it read was written and its `from` (a string naming its other inputs) is unchanged. Only the last 64
   parts are kept.
 - **The presenter graph:** `PresenterNode` (`src/presentation/presenter-graph.ts`), queries in the manner of Salsa.
   Keyed by args, validated by stamps and by the versions of the nodes they asked, with **early cutoff** (a node
-  recomputed to an equal value keeps its version, so dependents hold). The region's chart and the known ways are
-  nodes. The design and measurements are in
+  recomputed to an equal value keeps its version, so dependents hold). The region's chart, the country known, the known
+  ways and the companions are nodes. The design is in
   doc/architecture/mission-22/beta/presenter-graph-2026-12-15.md (archived: docs-prune-2026-12-28).
 - **Memo hygiene:** `test/small/memo-census.test.ts` holds that no memo outside the caches' registry keeps a world
   alive.
@@ -435,6 +459,7 @@ Every incremental path has a **cold oracle**, and that is what makes the caches 
 | `test/small/offered-equals-cold.test.ts` | after every command of a seeded walk, `campaign.offered()` equals `CampaignGrounding.cold` (nothing kept), in order; every kept grounding is checked against a fresh one (`ReadsOracle`) |
 | `test/small/chart-equals-cold.test.ts` | the region's chart kept equals the chart computed cold, every node is checked against itself recomputed (`PresenterNode.oracle`), and the chart is recomputed for fewer commands than the walk took |
 | `test/screen-oracle.test.ts` | the screen with `KeptParts.keeping = false` equals the kept one |
+| `test/reads-oracle.test.ts`, `test/player-revision-oracle.test.ts`, `test/travel-ways-oracle.test.ts` | what sleeps or is kept by its reads; the player's revision; the ways of travel |
 
 When you add a cache, add it to an oracle. A cache without one is a defect waiting to happen.
 
@@ -447,7 +472,7 @@ is legal, known, led with, coloured or said. What each may decide:
 |---|---|---|---|
 | **The page's engine** | `web/engine/` (`engine-worker.ts`, `engine-host.ts`, `engine-starts.ts`, `engine-creation.ts`, `engine-take-up.ts`) | when to take up held placements between frames, what to prepare ahead while the player reads, how to keep the game (`kept-game.ts`) | keep a step machine of its own; it holds the one `PlaySession` |
 | **The page** | `web/reader/` (`reader-app.tsx`, `stage/`, `engine-client.ts`) | layout, input, motion, sound | invent a control, compose rows, page a list, or hold a phase (`client-decisions` counts it) |
-| **The Spectrum** | `web/reader/spectrum/` (`zx-*.tsx`, the AY sound chip `ay-*.ts`) | a second renderer in the same page app, chosen by the engine's theme setting (`ReaderOptions`, default `render: 'spectrum'`); `?render=painted` gives the painted page | anything beyond drawing; what it cannot draw falls back to the painted page |
+| **The Spectrum** | `web/reader/spectrum/` (`zx-*.tsx`, the AY sound chip `ay-*.ts`) | a second renderer in the same page app, chosen by the engine's theme setting (`ReaderOptions`, default `render: 'spectrum'`); `?render=painted` gives the painted page, `?render=spectrum` this one | anything beyond drawing; what it cannot draw falls back to the painted page |
 | **The terminal** | `src/cli/terminal*.ts` | text layout, keys | its own menu or lens logic |
 | **The runner** | `src/cli/runner*.ts` (`bin/kyrie run`) | JSON lines for blind agents: the four, the rest, each choice by the id that does it | anything the page would not offer |
 | **serve, play, tools** | `src/cli/serve.ts`, `play-tool.ts`, `why-*.ts`, `inspect-tool.ts` | scripted play and inspection | |
@@ -455,8 +480,8 @@ is legal, known, led with, coloured or said. What each may decide:
 
 **The browser's shape.** The page and the engine are separate scripts. The engine runs in a dedicated Web Worker
 (`web/engine/engine-worker.ts`), so the page stays responsive whatever the engine is doing. They talk only by
-messages: `Request` and `Frame` in `src/creation/protocol.ts`, about thirty request kinds (`creation`, `set-out`,
-`begin`, `resume`, `perform`, `travel`, `fight`, `attention`…), none of them a fact or a rule. The page's side is
+messages: `Request` and `Frame` in `src/creation/protocol.ts`; no request (`creation`, `set-out`, `begin`, `resume`,
+`perform`, `travel`, `fight`, `attention`…) is a fact or a rule. The page's side is
 `web/reader/engine-client.ts`; it also runs a watchdog and a flight recorder for hangs. `EngineHost` holds the
 session, carries out a `perform` through `session.command`, and answers with a `Frame`. A fight pauses on each of
 the company's turns until the page sends a `fight` choice.
@@ -516,8 +541,9 @@ refuses if play goes somewhere else.
 | what an act does, time and the watch | `src/campaign/campaign.ts` (`complete`), `watch-loop.ts`, `campaign-tick.ts`, `journey.ts` |
 | which actions are legal | `src/campaign/campaign-grounding.ts`, `kept-groundings.ts`, `operators.ts` |
 | a fight and its rules | `src/battle.ts`, `src/rules/`, `src/tactics.ts`, `src/campaign/encounters.ts` |
-| what a command records | `src/campaign/command-result.ts`, `act-consequences.ts`, `creature-delta.ts`, `command-lineage.ts` |
+| what a command records | `src/record/`, `src/campaign/command-result.ts`, `act-consequences.ts`, `command-lineage.ts` |
 | the command lifecycle | `src/session/play-session.ts`, `command-coordinator.ts`, `command-carrier.ts`, `open-command.ts` |
+| what the player reads of the runtime | `src/process/`, `src/record/`, `src/time/`, `scripts/player-contract.ts` |
 | which four rows lead, and why | `src/presentation/affordances.ts`, `promotion.ts`, `offer.ts`, `glance.ts` |
 | the aim's gold | `src/presentation/aim-lead.ts`, `aim-continuity.ts`, `undertakings.ts`, `src/session/pursuit.ts` |
 | the menu, the focus, the question | `src/frame/menu-tree.ts`, `question-asked.ts`, `src/session/focus.ts`, `session-focus.ts` |
@@ -530,61 +556,8 @@ refuses if play goes somewhere else.
 | the terminal or runner | `src/cli/terminal*.ts`, `runner*.ts`, `kyrie.ts` |
 | saves and replay | `src/campaign/campaign.ts` (`save`, `restore`), `src/session/digest.ts`, `web/engine/kept-game.ts` |
 | a cache | section 5, and add it to an oracle |
-| start time | `src/costs.ts`, `scripts/quality/walk-timings.ts`, `src/session/start-snapshots.ts` |
+| start time | `src/costs.ts`, `scripts/performance/start-stages.ts`, `src/session/start-snapshots.ts` |
 | tests, landing, the register | [workflow.md](workflow.md); [verification.md](../architecture/verification.md) |
 
 Before adding engine code for one module, check whether a general construct is missing. If a client seems to need
 a decision, the engine is missing a hint.
-
-## Footnotes: where the notes and the code disagree
-
-[^kyrie-imports]: `src/Kyrie.ts` cites `test/small/kyrie-imports` for the rule that shared code never imports Kyrie.
-    No such spec exists; the rule is held by `test/small/kyrie-boot.test.ts`.
-
-[^tethys]: Tethys is a canonless campaign (`"canon": false`) over one adventure, as AGENTS.md now says. Its company is
-    still made from the shared catalog (`raceId: human`, `classId: noble`). `doc/architecture/mission-22/beta/installed-domain.md`
-    describes a "minimal Tethys domain" with its own ontology; no such installed domain exists yet.
-
-[^packages]: AGENTS.md and `platform-separation.md` name `kyrie-runtime` and `kyrie-player` packages. Only
-    `packages/kyr-lang` exists. `platform-separation.md` also places Kyr in `src/lang` and counts 154 layer edges;
-    the language moved to `packages/kyr-lang` and the edge baseline is now zero. AGENTS.md's layers were brought into
-    line with `scripts/layers.ts` on 28 December.
-
-[^readme]: `doc/architecture/README.md` ("How Kyrie is built: the map") still cites `src/lang/world.ts`,
-    `src/lang/engine-owned.ts`, `src/ui/promotion.ts`, `src/ui/choice-list.ts` and `web/reader/menu-model.ts`. Today
-    these are `packages/kyr-lang/src/world.ts`, `packages/kyr-lang/src/engine-owned.ts`,
-    `src/presentation/promotion.ts`, `src/presentation/choice-list.ts` and `src/frame/menu-model.ts`. Its four layers
-    (Deem, Kyr, Kyrie, Presentation) are a conceptual split, not the mechanical one `scripts/layers.ts` enforces.
-
-[^commanded]: `doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28)` describes the page acting through
-    `session.perform` and `session.enact`. Both are gone from the public surface; every client calls
-    `PlaySession.command` (`test/small/one-lifecycle.test.ts`).
-
-[^focus]: `doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28)` is headed "a design for
-review, not yet built". It is
-    built: `src/session/focus.ts`, `session-focus.ts`, and the question in `src/frame/question-asked.ts`; the focus
-    is kept in checkpoint version 2.
-
-## Appendix: notes this guide supersedes or contradicts
-
-None of these is deleted or edited. Each is either outdated, or its architectural content is now covered here.
-
-- [doc/architecture/README.md](../architecture/README.md): the old source map; several paths are stale (see
-  [^readme]), and its command flow predates `PlaySession.command` and `Commanded`.
-- [doc/architecture/mission-22/beta/platform-separation.md](../architecture/mission-22/beta/platform-separation.md):
-  its "where it stands" (Kyr in `src/lang`, 154 edges) is history; the order of extraction is still the plan.
-- doc/architecture/mission-22/beta/commanded-lifecycle.md (archived: docs-archive-2026-12-28):
-  the migration it planned is done (see [^commanded]); section 3 describes the result.
-- doc/architecture/mission-22/beta/engine-focus.md (archived: docs-prune-2026-12-28): the design is
-  built (see [^focus]).
-- doc/architecture/runtime-boundary-2026-12-13.md (archived: docs-archive-2026-12-28): its account of
-  the worker boundary is folded into section 6; its measurements are of that date.
-- doc/architecture/mission-22/beta/start-seam.md (archived: docs-archive-2026-12-28): the country/company
-  split it proposed exists (`CountryCache`); its timings are older than `health.json`'s.
-- doc/architecture/mission-22/beta/incremental-frame-2026-11-27.md (archived: docs-archive-2026-12-28):
-  a baseline from before the presenter graph and kept groundings; section 5 gives today's mechanisms.
-- [doc/architecture/mission-22/beta/installed-domain.md](../architecture/mission-22/beta/installed-domain.md): its
-  layer table places the language in `src/lang`, and its Tethys domain is not built (see [^tethys]).
-- doc/history/architecture-2026-10/overview.md (archived: docs-archive-2026-12-28) and
-  doc/history/architecture-2026-10/command-contract.md (archived: docs-archive-2026-12-28): October's subsystem notes, already
-  marked historical; read sections 1 to 3 instead.
