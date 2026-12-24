@@ -11,6 +11,7 @@ import { WeekLedger, type Lived, type Move } from './five-loops/week-ledger';
 //   gold     follows the gold as the repetition census's follower does; where the page has nothing it has not twice
 //            tried that day, it sleeps or waits, and the turn is kept as one nothing led (idle)
 //   careful  the quantity gate's careful player: prepares, goes down, comes home and sells, until the week is out
+// Sixteen lives are the nightly's `loops` job, run where it is named; here, one life at a time.
 //   bun scripts/five-loops.ts [--lives s0/warrior/gold,s4/thief/careful,…] [--days 7] [--turns 400] [--json out.json]
 // A loop as the moves read: gained away from the town, spent, and gained away from it again after. rounds: how many
 // times gained out and then spent; again: how many of those were followed by another gain out; days: from a round's

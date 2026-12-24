@@ -423,6 +423,35 @@ jobs:
         if: ${{ !cancelled() }}
         continue-on-error: true
         with: { name: "earnings-readings-${{ github.run_attempt }}", path: kyrie/quantity-earnings.json, if-no-files-found: ignore }
+  # The five colours over a week nobody plays (OR-11050, scripts/five-loops.ts): sixteen lives, said and never held.
+  # Only where a dispatch names it (-f only=loops), so outside the funnel's verdict and every night of its own.
+  loops:
+    if: ${{ contains(format(' {0} ', inputs.only), ' loops ') }}
+    name: "a reading, the five colours over a week (${{ matrix.player }})"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { player: [careful, gold] }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: kyrie
+          sparse-checkout: |
+            /*
+            !/assets/
+          sparse-checkout-cone-mode: false
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: 1.4.3 }
+      - run: bun install --frozen-lockfile
+      - run: bun scripts/heads-build.ts
+      - run: |
+          p=${{ matrix.player }}
+          bun scripts/five-loops.ts --json five-loops.json --lives "s0/warrior/$p,s1/warrior/$p,s2/thief/$p,s3/mage/$p,s4/thief/$p,s5/warrior/$p,s6/thief/$p,s7/mage/$p"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with: { name: "five-loops-${{ matrix.player }}-${{ github.run_attempt }}", path: kyrie/five-loops.json, if-no-files-found: ignore }
   # The Atlas's honesty census (OR-10748): every mark of the rows led with, over the golden walk and the cold plays'
   # routes, pressed in a copy of the world and held to what it promises (ratchets.json: atlas-honesty.all). Each part
   # is held by itself; test/small/atlas-honesty holds the parts to every route.
