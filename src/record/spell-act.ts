@@ -1,4 +1,4 @@
-import { ModuleWriter, ObservationText, type Operator, SecondPerson, type World } from 'kyr-lang';
+import { ObservationText, type Operator, SecondPerson, type World } from 'kyr-lang';
 
 // The spell an act is done by: the ability and which of the company casts it, and the skill the act asks for. tried:
 // it lends nobody the skill, but tries itself what the skill does (Knock's opening, where a lock wants lockwork).
@@ -42,7 +42,9 @@ export class SpellActs {
   // what the skill does, let loose where the company stands.
   static casting(op: Operator, world: World): Operator | undefined {
     const cast = this.cast(op), here = world.one('at', op.actor ?? '') ?? '';
-    return cast && { ...op, resolve: ModuleWriter.call('invoke', cast.ability, cast.caster, cast.tried ? here : cast.caster) };
+    // The runtime's own capability (RuntimeCapabilities), no relation read of a world.
+    return cast && { ...op, resolve: { kind: 'call', name: 'invoke',
+      args: [cast.ability, cast.caster, cast.tried ? here : cast.caster] } };
   }
   // What is told of the cast, before what is told of the act: "Edric casts Knock."; you: the one who plays.
   static told(op: Operator, world: World, you?: string): string | undefined {
