@@ -45,6 +45,8 @@ export class SkillReading {
     const needs = world.related('needs');
     // Who does a skilled choice: the providers of the skill it names, or of what its thing or way needs.
     for (const op of PlayerRevision.of(campaign).offered) {
+      // One a spell does itself is its caster's, whoever else has a hand for it.
+      if (SpellActs.cast(op)?.tried) { continue; }
       const schema = op.schema ?? op.id, bound = Object.values(op.bindings ?? {});
       const skills = [...[...named].filter(([, ids]) => ids.has(schema)).map(([skill]) => skill),
         ...(needing.has(schema) || schema === 'go'

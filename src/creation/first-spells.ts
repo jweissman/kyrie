@@ -32,7 +32,8 @@ export class FirstSpells {
     for (const l of plan.levels) {
       const school = l.restricted.filter(p => !own.includes(p)), rest = l.open.filter(p => !own.includes(p));
       if (l.level === 1) {
-        const known = [...plan.cantrips, ...own], from = { open: rest, school: l.restricted, count: l.count };
+        const known = [...plan.cantrips, ...own], from = { open: rest, school: l.restricted, count: l.count,
+          skills: this.skills(id) };
         for (const pick of FirstHand.of(from, known, id)) { out.push(pick); }
         continue;
       }
@@ -46,6 +47,10 @@ export class FirstSpells {
     }
     SpellSelection.validate(SpellSelection.plan(this.trait(id)), out, id);
     return out;
+  }
+  // What the calling a way is of can do already, which no spell need lend it.
+  private static skills(id: string): readonly string[] {
+    return Object.values(Callings.table()).find(c => c.specializations?.includes(id))?.skills ?? [];
   }
   // The first-level spells a specialist chooses among (the owner, 3 November: a way of choosing spells): how many,
   // those of the school or domain one of them must be, and every one open to it that the calling does not teach.

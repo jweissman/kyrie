@@ -39,8 +39,12 @@ export class SpellLines {
     warded_from_law: 'wards {o} against law', warded_from_good: 'wards {o} against good', dazzled: 'dazzles {o}',
     dazed: 'dazes {o}', srd_shaken: 'shakes {o}', enfeebled: 'saps {o}', baned: 'unnerves {o}',
     true_strike_focus: 'guides {p} next blow',
+    misted: 'hides {o} in fog', unremarked: 'hides {o} behind an image', enlarged: 'makes {o} tall and strong',
     prone: 'fells {o}', poison: 'poisons {o}', disease: 'sickens {o}',
   };
+  // What a verb tried comes to (data/rules/probing.kyr).
+  private static readonly tries: Record<string, string> = { opening: 'opens what is locked or barred',
+    tracing: 'finds a hidden catch and lets it go' };
   // What a condition is called when it is ended.
   private static readonly ends: Record<string, string> = { fear: 'fear', frightened: 'fear', poison: 'poison',
     diseased: 'disease', disease: 'disease', cursed: 'curses', blinded: 'blindness', distracted: 'distraction',
@@ -141,6 +145,7 @@ export class SpellLines {
       case 'kill': return `slays ${to}`;
       case 'defend': return 'guards you until your next turn';
       case 'flee': case 'travel': return 'takes you out of the fight';
+      case 'try': return this.tries[e.verb] ?? MechanicsText.effect(e, this.actor);
       default: return MechanicsText.effect(e, this.actor).replace(/ \([^()]*\)/g, '');
     }
   }

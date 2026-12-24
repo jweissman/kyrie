@@ -10,6 +10,10 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
     Assert suits(?t, opening). }
   Rule opened_by_art when tried(?t, opening) and changeOf(?c, ?t) and needs(?c, lockwork) and changeFrom(?c, ?s)
     and state(?t, ?s) and changeTo(?c, ?r) { Retract state(?t, ?s). Assert state(?t, ?r). }
+  // Traced by art (Detect Secret Doors: `Try tracing on it.`; OR-11120): how a thing opens that is made not to look so.
+  Entity tracing: verb "traced by art".
+  // One hurt, tended (elements.kyr's positive_energy). A boat's seam wants a mender too, and suits no such thing.
+  Entity treating: verb "treated".
   // Anything that can be handled can be tried, in the ways its look suits (and any its author adds); what it does
   // when tried is the author's (an observation, an event, a rule on tried). A try that finds nothing says so;
   // offering it never reveals anything. Something already undone (a trap gone off, a seal broken, a lid off) is not
@@ -17,7 +21,8 @@ Module probing "Trying things: looking closely, prodding, prying, burning, pushi
   // Opening by hand wants lockwork; so a spell that tries it does whatever asks lockwork of whoever does it
   // (src/campaign/spell-answers.ts: Knock at a lock an act asks lockwork for, with no author's edit).
   Initially Assert needs(prodding, pole). Initially Assert needs(prying, crowbar). Initially Assert needs(burning, flame).
-  Initially Assert needs(opening, lockwork).
+  Initially Assert needs(opening, lockwork). Initially Assert needs(tracing, catches).
+  Initially Assert needs(treating, mending).
   Goal false.
   Action look_closely(actor: group, target: entity, site: place) "Look closely at {target}" {
     Time 2 minutes.

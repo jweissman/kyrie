@@ -18,8 +18,9 @@ describe('every catalog ability as an effect sentence', () => {
     // protections, the first-level schools and the high levels); 513 with Dispel Magic; 519 with six of
     // Orsino's techniques and cantrips adapted by hand (OR-10499);
     // 528 with the eight heavy blows and the guard that turns one (OR-3304); 529 with Long Breath, a
-    // perk's own (OR-11094); 530 with Stand Between, a protector's at heart (OR-11095).
-    expect(census.total).toBe(530);
+    // perk's own (OR-11094); 530 with Stand Between, a protector's at heart (OR-11095); 535 with the five spells a
+    // first hour asks for (OR-11120).
+    expect(census.total).toBe(535);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {
