@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Operator, WorldReads, EntityIndex } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
+import type { Creature } from '../creature';
 
 // The campaign as a player's reading of it turns on (OR-740; platform-separation.md, the fifth review's step 1), one
 // immutable value for as long as none of it changes, from which the rows, what is perceived and what is withheld are
@@ -78,6 +79,11 @@ export class CampaignReading {
     const ids = campaign.readout.partyIds;
     const you = ids[0] === undefined ? undefined : EntityIndex.of(campaign.module.entities).bodied(ids[0])?.id;
     return you === undefined ? undefined : { you, lone: ids.length === 1 };
+  }
+  // A member's qualities as they are held, by their place in the world: what the word for each is said from.
+  static scores(campaign: CampaignView, member: string): Creature['base'] | undefined {
+    const id = EntityIndex.of(campaign.module.entities).byId.get(member)?.creatureId ?? member;
+    return ReadoutReads.creature(campaign, id)?.base;
   }
   // A member's pronouns as the world gives them: their own; the ones they had before they joined (joinedAs); or the
   // company's, for whoever began it, as creation says the hero's of it (VoiceContext.pronoun). With Aled or Wenna

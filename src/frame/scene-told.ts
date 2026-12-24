@@ -7,6 +7,7 @@ import { Typography } from '../presentation/typography';
 import { Words } from '../presentation/words';
 import { ToldLines } from '../presentation/told-lines';
 import { Sure } from '../presentation/sure';
+import { PerkAsked } from '../presentation/perk-asked';
 
 // What the scene tells, in the order it is told, composed once by the engine for every client (OR-2413: the painted
 // page had ordered it, recalled the place, added the dark's note and left out who is drawn beside it for itself, and
@@ -21,7 +22,8 @@ import { Sure } from '../presentation/sure';
 // and presence: the place and who is about it where there is no glance, recalled by its first sentence while something
 // is done in it; goal: the first goal, unless the opening said it; changed: what has changed since the company was
 // last here; next: the one thing that pulls next (the glance's own); asked: what a grave act chosen once asks before it
-// is done, whole and last (asking), its row saying only that it is chosen again (Grave.again).
+// is done, whole and last (asking), its row saying only that it is chosen again (Grave.again); or what a perk asked
+// lets its taker do (perk).
 // rest: drawn only with no lens open (a lens's acts want the room); look: drawn only while the place is looked about
 // (the Look lens), something having been done where the company stands; travel: the journey just made, leg by leg,
 // is the frame's (Frame.travel), drawn as it went.
@@ -139,7 +141,14 @@ export class SceneTold {
       ...told && !struck ? [this.happened(told, { said: !leaf.moved, ...leaf.moved && leaf.glanced
         ? { unsaid: leaf.glanced.unsaid ?? [] } : {} })] : [],
       ...g.next ? [{ kind: 'next' as const }] : [],
+      ...this.perk(at),
     ];
+  }
+  // A perk to take, asked as the four (PerkAsked), is told last, as what is asked now: the word it comes from, and what
+  // it lets its taker do.
+  private static perk({ leaf, screen }: ToldOf): ToldPart[] {
+    const text = PerkAsked.told(screen, leaf.glance?.offer?.primary ?? []);
+    return text ? [{ kind: 'asked', text }] : [];
   }
   // A sign of life now, unless the place has told it already (the Stormy Horn's hiring line, told with the place and
   // again here): a danger carries whether the attack led with already says how the fight would go.

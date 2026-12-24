@@ -89,7 +89,7 @@ export class SheetCensus {
       }
       for (const b of s.fighting) { out[`fighting:${b.label}`] = b.value; }
       for (const b of s.saves) { out[`saves:${b.label}`] = b.value; }
-      for (const r of s.skills) { out[`skill:${r.id}`] = JSON.stringify([r.from, r.check]); }
+      for (const r of s.skills) { out[`skill:${r.id}`] = JSON.stringify([r.from, r.check, r.sure]); }
       // What they do (slice 2 of the character page): every act by its kind, its dice and its difficulty, as one row
       // (an act every life holds, Defend, moves under no variation: the acts are read as the fight's hand, whole).
       out.does = JSON.stringify(s.does.map(d => [d.id, d.kind, d.dice ?? d.does, d.dc, d.yet, d.hits, d.first]));
@@ -126,7 +126,8 @@ export class SheetCensus {
     'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,
     'Spell damage': /^mod:bonusSpellDamage$/, Healing: /^mod:bonusHealing$/, 'To evade': /^mod:evasion$/,
     'Turns aside': /^mod:resist$/,
-    'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/, 'Out of reach': /^mod:untargetable$/ };
+    'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/,
+    'To find what is hidden': /^(search|score:wisdom)$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.
   private static wear(c: Creature, id: string): Creature {

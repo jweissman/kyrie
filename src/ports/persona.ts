@@ -53,10 +53,11 @@ export class Persona {
     return Object.fromEntries(this.order.map((a, i) => [a, Number(packed[i])]));
   }
   // The word a value says on its word's own scale.
-  static word(attribute: string, value: number): string { return this.of.words[attribute]![this.tier(value)]!; }
+  static word(attribute: string, value: number): string { return this.of.words[attribute]![this.step(value)]!; }
   // Whether that word is well said of somebody, or ill (personaFeeling).
-  static well(attribute: string, value: number): boolean { return this.of.well[attribute]![this.tier(value)]!; }
-  private static tier(value: number): number {
+  static well(attribute: string, value: number): boolean { return this.of.well[attribute]![this.step(value)]!; }
+  // Where a value stands on its scale of four words, from nought: the upper half its third word and its fourth.
+  static step(value: number): number {
     return this.of.tiers[String(Math.min(6, Math.max(1, Math.round(value))))]!;
   }
 }

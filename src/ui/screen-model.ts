@@ -24,7 +24,7 @@ import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
-import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
+import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { PerkWord } from './perk-word'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
 import { Words } from '../presentation/words';
@@ -85,7 +85,7 @@ export class ScreenModel {
     const passageOf = this.passageOf(world, view.location?.id ?? ''), fees = ScreenPrices.fees(campaign), catalog = campaign.catalog;
     const ground = TopicGrounds.said.bind(TopicGrounds, view, names, view.actor), bearer = knowing.whole.bind(knowing);
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
-      tell: ScreenModel.tell, news: knowing.news(frame.rows), bearer,
+      tell: PerkWord.tell.bind(PerkWord, campaign, ScreenModel.tell), news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
       ...view.party.length === 1 ? { solo: true } : {}, ...CampaignReading.player(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),

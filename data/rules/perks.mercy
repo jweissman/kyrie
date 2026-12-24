@@ -36,21 +36,50 @@ Perk condemned "Condemned" major trade-off glyph curse offered at creation
   Teach rites. Raise will saves by 2.
 }
 
-// A boost for each of the six qualities, at any level gained (the design's §4).
-Perk ox_shouldered "Ox-Shouldered" minor boost offered when level >= 2
-  says "Stronger than they look: +1 strength." { Raise strength by 1. }
-Perk light_fingers "Light Fingers" minor boost offered when level >= 2
-  says "Quick in the hands: +1 dexterity." { Raise dexterity by 1. }
+// A perk for each trait of the persona (OR-11094, DR-394; the owner, 28 December: "give a perk for each personality
+// trait in the big eco matrix"), offered only to one whose word for it stands in the upper half of its scale: a word of
+// four or more, or, for the six a quality's score says (might is strength's, presence charisma's), that quality at
+// fourteen or more. One of the three perks a level offers is such a one, where the person has one (Advancement). Each
+// is said by what it lets them do; what it adds beside is said by its row. Thirteen stand so far; the rest wait on what
+// their Kyr reads (a perk held: holdsPerk) and on two effects of their own.
+Perk ox_shouldered "Ox-Shouldered" minor boost offered when level >= 2 and strength >= 14
+  says "You can force open with your bare hands what others would take a crowbar to." {
+  Teach brawn. Raise strength by 1.
+}
+Perk light_fingers "Light Fingers" minor boost offered when level >= 2 and dexterity >= 14
+  says "You can open a lock without its key." { Teach lockwork. Raise dexterity by 1. }
+Perk quick_study "Quick Study" minor boost offered when level >= 2 and intelligence >= 14
+  says "You miss little when you search a place, and seldom walk into an ambush." {
+  Raise search by 5. Raise intelligence by 1.
+}
+Perk patient_mind "Patient" minor boost offered when level >= 2 and wisdom >= 14
+  says "You read what somebody means behind what they say." { Teach insight. Raise wisdom by 1. }
+Perk bearing "Bearing" minor boost offered when level >= 2 and charisma >= 14
+  says "You can sing for your supper at an inn." { Teach performance. Raise charisma by 1. }
+Perk back_way "Back Way" minor grant offered when level >= 2 and cunning >= 4
+  says "You can lead the company quietly past a watcher, with no fight and no bargain." { Teach stealth. }
+Perk believed "Believed" major rule glyph life_stage offered when level >= 2 and guile >= 4
+  says "Any lie you tell is believed, though a band you have lied to knows it after a night." {
+  Teach deception. Prove deception checks.
+}
+Perk knows_the_road "Knows the Road" minor grant offered when level >= 2 and worldliness >= 4
+  says "You know every road and path of the country, and have them on your map." { Teach wayfinding. }
+Perk well_read "Well-Read" minor grant offered when level >= 2 and education >= 4
+  says "You can read the old writing cut on stones and over doors." { Teach lore. }
+Perk sees_where_it_hurts "Sees Where It Hurts" minor grant offered when level >= 2 and empathy >= 4
+  says "You bind up the fallen more surely, and spoil fewer remedies in the making." { Teach mending. }
+Perk keeps_the_hours "Keeps the Hours" minor grant offered when level >= 2 and faith >= 4
+  says "You can say the rites that give the dead rest." { Teach rites. }
+Perk still_hands "Still Hands" minor grant offered when level >= 2 and demeanor >= 4
+  says "You can follow tracks, and tell what beasts have gone by." { Teach woodcraft. }
+Perk the_laws_voice "The Law's Voice" major rule glyph oathkeeper offered when level >= 2 and justice >= 4
+  says "A band you warn off always gives way." { Teach intimidation. Prove intimidation checks. }
+
+// Constitution's boost is anyone's still, until the night awake it will let its holder bear is written.
 Perk iron_gut "Iron Gut" minor boost offered when level >= 2
   says "Keeps down what would fell another: +1 constitution, +1 to saves against poison." {
   Raise constitution by 1. Raise poison saves by 1.
 }
-Perk quick_study "Quick Study" minor boost offered when level >= 2
-  says "Learns what is put in front of them: +1 intelligence." { Raise intelligence by 1. }
-Perk patient_mind "Patient" minor boost offered when level >= 2
-  says "Waits, and sees more for it: +1 wisdom." { Raise wisdom by 1. }
-Perk bearing "Bearing" minor boost offered when level >= 2
-  says "People look up when they come in: +1 charisma." { Raise charisma by 1. }
 
 // A trade-off for each: a quality lowered for more elsewhere, both halves said before it is taken. Those of the
 // design's §4 the rules can carry now (Unlettered Cunning, Single Mind, Head in the Clouds); the rest the design's

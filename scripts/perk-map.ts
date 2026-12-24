@@ -12,6 +12,9 @@
 import { writeFileSync } from 'node:fs';
 import { MercyPerks, type PerkDeclaration } from 'kyr-lang';
 import { PerkForms } from '../src/canon/perk-forms';
+import { PerkNames } from '../src/canon/perk-names';
+import { TraitPerks } from '../src/rules/trait-perks';
+import { QualityWords } from '../src/presentation/quality-words';
 import skills from '../data/catalog/skills.json';
 import habitats from '../data/catalog/habitats.json';
 import professions from '../data/catalog/professions.json';
@@ -34,6 +37,8 @@ export class PerkMap {
       domain?: string } }>);
     return [
       { name: 'Qualities', elements: ['strength', 'dexterity', 'constitution', 'intelligence', 'wisdom', 'charisma'] },
+      // Every word of the persona, the six a quality's score says among them (QualityWords.faculty).
+      { name: 'Persona words', elements: [...PerkNames.words] },
       { name: 'Skills', elements: Object.entries(skills.skills as Record<string, { means?: boolean }>)
         .filter(([, s]) => !s.means).map(([id]) => id) },
       { name: 'Saves', elements: ['fortitude', 'reflex', 'will', 'poison', 'disease', 'charm', 'fear', 'insanity', 'sleep',
@@ -58,6 +63,8 @@ export class PerkMap {
   static touches(p: PerkDeclaration): Set<string> {
     const out = new Set<string>(p.effects.map(e => PerkForms.touched(e)));
     for (const c of Array.isArray(p.offered) ? p.offered : []) { for (const v of c.values) { out.add(v); } }
+    const from = TraitPerks.from(p.offered)?.values[0], quality = from && TraitPerks.quality(from);
+    if (quality) { out.add(QualityWords.faculty[quality]); }
     const tone = PerkForms.tone(p);
     if (tone) { out.add(tone); }
     return out;
