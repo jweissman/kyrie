@@ -122,30 +122,30 @@
   // herbs so that he walks out beside the company, or sent up with {name}, who goes with him and is the company's no
   // more. Brought up, {name} has no one left below to go on after.
   Person {w}_wt_brother "{name}'s brother" at {last} { Role "a delver of the Company, lying hurt" when at({w}_wt_brother, {last}). Role "a delver of the Company" when not at({w}_wt_brother, {last}). Ancestry {folk}. Level 1. Peaceable. Pronouns he. }
-  Observe {w}_wt_brother_seen at {last} as fixture when at({w}_wt_brother, {last}) "A man lies against the far wall under a rag of blanket. His leg is splinted with a lamp-pole. He has {name}'s face.".
+  Observe {w}_wt_brother_seen at {last} as fixture when at({w}_wt_brother, {last}) "A man with {name}'s face lies against the far wall, his leg splinted with a lamp-pole.".
   Action {w}_wt_carry(actor: group, site: place) "Carry {name}'s brother up on the rope" {
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, rope) and not {w}_wt_saved(actor).
     Time 2 hours.
     Resolve check(actor, brawn, dc_fair).
     On success { Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Retract at(actor, site). Assert at(actor, {house}). Assert {w}_wt_saved(actor). Give lesser_hope to actor. }
-    Result "You bring him up level by level on the rope, his weight on your shoulder. At the top you lay him by the Company's fire. He gives you the card that kept him: Hope.".
-    Otherwise "Halfway up the first shaft the rope slips, and you let him down again as gently as you can. Not like that.".
+    Result "You bring him up on the rope, level by level, and lay him by the Company's fire. He gives you the card that kept him: Hope.".
+    Otherwise "Halfway up the first shaft the rope slips, and you let him down again, gently.".
   }
   Action {w}_wt_bind(actor: group, site: place) "Bind {name}'s brother's leg with herbs, so that he can walk out with you" {
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and holding(actor, herbs) and not {w}_wt_saved(actor) and not travelsWith({w}_wt_brother, actor).
     Time 30 minutes.
     On success { Spend herbs from actor. Assert travelsWith({w}_wt_brother, actor). }
-    Result "The poultice takes the heat out of it, and the splint holds. He stands, grey in the face, and puts a hand on your shoulder. 'Up, then.'".
+    Result "The poultice draws the heat, and the splint holds. He stands, grey in the face, a hand on your shoulder. 'Up, then.'".
   }
   Action {w}_wt_send(actor: group, site: place) "Send {name} up with {his} brother" {
     Speaker {w}_waiting.
     Requires able(actor) and at(actor, site) and at(actor, {last}) and at({w}_wt_brother, {last}) and travelsWith({w}_waiting, actor) and not {w}_wt_saved(actor).
     Time 10 minutes.
     On success { Retract travelsWith({w}_waiting, actor). Retract at({w}_waiting, site). Assert at({w}_waiting, {house}). Retract at({w}_wt_brother, {last}). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(actor). Assert {w}_wt_settled(actor). Give lesser_hope to actor. }
-    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. His brother gives you the card that kept him: Hope. The two of them go back toward the stair, slowly.".
+    Result "{name} gets {his} brother's arm over {his} shoulders. 'I said we would bring him up,' {he} says. His brother gives you the card that kept him: Hope. They go slowly back toward the stair.".
   }
-  Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lowers himself onto the bench by the Company's fire. 'Home,' he says. He gives you the card that kept him: Hope." said by {w}_wt_brother { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). Give lesser_hope to party. }
-  Observe {w}_wt_brothers at {house} as fixture when {w}_wt_saved(party) and at({w}_wt_brother, {house}) "{name}'s brother sits by the Company's fire with his leg up. He tells anyone who will listen what lies at the bottom of {site}.".
+  Rule {w}_wt_walked_home when travelsWith({w}_wt_brother, party) and at(party, {house}) and not {w}_wt_saved(party) says "{name}'s brother lets himself down by the Company's fire. 'Home,' he says. He gives you the card that kept him: Hope." said by {w}_wt_brother { Retract travelsWith({w}_wt_brother, party). Assert at({w}_wt_brother, {house}). Assert {w}_wt_saved(party). Give lesser_hope to party. }
+  Observe {w}_wt_brothers at {house} as fixture when {w}_wt_saved(party) and at({w}_wt_brother, {house}) "{name}'s brother sits by the Company's fire with his leg up, telling all comers what lies at the bottom of {site}.".
 // The ledge companion's arc, whichever waits there (OR-7452): what the turn bound them to, played out. Bound for the
 // deep, at the last level {he} says so; an hour on, unless talked out of it, {he} goes on alone into the dark and is
 // not the company's again. Talked out of it, or bound for home, {he} keeps a quiet life at the Company's house.
@@ -161,6 +161,6 @@
     On success { Retract travelsWith({w}_waiting, actor). Assert at({w}_waiting, {house}). Assert {w}_wt_settled(actor). }
     Result "{name} hears you out, then laughs once. 'Then I will tend the Company's lamp for you instead,' {he} says, and turns for the stair.".
   }
-  Rule {w}_wt_goes_on when {w}_wt_parting(party) and travelsWith({w}_waiting, party) and not {w}_wt_settled(party) and watch(clock) >= {w}_wt_at(party) + 6 says "{name} takes a lamp and goes on into the dark below, and does not look back." { Retract travelsWith({w}_waiting, party). Assert at({w}_waiting, elsewhere). Assert {w}_wt_gone(party). }
+  Rule {w}_wt_goes_on when {w}_wt_parting(party) and travelsWith({w}_waiting, party) and not {w}_wt_settled(party) and watch(clock) >= {w}_wt_at(party) + 6 says "{name} takes a lamp and goes on into the dark below." { Retract travelsWith({w}_waiting, party). Assert at({w}_waiting, elsewhere). Assert {w}_wt_gone(party). }
   Rule {w}_wt_home when {w}_wt_bound_home(party) and travelsWith({w}_waiting, party) and at(party, {house}) and not {w}_wt_settled(party) says "{name} sets down {his} pack by the Company's fire. 'This is where I stop,' {he} says." said by {w}_waiting { Retract travelsWith({w}_waiting, party). Assert at({w}_waiting, {house}). Assert {w}_wt_settled(party). }
   Observe {w}_wt_settled_seen at {house} as fixture when {w}_wt_settled(party) "{name} keeps the Company's fire now, and asks after every party that comes up.".
