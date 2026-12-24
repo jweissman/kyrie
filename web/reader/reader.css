@@ -277,9 +277,9 @@ kbd { font: 500 10.5px/1 var(--do); color: var(--dim); border: 1px solid var(--e
 .character .gauge .of { color: var(--grey); }
 .character .gauge .bar { grid-column: 1 / -1; height: 5px; background: var(--hair); }
 .character .gauge .bar i { display: block; height: 100%; background: var(--ink); }
-.character .gauge .bar i.hurt { background: var(--red); }
+.character .gauge.health .bar i { background: var(--hp); }
 .character .gauge .bar i.mana { background: var(--blue); }
-.character .gauge .bar i.experience { background: var(--yellow); }
+.character .gauge .bar i.experience { background: var(--ink); }
 .character .qualities-of { grid-column: 1 / span 2; }
 .character .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px; }

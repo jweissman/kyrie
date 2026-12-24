@@ -14,7 +14,7 @@ export class ColourCensus {
   static readonly indicator =
     /row-mark|\bpip\b|pip-|rail-mark|place-mark|\.led\b|::before|glyph|\.dot\b|lamp|\.star\b|\.ident \.indicator\b/;
   static readonly gold = /--gold|--tone-gold|#F2BD4C/i;
-  static readonly hued = /--(gold|ember|verdigris|azure|violet|tone-|shade-|red\b|blue\b|yellow\b|river|danger)/;
+  static readonly hued = /--(gold|ember|verdigris|azure|violet|tone-|shade-|red\b|blue\b|yellow\b|river|danger|hp\b)/;
   static strip(css: string): string { return css.replace(/\/\*[\s\S]*?\*\//g, ''); }
   // Each innermost rule, as its selector and its declarations.
   static *rules(css: string): Generator<{ selector: string; body: string }> {
@@ -99,7 +99,7 @@ export class ColourCensus {
   static readonly rows = new RegExp(['choice-row', 'row-mark', '\\.act\\b', 'way-tile', '\\.option\\b', '\\.opener\\b',
     '\\.corner\\b', 'rail-mark', '\\bpip\\b', 'place-mark', 'place-dash', 'wf-row', 'ah-row', '\\.unfolded', 'opened-list'].join('|'));
   static readonly instruments = new RegExp(['field-land', 'atlas-key', '\\.board', '\\.fight', '\\.obs', '\\.flame',
-    '\\.gauge', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
+    '\\.gauge', 'aside-ring', '\\.strip', '\\.throw', '\\.ident', '\\.fields', '\\.campaign-sheet',
     '\\.world-page\\.threatened', 'face(?:\\.whole| img\\.whole)', 'data-theme="folio"', '\\.sheet-key',
     // The books' own parchment and their red rubrics (the owner, 13 December, OR-8507; AGENTS.md's colour grammar):
     // their paper, never an indicator, and the one colour eased there.

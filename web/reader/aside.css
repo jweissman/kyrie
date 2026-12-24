@@ -55,7 +55,7 @@
 .aside-likeness.initial { display: grid; place-items: center; font: var(--type-heading); color: var(--dim); }
 .aside-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; transform: rotate(-90deg);
   overflow: visible; stroke: rgba(236, 230, 217, .16); stroke-width: 1; }
-.aside-ring .left { stroke: rgba(236, 230, 217, .82); stroke-width: 1.7; }
+.aside-ring .left { stroke: var(--hp); stroke-width: 1.7; }
 .aside button.aside-who:is(:hover, :focus-visible) .aside-name { text-decoration: underline;
   text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .aside .down .aside-likeness { filter: grayscale(1) brightness(.5); }
@@ -125,7 +125,6 @@
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
-:root[data-render="spectrum"] .aside-ring .left { stroke: #FFFFFF; }
 :root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);
   font-size: var(--zx-aside); }
 :root[data-render="spectrum"] .aside-foot ul { grid-template-columns: minmax(0, 1fr); }
