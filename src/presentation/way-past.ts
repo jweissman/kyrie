@@ -102,13 +102,13 @@ export class WayPast {
     Led & { said?: string } {
     const { acts, continuance } = at, ways = campaign.fighting ? [] : this.of(campaign, screen.place.id);
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), lead = to.get(acts[0]?.exit ?? '');
-    // Nothing to lead by but bare ways into rooms already been to: one not yet tried still leads as it did. Warned off
-    // by whoever is here, with a band at the way out itself, neither is stepping back in a way out: none goes round
-    // (OR-11106: hounds at the stair's foot, robbers at the back-stone, and a company with one down led round the
-    // rooms behind for good).
+    // Nothing to lead by but bare ways into rooms already been to, a band here warning the company off or not: one not
+    // yet tried still leads as it did. With a band at the way out itself, neither is stepping back in a way out: none
+    // goes round (OR-11106: hounds at the stair's foot, robbers at the back-stone, and a company with one down led
+    // round the rooms behind for good).
     const recall = CompanyRecall.of(campaign), on = ways.at(-1), between = !!screen.warned && on?.first === on?.place;
-    const idle = (!screen.warned || between) && acts.every(a => (a.why === 'way' || (between && a.why === 'retreat'))
-      && !a.continues && recall.been(to.get(a.exit ?? '') ?? ''));
+    const idle = acts.every(a => (a.why === 'way' || (between && a.why === 'retreat')) && !a.continues
+      && recall.been(to.get(a.exit ?? '') ?? ''));
     const past = ways.find(p => p.first === lead) ?? (idle ? on : undefined);
     const way = past && at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
       && to.get(c.exit ?? '') === past.first);
