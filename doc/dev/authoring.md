@@ -230,7 +230,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    `facts: id (text), …` (things that can be known), `flags: name, …` (relations of the company, such as
    `ivorDeaf` in `data/openings/adit/opening.scene`), `bound: id (name)` (someone the opening binds from the world),
    `carries: 3 matches` (a count a choice spends), `claims:` (what its people hold true, and who holds it; a fact may
-   refute one or bear it out), and an opening's `gear:`.
+   refute one or bear it out), and an opening's `gear:`. A long one goes over more lines, each set in below it: after
+   words of its own it goes on; after none it is a list, a line to an item, `home: the house, a place` being
+   `home (the house, a place)` (packages/kyr-lang/test/front-matter).
 2. **`## Glossary`**: `<words>: <condition>`, the one place a predicate is written. `you` is the company, or whoever
    acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone is also an act: `(Aled is free)`.
 3. **`## Stakes`**: the situation, written in words (see §5). From the oubliette:
@@ -304,9 +306,9 @@ Stage call "a caller at the house" of caller at hall {
   relation or a query and on both sides of an `or` (test/small/found-roles).
 - **A brick** (DR-396) is a situation of the library in one file, `data/situations/<id>/situation.scene`, with no
   `module.json`: its front matter says its `order:` (a complication, a situation or a frame), its `stakes:`, and its
-  sockets on the `bound:` line, `keeper (the keeper)` a person, `home (the house, a place)`, `(…, a way)`, `(…, a
-  thing)`, `(…, a mark)` a relation it makes so, `(somebody in the town, or nobody)` one that may be left empty, and
-  `snag (a complication of belonging)` a lesser brick. `data/situations/false-tokens` holds `own-kin`; read the two.
+  sockets under `bound:`, a line each: `keeper: the keeper` a person, `home: the house, a place`, `…, a way`, `…, a
+  thing`, `…, a mark` a relation it makes so, `near: somebody in the town, or nobody` one that may be left empty, and
+  `snag: a complication of belonging` a lesser brick. `data/situations/false-tokens` holds `own-kin`; read the two.
 - **Any that fits:** `Stage trouble "a trouble" of any situation about livelihood on river at hut { keeper bound to nell.
   }` draws one from `data/situations/bricks.json`, whose rows are ids by order and by stake (or `{ "brick": id, "on":
   ["lake"] }`), of those whose every role it can fill, keyed by the staging: a row added moves only the draws it wins.

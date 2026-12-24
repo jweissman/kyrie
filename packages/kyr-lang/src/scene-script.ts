@@ -1,6 +1,7 @@
 import * as ohm from 'ohm-js';
 import scene from './Scene.recipe.json';
 import { Caches } from './caches';
+import { FrontMatter } from './front-matter';
 import type { Module } from './module';
 import { KeptFiles } from './kept-files';
 import { ParseCache } from './parse-cache';
@@ -75,8 +76,8 @@ export class SceneScript {
   // Each entry of the front matter, at its line, and the column its value begins at.
   private static personaFront(this: void, _lead: Node, front: Node): PersonaParts['entries'] {
     return front.children[2]!.children[0]!.children.map(e => {
-      const [, key, value] = e.children as [Node, Node, Node], text = value.children[2]!, words = text.sourceString;
-      return { key: key.sourceString, value: words.trim(), line: SceneScript.at(e),
+      const [key, value] = e.children as [Node, Node], text = value.children[2]!, words = text.sourceString;
+      return { key: key.sourceString, value: SceneScript.said(e), line: SceneScript.at(e),
         column: text.source.getLineAndColumn().colNum + (words.length - words.trimStart().length) };
     });
   }
@@ -126,10 +127,12 @@ export class SceneScript {
   }
   private static front(this: void, _d: Node, _e: Node, entries: Node): unknown { return SceneScript.value(entries); }
   private static entries(this: void, entries: Node, _d: Node, _e: Node): Record<string, string> {
-    return Object.fromEntries(entries.children.map(e => {
-      const [, key, value] = e.children as [Node, Node, Node];
-      return [key.sourceString, value.children[2]!.sourceString.trim()];
-    }));
+    return Object.fromEntries(entries.children.map(e => [e.children[0]!.sourceString, SceneScript.said(e)]));
+  }
+  // A front matter's entry in its words: its own line's, and those set in below it (FrontMatter).
+  private static said(this: void, entry: Node): string {
+    const [, value, more] = entry.children as [Node, Node, Node];
+    return FrontMatter.value(value.children[2]!.sourceString, more.children.map(m => m.children[1]!.sourceString));
   }
   private static page(this: void, _b: Node, header: Node, _e: Node, lines: Node): ScenePage {
     const line = SceneScript.at(header), beats = SceneScript.beats(lines), head = header.children[0]!;

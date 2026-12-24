@@ -117,10 +117,10 @@ describe('a brick', () => {
     const round = async (from: string, to: string) => Hut.refused(stage,
       new OverlayBundleSource(Hut.source, { [StagedSituations.script('round')]: text.replace(from, to) }));
     const own = await round('a complication of belonging', 'a situation of livelihood');
-    expect(own).toMatch(/situation\.scene:7:\d+: snag \(a situation of livelihood\): a situation holds only bricks of/);
-    expect(lines(text, 7)).toMatch(/^bound:/);
+    expect(own).toMatch(/situation\.scene:11:\d+: snag \(a situation of livelihood\): a situation holds only bricks/);
+    expect(lines(text, 11)).toMatch(/^ {2}snag:/);
     expect(await round('a complication of belonging', 'a complication of money'))
-      .toMatch(/situation\.scene:7:\d+: money: no stake/);
+      .toMatch(/situation\.scene:11:\d+: money: no stake/);
     expect(await round('order: situation', 'order: tale')).toMatch(/situation\.scene:4:\d+: tale: no order of brick/);
     // One in Kyr, its order in its manifest, that names the brick it holds.
     const kyr = new OverlayBundleSource(Hut.source, { [StagedSituations.path('round')]: JSON.stringify({ version: 1,

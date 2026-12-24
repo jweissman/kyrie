@@ -1,4 +1,5 @@
 import type { MercyPhrases } from './mercy-phrases';
+import { FrontMatter } from './front-matter';
 import { SceneValues } from './scene-values';
 import { SceneNames } from './scene-names';
 import { ScenePages, type PageWhere } from './scene-pages';
@@ -130,8 +131,7 @@ export class SceneLowering {
   private static sockets(f: SceneFile, text: string): void {
     const wrong = SceneSockets.wrong(f.front);
     if (!wrong) { return; }
-    const line = text.split('\n').findIndex(l => l.trimStart().startsWith(`${wrong.key}:`)) + 1;
-    throw new Error(`${f.file}:${line}: ${wrong.said}`);
+    throw new Error(`${f.file}:${FrontMatter.line(text, wrong.key, wrong.name)}: ${wrong.said}`);
   }
   // A person's own file (.persona) joins the module its folder's scripts are (their id and title), unless it names one.
   private static joined(files: SceneFile[]): SceneFile[] {

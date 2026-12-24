@@ -1339,6 +1339,17 @@ Feature: Authoring forms and their lint
     In: the scene dialect's traps, at the author's line
     Test: refuses a talk page's line told nowhere, or guarded inside an answer that tells it whatever holds
 
+  @OR-11118
+  Scenario: A front matter's long entry is said over more lines, a list a line to an item (OR-11118)
+    Spec: packages/kyr-lang/test/front-matter.test.ts
+    In: a front matter's entry
+    Test: that says nothing on its own line is a list, a line to an item, read as the one line is
+
+  Scenario: What a brick's front matter says wrongly of a socket is said at that socket's own line (OR-11118)
+    Spec: test/small/bricks.test.ts
+    In: a brick
+    Test: holds only a brick of a lower order: a round, or a stake there is none of, is refused at its line
+
   @OR-9771 @P3 @direction
   Scenario: A thing taken past a danger, kept as the thing in hand and not a flag
     Wanted: The oubliette's iron bar is a private flag (barTaken: "Take the iron bar off the wheel-shaft", read by its
