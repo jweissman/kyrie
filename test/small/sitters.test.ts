@@ -13,13 +13,13 @@ const callings = [...new Set(Object.values(Sitters.callings).flatMap(c => [...c]
 const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
-  it('has every sitter looked at, with a sex, an age and callings, and served in both sizes', () => {
-    expect(ids.length).toBe(31);
+  it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
+    expect(ids.length).toBe(34);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
       expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:young|adult|old)$/);
       expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
-      for (const at of [id, `large/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
+      for (const at of [id, `large/${id}`, `cut/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
     }
   });
   it('is of their calling and their sex, for every calling the sitters sit for', () => {
@@ -64,5 +64,10 @@ describe('a sitter for whoever they fit', () => {
       expect(ids).not.toContain(Likeness.of({ role: calling, sex: 'man', key: 'someone' }) ?? '');
     }
     expect(BgImport.id('assets/sittings/smith.png')).toBe('sitting-smith');
+  });
+  it('is shown cut out of the dark, and nobody else is', () => {
+    for (const id of ids) { expect(Likeness.portrait(id).cut).toBe(`paintings/cut/${id}.webp`); }
+    const old = [...Likeness.sitters.keys()].filter(id => !Sitters.is(id));
+    expect(old.filter(id => Likeness.portrait(id).cut)).toEqual([]);
   });
 });

@@ -9998,6 +9998,16 @@
    "face": 29,
    "callings": "lady landlady innkeeper hostess clothier merchant shopkeeper dealer jeweller jeweler vintner baker brewer alewife cook tavernkeeper alehouse-keeper singer minstrel lutenist actress dancer storyteller goodwife wife sister courtesan fruit-seller salter chandler miller warden"
   },
+  "sitting-listener": {
+   "form": "portrait",
+   "shows": "young woman in a white headcloth, a blue bodice and ochre sleeves, seated, a hand at her collar, looking off to the left as if someone were speaking",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 30,
+   "callings": "listener confidante companion novice acolyte postulant lay-sister nurse almoner wife bride sister daughter niece maid housemaid chambermaid seamstress embroiderer lacemaker spinner weaver dyer glover baker chandler shopkeeper innkeeper servant scribe letter-writer pilgrim ward pupil student neighbour neighbor woman maiden goodwife"
+  },
   "sitting-merchant": {
    "form": "portrait",
    "shows": "broad man with dark hair and a greying beard in a white collar and a dark blue gown, a brown cloak about him, seated, a ring on his finger, looking out",
@@ -10027,6 +10037,26 @@
    "station": "high",
    "face": 30,
    "callings": "noblewoman lady noble aristocrat courtier countess duchess archduchess marquesa condesa dowager castellan heiress patron benefactor foundress ambassadress governor madame prima-donna collector enchantress sorceress"
+  },
+  "sitting-partner": {
+   "form": "portrait",
+   "shows": "balding bearded man in a dark red doublet, seated, looking down at the ring he turns on his finger",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "middling",
+   "face": 33,
+   "callings": "partner husband widower father brother shopkeeper goldsmith silversmith jeweller jeweler ring-maker pawnbroker moneylender money-changer banker merchant vintner innkeeper host landlord dyer draper mercer glover chandler brewer baker bookkeeper book-keeper factor broker agent steward burgher householder debtor creditor neighbour neighbor man goodman"
+  },
+  "sitting-persuader": {
+   "form": "portrait",
+   "shows": "old grey-haired woman in a black cap and a black gown with a gold brocade front, seated, a hand held out, looking up as she makes her case",
+   "era": "early",
+   "sex": "woman",
+   "age": "old",
+   "station": "high",
+   "face": 29,
+   "callings": "persuader dowager matriarch matron abbess prioress mother grandmother aunt widow advocate pleader envoy ambassador emissary diplomat negotiator go-between matchmaker counsellor councillor alderman alderwoman speaker elder patron patroness benefactress guildmistress merchant noblewoman lady mistress landlady governess teacher magistrate judge"
   },
   "sitting-physician": {
    "form": "portrait",

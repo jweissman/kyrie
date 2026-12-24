@@ -23,6 +23,7 @@ import { Fold, type Leaf } from '../../../src/presentation/fold';
 import { ChoiceRow } from './choice-row';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
+import { SceneSurface } from './scene-surface';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
 import type { Promoted } from '../../../src/presentation/glance-types';
@@ -162,12 +163,14 @@ export class TalkStage {
   // frame of a portrait's proportion), so that the page composes the same with or without a likeness: never a hole,
   // never a name alone (the owner, 5 and 7 November).
   static Sitter({ app }: { app: ReaderApp }) {
-    const given = app.menu.talk!.subject.portrait, [failed, fail] = useState<string>();
-    const portrait = given && given.large !== failed ? given : undefined;
+    const given = app.menu.talk!.subject.portrait, [failed, fail] = useState<string[]>([]);
+    // One of the talk page's own sitters is set in the place they are met in, its painting behind them (OR-8557).
+    const src = [given?.cut, given?.large].find(p => p && !failed.includes(p)), portrait = src ? given : undefined;
     return (
-      <div className={`sitter${portrait ? '' : ' unpainted'}`}>
-        {portrait && <img src={portrait.large} alt="" decoding="async" onError={() => fail(portrait.large)}
-          style={{ objectPosition: `50% ${portrait.focus}%` }} />}
+      <div className={`sitter${portrait ? '' : ' unpainted'}${src && src === given?.cut ? ' in-place' : ''}`}>
+        {src && src === given?.cut && <SceneSurface.Painted screen={app.state.frame!.screen} />}
+        {portrait && <img src={src} alt="" decoding="async" onError={() => fail([...failed, src!])}
+          style={{ objectPosition: `50% ${src === portrait.cut ? portrait.focus - 8 : portrait.focus}%` }} />}
         {/* Credited where the painter is known; nothing said where not ("Painter unrecorded" read as a defect). */}
         {portrait?.credit && <p className="credit">{portrait.credit}</p>}
         {!portrait && <figure className="plate" aria-hidden="true">
@@ -198,13 +201,19 @@ export class TalkStage {
   static roomForLeave(leaveBottom: number, viewBottom: number, replyTop: number, viewTop: number): number {
     return Math.min(Math.max(0, leaveBottom - viewBottom), Math.max(0, replyTop - viewTop));
   }
+  // Where what is said comes into view: the top of what scrolls, or the foot of the likeness that stays over it.
+  static head(box: HTMLElement): number {
+    const stays = box.querySelector<HTMLElement>('.sitter');
+    return stays && getComputedStyle(stays).position === 'sticky' ? stays.getBoundingClientRect().bottom
+      : box.getBoundingClientRect().top;
+  }
   static scroll(target: HTMLElement | null, start: boolean) {
     if (!target) { return; }
     let box = target.parentElement;
     while (box && !['auto', 'scroll'].includes(getComputedStyle(box).overflowY)) { box = box.parentElement; }
     if (!box) { return; }
-    const item = target.getBoundingClientRect(), view = box.getBoundingClientRect();
-    const delta = start ? item.top - view.top : item.top < view.top ? item.top - view.top
+    const item = target.getBoundingClientRect(), view = box.getBoundingClientRect(), top = this.head(box);
+    const delta = start ? item.top - top : item.top < top ? item.top - top
       : item.bottom > view.bottom ? item.bottom - view.bottom : 0;
     box.scrollTop += delta;
     return box;
@@ -230,7 +239,7 @@ export class TalkStage {
       if (!pending && scroller && leave && reply) {
         const view = scroller.getBoundingClientRect();
         scroller.scrollTop += TalkStage.roomForLeave(leave.getBoundingClientRect().bottom, view.bottom,
-          reply.getBoundingClientRect().top, view.top);
+          reply.getBoundingClientRect().top, TalkStage.head(scroller));
       }
       const box = end.current?.parentElement, first = newest.current;
       if (box && first && first.getBoundingClientRect().top < box.getBoundingClientRect().top) {

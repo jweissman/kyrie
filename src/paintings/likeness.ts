@@ -236,10 +236,12 @@ export class Likeness {
     .portraits.map(p => [`pcs/${p.id}`, p]));
   static src(id: string): string { return this.pcs.get(id)?.file ?? `paintings/${id}.webp`; }
   // A painting as the page shows someone by it: small and large copies, where the face sits, and its credit.
-  static portrait(id: string): { src: string; large: string; focus: number; across: number; credit?: string } {
+  // A sitter of the talk page is cut out of the black they were painted on too, to be set in the place they are met in.
+  static portrait(id: string): { src: string; large: string; cut?: string; focus: number; across: number;
+    credit?: string } {
     const credit = this.credits[id];
-    return { src: this.src(id), large: this.large(id), focus: this.focus(id), across: this.across(id),
-      ...credit ? { credit } : {} };
+    return { src: this.src(id), large: this.large(id), ...this.sittings[id] ? { cut: `paintings/cut/${id}.webp` } : {},
+      focus: this.focus(id), across: this.across(id), ...credit ? { credit } : {} };
   }
   static large(id: string): string { return this.pcs.get(id)?.medium ?? `paintings/large/${id}.webp`; }
   // Where to hold a painting when it is cropped: at the face, as a percentage of its height.

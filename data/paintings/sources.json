@@ -2441,6 +2441,10 @@
    "path": "assets/sittings/lady.png",
    "sha1": "3fd1de9a51250f22904c1ee7e8b6c3b394e2f639"
   },
+  "sitting-listener": {
+   "path": "assets/sittings/listener.png",
+   "sha1": "2eb8295e176fd9aa91a8203fdd8153dbe88a3fc7"
+  },
   "sitting-merchant": {
    "path": "assets/sittings/merchant.png",
    "sha1": "1267662f88126b89b72f90ae247eda55a4e85d49"
@@ -2452,6 +2456,14 @@
   "sitting-noblewoman": {
    "path": "assets/sittings/noblewoman.png",
    "sha1": "a0e9123ba8f637b5e622b5ee0f18ff11738341f8"
+  },
+  "sitting-partner": {
+   "path": "assets/sittings/partner.png",
+   "sha1": "d1cf955e763e4dbf75eb8216456278cd4a90b2c3"
+  },
+  "sitting-persuader": {
+   "path": "assets/sittings/persuader.png",
+   "sha1": "afc8b24c7706d605a8e826c618c663bf66d6d499"
   },
   "sitting-physician": {
    "path": "assets/sittings/physician.png",
