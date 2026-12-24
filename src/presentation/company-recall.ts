@@ -85,7 +85,7 @@ export class CompanyRecall {
     const behind = (from && to ? CompanyRecall.gone(r.behind, from, to) : r.behind).at(-1);
     const came = moved ? from : r.came, left = moved && !r.stay ? from : undefined;
     const went = last && from && !moved ? this.went(r, campaign.changed(last), from)
-      : new Map<string, string | undefined>();
+      : new Map<string, string | undefined>((to ? this.missing(r, to, gone) : []).map(id => [id, undefined]));
     return new CompanyRecall(r, { talked, done, went, ...from ? { from } : {}, ...came ? { came } : {},
       ...behind ? { behind } : {}, ...left ? { left } : {},
       acted: !!last && !moved && CompanyRecall.news(campaign.changed(last)), grown: r.grown
@@ -137,7 +137,16 @@ export class CompanyRecall {
   }
   // Come to a place: everyone and everything in it seen there.
   private static met(r: Read, place: string) {
+    for (const id of this.missing(r, place)) { r.saw.delete(id); }
     for (const [id, at] of r.at) { if (at === place && id !== r.actor) { r.saw.set(id, place); } }
+  }
+  // Those last seen in the place it comes to who are elsewhere now: it sees that they are gone, and knows no more where
+  // they are. The gold had led a warrior on from where Garret was last seen into the rooms beyond, and from each of
+  // them back to where he was last seen (gold-rounds-c, the warrior from the oubliette). moved: where the last command
+  // took anyone, not yet read into the record.
+  private static missing(r: Read, place: string, moved?: ReadonlyMap<string, string>): string[] {
+    return [...r.saw].filter(([id, at]) => at === place
+      && ![undefined, place].includes(moved?.get(id) ?? r.at.get(id))).map(([id]) => id);
   }
   // Staying in a place: those come to it while the company stood there seen there.
   private static arrived(r: Read, delta: WorldDelta, place: string) {

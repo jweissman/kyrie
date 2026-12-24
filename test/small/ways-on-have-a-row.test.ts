@@ -61,6 +61,13 @@ describe('the ways on from a room of a site', () => {
     expect(pages.map(p => p.rows.length + p.controls.length).filter(n => n > PlaceQuestion.room)).toEqual([]);
     expect(t.glance.onward!.filter(w => !seen.some(c => c.includes(w.replace(/^exit:/, ''))))).toEqual([]);
   });
+  // Past the five that two presses have places for, the rest stand on the pages after, each named by More ways….
+  it.each([6, 7].map(n => [n]))('are all named on the page and reached from it by counted rows, %i of them', async n => {
+    const t = await Page.in(n), page = Page.of(t), more = page.rows.find(r => r.id === OnwardRows.id)!;
+    expect(WaysShown.lost(t)).toEqual([]);
+    expect(page.rows.length).toBeLessThanOrEqual(PlaceQuestion.room);
+    expect(more.note!.split(', ')).toHaveLength(n - (page.rows.length - 2));
+  });
   it('are gone from it once each is taken, and what there is to do there comes back', async () => {
     const t = await Page.in(1);
     await t.perform('go(t__to0,t__way0)');

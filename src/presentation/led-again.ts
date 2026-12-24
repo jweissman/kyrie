@@ -106,8 +106,8 @@ export class LedAgain {
   // fallen stones and back, twice over (gold-rounds, life 5).
   again(place: string, command: string, whys: readonly Why[]): boolean {
     const back = this.r.came.get(place) === this.r.mark;
-    const journey = command.startsWith('travel:') && !whys.some(w => w !== 'held' && LedAgain.aimed.has(w));
-    const waits = journey && whys.includes('held');
+    const waits = command.startsWith('travel:') && LedAgain.waits(whys);
+    const journey = waits || (command.startsWith('travel:') && !whys.some(w => LedAgain.aimed.has(w)));
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
       && d.times >= (d.aim === this.aim && (d.aimed ? waits : journey || (d.step && back)) ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
@@ -115,10 +115,16 @@ export class LedAgain {
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
   // commoner led from the store out toward the flattened barley, and the aim's way straight back, over and over).
+  // Nor, for an aim only held, to a place whose own way out was the page's lead: led down to the back-stone for a held
+  // aim, a mage was led out of it, nothing there to do, up to the stones, and straight down again (OR-2096's walk).
   private left(command: string, whys: readonly Why[]): boolean {
-    const to = command.startsWith('travel:') ? command.slice('travel:'.length) : undefined;
+    const to = command.startsWith('travel:') ? command.slice('travel:'.length) : undefined, waits = LedAgain.waits(whys);
     return !!to && whys.some(w => LedAgain.aimed.has(w)) && [...this.r.done.get(to) ?? []]
-      .some(([led, d]) => d.mark === this.r.mark && !d.aimed && led.startsWith('travel:'));
+      .some(([led, d]) => d.mark === this.r.mark && !d.aimed && (led.startsWith('travel:') || (waits && d.step)));
+  }
+  // Whether something is led for an aim held alone, and for nothing of the aim followed.
+  private static waits(whys: readonly Why[]): boolean {
+    return whys.includes('held') && !whys.some(w => w !== 'held' && LedAgain.aimed.has(w));
   }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of

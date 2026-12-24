@@ -51,10 +51,12 @@ describe('an aim written toward someone', () => {
     expect(t.where('t__osric')).toBe('t__shop');
     expect(Stakes.addresses(t.campaign, seek, known)).toEqual(new Set(['t__lane', 't__hythe']));
     expect(gold(t)).toEqual(['To the lane']);
-    // On the lane he is not there: the company is where it knows him to be, and the gold does not go on into the shop
-    // where he is (before: the shop's door).
+    // On the lane he is not there: the company sees that he is gone, knows no more where he is, and the gold does not
+    // go on into the shop where he is (before: the shop's door). Read as at the aim still ('here'), it had been led on
+    // into the rooms beyond, and from each of them back to the lane (gold-rounds-c, talirawe).
     await t.play('To the lane');
-    expect(AimLeading.at(t.campaign, t.screen)?.source).toBe('here');
+    expect(known('t__osric')).toBeUndefined();
+    expect(AimLeading.at(t.campaign, t.screen)?.source).toBe('toward');
     expect(gold(t)).toEqual([]);
   }, 60000);
 });

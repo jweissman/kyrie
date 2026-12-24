@@ -4,6 +4,7 @@ import { KnownWays } from '../../src/presentation/known-ways';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
 import type { Promoted } from '../../src/presentation/glance-types';
+import type { Candidate } from '../../src/presentation/promotion';
 
 // A journey led goes round as any lead does (OR-417, OR-9574): taken twice from one place for the same reason, nothing
 // happened since, it is not led a third time. On s7 the page had led a commoner from Garret's store to the fallen
@@ -76,6 +77,19 @@ describe('a journey led', () => {
       return 0;
     };
     expect({ held: await rounds('held'), followed: await rounds('toward') }).toEqual({ held: 1, followed: 2 });
+  });
+  // Led down to the back-stone for a held aim, a mage was led out of it by the way out, nothing there to do, and
+  // straight down again (World › The first level led on). The aim followed may ask it there again.
+  it('is not led, for an aim only held, back to a place the page has just led the company out of', async () => {
+    const again = async (why: 'held' | 'toward') => {
+      const t = await Tiny.start(row, { horizon: ['inhabitants'] }), out = 'go(t__slope,t__ride)';
+      for (const step of [out, 'go(t__slope,t__stones)']) { await t.perform(step); }
+      LedAgain.led(t.campaign, [lead(out, 'out')], []);
+      await t.perform(out);
+      const way = { choice: 'back', command: 'travel:t__stones', label: 'back', kind: 'travel', whys: [why] };
+      return LedAgain.hold(t.campaign, 't__ride', [way as unknown as Candidate])[0]!.held ?? false;
+    };
+    expect({ held: await again('held'), followed: await again('toward') }).toEqual({ held: true, followed: false });
   });
   // The company's meals are no part of its story: a ration eaten on each day's walk had counted as something come of
   // it, and the landing and the barrow led to each other three times over (a mage's first hour on s0).

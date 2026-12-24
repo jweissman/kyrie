@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AimRoute } from '../../src/presentation/aim-route';
+import { CompanyRecall } from '../../src/presentation/company-recall';
 
 // The gold leads to where the character knows someone to be, never to where the world has them (OR-880; knowledge
 // belongs to characters, truth to the world). Out of a building toward a person the aim names, the way out had been
@@ -45,6 +46,20 @@ describe('the gold toward someone the aim names', () => {
     // In the taproom Glen has gone down to the mill, unseen: the gold is the way back toward his forge.
     expect(t.where('glen')).toBe('t__mill');
     expect(gold(t)).toEqual(['Out to the Plough\'s yard']);
+  }, 60000);
+  // Come back to where it last saw them, it sees that they are gone, and is led there no more: the gold had led a
+  // warrior on from where Garret was last seen, back there, and on again (gold-rounds-c, talirawe).
+  it('leads no more to where they were last seen once the company has come there and found them gone', async () => {
+    const t = await Tiny.start(towns('mill'), { horizon: ['conflict'] });
+    t.follow('find');
+    await t.play('To Millholm market', 'Into the Plough by the front', 'Out to the Plough\'s yard', 'To Brightford green',
+      'To Glen\'s forge', 'To Brightford green', 'To the Plough', 'Into the Plough by the back');
+    expect(CompanyRecall.where(t.campaign, 't__glen')).toBe('t__forge');
+    await t.play('Out to the Plough\'s yard', 'To Brightford green', 'To Glen\'s forge');
+    expect(CompanyRecall.where(t.campaign, 't__glen')).toBeUndefined();
+    await t.play('To Brightford green');
+    expect(CompanyRecall.where(t.campaign, 't__glen')).toBeUndefined();
+    expect(gold(t)).toEqual([]);
   }, 60000);
   it('leads out toward no town where the company has never seen them', async () => {
     // Brightford been to, Glen never seen: his forge there is not where the company knows him to be.

@@ -1,7 +1,8 @@
 import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { OnwardRows } from '../../src/frame/onward-rows';
-import type { PlaceAsked } from '../../src/frame/place-question';
+import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+import type { Choice } from '../../src/presentation/choice-list';
 import type { Leaf } from '../../src/presentation/narrator';
 import type { Screen } from '../../src/presentation/screen-types';
 
@@ -13,18 +14,27 @@ export class WaysShown {
     return MenuTree.question(MenuTree.framed({ screen: at.screen, leaf: at.leaf } as unknown as Frame),
       { kind: 'place', page })?.place;
   }
+  // The most ways on that four rows a page have places for in two presses: two beside More ways… and the way back, and
+  // three beside Back on the page it turns to.
+  static readonly most = 5;
   // The open ways on not yet taken (Glance.onward) that no row of the page goes by, nor the page its row More ways…
-  // turns to, which names each: by name, in at most two presses, with no lens.
+  // turns to, which names each: by name, in at most two presses, with no lens. Where more than the most are open (the
+  // Granary Ring's six doors, come to by its stair), the rest stand where that page's own counted More… goes on to.
   static lost(at: { screen: Screen; leaf: Leaf }): string[] {
     const on = at.leaf.glance?.onward ?? [], page = on.length ? this.page(at) : undefined;
     if (!page) { return []; }
     const more = page.rows.find(r => r.id === OnwardRows.id);
-    const turned = more ? this.page(at, Number(more.command!.replace('focus:page:', '')))!.rows : [];
+    const turned = more ? this.turned(at, more, on.length > this.most) : [];
     return at.screen.exits.filter(e => on.includes(e.id)).filter(e => {
       const goes = (r: { id: string; command?: string }) => r.id.startsWith(e.id)
         || e.acts.some(a => a.command === r.command);
       return !page.rows.some(goes)
         && !(turned.some(goes) && more!.note!.includes(e.destination.name.replace(/^the /, '')));
     }).map(e => e.destination.name);
+  }
+  private static turned(at: { screen: Screen; leaf: Leaf }, by: Choice, further: boolean): Choice[] {
+    const { rows } = this.page(at, Number(by.command!.replace('focus:page:', '')))!;
+    const next = further ? rows.find(r => r.id === PlaceQuestion.more) : undefined;
+    return [...rows, ...next ? this.turned(at, next, further) : []];
   }
 }
