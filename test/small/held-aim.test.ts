@@ -31,13 +31,13 @@ describe('an aim of elsewhere, in an adventure', () => {
   const pull = act('follow:region__rescue', 'held', 1), rows = (x: Promoted[]) => x.map(a => a.choice);
   const acts = [act('danger', 'danger', 0), act('in', 'deeper', 1), act('smith', 'life', 3), act('back', 'out', 3)];
   it('is after the place\'s own leads and before its ways out; else after what is urgent alone', () => {
-    expect(rows(HeldActs.with({ acts, pull, elsewhere: true }))).toEqual(['danger', 'in', 'smith', pull.choice, 'back']);
+    expect(rows(HeldActs.with({ acts, pull, before: HeldActs.bare }))).toEqual(['danger', 'in', 'smith', pull.choice, 'back']);
     expect(rows(HeldActs.with({ acts, pull }))).toEqual(['danger', pull.choice, 'in', 'smith', 'back']);
-    expect(rows(HeldActs.with({ acts: [acts[3]!], pull, elsewhere: true }))).toEqual([pull.choice, 'back']);
+    expect(rows(HeldActs.with({ acts: [acts[3]!], pull, before: HeldActs.bare }))).toEqual([pull.choice, 'back']);
   });
   it('is last of the four at most, never off the page', () => {
     const four = [acts[1]!, acts[2]!, act('a', 'asked', 3), act('b', 'sign', 3)];
-    expect(rows(HeldActs.with({ acts: four, pull, elsewhere: true })).indexOf(pull.choice)).toBe(3);
+    expect(rows(HeldActs.with({ acts: four, pull, before: HeldActs.bare })).indexOf(pull.choice)).toBe(3);
   });
   it('has the way toward it behind the way on too, and a way within the adventure where it was', () => {
     const way = (to: string, why: Promoted['why']) => act(`exit:${to}`, why, 1);

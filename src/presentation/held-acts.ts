@@ -12,9 +12,10 @@ interface Confined { here: ReadonlySet<string>; beyond: ReadonlySet<string> }
 // The journey held by the host (see EngineHost.bound), and whether the game was just taken up again.
 export interface Host { bound?: { id: string; name: string; minutes: number }; resumed?: boolean; elapsed?: number }
 
-// What the glance leads with, the aim to take up, and whether that aim is of elsewhere than the adventure the company
-// is in (HeldLead.fold).
-export interface Held { acts: Promoted[]; pull?: Promoted; elsewhere?: boolean }
+// What the glance leads with, the aim to take up, and, where that aim comes after the place's own leads, the reasons of
+// the acts it still comes before: one of elsewhere than the adventure the company is in (HeldActs.bare), or one beside
+// an aim followed that waits (HeldActs.idle; HeldLead.fold).
+export interface Held { acts: Promoted[]; pull?: Promoted; before?: ReadonlySet<string> }
 
 // The acts the host leads the glance with: the journey set out on, and the aim to follow.
 export class HeldActs {
@@ -30,18 +31,21 @@ export class HeldActs {
   // gold once it is taken up, and two rows of the four had led to the fallen stones on the lost sister's first page
   // ("Your sister went into the fallen stones", "To the fallen stones under the beeches"). The way is still the
   // place's, among its ways.
-  static with({ acts, pull, elsewhere }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
+  static with({ acts, pull, before }: Held, screen?: Pick<Screen, 'aims'>): Promoted[] {
     if (!pull) { return acts; }
     const beside = this.beside(acts, pull, screen), kept = acts.filter(a => !beside.has(a.choice));
     // After what is urgent (tier 0: a danger, an answer), never before it.
-    // In an adventure, or at its way in, an aim of elsewhere is after what the place itself leads with, before its
-    // ways back and out and last of the four at most (OR-8125): at the way into the vale of the Wray the barrow's
-    // rescue had come first, and a life the town had just sent there went back down the barrow.
-    const at = kept.findIndex(a => elsewhere ? this.bare.has(a.why) : a.tier > 0), i = at < 0 ? kept.length : at;
-    const n = elsewhere ? Math.min(i, Promotion.all - 1) : i;
+    // After what the place itself leads with, before its ways back and out and last of the four at most, an aim of
+    // elsewhere in an adventure or at its way in, or one beside an aim that waits (OR-8125): at the way into the vale
+    // of the Wray the barrow's rescue had come first, and a life the town had just sent there went back down the
+    // barrow; and a commoner who had chosen the tower had been drawn off it, first of all, at every place it waited.
+    const at = kept.findIndex(a => before ? before.has(a.why) : a.tier > 0), i = at < 0 ? kept.length : at;
+    const n = before ? Math.min(i, Promotion.all - 1) : i;
     return [...kept.slice(0, n), pull, ...kept.slice(n)];
   }
-  private static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
+  static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
+  // And a way led for no more than not having been taken, which an aim with a step to take comes before.
+  static readonly idle: ReadonlySet<string> = new Set([...HeldActs.bare, 'unvisited']);
   // In an adventure, or at its way in, a way toward an aim of elsewhere is after the place's own leads, as the aim is
   // (with): at seven ways in one after another the way to the store, where the town's next word was to be asked for,
   // had led over the way on, and a commoner the town had sent to each turned back at its door (OR-8125).
