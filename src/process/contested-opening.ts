@@ -9,11 +9,16 @@ export class ContestedOpening {
   static began(campaign: Pick<ProcessSource, 'module'>): boolean {
     return campaign.module.initial.some(c => c.kind === 'assert' && c.call.name === 'contested');
   }
+  // The rooms held against the company.
+  static rooms(campaign: Pick<ProcessSource, 'world'>): ReadonlySet<string> {
+    const w = campaign.world;
+    return new Set(w.relates('contested') ? w.related('contested').map(r => r.args[0]!) : []);
+  }
   // The contested room the company stands in, if any.
   static room(campaign: Pick<ProcessSource, 'world'>): string | undefined {
     const w = campaign.world;
     if (!w.relates('contested') || !w.relates('company')) { return undefined; }
-    const rooms = new Set(w.related('contested').map(r => r.args[0]!));
+    const rooms = this.rooms(campaign);
     return w.related('company').map(c => w.one('at', c.args[0]!) ?? '').find(p => rooms.has(p));
   }
   // The opening's own title, which heads its first page in place of the origin's chapter (its rooms are the town's,

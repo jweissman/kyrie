@@ -3,7 +3,7 @@ import { ObservationText } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { KnownWays } from './known-ways';
 import type { Screen } from './screen-types';
-import type { WayInfo } from '../process';
+import { ContestedOpening, type WayInfo } from '../process';
 import type { Glance, Route } from './glance-types';
 import { Offers, type Offered } from './offer';
 import { Typography } from './typography';
@@ -28,7 +28,10 @@ export class Compass {
     // Something left is what the glance leads with for a reason, not a lens's own acts filling it (why 'present').
     const left = [...glance.lenses.things.promoted, ...glance.lenses.people.promoted].some(a => a.why !== 'present');
     // In the dark nothing is seen, and so nothing is known to be left or not: not exhausted.
-    const offer = this.offered(glance.offer, out, !Itineraries.house(campaign, here));
+    // In an opening held against the company the way out is what it is there to win: no one act walks it out past its
+    // rooms, in the place of what is to be done in them (OR-11082).
+    const offer = ContestedOpening.holds(campaign) ? glance.offer
+      : this.offered(glance.offer, out, !Itineraries.house(campaign, here));
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
       exhausted: !screen.dark && !next && !left }, ...offer ? { offer } : {} };
   }

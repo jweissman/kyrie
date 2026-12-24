@@ -332,9 +332,11 @@ export class Promotion {
           ...c.disabled ? { disabled: c.disabled } : {} }))]));
     return Object.keys(leaves).length ? { leaves } : {};
   }
+  // What it is a danger by is its marks' to say, led for or not, as the offer says it (OR-11085: a roped stair gone up
+  // once was red from below and plain from above, "risk the bell-rope" in its words).
   private static present(a: LensAct, marks: Mark[]): Promoted {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.subject ? { subject: a.subject } : {},
-      label: a.label, why: 'present', facets: ['here'], tier: 4, aspects: [], marks };
+      label: a.label, why: 'present', facets: ['here'], tier: 4, aspects: Aspects.of({ whys: [], marks }), marks };
   }
   // Which lens an act is in: the ways, the waiting acts, and what is done about a thing or about someone.
   private static lens(c: Candidate, at: { kinds: Map<string, string>; company: Set<string> }): Lens | undefined {

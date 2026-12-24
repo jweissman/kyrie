@@ -38,7 +38,11 @@ export class Outmatched {
     return [...new Set(named.flatMap(id => byId.get(id)?.space ? w.related('at').filter(r => r.args[1] === id)
       .map(r => r.args[0]!) : [id]).filter(id => id !== actor && byId.get(id)?.type === 'group'
       && w.test(ModuleWriter.call('able', id))
-      && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', id)))))];
+      && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', id)))
+      // Nor one who has given the company its word for a time, while the word holds (OR-11081).
+      && !(w.relates('admits') && w.test(ModuleWriter.call('admits', id, actor)))
+      // Nor one the company lies hidden from, while it does: to lie still is no fight.
+      && !(w.relates('unseen') && w.test(ModuleWriter.call('unseen', actor, id)))))];
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
   // (a contested opening's lead: ContestedLead).

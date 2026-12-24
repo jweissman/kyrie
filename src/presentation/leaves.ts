@@ -97,6 +97,17 @@ export class Leaves {
     return !!c.command && !c.disabled && c.does !== 'look_closely'
       && (!!c.teaches || !r.done.has(c.command) || !r.tries?.has(c.command));
   }
+  // A marvel of the place that can be met: the uncanny, whatever else it is. As its author declares it (`Marvel.`),
+  // never by its id's spelling: the one producer had been `wonder_…`, which only the generators write, and no authored
+  // marvel could be violet (the atlas study: AT-01).
+  // Not once meeting it again would give nothing more (meets, OR-2431, DR-369). And the act that meets it, which bears
+  // its violet: the opener had been drawn uncanny and every row inside it plain, so that led by its one act it showed
+  // no colour at all (OR-11084).
+  static marvel(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }):
+    { whys: Why[]; leaves: Candidate['leaves'] } {
+    const met = !at.person && at.r.marvels?.has(id) ? at.leaves.find(c => this.meets(c, at.r))?.command : undefined;
+    return met ? { whys: ['wonder'], leaves: { wonder: met } } : { whys: [], leaves: {} };
+  }
   static tries(c: Choice, whys: Why[], r: Pick<Reading, 'done'>): { leaves?: Candidate['leaves'] } {
     const first = c.command ? undefined : Attending.all(c.children ?? [])
       .find(k => k.command && !k.disabled && !k.grave && !k.risk && !r.done.has(k.command))?.command;

@@ -51,11 +51,12 @@ export class Comers {
     }
     return now;
   }
-  // Whether they can and would speak to it: both awake, the one noticed by the other, and no quarrel between them.
+  // Whether they can and would speak to it: both awake, each aware of the other, and no quarrel between them.
   private static would(world: World, who: string, player: string): boolean {
     return this.holds(world, 'able', player) && this.holds(world, 'able', who) && this.holds(world, 'talks', who)
       && !this.holds(world, 'asleep', who) && !this.holds(world, 'asleep', player)
-      && !this.holds(world, 'hostile', who, player) && !this.holds(world, 'addressed', who, player)
+      && !this.holds(world, 'unseen', player, who) && !this.holds(world, 'hostile', who, player)
+      && !this.holds(world, 'addressed', who, player)
       && KyrObservations.noticed(world, who, player);
   }
   private static holds(world: World, name: string, ...args: string[]): boolean {

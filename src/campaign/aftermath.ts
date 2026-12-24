@@ -7,8 +7,16 @@ import type { CombatEvent } from '../model';
 // whether an opponent fled the fight.
 export class Aftermath {
   static record(before: World, after: World, action: Operator, events: CombatEvent[]): World {
-    return this.felled(this.rout(Exposure.record(before, Witnesses.record(before, after, action, events), action,
-      events), action, events), action, events);
+    const seen = Exposure.record(before, Witnesses.record(before, after, action, events), action, events);
+    return this.wordBroken(this.felled(this.rout(seen, action, events), action, events), action);
+  }
+  // A blow struck at one who had given their word to let the company by is the end of the word, however the fight goes
+  // (inhabitants' admits): fled from, or lost to, Morrow had kept his for a company that had drawn on him (OR-11081).
+  // Struck at one who only answers to them, it stands until they come to know of it.
+  static wordBroken(world: World, action: Operator): World {
+    const opponent = action.resolve?.name === 'combat' ? action.resolve.args[0] : undefined;
+    const word = opponent && action.actor && ModuleWriter.call('admits', opponent, action.actor);
+    return word && world.relates('admits') && world.test(word) ? world.apply([{ kind: 'retract', call: word }]) : world;
   }
   // Who brought a band down (the shared rules' felled(group, group), conflict.kyr): the world's record of a fight the
   // company won to the last of its foes, and never of a band that died by anything else (a Slay, a trap, another's

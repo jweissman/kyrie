@@ -202,7 +202,10 @@ export class Affordances {
     // black candle asked who he is six times running).
     const open = choices.filter(c => this.command(c) && !c.disabled && (words || !this.risky(c)) && this.kind(c, r) !== 'attack'
       && !Attending.leaving(c) && r.schema.get(this.command(c) ?? '') !== 'take_leave' && !r.again?.has(this.command(c)!));
-    return open.find(c => c.own && !this.risky(c)) ?? open.find(c => !this.risky(c)) ?? open[0];
+    // The one the aim followed waits on before any other (Morrow, to be told he cannot pay, was led to be paid:
+    // OR-11083).
+    const safe = open.filter(c => !this.risky(c));
+    return safe.find(c => c.own && r.advances?.has(this.command(c)!)) ?? safe.find(c => c.own) ?? safe[0] ?? open[0];
   }
   // Someone is led for the question a lead sent the company to ask them (the notice's job: Holgar had been led for the
   // old kingdom, OR-199): a question put to someone, so only ever among a person's (TalkWeight.sought). Not while the
@@ -254,6 +257,7 @@ export class Affordances {
     // Or for the question a lead sent them to ask (see sent).
     const fresh_ = (owed && !ours ? this.newest(leaves, r) : undefined) ?? (named ? undefined : sent);
     const held = !!fresh_, feature = screen.things.find(t => t.id === s.id)?.kind === 'feature';
+    const marvel = Leaves.marvel(s.id, { person: !!person, leaves, r });
     const looked = leaves.find(c => r.schema.get(c.command!) === 'look_closely' && !r.done.has(c.command!));
     // A treasure lying here is what the delve was for: taken up, led with (the vault's rings and moonstone had been
     // under Look about once its keeper fell: OWN-57's play).
@@ -285,8 +289,7 @@ export class Affordances {
       // So with a thing to read that would tell the company something (the eel-wife's notice on Tessary's Landgate
       // board, the adventure's hook, had been only under `all`: M21's playability list, PL-16).
       ...this.spokenWhys({ learned, next, unmet: person ? !!s.asked && !talked : true }),
-      ...feature && looked ? ['unlooked' as const] : [], ...this.wonder(s.id, { person: !!person, leaves, r }),
-      ...person && joining ? this.joins(s.id, r) : []];
+      ...feature && looked ? ['unlooked' as const] : [], ...marvel.whys, ...person && joining ? this.joins(s.id, r) : []];
     // A talk is never led for a sale (OR-7530); the sale is kept inside it as borne (Promotion.inside), its witness,
     // so that the talk drawn payoff has a row inside that is (Uriel's, the Atlas threads' holds).
     const needs = this.served(leaves, r), leading = needs.find(n => !n.choice?.binds?.buyer)?.choice?.command;
@@ -301,7 +304,7 @@ export class Affordances {
       ...looked ? { unlooked: looked.command! } : {}, ...person ? this.owedFor(s, leaves, screen) : {},
       ...Leaves.sign(s, { opener: this.command(opener), looked, leaves, r }),
       // The place's own act within (AT-07: the cart in the ditch lit worth a look, and nothing inside it).
-      ...Leaves.own(leaves, r), ...Leaves.swaying(s, fresh, r).leaves,
+      ...Leaves.own(leaves, r), ...marvel.leaves, ...Leaves.swaying(s, fresh, r).leaves,
       ...Object.fromEntries(needs.flatMap(n => n.choice?.command ? [[n.why, n.choice.command]] : [])) };
     const base = { subject: s.id, kind: person ? 'talk' as const : 'act' as const, r,
       sale: needs.find(n => n.why === 'spoils')?.choice?.command };
@@ -460,14 +463,6 @@ export class Affordances {
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
   private static joins(id: string, r: Reading, joining: unknown = true): Why[] {
     return !joining ? [] : [...r.companions?.has(id) ? ['companion' as const] : [], ...r.help?.who === id ? ['help' as const] : []];
-  }
-  // A marvel of the place that can be met: the uncanny, whatever else it is. As its author declares it (`Marvel.`),
-  // never by its id's spelling: the one producer had been `wonder_…`, which only the generators write, and no authored
-  // marvel could be violet (the atlas study: AT-01).
-  // Not once meeting it again would give nothing more (Leaves.meets, OR-2431, DR-369).
-  private static wonder(id: string, at: { person: boolean; leaves: Choice[]; r: Reading }): Why[] {
-    const met = !at.person && !!at.r.marvels?.has(id) && at.leaves.some(c => Leaves.meets(c, at.r));
-    return met ? ['wonder'] : [];
   }
   private static fresh(exit: ExitRow, whys: Why[]): Why[] { return exit.visited || whys.includes('unvisited') ? [] : ['unvisited']; }
   // Into a site, or further in: the way itself, never a risk taken to get through (a trap's switch); back from a dead
