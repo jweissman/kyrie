@@ -493,10 +493,15 @@ export class MonoDriver {
     const rest = state.glance && !await has(modal);
     if (rest && !await has(`.intentions [data-choice="${id}"]`)) {
       if (!await has('.opens-go')) { return false; }
-      await this.key('g');
-      // The places lens: its rest unfolded where the way is not among its four.
+      // The places lens, its rest unfolded where the way is not among its four. Left on from the place before
+      // (LensHeld), it is open already: G would put it away, and Escape with nothing left on opens the game's page.
+      const on = '.opens-go:is([aria-pressed="true"], [aria-expanded="true"])';
+      if (!await has(on)) { await this.key('g'); }
       await LensPages.seek(this.page, `:is([data-pick="${id}"], .lens [data-act="${id}"])`);
-      if (!await has(`:is([data-pick="${id}"], .lens [data-act="${id}"])`)) { await this.key('Escape'); return false; }
+      if (!await has(`:is([data-pick="${id}"], .lens [data-act="${id}"])`)) {
+        if (await has(on)) { await this.key('Escape'); }
+        return false;
+      }
     }
     for (let i = 0; i <= state.choices.length && (await this.inspect()).selected !== id; i++) { await this.key('ArrowDown'); }
     if ((await this.inspect()).selected !== id) { return false; }
