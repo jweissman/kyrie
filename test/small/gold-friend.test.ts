@@ -29,4 +29,13 @@ describe('someone at a door who would go along', () => {
       Initially Assert travelsWith(mab, party).`);
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__hall']);
   });
+  it('is not asked before a way already walked alone', async () => {
+    const t = await start(`Place vault "the vault" is room within barrow at 0, 1 indoors.
+      Passage arch "the arch" is doorway between hall and vault.
+      Objective further when not been(party, vault) toward vault "See what is in the barrow's vault.".`);
+    await t.follow('further');
+    expect(t.gold.map(a => a.for)).toEqual(['recruit(t__hob)']);
+    for (const to of ['hall', 'stair']) { await t.perform(`go(t__down,t__${to})`); }
+    expect(t.gold.map(a => a.exit)).toEqual(['exit:t__hall']);
+  });
 });
