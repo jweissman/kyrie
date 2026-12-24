@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Placed } from './support/placed';
 import { HoweAlone } from './support/howe-alone';
 import { HoweReading as Howe, R, FOUR } from './support/howe-reading';
+import { Processes } from '../src/process';
 
 // The Bound Howe's week (data/situations/bound-howe: crisis, rival, crew and town .kyr): what moves on the ridge,
 // in the towns and in the howe whether or not the company comes, and what a company can do to it. The company is four
@@ -45,6 +46,21 @@ describe('the levy, the clerk, the warden and the priest', () => {
     expect(Howe.fact(k, 'levy_against')).toBe(true);
     expect(Howe.where(k, 'warden')).toBe(T('shrine'));
     expect(Howe.holds(k, 'restful', R('hearth'))).toBe(false);
+  }, 600000);
+});
+
+describe('the aim the clerk gives', () => {
+  // The clerk has said what he would pay for, and there is no torc to pay him in: the aim is about where it lies, and
+  // his again with one in hand (ProcessSupplies.fetched; OR-11102).
+  it('is about the ridge and the howe until a torc is in hand, and then about the clerk', async () => {
+    const j = await HoweAlone.at('fold', FOUR), c = j.campaign;
+    const about = () => [...Processes.of(c, c.module.objectives!.find(o => o.id === R('levy_aim'))!).about];
+    Placed.knows(j, R('levy_told'));
+    expect(about()).toEqual(['host__outside']);
+    await j.perform('go(howe__sheepway,host__outside)');
+    expect(about()).toEqual([R('howe')]);
+    j.give(R('lesser_a'));
+    expect(about()).toEqual([R('clerk')]);
   }, 600000);
 });
 

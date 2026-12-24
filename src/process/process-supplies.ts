@@ -1,9 +1,10 @@
-import { type Call, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
+import { type Call, type Module, type Objective, EntityIndex, ModuleWriter, Spatial, WorldMade } from 'kyr-lang';
 import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessSupply } from './process-view';
 
 // What a process waits on someone keeping (the herbs, willow bark or feverwort the fevered child's mother wants), and
-// where the world has it; and the facts that lead to a place.
+// where the world has it; what is to be handed to whoever it is toward; and the facts that lead to a place.
 export class ProcessSupplies {
   static of(from: ProcessSource, id: string, calls: readonly Call[]): ProcessSupply {
     return ProcessMemo.once(from, `${id}|${from.playerActor ?? 'party'}|supply`, () => {
@@ -30,6 +31,33 @@ export class ProcessSupplies {
       && w.test(ModuleWriter.call('memberOf', r.args[1]!, playerActor ?? 'party')));
     return had ? [] : w.related('forSale').map(r => r.args[0]!).filter(i => kinds.has(w.one('itemKind', i) ?? ''))
       .map(thing => { const by = w.one('soldBy', thing); return { thing, ...by ? { by } : {} }; });
+  }
+  // Where what is to be handed to whoever an aim is toward is said to be had, while the company has none of it: the
+  // first place the company has not been of those that what it was told leads to, else the last. The levy's clerk
+  // would pay for the torc of the king of the howe, and the aim led to the clerk, who had said so, and to him again
+  // from every door of the town: twenty-nine moves of two lives' first hundred (OR-11102). None where nothing told
+  // leads anywhere: the aim is then its giver's, as it was.
+  static fetched({ world: w, module, playerActor }: ProcessSource, o: Objective, calls: readonly Call[]): string[] {
+    const kinds = ProcessMemo.of(module, `handed|${o.id}`, () => this.handed(module, o, calls));
+    const who = playerActor ?? 'party';
+    if (!kinds.length || !w.relates('leadsTo') || kinds.some(k => w.test(ModuleWriter.call('holding', who, k)))) {
+      return [];
+    }
+    const said = ProcessNeeds.atoms(o.when).filter(c => c.name === 'knows' && w.test(c))
+      .flatMap(c => w.related('leadsTo', c.args[1]!).map(l => l.args[1]!));
+    const next = said.find(p => !w.test(ModuleWriter.call('been', who, p))) ?? said.at(-1);
+    return next ? [next] : [];
+  }
+  // The kinds of thing that the acts done with them ask to have in hand, of those that would bring the aim about; none
+  // where one of those asks for nothing in hand.
+  private static handed(module: Module, o: Objective, calls: readonly Call[]): string[] {
+    const byId = EntityIndex.of(module.entities).byId, who = o.toward?.filter(id => !byId.get(id)?.space) ?? [];
+    const asked = who.length ? module.actions.filter(a => WorldMade.written(a.success ?? []).some(c => !!c.call
+        && calls.some(x => x.name === c.call!.name)))
+      .map(a => ProcessNeeds.atoms(a.requires))
+      .filter(needs => needs.some(c => c.name === 'at' && who.includes(c.args[0]!)))
+      .map(needs => needs.filter(c => c.name === 'holding').map(c => c.args[1]!)) : [];
+    return asked.every(kinds => kinds.length) ? [...new Set(asked.flat())] : [];
   }
   // The facts that lead to any of these places and the company does not know yet.
   static leads({ world: w, playerActor }: ProcessSource, places: Iterable<string>): string[] {

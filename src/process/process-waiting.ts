@@ -68,6 +68,9 @@ export class ProcessWaiting implements ProcessWaits {
     return this.once('teachers', () => ProcessBars.teachers(this.at, this.facts));
   }
   get supply(): ProcessSupply { return ProcessSupplies.of(this.at, this.of.id, this.calls); }
+  get fetched(): readonly string[] {
+    return this.once('fetched', () => ProcessSupplies.fetched(this.at, this.of, this.calls));
+  }
   // Where the company is to have been, not yet come to: a1's cistern, sought down to its spring-head, named only the
   // cistern, and at its door nothing said the way in under the speaking door was the step (PB-16: the gold walker
   // stood there, its four the door's, unguided). None where its author says whom it is pursued toward: a place its

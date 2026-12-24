@@ -11,7 +11,7 @@ const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: tr
   openings: true, openIncidents: true, history: true, mightBy: true, leads: true,
   repeats: true, placed: true, standing: true, parts: true, installation: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, facts: true, searched: true, learned: true,
-  reached: true, barred: true, teachers: true, coin: true, due: true, opens: true, supply: true };
+  reached: true, barred: true, teachers: true, coin: true, due: true, opens: true, supply: true, fetched: true };
 const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.join(', ')})`);
 const offered = (t: Tiny, p: ProcessView) => t.campaign.offered().filter(a => p.advancedBy(a))
   .map(a => a.schema ?? a.id);
@@ -41,7 +41,7 @@ describe('the allotment and its one process', () => {
     expect(Processes.find(t.campaign, 't__keep')?.phase).toBe('closed');
     // A process is of the world it was read of, and stays as it was.
     expect(keep!.phase).toBe('open');
-    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 11).toBe(true);
+    expect(Object.keys(facts).every(f => f in keep!) && Object.keys(waits).length === 12).toBe(true);
   });
 });
 
