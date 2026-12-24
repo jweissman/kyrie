@@ -408,10 +408,9 @@ export class Promotion {
   // is (the shrine's tower had been marked, and the priest the aim says to ask had not: the owner, 11 November).
   // What the aim waits on, done here, before any way toward it: a reached waypoint is never left for one further on
   // (the owner, 12 November: the dead man's box found, the gold had gone on into the cave).
-  static readonly continuing: Why[] = [...LensKept.continuing];
   private static continuance(a: Promoted): number {
-    const i = this.continuing.indexOf(a.advances ? 'advance' : a.why);
-    return i < 0 ? this.continuing.length : i;
+    const i = LensKept.continuing.indexOf(a.advances ? 'advance' : a.why);
+    return i < 0 ? LensKept.continuing.length : i;
   }
   // The followed aim's next step is the one act in its gold: any other it bears on is led for what else it is, or as
   // something worth going to see (the owner, 12 November: gold on the ways and the looking at once had named no next
@@ -477,11 +476,12 @@ export class Promotion {
     // Something done already is not led with again because another aim names whom it is done with: the page had led a
     // follower to lodge and to work for its keep at the same inn, turn and turn about, for days (the follower's 160).
     // A town not yet been to, entered from its own country, is new though the company is not in a settlement.
-    // Nor is a look, or an act of the place's own, led that would spend the last of their patience who warn the company
-    // off (the mark says so: Patience): at the Rim Gauge the one row led had been the channel head, set back while the
-    // Guild's bailiffs stood waiting, and a commoner led there was cut down (OR-8125).
+    // Nor is anything of the place's own led that would spend the last patience of who warns the company off, marked as
+    // that or as the fight it begins (Marks.rouses): at the Rim Gauge the one row led had been the channel head, gauged
+    // while the Guild's bailiffs stood waiting, and a commoner led there was cut down (OR-8125).
+    const rouses = s.warned && c.marks.some(m => ['warned', 'fight'].includes(m.kind));
     const whys = c.whys.filter(w => (w !== 'unvisited' || (s.settled || c.whys.includes('entry')) && !s.threat && !s.warned)
-      && !(c.known && w === 'held') && !(s.warned && Aspects.looked.includes(w) && c.marks.some(m => m.kind === 'warned')));
+      && !(c.known && w === 'held') && !(rouses && this.tiers[w][0] >= 3));
     if (c.kind === 'wait') { return whys.filter(w => w === 'dark'); }
     // Or for what the aim followed waits on, hidden here (the dead man's box under the door-stone): that had been
     // reckoned the aim's step and then dropped here, and the gold led on into the keep (test/small/gold-thread). Not

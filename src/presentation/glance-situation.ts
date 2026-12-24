@@ -3,6 +3,7 @@ import type { Attending } from './attending';
 import { SceneModel } from './scene';
 import { Promotion, type Candidate, type Situation } from './promotion';
 import type { Promoted } from './glance-types';
+import { LensKept } from './lens-kept';
 import { CompanyLodging } from './company-lodging';
 
 // What the place is like for choosing its leads (Glance.of): a threat here, a warning, the dark, the company's needs
@@ -32,7 +33,7 @@ export class GlanceSituation {
       const rest = CompanyLodging.rest(cands, at, Promotion);
       if (rest.length) { return rest; }
     }
-    return Promotion.pick(at.leadable.filter(c => !c.whys.some(w => Promotion.continuing.includes(w))), at.s)
+    return Promotion.pick(at.leadable.filter(c => !c.whys.some(w => LensKept.continuing.includes(w))), at.s)
       .filter(a => a.why !== 'way');
   }
 }

@@ -1,4 +1,5 @@
 import type { CampaignView } from '../campaign-view';
+import { AimBesides } from './aim-besides';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
@@ -20,7 +21,7 @@ export class AimKindle {
     const held = Undertakings.held(campaign).length > 0 && !Undertakings.followed(campaign);
     const light = held ? at.cands.find(c => c.kind === 'light' && !c.held) : undefined;
     if (!light || !screen.dark || !AimKindle.within(campaign, screen.place.id)) { return undefined; }
-    const rest = at.acts.filter(a => a.choice !== light.choice).map(a => AimKindle.plain(a));
+    const rest = at.acts.filter(a => a.choice !== light.choice).map(a => AimBesides.plain(a));
     return { acts: Promotion.continued([Promotion.gild(light), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: light.choice, said: AimKindle.said } };
   }
@@ -30,11 +31,5 @@ export class AimKindle {
   private static within(campaign: CampaignView, here: string): boolean {
     const held = new Set(Undertakings.aimed(campaign).held), byId = EntityIndex.of(campaign.module.entities).byId;
     return Spatial.ancestry(byId, here).some(e => !['plane', 'region'].includes(e.space?.kind ?? '') && held.has(e.id));
-  }
-  // Not the aim's: its own undertaking's mark taken off (as AimContinuity's plain).
-  private static plain(a: Promoted): Promoted {
-    const rest = { ...a, aspects: a.aspects.filter(x => x !== 'undertaking') };
-    delete rest.continues;
-    return rest;
   }
 }
