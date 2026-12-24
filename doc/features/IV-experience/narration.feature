@@ -800,3 +800,12 @@ Feature: Narration
     Status: closed (28 Dec, toasts-1228): each a toast of the act's (OR-9681), read by the telling's contract as its
       witness; an update with neither a line drawn nor a toast is a breach
     When: M22-beta r5, Game
+
+  @OR-10936 @P1 @requirement
+  Scenario: The one who plays is "you" in everything told outside speech, in company as alone
+    Wanted: No telling outside speech names the one who plays or says whose their things are as though they were another
+      ("Sibyl takes your sister's cloak-pin", of Sibyl's own sister): each is made of who acts, what they do, to whom and
+      whose, and worded in one place, with a count of the tellings still turned after they are written, which only falls |
+      the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+    Status: open (28 Dec)
+    When: M22-beta, Game

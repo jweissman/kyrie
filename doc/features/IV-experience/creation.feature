@@ -807,3 +807,11 @@ Feature: Character creation
       from OR-9991)
     Status: open (25 Dec)
     When: M22-beta, Game
+
+  @OR-10937 @P1 @requirement
+  Scenario: A mage sets out with a good set of spells, and choosing them is only for whoever asks to
+    Wanted: Creation stops at no page of spells: a set that serves the first day is given and seen on the character's page,
+      and a row there opens the choice in the frame's own rows, never a modal nor a page all must pass | the owner's play,
+      28 December ("largely miserable … only an option if you want to customize"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+    Status: open (28 Dec)
+    When: M22-beta, Game
