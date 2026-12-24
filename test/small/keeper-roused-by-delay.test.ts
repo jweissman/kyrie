@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Atlas } from '../support/atlas';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionAsked } from '../../src/frame/question-asked';
+import type { Frame } from '../../src/creation/protocol';
 
 // What spends the last of a keeper's patience begins their fight (Marks.rouses; OR-10913, a life walked by the gold on
 // the page): at a walled stair the dead set to keep it had given their warning, the gold was "break the wall down", and
@@ -23,11 +25,13 @@ const stair = (keepers: string): string => `
   Objective down when not been(party, vault) toward vault "Go down to {vault}.".
   Goal false.`;
 const come = async (keepers: string, level: number) => {
-  const t = await Tiny.start(stair(keepers), { party: [{ name: 'Gytha', raceId: 'human', classId: 'warrior', level }] });
+  const t = await Tiny.start(stair(keepers), { horizon: ['inhabitants', 'probing'], party: [{ name: 'Gytha', raceId: 'human', classId: 'warrior', level }] });
   t.follow('down');
   await t.play('To the stairhead');
   const act = t.glance.acts.find(a => /Break the wall/.test(a.label))!;
-  return { act, row: Atlas.question(t).place!.rows.find(r => /break the wall/.test(r.label))!, t };
+  const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+  const question = QuestionAsked.settle(t.session, frame);
+  return { act, row: question.place!.rows.find(r => /break the wall/.test(r.label))!, t };
 };
 describe('an act that outlasts a keeper\'s patience', () => {
   it('is no gold where their fight could end the one who plays, and says what it begins', async () => {
