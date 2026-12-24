@@ -361,6 +361,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.session.receipts.some(r => r.inert)).toBe(false);
     for (let n = 0; n < 8 && !j.offers(out); n++) { await j.play('Sit in the straw and wait'); }
     expect(j.campaign.world.test(ModuleWriter.call('dead', 'oubliette__miller'))).toBe(true);
+    // The one way out is the gold's (OR-10912): the page had led it plain, no aim standing and nothing said.
+    const runner = new Runner(j.session); runner.said();
+    expect(runner.leaf!.glance!.acts.filter(a => a.continues).map(a => a.choice)).toEqual([`company/0:${out}`]);
     await j.play(out);
     expect(j.holds('captured', 'oubliette__captain', 'party')).toBe(false);
     expect([has() > 2, /You have your own things back/.test(j.latest)]).toEqual([true, true]);
