@@ -621,6 +621,20 @@
 }
 .fight .side.company { margin-top: 12px; }
 .fight .side.company::before { grid-column: 1 / -1; }
+/* Upright and wider than a phone, the company stands beside the foes, so that the hand's rows have their whole height
+   under the telling (at 820 by 1180 the company in a row of its own had left them a scroll, which moved them). */
+@media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
+  :root .fight.layout-field:not(.threshold) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(auto, 1fr) minmax(0, auto) auto minmax(0, auto); }
+  :root .fight.layout-field:not(.threshold) > .slot > * { grid-column: 1 / -1; }
+  :root .fight.layout-field:not(.threshold) > .slot > .law { grid-row: 2; }
+  :root .fight.layout-field:not(.threshold) > .slot > .sides { grid-column: 1; grid-row: 3; padding-right: 0;
+    grid-template-columns: minmax(0, 1fr); }
+  :root .fight.layout-field:not(.threshold) > .slot > .company { grid-column: 2; grid-row: 3; align-self: start; margin-top: 20px; }
+  :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: 4; }
+  :root .fight.layout-field:not(.threshold) > .slot > .turn { grid-row: 5; }
+  :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 6; }
+}
 
 /* What just happened, on a phone and an upright screen (OR-7160: FightStage.Fresh): the newest two lines of the telling
    between the foes and whose turn, the latest in the log's bright ink; at the fight's end how it ended and what it cost,

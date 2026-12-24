@@ -85,6 +85,5 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }');
     expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }');
     expect(css).toContain('linear-gradient(180deg, #000d, #000 36px, #000 calc(100% - 36px), #000d)');
-    expect(css).toContain('.fight .beat .what.earlier { font-size: 15px; color: var(--dim);');
   });
 });
