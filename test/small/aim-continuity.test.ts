@@ -162,7 +162,7 @@ describe('how the aim followed goes on', () => {
       Entity burnt: fact "The nest is burnt.". Entity settled: fact "You have found your feet.".
       Objective nest when not knows(party, burnt) toward barn "Burn the nest in the barn.".
       Objective feet when not knows(party, settled) toward house "Find your feet at the house.".
-      Goal false.`);
+      Goal false.`, { horizon: ['inhabitants'] });
     const offered = () => t.glance.acts.filter(a => a.command?.startsWith('follow:')).map(a => a.command);
     await t.follow('nest');
     expect(t.glance.continuance?.kind).toBe('frontier');
