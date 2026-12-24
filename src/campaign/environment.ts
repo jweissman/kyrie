@@ -65,9 +65,20 @@ export class Environment {
   static dark(world: World, actor: string | undefined, members: string[]): { dark?: string[] } {
     return actor && world.declares('benighted') && world.test(ModuleWriter.call('benighted', actor)) ? { dark: members } : {};
   }
+  // One whose night awake has not told on them yet (needs.kyr's upTheNight, an iron gut's) is not weary for want of
+  // sleep with the rest; hunger spares nobody.
   static weary(world: World, actor: string | undefined, members: string[]): { weary?: string[] } {
-    return actor && world.declares('weary')
-      && (world.related('weary', actor).length || world.related('hungry', actor).length) ? { weary: members } : {};
+    if (!actor || !world.declares('weary')) { return {}; }
+    if (world.related('hungry', actor).length) { return { weary: members }; }
+    if (!world.related('weary', actor).length) { return {}; }
+    const up = this.upTheNight(world), wearied = members.filter(m => !up.has(m));
+    return wearied.length ? { weary: wearied } : {};
+  }
+  private static upTheNight(world: World): Set<string | undefined> {
+    if (!world.declares('upTheNight')) { return new Set(); }
+    const entities = EntityIndex.of(world.module.entities).byId;
+    return new Set(world.related('holdsPerk').map(r => r.args[0]!)
+      .filter(m => world.test(ModuleWriter.call('upTheNight', m))).map(m => entities.get(m)?.creatureId));
   }
   // The laws of where an actor stands: every law of its place and of each place it is within (a plane's, a
   // temple's), as the catalog conditions they name.

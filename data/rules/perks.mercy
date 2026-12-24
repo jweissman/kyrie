@@ -40,8 +40,8 @@ Perk condemned "Condemned" major trade-off glyph curse offered at creation
 // trait in the big eco matrix"), offered only to one whose word for it stands in the upper half of its scale: a word of
 // four or more, or, for the six a quality's score says (might is strength's, presence charisma's), that quality at
 // fourteen or more. One of the three perks a level offers is such a one, where the person has one (Advancement). Each
-// is said by what it lets them do; what it adds beside is said by its row. Thirteen stand so far; the rest wait on what
-// their Kyr reads (a perk held: holdsPerk) and on two effects of their own.
+// is said by what it lets them do; what it adds beside is said by its row. Twenty-two stand so far; the rest wait on two
+// effects of their own.
 Perk ox_shouldered "Ox-Shouldered" minor boost offered when level >= 2 and strength >= 14
   says "You can force open with your bare hands what others would take a crowbar to." {
   Teach brawn. Raise strength by 1.
@@ -75,11 +75,27 @@ Perk still_hands "Still Hands" minor grant offered when level >= 2 and demeanor 
 Perk the_laws_voice "The Law's Voice" major rule glyph oathkeeper offered when level >= 2 and justice >= 4
   says "A band you warn off always gives way." { Teach intimidation. Prove intimidation checks. }
 
-// Constitution's boost is anyone's still, until the night awake it will let its holder bear is written.
-Perk iron_gut "Iron Gut" minor boost offered when level >= 2
-  says "Keeps down what would fell another: +1 constitution, +1 to saves against poison." {
-  Raise constitution by 1. Raise poison saves by 1.
-}
+// Those a rule goes by: their holder is read by the rules themselves (core.kyr's holdsPerk), and what each lets them do
+// is written there, so that it has no effect here but what it adds beside (a level's row says that; what is told above
+// the rows says the rest).
+Perk iron_gut "Iron Gut" minor boost offered when level >= 2 and constitution >= 14
+  says "You can go a night without sleep and fight no worse for it." { Raise constitution by 1. }
+Perk purse_first "Purse First" minor rule offered when level >= 2 and wealth >= 4
+  says "You can pay a band to let you by, ten coin for each of them." { }
+Perk smooth_it_over "Smooth It Over" minor rule offered when level >= 2 and sophistication >= 4
+  says "You can make your peace with somebody who will not deal with you, once each." { }
+Perk word_carries "Word Carries" minor rule offered when level >= 2 and sway >= 4
+  says "A band talked round lets you by from then on, and not for a day alone." { }
+Perk challenge "Challenge" major rule glyph brave offered when level >= 2 and valor >= 4
+  says "You can dare a band to a bout, which is over at the first fall and kills nobody." { }
+Perk good_for_it "Good for It" minor rule offered when level >= 2 and integrity >= 4
+  says "You can have a bed at an inn on your word, and pay for it when you are next there." { }
+Perk spoken_to_first "Spoken To First" minor rule offered when level >= 2 and beauty >= 4
+  says "In a town you are new to, people come over and tell you what the matter is." { }
+Perk good_company "Good Company" minor rule offered when level >= 2 and warmth >= 4
+  says "You can ask people along without paying them a hire." { }
+Perk asks_again "Asks Again" minor rule offered when level >= 2 and resolve >= 4
+  says "You can ask once more when a band or a trader has refused you." { }
 
 // A trade-off for each: a quality lowered for more elsewhere, both halves said before it is taken. Those of the
 // design's §4 the rules can carry now (Unlettered Cunning, Single Mind, Head in the Clouds); the rest the design's

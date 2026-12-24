@@ -16,7 +16,16 @@ Module world_needs "Food and sleep" {
     Assert hungry(?g).
   }
   // Told by the narrator when it comes (see Narrator.exchange), not said: it does not stop a wait for light.
-  Rule weariness when sleeps(?g) and watch(clock) >= lastSlept(?g) + 108 and not weary(?g) {
+  Rule weariness when sleeps(?g) and watch(clock) >= lastSlept(?g) + 108 and not weary(?g) and not bearsTheNight(?g) {
+    Assert weary(?g).
+  }
+  // One with an iron gut goes a night without sleep and is none the worse for it, and wearies a day after the others
+  // would; a company grows weary with the first of it who does (OR-11094). Of a weary company they alone do not fight
+  // weary, while that night lasts (Environment.weary).
+  Query bearsTheNight(g: group) means companyHolds(g, iron_gut)
+    and not (memberOf(?o, g) and not holdsPerk(?o, iron_gut)).
+  Query upTheNight(m: member) means holdsPerk(m, iron_gut) and memberOf(m, ?g) and watch(clock) < lastSlept(?g) + 252.
+  Rule weariness_at_last when sleeps(?g) and watch(clock) >= lastSlept(?g) + 252 and not weary(?g) {
     Assert weary(?g).
   }
 }

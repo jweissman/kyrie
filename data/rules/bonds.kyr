@@ -43,6 +43,16 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query knowsYou(person: group, company: group) means standingWith(person, company) >= 1.
   Query warmTo(person: group, company: group) means standingWith(person, company) >= 3.
   Query trustsYou(person: group, company: group) means standingWith(person, company) >= 6.
+  // Whoever keeps a town's travellers, its shop or its shrine comes over to a company with someone in it whom people take
+  // to (Spoken To First: OR-11094), the first time it is in the room with them, and says unasked what a stranger has to
+  // ask for: what the matter is there (firstWord, the town's), and knows the company from then on. One of a room does.
+  Relation firstWord(group, fact).
+  Rule spoken_to_first_here when company(?c) and companyHolds(?c, spoken_to_first) and at(?c, ?p) and at(?g, ?p)
+    and firstWord(?g, ?w) and alert(?g) and not toldMatter(?g, ?c) and not acquainted(?g, ?c) and not hostile(?g, ?c)
+    and not (at(?o, ?p) and firstWord(?o, ?v) and toldMatter(?o, ?c))
+    says "{?g} comes over before you have said a word. {?w}" {
+    Assert toldMatter(?g, ?c). Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
   // What each role esteems (eco's sixteen): the guardians what keeps a house going, the artisans what is made and
   // shown, the rationals what is found out and carried through, the idealists what is cared for and held to.
   Initially Assert esteems(role_provider, deed_provision). Initially Assert esteems(role_provider, deed_gift).

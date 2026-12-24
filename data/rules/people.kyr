@@ -20,6 +20,9 @@ Module world_people "Company and intention" {
   // Someone who would join the company, once they are willing, for their hire (which may be nothing); and whoever has
   // joined it, who goes where it goes and can be talked to on the way.
   Relation willing(group, group). Measure hire(group). Relation travelsWith(group, group).
+  // Whoever is willing asks nothing of a company with someone in it who is good company (OR-11094).
+  Rule comes_for_company when willing(?r, ?c) and hire(?r) > 0 and together(?r, ?c) and companyHolds(?c, good_company)
+    says "{?r} will hear nothing of a hire. The company is enough." { Set hire(?r) to 0. }
   // Someone who joined and was told to wait where they are (see hold_here): theirs to be called on again, for nothing.
   Relation waitsHere(group, group).
   // A company of the one who plays and three companions has no room for another (the owner's ruling, 5 December):

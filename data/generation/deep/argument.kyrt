@@ -42,6 +42,6 @@
 --- after
   // What follows: the stair opened against the priest's word, or a promise broken once the heart is brought up,
   // shuts the shrine to the company; it is seen there, and said.
-  Rule {w}_defied when {w}_heard({p}) and not {w}_won({p}) and state({wall}, broken) and not refusesService({p}, party) { Assert refusesService({p}, party). }
-  Rule {w}_word_broken when {w}_promised({p}) and {w}_raised() and state({wall}, broken) and at(party, {holy}) and not refusesService({p}, party) says {!broken} { Assert refusesService({p}, party). }
+  Rule {w}_defied when {w}_heard({p}) and not {w}_won({p}) and state({wall}, broken) and not refusesService({p}, party) and not smoothedOver({p}, party) { Assert refusesService({p}, party). }
+  Rule {w}_word_broken when {w}_promised({p}) and {w}_raised() and state({wall}, broken) and at(party, {holy}) and not refusesService({p}, party) and not smoothedOver({p}, party) says {!broken} { Assert refusesService({p}, party). }
   Observe {w}_shut at {holy} when refusesService({p}, party) {!shut}.
