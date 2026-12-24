@@ -2766,6 +2766,7 @@
     "test/small/calendar.test.ts": 400,
     "test/small/gold-strides.test.ts": 1800,
     "test/small/gold-stops.test.ts": 1500,
-    "test/small/gold-fetched.test.ts": 1700
+    "test/small/gold-fetched.test.ts": 1700,
+    "test/small/gold-friend.test.ts": 1500
   }
 }
