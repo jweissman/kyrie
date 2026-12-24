@@ -282,7 +282,7 @@
   Objective {t}_stake_aim when {t}_stake(party) and not {t}_found(party) and not {t}_saved(party) and not {t}_fetched(party) and not following({lost}, party) toward {foot} "Find {lostname}, at the foot of {stair}.".
   Objective {t}_stake_lift when {t}_found(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) toward {lost} "Get {lostname} up, and bring him out.".
   Objective {t}_stake_home when following({lost}, party) and not {t}_saved(party) toward {house} "Bring {lostname} up to {keepername}'s.".
-  Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname}, from a niche in the wall. 'My leg is broken. The others went on to {farname}.'" { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
+  Rule {t}_found_him when together(party, {lost}) and able({lost}) and not {t}_found(party) says "'Here,' says {lostname}, from a niche in the wall. 'My leg is broken. The others went on to {farname}.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). }
   // Left past his time, another party of the Company brings him up: the matter is theirs, and so is his thanks.
   Rule {t}_too_late when {t}_stake(party) and watch(clock) >= {t}_stake_by(party) and not following({lost}, party) and not {t}_saved(party) and not {t}_fetched(party) { Assert {t}_fetched(party). Retract acceptsEscort({lost}, party). Assert at({lost}, {house}). }
   Topic {t}_fetched_ask with {keeper} "Ask {{keeper}} after {{lost}}" when {t}_fetched(actor) once {
@@ -331,7 +331,7 @@
   // Whoever is at the foot of the stair lets him be; and the dead there let the blessed by as he is found, said as one.
   Initially Assert tolerates({b}, {lost}).
 --- returnfootdead
-  Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname}, from a niche in the wall. 'My leg is broken.'" { Assert {t}_found(party). Assert acceptsEscort({lost}, party). Assert {t}_let_by({b}). }
+  Rule {t}_found_by_{b} when {t}_blessed(party) and together(party, {lost}) and at({b}, {foot}) and able({b}) and not {t}_found(party) says "{bandup} turn from the ash on your brow. 'Here,' says {lostname}, from a niche in the wall. 'My leg is broken.'" said by {lost} { Assert {t}_found(party). Assert acceptsEscort({lost}, party). Assert {t}_let_by({b}). }
 // Whoever comes in on the first level while the company is up (the deep's first newcomers): rumoured when the
 // Company's offer is asked, as seen on the hills; told in the town once they have gone in, before the company goes down
 // again, by the shrine's keeper or the board's where it is with them, else as the town has it. Told, the company is
@@ -493,7 +493,7 @@
 --- returnarcexit
   // Bound below, at {fromroom}, the mouth of {beyond}: an hour on, unless talked out of it, they go in and are not the
   // company's again. Talked round, or bound home and come to the fire, a quiet life at the Company's house.
-  Rule {t}_pd_brink_{p} when {t}_pd_deep(party, {p}) and travelsWith({p}, party) and at(party, {fromroom}) and not {t}_pd_parting(party, {p}) says "{pname} looks into the dark of {beyond}. 'Here is where I go in,' {phe} says." { Assert {t}_pd_parting(party, {p}). Set {t}_pd_at(party, {p}) to watch(clock). }
+  Rule {t}_pd_brink_{p} when {t}_pd_deep(party, {p}) and travelsWith({p}, party) and at(party, {fromroom}) and not {t}_pd_parting(party, {p}) says "{pname} looks into the dark of {beyond}. 'Here is where I go in,' {phe} says." said by {p} { Assert {t}_pd_parting(party, {p}). Set {t}_pd_at(party, {p}) to watch(clock). }
   Action {t}_pd_stay_{p}(actor: group, site: place) "Talk {pname} out of going in" {
     Speaker {p}.
     Requires able(actor) and at(actor, site) and {t}_pd_parting(actor, {p}) and travelsWith({p}, actor) and not {t}_pd_gone(actor, {p}).
@@ -502,5 +502,5 @@
     Result "{pname} hears you out, then nods once, and turns for the way up to the Company's fire.".
   }
   Rule {t}_pd_goes_{p} when {t}_pd_parting(party, {p}) and travelsWith({p}, party) and not {t}_pd_settled(party, {p}) and watch(clock) >= {t}_pd_at(party, {p}) + 6 says "{pname} takes a lamp into {beyond}, and does not look back." { Retract travelsWith({p}, party). Assert at({p}, {beyond}). Assert {t}_pd_gone(party, {p}). }
-  Rule {t}_pd_home_{p} when {t}_pd_home(party, {p}) and travelsWith({p}, party) and at(party, {house}) and not {t}_pd_settled(party, {p}) says "{pname} sets down {phis} pack by the Company's fire. 'This is where I stop,' {phe} says." { Retract travelsWith({p}, party). Assert at({p}, {house}). Assert {t}_pd_settled(party, {p}). }
+  Rule {t}_pd_home_{p} when {t}_pd_home(party, {p}) and travelsWith({p}, party) and at(party, {house}) and not {t}_pd_settled(party, {p}) says "{pname} sets down {phis} pack by the Company's fire. 'This is where I stop,' {phe} says." said by {p} { Retract travelsWith({p}, party). Assert at({p}, {house}). Assert {t}_pd_settled(party, {p}). }
   Observe {t}_pd_settled_{p}_seen at {house} as fixture when {t}_pd_settled(party, {p}) "{pname} keeps a quiet life at the Company's fire now.".

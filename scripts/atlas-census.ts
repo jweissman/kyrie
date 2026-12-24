@@ -46,9 +46,11 @@ export class AtlasCensus {
   // and the careful player goes up to the woods by the landing; every claim is still held to its grounds.
   // Re-premised 13 December (talk-1213, OR-2324): a talk the four lead for a word says it as it opens, at one press
   // (Samwise's letter, the map by Finnan's door, whether Thea would come along), no step of its own.
+  // Re-premised 28 December (speak-1228, OR-10824): told the company is bound for the stones, Finnan asks who goes with
+  // it, and is answered (Thea cuts in from the fire, and is spoken to next).
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
     'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
-    'Talk to Finnan', 'Say you are going up to the old stones',
+    'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
     'Ask what the old folk say', 'Ask what the matter is',
     'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask Thea to join',
     'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
