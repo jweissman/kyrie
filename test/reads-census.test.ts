@@ -154,9 +154,10 @@ import kept from '../ratchets.json';
 // without them: groundings 2,531 -> 2,498, nothing 2,086 -> 2,053 and whole 799 -> 769 (the sky watched asked 23
 // times, now 8), with three acts new to the walk among them (the inn told of the first level at two houses, a vessel
 // bound); rules 3,840.
-// loops-1228 (OR-8560): Explore a schema more, asked once and giving nothing there, 2,528 -> 2,529 and 2,083 -> 2,084;
-// won back by a wild's striking out across it, asked first whether the company has been to any landmark of it, and so
-// no longer at every move elsewhere: 2,487 and 2,042. The rules 3,845 -> 3,846.
+// loops-1228 (OR-8560): Explore a schema more, asked once and giving nothing there; won back by a wild's striking out
+// across it, asked first whether the company has been to any landmark of it, and so no longer at every move elsewhere:
+// groundings 2,498 -> 2,457 and nothing 2,053 -> 2,012. Its two rules likewise, by one rule for every rover's coming
+// where each had asked at every move whether the company was on its ground: rules 3,840 -> 3,645, the same rover come.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each

@@ -13,14 +13,15 @@ describe('the night\'s band', () => {
     it(`goes about ${seed} by night alone, warns first, and keeps off its towns`, () => {
       // Read as Kyr: where a rover goes about is declared as values (ModuleSource, AX-04).
       const region = WorldAssembler.region(seed, [0, 0]), lines = ModuleSource.text(RegionRovers.lines(region));
-      const comes = lines.filter(l => /Rule wr\d+n_comes when .* and dark\(\) and /.test(l));
-      expect(comes).toHaveLength(1);
-      const id = /Rule (wr\d+n)_comes/.exec(comes[0]!)![1]!;
+      const nightly = lines.flatMap(l => [...l.matchAll(/Assert byNight\((\w+)\)/g)].map(m => m[1]!));
+      expect(nightly).toHaveLength(1);
+      const id = nightly[0]!;
+      expect(id).toMatch(/^wr\d+n$/);
       const person = lines.join('\n').split(`Person ${id} `)[1]!.split('\n  }')[0]!;
       expect(person).toContain('Temperament territorial.');
       expect(person).toContain('Warns "');
-      // By day nothing of it comes: every other rover's coming asks for daylight, and this one for the dark.
-      expect(lines.filter(l => /Rule wr\d+\w*_comes when /.test(l) && / and dark\(\) and /.test(l))).toHaveLength(1);
+      // By day nothing of it comes: the one rule every rover comes by asks daylight of the others, and the dark of it.
+      expect(lines.join('\n')).toMatch(/Rule roams_by when [^{]*byNight\(\?r\) and dark\(\) or not byNight\(\?r\) and not dark\(\)/);
       const roams = lines.filter(l => l.includes(`roams(${id}, `));
       expect(roams.length).toBeGreaterThan(0);
       for (const town of region.settlements.flatMap(t => t.cell === undefined ? [] : [RegionTracts.id(t.cell)])) {

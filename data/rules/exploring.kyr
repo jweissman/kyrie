@@ -15,10 +15,11 @@ Module world_exploring "What an hour off the tracks turns up" {
   Query fitToMeet(a: group) means not anyHurt(a)
     and ((memberOf(?m, a) and levelOf(?m) >= 2) or (memberOf(?n, a) and companion(?n))).
   Query anyHurt(a: group) means memberOf(?m, a) and needsCare(?m).
-  // Whose way has crossed the company's, and where. Whoever goes about says how they come (roving.kyrt).
-  Relation crossesPath(group, place) private.
+  // Who has come on the company already, by an hour's exploring or on their own rounds (roving.kyrt), and how each comes,
+  // said as they do.
+  Relation roved(group) private. Relation comesAs(group, fact) private.
   Query placeLeft(a: group, w: place, f: fact) means offTrack(w, f) and not knows(a, f).
-  Query someoneLeft(w: place, g: group) means goesAbout(w, g) and able(g) and not crossesPath(g, ?p).
+  Query someoneLeft(w: place, g: group) means goesAbout(w, g) and able(g) and not roved(g).
   Query placeNext(a: group, w: place, f: fact) means placeLeft(a, w, f) and (not perilous(f) or fitToMeet(a)).
   Query someoneNext(a: group, w: place, g: group) means someoneLeft(w, g) and (not perilous(g) or fitToMeet(a)).
   Query soonerFound(a: group, w: place, x: entity) means (placeNext(a, w, ?found) and exploreTurn(?found) < exploreTurn(x))
@@ -44,8 +45,8 @@ Module world_exploring "What an hour off the tracks turns up" {
   }
   // One hour, one find: whichever comes ends the exploring.
   Rule explored_with when exploring(?a, ?w) and hourGone(?a, ?w) and at(?a, ?p) and someoneNext(?a, ?w, ?g)
-    and not soonerFound(?a, ?w, ?g) {
-    Retract exploring(?a, ?w). Assert crossesPath(?g, ?p).
+    and not soonerFound(?a, ?w, ?g) and comesAs(?g, ?how) says "{?how}" {
+    Retract exploring(?a, ?w). Assert at(?g, ?p). Assert roved(?g).
   }
   Goal false.
 }

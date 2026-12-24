@@ -84,11 +84,11 @@ export class Leaves {
     return { whys: [...come ? ['opened' as const] : [], ...c ? ['sways' as const] : []],
       leaves: { ...come ? { opened: come } : {}, ...c ? { sways: c } : {} } };
   }
-  // What the last act opened, by command, and whose way it had cross the company's, by who (crossesPath,
-  // exploring.kyr): a shepherd come on by an hour's exploring had been put off the page by two ways on (OR-8560).
+  // What the last act opened, by command, and who came on the company in it (roved, exploring.kyr): a shepherd come on
+  // by an hour's exploring had been put off the page by two ways on (OR-8560).
   static brought(told: Told | undefined, delta: WorldDelta | undefined): Set<string> {
-    const crossed = delta ? Delta.facts(delta, 'crossesPath') : [];
-    return new Set([...told?.feedback.opened ?? [], ...crossed.map(args => args[0]!)]);
+    const come = delta ? Delta.facts(delta, 'roved') : [];
+    return new Set([...told?.feedback.opened ?? [], ...come.map(args => args[0]!)]);
   }
   // Whether an act meets a marvel, by what it does (OR-2431): one that is not a look, and not spent, a try made here
   // before that writes nothing of its own and would teach nothing not known (the humming stone, listened at, left, and

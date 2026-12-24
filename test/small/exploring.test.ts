@@ -35,9 +35,9 @@ const country = `
   Person pedlar "a pedlar" at elsewhere { Role "with a pack". Peaceable. }
   Topic pedlar_news with pedlar "Ask what is on the road" when true { Says "'Mud,' says the pedlar.". On discuss { Assert knows(actor, mud). } }
   Entity mud: fact "The road is mud.".
-  Rule pedlar_comes when crossesPath(pedlar, ?p) and at(pedlar, elsewhere) says "A pedlar comes by." { Assert at(pedlar, ?p). }
+  Entity pedlar_comes: fact "A pedlar comes by.". Initially Assert comesAs(pedlar, pedlar_comes).
   Person wolves "two wolves" at elsewhere { Role "lean and grey". Species wolf. Numbers 2. Temperament territorial. Lair elsewhere. }
-  Rule wolves_come when crossesPath(wolves, ?p) and at(wolves, elsewhere) says "Two wolves stop on the rise." { Assert at(wolves, ?p). }
+  Entity wolves_come: fact "Two wolves stop on the rise.". Initially Assert comesAs(wolves, wolves_come).
   Initially Assert exploredFrom(green, eaves, wood). Initially Assert exploredFrom(eaves, eaves, wood).
   Initially Assert exploredFrom(glade, glade, wood). Initially Assert exploredFrom(hollow, hollow, wood).
   Initially Assert offTrack(wood, gladefact). Initially Assert offTrack(wood, hollowfact).
@@ -109,7 +109,7 @@ describe('the wild beside the first town', () => {
       const { archetype, text } = wild(seed);
       kinds.add(archetype);
       const t = await Tiny.start(text, { horizon: ['exploring', 'inhabitants', 'belongings', 'probing', 'conflict', 'growing'] });
-      const come = () => t.world.related('crossesPath').length
+      const come = () => t.world.related('roved').length
         + t.world.related('offTrack').filter(r => t.world.test({ kind: 'call', name: 'knows', args: ['party', r.args[1]!] })).length;
       for (let n = 1; n <= 3; n++) {
         await t.play('^Explore ');

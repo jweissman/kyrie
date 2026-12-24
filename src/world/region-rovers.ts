@@ -87,8 +87,7 @@ export class RegionRovers {
     const draw = new Draw(`${RegionKey.of(region)}:rover:${home}`), section = draw.weighted(options.map(o => [o, o.weight] as const));
     // A danger goes about only where it may be met: away from the roads and the towns.
     const where = section.said.includes('danger') ? ranges.filter(away) : ranges, she = draw.chance(0.5);
-    const values = { r: `wr${home}`, home: RegionTracts.id(home), met: 'roams', odds: `fortune(wr${home}, ?p)`,
-      ...RegionMeetings.who(region, home, she),
+    const values = { r: `wr${home}`, home: RegionTracts.id(home), ...RegionMeetings.who(region, home, she),
       ...lead && section.said.includes('lead') ? RegionMeetings.toward(region, home, lead) : {} };
     return [...KyrTemplates.declared(section.lines, values, 'roving'),
       ...where.map(c => this.roams(`wr${home}`, c))];
