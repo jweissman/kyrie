@@ -272,7 +272,7 @@ o_dark: Pitch dark. Make a light.; when the pit is dark and you are in the pit a
 o_out: Wenna knows Kell, and Kell has the key. Ask her how to get out.; when the pit is lit and Wenna is in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged
 o_ruse: Wenna's plan: bank the fire, and take Kell as he comes down the ladder with the key.; when you know Wenna's plan and the ruse is untried and the grate still holds and not Kell lowers the ladder and you are not caged; toward the pit grate
 o_kell: Kell's lantern comes down the ladder. Take him as he steps off it.; when Kell lowers the ladder and the ruse is untried and the grate still holds
-o_climb: Kell got away, and the grate is unwatched. Climb to it and wrench its rusted bar.; when Kell got away and the grate still holds and you are in the pit and you are not caged
+o_climb: Kell got away. Climb to the grate and wrench its rusted bar.; when Kell got away and the grate still holds and you are in the pit and you are not caged
 o_pit: Up the ford-keepers' ladder, through the grate.; when the grate is forced and you have yet to see the cellar; toward the cellar
 o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when you have seen the cellar and you have yet to see the yard and Aled is still bound and Aled is roped in the cellar and Morrow holds the mill and you are in the mill and the company has room; toward Aled
 o_gear: Your gear lies in a heap by the wheel-shaft. Take it back.; when you have seen the cellar and your gear lies in the heap and not you slipped out and the heap is not yet gathered and the mill is not yet won back and the cellar is safe to search; toward the cellar
@@ -287,7 +287,10 @@ o_morrow: Captain Morrow stands in the mill yard. Trick him or beat him.; when y
 o_slip: Morrow is too much for you. Slip out by the wheel-slot, and Aled hangs at noon.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose still waits for Aled and you are not caged; toward the cellar
 // Dropped back in the pit, the bolt shot: nothing to do from there but wait, said (careful-reader-v3-4, P94-P99: the
 // yard's aims had stood over a pit with no way to them).
-o_caged: The bolt is shot over the pit. Nothing to do but wait.; when you are caged and the grate is still bolted
+o_caged: The bolt is shot over the pit. Wait it out.; when you are caged and the grate is still bolted
+// And the bolt drawn again, Kell on the ladder: the one way out leads, gold (the gold walk of 28 December: the hanging
+// heard, no aim stood, and the page led nothing and said nothing).
+o_let_out: The bolt is drawn. Climb out.; when you are caged and the grate is unbolted and Kell is free
 o_slip_late: Morrow is too much for you. Slip out by the wheel-slot.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose waits for no one and you are not caged; toward the cellar
 ---
 ## Places
@@ -678,7 +681,7 @@ EVENT dragged_back when you are caged and Aled is with you
 *Morrow's men haul Aled Hale back down to his wheel-shaft in the cellar.* (Aled is dragged back to the cellar)
 ---
 EVENT grate_opened when you are caged and Aled is dead and you are in the pit and the grate is still bolted
-*The bolt scrapes back, and the ladder comes down. Kell climbs down it, a knife in his fist. 'Captain says you've seen enough. Out, and don't come back.'*
+*The bolt scrapes back, and the ladder comes down. Kell climbs down, a knife in his fist. 'Captain says you've seen enough. Out, and don't come back.'*
 (the grate is opened for you)
 ---
 EVENT buried when you were thrown out and Aled is dead and Wenna is with you

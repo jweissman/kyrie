@@ -27,7 +27,10 @@ class GoldOnThePage {
   // The gold row's choice, where one is drawn and visible. Where the engine's glance leads (its act that continues the
   // aim), the page is given a moment to draw it: a page that settled and drew no gold row at once had been read as a
   // stop (the branch lanes of 17 December, after Morrow's check: OR-9648).
-  static readonly row = 'li[data-continues] [data-choice]';
+  // In a conversation it is the reply drawn in the aim's gold, or the row that turns to it: the talk had been left with
+  // the gold unsaid in it, and turned to again, thirty-seven times running (the shrine's priest, 28 December).
+  static readonly row = 'li[data-continues] [data-choice], .talk li.aimed [data-choice]';
+  static readonly further = '.talk [data-action="more-talk"]:has(.row-mark[style*="--tone-gold"])';
   static async gold(d: MonoDriver, s: MonoInspection): Promise<string | undefined> {
     const row = d.page.locator(this.row).and(d.page.locator(':visible')).first();
     if (s.glance?.acts.some(a => a.continues)) { await row.waitFor({ timeout: 3000 }).catch(() => undefined); }
@@ -63,8 +66,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
     for (let n = 0; n < GoldOnThePage.moves; n++) {
       await d.settle();
       let s = await d.inspect();
+      // A company fallen is a life's end, and the page's last says so: no stop of the gold's.
+      if (await page.locator('[data-mode="fallen"]').count()) { by.push(`${n} fallen`); break; }
       if (s.mode === 'combat') { await d.fight(); continue; }
       let gold = await GoldOnThePage.gold(d, s);
+      if (!gold && s.mode === 'talk' && await page.locator(GoldOnThePage.further).count()) {
+        await page.click(GoldOnThePage.further); continue;
+      }
       if (!gold && ['talk', 'examine'].includes(s.mode)) { await d.away(); s = await d.inspect(); gold = await GoldOnThePage.gold(d, s); }
       const mark = GoldOnThePage.mark(s);
       if (!seen.has(mark)) { seen.set(mark, seen.size); }
@@ -78,6 +86,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the gold on the deployed page, from
       by.push(`${n} ${s.place?.id ?? s.mode}: ${gold} (${how})`);
     }
     console.log(by.join('\n'));
+    // Nor pressed again and again where it stands, the aims unmoved: one row, one place, more than thrice running.
+    const again = by.filter((_, n) => n >= 3 && [1, 2, 3].every(k => marks[n] === marks[n - k]
+      && by[n]!.replace(/^\d+/, '') === by[n - k]!.replace(/^\d+/, '')));
+    expect(again).toEqual([]);
     expect({ stopped, rounds: GoldRounds.rounds(places, marks) }).toEqual({ stopped: undefined, rounds: [] });
     // Every press a player's control: none by the page's own automation.
     expect(by.filter(b => b.endsWith('(fallback)'))).toEqual([]);

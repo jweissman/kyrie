@@ -486,9 +486,8 @@ export class PlaceQuestion {
     if (held) { return held; }
     const row = frame.leaf.glance && Doable.one(frame.leaf.glance, frame.screen, o.choice, o.command);
     // Led with beyond the hex and not the aim's own: the map's one row, as the engine has it (DoableJourneys.charting).
-    const over = !row?.chart && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })
-      && all.find(c => c.id === 'view:map');
-    if (over) { return over; }
+    const map = !row?.chart && all.find(c => c.id === 'view:map');
+    if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
     return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
   }
   // A thing at hand that holds one act is that act, in its words and by its command, as the page draws it (Doable's
