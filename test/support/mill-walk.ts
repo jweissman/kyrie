@@ -34,7 +34,7 @@ export class MillWalk {
   // only the ways: what is still to be done in the mill then holds nobody in it.
   private static readonly ways: Record<string, Read> = {
     room: c => this.at(c, 'party'), grate: c => this.state(c, 'pitgrate'), sluice: c => this.state(c, 'sluice'),
-    gate: c => this.state(c, 'bankgate'), morrow: c => this.at(c, this.id('captain')) === 'pit' ? 'Morrow at the grate'
+    gate: c => this.state(c, 'gatebolt'), morrow: c => this.at(c, this.id('captain')) === 'pit' ? 'Morrow at the grate'
       : this.holds(c, 'holds', this.id('captain'), this.id('yard')) ? 'Morrow holds' : 'Morrow gone' };
   private static readonly caged: Record<string, Read> = {
     cage: c => this.holds(c, 'captured', this.id('captain'), 'party') ? 'caged' : 'loose',
