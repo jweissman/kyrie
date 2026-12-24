@@ -7,15 +7,13 @@ import { FirstHour } from '../../support/first-hour';
 // ancestry asked, the perk asked last since 28 December, OR-153; the reason for coming the world's own) and followed by
 // the page's leads alone: it stands at the stair under the fallen stones within the dozen moves every reason holds to
 // (World › Every life finds the deep), and is still standing through the town, the old woods and the barrow's first
-// rooms. In its fights the warrior
-// sweeps and cleaves, and the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What
-// each alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
-// monk's, the mage's and the warrior's first hours). The warrior and the mage are walked on through the robbers'
-// captain in a side recess (34 moves: the warrior fights him there; 40 for the warrior since the page also leads a hand
-// at the fire in Trader 2's house, the arcana's table, on the way: OR-2582). The thief and the monk, for whom the
-// captain's parley failed is a fight that could end them, are walked forty moves with any words to a band the page
-// leads with made to fail: the page had led them into her parley at an even chance, and failed, she killed either at
-// one blow (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
+// rooms. In its fights the monk strikes in flurries and kicks round; the mage is offered Light in the dark. What each
+// alone can do with the barrow's locks, traps and dark is pinned in a fragment beside this one (the thief's, the
+// monk's, the mage's and the warrior's first hours, the warrior's sweeping and cleaving in the last). The mage is
+// walked on through the robbers' captain in a side recess (34 moves). The thief and the monk, for whom the captain's
+// parley failed is a fight that could end them, are walked forty moves with any words to a band the page leads with
+// made to fail: the page had led them into her parley at an even chance, and failed, she killed either at one blow
+// (OR-2091). Now it leads the way back from her, the parley there to be chosen, said to be a fight if it fails
 // (Conflict › Words that could cost a life).
 // The thief and the ranger are pinned by the property, not by one life: walked in four countries, how many of the four
 // stand. A life begun on the road into its first town (28 December, OR-10895) comes to the barrow alone, with none of
@@ -46,11 +44,13 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
 };
 describe('Character › Each calling\'s first hour', () => {
   // Sixty moves since OR-10361's keyed draw: the warrior's hour walks as the monk's had (above the monk), selling the
-  // barrow's first finds in town at forty with no fight yet, and at sixty meets the back-stone's beetles.
-  it('as a warrior: down under the stones, sweeping and cleaving', async () => {
+  // barrow's first finds in town at forty with no fight yet. At sixty he had met the back-stone's beetles; since 28
+  // December (OR-8125) he is in the Lull by then, on the town's word, where nobody fights him, and how he fights is
+  // held in the fragment beside this one.
+  it('as a warrior: down under the stones, and out on the town\'s word', async () => {
     const h = await made('warrior', 60);
     begun(h);
-    expect(['sweep', 'cleave', 'second_wind'].some(a => h.used.has(a))).toBe(true);
+    expect(h.places.some(p => /^p(?!arty)\w+__/.test(p)), h.log.join('\n')).toBe(true);
   }, 60000);
   it('as a mage: down under the stones, with Light to see by', async () => {
     const h = await made('mage', 34);

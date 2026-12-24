@@ -30,6 +30,21 @@ describe('Character › The warrior\'s first hour', () => {
     expect(t.world.related('state').find(f => f.args[0] === 't__f_order')?.args[1]).toBe('t__open');
     expect(t.world.related('inside').some(f => f.args[0] === 't__f_order_gift')).toBe(false);
   });
+  // Moved here on 28 December (OR-8125) from the walk of each calling's first hour, where the page's leads now take the
+  // reference seed's warrior home with the barrow's first finds and on into the country round before any fight: the
+  // back-stone's beetles, three of them, fought through by the company's own tactics.
+  it('sweeps and cleaves in the barrow\'s fight', async () => {
+    const t = await Tiny.start(`
+      Place back "the back-stone" is room at 0, 0.
+      ${[1, 2, 3].map(n => `Person b${n} "a vicious beetle" at back { Role "a beetle among the bones". Species beetle. }`)
+        .join('\n')}
+      Company party "You" of 1 at back.
+      Goal false.`, { party: as('warrior'), horizon: ['conflict', 'inhabitants'] });
+    await t.perform(t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);
+    const you = t.campaign.readout.partyIds[0], used = t.campaign.history.flatMap(e => e.combat)
+      .flatMap(x => x.type === 'action' && x.command.actor === you ? [x.command.ability] : []);
+    expect(used.filter(a => ['sweep', 'cleave', 'second_wind'].includes(a)).length).toBeGreaterThan(0);
+  });
   it('offers a mage neither the force nor the catch, and a thief the catch', async () => {
     const mage = await Tiny.start(world, { party: as('mage'), horizon: ['probing'] });
     expect(labels(mage).filter(l => /main force|Feel behind/.test(l))).toEqual([]);

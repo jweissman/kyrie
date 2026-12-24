@@ -22,11 +22,13 @@ export class HonestPlayer {
   private readonly seen = new Map<string, number>();
   // What has been tried at a look the page opened (a riddle's rows), so that the next try is the next row.
   private readonly tried = new Set<string>();
-  constructor(readonly s: PlaySession) { this.g = Glanced.of(s); }
+  // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
+  constructor(readonly s: PlaySession, private readonly passes?: RegExp) { this.g = Glanced.of(s); }
   get glanced(): Glanced { return this.g; }
+  private get lead() { return this.g.glance.acts.find(a => !this.passes?.test(a.choice)); }
   // Takes the page's lead, once; false when the page leads with nothing new.
   async step(): Promise<boolean> {
-    const g = this.g, lead = g.glance.acts[0], here = this.s.campaign.world.one('at', 'party') ?? '';
+    const g = this.g, lead = this.lead, here = this.s.campaign.world.one('at', 'party') ?? '';
     const opened = lead && !lead.command ? this.opened(lead.choice) : undefined;
     // The same lead at the same place a third time, nothing having happened between (LedAgain's mark): the page has
     // led round, a softlock (OR-417), and a failure, never a quiet stop. Once round is allowed (see LedAgain).
@@ -110,7 +112,7 @@ export class HonestPlayer {
   // What a lead with no command of its own opens and is done by: the act within it in the aim's gold, or the first of
   // its rows not yet tried (a focus's, what bars a way said whole: Choice.focus; a risk's, taken as the page leads it).
   private opened(choice: string): string | undefined {
-    const lead = this.g.glance.acts[0], within = lead?.inside?.find(x => !x.borne)?.command;
+    const lead = this.lead, within = lead?.inside?.find(x => !x.borne)?.command;
     if (within) { return within; }
     const frame = this.g.frame(), c = QuestionMenu.drawn(frame, 'here', []).choices.find(x => x.id === choice);
     // A focus is asked in place of the four (OR-1301): its rows the question's, as the page asks it on a press.
