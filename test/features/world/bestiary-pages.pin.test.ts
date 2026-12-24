@@ -73,10 +73,13 @@ describe('World › The bestiary read as a design instrument', () => {
     const bestiary = html.bookPage(EncyclopediaBooks.byId('bestiary')!);
     expect(bestiary).toMatch(/<section class="gathering book-frieze" aria-label="From its pages"><a class="plate"/);
     expect(bestiary).toContain('href="plants.html?entry=plant-');
-    // In the frame, the subject's own page leads with the same gathering, and a plate of its entries.
+    // In the frame, the subject's own page leads with the same gathering, and the plate it opens with (OR-10941); a
+    // subject with no such plate, with one of its entries'.
     const page = BookPages.page(BookEntries.chapter('creatures'), { book: data }, now, true);
     expect(page.leaf?.entry.facts[0]).toEqual(['Holds', expect.stringMatching(/^\d+ entries in \d+ groups$/)]);
-    expect(page.leaf?.plate).toMatch(/^paintings\/ink\//);
+    expect([page.leaf?.opening?.src, page.leaf?.plate]).toEqual(['paintings/openings/encounter.png', undefined]);
+    expect(BookPages.page(BookEntries.chapter('plants'), { book: data }, now, true).leaf?.plate)
+      .toMatch(/^paintings\/ink\//);
     expect(page.hints.present).toBe('cards');
     const app = { state: { phase: 'book', book: BookEntries.chapter('creatures'), options: now, bookData: data },
       props: { query: new URLSearchParams() }, setState: () => undefined } as unknown as ReaderApp;
