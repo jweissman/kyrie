@@ -1,0 +1,22 @@
+import { Odds } from './odds';
+import type { CombatScreen } from './screen-types';
+
+type Move = CombatScreen['abilities'][number];
+// What a move of the hand does about a heavy blow gathered against the company (HeavyBlow, OR-3304), in words on its
+// row: a guard turns it; a blow or a hold may break it, and how likely. And which move rises to the hand's
+// first rows for that turn, beside the blow.
+export class FightStakes {
+  static of(a: Move): string | undefined {
+    const best = [...a.targets].filter(t => t.breaks).sort((x, y) => y.breaks!.odds - x.breaks!.odds)[0];
+    return a.turns ?? (best && this.breaks(best));
+  }
+  static breaks(t: Move['targets'][number]): string {
+    return t.breaks ? `breaks its ${t.breaks.blow}: ${Odds.said(t.breaks.odds)}` : '';
+  }
+  // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
+  // it. Never the plain blow, which stands first already.
+  static risen(moves: readonly Move[]): string | undefined {
+    return moves.filter(a => !['melee', 'ranged'].includes(a.id) && this.of(a))
+      .sort((a, b) => Number(!!b.turns) - Number(!!a.turns) || (b.rank ?? 0) - (a.rank ?? 0))[0]?.id;
+  }
+}

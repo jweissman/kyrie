@@ -1,4 +1,4 @@
-import { FightPace } from './fight-pace';
+import { FightStakes } from './fight-stakes'; import { Odds } from './odds'; import { FightPace } from './fight-pace';
 import { ChoiceKind } from './choice-kind';
 import type { Act, CombatScreen, ExitRow, ItemRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
@@ -26,6 +26,8 @@ export interface Choice {
   // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
   // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
   alone?: string; apart?: string;
+  // In a fight, what it does to a heavy blow gathered against the company, said on its row (FightStakes).
+  stake?: string;
   // What it is done in place of (see Act.instead).
   instead?: string; versus?: string;
   // One question standing for many it folds (see Act.folds).
@@ -381,13 +383,14 @@ export class ChoiceList {
     // A fight that has ended is held on its page, how it ended and what it was worth, until the player goes on.
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
     if (!c.ours) { return []; }
-    const titles: Record<string, string> = { strike: 'Strike', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
+    const risen = FightStakes.risen(c.abilities);
+    const titles: Record<string, string> = { strike: 'Strike', answer: 'Answer it', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' }, dire = ['grave', 'deadly'];
     // A fight reckoned grave or deadly offers its way out beside the blow, not behind Other (OR-1391: each dangerous
     // fight wants a truthful witness and at least one response that is no attack); so does one the company's blows
     // barely bite, by the third round (OR-1858: FightTurn), saying why.
     return Object.entries(titles).map(([id, title]): Section => {
-      const list = c.abilities.filter(a => ((c.grind || dire.includes(c.danger ?? '')) && a.id === 'flee' ? 'away'
+      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : (c.grind || dire.includes(c.danger ?? '')) && a.id === 'flee' ? 'away'
         : this.kind(a)) === id)
         .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0)
           || this.last.indexOf(a.id) - this.last.indexOf(b.id));
@@ -427,39 +430,32 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [cost, a.gist, scope].filter(Boolean).join(' · ');
-    const base = { id: `ability:${a.id}`, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
+    const note = [a.turns, cost, a.gist, scope].filter(Boolean).join(' · '), stake = FightStakes.of(a);
+    const base = { id: `ability:${a.id}`, ...stake ? { stake } : {}, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([a.id]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const fighters = [...c.foes, ...c.allies];
     // With only one possible target there is nothing to choose: the choice names it and acts at once, in words (an
     // arrow had stood between the two: OR-8547).
     if (a.targets.length === 1) {
-      const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against].filter(Boolean).join(' · ');
+      const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
       return { ...base, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
       const f = fighters.find(x => x.id === t.id);
-      const note = [this.odds(t.odds), f && `${f.hp}/${f.maxHp}`, ...new Set(f?.statuses ?? []), t.against]
+      const hp = f && `${f.hp}/${f.maxHp}`;
+      const note = [this.odds(t.odds), FightStakes.breaks(t), hp, ...new Set(f?.statuses ?? []), t.against]
         .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
+      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {},
+        ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
     }) };
   }
   private static aimed(c: CombatScreen, t: { id: string; name: string }): string {
     const you = RowPerson.aimed(c, t.id);
     return you ? this.upper(you) : t.name;
   }
-  // A blow's chance as people put it: "1 in 4", "2 in 3", "almost always".
-  static odds(p?: number): string {
-    if (p === undefined) { return ''; }
-    if (p >= 0.93) { return 'almost always'; }
-    if (p <= 0.07) { return 'almost never'; }
-    const fractions: [number, number][] = [[1, 10], [1, 6], [1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3],
-      [3, 4], [4, 5], [9, 10]];
-    const [a, b] = fractions.reduce((best, f) => this.off(f, p) < this.off(best, p) ? f : best);
-    return `${a} in ${b}`;
-  }
-  private static off(f: [number, number], p: number): number { return Math.abs(f[0] / f[1] - p); }
+  // A blow's chance as people put it (Odds).
+  static odds(p?: number): string { return Odds.said(p); }
   // Every choice in a list of sections, in display order (what digits and arrow keys walk through).
   static all(sections: Section[]): Choice[] { return sections.flatMap(s => s.choices); }
   static find(sections: Section[], id: string): Choice | undefined { return this.walk(this.all(sections), id); }

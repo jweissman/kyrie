@@ -6,6 +6,7 @@ import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
+import { HeavyBlow } from './heavy-blow';
 import { Holding } from './holding';
 import { Quarry } from './quarry';
 import { Reckoned } from './reckoned';
@@ -113,7 +114,8 @@ export class Tactics {
         default: break;
       }
     }
-    return score + Tactics.surer(ability, known, target) - (ability.cost ?? 0);
+    return score + Tactics.surer(ability, known, target) + HeavyBlow.answers(state, command, ability, known)
+      - (ability.cost ?? 0);
   }
   // A condition that one of the actor's own techniques waits for is taken before a blow: a thief had hidden and struck
   // from hiding in none of its fights, since hiding alone does no harm (OR-10499). So is one laid on the enemy that

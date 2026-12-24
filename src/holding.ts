@@ -31,7 +31,7 @@ export class Holding {
     }, 0);
   }
   // The chance that it takes: the blow or the touch that carries it lands, and no save turns it.
-  private static takes(ability: ArenaAbility, effect: Laid, known: Reckoned, target: Fighter): number {
+  static takes(ability: ArenaAbility, effect: Laid, known: Reckoned, target: Fighter): number {
     const lands = ability.effects.some(e => e.kind === 'attack') ? known.lands(target)
       : AbilityUse.touchChance(effect, known.actor, target);
     const resisted = ability.resist && (effect.save || effect.onResist) ? this.fails(ability.resist, known, target) : 1;

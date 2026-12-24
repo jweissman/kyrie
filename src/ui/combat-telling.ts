@@ -250,7 +250,10 @@ export class CombatTelling {
     const target = c.target && c.target !== c.actor ? ` on ${this.name(c.target)}` : '';
     // A blow that brings its target down is told with what it was dealt too, its falling said after (the owner, 18
     // November); a number is what the die gave it, not the little left to take (BP-02).
+    // A heavy blow that met a guard (HeavyBlow.overreached), whether it would have landed or not.
+    const turned = rest.some(e => e.type === 'status' && e.target === c.actor && e.detail === 'overreached');
     const landed = attack?.image ? CombatTelling.imaged(attack)
+      : turned ? `, and ${CombatTelling.whose(this.name(c.target ?? ''), 'guard')} turns it`
       : record ? record.landed ? `, and it lands${CombatTelling.weight(record)}` : ', and misses' : '';
     // What came to nothing says so: "Ithil uses Soot Cloud." was all a cloud of soot told, with nothing hidden for it
     // to show (the play-structure investigation's PT-23).

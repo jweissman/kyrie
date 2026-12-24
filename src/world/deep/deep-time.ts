@@ -67,7 +67,8 @@ export class DeepTime {
   private static wave(w: Wave, at: { layout: DeepLayout; level: DeepLevel; beyond: string; held: DeepContent[];
     purpose: DeepPurpose; key: string }): string[] {
     const { layout, level, beyond, held } = at, { id, group } = w;
-    const who = group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`;
+    const who = (group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`)
+      + (group.variations ?? []).map(v => ` Variant ${v}.`).join('');
     const kind = group.species ? Canon.creature(group.species).type : undefined;
     return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
       rank: String(w.rank), temperament: group.temperament }),

@@ -455,11 +455,15 @@ export interface CombatScreen {
   abilities: { id: string; name: string; text: string; cost: number; price: string; cooldown: number; scope: string;
     // What it does besides a blow, for its card (see MechanicsText.gist): nothing for a plain blow or a spell.
     gist?: string;
+    // What a guard does to the heavy blow gathered against the one acting, in words (FightAnswers): its row rises to
+    // the hand's first four for that turn.
+    turns?: string;
     spell?: { level: number; ready: number };
     // How much good it would do now, as the game's own tactics weigh it: the best of its uses.
     rank?: number;
-    // Each target, with how it takes the ability's damage, and for a blow, the chance it lands.
-    targets: { id: string; name: string; against?: string; odds?: number }[];
+    // Each target, with how it takes the ability's damage, and for a blow, the chance it lands; and of one gathering a
+    // heavy blow, which it is and the chance this breaks it.
+    targets: { id: string; name: string; against?: string; odds?: number; breaks?: { blow: string; odds: number } }[];
     // For running, the chance of getting away now; for a thing carried to use up, how many of it the one acting has.
     odds?: number; carried?: number }[];
   // The moment before a fight that came at the company closes: it acts first, and can get back the way it came; and

@@ -55,7 +55,10 @@ export class FightHand {
     // each kind, else the pace.
     const words = [...this.choices(sections, 'away'), ...this.choices(sections, 'words')];
     const turns = Object.fromEntries(kinds.map(k => [this.kindId(k.id), k.id]));
-    const all = [...strike.slice(0, 1), ...on, ...words, ...kinds.map(k => ({ id: this.kindId(k.id), label: k.title,
+    // What answers a heavy blow gathered against the one acting (FightStakes) stands beside the blow for that turn.
+    const answer = this.choices(sections, 'answer');
+    const all = [...strike.slice(0, 1), ...answer, ...answer.length ? [...words, ...on] : [...on, ...words],
+      ...kinds.map(k => ({ id: this.kindId(k.id), label: k.title,
       tone: 'ability' as const })), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];

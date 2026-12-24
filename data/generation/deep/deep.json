@@ -528,7 +528,7 @@
     }
   },
   "dwellerHabitats": ["cave"],
-  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside, denning where the old dwellers were", "temperament": "territorial" }],
+  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside, denning where the old dwellers were", "temperament": "territorial", "variations": ["heavy_handed"] }],
   "dwellers": [
     {
       "depth": 0,
@@ -560,7 +560,8 @@
           "count": 3,
           "label": "the goblins",
           "role": "goblins who have made a home of the upper galleries",
-          "temperament": "wary"
+          "temperament": "wary",
+          "variations": ["springing"]
         },
         {
           "species": "wolf",
@@ -861,7 +862,8 @@
           "count": 1,
           "label": "the goblin chief",
           "role": "the biggest of the goblins, in a Delver's iron helm too big for him",
-          "temperament": "territorial"
+          "temperament": "territorial",
+          "variations": ["heavy_handed"]
         }
       ]
     },

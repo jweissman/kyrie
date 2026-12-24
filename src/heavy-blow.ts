@@ -1,0 +1,126 @@
+import type { ArenaAbility } from 'kyr-lang';
+import { AbilityUse } from './ability-use';
+import { Content } from './content';
+import { Effects } from './effects';
+import { Holding } from './holding';
+import type { EffectContext } from './effect-context';
+import type { BattleState, CombatEvent, Command, Fighter, Team } from './model';
+import { Reckoned } from './reckoned';
+import { Spreads, type Spread } from './rules/spread';
+
+interface Kit { get(id: string): ArenaAbility | undefined }
+// A heavy blow (an ability with a windup), and what answers it (OR-3304; DR-383's "Fights are dull"). A foe gathers one
+// as a round opens, one of a band at a time, and it lands as the next opens, so that each of the company has one turn
+// between to answer it:
+// - whoever it is aimed at guards (a condition that braces): it is turned, and leaves the striker open;
+// - an act that takes a quarter of the striker's strength from it, or costs it its turn, breaks it;
+// - left alone, it lands whole.
+// Kyr's own rule: the SRD's nearest are total defense and the concentration a blow breaks.
+export class HeavyBlow {
+  // An act takes this share of the striker's whole strength, or all it has left, to break the blow.
+  static readonly share = 4;
+  static need(foe: Pick<Fighter, 'hp' | 'maxHp'>): number {
+    return Math.min(foe.hp, Math.ceil(foe.maxHp / HeavyBlow.share));
+  }
+  static braced(f: Fighter): boolean { return f.statuses.some(s => Effects.status(s.id).braces); }
+  // Those of the other side with a blow gathered.
+  static gathering(fighters: readonly Fighter[], against: Team): Fighter[] {
+    return fighters.filter(f => f.windup && f.hp > 0 && f.team !== against);
+  }
+  // Whose turn it is of a band to gather one this round: nobody's while one is gathered.
+  static next(band: readonly Fighter[], kit: Kit, round: number): Fighter | undefined {
+    if (band.some(f => f.windup)) { return undefined; }
+    const able = band.filter(f => f.abilities.some(id => kit.get(id)?.windup && !f.cooldowns[id]));
+    return able[round % (able.length || 1)];
+  }
+  // The harm an act's events did one fighter, by anyone but itself.
+  static harm(events: readonly CombatEvent[], foe: string): number {
+    return events.reduce((n, e) => n + (e.type === 'damage' && e.target === foe && e.actor !== foe ? e.amount : 0), 0);
+  }
+  // Whose gathered blows the events of one act broke, by the harm it did: what a turn lost breaks is broken as the turn
+  // is lost (Battle.startTurn).
+  static broken(fighters: readonly Fighter[], events: readonly CombatEvent[]): Fighter[] {
+    return fighters.filter(f => f.windup && f.hp > 0
+      && HeavyBlow.harm(events, f.id) >= Math.ceil(f.maxHp / HeavyBlow.share));
+  }
+  // A blow being gathered is lost, and is as long in coming again as one landed.
+  static lose(f: Fighter, kit: Kit, context: EffectContext): void {
+    const { ability: id, target } = f.windup!, ability = kit.get(id);
+    context.events.push({ type: 'interrupt', turn: context.turn, actor: f.id, target, detail: ability?.name ?? id });
+    f.cooldowns[id] = (ability?.cooldown ?? 0) + 1;
+    delete f.windup;
+  }
+  // One that met a guard, whether it landed or not, leaves its striker open until the round ends. start: where the
+  // blow's events began.
+  static overreached(striker: Fighter, start: number, context: EffectContext): void {
+    const met = context.events.slice(start).some(e => e.type === 'attack' && e.actor === striker.id
+      && context.fighters.some(f => f.id === e.target && HeavyBlow.braced(f)));
+    if (met && striker.hp > 0) {
+      Effects.condition({ kind: 'apply', status: 'overreached', duration: 1, target: 'self' }, striker, context);
+    }
+  }
+  // What a foe could do, less the heavy blows it has not gathered.
+  static without(legal: Command[], actor: Fighter | undefined, kit: Kit): Command[] {
+    const rest = !actor || actor.team === 'fighters' ? legal
+      : legal.filter(c => !kit.get(c.ability)?.windup || actor.windup?.ability === c.ability);
+    return rest.length ? rest : legal;
+  }
+  // The chance an act of the actor's breaks the blow a foe has gathered.
+  static breaks(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    const spread = ability.effects.reduce<Spread>((s, e) => {
+      if (e.kind === 'attack') { return Spreads.add(s, HeavyBlow.blow(known, foe)); }
+      if (e.kind !== 'damage' && e.kind !== 'drain') { return s; }
+      const most = known.highest(e.amount), least = Math.max(0, Math.round(2 * known.mean(e.amount) - most));
+      return Spreads.add(s, Spreads.even(ability.effects.some(x => x.kind === 'attack') ? known.lands(foe)
+        : AbilityUse.touchChance(e, known.actor, foe), least, most));
+    }, [1]);
+    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status)
+      ? Math.max(p, Holding.takes(ability, e, known, foe)) : p, 0);
+    return 1 - (1 - Spreads.atLeast(spread, HeavyBlow.need(foe))) * (1 - held);
+  }
+  private static blow(known: Reckoned, foe: Fighter): Spread {
+    const { actor } = known, dice = { kind: 'deem' as const, expression: Effects.combatant(actor).weapon.damage };
+    const most = known.highest(dice), least = Math.max(1, Math.round(2 * known.mean(dice) - most));
+    const { lands, harm } = AbilityUse.odds(actor, foe, least);
+    return Spreads.even(lands, harm, AbilityUse.odds(actor, foe, most).harm);
+  }
+  // What a gathered blow would take from the one it is aimed at, as a share of what they have left, by the chance that
+  // it lands: one that would fell them weighs half as much again.
+  static toll(ability: ArenaAbility, known: Reckoned, target: Fighter): number {
+    const { lands } = AbilityUse.odds(known.actor, target, 0);
+    const harm = ability.effects.reduce((n, e) => n + (e.kind === 'attack' ? AbilityUse.odds(known.actor, target,
+      known.mean({ kind: 'deem', expression: Effects.combatant(known.actor).weapon.damage })).harm
+      : e.kind === 'damage' || e.kind === 'drain' ? known.mean(e.amount) : 0), 0);
+    return lands * (harm >= target.hp ? 1.5 : harm / target.hp);
+  }
+  // What a tenth of the tactics' score stands for is one blow of the actor's own: the share of the foes' strength it
+  // would take. A share of its own strength kept is worth three times the same share of theirs taken, within bounds:
+  // a guard is paid back besides, by the opening it leaves (measured by scripts/fight-study.ts, 28 December).
+  private static worth(state: BattleState, known: Reckoned): number {
+    const foes = state.combatants.filter(f => f.team !== known.actor.team && f.hp > 0);
+    const left = foes.reduce((n, f) => n + f.hp, 0);
+    const blow = Math.max(0, ...foes.map(f => known.blow(f) * f.hp));
+    return Math.min(270, Math.max(60, 30 * left / (blow || 1)));
+  }
+  static answers(state: BattleState, command: Command, ability: ArenaAbility, known: Reckoned): number {
+    const { actor } = known, gathered = HeavyBlow.gathering(state.combatants, actor.team);
+    if (!gathered.length) { return 0; }
+    const worth = HeavyBlow.worth(state, known);
+    return Math.round(gathered.reduce((n, foe) => {
+      const { ability: id, target: at } = foe.windup!, heavy = Content.ability(id);
+      const target = state.combatants.find(f => f.id === at);
+      if (!heavy || !target || target.team !== actor.team || HeavyBlow.braced(target)) { return n; }
+      const by = new Reckoned(foe), whole = HeavyBlow.toll(heavy, by, target);
+      if (target === actor && HeavyBlow.guards(ability)) {
+        return n + worth * whole;
+      }
+      return !HeavyBlow.falls(ability, command, foe) ? n : n + worth * whole * HeavyBlow.breaks(ability, known, foe);
+    }, 0));
+  }
+  static guards(ability: ArenaAbility): boolean {
+    return ability.effects.some(e => e.kind === 'apply' && e.target === 'self' && Effects.status(e.status).braces);
+  }
+  static falls(ability: ArenaAbility, command: Pick<Command, 'target'>, foe: Fighter): boolean {
+    return command.target === foe.id || ability.effects.some(e => ['enemies', 'all'].includes(e.target));
+  }
+}

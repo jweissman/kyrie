@@ -190,7 +190,7 @@ export class Effects {
     const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
       ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
     const back = Math.floor(mitigated.amount * share);
-    const kept = share ? Math.floor(mitigated.amount * (1 - share)) : mitigated.amount;
+    const kept = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
     const { applied, absorbed } = Effects.hp(target, kept, context);
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {

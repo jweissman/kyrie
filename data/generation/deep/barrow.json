@@ -77,7 +77,7 @@
     "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
   },
   "dwellerHabitats": ["barrow", "cave", "ruin"],
-  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial" }],
+  "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to dig at the dead", "temperament": "territorial", "variations": ["heavy_handed"] }],
   "dwellers": [
     { "depth": 0, "groups": [
       { "species": "rat/midden", "count": 3, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
@@ -100,7 +100,7 @@
   ],
   "elites": [
     { "depth": 0, "groups": [
-      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial",
+      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial", "variations": ["heavy_handed"],
         "parley": {
           "ask": "Ask {band} what is worth having down here",
           "tells": "'Not the king's door,' says {band}. 'There are words cut round it I would not read twice. We went under it. Behind the fallen bones in the ossuary there's a tunnel up into his treasury. Go quiet, and leave me my share.'",

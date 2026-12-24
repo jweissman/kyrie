@@ -36,6 +36,8 @@ export class FightOptions {
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
   private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
     return !a.world && Spellcasting.affordable(actor, a)
+      // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
+      && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && !(actor.cooldowns[a.id] ?? 0)
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)

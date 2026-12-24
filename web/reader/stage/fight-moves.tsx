@@ -75,10 +75,16 @@ export class FightMoves {
           if (to) { return <FightMoves.KindRow key={c.id} row={c} to={to} go={go} />; }
           if (c.id === strike?.id) {
             return <ChoiceRow.Button key={c.id} className="move main" data={{ action: 'attack', choice: c.id }} act={c.id}
-              onClick={() => take(c)} plain="blow" label={FightMoves.attack(c)} />;
+              onClick={() => take(c)} plain="blow" label={FightMoves.attack(c)} {...FightMoves.stake(c)} />;
           }
           // Words (a call to yield: ChoiceList's words), and the way out where the fight is reckoned grave or deadly
           // (OR-1391), rows of the hand's own beside the blow, never in a kind.
+          // What answers a heavy blow gathered, risen for the turn, with what it does to it (FightStakes).
+          if (c.stake) {
+            return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'answer', choice: c.id }} act={c.id}
+              onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
+              {...FightMoves.stake(c)} />;
+          }
           if (words.has(c.id) || at === FightHand.threshold) {
             return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
               onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
@@ -120,7 +126,7 @@ export class FightMoves {
         style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
         {paged.shown.map(([id, t]) => <ChoiceRow.Button key={id} className="move whom-row"
           data={{ action: 'whom', choice: t.id }} act={t.id} onClick={() => app.choose(t)}
-          label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.note?.split(' · ')[0] ?? '')} />)}
+          label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.stake ?? t.note?.split(' · ')[0] ?? '')} />)}
       </div>
       <div className="hand-detail" aria-live="polite">
         {/* No question said over the targets (the owner's playtest, 5 December: "who do you strike?" is implicit from
@@ -188,6 +194,7 @@ export class FightMoves {
   private static attack(c: Choice): string {
     return Words.shown(c.label).replace(/^Strike/, 'Attack') || 'Attack';
   }
+  private static stake(c: Choice): { aside?: string } { return c.stake ? { aside: Typography.curl(c.stake) } : {}; }
   private static verb(c: Choice): string { return Words.shown(c.label).replace(/^Strike/, 'Attack').toLowerCase(); }
   // Something to do: at once when it is done to nobody or to one alone, the kind it was chosen from put away; else
   // aimed on the field, the kind kept open beneath the aim, for Not now to come back to (OR-1561).

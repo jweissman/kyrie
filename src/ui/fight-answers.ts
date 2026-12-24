@@ -1,0 +1,38 @@
+import type { ArenaAbility } from 'kyr-lang';
+import { Content } from '../content';
+import { HeavyBlow } from '../heavy-blow';
+import type { BattleState, Fighter } from '../model';
+import type { CombatScreen } from '../presentation/screen-types';
+import { Reckoned } from '../reckoned';
+
+// What an act of the one whose turn it is does about a heavy blow gathered against the company (HeavyBlow, OR-3304),
+// for its row in every client: a guard, which turns it; a blow or a hold, how likely it is to break each
+// gathered (by who gathers it). Nothing, on a turn with nothing gathered.
+export interface Answers { turns?: string; breaks?: Record<string, { blow: string; odds: number }> }
+export class FightAnswers {
+  static of(state: Readonly<BattleState>, actor: Readonly<Fighter>, ability: ArenaAbility): Answers {
+    const gathered = HeavyBlow.gathering(state.combatants, actor.team);
+    if (!gathered.length) { return {}; }
+    const mine = gathered.find(f => f.windup!.target === actor.id), known = new Reckoned(actor as Fighter);
+    const breaks = gathered.flatMap(f => {
+      const odds = HeavyBlow.breaks(ability, known, f);
+      return odds > 0 ? [[f.id, { blow: FightAnswers.blow(f), odds }] as const] : [];
+    });
+    return { ...mine && HeavyBlow.guards(ability)
+      ? { turns: FightAnswers.blow(mine) } : {},
+    ...breaks.length ? { breaks: Object.fromEntries(breaks) } : {} };
+  }
+  // A blow as it is said of whoever gathers it: "falling blow".
+  static blow(f: Readonly<Fighter>): string {
+    const id = f.windup!.ability;
+    return (Content.ability(id)?.name ?? id).toLowerCase();
+  }
+  // The guard's stake in words: "turns its great swing aside".
+  static said(a: Answers): { turns?: string } {
+    return a.turns ? { turns: `turns its ${a.turns} aside` } : {};
+  }
+  static broken(a: Answers, target: string): Pick<CombatScreen['abilities'][number]['targets'][number], 'breaks'> {
+    const breaks = a.breaks?.[target];
+    return breaks ? { breaks } : {};
+  }
+}

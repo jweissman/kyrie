@@ -3,11 +3,14 @@ import type { Battle } from '../battle';
 import type { Command } from '../model';
 import { Tactics } from '../tactics';
 import { Pressing } from '../pressing';
+import { Foregone } from '../ui/foregone';
 import { FoeIntents } from '../foe-intents';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from 'kyr-lang';
+import { ItemNames, type ArenaAbility } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling, type Telling } from '../ui/combat-telling';
+import { FightAnswers, type Answers } from '../ui/fight-answers';
+import { FightStakes } from '../presentation/fight-stakes';
 import { FightPace } from '../presentation/fight-pace';
 import { RowPerson } from '../presentation/row-person';
 import { FightStopped } from '../ui/fight-stopped';
@@ -18,7 +21,9 @@ import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-
 // each target, the weapon's blow first), "auto" for this turn as the rules would play it, and "through" to the end.
 // A fight had been played whole inside the act that began it, so that a blind walk never had a turn to flee (the
 // laboratory's matrix, 15 November).
-export interface FightChoice { id: string; label: string; aspects: string[]; type: ActType; marks: string[] }
+export interface FightChoice { id: string; label: string; aspects: string[]; type: ActType; marks: string[];
+  // It guards against a heavy blow gathered against the one acting (HeavyBlow).
+  guards?: true }
 export class RunnerFight {
   static readonly auto = 'fight:auto';
   static readonly through = 'fight:through';
@@ -48,6 +53,8 @@ export class RunnerFight {
     }
     if (this.battle !== battle) { this.left = this.left.concat(RoundsTold.onset(battle)); }
     this.battle = battle;
+    // One it would easily win is fought through, as the page's host fights it (Foregone).
+    this.rest ||= Foregone.met(battle);
     if (this.rest) {
       this.halted = this.pressed.halt(battle) && FightStopped.why(this.pressed, battle);
       if (!this.halted) { return Promise.resolve(Tactics.choose(battle.state, battle.legalCommands())); }
@@ -113,7 +120,8 @@ export class RunnerFight {
       .sort((x, y) => Number(!['melee', 'ranged'].includes(x.ability.id)) - Number(!['melee', 'ranged'].includes(y.ability.id)))
       .flatMap(c => c.commands.map(m => ({ id: `fight:${m.ability}:${m.target}`, type: 'fight' as const, marks: [],
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
-        label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) })));
+        label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) + RunnerFight.stake(b, c.ability, m.target),
+        ...RunnerFight.answers(b, c.ability).turns ? { guards: true as const } : {} })));
     const turn = FightPace.turn(RunnerFight.name(b, state.actor), state.actor === state.you);
     // Fought on where the page offers it (FightPace.on): once the company has acted, or as good as won.
     const sides = { foes: state.combatants.filter(f => f.team !== 'fighters'),
@@ -129,7 +137,10 @@ export class RunnerFight {
   // at 4 of 11: OR-693). The call to yield (Parley) leads after the blow when it is offered.
   static four(all: FightChoice[]): { primary: FightChoice[]; rest: FightChoice[] } {
     const kinds = [/^fight:demand:/, /^fight:flee:/, /^fight:auto$/, /^fight:through$/];
-    const primary = [all[0], ...kinds.map(re => all.find(c => re.test(c.id)))]
+    // A guard against a heavy blow gathered, beside the blow for that turn (FightStakes).
+    const guard = all.find(c => c.guards);
+    const asked = guard ? kinds.filter(re => re !== kinds[2]) : kinds;
+    const primary = [all[0], guard, ...asked.map(re => all.find(c => re.test(c.id)))]
       .filter((c, i, list): c is FightChoice => !!c && list.indexOf(c) === i);
     return { primary, rest: all.filter(c => !primary.includes(c)) };
   }
@@ -139,6 +150,16 @@ export class RunnerFight {
     const whom = RowPerson.aimed(b.state, target) ?? RunnerFight.name(b, target);
     if (ItemCatalog.carried(ability.id)) { return `Use ${ItemNames.called(ability.name)}${aimed ? ` on ${whom}` : ''}`; }
     return aimed ? `${ability.name} at ${whom}` : ability.name;
+  }
+  // What a move does to a heavy blow gathered against the company, as the page's row says it (FightStakes).
+  private static stake(b: Battle, ability: ArenaAbility, target: string): string {
+    const a = RunnerFight.answers(b, ability), broken = FightAnswers.broken(a, target);
+    const said = FightAnswers.said(a).turns ?? FightStakes.breaks({ id: target, name: target, ...broken });
+    return said ? ` (${said})` : '';
+  }
+  private static answers(b: Battle, ability: ArenaAbility): Answers {
+    const state = b.view;
+    return FightAnswers.of(state, state.combatants.find(f => f.id === state.actor)!, ability);
   }
   private static side(b: Battle, ours: boolean): string {
     return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => `${f.name} ${f.hp}/${f.maxHp}`)

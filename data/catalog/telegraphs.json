@@ -73,6 +73,14 @@
   },
   "abilities": {
     "maul": "{Who} rises over {whom}, to maul.",
+    "cold_embrace": "{Who} drifts toward {whom} with its arms out.",
+    "closing_coils": "{Who} reaches round {whom} on every side.",
+    "white_blaze": "{Who} hangs over {whom}, brightening.",
+    "crushing_bite": "{Who} turns wide jaws on {whom}.",
+    "bearing_leap": "{Who} fixes on {whom}'s throat.",
+    "falling_blow": "{Who} reaches up over {whom} with both arms.",
+    "great_swing": "{Who} measures {whom} for a swing from the shoulder.",
+    "darting_stab": "{Who} watches for a way in under {whom}'s guard.",
     "smash": "{Who} draws back to smash {whom}.",
     "charge": "{Who} lowers its head and charges at {whom}.",
     "prepare_charge": "{Who} paws the ground, gathering itself to charge.",
@@ -165,10 +173,21 @@
     "elemental": "swells to twice its size"
   },
   "bodies": {
-    "maul": ["claws", "slam", "great_slam", "fist", "bite", "hooves", "tusks"]
+    "maul": ["claws", "slam", "great_slam", "fist", "bite", "hooves", "tusks"],
+    "crushing_bite": ["mandibles"],
+    "bearing_leap": ["bite"],
+    "falling_blow": ["claws", "slam", "fist"]
   },
   "gathered": {
     "maul": "{Who} towers over {whom}, about to come down.",
+    "cold_embrace": "{Who}'s arms are open round {whom}, about to close.",
+    "closing_coils": "{Who}'s coils are round {whom}, about to tighten.",
+    "white_blaze": "{Who} is white-hot over {whom}, about to burst.",
+    "crushing_bite": "{Who}'s jaws are wide open, about to close on {whom}.",
+    "bearing_leap": "{Who} is about to leap at {whom}'s throat.",
+    "falling_blow": "{Who}'s arms are up over {whom}, about to come down.",
+    "great_swing": "{Who} has drawn back to swing at {whom}.",
+    "darting_stab": "{Who} is about to spring at {whom}.",
     "default": "{Who} is poised over {whom}, about to strike."
   },
   "spells": {
