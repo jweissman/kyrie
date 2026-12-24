@@ -445,7 +445,7 @@ export class Terminal {
       const told = new Map<Battle, number>(), rounds = new Map<Battle, number>();
       // What was perceived before it and after it, and what came of it, are the command's own telling (OR-9503).
       const done = turn.commanded = await session.command({ key: choice.id }, async battle => {
-        const press = pressed.next(battle, pressing, BandNames.of(session.campaign));
+        const press = pressed.next(battle, pressing ||= Foregone.met(battle), BandNames.of(session.campaign));
         if (press.command) { return press.command; }
         if (press.halted) { console.log(`${FightStopped.why(pressed, battle)} Choose again.`); pressing = false; }
         const called = BandNames.of(session.campaign);
