@@ -64,7 +64,17 @@ export class AimCare {
     const to = bed.exit ? screen.exits.find(e => e.id === bed.exit)?.destination.id : undefined;
     if (!to) { return undefined; }
     const on = !town || town(to) ? [] : KnownWays.way(campaign, to, town, { able: true })?.legs.map(l => l.to) ?? [];
-    const place = [to, ...on].find(p => Guarded.dreading(campaign, p));
+    return this.band(campaign, [to, ...on]);
+  }
+  // The same where no way that stands open is known: the way the company knows, shut while such a band holds a room of
+  // it (the ford road, below Morrow's yard), is never said to be unknown.
+  static held(campaign: CampaignView, town: (id: string) => boolean): string | undefined {
+    const here = Knowing.here(campaign);
+    const way = here ? KnownWays.way(campaign, here, town, { barred: true }) : undefined;
+    return this.band(campaign, way?.legs.map(l => l.to) ?? []);
+  }
+  private static band(campaign: CampaignView, places: string[]): string | undefined {
+    const place = places.find(p => Guarded.dreading(campaign, p));
     const band = place && Guarded.dreading(campaign, place);
     return band && `${EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place}, past ${
       Guarded.named(campaign, band)}`;

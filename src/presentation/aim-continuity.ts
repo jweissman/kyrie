@@ -335,7 +335,8 @@ export class AimContinuity {
   private static bed(campaign: CampaignView, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
     const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
     const town = WayPast.townly(campaign), risky = AimCare.risky(bed, screen, this.grave);
-    const past = risky ?? (bed && AimCare.past(campaign, screen, bed, healer ? undefined : town));
+    const past = risky ?? (bed ? AimCare.past(campaign, screen, bed, healer ? undefined : town)
+      : AimCare.held(campaign, town));
     const avoid = AimCare.risks(cands, screen, this.grave);
     const around = past && (!healer || risky) ? AimCare.around(campaign, cands, town, avoid) : undefined;
     return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
