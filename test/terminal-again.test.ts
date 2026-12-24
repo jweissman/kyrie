@@ -17,8 +17,8 @@ describe('the terminal, after a death', () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const runner = new Runner(BeforeRooms.set(journey.session)), at = runner.said().at, attack = '{"act":"attack(region__s1_u_keeper)"}';
     for (const line of lines.slice(0, lines.indexOf(attack))) { await runner.ask(line); }
-    // Come to the keeper already at death's door, and only holding her guard, so that the fight is a death whatever
-    // its dice (on the dice keyed by who draws them, OR-6302, her first sweep had felled the keeper).
+    // Come to the keeper already at death's door, and only waiting, so that the fight is a death whatever its
+    // dice (on the dice keyed by who draws them, OR-6302, her first sweep had felled the keeper).
     const store = (journey.session.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([...journey.session.campaign.state.partyIds]);
     try {
@@ -28,8 +28,9 @@ describe('the terminal, after a death', () => {
     let ended = false;
     const input: Asking = { close() { /* nothing held */ }, async ask(prompt: string) {
       asked.push(prompt);
-      // In the fight she only holds her guard: a death whatever its dice.
-      if (!prompt.startsWith('>')) { return 'Defend'; }
+      // In the fight she only waits: a death whatever its dice (her guard had been the answer here, till it turned a
+      // heavy blow whole, HeavyBlow: she lived by it, and beat the keeper). Asked for ever, she leaves, and this fails.
+      if (!prompt.startsWith('>')) { return asked.length > 60 ? 'q' : 'Wait'; }
       if (said.some(l => l.includes('The story has ended.')) && !ended) { ended = true; return '1'; }
       return answers.shift() ?? 'q';
     } };
