@@ -1,3 +1,5 @@
+import type { Battle } from '../battle';
+import { DangerSense } from '../presentation/danger-sense';
 import type { Act, Screen } from '../presentation/screen-types';
 
 // A fight as good as won before it begins (its reckoning: easily won). It is one act, not a page of rounds: begun, it
@@ -11,6 +13,13 @@ export class Foregone {
   static is(screen: Screen | undefined, command: string): boolean {
     return !!screen?.people.some(p => p.reckoning && this.dangers.has(p.reckoning.danger)
       && this.attacks(p.acts).some(a => a.command === command));
+  }
+  // Whether a fight that came at the company is one, as it is first asked of them: told in a line where it is met, its
+  // costs and all, never a page of rounds (28 December, OR-10938). Reckoned once: the page's reckoning of it is kept.
+  static met(battle: Battle): boolean {
+    const ours = new Set(battle.state.combatants.filter(f => f.team === 'fighters').map(f => f.id));
+    return !battle.events.some(e => e.type === 'action' && ours.has(e.command.actor))
+      && this.dangers.has(DangerSense.of(battle).danger);
   }
   private static attacks(acts: Act[]): Act[] {
     return acts.flatMap(a => [...a.does === 'attack' ? [a] : [], ...this.attacks(a.children ?? [])]);

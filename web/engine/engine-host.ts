@@ -367,6 +367,7 @@ export class EngineHost {
   readonly controller = (battle: Battle) => new Promise<Command>(resolve => {
     // A fight begins where the company now is (it may have just come there), not where the page last showed it.
     if (!this.opening.length) { this.opening = this.begun(); this.screen = undefined; }
+    this.pressing ||= Foregone.met(battle);
     const pressed = this.pressed.next(battle, this.pressing, this.session && BandNames.of(this.session.campaign));
     if (pressed.command) { resolve(pressed.command); return; }
     this.pressing = false;
