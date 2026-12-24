@@ -18,9 +18,17 @@ describe('a hard fight ahead', () => {
     expect(led(stair, dagger, hall)).toEqual([hall, stair, dagger].map(a => a.label));
   });
   it('is led to as it was where nothing here makes ready for it', () => {
+    const glyph = row('To the adit, by the glyph', 'unvisited', { exit: 'adit',
+      marks: [{ kind: 'trap', said: 'It could kill.', ask: true } as Mark] });
+    expect(led(stair, dagger, glyph)).toEqual([stair, dagger, glyph].map(a => a.label));
     const captain = row('Attack the captain', 'danger', { marks: fight('hard') });
     const back = row('Back to the forecourt', 'out', { exit: 'out' });
     expect(led(stair, dagger, captain, back)).toEqual([stair, dagger, captain, back].map(a => a.label));
+  });
+  it('comes after a ward the page would have raised, and so does the aim\'s own way on (OR-11120)', () => {
+    const ward = row('Raise Mage Armor', 'ward'), gold = { ...hall, continues: true as const };
+    expect(led(gold, dagger, ward)).toEqual([ward, gold, dagger].map(a => a.label));
+    expect(led(dagger, gold, ward)).toEqual([dagger, gold, ward].map(a => a.label));
   });
   it('moves nothing where the first row is the aim\'s gold, no way, or no such fight', () => {
     const gold = { ...stair, continues: true as const }, fair = { ...stair, marks: fight('fair') };
