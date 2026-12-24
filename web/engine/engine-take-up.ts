@@ -34,21 +34,31 @@ export class EngineTakeUp {
     clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       if (asked !== this.asked || this.taking) { return; }
-      this.ready(session);
-      void this.run(session).then(took => { if (took) { this.again(); } });
+      void this.ready(session, asked).then(ready => ready && !this.taking && this.run(session))
+        .then(took => { if (took) { this.again(); } });
     }, EngineTakeUp.grace);
   }
   // And what the attention reads of every act of the module, worked out in the same slot (AttentionReads.ready: the
-  // first telling leg's cold scans), carried to what the taking up joins.
-  ready(session: PlaySession): void {
-    const charged = session.charging('background');
-    try { AttentionReads.ready(session.campaign); EngineTakeUp.cast(session); }
-    catch { /* left for the leg that needs it to say */ } finally { charged(); }
+  // first telling leg's cold scans), carried to what the taking up joins. A step at a time, as the rest is (readAhead):
+  // given up where a press comes (OR-10803).
+  private async ready(session: PlaySession, asked: number): Promise<boolean> {
+    const steps = EngineTakeUp.standing(session);
+    for (let left = true; left && asked === this.asked;) {
+      const charged = session.charging('background');
+      // What fails is left for the leg that needs it to say.
+      try { left = !steps.next().done; } catch { left = false; } finally { charged(); }
+      if (left) { await this.heard(); }
+    }
+    return asked === this.asked;
+  }
+  private static *standing(session: PlaySession): Generator<void> {
+    yield AttentionReads.ready(session.campaign);
+    yield* EngineTakeUp.cast(session);
   }
   // Who is painted in what, given to everyone the world holds at once: a life whose first page shows no one had paid
   // for it within its first way into a town, a sixth of the act (OR-5350). Kept with the world, so asked again it is
   // nothing.
-  static cast(session: PlaySession): void { PresentationResources.sittings().ready(session.campaign); }
+  static cast(session: PlaySession): Iterable<void> { return PresentationResources.sittings().ready(session.campaign); }
   run(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
     const charged = session.charging('background'), { toward, screen } = this.reach();
@@ -74,8 +84,7 @@ export class EngineTakeUp {
   }
   static *reading(session: PlaySession): Generator<void> {
     const c = session.campaign;
-    yield AttentionReads.ready(c);
-    yield EngineTakeUp.cast(session);
+    yield* EngineTakeUp.standing(session);
     yield HexBoundary.ready(c.module);
     yield EngineTakeUp.sorted();
     const screen = ScreenModel.build(c);

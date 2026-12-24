@@ -34,4 +34,21 @@ describe('what the next page reads, worked out ahead', () => {
       expect(seen.built.mock.calls.length + seen.told.mock.calls.length).toBe(0);
     } finally { Object.values(seen).forEach(x => { x.mockRestore(); }); }
   });
+  // The reading a while after a page (EngineTakeUp.at) goes a step at a time as well: in one piece, with everyone's
+  // painting in it, a press had waited a tenth of a second and more behind it (OR-10803).
+  it('a while after a page, gives way to a press between two steps', async () => {
+    const t = await Tiny.start(yard, { horizon: [] }), grace = EngineTakeUp.grace, done: string[] = [];
+    const cast = spyOn(EngineTakeUp, 'cast').mockImplementation(function* () {
+      for (const step of ['one', 'two', 'three']) { done.push(step); yield; }
+    });
+    EngineTakeUp.grace = 0;
+    try {
+      const up = new EngineTakeUp(() => ({ toward: [] }), () => undefined);
+      up.at(taken(t.session));
+      while (!done.length) { await new Promise(r => { setTimeout(r, 0); }); }
+      await up.yieldTo();
+      await new Promise(r => { setTimeout(r, 20); });
+      expect(done).toEqual(['one']);
+    } finally { EngineTakeUp.grace = grace; cast.mockRestore(); }
+  });
 });

@@ -1891,6 +1891,7 @@
     "test/small/operator-tables.test.ts": 2297,
     "test/small/opportunity-support.test.ts": 1314,
     "test/small/options-rows.test.ts": 42,
+    "test/small/order-kept-once.test.ts": 300,
     "test/small/origin-opening-first.test.ts": 1004,
     "test/small/origins-referenced.test.ts": 1756,
     "test/small/own-hex-engine.test.ts": 828,
