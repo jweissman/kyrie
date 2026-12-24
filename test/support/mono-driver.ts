@@ -173,7 +173,7 @@ export class MonoDriver {
       await this.click('[data-action="more-talk"]');
     }
     // At a place at rest, what is not among its four is on a page after them, turned by Something else… (OR-1490).
-    if (!await has(shown) && await has(PlacePages.turn)) {
+    if (!await has(shown) && await this.turns()) {
       await PlacePages.seek(this.page, shown, () => this.settle());
       if (await has(shown)) { await this.click(shown); return; }
     }
@@ -198,6 +198,12 @@ export class MonoDriver {
     await this.click(await has(raised) ? raised : shown)
       .catch((e: Error) => { throw MonoDriver.unfound(e, id, state); });
   }
+  // Whether there is a page to turn to from here: a control of the question's, a kind folded into a page of its own
+  // (Face…), or, at a place at rest, Yourself in the party's aside, which no longer stands on the rail (DR-382).
+  private async turns(): Promise<boolean> {
+    return await this.page.locator(PlacePages.turn).count() > 0
+      || ((await this.inspect()).mode === 'explore' && await this.page.locator(Rail.mark).count() > 0);
+  }
   // A row sought on every page and lens and drawn on none, said with what the engine offered there.
   private static unfound(e: Error, id: string, at: MonoInspection): Error {
     return new Error(`${id} at ${at.place?.name ?? '?'}, sought and not drawn (offered ${at.choices.map(c => c.id).join(' | ')}; `
@@ -217,7 +223,8 @@ export class MonoDriver {
     const shut = '.intentions .explorer [data-action="explore-shut"]';
     // What is done about someone or something on the picture is done from its own page, opened by its likeness.
     const id = (await this.inspect()).choices[index]?.id ?? '', subject = id.split(/[/#]/)[0] ?? '';
-    const likeness = `.surface .portraits [data-subject="${subject}"] .portrait`;
+    // One who only says why at a touch (WorldStage.Still) opens no page.
+    const likeness = `.surface .portraits [data-subject="${subject}"] .portrait:not(.still)`;
     // At a place at rest only: in a conversation the likeness is the one already turned to.
     const resting = (await this.inspect()).mode === 'explore';
     if (subject && resting) { await this.talk(); }
@@ -479,7 +486,7 @@ export class MonoDriver {
   // A row of the engine's question pressed where the page draws it, its pages turned by Something else… to it.
   private async pressAsked(id: string) {
     const drawn = `.intentions [data-choice="${id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`;
-    if (!await this.page.locator(drawn).count() && await this.page.locator(PlacePages.turn).count()) {
+    if (!await this.page.locator(drawn).count() && await this.turns()) {
       await PlacePages.seek(this.page, drawn, () => this.settle());
     }
     await this.click(drawn);
