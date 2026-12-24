@@ -17,7 +17,9 @@ export class SceneProse {
       // The glossary's words are conditions, never told; the cast's are who they are, but for their lines (`warns: …`).
       // So are the sets', but for a way's refusal and a thing's states (descriptions, read as narration).
       if (page.kind === 'GLOSSARY' || page.kind === 'PLACES') { return []; }
-      const told = { CAST: /^(?:joins|warns|comes|pleads|arrives|greets|farewell):\s*(.+)$/, WAYS: /^shut:\s*(.+)$/,
+      const told = {
+        CAST: /^(?:joins|warns|comes|pleads|arrives|greets(?: again)?(?: when [^:]+)?|farewell):\s*(.+)$/,
+        WAYS: /^shut:\s*(.+)$/,
         THINGS: /^\w+:\s*(.+)$/ }[page.kind as string];
       if (told) {
         return page.beats.flatMap((b, i) => {
