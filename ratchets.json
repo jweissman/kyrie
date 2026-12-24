@@ -530,7 +530,7 @@
   "sheet-census.dead": {"direction":"min","value":1},
   "sheet-census.hidden": {"direction":"min","value":93},
   "sheet-census.unread": {"direction":"min","value":14},
-  "spec-horizons.horizon": {"direction":"max","value":539},
+  "spec-horizons.horizon": {"direction":"max","value":540},
   "spec-horizons.rules": {"direction":"min","value":24},
   "srd-conditions.absent": {"direction":"min","value":16},
   "srd-conditions.divergent": {"direction":"min","value":12},
