@@ -477,8 +477,11 @@ export class Promotion {
     // Something done already is not led with again because another aim names whom it is done with: the page had led a
     // follower to lodge and to work for its keep at the same inn, turn and turn about, for days (the follower's 160).
     // A town not yet been to, entered from its own country, is new though the company is not in a settlement.
+    // Nor is a look, or an act of the place's own, led that would spend the last of their patience who warn the company
+    // off (the mark says so: Patience): at the Rim Gauge the one row led had been the channel head, set back while the
+    // Guild's bailiffs stood waiting, and a commoner led there was cut down (OR-8125).
     const whys = c.whys.filter(w => (w !== 'unvisited' || (s.settled || c.whys.includes('entry')) && !s.threat && !s.warned)
-      && !(c.known && w === 'held'));
+      && !(c.known && w === 'held') && !(s.warned && Aspects.looked.includes(w) && c.marks.some(m => m.kind === 'warned')));
     if (c.kind === 'wait') { return whys.filter(w => w === 'dark'); }
     // Or for what the aim followed waits on, hidden here (the dead man's box under the door-stone): that had been
     // reckoned the aim's step and then dropped here, and the gold led on into the keep (test/small/gold-thread). Not
