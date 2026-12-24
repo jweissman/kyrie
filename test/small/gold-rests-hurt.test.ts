@@ -98,9 +98,12 @@ describe('a company badly hurt, with no aim followed', () => {
     expect(led(t)[0]).toBe('Up to the yard');
     expect(t.gold).toEqual([]);
   }, 30000);
-  it('is led as before, whole', async () => {
+  // Whole, it had been led in again, the first of two ways both gone by; it is the way toward the town since OR-11106
+  // (AimContinuity.unaimed), with nothing said of a hurt.
+  it('is led toward the town too, whole, and told of no hurt', async () => {
     const t = await walked(...about, 'go(t__adit,t__stair)');
-    expect(led(t)[0]).toBe('Into the old workings');
+    expect(led(t)[0]).toBe('Up to the yard');
+    expect(t.glance.need ?? []).not.toContain(AimHurt.said);
   }, 30000);
   it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
     const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);
