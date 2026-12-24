@@ -1,6 +1,6 @@
 import type { Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from './glance-types';
 import type { Scene } from './scene'; import { CompassBearing } from './compass-bearing';
-import type { Choice } from './choice-list';
+import type { Choice } from './choice-list'; import { BareWays } from './bare-ways';
 import { Attending } from './attending';
 import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
@@ -104,7 +104,7 @@ export class Promotion {
   static pick(cands: Candidate[], s: Situation): Promoted[] {
     const fit = this.fits(cands, s), lone = new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1;
     const picked = this.obliged(this.marked(fit, cands, s, lone), fit, s).map(x => this.promoted(x.c, x.best, x.all));
-    return this.continued(this.lit(picked.length ? picked : this.bare(cands), s));
+    return this.continued(this.lit(picked.length ? picked : this.bare(cands, s), s));
   }
   // What may be led here, ranked.
   private static fits(cands: Candidate[], s: Situation): Fit[] {
@@ -398,8 +398,9 @@ export class Promotion {
   // Where nothing is led with, the ways on, two at most, one not led and taken from here already first, then by the
   // order the quiet row keeps (the way the aim goes, a way the lines name, one not yet taken, then the rest): a gallery
   // with nothing more to do in it had shown nothing at all, and the way up was only under Go… (round 7, both players).
-  private static bare(cands: Candidate[]): Promoted[] {
-    return cands.filter(c => !c.barred && !c.held && (c.kind === 'way' || c.kind === 'travel'))
+  // With someone down, or in the dark, only the ways back (BareWays).
+  private static bare(cands: Candidate[], s: Situation): Promoted[] {
+    return BareWays.of(cands, s)
       .sort((a, b) => Number(!!a.taken) - Number(!!b.taken) || this.placed(a) - this.placed(b) || a.order - b.order)
       .slice(0, 2).map(c => this.promoted(c, 'way', ['way']));
   }

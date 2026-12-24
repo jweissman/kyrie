@@ -39,6 +39,26 @@ Feature: Aims and the gold thread
     In: the way out to whoever would go along
     Test: leads from a site before its ways on to the unseen
 
+  Scenario: Help wanted, an hour's work the light will not last through is led after the way out to it (OR-8125)
+    Spec: test/small/gold-out-to-help.test.ts
+    In: the way out to whoever would go along
+    Test: leads before a long work the light will not last through
+
+  Scenario: One of the company down and the way to a healer past a band, nothing further in is led (OR-8125)
+    Spec: test/small/care-past-a-keeper.test.ts
+    In: one of the company down, the way to a healer past a band
+    Test: is led no further in, only back
+
+  Scenario: A snare is not seen to with a band by that would fall on whoever stays (OR-8125)
+    Spec: test/small/snare-beset.test.ts
+    In: a snare on the way on
+    Test: is left be with a band there that would fall on whoever stays: the way back leads
+
+  Scenario: A company is led on past a band met on the aim's way that it would likely beat, one alone is not (OR-8125, DR-397)
+    Spec: test/small/company-past-a-band.test.ts
+    In: the aim's way out by a band met there
+    Test: is led by a company that would likely win, though one of them could fall, its risk said
+
   Scenario: A journey for an aim only held is led once from anywhere until something has happened (OR-10869)
     Spec: test/small/journey-led-round.test.ts
     In: a journey led

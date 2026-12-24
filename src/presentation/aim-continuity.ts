@@ -60,7 +60,16 @@ export class AimContinuity {
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
   static of(campaign: CampaignView, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
-    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
+    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, this.unstayed(campaign, screen, at));
+  }
+  // With a band standing by that has not warned and would fall on whoever stays, a fight the company would not likely
+  // win (Guarded.hostile), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push a
+  // switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125).
+  private static unstayed(campaign: CampaignView, screen: Screen, at: Led): Led {
+    if (screen.warned || !Guarded.hostile(campaign, screen.place.id)) { return at; }
+    const stays = new Set(at.cands.filter(c => SnareRound.at(c)).map(c => c.choice));
+    return { ...at, cands: at.cands.filter(c => !stays.has(c.choice)),
+      acts: at.acts.filter(a => !stays.has(a.choice)) };
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
@@ -405,9 +414,12 @@ export class AimContinuity {
   }
   // With no help here, and nothing leading here but ways on to the unseen, the way out toward the town leads in their
   // place: whom to ask is there (OR-10869: a warrior of talirawe, told at the adit's mouth to ask Thamior in the town,
-  // had been led back in among the goblins and out again, and then nowhere).
+  // had been led back in among the goblins and out again, and then nowhere). Nor does an act keep the company from it
+  // that its row asks of again (Marks.ask): the light giving out before it is done, a rest or an hour's work in the
+  // halls had led a hurt company to sit in the dark till what goes about there came on it (OR-8125, s7's thief).
   private static toHelp(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
-    const own = this.nearer(at.acts), out = own.some(a => a.why !== 'leads') ? at.acts : this.townward(campaign, at);
+    const own = this.nearer(at.acts).filter(a => !['leads', 'out'].includes(a.why) && !a.marks.some(m => m.ask));
+    const out = own.length ? at.acts : this.townward(campaign, at);
     return out === at.acts ? this.besides(campaign, at) : out;
   }
   // The help led, in the aim's gold; a talk with them, for the asking to come along inside it.

@@ -2766,6 +2766,8 @@
     "test/small/calendar.test.ts": 400,
     "test/small/foes-hit-as-the-srd.test.ts": 700,
     "test/small/toughness.test.ts": 700,
-    "test/small/gold-out-to-help.test.ts": 780
+    "test/small/gold-out-to-help.test.ts": 1500,
+    "test/small/company-past-a-band.test.ts": 2900,
+    "test/small/snare-beset.test.ts": 1100
   }
 }
