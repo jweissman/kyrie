@@ -149,6 +149,7 @@ export class EngineWordFamilies {
     ['src/ui/fits.ts', /new RegExp\(r\./, 'catalog-words'],
     ['src/ui/intentions.ts', /includes\(' '\)/, 'shaping'],
     ['src/ui/scene-kinds.ts', /k\.words\.includes/, 'catalog-words'],
+    ['src/ui/told-apart.ts', /the\|an\?\|one/, 'articles'],
     ['src/ui/scenery.ts', /words\.indexOf/, 'catalog-words'],
     ['src/campaign/anchoring.ts', /ModuleWriter\.call|KeptPredicates/, 'world-query'],
     ['src/campaign/arriving-beside.ts', /this\.there/, 'world-query'],

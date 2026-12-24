@@ -225,7 +225,7 @@ export class ScreenModel {
   // What a spell or technique does, in its own words and then in the rules' terms.
   // Why a choice cannot be made: the skill it needs, and anything else that would do, which the company lacks.
   static tell(this: void, id: string): string | undefined {
-    const ability = Content.abilities.find(a => a.id === id), feat = Traits.table()[id.split('__').at(-1)!];
+    const ability = Content.abilities.find(a => a.id === id), feat = Traits.declared(id);
     // A feat: what each of its perks does, and the abilities it brings.
     if (!ability && feat?.category === 'feat') {
       const perks = (feat.perks ?? [{ name: feat.name, description: '', modifiers: feat.modifiers }]).map(p => PerkText.of(p));
