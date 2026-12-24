@@ -15,8 +15,10 @@ export class Foregone {
       && this.attacks(p.acts).some(a => a.command === command));
   }
   // Whether a fight that came at the company is one, as it is first asked of them: told in a line where it is met, its
-  // costs and all, never a page of rounds (28 December, OR-10938). Reckoned once: the page's reckoning of it is kept.
+  // costs and all, never a page of rounds (28 December, OR-10938). In its first moment alone (Battle.opening), which
+  // the page reckons before it is drawn in any case (CombatModel): no frame waits on it that did not (OR-1351).
   static met(battle: Battle): boolean {
+    if (!battle.opening) { return false; }
     const ours = new Set(battle.state.combatants.filter(f => f.team === 'fighters').map(f => f.id));
     return !battle.events.some(e => e.type === 'action' && ours.has(e.command.actor))
       && this.dangers.has(DangerSense.of(battle).danger);

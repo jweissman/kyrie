@@ -10,7 +10,7 @@ const face = `
   Initially Assert unlit(gallery). Initially Assert unlit(face).
   Company party "You" of 1 at gallery.
   Person beetles "the beetles in the spoil" at face {
-    Role "beetles as long as a forearm". Species beetle. Numbers 2. Level 1. Temperament defensive. Lair face.
+    Role "beetles as long as a forearm". Species beetle. Numbers 1. Level 1. Temperament defensive. Lair face.
   }
   Goal false.`;
 

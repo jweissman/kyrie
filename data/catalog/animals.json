@@ -74,7 +74,6 @@
         }
       },
       "abilities": [
-        "bearing_leap",
         "defend",
         "flee"
       ],
@@ -1630,7 +1629,6 @@
         "strikes": [{ "attackBonus": 4, "damageBonus": -4 }]
       },
       "abilities": [
-        "bearing_leap",
         "defend",
         "flee"
       ],

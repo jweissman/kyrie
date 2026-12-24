@@ -7,6 +7,7 @@ import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel } from './deep-layout';
 import { DeepKnown } from './deep-known';
 import { DeepParley } from './deep-parley';
+import { DeepRooms } from './deep-rooms';
 import { DeepSounds } from './deep-sounds';
 import { DeepCarried } from './deep-carried';
 
@@ -68,7 +69,7 @@ export class DeepTime {
     purpose: DeepPurpose; key: string }): string[] {
     const { layout, level, beyond, held } = at, { id, group } = w;
     const who = (group.species ? `Species ${group.species}.` : `Ancestry ${group.ancestry}. Calling ${group.calling ?? 'warrior'}.`)
-      + (group.variations ?? []).map(v => ` Variant ${v}.`).join('');
+      + DeepRooms.varied(group.variations);
     const kind = group.species ? Canon.creature(group.species).type : undefined;
     return [...this.kyr('band', { id, label: group.label, beyond, role: group.role, who, count: String(group.count),
       rank: String(w.rank), temperament: group.temperament }),

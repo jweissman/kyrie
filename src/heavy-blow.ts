@@ -99,7 +99,7 @@ export class HeavyBlow {
   private static worth(state: BattleState, known: Reckoned): number {
     const foes = state.combatants.filter(f => f.team !== known.actor.team && f.hp > 0);
     const left = foes.reduce((n, f) => n + f.hp, 0);
-    const blow = Math.max(0, ...foes.map(f => known.blow(f) * f.hp));
+    const blow = foes.reduce((n, f) => Math.max(n, known.blow(f) * f.hp), 0);
     return Math.min(270, Math.max(60, 30 * left / (blow || 1)));
   }
   static answers(state: BattleState, command: Command, ability: ArenaAbility, known: Reckoned): number {

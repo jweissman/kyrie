@@ -20,8 +20,9 @@ const own = new Set(['plants', 'perks', 'peoples', 'callings']);
 const all = (ss: readonly BookSection[]): BookEntry[] => ss.flatMap(s => [...s.entries ?? [],
   ...all(s.sections ?? [])]);
 const entries = data.chapters.flatMap(c => all(c.sections).map(e => ({ e, chapter: c.id })));
-// Stood on their part's emblem alone, at most (10 December: 1,384 had none at all, then 0; 584 on the part's).
-const kept = 584;
+// Stood on their part's emblem alone, at most (10 December: 1,384 had none at all, then 0; 584 on the part's;
+// 578 with the bodies' own blows by theirs, 28 December).
+const kept = 578;
 describe('the emblem census', () => {
   it('gives every entry of the book its emblem from the one language, never a blank', () => {
     expect(entries.length).toBeGreaterThan(2000);

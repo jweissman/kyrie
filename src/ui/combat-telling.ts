@@ -73,13 +73,13 @@ export class CombatTelling {
     return new Barks(fighters, fighters.map(f => f.id).join(','), said,
       { ...state.barked ? { before: state.barked } : {}, bout: !!state.bout, ...state.you ? { you: state.you } : {} });
   }
-  // Each exchange: an act and what follows from it, in the round it fell in.
+  // Each exchange: an act, or a heavy blow gathered, and what follows from it, in the round it fell in.
   private static groups(events: CombatEvent[]): { round: number; at: number; events: CombatEvent[] }[] {
     const groups: { round: number; at: number; events: CombatEvent[] }[] = [];
     let round = 0;
     events.forEach((e, at) => {
       if (e.type === 'initiative') { round++; return; }
-      if (e.type === 'action' || !groups.length) { groups.push({ round: Math.max(1, round), at, events: [e] }); }
+      if (e.type === 'action' || e.type === 'windup' || !groups.length) { groups.push({ round: Math.max(1, round), at, events: [e] }); }
       else { groups.at(-1)!.events.push(e); }
     });
     return groups;

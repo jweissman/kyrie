@@ -376,17 +376,36 @@ Feature: Fights that cost
       templates: a design request, no contract broken
     When: M21, rules
 
-  @OR-3304 @P2 @requirement
+  @OR-3304 @P2
   Scenario: A wound-up blow answered
-    Wanted: A wound-up blow answered: a foe winding up (Telegraph) is the clearest choice a round can offer, and the
-      hand does not say what answers it; a guard taken against the one it is aimed at, a step back, or a blow that
-      lands first spoils or halves it, said on the row as its stake ("Defend: the ghoul's raking blow lands at half")
-      | the combat study, 29 November (doc/design/direction-2026-11-29-combat.md (archived: docs-prune-2026-12-28) §4,
-      §5)
-    Status: open (29 Nov)
-    How: acceptance: in a fight with a wound-up blow, a row of the hand names it and what it does to it, and taking it
-      changes the blow's harm, held by a fragment; the study's choice-mattered share in fair and hard fights rises above
-      the dice's spread
+    Spec: test/small/heavy-blow.test.ts
+    In: a heavy blow
+    Test: is gathered by one of a band at a time, and leaves you one turn to answer it
+    Status: closed (28 Dec: a guard turns it and leaves the striker open, a quarter of its strength breaks it; the
+      study's share is OR-11030)
+
+  @OR-11032 @P2
+  Scenario: A guard turns a heavy blow
+    Spec: test/small/heavy-blow.test.ts
+    In: a heavy blow
+    Test: is turned by a guard, which leaves the striker open on your next turn
+    Status: closed (28 Dec: split from OR-3304)
+
+  @OR-11033 @P2
+  Scenario: What answers a heavy blow stands among the four rows on that turn
+    Spec: test/small/heavy-blow.test.ts
+    In: a heavy blow
+    Test: raises what answers it among the four rows for that turn alone, with what it does
+    Status: closed (28 Dec: split from OR-3304)
+
+  @OR-11030 @P2 @requirement
+  Scenario: In a grave fight, how you fight decides more than the dice
+    Wanted: Fight by fight on the same dice, the best play and the plain blow end a hard or grave fight differently more
+      often than the best play does on the next dice | the combat study, 29 November; split from OR-3304
+    Status: open (28 Dec): over s0's deep, 16 trials a band, hard fights are at 47% against luck's 48% (21% against 47%
+      before), grave ones at 54% against 70% (33% against 61%). What is left is in fights of one or two turns, where
+      three or four foes each strike an ordinary blow and one lucky hit fells anyone
+    How: scripts/fight-study.ts --trials 16
     When: M22-beta, Game
 
   @OR-3305 @P2 @requirement
@@ -940,10 +959,18 @@ Feature: Fights that cost
       the page and not of its own stubbornness. Moves every kept walk: a landing of its own
     When: M22-beta, Game
 
+  @OR-11031 @P1
+  Scenario: A fight that comes at you and is easily won is told in a line
+    Spec: test/small/heavy-blow.test.ts
+    In: a fight that comes at you
+    Test: is fought through and told in a line where it is easily won, no turn of it asked
+    Status: closed (28 Dec: split from OR-10938)
+
   @OR-10938 @P1 @requirement
   Scenario: A first fight asks for a decision worth making
     Wanted: In the first hour's fights, over many seeds, most rounds the player is asked about hold two choices that lead to
       different ends, and a fight with none is told in a line and not played out | the owner's play, 28 December ("Fights are
       dull"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
-    Status: open (28 Dec): the threshold (OR-10899) changes the page and not the choices; active time is OR-10930
+    Status: open (28 Dec): the heavy blow (OR-3304) gives a choice every third round, and one easily won is told in a line
+      (OR-11031); the count of rounds with two choices worth making is not read yet; active time is OR-10930
     When: M22-beta, Game

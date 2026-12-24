@@ -15,7 +15,7 @@ const hall = `
   Place hall "the hall" is room at 0, 0 underground.
   Company party "You" of 1 at hall.
   Person king "the barrow-king" at hall {
-    Role "the last king". Species revenant. Level 8. Temperament territorial. Lair hall.
+    Role "the last king". Species revenant. Level 14. Temperament territorial. Lair hall.
   }
   Goal false.`;
 const party = [{ name: 'Ama', raceId: 'human', classId: 'warrior' }];

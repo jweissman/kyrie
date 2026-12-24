@@ -65,7 +65,8 @@ export class DeepRooms {
       species: b.group.species!, count: String(b.group.count), level: String(b.level),
       varied: varied(b.group.variations), by: d.id }) : []];
   }
-  private static varied(this: void, ids?: string[]): string {
+  // What its kind is varied by, as a dweller's own words say it.
+  static varied(this: void, ids?: string[]): string {
     return (ids ?? []).map(id => ` Variant ${id}.`).join('');
   }
   // A device among the dwellers, as Orsino sets one in a fifth of its encounters, of the kind the place keeps (a tomb's

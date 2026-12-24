@@ -79,16 +79,11 @@ export class FightMoves {
           }
           // Words (a call to yield: ChoiceList's words), and the way out where the fight is reckoned grave or deadly
           // (OR-1391), rows of the hand's own beside the blow, never in a kind.
-          // What answers a heavy blow gathered, risen for the turn, with what it does to it (FightStakes).
-          if (c.stake) {
-            return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'answer', choice: c.id }} act={c.id}
-              onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
-              {...FightMoves.stake(c)} />;
-          }
-          if (words.has(c.id) || at === FightHand.threshold) {
+          // And what answers a heavy blow gathered, risen for the turn, with what it does to it (FightStakes).
+          if (c.stake || words.has(c.id) || at === FightHand.threshold) {
             return <ChoiceRow.Button key={c.id} className="move" data={{ action: 'words', choice: c.id }} act={c.id}
               onClick={() => take(c)} events={note(c)} label={Typography.curl(Words.shown(c.label))}
-              {...at === FightHand.threshold && c.note ? { aside: Typography.curl(c.note) } : {}} />;
+              {...at === FightHand.threshold && c.note ? { aside: Typography.curl(c.note) } : FightMoves.stake(c)} />;
           }
           // The fight's pace, the contract's own acts (FightPace.of): the fight fought on, a row beside the blow that
           // says what stops it; one turn left to its fighter's tactics, quieter, at the menu's foot.

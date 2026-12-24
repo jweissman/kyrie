@@ -73,7 +73,7 @@
   },
   "abilities": {
     "maul": "{Who} rises over {whom}, to maul.",
-    "cold_embrace": "{Who} drifts toward {whom} with its arms out.",
+    "grave_embrace": "{Who} drifts toward {whom} with its arms out.",
     "closing_coils": "{Who} reaches round {whom} on every side.",
     "white_blaze": "{Who} hangs over {whom}, brightening.",
     "crushing_bite": "{Who} turns wide jaws on {whom}.",
@@ -180,7 +180,7 @@
   },
   "gathered": {
     "maul": "{Who} towers over {whom}, about to come down.",
-    "cold_embrace": "{Who}'s arms are open round {whom}, about to close.",
+    "grave_embrace": "{Who}'s arms are open round {whom}, about to close.",
     "closing_coils": "{Who}'s coils are round {whom}, about to tighten.",
     "white_blaze": "{Who} is white-hot over {whom}, about to burst.",
     "crushing_bite": "{Who}'s jaws are wide open, about to close on {whom}.",

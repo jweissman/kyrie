@@ -13,8 +13,8 @@ import type { Frame, Message } from '../../src/creation/protocol';
 class Page {
   static async start() {
     const session = await PlaySession.start('test/fixtures/ford-road/campaign.json', 'screen-once',
-      NodeBundleSource.shared, [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
-        { name: 'Bran', raceId: 'human', classId: 'warrior' }]);
+      NodeBundleSource.shared, [{ name: 'Wenna', raceId: 'human', classId: 'mage' },
+        { name: 'Bran', raceId: 'human', classId: 'mage' }]);
     const host: EngineHost = new EngineHost(Page.heard.bind(Page, () => host));
     // Bound to the game as a page begun on it is, its first screen drawn (a frame asked for with nothing done).
     Object.assign(host, { session, saving: Page.never });
@@ -37,7 +37,8 @@ describe('an act on the page', () => {
     const { session, host } = await Page.start(), c = session.campaign;
     const waited = await Page.act(host, 'wait');
     expect([waited.screens, waited.perceived]).toEqual([1, 1]);
-    // Into the copse, where the dog comes on: the fight's first frame is drawn where the company has come, and the
+    // Into the copse, where the dog comes on, no light thing to two mages (two warriors beat
+    // it in a line: Foregone): the fight's first frame is drawn where the company has come, and the
     // page after it where the fight left it; once each, however many frames of the fight came between.
     const fought = await Page.act(host, 'go(world__lane,world__copse)');
     expect(fought.frame.combat).toBeDefined();
