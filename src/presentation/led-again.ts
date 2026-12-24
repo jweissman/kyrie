@@ -4,7 +4,7 @@ import { Delta, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Candidate } from './promotion';
 import type { Promoted, Why } from './glance-types';
 import { CompanyRecall } from './company-recall';
-import { VisitedPlaces } from './visited-places';
+import { PlayerFrame } from './player-frame'; import { VisitedPlaces } from './visited-places';
 
 // What the page led with, what of it the company did where, and how much of its story had happened when it did
 // (OR-417: no lead goes round). A lead taken here twice, for the same reason, with nothing happened since, is never
@@ -35,8 +35,10 @@ interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed
 // A step taken as one the place led, where a journey led beside it begins the same way (see take): the record it
 // replaced, should the next command be the journey's second leg.
 interface Stepped { here: string; step: string; was?: Done; journey: readonly [string, Set<Why>]; aim: string }
+// The company's last move, where the page led it for the aim: from where, to where, and how the story stood then.
+interface Gold { from: string; to: string; mark: number; aim: string }
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
-  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped }
+  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped; gold?: Gold }
 interface Shown { acts: Map<string, Set<Why>>; aim: string }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
@@ -126,6 +128,17 @@ export class LedAgain {
   private static waits(whys: readonly Why[]): boolean {
     return whys.includes('held') && !whys.some(w => w !== 'held' && LedAgain.aimed.has(w));
   }
+  // The aim's step straight back to where the aim's own lead has just brought the company from, nothing having happened
+  // since: gold that turns back on itself, which goes round from its first turn (OR-8125: up on Wrayford's gatehouse
+  // leads there was nothing the aim could do yet and the gold led out to look further, and on the road below it led
+  // back up, for the leads are the place the aim names; talirawe's warrior). Fled from a place, or come out of it by a
+  // way that was not the aim's, the aim's way back is once allowed, as it was (again).
+  private turned(campaign: CampaignView, place: string, c: Candidate): boolean {
+    const g = this.r.gold;
+    return !!g && !!c.command && g.to === place && g.mark === this.r.mark && g.aim === this.aim
+      && c.whys.some(w => LedAgain.aimed.has(w))
+      && PlayerFrame.of(campaign).row(c.command)?.action.bindings?.destination === g.from;
+  }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of
   // Brynach: test/porthalen-hall), so that it goes round as an act does.
@@ -151,7 +164,8 @@ export class LedAgain {
   static hold(campaign: CampaignView, place: string, cands: Candidate[]): Candidate[] {
     if (!campaign.history.length) { return cands; }
     const led = this.of(campaign);
-    return cands.map(c => led.round(place, c) && !this.timed.has(c.kind) ? { ...c, held: true }
+    return cands.map(c => !this.timed.has(c.kind) && (led.round(place, c) || led.turned(campaign, place, c))
+      ? { ...c, held: true }
       : led.taken(place, c) ? { ...c, taken: true } : c);
   }
   private static company(campaign: CampaignView, actor: string): Set<string> {
@@ -185,6 +199,9 @@ export class LedAgain {
     // "Tell the man with the black candle the town knows what he has done", failed, led a second and a third time).
     // Where the company now stands, come to by a step the page led, as the story stood then.
     if (moved && to) { if (as) { r.came.set(to, r.mark); } else { r.came.delete(to); } }
+    // Somewhere new, or something learnt on the way, is the story moved on: the way back from it is the aim's again.
+    const gold = moved && !fresh.length && !!as && this.aimed.has([...as[1]][0]!);
+    if (moved) { r.gold = gold && here && to ? { from: here, to, mark: r.mark, aim: at.aim } : undefined; }
     if (!here || !as) { return; }
     const was = r.done.get(here)?.get(as[0]);
     this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });
