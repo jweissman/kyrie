@@ -34,7 +34,7 @@ export class Wards {
   // A way on into a danger the company reckons (what is heard in there, drawn out or gone in to), or down into a
   // level not yet seen.
   static ahead(screen: Screen): boolean {
-    return screen.exits.some(e => !e.blocked && (Marks.dreaded(e.acts) || this.unseen(e)));
+    return screen.exits.some(e => !e.blocked && (Marks.braced(e.acts) || this.unseen(e)));
   }
   private static unseen(e: ExitRow): boolean { return !e.visited && e.transition === 'descend'; }
   // A field spell's caster, technique and recipient (field_spell(caster, technique, recipient)).

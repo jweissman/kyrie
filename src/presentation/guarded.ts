@@ -39,18 +39,22 @@ export class Guarded {
   private static felling(campaign: CampaignView, place: string): string | undefined {
     return Keepers.bands(campaign, place).find(g => !!DangerSense.there(campaign, g)?.mortal);
   }
-  // Whether a room's dwellers the company reckons could end it, as it would meet them there (DangerSense.there): the
-  // page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none is the rest of a site still to be gone
-  // to (Glance.onward). From the barrow's forecourt the way back in had led toward the south recess, whose robbers'
-  // captain held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
+  // Whether a room's dwellers the company reckons beyond it (DangerSense.beyond: more likely lost than it should
+  // risk), as it would meet them there: the page leads into none (Marks.dreaded at the door; OR-412, OR-2092), so none
+  // is the rest of a site still to be gone to (Glance.onward). A hard fight it should win is led to, and its row says
+  // what it may cost (DR-397): refused where the one who plays could fall in one fight in ten, near every room of a
+  // first level was, and s4's warrior and her friend, with goblins behind the first door they would beat three times
+  // in four or better, were offered only the way out, and told that what was left lay past more than they could take
+  // (OR-11133). From the barrow's forecourt the way back in had led toward the south recess, whose robbers' captain
+  // held it at the cross-chamber, and from there the way out led back to the forecourt (OR-2430).
   static dreaded(campaign: CampaignView, place: string): boolean {
-    return Keepers.bands(campaign, place).some(g => DangerSense.asks(campaign, g));
+    return Keepers.bands(campaign, place).some(g => DangerSense.beyond(campaign, g));
   }
   // As dreaded, of those there who would fall on the company: not a band that lets it be (tolerates it: the hobs
   // parleyed with at the hold's mouth, whose cavern is the way on to the bell and the captives).
   static hostile(campaign: CampaignView, place: string): boolean {
     return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
-      && DangerSense.asks(campaign, g));
+      && DangerSense.beyond(campaign, g));
   }
   // The lairs a way from here leads into, whose sign shows at its mouth (lurks), and whose keeper the company reckons
   // could end it: never led into, as a room is not whose dwellers could be drawn out of it (Marks.dreaded). What lies
