@@ -1,4 +1,4 @@
-import { type Call, type Objective, ModuleWriter } from 'kyr-lang';
+import { type Call, type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessBars } from './process-bars';
 import { ProcessDays } from './process-days';
@@ -70,12 +70,18 @@ export class ProcessWaiting implements ProcessWaits {
   get supply(): ProcessSupply { return ProcessSupplies.of(this.at, this.of.id, this.calls); }
   // Where the company is to have been, not yet come to: a1's cistern, sought down to its spring-head, named only the
   // cistern, and at its door nothing said the way in under the speaking door was the step (PB-16: the gold walker
-  // stood there, its four the door's, unguided).
+  // stood there, its four the door's, unguided). None where its author says whom it is pursued toward: a place its
+  // condition reads only ends it. The town's notice, to be asked of at the inn and over once its way in was come to,
+  // had led out of the inn toward that way, and from the green back to the inn (OR-8125).
   get reached(): readonly string[] {
-    return this.once('reached', () => this.calls.filter(c => c.name === 'been' && c.args.length === 2
+    return this.once('reached', () => this.whom() ? [] : this.calls.filter(c => c.name === 'been' && c.args.length === 2
       && !c.args[1]!.startsWith('?') && !this.done(c)
       && !this.at.world.test(ModuleWriter.call('been', c.args[0]!.startsWith('?') ? 'party' : c.args[0]!, c.args[1]!)))
       .map(c => c.args[1]!));
+  }
+  private whom(): boolean {
+    const byId = EntityIndex.of(this.at.module.entities).byId;
+    return !!this.of.toward?.some(id => !byId.get(id)?.space);
   }
   // For each call it waits on a rule or an act away: what of its own that would bring about. Done already, it
   // is no step: the workings found by the pit, the rooms that would have found them too (the cellar, the crypt) had
