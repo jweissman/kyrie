@@ -5,13 +5,18 @@
 # Where there is no lock directory or no systemd-run (a cloud builder, CI), the command simply runs: one builder alone
 # on its machine needs no lock.
 #   scripts/machine/heavy.sh bun run test:small
+# A landing goes before the rest (KYRIE_HEAVY_FIRST=1, set by scripts/landing/gate.sh): while one waits it holds
+# heavy.first.lock, and no other takes the slot that frees (28 December: a landing had waited ten minutes behind walks).
 # KYRIE_HEAVY_MAX overrides the ceiling; KYRIE_HEAVY_LOCKS the lock directory (default /var/tmp/kyrie).
 locks=${KYRIE_HEAVY_LOCKS:-/var/tmp/kyrie}
 # Already inside a slot (a check run through heavy.sh that runs its own suite through it): run here, not in a second
 # slot, which three such runs would wait on for ever.
 if [ -n "${KYRIE_HEAVY_HELD:-}" ]; then exec "$@"; fi
 if [ ! -d "$locks" ] || ! command -v systemd-run > /dev/null || ! command -v flock > /dev/null; then exec "$@"; fi
+first="$locks/heavy.first.lock"
+if [ -n "${KYRIE_HEAVY_FIRST:-}" ]; then exec 9>"$first"; flock 9; fi
 while :; do
+  if [ -z "${KYRIE_HEAVY_FIRST:-}" ] && ! flock -n -s "$first" true; then sleep 5; continue; fi
   for slot in 0 1 2; do
     exec 8>"$locks/heavy$([ $slot = 0 ] && echo "" || echo ".$slot").lock"
     flock -n 8 && break 2
@@ -19,6 +24,7 @@ while :; do
   done
   sleep 5
 done
+if [ -n "${KYRIE_HEAVY_FIRST:-}" ]; then exec 9>&-; unset KYRIE_HEAVY_FIRST; fi
 export KYRIE_HEAVY_HELD=1
 # No user session (WSL restarted with no login: /run/user/$UID absent), so no bus for the ceiling: the lock still
 # holds the machine one heavy run at a time, and the run goes on without its ceiling, said once on stderr.

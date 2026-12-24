@@ -33,11 +33,11 @@ done_() { cd /; git -C "$R" worktree remove --force "$G"; exit "$1"; }
 bun install --frozen-lockfile > /dev/null 2>&1 || { echo "install after rebase failed" >> "$S/${TAG}-run.log"; done_ 1; }
 "$L/reverts-guard.sh" >> "$S/${TAG}-run.log" 2>&1 || { echo "reverts guard exit $?" >> "$S/${TAG}-run.log"; done_ 1; }
 for g in check:fast test:small; do
-  "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?
+  KYRIE_HEAVY_FIRST=1 "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?
   # Once more on failure: under the machine's load a fast spec can time out (doc-links took 52 s at load 5.6);
   # a real failure fails twice.
   if [ $r -ne 0 ]; then echo "$g exit $r, retried" >> "$S/${TAG}-run.log"; mv "$S/${TAG}-$g.log" "$S/${TAG}-$g.first.log"
-    "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?; fi
+    KYRIE_HEAVY_FIRST=1 "$L/../machine/heavy.sh" bun run $g > "$S/${TAG}-$g.log" 2>&1; r=$?; fi
   echo "$g exit $r" >> "$S/${TAG}-run.log"
   [ $r -ne 0 ] && done_ 1
   # A passed gate leaves the worktree's caches warm: kept as the seed for the next worktree and gate. After test:small
