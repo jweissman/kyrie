@@ -9,7 +9,7 @@ import type { CreatureStore } from '../../src/creature-store';
 // or in the drain, and the company below him.
 const rook = (at: string) => `Person rook "Captain Rook, a sell-sword" at ${at} { Role "a sell-sword". Ancestry human.
   Calling warrior. Level 8. Temperament territorial. Lair ${at}. }`;
-const cellars = ({ keeper = true, round = false, bed = false } = {}) => `
+const cellars = ({ keeper = true, round = false, bed = false, hounds = false } = {}) => `
   Place town "Hythe" is settlement.
   Place green "the green" is room within town at 0, 0 outdoors.
   Place yard "the yard" is room at 1, 0 outdoors.
@@ -23,6 +23,8 @@ const cellars = ({ keeper = true, round = false, bed = false } = {}) => `
   Passage grate "the grate" is path between culvert and green.
   Passage gap "the gap" is path between vault and culvert.` : ''}
   ${keeper ? rook('yard') : ''}
+  ${hounds ? `Person hounds "the hounds" at cellar { Role "hounds, grey-muzzled". Species wolf. Numbers 3. Level 4.
+    Temperament territorial. Lair cellar. }` : ''}
   Company party "You" of 2 at green.
   Initially Set quantity(party, rations) to 6.`;
 const workings = `
@@ -82,6 +84,15 @@ describe('the one way home past a band the company met there', () => {
     expect(t.glance.need).toContain(out);
     expect(t.glance.acts[0]!.marks).toContainEqual(expect.objectContaining({ kind: 'fight', ask: true,
       said: expect.stringContaining('Captain Rook is in there.') as string }));
+  });
+  // Between two bands, the ways back in are no way out (OR-11106: on thorn, hounds at the foot of the barrow's stair
+  // and robbers at its head, one of the company down, the page had led round the rooms behind for good).
+  it('is led still where whoever is here warns the company off too', async () => {
+    const t = Below.hurt(await Below.under(cellars({ hounds: true }), 'yard', 'cellar', 'vault'));
+    await Below.go(t, 'cellar');
+    expect(t.screen.warned).toBeTruthy();
+    expect(Below.led(t)[0]).toBe('Up to the yard');
+    expect(t.glance.need).toContain(out);
   });
   it('is led toward from further in, and said there too', async () => {
     const t = Below.hurt(await Below.under(cellars(), 'yard', 'cellar', 'vault'));
