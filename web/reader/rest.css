@@ -683,7 +683,7 @@
    the sign that the telling goes on, at the foot and at the head: a small chevron in the meta ink, no Atlas colour
    (OR-10892). A sticky band keeps within the column's padding, so it is set back over it (--pad-foot, --pad-head), to
    the column's very edge: a sliver of the next line had shown past it. */
-.shell.scene-full .world-page.scale-scene .focus > .glance > .told-col { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root { --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23ECE6D9' stroke-opacity='.8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-more]::after,
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-above]::before {
   content: ''; position: sticky; z-index: 1; display: block; pointer-events: none;

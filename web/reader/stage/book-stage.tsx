@@ -1,5 +1,5 @@
 import { EndingPage } from '../../../src/presentation/ending-page';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PlaceMark } from './place-mark';
 import type { ReaderApp } from '../reader-app';
 import { Sheet } from '../sheet';
@@ -13,6 +13,7 @@ import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { PageFrame } from '../page-frame';
 import { PageActs } from '../page-acts';
+import { Scrolled } from './scrolled';
 
 // What is read rather than lived: notes, the story so far, what the company carries, the company itself, the map.
 // The book opens over the page: its tabs across its head, the one open marked, and the way back to the page first;
@@ -30,6 +31,9 @@ export class BookStage {
     const folio = map ? undefined : frame.question?.books?.theme;
     // The notes' cards are the menu's own, the whole room under the head theirs (Sheet.Cards).
     const cards = app.state.view === 'journal' && app.menu.page?.id === '';
+    // What is read says at its foot where there is more of it (OR-9801).
+    const read = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(read, `${app.state.view}:${app.state.member}`);
     return (
       <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}
         {...map ? {} : { 'data-sheet': cards ? 'cards' : 'read' }}>
@@ -45,7 +49,7 @@ export class BookStage {
             data-action="country" onClick={() => toCountry(true)}>The country</button></nav>}
         </header>
         {!map && <SheetRows.Roster app={app} />}
-        <div className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
+        <div ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
           <div className={map ? 'book-page map-page' : 'book-page folio-sheet'}>
             {!map ? <Sheet.View app={app} /> : plan
               ? <PlanView.View screen={frame.screen} /> : <MapView.View app={app} screen={frame.screen} />}
