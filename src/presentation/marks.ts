@@ -118,14 +118,23 @@ export class Marks {
     const toward = !!here.toward && new RegExp(`[(,]${here.toward}[,)]`).test(c.command ?? '');
     // Anything done takes its minute at least: with a minute left, taking a moonstone off the vault's floor had brought
     // its keeper on, unmarked, and killed the company (cold play 3, CL-12). One reading with every client (Patience).
-    if (warned && !toward && Patience.spends(here.screen, c)) {
-      return { kind: 'warned', said: Patience.note(warned.by) };
-    }
+    if (warned && !toward && Patience.spends(here.screen, c)) { return this.rouses(here.screen); }
     if (here.threat && s.tone === 'company' && c.command && (c.minutes ?? 0) >= 10) {
       const who = ChoiceList.inline(here.threat.name.split(', ')[0]!).replace(/^an? /, 'the ');
       return { kind: 'warned', said: `Mind ${who}.` };
     }
     return undefined;
+  }
+  // What spends the last of a warner's patience begins their fight, and where that fight is one the page asks of before
+  // it is begun (asks), it is marked as beginning it is: never gold, and asked before it is done (OR-10913: toward the
+  // foot of a walled stair the gold had been "break the wall down" under the eyes of the dead set to keep it, and they
+  // felled the one who followed it).
+  static rouses(screen: Pick<Screen, 'warned' | 'people'>): Mark {
+    const { by, id, also = [] } = screen.warned!, said = Patience.note(by);
+    const fight = screen.people.flatMap(p => [id, ...also].includes(p.id) && p.reckoning ? [p.reckoning] : [])
+      .find(r => this.asks(r));
+    return fight ? { kind: 'fight', said: `${said}, and it means a fight: ${fight.text}`, danger: fight.danger, ask: true }
+      : { kind: 'warned', said };
   }
   static readonly dusk: Mark = { kind: 'night', said: 'You would come there after dark.' };
   // Whether a journey set out on now would end after dark, or go on through the night: said before it is begun (the

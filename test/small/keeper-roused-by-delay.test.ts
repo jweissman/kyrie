@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { Atlas } from '../support/atlas';
+
+// What spends the last of a keeper's patience begins their fight (Marks.rouses; OR-10913, a life walked by the gold on
+// the page): at a walled stair the dead set to keep it had given their warning, the gold was "break the wall down", and
+// they came on and felled the one who followed it. An act that takes the time they will not give says so on its row;
+// and where their fight could end the one who plays, it is as beginning it is: asked first, and never gold.
+const stair = (keepers: string): string => `
+  Place road "the old workings" is site at 0, 0.
+  Place mouth "the mouth" is room within road at 0, 1 indoors.
+  Place head "the stairhead" is room within road at 0, 0 indoors.
+  Place vault "the vault" is room within road at 1, 0 indoors.
+  Person keepers ${keepers} Temperament obedient. Lair head. }
+  Company party "You" of 1 at mouth.
+  Passage in "the way in" is path between mouth and head taking 9 minutes.
+  Passage stair "the stair" is stair between head and vault taking 5 minutes.
+  Thing wall "the wall across the stair" on stair {
+    State standing blocking "A wall stands across the stair.".
+    State broken "The wall lies in pieces on the steps.".
+    Change tear "Break the wall down" from standing to broken needing brawn or crowbar.
+  }
+  Objective down when not been(party, vault) toward vault "Go down to {vault}.".
+  Goal false.`;
+const come = async (keepers: string, level: number) => {
+  const t = await Tiny.start(stair(keepers), { party: [{ name: 'Gytha', raceId: 'human', classId: 'warrior', level }] });
+  t.follow('down');
+  await t.play('To the stairhead');
+  const act = t.glance.acts.find(a => /Break the wall/.test(a.label))!;
+  return { act, row: Atlas.question(t).place!.rows.find(r => /break the wall/.test(r.label))!, t };
+};
+describe('an act that outlasts a keeper\'s patience', () => {
+  it('is no gold where their fight could end the one who plays, and says what it begins', async () => {
+    const { act, row, t } = await come('"the spiders" at head { Role "spiders". Species spider. Numbers 2. Level 1.', 1);
+    expect(row.note).toBe('The spiders will not wait for it');
+    expect(act.marks).toEqual([expect.objectContaining({ kind: 'fight', ask: true,
+      said: 'The spiders will not wait for it, and it means a fight: A fight with them could be lost.' })]);
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance).toMatchObject({ kind: 'led', said: 'Break the wall down: your aim\'s way, at a risk.' });
+  });
+  it('is gold still where the fight is no danger, its row saying who will not wait', async () => {
+    const { act, row } = await come('"the rat" at head { Role "a rat". Species rat. Numbers 1. Level 1.', 6);
+    expect(row.note).toBe('The rat will not wait for it');
+    expect([act.continues, act.marks]).toEqual([true, [{ kind: 'warned', said: 'The rat will not wait for it' }]]);
+  });
+});

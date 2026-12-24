@@ -1,6 +1,7 @@
 import { ChoiceKind } from './choice-kind';
 import { Transitions } from 'kyr-lang';
 import { Headings } from './headings';
+import { Marks } from './marks';
 import { PerkAsked } from './perk-asked';
 import { Promotion, type Candidate, type Kind } from './promotion';
 import type { CampaignView } from '../campaign-view';
@@ -237,7 +238,8 @@ export class Offers {
   // act (talking to whoever is here, setting a thing down, lighting a torch by day): kept in the rest, by the kind of
   // its action, so that nothing the company can do is out of reach (and the terminal, which draws no likeness, can
   // offer talk among the four).
-  private static besides(cands: Candidate[], campaign?: CampaignView, screen?: Pick<Screen, 'warned' | 'exits'>): Candidate[] {
+  private static besides(cands: Candidate[], campaign?: CampaignView,
+    screen?: Pick<Screen, 'warned' | 'exits' | 'people'>): Candidate[] {
     if (!campaign) { return []; }
     const warned = screen?.warned;
     const had = new Set(cands.flatMap(c => [c.choice, c.command, ...Object.values(c.leaves ?? {})]));
@@ -249,8 +251,7 @@ export class Offers {
         kind: this.kind(r.action.schema), whys: [], order: cands.length + i,
         marks: [...r.action.grave ? [{ kind: 'grave' as const, said: r.action.grave, ask: true }] : [],
           ...warned && Patience.spends(screen!, { id: r.choice.id, command: r.choice.id,
-            minutes: Transitions.takes(r.action).minutes, does: r.action.schema }) ? [{ kind: 'warned' as const, said: Patience.note(warned.by) }]
-            : []] }));
+            minutes: Transitions.takes(r.action).minutes, does: r.action.schema }) ? [Marks.rouses(screen!)] : []] }));
   }
   // The rest in an order by what each is, the scene's own order within: talk and ways and what is done here before
   // the company's own gear (setting a thing down, giving it across, packing it), which a town's rest had led with
