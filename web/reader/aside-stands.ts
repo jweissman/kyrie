@@ -18,6 +18,10 @@ export class AsideStands {
     const at = AsideStands.of(app);
     return { aside: app.state.aside === at ? undefined : at, help: false };
   }
+  // Unfolded with the aim lit in it, from the words that tell of it, until the page next changes.
+  static at(app: ReaderApp): Pick<ReaderApp['state'], 'aside' | 'lit'> {
+    return { aside: 'play', lit: app.state.frame };
+  }
   static open(app: ReaderApp): boolean { return !!app.state.aside && app.state.aside === AsideStands.of(app); }
   // Whether it covers the page, whose keys are then its own.
   static covers(app: ReaderApp): boolean { return AsideStands.open(app) && AsideStands.now() === 'over'; }

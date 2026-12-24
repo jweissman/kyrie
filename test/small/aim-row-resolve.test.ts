@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Told } from '../../web/reader/stage/told';
+import { Typography } from '../../src/presentation/typography';
 import { Tiny } from '../support/tiny';
 import { HeldActs } from '../../src/presentation/held-acts';
 import { Doable } from '../../src/presentation/doable';
@@ -27,7 +31,10 @@ describe('the row that takes up an aim worded as a question', () => {
     expect(t.glance.acts.filter(a => a.label === 'Ask Owain how many head came down')).toEqual([]);
     await t.perform(take!.command!);
     const told = (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ');
-    expect(told).toContain('You make it your aim to ask Owain how many head came down.');
+    // Its "your aim" a link the page answers by the aside, at the aim (OR-11131); a plain client says the words alone.
+    expect(told).toContain('You make it [[your aim|#your-aim]] to ask Owain how many head came down.');
+    expect(Typography.plain(told)).toContain('You make it your aim to ask Owain how many head came down.');
+    expect(renderToStaticMarkup(createElement(Told.Said, { text: told }))).toContain('<a class="wikilink" href="#your-aim">your aim</a>');
     expect(told).not.toMatch(/set your mind/);
   });
   it('is said by taking it up where the aim says how things stand, its words beside it', async () => {
@@ -35,7 +42,7 @@ describe('the row that takes up an aim worded as a question', () => {
     const take = t.glance.acts.find(a => a.command === 'follow:t__head');
     expect(take).toMatchObject({ label: HeldActs.taking, note: 'Fifty coin by market day' });
     await t.perform(take!.command!);
-    expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '))
+    expect(Typography.plain((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')))
       .toContain('You take up an aim: Fifty coin by market day.');
   });
 });

@@ -6,6 +6,8 @@ import type { Screen } from './screen-types';
 // it. Not before anything is done if it is the followed one (the opening has just told it).
 export interface Said { text: string; followed: boolean; offered?: string }
 export class AimSaid {
+  // Where told words link to the aim followed: the page's own aside, opened with it lit (EncyclopediaOverlay.caught).
+  static readonly link = '#your-aim';
   static of(screen: Screen, glanced?: string): Said | undefined {
     const followed = screen.elapsed ? screen.aims?.find(a => a.followed)?.text : undefined;
     const held = screen.aims?.some(a => a.followed);

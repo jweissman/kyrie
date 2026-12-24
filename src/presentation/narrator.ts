@@ -269,7 +269,7 @@ export class Narrator {
         ...leaf.glanced.stayed ? { stayed: true as const } : {} } } : {},
       presence: this.curled(leaf.presence), changed: this.curled(leaf.changed),
       ...leaf.sure ? { sure: this.curled(leaf.sure) } : {},
-      ...e ? { exchange: { ...e, lines: e.lines.map(l => ({ ...l, text: Typography.curl(l.text) })),
+      ...e ? { exchange: { ...e, lines: e.lines.map(l => ({ ...l, text: Typography.linked(l.text) })),
         ...e.said ? { said: Typography.curl(e.said) } : {} } } : {} };
   }
   private static curled(lines: readonly string[]): string[] { return lines.map(t => Typography.curl(t)); }

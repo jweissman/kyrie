@@ -106,6 +106,8 @@ export interface AppState {
   serial?: SerialOn;
   // The party's aside unfolded: play's, or the one before play, each put away or left open apart (AsideStands).
   aside?: 'play' | 'before';
+  // The frame whose words opened it at the aim (AsideStands.at): the aim is lit in it until play goes on.
+  lit?: Frame;
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
   named?: boolean;
   // Someone who died in this country before, whom it will remember when it is begun again.

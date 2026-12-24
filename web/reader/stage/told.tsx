@@ -86,7 +86,9 @@ export class Told {
   }
   // An encyclopedia link from within told words (`[[label|Entry]]`, resolved as the script was lowered): opens the
   // entry apart, as the book's other ways in do; ink, underlined with a hair, never a hue.
+  // One that begins with # is the page's own (AimSaid.link): the aside, at the aim it tells of.
   static Link({ id, label }: { id: string; label: string }) {
+    if (id.startsWith('#')) { return <a className="wikilink" href={id}>{label}</a>; }
     return <a className="wikilink" href={`encyclopedia/index.html?id=${encodeURIComponent(id)}`} target="_blank"
       rel="noopener">{label}</a>;
   }

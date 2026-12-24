@@ -41,6 +41,16 @@ export class Typography {
       .replace(Typography.elided, '$1’')
       .replace(/(^|[\s([{—–“])'/g, '$1‘').replace(/'/g, '’'));
   }
+  // The same with its links kept, their labels curled with the rest: a told line, which every client draws by its spans
+  // or says plain. Curled alone, a line had lost its links before the page drew it (OR-11131).
+  static linked(text: string): string {
+    const at: string[] = [], held = text.replace(Wikilinks.pattern, (_m, label: string, id?: string) => {
+      at.push(id ?? label);
+      return `\uE000${label}\uE001`;
+    });
+    return at.length ? this.curl(held).replace(/\uE000([^\uE001]*)\uE001/g, (_m, label: string) => `[[${label}|${at.shift()!}]]`)
+      : this.curl(text);
+  }
   // A mark after a dash closes a speech broken off where one is open, and opens one only where none is (OR-7226:
   // "'Forty years she's—' She stops." had been set "‘Forty years she’s—‘ She stops.", and the rest paired wrong).
   private static dashed(text: string): string {

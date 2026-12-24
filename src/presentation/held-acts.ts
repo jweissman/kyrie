@@ -157,10 +157,12 @@ export class HeldActs {
   // Its telling when pressed (PlaySession.follow): that an aim is taken up, never the deed done ("You set your mind to
   // it" had read as doing it, OR-8003), and which: "You make it your aim." had left the player to ask what (the owner,
   // 28 December: "make _what_ your aim? How would I confirm that"), the row that said it gone from the page by then.
+  // Its "your aim" is a link of the page's own (Told.Link, OR-11131), which opens the aside at it; any other client
+  // says the words alone, as it does of every link.
   static made(aim: string): string {
     const act = AimSaid.act(aim);
-    return act ? `You make it your aim to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
-      : `You take up an aim: ${AimSaid.short(aim)}.`;
+    return act ? `You make it [[your aim|${AimSaid.link}]] to ${act.charAt(0).toLowerCase()}${act.slice(1)}.`
+      : `You take up [[an aim|${AimSaid.link}]]: ${AimSaid.short(aim)}.`;
   }
   // The aim by id, among the screen's, as its row says it (said).
   static saidOf(screen: Pick<Screen, 'aims' | 'map'>, aim?: string): string | undefined {

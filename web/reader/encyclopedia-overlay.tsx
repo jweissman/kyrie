@@ -1,5 +1,7 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import type { ReaderApp } from './reader-app';
+import { AimSaid } from '../../src/presentation/aim-said';
+import { AsideStands } from './aside-stands';
 
 // The encyclopedia while a game is played, and from the title and Options (PageActs' read, OR-8653): an entry opens over
 // the game, in the game, and is put away to go on where one was (the owner's play of 10 November: an entry had taken the player out of the game to another page). What opens
@@ -12,9 +14,15 @@ import type { ReaderApp } from './reader-app';
 // books' parchment throughout (OR-8507), never a slab on the glass.
 export class EncyclopediaOverlay {
   static readonly link = 'a[href^="encyclopedia/"]';
-  // A link into the encyclopedia: opened over the page it is on, not followed.
+  // A link into the encyclopedia: opened over the page it is on, not followed; one to the aim followed (AimSaid.link)
+  // opens the aside with it lit (AsideStands.at).
   static caught(app: ReaderApp, e: MouseEvent): void {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if ((e.target as HTMLElement).closest?.(`a[href="${AimSaid.link}"]`)) {
+      e.preventDefault();
+      app.setState(AsideStands.at(app));
+      return;
+    }
     const a = (e.target as HTMLElement).closest?.<HTMLAnchorElement>(EncyclopediaOverlay.link);
     if (!a) { return; }
     e.preventDefault();
