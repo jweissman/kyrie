@@ -52,58 +52,73 @@ The exit conditions are told at four levels (implemented, structurally proved, c
 
 ## The mission
 
-**M22-beta is building, at its fifth revision** ([mission-22/beta/r5.md](architecture/mission-22/beta/r5.md)), under
-the owner's commission ([mission-22/beta/BRIEF.md](architecture/mission-22/beta/BRIEF.md)).
+**M22-beta is being closed out** ([its brief](architecture/mission-22/beta/BRIEF.md); its fifth revision,
+[r5](architecture/mission-22/beta/r5.md)), in [the sprint that ends on 4
+January](architecture/mission-22/beta/sprint-2026-12-28-beta.md). It serves one thing: a five-expedition life on the
+reference town, made fun. After it comes [gamma](architecture/mission-22/gamma/COMMISSION.md), creative expansion
+through the machinery beta leaves.
 
-**r5 closes the maturity gaps that hold back expressivity** (the owner, 28 December; DR-360): whatever stops an author
-from saying a thing, or makes them write TypeScript to say it. Its seven gaps are closed, and an author can add a story,
-a generated chain and a new kind of place in Kyr alone. What is left of it is one confirming cold run at the sprint's
-close; r5.md keeps the readings.
+| | Where it stands |
+|---|---|
+| What stopped an author (r5's seven gaps) | closed: a story, a generated chain and a new kind of place can be added in Kyr alone |
+| Trust | proved: the clients agree, no mark breaks its promise, a command is whole or undone |
+| The first fifteen minutes with no P0, and no P1 that blocks | open: the iPad's hang and the heap behind it wait on a record from the owner's device; adventures nobody entered are entered, in what lands next |
+| Responsive play | an ordinary act answers in time; a world made ahead opens at once; one drawn on the spot is far off its budget |
+| Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet |
 
-**What the work serves has not changed:** a five-expedition life on the reference town, made fun (the owner's focus
-strike, 29 November). The flagship is the reference game: one small town with its tally-board and the Company, the old
-woods beside it, and one deep below. The supported first fifteen minutes carry the defect gate:
-`bun scripts/planning-views.ts`. The demo's feel (the hex worth walking, danger that costs) follows r5, except where
-play finds a break in trust.
+**Three directions lead the work** (the owner, 28 December; [DECISIONS.md](DECISIONS.md)):
+- **ten times the fights, and harder** (DR-397), read each night from led lives;
+- **content that is met and can be used,** judged where a life meets it, not where it is filed (DR-395);
+- **story-shapes:** the adventures distilled into bricks with sockets, written as scenes (DR-396).
 
-**What is closed and stable infrastructure:**
-- TB-09: one question on the frame, the frame's marks derived, never composed by a client;
-- the Atlas threads: one fold for every view of a row, held at zero breaches by test/thread-census;
-- the honest health page: a line a reading, dated and whence (`scripts/support health`).
+## How mature each part is
 
-## How the work is tracked
+The parts are [the bible's tour](BIBLE.md#3-the-tour). The counts behind these lines are read by `bun
+scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledger.ts`.
 
-Two registers and a record ([architecture/registers.md](architecture/registers.md)):
-- **features as files:** each capability's met and wanted scenarios, in doc/features;
-- **the buglist:** defects only, in [architecture/bugs.md](architecture/bugs.md);
-- **the record:** the closed rows.
-
-The work runs in week-long sprints; the current one is
-[beta closed out, 28 December – 4 January](architecture/mission-22/beta/sprint-2026-12-28-beta.md).
-
-The generated views say what is current:
-- `bun scripts/planning-views.ts`: the registers, the slice's P0/P1 gate, and the active queue;
-- `bun scripts/haystack.ts verify` (first in check:fast): every met scenario's proof found, every ratchet held;
-- [architecture/feature-map.md](architecture/feature-map.md): the capabilities and their negative space;
-- `scripts/support health`: the health page, as above.
+| Part | Holds | Not yet |
+|---|---|---|
+| Sources | rich, readable, every painting and picture licensed or the owner's | several times over its budget of words, most of them in a few dozen literal adventures |
+| Kyr | every language gate met; its package tested by itself; a story left, taken up, drawn and concluded from evidence | a body that changes form, a thing that becomes others, two roles acting as one; the scene dialect has no rolled tables |
+| Generation | every choice keyed; four typed chains, three written as data alone; a house gains a room in play | most older templates are still filled by TypeScript; each kind of site has its own chooser |
+| Installation | campaigns isolated by construction | a module's shadowing still rewrites text before it is parsed; adventures are installed whole |
+| The runtime | runs a society with no fight, no fantasy and no client | the fight is still orchestrated inside the campaign |
+| The command | one transaction, one result, typed consequences | an offered row does not yet carry its act's identity to the receipt |
+| The projection | one for every client; gold and colours held to their promises by nightly censuses | some meaning is still read from words, none of it deciding anything; a few files import the campaign |
+| Speed | acts, charts and rows are incremental, each against a cold oracle | none of the targets is met on the nightly's runner; a new life drawn on the spot takes seconds |
+| The clients | decide nothing | an older tablet can hang |
+| Persistence | saves, replay and digests exact | no compatibility between versions is promised; saves carry compiled declarations |
+| The instruments | the page's promises, a life's meetings and the world's numbers read nightly | too many specs hold a transcript, so that content moves several of them |
 
 ## What you can do in it
 
-A life begins as one person drawn into a small town: an ancestry, a calling, a standing (commoner to prince), and an
-origin drawn to fit them. From there you can:
-- take the town's jobs from its tally-board, and join the Company;
-- go down into the deep below, retreat, and come back changed by what you found;
-- talk, trade, hire companions and fight.
+A life begins as one person on the road into a small town: an ancestry, a calling, a standing (commoner to prince), an
+origin and a perk drawn or chosen to fit them. From there you can:
+- take the town's jobs from its tally-board, hear of trouble in the country round, and follow one thing as your aim;
+- explore the old woods, and go down into the deep below; retreat, and come back changed by what you found;
+- talk with people painted as who they are, trade, rent a bed, and hire companions who have business of their own;
+- fight, with each blow, its odds and its cost on the page.
 
-The page draws two dresses of one engine: the painted page (mono) and the Spectrum. The terminal plays the same
-worlds.
+The page draws two dresses of one engine: the painted page and the Spectrum. The terminal plays the same worlds, and
+the serial *Westernesse* plays from the title page.
+
+## How the work is tracked
+
+[The registers](architecture/registers.md) hold what is wanted and what is broken: features as files in doc/features,
+defects in [the buglist](architecture/bugs.md), and closed rows in the record. Read what is current with:
+- `bun scripts/planning-views.ts`: the slice's P0/P1 gate and the active queue;
+- `hs verify --pure`: every met scenario's proof found, every ratchet held;
+- `bun scripts/reports.ts featureMap`: the capabilities, and what none of them covers yet;
+- `scripts/support health`: the health page, as above.
 
 ## What is not yet true
 
-- **The game is not yet fun** in the owner's play: the verdict above is the owner's, recorded in
-  [architecture/owner-verdicts.jsonl](architecture/owner-verdicts.jsonl).
+- **The game is not yet fun** in the owner's play: the verdict is the owner's, recorded in
+  [owner-verdicts.jsonl](architecture/owner-verdicts.jsonl).
 - **No human has accepted a build**, and no exit condition is human accepted.
-- **The performance targets are unmet:** a created character's start, the decision, the turn and the journey leg.
+- **A led life still meets too little:** few fights, few kinds of foe, and much ground crossed twice.
+- **Most spells answer nothing outside a fight.**
+- **The performance targets are unmet** but for an ordinary act in the browser.
 
 ## Where to try it
 

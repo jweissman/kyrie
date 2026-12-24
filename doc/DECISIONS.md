@@ -2031,6 +2031,11 @@ Source: asks/2026-12-28-arch-crit-crossing-twice.md. Adds to: DR-384, DR-385, DR
 "Just wanted to give permission to explore the title a bit and try to revamp it (and maybe the studio stabs too which seem a bit tired to me now)": the line set "vertical-rl" to the left of the name, the name "a 'royal stamp' or even … an edition of a pulp serial of some kind". The lead's calls, which can be taken back. The lookbook comes first, kept live from the checkout, since a title is found by eye and by many small changes. Then eleven titles side by side at both sizes, one kept, with the owner's word on them ("those look interesting as designs -- maybe we lose the corrugated stamp guttering"): an engraved plate straight to its edge, the game's wizard in the middle of its rays, the volume and the issue in its corners, the name under it at the plate's width, the line down its left side; the tower's sigil and the wizard's prism are gone. The stab is that title begun: the same wizard where he stands in the plate, the studio's name and the game's in a ring about him. The field of embers through both stays open (OR-7765, OR-9684). What stands holds: no light behind the title (DR-047), nothing that flashes, no Atlas colour as ornament.
 Source: asks/2026-12-28-title-as-an-edition.md. Adds to: DR-047, DR-389. Capability: IV-experience/title.feature, IV-experience/paintings.feature. Rows: OR-11137, OR-11138, OR-11139, OR-7765, OR-9684.
 
+### DR-400 · The bible says what stays true; the status page says what is true now · 2026-12-28 · active
+
+"Making sure status and the bible reflect to present conditions (or in the case of the bible, are changed to be more general in any case)". The lead's calls, which can be taken back. The bible names no mission, sprint, count, date or row; it changes when what is being built changes. How far each part has come is a table of the status page, and the news is written again at each landing batch. What it costs: a reader who wants the numbers opens a second page.
+Source: asks/2026-12-28-docs-and-a-general-bible.md. Adds to: DR-359. Capability: VI-platform/docs.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -5,49 +5,48 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 7 December 2026.**
+**As of 28 December 2026.**
 
-## The mission: M22 beta
+## The mission: M22 beta, being closed out
 
-Readiness is now read per gate (`scripts/support health`): M22-beta's exit at 3 of 7 conditions, the language track's
-Gate 0 met. The site is one channel, main at its root. The owner's governing question is unchanged: would a player
-willingly make a fifth expedition? Their last verdict of play is 2 of 10; their latest plays found the opening
-dull, the radio teleplays unlistenable, and the guidance wandering.
+The sprint ends on 4 January whatever its state
+([its page](architecture/mission-22/beta/sprint-2026-12-28-beta.md)). What closes beta is three blind runs in a row
+that pass above 60 of 100, and the first fifteen minutes clear of what breaks trust or play. The governing question is
+unchanged: would a player willingly make a fifth expedition?
 
-## What landed, 4 to 7 December
+## On main since 21 December
 
-About 45 commits on main, naming some thirty rows.
-- **Play:** the contested opening, the oubliette, drawn for new lives (OR-7750), with its allies led by gold and
-  Morrow a warrior again (OR-7728, 7729, 7763); two acts that lied mended (a yield told twice, a fight told won with
-  no blow, OR-7769); the gold one thread at a time and on through the adit (OR-7700, 7767); the first country and
-  town named in Common (OR-7704); the calling names in the emblems' sepia, things saying their use (OR-7708, 7709);
-  the home: Finnan's loft bought, its shelf, a companion waiting, the walk home told by what the trip met (OR-7713,
-  7792); every told line drawn at every width (OR-7795, 7797).
-- **The world and its books:** the encyclopedia on dark glass, wonders by kind, weapons by base, the Locatah a people
-  (OR-7782..7787); the world map earned only by a real map, the Spectrum drawing its own (OR-7813, 7814).
-- **Instruments:** generated files out of git, one ratchet ledger, a merge driver for the feature catalogue,
-  self-bootstrapping worktrees (#91, OR-7845, 7780); the module phases (#92) and the delta evaluator measured on real
-  workloads (#93: it replaces none of the caches; the cost is in rule wakes, projection and the frame); the start's
-  stages attributed and a kept country at 1.97 s (OR-7711, 7774); `Rules settle.` as an opt-in fixed point, with three
-  real rule bugs mended under the default (OR-7793); readiness by gate; the teleplay script and Westernesse Radio
-  (OR-7724); 22 of 59 adventures raised into scene scripts with every stable id kept (OR-7875).
-- **The record:** the asks kept one to a file (doc/architecture/mission-22/beta/asks), 66 rows filed from the
-  owner's notes on 6 December and 18 more on 7 December (OR-7935..7952); the mission folders folded.
+- **A life's beginning:** it opens on the road into its town, with a perk chosen last (OR-10895, OR-153). The oubliette
+  is for the perk that means it. A world made ahead is there at Play.
+- **The page:** a thing's acts, a lens, a bed and a camp are found from the one menu (OR-8539, OR-8543); the way the
+  story asks for is always on the page (OR-10860); on a phone nothing is read through a slot (OR-10890).
+- **Fights:** a threshold of two rows, a heavy blow that is gathered and can be answered, a fight easily won told in a
+  line (DR-378, DR-386).
+- **People:** painted sitters for whoever is met, chosen by calling and years (OR-10940), and *Westernesse* as a
+  programme on the title page and the set at Tethys.
+- **Exploring:** Explore draws a place or someone, never a blank (OR-8560); the floors below the makers' works are drawn
+  by shape (OR-10951).
+- **For authors:** r5's seven gaps closed: undertakings, stories drawn and begun in play, chains of generated things
+  written as data, conditions as roles, mistakes told at their lines.
+- **The platform:** the ways, the record of a command and the time a game keeps are each out of the campaign, beneath
+  it (OR-10374, OR-10487); kyr-lang stands behind its own contract (OR-10369).
+- **Marks:** what keeps an Atlas mark's promise is declared once, and read every night over every route (OR-10740,
+  OR-10748).
 
-## Waiting, not landed
+## Next to land
 
-- **hex-1210** (the world map off, aims kept in the hex, heal and rest marked with a cross and a moon): parked. With
-  the map off, an origin's errand across the hex is held but unreachable, and the gold stops on the green (13
-  walks). It waits on OR-7900, the reasons brought inside the hex.
-- **town-1210** (the antler tavern, the fading hero, the Wizard of the Wicks): its new lines break the dialogue prose
-  rules; a rewrite of lines, not of rules.
-- **pulp-1211**, carrying **open-1210** (the opening orchestrated: three matches against DC 25, the whisper, talk,
-  recruitment and a fight by acts 4 to 9; Morrow speaking his own threat; the spoken share 17% to 48%): three page
-  defects found on its contact sheet (the chandler's line in a prison, gold on a hopeless strike, a line cut at 390).
+One batch, in CI: led lives enter adventures (OR-8125); hard fights the company should win are led to, and what readies
+it comes first (DR-397, OR-11151); footpads who are someone; a perk for every trait of a person (DR-394); a thing's own
+page gone, its acts on the scene; the title as an engraved plate with its line down the side, and a lookbook that
+reloads as it is edited (DR-399); foes drawn from head to foot in a fight (OR-11132).
 
-## Next, when builders resume
+Behind it, each on a branch of its own: Morrow and the mill's cellar made one tense scene (OR-11019); roles that come of
+who a person is (OR-11095); more fights worth choosing (OR-11108); spells the world answers (OR-11101); stories as
+bricks with sockets (OR-11104); fewer walks led round again (OR-11102).
 
-1. OR-7900: the reasons across the hex brought inside it, so the map can go off (and hex-1210 land).
-2. The three waiting branches mended and landed.
-3. The owner's directions of 6 and 7 December: the story in the options, one resting scene, combat's energy,
-   victory points, build as role, nobles' retinues, and the world written by procgen (doc/architecture/mission-22/beta/asks).
+## After that
+
+1. Two blind runs on what lands, until three in a row pass (OR-9867).
+2. Where led lives run out of anything to follow (OR-11106), and the rest of the one-screen pages (OR-11130).
+3. On the platform, one crossing settled by the engine from its offer to its receipt (OR-8751, DR-398).
+4. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.

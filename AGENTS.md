@@ -64,6 +64,8 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   - **The buglist** (doc/architecture/bugs.md): defects only, each with priority, blocking row and capability.
   - **The record:** doc/architecture/record.md, one line per row no longer live (closed, duplicate, bankrupt), its full
     text at the archive tag; `bun scripts/register-archive.ts --apply` moves a qualifying closed row there.
+- **What is said where** (DR-400): the bible holds what stays true, with no count, date or row in it; what is true now is
+  STATUS.md, written again when a mission or a part's standing changes; what has landed is NEWS.md, at each landing batch.
 - **Decisions** are [doc/DECISIONS.md](doc/DECISIONS.md): an ask is saved verbatim in asks/ the same day, then
   distilled into a numbered entry; superseded entries stay, struck through.
 - **Every capability has a representative,** a met scenario whose spec passes. `bun scripts/features.ts census`
