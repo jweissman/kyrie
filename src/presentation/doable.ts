@@ -42,6 +42,9 @@ export interface Row {
   // leave that out, its price and its time. Every client says it: the runner had dropped it, and a blind player read
   // "Buy from Soveliss — 7 coin" and found Hugh had the lantern (OR-687).
   note?: string;
+  // The spell cast for it, by whom and what it spends (Choice.cast), of a row that does it: among the four, said
+  // beside it in place of why it is led (FourWords).
+  cast?: string;
   // A journey set out on from the map, not drawn in the rest (DoableJourneys: JourneyFold's, the runner's alone till
   // MT-18).
   map?: true;
@@ -367,6 +370,7 @@ export class Doable {
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       ...asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
+      ...c?.cast ? { cast: c.cast } : {},
       ...at.parents?.get(id) && !at.opening
         ? { within: at.parents.get(id)! } : {} }, legal = at.legal ?? new Set<string>();
     const kids = c?.children ?? [];
@@ -392,7 +396,9 @@ export class Doable {
       const thing = id.endsWith('#look') ? /^Look at (.+)$/.exec(full)?.[1] : undefined;
       const said = thing ? ThingTitle.of(thing, one.label) : one.label;
       const named = said === one.label ? {} : { short: one.label };
-      return this.made({ ...base, label: said, ...named, does: one.does, ...went, only: true }, legal);
+      // And what is said beside it, where a spell is cast for it.
+      const { cast, note } = one, spell = cast ? { cast, ...note ? { note } : {} } : {};
+      return this.made({ ...base, label: said, ...named, ...spell, does: one.does, ...went, only: true }, legal);
     }
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);
   }

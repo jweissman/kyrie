@@ -1,8 +1,11 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, type Operator, type Predicate, ModuleWriter, ItemNames } from 'kyr-lang';
+import { EntityIndex, type Operator, ModuleWriter, ItemNames } from 'kyr-lang';
+import { SkillAsks } from '../campaign/skill-asks';
+import { SpellActs } from '../campaign/spell-act';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import { ActionPresentation, type PublicChoice } from './action-presentation';
 import { SkillSources } from './skill-sources';
+import { SpellWords } from './spell-words';
 import { PlayerRevision } from './player-revision';
 
 // A choice the company could make with a skill it lacks: the skill, and anything else that would do instead (a crowbar,
@@ -13,69 +16,20 @@ export interface Wanting {
   thing?: boolean;
   // Where the skill is to be had, as the page says it: "Bertilak, at the shrine, sells a glossary of the old script."
   had?: string;
+  // Who of the company knows a spell that answers it and cannot cast it now (SpellWords), "you" for the one who plays.
+  knower?: string;
 }
-interface Call { kind: 'call'; name: string; args: string[] }
-// Which schemas name a skill outright, and which ask for whatever a thing or a way needs.
-interface Shape { named: Map<string, Set<string>>; needing: Set<string> }
 // Who does each skilled choice, and what a skill the company lacks would open.
 interface Read { uses: Map<string, string[]>; wanting: Wanting[] }
 // How the company's skills bear on what it can do here: which skill each choice relies on (and so who does it),
 // and what the company could do if anyone in it had a skill it lacks, read from the same legal commands in a world
 // that differs by that one skill. Nothing is assumed about any particular skill or place.
 export class SkillReading {
-  // The skills a schema names outright (capable(actor, lore)), and the schemas that ask for whatever a thing or a
-  // way needs (equippedFor, meets): a change that needs lockwork, a way that needs climbing.
-  private static calls(p: Predicate | undefined, out: Call[] = []): Call[] {
-    if (!p) { return out; }
-    const node = p as unknown as { kind: string; name?: string; args?: string[]; left?: Predicate; right?: Predicate;
-      value?: Predicate };
-    if (node.kind === 'call' && node.name) { out.push(node as Call); }
-    if (node.kind === 'and' || node.kind === 'or') { this.calls(node.left, out); this.calls(node.right, out); }
-    if (node.kind === 'not') { this.calls(node.value, out); }
-    return out;
-  }
-  // Read once for a module's actions (and again if they grow), not for every screen.
-  private static readonly shapes = new WeakMap<readonly Operator[], { length: number; shape: Shape }>();
-  private static shape(campaign: CampaignView): Shape {
-    const actions = campaign.module.actions, kept = this.shapes.get(actions);
-    if (kept?.length === actions.length) { return kept.shape; }
-    const shape = this.shaped(campaign);
-    this.shapes.set(actions, { length: actions.length, shape });
-    return shape;
-  }
-  private static shaped(campaign: CampaignView): Shape {
-    const named = new Map<string, Set<string>>(), needing = new Set<string>();
-    for (const a of campaign.module.actions) {
-      const params = new Set((a.parameters ?? []).map(p => p.name));
-      for (const c of this.calls(a.requires)) {
-        if (c.name === 'capable' && c.args[1] && !params.has(c.args[1])) {
-          (named.get(c.args[1]) ?? named.set(c.args[1], new Set()).get(c.args[1])!).add(a.id);
-        }
-        if (['equippedFor', 'meets'].includes(c.name) && a.id !== 'go') { needing.add(a.id); }
-      }
-    }
-    return { named, needing };
-  }
   // The module's skills, by its entities' index: every entity of the world had been gone through for them, three times
   // a screen (OR-863).
   private static capabilities(campaign: CampaignView) { return EntityIndex.of(campaign.module.entities).typed('capability'); }
   private static has(campaign: CampaignView, actor: string, skill: string): boolean {
     return campaign.world.test(ModuleWriter.call('capable', actor, skill));
-  }
-  // The things at the company's place, the ways out of it and what is on or guards them, and their changes.
-  // Read by each relation's index, not by going through every fact the world holds.
-  private static near(campaign: CampaignView, actor: string): Set<string> {
-    const world = campaign.world, here = world.one('at', actor);
-    if (here === undefined) { return new Set(); }
-    const ways = new Set(this.firsts(world, 'connects', here));
-    const things = new Set([...this.firsts(world, 'at', here),
-      ...[...ways].flatMap(w => [...this.firsts(world, 'on', w), ...this.firsts(world, 'guards', w)])]);
-    const changes = [...things].flatMap(t => this.firsts(world, 'changeOf', t));
-    return new Set([...ways, ...things, ...changes]);
-  }
-  // Whatever stands in a relation to this one (on(?, way)).
-  private static firsts(world: CampaignView['world'], name: string, second: string): string[] {
-    return world.relatedTo(name, second).map(r => r.args[0]!);
   }
   // Kept for the player's revision it was read in (PlayerRevision; a content key of the world, which sorts every fact,
   // had cost a screen tens of milliseconds).
@@ -86,7 +40,7 @@ export class SkillReading {
     const world = campaign.world, actor = campaign.playerActor;
     const uses = new Map<string, string[]>(), wanting: Wanting[] = [];
     if (!actor) { return { uses, wanting }; }
-    const { named, needing } = this.shape(campaign);
+    const { named, needing } = SkillAsks.of(campaign.module);
     const live = campaign.readout, you = live.partyIds[0];
     const creatures = live.creatures.filter(c => live.partyIds.includes(c.id));
     const needs = world.related('needs');
@@ -103,9 +57,9 @@ export class SkillReading {
       if (by.length) { uses.set(op.id, by); }
     }
     // What a skill nobody has would open here: the schemas that could ask for it, in a world where the company has it.
-    // Only needs of what is near the company count: the things here, the ways out, and what stands on them.
-    const legal = new Set(PlayerRevision.of(campaign).offered.map(a => a.id)), near = this.near(campaign, actor);
-    const nearNeeds = needs.filter(r => near.has(r.args[0]!));
+    // One a spell of theirs answers is offered already, with its cast (SpellAnswers), and wants nothing.
+    const legal = new Set(PlayerRevision.of(campaign).offered.flatMap(a => [a.id, SpellActs.act(a)]));
+    const nearNeeds = SkillAsks.needs(world, actor);
     const lacking = [...this.capabilities(campaign).filter(e => !this.has(campaign, actor, e.id))
       .map(skill => ({ skill, only: new Set([...named.get(skill.id) ?? [],
         ...nearNeeds.some(r => r.args[1] === skill.id) ? needing : []]) })), ...this.things(campaign, actor, nearNeeds)
@@ -124,8 +78,9 @@ export class SkillReading {
       for (const row of ActionPresentation.choices(opened, campaign.schemaList)) {
         const or = this.instead(campaign, row.action, needs).filter(n => n !== skill.name);
         const had = 'thing' in skill ? undefined : SkillSources.where(campaign, skill.id);
+        const knower = 'thing' in skill ? undefined : SpellWords.unready(campaign, creatures, skill.id);
         wanting.push({ ...row, skill: skill.id, name: skill.name, or, ...'thing' in skill ? { thing: true } : {},
-          ...had ? { had } : {} });
+          ...had ? { had } : {}, ...knower ? { knower } : {} });
       }
     }
     // One choice wanting a skill or a thing is told once, by the first that opens it (the skill, with the thing as

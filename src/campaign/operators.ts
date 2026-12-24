@@ -11,6 +11,7 @@ import { HostTransitions } from './host-transitions';
 import { SchemaFamilies } from './schema-families';
 import { OperatorTables } from './operator-tables';
 import { PreconditionRest } from './precondition-rest';
+import { SpellActs } from './spell-act';
 
 type Actors = readonly Pick<CampaignActor, 'id' | 'actions' | 'allActions'>[];
 type Binding = Record<string, string>;
@@ -49,6 +50,9 @@ export class Operators {
   get(id: string): Operator | undefined {
     const made = this.recall(id);
     if (made) { return made; }
+    // One a spell is cast for (SpellActs): the act itself, with its cast.
+    const spell = SpellActs.read(id), act = spell && this.get(spell.act);
+    if (spell) { return act && SpellActs.of(act, spell.cast); }
     const plain = this.schemas.get(id);
     if (plain) { return plain.parameters?.length ? undefined : plain; }
     const match = /^([^()]+)\((.*)\)$/.exec(id);

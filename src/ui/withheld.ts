@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Row } from '../presentation/grouping-types';
 import { SkillReading, type Wanting } from '../presentation/skill-reading';
+import { SpellWords } from '../presentation/spell-words';
 import { CoinReading } from '../presentation/coin-reading';
 import { RefusalReading, FullReading } from '../presentation/refusal-reading';
 
@@ -17,7 +18,7 @@ export class Withheld {
   static rows(campaign: CampaignView, rows: readonly Row[]): Row[] {
     const reading = SkillReading.read(campaign);
     return [...rows.map(r => ({ ...r, choice: { ...r.choice },
-      ...(reading.uses.has(r.action.id) ? { by: reading.uses.get(r.action.id)! } : {}) })),
+      ...(reading.uses.has(r.action.id) ? { by: reading.uses.get(r.action.id)! } : {}), ...this.cast(campaign, r) })),
     ...reading.wanting.map(w => ({ choice: { ...w.choice, time: w.choice.time ?? 1 }, action: w.action,
       wanting: this.wanting(w) })),
     ...CoinReading.read(campaign, Withheld.browsed)
@@ -27,10 +28,17 @@ export class Withheld {
     ...FullReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
       wanting: FullReading.said(campaign) }))];
   }
+  // Of an act a spell is cast for (SpellAnswers), its cast: who casts what, and what it spends.
+  private static cast(campaign: CampaignView, r: Row): Pick<Row, 'cast'> {
+    const cast = SpellWords.aside(campaign, r.action);
+    return cast ? { cast } : {};
+  }
   // "Can use it now", not "has": a bard senseless after a fight had been said not to have persuasion (round 8, N).
   static wanting(w: Wanting): string {
     if (w.thing) { return `Needs ${[w.name, ...w.or].join(' or ')}, and the company has none.`; }
-    return w.or.length ? `Needs ${w.name.toLowerCase()} or ${w.or.join(' or ')}, and the company has neither.`
-      : `Needs ${w.name.toLowerCase()}: no one in the company can use it now.${w.had ? ` ${w.had}` : ''}`;
+    // A spell for it, known and not ready to cast, is said before where else the skill is to be had.
+    const known = w.knower ? ` ${w.knower === 'you' ? 'You know' : `${w.knower} knows`} a spell for this; it is not ready.` : '';
+    return w.or.length ? `Needs ${w.name.toLowerCase()} or ${w.or.join(' or ')}, and the company has neither.${known}`
+      : `Needs ${w.name.toLowerCase()}: no one in the company can use it now.${known}${w.had ? ` ${w.had}` : ''}`;
   }
 }

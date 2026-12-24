@@ -1,5 +1,6 @@
 import { Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
   from 'kyr-lang';
+import { SpellActs } from './spell-act';
 
 // The host's acts run through Kyr's transition IR
 // (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28) §5 and §19, step 8;
@@ -67,7 +68,10 @@ export class HostTransitions {
   // Operator's changes applied. One done by a check commits the means its outcome took (the host made the check); one
   // that may be broken off and is done by none commits through its transition as its watch ends (ended). Refused at
   // commit, it was offered against another world: an error, as an act the campaign cannot find is.
+  // One a spell is tried for (SpellActs: Knock at a lock) is done with a skill nobody has, which its transition would
+  // refuse: its Operator's changes, as it was offered.
   static apply(world: World, action: Operator, schema: Operator | undefined, success: boolean): World {
+    if (SpellActs.cast(action)?.tried) { return world.apply(success ? action.success : action.failure); }
     if (!action.resolve && Transitions.watch(action)?.until) { return this.ended(world, action, success); }
     const t = schema && (success || schema.resolve) ? this.of(schema) : undefined;
     const invocation = t && this.invocation(action);

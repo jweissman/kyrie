@@ -17,11 +17,16 @@ export interface FourAt { glance?: Glance; screen?: Screen; menu: Menu }
 export class FourWords {
   // The engine's four, each in the words it is led with: a look that holds one act is that act, in its words, not the
   // thing's name (MT-18: "a wax tablet in a wooden case" for "Read the strokes on the wax tablet"); a talk led for a
-  // question is what Doable calls it.
+  // question is what Doable calls it. One a spell is cast for says the cast beside it, in place of why it is led.
   static offered(at: FourAt): Promoted[] | undefined {
     const { glance: g, screen } = at, four = this.engine(g);
     return four && g && screen
-      ? four.map(a => ({ ...a, label: this.called(Doable.one(g, screen, a.choice, a.command), a) })) : undefined;
+      ? four.map(a => this.worded(Doable.one(g, screen, a.choice, a.command), a)) : undefined;
+  }
+  private static worded(row: Row, a: Promoted): Promoted {
+    const said: Promoted = { ...a, label: this.called(row, a) };
+    if (row.cast) { said.note = row.cast; delete said.aimSaid; }
+    return said;
   }
   private static called(row: Row, a: Promoted): string { return row.called ?? (row.only ? row.label : a.label); }
   private static engine(g: Glance | undefined): Promoted[] | undefined {
