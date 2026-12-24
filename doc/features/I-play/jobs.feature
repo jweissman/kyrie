@@ -91,7 +91,7 @@ Feature: Jobs, debts and payoffs
       sixteen town aims was handed out. The walks cannot establish the appeal of the first fifteen minutes.
       28 December (enter-1228, OR-8125): the town's first word after the barrow now draws eleven led lives of twelve into
       an adventure by their second or third expedition and the twelfth on her fourth, where one hero of nine had been
-      by the hundredth move. They fare less well inside: of the twelve, in 160 moves, three are at last led with
+      by the hundredth move. They fare less well inside: of the twelve, in 160 moves, two are at last led with
       nothing and one is led round (OR-10840, OR-10841), and the four of the Lull follow no aim for a third of their
       turns (OR-10842). Cold play has still to say whether a player wants it.
     How: relates US-04 (handed-out aims kill or loot), FH-03 (origin errands lose momentum)

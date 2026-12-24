@@ -7,7 +7,7 @@ import kept from '../ratchets.json';
 // hero warrior, thief and mage and a commoner, each followed by the page's leads alone, and whether each is drawn into
 // an adventure of the hex within a hundred and twenty moves: gone into, a place of its own stood in
 // (AdventureCensus.inside), not its way in alone. The first hour is the barrow's, and the town leads on from the first
-// homecoming. Eleven are in one by their 78th move, on their second or third expedition; s0's thief at her 104th, on
+// homecoming. Eleven are in one by their 55th move, on their second or third expedition; s0's thief at her 108th, on
 // her fourth: she keeps to the barrow's crown, the aim she took up at its door, while the barrow is open to her.
 // The adventures entered on a seed are held by a ratchet that only rises.
 // Read before the town led from the homecoming (28 December, enter-1228): of the nine heroes one was in an adventure by

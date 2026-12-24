@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Pursuit } from '../../src/session/pursuit';
 import { Undertakings } from '../../src/presentation/undertakings';
 
 // An aim met is said to be met, and the aim that what it found opened is followed on into, its way gold (OR-10865). At
@@ -42,6 +43,23 @@ describe('an aim met', () => {
     expect(told(t)).toEqual(['Your aim is met.']);
     // And nothing is gold, which the page says (OR-9649: nothing gold and nothing said, the old stones' aim held).
     expect([t.gold, t.glance.continuance]).toEqual([[], { kind: 'frontier', said: expect.stringMatching(/^No aim is followed/) }]);
+  });
+  // The town's word to an adventure held, and the company in the town: which of the two comes next is the player's, and
+  // the page offers the word. A mage of four hit points, home with her errand done, had been sent on for the aim it
+  // taught her of, back down the barrow, and died there (OR-8125). Out of the town the aim it opened is followed still.
+  it('is followed on into no other in the town, where its word to an adventure is held', async () => {
+    const led = (within: string) => `Module region "the country" {
+      Place streamhold "Streamhold" is settlement at 2, 0.
+      ${shaft.replace('is room at 0, 0 outdoors', `is room${within} at 0, 0 outdoors`)}
+      Objective gate_lull_lead_asking when true toward lane "Ask on {lane} about the Lull.".
+    }`;
+    const after = async (within: string) => {
+      const t = await Tiny.start(led(within), { horizon: ['belongings'] });
+      Pursuit.follow(t.campaign, 'region__gone');
+      await t.perform('take_item(region__pin,region__member_party_1)');
+      return Undertakings.followed(t.campaign)?.id;
+    };
+    expect([await after(' within streamhold'), await after('')]).toEqual([undefined, 'region__bring']);
   });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);

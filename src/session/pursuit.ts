@@ -1,8 +1,10 @@
+import { EntityIndex } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
+import { CompanyRecall } from '../presentation/company-recall';
 import { ContestedOpening } from '../process';
 import { RegionIds } from '../region-ids';
 
@@ -71,7 +73,11 @@ export class Pursuit {
       // Or the one aim that what it taught opened (OR-10865: the sister's pin found, and what she went down for told by
       // it, the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses).
       const led = RegionIds.leadTo(followed), come = led && arisen.find(o => Undertakings.story(o.id) === led);
-      const next = part.length === 1 ? part[0] : (come || lone) ?? Undertakings.opened(campaign, followed, arisen);
+      // Not in the town whose word to an adventure is held: which of the two is the player's to choose, and the page
+      // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
+      // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).
+      const next = part.length === 1 ? part[0] : (come || lone)
+        ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen));
       const aside = (kept?.aside ?? []).filter(a => now.has(a));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
@@ -81,6 +87,12 @@ export class Pursuit {
       if (!next) { delete current.following; if (aside.length && !led) { current.resume = aside; } return; }
       current.following = { id: next.id, chosen: true, ...aside.length ? { aside } : {} };
     }
+  }
+  // Whether the town's word to an adventure is held (held: the aims held, by id), and the company in a town, where
+  // whoever knows more of it is to be asked.
+  private static told(campaign: Campaign, held: ReadonlySet<string>): boolean {
+    const here = Knowing.here(campaign), { byId } = EntityIndex.of(campaign.module.entities);
+    return !!here && !!CompanyRecall.town(byId, here) && [...held].some(id => !!RegionIds.leadTo(id));
   }
   // Back to the aim last set aside, once the command that ended the one chosen over it has ended, where that aim has a
   // step now; one beyond the company where it stands is passed over (the first quarter hour's gold walks: the Hall's
