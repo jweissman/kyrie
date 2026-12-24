@@ -155,6 +155,17 @@ export class FightFit {
         ...edged ? [`a border about a foe's row or its picture: ${who}`] : []];
     }));
   }
+  // The hand's rows not wholly in view as the fight is first drawn: cut at the foot of the box that scrolls them. Six
+  // foes against four had left a phone's fourth row half under the fold, an empty line kept below it (OR-11132).
+  static async hand(page: Page): Promise<string[]> {
+    return page.evaluate(() => [...document.querySelectorAll('.fight .hand-menu > *')].flatMap(e => {
+      let box = e.parentElement;
+      while (box && !['auto', 'scroll'].includes(getComputedStyle(box).overflowY)) { box = box.parentElement; }
+      const r = e.getBoundingClientRect(), foot = Math.min(innerHeight, box?.getBoundingClientRect().bottom ?? innerHeight);
+      return r.height && r.bottom > foot + 1
+        ? [`a row under the hand's fold by ${Math.round(r.bottom - foot)}: ${(e.textContent ?? '').trim().slice(0, 30)}`] : [];
+    }));
+  }
   // The cards' sizes, foe and friend: one box for both sides (the owner, 29 November).
   static async sizes(page: Page): Promise<string[]> {
     return page.evaluate(() => [...new Set([...document.querySelectorAll('.fight .fighter')]

@@ -80,7 +80,7 @@ describe('a fight that fits its window', () => {
       if (size !== 'normal') { return; }
       // Every foe in view as first drawn, on a phone as on a desk (OR-11132): six stand two and two over the hand.
       faults.push(...(await FightFit.scrolled(page)).map(f => `${at}: ${f}`));
-      if (width < 900) { return; }
+      if (width < 900) { faults.push(...(await FightFit.hand(page)).map(f => `${at}: ${f}`)); return; }
       const sizes = await FightFit.sizes(page), gap = await FightFit.gap(page);
       if (sizes.length !== 1) { faults.push(`${at}: cards of ${sizes.length} sizes (${sizes.join(' ')})`); }
       if (gap > 72) { faults.push(`${at}: ${gap} px of the field's track past its cards`); }

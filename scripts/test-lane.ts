@@ -4,7 +4,7 @@
 // `rest`, everything else; `all`, the full suite, which CI runs nightly; `branch`, the full suite but the night's own
 // (test/lanes.json's night), which a run asked for on a branch runs; `browser`, the browser specs;
 // `images`, the specs that read the image bytes in assets/ (named *-images.test.ts), which CI's images job alone runs,
-// on a full checkout, every other job and a builder's worktree being without assets/ (tools/worktree.sh);
+// on a full checkout, every other job and a builder's worktree being without assets/ (scripts/machine/worktree.sh);
 // `quarantine`, the specs held out of all of them (test/quarantine.json), run only by the optional quarantine workflow.
 // The adventures' own specs (test/adventures.test.ts) are in none of them: scripts/test-adventures.sh shards them.
 //   bun scripts/test-lane.ts push|rest|all|branch|browser|images|quarantine [--sum]

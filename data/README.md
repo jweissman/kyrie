@@ -11,6 +11,10 @@ a campaign composes modules and binds their roles.
 | `campaigns/` | `*.campaign.json`: which modules are installed, in what order, how their roles are bound, and the default company. `companies.json`: the ready companies | Composition only; no content. |
 | `sites/`, `situations/` | The generator's library: a reusable problem with roles (someone caught below, a brood in a hollow, an unquiet tower, a den in the wild) and the sites some of them need | Local to an installation. A situation must install in at least two settings. |
 | `scenarios/`, `kits/`, `frameworks/` | How the world assembler places situations and kits in a generated region: what each needs, where it fits, how word of it travels | Global. |
+| `adventures/`, `goings-on/`, `openings/` | The hand-written stories: whole adventures, what goes on in a town, and the openings a perk or a country may begin a life in | Each local to its installation. |
+| `origins/`, `standing/`, `career/` | Whoever is played: the errand a life begins with, their station and what comes of it, and what a career gives | Global. |
+| `voice/`, `editorial/`, `serial/`, `arcana/` | How things are said and to whom; what the prose lint and the offices of editing hold; the serial *Westernesse*'s scripts; the faces of the cards | Global. |
+| `paintings/` | Which picture stands for which thing, creature, room or sitter, and the emblems drawn as glyphs | Global. The pictures themselves are `assets/`. |
 | `generation/`, `assembly/` | DEEM tables and templates by domain, and the assembler's own vocabulary | Global. |
 | `sources/orsino/` | The Orsino registry snapshot, Kyr's feature judgements and the adaptation ledger | Provenance only. Nothing at runtime reads it. |
 

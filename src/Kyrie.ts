@@ -7,10 +7,10 @@ import { Realiser, type RealiserDomain } from './ports/realiser';
 import { PresentationResources, type WorldReadings } from './ports/presentation-resources';
 
 // Kyrie, the composition root (OR-8326; doc/design/kyrie-front-door-2026-12-12.md (archived: docs-prune-2026-12-28)
-// §1–3): above everything, the
-// setting's modules included, and imported only by the roots (bin/kyrie, the browser's worker and pages, the
-// preload the scripts and specs run under), never by shared code (test/small/kyrie-imports). Its boot does, once and
-// in order, what every root had done by its own side-effect imports, each its own subset:
+// §1–3): above everything, the setting's modules included, and imported only by the roots (bin/kyrie, the browser's
+// worker and pages, the preload the scripts and specs run under), never by shared code (the import lint:
+// scripts/layers.ts). Its boot does, once and in order, what every root had done by its own side-effect imports, each
+// its own subset:
 //   the configuration, read from the environment once (Config: never as a module loads);
 //   the setting's parts given the runtime (SettingInstall: SettingPort, the presentation's tables, the canon's
 //   ontology);

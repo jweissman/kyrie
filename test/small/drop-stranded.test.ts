@@ -38,8 +38,9 @@ describe('a drop into ground with no way out', () => {
     const spider = `Person spider "the spider" at pit { Role "a spider". Species spider. Numbers 1. Level 1. Temperament ambush. Lair pit. }
   ${DeepSounds.lines({ site: 's', levels: [], links: [{ id: 'chute', a: 'top', b: 'pit', kind: 'shaft', name: 'the chute',
     minutes: 2 }] }, { id: 'spider', room: 'pit', temperament: 'ambush' }).join('\n')}`;
-    const horizon = ['probing', 'belongings', 'inhabitants', 'canon'];
-    expect(chute(await Tiny.start(shaft(`${aim}\n  ${back}`), { party, horizon })).length).toBe(1);
-    expect(chute(await Tiny.start(shaft(`${aim}\n  ${back}\n  ${spider}`), { party, horizon }))).toEqual([]);
+    const inhabited = { party, horizon: ['probing', 'belongings', 'inhabitants', 'canon'] };
+    const led = async (more: string[]) => chute(await Tiny.start(shaft([aim, back, ...more].join('\n  ')), inhabited));
+    expect((await led([])).length).toBe(1);
+    expect(await led([spider])).toEqual([]);
   });
 });

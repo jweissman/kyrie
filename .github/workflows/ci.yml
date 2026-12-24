@@ -122,7 +122,7 @@ jobs:
         run: KYRIE_SMALL_PART=${{ matrix.part }}/2 bun run test:small
   # The specs that read the images themselves (the images lane, *-images.test.ts: the paintings in assets/bg against
   # data/paintings/sources.json, the company's sheets in assets/pcs against their cuts), on the one checkout that has
-  # assets/. Every other job, and a builder's worktree (tools/worktree.sh), is without it (the owner, 25 November).
+  # assets/. Every other job, and a builder's worktree (scripts/machine/worktree.sh), is without it (the owner, 25 November).
   images:
     name: the images
     runs-on: ubuntu-latest

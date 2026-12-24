@@ -62,7 +62,7 @@ describe('how the aim followed goes on', () => {
       { horizon: ['probing', 'inhabitants', 'canon'] });
     t.follow('in');
     expect(t.glance.acts[0]).toMatchObject({ command: 'go(t__track,t__door)', marks: [{ kind: 'fight', ask: true,
-      said: expect.stringContaining('by the look of it, what is in there is more than you can take') }, { kind: 'lurks' }] });
+      said: expect.stringMatching(/by the look of it, what is in there is more than you can take/i) }, { kind: 'lurks' }] });
   });
   // A drop with no coming back, what is beyond the company lying in wait below it, is never gold, looked down first or
   // not: the aim to find a deep's bottom had been gold down an ore pass, feet first (talirawe's warrior; OR-11099). One
