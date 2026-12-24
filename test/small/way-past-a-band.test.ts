@@ -114,6 +114,23 @@ describe('the one way home past a band the company met there', () => {
     expect(t.glance.acts[0]!.marks).toEqual([]);
     expect(t.glance.need).not.toContain(out);
   });
+  // An aim for the town, its one way held: never the first way in the list instead, in among another band met there. On
+  // s4 a warrior bringing Osbert Tolley up, the rats in the drift between her and the town, was led to the ore pass,
+  // where the goblins were, and from there back, round and round (AimContinuity.guarded, OR-10852).
+  it('is what leads where the aim is home and the only other way been by goes in among another band', async () => {
+    const pass = `${rook('cellar')}
+      Place pass "the ore pass" is room at 3, 1 underground 1 down.
+      Passage chute "a chute" is path between pass and vault.
+      Person crow "the crow-master" at pass { Role "a reaver". Ancestry human. Calling warrior. Level 8.
+        Temperament territorial. Lair pass. }
+      Objective home when not at(party, green) toward green "Get home.".`;
+    const t = Below.hurt(await Below.under(cellars({ keeper: false }).replace('Passage road', `${pass}\n  Passage road`),
+      'yard', 'cellar', 'vault', 'pass', 'vault'));
+    await t.follow('home');
+    expect(Below.led(t)).toEqual(['To the cellar']);
+    expect(t.gold).toEqual([]);
+    expect(t.glance.need).toContain('The way out is by the cellar, where Captain Rook is.');
+  });
 });
 describe('the one way to a light past such a band', () => {
   it('is led plain where the aim\'s gold would go in, marked, and said', async () => {

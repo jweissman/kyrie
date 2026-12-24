@@ -28,7 +28,7 @@ import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
 import { SnareRound } from './snare-round';
-import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts';
+import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts'; import { Processes } from '../process';
 import { CompanySenses } from './company-senses';
 import type { AimStand } from './aim-stand';
 
@@ -153,6 +153,16 @@ export class AimContinuity {
       return { acts, continuance: { kind: 'frontier', said: `${retry.label.split(' · ')[0]}: that try did not come off.`
         + ' Another may, or more hands.' } };
     }
+    // Whom it is pursued toward is here, and waits for an answer to what they asked: nothing else is said to them until
+    // they have it (Affordances.opened), so that answering is the aim's step, gold as the way to them was (OR-10846:
+    // the gold had come to Finnan's house for word of the cloth and stopped at his door, "Nothing here bears on your
+    // aim now", for he had asked what brought the company up to the woods).
+    const about = Processes.of(campaign, Undertakings.followed(campaign)!).about;
+    const owed = cands.find(c => c.kind === 'talk' && !c.held && c.whys.includes('answer') && about.has(c.subject ?? ''));
+    if (owed) {
+      const who = CompanySenses.label(campaign, owed.subject!);
+      return this.gilded(acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`);
+    }
     // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
     // letters are read): never "nothing here opens it".
     const tried = PlayerFrame.of(campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
@@ -187,23 +197,26 @@ export class AimContinuity {
     gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
     const { screen, guard, gold, back } = at;
     const name = EntityIndex.of(campaign.module.entities).byId.get(guard.room)?.name;
-    const acts = gold && back ? this.guarded(at.acts, gold, { cands: at.cands, exit: back.id, screen })
+    const acts = gold && back ? this.guarded(campaign, at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
     return { acts, continuance: { kind: 'frontier',
       said: Guarded.said(back ? back.way ?? back.name : name ?? guard.room, guard.keeper,
         Guarded.many(campaign, guard.keeper)), need: true } };
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
-  // The four without the way into a keeper beyond the company; where that leaves nothing, the way back the company came
-  // in by, plain, out toward the town (OR-411: the son at Windtower's door, led in and out again); and where the way in
-  // is the only way there is (the well-chamber's), that way plain.
-  private static guarded(acts: Promoted[], gold: Promoted,
+  // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out
+  // toward the town (OR-411: the son at Windtower's door, led in and out again); and where that is the way in itself,
+  // the only way there is (the well-chamber's), that way plain. With no way home known, a way been by with no danger
+  // marked on it: the first in the list had led a warrior bringing Osbert Tolley up in among the goblins at the ore
+  // pass, for the rats were in the drift, and the ore pass led her back, round and round (s4, OR-8125).
+  private static guarded(campaign: CampaignView, acts: Promoted[], gold: Promoted,
     at: { cands: Candidate[]; exit: string; screen: Screen }): Promoted[] {
     const { cands, exit, screen } = at, rest = acts.filter(a => a !== gold);
     if (rest.length) { return rest; }
     const visited = new Set(screen.exits.filter(e => e.visited && !e.blocked && e.id !== exit).map(e => e.id));
-    const home = cands.find(c => c.exit && visited.has(c.exit) && ['way', 'travel'].includes(c.kind));
-    return home ? [AimBesides.plain(Promotion.gild(home))] : [AimBesides.plain(gold)];
+    const home = this.homeward(campaign, cands) ?? cands.find(c => !!c.exit && visited.has(c.exit)
+      && ['way', 'travel'].includes(c.kind) && !c.marks.some(m => this.grave.includes(m.kind)));
+    return [AimBesides.plain(home && home.exit !== exit ? Promotion.gild(home) : gold)];
   }
   // What leads besides the aim, where its place is shut to the company: never its ways, which go on toward what is
   // shut (thorn's walk, the vault's keeper beyond the company: the way toward the vault had led on, plain, the
