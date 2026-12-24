@@ -30,11 +30,13 @@ Scene {
   pages = page? (separator page)*
   // Before any page, World Kyr of the whole file (fences) and comments.
   lead = (blank | comment | fence)*
-  // The whole file's: its id, cast, place, when, tags (key: value, a line each).
+  // The whole file's: its id, cast, place, when, tags (key: value, a line each; a line set in below one goes on with
+  // it, or is one of its list: FrontMatter).
   front = dashes lineEnd frontEntries
   frontEntries = frontEntry+ dashes lineEnd
-  frontEntry = ~dashes sp* key frontValue
+  frontEntry = ~dashes key frontValue frontMore*
   frontValue = sp* ":" text lineEnd
+  frontMore = ~dashes sp+ ~nl text lineEnd
   key = letter (alnum | "_" | "-")*
   dashes = "---" sp*
   separator = dashes lineEnd

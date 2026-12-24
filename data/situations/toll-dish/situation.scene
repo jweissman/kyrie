@@ -4,9 +4,15 @@ title: The toll-dish
 order: situation
 stakes: livelihood
 unclocked: the farms have ground elsewhere for years, and will until somebody looks at the dish
-bound: home (the house, a place), keeper (the keeper), near (somebody in the town, or nobody)
+bound:
+  home: the house, a place
+  keeper: the keeper
+  near: somebody in the town, or nobody
 flags: rimFound, rimCut, dishPraised, dishLeft
-facts: dish told ({keeper} keeps one dish from every sack ground. The farms say it is too much.), rim off ({keeper}'s dish had a second rim on it. It is off, and the carts are going back.), dish fair (Strangers looked over {keeper}'s dish and called it fair. No cart has gone there since.)
+facts:
+  dish told: {keeper} keeps one dish from every sack ground. The farms say it is too much.
+  rim off: {keeper}'s dish had a second rim on it. It is off, and the carts are going back.
+  dish fair: Strangers looked over {keeper}'s dish and called it fair. No cart has gone there since.
 ---
 // The farms bring no corn to a mill whose toll-dish takes too much, and the one who keeps it does not know that a
 // second rim was soldered on (OR-10482). Shown it, they cut it off; told the dish is fair, they pay for the lie.

@@ -4,9 +4,14 @@ title: The other scarf
 order: complication
 stakes: belonging
 unclocked: the scarf hangs there until somebody speaks of it
-bound: home (the house, a place), against (whoever stands in the way), aside (stands aside, a mark)
+bound:
+  home: the house, a place
+  against: whoever stands in the way
+  aside: stands aside, a mark
 flags: shown, burnt
-facts: scarves hung (On market days {against} walks out to {home} to see {their against} sister.), scarf burnt (Strangers took five coins from {against} to say nothing of {their against} sister.)
+facts:
+  scarves hung: On market days {against} walks out to {home} to see {their against} sister.
+  scarf burnt: Strangers took five coins from {against} to say nothing of {their against} sister.
 ---
 // From Quittance's Mark-Forger, whose hunter had a sister with a false plate over her own door: whoever stands in the
 // way has kin on the other side of it.
