@@ -90,8 +90,10 @@ describe('the road home, on the warrior\'s route', () => {
         instead: { 34: JSON.stringify({ act: 'camp(region__t174)' }), 35: JSON.stringify({ act: 'camp(region__t174)' }) } }));
   }, 180000);
   it('leads out of the Wardens\' gatehouse toward the reeve, and to her at the landing', () => {
-    // Step 48, the claim followed in the gatehouse: the way out to the sea-bank, gold on the page, is led.
-    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['go(gate__gate_door,gate__bank)']]);
+    // Step 48, the claim followed in the gatehouse: the way out toward her, gold on the page, is led; as far as one
+    // walk over the town's ground they have been goes since OR-11102 (AimStride), to Gatesend's green, where it had
+    // been the first of that walk's steps, out to the sea-bank.
+    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_green']]);
     // Step 52, come to the landing (one later for the stop at Gatesend): the claim itself, said to the reeve.
     expect([at[52]!.at, at[52]!.led]).toEqual(['region__s1_green', ['gate__claim_whole']]);
     // And says no need of another aim's there: the corn-store's padlock is nothing to the claim (GR-11).

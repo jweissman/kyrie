@@ -159,7 +159,8 @@ export class AimContinuity {
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     if (safe) {
       const walk = AimStride.of(screen, world.ways, { step: safe, cands: eligible, grave: this.grave });
-      return this.gilded(acts, walk ?? safe);
+      // Never the walk's first step beside the walk: the great hall, on the way to the forecourt, was led plain too.
+      return this.gilded(walk ? acts.filter(a => a.choice !== safe.choice) : acts, walk ?? safe);
     }
     // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
     const grave = acting[0] ?? eligible.find(c => c.whys.includes('advance') && this.risks(campaign, screen, c));

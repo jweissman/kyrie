@@ -38,6 +38,8 @@ describe('the gold over walked ground', () => {
   it('is one walk about the town as far as it goes, by the name of where it goes, and then the next way on', async () => {
     const t = await led([...there, ...back]);
     expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__stones', 'To the fallen stones']]);
+    // Nor its first step beside it, which would be the same way led twice.
+    expect(t.glance.acts.map(a => a.exit)).not.toContain('exit:t__green');
     await t.perform(t.gold[0]!.command!);
     expect([t.where(), t.gold.map(a => a.exit)]).toEqual(['t__stones', ['exit:t__stair']]);
   });
