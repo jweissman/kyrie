@@ -33,7 +33,7 @@ export class ChoiceWording {
     const resolve = action.resolve, world = campaign.world;
     // A hazard is risked on the way to somewhere, and says where (the command stays the trap and who goes first).
     const to = action.schema === 'risk' && world.module.entities.find(e => e.id === action.bindings?.destination);
-    if (to) { name = name.replace(/^Risk (.+?); /, `Risk $1 on the way to ${ObservationText.known(world, to)}; `); }
+    if (to) { name = name.replace(/^Risk (.+?)(; |$)/, `Risk $1 on the way to ${ObservationText.known(world, to)}$2`); }
     if (resolve?.name === 'purchase') { name += ` · ${world.number(ModuleWriter.call('price', resolve.args[0]!))} coin`; }
     // And what any other act takes from the purse, by what it does: an offering what its shrine asks, a bed, a
     // healing, a lesson, a toll. "Take a bed and supper from Warryn" had taken three coin unsaid (OR-694, cold play

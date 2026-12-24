@@ -16,7 +16,7 @@ import { AimWords } from './aim-words';
 import { Agency } from '../campaign/agency';
 import { ActionTime } from '../time';
 import { ChoiceWording } from './choice-wording';
-import { Masked } from './masked';
+import { Masked, type Unnamed } from './masked'; import { RowPerson } from './row-person';
 import { Frozen } from '../frozen'; import { Costs } from '../costs'; import { Chronicle } from './chronicle';
 import { CompanyKnowledge } from './company-knowledge';
 import { CompanyMap } from './company-map'; import { Undertakings } from './undertakings';
@@ -144,7 +144,7 @@ export class PlayerView {
   }
   private static list(campaign: CampaignView, offered: readonly Operator[]) {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
-    const here = ChoiceWording.here(campaign);
+    const here = ChoiceWording.here(campaign), you = RowPerson.you(campaign);
     // Nothing can be done to someone the company does not see.
     const seen = world.module.seen ? offered.filter(a => this.sees(world, actor, a)) : offered;
     const visible = OwnWords.unasked(world.module, seen);
@@ -152,11 +152,14 @@ export class PlayerView {
     const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {
       row.choice.time = ActionTime.of(row.action, world);
       // A measure its label says ("Ask {healer} for {service}, {fee(service)} coin") is said by what it is bound to.
-      row.choice.name = PlayerView.measured(world, row.choice.name, row.action.bindings);
       // Choices are grounded with every name; a place the company has not learned is said as it is seen, someone known
       // as something while that holds as that (the Book of Faces' BOF-01: "Talk to Tibb" beside "an old man").
-      row.choice.name = Masked.choice(world, row.choice.name, row.action.bindings, unnamed);
-      row.choice.name = ChoiceWording.word(campaign, row.action, { name: row.choice.name, ...here ? { here } : {} });
+      const yours = RowPerson.name(campaign, row.action, you), at = { unnamed, ...here ? { here } : {} };
+      row.choice.name = PlayerView.worded(campaign, row.action, row.choice.name, at);
+      if (yours !== undefined) {
+        row.choice.keyed = row.choice.name;
+        row.choice.name = PlayerView.worded(campaign, row.action, yours, at);
+      }
       // No row reaches a client with a slot unfilled (OR-9895): one that would is pruned, and counted (PlayCensus.row).
       if (PlayerView.slot.test(row.choice.name)) { throw new Error(`Unfilled slot in a row: ${row.choice.name}`); }
       const fee = ChoiceWording.costs(world, row.action, campaign.playerActor);
@@ -171,6 +174,12 @@ export class PlayerView {
     const said = new Set<string>();
     return rows.filter(row => { const key = this.alike(world, row); return !said.has(key) && !!said.add(key); });
   }
+  private static worded(campaign: CampaignView, action: Operator, name: string,
+    { unnamed, here }: { unnamed: readonly Unnamed[]; here?: string }): string {
+    const { world } = campaign, known = this.measured(world, name, action.bindings);
+    return ChoiceWording.word(campaign, action, { name: Masked.choice(world, known, action.bindings, unnamed),
+      ...here ? { here } : {} });
+  }
   // A measure an act's words say ("Ask {healer} for {service}, {fee(service)} coin"), said by what it is bound to: the
   // one way every row and every telling of an act names it (OR-9895: the story's entry for a healing taken twice had
   // kept "{fee(service)} coin", named by the act's own words where its row was no longer offered).
@@ -178,11 +187,11 @@ export class PlayerView {
   static measured(world: World, name: string, bindings: Record<string, string> | undefined): string {
     return /\{[^}]*\(/.test(name) ? ObservationText.render(name, world, false, bindings ?? {}) : name;
   }
-  private static alike(world: World, row: { action: Operator; choice: { name: string } }): string {
+  private static alike(world: World, row: { action: Operator; choice: { name: string; keyed?: string } }): string {
     const types = EntityIndex.of(world.module.entities).byId;
     const what = Object.entries(row.action.bindings ?? {}).filter(([, v]) => types.get(v)?.type !== 'member')
       .map(([k, v]) => `${k}=${world.one('itemKind', v) ?? v}`);
-    return `${row.action.schema}|${row.choice.name}|${what.join(',')}`;
+    return `${row.action.schema}|${row.choice.keyed ?? row.choice.name}|${what.join(',')}`;
   }
   private static sees(world: World, actor: string, action: Operator): boolean {
     const seen = world.module.seen ?? {};

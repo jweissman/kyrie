@@ -29,7 +29,7 @@ export class ZxSides {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
     // A fight ended has no turn to name (its outcome is the winning side's id, "fighters", never words to show: the
     // painted page names none either); the log says how it ended.
-    const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}'s turn` : `${combat.actorName} acts`;
+    const turn = combat.whose ?? '';
     const rows = s.pending ? [] : ZxTree.rows(app, app.menu.sections, { path, go });
     return <ZxScreen.View parts={{ kind: 'fight', id: `fight:${combat.turn}:${combat.exchanges.length}:${path.join('/')}`,
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the

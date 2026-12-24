@@ -72,7 +72,7 @@ export class PressOn {
   // bite that does two or three: cold round A1, OR-1851). The halt is the same in each: what is possible is asked.
   private static peril(battle: Battle, f: Readonly<Fighter>,
     at: { threat: { heaviest: number; by: string }; name: (f: { id: string; name: string }) => string }): string {
-    const by = battle.view.combatants.find(x => x.id === at.threat.by)!, who = at.name(f);
+    const by = battle.view.combatants.find(x => x.id === at.threat.by)!, who = f.id === battle.view.you ? 'You' : at.name(f);
     if (!Peril.material(battle, f, Peril.aimed(battle, f))) {
       return `${who} would fall only if every blow coming landed hard.`;
     }

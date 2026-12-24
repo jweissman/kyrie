@@ -144,7 +144,7 @@ Module ombra "The Book of Faces" {
     Result "He looks at what you have, and at you, and for the first time he takes his hand off the scale. 'In by the roof, down by the wall, out by the same, and not a bell,' says Slee. 'In forty years I've had it done twice.' He gets up, which he does not do, and puts out a very clean hand. 'You are a Hand,' he says. 'The name is Pale Sparrow, and it is yours, and you may say it in any pocket in Ombra, and it will be known. You may not say it to the Watch.' It is the first time anyone in Ombra has given you a name that is not a mask.".
   }
   Relation th_hands_name(group).
-  Action th_slee_lesson(actor: group, who: member, site: place) "Have {who} shown the Hands' third trick by Slee" with th_slee {
+  Action th_slee_lesson(actor: group, who: member, site: place) "Have Slee show {who} the Hands' third trick" with th_slee {
     Requires memberOf(who, actor) and th_hands_name(actor) and not th_lesson_given(actor).
     Time 3.
     Resolve endow(who, dexterity, by_one).

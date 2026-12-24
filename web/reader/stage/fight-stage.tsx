@@ -52,7 +52,7 @@ export class FightStage {
     const first = mark?.first ?? true;
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
     // over").
-    const turn = combat.outcome ? '' : combat.ours ? `${combat.actorName}’s turn` : `${combat.actorName} acts`;
+    const turn = Typography.curl(combat.whose ?? '');
     Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
     // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
     // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed

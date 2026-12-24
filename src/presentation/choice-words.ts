@@ -12,7 +12,8 @@ export class ChoiceWords {
   static readonly unfolds: ReadonlySet<string> = new Set(['buy', 'buy_goods', 'buy_item', 'train_member',
     'prepare_spell', 'raise_quality', 'learn_skill', 'learn_spell', 'take_feat', 'take_perk']);
   static joined(label: string, rest: string): string {
-    const article = /^(A|An|The|Some) /.test(rest);
+    if (!rest) { return label; }
+    const article = /^(A|An|The|Some|You) /.test(rest);
     return `${label}${this.runs(label, rest) ? ' ' : ' — '}${article ? `${rest.charAt(0).toLowerCase()}${rest.slice(1)}` : rest}`;
   }
   // Whether the words run on into the act's own, else stand apart from them by a dash (see Act.apart).

@@ -200,6 +200,10 @@ export class Operators {
     }
     return op;
   }
+  // A grounded act's name in other words of its schema's (ActionSchemas.reworded).
+  reworded(schema: Operator, words: string, bindings: Binding, out: string): string {
+    return ActionSchemas.reworded({ schema, words, bindings, labels: this.labels }, out);
+  }
   // An action made before, kept as the latest made.
   private recall(id: string): Operator | undefined {
     const op = this.made.get(id);

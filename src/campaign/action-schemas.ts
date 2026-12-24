@@ -163,6 +163,15 @@ export class ActionSchemas {
       ...(action.resolve ? { resolve: this.call(action.resolve, bindings) } : {}),
       ...(action.duration ? { duration: this.value(action.duration, bindings) } : {}) };
   }
+  // A grounded act called in other words of its own (its template's places filled as its name's are), or, where they
+  // name none of its places, those it is told apart by less anyone left out (RowPerson: the one who plays).
+  static reworded(at: { schema: Operator; words: string; bindings: Record<string, string>;
+    labels: Map<string, string> }, out: string): string {
+    const { schema, words, bindings, labels } = at;
+    if (schema.speaker || this.placeholders(schema.name).length) { return this.label(words, bindings, labels); }
+    const apart = this.named(schema, bindings, labels, out);
+    return apart ? `${words} (${apart})` : this.label(words, bindings, labels);
+  }
   // A label with its parameters named as the company knows them.
   private static label(text: string, bindings: Record<string, string>, labels: Map<string, string>): string {
     return this.pronouns(text, bindings, labels).replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g,
@@ -178,9 +187,11 @@ export class ActionSchemas {
   // A label that names none of its parameters is told apart by what they are bound to, by name, less the actor and
   // where it stands: the site, or a place it requires the actor to be at, is where the company already is, so it
   // tells nothing apart ("Sleep in your own room", never "(the loft over Finnan's house)": OR-7798).
-  private static named(action: Operator, bindings: Record<string, string>, labels: Map<string, string>): string {
+  private static named(action: Operator, bindings: Record<string, string>, labels: Map<string, string>,
+    out?: string): string {
     const stood = this.stood(action.requires);
-    return (action.parameters ?? []).filter(p => p.name !== 'actor' && p.name !== 'site' && !stood.has(p.name))
+    return (action.parameters ?? []).filter(p => p.name !== 'actor' && p.name !== 'site' && !stood.has(p.name)
+      && (out === undefined || bindings[p.name] !== out))
       .map(p => labels.get(bindings[p.name]!) ?? bindings[p.name]).join(', ');
   }
   // The parameters a requirement puts the actor at, in its conjunction (at(actor, keptroom)).

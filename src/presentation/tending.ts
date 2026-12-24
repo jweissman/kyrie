@@ -1,8 +1,11 @@
 import { Content } from '../content';
 import { ItemUses } from './item-uses';
+import { RowPerson } from './row-person';
 import type { Choice } from './choice-list';
 import type { Act, Screen } from './screen-types';
 
+// A way to mend someone: what is done and who of the company does it (none, where the company does), and its row.
+interface Means { recipient: string; what: string; by?: { id: string; name: string }; choice: Choice }
 // Whoever of the company is hurt, or has something on them a remedy lifts, can be tended where the company stands:
 // under their name, each spell and each thing carried that would mend them, said by who would do it. Play 9's bard
 // came out of a fight at half her strength, the herbs in the pack's book and the cleric's cure on her sheet, and
@@ -10,29 +13,32 @@ import type { Act, Screen } from './screen-types';
 // light laid on someone is not tending.
 export class Tending {
   static choices(screen: Screen): Choice[] {
-    const means = new Map<string, Choice[]>();
+    const means = new Map<string, Means[]>();
     // And the company's own (a binding of wounds, done by the company: care.kyr's bind_wounds).
     for (const leaf of this.leaves([...screen.party.flatMap(m => m.acts), ...screen.items.flatMap(i => i.acts),
       ...screen.camp.filter(a => this.binds(a)), ...screen.unplaced.filter(a => this.binds(a))])) {
       const mend = this.mend(leaf, screen);
-      if (mend && !means.get(mend.recipient)?.some(c => c.label === mend.choice.label)) {
-        means.set(mend.recipient, [...means.get(mend.recipient) ?? [], mend.choice]);
+      if (mend && !means.get(mend.recipient)?.some(c => c.choice.label === mend.choice.label)) {
+        means.set(mend.recipient, [...means.get(mend.recipient) ?? [], mend]);
       }
     }
-    return screen.party.filter(m => m.ref && means.has(m.ref)).map(m => this.tend(m, means.get(m.ref!)!));
+    return screen.party.filter(m => m.ref && means.has(m.ref)).map(m => this.tend(screen, m, means.get(m.ref!)!));
   }
   // Tend someone: with one way to, that way itself, said as it is done (a fold of one had opened out of sight, and
   // "Tend Aldith" was pressed twice, opening it and closing it, with nothing tended and nothing said: cold play 9,
   // GR-16); with several, the ways under their name. None that can be done now: shut, saying why.
-  private static tend(m: Screen['party'][number], ways: Choice[]): Choice {
+  // By the player on themselves, by them on another, by another, each said so ("Tend yourself: use the salve", "Tend
+  // Hugh: cast Cure", "Tend Hugh: cast Cure, by Gareth", "Let Gareth tend you: cast Cure").
+  private static tend(screen: Screen, m: Screen['party'][number], means: Means[]): Choice {
+    const ways = means.map(x => x.choice), whom = RowPerson.is(screen, m.id) ? 'yourself' : m.name;
     const open = ways.filter(c => !c.disabled), shut = open.length ? {} : { disabled: ways[0]!.disabled! };
-    const [one] = ways;
-    if (ways.length === 1 && one) {
-      const [who, what] = one.label.includes(': ') ? one.label.split(/: (.*)/s) : [undefined, one.label.toLowerCase()];
-      return { ...one, id: `mend:${m.id}`, label: `Tend ${m.name}: ${what}${who && who !== m.name ? `, by ${who}` : ''}`,
-        note: this.state(m) };
+    const [one] = means;
+    if (means.length === 1 && one) {
+      const by = one.by && one.by.id !== m.id && !RowPerson.is(screen, one.by.id) ? one.by.name : undefined;
+      const label = by && whom !== m.name ? `Let ${by} tend you: ${one.what}` : `Tend ${whom}: ${one.what}${by ? `, by ${by}` : ''}`;
+      return { ...one.choice, id: `mend:${m.id}`, label, note: this.state(m) };
     }
-    return { id: `mend:${m.id}`, label: `Tend ${m.name}`, tone: 'company' as const, note: this.state(m), children: ways,
+    return { id: `mend:${m.id}`, label: `Tend ${whom}`, tone: 'company' as const, note: this.state(m), children: ways,
       ...shut };
   }
   // How they are: their hit points against their whole, and what is on them.
@@ -45,7 +51,7 @@ export class Tending {
   }
   // A spell cast on them (field_spell(caster, technique, recipient)), or a thing used on them (use_item(dose,
   // recipient)), that heals or lifts something.
-  private static mend(act: Act, screen: Screen): { recipient: string; choice: Choice } | undefined {
+  private static mend(act: Act, screen: Screen): Means | undefined {
     const bound = this.bind(act);
     if (bound) { return bound; }
     const [, kind, args = ''] = /^(field_spell|use_item)\((.*)\)$/.exec(act.command!) ?? [];
@@ -54,19 +60,20 @@ export class Tending {
     const spelt = spell ? Content.abilities.find(a => a.id === parts[1]) : undefined;
     const mends = spell ? ItemUses.mends(spelt) : !!item?.mends;
     if (!kind || !recipient || !mends) { return undefined; }
-    const who = spell ? screen.party.find(m => m.ref === parts[0])?.name : item?.ownerName;
+    const by = spell ? screen.party.find(m => m.ref === parts[0]) : { id: item!.owner, name: item!.ownerName };
+    if (!by) { return undefined; }
     const what = spell ? `cast ${spelt!.name}` : `use ${this.thing(item!.name)}`;
-    return { recipient, choice: { id: `mend:${act.command!}`, label: `${who}: ${what}`, tone: spell ? 'spell' : 'item',
+    return { recipient, by, what, choice: { id: `mend:${act.command!}`, label: RowPerson.does(screen, by, what), tone: spell ? 'spell' : 'item',
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
   // One fallen and not dead has their wounds bound (care.kyr's bind_wounds(actor, fallen_one)): no cure reaches the
   // senseless, but this does, and it is the one tending they can have (OR-6020: "Tend Wenna" offered, and nothing for
   // Thea, down beside her).
-  private static bind(act: Act): { recipient: string; choice: Choice } | undefined {
+  private static bind(act: Act): Means | undefined {
     const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
-    return { recipient, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
+    return { recipient, what: this.binding.toLowerCase(), choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
       command: act.command!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }

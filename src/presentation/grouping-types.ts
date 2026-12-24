@@ -13,7 +13,7 @@ import type { Creature } from '../creature';
 export type Slot = 'exit' | 'target' | 'item' | 'member' | 'camp';
 export interface Rule {
   slot: Slot; param?: string; path: string[]; passage?: Passage; via?: string; risk?: boolean;
-  also?: { param: string; path: string[] };
+  also?: { param: string; path: string[]; yours?: string[] };
   // Whether doing it is going by the way (a walk, a journey), not something done at it.
   moves?: boolean;
   // The binding whose own account (a spell's) is what the choice means, rather than the action's description.
@@ -25,6 +25,10 @@ export interface Rule {
   alone?: string; aloneOnWay?: string;
   // The binding who does it, said beside the choice rather than in it ("using the Abbess's Eye", by Elen).
   doer?: string;
+  // Its path where the one who plays stands in it as whom it is done to or by, and where they have come alone
+  // (OR-10997): its id is made of the other all the same. {self} is "yourself" of what they do, "you" of what a
+  // companion does.
+  yours?: string[]; lone?: string[];
   // The binding it is done in place of (a spell prepared in place of another: see Act.instead).
   instead?: string;
 }
@@ -50,6 +54,8 @@ export interface GroupingContext {
   hands?: Map<string, string>; bearer?: (member: string) => number;
   // One who has come alone does everything themselves: who would do a thing is not said ("A torch · Ilse").
   solo?: boolean;
+  // Who of the company is the one who plays, by their member id (RowPerson.you): "you" in a row, or left out of it.
+  you?: string;
   // The world as it is, by which a choice is reckoned as long as the clock will reckon it (ActionTime): a step through
   // a door is a minute, not ten.
   world?: World;

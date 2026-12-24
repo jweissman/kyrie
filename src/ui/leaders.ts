@@ -41,6 +41,6 @@ export class Leaders {
   // What the act says, whoever goes first.
   private static unnamed(r: Row, context: Pick<GroupingContext, 'names'>): string {
     const victim = r.action.bindings!.victim!, name = context.names.get(victim) ?? victim;
-    return r.choice.name.split(name).join('');
+    return (r.choice.keyed ?? r.choice.name).split(name).join('');
   }
 }

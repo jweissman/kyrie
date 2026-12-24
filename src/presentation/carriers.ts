@@ -90,11 +90,13 @@ export class Carriers {
   // Who takes what is picked up, by the last of its rule's path and its rule and thing: the one hand it is offered to
   // (see hands), said beside it, not in it; none said where one has come alone. False where this is another hand's.
   static handed(last: string | undefined, key: string, { b, context }: Filling,
-    at: { path: string[]; leaf: Partial<Act> }): boolean {
+    at: { paths: string[][]; leaf: Partial<Act> }): boolean {
     if (last?.startsWith('for {recipient}') && b.recipient && context.hands?.has(key)) {
       if (context.hands.get(key) !== b.recipient) { return false; }
-      at.path.pop(); if (!context.solo) { at.leaf.by = [context.names.get(b.recipient) ?? b.recipient]; }
-    } else if (context.solo && last === 'for {recipient}') { at.path.pop(); }
+      for (const p of at.paths) { p.pop(); }
+      const other = !context.solo && b.recipient !== context.you;
+      if (other) { at.leaf.by = [context.names.get(b.recipient) ?? b.recipient]; }
+    } else if (context.solo && last === 'for {recipient}') { for (const p of at.paths) { p.pop(); } }
     return true;
   }
 }

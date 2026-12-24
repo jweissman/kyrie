@@ -25,6 +25,8 @@ export class ChoiceIds {
   static key(siblings: readonly { label: string }[], label: string): string {
     return `${siblings.filter(s => s.label === label).length}:${label}`;
   }
+  // The words a key was made of, whatever its row is said as (RowPerson).
+  static words(key: string): string { return key.slice(key.indexOf(':') + 1); }
   // An id read without its numbers: what an id kept by position before (company/4:Read …) and its stable form
   // (company/0:Read …) both say.
   static bare(id: string): string { return id.replace(/(^|\/)\d+:/g, '$1'); }

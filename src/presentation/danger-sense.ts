@@ -511,7 +511,7 @@ export class DangerSense {
       || b.base.level - a.base.level || b.state.experience - a.state.experience)[0]!;
     // Alone, the one who could fall is you, and no one would get you up (a lone warrior took on hobs reckoned only
     // "someone could fall", and died).
-    const frail = ours.length === 1 || fight.mortal ? 'you' : ours.find(c => c.id === fight.frail)?.name;
+    const frail = ours.length === 1 || fight.mortal || fight.frail === ours[0]!.id ? 'you' : ours.find(c => c.id === fight.frail)?.name;
     // Likely only at three in four or better: a company told it would likely beat Morrow won seven fights in ten, and
     // lost the one it fought (OR-10020); under that, the doubt is said.
     // And where the fights played to the most still sit across that line, likely only at its doubt's worse side.
@@ -533,7 +533,7 @@ export class DangerSense {
     // meets the foe as it is.
     const told = said[danger] + (fight.held && (danger === 'slight' || danger === 'fair')
       ? `, so long as you keep ${one ? 'them' : them} ${this.keeping[fight.held] ?? 'from fighting back'}` : '');
-    return { danger, text: (ours.length > 1 ? `${judge.name} reckons ${told}.`
+    return { danger, text: (judge.id !== ours[0]!.id ? `${judge.name} reckons ${told}.`
       : `${told.charAt(0).toUpperCase()}${told.slice(1)}.`) + this.grind(fight, them)
       + (DangerSense.grave.has(danger) ? '' : this.mends(fight, one ?? (people ? 'They' : 'It'))),
     ...fight.mortal ? { mortal: true } : {}, odds: this.odds(danger, likely, grave),

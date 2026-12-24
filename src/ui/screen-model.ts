@@ -20,6 +20,7 @@ import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; i
 import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
 import { DangerSense } from '../presentation/danger-sense'; import { WayPast } from '../presentation/way-past';
+import { RowPerson } from '../presentation/row-person';
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
@@ -86,7 +87,7 @@ export class ScreenModel {
     const grouped = ChoiceGrouping.group(Withheld.rows(campaign, frame.rows), { present, names, prices, passageOf, fees,
       tell: ScreenModel.tell, news: knowing.news(frame.rows), bearer,
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
-      ...view.party.length === 1 ? { solo: true } : {},
+      ...view.party.length === 1 ? { solo: true } : {}, ...RowPerson.of(campaign),
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
       holder: Carriers.holder.bind(Carriers, campaign), past: WayPast.met.bind(WayPast, campaign),
       odds: ChoiceWording.of.bind(ChoiceWording, campaign),
@@ -268,7 +269,7 @@ export class ScreenModel {
   // its own is put out where it is not wanted, and keeps what is left of it (FieldUse.advance): a torch said to have
   // "10 minutes left" in daylight, and after a night's sleep, read as burning on (play 7).
   private static light(view: PlayerSnapshot, items: ItemRow[], unlit: boolean): { light?: string } {
-    const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => `${m.name}'s ${this.burning[c]}`
+    const lit = view.party.flatMap(m => m.conditions.filter(c => this.burning[c]).map(c => `${m === view.party[0] ? 'your' : `${m.name}'s`} ${this.burning[c]}`
       + `${c !== 'lit' && !unlit ? ', ready for the dark' : ''}${m.lasting?.[c] ? `${c !== 'lit' && !unlit ? ' with' : ','} `
         + `${FictionalTime.spoken(m.lasting[c])} left` : ''}`)).concat(unlit ? items.flatMap(i => i.shines ?? []) : []);
     if (!lit.length && !unlit) { return {}; }
@@ -463,7 +464,7 @@ export class ScreenModel {
         description: d.description, ...plate ? { plate } : {},
         owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, this.lights(d.use)),
         ...(this.lights(d.use) ? { light: true } : {}), ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
-        ...d.charm?.gives?.includes('light') ? { shines: `${c.name}'s ${d.name.replace(/^the /i, '')}` } : {},
+        ...d.charm?.gives?.includes('light') ? { shines: `${c.id === state.partyIds[0] ? 'your' : `${c.name}'s`} ${d.name.replace(/^the /i, '')}` } : {},
         acts, ...kept ? { kept } : {}, ...points ? { points } : {} };
     }));
   }

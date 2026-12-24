@@ -34,7 +34,7 @@ export class Marks {
     if (!exit?.harm) { return ''; }
     const n = Math.round(exit.harm), weakest = screen.party.filter(m => m.hp > 0).sort((a, b) => a.hp - b.hp)[0];
     const said = `If it goes off: about ${n} harm to whoever goes first.`;
-    return weakest && n >= weakest.hp ? `${said} ${weakest.name} has ${weakest.hp} left: it could kill.` : said;
+    return weakest && n >= weakest.hp ? `${said} ${weakest === screen.party[0] ? 'You have' : `${weakest.name} has`} ${weakest.hp} left: it could kill.` : said;
   }
   // Every mark one choice carries, the gravest first.
   static of(c: Choice, s: Section, here: Here): Mark[] {

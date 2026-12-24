@@ -7,6 +7,9 @@ export interface PublicChoice {
   interaction?: 'inventory' | 'training' | 'spell' | 'door' | 'search';
   id: string; name: string; time: number; encounter: boolean;
   description?: string; speaker?: string; category?: string; targets?: string[]; movement?: ExitDefinition;
+  // Its words with everyone by name, where the one who plays stands in it (RowPerson): what its row's id is made of,
+  // and what alike rows are known by, whoever plays.
+  keyed?: string;
   // What doing it takes from the purse (ChoiceWording.costs): a talk opened never says it as it opens (OR-9890).
   fee?: number;
   // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it

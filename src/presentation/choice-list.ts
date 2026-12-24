@@ -1,6 +1,6 @@
 import { FightPace } from './fight-pace';
 import { ChoiceKind } from './choice-kind';
-import type { Act, CombatScreen, ExitRow, ItemRow, MemberRow, Screen, TargetRow, Transition } from './screen-types';
+import type { Act, CombatScreen, ExitRow, ItemRow, Screen, TargetRow, Transition } from './screen-types';
 import { Patience } from './patience'; import { Tending } from './tending'; import { Marks } from './marks';
 import type { Press } from './press'; import { Counted } from '../counted'; import { OutOf } from './out-of';
 import { SpellSchools } from './spell-schools'; import { ChoicePrice } from './choice-price';
@@ -9,6 +9,7 @@ import { ChoiceWords } from './choice-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
 import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
+import { RowPerson } from './row-person';
 
 export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' | 'member' | 'ability' | 'spell';
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
@@ -116,7 +117,7 @@ export class ChoiceList {
       // "light a your torch").
       const name = /^(the|a|an|your) /i.test(i.name) ? i.name.toLowerCase() : /^[A-Z]\w*'s /.test(i.name) ? i.name
         : `a ${i.name.toLowerCase()}`;
-      return own?.command ? [{ id: `light:${i.id}`, label: `${i.ownerName}: light ${name}`, tone: 'item' as const,
+      return own?.command ? [{ id: `light:${i.id}`, label: RowPerson.does(screen, { id: i.owner, name: i.ownerName }, `light ${name}`), tone: 'item' as const,
         command: own.command, about: i.description }] : [];
     }).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n), this.castLight(screen));
   }
@@ -132,7 +133,7 @@ export class ChoiceList {
   private static castLight(screen: Screen): Choice[] {
     return screen.party.flatMap(m => m.acts.filter(a => a.light).flatMap((a): Choice[] => {
       const can = [a, ...a.children ?? []].find(x => x.command && !x.disabled);
-      return can ? [{ id: `light:${m.id}:${a.key}`, label: `${m.name}: cast ${a.label}`, tone: 'spell',
+      return can ? [{ id: `light:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${a.label}`), tone: 'spell',
         command: can.command!, ...a.about ? { about: a.about } : {}, ...SpellSchools.field(can.targets) }] : [];
     }));
   }
@@ -142,7 +143,7 @@ export class ChoiceList {
     return screen.party.flatMap(m => m.acts.filter(a => ['Advance', 'Prepare spells'].includes(a.label))
       .sort((a, b) => a.label.localeCompare(b.label))
       .map(a => this.scored(ChoiceWords.called(this.choice(a, `${a.label === 'Advance' ? 'advance' : 'prepare'}:${m.id}`, 'spell'),
-        `${m.name}: ${a.label.toLowerCase()}`), m)));
+        RowPerson.does(screen, m, a.label.toLowerCase())), m)));
   }
   // A quality to raise says what it is now and what it would be.
   private static scored(c: Choice, m: Screen['party'][number]): Choice {
@@ -345,11 +346,11 @@ export class ChoiceList {
     return [
       ...PackAlight.owners(screen).map(owner => {
         const items = PackAlight.carried(screen, owner);
-        return { id: `pack:${owner}`, title: `${PackAlight.whose(screen, owner)} carries`, tone: 'item' as const, glyph: '○',
+        return { id: `pack:${owner}`, title: RowPerson.is(screen, owner) ? 'You carry' : `${PackAlight.whose(screen, owner)} carries`, tone: 'item' as const, glyph: '○',
           choices: [...PackAlight.rows(screen, owner),
             ...Counted.together(items, i => i.kept ?? i.slot ?? '').map(({ item, count }) => this.item(item, count))] };
       }),
-      ...this.tending(screen.party),
+      ...this.tending(screen),
     ];
   }
   // Alike things are one row ("Eight torches"), and what is done with it is done with one of them.
@@ -360,17 +361,17 @@ export class ChoiceList {
       ...(note ? { note } : {}) };
     return i.acts.length ? { ...base, children: this.flatten(i.acts, i.id, 'item') } : base;
   }
-  private static tending(party: MemberRow[]): Section[] {
-    const tenders = party.filter(m => m.acts.length);
+  private static tending(screen: Pick<Screen, 'party'>): Section[] {
+    const tenders = screen.party.filter(m => m.acts.length);
     if (!tenders.length) { return []; }
     return [{ id: 'tend', title: 'Tend the company', tone: 'member', glyph: '✚',
       choices: tenders.flatMap(m => this.flatten(m.acts, `tend:${m.id}`, 'member')
-        .map(c => ({ ...c, label: Tending.whom(c.label, m.name) }))) }];
+        .map(c => RowPerson.is(screen, m.id) ? c : { ...c, label: Tending.whom(c.label, m.name) })) }];
   }
   static party(screen: Screen): Section[] {
     return [{ id: 'party', title: 'The company', tone: 'member', glyph: '☺', choices: screen.party.map(m => ({
       id: m.id, label: m.name, tone: 'member' as const, note: `${m.line} · level ${m.level}`,
-      ...(m.hp ? {} : { about: `${m.name} is down.` }),
+      ...(m.hp ? {} : { about: RowPerson.is(screen, m.id) ? 'You are down.' : `${m.name} is down.` }),
       ...(m.acts.length ? { children: this.flatten(m.acts, m.id, 'member') } : {}) })) }];
   }
   // The acting companion's options in the order a player reaches for them: strike, abilities, spells, then defend,
@@ -434,13 +435,13 @@ export class ChoiceList {
     // With only one possible target there is nothing to choose: the choice names it and acts at once.
     if (a.targets.length === 1) {
       const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against].filter(Boolean).join(' · ');
-      return { ...base, label: `${a.name} → ${t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
+      return { ...base, label: `${a.name} → ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
       const f = fighters.find(x => x.id === t.id);
       const note = [this.odds(t.odds), f && `${f.hp}/${f.maxHp}`, ...new Set(f?.statuses ?? []), t.against]
         .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: t.name, tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
+      return { id: `ability:${a.id}/${t.id}`, label: this.upper(RowPerson.aimed(c, t.id) ?? t.name), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
     }) };
   }
   // A blow's chance as people put it: "1 in 4", "2 in 3", "almost always".

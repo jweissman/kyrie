@@ -53,6 +53,7 @@ export class CombatModel {
         { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id), yielded: yielded.has(f.id) }));
     const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
+      ...state.you ? { you: state.you } : {}, ...state.outcome ? {} : { whose: this.whose(state, actor?.name ?? '', ours) },
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
       // A creature by its kind's painting (a summoned hawk, a den's wolves), as one of the company by their portrait.
       foes,
@@ -82,7 +83,7 @@ export class CombatModel {
       // Who is still to act this round: not those who have fallen since it began (play 8's "then the second of the
       // risen dead", down).
       order: (state.order ?? []).filter((id, i) => !i || state.combatants.some(f => f.id === id && f.hp > 0))
-        .map(id => this.name(state, id)),
+        .map(id => id === state.you ? 'You' : this.name(state, id)),
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
@@ -107,7 +108,7 @@ export class CombatModel {
   // What the fight cost each of the company, from its record (FightChange), never a client's memory of how they stood.
   private static cost(events: readonly CombatEvent[], state: BattleState): string[] {
     const ours = state.combatants.filter(f => f.team === 'fighters'), changed = FightChange.of(events, ours);
-    return ours.map(f => FightChange.cost(changed.get(f.id)!, f));
+    return ours.map(f => FightChange.cost(changed.get(f.id)!, f.id === state.you ? { ...f, name: 'You' } : f));
   }
   // Who an exchange hurt, and whether heavily: a quarter of their health or more at a blow, or felled (OR-3052); and
   // whether it felled them.
@@ -231,7 +232,7 @@ export class CombatModel {
     if (!shown || f.hp === 0 || state.outcome) { return undefined; }
     const ability = Content.abilities.find(a => a.id === shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
-    const target = shown.target && shown.target !== f.id ? ` → ${this.name(state, shown.target)}` : '';
+    const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : this.name(state, shown.target)}` : '';
     if (!pending) { return `winding up ${name}${target}`; }
     if (f.windup) { return `lands ${name}${target}`; }
     return `${ability?.windup ? 'winds up ' : ''}${name}${target}`;
@@ -269,6 +270,11 @@ export class CombatModel {
       ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
       : told.get(id) ?? target?.name ?? id;
     return { id, name, ...against ? { against } : {}, ...odds !== undefined ? { odds } : {} };
+  }
+  // Whose turn it is, as the fight's head says it (OR-10998): what is done, and to whom, is said of the one who plays
+  // as "you", as their blows are told; their card alone is called by their name, as every card is.
+  private static whose(state: BattleState, name: string, ours: boolean): string {
+    return state.actor === state.you ? 'Your turn' : ours ? `${name}'s turn` : `${name} acts`;
   }
   private static name(state: BattleState, id: string): string {
     return state.combatants.find(f => f.id === id)?.name ?? id;

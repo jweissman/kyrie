@@ -1,5 +1,5 @@
 import { NewsFold } from './news-fold'; import { Lessons } from './lessons';
-import type { Operator, Predicate } from 'kyr-lang';
+import { SecondPerson, type Operator, type Predicate } from 'kyr-lang';
 import { Presses, type Held } from '../presentation/press';
 import { PurchaseCompare } from './purchase-compare';
 import { PronounWords } from './pronoun-words';
@@ -10,11 +10,11 @@ import type { ExitActs } from '../presentation/passages';
 import type { Act } from '../presentation/screen-types';
 import { Exposure } from './exposure';
 import { Carriers } from '../presentation/carriers'; import { ItemUses } from '../presentation/item-uses';
-import { Leaders } from './leaders';
+import { ActTree } from './act-tree'; import { Leaders } from './leaders';
 import { ChoiceIds } from '../presentation/choice-ids';
 import { ChoiceWords } from '../presentation/choice-words';
 import { ChoiceTries } from '../presentation/choice-tries';
-import { ArcanaRows } from './arcana-rows';
+import { ArcanaRows } from './arcana-rows'; import { RowPerson } from '../presentation/row-person';
 
 import type { Filling, Grouped, GroupingContext, Row, Rule } from '../presentation/grouping-types';
 
@@ -28,7 +28,7 @@ export class ChoiceGrouping {
     draw_out: { slot: 'exit', param: 'whence', path: ['Draw out what is in there, and wait for it here'],
       alone: 'Draw out what is in {whence}, and wait for it here' },
     risk: { slot: 'exit', param: 'destination', path: ['Risk {trap}', '{victim} goes first'], passage: 'hazard',
-      via: '{trap}', risk: true },
+      yours: ['Risk {trap}', 'You go first'], lone: ['Risk {trap}'], via: '{trap}', risk: true },
     change_thing: { slot: 'target', param: 'thing', path: ['{how}'] },
     change_thing_paying: { slot: 'target', param: 'thing', path: ['{how}'] },
     // Not "Elen's the Abbess's Eye" (Thrume's B4): a thing is said by its own name, and who carries it beside it.
@@ -55,7 +55,7 @@ export class ChoiceGrouping {
     climb: { slot: 'exit', param: 'destination', path: ['Climb, roped to {bearer}'], passage: 'climb', via: '{kit}' },
     cleared_passage: { slot: 'exit', param: 'destination', path: ['Cross the spent {trap}'], passage: 'hazard' },
     risk_passage: { slot: 'exit', param: 'destination', path: ['Risk {trap}', '{victim} goes first'],
-      passage: 'hazard', via: '{trap}', risk: true },
+      yours: ['Risk {trap}', 'You go first'], lone: ['Risk {trap}'], passage: 'hazard', via: '{trap}', risk: true },
     disarm: { slot: 'exit', param: 'destination', path: ['Disarm {trap}'], passage: 'hazard', via: '{trap}' },
     brace: { slot: 'exit', param: 'destination', path: ['Brace {trap} with {kit}'], passage: 'hazard', via: '{trap}' },
     escort: { slot: 'exit', param: 'destination', path: ['Escort {companion}'] },
@@ -65,14 +65,16 @@ export class ChoiceGrouping {
     attack: { slot: 'target', param: 'opponent', path: ['Attack'], risk: true },
     buy: { slot: 'target', param: 'merchant', path: ['Buy', '{goods} — 2 coin'] },
     buy_item: { slot: 'target', param: 'merchant', path: ['Buy', '{find} — {price} coin', 'for {recipient}{versus}'],
-      also: { param: 'find', path: ['Buy from {merchant} — {price} coin', 'for {recipient}'] } },
+      also: { param: 'find', path: ['Buy from {merchant} — {price} coin', 'for {recipient}'],
+        yours: ['Buy from {merchant} — {price} coin', ''] } },
     // Haggling is the trade's, held by the trader beside what they sell, never a row of the place for each ware (the
     // owner's playtest, 25 November: "haggle with Helga for the price of x" three times in the first town's menu).
     haggle_wares: { slot: 'target', param: 'merchant', path: ['{choice}'] },
     approach_wildlife: { slot: 'target', param: 'animal', path: ['Approach calmly ({skill})'] },
     request_passage: { slot: 'target', param: 'keeper', path: ['Invoke {identity}'] },
     request_custody: { slot: 'target', param: 'keeper', path: ['Present the writ and register'] },
-    train_member: { slot: 'target', param: 'mentor', path: ['Train', '{lesson}', '{student}'] },
+    train_member: { slot: 'target', param: 'mentor', path: ['Train', '{lesson}', '{student}'],
+      yours: ['Train', '{lesson}', 'Yourself'], lone: ['Train', '{lesson}', ''] },
     fulfill_commission: { slot: 'target', param: 'buyer', path: ['Deliver {cargo}'] },
     free_obstruction: { slot: 'target', param: 'companion', path: ['Free them: shift {device}'] },
     // Said whole, as its action names it ("Tell Huw: …"): a "Tell" opener had held the statements as fragments (PB-29).
@@ -110,14 +112,15 @@ export class ChoiceGrouping {
     take_control: { slot: 'target', param: 'device', path: ['Take the key from {keeper}'] },
     disable: { slot: 'target', param: 'device', path: ['Disable'] },
     shut: { slot: 'target', param: 'device', path: ['Close'] }, open: { slot: 'target', param: 'device', path: ['Open'] },
-    use_item: { slot: 'item', param: 'dose', path: ['Use on', '{recipient}'] },
+    use_item: { slot: 'item', param: 'dose', path: ['Use on', '{recipient}'], yours: ['Use on {self}'], lone: ['Use'] },
     light_item: { slot: 'item', param: 'dose', path: ['Light'] },
     read_item: { slot: 'item', param: 'page', path: ['Read'] },
     equip_item: { slot: 'item', param: 'tool', path: ['Equip'] },
     unequip_item: { slot: 'item', param: 'tool', path: ['Remove'] },
-    transfer_item: { slot: 'item', param: 'cargo', path: ['Give to', '{recipient}'] },
+    transfer_item: { slot: 'item', param: 'cargo', path: ['Give to', '{recipient}'], yours: ['Take it from {carrier}'] },
     put_item: { slot: 'item', param: 'cargo', path: ['Set down here'] },
-    field_spell: { slot: 'member', param: 'caster', path: ['{technique}', 'on {recipient}'] },
+    field_spell: { slot: 'member', param: 'caster', path: ['{technique}', 'on {recipient}'],
+      yours: ['{technique}', 'on {self}'], lone: ['{technique}'] },
     prepare_spell: { slot: 'member', param: 'caster', path: ['Prepare spells', 'In place of {outgoing} ({tier})', '{incoming}'],
       tells: 'incoming', instead: 'outgoing' },
     raise_quality: { slot: 'member', param: 'member', path: ['Advance', 'Raise a quality', '{quality}'] },
@@ -139,7 +142,7 @@ export class ChoiceGrouping {
     // What one who lies senseless was carrying is taken from the pack, under the thing in their keeping, beside what
     // is given or set down there (CL-67's fold): fourteen "Take a candle from Elen for Bran" had stood among the
     // waits, one for each thing and each who could take it (OR-381).
-    take_from: { slot: 'item', param: 'cargo', path: ['Take for', '{recipient}'] },
+    take_from: { slot: 'item', param: 'cargo', path: ['Take for', '{recipient}'], yours: ['Take it'] },
   };
   static group(rows: Row[], context: GroupingContext): Grouped {
     const out: Grouped = { exits: new Map(), targets: new Map(), items: new Map(), members: new Map(),
@@ -158,29 +161,8 @@ export class ChoiceGrouping {
     for (const row of Leaders.only(rows, context)) { this.place(out, row, each); }
     NewsFold.of(out.targets, context.names, context.news?.lands, context.news?.hearsay);
     for (const acts of [...out.targets.values(), ...out.items.values(), ...out.members.values(), out.camp,
-      ...[...out.exits.values()].map(e => e.acts)]) { this.distinguish(acts); }
+      ...[...out.exits.values()].map(e => e.acts)]) { ActTree.distinguish(acts); }
     return out;
-  }
-  private static twinned(a: Act, o: Act): boolean { return o !== a && !!o.command && o.label === a.label; }
-  // Two choices that read the same but do different things (two doors back through the glass, to two rooms) are
-  // both kept, each said with what it is done to that the other is not.
-  static distinguish(acts: Act[]) {
-    for (const a of acts) { if (a.children) { this.distinguish(a.children); } }
-    // Two that differ only in which of the same kind of thing they are done with (two torches on the shelf) are one
-    // choice: the first of them.
-    for (const a of [...acts]) {
-      const twin = acts.find(o => this.twinned(a, o) && acts.indexOf(o) < acts.indexOf(a));
-      if (twin && JSON.stringify(twin.bound ?? []) === JSON.stringify(a.bound ?? [])) {
-        acts.splice(acts.indexOf(a), 1);
-      }
-    }
-    const twins = acts.filter(a => a.command && acts.some(o => this.twinned(a, o)));
-    const labels = twins.map(a => {
-      const same = twins.filter(o => o.label === a.label);
-      const own = (a.bound ?? []).find(n => !same.filter(o => o !== a).flatMap(o => o.bound ?? []).includes(n));
-      return own ? `${a.label} (${own})` : `${a.label} (${same.indexOf(a) + 1})`;
-    });
-    twins.forEach((a, i) => { a.label = labels[i]!; });
   }
   // What a choice risks, said before it is chosen: a night in the open where that costs something, going on into a
   // bitter night, or where a band lies in wait after dark (see Exposure); and a choice that sets someone on the
@@ -202,7 +184,8 @@ export class ChoiceGrouping {
     // Selling what someone has on or in hand is asked about first: a bard's only crossbow had gone at one key, and a
     // companion's armour was on the counter with the rest (round 7).
     if (/^sell/.test(action.schema ?? action.id) && b.ware && context.worn?.has(b.ware)) {
-      Object.assign(leaf, { grave: `${context.names.get(b.carrier ?? '') ?? 'they'} would go without it` });
+      const whose = b.carrier && b.carrier === context.you ? 'you' : context.names.get(b.carrier ?? '') ?? 'they';
+      Object.assign(leaf, { grave: `${whose} would go without it` });
     }
     // A way in reckoned for what is heard there (Provocation.arrival) is said so and stays a way: a risk, it would be
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
@@ -299,40 +282,66 @@ export class ChoiceGrouping {
       this.exit(out, action.movement.destination, { acts: [], path, leaf });
       return;
     }
-    if (action.searchPlace) { this.insert(out.camp, ['Search this place'], leaf); return; }
+    if (action.searchPlace) { ActTree.insert(out.camp, ['Search this place'], leaf); return; }
     // A word of the rules said to someone (OR-9500) is placed by its rule, under the one it is said to all the same.
     const rule = this.rules[schema];
-    if (by && !rule) { this.insert(this.slot(out.targets, by), this.spoken(action, choice.name), leaf); return; }
+    const keyed = choice.keyed ?? choice.name;
+    if (by && !rule) {
+      ActTree.insert(this.slot(out.targets, by), this.spoken(action, choice.name), leaf, this.spoken(action, keyed));
+      return;
+    }
     if (!rule) { this.fallback(out, row, context, leaf); return; }
     const told = rule.tells && b[rule.tells] ? context.tell?.(b[rule.tells]!) : ItemUses.offered(schema, b, context);
     Object.assign(leaf, told ? { about: told } : {});
-    const data = { choice: choice.name, b, context };
+    const data = { choice: choice.name, b, context }, named = { choice: keyed, b, context };
     Object.assign(leaf, ChoiceGrouping.versus(schema, data));
-    const path = this.called(action, choice.name) ?? rule.path.map(text => this.fill(text, data));
-    if (!Carriers.handed(rule.path.at(-1), `${schema}|${b.find}`, data, { path, leaf })) { return; }
+    const { path, keys } = this.paths(rule, action, data, named);
+    if (!Carriers.handed(rule.path.at(-1), `${schema}|${b.find}`, data, { paths: [path, keys], leaf })) { return; }
     const doer = rule.doer && b[rule.doer];
-    if (doer && !leaf.by && !context.solo) { leaf.by = [context.names.get(doer) ?? doer]; }
+    if (doer && doer !== context.you && !leaf.by && !context.solo) { leaf.by = [context.names.get(doer) ?? doer]; }
     if (rule.slot === 'exit' && path.length === 1 && b.way && context.several?.has(b.destination ?? '')) {
-      path[0] = `${path[0]} by ${context.names.get(b.way) ?? b.way}`;
+      for (const p of [path, keys]) { p[0] = `${p[0]} by ${context.names.get(b.way) ?? b.way}`; }
     }
-    if (!ChoiceWords.unfolds.has(schema)) { path.splice(0, path.length, ...this.whole(path)); }
+    if (!ChoiceWords.unfolds.has(schema)) { for (const p of [path, keys]) { p.splice(0, p.length, ...this.whole(p)); } }
     const subject = rule.param ? b[rule.param] : undefined;
     const risky = { ...leaf, ...(rule.risk ? { risk: true } : {}), ...this.alone(rule, subject, data),
       ...this.price(rule, data), ...rule.instead && b[rule.instead] ? { instead: b[rule.instead] } : {} };
     const also = rule.also ? b[rule.also.param] : undefined;
     if (rule.also && also) {
-      this.insert(this.slot(out.targets, also), rule.also.path.map(t => this.fill(t, data)), risky);
+      const under = this.yours(rule.also, data) ?? rule.also.path.map(t => this.fill(t, data));
+      ActTree.insert(this.slot(out.targets, also), under, risky, rule.also.path.map(t => this.fill(t, named)));
     }
+    this.put(out, rule, { path, keys, leaf: risky }, data);
+  }
+  // An act laid under what its rule says it is about.
+  private static put(out: Grouped, rule: Rule, act: { path: string[]; keys: string[]; leaf: Partial<Act> },
+    data: Filling) {
+    const { path, keys, leaf } = act, { b, context } = data, subject = rule.param ? b[rule.param] : undefined;
     if (rule.slot === 'exit' && subject) {
-      this.exit(out, subject, { acts: [], path, leaf: risky, ...(rule.passage ? { passage: rule.passage } : {}),
+      this.exit(out, subject, { acts: [], path, keys, leaf, ...(rule.passage ? { passage: rule.passage } : {}),
         ...(rule.via ? { via: this.fill(rule.via, data) } : {}) });
     } else if (rule.slot === 'target' && subject && context.passageOf.has(subject)) {
-      const way = rule.onWay ? rule.onWay.map(t => this.fill(t, data)) : path;
-      this.exit(out, context.passageOf.get(subject)!, { acts: [], path: way, leaf: risky });
-    } else if (rule.slot === 'target' && subject) { this.insert(this.slot(out.targets, subject), path, risky); }
-    else if (rule.slot === 'item' && subject) { this.insert(this.slot(out.items, subject), path, risky); }
-    else if (rule.slot === 'member' && subject) { this.insert(this.slot(out.members, subject), path, risky); }
-    else { this.insert(out.camp, path, risky); }
+      const at = rule.onWay ? { path: rule.onWay.map(t => this.fill(t, data)) } : { path, keys };
+      this.exit(out, context.passageOf.get(subject)!, { acts: [], ...at, leaf });
+    } else if (rule.slot === 'target' && subject) { ActTree.insert(this.slot(out.targets, subject), path, leaf, keys); }
+    else if (rule.slot === 'item' && subject) { ActTree.insert(this.slot(out.items, subject), path, leaf, keys); }
+    else if (rule.slot === 'member' && subject) { ActTree.insert(this.slot(out.members, subject), path, leaf, keys); }
+    else { ActTree.insert(out.camp, path, leaf, keys); }
+  }
+  // An act's words as they are said to the one who plays, and as its id is made of them, whoever plays (RowPerson).
+  private static paths(rule: Rule, action: Operator, data: Filling, named: Filling):
+    { path: string[]; keys: string[] } {
+    return { path: this.called(action, data.choice) ?? this.yours(rule, data) ?? rule.path.map(t => this.fill(t, data)),
+      keys: this.called(action, named.choice) ?? rule.path.map(t => this.fill(t, named)) };
+  }
+  // A rule's path where the one who plays is whom it is done to or by (Rule.yours, lone); nothing where they are not.
+  private static yours(rule: Pick<Rule, 'path' | 'yours' | 'lone'>, data: Filling): string[] | undefined {
+    const { b, context } = data, { you } = context;
+    if (!you || !rule.path.some(t => RowPerson.part(t, b, you) !== t)) { return undefined; }
+    const path = context.solo && rule.lone || rule.yours;
+    const self = (b.caster ?? b.carrier ?? you) === you ? 'yourself' : 'you';
+    return path?.map(text => this.fill(text.replace('{self}', self), data))
+      ?? rule.path.map(text => SecondPerson.worded(this.fill(RowPerson.part(text, b, you), data)));
   }
   // An act called otherwise for the moment (Called … when …: "Put a battleaxe on the shelf over the bed", OR-8203) is
   // said whole, as it is called, not by its rule's words for the usual case.
@@ -363,7 +372,7 @@ export class ChoiceGrouping {
     const subject = changed ?? Object.entries(row.action.bindings ?? {})
       .find(([k, v]) => k !== 'actor' && k !== 'site' && context.present.has(v))?.[1];
     // Said whole ("Lift it — Bran takes the weight"): a name of parts had opened on its second (PB-29).
-    const path = [ChoiceWords.whole(row.choice.name)];
+    const path = [ChoiceWords.whole(row.choice.name)], keys = [ChoiceWords.whole(row.choice.keyed ?? row.choice.name)];
     // One about something on a way out (the words of a speaking door) is done to that thing, at that way: under it,
     // with what else can be done to it, and not said of the way as if it were going in ("Into Gaudumport — press the
     // word Lute" stood apart from the door it is pressed on, and the door's own acts did not show its words: the
@@ -373,11 +382,12 @@ export class ChoiceGrouping {
     // Under whoever it is done to, named without them ("Make much of" under Moss); standing alone, by its own whole
     // name ("Make much of Moss"): three animals' rows in one offer had read "Make much of" three times (FM-07).
     const whole = !leaf.alone ? { ...leaf, alone: path[0]! } : leaf;
-    if (subject) { this.insert(this.slot(out.targets, subject), path, whole); }
+    if (subject) { ActTree.insert(this.slot(out.targets, subject), path, whole, keys); }
     else if (onWay) {
-      this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf });
+      this.exit(out, context.passageOf.get(onWay)!, { acts: [], path: this.under(onWay, path, context), leaf,
+        keys: this.under(onWay, keys, context) });
     }
-    else { this.insert(out.camp, path, context.offTrail?.(row.action) ? { ...leaf, offTrail: true } : leaf); }
+    else { ActTree.insert(out.camp, path, context.offTrail?.(row.action) ? { ...leaf, offTrail: true } : leaf, keys); }
   }
   // What is done to a thing on a way, under it: "Look at the speaking door", then the act without the thing's name.
   private static under(thing: string, path: string[], context: GroupingContext): string[] {
@@ -426,7 +436,8 @@ export class ChoiceGrouping {
     if (!map.has(id)) { map.set(id, []); }
     return map.get(id)!;
   }
-  private static exit(out: Grouped, destination: string, meta: ExitActs & { path: string[]; leaf: Partial<Act> }) {
+  private static exit(out: Grouped, destination: string,
+    meta: ExitActs & { path: string[]; keys?: string[]; leaf: Partial<Act> }) {
     const prior = out.exits.get(destination) ?? { acts: [] };
     const next: ExitActs = { acts: prior.acts };
     const passage = prior.passage && prior.passage !== 'open' ? prior.passage : meta.passage ?? prior.passage;
@@ -434,28 +445,6 @@ export class ChoiceGrouping {
     if (passage) { next.passage = passage; }
     if (via) { next.via = via; }
     out.exits.set(destination, next);
-    this.insert(next.acts, meta.path, meta.leaf);
+    ActTree.insert(next.acts, meta.path, meta.leaf, meta.keys);
   }
-  static insert(acts: Act[], path: string[], leaf: Partial<Act>) {
-    const [head, ...rest] = path;
-    if (head === undefined) { return; }
-    let node = acts.find(a => a.label === head);
-    // Keyed by its label (ChoiceIds): its place among its siblings is no part of its id.
-    if (!node) { node = { key: ChoiceIds.key(acts, head), label: head }; acts.push(node); }
-    if (!rest.length) {
-      // The same command reached twice is one choice; a different command with the same words is another choice.
-      if (node.command === leaf.command && node.command) { return; }
-      if (node.command) { node = { key: ChoiceIds.key(acts, head), label: head }; acts.push(node); }
-      if (node.children) { node = { key: ChoiceIds.key(acts, head), label: head }; acts.push(node); }
-      Object.assign(node, leaf);
-      return;
-    }
-    if (node.command) {
-      const moved: Act = { key: `${node.key}/0`, label: node.label, command: node.command, minutes: node.minutes,
-        ...(node.about ? { about: node.about } : {}), ...node.act ? { act: node.act } : {} };
-      delete node.command; delete node.act; delete node.minutes; delete node.about; node.children = [moved];
-    }
-    this.insert(node.children ??= [], rest, leaf);
-  }
-  static leaves(acts: Act[]): Act[] { return acts.flatMap(a => a.children ? this.leaves(a.children) : [a]); }
 }

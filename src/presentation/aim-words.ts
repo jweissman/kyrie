@@ -15,8 +15,9 @@ export class AimWords {
     let text = o.text;
     for (const id of this.strangers(world, o)) {
       const at = text.indexOf(`{${id}}`), after = text.slice(at + id.length + 2);
-      // Said between commas where the sentence goes on after them, and not where it ends with them.
-      const shut = /^\s+[\p{L}'‘]/u.test(after) ? ',' : '';
+      // Said between commas where the sentence goes on after them, in a word, a number or another of its places ("You
+      // owe {creditor} {owed(loan)} coin" had run on with no comma), and not where it ends with them.
+      const shut = /^\s+[\p{L}\p{N}'‘{]/u.test(after) ? ',' : '';
       text = `${text.slice(0, at)}${this.introduced(world, id, o.text)}${shut}${after}`;
     }
     return ObservationText.render(text, world);

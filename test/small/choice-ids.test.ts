@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ChoiceGrouping } from '../../src/ui/choice-grouping';
+import { ActTree } from '../../src/ui/act-tree';
 import { ChoiceIds } from '../../src/presentation/choice-ids';
 import type { Act } from '../../src/presentation/screen-types';
 import { MenuModel } from '../../src/frame/menu-model';
@@ -11,7 +11,7 @@ import { MenuModel } from '../../src/frame/menu-model';
 class Grouped {
   static keys(paths: string[][]): string[] {
     const acts: Act[] = [];
-    for (const [i, path] of paths.entries()) { ChoiceGrouping.insert(acts, path, { command: `c${i}` }); }
+    for (const [i, path] of paths.entries()) { ActTree.insert(acts, path, { command: `c${i}` }); }
     return acts.map(a => a.key);
   }
 }
@@ -27,9 +27,9 @@ describe('a row\'s id', () => {
   it('tells two acts said alike apart by a count, and an opener\'s rows by their own labels', () => {
     expect(Grouped.keys([['Look'], ['Look']])).toEqual(['0:Look', '1:Look']);
     const acts: Act[] = [];
-    ChoiceGrouping.insert(acts, ['Wait'], { command: 'w' });
-    ChoiceGrouping.insert(acts, ['Buy', 'A ration'], { command: 'b1' });
-    ChoiceGrouping.insert(acts, ['Buy', 'A torch'], { command: 'b2' });
+    ActTree.insert(acts, ['Wait'], { command: 'w' });
+    ActTree.insert(acts, ['Buy', 'A ration'], { command: 'b1' });
+    ActTree.insert(acts, ['Buy', 'A torch'], { command: 'b2' });
     expect([acts.map(a => a.key), acts[1]!.children!.map(a => a.key)])
       .toEqual([['0:Wait', '0:Buy'], ['0:A ration', '0:A torch']]);
   });

@@ -107,10 +107,14 @@ describe('an aim\'s words of a stranger', () => {
       Person kellen "Kellen" at shrine { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
       Entity stilled: fact "The dead are still.".
       Objective tell when true "The dead are still. {kellen} will want to know.".
+      Objective pay when true "You owe {kellen} {quantity(party, gold)} coin.".
       Goal false.`, { horizon: ['belongings'] });
     const tell = t.campaign.module.objectives!.find(o => o.id === 't__tell')!;
     // By name, his calling's first words and where he is found (OR-1690: never his whole description).
     expect(AimWords.render(t.world, tell)).toBe('The dead are still. Kellen, a priest at Ramrehes, will want to know.');
+    // Between commas before a sum as before a word.
+    expect(AimWords.render(t.world, t.campaign.module.objectives!.find(o => o.id === 't__pay')!))
+      .toMatch(/^You owe Kellen, a priest at Ramrehes, \d+ coin\.$/);
     t.campaign.commitWorld(t.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 't__kellen', 't__shrine') },
       { kind: 'assert', call: ModuleWriter.call('at', 't__kellen', 't__mill') }]));
     expect(t.where('t__kellen')).toBe('t__mill');

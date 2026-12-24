@@ -1,4 +1,4 @@
-import { Tending } from './tending';
+import { Tending } from './tending'; import { RowPerson } from './row-person';
 import { Marks } from './marks';
 import type { Choice } from './choice-list';
 import type { Act, ExitRow, Screen } from './screen-types';
@@ -27,7 +27,7 @@ export class Wards {
     return screen.party.flatMap(m => m.acts.filter(a => a.ward && !a.disabled).flatMap((a): Choice[] => {
       const [, technique, recipient] = this.parts(a), name = technique && Tending.ward(technique);
       if (recipient !== you.ref || !name || !a.command) { return []; }
-      return [{ id: `ward:${m.id}:${a.key}`, label: `${m.name}: raise ${name}${m.id === you.id ? '' : ` on ${you.name}`}`,
+      return [{ id: `ward:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `raise ${name}${m.id === you.id ? '' : ' on you'}`),
         tone: 'spell', command: a.command, ...a.about ? { about: a.about } : {} }];
     })).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n).slice(0, 1);
   }

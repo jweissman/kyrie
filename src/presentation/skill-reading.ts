@@ -87,7 +87,8 @@ export class SkillReading {
     const uses = new Map<string, string[]>(), wanting: Wanting[] = [];
     if (!actor) { return { uses, wanting }; }
     const { named, needing } = this.shape(campaign);
-    const live = campaign.readout, creatures = live.creatures.filter(c => live.partyIds.includes(c.id));
+    const live = campaign.readout, you = live.partyIds[0];
+    const creatures = live.creatures.filter(c => live.partyIds.includes(c.id));
     const needs = world.related('needs');
     // Who does a skilled choice: the providers of the skill it names, or of what its thing or way needs.
     for (const op of PlayerRevision.of(campaign).offered) {
@@ -96,8 +97,9 @@ export class SkillReading {
         ...(needing.has(schema) || schema === 'go'
           ? needs.filter(r => bound.includes(r.args[0]!)).map(r => r.args[1]!) : [])]
         .filter(s => this.has(campaign, actor, s));
-      const by = [...new Set(skills.flatMap(s => PartyCapabilities.providers(campaign.catalog, s,
-        creatures).map(c => c.name)))];
+      const able = skills.flatMap(s => PartyCapabilities.providers(campaign.catalog, s, creatures));
+      // What the one who plays can do is their own act, and says nobody (OR-10997).
+      const by = able.some(c => c.id === you) ? [] : [...new Set(able.map(c => c.name))];
       if (by.length) { uses.set(op.id, by); }
     }
     // What a skill nobody has would open here: the schemas that could ask for it, in a world where the company has it.
