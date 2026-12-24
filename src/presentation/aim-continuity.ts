@@ -27,7 +27,7 @@ import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
-import { AimStride } from './aim-stride'; import { AimStops } from './aim-stops';
+import { AimFriend } from './aim-friend'; import { AimStride } from './aim-stride'; import { AimStops } from './aim-stops';
 import { SnareRound } from './snare-round';
 import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts'; import { Processes } from '../process';
 import { CompanySenses } from './company-senses';
@@ -61,8 +61,10 @@ export class AimContinuity {
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
+  // And one alone asks whoever would go along before the way into a site (AimFriend).
   static of(campaign: CampaignView, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
-    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
+    return AimKindle.led(campaign, screen, at)
+      || AimFriend.first(campaign, screen, at.cands, this.aimed(campaign, screen, at));
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
@@ -425,11 +427,11 @@ export class AimContinuity {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
     { acts: Promoted[]; continuance: Continuance } {
-    const said = `Your aim's fight is beyond ${this.alone(campaign) ? 'you alone' : 'the company as it is'}: `
+    const said = `Your aim's fight is beyond ${AimFriend.alone(campaign) ? 'you alone' : 'the company as it is'}: `
       + Outmatched.asked(campaign, who);
     const led = at.acts.find(a => a.why === 'help' || at.cands.some(c => c.choice === a.choice && c.whys.includes('help')));
     const cand = led ? undefined : at.cands.find(c => !c.held && !c.barred && c.whys.includes('help'));
-    const step = led ? this.asking(led) : cand && Promotion.gild(cand);
+    const step = led ? AimFriend.asking(led) : cand && Promotion.gild(cand);
     // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
@@ -438,19 +440,6 @@ export class AimContinuity {
     const rest = at.acts.filter(a => a.choice !== step.choice).map(a => AimBesides.plain(a));
     return { acts: Promotion.continued([step, ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: step.choice, said } };
-  }
-  // The help led, in the aim's gold; a talk with them, for the asking to come along inside it.
-  private static asking(a: Promoted): Promoted {
-    const ask = a.for ? undefined : a.inside?.find(x => x.whys?.includes('companion') || x.aspects.includes('companionship'));
-    return { ...a, continues: true, aspects: ['undertaking', ...a.aspects.filter(x => x !== 'undertaking')],
-      ...ask ? { for: ask.command } : {} };
-  }
-  // Whether the one who plays goes alone: no one of the company, nor travelling with it, besides.
-  private static alone(campaign: CampaignView): boolean {
-    const me = campaign.playerActor;
-    const w = campaign.world;
-    return campaign.readout.partyIds.length <= 1
-      && !(w.relates('travelsWith') && w.related('travelsWith').some(f => f.args[1] === me));
   }
   // Whether the aim's place is closed to the company from here, for now (a keeper beyond it, a way shut, what it
   // waits on there not to be read): what the first quarter's walker reads as the need says.
