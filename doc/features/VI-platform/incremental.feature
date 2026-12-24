@@ -1225,7 +1225,34 @@ Feature: Incremental computation
       by its parts as OR-10217 profiled the frame's, its largest family kept with what it read beside its cold oracle;
       the decision measured before and after (the owner's budget is 15 ms) | OR-10217's profile (incr-1226)
     Status: open (26 Dec)
+    Note: r5, 28 December (act-cost-1228). Profiled by its parts over the golden walk (42 decisions, 50 still turns,
+      23 legs). A decision asks 84 rules and solves 21, asks the people 585 times what they would do and searches 0.1
+      plans, and projects the creature facts 7.2 times; a leg asks 299 rules and solves 49. One rule was 568 of the
+      645 ms in which the world's rules were solved: temper_yields, solved 51 times, 46 of them woken by the company's
+      move, and holding once. It asked which bargaining bands were outmatched, and by any group, before it said the
+      company (since OR-8103, 17 December). Asked from the company's place first (implored, imploring), it is solved 3
+      times; the facts it goes through fall from 133,329 to 1,182, and every rule's together from 163,329 to 31,182.
+      In one process on this machine (load 7 to 13), before, after, after, before, twice: the rules within a decision
+      took 8.0, 4.3, 4.2, 8.1 and 7.0, 5.2, 6.7, 13.4 ms on the mean; its median was 25.4, 23.6, 21.9, 26.5 and 24.3,
+      28.6, 33.9, 33.9 ms, which overlap: no gain claimed for the median decision (415 of the rule's 568 ms had been
+      in legs), nor for the still turn (80.6, 89.7, 84.5, 102.5 and 87.4, 100.3, 133.4, 143.4). The gain is the leg's
+      (OR-10802). The 15 ms are not met. Held to the old condition at each of 948 passes, asked and passed over, of
+      the golden walk and four led lives (44 legs), none differing, and by test/small/temper-facing. What remains of a
+      decision, largest first: the legal actions, the creature facts projected, what is perceived settled, who is
+      present.
     When: M22-beta, Instruments
+
+  Scenario: A band that begs is asked of who stands where the company does, not of every band in the country
+    Spec: test/small/temper-facing.test.ts
+    In: a band that begs, asked of who stands where the company does (OR-10286)
+    Test: reads no more as the country's bargaining bands grow, where it had read each of them
+    Sources: OR-10286; act-cost-1228, 28 Dec
+
+  Scenario: A band yields in the same watch, and breaks a rest with the same words, as every rule asked afresh
+    Spec: test/small/temper-facing.test.ts
+    In: a band that begs, asked of who stands where the company does (OR-10286)
+    Test: yields in the same watch, and breaks a rest with the same words, as every rule asked afresh
+    Sources: OR-10286; act-cost-1228, 28 Dec
 
   @OR-10280 @P1 @requirement
   Scenario: The chart beside the screen worked out only where what it read was written
@@ -1358,4 +1385,11 @@ Feature: Incremental computation
     Status: open (28 Dec)
     How: a rule asked again only where what it read has changed, the people's moves waking no rule that asks after
       another (OR-2070's direction)
+    Note: r5, 28 December (act-cost-1228). Of the rules a leg wakes, temper_yields alone was 415 of the 453 ms they
+      were solved in over the walk's 23 legs, woken as the company moved. It is now asked from the company's place
+      (OR-10286). In one process on this machine (load 7 to 13), before, after, after, before, twice: the leg's median
+      54.9, 26.6, 27.2, 31.5 and 41.6, 26.6, 31.0, 43.9 ms, its rules' 27.4, 7.5, 8.5, 15.9 and 23.2, 7.8, 10.4, 22.6.
+      The leg fell by about what its rules did (15 and 14 ms on the mean of the medians): the work did not move
+      elsewhere in the leg. The 5 ms are not met, and the quality gate's own reading on CI is still to come. What
+      remains of a leg's watches is spread over 299 askings; the dearest rule left, lingers, solves in 0.5 ms a leg.
     When: M22-beta, after r5
