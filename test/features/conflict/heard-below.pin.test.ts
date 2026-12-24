@@ -44,4 +44,18 @@ describe('Conflict › A band heard below, reckoned on the way down', () => {
     const marks = down(ways!.choices).flatMap(c => c.marks ?? []).map(m => m.kind);
     expect(marks).toEqual(expect.arrayContaining(['fight', 'heard']));
   });
+  it('draws no one out down a drop the company stands under and could not go up by (OR-10951)', async () => {
+    const drawn = async (oneWay: string) => {
+      const t = await Tiny.start(`
+        Place shelf "the shelf" is room at 0, 0 underground 1 down.
+        Place den "the den" is room at 1, 0 underground 1 down.
+        Passage chute "the worn chute" is crawl between den and shelf${oneWay} taking 1 minutes.
+        Person dead "the restless dead" at den { Role "the laid dead". Species spirit. Numbers 2. Level 2. Temperament savage. }
+        Initially Assert drawable(dead).
+        Company party "You" of 1 at shelf.
+        Goal false.`, { party, horizon: ['inhabitants', 'canon'] });
+      return t.journey.choices().some(c => c.command.startsWith('draw_out('));
+    };
+    expect([await drawn(''), await drawn(' one way')]).toEqual([true, false]);
+  });
 });

@@ -28,6 +28,9 @@ export interface DeepHearing { thing: string; heard: string; carried: string }
 // through it; a flooded level stands under water until something drains it.
 export interface DeepLevelSpec {
   id: string; names: string[]; spine: string[]; flooded?: boolean;
+  // Drawn as a shape (DeepShapes): its spine the arrival, the first and second beats and the worst, and these the rooms
+  // off the short way (aside, and one of side's), with what its long ways and the rest are called.
+  shaped?: { aside: string; side: string[]; long: string[]; walks: string[] };
   // The role of the room its warden keeps, which no other band shares (DeepBelow).
   warden?: string;
   // Below the makers' works (DeepBelow's floors): the role whose room the way down leaves from, the role of a camp no

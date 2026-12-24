@@ -54,7 +54,8 @@ export class DeepSounds {
   // The band heard in a room, from each room a way leads from it, and from wherever its level's sounds are carried.
   static lines(layout: DeepLayout, band: Band): string[] {
     const { room, temperament, person } = band, kindly = `${temperament}:${band.kind ?? ''}`, worst = this.worst(band);
-    const ways = layout.links.filter(l => [l.a, l.b].includes(room));
+    // Never up a drop within its level, which nobody goes by to it.
+    const ways = layout.links.filter(l => l.b === room || (l.a === room && (l.between || !l.oneWay)));
     const next = [...new Set([...ways.map(l => l.a === room ? l.b : l.a), ...this.outside(layout, room)])];
     return [...this.beside(band, next),
       ...this.carried(layout, band, this.far[worst ?? (person ? 'person' : this.far[kindly] ? kindly : temperament)])];

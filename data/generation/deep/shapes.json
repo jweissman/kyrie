@@ -1,0 +1,32 @@
+{
+  "about": "The shapes a level of a deep is drawn as, before its rooms have positions (OR-10896; DR-380, DR-315: no table writes a coordinate). A Deem table: each row a shape, a list of beats and the ways between them. A level says which of its rooms stands at each beat (below.json, shaped). threat: how much graver whoever holds that beat's room is than the level's own, as Orsino's room sequences rise along their run. ways: from, to, and how it goes (walk, two minutes; long, six, the longer way round; drop, one way, gone down and never up). met: what the arrival shows of the level's end, and how: heard (the warden, by either way in), or seen (the drop, from under it), answered where the level ends. No level has the shape of the one above it.",
+  "tables": {
+    "levelShape": {
+      "groups": {
+        "floor": [
+          { "_key": "ring",
+            "threat": { "second": 1 },
+            "ways": [["arrival", "first", "walk"], ["first", "second", "walk"], ["second", "worst", "walk"],
+              ["arrival", "aside", "long"], ["aside", "side", "long"], ["side", "worst", "long"]],
+            "met": "heard" },
+          { "_key": "gauntlet",
+            "threat": { "second": 1 },
+            "ways": [["arrival", "first", "walk"], ["first", "second", "walk"], ["second", "worst", "walk"],
+              ["first", "aside", "walk"], ["aside", "side", "long"], ["side", "second", "long"],
+              ["worst", "arrival", "drop"]],
+            "met": "seen" }
+        ]
+      }
+    }
+  },
+  "templates": {
+    "drawnShape": {
+      "__no_id": true,
+      "_row": "=select(levelShape, \"floor\", 'dig(#__it, \"_key\") != #above')",
+      "name": "=dig(#_row, '_key')",
+      "threat": "=dig(#_row, 'threat')",
+      "ways": "=dig(#_row, 'ways')",
+      "met": "=dig(#_row, 'met')"
+    }
+  }
+}

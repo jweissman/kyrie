@@ -187,7 +187,8 @@ export class DeepPacing {
     const seen = new Map<string, DeepLink | undefined>([[arrival, undefined]]);
     for (const queue = [arrival]; queue.length;) {
       const here = queue.shift()!;
-      for (const l of layout.links.filter(x => !x.between && !x.round && (x.a === here || x.b === here))) {
+      for (const l of layout.links.filter(x => !x.between && !x.round
+        && (x.a === here || (x.b === here && !x.oneWay)))) {
         const there = l.a === here ? l.b : l.a;
         if (!seen.has(there)) { seen.set(there, l); queue.push(there); }
       }
@@ -199,12 +200,13 @@ export class DeepPacing {
     return [...rows[0]?.groups ?? []];
   }
   // Orsino's challenge for a room: the run's level, one more each level down (as each dungeon of Orsino's module is
-  // one more than the last), more a third of the way along; an elite two higher still, fewer, of a rarer aspect.
+  // one more than the last), more a third of the way along, or as its level's shape says (DeepShapes); an elite two
+  // higher still, fewer, of a rarer aspect.
   private static dwellers(at: { room: DeepRoom; groups: DeepGroup[]; depth: number; i: number }, elite: boolean,
     draw: Draw): DeepDwellers {
     const { room, groups, depth, i } = at, group = groups.shift()!;
     groups.push(group);
-    const level = 1 + depth + Math.max(0, Math.round(i / 3) - 1) + (elite ? 2 : 0);
+    const level = 1 + depth + (room.threat ?? Math.max(0, Math.round(i / 3) - 1)) + (elite ? 2 : 0);
     const tier = elite ? (depth > 1 ? 'epic' : 'rare') : depth === 0 ? 'common' : depth === 1 ? draw.pick(['common', 'uncommon'])
       : draw.pick(['uncommon', 'rare']);
     const aspected = elite || draw.next() < 0.3 + 0.2 * depth;

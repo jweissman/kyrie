@@ -20,6 +20,7 @@ import { DeepSounds } from './deep-sounds';
 import { DeepCache } from './deep-cache';
 import { DeepOrder } from './deep-order';
 import { DeepBelow } from './deep-below';
+import { DeepForks } from './deep-forks';
 import { DeepGuarded } from './deep-guarded';
 import type { DeepPurpose, Valuable } from './deep-purposes';
 import type { Region, Site } from '../region-writer';
@@ -80,6 +81,7 @@ export class DeepSites {
       ...DeepLoosed.lines(layout, content, purpose.mechanisms.seal),
       ...DeepHistory.lines(layout, after, values),
       ...this.keeper(purpose, layout), ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
+      ...DeepForks.lines(layout, content),
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],
       ...this.bane(purpose, layout), ...this.raised(purpose, layout, values),

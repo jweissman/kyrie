@@ -2739,6 +2739,7 @@
     "test/small/page-read-only.test.ts": 900,
     "test/sitters-cut-images.test.ts": 7000,
     "test/small/serial-stage.test.ts": 1200,
-    "test/small/keeper-roused-by-delay.test.ts": 2800
+    "test/small/keeper-roused-by-delay.test.ts": 2800,
+    "test/small/deep-shapes.test.ts": 3300
   }
 }

@@ -276,7 +276,8 @@ export class RegionUndertown {
   private static depths(region: Region, site: Site, at: { purpose: DeepPurpose; wooded: boolean }):
     Record<string, string> {
     const levels = DeepSites.laid(region, site, at).layout.levels;
-    return { first: this.farthest(levels[0]!.rooms), last: this.farthest(levels.at(-1)!.rooms) };
+    const last = levels.at(-1)!;
+    return { first: this.farthest(levels[0]!.rooms), last: last.shape?.to ?? this.farthest(last.rooms) };
   }
   private static farthest(rooms: { id: string; x: number; y: number }[]): string {
     return [...rooms].sort((a, b) => b.x - a.x || a.y - b.y)[0]!.id;
