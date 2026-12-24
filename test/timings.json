@@ -2763,6 +2763,7 @@
     "test/small/mill-colours.test.ts": 8344,
     "test/small/scene-questions.test.ts": 2729,
     "test/mill-dead-ends-b.test.ts": 1500000,
-    "test/small/calendar.test.ts": 400
+    "test/small/calendar.test.ts": 400,
+    "test/small/foes-hit-as-the-srd.test.ts": 700
   }
 }

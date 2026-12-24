@@ -38,7 +38,7 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
   it('strikes SRD AC 15 three times in four at any rank, by the roll and its forecast alike', () => {
     for (const level of [1, 2, 5]) {
       const o = Effects.combatant(content.creature('owlbear/fell', `h${level}`, 'goblins', level));
-      const mark = { ...o, armorAc: 4, dexterity: 10, modifiers: {}, fixedToHit: undefined };
+      const mark = { ...o, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       expect([level, Fighting.chance(o, mark)]).toEqual([level, 0.75]);
       expect([level, Fighting.attack(o, mark, () => 10).need]).toEqual([level, 6]);
     }
@@ -48,7 +48,7 @@ describe('the fell owlbear by the SRD\'s numbers', () => {
     for (const level of [1, 5]) {
       const actor = content.creature('owlbear/fell', `o${level}`, 'goblins', level);
       const target = { ...content.character('warrior', 'mark', 'fighters'), dexterity: 10, hp: 1000, maxHp: 1000,
-        traits: [], statuses: [], equipment: { armorAc: 4, modifiers: {}, hooks: {}, body: null,
+        traits: [], statuses: [], equipment: { armorAc: 5, modifiers: {}, hooks: {}, body: null,
           weapon: { id: 'fist', name: 'fist', damage: '1d3', type: 'bludgeoning' } } };
       const routine = actor.equipment.routine!, original = actor.equipment.weapon;
       expect(routine.map(w => [w.attackBonus, w.damageBonus])).toEqual([[9, 5], [9, 5], [4, 2]]);
