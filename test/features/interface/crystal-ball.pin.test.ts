@@ -16,37 +16,41 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // The crystal ball (OR-1151, the oracle, widened by the owner, 30 November, night: "enable a crystal ball on every
 // platform, and make sure you can always reach options (it can just be tucked away in a corner) but it could report
-// useful repro information"). The engine's rows at the foot of the party's aside (OpeningPages.foot, DR-382) and
-// Options each hold it, never among the four; the painted page and the Spectrum draw the same, the terminal types
-// `party` or `ball`.
+// useful repro information"). The engine's rows at the foot of the party's aside hold it (OpeningPages.foot,
+// DR-382), in play and before it, and no page of Options (OR-8546: four rows a page); the painted page and the Spectrum
+// draw the same, the terminal types `party` or `ball`.
 // It reports the build, the world and its seed, the life, the day and turn, the place, the last twenty acts, the
 // census and the timings, and it saves the game's record, which replays to the same digests.
-const page = (act: PageAct, playing: boolean): EnginePage | undefined => act.kind === 'options'
-  ? OpeningPages.options({ size: 'usual', rolls: 'shown' }, playing) : act.kind === 'ball' ? OpeningPages.ball([], playing) : undefined;
+const page = (act: PageAct): Pick<EnginePage, 'rows' | 'rail'> | undefined => act.kind === 'new' ? { ...OpeningPages.begin(),
+  rail: [OpeningPages.mark] } : act.kind === 'aside' ? { rows: OpeningPages.foot(false, false) } : undefined;
 // The presses from a page to the crystal ball's row, through the rows the engine gives (a breadth-first walk).
-const presses = (from: EnginePage, playing: boolean): number => {
+const presses = (from: Pick<EnginePage, 'rows' | 'rail'>): number => {
   let at = [from];
   for (let n = 1; n <= 3; n++) {
     // A page's rail marks are pressed as its rows are (the title's Options and book: OpeningPages.rail).
-    const acts = (p: EnginePage) => [...p.rows, ...p.rail ?? []];
+    const acts = (p: Pick<EnginePage, 'rows' | 'rail'>) => [...p.rows, ...p.rail ?? []];
     if (at.some(p => acts(p).some(r => r.act.kind === 'ball'))) { return n; }
-    at = at.flatMap(p => acts(p).flatMap(r => page(r.act, playing) ?? []));
+    at = at.flatMap(p => acts(p).flatMap(r => page(r.act) ?? []));
   }
   return Infinity;
 };
 const dir = mkdtempSync(join(tmpdir(), 'kyrie-ball-'));
 afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
 describe('Interface › The crystal ball', () => {
-  it('is within two presses of every page, the title, a life\'s making and play, in the page\'s two clients', () => {
+  it('is within two presses of play and of a life\'s making, and three of the title, in the page\'s two clients', () => {
     // The mark (OpeningPages.mark) unfolds the aside, the game's rows at its foot, on every page but the title's
     // (GameMark, which the painted page draws in its corner and the Spectrum on its console line); the title holds
-    // Options.
+    // Options, and its New Game the mark.
     const shown = (phase: string, frame = false) => GameMark.shown(
       { state: { phase, frame: frame || undefined } } as unknown as ReaderApp);
     for (const phase of ['begin', 'company', 'loading', 'book', 'closed']) { expect(shown(phase)).toBe(true); }
     expect(shown('play', true)).toBe(true);
-    expect(presses(OpeningPages.title(), false)).toBe(2);
-    expect(presses(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false), false)).toBe(1);
+    expect(presses(OpeningPages.title())).toBe(3);
+    expect(presses({ rows: [], rail: [OpeningPages.mark] })).toBe(2);
+    for (const at of [undefined, 'page', 'dice', 'saves', 'more'] as const) {
+      expect(OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true, read: true, local: true, ...at ? { at } : {} })
+        .rows.some(r => r.act.kind === 'ball')).toBe(false);
+    }
     // Options from every page too: the title's rail mark, and the aside unfolded by its mark; the ball beside them.
     expect([...OpeningPages.title().rows, ...OpeningPages.title().rail ?? []].some(r => r.act.kind === 'options')).toBe(true);
     for (const rows of [OpeningPages.foot(true, true), OpeningPages.foot(false, false)]) {

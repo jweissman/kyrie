@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Tiny } from '../../support/tiny';
 import { FirstChoice } from '../../../src/creation/first-choice';
+import { OpeningPages } from '../../../src/creation/opening-pages';
 import { TerminalPlay } from '../../../src/cli/terminal-play';
 import { TerminalSlots } from '../../../src/cli/terminal-slots';
 import { CheckpointStore } from '../../../src/session/checkpoint-store';
@@ -45,8 +46,10 @@ describe('Interface › Ways in', () => {
     expect(FirstChoice.step().cards.map(c => c.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(FirstChoice.step({ kept: 'bakelo' }).cards.map(c => c.id)).toEqual(['build', 'set-out-now', 'back']);
   });
-  it('pauses a game with two ways: back to it, or Return to title', () => {
-    expect(FirstChoice.paused().cards.map(c => c.name)).toEqual(['Back to the game', 'Return to title']);
+  it('pauses a game with two ways: back to it, from Options too, or Save and quit to the title', () => {
+    const paused = OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }).rows.at(-1)!;
+    expect([paused.label, paused.act.kind]).toEqual(['Back to the game', 'play']);
+    expect(OpeningPages.foot(true).filter(r => r.act.kind === 'quit').map(r => r.label)).toEqual(['Save and quit']);
   });
   it('knows the terminal\'s kept game, and refuses one it cannot open', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kyrie-play-pin-'));

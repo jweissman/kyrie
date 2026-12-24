@@ -161,9 +161,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     await page.waitForSelector('[data-action="options"]');
     await page.click('[data-action="options"]');
     await page.waitForSelector('[data-mode="options"]');
-    for (const [key, id] of [['size', 'larger'], ['rolls', 'hidden']]) {
-      await page.click(`[data-action="option"][data-key="${key}"][data-id="${id}"]`);
-    }
+    // The letters on the page's part of Options, the dice on its first page (OR-8546).
+    for (const at of ['[data-action="options:page"]', '[data-key="size"][data-id="larger"]', '[data-action="back"]',
+      '[data-key="rolls"][data-id="hidden"]']) { await page.click(`.options-page ${at}`); }
     const worn = () => page.evaluate(() => ({ ...document.documentElement.dataset }));
     expect(await worn()).toEqual({ size: 'larger', rolls: 'hidden' });
     await page.reload();

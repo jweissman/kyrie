@@ -93,9 +93,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         expect((await page.innerText(Rail.mark)).trim()).toBe('');
         await Rail.aside(page, true);
         await page.locator('[data-action="options"], .zx [data-row="options"]').first().click();
+        await page.locator('[data-action="options:page"], .zx [data-row="options:page"]').first().click();
         await page.locator('[data-key="size"][data-id="larger"], .zx [data-row="option:size:larger"]').first().click();
         await page.keyboard.press('Escape');
-        // Back in play, the aside as it was left.
+        // From the part to Options, and back in play, the aside as it was left.
+        await page.waitForSelector('[data-action="options:page"], .zx [data-row="options:page"]');
+        await page.keyboard.press('Escape');
         await page.waitForSelector('.aside');
         await Rail.aside(page, false);
         expect(await WayOut.inside(page)).toBe(true);

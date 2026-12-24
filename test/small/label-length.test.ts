@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { FirstChoice } from '../../src/creation/first-choice';
+import { OpeningPages } from '../../src/creation/opening-pages';
 
 // Action labels concise and literal (OR-301, the owner's cold play of 24 November: "We come into the world as we are"
 // far too long; literary language belongs to the presentation around a row, never its label). Every label the engine
@@ -12,7 +13,7 @@ import { FirstChoice } from '../../src/creation/first-choice';
 describe('an action label', () => {
   it('is short on the way in: every row of the title, of a paused game and of how a life begins', () => {
     const cards = [...FirstChoice.title({ seed: 'bakelo', where: 'The lane' }).cards, ...FirstChoice.step().cards,
-      ...FirstChoice.paused().cards];
+      ...OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }).rows.map(r => ({ name: r.label }))];
     expect(cards.filter(c => c.name.length > 24).map(c => c.name)).toEqual([]);
     expect(FirstChoice.step().cards.find(c => c.id === 'set-out-now')?.name).toBe('A new life, at once');
   });

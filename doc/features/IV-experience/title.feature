@@ -19,10 +19,10 @@ Feature: The title and Play
     In: Interface › Ways in
     Test: then asks one thing: create a character, or a new life at once, never which map (OR-1271)
 
-  Scenario: pauses a game with two ways: back to it, or Return to title
+  Scenario: pauses a game with two ways: back to it, from Options too, or Save and quit to the title
     Spec: test/features/interface/play.pin.test.ts
     In: Interface › Ways in
-    Test: pauses a game with two ways: back to it, or Return to title
+    Test: pauses a game with two ways: back to it, from Options too, or Save and quit to the title
 
   Scenario: knows the terminal's kept game, and refuses one it cannot open
     Spec: test/features/interface/play.pin.test.ts

@@ -1,6 +1,6 @@
 /// <reference lib="dom" />
 // OR-300 in the browser, at a desk's size and a phone's: a game kept, paused from the Book's Options and left by
-// Return to title; the title then offers Continue and New Game, the engine's rows (OR-1072); Continue takes the game up
+// Save and quit; the title then offers Continue and New Game, the engine's rows (OR-1072); Continue takes the game up
 // where it stood. A kept game this build cannot open is refused when tried, said plainly on the title, and remembered
 // after a reload, Continue gone; New Game asks how the new life begins (no map: OR-1271). Opt in with
 // KYRIE_BROWSER=1.
@@ -34,13 +34,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await page.waitForTimeout(3000);
         const before = (await driver.inspect()).place?.id;
         // Options at the foot of the character's page (the backstage is the character: OR-1492), the game paused, its
-        // two ways the engine's.
+        // last row back to the game; and the title from the game's own page, by Save and quit (OR-8546).
         await driver.mode('c');
         await page.click('[data-action="options"]');
         await page.waitForSelector('[data-mode="options"]', { timeout: 5000 });
-        expect(await page.$$eval('.options-page .rows.back [data-action]', els => els.map(e => e.textContent?.trim())))
-          .toEqual(['Back to the game', 'Return to title']);
-        await page.click('.options-page .rows.back [data-action="title"]');
+        expect(await page.$$eval('.options-page .rows [data-action]', els => els.map(e => e.textContent?.trim()).at(-1)))
+          .toBe('Back to the game');
+        await page.click('.options-page [data-action="back"]');
+        await page.click('[data-control="game-mark"]');
+        await page.click('[data-action="quit"]');
+        await page.click('[data-action="title"]');
         await page.waitForSelector('[data-action="continue"]', { timeout: 10000 });
         expect(await ways(page)).toEqual(['begin', 'continue', ...apart]);
         await page.click('[data-action="continue"]');
