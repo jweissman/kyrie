@@ -14,7 +14,7 @@ const mistaken: BundleSource = {
   resolve(relative: string, from?: string) { return NodeBundleSource.shared.resolve(relative, from); },
   async read(path: string) {
     const text = await NodeBundleSource.shared.read(path);
-    return path.endsWith(gathering) ? text.replace(/(Rule riot_breaks [^\n]*)\n/, '$1 and at(mob, ?m)\n') : text;
+    return path.endsWith(gathering) ? text.replace(/(Rule riot_breaks [^\n]*) once\n/, '$1 and at(mob, ?m) once\n') : text;
   },
 };
 describe('kyrie lint of a drawn world', () => {

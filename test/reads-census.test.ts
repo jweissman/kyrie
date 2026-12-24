@@ -149,6 +149,11 @@ import kept from '../ratchets.json';
 // were: rules 3,835 -> 3,845, under the ceiling. The howe's clerk gives his leave as he tells of the howe, so that his
 // telling does something and is not offered to be heard again: groundings 2,529 -> 2,528, nothing 2,084 -> 2,083 and
 // settled unmet 1,730 -> 1,729, the same one, settled unmet before and no longer asked at all.
+// tell-1228 (28 December): the facts of named things alone are asked before any other need (SchemaAsks: a matter
+// raised, a door standing), so that what the company carries, the hour and the sky no longer wake an act settled
+// without them: groundings 2,531 -> 2,498, nothing 2,086 -> 2,053 and whole 799 -> 769 (the sky watched asked 23
+// times, now 8), with three acts new to the walk among them (the inn told of the first level at two houses, a vessel
+// bound); rules 3,840.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
