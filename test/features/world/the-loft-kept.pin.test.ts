@@ -62,6 +62,24 @@ describe('World › The loft kept', () => {
     await t.play('^Sleep in your own room');
     expect(told()).toMatch(/rested as you have not been since the road/);
   });
+  // The week run out while the company is up in the loft (OR-10849): the ladder is shut to whoever has no room, never
+  // to them, who come down by it. And the bed is no step of an aim for the town the loft is in: read as here, the aim
+  // had led to a night's sleep there, and to the next (OR-10848).
+  it('is come down from when the week runs out upstairs, and its bed is no step of an aim for the town', async () => {
+    const aimed = town.replace('Goal false.', 'Objective tally when true toward n "Take the tally up from {n}.". Goal false.');
+    const t = await Tiny.start(aimed, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
+    await t.play('>t__n_ud', '>t__n_taproom', '^Talk to Finnan', '^Ask Finnan for the loft, by the week',
+      '?^Take your leave', '>t__n_room');
+    t.follow('tally');
+    const led = t.glance.acts.filter(a => a.continues).map(a => a.label);
+    expect(t.glance.acts.map(a => a.label)).toContain('Sleep in your own room');
+    expect(led).not.toContain('Sleep in your own room');
+    await t.play('==+1100');
+    expect(t.world.test(ModuleWriter.call('keepsRoom', 'party', 't__n_room'))).toBe(false);
+    await t.perform('go(t__n_room_stair,t__n_taproom)');
+    expect(t.world.one('at', 'party')).toBe('t__n_taproom');
+    expect(t.journey.choices().some(c => c.command === 'go(t__n_room_stair,t__n_room)')).toBe(false);
+  });
   it('is bought outright: a home that keeps a find on its shelf and a friend waiting, and counts the return', async () => {
     const t = await Tiny.start(home, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
     const told = () => t.journey.taken.at(-1)?.told ?? '';

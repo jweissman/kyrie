@@ -2,6 +2,7 @@ import { PlayTool } from '../../src/cli/play-tool';
 import { PlayCensus } from '../../src/presentation/play-census';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { CommandRefused } from '../../src/campaign/command-refused';
 import type { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
 import { EngagedRows } from './engaged-rows';
@@ -20,7 +21,9 @@ import { Played } from './played';
 // company in an occasion (a hand of cards, a riddle put: OR-6160) is read as the question stands after it: a row that
 // does nothing when taken, or a move of the occasion not among the four, is idle.
 export interface ScanFound { kind: 'collided' | 'pruned' | 'thrown' | 'idle'; at: string; act?: string; said: string }
+// gone: the kinds of act never performed, whose every offer was gone once the company had stood everywhere (outlived).
 export interface Scanned { found: ScanFound[]; places: number; offered: number; performed: number; means: string[];
+  gone: string[];
   // The slowest acts performed, for the scan's own time (not a finding).
   slowest: { at: string; act: string; ms: number }[] }
 interface Undoable { closeCommand(): void; undo(): void; begun?: unknown }
@@ -64,7 +67,7 @@ export class ActScan {
   // The scan of these places (all, by default): presented at each, then each distinct act performed once.
   static async scan(j: Journey, places = this.places(j), perform = true): Promise<Scanned> {
     PlayCensus.strict = false;
-    const found: ScanFound[] = [], first = new Map<string, { at: string; act: string }>(), means = this.means(j);
+    const found: ScanFound[] = [], kinds = new Map<string, { at: string; act: string }[]>(), means = this.means(j);
     for (const kind of means) { j.give(kind); }
     await this.lit(j, found);
     let offered = 0;
@@ -75,21 +78,27 @@ export class ActScan {
         offered += rows.length;
         for (const row of rows) {
           const key = row.action.schema ?? row.action.id;
-          if (!first.has(key) && this.performable(row.choice.id)) { first.set(key, { at, act: row.choice.id }); }
+          if (this.performable(row.choice.id)) {
+            kinds.set(key, [...kinds.get(key) ?? [], { at, act: row.choice.id }]);
+          }
         }
       }
       if (perform) { await this.settled(j, places[0]!, found); }
       let performed = 0;
-      const slowest: Scanned['slowest'] = [];
-      for (const { at, act } of perform ? first.values() : []) {
-        j.put('party', at);
-        const began = performance.now();
-        await this.tried(j, at, act, found);
-        slowest.push({ at, act, ms: Math.round(performance.now() - began) });
-        performed++;
+      const slowest: Scanned['slowest'] = [], gone: string[] = [];
+      for (const [kind, offers] of perform ? kinds : []) {
+        let done = false;
+        for (const { at, act } of offers) {
+          j.put('party', at);
+          const began = performance.now();
+          done = await this.tried(j, at, act, found);
+          slowest.push({ at, act, ms: Math.round(performance.now() - began) });
+          if (done) { break; }
+        }
+        if (done) { performed++; } else { gone.push(kind); }
       }
       slowest.sort((a, b) => b.ms - a.ms).splice(8);
-      return { found, places: places.length, offered, performed, means, slowest };
+      return { found, places: places.length, offered, performed, means, gone, slowest };
     } finally { PlayCensus.strict = undefined; }
   }
   // What the page would present here: the rows and the screen built of them; the census's counts read around it.
@@ -123,8 +132,9 @@ export class ActScan {
   // A journey, an aim followed or a turn of the talk is no act of the world's to perform here.
   static performable(id: string): boolean { return !/^(travel:|follow:|focus:|view:|map:)/.test(id); }
   // The act performed and undone: what the command would undo to is kept as the session closes it (Campaign's
-  // begun, the rollback a thrown command takes), and taken back after the screen it leaves is presented.
-  static async tried(j: Journey, at: string, act: string, found: ScanFound[]) {
+  // begun, the rollback a thrown command takes), and taken back after the screen it leaves is presented. Whether it was
+  // performed, or threw: false where its offer had been outlived, and another of its kind is tried in its place.
+  static async tried(j: Journey, at: string, act: string, found: ScanFound[]): Promise<boolean> {
     const s = j.session, c = s.campaign as unknown as Undoable, close = c.closeCommand.bind(c);
     const steps = (s as unknown as { steps: unknown[] }).steps, kept = steps.length;
     let begun: unknown;
@@ -134,13 +144,23 @@ export class ActScan {
       delete (c as Partial<Undoable>).closeCommand;
       this.present(j, at, found, act);
       this.engaged(j, at, act, found);
+      return true;
     } catch (error) {
+      if (this.outlived(j, act, error, found)) { return false; }
       found.push({ kind: 'thrown', at, act, said: `performing: ${PlayCensus.said(error)}` });
+      return true;
     } finally {
       delete (c as Partial<Undoable>).closeCommand;
       if (begun) { c.begun = begun; c.undo(); }
       steps.length = kept;
     }
+  }
+  // An act refused that is no longer on offer where it was read: the scan reads every offer before it lets the world
+  // settle with the company having stood everywhere, and an offer may honestly end by then (news of an adventure, not
+  // asked after once the company has been to it: OR-10720). One still offered and refused is a throw like any other.
+  private static outlived(j: Journey, act: string, error: unknown, found: ScanFound[]): boolean {
+    return error instanceof CommandRefused
+      && !this.present(j, j.at('party') ?? '', found).some(r => r.choice.id === act);
   }
   // The question as it stands once an act has engaged the company in an occasion, not a threat (EngagedRows).
   static engaged(j: Journey, at: string, act: string, found: ScanFound[]) {

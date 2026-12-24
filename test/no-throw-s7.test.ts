@@ -14,6 +14,7 @@ describe('no reachable act throws on s7', () => {
   it('presents every place\'s acts and performs each, and none collides, is pruned or throws', async () => {
     const r = await ActScan.scan(j);
     expect(ActScan.said(r.found)).toEqual([]);
+    expect(r.gone).toEqual([]);
     expect(r.places).toBeGreaterThan(300);
     expect(r.performed).toBeGreaterThan(100);
   }, 2400000);
