@@ -152,8 +152,8 @@ export class AimContinuity {
     }
     // Whom it is pursued toward is here, and waits for an answer to what they asked: nothing else is said to them until
     // they have it (Affordances.opened), so theirs is the talk to have first, in no gold, and that is said. Finnan, to
-    // be asked about the cloth on the landing, had asked what brought the company up to the woods, and the page had said
-    // that nothing here bore on the aim (OR-8125).
+    // be asked about the cloth on the landing, had asked what brought the company up to the woods, and the page had
+    // said that nothing here bore on the aim (OR-8125).
     const def = Undertakings.followed(campaign), about = def && Processes.of(campaign, def).about;
     const asked = acts.find(a => a.why === 'answer' && !!a.subject && about?.has(a.subject));
     if (asked) {
