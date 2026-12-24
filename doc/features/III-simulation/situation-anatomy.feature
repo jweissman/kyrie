@@ -69,6 +69,17 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: somebody living by a lake
     Test: is come to, asked, and helped: the false tokens
 
+  @OR-11119
+  Scenario: A story is staged wherever its condition finds the company, about one who goes with it (OR-11119)
+    Spec: test/small/found-roles.test.ts
+    In: a story whose role is found as it comes in
+    Test: is about one who has joined, where its condition asks for one who goes with the company
+
+  Scenario: A story's place is found as it comes in, and it is seen there (OR-11119)
+    Spec: test/small/found-roles.test.ts
+    In: a story whose role is found as it comes in
+    Test: is at whichever place its condition finds, and that is where it is seen
+
   @OR-11112
   Scenario: Where a story may end one way or another, every end stands as a row and none is gold (OR-11112)
     Spec: test/small/story-ends.test.ts

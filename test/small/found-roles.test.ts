@@ -27,7 +27,7 @@ class Inn {
     'data/situations/purse/situation.kyr': this.situation });
   static readonly people = { nan: 'Nan Pell', hob: 'Hob Ware', ede: 'Ede Marl', wat: 'Wat Orrin' };
   // at: who is at the inn, in the order they are written; the rest are in the yard.
-  static start(at: string[], { seed = 'a', when = 'lit(party) and at(?who, inn)' } = {}): Promise<Tiny> {
+  static start(at: string[], { seed = 'a', when = 'lit(party) and at(?who, inn)', where = 'inn' } = {}): Promise<Tiny> {
     const all = [...at, ...Object.keys(this.people).filter(p => !at.includes(p))];
     return Tiny.start(`Module t "An inn" {
   Place inn "the inn" is room at 0, 0. Place yard "the yard" is room at 1, 0 outdoors.
@@ -41,11 +41,12 @@ class Inn {
   Action lamp "Light the lamp" at inn { Requires not lit(actor). On success { Assert lit(actor). } Result "It burns.". }
   Action call "Call Nan in" at inn { Requires not called(actor). On success { Assert called(actor).
     Retract at(nan, yard). Assert at(nan, inn). } Result "Nan comes in.". }
-  Stage lost "the lost purse" of purse at inn when ${when} { loser bound to ?who. }
+  Stage lost "the lost purse" of purse at ${where} when ${when} { loser bound to ?who. }
 }`, { horizon: [], base: this.source, seed });
   }
-  static loser(t: Tiny): string | undefined {
-    return t.campaign.tickState.definition.installations!.find(m => m.id === 'tlost')?.roles?.find(r => r.role === 'loser')?.entity;
+  static loser(t: Tiny): string | undefined { return this.role(t, 'loser'); }
+  static role(t: Tiny, role: string): string | undefined {
+    return t.campaign.tickState.definition.installations!.find(m => m.id === 'tlost')?.roles?.find(r => r.role === role)?.entity;
   }
 }
 
@@ -69,6 +70,20 @@ describe('a story whose role is found as it comes in', () => {
     const t = await Inn.start(['hob'], { when: 'lit(party) and careless(?who)' });
     await t.play('Take Hob on', 'Light the lamp');
     expect([Inn.loser(t), AwaitedStagings.waiting(t.campaign).length]).toEqual([undefined, 1]);
+  });
+  it('is about one who has joined, where its condition asks for one who goes with the company', async () => {
+    const t = await Inn.start(['hob', 'nan'], { when: 'lit(party) and travelsWith(?who, party)' });
+    await t.play('Light the lamp');
+    expect(Inn.loser(t)).toBeUndefined();
+    await t.play('Take Hob on');
+    expect(Inn.loser(t)).toBe('t__hob');
+  });
+  it('is at whichever place its condition finds, and that is where it is seen', async () => {
+    const t = await Inn.start(['hob'], { where: '?here', when: 'at(party, ?here) and at(?who, ?here) and careless(?who)' });
+    expect([Inn.role(t, 'room'), Inn.loser(t)]).toEqual(['t__inn', 't__hob']);
+    expect(JSON.stringify(t.screen)).toContain('It is Hob Ware\'s.');
+    await expect(Inn.start(['hob'], { where: '?there' })).rejects.toThrow(
+      /:\d+: Stage lost binds room to \?there, which its condition does not find/);
   });
   it('chooses among them by the world\'s seed, whatever order they are in, and not always the same one', async () => {
     const chosen = async (at: string[], seed: string) => {

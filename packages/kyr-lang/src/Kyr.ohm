@@ -221,7 +221,8 @@ Kyr <: KyrEffect {
              | ident -- named
   StageAbout = "about" ident
   StageOn = "on" ident
-  StageAt = "at" ident StageWhen?
+  // At a place of the module's, or at whichever its `when` finds (at ?here when at(party, ?here) and …).
+  StageAt = "at" (variable | ident) StageWhen?
   // What brings it into the world, where it is not there from the start.
   StageWhen = "when" Predicate
   StageBody = "{" StagePart* "}"
