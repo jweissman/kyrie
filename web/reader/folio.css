@@ -220,7 +220,7 @@
 :root [data-theme="folio"] .character .values dt { font: 500 var(--fs-caption)/1.2 var(--do); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 :root [data-theme="folio"] .character .values dd { margin: 0; }
 :root [data-theme="folio"] .character .values .figure-of { font: 400 var(--fs-title)/1.1 var(--told); color: var(--ink); font-variant-numeric: tabular-nums; }
-:root [data-theme="folio"] .character .values .word { font: italic 400 var(--fs-body)/1.25 var(--told); color: var(--dim); }
+:root [data-theme="folio"] .character .values .word { display: block; font: italic 400 var(--fs-body)/1.25 var(--told); color: var(--dim); }
 /* The saves the SRD's way: a line each, what it holds out against small under it. */
 :root [data-theme="folio"] .character .saves { list-style: none; margin: 0; padding: 0; }
 :root [data-theme="folio"] .character .saves li { display: grid; gap: 0; padding: 4px 0; border-top: 1px solid var(--hair); }

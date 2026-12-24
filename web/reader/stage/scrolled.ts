@@ -70,8 +70,10 @@ export class Scrolled {
     el.style.setProperty('--pad-foot', `${parseFloat(own.paddingBottom)}px`);
     el.style.setProperty('--pad-head', `${parseFloat(own.paddingTop)}px`);
   }
-  // Each line of words the column holds, as it is drawn.
+  // Each line of words the column holds, as it is drawn; of a list, each of its rows, whose ground stands past its
+  // words (a row's upper edge had shown alone over the sign).
   private static lines(el: HTMLElement): DOMRect[] {
+    if (el.matches('ol[data-list]')) { return Array.from(el.children, li => li.getBoundingClientRect()); }
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
     const out: DOMRect[] = [];
     while (walk.nextNode()) {
