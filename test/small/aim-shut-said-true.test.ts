@@ -65,7 +65,8 @@ describe('an aim that waits, on the page', () => {
       led.push(t.gold[0]!.label);
       await t.perform(t.gold[0]!.command!);
     }
-    expect(led).toEqual(['To the green', 'To the ford road', 'Wait until dark', 'To the mill yard']);
+    // The store to the ford road in one walk, over ground it has walked (AimStride).
+    expect(led).toEqual(['To the ford road', 'Wait until dark', 'To the mill yard']);
   });
   it('that nothing but the time ends has the act that passes it for its step', async () => {
     const t = (await Tiny.start(pit, { horizon: [] })).follow('bolted');
