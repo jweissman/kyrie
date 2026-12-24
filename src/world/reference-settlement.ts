@@ -154,6 +154,9 @@ export class ReferenceSettlement {
         sides: [`${t}_taproom`, `${t}_green`] }),
       SettlementWriter.observe(`${t}_tap`, `${t}_taproom`, { aspect: 'fixture', when: 'true',
         text: this.archetype(region).words.tap }),
+      // Whose the house and the store are, as their doors say.
+      ...[['innkeeper', 'taproom'], ['merchant', 'shop']].map(([who, room]) =>
+        ModuleSource.asserted(this.provenance, 'homeOf', `${t}_${who}`, `${t}_${room}`)),
       ModuleSource.place(this.placed, { id: `${t}_shrine`, name: `the shrine of ${cult.name}`, kind: 'room', parent: t,
         grid: [0, 1] }),
       ModuleSource.door(this.placed, { id: `${t}_shrine_door`, name: 'the shrine\'s doorway', kind: 'doorway',
