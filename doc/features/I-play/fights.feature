@@ -915,3 +915,11 @@ Feature: Fights that cost
     How: first read without a page: whole fights by the game's own tactics under each order, over the reference fights;
       kept only if an order changes who wins or what it costs, then OR-8489's queue and clock on the page
     Status: open (28 Dec): gamma's first experiment in fights
+
+  @OR-10938 @P1 @requirement
+  Scenario: A first fight asks for a decision worth making
+    Wanted: In the first hour's fights, over many seeds, most rounds the player is asked about hold two choices that lead to
+      different ends, and a fight with none is told in a line and not played out | the owner's play, 28 December ("Fights are
+      dull"; asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+    Status: open (28 Dec): the threshold (OR-10899) changes the page and not the choices; active time is OR-10930
+    When: M22-beta, Game

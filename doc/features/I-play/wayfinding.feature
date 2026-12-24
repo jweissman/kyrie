@@ -298,3 +298,11 @@ Feature: Wayfinding and bearings
       reference game's deep is; a walk over a seed pool that every origin holds an aim within the hex
     Status: open (r5, recovered from hex-1210 at 8d117b2d5).
     When: M22-beta, World
+
+  @OR-10939 @P2 @direction
+  Scenario: One map by scale, scrolled in and out
+    Wanted: The scene, the hex with its places, the hexes about and the region with its kingdoms are one map, each a scroll in
+      or out from the next; the ways are the same acts on the map and in the menu, and going is drawn on it as on the world
+      map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-382)
+    Status: open (28 Dec): the middle map (DR-380) is its next piece
+    When: M23-gamma, Game

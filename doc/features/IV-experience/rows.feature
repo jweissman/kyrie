@@ -1354,13 +1354,15 @@ Feature: Rows, lenses and the frame
     Status: open (16 Dec)
     When: M22-beta, Game
 
-  @OR-8668 @P2 @direction
+  @OR-8668 @P1 @requirement
   Scenario: The game menu unfolds an aside worth leaving open
     Wanted: "What if the 'game' hamburger was actually a genuine hamburger and unfolded an aside?": an engine page
       drawn beside the scene, never a modal: the character large in a round portrait, a reactive run-down worth
       leaving open in play, and the existing Options and retirement | the owner's play, 16 December
       (asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28))
-    Status: open (16 Dec)
+    Status: open (16 Dec): asked a third time, 28 December ("murder, we have to change that"): no word Game; a hamburger that
+      unfolds a thin aside, the play neither paused nor left; the party at a glance, the book, some of the game's rows (DR-382,
+      asks/2026-12-28-playtest-you-and-aside.md)
     When: M22-beta, Game
 
   @OR-8670 @P2 @requirement
