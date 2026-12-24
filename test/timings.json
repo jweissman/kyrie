@@ -2771,9 +2771,10 @@
     "test/small/spell-asked-for.test.ts": 4051,
     "test/small/first-hour-spells.test.ts": 4260,
     "test/small/gold-strides.test.ts": 1800,
-    "test/small/gold-stops.test.ts": 1500,
+    "test/small/gold-stops.test.ts": 1900,
     "test/small/gold-fetched.test.ts": 1700,
     "test/small/gold-friend.test.ts": 1500,
-    "test/small/gold-homeward.test.ts": 1100
+    "test/small/gold-homeward.test.ts": 3100,
+    "test/small/gold-escort.test.ts": 1900
   }
 }
