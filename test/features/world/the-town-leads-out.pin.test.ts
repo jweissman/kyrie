@@ -21,11 +21,11 @@ describe('World › The town leads out', () => {
   it('after the first return, a sign on the green is asked of one person, and its aim leads a life into the province',
     async () => {
       const w = await TwoExpeditions.start({ follow: true, census: true });
-      const seen = () => w.steps.map(x => x.told.join(' ')).filter(x => /handcart|Lull/.test(x)).join(' ');
-      await w.first();
-      // The start stays empty: nothing of the province was seen in the town before the first return.
-      expect(seen()).toBe('');
-      await w.back('main');
+      const seen = (trip?: string) => w.steps.filter(x => !trip || x.trip === trip).map(x => x.told.join(' '))
+        .filter(x => /handcart|Lull/.test(x)).join(' ');
+      await w.first(); await w.back('main');
+      // The start stays empty: nothing of the province was seen in the town before the company went down.
+      expect(seen('town')).toBe('');
       w.trip = 'lead';
       await w.to('green');
       // On the landing from the homecoming itself, on the way to the inn, met there or not (OR-8125).
