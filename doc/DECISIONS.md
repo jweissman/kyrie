@@ -1914,6 +1914,12 @@ Source: asks/2026-12-28-hero-page.md. Capability: IV-experience/creation.feature
 
 Source: asks/2026-12-28-fight-threshold-active-time.md. Capability: I-play/fights.feature, III-simulation/party-tactics.feature. Rows: OR-10899, OR-10930, OR-8489, OR-8025, OR-7954, OR-7955.
 
+### DR-379 · Sitters painted for the talk page come first for whom they fit; the books' pictures are made into plates · 2026-12-28 · active
+
+"I did add a number of portraits for NPCS as `assets/sittings` and some possible incidental illustrations for the encyclopedia at `assets/illustrations` (we'll probably want to process those to align with the encyclopedia's look and feel)". The lead's calls, each of which can be taken back: a sitter is chosen by calling, sex and age, before the old masters and never against what is said of the person, and no two people of one town share one; an illustration is made into a plate on the books' parchment by a script, the original kept as it came, and stands once, at the chapter it belongs to, never as decoration between entries. The trade: the talk page gains one hand and one distance where a sitter fits, and beside an old master the difference shows. It follows DR-038 (portraits by calling) and DR-221 (the books are parchment).
+
+Source: asks/2026-12-28-sittings-illustrations.md. Capability: IV-experience/paintings.feature, IV-experience/visual-atlas.feature. Rows: OR-10940, OR-10941.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
