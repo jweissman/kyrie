@@ -1027,6 +1027,12 @@ Feature: Fights that cost
       One hurt under half below, with nowhere to rest, is led home before the next room (AimHurt). And a snare on
       the way is looked at closely, and undone by what the look taught, before the page leads through it
 
+  @OR-11140 @P1 @requirement
+  Scenario: Each fight a led life met is read every night, what the page called it and what it cost (OR-11140)
+    Spec: test/small/met-night.test.ts
+    In: what led lives meet, read every night
+    Test: tells a life's fights, but none easily won that cost nothing
+
   @OR-11133 @P1 @requirement
   Scenario: A life meets ten times the fights, and they are harder
     Wanted: A led life of a hundred moves fights ten times where it fought once, whatever its calling, on the road, in the

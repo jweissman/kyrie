@@ -3,11 +3,13 @@ import { Canon } from '../../src/canon/canon';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
+import { MetFights, type Fought } from './met-fights';
 
 // What a life meets (DR-395; the owner, 28 December: "It's no use if we add a bunch of things to the game that don't
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
 // of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
-//   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
+//   foes      kinds fought; fights    each fight, what the page called it, what it cost and how it ended (MetFights);
+//   spells    offered in a fight's hands, offered in a place, and cast in either;
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
@@ -17,7 +19,7 @@ export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
   foes: string[]; things: string[]; places: number; back: number;
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
-  asked: Record<string, number>;
+  asked: Record<string, number>; fights: Fought[];
 }
 export class Met {
   static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
@@ -27,6 +29,8 @@ export class Met {
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const asked = new Map<string, Set<string>>();
     let stopped: string | undefined, n = 0, back = 0, last = '';
+    const fights = new MetFights(c);
+    h.glanced.fights = fights.fights;
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
       if (here !== last && places.has(here)) { back++; }
@@ -39,7 +43,10 @@ export class Met {
       }
       for (const i of h.glanced.screen.items) { things.add(i.kind); }
       const from = c.history.length;
+      fights.move = n;
+      fights.said = h.glanced.glance.acts[0]?.marks.find(m => m.kind === 'fight')?.danger;
       try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
+      fights.over();
       for (const e of c.history.slice(from)) {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
         deeds[deed] = (deeds[deed] ?? 0) + 1;
@@ -55,7 +62,7 @@ export class Met {
       foes: [...foes], things: [...things],
       places: places.size, back, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
-      asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
+      asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])), fights: fights.met };
   }
   // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
   static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {

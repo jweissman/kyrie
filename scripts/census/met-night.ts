@@ -4,6 +4,7 @@ import { Ratchets } from '../ratchet-ledger';
 import type { RatchetLedger } from '../ratchet-merge';
 import { ItemPipeline } from './item-pipeline';
 import { Met, type Life } from './met';
+import { MetFights, type Fought } from './met-fights';
 
 // What led lives meet, read every night (OR-11102, DR-395): scripts/census/met.ts over sixteen lives (four countries,
 // four callings), a country to a process, and what they came upon held by ratchets (ratchets.json: met.<reading>). A
@@ -13,7 +14,7 @@ import { Met, type Life } from './met';
 export class MetNight {
   static readonly seeds = ['s0', 's4', 'talirawe', 'kite'];
   static readonly slack = 0.1;
-  static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
+  static readonly rising = ['fights', 'foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
     'spells cast all'];
   static readonly falling = ['walked', 'crossed again', 'ran out', 'fell'];
   static median(xs: readonly number[]): number {
@@ -23,13 +24,23 @@ export class MetNight {
   static all(lives: readonly Life[], of: (l: Life) => readonly string[]): string[] {
     return [...new Set(lives.flatMap(of))].sort();
   }
+  // The fights that were fights (MetFights.counted), what a middling one of them all took of the company's hit points,
+  // and how many in a hundred were more than it should stand and fight (OR-11140).
+  static fights(lives: readonly Life[]): Fought[] {
+    return lives.flatMap(l => l.fights.filter(f => MetFights.counted(f)));
+  }
+  static readonly beyond: ReadonlySet<string> = new Set(['grave', 'deadly']);
   static casts(l: Life): string[] { return [...new Set([...l.cast, ...l.fieldCast])]; }
   static share(n: number, l: Life): number { return Math.round((100 * n) / Math.max(1, l.moves)); }
   static middling(lives: readonly Life[], of: (l: Life) => number): number { return this.median(lives.map(of)); }
   // Kinds a middling life meets, and the kinds any of them did; walking and crossing again as shares of its acts (%);
   // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
   static read(lives: readonly Life[]): Record<string, number> {
-    return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
+    const fights = this.fights(lives);
+    return { fights: this.middling(lives, l => this.fights([l]).length),
+      'fight cost': this.median(fights.map(f => f.cost)),
+      'fights beyond': Math.round((100 * fights.filter(f => this.beyond.has(f.danger)).length) / Math.max(1, fights.length)),
+      foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
       things: this.middling(lives, l => l.things.length), 'things all': this.all(lives, l => l.things).length,
       sites: this.middling(lives, l => l.sites.length), 'spells known': this.middling(lives, l => l.known.length),
       'spells cast': this.middling(lives, l => this.casts(l).length),
@@ -65,9 +76,15 @@ export class MetNight {
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
+      ...lives.map(l => `${l.life}: ${this.told(l)}`), '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',
       `Placed and met by none: ${things.length} things (${things.join(', ')}).`, '',
       `Known to none: ${spells.length} spells.`, ''].join('\n');
+  }
+  // A life's fights in a line: each by whom, what the page called it and what it took; and its end.
+  static told(l: Life): string {
+    const fights = this.fights([l]).map(f => `${f.foes.join(' and ')} (${f.ground}${f.night ? ', night' : ''}, ${f.danger}, ${f.cost}%)`);
+    return `${fights.length} fights${fights.length ? `, ${fights.join('; ')}` : ''}${l.fell ? '; fell' : ''}`;
   }
   static async walked(moves: string): Promise<string> {
     const runs = this.seeds.map(seed => Bun.spawn(['bun', 'scripts/census/met.ts', `--moves=${moves}`, seed],
