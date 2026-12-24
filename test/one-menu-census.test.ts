@@ -77,8 +77,8 @@ describe('every resting page of the census walks', () => {
         + `${sum(c => c.sources.question ?? 0)}, the page's own ${sum(c => c.sources.opener ?? 0)}; most promoted `
         + `${Math.max(0, ...pages.map(c => c.promoted))}; rails ${pages.filter(c => c.rail).length}`);
       // Pages per place (OR-1495): all of them, and those Something else… turns through before coming round.
-      // Each place once (MenuCensus.perPlace): read by the turn until 28 December, a walk that came home to a town's hub
-      // read higher than one that ended in a ruin, and no page had grown.
+      // Each place once (MenuCensus.perPlace): read by the turn until 28 December, a walk that came home to a town's
+      // hub read higher than one that ended in a ruin, and no page had grown.
       const { mean, by } = MenuCensus.perPlace(paged);
       console.log(`${w.name}: pages per place ${mean} (most ${Math.max(0, ...paged.map(p => p.of))}), turned through `
         + `${MenuCensus.perPlace(paged.map(p => ({ at: p.at, of: p.top }))).mean} (most ${Math.max(0,
