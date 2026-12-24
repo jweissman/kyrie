@@ -110,3 +110,13 @@ Feature: Levels and growth
       fight hidden, and to Hide at the third; a bard begins with Inspire and Cure, and comes to Charm at the second,
       Taunt at the third, Riposte at the fifth
     When: M22-beta, Game
+
+  Scenario: is offered by the word on its taker's page, which the page says, first of the level's perks
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is offered by the word on its taker's page, which the page says, first of the level's perks
+
+  Scenario: is theirs once taken: what it lets them do is the company's to do, and no more is asked
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked

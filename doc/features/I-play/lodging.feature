@@ -108,3 +108,8 @@ Feature: Lodging and rest
     Spec: test/features/world/the-loft-kept.pin.test.ts
     In: World › The loft kept
     Test: tells an act alike at every width: the third sentence at 390 as at 1280
+
+  Scenario: is come down from when the week runs out upstairs, and its bed is no step of an aim for the town
+    Spec: test/features/world/the-loft-kept.pin.test.ts
+    In: World › The loft kept
+    Test: is come down from when the week runs out upstairs, and its bed is no step of an aim for the town
