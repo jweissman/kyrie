@@ -27,7 +27,7 @@ import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
-import { AimFriend } from './aim-friend'; import { AimStride } from './aim-stride'; import { AimStops } from './aim-stops';
+import { AimFriend } from './aim-friend'; import { AimStride } from './aim-stride'; import { AimStops } from './aim-stops'; import type { Stop } from './led-again';
 import { SnareRound } from './snare-round';
 import { HeldLead } from './held-lead'; import { HeldActs } from './held-acts'; import { Processes } from '../process';
 import { CompanySenses } from './company-senses';
@@ -51,20 +51,22 @@ export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; sa
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way
 // comes to a stop (AimStops).
-type Said = { acts: Promoted[]; continuance: Continuance };
+// stop: where the aim goes no further from here, that it does not, and why (AimStops).
+type Said = { acts: Promoted[]; continuance: Continuance; stop?: Stop };
 type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
   risked?: true; ended?: string };
 
-interface Aimed { acts: Promoted[]; continuance?: Continuance }
+interface Aimed { acts: Promoted[]; continuance?: Continuance; stop?: Stop }
 export class AimContinuity {
   static readonly grave = ['grave', 'fight', 'trap', 'one-way'];
   static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
   // And one alone asks whoever would go along before the way into a site (AimFriend).
-  static of(campaign: CampaignView, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
+  static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     return AimKindle.led(campaign, screen, at)
-      || AimFriend.first(campaign, screen, at.cands, this.aimed(campaign, screen, at));
+      || AimFriend.first(screen, at.cands, this.aimed(campaign, screen, at), { alone: Outmatched.alone(campaign),
+        byId: EntityIndex.of(campaign.module.entities).byId, who: CompanySenses.label.bind(CompanySenses, campaign) });
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
@@ -85,7 +87,7 @@ export class AimContinuity {
     // here (the ruts followed, the search), are the glance's to gild, as before.
     // A wait is led with only in the dark, except where the aim's step is to stand here until the day (AimPlaced).
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
-    const stops = new AimStops(campaign, screen, lead);
+    const stops = new AimStops(screen, world.ways);
     const able = cands.filter(c => !c.barred && !c.held && (Promotion.eligible(c, at.s) || (dawn && c.kind === 'wait')));
     const eligible = able.filter(c => !stops.said(c));
     const gold = acts.find(a => a.continues), candidate = gold && cands.find(c => c.choice === gold.choice);
@@ -130,7 +132,7 @@ export class AimContinuity {
       return this.mapless(campaign, screen, acts.map(a => a.continues ? AimBesides.plain(a) : a), cands);
     }
     if (gold && !off) {
-      const walk = AimStride.of(campaign, screen, { lead, step: gold, cands: eligible, grave: this.grave });
+      const walk = AimStride.of(screen, world.ways, { step: gold, cands: eligible, grave: this.grave });
       return walk ? this.gilded(acts.filter(a => a !== gold), walk) : { acts, continuance: { kind: 'step', witness: gold.choice } };
     }
     if (gold) {
@@ -142,7 +144,8 @@ export class AimContinuity {
   // Nothing the glance read is the aim's step: the lead decides, and what stands is said.
   private static reached(campaign: CampaignView, screen: Screen, at: Led, on: { lead: AimLead; world: AimStand;
     stops: AimStops; able: Candidate[]; eligible: Candidate[] }): Said {
-    const { acts, cands } = at, { lead, world, eligible } = on, ended = at.ended ?? on.stops.ended(on.able);
+    const { acts, cands } = at, { lead, world, eligible } = on,
+      ended = at.ended ?? on.stops.ended(AimActing.of(campaign, screen, lead, on.able));
     // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
     if (lead.source === 'deeper') {
       const into = this.inward(campaign, screen, { acts, eligible, lead, cands, world });
@@ -155,7 +158,7 @@ export class AimContinuity {
     if (!acting.length && all.length) { return this.unseeing(campaign, { ...at, acts }); }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     if (safe) {
-      const walk = AimStride.of(campaign, screen, { lead, step: safe, cands: eligible, grave: this.grave });
+      const walk = AimStride.of(screen, world.ways, { step: safe, cands: eligible, grave: this.grave });
       return this.gilded(acts, walk ?? safe);
     }
     // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
@@ -180,8 +183,7 @@ export class AimContinuity {
       continuance: { kind: 'frontier', said: AimAside.forked } };
   }
   // Nothing here acts on the aim's step: what stands, said.
-  private static stopped(campaign: CampaignView, at: Led & { screen: Screen; lead: AimLead }):
-    { acts: Promoted[]; continuance: Continuance } {
+  private static stopped(campaign: CampaignView, at: Led & { screen: Screen; lead: AimLead }): Said {
     const { acts, cands, screen, lead } = at;
     // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
     // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
@@ -210,7 +212,7 @@ export class AimContinuity {
     const bare = acts.length > 0 && acts.every(a => a.why === 'way');
     const said = AimAside.frontier(campaign, screen.place.id, lead, tried);
     return { acts: bare ? this.townward(campaign, at) : acts,
-      continuance: AimStops.at({ kind: 'frontier', said }, false) };
+      continuance: { kind: 'frontier', said }, stop: { said, held: false } };
   }
   // The aim's end across the hex held by what is beyond the company (AimAside.far): that said, and what is nearer
   // leads; with nothing nearer to lead, the aim's way after all, first and in no gold, the danger said (OR-10761).
@@ -226,20 +228,20 @@ export class AimContinuity {
   }
   // What leads besides the aim, and what stands in its way said as a need.
   private static besaid(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, said: string): Said {
-    return { acts: this.besides(campaign, at), continuance: AimStops.at({ kind: 'frontier', said, need: true }, true) };
+    return { acts: this.besides(campaign, at), continuance: { kind: 'frontier', said, need: true }, stop: { said, held: true } };
   }
   // What leads for reasons of its own, neither the aim's nor a bare way on.
   private static nearer(acts: Promoted[]): Promoted[] { return AimBesides.of(acts).filter(a => a.why !== 'way'); }
   // A keeper beyond the company on the aim's way (AimAside.guarded): the gold into it taken off (guarded), else what
   // leads besides the aim; said by the way into it where that is the gold, else by its place.
   private static kept(campaign: CampaignView, at: Led & { screen: Screen; guard: { room: string; keeper: string };
-    gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
+    gold?: Promoted; back?: Screen['exits'][number] }): Said {
     const { screen, guard, gold, back } = at;
     const acts = gold && back ? this.guarded(campaign, at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
-    return { acts, continuance: AimStops.at({ kind: 'frontier',
-      said: back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.many(campaign, guard.keeper))
-        : Guarded.at(campaign, { room: guard.room, here: screen.place.id }, guard.keeper), need: true }, true) };
+    const said = back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.many(campaign, guard.keeper))
+      : Guarded.at(campaign, { room: guard.room, here: screen.place.id }, guard.keeper);
+    return { acts, continuance: { kind: 'frontier', said, need: true }, stop: { said, held: true } };
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out
@@ -433,7 +435,7 @@ export class AimContinuity {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
     { acts: Promoted[]; continuance: Continuance } {
-    const said = `Your aim's fight is beyond ${AimFriend.alone(campaign) ? 'you alone' : 'the company as it is'}: `
+    const said = `Your aim's fight is beyond ${Outmatched.alone(campaign) ? 'you alone' : 'the company as it is'}: `
       + Outmatched.asked(campaign, who);
     const led = at.acts.find(a => a.why === 'help' || at.cands.some(c => c.choice === a.choice && c.whys.includes('help')));
     const cand = led ? undefined : at.cands.find(c => !c.held && !c.barred && c.whys.includes('help'));
