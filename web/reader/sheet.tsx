@@ -108,8 +108,7 @@ export class Sheet {
       plain={row.chosen ? 'chosen' : 'neutral'} label={Typography.curl(row.label)} onClick={go} />;
   }
   // The book's own rows, on its notes or, with no journal, on the company's one page (CompanyGoals): a save file, and
-  // the game paused (OR-300): Options, its settings and Return to title, where this game stays kept for Continue and a
-  // new game begins over it.
+  // the game paused (OR-300): Options. The title, where this game stays kept for Continue, is by the game's own page.
   static Kept({ app }: { app: ReaderApp }) {
     return <>
       <li><ChoiceRow.Button data={{ action: 'export' }} onClick={app.download} plain="neutral"
@@ -119,7 +118,7 @@ export class Sheet {
     </>;
   }
   // Options over the game, paused: the sheet put away beneath it, and back to it as it stood.
-  static options(app: ReaderApp) { app.setState({ phase: 'options', view: 'here' }); }
+  static options(app: ReaderApp) { app.setState({ phase: 'options', optionsAt: undefined, view: 'here' }); }
   // An aim chosen to follow: the action the observation offers for it (Screen.aims[].follow), done as any act is.
   static take(app: ReaderApp, command?: string): Promise<void> {
     return command ? app.take(command) : Promise.resolve();

@@ -33,12 +33,12 @@ class Frames {
 
 describe('Interface › The Spectrum\'s sound apart from its music', () => {
   it('is two settings of Options in the Spectrum\'s dress: Music off the first time, Sound on', () => {
-    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'spectrum' }, false).rows;
+    const rows = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'spectrum' }, { at: 'dice' }).rows;
     const of = (key: string) => rows.find(r => OpeningPages.setting(r)?.key === key)!;
     expect(of('music')).toMatchObject({ label: 'Music', aside: 'Off' });
     expect(of('sound')).toMatchObject({ label: 'Sound' });
     expect(of('sound').aside).toMatch(/^On/);
-    const painted = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, false).rows;
+    const painted = OpeningPages.options({ size: 'usual', rolls: 'shown', render: 'painted' }, { at: 'dice' }).rows;
     expect(painted.some(r => ['music', 'sound'].includes(OpeningPages.setting(r)?.key ?? ''))).toBe(false);
     // The music off, the sound on: no piece asked, the place's bed and the weather heard.
     const town = Frames.made();

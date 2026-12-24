@@ -79,7 +79,7 @@ export class ZxSides {
     const s = app.state, frame = s.frame!, [path, go] = ZxTree.usePath(`${s.view}:${s.member}:${frame.screen.elapsed}`);
     const m = frame.screen.party.find(x => x.id === s.member) ?? frame.screen.party[0], p = frame.screen.purse;
     const rows = [...ZxTree.rows(app, app.menu.sections, { path, go }),
-      ...path.length ? [] : [{ id: 'zx-options', label: 'Options', go: () => app.setState({ phase: 'options' }) },
+      ...path.length ? [] : [{ id: 'zx-options', label: 'Options', go: () => app.setState({ phase: 'options', optionsAt: undefined }) },
         { id: 'zx-scene', label: 'Back to the scene', go: () => app.setState({ view: 'here', cursor: 0 }) }]];
     return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${path.join('/')}:${frame.screen.elapsed}`,
       head: ['YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,

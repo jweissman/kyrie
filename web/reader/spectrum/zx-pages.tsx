@@ -4,14 +4,12 @@ import type { ChangeEvent } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages, type PageRow } from '../../../src/creation/opening-pages';
 import { Identity } from '../../../src/presentation/identity';
-import { Surfaces } from '../../../src/presentation/surfaces';
 import { Typography } from '../../../src/presentation/typography';
 import { BeginMenu } from '../begin-menu';
 import { Shell } from '../shell';
-import { Build } from '../build';
 import { EndingPage } from '../../../src/presentation/ending-page';
+import { OptionsPage } from '../options-page';
 import { PageActs } from '../page-acts';
-import { ZxConsole } from './zx-console';
 import type { ZxLine, ZxMark, ZxParts } from './zx-screen';
 import { BookPages, type BookLeaf } from '../../../src/creation/book-pages';
 import type { ZxRow } from './zx-rows';
@@ -75,7 +73,7 @@ export class ZxPages {
     const rows: ZxRow[] = BeginMenu.rows(app).map(r => ({ id: r.id, label: r.label, go: r.go,
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
     // Back from the crystal ball is to where it was opened from; from the others, to the title.
-    const back = page.id === 'ball' ? () => PageActs.send(app, OpeningPages.backTo(app.state.ball?.from ?? 'aside'))
+    const back = page.id === 'ball' ? () => PageActs.send(app, OpeningPages.away)
       : app.opening.title;
     // The crystal ball's drawn whole, never paged.
     return { kind: 'page', id: page.id, title: ZxPages.plain(page.ask), rows, lit: 0, back,
@@ -84,21 +82,19 @@ export class ZxPages {
       lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...page.line ? [{ text: page.line }] : []] };
   }
-  // Options: each setting a row saying what it is now, taken to go on to the next; a save file opened; the
-  // encyclopedia where it is earned; the ways back.
+  // Options: the engine's four rows, each saying what it is now, under the page's name and nothing else (OR-8548; the
+  // owner, 13 December: a header of two rows, "one is enough, none better"): the build is the crystal ball's to say.
   static options(app: ReaderApp): ZxParts {
-    const frame = app.state.frame, read = !!frame && Surfaces.has(frame.screen, 'the_encyclopedia');
-    const page = OpeningPages.options(app.state.options, !!frame, read, !!app.state.authoring);
-    const rows = page.rows.map(row => ZxPages.option(app, row));
-    const back = frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
-    return { kind: 'page', id: 'options', title: page.ask, rows, lit: 0, back,
-      lines: [{ text: `${Identity.spoken(Identity.named(app.props.query).game)}, build ${Build.commit}`, kind: 'line' },
-        { text: ZxConsole.rom, kind: 'line' }],
+    const page = OptionsPage.page(app), rows = page.rows.map(row => ZxPages.option(app, row));
+    const from = page.rows.find(r => r.id === page.back);
+    const back = from ? PageActs.take(app, from) : app.state.frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
+    return { kind: 'page', id: `options${app.state.optionsAt ? `:${app.state.optionsAt}` : ''}`, title: page.ask, rows,
+      lit: 0, back, lines: [],
       under: <input type="file" id="load" accept="application/json" hidden onChange={e => ZxPages.load(app, e)} /> };
   }
   private static option(app: ReaderApp, row: PageRow): ZxRow {
     const label = row.aside ? `${row.label}: ${row.aside.split(':')[0]}` : row.label;
-    return { id: row.id, label, ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) };
+    return { id: row.id, label, ...row.say ? { say: ZxPages.plain(row.say) } : {}, ...row.act.kind === 'read' ? { href: row.act.href } : {}, go: PageActs.take(app, row) };
   }
   private static load(app: ReaderApp, e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];

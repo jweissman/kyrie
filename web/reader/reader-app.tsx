@@ -1,7 +1,7 @@
 import { Followed } from './followed';
 import type { BookData } from '../../src/presentation/books';
 import { BooksSeasoned } from './books-seasoned';
-import type { BallFrom } from '../../src/creation/opening-pages';
+import type { OptionsAt } from '../../src/creation/opening-pages';
 import { Failure } from './failure';
 import { News, type Item } from './news';
 import { MapView } from './map-view';
@@ -93,8 +93,10 @@ export interface AppState {
   bookData?: BookData;
   // Where the author's checkout is, as the author's own server told it (AuthorLink, OR-9994); never on Pages.
   authoring?: Authoring;
+  // The part of Options turned to (OpeningPages.options, OR-8546): its first page where none is said.
+  optionsAt?: OptionsAt;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
-  ball?: { report: string[]; done?: 'copy' | 'record'; from?: BallFrom; over?: Phase };
+  ball?: { report: string[]; done?: 'copy' | 'record'; over?: Phase };
   // The party's aside unfolded: play's, or the one before play, each put away or left open apart (AsideStands).
   aside?: 'play' | 'before';
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.

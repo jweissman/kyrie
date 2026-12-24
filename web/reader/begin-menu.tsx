@@ -23,7 +23,7 @@ export class BeginMenu {
     const phase = app.state.phase;
     const playing = !!app.state.frame;
     return phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
-      : phase === 'ball' ? OpeningPages.ball(app.state.ball?.report ?? [], playing, app.state.ball?.done, app.state.ball?.from)
+      : phase === 'ball' ? OpeningPages.ball(app.state.ball?.report ?? [], playing, app.state.ball?.done)
         : OpeningPages.begin(app.opening.where());
   }
   // Each row as the engine asks it, and what pressing it does, its act sent (PageActs): the page draws these and

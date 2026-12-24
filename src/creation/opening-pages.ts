@@ -4,6 +4,7 @@ import { Presses, type Press } from '../presentation/press';
 import { Prologue } from '../presentation/prologue';
 import type { Figure } from './protocol';
 import type { BookLeaf } from './book-pages';
+import { Words } from '../presentation/words';
 
 // The pages before play as the engine's (the owner's ruling on OR-382, 24 November: "every screen in the app is just
 // the engine telling the presentation layer what to do within a fixed, simple layout with different hints"): the
@@ -42,11 +43,13 @@ export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; headi
 // for by a hold already: it is not asked again on the page of how it begins.
 export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
   | { kind: 'world'; campaign: string }
-  | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
+  | { kind: 'options'; at?: OptionsAt } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
   | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'aside' }
   // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
-  | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' };
+  | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' }
+  // The game in play as a file to keep (among what Options keeps: OpeningPages.held).
+  | { kind: 'export' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
 // keys are on means (say), what it is now (aside), the group it stands under, its emblem, and whether its mark holds
 // every tone (the way into a new life, as the title has always drawn it); a calling's figure before its words, and
@@ -60,8 +63,10 @@ export interface PageRow {
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
-// Where the crystal ball is opened from (OpeningPages.ball's Back): Options, or the aside's foot over play or a making.
-export type BallFrom = 'aside' | 'options';
+// A part of Options turned to from its first page (OpeningPages.options), and what Options is opened with: a game
+// paused; the encyclopedia earned in it (read); the page served by the author's own server (local).
+export type OptionsAt = 'page' | 'dice' | 'saves' | 'more';
+export interface OptionsSeen { at?: OptionsAt; paused?: boolean; read?: boolean; local?: boolean }
 export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
@@ -96,8 +101,9 @@ export interface Settings {
 }
 type Value = { id: string; label: string; note: string };
 // only: shown under that rendering alone. local: shown only where the page is served by the author's own server.
+// brief: how its value is said among others (… the value: "usual letters"), else its name and its value.
 type Setting = { key: keyof Settings; label: string; glyph?: string; values: Value[]; only?: Settings['render'];
-  local?: true };
+  local?: true; brief?: string };
 
 // What the page knows as it is first painted, before its script: whether the engine is starting with it (a page
 // loaded, not the title come back to with the engine running), whether the stab was played already this session,
@@ -140,7 +146,7 @@ export class OpeningPages {
   static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
-    said: 'Options: the letters, the dice, the client, a save file', act: { kind: 'options' } };
+    said: 'Options: the client, the letters, the dice, a save file', act: { kind: 'options' } };
   static readonly rail: readonly PageRow[] = [OpeningPages.tools, OpeningPages.book];
   // New Game (FirstChoice.step): its question over its rows, over the embers; where a country is kept, which world.
   static begin(where: Where = {}): EnginePage {
@@ -169,7 +175,7 @@ export class OpeningPages {
   // Options, the crystal ball, and back to the title.
   static foot(alive: boolean, playing = true): PageRow[] {
     const options: PageRow = { id: 'options', label: 'Options', act: { kind: 'options' },
-      say: 'The size of the letters, the dice, the client, a save file.' };
+      say: 'The client, the letters, the dice, a save file.' };
     if (!playing) {
       return [options, OpeningPages.crystal, { id: 'title', label: 'Back to the title', act: { kind: 'title' } }];
     }
@@ -181,24 +187,23 @@ export class OpeningPages {
       say: 'The game is kept as it stands; Continue on the title takes it up again.', act: { kind: 'quit' } }];
   }
   // The crystal ball's row (the owner, 30 November, night: "enable a crystal ball on every platform"): at the aside's
-  // foot and on Options, never a row among the four.
+  // foot, never a row among the four, and on no page of Options.
   static readonly crystal: PageRow = { id: 'ball', label: 'The crystal ball', act: { kind: 'ball' }, glyph: 'diviner',
     say: 'What a bug report needs: the build, the world and its seed, the life, the last acts.' };
   // Its page: the report (CrystalBall.report) under its question, copied as one block of text, the game's record saved
   // for the replay tools where a game is in play, and back to where it was opened from. Nothing leaves the client.
-  // Back is the engine's record of the page the ball was opened from (from: Options, or the aside's foot), never a page
-  // assumed (the owner's play, 5 December, OR-7620: Options' hammer, then the ball, then Back had opened a page never
-  // seen from the title).
-  static ball(report: string[], playing: boolean, done?: 'copy' | 'record', from: BallFrom = 'aside'): EnginePage {
+  // Back is to the page the aside stood by, as it stood (play, or a page before it), never a page assumed (the owner's
+  // play, 5 December, OR-7620: Back had opened a page never seen).
+  static ball(report: string[], playing: boolean, done?: 'copy' | 'record'): EnginePage {
     return { id: 'ball', ask: 'The crystal ball', chosen: 'copy', hints: { backdrop: 'dark' }, report,
       ...done ? { line: done === 'copy' ? 'The report is copied.' : 'The game\'s record is saved.' } : {}, rows: [
       { id: 'copy', label: 'Copy the report', act: { kind: 'copy' }, say: 'The report, as one block of text.' },
       ...playing ? [{ id: 'record', label: 'Save the game\'s record', act: { kind: 'record' } as const,
         say: 'The transcript the replay tools read, to play this turn again.' }] : [],
-      { id: 'back', label: 'Back', glyph: 'back', act: OpeningPages.backTo(from) }] };
+      { id: 'back', label: 'Back', glyph: 'back', act: OpeningPages.away }] };
   }
-  // The act that goes back to where the ball was opened from: Options, or play (or the making) as it stood.
-  static backTo(from: BallFrom): PageAct { return from === 'options' ? { kind: 'options' } : { kind: 'play' }; }
+  // Back from the crystal ball: to play, or to the making, as it stood.
+  static readonly away: PageAct = { kind: 'play' };
   // The way to the party's aside, always in view in play (OR-4480, DR-382: no word "Game", "just … a hamburger"): the
   // engine's row, drawn as three short lines in a corner of the frame, its words said to a reader alone, and never one
   // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left.
@@ -222,7 +227,7 @@ export class OpeningPages {
   // Whether a page says how to go on: a row to take, or that it waits (OR-2104).
   static says(page: EnginePage): boolean { return page.rows.some(r => !!r.label.trim()) || !!page.waits; }
   static readonly settings: readonly Setting[] = [
-    { key: 'size', label: 'Letters', glyph: 'look_about', values: [
+    { key: 'size', label: 'Letters', glyph: 'life_learning', brief: '… letters', values: [
       { id: 'smaller', label: 'Smaller', note: '' }, { id: 'usual', label: 'Usual', note: '' },
       { id: 'larger', label: 'Larger', note: '' }] },
     { key: 'rolls', label: 'Dice', glyph: 'search', values: [
@@ -235,7 +240,7 @@ export class OpeningPages {
     // painted the choice: once the first hour's census found no page of it blank or broken at 1280 and 390.
     // The two clients by their names (the owner, 29 November, night: mono, the painted page, and spec, the
     // Spectrum): the setting's values stay painted and spectrum inside, as every address and kept setting has them.
-    { key: 'render', label: 'Client', glyph: 'sight', values: [
+    { key: 'render', label: 'Client', glyph: 'sight', brief: '…', values: [
       { id: 'spectrum', label: 'Spec', note: 'the paintings in its colours, the words in its type' },
       { id: 'painted', label: 'Mono', note: 'the painted page' }] },
     // Its music, in its dress alone (the owner, 29 November: "a tiny tracker and synthbox"), off the first time; and
@@ -262,33 +267,75 @@ export class OpeningPages {
   static theme(now: Partial<Settings>): Theme | undefined {
     return now.render === 'painted' ? undefined : 'spectrum';
   }
-  // Options: each setting a row, what it is now beside it, taken to go on to its next value (option:<key>:<value>);
-  // a save file opened; the encyclopedia, over the page (the title's row until OR-1072); and from a game paused its
-  // two ways (FirstChoice.paused), else Back to the title. A page of the backstage's folio (OR-1073). The encyclopedia
-  // only once the game in play has earned it, by a library stood in (compactification, OR-1243): never before a game.
-  // local: the page is served by the author's own server, where an author's settings are offered too.
-  static options(now: Settings, paused: boolean, read = false, local = false): EnginePage {
-    const set = OpeningPages.settings.filter(s => (!s.only || s.only === (now.render ?? 'spectrum'))
-      && (!s.local || local)).map(s => {
-      const at = s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)), value = s.values[Math.max(0, at)]!;
-      const next = s.values[(Math.max(0, at) + 1) % s.values.length]!;
-      return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {}, group: 'Reading',
-        act: { kind: 'set', key: s.key, value: next.id } as const,
-        aside: [value.label, value.note].filter(Boolean).join(': '), said: `${s.label}: ${value.label}` };
+  // Options (OR-8546, OR-8548; the owner, 13 December: "miserable", and every option to be seen at once): four rows at
+  // most, each saying what it is now. The page (the client, its letters, the Spectrum's colour), the dice (with the
+  // Spectrum's sound and music) and what is kept (a save file), a page each where it holds more than one; and the way
+  // back, to the game where one is in play, else to the title. The aside's row opens it, and holds the crystal ball and
+  // Save and quit beside it (DR-382). A page of the backstage's folio (OR-1073).
+  static options(now: Settings, seen: OptionsSeen = {}): EnginePage {
+    const at = seen.at, to: PageAct = at ? { kind: 'options', ...at === 'more' ? { at: 'saves' } : {} }
+      : { kind: seen.paused ? 'play' : 'title' };
+    const rows = [...at ? OpeningPages.held(now, seen, at) : OpeningPages.parted(now, seen),
+      { id: 'back', label: !at && seen.paused ? 'Back to the game' : 'Back', glyph: 'back', act: to }];
+    return { id: 'options', ask: at ? OpeningPages.parts[at].label : 'Options', chosen: rows[0]!.id, rows,
+      hints: { backdrop: 'dark', theme: OpeningPages.theme(now) ?? 'folio' }, ...at ? { back: 'back' } : {} };
+  }
+  // The parts of Options and the settings each holds; more: what is kept, past the three rows a page has beside Back.
+  private static readonly parts: Record<OptionsAt, { label: string; glyph: string; keys: (keyof Settings)[] }> = {
+    page: { label: 'Page', glyph: 'sight', keys: ['render', 'size', 'colour'] },
+    dice: { label: 'Dice and sound', glyph: 'search', keys: ['rolls', 'sound', 'music'] },
+    saves: { label: 'Saves', glyph: 'courier', keys: ['sources'] },
+    more: { label: 'Saves', glyph: 'courier', keys: ['sources'] } };
+  // The first page: each part a row that says every setting in it as it is now, or its one setting itself (the dice,
+  // where the Spectrum's sound is not offered).
+  private static parted(now: Settings, seen: OptionsSeen): PageRow[] {
+    return (['page', 'dice', 'saves'] as const).map(at => {
+      const rows = OpeningPages.held(now, seen, at), { label, glyph } = OpeningPages.parts[at];
+      if (rows.length === 1) { return rows[0]!; }
+      const act: PageAct = { kind: 'options', at };
+      if (at === 'saves') {
+        const say = `A save file${seen.read ? ', the encyclopedia' : ''}.`;
+        return { id: `options:${at}`, label, glyph, say, act };
+      }
+      const aside = Words.upper(OpeningPages.offered(now, seen, at).map(s => OpeningPages.brief(s, now)).join(', '));
+      return { id: `options:${at}`, label, glyph, aside, said: `${label}: ${aside}`, act };
     });
-    const ways: PageRow[] = paused ? FirstChoice.paused().cards.map(c => ({ id: c.id, label: c.name,
-      act: c.id === 'back' ? { kind: 'play' } as const : { kind: 'title' } as const,
-      ...c.id === 'back' ? { glyph: 'back' } : {} })) : [{ id: 'back', label: 'Back', glyph: 'back', act: { kind: 'title' } }];
-    return { id: 'options', ask: 'Options', chosen: set[0]!.id, hints: { backdrop: 'dark',
-      theme: OpeningPages.theme(now) ?? 'folio' },
-      // The crystal ball first (the owner, 30 November, night): two presses from the title in every client, the
-      // Spectrum's Options paged four rows at a time.
-      rows: [{ ...OpeningPages.crystal, group: 'Reading' }, ...set, { id: 'load-file', label: 'Open a save file', glyph: 'courier', group: 'Books', act: { kind: 'file' },
-        aside: 'Downloaded from this browser or another' },
-      // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
-      ...read ? [{ id: 'encyclopedia', label: 'The encyclopedia', group: 'Books', said: 'The encyclopedia',
-        act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [],
-      ...ways] };
+  }
+  // What a part holds: its settings; and of what is kept, a save file opened, a game in play
+  // downloaded as a save file (it had stood on the character sheet, a row of the sheet's own: OR-8545) and, once the
+  // game in play has earned it by a library stood in (OR-1243), the encyclopedia.
+  private static held(now: Settings, seen: OptionsSeen, at: OptionsAt): PageRow[] {
+    const set = OpeningPages.offered(now, seen, at).map(s => OpeningPages.row(s, now));
+    if (at === 'page' || at === 'dice') { return set; }
+    const kept: PageRow[] = [{ id: 'load-file', label: 'Open a save file', glyph: 'courier', act: { kind: 'file' },
+      say: 'Downloaded from this browser or another.' },
+    ...seen.paused ? [{ id: 'export', label: 'Download a save file', act: { kind: 'export' } as const,
+      say: 'The game as it stands, to keep or to open in another browser.' }] : [],
+    // The encyclopedia's mark is the knowledge blue, and it has no emblem (the owner, 18 November, OR-86).
+    ...seen.read ? [{ id: 'encyclopedia', label: 'The encyclopedia', said: 'The encyclopedia',
+      act: { kind: 'read', href: 'encyclopedia/index.html' } as const }] : [], ...set];
+    return at === 'more' ? kept.slice(2) : kept.length <= 3 ? kept
+      : [...kept.slice(0, 2), { id: 'options:more', label: 'More…', act: { kind: 'options', at: 'more' } }];
+  }
+  // A part's settings as this rendering and this server offer them (Setting.only, local).
+  private static offered(now: Settings, seen: OptionsSeen, at: OptionsAt): Setting[] {
+    return OpeningPages.parts[at].keys.map(k => OpeningPages.settings.find(s => s.key === k)!)
+      .filter(s => (!s.only || s.only === (now.render ?? 'spectrum')) && (!s.local || seen.local));
+  }
+  private static value(s: Setting, now: Settings): number {
+    return Math.max(0, s.values.findIndex(v => v.id === (now[s.key] ?? s.values[0]!.id)));
+  }
+  // A setting in a word or two, among the rest of its part: "mono", "usual letters", "sound on".
+  private static brief(s: Setting, now: Settings): string {
+    const is = s.values[OpeningPages.value(s, now)]!.label.toLowerCase();
+    return s.brief ? s.brief.replace('…', is) : `${s.label.toLowerCase()} ${is}`;
+  }
+  // A setting's row: what it is now beside it, taken to go on to its next value.
+  private static row(s: Setting, now: Settings): PageRow {
+    const at = OpeningPages.value(s, now), value = s.values[at]!, next = s.values[(at + 1) % s.values.length]!;
+    return { id: `option:${s.key}:${next.id}`, label: s.label, ...s.glyph ? { glyph: s.glyph } : {},
+      act: { kind: 'set', key: s.key, value: next.id },
+      aside: [value.label, value.note].filter(Boolean).join(': '), said: `${s.label}: ${value.label}` };
   }
   // The setting a row sets, and to what: its act's, never read from its id.
   static setting(row: PageRow): { key: keyof Settings; value: string } | undefined {

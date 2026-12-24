@@ -16,10 +16,10 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The oracle
     Test: is offered by the page on every build, and to automation only under ?oracle
 
-  Scenario: is within two presses of every page, the title, a life's making and play, in the page's two clients
+  Scenario: is within two presses of play and of a life's making, and three of the title, in the page's two clients
     Spec: test/features/interface/crystal-ball.pin.test.ts
     In: Interface › The crystal ball
-    Test: is within two presses of every page, the title, a life's making and play, in the page's two clients
+    Test: is within two presses of play and of a life's making, and three of the title, in the page's two clients
 
   Scenario: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in the page's host and the terminal
     Spec: test/features/interface/crystal-ball.pin.test.ts
@@ -27,21 +27,20 @@ Feature: The oracle: what is seen, for a developer
     Test: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in
       the page's host and the terminal
 
-  Scenario: Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page before, never one unseen
+  Scenario: Back returns to the page it came from: walks the hammer, a part of Options and Back, each Back landing on the page before, never one unseen
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
-    Test: Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page
-      before, never one unseen
+    Test: Back returns to the page it came from: walks the hammer, a part of Options and Back, each Back landing on the page before, never one unseen
 
   Scenario: from the aside's foot, the ball goes back to play as it stood
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
     Test: from the aside's foot, the ball goes back to play as it stood
 
-  Scenario: in the browser, the ball keeps where it was opened from and its Back goes there
+  Scenario: in the browser, the ball keeps the page the aside stood by and its Back goes there
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
-    Test: in the browser, the ball keeps where it was opened from and its Back goes there
+    Test: in the browser, the ball keeps the page the aside stood by and its Back goes there
 
   @OR-8154 @P2 @requirement
   Scenario: A bounded model checker over a fragment's reachable worlds

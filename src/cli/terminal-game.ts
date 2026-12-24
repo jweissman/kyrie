@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
+import { OpeningPages, type EnginePage, type OptionsAt, type PageRow } from '../creation/opening-pages';
 import { PartyAside } from '../creation/party-aside';
 import type { Framed } from '../frame/rail-marks';
 import { Oracle, type OracleAct } from '../presentation/oracle';
@@ -11,9 +11,10 @@ import { TerminalSlots } from './terminal-slots';
 
 // The party's aside as the terminal prints it (PartyAside, DR-382), typed `party` (or `game`): the hour, the company
 // and how they are, what they go by, the aim, and its rows as numbered lines, the book, Yourself and the game's own
-// (the way out of play, OR-4480); and the crystal ball (OR-1151, OpeningPages.ball), typed `ball`. Options are the
-// page's in a browser, said and listed so (the letters, the dice, the client); the crystal ball prints the oracle's
-// report and saves the game's record (the transcript the replay tools read) as a file here. Nothing leaves the machine.
+// (the way out of play, OR-4480); and the crystal ball (OR-1151, OpeningPages.ball), typed `ball`. Options turns
+// to its parts as the page does (OR-8546); its settings are the page's, in a browser, and a press on one says so. The
+// crystal ball prints the oracle's report and saves the game's record (the transcript the replay tools read) as a file
+// here. Nothing leaves the machine.
 // The page asked is the engine's, or the aside, whose rows of play are commands typed.
 interface Typed { id: string; label: string; typed: string }
 interface Asked { ask: EnginePage['ask']; report?: string[]; rows: (PageRow | Typed)[] }
@@ -36,7 +37,10 @@ export class TerminalGame {
           input.close();
           return '';
         case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return '';
-        case 'options': console.log(this.options()); break;
+        case 'options': page = this.options(row.act.at); break;
+        case 'set': console.log('That is the page\'s, in a browser; here the terminal reads as it stands.'); break;
+        case 'export': if (TerminalSlots.keep(session)) { console.log('Kept, as save keeps it.'); } break;
+        case 'file': console.log('A save file is opened on the page, in a browser.'); break;
         case 'ball': page = this.ball(session, last); break;
         case 'copy': console.log('The report is above, to copy as it stands.'); break;
         case 'record': console.log(`Saved the game's record: ${this.record(session)}`); break;
@@ -60,15 +64,13 @@ export class TerminalGame {
     writeFileSync(path, Oracle.record(session));
     return path;
   }
-  static options(): string {
-    const page = OpeningPages.options({ size: 'usual', rolls: 'shown' }, true);
-    return ['Options (the page\'s, in a browser; here, as the terminal reads):',
-      ...page.rows.filter(r => r.act.kind === 'set').map(r => `  ${r.label}: ${r.aside ?? ''}`)].join('\n');
+  static options(at?: OptionsAt): EnginePage {
+    return OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true, ...at ? { at } : {} });
   }
   private static async row(page: Asked, input: Asking): Promise<Asked['rows'][number] | undefined> {
     console.log(`\n${page.ask}`);
     for (const line of page.report ?? []) { console.log(`  ${line}`); }
-    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${r.label}${'say' in r && r.say ? ` · ${r.say}` : ''}`); });
+    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${[r.label, 'act' in r && (r.aside ?? r.say)].filter(Boolean).join(' · ')}`); });
     const answer = await input.ask('> ');
     if (answer === null) { return undefined; }
     return page.rows[Number(answer) - 1]

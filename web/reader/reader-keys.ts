@@ -1,4 +1,5 @@
 import type { ReaderApp } from './reader-app';
+import { OptionsPage } from './options-page';
 import { PageActs } from './page-acts';
 import { OpeningPages } from '../../src/creation/opening-pages';
 import type { View } from '../../src/frame/menu-model';
@@ -209,10 +210,13 @@ export class ReaderKeys {
         document.querySelector<HTMLElement>('[data-page="book"] [data-back]')?.click(); return true;
       }
       // Back from the crystal ball is its Back row's act: the page it was opened from (OR-7620).
-      if (this.app.state.phase === 'ball') { PageActs.send(this.app, OpeningPages.backTo(this.app.state.ball?.from ?? 'aside')); return true; }
+      if (this.app.state.phase === 'ball') { PageActs.send(this.app, OpeningPages.away); return true; }
       // From Options over a game, to play as it stood, the aside it was opened from as it was left; else to the title.
       if (this.app.state.phase === 'options') {
-        if (this.app.state.frame) { this.app.setState({ phase: 'play' }); } else { this.app.opening.title(); }
+        // From a part of Options, to where it was turned to from: its Back row's act (EnginePage.back).
+        const page = OptionsPage.page(this.app), back = page.rows.find(r => r.id === page.back);
+        if (back) { PageActs.send(this.app, back.act); }
+        else if (this.app.state.frame) { this.app.setState({ phase: 'play' }); } else { this.app.opening.title(); }
         return true;
       }
       // Back from how a new game begins, or from the campaigns, is to the title.

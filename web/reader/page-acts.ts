@@ -19,7 +19,7 @@ export class PageActs {
       case 'begin': opening.beginAs(act.how); return;
       case 'world': void opening.pick(act.campaign); return;
       case 'again': opening.again(); return;
-      case 'options': app.setState({ phase: 'options' }); return;
+      case 'options': app.setState({ phase: 'options', optionsAt: act.at }); return;
       case 'quit': opening.quit(); return;
       case 'title': opening.title(); return;
       // Back into play as it stood; or, before play, to the page the crystal ball was opened over.
@@ -39,6 +39,7 @@ export class PageActs {
       case 'ball': PageBall.open(app); return;
       case 'copy': PageBall.copy(app); return;
       case 'record': PageBall.record(app); return;
+      case 'export': app.download(); return;
     }
   }
   private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {

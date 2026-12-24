@@ -221,6 +221,7 @@
    the console line by the diamond, in the dim ink, bright under the hand or the keys; no box, never a row. */
 .zx-mark { all: unset; box-sizing: border-box; flex: none; display: grid; place-items: center; width: var(--zx-cell);
   height: var(--zx-cell); margin-left: 1ch; color: var(--zx-dim); cursor: pointer; }
+.zx-mark.words { width: auto; white-space: nowrap; }
 .zx-mark svg { width: var(--zx-font); height: var(--zx-font); fill: currentColor; }
 .zx-mark:is(:hover, :focus-visible) { color: var(--zx-bright); }
 .zx-input { display: flex; gap: 1ch; color: var(--zx-bright); }
