@@ -430,10 +430,10 @@ Feature: Aims and the gold thread
     Sources: OR-7985 (cold play gold-follower-1, 7 Dec: the rats job from Holgar "another aim", the gold back to the
       salt-house)
 
-  Scenario: can be set aside for any aim held, by the Follow rows the company's page draws (OR-7985)
+  Scenario: can be set aside for any aim held, by the Follow rows of the company's menu (OR-7985)
     Spec: test/small/gold-follows-the-job.test.ts
     In: a job taken up
-    Test: can be set aside for any aim held, by the Follow rows the company's page draws
+    Test: can be set aside for any aim held, by the Follow rows of the company's menu
     Sources: OR-7985 (the character page had drawn only "Following Earn your living (not now)")
 
   Scenario: leads to a bed, weary, never to the store, and says it waits until the company has slept (OR-7986)
