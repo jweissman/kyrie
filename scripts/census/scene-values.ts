@@ -61,9 +61,10 @@ export class SceneValuesCensus {
         continue;
       }
       // And what it declares read alone as its lowering declares it (SceneLowering.declarations, OR-8411), but the
-      // difficulties its pages' checks declare and the hazards their risks do (dc_, risk_: OR-9162).
-      const own = this.declares(values.map(m => m.kyr), true), only = this.declares(SceneLowering.declarations(files,
-        phrases).map(m => m.kyr), false);
+      // difficulties its pages' checks declare and the hazards their risks do (dc_, risk_: OR-9162), or a script's
+      // own list of harms.
+      const own = this.declares(values.map(m => m.kyr)),
+        only = this.declares(SceneLowering.declarations(files, phrases).map(m => m.kyr));
       if (own !== only) { out.declared.push(`${relative(this.root, dir)}: ${own} | ${only}`); }
       for (const [i, m] of values.entries()) {
         let x: Record<string, unknown>, y: Record<string, unknown>;
@@ -75,10 +76,10 @@ export class SceneValuesCensus {
     }
     return out;
   }
-  private static declares(kyr: string[], checks: boolean): string {
+  private static declares(kyr: string[]): string {
     const declared = /^\s*(?:Person|Place|Thing|Item|Entity|Company|Hazard|Passage|Discovery)\s+(\w+)\b/gm;
     const ids = kyr.flatMap(k => [...DeclaredLines.text(k).matchAll(declared)].map(m => m[1]!));
-    return [...new Set(ids.filter(id => !checks || !/^(dc|risk)_/.test(id)))].sort().join(' ');
+    return [...new Set(ids.filter(id => !/^(dc|risk)_/.test(id)))].sort().join(' ');
   }
   private static lowered(files: { file: string; text: string }[], phrases: ReturnType<typeof SceneTexts.phrases>,
     asText: boolean) {
