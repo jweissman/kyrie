@@ -76,13 +76,13 @@ export class AimSaid {
   static doing(sentence: string): boolean {
     return AimSaid.verbs.has(sentence.split(/\s+/)[0]!.toLowerCase());
   }
-  static readonly verbs = new Set(['answer', 'ask', 'be', 'bring', 'buy', 'carry', 'catch', 'clear', 'climb', 'come',
-    'cross', 'decide', 'defend', 'deliver', 'draw', 'drive', 'earn', 'escape', 'fetch', 'find', 'follow', 'free',
-    'get', 'give', 'go', 'guard', 'hear', 'help', 'hire', 'hunt', 'keep', 'kill', 'learn', 'leave', 'lift', 'light',
-    'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'plead', 'protect', 'put', 'quiet', 'reach', 'read',
-    'recover', 'rescue', 'return', 'ride', 'ring', 'save', 'search', 'see', 'seek', 'sell', 'send', 'set', 'settle',
-    'show', 'slay', 'speak', 'spring', 'stop', 'take', 'talk', 'taste', 'tell', 'track', 'visit', 'wait', 'wake',
-    'walk', 'warn', 'watch', 'win', 'write']);
+  static readonly verbs = new Set(['answer', 'ask', 'be', 'bring', 'buy', 'carry', 'catch', 'clear', 'climb',
+    'come', 'cross', 'decide', 'defend', 'deliver', 'draw', 'drive', 'earn', 'escape', 'fetch', 'find', 'follow',
+    'free', 'get', 'give', 'go', 'guard', 'have', 'hear', 'help', 'hire', 'hunt', 'keep', 'kill', 'learn', 'leave',
+    'lift', 'light', 'listen', 'look', 'make', 'meet', 'mend', 'open', 'pay', 'pick', 'plead', 'protect', 'put',
+    'quiet', 'reach', 'read', 'recover', 'rescue', 'return', 'ride', 'ring', 'save', 'search', 'see', 'seek',
+    'sell', 'send', 'set', 'settle', 'show', 'slay', 'speak', 'spring', 'stop', 'take', 'talk', 'taste', 'tell',
+    'track', 'visit', 'wait', 'wake', 'walk', 'warn', 'watch', 'win', 'write']);
   static readonly stating = /^(?:the|a|an|your|his|her|their|our|my|this|that|these|those|someone|something)$/i;
   // Where a clause joins: a preposition, or a question's word ("Ask at the customs-house how many head …").
   static readonly joints =

@@ -7,16 +7,20 @@ import { RunnerFind } from '../test/support/runner-find';
 import { EngineHost } from '../web/engine/engine-host';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// The herbs' errand on s0 (OR-11051): the morning after the first descent the one who knows herbs asks for a bunch;
-// the ride where it grows; and the talk where it is steeped. The life is walked headlessly to each of the three, and
-// the page takes up its save there (kyrieMono.resume).
+// The herbs' errand on s0 (OR-11051): the morning after the first descent, the one who knows herbs asked and asking
+// for a bunch; the ride where it grows; and the talk where it is steeped. The life is walked headlessly to each of the
+// three, and the page takes up its save there (kyrieMono.resume).
 //   bun scripts/contact-sheets.ts --walks herbs --sizes 1280x800,390x844
 export class SheetHerbs {
-  private static readonly legs: { id: string; caption: string; ways: string[]; acts: RegExp[] }[] = [
-    { id: 'asked', caption: 'The morning after the first descent: a bunch asked for', ways: [], acts: [/^(Talk to Finnan|Finnan: )/] },
-    { id: 'ride', caption: 'The old ride, the woundwort up', ways: ['wood_ride'], acts: [] },
-    { id: 'steep', caption: 'Back with the bunch, the aim taken up: to have it steeped',
-      ways: ['taproom'], acts: [/^Resolve to take the bunch/] }];
+  // Each leg's save, and what the page then presses there, pictured in its turn.
+  private static readonly legs: { id: string; caption: string; ways: string[]; did?: RegExp;
+    press: [string, string, RegExp] }[] = [
+    { id: 'morning', caption: 'The morning after the first descent', ways: [], did: /^(Talk to Finnan|Finnan: )/,
+      press: ['asked', 'His talk: a bunch asked for', /^(Talk to Finnan|Finnan: )/] },
+    { id: 'ride', caption: 'The old ride, the woundwort up', ways: ['wood_ride'], did: /^Pick the woundwort$/,
+      press: ['picked', 'The bunch picked', /^Pick the woundwort$/] },
+    { id: 'back', caption: 'Back with the bunch', ways: ['taproom'],
+      press: ['steeped', 'The herbs steeped, for no coin', /^Have Finnan steep your herbs/] }];
   private static kept?: Promise<string[]>;
   static saves(): Promise<string[]> { return SheetHerbs.kept ??= SheetHerbs.walked(); }
   private static async walked(): Promise<string[]> {
@@ -28,9 +32,8 @@ export class SheetHerbs {
     for (const wait of [/^Wait until dark/, /^Wait until first light/]) { s = await RunnerFind.act(r, s, wait); }
     for (const leg of SheetHerbs.legs) {
       s = await SheetHerbs.to(r, s, leg.ways);
-      for (const label of leg.acts) { s = await RunnerFind.act(r, s, label); }
       saves.push(await SheetHerbs.save(journey.session));
-      s = leg.id === 'ride' ? await RunnerFind.act(r, s, /^Pick the woundwort$/) : r.said('look');
+      if (leg.did) { await RunnerFind.act(r, s, leg.did); s = r.said('look'); }
     }
     return saves;
   }
@@ -63,6 +66,8 @@ export class SheetHerbs {
         await page.waitForSelector('.stage[data-mode]', { timeout: 120000 });
         await d.settle();
       });
+      const [id, caption, press] = leg.press;
+      await cam.step(id, caption, () => d.pick(c => press.test(c.label), id));
       await page.close();
     }
   }

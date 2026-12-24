@@ -61,10 +61,12 @@ describe('the old woods', () => {
     expect(aims()).toEqual(['t__n_wood_ask']);
     await t.play('?Talk to Sable');
     // She has it to say, and it is the aim's from there: gold all the way, its own act at each end.
+    // At the ride, before it is followed: one row, the deed itself, never a decision beside it (HeldLead).
+    await t.play('>t__n_wood_edge', '>t__n_wood_ride');
+    expect(t.glance.offer!.primary.map(o => o.label).filter(x => /woundwort|aim/i.test(x))).toEqual(['Pick the woundwort']);
     t.follow('n_wood_fetch');
     const gold = () => t.glance.offer!.primary.filter(o => o.aspects.includes('undertaking')).map(o => o.label);
     expect(aims()).toEqual(['t__n_wood_fetch']);
-    await t.play('>t__n_wood_edge', '>t__n_wood_ride');
     expect(gold()).toEqual(['Pick the woundwort']);
     await t.play('^Pick the woundwort$');
     expect([aims(), kinds()]).toEqual([['t__n_wood_bring'], ['herbs']]);
