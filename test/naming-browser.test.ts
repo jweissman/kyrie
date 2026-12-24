@@ -87,9 +87,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the name and how you present', () =
     await page.keyboard.press('Enter');
     await Naming.to(page, 'go');
     // The page's step comes a moment before its words on a loaded runner (the full run, 19 Nov).
-    await page.waitForFunction(() => document.querySelector('.composed .ask')?.textContent === 'Halloran', null,
+    await page.waitForFunction(() => document.querySelector('.hero-name')?.textContent === 'Halloran', null,
       { timeout: 10000 }).catch(() => undefined);
-    expect(await page.textContent('.composed .ask')).toBe('Halloran');
+    expect(await page.textContent('.hero-name')).toBe('Halloran');
     // Back, and one of the list taken instead.
     await page.keyboard.press('Escape'); await Naming.to(page, 'name');
     // The second name, read from its row as it is drawn (the list is drawn again as it comes: a label read after a
@@ -98,7 +98,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the name and how you present', () =
       document.querySelectorAll('.composed-list [data-option]')[1]?.getAttribute('data-option') || false)).jsonValue());
     await MonoDriver.enter(page, `.composed-list [data-option="${chosen}"]`);
     await Naming.to(page, 'go');
-    expect(await page.textContent('.composed .ask')).toBe(chosen);
+    expect(await page.textContent('.hero-name')).toBe(chosen);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await MonoDriver.enter(page, '[data-option="set-out"]');
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
