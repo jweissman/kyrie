@@ -1,8 +1,12 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { HeroPage } from '../../src/frame/hero-page';
 import { Heroes } from '../../src/presentation/hero-shown';
 import { CharacterSheets } from '../../src/presentation/character-sheet';
+import { HeroPage as Page } from '../../web/reader/hero-page';
+import { HeroLooked } from '../../web/reader/hero-looked';
 
 // Someone of the company shown, and nothing changed (DR-377; the owner, 28 December: "a really stripped down version of
 // the character page … stripped down, just the core"): the page's words and rows are the engine's (HeroPage, Heroes),
@@ -36,6 +40,28 @@ describe('the hero page', () => {
     expect(hero.made[0]?.value).toMatch(/^Once a /);
     // Everything looked at has its words, which the page says in the one line it keeps for them.
     expect([...hero.bars, ...hero.figures].filter(x => !x.said)).toEqual([]);
+  });
+  it('has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)', () => {
+    const [wenna, odo] = t.screen.party.map(m => HeroPage.of(t.screen, m.id)!.hero);
+    const head = renderToStaticMarkup(createElement(Page.Head, { hero: wenna! }));
+    const told = (hero = wenna!) => renderToStaticMarkup(createElement(Page.Told, { hero }));
+    expect([head, told()].map(h => h.match(/class="hero-bar"/g)?.length)).toEqual([6, undefined]);
+    expect(told()).toContain(`aria-hidden="true">${wenna!.rests}</p>`);
+    // Turned to the next of them with the hand still on a bar, the line says theirs.
+    Page.looked.look('strength');
+    try {
+      expect([told(), told(odo!)].map(h => /class="hero-said"[^>]*>(\w+ \d+)/.exec(h)?.[1]))
+        .toEqual([wenna!, odo!].map(h => h.bars[0]!.said.split(',')[0]!));
+    } finally { Page.looked.look(); }
+  });
+  it('looks at nothing once the page is put away', () => {
+    const looked = new HeroLooked();
+    let heard = 0;
+    const away = looked.subscribe(() => { heard++; });
+    looked.look('strength'); looked.look('strength');
+    expect([looked.now(), heard]).toEqual(['strength', 1]);
+    away();
+    expect(looked.now()).toBeUndefined();
   });
   it('marks what a score was born at only where it is changed now', () => {
     const m = t.screen.party[0]!, [first, ...rest] = m.sheet!.qualities;

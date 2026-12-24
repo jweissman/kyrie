@@ -1475,6 +1475,14 @@ Feature: Rows, lenses and the frame
     In: the party's aside
     Test: marks what is new by the aim, where it is read, and never on the way in; read, the mark is gone
 
+  @OR-11075 @P3 @requirement
+  Scenario: The company's order is managed from the aside
+    Wanted: "It would be nice to be able to manage party formation more directly here but I'm not sure exactly what that
+      means" | the owner's play, 28 December (of the party's aside)
+    Status: open (28 Dec): an idea with no design yet. Settled first, what an order would change: a search of the source
+      found no rule that reads a front or a back of the company. It keeps the aside free of rows of play (DR-389)
+    When: M22-beta, Game
+
   Scenario: The terminal prints the aside, its foot's rows numbered
     Spec: test/small/party-aside.test.ts
     In: the party's aside
