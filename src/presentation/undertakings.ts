@@ -38,7 +38,7 @@ export class Undertakings {
   }
   private static readonly none: ProcessWaits
     = { calls: [], facts: [], searched: [], learned: [], reached: [], barred: [], teachers: [], coin: false,
-      supply: { kinds: new Set(), grown: [], sold: [] } };
+      supply: { kinds: new Set(), grown: [], sold: [] }, fetched: [] };
   // The chapter an event opens, none in a contested opening: its drama heads the page, not the origin's errand.
   static chapter(campaign: CampaignView, perceptions: Parameters<typeof Chapters.opened>[1]) {
     return ContestedOpening.holds(campaign) ? undefined : Chapters.opened(campaign.module, perceptions);
