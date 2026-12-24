@@ -140,11 +140,6 @@ Feature: Character creation
     In: Interface › Creation's stages and the life made
     Test: shows the life made as its own page will, ready at the step before setting out, and offers two acts there
 
-  Scenario: shows the life whole before setting out, the one the country then begins with
-    Spec: test/set-out-ready.test.ts
-    In: a life made by the engine, set out on
-    Test: shows the life whole before setting out, the one the country then begins with
-
   Scenario: gathers the steps asked into phases, the steps not asked counted in none
     Spec: test/features/interface/creation-phases.pin.test.ts
     In: Interface › The phases of creation
@@ -778,6 +773,9 @@ Feature: Character creation
       pages of discussion about your character; maybe there's one with an instrument that tells more about who you are,
       where you're from", at a cost in clicks the owner names | the owner (asks/2026-12-28-first-hex.md). After m22:
       BRIEF.md §11.4 asks that a custom character can be made and played, which it can
+    Spec: test/set-out-ready.test.ts
+    In: a life made by the engine, set out on
+    Test: shows the life whole before setting out, the one the country then begins with
     Status: closed (28 Dec): the life made, on the page play shows it on (DR-377): its likeness, its six attributes, its
       hit points, armour and weapon, its sign, its trade and its perk, the very life that sets out, held by
       test/set-out-ready.test.ts; its purse and its pack stay on the sheet, by the owner's word that they do not belong

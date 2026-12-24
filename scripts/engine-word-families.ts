@@ -80,6 +80,7 @@ export class EngineWordFamilies {
     ['src/presentation/company-light.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/company-preview.ts', /\[aeiou\]/, 'articles'],
     ['src/presentation/doable-journeys.ts', /travel:/, 'requests'],
+    ['src/presentation/battle-line.ts', /exec\(weapon\.damage\)/, 'catalog-words'],
     ['src/presentation/emblem-categories.ts', /re\.test\(name\)/, 'catalog-words'],
     ['src/presentation/fold.ts', /travel:/, 'requests'],
     ['src/presentation/glance-lines.ts', /life\?\.text\.includes/, 'shaping'],

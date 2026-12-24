@@ -88,7 +88,10 @@
   .hero-page .hero-figures { padding-top: 10px; }
   .hero-made { font-size: 14px; }
   .hero-page .hero-menu, .composed.hero-page .composed-rows { margin-top: 14px; }
-  .hero-page .stages-rail { padding-bottom: 12px; }
+  /* At setting out the stages stand over the name and the way back under the rows: the sentence of what they are like
+     is left to play, so that the three figures of a fight are in sight with no scrolling. */
+  .composed.hero-page .hero-like { display: none; }
+  .hero-page .stages-rail { padding-bottom: 8px; }
   .hero-page .creation-edge { left: 0; padding-left: var(--safe-l); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-bar i { transition: none; } }
