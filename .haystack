@@ -79,4 +79,4 @@ client = ["src/Kyrie.ts", "src/{boot,handbook,composition,cli,autoplay}/**", "we
 lang = "packages/kyr-lang/src/**"
 setting = ["src/{world,canon,paintings,registry}/**", "data/**"]
 player = "src/{session,presentation,ui,frame,narrative,creation}/**"
-runtime = ["src/*", "src/{campaign,process,record,time,rules,blows,ports,kept}/**"]
+runtime = ["src/*", "src/{campaign,process,record,time,rules,blows,ports,kept,topology}/**"]
