@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
 import { MenuCensus } from '../support/menu-census';
+import { WaysShown } from '../support/ways-shown';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -16,7 +17,8 @@ const ossuary = `
   Place bones "the ossuary" is room within town at 1, 0 underground 1 down.
   Passage arch "a low arch" is path between crypt and bones.
   Passage stair "a stair" is path between bones and yard.
-  Company party "You" of 1 at crypt.
+  Passage door "a stone door" is path between yard and crypt.
+  Company party "You" of 1 at yard.
   Initially Assert unlit(crypt). Initially Assert unlit(bones).
   Person raiser "the man with the black candle" at bones {
     Role "a grave-robber". Ancestry human. Calling mage. Level 2. Temperament defensive. Lair bones. Pronouns he.
@@ -28,7 +30,8 @@ const ossuary = `
   Goal false.`;
 const met = async (light: boolean, more = ''): Promise<Frame> => {
   const t = await Tiny.start(ossuary.replace('Goal false.', `${more} Goal false.`), { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
-  await t.play('To the ossuary');
+  await t.perform('go(t__door,t__crypt)');
+  await t.perform('go(t__arch,t__bones)');
   if (light) { await t.perform('light_item(t__party_1__torch)'); }
   return Glanced.of(t.session).frame();
 };
@@ -52,6 +55,23 @@ describe('someone who means the company harm', () => {
     expect(MenuCensus.presses(frame).get('attack(t__raiser)')).toBe(2);
     expect(MenuCensus.unfaced(frame)).toEqual([]);
     expect(MenuCensus.crowded(frame)).toEqual([]);
+  });
+  // And a way on not yet taken keeps its own row (OR-10864): the long gallery beyond an ossuary had been on none, the
+  // blow, the question and the row that faces them holding the page (the gold on s7, a commoner).
+  it('leaves a row for a way on not yet taken', async () => {
+    const t = await Tiny.start(ossuary.replace('Place town "Valerun" is settlement.', 'Place town "the halls" is site.')
+      .replace('Goal false.', `Place gallery "the long gallery" is room within town at 2, 0 underground 1 down.
+        Passage along "a passage" is path between bones and gallery. Goal false.`),
+    { horizon: ['conflict', 'belongings', 'inhabitants', 'discovery'] });
+    await t.perform('go(t__door,t__crypt)');
+  await t.perform('go(t__arch,t__bones)');
+    await t.perform('light_item(t__party_1__torch)');
+    const frame = await Glanced.of(t.session).frame(), presses = MenuCensus.presses(frame);
+    expect(t.glance.onward!.length).toBeGreaterThan(0);
+    expect(WaysShown.lost(t)).toEqual([]);
+    expect(rows(frame)).toContain(face);
+    expect(presses.get('attack(t__raiser)')).toBeLessThanOrEqual(2);
+    expect([MenuCensus.unfaced(frame), MenuCensus.crowded(frame)]).toEqual([[], []]);
   });
   // Two blows are one intention twice (doc/design/menu-items.md rule 5), so the other stands on the page faced.
   it('is one blow among the four, though two stand there', async () => {
