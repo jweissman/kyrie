@@ -2598,7 +2598,7 @@
    "shows": "balding dark-bearded man in a grey doublet with plum sleeves, standing, a hand at his chin, looking down as he thinks"
   },
   "sitting-drover": {
-   "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide",
+   "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide footpad poacher brigand",
    "shows": "lean weathered man with a grey-brown beard in a broad brown hat, an olive coat and a brown cloak over one shoulder, standing, looking off to the right"
   },
   "sitting-earl": {
@@ -2658,7 +2658,7 @@
    "shows": "broad man with dark hair and a greying beard in a white collar and a dark blue gown, a brown cloak about him, seated, a ring on his finger, looking out"
   },
   "sitting-miscreant": {
-   "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper",
+   "callings": "miscreant rogue thief robber smuggler poacher outlaw gambler cutpurse pickpocket burglar bandit cardsharp con-artist criminal tumbler juggler acrobat clown jester comedian player grave-robber vagabond fiddler minstrel entertainer pedlar peddler charm-seller fixer informant sailor pirate libertine tinker groom hunter trapper footpad brigand highwayman cutthroat ruffian raider bully lookout",
    "shows": "young man with dark curls and a thin moustache, grinning, in an olive green jerkin with blue sleeves and a belt, standing, a thumb at his belt"
   },
   "sitting-noblewoman": {
@@ -2694,7 +2694,7 @@
    "shows": "young man with a small moustache in a rust doublet with green sleeves, seated, a hand raised as he makes a point, looking off to the right"
   },
   "sitting-rogue": {
-   "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot",
+   "callings": "rogue thief spy smuggler robber outlaw gambler scout courier messenger adventurer explorer guide hunter huntress trapper ranger gamekeeper falconer rider groom horse-keeper captain grave-robber informant pathfinder sellsword swashbuckler tinker pedlar peddler wanderer traveller traveler carter carrier warden surveyor delver honey-hunter forester woodcutter archer pilot footpad brigand highwaywoman cutthroat raider lookout",
    "shows": "young woman with dark curls in a broad green hat, a rust red doublet with slashed blue sleeves and a dark skirt, standing, her hand at her waist, half smiling"
   },
   "sitting-scholar": {
@@ -2714,7 +2714,7 @@
    "shows": "burly man with a brown beard in a linen shirt with the sleeves rolled and a long leather apron, standing, a hand at his hip, looking out"
   },
   "sitting-soldier": {
-   "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master",
+   "callings": "soldier guard guardsman sergeant corporal captain marshal commander mercenary sellsword spearman halberdier watchman warden knight champion warrior fighter deserter gatekeeper jailer defender lieutenant officer ensign master-at-arms drill-master brigand raider levyman lancer lookout bailiff-man bully",
    "shows": "dark-haired man with a moustache in a buff leather jerkin with red sleeves and a red sash, a dark blue cloak, seated, one arm on his knee, looking out hard"
   },
   "sitting-tailor": {
@@ -2730,7 +2730,7 @@
    "shows": "old grey-bearded man in a black skullcap, a dark jerkin and brown sleeves, seated, folding a scrap of cloth in his hands, looking down at it"
   },
   "sitting-trader": {
-   "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler",
+   "callings": "trader sailor boatman merchant pedlar peddler courier factor apprentice carrier hiring-man ferryman ferry-keeper shopkeeper fisherman fisher eel-catcher navigator adventurer guide messenger broker clerk harpooner whaler caravaner cartographer weaver guard pilot teller net-maker delver surveyor digger miner tumbler lookout wrecker",
    "shows": "young dark-skinned man in a blue-grey cap, an ochre jerkin buttoned to the neck, blue sleeves and red breeches, standing, one hand holding the other wrist, frowning a little"
   },
   "sitting-uncle": {

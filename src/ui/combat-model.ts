@@ -33,8 +33,9 @@ import { FightThreshold } from '../presentation/fight-threshold';
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
 // account afterwards call it, never "the second of the agile bone hounds"; told apart ("Agile bone hound 2") only as
-// a target to choose (CombatModel.told). The company's own are shown by their
-// portraits (faces, by id: see CompanyPortraits), where they have one.
+// a target to choose (CombatModel.told). The company's own are shown by their portraits, and a foe who is someone by
+// their own likeness (faces, by id: CompanyPortraits, Portraits.foes), where they have one; a creature by its kind's
+// painting.
 export class CombatModel {
   // said: the words each of the company is spoken of in (he, she, they), where the world says them (see Barks).
   // quick: the standing as it is known now (DangerSense.known), never played out here; the host's, which reckons it
@@ -48,20 +49,16 @@ export class CombatModel {
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
     const told = CombatModel.told(state.combatants), yielded = CombatModel.yielded(battle);
-    const foes = state.combatants.filter(f => f.team !== 'fighters')
-      .map(f => this.row(battle.catalog, f, state,
-        { face: portraits.face(battle.catalog, f.raceId), told: told.get(f.id), yielded: yielded.has(f.id) }));
+    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told: told.get(f.id),
+      face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), yielded: yielded.has(f.id) })] as const);
+    const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
     const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
       ...state.you ? { you: state.you } : {}, ...state.outcome ? {} : { whose: this.whose(state, actor?.name ?? '', ours) },
       ...foes.length && foes.every(f => f.face) ? { stage: 'portraits' as const } : {}, layout: 'field' as const,
-      // A creature by its kind's painting (a summoned hawk, a den's wolves), as one of the company by their portrait.
       foes,
-      allies: state.combatants.filter(f => f.team === 'fighters')
-        .map(f => this.row(battle.catalog, f, state,
-          { face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), told: told.get(f.id),
-            yielded: yielded.has(f.id) })),
+      allies: (side.get(true) ?? []).map(([, row]) => row),
       abilities: choices.map(c => ({ id: c.ability.id, name: this.named(c.ability, actor),
         text: MechanicsText.full(c.ability, actor && Effects.context(actor)),
         cost: c.ability.cost ?? 0, price: MechanicsText.price(c.ability),

@@ -1,4 +1,5 @@
 import type { ItemCatalog } from '../item-catalog';
+import { BandNoun } from '../rules/band-noun';
 import { Overlays } from '../overlays';
 import { WorldConstructs, Makings, ModuleWriter, type Module, type Person } from 'kyr-lang';
 import { Content, type CreatureGenerationContext } from '../content';
@@ -97,8 +98,7 @@ export class Cast {
       context: { ...structuredClone(first.context), name: p.names?.[i] ?? this.numbered(catalog, p, generated, i) } }));
   }
   // Members of a group no one has named are told apart by their role and number ("Cave spider 2"), or, when the
-  // role describes the whole group ("a sow bear and her grown cub", "goblins who have made a home of the upper
-  // galleries"), by their kind ("Bear 2", "Goblin 2").
+  // role describes the whole group ("a sow bear and her grown cub"), by their kind ("Bear 2").
   private static numbered(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>, i: number): string {
     const bare = this.one(catalog, p, generated);
     // A group its author named as someone's ("Skell's sons") is told by that name, one by one ("The second of Skell's
@@ -111,17 +111,20 @@ export class Cast {
     const count = p.count ?? (typeof generated.count === 'number' ? generated.count : 1);
     if (count === 1 || p.names) { return undefined; }
     const { of, word } = this.one(catalog, p, generated);
-    return of ? undefined : word.toLowerCase();
+    return of ? undefined : word;
   }
-  // The word for one of them: the role, or, where it says more than one can be called by, their kind; and whether the
-  // group is named as someone's.
+  // The word for one of them: the role; or, where it says more than one can be called by, one of the band by its name
+  // ("two footpads": the footpad), or a beast's kind; and whether the group is named as someone's, or by a word for
+  // all of it alone ("the gate-watch"), and so told one by one by that name. A people is nobody's name (the owner, 28
+  // December: two thieves on the road had been "Human 1" and "Human 2").
   private static one(catalog: ItemCatalog, p: Person, generated: Record<string, unknown>):
     { word: string; of: boolean } {
     const role = typeof generated.role === 'string' ? generated.role : p.role;
-    const species = Content.race(catalog, p.raceId ?? '')?.name;
-    const unusable = !role || / and |,/.test(role) || role.split(' ').length > 3;
-    const kind = unusable ? species ?? p.name : role!;
-    return { word: kind.replace(/^(a|an|the) /i, ''), of: unusable && /\w['’]s /.test(p.name) };
+    const folk = Content.playableRaces.includes(p.raceId ?? ''), species = Content.race(catalog, p.raceId ?? '')?.name;
+    const unusable = !role || / and |,/.test(role) || role.split(' ').length > 3 || BandNoun.counted(role);
+    const noun = folk ? BandNoun.one(p.name) : undefined;
+    const kind = unusable ? noun ?? species ?? p.name : role!;
+    return { word: kind === noun ? noun : kind.replace(/^(a|an|the) /i, '').toLowerCase(), of: unusable && (/\w['’]s /.test(p.name) || folk && !noun) };
   }
   private static readonly ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
   // What a profession means for a person in the world: what they offer, and where they spend their day.

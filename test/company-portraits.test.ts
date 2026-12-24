@@ -83,15 +83,16 @@ describe('the portraits of the company', () => {
     expect(CompanyPortraits.of({ classId: 'aristocrat', raceId: 'human', key: 'Vane' })).toBeUndefined();
     expect(CompanyPortraits.of({ classId: 'warrior', key: 'Vane' })).toBeUndefined();
   });
-  it('shows the company by their portraits in a fight, and no foe', () => {
+  it('shows the company and a foe who is someone by their portraits in a fight, and any other foe by its kind', () => {
     const content = new Content('faces');
     const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
     const foe = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'goblin', classId: 'thief' });
     const battle = Battle.encounter(new CreatureStore(ItemCatalog.canon, [hero, foe]), [{ creatureId: 'hero', team: 'fighters' },
       { creatureId: 'foe', team: 'goblins' }], { seed: 'faces' });
     const face: Face = CompanyPortraits.of({ classId: 'warrior', raceId: 'human', presentation: 'man', key: 'hero' })!;
-    const screen = CombatModel.build(battle, undefined, new Map([['hero', face], ['foe', face]]));
-    expect([screen.allies[0]!.face, screen.foes[0]!.face]).toEqual([face, undefined]);
+    const faces = (of: string[]) => CombatModel.build(battle, undefined, new Map(of.map(id => [id, face])));
+    expect([faces(['hero']).allies[0]!.face, faces(['hero']).foes[0]!.face]).toEqual([face, undefined]);
+    expect(faces(['hero', 'foe']).foes[0]!.face).toEqual(face);
   });
   it('is a member\'s on their page from the start and after a save', async () => {
     const party = [{ name: 'Wenna', raceId: 'dwarf', classId: 'cleric' }];

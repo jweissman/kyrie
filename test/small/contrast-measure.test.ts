@@ -69,7 +69,7 @@ describe('what a lens says it shows', () => {
       Goal false.`);
     const frame = Glanced.of(t.session).frame(), lenses = frame.leaf.glance!.lenses!;
     const lens = Object.keys(lenses)[0] as keyof typeof lenses;
-    lenses[lens]!.said = 'The compass shows the ways from here.';
+    lenses[lens]!.said = 'The compass points your aim\'s way: To the green.';
     const app = { state: { frame, view: 'here', open: [], cursor: 0, member: '' },
       menu: QuestionMenu.drawn(frame, 'here', []) } as unknown as ReaderApp;
     const drawn = `<div class="glance">${renderToStaticMarkup(createElement(GlanceStage.Lens,

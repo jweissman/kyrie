@@ -462,7 +462,8 @@ Feature: Aims and the gold thread
     Spec: test/small/aim-row-resolve.test.ts
     In: the row that takes up an aim worded as a question
     Test: is said as resolving to ask, with its note, and told as an aim taken up
-    Sources: OR-8003 (cold play impatient-presser-1, 7 Dec: "Ask Owain how many head came down" only took up the aim)
+    Sources: OR-8003 (cold play impatient-presser-1, 7 Dec: "Ask Owain how many head came down" only took up the aim);
+      OR-11109 (the owner's play, 28 December: "make _what_ your aim?")
 
   Scenario: is said by taking it up where the aim says how things stand, its words beside it (OR-8003)
     Spec: test/small/aim-row-resolve.test.ts
@@ -588,3 +589,23 @@ Feature: Aims and the gold thread
     In: the one way home past a band the company met there
     Test: is led still, plain, its row marked with who is there, and the need names it
     When: M22-beta r5, trust floor
+
+  @OR-11109 @P2
+  Scenario: is said by the aim it takes up, once it is taken up (OR-11109)
+    Spec: test/small/aim-row-resolve.test.ts
+    In: the row that takes up an aim worded as a question
+    Test: is said as resolving to ask, with its note, and told as an aim taken up
+    Sources: OR-11109 (the owner's play, 28 December: "The narration just says "You make it your aim" for something but --
+      make _what_ your aim?")
+    Status: closed (28 Dec)
+
+  @OR-11131 @P2 @requirement
+  Scenario: "Your aim" in the telling opens the aside at the aim
+    Wanted: Where the page tells that an aim is taken up ("You make it your aim to ask Owain …"), the words "your aim"
+      open the party's aside with the aim lit in it, by the press, the keys and a screen's reader alike, and the words
+      stay the ink of the rest | the owner's play, 28 December ("maybe … it could deep-link the text 'your aim' into the
+      aside and highlight "Your Aim" there"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec): which aim it is, is said (OR-11109, met: test/small/aim-row-resolve.test.ts)
+    How: a link of the telling's own (Typography.spans has them for the encyclopedia: Told.Link), made by the engine, that
+      the painted page answers by the aside and a plain client says as words
+    When: M22-beta, Game

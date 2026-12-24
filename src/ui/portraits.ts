@@ -8,15 +8,16 @@ import { LikenessFrames } from '../presentation/likeness-frame';
 // Sittings): small and large, where the face sits, and its credit.
 export class Portraits {
   // In a fight, each foe who is someone (a person of the world, painted where they are met) by their own likeness, as
-  // the company is by theirs (M19-78: a person fought had been a creature's painting, or none). Keyed by member.
+  // the company is by theirs (M19-78: a person fought had been a creature's painting, or none);
+  // and each of a band by one of their own (Sittings.band). Keyed by member.
   static foes(campaign: CampaignView): Map<string, Face> {
     const out = new Map<string, Face>(), sittings = PresentationResources.sittings();
     const likeness = PresentationResources.likeness();
     for (const actor of campaign.actors.filter(a => !a.player)) {
       const painting = sittings.painted(campaign, actor.id) ? sittings.of(campaign, actor.id) : undefined;
-      if (!painting) { continue; }
-      const face = { id: painting, src: likeness.src(painting), medium: likeness.src(painting) };
-      for (const member of actor.members) { out.set(member, face); }
+      const each = painting ? actor.members.map(m => [m, painting] as const)
+        : actor.members.length > 1 ? [...sittings.band(campaign, actor.id, actor.called)] : [];
+      for (const [member, id] of each) { out.set(member, { id, src: likeness.src(id), medium: likeness.src(id) }); }
     }
     return out;
   }

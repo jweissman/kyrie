@@ -330,3 +330,13 @@ Feature: Wayfinding and bearings
       map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-382)
     Status: open (28 Dec): the middle map (DR-380) is its next piece
     When: M23-gamma, Game
+
+  @OR-11134 @P2 @requirement
+  Scenario: Where one stands is plain at a glance: the dungeon proper has a mark
+    Wanted: The place's head says what kind of ground this is by a mark of its own, and once by a word: the open country, a
+      house, a cellar under a town, the dungeon proper and which of its levels; crossing into the dungeon is told as a
+      crossing | the owner's play, 28 December ("it's not obvious where you really are, if you've found the dungeon
+      proper (maybe we just need an icon for this!)"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec)
+    How: the place-mark the head has already (DR-046) drawn by the site's kind and depth, from the map's own rows
+    When: M22-beta, Game

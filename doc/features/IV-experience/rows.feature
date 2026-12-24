@@ -1562,3 +1562,14 @@ Feature: Rows, lenses and the frame
     How: an engine hint in the frame (the place the Spectrum's status line already gives it), never a page's own count;
       the five-resource economy kept a hypothesis (topic-economy), not begun here
     When: M22-beta, Game
+
+  @OR-11130 @P1 @requirement
+  Scenario: Nothing done to a thing leaves the scene
+    Wanted: Everything a player does to a thing, on the ground, in the hand or in the pack, is a row of the scene and is
+      told on it; the pages that stand apart are a talk, a fight, a book read and the character's own | the owner's play,
+      28 December ("Still encountering 'forbidden' screens that aren't the resting screen for 'interacting' with
+      items/things deeply. Again it should all just be options on the one screen"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec): a thing's own page went with DR-389's slices; what is left is not counted yet
+    How: a census of the page's phases and titles over the led walks (each page that is not the scene, by what opened it),
+      then each folded into rows or struck out, and the count held at the four named
+    When: M22-beta, Game

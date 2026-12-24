@@ -275,9 +275,9 @@ export class QuantityMeasures {
       + 'conversation is its speaker\'s painting: "no more than 2% paintings unresolved in the first 5 steps of 100 '
       + 'random worlds" (the owner, 27 November)', read: 'unpainted' },
     // A life's days (the owner, 1 December; scripts/quantity/days.ts, OR-6121 to OR-6123).
-    { id: 'daily', label: '1. Combats a game day off the core loop, walked', kind: 'band', floor: 1, ceiling: 2,
-      why: 'even off the Gladiator start and not led along the core loop, one or two combats a day of game time (the '
-        + 'owner, 1 December): the census walks\' fights over their game time, pooled (a fight too rare to read a '
+    { id: 'daily', label: '1. Combats a game day off the core loop, walked', kind: 'band', floor: 1,
+      why: 'even off the Gladiator start and not led along the core loop, a combat a day of game time at least (the '
+        + 'owner, 1 December, who had said one or two; ten times the fights since the 28th: DR-397): the census walks\' fights over their game time, pooled (a fight too rare to read a '
         + 'rate from one walk\'s hours), off the first dungeon, the core loop\'s own, where the page\'s gold now leads '
         + 'every new life (OR-1501; OR-7128: a1\'s two hours below had read as 15 fights a day); each walk\'s, its time '
         + 'below, and the five-expedition lives\', said beside it', read: 'daily' },

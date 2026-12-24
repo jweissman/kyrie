@@ -316,3 +316,15 @@ Feature: Companions and hirelings
       should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-24-gear.md)
     Status: open (24 Dec)
     When: M22-beta, World
+
+  @OR-11135 @P1 @requirement
+  Scenario: Whoever goes with the company has a favour to ask, and a life with no aim is offered one
+    Wanted: Each companion, once they know the company a little, asks one thing of it that can be done near where it
+      stands, in their own words and for their own reason, taken or refused in one press, and what comes of it changes how
+      they are with whoever did it; a life that holds no aim is asked first | the owner's play, 28 December ("I don't
+      have an aim but really feel like I should have been offered one (it seems like party members should at least have a
+      favor you could do them if not full paragon intimacy quest lines etc)"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: open (28 Dec): the delver and the mourner of the first town each have one (OR-11099); nobody else has
+    How: a table of small wants by who someone is (their trade, their people, their persona's strongest word), each bound to
+      a thing, a place or a person the country already holds; the first use of a complication as a brick (DR-396)
+    When: M22-beta, World

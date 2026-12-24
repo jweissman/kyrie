@@ -96,7 +96,7 @@ export class EngineWordWide {
     ['src/presentation/way-names.ts', / of /, 'shaping'],
     ['src/presentation/words.ts', /\^Day/, 'own-words-back'],
     ['src/presentation/words.ts', /\$\{(t|w)\}|whose/, 'shaping'],
-    ['src/narrative/band-names.ts', /men\$|ches/, 'agreement'],
+    ['src/rules/band-noun.ts', /count\.test|last\.(?:replace|slice)/, 'agreement'],
     ['src/narrative/days.ts', /day-/, 'catalog-words'],
     ['src/narrative/journeys.ts', /go\\\(/, 'act-by-spelling'],
     ['src/narrative/journeys.ts', /__march|sky\$|_green\$/, 'kind-by-name'],

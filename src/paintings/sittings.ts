@@ -1,4 +1,5 @@
 import { EntityIndex, type Entity } from 'kyr-lang';
+import { BandFaces } from './band-faces';
 import { Likeness, type Asked } from './likeness';
 import { Sitters } from './sitters';
 import { CompanyPortraits } from './company-portraits';
@@ -346,6 +347,19 @@ export class Sittings {
     return { ...own ? { own } : {}, ...member?.backgroundId ? { background: member.backgroundId } : {},
       ...member?.professionId ? { profession: member.professionId } : {}, ...role ? { role } : {},
       ...name ? { name } : {}, ...sex ? { sex } : {} };
+  }
+  // The faces of a band in its fight (BandFaces), each of it of a people the paintings are of; none of a setting of its
+  // own (painted, below).
+  static band(campaign: Peopled, id: string, called?: string): ReadonlyMap<string, string> {
+    const ids = new Set(campaign.readout.inhabitants[id] ?? []), name = this.entities(campaign).get(id)?.name ?? '';
+    const members = campaign.canonless ? [] : campaign.readout.creatures.filter(c => ids.has(c.id)
+      && (this.masters.has(c.raceId) || CompanyPortraits.peoples.has(c.raceId)));
+    if (!members.length) { return new Map(); }
+    // Whoever stands where the band does, or goes with the company (nowhere of their own): never one of these faces.
+    const w = campaign.world, here = w.one('at', id);
+    const near = [...this.whole(this.sat(campaign)).chosen].flatMap(([who, painting]) =>
+      painting && [undefined, here].includes(w.one('at', who)) ? [painting] : []);
+    return BandFaces.of({ name, ...called ? { called } : {} }, members, campaign.readout.seed, near);
   }
   // Whether someone is painted at all: one person, of a people who look like the folk in the paintings (a band of
   // goblins is not, nor a lizardfolk). The one gate of every reading above, so that whoever is met by their emblem is
