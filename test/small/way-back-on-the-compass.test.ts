@@ -8,6 +8,8 @@ import { PlaceQuestion } from '../../src/frame/place-question';
 import { TerminalPlace } from '../../src/cli/terminal-place';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuCensus } from '../support/menu-census';
+import { RailMarks } from '../../src/frame/rail-marks';
+import { PlayerView } from '../../src/presentation/player-view';
 
 // Re-pinned on purpose (OR-8724; the owner, 18 December: "There should be no 'back' icon in the rail"): the way
 // back is the fourth of the four again, the last of the rows, where there is somewhere to go back to
@@ -81,6 +83,15 @@ describe('the way back and the person lens', () => {
     expect(TerminalPlace.offered(second, new Map(), { all: [], shown: [] })?.back?.command).toBe('focus:page:0');
     expect(PlaceQuestion.turns(first)).toEqual({ at: 0, of: first.page.of, self: `focus:page:${self}` });
     expect(PlaceQuestion.turns(second)?.back).toBe('focus:page:0');
+  });
+  // The rail's marks look, and never act (OR-8624; the owner, 15 December: "a world change only ever a menu row").
+  it('leaves every act of the world to the menu: no mark of the rail takes one', async () => {
+    const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
+    const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const marks = RailMarks.listed(framed).rail ?? [];
+    const acts = new Set(PlayerView.choices(t.campaign).map(c => c.choice.id));
+    expect([marks.length > 2, acts.size > 4]).toEqual([true, true]);
+    expect(marks.flatMap(m => m.command ? [m.command] : []).filter(c => acts.has(c) || !/^focus:/.test(c))).toEqual([]);
   });
   it('keeps the whole way out when the last slot belongs to the step back (OR-10337)', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
