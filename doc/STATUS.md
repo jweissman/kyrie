@@ -7,7 +7,9 @@ whether delivery is healthy, all three generated from one reading at one revisio
 ruled now, by area, is [DECISIONS.md](DECISIONS.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
-**Last reconciled: 28 December 2026.** The news of the work: [NEWS.md](NEWS.md).
+**Last reconciled: 23 December 2026.** It said the 28th until the calendar was read against the clock; the dates on
+this page and under it from 4 December on are read with [architecture/calendar.md](architecture/calendar.md).
+The news of the work: [NEWS.md](NEWS.md).
 
 ## The verdict
 

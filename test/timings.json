@@ -1347,6 +1347,7 @@
     "test/small/brewed-of-two.test.ts": 1792,
     "test/small/bundle-fresh.test.ts": 551,
     "test/small/cache-keys.test.ts": 336,
+    "test/small/calendar.test.ts": 400,
     "test/small/calling-guards.test.ts": 396,
     "test/small/calling-in-kyr.test.ts": 700,
     "test/small/calling-kits.test.ts": 243,

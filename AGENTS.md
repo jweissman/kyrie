@@ -64,6 +64,9 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   - **The buglist** (doc/architecture/bugs.md): defects only, each with priority, blocking row and capability.
   - **The record:** doc/architecture/record.md, one line per row no longer live (closed, duplicate, bankrupt), its full
     text at the archive tag; `bun scripts/register-archive.ts --apply` moves a qualifying closed row there.
+- **The calendar is the clock's** (the owner, 24 December; [calendar.md](doc/architecture/calendar.md)): before writing
+  a date, in a file's name, a row's state or the owner's word, read it from `scripts/support today`, never from what a
+  page last said. test/small/calendar refuses one ahead of the clock.
 - **Decisions** are [doc/DECISIONS.md](doc/DECISIONS.md): an ask is saved verbatim in asks/ the same day, then
   distilled into a numbered entry; superseded entries stay, struck through.
 - **Every capability has a representative,** a met scenario whose spec passes. `bun scripts/features.ts census`
