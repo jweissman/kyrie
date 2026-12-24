@@ -4,10 +4,9 @@ import { Expressions } from './rules/expressions';
 import { AbilityUse } from './ability-use';
 import { Tactics } from './tactics';
 import type { Fighter } from './model';
+import { Spreads, type Spread } from './rules/spread';
 
 type ArenaAbility = Battle['repertoire'][number];
-// What one blow can come to, by chance: how likely each harm is (the index is the harm).
-type Spread = number[];
 
 // How likely the other side's declared blows are to bring one of the company down before the company's turn comes
 // round again: each blow's chance to land (AbilityUse.odds, as the game's own tactics judge a blow), its weapon's dice
@@ -27,9 +26,9 @@ export class Peril {
       const meant = Peril.meant(battle, foe);
       const ability = meant && battle.repertoire.find(a => a.id === meant.ability);
       if (!ability) { continue; }
-      for (const blow of Peril.blows(foe, ability, target)) { spread = Peril.add(spread, blow); }
+      for (const blow of Peril.blows(foe, ability, target)) { spread = Spreads.add(spread, blow); }
     }
-    return spread.reduce((n, p, harm) => n + (harm >= target.hp ? p : 0), 0);
+    return Spreads.atLeast(spread, target.hp);
   }
   // Whether the chance is one to say: at least one in ten.
   static material(battle: Battle, target: Readonly<Fighter>, foes: readonly Readonly<Fighter>[]): boolean {
@@ -54,7 +53,7 @@ export class Peril {
   private static blows(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>): Spread[] {
     const f = foe as Fighter, strikes = ability.effects.filter(e => e.kind === 'attack').length;
     const actions = Math.max(1, Battle.actionsOf(f) + (Effects.modifiers(f).extraAttacksPerTurn ?? 0));
-    const sure = Tactics.worst(ability, f), out: Spread[] = sure ? [Peril.at(sure)] : [];
+    const sure = Tactics.worst(ability, f), out: Spread[] = sure ? [Spreads.at(sure)] : [];
     const routine = f.equipment?.routine?.length ? f.equipment.routine : [undefined];
     for (let n = 0; n < strikes * actions; n++) {
       for (const weapon of routine) {
@@ -70,28 +69,13 @@ export class Peril {
     const least = Peril.roll(armed, dice, n => n), most = Peril.roll(armed, dice, (n, d) => n * d);
     const crits = Math.min(hits, (1 + (Effects.modifiers(armed).criticalRangeIncrease ?? 0)) / 20);
     const spread: Spread = [1 - hits], plain = (hits - crits) / Math.max(1, most - least + 1);
-    for (let r = least; r <= most; r++) { Peril.put(spread, AbilityUse.odds(armed, target, r).harm, plain); }
-    Peril.put(spread, AbilityUse.heaviest(armed, most), crits);
+    for (let r = least; r <= most; r++) { Spreads.put(spread, AbilityUse.odds(armed, target, r).harm, plain); }
+    Spreads.put(spread, AbilityUse.heaviest(armed, most), crits);
     return spread;
   }
   // A weapon's dice, each die at what each says (its least, its most), at the striker's values.
   private static roll(armed: Fighter, dice: string, each: (n: number, d: number) => number): number {
     return Peril.reckoner.harm({ kind: 'deem', expression: dice.replace(/(\d*)d(\d+)/g,
       (_, n: string, d: string) => `(${each(Number(n || 1), Number(d))})`) }, Effects.context(armed));
-  }
-  private static at(harm: number): Spread { const s: Spread = []; Peril.put(s, harm, 1); return s; }
-  private static put(spread: Spread, harm: number, p: number): void {
-    const h = Math.max(0, Math.round(harm));
-    for (let i = spread.length; i <= h; i++) { spread.push(0); }
-    spread[h] = spread[h]! + p;
-  }
-  // Two blows' harms together.
-  private static add(a: Spread, b: Spread): Spread {
-    const out: Spread = new Array<number>(a.length + b.length - 1).fill(0);
-    for (let i = 0; i < a.length; i++) {
-      if (!a[i]) { continue; }
-      for (let j = 0; j < b.length; j++) { out[i + j] = out[i + j]! + a[i]! * b[j]!; }
-    }
-    return out;
   }
 }
