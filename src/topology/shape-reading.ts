@@ -44,7 +44,7 @@ export class ShapeReading {
   private static deepest(graph: PlaceGraph, walks: GraphWalks): { deepest: string; legs: Leg[] } {
     const reached = walks.walks(graph.entry), lost = graph.places.filter(p => !reached.has(p.id));
     if (lost.length) { throw new Error(`No way from ${graph.entry} to ${lost.map(p => p.id).join(', ')}`); }
-    const bottom = Math.max(...graph.places.map(p => p.depth));
+    const bottom = graph.places.reduce((n, p) => Math.max(n, p.depth), 0);
     return graph.places.filter(p => p.depth === bottom).map(p => ({ deepest: p.id, legs: reached.get(p.id)! }))
       .reduce((far, next) => GraphWalks.minutes(next.legs) > GraphWalks.minutes(far.legs) ? next : far);
   }
