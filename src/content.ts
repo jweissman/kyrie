@@ -16,6 +16,7 @@ import { CreatureSchema, type Attribute, type Creature } from './creature';
 import { CombatProjection } from './combat-projection';
 import { Overlays } from './overlays';
 import { Creation } from './rules/creation';
+import { Perks } from './rules/perks';
 import { RandomStreams } from './rules/random-streams';
 import { Fighting } from './rules/fighting';
 import type { Fighter } from './model';
@@ -265,7 +266,7 @@ export class Content {
     const making = { level, company: context.company ?? 1 }, rolled = chassis.hitDice && context.hitPoints === 'rolled';
     const thrown = rolled ? stream('hitPoints').roll(chassis.hitDice!, making) : undefined;
     creature.base.maxHp = creature.state.hp = Creation.health(chassis, level, creature.base.constitution,
-      { thrown, company: making.company });
+      { thrown, company: making.company }) + Perks.bonus(creature.traits, 'hitPoints');
     // Spells spend slots by level; the general pool is a psion's power points, which its powers spend (a mystic's).
     creature.base.maxMana = creature.state.mana = Spellcasting.points(classId, level, creature.base);
     Spellcasting.equip(creature);

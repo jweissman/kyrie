@@ -59,6 +59,7 @@ export class PerkText {
   }
   private static bonuses(perk: Perk): string[] {
     const b = perk.bonuses ?? {}, out: string[] = [];
+    if (b.hitPoints) { out.push(`+${b.hitPoints} hit points`); }
     if (b.search) { out.push(`+${b.search} to searching`); }
     if (b.goldMultiplier) { out.push(b.goldMultiplier === 1.5 ? 'half again as much coin from everything'
       : b.goldMultiplier === 1.1 ? 'a tenth more coin from everything' : `${b.goldMultiplier}× coin from everything`); }
