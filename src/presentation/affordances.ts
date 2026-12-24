@@ -447,14 +447,15 @@ export class Affordances {
     if (slip) { whys.unshift('danger'); }
     // A way into the next hex is set out on from the map, as a journey there (see HexBoundary): led with, it is that
     // journey, never the way's own command, which the campaign refuses (the travel-contract review, 9 November).
-    // Never into a room whose dwellers the page reckons could end the company, drawn out (Marks.dreaded) or a lair's.
+    // Never into a room whose dwellers the page reckons could end the company: drawn out (Marks.dreaded), or a lair's
+    // (Guarded.lairs), but by the aim's own way, marked.
     return [{ ...this.candidate(town ? { ...c, label: `Enter ${town}` } : c, { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
       ...tried ? Leaves.tries(c, whys, r) : {}, pointed: r.pointed.has(dest),
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
         night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
-    ...Marks.dreaded(exit.acts) || r.lairs?.has(dest) ? { held: true as const } : {} }];
+    ...Marks.dreaded(exit.acts) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
   private static joins(id: string, r: Reading, joining: unknown = true): Why[] {

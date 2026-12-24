@@ -167,7 +167,9 @@ export class DeepSites {
   // Where a company can rest (a hall, a store-room, an old camp), and what may find it there: the savage and the
   // territorial of a level go about it, and now and then one comes to wherever the company is on their level, the
   // longer it stays the likelier: one watch in twenty (one in a hundred had been as good as never; the owner, 26
-  // November: far more fighting).
+  // November: far more fighting). Never one of the worst, nor a band graver than its level by the level's shape
+  // (DeepRoom.threat): it holds its post, met by the way that tells of it. The narrows' mouther had followed s0's monk
+  // to the pit of bones and felled all four of them there (OR-10951).
   private static rest(purpose: DeepPurpose, layout: DeepLayout, content: DeepContent[]): string[] {
     const rooms = layout.levels.flatMap(l => l.rooms), mouth = rooms[0]!.id;
     const restful = rooms.filter(r => purpose.rest?.includes(r.role) || content.some(c => c.room === r && c.special));
@@ -175,7 +177,8 @@ export class DeepSites {
       ...this.kyr('homeward', { site: layout.site, mouth }),
       ...rooms.flatMap(r => this.kyr('levelof', { room: r.id, level: layout.levels[r.level]!.id })),
       ...restful.flatMap(r => this.kyr('restful', { room: r.id }))];
-    for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
+    for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && !x.room.threat
+      && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
       const id = c.dwellers!.id, level = layout.levels[c.room.level]!.id;
       lines.push(...this.kyr('wanders', { id, level, says: this.q(`Coming along`
         + ` ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));

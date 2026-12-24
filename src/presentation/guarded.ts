@@ -55,7 +55,8 @@ export class Guarded {
   // The lairs a way from here leads into, whose sign shows at its mouth (lurks), and whose keeper the company reckons
   // could end it: never led into, as a room is not whose dwellers could be drawn out of it (Marks.dreaded). What lies
   // in wait cannot be drawn out, so no act there told it: the way on had been said to be held, and led in gold all the
-  // same, and the company died of it (OR-10952).
+  // same, and the company died of it (OR-10952). But the aim's own way is still led, marked, as into a band heard
+  // (Marks.dreaded): withheld, the aim had led s4's lost sister's seeker back to the air shaft from outside, round.
   static lairs(campaign: CampaignView,
     exits: readonly { lurks?: boolean; destination: { id: string } }[]): Set<string> {
     return new Set(exits.filter(e => e.lurks && this.hostile(campaign, e.destination.id)).map(e => e.destination.id));
