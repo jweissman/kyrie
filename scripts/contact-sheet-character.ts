@@ -49,6 +49,16 @@ export class SheetCharacter {
       await d.key('Escape'); await d.key('Escape');
     });
   }
+  // Each of the others turned to, by their faces.
+  static async turned(cam: SheetCamera, d: MonoDriver, page: Page, caption: string): Promise<void> {
+    const faces = page.locator('.members.roster > .act');
+    for (let i = 1; i < await faces.count(); i++) {
+      await cam.step(`member-${i + 1}`, `The character, ${caption}: the ${['', 'second', 'third', 'fourth',
+        'fifth'][i]} of them`, async () => {
+        await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
+      });
+    }
+  }
   static async walk(run: SheetRun): Promise<void> {
     for (const company of CharacterCompanies.all) {
       const text = await CharacterCompanies.save(company);
@@ -99,13 +109,7 @@ export class SheetCharacter {
       await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
       await SheetCharacter.menu(cam, d, company.caption);
       await SheetCharacter.dressed(run, text, company.caption, company.id);
-      const faces = page.locator('.members.roster > .act');
-      for (let i = 1; i < await faces.count(); i++) {
-        await cam.step(`member-${i + 1}`, `The character, ${company.caption}: the ${['', 'second', 'third', 'fourth',
-          'fifth'][i]} of them`, async () => {
-          await faces.nth(i).click(); await d.settle(); await SheetCharacter.still(page);
-        });
-      }
+      await SheetCharacter.turned(cam, d, page, company.caption);
       await page.close();
     }
   }
