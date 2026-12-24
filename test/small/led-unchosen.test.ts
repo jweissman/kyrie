@@ -45,6 +45,17 @@ describe('a row led and passed over', () => {
     await t.perform('go(t__shop_door,t__green)');
     expect(four(t)).toContain(way);
   });
+  // An aim taken up is chosen from the four as a command is, though it is none in the log (OR-10853).
+  it('counts an aim taken up from the four as one of the six', async () => {
+    const t = await start(town);
+    const way = four(t).find(l => /chapel/.test(l))!;
+    await t.follow('job');
+    for (let n = 1; n < LedUnchosen.after; n++) {
+      expect(four(t)).toContain(way);
+      await t.perform('wait(party)');
+    }
+    expect(four(t)).not.toContain(way);
+  });
   it('gives even the first ordinary way a rest after repeated choices in place, keeping a way out', async () => {
     const t = await start(`
       Place hall "the hall" is room at 0, 0 indoors.
