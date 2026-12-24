@@ -1202,6 +1202,26 @@ Feature: Rows, lenses and the frame
       on the menu rows, held by the press hint's spec and a contact sheet; the sound of gain and loss after the spine
     When: M22-beta, Game
 
+  Scenario: A thing that holds one act is that act, on whichever page of the place or of a lens it stands (OR-8049)
+    Spec: test/small/one-act-one-press.test.ts
+    In: a thing that holds one act
+    Test: is that act on a later page, after things of more acts
+
+  Scenario: The one act of a thing, pressed, is done, and the place is back
+    Spec: test/small/one-act-one-press.test.ts
+    In: a thing that holds one act
+    Test: is said in its own words, and pressed once is done, the place back
+
+  Scenario: A thing that is its one act says what it is done to, after its name where the act's words do not (OR-8049)
+    Spec: test/small/one-act-one-press.test.ts
+    In: a thing that holds one act
+    Test: says what it is done to in every row of it, where its act names nothing
+
+  Scenario: On a phone the thing keeps the shortest of its names that leaves its act room
+    Spec: test/small/one-act-one-press.test.ts
+    In: a thing that holds one act
+    Test: keeps its name on a phone, by fewer of its words, where the act goes with them
+
   @OR-8542 @P1 @defect
   Scenario: Scattered coins are gathered in one act, in the scene
     Spec: test/small/coins-gathered-at-once.test.ts
@@ -1405,8 +1425,7 @@ Feature: Rows, lenses and the frame
       Escape at rest, it unfolds one page of the engine's (PartyAside) in both of the page's dresses and the terminal
       (`party`): the first of the company large and round, their health the ring about them, the rest a line each,
       what ails them and who is down; light, food, coin, the hour and the aim followed, made afresh of every frame, in
-      a fight from       a fight from the fight's own standing; Options, a new life, the
-, a new life, the
+      a fight from the fight's own standing; Options, a new life, the
       crystal ball and Save and quit at its foot. Beside the scene where 880 px are left to it, over the page on any
       other window. Looked at, at 1280 and 390, painted and in the Spectrum (the contact sheets' walk `aside`). Its rows
       of the book and Yourself, kept there a day, went the same evening (DR-389): each likeness opens the character, the

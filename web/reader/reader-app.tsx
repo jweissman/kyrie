@@ -21,6 +21,7 @@ import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { ThingAsked } from '../../src/frame/thing-asked';
 import { Focusing } from '../../src/session/focus';
 import { Grave } from '../../src/presentation/grave';
 import type { Attention } from '../../src/presentation/attending';
@@ -329,18 +330,18 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     await this.perform({ id: command, label: 'Follow this', tone: 'company', command }, 'Follow this');
   }
   // again: a repeat meant, the act just done held to be done again (Frame.repeat, OR-2226).
-  readonly choose = (choice: Choice, again = false) => {
+  readonly choose = (pressed: Choice, again = false) => {
     const { frame, pending } = this.state;
-    if (pending || choice.disabled || !frame) { return; }
-    const book = MenuModel.book(choice.command);
+    if (pending || pressed.disabled || !frame) { return; }
+    const book = MenuModel.book(pressed.command);
     // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070).
     if (frame.combat?.outcome && this.state.view === 'here' && !book) { this.onward(); return; }
     // A thing looked at, or looked away from, on the page's own (until OR-1452); someone talked to, or left, is the
     // engine's, by the row's command (talk_to or focus:talk, take_leave or focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
-    // page of the page's own.
-    const asking = PlaceQuestion.askedBy(frame.question?.place, choice);
-    if (asking) { void this.perform(asking, asking.label); return; }
+    // page of the page's own; one of one act is that act (OR-8049).
+    const choice = ThingAsked.pressed(frame, pressed);
+    if (ThingAsked.asks(choice)) { void this.perform(choice, choice.label); return; }
     const turned = TalkLines.turn(choice);
     if (turned && turned.kind !== 'person' && !/#leave$/.test(choice.id)) { this.attend(choice, turned); return; }
     if (turned && choice.command) { void this.perform(choice, choice.label); return; }
@@ -354,8 +355,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again. So is a fight the
     // company could lose, as it reckons it (see Marks). Which is chosen once is the session's (Grave.press: armed by
     // its focus, the question saying it, OR-2802), in a fight within the battle's turn.
-    const pressed = Grave.press(choice, frame.question);
-    if (pressed !== choice.command) { void this.arm(pressed!); return; }
+    const command = Grave.press(choice, frame.question);
+    if (command !== choice.command) { void this.arm(command!); return; }
     const said = MenuModel.said(this.menu, choice);
     Timings.chosen(said);
     Tone.play('commit');

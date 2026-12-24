@@ -47,7 +47,7 @@ describe('the key acts of a place, with no lens earned', () => {
     const t = await Tiny.start(lane, { pages: true, party, horizon: ['probing'] });
     const app = { state: { frame: { leaf: t.leaf, screen: t.screen } } } as unknown as ReaderApp;
     const four = GlanceStage.offered(app)!.map(a => a.label);
-    expect(four).toContain('Lead the horse while he heaves');
+    expect(four).toContain('The cart: lead the horse while he heaves');
     expect(four).not.toContain('the cart');
   });
   it('asks a thing that holds one act as that act, by its words and command, and the terminal lists it so', async () => {
@@ -55,7 +55,7 @@ describe('the key acts of a place, with no lens earned', () => {
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const four = MenuTree.question(framed, { kind: 'place', page: 0 })!.place!;
     const cart = four.rows.slice(0, four.promoted).find(r => r.id === 't__cart#look')!;
-    expect([cart.label, cart.command]).toEqual(['Lead the horse while he heaves', 'change_thing(t__cart_heave)']);
+    expect([cart.label, cart.command]).toEqual(['The cart: lead the horse while he heaves', 'change_thing(t__cart_heave)']);
     const c = t.campaign, screen = ScreenModel.build(c), leaf = new TerminalScene().leaf(c, screen);
     const question = QuestionAsked.settle(t.session, MenuTree.framed({ screen, leaf } as unknown as Frame));
     const first = Terminal.foreground(t.session, leaf.glance, screen, { question }).first.map(l => l.name);

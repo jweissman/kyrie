@@ -5,7 +5,7 @@ import { Attending } from '../presentation/attending';
 import { Doable, type Row } from '../presentation/doable';
 import { Words } from '../presentation/words';
 import { MenuModel, type Menu } from './menu-model';
-import { PlaceQuestion } from './place-question';
+import { ThingAsked } from './thing-asked';
 
 // What one of the four is called, in the engine (OR-2223: a row's three depths; AR-05, the page's text inference): the
 // words the page had composed for each of the engine's four, from the act the glance leads with and the menu's choice
@@ -64,7 +64,7 @@ export class FourWords {
     // A thing whose look is no one act of its own is asked in place of the four, in the one frame (OR-8669), never
     // folded open under its row nor turned to a page of the client's own (the hole's standard: the act the glance
     // led with, the bronze hand set by the head carried, is none of its rows' commands).
-    return kid ?? (PlaceQuestion.look.test(c.id) && !c.command ? PlaceQuestion.looked(c) : c);
+    return kid ?? (ThingAsked.look.test(c.id) && !c.command ? ThingAsked.looked(c) : c);
   }
   // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
   static title(at: FourAt, a: Promoted, c: Choice): string {
@@ -85,6 +85,9 @@ export class FourWords {
       const row = Doable.one(g, screen, a.choice, a.command);
       return row.called ?? row.label;
     }
+    // A thing that is its one act, as every other row of it says it: named, where the act's words do not (ThingTitle).
+    const one = g && screen && ThingAsked.look.test(a.choice) ? Doable.one(g, screen, a.choice, a.command) : undefined;
+    if (one?.only) { return one.label; }
     if (c.alone) { return c.alone; }
     const subject = a.subject && at.menu.scene?.subjects.find(x => x.id === a.subject);
     if (subject && c.opens === 'look') { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }

@@ -4,6 +4,7 @@ import type { FourAt } from './four-words';
 import { LensDrawn, type Drawn } from './lens-drawn';
 import { LensFocus, type Row } from './lens-focus';
 import { Paging } from './paging';
+import { ThingAsked } from './thing-asked';
 import { RowDepth, type Depth } from './row-depth';
 
 // A lens over the place at rest as the engine's question (OR-8098, doc/design/menu-items.md rule 6: "A lens filters
@@ -126,8 +127,10 @@ export class LensQuestion {
   // An act of the lens as a row of its question: by its choice, its words and its command.
   private static act(a: LensAct | Promoted, lens: Lens): Choice {
     const tone: Tone = lens === 'places' ? 'way' : lens === 'people' ? 'person' : lens === 'time' ? 'company' : 'thing';
-    return { id: a.choice, label: a.label, tone, ...a.command ? { command: a.command } : {},
+    const row = { id: a.choice, label: a.label, tone, ...a.command ? { command: a.command } : {},
       ...'disabled' in a && a.disabled ? { disabled: a.disabled } : {} };
+    // A thing of several acts is asked in place of the four (OR-8049), as every row of the place's question asks it.
+    return !row.command && !row.disabled && ThingAsked.look.test(row.id) ? ThingAsked.looked(row) : row;
   }
   // The page of a lens shown at a key a client holds (the things focused and the page turned to: LensQuestion.key):
   // that page; else, where the lens no longer has it (an act done, the lens's acts changed), the first page of what is
