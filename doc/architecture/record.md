@@ -1800,6 +1800,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10941 | The books' chapters are opened by plates in the books' own look | closed (28 Dec, pictures-1228): test/small/book-openings | P2 | art |
 | OR-11094 | A perk for each trait of the persona, offered to whoever has it | closed (28 Dec, perks-1228): test/small/trait-perks | P2 | perks-unlock |
 | OR-11159 | The woods beside the first town are worth a walk | closed (24 Dec, misread): the 66 "dead ends" were the ways in to other countries, hidden until told of (RegionGates.leads); the wood is eleven places, eight with somebody or something there | P1 |  |
+| OR-11095 | A standing trait for each of the sixteen archetypes | closed (28 Dec, perks-1228): test/small/roles-read; ten of them, the six that wait split into OR-11024 to OR-11029 | P2 | perks-unlock |
 | P1 | A promoted choice is a promise: a false-promise corpus | reference: lives in AP-01 (R9) | — |  |
 | P2 | Three-level navigation; never an empty scene with a way out | reference: lives in AP-07, E136 | — |  |
 | P3 | Stable control positions | reference: lives in UI-01, E136 | — |  |

@@ -40,7 +40,7 @@ Module venturing "The Venturing Guild's surveys" {
       and together(actor, hallkeeper) and at(actor, site) and guildHall(site) and not unseen(hallkeeper, actor)
       and not guildLead(actor, site, ?find, ?report, ?destination).
     Time 0.
-    Result "'No fresh local find in the survey,' {hallkeeper} says. 'Bring us news; we will check again. I will not sell you the same rumour twice.'".
+    Result "'No fresh local find in the survey,' {hallkeeper} says. 'I will not sell you the same rumour twice.'".
   }
   Rule guild_survey_outdated when guildSurvey(?report, ?find, ?place) and not guildLocated(?find, ?place)
     and not recovered(?find) and not stale(?report) {

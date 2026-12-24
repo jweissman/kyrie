@@ -107,6 +107,31 @@ Perk sits_it_out "Long Breath" minor grant offered when level >= 2 and philosoph
 Perk lands_on_their_feet "Lands on Their Feet" minor rule offered when level >= 2 and disposition >= 4
   says "You can roll a 1 over again, in a fight or out of it." { Reroll ones. }
 
+// Those a role holds (OR-11095): each of the sixteen a person may be at heart lets its holder do one thing from the
+// start. Offered to nobody; held by whoever has the role (Roles.perk: born_ and the role), the player's own and a
+// companion's alike, and done by the rules that go by it.
+Perk born_provider "Provider" minor rule
+  says "You can find the company a day's food outside a town, once a day." { }
+Perk born_inspector "Inspector" minor rule
+  says "You can look over a find you carry and know its worth, with no buyer by." { }
+Perk born_performer "Performer" minor rule
+  says "You can play to the room at an inn, once in each town, and be known to everyone in it." { }
+Perk born_crafter "Crafter" minor rule
+  says "You can do a day's work for a shop and be paid eight coin for it." { }
+Perk born_fieldmarshal "Field Marshal" minor rule
+  says "You can rouse the band next door, and wait for it where you stand." { }
+Perk born_champion "Champion" minor rule
+  says "You can offer a town's keepers your help, hear what the trouble is, and be thought well of for it." { }
+Perk born_healer "Healer" minor rule
+  says "You can see to the company's hurts for an hour, once a day: where you may rest, or anywhere there is light once one of you has lost a third of their health." { }
+// The three below want a companion with their holder, and each says so (OR-11095).
+Perk born_protector "Protector" minor grant
+  says "You can stand between a companion and a blow in a fight, and turn aside a heavy one." { Grant stand_between. }
+Perk born_supervisor "Supervisor" minor rule
+  says "You can send a companion back for food when it runs short outside a town, and send for one you left waiting from anywhere." { }
+Perk born_teacher "Teacher" minor rule
+  says "You can teach a companion a skill that you have, in an evening, wherever the company may rest." { }
+
 // A trade-off for each: a quality lowered for more elsewhere, both halves said before it is taken. Those of the
 // design's §4 the rules can carry now (Unlettered Cunning, Single Mind, Head in the Clouds); the rest the design's
 // majors wait on their seams (OR-6097), and these stand for them.

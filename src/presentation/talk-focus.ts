@@ -11,7 +11,9 @@ export class TalkFocus {
   static readonly flat = 3;
   // The kinds of act had of someone for coin or work (Choice.does, never the command's words).
   static readonly services = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'settle_bed',
-    'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward']);
+    'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward',
+    // What a role lets the company do for a keeper, and a keeper for the company (roles.kyr).
+    'play_to_room', 'work_trade', 'take_put_by', 'have_hurts_seen', 'ask_worth', 'learn_from']);
   // A bed had of someone, of the kinds above (Choice.does).
   static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest',
     'take_lodging_on_word']);

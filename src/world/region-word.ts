@@ -6,9 +6,10 @@ import { Terrain } from './land/terrain';
 import type { Region } from './region-writer';
 
 // Where word of what is done goes, in a country (data/rules/discovery.kyr: noised): from each of its towns, its old
-// places and the places its land grew, to the two towns nearest; and who there hears which talk. Never to the reference
-// game's town, which hears of nothing out in the country (OR-1074; ScenarioWord.towns), though what is done there is
-// heard of in the next. What is told, and in what words, is each story's own to say, in Kyr.
+// places and the places its land grew, to the two towns nearest; and whose each town's talk is, the reference game's
+// too (who keeps an inn there, and who a shop, is known by it: roles.kyr). Word never goes to the reference game's own
+// town, which hears of nothing out in the country (OR-1074; ScenarioWord.towns), though what is done there is heard of
+// in the next. What is told, and in what words, is each story's own to say, in Kyr.
 export class RegionWord {
   static readonly towns = 2;
   static readonly hears = { innkeeper: 'inn_talk', merchant: 'shop_talk', priest: 'shrine_talk' };
@@ -24,7 +25,7 @@ export class RegionWord {
   static lines(region: Region): string[] {
     const origin = { generator: 'region-word', construct: 'Initially' };
     return [...[...this.goes(region)].flatMap(([from, to]) => to.map(t => ModuleSource.asserted(origin, 'wordGoes', from, t))),
-      ...ReferenceSettlement.others(region).flatMap(t => Object.entries(this.hears)
+      ...region.settlements.flatMap(t => Object.entries(this.hears)
         .map(([who, talk]) => ModuleSource.asserted(origin, 'hearsTalk', `${t.id}_${who}`, t.id, talk)))];
   }
 }

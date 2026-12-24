@@ -1,5 +1,6 @@
 import { EntityIndex, type Module } from 'kyr-lang';
 import type { Creature } from '../creature';
+import { Roles } from '../ports/roles';
 
 // A choice a rule offers a member (a perk, a feat) by the id the module declares it by: canon__far_seeing where the
 // canon is installed beside the region, t__far_seeing in a fragment (OR-8123: perkOpen and featOpen had named the
@@ -13,12 +14,13 @@ export class DeclaredChoices {
     const by = new Map(module.entities.filter(e => e.type === type).map(e => [this.bare(e.id), e.id]));
     return ids.flatMap(id => by.get(id) ?? []);
   }
-  // The perks each of a company holds, of those the module names, for the rules that go by one (core.kyr's holdsPerk,
-  // OR-11094): a perk has one id in every installation (ModuleNamespace.canonical).
+  // The perks each of a company holds, that of the role they have at heart among them, of those the module names, for
+  // the rules that go by one (core.kyr's holdsPerk, OR-11094): a perk has one id in every installation
+  // (ModuleNamespace.canonical).
   static perks(module: Module, members: Creature[], references: ReadonlyMap<string, string>): [string, string[]][] {
     const declared = EntityIndex.of(module.entities).byId;
     return members.map(c => [references.get(c.id)!,
-      (c.traits ?? []).filter(id => declared.get(id)?.type === 'perk')]);
+      [...c.traits ?? [], ...[Roles.perk(c.role) ?? []].flat()].filter(id => declared.get(id)?.type === 'perk')]);
   }
   // The catalog's id of a declared one: what follows its installation's prefix.
   static bare(id: string): string { return id.split('__').at(-1)!; }

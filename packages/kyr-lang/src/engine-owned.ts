@@ -8,8 +8,8 @@ export class EngineOwned {
   static readonly clock = ['watch', 'dark', 'untilLight', 'untilMorning', 'untilDark', 'untilTurn', 'hour', 'day',
     'nightCount', 'season', 'dice', 'dayDice', 'fortune'];
   static readonly records = ['recorded', 'deficit'];
-  static readonly projected = ['able', 'dead', 'capable', 'awake', 'needsCare', 'canCast', 'treatable', 'relieves',
-    'proficient', 'levelOf', 'hasCalling', 'learned', 'hasAncestry', 'earned'];
+  static readonly projected = ['able', 'dead', 'capable', 'awake', 'needsCare', 'sorelyHurt', 'canCast', 'treatable',
+    'relieves', 'proficient', 'levelOf', 'hasCalling', 'learned', 'hasAncestry', 'earned'];
   static readonly held = ['memberOf', 'ownedItem', 'wearing', 'canTrain'];
   static readonly knowledge = ['knows', 'established'];
   // By construct: what a Rule, an Action (or Topic) and an Initially may not write.

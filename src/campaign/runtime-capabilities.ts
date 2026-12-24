@@ -28,6 +28,8 @@ export class RuntimeCapabilities {
     { name: 'raise', types: ['member'], exclusive: false },
     { name: 'restore', types: ['member'], exclusive: false },
     { name: 'rough', types: ['group'], exclusive: false },
+    // An hour's care of whoever is hurt, by one of them or by somebody else (roles.kyr's see_to_hurts, OR-11095).
+    { name: 'tend', types: ['group'], exclusive: false },
     { name: 'rummage', types: ['group'], exclusive: false },
     { name: 'reward', types: ['ability', 'member'], exclusive: false },
     { name: 'prepare', types: ['member', 'circle', 'ability', 'ability'], exclusive: false },

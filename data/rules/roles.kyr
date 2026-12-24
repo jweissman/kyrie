@@ -1,0 +1,168 @@
+Module world_roles "What people are at heart" {
+  // Each of the sixteen roles a person may be at heart (bonds.kyr's socialrole; eco's archetypes) lets whoever has it do
+  // one thing nobody else can (the owner, 28 December: "We could also have traits for the archetypes"; OR-11095,
+  // DR-394). The company's own hold theirs as a perk from the start (core.kyr's born_provider and its fellows, written by
+  // the engine from the record), and a town's keepers have theirs by roleOf, and do it for a company they are warm to.
+  // A field marshal's is the band drawn out (inhabitants.kyr's drawnBy).
+  // One who is a performer at heart plays to an inn's room, once in each town, and whoever is there knows the company
+  // from then on (OR-11095): each in the room hears it once, and is one standing the warmer for it. Who keeps an inn is
+  // whose the talk is there (discovery.kyr's hearsTalk): a keeper may let no bed, and a priest lets one. A shop's is
+  // whoever deals in a kind of goods, an innkeeper's counter among them.
+  Query keepsInn(h: group) means hearsTalk(h, ?t, inn_talk).
+  Query keepsShop(m: group) means hearsTalk(m, ?t, shop_talk) or dealsIn(m, ?k).
+  Relation playedAt(group, place). Relation playing(group, place) private.
+  Relation heardPlay(group, group) private.
+  Action play_to_room(actor: group, host: group, site: place) "Play to the room at {host}'s" {
+    Requires able(actor) and companyHolds(actor, born_performer) and at(actor, site) and not playedAt(actor, site)
+      and at(host, site) and able(host) and distinct(actor, host) and keepsInn(host) and not refusesService(host, actor).
+    Time 6.
+    On success { Assert playedAt(actor, site). Assert playing(actor, site). }
+    Result "You play until the talk stops. Everyone here will know you.".
+  }
+  Rule room_hears when playing(?c, ?p) and at(?g, ?p) and alert(?g) and not company(?g) and not hostile(?g, ?c)
+    and not heardPlay(?g, ?c) {
+    Assert heardPlay(?g, ?c). Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
+  }
+  Rule room_heard when playing(?c, ?p) and not (at(?g, ?p) and alert(?g) and not company(?g) and not hostile(?g, ?c)
+    and not heardPlay(?g, ?c)) { Retract playing(?c, ?p). }
+  // A day's work for one who is a crafter at heart, for whoever keeps a town's shop, who pays for it out of their own
+  // purse: eight hours, and once a day.
+  Measure dayWorked(group).
+  Action work_trade(actor: group, merchant: group, site: place) "Do a day's work for {merchant}, for 8 coin" {
+    Requires able(actor) and companyHolds(actor, born_crafter) and watch(clock) >= dayWorked(actor) and at(actor, site)
+      and settled(site) and not dark() and at(merchant, site) and able(merchant) and distinct(actor, merchant)
+      and keepsShop(merchant) and quantity(merchant, gold) >= 8 and not refusesService(merchant, actor).
+    Time 48.
+    On success { Set dayWorked(actor) to watch(clock) + 96. Decrease quantity(merchant, gold) by 8.
+      Increase quantity(actor, gold) by 8. }
+    Result "{merchant} counts out eight coin for it.".
+  }
+  // One who provides for others finds the company a day's food, once a day, wherever something grows or runs: in open
+  // country, in a town's own woods and under the ground, never in the town itself (OR-11095).
+  Measure foodFound(group).
+  Query foraged(p: place) means unlit(p) or (not indoors(p) and (not settled(p) or exploredFrom(p, p, ?w))).
+  Action find_food(actor: group, site: place) "Look for something to eat" {
+    Requires able(actor) and companyHolds(actor, born_provider) and watch(clock) >= foodFound(actor)
+      and at(actor, site) and foraged(site) and not benighted(actor).
+    Time 6. Interrupted when threatened(actor).
+    On success { Set foodFound(actor) to watch(clock) + 144. Increase quantity(actor, rations) by 1. }
+    Result "An hour finds you a day's food.".
+  }
+  // What a keeper is at heart they do for a company they are warm to, for nothing and once a day (OR-11095): one who
+  // provides puts food by for it, and a healer sees to its hurts.
+  Measure keptFood(group, group). Measure keptCare(group, group).
+  Action take_put_by(actor: group, townkeeper: group, site: place) "Take the food {townkeeper} has put by for you" {
+    Speaker townkeeper.
+    Time 1 minute.
+    Requires able(actor) and at(actor, site) and at(townkeeper, site) and roleOf(townkeeper, role_provider)
+      and warmTo(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper) and watch(clock) >= keptFood(townkeeper, actor).
+    On success { Set keptFood(townkeeper, actor) to watch(clock) + 144. Increase quantity(actor, rations) by 1. }
+    Result "A day's food. {townkeeper} will not hear of coin.".
+  }
+  Action have_hurts_seen(actor: group, townkeeper: group, site: place) "Let {townkeeper} see to your hurts" {
+    Speaker townkeeper.
+    Requires able(actor) and at(actor, site) and at(townkeeper, site) and roleOf(townkeeper, role_healer)
+      and warmTo(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper) and anyHurt(actor)
+      and watch(clock) >= keptCare(townkeeper, actor).
+    Time 6. Resolve tend(actor).
+    On success { Set keptCare(townkeeper, actor) to watch(clock) + 144. }
+    Result "{townkeeper} sees to you, and will not be paid.".
+  }
+  // One who is a healer at heart sees to the company's hurts, an hour of it, once a day: where they may rest, or anywhere
+  // once one of them has lost more than a third of their health. Offered anywhere for a scratch, it had stood on every
+  // page of a walk from its first blow to its end (OR-11095).
+  Measure hurtsSeen(group). Query worthAnHour(c: group, p: place) means
+    (memberOf(?m, c) and sorelyHurt(?m)) or (restful(p) and anyHurt(c)).
+  Action see_to_hurts(actor: group, site: place) "See to the company's hurts" {
+    Requires able(actor) and companyHolds(actor, born_healer) and watch(clock) >= hurtsSeen(actor)
+      and at(actor, site) and worthAnHour(actor, site) and not benighted(actor).
+    Time 6. Resolve tend(actor). Interrupted when threatened(actor).
+    On success { Set hurtsSeen(actor) to watch(clock) + 144. }
+    Result "An hour, and the worst of it is mended.".
+  }
+  // One who is a supervisor at heart sends a companion back for food when it runs short, wherever a provider would look
+  // for it: two days of it, at a shop's price, and the walk is the companion's (OR-11095). Sending for one left waiting
+  // was all a supervisor could do, and no led life of twelve left anybody waiting.
+  Query someoneToSend(c: group) means memberOf(?m, c) and companion(?m) and awake(?m).
+  Action send_back(actor: group, site: place) "Send a companion back for food, for 4 coin" {
+    Requires able(actor) and companyHolds(actor, born_supervisor) and quantity(actor, rations) < 2
+      and quantity(actor, gold) >= 4 and at(actor, site) and foraged(site) and someoneToSend(actor)
+      and not benighted(actor).
+    Time 24. Interrupted when threatened(actor).
+    On success { Decrease quantity(actor, gold) by 4. Increase quantity(actor, rations) by 2. }
+    Result "Four hours, and they are back with two days' food.".
+  }
+  // One who is a supervisor at heart sends for a companion left waiting (people.kyr's hold_here), who comes on after the
+  // company wherever it has got to (OR-11095).
+  Action send_for(actor: group, retainer: group, left: place, site: place) "Send for {retainer}" {
+    Requires able(actor) and companyHolds(actor, born_supervisor) and at(actor, site) and waitsHere(retainer, actor)
+      and able(retainer) and at(retainer, left) and distinct(left, site) and not companyFull(actor).
+    Time 24. Resolve enlist(retainer, actor).
+    On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, left). }
+    Result "You send word back, and {retainer} catches you up.".
+  }
+  // One who is a teacher at heart teaches a companion a skill of their own, an evening's work and once a day, wherever
+  // the company may rest; and a keeper who is one teaches a skill of theirs to a company they are warm to (OR-11095).
+  Relation lesson(capability).
+  Initially Assert lesson(woodcraft). Initially Assert lesson(mending). Initially Assert lesson(lockwork).
+  Initially Assert lesson(trapwork). Initially Assert lesson(wayfinding). Initially Assert lesson(climbing).
+  Initially Assert lesson(stealth). Initially Assert lesson(lore). Initially Assert lesson(rites).
+  Initially Assert lesson(persuasion). Initially Assert lesson(insight). Initially Assert lesson(performance).
+  Measure lessonGiven(group).
+  Action teach_companion(actor: group, teacher: member, pupil: member, skill: capability, site: place) "Teach {pupil} {skill}" {
+    Requires able(actor) and at(actor, site) and restful(site) and watch(clock) >= lessonGiven(actor)
+      and memberOf(teacher, actor) and awake(teacher) and holdsPerk(teacher, born_teacher) and memberOf(pupil, actor)
+      and awake(pupil) and companion(pupil) and distinct(teacher, pupil) and lesson(skill) and brings(teacher, skill)
+      and not brings(pupil, skill).
+    Time 18. Resolve tutor(pupil, skill). Interrupted when threatened(actor).
+    On success { Set lessonGiven(actor) to watch(clock) + 144. }
+    Result "It takes the evening, and {pupil} has {skill}.".
+  }
+  Action learn_from(actor: group, townkeeper: group, pupil: member, skill: capability, site: place) "Ask {townkeeper} to teach you {skill}" {
+    Speaker townkeeper.
+    Requires able(actor) and at(actor, site) and at(townkeeper, site) and roleOf(townkeeper, role_teacher)
+      and warmTo(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper) and memberOf(pupil, actor)
+      and awake(pupil) and not companion(pupil) and lesson(skill) and capable(townkeeper, skill) and not brings(pupil, skill).
+    Time 18. Resolve tutor(pupil, skill).
+    Result "{townkeeper} gives you the evening, and you have {skill}.".
+  }
+  // One who is an inspector at heart knows the worth of a find with no dealer by, and one who keeps a shop or a house
+  // and is one says it to a company they are warm to (OR-11095). Known once, it is not looked at again.
+  Relation lookedOver(item).
+  Action look_over(actor: group, ware: item, form: itemkind, carrier: member) "Look {ware} over" {
+    Time 2 minutes.
+    Requires able(actor) and companyHolds(actor, born_inspector) and memberOf(carrier, actor) and awake(carrier)
+      and ownedItem(ware, carrier) and itemKind(ware, form) and valuable(form) and worth(form) >= 1
+      and not lookedOver(ware) and not benighted(actor).
+    On success { Assert lookedOver(ware). }
+    Result "{ware} is worth {worth(form)} coin, and a dealer will give you {dealerPays(form)}.".
+  }
+  Action ask_worth(actor: group, ware: item, form: itemkind, carrier: member, townkeeper: group, site: place) "Ask {townkeeper} what {ware} is worth" {
+    Speaker townkeeper.
+    Time 2 minutes.
+    Requires able(actor) and at(actor, site) and at(townkeeper, site) and roleOf(townkeeper, role_inspector)
+      and warmTo(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper) and memberOf(carrier, actor)
+      and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form) and valuable(form)
+      and worth(form) >= 1 and not lookedOver(ware).
+    On success { Assert lookedOver(ware). }
+    Result "'{worth(form)} coin,' says {townkeeper}. 'A dealer will give you {dealerPays(form)}.'".
+  }
+  // One who is a champion at heart offers a town's keepers their help, in place of asking them what the matter is
+  // (TownMatters): each tells it, and thinks the better of whoever offered, twice over where they esteem a cause taken up
+  // (OR-11095). Once with each keeper.
+  Relation takenUp(group, group).
+  Action offer_help(actor: group, townkeeper: group, site: place) "Offer {townkeeper} your help" {
+    Speaker townkeeper.
+    Time 3 minutes.
+    Requires able(actor) and companyHolds(actor, born_champion) and at(actor, site) and at(townkeeper, site)
+      and firstWord(townkeeper, ?w) and not takenUp(townkeeper, actor) and able(townkeeper) and distinct(actor, townkeeper).
+    On success { Assert takenUp(townkeeper, actor). Assert acquainted(townkeeper, actor).
+      Increase standingWith(townkeeper, actor) by 1.
+      If esteemed(townkeeper, deed_cause), Increase standingWith(townkeeper, actor) by 1. }
+    Result "{townkeeper} had not looked for that, and says so.".
+  }
+  Rule help_told when takenUp(?g, ?c) and firstWord(?g, ?w) and not toldMatter(?g, ?c) says "{?w}" {
+    Assert toldMatter(?g, ?c).
+  }
+  Goal false.
+}
