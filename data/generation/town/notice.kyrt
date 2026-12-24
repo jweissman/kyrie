@@ -360,9 +360,10 @@
 // (data/adventures/countries.json; the owner, 1 December: one grounded lead per province, asked of one person, only
 // after the company's first return from the deep, so the start stays empty): once it has come home ({t}_back), met at
 // the board or not. One at a time, the nearest first: each is seen on the green once the company has been to the way in
-// of the one before it ({after}). Seen, it is an aim to ask about it where {who} is found ({!asking}: OR-8125; a sign
-// seen and no more had been walked past, home after home), and it can be asked of {who}, who says what the town knows of it ({!says}): the province's heard fact ({beyond}) is known from then, with
-// its way in {room} on the map, and the company's aim is to go there ({!aim}). None gives a map: the first had given
+// of the one before it ({after}). Seen, it is an aim to ask about it where {who} is found ({standing}: OR-8125; a sign
+// seen and no more had been walked past, home after home), and it can be asked of {who}, who says what the town knows
+// of it ({!says}): the province's heard fact ({beyond}) is known from then, with its way in {room} on the map, and the
+// company's aim is to go there ({!aim}). None gives a map: the first had given
 // a map of the district for the way across the country, which earned the world map unsaid once the way in lay in the
 // town's hex (OR-9746). {t} the town's id; {id} the lead's;
 // {!seen} what is seen on its heart (the green, or a landing: its founding's); {!title} what is asked.
@@ -376,7 +377,7 @@
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
   Observe {id}_sign at {t}_green as sign when {t}_back(party){after} and not {reached} and not {id}_led(party) {!seen} teaches {id}_seen.
-  Objective {id}_asking when knows(party, {id}_seen) and not {id}_led(party) and not {reached} toward {who} {!asking}.
+  Objective {id}_asking when knows(party, {id}_seen) and not {id}_led(party) and not {!reached} toward {who} "Ask at {{standing}} about {about}.".
   Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
     On discuss { Assert knows(actor, {beyond}). Assert knows(actor, {way}_known). Assert {id}_led(actor). }
