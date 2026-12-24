@@ -21,6 +21,12 @@ describe('a hide', () => {
     expect(lizard.equipment.armorAc).toBeGreaterThan(0);
     expect(ac(lizard)).toBe(ac(as(lizard, 'human')) - 2);
   });
+  it('is all that is harder to hit in a lizardfolk: nothing of the halfling\'s, which gave its armour twice', () => {
+    const [lizard, human, small] = ['lizardfolk', 'human', 'halfling'].map(p => c.character('warrior', 'l', 'fighters', p));
+    expect([lizard!, small!].map(f => !!f.traits?.includes('nimble'))).toEqual([false, true]);
+    const [ours, theirs] = [lizard!, human!].map(f => Effects.combatant(f));
+    expect([Fighting.armorParts(ours!).effects, ours!.modifiers.evasion]).toEqual([0, theirs!.modifiers.evasion]);
+  });
   it('takes Barkskin only where Barkskin is the better, never both', () => {
     const lizard = c.character('warrior', 'l', 'fighters', 'lizardfolk'), bare = as(lizard, 'human');
     // Barkskin's two is no better than the hide's two: nothing changes.
