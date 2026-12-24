@@ -86,8 +86,8 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
   Scenario: A life led through a town hears what its people say of the country round it
     Wanted: What a town says of somebody who lives out in the country (the Topic each of the land's stories has with its
       innkeeper, merchant or priest) is led to by the page, so that a life led by it goes there. Today the Topic waits
-      until they have been asked what the matter is, and the page leads past them: a life set down in the town that had
-      heard of the false tokens was led forty moves round its rooms, and never to the innkeeper. Acceptance: of led
+      until they have been asked what the matter is, and the page leads past them: five lives, each set down with the
+      innkeeper who had heard of the false tokens and led forty moves (one of them ninety), never asked. Acceptance: of led
       lives begun in such a town, most hear of a story of the land's within forty moves, and some go to it | the
       brick builder's reading, 28 December (OR-11111; the owner: "It's no use if we add a bunch of things to the game
       that don't actually end up encountered in play")
