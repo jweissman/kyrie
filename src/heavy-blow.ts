@@ -12,8 +12,10 @@ interface Kit { get(id: string): ArenaAbility | undefined }
 // A heavy blow (an ability with a windup), and what answers it (OR-3304; DR-383's "Fights are dull"). A foe gathers one
 // as a round opens, one of a band at a time, and it lands as the next opens, so that each of the company has one turn
 // between to answer it:
-// - whoever it is aimed at guards (a condition that braces): it is turned, and leaves the striker open;
+// - whoever it is aimed at guards (a condition that braces), or another who is braced stands in front of them: it is
+//   turned, and leaves the striker open;
 // - an act that takes a quarter of the striker's strength from it, or costs it its turn, breaks it;
+// - someone else goads the striker (a condition that forces its target): it turns on them, and the blow is lost;
 // - left alone, it lands whole.
 // Kyr's own rule: the SRD's nearest are total defense and the concentration a blow breaks.
 export class HeavyBlow {
@@ -43,10 +45,19 @@ export class HeavyBlow {
     return fighters.filter(f => f.windup && f.hp > 0
       && HeavyBlow.harm(events, f.id) >= Math.ceil(f.maxHp / HeavyBlow.share));
   }
-  // A blow being gathered is lost, and is as long in coming again as one landed.
-  static lose(f: Fighter, kit: Kit, context: EffectContext): void {
+  // Whose gathered blow is aimed at one it can no longer strike, goaded by another; and by whom.
+  static goaded(fighters: readonly Fighter[]): { foe: Fighter; by: string }[] {
+    return fighters.filter(f => f.windup && f.hp > 0).flatMap(foe => {
+      const by = foe.statuses.filter(s => s.by && Effects.status(s.id).forceTarget
+        && fighters.some(x => x.id === s.by && x.hp > 0)).map(s => s.by!);
+      return by.length && !by.includes(foe.windup!.target) ? [{ foe, by: by.at(-1)! }] : [];
+    });
+  }
+  // A blow being gathered is lost, and is as long in coming again as one landed. by: who goaded it away, if anyone did.
+  static lose(f: Fighter, kit: Kit, context: EffectContext, by?: string): void {
     const { ability: id, target } = f.windup!, ability = kit.get(id);
-    context.events.push({ type: 'interrupt', turn: context.turn, actor: f.id, target, detail: ability?.name ?? id });
+    context.events.push({ type: 'interrupt', turn: context.turn, actor: f.id, target, detail: ability?.name ?? id,
+      ...by ? { by } : {} });
     f.cooldowns[id] = (ability?.cooldown ?? 0) + 1;
     delete f.windup;
   }
@@ -74,7 +85,8 @@ export class HeavyBlow {
       return Spreads.add(s, Spreads.even(ability.effects.some(x => x.kind === 'attack') ? known.lands(foe)
         : AbilityUse.touchChance(e, known.actor, foe), least, most));
     }, [1]);
-    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self' && Effects.skips(e.status)
+    const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self'
+      && (Effects.skips(e.status) || (Effects.status(e.status).forceTarget && foe.windup?.target !== known.actor.id))
       ? Math.max(p, Holding.takes(ability, e, known, foe)) : p, 0);
     return 1 - (1 - Spreads.atLeast(spread, HeavyBlow.need(foe))) * (1 - held);
   }
@@ -111,7 +123,7 @@ export class HeavyBlow {
       const target = state.combatants.find(f => f.id === at);
       if (!heavy || !target || target.team !== actor.team || HeavyBlow.braced(target)) { return n; }
       const by = new Reckoned(foe), whole = HeavyBlow.toll(heavy, by, target);
-      if (target === actor && HeavyBlow.guards(ability)) {
+      if (HeavyBlow.guards(ability) && (target === actor || (command.target === at && HeavyBlow.covers(ability)))) {
         return n + worth * whole;
       }
       return !HeavyBlow.falls(ability, command, foe) ? n : n + worth * whole * HeavyBlow.breaks(ability, known, foe);
@@ -119,6 +131,11 @@ export class HeavyBlow {
   }
   static guards(ability: ArenaAbility): boolean {
     return ability.effects.some(e => e.kind === 'apply' && e.target === 'self' && Effects.status(e.status).braces);
+  }
+  // A guard that stands over a companion too: a blow gathered at them falls on whoever is braced for it.
+  static covers(ability: ArenaAbility): boolean {
+    return HeavyBlow.guards(ability)
+      && ability.effects.some(e => e.kind === 'apply' && e.target === 'ally' && Effects.status(e.status).guard);
   }
   static falls(ability: ArenaAbility, command: Pick<Command, 'target'>, foe: Fighter): boolean {
     return command.target === foe.id || ability.effects.some(e => ['enemies', 'all'].includes(e.target));
