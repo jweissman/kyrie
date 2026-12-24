@@ -110,8 +110,8 @@ describe('a caster\'s first spells', () => {
     };
     const mage = page('mage', 'evoker');
     expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Second Sight',
-      'Comprehend Languages', 'Light']);
-    expect(mage.spells[2]!.said).toBe('Comprehend Languages. Lets an ally read any writing for 1 hour.');
+      'Detect Secret Doors', 'Light']);
+    expect(mage.spells[2]!.said).toBe('Detect Secret Doors. Finds a hidden catch and lets it go.');
     expect(mage.more).toBe('five more');
     expect(page('cleric', 'vitalist').head).toBe('Prayers');
   });

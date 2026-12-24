@@ -8,23 +8,29 @@ export class SkillAsks {
   // for whatever a thing or a way needs (equippedFor, meets): a change that needs lockwork, a way that needs climbing.
   readonly named: ReadonlyMap<string, ReadonlySet<string>>;
   readonly needing: ReadonlySet<string>;
+  // And by the skill each check is made of, the schemas that make it, whether or not they ask for it besides.
+  readonly checked: ReadonlyMap<string, ReadonlySet<string>>;
   private readonly length: number;
   // Read once for a module's actions, and again where they grow; was: what was read before.
   static of(actions: readonly Operator[], was?: SkillAsks): SkillAsks {
     return was?.actions === actions && was.length === actions.length ? was : new SkillAsks(actions);
   }
   private constructor(private readonly actions: readonly Operator[]) {
-    const named = new Map<string, Set<string>>(), needing = new Set<string>();
+    const named = new Map<string, Set<string>>(), needing = new Set<string>(), checked = new Map<string, Set<string>>();
     for (const a of actions) {
+      if (a.resolve?.name === 'check' && a.resolve.args[1]) { SkillAsks.put(checked, a.resolve.args[1], a.id); }
       const params = new Set((a.parameters ?? []).map(p => p.name));
       for (const c of SkillAsks.calls(a.requires)) {
         if (c.name === 'capable' && c.args[1] && !params.has(c.args[1])) {
-          (named.get(c.args[1]) ?? named.set(c.args[1], new Set()).get(c.args[1])!).add(a.id);
+          SkillAsks.put(named, c.args[1], a.id);
         }
         if (['equippedFor', 'meets'].includes(c.name) && a.id !== 'go') { needing.add(a.id); }
       }
     }
-    this.named = named; this.needing = needing; this.length = actions.length;
+    this.named = named; this.needing = needing; this.checked = checked; this.length = actions.length;
+  }
+  private static put(of: Map<string, Set<string>>, skill: string, id: string) {
+    (of.get(skill) ?? of.set(skill, new Set()).get(skill)!).add(id);
   }
   private static calls(p: Predicate | undefined, out: Call[] = []): Call[] {
     if (!p) { return out; }

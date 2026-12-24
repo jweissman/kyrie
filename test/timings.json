@@ -2764,6 +2764,7 @@
     "test/small/scene-questions.test.ts": 2729,
     "test/mill-dead-ends-b.test.ts": 1500000,
     "test/small/calendar.test.ts": 400,
-    "test/small/spell-asked-for.test.ts": 4051
+    "test/small/spell-asked-for.test.ts": 4051,
+    "test/small/first-hour-spells.test.ts": 4260
   }
 }

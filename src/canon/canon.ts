@@ -336,25 +336,26 @@ export class Canon {
   static callingTable(): Readonly<Record<string, CharacterClass>> { return this.classes; }
   // What an ability's effects would write to the world before it is used (the effects port's lowering, OR-1101): its
   // harm of an element puts the thing it is cast at to that element's try, where the world says what the element does
-  // and the thing suits it (Fire Bolt at the linen: tried(linen, burning)); a condition it lays brings the company what
-  // the condition grants (Comprehend Languages: capable(party, lore)); a verb it tries is tried (Knock: tried(door,
-  // opening)).
+  // and the thing suits it (Fire Bolt at the linen: tried(linen, burning)), as its healing does one who is hurt; a
+  // condition it lays brings the company what the condition grants (Comprehend Languages: capable(party, lore)); a
+  // verb it tries is tried (Knock: tried(door, opening)).
   static lower(effects: readonly Effect[], at: { world: World; actor: string; target: string }): Change[] {
     const w = at.world, call = Canon.call;
     const changes = effects.flatMap(e => {
       if (e.lowering) { return this.lowered(e, at); }
-      if (e.kind === 'damage') {
-        const element = this.elementOf(e.damageType);
-        const verbs = element && w.relates('elementVerb') ? w.related('elementVerb').filter(r => r.args[0] === element)
-          .map(r => r.args[1]!) : [];
-        return verbs.filter(v => w.relates('suits') && w.test(call('suits', at.target, v))
-          && !(w.relates('tried') && w.test(call('tried', at.target, v)))).map(v => call('tried', at.target, v));
-      }
+      if (e.kind === 'damage') { return this.put(w, at.target, this.elementOf(e.damageType)); }
+      if (e.kind === 'heal') { return this.put(w, at.target, 'positive_energy'); }
       if (e.kind !== 'apply' || !w.relates('capable')) { return []; }
       return (this.conditionOf(e.status)?.grants ?? []).filter(g => !w.test(call('capable', at.actor, g)))
         .map(g => call('capable', at.actor, g));
     });
     return changes.map(c => ({ kind: 'assert' as const, call: c }));
+  }
+  // A thing put to an element's try, where the world says what the element does and the thing suits it.
+  private static put(w: World, target: string, element: string | undefined): Call[] {
+    if (!element || !['elementVerb', 'suits'].every(r => w.relates(r))) { return []; }
+    return w.related('elementVerb', element).map(r => r.args[1]!).filter(v => w.test(Canon.call('suits', target, v))
+      && !(w.relates('tried') && w.test(Canon.call('tried', target, v)))).map(v => Canon.call('tried', target, v));
   }
   // The world change a declared verb lowers to (OR-1332), its role bound to the place where it is aimed here, and
   // otherwise to what the act names: a lesson learned (Teach: learned(pupil, fire_ward)), a verb tried (Knock:

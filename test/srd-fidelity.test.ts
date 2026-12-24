@@ -158,7 +158,9 @@ describe('SRD fidelity rows', () => {
       .toEqual({ verdict: 'exact', ours: '1/5/10/20 rounds', theirs: '1/5/10/20 rounds' });
     expect(SpellFidelity.row('resist_fire', 'resist-energy').duration)
       .toEqual({ verdict: 'exact', ours: '100/500/1000/2000 rounds', theirs: '100/500/1000/2000 rounds' });
-    expect(SpellFidelity.row('armor', 'mage-armor').duration.verdict).toBe('converted');
+    // An hour a level on the world's clock, whose turn is a watch of ten minutes.
+    expect(SpellFidelity.row('armor', 'mage-armor').duration)
+      .toEqual({ verdict: 'exact', ours: '600/3000/6000/12000 rounds', theirs: '600/3000/6000/12000 rounds' });
     expect(SpellFidelity.row('calm_emotions', 'calm-emotions').duration.verdict).toBe('converted');
   });
   it('does not borrow a level or save difficulty from an unrelated class or domain', () => {
@@ -209,10 +211,10 @@ describe('SRD fidelity rows', () => {
     // 50, 52, 55 and 58.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       'burning_hands',
-      'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
-      'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
-      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
-      'scorching_ray', 'shield', 'shocking_grasp', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
+      'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'comprehend_languages_divine', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'detect_secret_doors', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
+      'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
+      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });

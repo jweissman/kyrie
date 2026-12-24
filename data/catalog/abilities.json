@@ -909,8 +909,10 @@
     "armor": {
       "name": "Mage Armor",
       "kind": "spell",
-      "description": "An unseen armour of force about you or one beside you, as good as a mail coat.",
-      "effect": "Apply mage_armored to ally for 20 turns.",
+      "description": "An unseen armour of force about you or one beside you, as good as a mail coat, for an hour for every level you have.",
+      "effects": [
+        { "kind": "apply", "status": "mage_armored", "duration": { "kind": "deem", "expression": "6 * #castingLevel" }, "clock": "world-time", "target": "ally" }
+      ],
       "cost": 1,
       "spell": {
         "tradition": "arcane",
@@ -922,7 +924,7 @@
         "srd35": "spell:mage-armor",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Converted: the fight, twenty rounds, where the SRD's is an hour a level. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
+        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Its duration the SRD's since OR-11120, an hour a level on the world's clock, so that it is raised before a fight and outlasts it, as Inertial Armor is; it had been twenty rounds, the fight. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
       }
     },
     "blur": {
@@ -1860,6 +1862,87 @@
       "source": {
         "kyr": true,
         "notes": "The SRD's Comprehend Languages (Brd 1, Clr 1, Sor/Wiz 1), which Orsino's catalog lacks: whoever bears it reads what lore reads for an hour (the SRD's ten minutes a level, at the level Kyr's casters go below at). Laid on a companion, not only the caster, so that it is cast between fights as a ward is."
+      }
+    },
+    "comprehend_languages_divine": {
+      "name": "Comprehend Languages",
+      "kind": "spell",
+      "description": "For an hour, old letters and strange tongues read as plainly as one's own.",
+      "effect": "Apply lettered to ally for 1 hour.",
+      "spell": {
+        "tradition": "divine",
+        "level": 1,
+        "school": "divination"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The cleric's Comprehend Languages (the SRD's Clr 1; the arcane one is comprehend_languages), as Protection from Evil has its two: a prayer every cleric may say, who has not the lore a mage has (OR-11120)."
+      }
+    },
+    "obscuring_mist": {
+      "name": "Obscuring Mist",
+      "kind": "spell",
+      "description": "Fog rises about you and yours and goes where you go for some ten minutes, and nobody sees far into it.",
+      "effects": [
+        { "kind": "apply", "status": "misted", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "divine",
+        "level": 1,
+        "school": "conjuration"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Obscuring Mist (Air, Clr, Drd, Sor/Wiz, Water 1), which Orsino's catalog lacks: whoever goes in it goes as one who moves quietly does (stealth), for ten minutes, the world's shortest measure, where the SRD's is a minute a level. Kept to the divine. Omitted: that it stays where it rose, and the miss it gives a blow struck in it, which would be as much the foe's as the company's (OR-11120)."
+      }
+    },
+    "silent_image": {
+      "name": "Silent Image",
+      "kind": "spell",
+      "description": "The likeness of bare wall, or bracken, or nobody at all, stands before you and yours for some ten minutes, and makes no sound.",
+      "effects": [
+        { "kind": "apply", "status": "unremarked", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "illusion"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Silent Image (Brd 1, Sor/Wiz 1), which Orsino's catalog lacks: what it shows is what hides those behind it, so that they go as one who moves quietly does (stealth), for ten minutes, where the SRD's lasts as long as its caster minds it. Omitted: any other likeness, and the disbelief of whoever comes up to it (OR-11120)."
+      }
+    },
+    "enlarge_person": {
+      "name": "Enlarge Person",
+      "kind": "spell",
+      "description": "The one you touch, yourself or a companion, stands twice as tall for some ten minutes: stronger, slower on their feet, and easier to hit.",
+      "effects": [
+        { "kind": "apply", "status": "enlarged", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "transmutation"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Enlarge Person (Sor/Wiz 1, Strength 1), which Orsino's catalog lacks: two more Strength and two less Dexterity, one off a blow struck and one easier to hit for the size, and the strength of back that heavy things ask for (brawn), for ten minutes, where the SRD's is a minute a level. On one who takes it willingly, so no Fortitude save is made. Omitted: the reach, and the larger weapon's dice (OR-11120)."
+      }
+    },
+    "detect_secret_doors": {
+      "name": "Detect Secret Doors",
+      "kind": "spell",
+      "description": "Hidden catches, and what works them, show themselves to you.",
+      "effect": "Try tracing on it.",
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "divination"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Detect Secret Doors (Brd 1, Knowledge 1, Sor/Wiz 1), which Orsino's catalog lacks: it shows the mechanism or trigger of what is made to look as if it did not open, as a verb tried (tracing: data/rules/probing.kyr), which wants an eye for hidden catches and no hand for locks. Omitted: its three rounds of minding, and doors, which a search finds here (OR-11120)."
       }
     },
     "pratfall": {

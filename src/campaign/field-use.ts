@@ -288,10 +288,11 @@ export class FieldUse {
       || Exposure.tried(e) !== undefined);
   }
   // A spell let loose at a thing between fights (OR-1100): by a named caster who knows it and can cast it now, for the
-  // slot it costs in a fight, touching no one; what it lets loose is the world's (Exposure, after the command).
+  // slot it costs in a fight, touching no one; what it lets loose is the world's (Exposure, after the command), as what
+  // a healing does to one who is none of the company is the act's it is cast for (SpellActs).
   static loose(store: CreatureStore, options: { ability: string; caster: string; seed: string }): CombatEvent[] {
     const found = Content.abilities.find(a => a.id === options.ability);
-    if (!found || !this.looses(found.id)) { throw new Error('Unsupported field effect'); }
+    if (!found || !this.looses(found.id) && !this.safe(found.id)) { throw new Error('Unsupported field effect'); }
     const lease = store.acquire([options.caster]);
     try {
       const fighters = lease.creatures.map(c => CombatProjection.fighter(lease.catalog, c, 'fighters'));
