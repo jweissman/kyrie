@@ -185,6 +185,8 @@ export class MonoDriver {
     // A place at rest draws only who is here, what is pressing and searching: a way is gone by from Go… (chosen there,
     // then gone), a thing's acts are in its pane under Look…, waiting under Wait….
     if (await this.opened(index, raised)) { return; }
+    // The company's own rows (a second light in the dark, a wait) under Yourself, in the party's aside (DR-382).
+    if (await PlacePages.yours(this.page, shown, () => this.settle())) { await this.click(shown); return; }
     // Where there is no explorer (a road, a book), the old sheets that hold it, or every way.
     const state = await this.inspect(), id = state.choices[index]?.id ?? '';
     const glanced = !!state.glance && [...state.glance.acts.map(a => a.choice), ...state.glance.ways].includes(id);
