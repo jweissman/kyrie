@@ -167,6 +167,15 @@ export class DangerSense {
     scope.under.delete(id);
     return scope.verdicts.set(id, canon, DangerSense.grave.has(this.forecast(set).danger));
   }
+  // Whether the page keeps from leading into a fight with a group (Guarded): one beyond the company; and, for someone
+  // alone, one they could fall in too (asks), for no one then stands over them. With a friend beside them a hard fight
+  // they should win is led to, its row saying what it may cost (DR-397, OR-11133): refused, near every room of a first
+  // level had been, and s4's warrior and her friend, goblins behind the first door they would beat three times in four
+  // or better, were offered only the way out. Led to alone, a ranger fell in two countries of four within forty moves.
+  static shuns(campaign: CampaignView, group: string): boolean {
+    const alone = this.standing(campaign, campaign.readout.partyIds).length < 2;
+    return alone ? this.asks(campaign, group) : this.beyond(campaign, group);
+  }
   static readonly grave: ReadonlySet<Danger> = new Set(['grave', 'deadly']);
   // Who would fight, the key their fights are seeded by, and where; none where either side has no one standing.
   // Always as it would stand were the company where the group is: its light, ground and laws there, whether it is

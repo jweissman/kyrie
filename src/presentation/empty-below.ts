@@ -43,7 +43,7 @@ export class EmptyBelow {
   // Whether anyone the company knows to stand at a place is one it would fight, as far as it reckons.
   private static taken({ campaign }: Pick<PlayerRevision, 'campaign'>, place: string): boolean {
     return Keepers.bands(campaign, place).some(g => CompanyRecall.where(campaign, g) === place
-      && !DangerSense.beyond(campaign, g));
+      && !DangerSense.shuns(campaign, g));
   }
   // In a town, with nothing else on: no aim followed, or one with no step open to it now.
   static home(now: PlayerRevision, screen: Screen): Emptied | undefined {
