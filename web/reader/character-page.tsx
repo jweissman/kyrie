@@ -1,27 +1,24 @@
-import { useState } from 'react';
 import type { MemberRow, Screen } from '../../src/presentation/screen-types';
-import type { Choice } from '../../src/presentation/choice-list';
 import type { CharacterSheet, DevelopmentOption } from '../../src/presentation/character-sheet';
 import type { ReaderApp } from './reader-app';
 import type { LikenessFrame } from '../../src/presentation/likeness-frame';
 import { Typography } from '../../src/presentation/typography';
-import { Act, type Draw } from './stage/act';
 import { Told } from './stage/told';
 import { Words } from '../../src/presentation/words';
 import { Surfaces } from '../../src/presentation/surfaces';
 import { CompanyGoals } from './company-goals';
 import { CharacterCarries } from './character-carries';
 import { CharacterDoes } from './character-does';
-import { ReadInPlace } from './read-in-place';
 
 // The character's home (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slices 1, 2 and 4:
 // the frame, the body, what they do and what they carry): every fact the rules
 // hold about the character that changes play, worked out by the engine (CharacterSheets) and drawn here, composed by
-// the four questions a player brings to it. The company's faces across the top, in the page's flow, choose whose page
-// it is (a company of one draws none). Under them one fixed frame of three columns at a desk: A, the character and the
+// the four questions a player brings to it. It is read, and nothing on it is pressed (OR-8545, the owner, 13 December:
+// menu rows are the frame's alone): what can be done, and whose page it is, are the frame's rows and its rail
+// (SheetRows), drawn beside it. One fixed frame of three columns on a wide screen: A, the character and the
 // body (the likeness, the name and line, the health and armour, the qualities' modifiers with their words, the saves
 // the SRD's way, who they are); B, what they do, with E, the build, under it; C, what they carry, with D, where they
-// stand in the world, under it. Between 641 and 1100 px A and B side by side, C and D under them, E across; on a phone
+// stand in the world, under it. Between 641 and 1679 px A and B side by side, C and D under them, E across; on a phone
 // one column: A, a development to spend, B, C, E, D. A level's development, when there is one, opens column two.
 export class CharacterPage {
   // What is done from the sheet, told on it when done: by the act's name, which the page had read off its words
@@ -29,14 +26,11 @@ export class CharacterPage {
   static readonly grows: ReadonlySet<string> = new Set(['raise_quality', 'learn_skill', 'learn_spell', 'take_feat',
     'prepare_spell', 'field_spell']);
   static View({ app }: { app: ReaderApp }) {
-    const frame = app.state.frame!, screen = frame.screen, draw = Act.draw(app);
-    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!;
-    const sections = app.menu.sections, exchange = frame.leaf.exchange;
-    const members = sections.find(s => s.id === 'members')?.choices ?? [];
-    const acts = sections.find(s => s.id === 'acts')?.choices ?? [];
+    const frame = app.state.frame!, screen = frame.screen, of = app.menu.page?.of;
+    const m = screen.party.find(x => x.id === app.state.member) ?? screen.party[0]!, exchange = frame.leaf.exchange;
+    const carried = frame.question?.books?.company[m.id]?.sections.find(s => s.id === `pack:${m.id}`);
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
-        {members.length > 0 && <CharacterPage.Roster members={members} party={screen.party} here={m.id} draw={draw} />}
         {exchange?.act && CharacterPage.grows.has(exchange.act) && <Told.Happened exchange={exchange} />}
         <div className="sheet-frame">
           <div className="col one">
@@ -49,17 +43,16 @@ export class CharacterPage {
                 </div>
               </header>
               <CharacterPage.Body member={m} />
-              <CharacterPage.Qualities member={m} />
+              <CharacterPage.Qualities member={m} of={of} />
               <CharacterPage.Saves member={m} />
               <CharacterPage.Persona member={m} />
             </section>
           </div>
           <div className="col two">
             <div className="acts-of">
-              <CharacterPage.Development member={m} draw={draw}
-                choices={sections.find(s => s.id === 'development')?.choices ?? []} />
+              <CharacterPage.Development member={m} />
               <section className="does" aria-label="What they do">
-                <CharacterDoes.View member={m} swaps={sections.find(s => s.id === 'prepare')?.choices ?? []} draw={draw} />
+                <CharacterDoes.View member={m} of={of} />
                 {m.sheet?.specialty && <CharacterPage.Specialty who={m.name} specialty={m.sheet.specialty} />}
                 <CharacterPage.Fighting member={m} />
               </section>
@@ -67,9 +60,9 @@ export class CharacterPage {
             <CharacterPage.Build member={m} />
           </div>
           <div className="col three">
-            <section className="kit" aria-label="What they carry"><CharacterCarries.View app={app} member={m} screen={screen} />
-              {acts.length > 0 && <section><h3>What can be done</h3><Act.List choices={acts} draw={draw} className="column" />
-              </section>}</section>
+            <section className="kit" aria-label="What they carry">
+              <CharacterCarries.View member={m} screen={screen} carried={carried} of={of} />
+            </section>
             <CharacterPage.Stands app={app} member={m} screen={screen} />
           </div>
         </div>
@@ -82,21 +75,6 @@ export class CharacterPage {
     return <span className={className} aria-hidden="true"><img className={img} src={f.src} alt="" decoding="async"
       style={{ objectPosition: f.position, transformOrigin: f.origin, transform: `scale(${f.zoom})` }} /></span>;
   }
-  // Who of the company the page is of, chosen by their faces (OR-308, the owner's playtests of 23-24 November: the
-  // roster had taken some 40% of the page to choose among four): a small row of likenesses at the head's right, above
-  // the measures, in the page's own flow (nothing floats over text: it had floated over the pack at the foot), the one
-  // shown ringed; each its name beneath it where there is room, and to a reader; one with no portrait painted their
-  // initial. The choices are the menu's own (the members section), drawn by their faces.
-  static Roster({ members, party, here, draw }: { members: Choice[]; party: MemberRow[]; here: string; draw: Draw }) {
-    return <nav className="members roster" aria-label="The company">{members.map(c => {
-      const x = party.find(p => p.id === c.id);
-      return <Act.View key={c.id} choice={c} draw={draw} variant="glyph" said={`${c.label}, ${c.note ?? ''}`}
-        className={`member${c.id === here ? ' here' : ''}`}>
-        {x?.likeness ? <CharacterPage.Likeness frame={x.likeness} className="face" />
-          : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
-        <span className="n">{c.label}</span></Act.View>;
-    })}</nav>;
-  }
   // What the member is sworn or schooled to, and so what their first spells are of: "Deathspeaker. You are a herald
   // of death and the afterlife. Aldith's first prayers are of death."
   static Specialty({ who, specialty: s }: { who: string; specialty: NonNullable<CharacterSheet['specialty']> }) {
@@ -108,29 +86,27 @@ export class CharacterPage {
     return <p className="born"><b>Born under {b.sign.replace(/^The /, 'the ')}.</b> {Typography.curl(b.gifts.join(' '))}</p>;
   }
   // A level's development: what it is, and each way of spending it with what it would change (the head of E, the
-  // build, lifted above what they do: the one thing on the page to decide).
-  static Development({ member: m, draw, choices }: { member: MemberRow; draw: Draw; choices: Choice[] }) {
+  // build, lifted above what they do: the one thing on the page to decide, chosen from the frame's menu).
+  static Development({ member: m }: { member: MemberRow }) {
     const d = m.development;
     if (!d) { return null; }
-    const chosen = (o: DevelopmentOption) => choices.find(c => c.command === o.command);
     const skills = d.options.filter(o => o.kind === 'skill'), qualities = d.options.filter(o => o.kind === 'quality');
     return (
       <section className="development" aria-label="Development">
         <h3>{d.left === 1 ? 'A development to spend' : `${d.left} developments to spend`}</h3>
         <p className="how">Taken at once, and for good.</p>
         {skills.length > 0 && <><p className="label">A skill</p><ul className="options">{skills.map(o =>
-          <CharacterPage.Option key={o.id} option={o} choice={chosen(o)} draw={draw} />)}</ul></>}
+          <CharacterPage.Option key={o.id} option={o} />)}</ul></>}
         <p className="label">A point of a quality</p>
-        <ul className="options">{qualities.map(o => <CharacterPage.Option key={o.id} option={o} choice={chosen(o)}
-          draw={draw} />)}</ul>
+        <ul className="options">{qualities.map(o => <CharacterPage.Option key={o.id} option={o} />)}</ul>
       </section>
     );
   }
-  static Option({ option: o, choice, draw }: { option: DevelopmentOption; choice?: Choice; draw: Draw }) {
+  static Option({ option: o }: { option: DevelopmentOption }) {
     return (
       <li className={`option ${o.kind}`}>
-        {choice ? <Act.View choice={choice} draw={draw} className="take">{choice.label}</Act.View>
-          : <span className="take still">{o.name}{o.why && <span className="why"> · {Typography.curl(o.why)}</span>}</span>}
+        <span className={`take${o.command ? '' : ' still'}`}>{o.name}{!o.command && o.why
+          && <span className="why"> · {Typography.curl(o.why)}</span>}</span>
         {o.kind === 'quality' && <span className="from-to">{o.text}</span>}
         {o.kind === 'skill' && o.text && <p className="what">{Typography.curl(o.text)}</p>}
         <ul className="changes">{o.changes.map(c => <li key={c}>{Typography.curl(c)}</li>)}
@@ -189,17 +165,15 @@ export class CharacterPage {
   }
   // The six qualities, three by two: each its modifier large, the name short above it, its graded word under it in
   // italic (QualityRow.mod and said: both, the number the figure and the word its caption, on the sheet alone:
-  // OR-8189, reversing OR-7410). A quality opened in place says its score and what it bears on (the page's one
-  // disclosure: nothing written, the reader's as scrolling is).
-  static Qualities({ member: m }: { member: MemberRow }) {
-    const [read, setRead] = useState<string>(), sheet = m.sheet, shown = sheet?.qualities.find(q => q.id === read);
+  // OR-8189, reversing OR-7410). Its score and what it bears on are read from the frame's menu, the quality read (of)
+  // marked here.
+  static Qualities({ member: m, of }: { member: MemberRow; of?: string }) {
+    const sheet = m.sheet;
     if (!sheet) { return null; }
     return <section className="quality-grid" aria-label="Qualities">
-      <dl className="values">{sheet.qualities.map(q => <div key={q.id}><dt>{q.short}</dt>
-        <dd><ReadInPlace.Button id={q.id} read={read} set={setRead} said={`${q.name} ${CharacterPage.signed(q.mod)}, ${q.said}`}>
-          <b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></ReadInPlace.Button></dd>
+      <dl className="values">{sheet.qualities.map(q => <div key={q.id} className={of === `quality:${q.id}` ? 'read-of' : undefined}>
+        <dt>{q.short}</dt><dd><b className="figure-of">{CharacterPage.signed(q.mod)}</b><i className="word">{q.said}</i></dd>
       </div>)}</dl>
-      {shown && <p className="read"><b>{shown.name} {shown.score}.</b> {Typography.curl(`It bears on ${shown.rests}.`)}</p>}
     </section>;
   }
   // The saves the SRD's way: a line each ("CON save +2", a kind that differs after it on the same line), and under it,
@@ -240,7 +214,7 @@ export class CharacterPage {
       {m.background && <p className="once">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}
       {bonds.length > 0 && <section className="bonds"><h3>Bonds</h3><p className="skill-line">{bonds.map((b, i) =>
         <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
-      {goals && <CompanyGoals.View app={app} />}
+      {goals && <CompanyGoals.View frame={app.state.frame!} />}
     </section>;
   }
 }

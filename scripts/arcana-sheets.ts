@@ -118,15 +118,15 @@ class ArcanaSheets {
       await page.waitForTimeout(900);
     }
   }
-  // A card carried, chosen in the pack (a card's face, large) and then opened whole by a press on it, and put away.
+  // A card carried, chosen from the menu's list of what is carried and then opened whole from its page, and put away.
   static async carried(page: Page, at: Walked, name: RegExp, id: string) {
-    const tile = page.locator('.pack-tile').filter({ hasText: name }).first();
-    if (!await tile.count()) { console.log(`no tile ${name}`); return; }
-    await tile.scrollIntoViewIfNeeded();
-    await tile.click();
-    await page.locator('.pack-chosen .card-face').first().scrollIntoViewIfNeeded();
+    const carries = page.locator('.sheet-menu [data-choice="carries"]');
+    if (await carries.count()) { await carries.click(); }
+    const row = page.locator('.sheet-menu .choice-row').filter({ hasText: name }).first();
+    if (!await row.count()) { console.log(`no row ${name}`); return; }
+    await row.click();
     await ArcanaSheets.shoot(page, at, `${id}-chosen`, `The character's pack, ${id} chosen: drawn as a card`);
-    await page.locator('.pack-chosen button.card-face').first().click();
+    await page.locator('.sheet-menu [data-choice^="whole:"]').first().click();
     await ArcanaSheets.shoot(page, at, `${id}-whole`, `${id} opened whole, over the page`);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(800);

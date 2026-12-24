@@ -162,6 +162,8 @@ export class ReaderKeys {
       if (!SceneRail.noWayOn(app)) { Explorer.open(app, app.state.exploring === 'go' ? undefined : 'go'); }
       return true;
     }
+    // I: what they carry, a page of the character's menu (SheetMenu, OR-8545); again, the character put away.
+    if (key === 'i' && app.state.view !== 'company') { app.show('company', undefined, 'carries'); return true; }
     if (ReaderKeys.views[key]) { app.show(ReaderKeys.views[key]); return true; }
     // A lens by its key only where it is earned (Surfaces, OR-1241), as its mark is drawn.
     const part = ReaderKeys.parts[key], rail = app.state.frame?.leaf.glance?.rail;

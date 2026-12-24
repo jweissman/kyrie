@@ -1,0 +1,96 @@
+import { beforeAll, describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { Frame } from '../../src/creation/protocol';
+import { MenuModel } from '../../src/frame/menu-model';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { SheetMenu, type SheetPage } from '../../src/frame/sheet-menu';
+import { CharacterPage } from '../../web/reader/character-page';
+import { SheetRows } from '../../web/reader/sheet-rows';
+import { ZxScreen } from '../../web/reader/spectrum/zx-screen';
+import { Glanced } from '../support/glanced';
+import { Tiny } from '../support/tiny';
+
+// Menu rows are the frame's alone (OR-8545; the owner, 13 December, night: the character sheet drew "quasi-menu rows"
+// of its own; "menu rows are on every page, embedded by the page's frame; there are no other interactive items, and
+// they are never hidden by a fold or a scroll"; an absurd number of options may scroll within the component): every
+// page of the character's menu, walked from its first through every row that turns to another, for one alone and for a
+// company of four, a mystic with spells to prepare among them.
+const yard = (n: number) => `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of ${n} at yard.`;
+const people = [{ name: 'Averil', raceId: 'elf', classId: 'mage', level: 3, gear: ['torch', 'rope', 'ring_of_minor_protection'] },
+  { name: 'Brock', raceId: 'human', classId: 'warrior' }, { name: 'Cole', raceId: 'human', classId: 'ranger' },
+  { name: 'Dori', raceId: 'dwarf', classId: 'cleric' }];
+class Walked {
+  // Every page of one member's menu, by its id, as the page asks for it (QuestionMenu.drawn).
+  static of(frame: Frame, member: string): Map<string, SheetPage> {
+    const pages = new Map<string, SheetPage>();
+    const read = (page: string): void => {
+      if (pages.has(page)) { return; }
+      const at = QuestionMenu.drawn(frame, 'company', [], { member, page }).page!;
+      expect(at.id).toBe(page);
+      pages.set(page, at);
+      for (const r of at.rows) { const to = SheetMenu.turned(r.command); if (to !== undefined) { read(to); } }
+    };
+    read('');
+    return pages;
+  }
+}
+describe('the sheet\'s menu', () => {
+  let alone: Map<string, SheetPage>, four: Map<string, SheetPage>[], frame: Frame;
+  beforeAll(async () => {
+    const one = await Tiny.start(yard(1), { horizon: [], party: [{ ...people[0]!, level: 1 }] });
+    alone = Walked.of(Glanced.of(one.session).frame(), one.screen.party[0]!.id);
+    const t = await Tiny.start(yard(4), { horizon: ['care', 'canon'], party: people });
+    frame = Glanced.of(t.session).frame();
+    four = frame.screen.party.map(m => Walked.of(frame, m.id));
+  });
+  it('holds four rows a page, its way back the last of them, a longer list hinted as one', () => {
+    for (const pages of [alone, ...four]) {
+      for (const p of pages.values()) {
+        const list = p.list ?? 0, rows = p.rows.length - list + (list ? 1 : 0);
+        expect([p.id, rows <= 4, p.rows.at(-1)!.id]).toEqual([p.id, true, SheetMenu.scene.id]);
+        expect(p.rows.at(-1)!.command).toBe(p.back === undefined ? 'view:here' : `sheet:${p.back}`);
+        expect(new Set(p.rows.map(r => r.id)).size).toBe(p.rows.length);
+        expect(p.rows.filter(r => !r.label.trim() || r.children)).toEqual([]);
+        const faces = pages === alone ? [] : frame.screen.party.map(m => m.id);
+        expect(p.rail.map(r => MenuModel.book(r.command!)?.at)).toEqual(faces);
+      }
+    }
+  });
+  // Nothing the sheet had offered is lost by it: every act of every section is on a page of its own member's menu (what
+  // the whole company can do together, tend, on the page of whoever does it).
+  it('reaches everything the sheet offers of them', () => {
+    const commands = (choices: Choice[]): string[] =>
+      choices.flatMap(c => [...c.command ? [c.command] : [], ...commands(c.children ?? [])]);
+    const reached = four.map(pages => new Set([...pages.values()].flatMap(p => p.rows.map(r => r.command))));
+    const company = frame.screen.party.map(m => frame.question!.books!.company[m.id]!.sections);
+    const kinds = new Set<string>();
+    for (const [i, sections] of company.entries()) {
+      const own = sections.filter(s => !['members', 'tend'].includes(s.id)).flatMap(s => commands(s.choices));
+      expect(own.filter(c => !reached[i]!.has(c))).toEqual([]);
+      own.forEach(c => kinds.add(c.split('(')[0]!));
+    }
+    expect(commands(company[0]!.find(s => s.id === 'tend')!.choices).filter(c => !reached.some(r => r.has(c)))).toEqual([]);
+    expect([...kinds].sort()).toEqual(['field_spell', 'prepare_spell', 'put_item', 'transfer_item', 'unequip_item']);
+  });
+  it('turns to the nearest page there is where the one shown is gone, a thing given away under it', () => {
+    const member = frame.screen.party[0]!.id, at = (page: string) => QuestionMenu.drawn(frame, 'company', [], { member, page }).page!.id;
+    expect([at('carries>a_thing_gone'), at('gone>altogether')]).toEqual(['carries', '']);
+  });
+  // The painted page: what is read has nothing in it to press; the menu's list scrolls within the menu's own place, the
+  // way back outside it. The Spectrum: the same rows, a list turned by its frame, the way back under every page of it.
+  it('is drawn beside a sheet with nothing on it to press, and its way back never scrolled away', () => {
+    const member = frame.screen.party[0]!.id, app = (page: string) => ({ state: { frame, member, view: 'company', open: [], cursor: 0 },
+      menu: QuestionMenu.drawn(frame, 'company', [], { member, page }) }) as never;
+    expect(renderToStaticMarkup(createElement(CharacterPage.View, { app: app('') }))).not.toMatch(/<(button|a|input|summary)\b|data-(action|act|choice)=/);
+    const html = renderToStaticMarkup(createElement(SheetRows.View, { app: app('carries') })), carries = four[0]!.get('carries')!;
+    const [list = '', rest = ''] = html.split('</ol>');
+    expect([carries.list! > 3, list.includes('data-list'), list.match(/data-choice=/g)?.length]).toEqual([true, true, carries.list]);
+    expect(rest.match(/data-choice="[^"]*"/g)).toEqual([`data-choice="${SheetMenu.scene.id}"`]);
+    const zx = carries.rows.map(r => ({ id: r.id, label: r.label, go: () => undefined }));
+    const fixed = carries.rows.length - carries.list!;
+    const turned = [0, 1].map(page => ZxScreen.paged(zx, { per: 4, page, fixed }));
+    expect(turned.every(p => p.rows.at(-1)!.id === SheetMenu.scene.id && p.rows.length <= 6)).toBe(true);
+  });
+});

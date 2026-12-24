@@ -35,8 +35,8 @@ const rings = (t: Life, on: string[]) => change(t, c => {
 
 // The section drawn as the page draws it, from the screen's own pack rows.
 const drawn = (screen: Life['screen'], m: Life['screen']['party'][number]) => {
-  const app = { state: { open: [] }, menu: { choices: [], sections: ChoiceList.pack(screen) } };
-  return renderToStaticMarkup(createElement(CharacterCarries.View, { app: app as never, member: m, screen }));
+  const carried = ChoiceList.pack(screen).find(s => s.id === `pack:${m.id}`)!;
+  return renderToStaticMarkup(createElement(CharacterCarries.View, { member: m, screen, carried }));
 };
 describe('Interface › What they carry', () => {
   it('draws a cell for every slot the catalog wears a thing in, in the body\'s order, a ring to each hand', async () => {

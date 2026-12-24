@@ -14,6 +14,7 @@ import { GlanceStage } from '../../web/reader/stage/glance';
 import { ChoiceRow } from '../../web/reader/stage/choice-row';
 import { Wayfinder } from '../../web/reader/stage/wayfinder';
 import { Played } from '../support/played';
+import { SheetMenu } from '../../src/frame/sheet-menu';
 
 // One Question on the frame (OR-2803): what a client reads of the resting scene is the question's, the frame carrying
 // no menu of its own (Frame.menu retired, and MenuModel.build with it). It was moved a kind a slice: the scene's marks
@@ -84,8 +85,9 @@ describe('one question on the frame', () => {
     expect(QuestionMenu.drawn(frame, 'here', [])).toEqual(MenuTree.opened(resting, []));
     expect(QuestionMenu.drawn(frame, 'pack', [])).toEqual(SheetTree.opened(books!.pack, []));
     const first = t.screen.party[0]!.id;
-    expect(QuestionMenu.drawn(frame, 'company', [], { member: 'nobody' }))
-      .toEqual(SheetTree.opened(books!.company[first], []));
+    // The character, whoever is asked for: the first page of its own menu, over the sections the question carries.
+    expect(QuestionMenu.drawn(frame, 'company', [], { member: 'nobody' }).page)
+      .toEqual(SheetMenu.character(t.screen, books!.company[first]!.sections, {}, books!.notes)!);
     const tablet = /^(.+)#look$/.exec(resting.choices.find(c => /tablet#look$/.test(c.id))!.id)![1]!;
     expect(QuestionMenu.drawn(frame, 'here', [], { examined: tablet }).examined?.subject.id).toBe(tablet);
     await Played.perform(t.session, `focus:talk:${t.screen.people[0]!.id}`);

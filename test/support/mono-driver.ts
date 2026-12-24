@@ -554,8 +554,12 @@ export class MonoDriver {
   }
   // Back out of a list that is open (a conversation, a thing's uses) to everything there is to do.
   async back() {
-    const button = await this.page.locator('[data-action="back"]').count();
-    if (button && this.pointer) { await this.click('[data-action="back"]'); return; }
+    // A sheet's way back is the last row of its menu (SheetMenu, OR-8545); a page's of the engine's, its Back's.
+    let button: string | undefined;
+    for (const s of ['[data-action="back"]', '.sheet-menu [data-choice="sheet:back"]']) {
+      if (await this.page.locator(s).count()) { button = s; }
+    }
+    if (button && this.pointer) { await this.click(button); return; }
     // A conversation has no × (its leave is its last row): Escape turns away from it, as from anything opened.
     if (button || ['talk', 'examine'].includes((await this.inspect()).mode)) { await this.key('Escape'); }
   }
@@ -575,8 +579,8 @@ export class MonoDriver {
     const tab = key === 'm' ? ':is([data-action="mode"][data-view="map"], [data-action="mode"][data-key="m"])'
       : `[data-action="mode"][data-key="${key}"]`;
     // The map is no page of the book: from the book, back to the scene and its rail (the owner, 11 November).
-    if (key === 'm' && !await this.page.locator(tab).count() && await this.page.locator('[data-action="back"]').count()) {
-      await this.click('[data-action="back"]');
+    if (key === 'm' && !await this.page.locator(tab).count()) {
+      for (let i = 0; i < 4 && await this.page.locator('.sheet-menu').count(); i++) { await this.back(); }
     }
     if (!await this.page.locator(tab).count()) {
       // By the party's aside (DR-382): the book where the journal is earned, else the character's own page (Rail.keep),
@@ -587,6 +591,8 @@ export class MonoDriver {
       else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }
       // Your character opens their display page (HeroPage, DR-377): the sheet, the pack and the tabs are a row on.
       await this.reconfigure();
+      // What they carry is a page of the character's own menu (SheetMenu, OR-8545).
+      if (key === 'i' && await has('.sheet-menu')) { await this.pick(c => c.id === 'carries', 'what they carry'); return; }
       const opened = { j: 'journal', c: 'party', i: 'party', m: 'map', h: 'story' }[key];
       if ((await this.inspect()).mode === opened || !await has(tab)) { return; }
     }

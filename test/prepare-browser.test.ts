@@ -9,8 +9,8 @@ import { MonoBrowser } from './support/mono-browser';
 // Spells are prepared on the caster's page, each prepared spell with what could be prepared in its place, a touch
 // each; the place only says that they can be. Play 9 found a fold three deep on the place, "Prepare spells › In place
 // of Bless (first-level slot) › Dark Bolt" (M17-25). On the character page's section B (OR-8189's slice 2), each
-// level's slots with the spell prepared in each, and what could be prepared instead under it. Opt in with
-// KYRIE_BROWSER=1.
+// level's slots with the spell prepared in each; what could be prepared instead, a page of the frame's menu beside it
+// (SheetMenu, OR-8545). Opt in with KYRIE_BROWSER=1.
 describe.skipIf(!process.env.KYRIE_BROWSER)('preparing spells', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -30,10 +30,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('preparing spells', () => {
     await driver.settle();
     const prepared = page.locator('.character .spells .spell-level').first();
     expect(await prepared.locator('h4').innerText()).toMatch(/level\s*\d+ of \d+ ready/i);
-    const swap = prepared.locator('.instead .act').first();
-    const name = (await swap.evaluate(b => b.firstChild?.textContent ?? '')).trim();
-    // An hour's work, held (see Hold).
-    await driver.click('.character .spells .spell-level .instead .act >> nth=0');
+    // The first spell prepared, then the first of what could be in its place.
+    await driver.choose('Prepare another spell');
+    await driver.click('.sheet-menu .sheet-list .choice-row, .sheet-menu .choice-row');
+    const name = (await page.locator('.sheet-menu .choice-row .row-label').first().innerText()).trim();
+    await driver.click('.sheet-menu .choice-row');
     expect(await page.evaluate(() => document.body.innerText)).toContain(`Dori spends an hour over ${name}`);
     expect(errors).toEqual([]);
   }, 120000);

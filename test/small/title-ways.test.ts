@@ -24,7 +24,7 @@ describe("the title's ways in", () => {
   // Once earned, in a game paused, by a library stood in (compactification, OR-1243); never a row of the title.
   it('keeps the encyclopedia in Options, marked in the knowledge blue at its left, with no icon', () => {
     const options = renderToStaticMarkup(createElement(OptionsPage.View, { app: { state: { options: { size: 'usual',
-      rolls: 'shown' }, optionsAt: 'saves', frame: { screen: { surfaces: ['the_encyclopedia'] } } },
+      rolls: 'shown' }, optionsAt: 'more', frame: { screen: { surfaces: ['the_encyclopedia'] } } },
     props: { query: new URLSearchParams() } } as never }));
     const row = /<a [^>]*data-action="encyclopedia"[^>]*>(.*?)<\/a>/.exec(options)?.[1] ?? '';
     expect(row).toMatch(/^<i class="prism-bar row-mark" style="--prism:var\(--tone-blue\)"/);

@@ -9,7 +9,7 @@ import { ActionCensus } from './support/action-census';
 // One structure for every page (the owner, 16 November night: "stray 'not true action items' objects, sometimes
 // styled as action items but clearly rendered by some other structure than the promoted four"; "enforce this
 // mechanically"): everything pressable from the title to the Book is in the page's one menu or its rail, or is named in
-// ActionCensus.allowed with why. A new button anywhere else fails here, by its words and the page it was on.
+// Pressable.allowed with why. A new button anywhere else fails here, by its words and the page it was on.
 describe.skipIf(!process.env.KYRIE_BROWSER)('every page, one menu and one rail', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {

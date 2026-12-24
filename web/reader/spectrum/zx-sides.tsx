@@ -1,6 +1,9 @@
 import type { ReaderApp } from '../reader-app';
+import type { Choice } from '../../../src/presentation/choice-list';
 import type { CombatantRow, MemberRow } from '../../../src/presentation/screen-types';
 import { Words } from '../../../src/presentation/words';
+import { Grave } from '../../../src/presentation/grave';
+import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
 import type { ZxFieldParts, ZxFoe } from './zx-field';
@@ -22,8 +25,7 @@ import { RoundsTold } from '../../../src/ui/rounds-told';
 // how the fight stands where the engine says it, and how it ended.
 // The book: the character as a Spectrum's screen, a statbox in the 8×8 face (who and what they are; their hurt, their
 // level and how far to the next; each quality as a bar and a score; what they know), the purse in the status line,
-// and the sheet's and the pack's acts as rows; Options and the way back as rows of their own, as the painted Book has
-// them.
+// and the engine's page of its menu as rows, as the painted Book has them.
 export class ZxSides {
   static Fight({ app }: { app: ReaderApp }) {
     const s = app.state, frame = s.frame!, combat = frame.combat!, [path, go] = ZxTree.usePath(frame);
@@ -75,19 +77,38 @@ export class ZxSides {
         .map(m => ZxPages.plain(m).toLowerCase()), ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
       ...sprite ? { sprite } : {}, ...struck ? { struck } : {} };
   }
+  // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the
+  // painted page draws: the character's first page over the statbox, any other page of it, a note's among them, under
+  // what the engine says of it; a list the engine hints turned by the frame, what is beside it under every page. The
+  // rest of the company, whose page it is chosen there, in the console line (the page's rail).
   static Book({ app }: { app: ReaderApp }) {
-    const s = app.state, frame = s.frame!, [path, go] = ZxTree.usePath(`${s.view}:${s.member}:${frame.screen.elapsed}`);
+    const s = app.state, frame = s.frame!, page = app.menu.page, first = !page?.id && s.view === 'company';
     const m = frame.screen.party.find(x => x.id === s.member) ?? frame.screen.party[0], p = frame.screen.purse;
-    const rows = [...ZxTree.rows(app, app.menu.sections, { path, go }),
-      ...path.length ? [] : [{ id: 'zx-options', label: 'Options', go: () => app.setState({ phase: 'options', optionsAt: undefined }) },
-        { id: 'zx-scene', label: 'Back to the scene', go: () => app.setState({ view: 'here', cursor: 0 }) }]];
-    return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${path.join('/')}:${frame.screen.elapsed}`,
-      head: ['YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
+    const rows = (page?.rows ?? []).map(c => ZxSides.row(app, c)), fixed = page?.list ? rows.length - page.list : 0;
+    const rail = (page?.rail ?? []).filter(c => c.id !== m?.id).map(c => ({ id: `member:${c.id}`, label: ZxPages.plain(Words.short(c.label)),
+      said: `${c.label}, ${c.note ?? ''}`, go: () => app.choose(c) }));
+    return <ZxScreen.View parts={{ kind: 'book', id: `book:${s.view}:${s.member}:${page?.id ?? ''}:${frame.screen.elapsed}`,
+      head: [ZxSides.named[s.view] ?? 'YOUR CHARACTER'], status: `${p.coin} ${(p.currency ?? 'coin').toUpperCase()}  ${p.rations} ${p.rations === 1 ? 'RATION' : 'RATIONS'}`,
       ...m?.portrait ? { picture: ZxPainting.sitter(m.portrait.large, m.portrait) }
         : m?.face ? { picture: ZxPainting.faced(m.face) } : ZxPlay.picture(frame),
-      diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(m?.name ?? ''), lines: m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : [],
-      gauges: m ? ZxSides.stats(m) : [], rows, lit: 0,
-      back: path.length ? () => go(path.slice(0, -1)) : app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+      diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
+      lines: first && m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app),
+      gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
+      back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+  }
+  private static readonly named: Record<string, string> = { journal: 'YOUR NOTES', story: 'THE LOG' };
+  // What a page of a sheet says: the engine's words of it; the log's, the last of what was told.
+  private static read(app: ReaderApp): ZxLine[] {
+    const says = app.state.view === 'story' ? app.state.frame!.entries.flatMap(e => e.lines).slice(-ZxSides.last)
+      : app.menu.page?.says ?? [];
+    return says.map(text => ({ text: ZxPages.plain(text), kind: 'line' }));
+  }
+  static readonly last = 6;
+  // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.
+  private static row(app: ReaderApp, c: Choice): ZxRow {
+    const asks = Grave.armed(c, app.state.frame?.question) ?? c.note;
+    return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(c), ...asks ? { say: ZxPages.plain(asks) } : {},
+      ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {} };
   }
   // Who they are, in the statbox's words: what they are, their level and how far to the next, how they are; the skills
   // each with its check and the difficulty their spells are resisted at, as the sheet says them (OR-6304, slice 2); what

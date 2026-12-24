@@ -1,8 +1,9 @@
 import { EndingPage } from '../../../src/presentation/ending-page';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PlaceMark } from './place-mark';
 import type { ReaderApp } from '../reader-app';
 import { Sheet } from '../sheet';
+import { SheetRows } from '../sheet-rows';
 import { MapView } from '../map-view';
 import { PlanView } from '../plan-view';
 import { Typography } from '../../../src/presentation/typography';
@@ -12,6 +13,7 @@ import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { PageFrame } from '../page-frame';
 import { PageActs } from '../page-acts';
+import { Scrolled } from './scrolled';
 
 // What is read rather than lived: notes, the story so far, what the company carries, the company itself, the map.
 // The book opens over the page: its tabs across its head, the one open marked, and the way back to the page first;
@@ -27,24 +29,33 @@ export class BookStage {
     // OR-5142), applied as the frame applies it to an engine page (PageFrame.leaf): the paper over the whole window,
     // the head a quiet line on it.
     const folio = map ? undefined : frame.question?.books?.theme;
+    // The notes' cards are the menu's own, the whole room under the head theirs (Sheet.Cards).
+    const cards = app.state.view === 'journal' && app.menu.page?.id === '';
+    // What is read says at its foot where there is more of it (OR-9801).
+    const read = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(read, `${app.state.view}:${app.state.member}`);
     return (
-      <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}>
+      <div className="book-frame" id="page" {...folio ? { 'data-theme': folio } : {}}
+        {...map ? {} : { 'data-sheet': cards ? 'cards' : 'read' }}>
         <header className="book-head" {...PageFrame.slot('header')}>
-          {/* The way back to the place, a quiet word with its sign (the shared signs' out), not a boxed button over the
-              book (Mission 21's scenes: the Pack's head had read as a web page's bar). */}
-          <button type="button" className="quiet-word back-to" data-action="back" onClick={app.back}>
+          {/* Where the company is, said over what is read; the way back to it is the menu's last row (SheetMenu.scene,
+              OR-8545). The country's map, which has no menu of rows, keeps its own word back. */}
+          {map ? <button type="button" className="quiet-word back-to" data-action="back" onClick={app.back}>
             <span className="back-sign" aria-hidden="true">{Signs.way('Out')}</span>
             <PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</button>
+            : <p className="quiet-word at-place"><PlaceMark.Dash app={app} />{Typography.curl(frame.screen.place.name)}</p>}
           {!map && <Act.Sheets app={app} />}
-          {plan && <button type="button" className="option to-country" data-action="country"
-            onClick={() => toCountry(true)}>The country</button>}
+          {plan && <nav {...PageFrame.slot('rail')} aria-label="The map"><button type="button" className="option to-country"
+            data-action="country" onClick={() => toCountry(true)}>The country</button></nav>}
         </header>
-        <div className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
+        {!map && <SheetRows.Roster app={app} />}
+        <div ref={read} className={folio ? 'book folio-leaf' : 'book'} {...PageFrame.slot('narrative')}>
           <div className={map ? 'book-page map-page' : 'book-page folio-sheet'}>
             {!map ? <Sheet.View app={app} /> : plan
               ? <PlanView.View screen={frame.screen} /> : <MapView.View app={app} screen={frame.screen} />}
           </div>
         </div>
+        {!map && <SheetRows.View app={app} {...cards ? { over: <Sheet.Cards app={app} frame={frame} /> } : {}} />}
       </div>
     );
   }

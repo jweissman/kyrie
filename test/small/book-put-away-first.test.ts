@@ -6,8 +6,9 @@ import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 // character page had folded the lenses under it, out of sight, and the page stayed; only a second back (Escape)
 // came back to the scene. Its decision alone, no page drawn.
 describe('the way back from a book page', () => {
-  const app = (state: Partial<AppState>) => {
+  const app = (state: Partial<AppState>, page?: { back?: string }) => {
     const a = Object.create(ReaderApp.prototype) as ReaderApp & { state: AppState };
+    Object.defineProperty(a, 'menu', { value: { choices: [], sections: [], ...page ? { page } : {} } });
     const set: Partial<AppState>[] = [];
     a.state = { view: 'here', open: [], help: false, cursor: 0, frame: { question: { focus: { kind: 'place' } } },
       ...state } as AppState;
@@ -15,9 +16,15 @@ describe('the way back from a book page', () => {
     return { a, set };
   };
   it('comes back to the scene at once, what was unfolded under it kept', () => {
-    const { a, set } = app({ view: 'company', open: ['lenses'] });
+    const { a, set } = app({ view: 'company', open: ['lenses'] }, {});
     ReaderApp.backOf(a);
-    expect(set).toEqual([{ view: 'here', cursor: 0 }]);
+    expect(set).toEqual([{ view: 'here', sheet: undefined, cursor: 0 }]);
+  });
+  // A page of the character's menu (a thing carried: SheetMenu, OR-8545) goes back to the page it was turned to from.
+  it('goes back from a page of the sheet\'s menu to the page it was turned to from', () => {
+    const { a, set } = app({ view: 'company', sheet: 'carries>rope' }, { back: 'carries' });
+    ReaderApp.backOf(a);
+    expect(set).toEqual([{ view: 'company', sheet: 'carries', cursor: 0 }]);
   });
   it('folds what is unfolded in the scene itself, as before', () => {
     const { a, set } = app({ view: 'here', open: ['lenses'] });

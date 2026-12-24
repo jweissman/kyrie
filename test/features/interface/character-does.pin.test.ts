@@ -9,7 +9,6 @@ import { CombatProjection } from '../../../src/combat-projection';
 import { Effects } from '../../../src/effects';
 import { Amounts } from '../../../src/rules/amounts';
 import { Fighting } from '../../../src/rules/fighting';
-import { Act } from '../../../web/reader/stage/act';
 import { CharacterDoes } from '../../../web/reader/character-does';
 import type { MemberRow } from '../../../src/presentation/screen-types';
 
@@ -76,8 +75,7 @@ describe('Interface › What they do', () => {
     const t = await life('mage', 'elf'), m = t.screen.party[0]! as MemberRow, sheet = m.sheet!;
     const levels = sheet.spellcasting!.levels;
     expect(levels[0]!.ready + levels[0]!.spent).toBe(m.maxSlots![0]!);
-    const html = renderToStaticMarkup(createElement(CharacterDoes.View, { member: m, swaps: [],
-      draw: Act.draw({ state: { open: [] }, menu: { choices: [], sections: [] } } as never) }));
+    const html = renderToStaticMarkup(createElement(CharacterDoes.View, { member: m }));
     expect(html.match(/class="circle"[^>]*>●</g)).toHaveLength(levels[0]!.ready);
     expect(html).not.toMatch(/<button[^>]*class="[^"]*\bprepare/);
     expect(html).toContain(`Resisted at <b>DC ${sheet.spellcasting!.dc}</b>`);
