@@ -42,7 +42,7 @@ export class RegionRoom {
     const letter = region.letter ?? RegionLetters.table.default[0]!;
     const keeping = Foundings.of(region, region.settlements.indexOf(s)).keeping;
     return this.fill({ t: s.id, town: s.name, letterfrom: letter.from, letter: letter.news, within: `${s.id}_inn`, under: `${s.id}_taproom`,
-      roomat: '1, 1', offered: '', seen: '', away: `not within(party, ${s.id})`, ...this.terms(keeping, `${s.id}_innkeeper`, s.name) });
+      roomat: '1, 1', offered: '', seen: 'true', away: `not within(party, ${s.id})`, ...this.terms(keeping, `${s.id}_innkeeper`, s.name) });
   }
   // The reference game's room (OR-1130, the long haul): the loft over the herb-wife's house, the first thing in the
   // world that is the company's own. Asked for only once the company has been down under the stones (a surface earned,
@@ -53,7 +53,7 @@ export class RegionRoom {
     const house = HouseKit.draw(`${t}_house`, { made: `${t}_taproom`, room: 'hearth_room' },
       [{ made: loft, room: 'loft_room' }]);
     return [...this.fill({ t, town: s.name, within: t, under: house.hosts[loft]!, house: `${s.innkeeper}'s house`, roomat: '0, 0', offered: `been(actor, ${t}_ud) and `,
-      seen: `been(party, ${t}_ud) and `,
+      seen: `been(party, ${t}_ud)`,
       away: `(not within(party, ${t}) or within(party, ${t}_wood) or within(party, ${t}_ud))`,
       roomname: `the loft over ${s.innkeeper}'s house`, roomway: 'the ladder up to the loft',
       roomscene: 'A loft under the thatch, a straw bed on the boards and a chest with a hasp. Smoke from the fire below comes up between the planks.',

@@ -23,7 +23,7 @@
     On discuss { Decrease quantity(actor, gold) by {price}. Assert {t}_rented(actor). Assert keepsRoom(actor, {t}_room). Set {t}_rent_until(actor) to watch(clock) + 1008. }
   }
   // That it is to be had, and for how much, seen in the house while the company may ask for it and has not taken it.
-  Observe {t}_room_tolet at {t}_taproom when {!seen}not {t}_rented(party) "{tolet}".
+  Observe {t}_room_tolet at {t}_taproom when not {t}_rented(party) and {!seen} "{tolet}".
   Rule {t}_rent_lapses when {t}_rented(party) and watch(clock) >= {t}_rent_until(party) { Retract {t}_rented(party). Retract keepsRoom(party, {t}_room). }
   // What the house keeps for the company while it is out: the bed made, a candle after dark, a letter from home.
   Observe {t}_room_made at {t}_room as sign when {t}_rented(party) and {t}_room_kept(party) "The bed is made and the quilt turned down.".
