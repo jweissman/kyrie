@@ -73,12 +73,33 @@ the compass points outdoors within a bound of ways. A place's page keeps its fou
 | Slice | What changes | What it could break |
 |---|---|---|
 | A | nothing a player sees: the graph, its reading, the numbers kept | the ratchets refuse a branch that adds dead ends to a deep |
-| B | the five readers ask the graph; the solver; every level of the four purposes and the floors below drawn by shape | kept traces, the gate's `routine` and `delved`, the way known through (`DeepKnown`), one-act descents, the cache's hidden room, rumours that name a room |
+| B1 | the solver; the three floors below the makers' works drawn by shape (below) | the walks that go so far down; the wardens' fights |
+| B2 | the five readers ask the graph; the four purposes' own levels drawn by shape, the first level last | kept traces, the golden route, the gold's rounds, the gate's `routine` and `delved`, the way known through (`DeepKnown`), one-act descents, the cache's hidden room, rumours that name a room |
 | C1 | the wild drawn as rings of open places, each with a few ways in; bearings as facts | all 59 adventures findable, their order of waymarks, the painted board's marks, words of the corpus |
 | C2 | places outside walked between in their own minutes | journeys' legs and pace; rations; Kyr rounds a way of ten minutes or more up to a whole ten, so 15 said is 20 walked |
 | C3 | the hex view, on every client, its acts the menu's by id, opened by the map and the compass there are | map images, the travel contract, DR-033's rule that another hex is reached only by the map |
 
-B lands whole, and C whole. Neither is put behind a switch.
+B1 lands alone, B2 a purpose or a level at a time, and C whole. Nothing is put behind a switch.
+
+## B1, before it was built: what it moves
+
+The floors under the makers' works are on every first deep, three to a world, far past the first hour, and no gear
+nor story of the makers is laid out in them, so the way of drawing is proved there. Each is now one line of four rooms
+with stubs, an outlying camp among them. Read on the ten seeds' thirty floors:
+
+| Measure | Before | What would show it worked |
+|---|---|---|
+| dead ends within a floor | 69 | none |
+| floors gone round: in by one way and home by another, no room between crossed twice | 0 of 30 | 30 of 30 |
+| floors with a choice of way before their way down | 9 of 30 | 30 of 30 |
+| and something told of each of its ways before one is taken | 5 of 30 | 30 of 30 |
+| the way home from the deepest place, all ten deeps | 241 ways | 210 or fewer |
+| of those, gone along on the way in | 231 | 200 or fewer |
+| ways walked again, seeing everything | 582 | 530 or fewer |
+
+Two shapes: a **ring** (two arms from the arrival to the warden's den, one short and held, one long, by the camp) and
+a **gauntlet** (a line to the den with a side arm, and a drop from the den back to the arrival, seen from under it at
+the start and gone down at the end). The hub waits for a way that a key opens.
 
 ## Calls made, each of which can be taken back
 
