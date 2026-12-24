@@ -372,7 +372,7 @@
 --- returnlead
   Relation {id}_led(group).
   Entity {id}_seen: fact {!seen}.
-  Observe {id}_sign at {t}_green as sign when {t}_deepest(party) >= 1{after} and not {reached} and not {id}_led(party) {!seen} teaches {id}_seen.
+  Observe {id}_sign at {t}_green as sign when {t}_deepest(party) >= 1 and not {id}_led(party){after} and not {reached} {!seen} teaches {id}_seen.
   Objective {id}_asking when knows(party, {id}_seen) and not {id}_led(party) and not {!reached} toward {who} "Ask at {{standing}} about {about}.".
   Topic {id}_ask with {who} {!title} when knows(actor, {id}_seen) and not {id}_led(actor) and not {reachedby} once {
     Says {!says}.
