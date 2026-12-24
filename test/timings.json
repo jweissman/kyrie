@@ -2750,6 +2750,7 @@
     "test/small/perks-read.test.ts": 3400,
     "test/small/perks-in-a-fight.test.ts": 1860,
     "test/small/walker-warned-off.test.ts": 1255,
-    "test/small/aim-besides.test.ts": 900
+    "test/small/aim-besides.test.ts": 900,
+    "test/small/foes-hit-as-the-srd.test.ts": 700
   }
 }
