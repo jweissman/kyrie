@@ -117,7 +117,8 @@ export class Glance {
       ...reading.idle?.size ? { idle: [...reading.idle] } : {}, ...reading.legs ? { legs: reading.legs } : {},
       ...Spent.said(cands), ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
-      rail: Surfaces.rail(screen, lenses, offer) }), { here, acts, cands, four: offer.primary });
+      rail: Surfaces.rail(screen, lenses, offer) }),
+      () => { LedAgain.led(campaign, acts, cands); LedUnchosen.led(campaign, here, offer.primary, cands); });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
   private static after(campaign: CampaignView, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {
