@@ -71,6 +71,9 @@ class Walk {
     // come to it from beyond) and the crossing's charge and rats taken out of it: the loop is the subject, and a
     // careful first life worn by three ways down falls to them.
     for (const room of ['mouth', 'shaft_head', 'crossing', 'beyond']) { walk.clear(`region__s1_ud_adit_${room}`); }
+    // And the hungry dead of the ossuary worn down before they are met: on the SRD's blows (OR-11018) their heavy one
+    // ends a lone first life that answers nothing, and the loop is walked past them, not lost to them.
+    Wounded.at(journey.campaign, 'region__s1_u_dead', 4);
     walk.s = walk.r.said('look');
     return walk;
   }
@@ -142,9 +145,10 @@ describe('the reference journey under Porthalen', () => {
     expect(walk.holds('grateful', 'region__s1_merchant', 'party')).toBe(true);
     expect(walk.holds('knows', 'party', 'region__s1_u_vault_found')).toBe(true);
     expect(walk.fights).toBe(4);
-    // At the vault's door by one way only: the keeper said grave before it is fought, the stair behind it shut to one
-    // it has not let by, and no rite known.
-    expect(walk.row('^Attack the keeper of the vault')?.aside).toMatch(/^Could be lost/);
+    // At the vault's door by one way only: the keeper said to be beyond her before it is fought (could be lost, until
+    // its blows came as often as the SRD says: OR-11018), the stair behind it shut to one it has not let by, and no
+    // rite known.
+    expect(walk.row('^Attack the keeper of the vault')?.aside).toMatch(/^Beyond you: It is more than you can take\./);
     expect(walk.row('stair below the vault')).toBeUndefined();
     expect(walk.row('rite of the door')).toBeUndefined();
     await walk.play(['~Up to the undercroft']);

@@ -21,6 +21,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import type { PlaySession } from '../src/session/play-session';
 import { Pursuit } from '../src/session/pursuit';
 import { Played } from '../test/support/played';
+import { Wounded } from '../test/support/wounded';
 import { Processes } from '../src/process';
 
 interface Step { step: number; command: string; place: string; minute: number; fight: boolean; taken: string[];
@@ -60,13 +61,15 @@ export class FirstQuarter {
   static minutes(s: PlaySession): number {
     return s.campaign.readout.elapsed * 10 + (s.campaign.readout.minutes ?? 0);
   }
-  // What the player does first, before following the gold (a job asked after: a notice's jobs are leads, HP-01).
-  static async walk(seed: string, origin: string, classId: string, by: number | { steps: number; asked: string[] })
-    : Promise<Quarter> {
-    const [steps, asked] = typeof by === 'number' ? [by, []] : [by.steps, by.asked];
+  // What the player does first, before following the gold (a job asked after: a notice's jobs are leads, HP-01); and
+  // the bands worn down before they are met, for a walk whose subject is where the gold goes once they are beaten.
+  static async walk(seed: string, origin: string, classId: string,
+    by: number | { steps: number; asked: string[]; worn?: string[] }): Promise<Quarter> {
+    const { steps, asked, worn = [] } = typeof by === 'number' ? { steps: by, asked: [] } : by;
     const spec = { seed, origin, policy: 'gold' as const, steps, protagonist: { name: 'Wenna', raceId: 'human', classId } };
     const metrics = AutoplayRun.empty(), s = await AutoplayRun.start(spec, metrics), c = s.campaign;
     for (const act of asked) { for (const a of KnownWays.quarterFirst(c, act)) { await Played.leg(s, a); } }
+    for (const band of worn) { Wounded.at(c, band); }
     const player = new AutoPlayer('gold', new Draw(`${seed}:${origin}:gold`));
     const start = this.minutes(s), first = ScreenModel.build(c).place.id, out: Step[] = [];
     let held = new Set(Undertakings.held(c).map(o => o.id));

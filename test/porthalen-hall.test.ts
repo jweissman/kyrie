@@ -58,9 +58,10 @@ describe('Porthalen Hall, by the gold', () => {
     expect(g.need ?? []).toContain('The road-grant in the press: it wants lore, and the company has none of it.');
   }, 600000);
   it('looks for the lettered flag\'s ring in the ossuary, not on into the crypt, and is not walked to and fro below', async () => {
+    // (The buck rat worn down first, as in test/first-quarter: OR-11018.)
     const q = await FirstQuarter.walk('iscoed', 'debt', 'warrior', { steps: 70, asked: [
       'region__s1_u_notice_read(party,region__s1_green)', 'go(region__s1_shop_door,region__s1_shop)',
-      'region__s1_u_rats_job_ask'] });
+      'region__s1_u_rats_job_ask'], worn: ['region__s1_u_buck'] });
     expect(q.steps.map(x => x.command)).toContain('region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
     expect(below(q)).toBeLessThanOrEqual(4);
     // The ring is found now where the rats come up into the drain turned it over (OR-413, OR-414: the second trip's
