@@ -1,5 +1,6 @@
 import type { Act, Screen } from './screen-types';
 import type { Glance } from './glance-types';
+import type { Choice } from './choice-list';
 import { Doable, type Row } from './doable';
 
 // Every selectable action in the player's frame says what it is in words (the owner, 20 November, P0: a blank row
@@ -25,6 +26,14 @@ export class Worded {
     rail?: readonly { id: string; label: string }[] }): Unworded[] {
     const out: Unworded[] = [];
     for (const r of [...page.rows, ...page.rail ?? []]) { this.check(r.id, `page ${page.id}`, r.label, out); }
+    return out;
+  }
+  // A menu's rows and what each opens (a fight's hand: ChoiceList.combat), by the same check.
+  static rows(rows: readonly Choice[], stage: string, out: Unworded[] = []): Unworded[] {
+    for (const r of rows) {
+      this.check(r.command ?? r.id, stage, r.label, out);
+      this.rows(r.children ?? [], stage, out);
+    }
     return out;
   }
   static of(screen: Screen, glance?: Glance): Unworded[] {

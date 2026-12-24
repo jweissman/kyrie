@@ -431,10 +431,11 @@ export class ChoiceList {
       ...(note ? { note } : {}), ...SpellSchools.field([a.id]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const fighters = [...c.foes, ...c.allies];
-    // With only one possible target there is nothing to choose: the choice names it and acts at once.
+    // With only one possible target there is nothing to choose: the choice names it and acts at once, in words (an
+    // arrow had stood between the two: OR-8547).
     if (a.targets.length === 1) {
       const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against].filter(Boolean).join(' · ');
-      return { ...base, label: `${a.name} → ${t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
+      return { ...base, label: `${a.name}: ${t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
       const f = fighters.find(x => x.id === t.id);
