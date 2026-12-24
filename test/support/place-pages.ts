@@ -63,7 +63,7 @@ export class PlacePages {
     return false;
   }
   // At the end of the place's pages, the person lens's own (OR-8198).
-  private static async yours(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
+  static async yours(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
     // In the party's aside (DR-382), unfolded first, as a player does (Rail.click), never pressed unseen.
     const self = `.aside ${PlacePages.self}:not(.pressed)`;
     await Rail.aside(page, true);
