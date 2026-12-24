@@ -102,14 +102,17 @@ export class RepetitionCensus {
   }
   // What the gold-follower takes: the row of the four the aim leads with, else one marked for it, else (no aim
   // followed) an aim followed, else the first of the four not taken here twice already, else the first of the rest.
+  // From a list the engine hints as one (a store's wares), a thing once: what is said over the second torch bought is
+  // the buyer's doing, not narration told again.
   static gold(s: Said, tried: Map<string, number>, at: string): string | { follow: string } | undefined {
     const four = s.offer.primary, led = s.led?.[0];
     if (led) { return led; }
     const gilt = four.find(o => o.aspects.includes('undertaking'));
     if (gilt) { return gilt.id; }
     if (s.aims?.length && !s.aims.some(a => a.followed)) { return { follow: s.aims[0]!.id }; }
+    const often = four.length > 4 ? 1 : 2;
     const fresh = [...four, ...s.offer.rest].find(o => !o.opens?.length
-      && [o.id, RunnerOffer.act(o)].every(id => (tried.get(`${at}|${id}`) ?? 0) < 2));
+      && [o.id, RunnerOffer.act(o)].every(id => (tried.get(`${at}|${id}`) ?? 0) < often));
     return fresh?.id;
   }
   // Remember what was picked and what it did (OR-10295). One talk row can offer a different question each
