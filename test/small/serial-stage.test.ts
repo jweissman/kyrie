@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Glob } from 'bun';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ModuleParser, type Operator } from 'kyr-lang';
@@ -35,8 +36,11 @@ describe('the serial on the set', () => {
     expect([ended.rail, ended.rows.map(r => r.label)]).toEqual([undefined, ['Watch it again', 'Turn away from the set']]);
   });
   it('is put on by the act that watches it in Tethys, and by no other', () => {
-    const kyr = readFileSync(join(import.meta.dir, '../../data/adventures/tethys-halcyon/halcyon.kyr'), 'utf8');
-    const { actions } = ModuleParser.parseWithin(CanonVocabulary.context(), kyr), all = actions as Operator[];
+    // Every module of the corpus that says something was viewed, read as it is written.
+    const root = join(import.meta.dir, '../..');
+    const said = [...new Glob('data/**/*.kyr').scanSync(root)].filter(f => !f.includes('/specs/'))
+      .map(f => readFileSync(join(root, f), 'utf8')).filter(kyr => kyr.includes('viewed('));
+    const all = said.flatMap(kyr => ModuleParser.parseWithin(CanonVocabulary.context(), kyr).actions as Operator[]);
     const shown = (action: string, result: 'success' | 'failure') =>
       Serials.shown({ operator: id => all.find(a => a.id === id) }, { action, result }).serial;
     expect(all.length).toBeGreaterThan(5);
