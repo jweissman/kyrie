@@ -21,8 +21,10 @@ export class GoldFollower {
     const setting = await new Creation().generate(seed, undefined, NodeBundleSource.shared);
     return (setting.origins ?? []).map(o => o.id);
   }
-  // Whether the company stands on the stair under the fallen stones, the deep's mouth (RegionWoods).
-  static stair(f: Frame): boolean { return /_ud$/.test(f.screen.place.id); }
+  // Whether the company stands in the deep: on the stair under the fallen stones, its mouth (RegionWoods), or in a room
+  // of it. The lost sister's aim met at the air shaft, her pin's own aim goes in by the shaft (OR-10865), which
+  // comes out past the stair.
+  static deep(f: Frame): boolean { return /_ud(_|$)/.test(f.screen.place.id); }
   // each: every frame the follower stands before, for a property held at every one (OR-7814).
   static async walk(seed: string, origin: string, most = this.most, each?: (f: Frame) => void): Promise<Followed> {
     const host = new EngineHost(() => undefined), log: string[] = [], seen = new Map<string, number>();
@@ -31,7 +33,7 @@ export class GoldFollower {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (let acts = 0; acts <= most; acts++) {
       each?.(f);
-      if (this.stair(f)) { return { origin, reached: true, acts, log }; }
+      if (this.deep(f)) { return { origin, reached: true, acts, log }; }
       const pick = this.pick(f);
       if (!pick || acts === most) {
         const stopped = `at ${f.screen.place.name}: ${this.drawn(f)}`;

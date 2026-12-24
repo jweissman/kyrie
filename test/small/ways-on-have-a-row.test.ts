@@ -69,4 +69,15 @@ describe('the ways on from a room of a site', () => {
     expect(Page.of(t).rows.at(-1)).toMatchObject({ id: PlaceQuestion.wayCame, label: 'Back to the hall',
       command: 'go(t__to0,t__hall)' });
   });
+  // A town's page is its people's and its trades' first, its ways a lens away: the hired hand's row on a town's green
+  // had given its place to the way up to the old stones beside it.
+  it('take no row of a town\'s streets', async () => {
+    const t = await Page.in(1, mine(1).replace('Place fell "the fell" is room at 0, 0 outdoors.',
+      `Place town "the town" is settlement at 0, 0.
+  Place fell "the green" is room within town at 0, 0 outdoors.`));
+    expect(t.glance.onward).toHaveLength(1);
+    await t.perform('go(t__mouth,t__fell)');
+    expect(t.screen.exits.map(e => e.destination.name)).toEqual(['the hall']);
+    expect(t.glance.onward).toBeUndefined();
+  });
 });

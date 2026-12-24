@@ -287,14 +287,17 @@ export class AimAside {
     return help ? { help } : {};
   }
   // A candidate with the set-aside aim's reasons taken off it, and no reason at all to go into the keeper's room
-  // (the son at Windtower's door had been led in again by the door itself, a way not yet tired of).
+  // (the son at Windtower's door had been led in again by the door itself, a way not yet tired of). Nor to set out for
+  // where the aim is, a journey led for that alone: for want of anything else the page had led a mage out to the
+  // barrow, and from its first room, seen whole, back to the landing, three times over (her first hour on s0).
   static strip(c: Candidate, screen: Screen, room: string): Candidate {
     // Unless it is the only way on from here (Windtower's well-chamber, its one way out past the lookouts: OR-411),
     // which leads plain, for no reason.
     const open = screen.exits.filter(e => !e.blocked), only = open.length === 1 && open[0]!.destination.id === room;
     const into = !only && !!c.exit && screen.exits.some(e => e.id === c.exit && e.destination.id === room);
+    const whys = c.whys.filter(w => !['named', 'toward', 'advance', 'about', 'bound', 'leads'].includes(w));
     return into ? { ...c, whys: [], held: true }
-      : { ...c, whys: c.whys.filter(w => !['named', 'toward', 'advance', 'about', 'bound', 'leads'].includes(w)) };
+      : { ...c, whys, ...c.kind === 'travel' && c.whys.length && !whys.length ? { held: true as const } : {} };
   }
   // What stands, said, where nothing offered acts on the aim's step (AimContinuity's last word), read of the lead that
   // step is (OR-10378): the bar, the way known and not open from here, the way not known, the day it waits for, or
