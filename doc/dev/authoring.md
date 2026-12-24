@@ -145,6 +145,9 @@ the cast beside it, and one press does both (OR-11101, `src/campaign/spell-answe
 from its effects: a condition that grants the skill, or a verb it tries that needs it (`needs(opening, lockwork)` in
 data/rules/probing.kyr). A lock a spell opened is told by the state it is left in, not by the act's `Result`, which
 tells of a hand at it: so say what was found in the state's words.
+Someone hurt whom the company may tend says so, `Initially Assert suits(brother, treating).`, taken back once they are
+tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
+`capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).
 
 **Persons, things and facts.**
 
