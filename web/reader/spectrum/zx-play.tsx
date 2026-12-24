@@ -61,8 +61,9 @@ export class ZxPlay {
   static scene(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, asked = frame.question?.place;
     const depths = (asked as { depths?: Depths } | undefined)?.depths;
-    // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn).
-    const listed = asked ? PlaceQuestion.drawn(asked) : app.menu.choices;
+    // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn);
+    // Yourself is the party's aside's (DR-382), as on the painted page.
+    const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
     // The place's question a page at a time, the engine's (PlaceQuestion: four rows at most, OR-8098): drawn as it is,

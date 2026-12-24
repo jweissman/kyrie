@@ -94,8 +94,9 @@ export interface Said { turn: number; moment: 'arrive' | 'outcome' | 'inspect' |
   // Instruments (the experience measures): where the company stands, what the act just done changed beyond time and
   // position, and, come back where a bond was made or a fact learned, how much of it still holds.
   at?: string; changed?: string[]; kept?: { held: number; of: number };
-  // why, asked for: why the four are the four, and every duty not met (FourWhys.lines); rail: its marks (OR-8296).
-  why?: string[]; rail?: Railed[] }
+  // why, asked for: why the four are the four, and every duty not met (FourWhys.lines); rail: its marks (OR-8296);
+  // aside: the book and Yourself (DR-382).
+  why?: string[]; rail?: Railed[]; aside?: Railed[] }
 // What pulls once an aim is seen through (Succession): its words, and the act that takes it up, or the aim to follow.
 export interface Next { text: string; act?: string; label?: string; follow?: string }
 // An aim held, as the Notes list it: following one (as Follow this does) takes no time.

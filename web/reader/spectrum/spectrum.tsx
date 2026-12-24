@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
+import { AsideStands } from '../aside-stands';
+import { AsideView } from '../aside-view';
 import { GameMark } from '../game-mark';
 import { Stage } from '../stage/stage';
 import { Toast } from '../toast';
@@ -15,7 +17,7 @@ import { ZxPainting } from './zx-painting';
 import { ZxTrade } from './zx-trade';
 import { ZxSound } from './zx-sound';
 import { ZxTemplates } from './zx-templates';
-import { ZxConsole } from './zx-console';
+import { ZxConsole, type ZxAsideMark } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
@@ -58,9 +60,9 @@ export class Spectrum {
     return <div className="zx-app" data-render="spectrum" data-template={template} data-pulse={pulse || undefined}
       data-weather={air?.weather} data-light={air?.light} data-colour={mode}>
       <ZxConsole.Line.Provider value={ZxConsole.status(app, template)}><ZxSky.Air.Provider value={air}>
-        <ZxConsole.Game.Provider value={Spectrum.game(app)}>
+        <ZxConsole.Aside.Provider value={Spectrum.mark(app)}>
           <ZxColour.Asked.Provider value={air ? colour : undefined}><Spectrum.Page app={app} /></ZxColour.Asked.Provider>
-        </ZxConsole.Game.Provider>
+        </ZxConsole.Aside.Provider>
       </ZxSky.Air.Provider></ZxConsole.Line.Provider><Toast.View app={app} /></div>;
   }
   // The stab drawn by the page before its script, put away as it ends (what is left of it by its own clock:
@@ -76,11 +78,12 @@ export class Spectrum {
       return () => { clearTimeout(timer); removeEventListener('keydown', key); };
     }, []);
   }
-  // The way out of play, as the engine marks it (OpeningPages.mark, OR-4480): on every page of play, sending its act.
-  static game(app: ReaderApp): { label: string; said?: string; go: () => void } | undefined {
-    if (!GameMark.shown(app)) { return undefined; }
+  // The way to the party's aside, as the engine marks it (OpeningPages.mark, DR-382): on every page of play, sending its
+  // act; none while the aside is unfolded, which has it at its own head.
+  static mark(app: ReaderApp): ZxAsideMark | undefined {
+    if (!GameMark.shown(app) || AsideStands.open(app)) { return undefined; }
     const row = OpeningPages.mark;
-    return { label: row.label, ...row.said ? { said: row.said } : {}, go: PageActs.take(app, row) };
+    return { said: row.said ?? row.label, go: PageActs.take(app, row), ...AsideView.holds(app) ? { holds: true } : {} };
   }
   // A level gained in what was just told, as the engine types the line (Typed's levelled): the console's line pulses
   // once (OR-3057), as a Spectrum game's border answered its moment.
@@ -104,7 +107,7 @@ export class Spectrum {
     const s = app.state;
     switch (s.phase) {
       case 'title': return <ZxScreen.View parts={ZxPages.title(app)} />;
-      case 'begin': case 'closed': case 'game': case 'ball': return <ZxScreen.View parts={ZxPages.begin(app)} />;
+      case 'begin': case 'closed': case 'ball': return <ZxScreen.View parts={ZxPages.begin(app)} />;
       case 'options': return <ZxScreen.View parts={ZxPages.options(app)} />;
       case 'book': return <ZxScreen.View parts={ZxPages.book(app)} />;
       case 'company': return <ZxCreation.View app={app} />;

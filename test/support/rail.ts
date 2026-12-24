@@ -15,7 +15,7 @@ export class Rail {
   // The earned stage (compactification, OR-1245): the lenses, the map and the journal are earned in play (Surfaces),
   // so a spec that presses one of them, where it does not stand yet, has the company earn every surface first, as the
   // oracle does (kyrieMono.earn), rather than playing to the fourth level. Only where something is missing.
-  static readonly earnable = new RegExp(['rail-mark', 'opens-(go|look|wait|talk)', 'data-action="(lenses|book|mode|compass)"',
+  static readonly earnable = new RegExp(['rail-mark', 'opens-(go|look|wait|talk)', 'data-action="(lenses|mode|compass)"',
     'data-control="map-mark"', 'data-view'].join('|'));
   static async earned(page: Page, selector: string): Promise<void> {
     if (!Rail.earnable.test(selector) || await page.locator(selector).count()) { return; }
@@ -34,8 +34,32 @@ export class Rail {
     return page.locator(selector).first()
       .evaluate((e, f) => !!e.closest(`${f} .lenses-fold`), Rail.folded).catch(() => false);
   }
-  // A press on what the selector names, the lenses unfolded first where it is among them.
+  // The party's aside (DR-382), where the book and Yourself are: unfolded by the frame's mark, and put away by it, as a
+  // player does. A press on what is in it unfolds it first and leaves the scene its whole width after.
+  static readonly mark = '[data-control="game-mark"]';
+  static readonly asided = /aside:|place:self/;
+  static async aside(page: Page, open: boolean, touch = false): Promise<void> {
+    if (!!await page.locator('.aside').count() === open || !await page.locator(Rail.mark).count()) { return; }
+    if (touch) { await page.tap(Rail.mark); } else { await page.click(Rail.mark); }
+    await page.waitForSelector('.aside', { state: open ? 'visible' : 'detached' });
+  }
+  // The book opened by its row in the aside (or, unearned, your character's page): false where it has none.
+  static readonly book = '.aside :is([data-choice="aside:book"], [data-choice="aside:keep"])';
+  static async read(page: Page, touch = false): Promise<boolean> {
+    await Rail.aside(page, true, touch);
+    const there = await page.locator(Rail.book).count() > 0;
+    if (there) { await page.click(Rail.book); }
+    await Rail.aside(page, false, touch);
+    return there;
+  }
+  private static async inAside(page: Page, selector: string, touch: boolean): Promise<void> {
+    await Rail.aside(page, true, touch);
+    if (touch) { await page.tap(selector); } else { await page.click(selector); }
+    await Rail.aside(page, false, touch);
+  }
+  // A press on what the selector names, the lenses unfolded first where it is among them, or the aside.
   static async click(page: Page, selector: string, touch = false): Promise<void> {
+    if (Rail.asided.test(selector)) { await Rail.inAside(page, selector, touch); return; }
     await Rail.earned(page, selector);
     if (await Rail.within(page, selector)) { await Rail.unfold(page, touch); }
     if (touch) { await page.tap(selector); } else { await page.click(selector); }

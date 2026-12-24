@@ -11,12 +11,12 @@ import { Oracle, type OracleReport } from '../../src/presentation/oracle';
 export class PageBall {
   // The page it was opened from is kept as it opens (OpeningPages.ball's Back, OR-7620), before the report comes.
   static open(app: ReaderApp) {
-    const from: BallFrom = app.state.phase === 'options' ? 'options' : 'game';
+    const from: BallFrom = app.state.phase === 'options' ? 'options' : 'aside', over = app.state.phase;
     // The flight record with the engine's report (OR-9661): how the last session ended first, read after a reload, and
     // the record whole after the report, all of it copied. Opened at once, the engine's part filled in when it answers:
     // a page whose engine never answers is what the record is for.
     const head = `page ${Build.commit} · client ${app.state.options.render === 'painted' ? 'mono' : 'spec'}`;
-    app.setState({ phase: 'ball', ball: { report: PageBall.drawn(head, [PageBall.asking]), from } });
+    app.setState({ phase: 'ball', ball: { report: PageBall.drawn(head, [PageBall.asking]), from, over } });
     void app.engine.request<OracleReport>({ kind: 'about' }).then(report => {
       if (app.state.phase !== 'ball') { return; }
       app.setState({ ball: { ...app.state.ball, report: PageBall.drawn(head, Oracle.text(report, OracleMark.page()).split('\n')),

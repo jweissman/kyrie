@@ -7,8 +7,8 @@ import { Rail } from '../test/support/rail';
 import { SheetHour } from './contact-sheet-hour';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// The rail as the owner set it (27 November, late; OR-1880): in act I, at rest, the diamond dim beside the compass and
-// the book; the compass taken up (the ways within the hex); the shrine's tower climbed, its view told as words alone;
+// The rail as the owner set it (27 November, late; OR-1880): in act I, at rest, the diamond dim beside the
+// compass; the compass taken up (the ways within the hex); the shrine's tower climbed, its view told as words alone;
 // and with the lenses had, one of them holding something, the rail unfolded by the engine's hint (Rail.unfolded).
 //   bun scripts/contact-sheets.ts --walks rail --sizes 1280x800,390x844
 export class SheetRail {
@@ -17,7 +17,7 @@ export class SheetRail {
       reduced: run.reduced });
     page.setDefaultTimeout(30000);
     const cam = SheetWalks.camera(run, page, 'rail', d), hour = new SheetHour(page, d, cam);
-    await cam.step('rest-act-i', 'Act I at rest: the diamond dim, the compass and the book', async () => {
+    await cam.step('rest-act-i', 'Act I at rest: the diamond dim, the compass', async () => {
       await page.waitForSelector('[data-mode="create"]', { timeout: 120000 });
       await page.click('[data-action="start"]');
       await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
@@ -66,9 +66,9 @@ export class SheetRail {
     });
     await page.close();
   }
-  // Yourself pressed, folded behind the diamond at rest or out on the rail (Rail).
+  // Yourself pressed, in the party's aside (Rail).
   private static async yourself(page: Page, d: MonoDriver): Promise<void> {
-    await Rail.click(page, `.scene-rail ${PlacePages.self}`); await d.settle();
+    await Rail.click(page, `.aside ${PlacePages.self}`); await d.settle();
   }
   // The compass's mark pressed, where it stands; else the places lens's, as before the compass was a tool of its own.
   private static async compass(page: Page, d: MonoDriver): Promise<void> {

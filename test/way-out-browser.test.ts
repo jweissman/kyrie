@@ -2,8 +2,10 @@
 // The way out of play, in the browser (the owner, 29 November, night, OR-4480: "I got pretty frustrated not being able
 // to find the options page or 'start a new life' for a character; resorted to hard-refresh which we really don't want
 // to train people to do"), in both clients, mono and the Spectrum, at a desk's 1366 by 650 and a phone's 390 by 844:
-// from a place and from a conversation, Escape reaches the game's page within two presses; its quiet mark opens it,
-// and stands inside the window at Options' Larger; A new life, held, begins a new life with no reload of the page.
+// from a place and from a conversation, Escape unfolds the party's aside (DR-382, the game's own rows at its foot)
+// within two presses, and play is where it was; its mark unfolds it and puts it away, stands inside the window at
+// Options' Larger and has no word on it; beside the scene on a desk, its rows still pressed, and over it on a phone;
+// A new life, held, begins a new life with no reload of the page.
 // The headless pins are test/features/interface/way-out.pin. Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -12,20 +14,17 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
+import { Rail } from './support/rail';
 
 class WayOut {
-  static readonly gamePage = '[data-mode="game"], .zx [data-row="anew"]';
+  static readonly aside = '.aside [data-action="anew"]';
   static readonly play = '[data-mode="explore"], [data-mode="prologue"], .zx[data-template="scene"]';
-  static async mode(page: Page): Promise<string> {
-    return page.evaluate(() => (window as unknown as { kyrieMono: { inspect: () => { mode: string } } })
-      .kyrieMono.inspect().mode);
-  }
-  // Escape pressed until the game's page is up, at most twice: how many it took.
+  // Escape pressed until the aside is unfolded, at most twice: how many it took.
   static async escape(page: Page): Promise<number> {
     for (let n = 1; n <= 2; n++) {
       await page.keyboard.press('Escape');
       await page.waitForTimeout(400);
-      if (await WayOut.mode(page) === 'game') { return n; }
+      if (await page.locator(WayOut.aside).count()) { return n; }
     }
     return 3;
   }
@@ -39,6 +38,15 @@ class WayOut {
     }
     await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
       kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode), undefined, { timeout: 120000 });
+  }
+  // How the aside stands: over the page, or beside it, the page's width what is left; and play going on under it.
+  static stands(page: Page): Promise<{ aside?: string; wide: number; left: number; mode: string }> {
+    return page.evaluate(() => {
+      const scene = document.querySelector('.shell, .zx-app')!.getBoundingClientRect();
+      const aside = document.querySelector('.aside')!.getBoundingClientRect();
+      return { aside: document.documentElement.dataset.aside, wide: aside.width, left: aside.left - scene.right,
+        mode: (window as unknown as { kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode };
+    });
   }
   static async inside(page: Page): Promise<boolean> {
     await page.waitForSelector('[data-control="game-mark"]');
@@ -66,7 +74,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         await page.evaluate(() => { (window as unknown as { wayOut: number }).wayOut = 1; });
         // From the place: Escape, within two presses (the opening's first Escape goes straight on to the place).
         expect(await WayOut.escape(page)).toBeLessThanOrEqual(2);
+        const stands = await WayOut.stands(page);
+        expect(['explore', 'prologue']).toContain(stands.mode);
+        if (size.width > 1000) { expect([stands.aside, Math.round(stands.left)]).toEqual(['beside', 0]); }
+        else { expect([stands.aside, Math.round(stands.wide)]).toEqual(['over', size.width]); }
         await page.keyboard.press('Escape');
+        await page.waitForSelector('.aside', { state: 'detached' });
         await page.waitForSelector(WayOut.play);
         // From a conversation: within two. A talk's row by its act (#talk), whatever its words, of a life met by
         // someone plainly talked to: a kin's first row does the boy's led word at one press, and opens no talk.
@@ -74,21 +87,21 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect: () => { mode: string } } })
           .kyrieMono.inspect().mode === 'talk');
         expect(await WayOut.escape(page)).toBeLessThanOrEqual(2);
-        await page.locator('[data-action="play"], .zx [data-row="play"]').first().click();
-        // Its quiet mark, inside the window, at Options' Larger too.
+        await Rail.aside(page, false);
+        // Its mark, inside the window, with no word on it, at Options' Larger too.
         expect(await WayOut.inside(page)).toBe(true);
-        await page.click('[data-control="game-mark"]');
-        await page.waitForSelector(WayOut.gamePage);
+        expect((await page.innerText(Rail.mark)).trim()).toBe('');
+        await Rail.aside(page, true);
         await page.locator('[data-action="options"], .zx [data-row="options"]').first().click();
         await page.locator('[data-key="size"][data-id="larger"], .zx [data-row="option:size:larger"]').first().click();
         await page.keyboard.press('Escape');
-        await page.waitForSelector(WayOut.gamePage);
-        await page.keyboard.press('Escape');
-        await page.waitForTimeout(400);
+        // Back in play, the aside as it was left.
+        await page.waitForSelector('.aside');
+        await Rail.aside(page, false);
         expect(await WayOut.inside(page)).toBe(true);
         // A new life, held: how it begins, asked once, and the life set out on, the page never loaded again.
-        await page.click('[data-control="game-mark"]');
-        const anew = page.locator('[data-action="anew"], .zx [data-row="anew"]').first();
+        await Rail.aside(page, true);
+        const anew = page.locator(WayOut.aside).first();
         await anew.hover(); await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();
         await page.waitForSelector('[data-action="set-out-now"], .zx [data-row="set-out-now"]');
         await page.locator('[data-action="set-out-now"], .zx [data-row="set-out-now"]').first().click();

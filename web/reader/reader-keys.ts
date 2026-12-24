@@ -11,6 +11,7 @@ import { CompassStage } from './stage/compass-stage';
 import { Folded } from './stage/folded-rail';
 import { SceneRail } from './stage/scene-rail';
 import { Act } from './stage/act';
+import { AsideStands } from './aside-stands';
 import { FightAtThreshold } from './stage/fight-at-threshold';
 import { PressGuard } from './press-guard';
 import { DigitSettle } from './digit-settle';
@@ -44,7 +45,10 @@ export class ReaderKeys {
     // driving the page's own highlight.
     if ((e.key === 'Enter' || e.key === ' ') && !this.app.state.keyed
       && target?.closest('button[data-act], button[data-choice]')) { return; }
-    const handled = this.app.state.phase !== 'play' ? this.page(e.key)
+    // A focused mark or row of the party's aside is pressed by its own Enter, never the page's highlight taken; and
+    // where the aside covers the page, its keys are the aside's alone.
+    if ((e.key === 'Enter' || e.key === ' ') && target?.closest('.aside button, .game-mark, .zx-game')) { return; }
+    const handled = AsideStands.covers(this.app) ? this.aside(e.key) : this.app.state.phase !== 'play' ? this.page(e.key)
       : Stage.prologue(this.app) ? this.prologue(e.key, e.repeat)
         // A fight's threshold: Engage and the way out, and none of the fight's own moves behind them (OR-10899).
         : FightAtThreshold.key(e.key) ?? this.play(e.key);
@@ -171,6 +175,16 @@ export class ReaderKeys {
     if (key === '?') { app.setState({ help: !app.state.help }); return true; }
     return false;
   }
+  // The aside over the page: the arrows go through its rows, Escape puts it away, and no other key does anything
+  // unseen.
+  private aside(key: string): boolean {
+    if (key === 'Escape' || key === 'Backspace') { this.app.aside(); return true; }
+    if (key !== 'ArrowDown' && key !== 'ArrowUp') { return key !== 'Tab' && key !== 'Enter' && key !== ' '; }
+    const rows = [...document.querySelectorAll<HTMLElement>('.aside button')];
+    const at = rows.indexOf(document.activeElement as HTMLElement), step = key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1;
+    rows[(at + step + rows.length) % rows.length]?.focus();
+    return true;
+  }
   // Before play: the page's own buttons, in order; or, while a sheet is open over the page, the sheet's, and Escape
   // puts it away. Creation's cards stand in rows, so there the arrows across go along them too.
   private page(key: string): boolean {
@@ -194,13 +208,11 @@ export class ReaderKeys {
       if (this.app.state.phase === 'book') {
         document.querySelector<HTMLElement>('[data-page="book"] [data-back]')?.click(); return true;
       }
-      // Back from the game's page is to the game as it stood; from Options over a game, to the game's page, which it
-      // was opened from (OR-4480); else to the title.
-      if (this.app.state.phase === 'game') { this.app.setState({ phase: this.app.state.frame ? 'play' : 'title' }); return true; }
       // Back from the crystal ball is its Back row's act: the page it was opened from (OR-7620).
-      if (this.app.state.phase === 'ball') { PageActs.send(this.app, OpeningPages.backTo(this.app.state.ball?.from ?? 'game')); return true; }
+      if (this.app.state.phase === 'ball') { PageActs.send(this.app, OpeningPages.backTo(this.app.state.ball?.from ?? 'aside')); return true; }
+      // From Options over a game, to play as it stood, the aside it was opened from as it was left; else to the title.
       if (this.app.state.phase === 'options') {
-        if (this.app.state.frame) { this.app.pause(); } else { this.app.opening.title(); }
+        if (this.app.state.frame) { this.app.setState({ phase: 'play' }); } else { this.app.opening.title(); }
         return true;
       }
       // Back from how a new game begins, or from the campaigns, is to the title.

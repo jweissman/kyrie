@@ -33,10 +33,10 @@ Feature: The oracle: what is seen, for a developer
     Test: Back returns to the page it came from: walks the hammer, the ball and Back, each Back landing on the page
       before, never one unseen
 
-  Scenario: from the game's page, the ball goes back to the game's page
+  Scenario: from the aside's foot, the ball goes back to play as it stood
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
-    Test: from the game's page, the ball goes back to the game's page
+    Test: from the aside's foot, the ball goes back to play as it stood
 
   Scenario: in the browser, the ball keeps where it was opened from and its Back goes there
     Spec: test/features/interface/crystal-ball-back.pin.test.ts

@@ -16,9 +16,10 @@ import { MenuCensus } from '../support/menu-census';
 // back, so you could find it from the compass") had drawn it as the rail's back icon beside the compass; that half is
 // taken back, the file keeping its name for its history. The other half stands: Yourself the person lens
 // (PlaceAsked.self) from the first page, the company's own acts on a page of their own, never turned to by next,
-// drawn on the rail by one glyph of its own, always the same, never the leader's calling emblem (OR-8724:
-// "'yourself' should _not_ be a changing icon based on player class"). The engine's question says the way back as
-// its last row and as PlaceAsked.back, which the terminal types as back and the runner lists as page.back.
+// its row the party's aside's since 28 December (DR-382, OR-9217: test/small/party-aside), by one glyph of its own,
+// always the same, never the leader's calling emblem (OR-8724: "'yourself' should _not_ be a changing icon based on
+// player class"). The engine's question says the way back as its last row and as PlaceAsked.back, which the terminal
+// types as back and the runner lists as page.back.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 0, 1 outdoors.
@@ -40,7 +41,7 @@ const drawn = (framed: Frame, n: number) =>
 const menu = (html: string) => /<ol[^>]*class="led[^"]*"[\s\S]*?<\/ol>/.exec(html)?.[0] ?? '';
 
 describe('the way back and the person lens', () => {
-  it('the way back the fourth row, never on the rail; the person lens on the rail from the first page', async () => {
+  it('the way back the fourth row, never on the rail, nor the person lens', async () => {
     const t = await Tiny.start(yard, { pages: true, horizon: ['probing'] });
     const framed = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const first = asked(framed, 0), self = first.page.own!;
@@ -69,13 +70,13 @@ describe('the way back and the person lens', () => {
     for (let n = 0; n < self; n++) {
       expect(asked(framed, n).rows.map(r => r.command)).not.toContain('view:hero');
     }
-    // The page: the way back the menu's last row and never on the rail; the person lens on the rail, by its own glyph.
+    // The page: the way back the menu's last row and never on the rail, nor the person lens, the
+    // aside's.
     const html = drawn(framed, 1), rail = /<nav[^>]*scene-rail[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
     const last = /data-choice="place:back"[^]*<\/button><\/li>(<li class="look-line"[^>]*><\/li>)?<\/ol>$/;
     expect(menu(html)).toMatch(last);
     expect(rail).not.toMatch(/place:back|back-mark/);
-    expect(drawn(framed, 0)).toMatch(/class="act act-glyph rail-mark person-mark[^"]*"[^>]*data-choice="place:self"/);
-    expect(menu(drawn(framed, 0))).not.toMatch(/place:back|place:self|Yourself/);
+    expect(drawn(framed, 0)).not.toMatch(/place:back|place:self|Yourself/);
     // The terminal: back and you; the runner: page.back and page.self.
     expect(TerminalPlace.offered(second, new Map(), { all: [], shown: [] })?.back?.command).toBe('focus:page:0');
     expect(PlaceQuestion.turns(first)).toEqual({ at: 0, of: first.page.of, self: `focus:page:${self}` });

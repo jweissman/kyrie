@@ -4,7 +4,7 @@ import { ChoiceRow } from './stage/choice-row';
 import { HeldPress } from './held-press';
 import type { Press } from '../../src/presentation/press';
 import { Typography } from '../../src/presentation/typography';
-import { OpeningPages, type EnginePage } from '../../src/creation/opening-pages';
+import { OpeningPages, type EnginePage, type PageRow } from '../../src/creation/opening-pages';
 import { PageActs } from './page-acts';
 import { SaidLine } from './said-line';
 
@@ -23,15 +23,18 @@ export class BeginMenu {
     const phase = app.state.phase;
     const playing = !!app.state.frame;
     return phase === 'closed' ? OpeningPages.closed(!!app.opening.kept())
-      : phase === 'game' ? OpeningPages.game(playing && !app.state.frame!.ending, playing)
-        : phase === 'ball' ? OpeningPages.ball(app.state.ball?.report ?? [], playing, app.state.ball?.done, app.state.ball?.from)
+      : phase === 'ball' ? OpeningPages.ball(app.state.ball?.report ?? [], playing, app.state.ball?.done, app.state.ball?.from)
         : OpeningPages.begin(app.opening.where());
   }
   // Each row as the engine asks it, and what pressing it does, its act sent (PageActs): the page draws these and
   // nothing else, and a spec presses one by its id as the row would (test/begin-flow).
   static rows(app: ReaderApp): { id: string; label: string; say: string; aside?: string; said?: string; every: boolean;
     go: () => void; press?: Press }[] {
-    return BeginMenu.page(app).rows.map(row => ({ id: row.id, label: row.label, say: row.say ?? '',
+    return BeginMenu.drawn(app, BeginMenu.page(app).rows);
+  }
+  // Rows of the engine's as they are drawn here: these pages', and the aside's foot (AsideView.Foot).
+  static drawn(app: ReaderApp, rows: readonly PageRow[]): ReturnType<typeof BeginMenu.rows> {
+    return rows.map(row => ({ id: row.id, label: row.label, say: row.say ?? '',
       ...row.aside ? { aside: row.aside } : {}, ...row.said ? { said: row.said } : {}, every: !!row.every,
       go: PageActs.take(app, row), ...row.press ? { press: row.press } : {} }));
   }
@@ -43,7 +46,7 @@ export class BeginMenu {
       }
     }, [step.chosen]);
     const line = step.line ?? rows.find(r => r.id === lit)?.say ?? '';
-    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : step.id === 'game' ? ' game-menu' : step.id === 'ball' ? ' ball-menu' : ''}`;
+    const cls = `title-menu begin-menu${step.id === 'closed' ? ' closed-menu' : step.id === 'ball' ? ' ball-menu' : ''}`;
     return <nav className={cls} aria-label={Typography.plain(step.ask)}>
       <p className="begin-ask">{Typography.curl(step.ask)}</p>
       {step.report && <div className="ball-report" data-id="ball-report">

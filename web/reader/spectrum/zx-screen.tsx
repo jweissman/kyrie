@@ -126,17 +126,19 @@ export class ZxScreen {
           {parts.toast !== undefined && <p className="zx-toast" data-id="toasts" role="status">{parts.toast}</p>}{menu}</ZxScreen.Box>}
       <p className="zx-console" data-region="console"><span className="zx-console-line">{useContext(ZxConsole.Line)}</span>
         {parts.rail?.map(m => <ZxScreen.Mark key={m.id} mark={m} />)}
-        <ZxScreen.Game phone={grid.phone} /></p>
+        <ZxScreen.Aside /></p>
       <ZxScreen.Diamond parts={parts} say={say} />
     </div>;
   }
-  // The way out of play (OR-4480), in the console line's right, quiet in its ink: the key that opens it said at a desk.
-  private static Game({ phone }: { phone: boolean }) {
-    const mark = useContext(ZxConsole.Game);
+  // The way to the party's aside (DR-382), in the console line's right: three lines in a cell of the machine's own
+  // graphics, no word, bright where what it unfolds holds something new.
+  private static Aside() {
+    const mark = useContext(ZxConsole.Aside);
     if (!mark) { return null; }
-    return <button type="button" className="zx-game" data-control="game-mark" data-action="game"
-      {...mark.said ? { 'aria-label': mark.said } : {}} onClick={mark.go}>
-      {phone ? mark.label.toUpperCase() : `ESC ${mark.label.toUpperCase()}`}</button>;
+    return <button type="button" className={`zx-mark zx-game${mark.holds ? ' holds' : ''}`} data-control="game-mark"
+      data-action="aside" aria-label={mark.said} aria-expanded={false} onClick={mark.go}>
+      <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
+        <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
   }
   // A mark of the rail: its emblem a cell of the machine's own graphics (a UDG: ZxScreen.udg), in the dim ink, bright
   // under the hand or the keys; its words said to a pointer and a reader.
@@ -152,6 +154,7 @@ export class ZxScreen {
   // claw split at the right, its handle under it.
   static readonly udg: Readonly<Record<string, readonly string[]>> = {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
+    the_aside: ['........', '.######.', '........', '.######.', '........', '.######.', '........', '........'],
     // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
     fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],
     the_tools: ['........', '#####.#.', '######..', '#####.#.', '..##....', '..##....', '..##....', '..##....'] };

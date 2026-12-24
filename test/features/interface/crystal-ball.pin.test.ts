@@ -16,13 +16,13 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // The crystal ball (OR-1151, the oracle, widened by the owner, 30 November, night: "enable a crystal ball on every
 // platform, and make sure you can always reach options (it can just be tucked away in a corner) but it could report
-// useful repro information"). The engine's pages: the way out of play (OpeningPages.game) and Options each hold it, a
-// row never among the four; the painted page and the Spectrum draw the same pages, the terminal types `game` or `ball`.
+// useful repro information"). The engine's rows at the foot of the party's aside (OpeningPages.foot, DR-382) and
+// Options each hold it, never among the four; the painted page and the Spectrum draw the same, the terminal types
+// `party` or `ball`.
 // It reports the build, the world and its seed, the life, the day and turn, the place, the last twenty acts, the
 // census and the timings, and it saves the game's record, which replays to the same digests.
 const page = (act: PageAct, playing: boolean): EnginePage | undefined => act.kind === 'options'
-  ? OpeningPages.options({ size: 'usual', rolls: 'shown' }, playing) : act.kind === 'game'
-    ? OpeningPages.game(playing, playing) : act.kind === 'ball' ? OpeningPages.ball([], playing) : undefined;
+  ? OpeningPages.options({ size: 'usual', rolls: 'shown' }, playing) : act.kind === 'ball' ? OpeningPages.ball([], playing) : undefined;
 // The presses from a page to the crystal ball's row, through the rows the engine gives (a breadth-first walk).
 const presses = (from: EnginePage, playing: boolean): number => {
   let at = [from];
@@ -38,24 +38,23 @@ const dir = mkdtempSync(join(tmpdir(), 'kyrie-ball-'));
 afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
 describe('Interface › The crystal ball', () => {
   it('is within two presses of every page, the title, a life\'s making and play, in the page\'s two clients', () => {
-    // The game's quiet mark (OpeningPages.mark) is a press to the game's page on every page but the title's (GameMark,
-    // which the painted page draws in its corner and the Spectrum on its console line); the title holds Options.
+    // The mark (OpeningPages.mark) unfolds the aside, the game's rows at its foot, on every page but the title's
+    // (GameMark, which the painted page draws in its corner and the Spectrum on its console line); the title holds
+    // Options.
     const shown = (phase: string, frame = false) => GameMark.shown(
       { state: { phase, frame: frame || undefined } } as unknown as ReaderApp);
     for (const phase of ['begin', 'company', 'loading', 'book', 'closed']) { expect(shown(phase)).toBe(true); }
     expect(shown('play', true)).toBe(true);
     expect(presses(OpeningPages.title(), false)).toBe(2);
-    expect(presses(OpeningPages.game(true, true), true)).toBe(1);
-    expect(presses(OpeningPages.game(false, false), false)).toBe(1);
     expect(presses(OpeningPages.options({ size: 'usual', rolls: 'shown' }, false), false)).toBe(1);
-    // Options from every page too: the title's rail mark, and the game's page reached by the mark.
+    // Options from every page too: the title's rail mark, and the aside unfolded by its mark; the ball beside them.
     expect([...OpeningPages.title().rows, ...OpeningPages.title().rail ?? []].some(r => r.act.kind === 'options')).toBe(true);
-    for (const p of [OpeningPages.game(true, true), OpeningPages.game(false, false)]) {
-      expect(p.rows.some(r => r.act.kind === 'options')).toBe(true);
+    for (const rows of [OpeningPages.foot(true, true), OpeningPages.foot(false, false)]) {
+      for (const kind of ['options', 'ball']) { expect(rows.some(r => r.act.kind === kind)).toBe(true); }
     }
     // Its own page: the report copied as one block, the game's record saved where a game is in play, and back.
-    expect(OpeningPages.ball(['x'], true).rows.map(r => r.act.kind)).toEqual(['copy', 'record', 'game']);
-    expect(OpeningPages.ball(['x'], false).rows.map(r => r.act.kind)).toEqual(['copy', 'game']);
+    expect(OpeningPages.ball(['x'], true).rows.map(r => r.act.kind)).toEqual(['copy', 'record', 'play']);
+    expect(OpeningPages.ball(['x'], false).rows.map(r => r.act.kind)).toEqual(['copy', 'play']);
   });
   it('names the seed, the life, the place and the last acts, saves a record that replays to the same digests, '
     + 'in the page\'s host and the terminal', async () => {

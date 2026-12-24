@@ -4,7 +4,7 @@ import { Rail } from './rail';
 // The place at rest is one menu (OR-1490): its four, and with every lens out (OR-8629) nothing turned on from them
 // (doc/design/menu-items.md rule 4: the default view has no More…), the rest a lens away; where no lens is out (the
 // pitch dark), the rest of the scene's rows a page at a time, turned on by the question's control (PlaceQuestion); the
-// way back the last of the rows (OR-8724) and the company's own rows the person lens's page, on the rail (OR-8198).
+// way back the last of the rows (OR-8724) and the company's own rows the person lens's page, by the party's aside.
 // A spec looks for a row there as a player does, back to the first page, then turning any pages on, then through each
 // lens; true once the selector has something on it, false where none holds it.
 export class PlacePages {
@@ -64,10 +64,10 @@ export class PlacePages {
   }
   // At the end of the place's pages, the person lens's own (OR-8198).
   private static async yours(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
-    // A lens, gathered with the others behind the diamond where two or more are offered (OR-8296): taken up first, as a
-    // player does (Rail.click), never pressed unseen.
-    const self = `${PlacePages.self}:not(.pressed)`;
-    if (!await page.locator(self).count()) { return false; }
+    // In the party's aside (DR-382), unfolded first, as a player does (Rail.click), never pressed unseen.
+    const self = `.aside ${PlacePages.self}:not(.pressed)`;
+    await Rail.aside(page, true);
+    if (!await page.locator(self).count()) { await Rail.aside(page, false); return false; }
     await Rail.click(page, self); await settle();
     for (let turns = 0; turns < 4; turns++) {
       if (await page.locator(find).count()) { return true; }
