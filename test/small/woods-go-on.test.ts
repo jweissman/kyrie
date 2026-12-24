@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { FiveLoops } from '../../scripts/five-loops';
 import { RegionWoods } from '../../src/world/region-woods';
 import type { Settlement } from '../../src/world/region-writer';
 
@@ -29,11 +30,52 @@ const days = async (t: Tiny, n: number) => {
 describe('the old woods', () => {
   it('grow their woundwort back on the ride some dawns after it is picked', async () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_wood_ride.\nGoal false.`, { horizon: ['probing', 'inhabitants', 'belongings'] });
-    await t.play('Search here', '^Take');
-    expect(t.world.one('at', 't__n_wood_herbs2')).toBe('t__elsewhere');
+    const up = () => t.world.test(call('t__n_wood_up', 't__n_wood'));
+    await t.play('Search here', '^Pick the woundwort$');
+    expect(up()).toBe(false);
+    // As often as it is picked, never a last bunch (OR-11051).
+    for (const picked of [1, 2, 3]) {
+      await days(t, 4);
+      expect([picked, up()]).toEqual([picked, true]);
+      expect(t.journey.seen()).toMatch(/come up again/);
+      await t.play('^Pick the woundwort$');
+      expect([picked, up()]).toEqual([picked, false]);
+    }
+  });
+  // The herbs' loop (OR-11051): once the company has been below, out of draughts, the herb is an aim; a bunch brought
+  // is a draught for no coin; with a draught in the pack nothing is asked for, and with it gone it is asked again.
+  it('are gone back to for a draught, and again once it is gone', async () => {
+    const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
+      Initially Assert knows(party, n_wood_door). Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
+    { horizon: ['probing', 'inhabitants', 'belongings'] });
+    const aims = () => (t.screen.aims ?? []).map(a => a.id).filter(id => /_wood_(fetch|bring)$/.test(id));
+    const kinds = () => t.world.related('ownedItem').filter(r => /member_/.test(r.args[1]!))
+      .map(r => t.world.one('itemKind', r.args[0]!)).filter(k => /herbs|minor_healing/.test(k ?? ''));
+    const coin = () => t.world.number(call('quantity', 'party', 'gold'));
+    await t.play('>t__n_wood_ride', '>t__n_wood_edge', '>t__n_green');
+    expect(aims()).toEqual([]);
+    await t.play('?Talk to Sable');
+    // She has it to say, and it is the aim's from there: gold all the way, its own act at each end.
+    t.follow('n_wood_fetch');
+    const gold = () => t.glance.offer!.primary.filter(o => o.aspects.includes('undertaking')).map(o => o.label);
+    expect(aims()).toEqual(['t__n_wood_fetch']);
+    await t.play('>t__n_wood_edge', '>t__n_wood_ride');
+    expect(gold()).toEqual(['Pick the woundwort']);
+    await t.play('^Pick the woundwort$');
+    expect([aims(), kinds()]).toEqual([['t__n_wood_bring'], ['herbs']]);
+    const had = coin();
+    t.follow('n_wood_bring');
+    await t.play('>t__n_wood_edge', '>t__n_green');
+    expect(gold()).toEqual(['Talk to Sable']);
+    // The week's reading sees what the company carries (scripts/five-loops.ts).
+    const held = () => { const h = FiveLoops.holdings(t); return [h.green.size, h.draughts]; };
+    expect(held()).toEqual([1, 0]);
+    await t.play('^Have Sable steep your herbs');
+    expect([aims(), kinds(), coin(), held()]).toEqual([[], ['minor_healing_potion'], had, [0, 1]]);
     await days(t, 4);
-    expect(t.world.one('at', 't__n_wood_herbs2')).toBe('t__n_wood_ride');
-    expect(t.journey.seen()).toMatch(/come up again/);
+    expect(aims()).toEqual([]);
+    await t.play('?minor potion of healing: Set down here$');
+    expect(aims()).toEqual(['t__n_wood_fetch']);
   });
   it('show the boar\'s runs in the rain, and bring an oak down in bad weather once the company has been under them', async () => {
     // A mage, who has no woodcraft to see the runs by in fair weather.

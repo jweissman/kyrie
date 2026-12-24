@@ -162,7 +162,7 @@ export class TwoExpeditions {
     this.told.job = this.said();
     this.trip = 'one';
     await this.to('green'); await this.to('wood_edge'); await this.to('wood_ride');
-    await this.act('^Search here'); await this.maybe('^Collect a stand of woundwort'); await this.to('wood_stones');
+    await this.act('^Search here'); await this.maybe('^Pick the woundwort'); await this.to('wood_stones');
     await this.act('^Wait an hour'); await this.maybe('^Light a torch'); await this.to('ud'); await this.lit();
     await this.maybe('^Search here'); await this.maybe('^Collect a hooded lantern');
     await this.down(); await this.maybe('^Attack the'); await this.lit();

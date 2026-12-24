@@ -27,7 +27,7 @@ describe('World › The burners\' bench', () => {
     const t = await Tiny.start(woods, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' } as never] });
     const knows = (f: string) => t.world.test(call('knows', 'party', `t__n_${f}`));
     const labels = () => t.journey.choices().map(c => c.label), told = () => t.journey.taken.at(-1)?.told ?? '';
-    await t.play('^Take', '>t__n_wood_edge', '>t__n_green');
+    await t.play('^Pick the woundwort', '>t__n_wood_edge', '>t__n_green');
     // Not asked before she has seen what the company can gather: the question has no grounds yet.
     expect(labels().some(l => /why the burners left/.test(l))).toBe(false);
     // She asks what brings the company up, and what it carries, in turn (OR-850): it does not know.

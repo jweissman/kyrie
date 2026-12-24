@@ -75,7 +75,7 @@ describe('World › The tally-board', () => {
     let first = true;
     const ledge = async () => {
       await to('green'); await to('wood_edge'); await to('wood_ride');
-      if (first) { await act('^Search here'); await maybe('^Collect a stand of woundwort'); await to('wood_stones'); }
+      if (first) { await act('^Search here'); await maybe('^Pick the woundwort'); await to('wood_stones'); }
       else { await to('wood_burners'); await to('wood_stones'); }
       if (first) { await act('^Wait an hour'); first = false; }
       await maybe('^Light a torch'); await to('ud'); await lit();

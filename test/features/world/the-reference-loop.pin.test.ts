@@ -109,7 +109,7 @@ describe('World › The reference loop', () => {
     // The woods: woundwort on the ride, the stones in sight from it and the deer-path up to them, and the way down
     // between them seen there, with nothing searched for.
     await to('green'); await to('wood_edge'); await to('wood_ride');
-    await act('^Search here'); await act('^Collect a stand of woundwort');
+    await act('^Search here'); await act('^Pick the woundwort');
     expect(rows(s).some(x => x.id === `exit:${P('wood_stones')}`)).toBe(true);
     await to('wood_stones');
     expect(rows(s).some(x => x.id === `exit:${P('ud')}`)).toBe(true);

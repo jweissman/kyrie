@@ -82,7 +82,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     expect(knows('wood_tracks')).toBe(true);
     expect(rows(s).some(x => x.id === `exit:${P('wood_wallow')}`)).toBe(true);
     // The woundwort she told of is there to take, unsearched for; brought back, she asks what it is.
-    await act('^Collect a stand of woundwort');
+    await act('^Pick the woundwort');
     await to('wood_edge'); await to('green'); await to('taproom');
     journey.session.campaign.forced = 'pass';
     await act(talk(dealer));

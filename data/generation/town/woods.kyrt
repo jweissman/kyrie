@@ -52,7 +52,6 @@
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the burners' hut. Scratched in the bench above it is a door drawn shut." {
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil still in it. Scratched into the bench above it are a row of standing stones and a mark like a shut door.".
   }
-  Item {t}_wood_herbs "a stand of woundwort" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
     Found by searching {t}_wood_ride "Woundwort stands thick in a gap where an oak came down. You pick what you can carry.".
   }
@@ -93,18 +92,12 @@
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
-  // days after it is picked, twice, and not in winter; some nights after the old boar is killed a young one takes its
+  // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a young one takes its
   // wallow; rain shows the boar's runs to anyone; and once the company has been down under the stones, the next wind
   // brings an oak down across the ride, with something in its roots.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
-  Item {t}_wood_herbs2 "woundwort grown back" is herbs at elsewhere.
-  Item {t}_wood_herbs3 "woundwort grown back" is herbs at elsewhere.
-  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
-  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
-  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
-  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
-  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the woundwort, it has come up again in the gap where the oak came down.".
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the woundwort, it has come up again in the gap where the oak came down.".
   Person {t}_wood_young "a young boar" at elsewhere {
     Role "a young boar, black-bristled, that has taken the old one's wallow". Species boar. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
   }
@@ -141,14 +134,42 @@
   // bound: the company has said it goes to the stones, or been seen through; the one who asked has more to ask it then
   // (bond.kyrt's `mother`).
   Relation {t}_wood_met(group). Relation {t}_wood_shown(group). Relation {t}_wood_bound(group).
-  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) once {
+  Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) once {
     Says "{{dealer}} looks at your {eyed} before your face. '{stranger} What brings you {whither}?'".
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'{herb}, then: I pay for it,' says {{dealer}}. '{grows}'".
-    On discuss { Assert knows(actor, {t}_wood_wort). }
+    Says "'{herb}, then: bring me a bunch, and I'll steep you a draught,' says {{dealer}}. '{grows}'".
+    On discuss { Assert knows(actor, {t}_wood_wort). Assert {t}_wood_steeps(actor). }
   }
+  // The herbs' loop (OR-11051, DR-381): a bunch brought to the one who knows herbs is a draught to go down with, for
+  // no coin (healing is never shut by a price), and it comes up again the third dawn after it is picked, but not in
+  // winter. Out of draughts, a company that has been below has it for an aim: the next thing to go out for once the
+  // board has nothing left (s0's page had led nowhere from its 102nd turn). Only what the company has picked itself
+  // (fresh): the dried bunches on the dealer's own shelf, a coin each, would have been a seventeen-coin draught.
+  Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group).
+  Initially Assert {t}_wood_up({t}_wood).
+  // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
+  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and been(party, {w}) and not {t}_wood_steeps(party) "{{dealer}} looks you over for cuts. '{herb} closes those. {grows} Bring me a bunch, and I'll steep you a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
+  Rule {t}_wood_growing when not {t}_wood_up({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
+  Rule {t}_wood_grown when not {t}_wood_up({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 { Assert {t}_wood_up({t}_wood). Assert {t}_wood_grownback({t}_wood). }
+  Rule {t}_wood_inhand when {t}_wood_fresh(?c) and holding(?c, herbs) and not {t}_wood_had(?c) { Assert {t}_wood_had(?c). }
+  Rule {t}_wood_stale when {t}_wood_had(?c) and not holding(?c, herbs) { Retract {t}_wood_had(?c). Retract {t}_wood_fresh(?c). }
+  Action {t}_wood_pick(actor: group, site: place) "Pick the {bunch}" {
+    Requires able(actor) and at(actor, site) and at(actor, {t}_wood_ride) and knows(actor, {t}_wood_wort) and {t}_wood_up({t}_wood) and not benighted(actor).
+    Time 1.
+    On success { Give herbs to actor. Assert {t}_wood_fresh(actor). Retract {t}_wood_up({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
+    Result "You pick what you can carry.".
+  }
+  Action {t}_wood_steep(actor: group, site: place) "Have {{dealer}} steep your herbs into a draught" {
+    Speaker {dealer}.
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_steeps(actor) and {t}_wood_fresh(actor) and holding(actor, herbs).
+    Time 6.
+    On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Give minor_healing_potion to actor. }
+    Result "{{dealer}} strains it through a cloth and stoppers it hot.".
+  }
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and been(party, {w}) and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "{herb} is up. {{dealer}} steeps a draught of it for whoever brings a bunch.".
+  Objective {t}_wood_bring when {t}_wood_steeps(party) and been(party, {w}) and {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {dealer} "{{dealer}} will steep your herbs into a draught.".
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when true {
     Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
@@ -204,6 +225,7 @@
 >> stranger: You're not from here.
 >> up: up
 >> herb: Woundwort
+>> bunch: woundwort
 >> grows: It grows on the old ride, in the gap where an oak came down and the sun gets in.
 >> beware: keep out of the holly
 >> beast: A boar has had two dogs in it this year. Where the ground is churned, that's its run.
@@ -426,7 +448,6 @@
   Discovery {t}_wood_hut "A lamp lies under the turf bench in the salt-boilers' hut. Above it, an eye is scratched into the bench, closed." {
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's turf bench. A row of stones is scratched into the bench above it, and a closed eye.".
   }
-  Item {t}_wood_herbs "a bunch of scurvy-grass" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
   Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
     Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests. You pick what you can carry.".
   }
@@ -454,19 +475,13 @@
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the headland a stair goes down into the dark. Take more light than seems sensible.".
-  // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, twice, and not in
+  // The headland goes on without the company, by the world's own clock: scurvy-grass grows back, and not in
   // winter; some nights after the conger is killed a young one comes in on the tide; rain shows the ledges to anyone;
   // and once the company has been down under the stones, the next gale brings a piece of the cliff-edge down, with
   // something in it.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
-  Item {t}_wood_herbs2 "scurvy-grass grown back" is herbs at elsewhere.
-  Item {t}_wood_herbs3 "scurvy-grass grown back" is herbs at elsewhere.
-  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
-  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
-  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
-  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
-  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the scurvy-grass, it has come up again on the gulls' ledge.".
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the scurvy-grass, it has come up again on the gulls' ledge.".
   Person {t}_wood_young "a young conger" at elsewhere {
     Role "a young conger, black and quick, come in on the tide to the old one's pool". Species eel. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
   }
@@ -497,6 +512,7 @@
 >> stranger: You're no fisher.
 >> up: out
 >> herb: Scurvy-grass
+>> bunch: scurvy-grass
 >> grows: It grows along the cliff path, on the ledges where the gulls nest.
 >> beware: stay off the ledges
 >> beast: There's a conger in the pool round the point. Where the gulls' bones are, that's its ground.
@@ -689,7 +705,6 @@
   Discovery {t}_wood_hut "A lamp lies under the bench in the reed-cutters' hut. Above it, an eye is scratched into the bench, closed." {
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the bench above it, and a closed eye.".
   }
-  Item {t}_wood_herbs "a bunch of bog-myrtle" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
   Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
     Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it. You pick what you can carry.".
   }
@@ -717,19 +732,13 @@
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.".
-  // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, twice, and not in winter;
+  // The fen goes on without the company, by the world's own clock: bog-myrtle grows back, and not in winter;
   // some nights after the pike is killed a young one comes up the runs into the mere; rain shows the runs to anyone;
   // and once the company has been down under the stones, the next gale tears a bank of the mere away, with something
   // in it.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
-  Item {t}_wood_herbs2 "bog-myrtle grown back" is herbs at elsewhere.
-  Item {t}_wood_herbs3 "bog-myrtle grown back" is herbs at elsewhere.
-  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
-  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
-  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
-  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
-  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the bog-myrtle, it has come up again between the sunk stones.".
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the bog-myrtle, it has come up again between the sunk stones.".
   Person {t}_wood_young "a young pike" at elsewhere {
     Role "barred and quick, come up the reed-runs into the old one's mere". Species pike. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
   }
@@ -760,6 +769,7 @@
 >> stranger: You're no reed-cutter.
 >> up: out
 >> herb: Bog-myrtle
+>> bunch: bog-myrtle
 >> grows: It grows along the causeway, where the stones have sunk.
 >> beware: mind the reed-runs
 >> beast: There's a pike in the black mere off the causeway. Where the feathers float, that's its water.
@@ -954,7 +964,6 @@
   Discovery {t}_wood_hut "A lamp lies under the bench in the quarrymen's hut. Above it, a spiral is scratched into the bench." {
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the slate above it, and a spiral.".
   }
-  Item {t}_wood_herbs "a bunch of wild thyme" is herbs at {t}_wood_ride hidden until {t}_wood_wort.
   Discovery {t}_wood_wort "Wild thyme grows along the drove-way where the walls have fallen." {
     Found by searching {t}_wood_ride "Wild thyme grows thick where the wall has come down, sharp when you crush it. You pick what you can carry.".
   }
@@ -982,19 +991,13 @@
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.".
-  // The fell goes on without the company, by the world's own clock: the thyme grows back, twice, and not in winter;
+  // The fell goes on without the company, by the world's own clock: the thyme grows back, and not in winter;
   // some nights after the bear is killed a young one comes up the trod into the cave; rain shows the trod to anyone;
   // and once the company has been down under the stones, the next gale brings a slide of scree down, with something
   // in it.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_picked(place). Measure {t}_wood_boarless(place).
+  Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
-  Item {t}_wood_herbs2 "wild thyme grown back" is herbs at elsewhere.
-  Item {t}_wood_herbs3 "wild thyme grown back" is herbs at elsewhere.
-  Rule {t}_wood_bare when not at({t}_wood_herbs, {t}_wood_ride) and not at({t}_wood_herbs2, {t}_wood_ride) and not at({t}_wood_herbs3, {t}_wood_ride) and knows(party, {t}_wood_wort) and not {t}_wood_picked({t}_wood) and (at({t}_wood_herbs2, elsewhere) or at({t}_wood_herbs3, elsewhere)) { Assert {t}_wood_picked({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
-  Rule {t}_wood_growing when {t}_wood_picked({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
-  Rule {t}_wood_grown when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and at({t}_wood_herbs2, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs2, elsewhere). Assert at({t}_wood_herbs2, {t}_wood_ride). }
-  Rule {t}_wood_grown3 when {t}_wood_picked({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 and not at({t}_wood_herbs2, elsewhere) and at({t}_wood_herbs3, elsewhere) { Retract {t}_wood_picked({t}_wood). Retract at({t}_wood_herbs3, elsewhere). Assert at({t}_wood_herbs3, {t}_wood_ride). }
-  Observe {t}_wood_regrown at {t}_wood_ride as sign when at({t}_wood_herbs2, {t}_wood_ride) or at({t}_wood_herbs3, {t}_wood_ride) "Where you picked the thyme, it has come up again between the fallen stones of the wall.".
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the thyme, it has come up again between the fallen stones of the wall.".
   Person {t}_wood_young "a young bear" at elsewhere {
     Role "lean and quick, come up the trod into the old one's cave". Species bear. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
   }
@@ -1025,6 +1028,7 @@
 >> stranger: You're no shepherd.
 >> up: up
 >> herb: Wild thyme
+>> bunch: wild thyme
 >> grows: It grows along the drove-way, where the walls have come down.
 >> beware: mind the trod under the crag
 >> beast: There's a bear in the cave there. Where the fleece hangs on the wall, that's its ground.
