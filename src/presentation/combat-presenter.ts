@@ -219,6 +219,11 @@ export class CombatPresenter {
   static format(event: CombatEvent, state: BattleState, dice = true, rolls = true): string {
     return SecondPerson.worded(this.formatted(event, state, dice, rolls));
   }
+  // A heavy blow lost before it landed: goaded away by another, or broken.
+  private static lost(blow: string, actor: string, by?: string): string {
+    return by ? `${actor} turns on ${by}, and the ${blow} it was gathering is lost.`
+      : `${actor} loses the ${blow} ${actor === SecondPerson.mark ? 'you were' : 'it was'} gathering.`;
+  }
   private static formatted(event: CombatEvent, state: BattleState, dice: boolean, rolls: boolean): string {
     const actor = 'actor' in event ? this.called(state, event.actor) : '';
     const target = 'target' in event ? this.called(state, event.target) : '';
@@ -240,8 +245,7 @@ export class CombatPresenter {
       case 'intercept': return `${actor} steps in front of ${target}.`;
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}, ready to strike ${target} next turn.`;
-      case 'interrupt': return `${actor} loses the ${event.detail.toLowerCase()} ${actor === SecondPerson.mark ? 'you were'
-        : 'it was'} gathering.`;
+      case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));
       case 'skip': return `${actor} cannot act.`;
       case 'random': return `${actor} is not in ${SecondPerson.whose(actor)} right mind, and does whatever comes first.`;
       case 'attack': return `${actor} ${event.success ? event.critical ? 'critically hits' : 'hits' : event.evaded
