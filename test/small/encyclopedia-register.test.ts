@@ -30,7 +30,7 @@ describe('the encyclopedia in the one register', () => {
       .map(m => [sel, m[1]!.trim()] as const));
     const inks = new Set(['var(--ink)', 'var(--dim)', 'var(--faint)', 'inherit']);
     const rubricated = new RegExp(['h1', 'h2', '\\.over, \\.label',
-      '\\.entry \\.text:first-of-type::first-letter, \\.chapter-head h1 \\+ \\.lede::first-letter',
+      '\\.entry \\.text:first-of-type::first-letter, \\.chapter-head :is\\(h1, \\.opening\\) \\+ \\.lede::first-letter',
       // A calling's feats under their rubricated head (the owner's OSR manual, 10 December).
       '\\.calling-page \\.feats-head'].map(x => `^${x}$`)
       .join('|'));

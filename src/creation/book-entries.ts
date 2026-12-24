@@ -102,12 +102,13 @@ export class BookEntries {
     const sections = c.sections.flatMap(s => s === own ? s.sections ?? [] : [s]);
     const cards = sections.map(s => BookEntries.card(s, 'Sections')), book = Books.book(c.id);
     const members = BookEntries.members(own?.entries ?? []);
-    // Its entrance gathers what it holds (OR-9723): its counts, its largest groups, where its kinds are met, a plate.
-    const gathered = BookGathering.of(c), plate = gathered.plates[0]?.plate;
+    // Its entrance gathers what it holds (OR-9723): its counts, its largest groups, where its kinds are met, a plate,
+    // the subject's own opening plate where it has one (OR-10941).
+    const gathered = BookGathering.of(c), plate = c.opening ? undefined : gathered.plates[0]?.plate;
     return { id: 'book', ask: c.title, chosen: (members[0] ?? cards[0])?.id ?? 'back', back: 'back',
       line: Books.subject(c.id)?.line ?? c.lede[0] ?? '',
       ...gathered.facts.length ? { leaf: { entry: { facts: gathered.facts, rules: [], text: c.lede.slice(0, 1)
-        .map(text => ({ text })) }, ...plate ? { plate } : {} } } : {},
+        .map(text => ({ text })) }, ...plate ? { plate } : {}, ...c.opening ? { opening: c.opening } : {} } } : {},
       rows: [...cards, ...members, { id: 'back', label: book?.title ?? 'The books',
         act: { kind: 'book', at: book ? `book:${book.id}` : 'books' } }] };
   }

@@ -49,6 +49,26 @@ Feature: Paintings and portraits
     In: a portrait for anyone met
     Test: paints a life's own cast first, then whoever words place, then whoever they do not, then over the march
 
+  Scenario: A painted sitter is chosen by calling, sex and years, and never against what is said of someone (OR-10940)
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: is never against their years, their looks or their people
+
+  Scenario: No two people of a country hang in one painted sitter (OR-10940)
+    Spec: test/small/sitters.test.ts
+    In: a sitter for whoever they fit
+    Test: hangs for one person of a country, and for nobody a country away while the world holds them
+
+  Scenario: The books' chapters are opened by plates in the books' own look, each once (OR-10941)
+    Spec: test/small/book-openings.test.ts
+    In: a chapter's opening plate
+    Test: stands once at the head of its one chapter, before the chapter's words, and says what it shows
+
+  Scenario: An opening plate is printed in the books' ink on clear paper and is light to load (OR-10941)
+    Spec: test/small/book-openings.test.ts
+    In: a chapter's opening plate
+    Test: is printed in the books' ink on clear paper, at the size the page keeps for it, and is light to load
+
   @OR-676 @P2 @direction
   Scenario: The commission list
     Wanted: The commission list: kinds of place with no commissioned painting, now painted by what they lie in
@@ -421,19 +441,22 @@ Feature: Paintings and portraits
       answer the weather)
     When: M22-gamma, Game
 
-  @OR-10940 @P2 @requirement
-  Scenario: Whoever a painted sitter fits is drawn as one, and no two people of a town share a sitter
-    Wanted: The 31 sitters of assets/sittings brought into the corpus with what each shows, and chosen first for a
-      person whose calling, sex and age they fit; the old masters for everyone else; never a face against the words
-      said of them | the owner, 28 December (asks/2026-12-28-sittings-illustrations.md; DR-379)
-    How: the corpus's own way in (seen.json, the registry, the page's copies) and its one choice of a likeness; a
-      person already painted in a life keeps their face; looked at on the talk page in both sizes
+  @OR-10942 @P2 @defect
+  Scenario: A townsperson of another people is painted as one of their own people
+    Wanted: The people of other peoples in the generated towns (dwarf, halfling, birdfolk) given one of their own sheets
+      (paintings/pcs) or none, never a human old master: the towns' writer names an old master for each of them
+      (CommunityWriter.likenessOf), and 139 of the 587 painted townspeople of six worlds are so
+      (scripts/likeness-census.ts, its last column) | found while binding the sitters, 28 December (OR-10940)
+    How: the writer leaves whoever is of another people to CompanyPortraits, as anyone met is; more sheets commissioned
+      where a calling has none
     Status: open (28 Dec)
 
-  @OR-10941 @P2 @requirement
-  Scenario: The books' chapters are opened by plates in the books' own look
-    Wanted: The six illustrations of assets/illustrations made into plates that belong on parchment, each at the head of
-      the one chapter it shows | the owner, 28 December (asks/2026-12-28-sittings-illustrations.md; DR-379)
-    How: a script from the original to the plate, so that another picture is made the same way; treatments tried side by
-      side and one chosen by looking; the words' contrast and the page's weight held
+  @OR-10943 @P2 @defect
+  Scenario: The old masters are chosen by the years a person's words say
+    Wanted: Whoever is said to be old, young or a number of years painted at those years, where no sitter fits them
+      ("a drover's boy, fourteen", "the old woman in the doorway"): Likeness.read reads years from whose they are and
+      from titles, never from these words, and they are most of what still goes against people's words (62 of 133 of
+      everyone in six worlds, scripts/likeness-census.ts) | found while binding the sitters, 28 December (OR-10940)
+    How: Likeness.read asks LikenessWords.years, as the sitters do; the census before and after; likenesses in kept
+      traces move
     Status: open (28 Dec)

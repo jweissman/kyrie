@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'bun:test';
+import { existsSync } from 'node:fs';
+import { Likeness } from '../../src/paintings/likeness';
+import { LikenessWords } from '../../src/paintings/likeness-words';
+import { Sitters, type Sought } from '../../src/paintings/sitters';
+import { BgImport } from '../../scripts/bg-import';
+
+// The sitters the owner painted for the talk page (OR-10940, DR-379): chosen before any old master for whoever they
+// fit, by calling, sex and years, and never against what is said of the person. No world is drawn here: the choice
+// alone, over everyone the sitters could be asked for. scripts/likeness-census.ts counts whole towns.
+const ids = Object.keys(Sitters.callings);
+const callings = [...new Set(Object.values(Sitters.callings).flatMap(c => [...c]))];
+const ask = (role: string, more: Partial<Sought> = {}) =>
+  Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
+describe('a sitter for whoever they fit', () => {
+  it('has every sitter looked at, with a sex, an age and callings, and served in both sizes', () => {
+    expect(ids.length).toBe(31);
+    for (const id of ids) {
+      const s = Likeness.sitter(id)!;
+      expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:young|adult|old)$/);
+      expect(Sitters.callings[id]!.size, id).toBeGreaterThan(4);
+      for (const at of [id, `large/${id}`]) { expect(existsSync(`web/reader/paintings/${at}.webp`), at).toBe(true); }
+    }
+  });
+  it('is of their calling and their sex, for every calling the sitters sit for', () => {
+    for (const calling of callings) {
+      for (const sex of ['man', 'woman'] as const) {
+        const by = ask(calling, { sex }), words = Sitters.called({ role: calling });
+        if (by) { expect([calling, Likeness.sitter(by)!.sex, words.some(w => Sitters.callings[by]!.has(w))])
+          .toEqual([calling, sex, true]); }
+      }
+    }
+  });
+  it('is never against their years, their looks or their people', () => {
+    // Whose they are says years of its own (a grandfather): only works are asked.
+    for (const calling of callings.filter(c => !Likeness.ages[c])) {
+      for (const [said, age] of [[`an old ${calling}`, 'old'], [`a young ${calling}`, 'young']] as const) {
+        const by = ask(said);
+        if (by) { expect([said, Likeness.sitter(by)!.age]).toEqual([said, age]); }
+      }
+      expect(ask(`a ${calling}, a boy of eight`), calling).toBeUndefined();
+      expect(ask(`a one-eyed ${calling}`), calling).toBeUndefined();
+      expect(ask(calling, { folk: 'dwarf' }), calling).toBeUndefined();
+    }
+    expect(ask('a moonhopper scholar')).toBeUndefined();
+    expect(LikenessWords.years({ role: 'the old keeper\'s apprentice' })).toBeUndefined();
+  });
+  it('hangs for one person of a country, and for nobody a country away while the world holds them', () => {
+    const taken = new Set<string>();
+    for (let i = 0; i < 60; i++) {
+      const by = ask(callings[(i * 7) % callings.length]!, { taken, key: String(i) });
+      if (by) { expect(taken.has(by)).toBe(false); taken.add(by); }
+    }
+    expect(taken.size).toBeGreaterThan(10);
+    expect(ask('smith', { held: new Set(ids) })).toBeUndefined();
+  });
+  it('is the same for the same person, and not one face for a town\'s innkeeper in every world', () => {
+    const keepers = Array.from({ length: 12 }, (_, i) => ask('innkeeper', { key: `keeper ${i}` }));
+    expect(new Set(keepers).size).toBeGreaterThan(1);
+    expect(ask('innkeeper', { key: 'keeper 3' })).toBe(keepers[3]);
+  });
+  it('is never given by the old masters\' own choice, and is brought in under an id of its own', () => {
+    for (const calling of callings.slice(0, 200)) {
+      expect(ids).not.toContain(Likeness.of({ role: calling, sex: 'man', key: 'someone' }) ?? '');
+    }
+    expect(BgImport.id('assets/sittings/smith.png')).toBe('sitting-smith');
+  });
+});

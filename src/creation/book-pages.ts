@@ -3,7 +3,7 @@ import type { CreationEntry } from './creation-flow';
 import { CreationEntries } from './creation-entries';
 import { CreationPerks } from './creation-perks';
 import { OpeningPages, type EnginePage, type PageRow, type Settings } from './opening-pages';
-import { Books as EncyclopediaBooks, type Book, type BookData } from '../presentation/books';
+import { Books as EncyclopediaBooks, type Book, type BookData, type BookOpening } from '../presentation/books';
 import { BookEntries } from './book-entries';
 import { Identity } from '../presentation/identity';
 import { BookFeats } from '../presentation/book-feats';
@@ -15,6 +15,8 @@ import type { Authoring } from '../presentation/source-links';
 // An entry of the book's content (BookEntries) adds what it is (kind), its category's emblem and its plate in ink.
 export interface BookLeaf { figure?: Figure; play?: string; entry: CreationEntry; kind?: string; emblem?: string;
   plate?: string;
+  // The plate a subject opens with, beside its words (OR-10941).
+  opening?: BookOpening;
   // For an author (OR-9994): each rule's way to the line it is read from in the editor, by the rule, where it has one.
   rulesFrom?: (string | null)[] }
 // What the book's pages are read from: the catalog of a life's making, and the encyclopedia's content (BookData),

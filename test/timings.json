@@ -2703,6 +2703,8 @@
     "test/small/drawn-ahead-turns.test.ts": 2700,
     "test/small/plain-copy.test.ts": 1100,
     "test/small/heads-file.test.ts": 300,
-    "test/small/hero-page.test.ts": 1930
+    "test/small/hero-page.test.ts": 1930,
+    "test/small/sitters.test.ts": 250,
+    "test/small/book-openings.test.ts": 1500
   }
 }
