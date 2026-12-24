@@ -1932,6 +1932,11 @@ Source: asks/2026-12-28-long-horizon.md. Capability: II-world/country.feature, I
 
 Source: asks/2026-12-28-long-horizon.md. Capability: II-world/expedition-economy.feature. Rows: OR-8560, OR-8126, OR-1200, OR-7715, OR-8737.
 
+### DR-384 · The crossing proves the offer and the second authoring; the stolen writing proves the language · 2026-12-28 · active
+
+A review the owner passed on "if it changes our sequencing at all", with "run only 5-6 agents overnight". The lead's calls, which can be taken back: helpers are held to five or six; the sprint's exit blockers keep their place, and after them, in order, the offer carried from its row to its receipt (OR-8750, first slice of OR-10785, with OR-10747: reading the grant or paying the toll changes what the crossing offers, an earlier offer is refused with its reason, and page and terminal submit the same act); a second placement of the crossing, cast from people already in that world, its cost counted as native code touched, private control facts removed and time from edit to passing proof (OR-7956, OR-9515, OR-8870); then the stolen writing (OR-2334) in three steps, its custody and cause (OR-11005), one binding across two situations paid once (OR-2220), one claim corrected by evidence (OR-2331). Rights, agency and participation (OR-2332, OR-2333, OR-10602) wait on a story that needs them. No more freestanding construction demos: a package decision waits on two real consumers of one placement operation (OR-11006).
+Source: asks/2026-12-28-crossing-and-stolen-writing.md. Adds to: DR-368, DR-352. Capability: VI-platform/layers.feature, VI-platform/incremental.feature, II-world/adventures.feature, II-world/dungeons.feature. Rows: OR-8750, OR-10785, OR-10747, OR-8471, OR-8870, OR-2334, OR-11005, OR-11006.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
