@@ -8,6 +8,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
+import { ScreenModel } from '../../src/ui/screen-model';
 import { MapEarned } from '../../src/presentation/map-earned';
 import { Walked } from './walked';
 import { Played } from './played';
@@ -84,8 +85,11 @@ export class HonestPlayer {
         perform: (c: string, _said: string, act: string) => Played.leg(this.s, c, this.g.fights, act) },
         lead.command.slice('travel:'.length));
       this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
-      // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way).
-      if (PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) { await g.perform('wait'); } else { g.look(); }
+      // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
+      // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
+      // (owner10's commoner, stopped by three bailiffs on the Rim, stood a moment, and all three came on).
+      if (!ScreenModel.build(this.s.campaign).warned
+        && PlayerView.choices(this.s.campaign).some(r => r.choice.id === 'wait')) { await g.perform('wait'); } else { g.look(); }
     } else if (opened) {
       // A look the page opens, led with (a riddle read, CL-34): the act within it in the aim's gold, else its rows as
       // the page shows them, the next not yet tried: a player who knows nothing guesses, in order.

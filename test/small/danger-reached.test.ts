@@ -147,4 +147,26 @@ describe('a place in the pitch dark', () => {
     expect(MenuCensus.undrawn(frame)).toEqual([]);
     expect(MenuCensus.crowded(frame)).toEqual([]);
   });
+  // Nor where every row of it stays, the light and two ways that the aim bears on (OR-10850: in the undercroft under
+  // Porthalen the waits and whoever stood there were on no row): one of the two is turned to with the rest.
+  it('turns to it though two ways that the aim bears on fill it beside the light', async () => {
+    const t = await Tiny.start(`
+      Place pit "the old quarry" is site.
+      Place face "the working face" is room within pit at 0, 0 underground 1 down.
+      Place under "the undercroft" is room within pit at 1, 0 underground 1 down.
+      Place gallery "the long gallery" is room within pit at 2, 0 underground 1 down.
+      Place drain "the old drain" is room within pit at 1, 1 underground 1 down.
+      Passage arch "a low arch" is path between face and under.
+      Passage along "a passage" is path between under and gallery.
+      Passage mouth "the drain's mouth" is path between under and drain.
+      Company party "You" of 1 at face. Initially Assert unlit(under).
+      Discovery maul_found "The lost maul." { Found by searching gallery "It is here.". }
+      Objective head when not knows(party, maul_found) toward under "Find what is under {under}.". Goal false.`,
+    { horizon: ['belongings', 'inhabitants', 'discovery'] });
+    await t.follow('head').perform('go(t__arch,t__under)');
+    const frame = await Glanced.of(t.session).frame();
+    expect(rows(frame)).toEqual(['Light a torch', 'To the long gallery', 'More…', 'Back to the working face']);
+    expect(rows(frame, 1)).toContain('To the old drain');
+    expect([MenuCensus.undrawn(frame), MenuCensus.crowded(frame)]).toEqual([[], []]);
+  });
 });
