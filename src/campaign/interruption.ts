@@ -9,6 +9,8 @@ export interface Watch {
   seen?: string[];
   // What was seen where it is as any activity began: whoever comes is told as they are then seen.
   looked: string[];
+  // Who let the company be where it is as it began.
+  easy: string[];
   // Whether the company was in the dark as it began: a light can only give out on one that had it.
   dark?: boolean;
 }
@@ -25,7 +27,8 @@ export class Interruption {
     if (!(until || kept?.watchful) || !player) { return undefined; }
     return { ...until ? { predicate: until } : {},
       held: !!until && world.test(until), present: this.present(world, player), heard: 0,
-      started: elapsed, looked: this.lines(world, player).map(o => o.id), dark: this.dark(world, player),
+      started: elapsed, looked: this.lines(world, player).map(o => o.id),
+      easy: this.easy(world, player), dark: this.dark(world, player),
       ...kept?.watchful ? { seen: this.lines(world, player).map(o => o.id) } : {} };
   }
   // Why the activity stops after this watch, if it does.
@@ -50,7 +53,14 @@ export class Interruption {
     const names = [...this.present(world, player)].filter(id => !watch.present.has(id));
     const heard = this.lines(world, player).find(o => !watch.looked.includes(o.id))?.text;
     if (heard && watch.dark) { return heard; }
-    return names.length ? this.arrival(world, player, names, watch.looked) : heard ?? 'Something changes where you are.';
+    if (names.length) { return this.arrival(world, player, names, watch.looked); }
+    // One who was here already, and let the company be for a time that is up (Kell, once his captain's word was).
+    const easy = this.easy(world, player), turned = watch.easy.find(id => !easy.includes(id) && watch.present.has(id));
+    return heard ?? (turned ? `${this.bare(world, turned)} will let you be no longer.` : 'Something changes where you are.');
+  }
+  private static easy(world: World, player: string): string[] {
+    return world.relates('tolerates')
+      ? world.related('tolerates').filter(r => r.args[1] === player).map(r => r.args[0]!) : [];
   }
   // The ids and words of what the company perceives where it stands, by the language's reader (KyrObservations).
   private static lines(world: World, player: string) {

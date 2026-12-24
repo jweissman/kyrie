@@ -133,6 +133,10 @@ export class StockOpenings {
       const line = origins[recalls];
       if (line) { origins[identity.declaration] ??= line; }
     }
+    // A question someone puts is said by the rule that puts it (PutQuestions), written where the question is.
+    for (const q of actions.flatMap(a => a.answers ? [a.answers.replace(`${id}__`, '')] : [])) {
+      if (origins[q]) { origins[`${q}_put`] ??= origins[q]; }
+    }
     // Situations and their phases use CommandLineage's record identity. Acts use their installed declaration.
     return Object.fromEntries(Object.entries(origins).map(([k, v]) => [
       k.startsWith('situation:') ? k.replace('situation:', `situation:${id}/`) : `${id}__${k}`, v]));

@@ -51,6 +51,14 @@ describe('A word given (OR-10604)', () => {
     expect(t.world.related('underWord')).toEqual([]);
     expect(['foreman', 'sentry'].map(who => lets(t, who))).toEqual([false, false]);
   });
+  // Kell had been told to let the company be and then was not, and the wait he broke off said only that something
+  // changed.
+  it('breaks off a wait beside one who let the company by for it alone, as it ends', async () => {
+    const t = await start(camp());
+    await t.play('Ask Pell for leave to walk the camp', 'To the camp', 'Wait until dark');
+    expect(t.journey.latest).toMatch(/Marrow will let you be no longer|has run out/);
+    expect(fact(t, 'tolerates', 't__foreman', 'party')).toBe(false);
+  });
   it('is no one\'s to give for whom they serve', async () => {
     const t = await start(camp('Initially Assert admits(sentry, party).'));
     await t.play('Wait an hour');
@@ -67,5 +75,16 @@ describe('A word given (OR-10604)', () => {
       return;
     }
     throw new Error('talked round on none of eight seeds');
+  });
+  // Fled from or lost to, Morrow had kept his word for a company that had drawn on him (OR-11081).
+  it('is ended by a blow struck at the one who gave it, and stands where the blow falls on one who only serves them', async () => {
+    for (const [ways, stands] of [[['To the camp'], false], [['To the camp', 'To the shaft'], true]] as const) {
+      const t = await start(camp('Initially Assert admits(foreman, party).'));
+      await t.play(...ways);
+      expect(fact(t, 'admits', 't__foreman', 'party')).toBe(true);
+      t.journey.roll('fail');
+      await t.play('Attack');
+      expect(fact(t, 'admits', 't__foreman', 'party')).toBe(stands);
+    }
   });
 });

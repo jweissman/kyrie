@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { EngineHost } from '../../web/engine/engine-host';
+import { Fold } from '../../src/presentation/fold';
 
 // Each probe on the kernel and the packages it reads (OR-407).
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
@@ -26,5 +28,11 @@ describe('a wonder', () => {
     const act = t.leaf.glance?.acts.find(a => /standing stone/.test(a.label));
     expect(act).toBeDefined();
     expect(act!.aspects).toContain('wonder');
+  });
+  // Led by its one act, the row is the act's own, and had borne no colour (OR-11084).
+  it('is violet on the row that meets it', async () => {
+    const t = await start(glade), place = new EngineHost(() => undefined).adopt(t.journey.session).question!.place!;
+    const row = place.rows.find(r => /humming stone/.test(r.label))!;
+    expect(Fold.mark(place.marks[row.id] ?? [], true)?.tone).toBe('violet');
   });
 });

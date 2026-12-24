@@ -1,6 +1,6 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
-import { Processes } from '../process';
+import { ContestedOpening, Processes } from '../process';
 import type { Continuance } from './aim-continuity';
 import { CompanyBed } from './company-bed';
 import { CompanyLight } from './company-light';
@@ -135,12 +135,15 @@ export class WayPast {
   // Whether a place is of the town the way out leads toward, a site's way out too (Glance.outward): of the first town,
   // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
   // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
-  // glasshouse in the old woods had stood for the town on seed owner10).
+  // glasshouse in the old woods had stood for the town on seed owner10); nor a room of it held against the company,
+  // whose way to a healer from the mill's own grinding floor was "not known", standing in the town already (OR-11082).
   static townly(campaign: CampaignView): (id: string) => boolean {
-    const { byId } = EntityIndex.of(campaign.module.entities);
-    return this.town.bind(this, byId, CompanyBed.home(campaign, byId, false));
+    const { byId } = EntityIndex.of(campaign.module.entities), held = ContestedOpening.rooms(campaign);
+    return this.town.bind(this, { byId, held }, CompanyBed.home(campaign, byId, false));
   }
-  private static town(byId: Map<string, Entity>, home: string | undefined, id: string): boolean {
+  private static town({ byId, held }: { byId: Map<string, Entity>; held: ReadonlySet<string> },
+    home: string | undefined, id: string): boolean {
+    if (held.has(id)) { return false; }
     const line = Spatial.ancestry(byId, id), space = byId.get(id)?.space;
     const at = line.findIndex(e => home ? e.id === home : e.space?.kind === 'settlement');
     return space?.shelter !== 'underground' && !space?.depth && at >= 0 && !line.slice(0, at).some(e => e.space?.kind === 'site');

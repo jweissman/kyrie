@@ -135,7 +135,8 @@ export class AimContinuity {
     if (!acting.length && reached.length) { return this.unseeing(campaign, { ...at, acts }); }
     const safe = acting.find(c => !c.marks.some(m => this.grave.includes(m.kind)));
     if (safe) { return this.gilded(acts, safe); }
-    const grave = acting[0];
+    // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
+    const grave = acting[0] ?? eligible.find(c => c.whys.includes('advance') && this.risks(campaign, screen, c));
     if (grave) { return AimAside.led(acts, AimBesides.plain(Promotion.gild(grave))); }
     const within = world.within ? this.inward(campaign, screen, { acts, eligible, lead, cands, world }) : undefined;
     if (within?.continuance.kind === 'gilded') { return within; }

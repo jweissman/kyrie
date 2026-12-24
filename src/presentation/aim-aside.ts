@@ -344,7 +344,7 @@ export class AimAside {
     return { acts: acts.some(a => a.choice === row.choice) ? acts : [...acts.slice(0, Promotion.all - 1), row],
       continuance: { kind: 'led', witness: row.choice, said: this.risky(row.label) } };
   }
-  static risky(way: string): string { return `${way}: your aim's way, at a risk.`; }
+  static risky(way: string): string { return `${way.split(' · ')[0]}: your aim's way, at a risk.`; }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never
   // that the site is still to be explored.
   static risked(cands: Candidate[], grave: string[], to: (c: Candidate) => boolean): string | undefined {
