@@ -46,6 +46,11 @@ export class Persona {
       return String(v);
     }).join('');
   }
+  // What a person's record keeps of one drawn: their words, and the role drawn with them (Roles) or given.
+  static record(drawn: Record<string, DeemValue>, given: { persona?: Record<string, number>; role?: string }) {
+    return { persona: this.pack(drawn, given.persona),
+      role: given.role ?? String((drawn.persona as Record<string, DeemValue>).role) };
+  }
   // Twenty-six digits of 1 to 6 (read without the scale: a record is checked wherever it is read).
   static valid(packed: unknown): boolean { return typeof packed === 'string' && /^[1-6]{26}$/.test(packed); }
   // A kept persona, read back: each word's value.

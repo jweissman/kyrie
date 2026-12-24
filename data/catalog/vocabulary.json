@@ -76,6 +76,11 @@
       "name": "A night in the open",
       "effect": "Heal (1d6 + 2) health to party. Grant (1) slots to party. Grant (2) mana to party. Grant (1) uses to party. Remove bleeding from party. Remove tended from party.",
       "description": "A cold night on hard ground: some rest, no more."
+    },
+    "hour_of_care": {
+      "name": "An hour's care",
+      "effect": "Heal (1d8 + 1) health to party. Remove bleeding from party.",
+      "description": "Wounds washed and bound by someone who knows how: a hurt mended, the bleeding stopped."
     }
   },
   "advancement": {
@@ -167,6 +172,7 @@
       "raising": "raise_dead",
       "roughRest": "rough_rest",
       "shelteredRest": "camp_recovery",
+      "care": "hour_of_care",
       "drained": "drained"
     },
     "castings": {

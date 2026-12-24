@@ -96,7 +96,7 @@ Module world_arcana "The arcana: cards that are charms" {
   Rule card_let_go when company(?c) and arcanum(?k) and heldSince(?c, ?k) >= 1 and not holding(?c, ?k) { Set heldSince(?c, ?k) to 0. }
   Query ripe(c: group, k: itemkind) means heldSince(c, k) >= 1 and watch(clock) >= heldSince(c, k) + 431.
   Action learn_card(actor: group, bearer: member, card: item, form: itemkind, quality: quality) "Take to heart what {card} has taught {bearer}" {
-    Description "Carried three days, a card's truth is learnt, once for each: what it raises is raised for good, by one, carried or not.".
+    Description "Carried three days, a card's truth is learnt: what it raises is raised for good, by one.".
     Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, form) and teachesQuality(form, quality) and ripe(actor, form) and not learntFrom(bearer, form).
     Time 1.
@@ -304,7 +304,7 @@ Module world_arcana "The arcana: cards that are charms" {
   // by one who can learn the spell, it teaches it for good, at a lesson's price (canTrain: the experience a lesson
   // asks). Its light three times as long, and its radiance doubled on the undead by night, wait on OR-7885 and OR-7886.
   Action learn_wick(actor: group, bearer: member, card: item) "Learn augury by the light of {card}" {
-    Description "Carried three days, the Wick's one lesson is learnt: augury, kept for good whether or not the card is.".
+    Description "Carried three days, the Wick's lesson is learnt: augury, kept for good.".
     Requires able(actor) and memberOf(bearer, actor) and awake(bearer) and ownedItem(card, bearer)
       and itemKind(card, the_wick) and ripe(actor, the_wick) and canTrain(bearer, augury).
     Time 1.

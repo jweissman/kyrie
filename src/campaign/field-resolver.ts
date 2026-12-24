@@ -32,14 +32,18 @@ export class FieldResolver {
     const actor = actors.find(a => a.members.includes(member));
     return actor ? PersonaFacts.company(world, actor.id, actor.members.map(id => creatures.peek(id))) : {};
   }
+  // Whoever of a company can tend the others: up, and not dead.
+  private static tender(members: string[], creatures: FieldHost['creatures']): string | undefined {
+    return members.find(id => creatures.get(id).state.hp > 0
+      && !creatures.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain));
+  }
   static resolve(action: Operator, host: FieldHost): CombatEvent[] {
     const call = structuredClone(action.resolve!), { creatures, seed } = host;
     call.args = call.args.map(id => host.module.entities.find(e => e.id === id)?.creatureId ?? id);
     if (call.name === 'recover' || call.name === 'rough') {
       const actor = host.actors.find(a => a.id === call.args[0])!;
       // Whoever can still tend the others: up, and not dead.
-      const caster = actor.members.find(id => creatures.get(id).state.hp > 0
-        && !creatures.get(id).state.conditions.some(s => s.id === RuleConstants.combat.ids.slain))!;
+      const caster = this.tender(actor.members, creatures)!;
       const { roughRest, shelteredRest } = RuleConstants.combat.ids;
       const rested = FieldUse.perform(creatures, actor.members, { ability: call.name === 'rough' ? roughRest
         : shelteredRest, caster, target: caster, seed, service: 'recover', recovery: FieldResolver.recovery(action, host) });
@@ -50,6 +54,12 @@ export class FieldResolver {
       const bound = action.bindings?.service ? new Set(actor.members) : this.woundsBound(host);
       const shocked = [...rested, ...FieldUse.shock(creatures, actor.members, seed, bound)];
       return call.name === 'recover' ? [...shocked, ...FieldUse.train(creatures, actor.members, seed)] : shocked;
+    }
+    // An hour's care, which mends a hurt and is no rest: whoever lies senseless is not brought round by it.
+    if (call.name === 'tend') {
+      const { members } = host.actors.find(a => a.id === call.args[0])!, caster = this.tender(members, creatures)!;
+      return FieldUse.perform(creatures, members, { ability: RuleConstants.combat.ids.care, caster, target: caster,
+        seed, service: 'recover' });
     }
     if (call.name === 'raise') { return FieldUse.raise(creatures, call.args[0]!); }
     if (call.name === 'restore') { return FieldUse.restore(creatures, call.args[0]!); }

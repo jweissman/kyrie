@@ -13,12 +13,14 @@ export class TownMatters {
   static readonly q = JSON.stringify;
   // The first town's have the undertown and its lodgers to speak of; every other's, what there is of a place of its
   // kind (own: RegionNews.own).
-  static lines(s: Settlement, own?: Record<Asked, string>): string[] {
-    return this.told(s, own).flatMap(([who, says]) => TownMatters.asked(who, TownMatters.label(s, who), says));
+  static lines(s: Settlement, own?: Record<Asked, string>, unless = ''): string[] {
+    return this.told(s, own).flatMap(([who, says]) => TownMatters.asked(who, TownMatters.label(s, who), says, unless));
   }
-  // The same, said as well to a company somebody comes over to unasked (bonds.kyr's firstWord).
+  // The same in a country's town, whose keepers say it unasked as well (bonds.kyr's firstWord), and to a champion who
+  // offers them help in place of asking (roles.kyr's offer_help).
   static withFirstWords(s: Settlement, own?: Record<Asked, string>): string[] {
-    return [...this.lines(s, own), ...this.told(s, own).flatMap(([who, says]) => TownMatters.firstWord(who, says))];
+    return [...this.lines(s, own, this.helped),
+      ...this.told(s, own).flatMap(([who, says]) => TownMatters.firstWord(who, says))];
   }
   private static label(s: Settlement, who: string): string { return `Ask {${who}} what the matter is in ${s.name}`; }
   // Each of its three, and the words they have for it.
@@ -46,7 +48,8 @@ export class TownMatters {
     return [keeper, merchant, priest].flatMap((who, i) => {
       const says = said[i]!.replace('{keeper}', `{${keeper}}`).replace('{merchant}', `{${merchant}}`)
         .replace('{priest}', `{${priest}}`);
-      return [...TownMatters.asked(who, TownMatters.label(s, who), says), ...TownMatters.firstWord(who, says)];
+      return [...TownMatters.asked(who, TownMatters.label(s, who), says, this.helped),
+        ...TownMatters.firstWord(who, says)];
     });
   }
   private static firstWord(who: string, says: string): string[] {
@@ -54,12 +57,13 @@ export class TownMatters {
       ModuleSource.asserted(this.provenance, 'firstWord', who, `${who}_word`)];
   }
   private static readonly provenance = { generator: 'town-matters', construct: 'Initially' };
-  private static asked(who: string, label: string, says: string): string[] {
+  private static readonly helped = ' and not companyHolds(actor, born_champion)';
+  private static asked(who: string, label: string, says: string, unless: string): string[] {
     const q = TownMatters.q, then = [ModuleSource.change('assert', 'toldMatter', who, 'actor')];
-    const kyr = [`  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor) once {\n`
+    const kyr = [`  Topic ${who}_matter with ${who} ${q(label)} when not toldMatter(${who}, actor)${unless} once {\n`
       + `    Says ${q(says)}.\n    On discuss { Assert toldMatter(${who}, actor). }\n  }`];
     // The Topic its lines make, as a value (OR-8067): its Kyr one line of the writer's, as it was.
     return ModuleSource.topic({ id: `${who}_matter`, keeper: who, title: label, says, knows: [], once: true, then,
-      when: `not toldMatter(${who}, actor)` }, kyr, { generator: 'town-matters', construct: 'Topic' });
+      when: `not toldMatter(${who}, actor)${unless}` }, kyr, { generator: 'town-matters', construct: 'Topic' });
   }
 }

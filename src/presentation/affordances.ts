@@ -533,6 +533,7 @@ export class Affordances {
   }
   // What the company does by itself: light a light in the dark, tend whoever is hurt, eat when hungry, camp at night
   // in the open or weary, rest when hurt, search for a sign or where the aim is, and the place's own acts.
+  // (A healer's hour is offered and not led to, till a company it mends below is led on from there: OR-11190.)
   private static yours(c: Choice, screen: Screen,
     at: { r: Reading; threat: boolean; lightless: boolean; threats?: Set<string> }): Candidate[] {
     const r = at.r, n = r.needs, kind = this.kind(c, r);
@@ -540,7 +541,7 @@ export class Affordances {
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
-      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [],
+      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [], ...n.hungry && r.schema.get(c.command ?? '') === 'find_food' ? ['hungry' as const] : [],
       ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
@@ -584,7 +585,7 @@ export class Affordances {
     if (kinds.length && kinds.every(k => SceneModel.waiting(k))) { return 'wait'; }
     const kind = kinds[0] ?? '';
     return ({ attack: 'attack', search: 'search', camp: 'camp', rest: 'rest', rest_unfed: 'rest', eat: 'eat',
-      talk_to: 'talk', explore: 'explore' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');
+      talk_to: 'talk', explore: 'explore', see_to_hurts: 'tend' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');
   }
   // A way's acts gone by in turn, never one that is grave or a risk: the speaking door's first word had been pressed
   // at random, as the way's next act (the owner, 12 November).

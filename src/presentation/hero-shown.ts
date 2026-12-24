@@ -2,6 +2,7 @@ import type { Attribute } from '../creature';
 import type { MemberRow } from './screen-types';
 import { CharacterSheets, type CharacterSheet, type QualityRow } from './character-sheet';
 import type { Face, Portrait } from '../ports/presentation-resources';
+import { MechanicsText } from './mechanics-text';
 import { Sentences } from './sentences';
 import { Words } from './words';
 import { Counted } from '../counted';
@@ -108,15 +109,17 @@ export class Heroes {
       : []];
   }
   // What made them, each a few words of one line: what they did before, the sign they were born under, the school or
-  // domain sworn to, and the perk the life began with.
+  // domain sworn to, the perk the life began with, and what they are at heart, with what that lets them do and where.
   private static made(who: HeroWho, sheet: CharacterSheet): HeroPart[] {
-    const { born, specialty: s, apart } = sheet;
+    const { born, specialty: s, apart, heart } = sheet;
     return [...who.background ? [{ id: 'before', value: `once ${Words.article(who.background.toLowerCase())}` }] : [],
       ...born ? [{ id: 'born', value: `born under ${born.sign.replace(/^The /, 'the ')}`,
         said: `${born.sign}. ${born.gifts.join(' ')}` }] : [],
       ...s ? [{ id: 'way', value: `${s.prayers ? 'sworn to' : 'schooled in'} ${s.of.replace(/^the /, '')}`,
         said: `${s.name}. ${s.about}`.trim() }] : [],
-      ...apart ? [{ id: 'apart', value: apart.name.toLowerCase(), said: `${apart.name}. ${apart.line}`.trim() }] : []]
+      ...apart ? [{ id: 'apart', value: apart.name.toLowerCase(), said: `${apart.name}. ${apart.line}`.trim() }] : [],
+      ...heart ? [{ id: 'heart', value: `${MechanicsText.an(heart.name)} at heart`,
+        ...heart.line ? { said: `${Words.upper(heart.name)}. ${heart.line}` } : {} }] : []]
       .map((p, i) => i ? p : { ...p, value: Words.upper(p.value) });
   }
 }

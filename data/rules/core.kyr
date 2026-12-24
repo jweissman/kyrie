@@ -102,6 +102,12 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity smooth_it_over: perk "Smooth It Over". Entity word_carries: perk "Word Carries".
   Entity dares_a_bout: perk "Challenge". Entity good_for_it: perk "Good for It".
   Entity spoken_to_first: perk "Spoken To First". Entity good_company: perk "Good Company".
+  // And those a role holds from the start, whoever has it (OR-11095; Roles.perk).
+  Entity born_provider: perk "Provider". Entity born_inspector: perk "Inspector".
+  Entity born_performer: perk "Performer". Entity born_crafter: perk "Crafter".
+  Entity born_fieldmarshal: perk "Field Marshal". Entity born_champion: perk "Champion".
+  Entity born_healer: perk "Healer". Entity born_protector: perk "Protector".
+  Entity born_supervisor: perk "Supervisor". Entity born_teacher: perk "Teacher".
   Entity asks_again: perk "Asks Again". Entity believed: perk "Believed". Entity the_laws_voice: perk "The Law's Voice".
   // Who has refused a company and been asked once more, by one who does not take the first no (Asks Again).
   Relation askedAgain(group, group).
@@ -283,13 +289,13 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // night (the sign riding this month, the clouds, whose sign it is among the company: src/narrative/night-skies.ts,
   // data/voice/day.json). Nothing is gained but the half hour.
   Action watch_sky(actor: group, site: place) "Lie back and watch the sky" {
-    Description "Lie back on the ground, and let half an hour go by under the stars.".
+    Description "Half an hour, under the stars.".
     Requires able(actor) and company(actor) and at(actor, site) and dark() and not indoors(site).
     Time 30 minutes. Interrupted when threatened(actor).
     Result "You lie back and look up.".
   }
   Action wait_watch(actor: group) "Wait and watch" {
-    Description "Until someone comes or goes, or something changes here; or until the day turns. It mends no wound.".
+    Description "Until someone comes or goes, something changes, or the day turns. It mends no wound.".
     Requires able(actor). Time untilTurn(clock). Interrupted when threatened(actor). Watchful.
     Result "Nothing comes, and nothing changes. The hours go by.".
   }

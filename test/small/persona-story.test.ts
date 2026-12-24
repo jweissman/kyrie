@@ -27,6 +27,11 @@ describe('somebody told by their graded words', () => {
       + 'are hopeful and bold.');
     expect(PersonaStory.told(judged(tilda, []))).toEndWith('radiant, affable, relentless, narrow, devout, proud and severe.');
   });
+  it('ends on the role they have at heart, and what it lets them do', () => {
+    expect(PersonaStory.told({ ...judged(tilda, ill), role: 'provider' })).toEndWith('proud and severe. At heart she is a '
+      + 'provider, and can find the company a day\'s food outside a town, once a day.');
+    expect(PersonaStory.told({ ...judged(tilda, ill), role: 'inventor' })).toEndWith('At heart she is an inventor.');
+  });
   it('has every word of every scale judged, well or ill', () => {
     new Content('judged');
     expect(Object.fromEntries(Object.entries(Persona.of.well).map(([a, w]) => [a, w.length])))

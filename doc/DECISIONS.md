@@ -2004,7 +2004,7 @@ Source: asks/2026-12-28-westernesse-on-tethys-tv.md. Adds to: DR-392, DR-026. Ca
 ### DR-394 · A perk for each trait of the persona, and a trait for each archetype · 2026-12-28 · active
 
 "It would be interesting to give a perk for each personality trait in the big eco matrix -- it would be a lot but very direct and would help differentiation at least a bit maybe. We could also have traits for the archetypes." The lead's calls, which can be taken back. The twenty-six traits are drawn for everyone already and shown on the character's page, and no perk reads them. **Offered by who someone is:** a trait's perk is offered only to one whose own word stands in its upper half, so a life is offered about half of them and no two lives the same half; the offer says the word it comes from ("because you are incisive"). **What each gives is something done,** not a small bonus alone: a kind of row, a thing noticed, a way of paying or of being answered, each on what the rules already hold; one that can only add to a roll waits for its seam and is said to wait. **The archetypes:** the sixteen roles, by the four temperaments, each one standing trait held from the start, drawn with the person and readable in the people met as well as in the player's own. Twenty-six first, then the sixteen.
-Source: asks/2026-12-28-perk-for-each-trait.md. Adds to: DR-182. Capability: I-play/perks-unlock.feature. Rows: OR-11094, OR-11095, OR-7422, OR-7330.
+Source: asks/2026-12-28-perk-for-each-trait.md. Adds to: DR-182. Capability: I-play/perks-unlock.feature. Rows: OR-11094, OR-11095, OR-11024 to OR-11029, OR-7422, OR-7330.
 
 ### DR-395 · A content push, read by what a life meets · 2026-12-28 · active
 

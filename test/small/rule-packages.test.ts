@@ -73,8 +73,9 @@ describe('the shared rules, as packages', () => {
     expect(packages.closure(ModuleBundle.world)).toEqual(ModuleBundle.world);
     expect(packages.closure(canonless)).toEqual(canonless);
     expect(packages.closure(ModuleBundle.ruleNames)).toEqual(ModuleBundle.ruleNames);
+    // A country's roles read whose they are, in the bonds installed with them (OR-11095); no other reads beyond it.
     for (const name of ModuleBundle.ruleNames) {
-      expect(packages.requires(name).filter(r => !world.has(r))).toEqual([]);
+      expect(packages.requires(name).filter(r => !world.has(r))).toEqual(name === 'roles' ? ['bonds'] : []);
     }
   });
   it('installs and plays each package with only what it declares', async () => {
