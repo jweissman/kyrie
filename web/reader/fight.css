@@ -489,7 +489,7 @@
      the law, the company, the telling's heading, the telling (a fixed share of the stage, so that the rows under it
      never move), whose turn and the rows: cause over answer (OR-8024). The right is the field, whole: a row for each
      foe, a share of the stage's height, less where more than four stand (--n), its likeness as tall as the row. */
-  :root .fight.layout-field.fight { --cols: 1; --card-w: clamp(20rem, 32vw, 30rem); --n: 4;
+  :root .fight.layout-field.fight { --cols: 1; --card-w: clamp(20rem, 32vw, 26rem); --n: 4;
     --row: min(calc(var(--frame-h) / 5.5), calc((var(--frame-h) - var(--safe-t) - var(--safe-b) - 24px) / var(--n) - 6px));
     --plate: calc(var(--row) - 16px);
     /* The telling's share, all that is left once the hand's four rows, whose turn, the company and the head have theirs
@@ -502,7 +502,7 @@
   :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(6)) { --n: 6; --plate: calc(var(--row) - 16px); }
   /* Ended, the hand is one row (the way on): the telling takes the room the hand's rows had, so that the last blows
      and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
-  :root .fight.layout-field.fight.ended { --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 27rem), 30rem); }
+  :root .fight.layout-field.fight.ended { --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 24rem), 30rem); }
   :root .fight.layout-field > .slot > .status { padding-right: 24px; }
   :root .fight.layout-field .sides > .field { grid-column: 2; grid-row: 1 / -1; min-height: 0; overflow-y: auto;
     display: flex; flex-direction: column; gap: 16px; padding: var(--safe-t) var(--safe-r) var(--safe-b) 0; }
