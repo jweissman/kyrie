@@ -38,7 +38,7 @@ describe('the town\'s leads', () => {
       // of nine led lives went home to the store or the shrine, and were met only after two more trips (OR-8125).
       // A way in reached is either: its gate, or its way within the hex.
       const before = led[i - 1]?.country ?? '', prev = Provinces.room(before), was = Provinces.way(before);
-      const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_deepest\\(party\\) >= 1`
+      const sign = new RegExp(`Observe ${id}_sign at ${t}_green as sign when ${t}_deepest\\(party\\) >= 1 and not ${id}_led\\(party\\)`
         + (i ? ` and \\(been\\(party, ${prev}\\) or been\\(party, ${was}\\)\\)` : ' and not \\(been'));
       expect([p.country, sign.test(text)]).toEqual([p.country, true]);
       // Seen, an aim to ask about it, by the place its asker keeps: who that is, a company may not have met.
