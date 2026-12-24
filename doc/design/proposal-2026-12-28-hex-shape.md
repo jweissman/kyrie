@@ -107,6 +107,10 @@ Because of the drop, one rule of the setting changed: a noise draws a dweller ou
 by itself (data/rules/inhabitants.kyr). Before that, a company at the foot of the stair could call the floor's warden
 down the drop.
 
+And one gap in the page's lead showed on the new floors: where the way on goes through a lair, the page said that the
+way was held by more than the company can take, and led in all the same; a led life died of it. No lead goes into such a
+lair now (Guarded.lairs, OR-10952).
+
 ## Calls made, each of which can be taken back
 
 1. **Shapes are per level, not per deep.** A level is what a company takes in one go. The cost: no loop that spans

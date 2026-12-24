@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { AimLeading } from '../../src/presentation/aim-lead';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { Tiny } from '../support/tiny';
 
 // Gold continuity (the owner's trust contracts, 18 November, B): with an aim followed, the glance always says how it
@@ -39,6 +41,16 @@ describe('how the aim followed goes on', () => {
       expect(t.glance.continuance).toEqual({ kind: 'gilded', witness: t.gold[0]!.choice,
         said: 'Nothing here is known to hold what your aim waits on: the hold is still to be explored.' });
     });
+  // What lies in wait shows by a sign alone, which no mark reckons: the way on had been said to be held by more than
+  // the company can take, and led in gold all the same, and the company died of it (tazegoze's warrior, OR-10952).
+  it('leads into no lair whose keeper could end the company, and says what is left lies past it', async () => {
+    const lair = DeepSounds.beside({ id: 'spiders', room: 'crack', temperament: 'ambush' }, ['hall']).join('\n');
+    const t = await Tiny.start(hold(debt, `Person spiders "the spiders" at crack { Role "spiders". Species spider.
+      Numbers 6. Level 6. Temperament ambush. Lair crack. }\n${lair}`), { horizon: ['probing', 'inhabitants', 'canon'] });
+    await t.follow('debt').play('To the hall');
+    expect(t.glance.acts.filter(x => x.command?.includes('t__crack'))).toEqual([]);
+    expect(t.glance.continuance).toEqual({ kind: 'frontier', said: AimLeading.past('the hold'), need: true });
+  });
   // A bar across the way to the step: what is done to it is the step, gold (b2's strongroom door, with nothing to do
   // to it, says "… bars the way, and nothing here opens it yet": scripts/gold-continuity.ts).
   it('is gold on what bars the way to the step', async () => {

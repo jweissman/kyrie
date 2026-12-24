@@ -14,6 +14,11 @@ Feature: Aims and the gold thread
     In: a lead on to the unseen
     Test: never past the well whose conger the company reckons beyond it
 
+  Scenario: No lead goes into a lair whose sign shows and whose keeper could end the company (OR-10952)
+    Spec: test/small/aim-continuity.test.ts
+    In: how the aim followed goes on
+    Test: leads into no lair whose keeper could end the company, and says what is left lies past it
+
   Scenario: The way out of a site walked through goes toward the town, not down into the workings nearest (OR-8094)
     Spec: test/small/gold-out-townward.test.ts
     In: the way out of a site walked through

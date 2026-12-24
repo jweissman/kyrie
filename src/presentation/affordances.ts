@@ -52,7 +52,7 @@ export interface Reading {
   // sensed: each way along which someone who might join is perceived, with the words its row says of them.
   companions?: Set<string>; sensed?: Map<string, string>;
   // Someone who would go along, and where, while the aim followed's fight is beyond the company alone (Outmatched).
-  help?: { who: string; at: string };
+  help?: { who: string; at: string }; lairs?: Set<string>; // Guarded.lairs
   // The topics whose answer has the one asked willing to come along (Assert willing(them, …)), by choice id.
   // homing: those that give the company a room or a house of its own (RowSets).
   willing?: Set<string>; enlists?: Set<string>; homing?: ReadonlySet<string>;
@@ -447,14 +447,14 @@ export class Affordances {
     if (slip) { whys.unshift('danger'); }
     // A way into the next hex is set out on from the map, as a journey there (see HexBoundary): led with, it is that
     // journey, never the way's own command, which the campaign refuses (the travel-contract review, 9 November).
-    // Never into a room whose dwellers, drawn out, the page reckons could end the company (Marks.dreaded).
+    // Never into a room whose dwellers the page reckons could end the company, drawn out (Marks.dreaded) or a lair's.
     return [{ ...this.candidate(town ? { ...c, label: `Enter ${town}` } : c, { exit: exit.id, kind, whys, r, ...slip ? { subject: slip } : {}, ...exit.crosses && !tried ? { command: `travel:${dest}` } : {},
-      ...tried ? Leaves.tries(c, whys, r) : {},
+      ...tried ? Leaves.tries(c, whys, r) : {}, pointed: r.pointed.has(dest),
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
-        night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited,
-      pointed: r.pointed.has(dest) }), ...Marks.dreaded(exit.acts) ? { held: true as const } : {} }];
+        night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
+    ...Marks.dreaded(exit.acts) || r.lairs?.has(dest) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
   private static joins(id: string, r: Reading, joining: unknown = true): Why[] {
