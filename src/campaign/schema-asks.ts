@@ -6,7 +6,8 @@ import { ComputedRelations, EntityIndex, FactJoin, QueryIndex, QueryProposals, W
 // actor or of named things alone (closed: able(actor), dark()), and the facts it must find (a relation asked with its
 // parameters left open: a buyer at the site, a guard on a way), split by what it asks of the place the actor stands at
 // (at(actor, site), and every fact that names the site) and what it asks apart from it.
-// Asked in turn: what is closed, then the facts apart from the place, then every fact the place first.
+// Asked in turn: the facts of named things alone (a matter raised, a door standing: one key each, seldom written), then
+// what else is closed, then the facts apart from the place, then every fact the place first.
 // And what it asks a query to propose of the actor (reaches(actor, opponent): someone the company reaches), each
 // proposal (QueryProposals, a superset of the query's answers) tried against every part of the precondition that asks
 // only of the actor and what the query proposes (able(opponent), distinct(actor, opponent), reaches(actor, opponent),
@@ -81,10 +82,12 @@ export class SchemaAsks {
     const sites = new Set(bound ? facts.filter(f => f.name === 'at' && f.args[0] === 'actor').map(f => f.args[1]!)
       : []);
     const here = facts.filter(f => f.args.some(a => sites.has(a)));
-    const others = facts.filter(f => !here.includes(f)), apart = this.ordered(others);
+    const named = facts.filter(f => !here.includes(f) && !f.args.some(a => a === 'actor' || a.startsWith('?')));
+    const others = facts.filter(f => !here.includes(f) && !named.includes(f)), apart = this.ordered(others);
     const place = here.length ? this.ordered([...here, ...others]) : [];
-    const asked: [Predicate | undefined, JoinedFacts | undefined][] = [[this.joined(closed), undefined],
-      [this.joined(apart), FactJoin.of(apart)], [this.joined(place), FactJoin.of(place)]];
+    const asked: [Predicate | undefined, JoinedFacts | undefined][] = [[this.joined(named), FactJoin.of(named)],
+      [this.joined(closed), undefined], [this.joined(apart), FactJoin.of(apart)], [this.joined(place),
+        FactJoin.of(place)]];
     const kept = asked.filter((a): a is [Predicate, JoinedFacts | undefined] => !!a[0]);
     return { parts: kept.map(a => a[0]), facts: kept.map(a => a[1]),
       proposing: bound ? this.proposing(world, schema) : [] };
