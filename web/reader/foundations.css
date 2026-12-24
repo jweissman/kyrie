@@ -51,6 +51,10 @@
   --touch: rgba(236, 230, 217, .62); --touch-glow: rgba(236, 230, 217, .07);
   --ember: #FF6B45; --ember-glow: rgba(255, 107, 69, .14); --verdigris: #5FD3B6; --azure: #79AEF7; --violet: #B49CFF;
   --life: #79D58F;
+  /* Hit points left, the page over (the owner, 28 December: "a specific lime that is visually distinct from atlas
+     payoff/green indicator"): the ring about a likeness and the character's bar, never an opportunity's nor a word's.
+     Experience, where it is measured, is the ink's white. */
+  --hp: #B0EC30;
   /* A shade of a tone, for one mark alone (the Atlas's Shade: data/rules/atlas.mercy): knowledge's blue, deep, beside a
      line the company knows for sure (the owner, 1 December: "some things will be 'deep' blue — a sure thing"). */
   --shade-deep-blue: #3366E6;
