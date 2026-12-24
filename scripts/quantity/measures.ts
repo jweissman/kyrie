@@ -62,7 +62,8 @@ export class QuantityMeasures {
         + 'November: "3-10x more combat"); the golden walk and the gold-follower never go down; may only rise. Read over '
         + 'the lit delve: in the dark the delver lights a light first, and with none left turns back for light, as a '
         + 'player would; a delver pacing its last steps in the dark is not reading the dungeon\'s fights an hour, so '
-        + 'that reading was unsound (2 December)', read: 'delved' },
+        + 'that reading was unsound (2 December). Measured again on 28 December, 3.33 to 2.98, the dungeon unchanged: '
+        + 'a blow struck at a thing (the dark vessel at the crossing) had been counted as a fight', read: 'delved' },
     { id: 'renewed', label: '1. Expeditions after the first that open an option and change the loop (of 4)', kind: 'report',
       why: 'every expedition after the first creates at least one new option and one persistent change (the economy '
         + 'review, §8 Priority 0, OR-1390; scripts/quantity/expeditions.ts); said, not held, for it does not hold yet '

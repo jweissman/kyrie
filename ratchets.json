@@ -439,7 +439,7 @@
   "quantity.bestiary": {"direction":"max","value":49},
   "quantity.bosses": {"direction":"max","value":36},
   "quantity.colours": {"direction":"max","value":3},
-  "quantity.delved": {"direction":"max","value":3.33},
+  "quantity.delved": {"direction":"max","value":2.98},
   "quantity.entered": {"direction":"max","value":6},
   "quantity.errand": {"direction":"min","value":12},
   "quantity.fair": {"direction":"max","value":100},

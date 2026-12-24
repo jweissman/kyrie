@@ -48,7 +48,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('The Long Man in the browser', () =>
     // A bought torch goes to whoever already carries one: Bran, the warrior, who set out with one; and it is bought
     // across the counter, in the conversation, by the torch itself among what is for sale (the owner's report).
     expect((await d.inspect()).mode).toBe('talk');
-    expect(await page.locator('.line.you').last().textContent()).toBe('Buy a torch for Bran');
+    expect(await page.locator('.line.you').last().textContent()).toBe('You buy a torch for Bran.');
     expect(await page.textContent('.lines')).toContain('takes a torch');
     // The keys show where they are; a finger leaves nothing lit.
     expect(await Merrow.highlighted(page)).toBe(pointer ? 0 : 1);
