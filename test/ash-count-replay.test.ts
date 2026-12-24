@@ -202,9 +202,9 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 28 December (OR-10936: the one who plays is "you"), each compared path by path against the commit before:
 // all thirteen moved by who a line names alone, "Elen falls." now "You fall.", each fight's blows, its end and every
 // other word the same.
-// Re-pinned 28 December (OR-10997: a row of the one who plays leaves them out or says "you"), each compared path by path
-// against the commit before: skerrow's, the-dorothea's, the-long-man's, thrume's and wrongboat's moved by their rows'
-// labels alone.
+// Re-pinned 28 December (OR-10997: a row of the one who plays leaves them out or says "you"), each compared path by
+// path against the commit before: the five with companions (skerrow's, the-dorothea's, the-long-man's, thrume's and
+// wrongboat's) moved by one row alone, "Give to Elen" of a companion's thing, now "Take it from Bran".
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

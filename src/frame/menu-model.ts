@@ -12,6 +12,7 @@ import { Leaving } from '../presentation/leaving';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
+import { RowPerson } from '../presentation/row-person';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
@@ -192,15 +193,19 @@ export class MenuModel {
   private static developing(c: Choice, screen: Frame['screen']): Choice {
     const id = /^advance:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
     const left = m?.development?.left ?? 1;
-    return { id: c.id, label: `${m?.name ?? c.label}: take up ${left === 1 ? 'a development' : `${left} developments`}`,
+    return { id: c.id, label: this.does(screen, m, c, `take up ${left === 1 ? 'a development' : `${left} developments`}`),
       tone: c.tone, command: `view:company:${id}` };
   }
   // Spells are prepared on the caster's page, each in place of one prepared now: here it is only said that they can
   // be (play 9 found a fold three deep, "Prepare spells › In place of Bless (first-level slot) › Dark Bolt": M17-25).
   private static preparing(c: Choice, screen: Frame['screen']): Choice {
     const id = /^prepare:([^/]+)/.exec(c.id)![1]!, m = screen.party.find(x => x.id === id);
-    return { id: c.id, label: `${m?.name ?? c.label}: prepare other spells`, tone: c.tone, note: 'an hour each',
+    return { id: c.id, label: this.does(screen, m, c, 'prepare other spells'), tone: c.tone, note: 'an hour each',
       command: `view:company:${id}` };
+  }
+  // By who does it, the player's own said as it is ("Prepare other spells": OR-10997).
+  private static does(screen: Frame['screen'], m: Frame['screen']['party'][number] | undefined, c: Choice, what: string): string {
+    return m ? RowPerson.does(screen, m, what) : `${c.label}: ${what}`;
   }
   // The nearest places known and the way to them, each a journey to set out on at once: where it goes, how long, and
   // by where (the first legs' places). A place whose way is not known is set out toward, as far as the known ways go

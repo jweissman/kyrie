@@ -53,15 +53,15 @@ describe('a fallen companion', () => {
     const taken = await Played.leg(s, take!.choice.id) as { response?: string };
     expect(taken.response).toContain('Bran takes a coil of rope from you');
     const gold = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-    const raise = Fallen.choice(s, /^Ask .* to raise Elen from the dead/)!;
+    const raise = Fallen.choice(s, /^Ask .* to raise you from the dead/)!;
     expect(raise).toBeDefined();
     // What it costs is on the choice, as a bed's price is.
     const acts = ScreenModel.build(s.campaign).people.flatMap(p => p.acts.map(a => a.label));
-    expect(acts).toContain('Ask them to raise Elen from the dead — 150 coin');
+    expect(acts).toContain('Ask them to raise you from the dead — 150 coin');
     await Played.leg(s, raise.choice.id);
     expect(elen().hp).toBe(Math.floor(elen().maxHp / 2));
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold - 150);
-    expect(Fallen.choice(s, /^Ask .* to raise Elen/)).toBeUndefined();
+    expect(Fallen.choice(s, /^Ask .* to raise you/)).toBeUndefined();
   }, 60000);
   it('dead, can be laid to rest, and leaves the company; senseless, cannot', async () => {
     expect(await Fallen.start(false, 2).then(async ({ w, s }) => {

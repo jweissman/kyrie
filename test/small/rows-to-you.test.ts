@@ -6,6 +6,8 @@ import type { CombatScreen } from '../../src/presentation/screen-types';
 import { CombatModel } from '../../src/ui/combat-model';
 import { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';
+import { QuestionMenu } from '../../src/frame/question-menu';
+import { Glanced } from '../support/glanced';
 import { Tiny } from '../support/tiny';
 
 const you = 'me', gareth = 'g';
@@ -109,6 +111,13 @@ describe('the rows of a page', () => {
     // The id of a row is made of its words before anyone is "you" in them, so that a record of play finds it still.
     expect(taken.every(c => c.id.endsWith('/0:Give to Sibyl'))).toBe(true);
     expect(Rows.of(t).filter(c => /Sibyl/.test(`${c.label} ${c.note ?? ''}`))).toEqual([]);
+  });
+  it('are named so on the page\'s own menu too, the spells to prepare among them', async () => {
+    const t = await Rows.start(Rows.sibyl, { ...Rows.sibyl, name: 'Bran' });
+    const menu = QuestionMenu.drawn(Glanced.of(t.session).frame(), 'here', []);
+    const labels = ChoiceList.all(menu.sections).map(c => c.label);
+    expect(labels.filter(l => /prepare other spells/i.test(l))).toEqual(['Prepare other spells', 'Bran: prepare other spells']);
+    expect(labels.filter(l => /Sibyl/.test(l))).toEqual([]);
   });
   it('light a torch in the dark: the player\'s own said as it is, a companion\'s by who carries it', async () => {
     const dark = yard(2).replace('is room at 0, 0 outdoors.', 'is room at 0, 0 underground.\n  Initially Assert unlit(yard).');
