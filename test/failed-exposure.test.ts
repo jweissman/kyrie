@@ -35,7 +35,8 @@ describe('a failed exposure', () => {
     const s = await Exposed.start();
     const heaved = await Exposed.choose(s, /^Heave; Ama/);
     expect(heaved.result).toBe('failure');
-    expect(heaved.response).toContain('Ama');
+    // Ama is the one who plays: "you" (OR-10936).
+    expect(heaved.response).toStartWith('You are brought down');
     expect(heaved.response).not.toContain('cross');
     expect((await Exposed.choose(s, /^Lift; Bo/)).response).toBe('The weight wins.');
   }, 60000);

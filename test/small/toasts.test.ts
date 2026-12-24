@@ -94,7 +94,7 @@ describe('what an act came to', () => {
       { kind: 'joined', who: 'ama', name: 'Ama', ...engine }, { kind: 'parted', who: 'bryn', name: 'Bryn', ...engine }],
     { combat: [{ type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
       success: true }] }))).toEqual(['coin: −6 coin', 'thing:acquired: Got a lantern', 'experience: +22 experience',
-      'level:tam: Tam: level 2', 'condition:tam:poisoned: The poison passes out of Tam', 'joined:ama: Ama joined',
+      'level:tam: You: level 2', 'condition:tam:poisoned: The poison passes out of you', 'joined:ama: Ama joined',
       'parted:bryn: Bryn left', 'check:0:0:persuasion: Persuasion 22 against 13, made']);
   });
   it('is one of each kind: things alike counted, experience alike said once, unlike by whom', () => {
@@ -104,7 +104,7 @@ describe('what an act came to', () => {
       amount, left: 90, handled: 'covered', witness: `fight:gain:${who}:experience` });
     expect(of(part([comb(1), comb(2), xp('a', 22), xp('b', 22)]), ['a', 'b']))
       .toEqual(['thing:spent: Gave up two bone combs', 'experience: +22 experience each']);
-    expect(of(part([xp('a', 50), xp('b', 55)]), ['a', 'b'])).toEqual(['experience: A +50, B +55 experience']);
+    expect(of(part([xp('a', 50), xp('b', 55)]), ['a', 'b'])).toEqual(['experience: You +50, B +55 experience']);
   });
   // What came and went alike comes to nothing in the purse, and is still said: each has the toast for its witness.
   it('is what was got and paid alike, said as that and carried', () => {

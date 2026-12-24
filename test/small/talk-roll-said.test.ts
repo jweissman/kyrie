@@ -61,6 +61,6 @@ describe("a conversation's check", () => {
     const entry = PlayTranscript.entry(event, ActionFeedbackView.read(t.campaign, event, before), { id: 0,
       said: 'Plead with Wat to open the gate', named: false, move: false, moved: false, elapsed: 0, place: 't__yard',
       placeName: 'the yard' } as never);
-    expect(entry.lines.join(' ')).toMatch(/fails the persuasion check \(d20 \d+/);
+    expect(entry.lines.join(' ')).toMatch(/You fail the persuasion check \(d20 \d+/);
   });
 });

@@ -19,8 +19,8 @@ describe('a word that fails and starts a fight', () => {
     const lines = t.leaf.exchange!.lines.map(l => l.text);
     const failed = lines.findIndex(l => l.startsWith('You face the footpads out, and it goes the wrong way.'));
     expect(failed).toBeGreaterThanOrEqual(0);
-    expect(lines.findIndex(l => /fails the intimidation check/.test(l))).toBe(failed - 1);
+    expect(lines.findIndex(l => /^You fail the intimidation check/.test(l))).toBe(failed - 1);
     expect(lines[failed]).toEndWith('The footpads come at you!');
-    expect(lines.findIndex(l => / hits Aud\.$| misses Aud\.$/.test(l))).toBeGreaterThan(failed);
+    expect(lines.findIndex(l => / (hits|misses) you\.$/.test(l))).toBeGreaterThan(failed);
   });
 });

@@ -17,7 +17,7 @@ describe('The Liberty of the Ice: the calling voices', () => {
     const g = await solo('cleric', 'acolyte');
     knows(g, 'harker_candle');
     await g.play('go:evenhands');
-    expect(g.page).toMatch(/Sam stands a while before the Saint's scales/);
+    expect(g.page).toMatch(/You stand a while before the Saint's scales/);
     expect(g.page).toMatch(/It is called the Weight/);
     expect(g.knows('candle_office')).toBe(true);
     const plain = await solo('warrior', 'laborer');

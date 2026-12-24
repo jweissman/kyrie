@@ -8,7 +8,7 @@ describe('a journey played by the labels a player sees', () => {
   const socket = 'test/fixtures/socket/campaign.json';
   it('takes a choice by its label or by the heading it is under, waits by the watch, and passes over what is not offered', async () => {
     const j = await Journey.start(socket, 'socket');
-    expect(await j.play('?Nothing like this', '^Take')).toContain('Nell takes the Idol of Ash');
+    expect(await j.play('?Nothing like this', '^Take')).toContain('You take the Idol of Ash');
     expect(j.find('the altar: Set the idol')?.label).toBe('Set the idol in the altar using the Idol of Ash');
     await j.play('the altar: Set the idol');
     expect(j.holds('state', 'world__altar', 'world__filled')).toBe(true);

@@ -4,6 +4,7 @@ import { Peril } from './peril';
 import { Telegraph } from './telegraph';
 import type { ItemCatalog } from './item-catalog';
 import { AlikeLines } from './alike-lines';
+import { SecondPerson } from 'kyr-lang';
 
 type ArenaAbility = Battle['repertoire'][number];
 
@@ -17,7 +18,7 @@ export class FoeIntents {
   // called: what the company calls each in the fight (BandNames), where a client knows it.
   static lines(battle: Battle, called?: ReadonlyMap<string, string>): string[] {
     const state = battle.view, pending = new Set(state.order ?? []);
-    const name = FoeIntents.name.bind(undefined, called), out: string[] = [];
+    const name = FoeIntents.name.bind(undefined, called, state.you), out: string[] = [];
     const plain = new Map<string, Readonly<Fighter>[]>();
     for (const foe of state.combatants.filter(f => f.team !== 'fighters' && f.hp > 0)) {
       const meant = foe.windup ?? (pending.has(foe.id) ? state.intents?.[foe.id] : undefined);
@@ -44,7 +45,7 @@ export class FoeIntents {
       out.push(together ? `${line} Together they could bring ${whom} down.` : line);
     }
     // Several of one kind meaning the same, said once (they are each "the banshee": OR-7456).
-    return AlikeLines.said(out);
+    return AlikeLines.said(out.map(l => SecondPerson.worded(l)));
   }
   private static one(foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>,
     at: { catalog: ItemCatalog; name: (f: { id: string; name: string }) => string }): string {
@@ -53,7 +54,9 @@ export class FoeIntents {
   private static joined(names: string[]): string {
     return names.length < 2 ? names[0] ?? '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)!}`;
   }
-  private static name(called: ReadonlyMap<string, string> | undefined, f: { id: string; name: string }): string {
-    return called?.get(f.id) ?? f.name;
+  // The one who plays is "you" (BattleState.you, SecondPerson).
+  private static name(called: ReadonlyMap<string, string> | undefined, you: string | undefined,
+    f: { id: string; name: string }): string {
+    return SecondPerson.called(called?.get(f.id) ?? f.name, f.id === you);
   }
 }

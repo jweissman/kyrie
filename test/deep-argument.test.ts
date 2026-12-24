@@ -75,7 +75,7 @@ describe('the walled stair, argued at the shrine', () => {
     const lines = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
       { event, feedback, said: c.choice.name, moved: false }).exchange!.lines;
     expect(lines.filter(l => l.kind === 'roll').map(l => l.text))
-      .toEqual([expect.stringMatching(/makes the insight check \(d20/)]);
+      .toEqual([expect.stringMatching(/^You make the insight check \(d20/)]);
     expect(lines.some(l => l.kind === 'telling' && /down there/.test(l.text))).toBe(true);
   }, 60000);
   it('is the priest\'s to forbid, and is argued at odds the page states', async () => {

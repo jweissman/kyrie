@@ -3,7 +3,7 @@ import type { CommandPart } from './command-ledger';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CombatEvent } from '../model';
-import { type Change, type Entity, type Operator, type World, ObservationText } from 'kyr-lang';
+import { type Change, type Entity, type Operator, type World, ObservationText, SecondPerson } from 'kyr-lang';
 
 // A committed receipt, not an executor. World and CreatureStore remain the only state owners.
 export class CommandResolutions {
@@ -19,12 +19,15 @@ export class CommandResolutions {
   // company not over it (that it "does not cross" was said of a rack heaved off a guest: the architecture review's L1).
   // On a way the company does not cross (the hazard's words were the engine's own, "brings down the exposed
   // adventurer": the play-structure investigation's PT-21).
-  static downed(action: Operator, world: World): string {
-    const who = ObservationText.label(world, action.resolve!.args[1]!);
-    if (action.schema !== 'risk') { return `${who} is brought down; the hurt lasts until it is treated.`; }
+  static downed(action: Operator, world: World, you?: string): string {
+    const first = action.resolve!.args[1]!;
+    const who = SecondPerson.called(ObservationText.label(world, first), first === you);
+    if (action.schema !== 'risk') {
+      return SecondPerson.worded(`${who} is brought down; the hurt lasts until it is treated.`);
+    }
     const what = ObservationText.label(world, action.resolve!.args[0]!);
-    return `${what.charAt(0).toUpperCase()}${what.slice(1)} brings ${who} down, and the company does not cross. ${who}`
-      + ' will not get up until someone tends the hurt.';
+    return SecondPerson.worded(`${what.charAt(0).toUpperCase()}${what.slice(1)} brings ${who} down, and the company`
+      + ` does not cross. ${who} will not get up until someone tends the hurt.`);
   }
   // What a command changed in the world: of the relations and measures it wrote, not of every fact.
   static world(before: World, after: World): Change[] { return structuredClone(after.changesSince(before)); }

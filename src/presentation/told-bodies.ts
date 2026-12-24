@@ -3,6 +3,7 @@ import { Conditions } from '../ports/conditions';
 import { CombatPresenter } from './combat-presenter';
 import type { ToldLine } from './told-consequences';
 import { LastingTold } from './lasting-told';
+import { SecondPerson } from 'kyr-lang';
 
 type Level = Extract<ActConsequence, { kind: 'level-ready' | 'level' }>;
 // What a command did to the company's bodies, told by the engine (BodyConsequences, OR-10210): a level earned, in the
@@ -34,18 +35,19 @@ export class ToldBodies {
         + ' taken at the next sheltered rest';
       case 'level': return `${this.you(party, c.who) ? 'you reach' : `${c.name} reaches`} level ${c.level}`;
       case 'health': return this.round(c) ? undefined : this.health(c, this.you(party, c.who));
-      case 'condition': return this.condition(c);
+      case 'condition': return this.condition(c, party);
       default: return undefined;
     }
   }
   // Weariness and hunger are the company's, told with what lasts (LastingTold).
-  static condition(c: Condition): string | undefined {
+  static condition(c: Condition, party: readonly string[]): string | undefined {
     if (LastingTold.lasts(c.condition)) { return undefined; }
     // One gone with no end of its own did not run its course: a light put out as another was lit is not burnt down.
     const words = (c.gained || c.handled === 'covered' ? undefined : CombatPresenter.told(c.condition, 'out'))
-      ?? CombatPresenter.told(c.condition, c.gained ? 'begins' : 'ends'), who = c.name ?? c.who;
-    return words?.replaceAll('{target}', who).replace(/\.$/, '')
-      ?? `${who} is ${c.gained ? '' : 'no longer '}${Conditions.name(c.condition).toLowerCase()}`;
+      ?? CombatPresenter.told(c.condition, c.gained ? 'begins' : 'ends');
+    const who = SecondPerson.called(c.name ?? c.who, this.you(party, c.who));
+    return words ? SecondPerson.of(words, '{target}', who).replace(/\.$/, '')
+      : SecondPerson.worded(`${who} is ${c.gained ? '' : 'no longer '}${Conditions.name(c.condition).toLowerCase()}`);
   }
   private static said(c: Bodily, you: boolean): string {
     const verb = c.amount > 0 ? c.kind === 'mana' ? 'recover' : 'gain' : 'spend', n = Math.abs(c.amount);

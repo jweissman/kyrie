@@ -9,16 +9,15 @@ export type Happening = { id: string; text: string; kind: 'event';
 export class Happenings {
   static heard(id: string, say: string, rule: WorldRule,
     at: { prior: World; next: World; effects: Change[]; player: string | undefined;
-      binding: Record<string, string> }): Happening {
+      binding: Record<string, string>; you?: string }): Happening {
     const { next, binding, prior } = at, rivals = EndingOrder.rivals(prior.module, rule, prior);
     const directions: Direction[] = [];
     // A rule saying a bound fact in full carries the parts the author declared for that fact.
     // No search by rendered words. A quotation embedded in a longer account stays in that account.
     const passage = rule.lines ?? (rule.by ? [{ text: say, by: rule.by }]
       : ObservationText.passage(say, next, binding));
-    const lines = passage?.map(l => this.line(l, next, binding, directions));
-    const text = lines ? lines.map(l => l.text).join(' ') : this.line({ text: say, by: rule.by }, next,
-      binding, directions).text;
+    const lines = passage?.map(l => this.line(l, at, directions));
+    const text = lines ? lines.map(l => l.text).join(' ') : this.line({ text: say, by: rule.by }, at, directions).text;
     // Only the rule that actually began an attack on the company can announce it.
     const assailants: string[] = [];
     let warningSpent: string | undefined;
@@ -38,9 +37,11 @@ export class Happenings {
       ...warningSpent ? { warningSpent } : {},
       ...directions.length ? { directions } : {}, ...assailants.length ? { assailants } : {} };
   }
-  private static line(line: EventLine, world: World, binding: Record<string, string>, directions: Direction[]) {
-    const places: string[] = [];
-    const text = ObservationText.read(line.text, world, binding, { places });
+  // What someone says is theirs whole; what is told of the one who plays says "you" (SecondPerson).
+  private static line(line: EventLine, at: { next: World; binding: Record<string, string>; you?: string },
+    directions: Direction[]) {
+    const places: string[] = [], you = line.by ? {} : { you: at.you };
+    const text = ObservationText.read(line.text, at.next, at.binding, { places, ...you });
     for (const place of places) { directions.push({ place, ...line.by ? { by: line.by } : {} }); }
     return { ...line, text };
   }

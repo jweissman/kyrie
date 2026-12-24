@@ -65,7 +65,7 @@ describe('a fight that has ended', () => {
     const { host, session } = await Hounds.host(), frame = await Hounds.attack(host, session);
     expect(frame.combat?.outcome).toBe('fighters');
     expect((frame.combat!.after ?? []).some(l => /^The fight is won\b/.test(l))).toBe(true);
-    expect(frame.combat!.after!.some(l => /^Wenna gains \d+ experience\.$/.test(l))).toBe(true);
+    expect(frame.combat!.after!.some(l => /^You gain \d+ experience\.$/.test(l))).toBe(true);
     expect(frame.combat!.foes.every(f => f.down)).toBe(true);
     // Its page calls the hounds as the place did, and the account afterwards does: never by their number in the fight.
     // (How many the den draws is the den's: two before the standing scenarios, three since.)
@@ -105,8 +105,8 @@ describe('a fight that ends the story', () => {
     const chosen = seen.filter(f => f.combat?.ours).at(-1)!, from = chosen.combat!.exchanges.length;
     const last = fight.exchanges.filter(e => e.n >= from);
     expect(last[0]!.actor).toBe(chosen.combat!.actor);
-    expect(last[0]!.text).toMatch(/^Wenna (hits|strikes at|lands)/);
-    expect(last.at(-1)!.text).toContain('Wenna falls.');
+    expect(last[0]!.text).toMatch(/^You (hit|strike at|land)/);
+    expect(last.at(-1)!.text).toContain('You fall.');
     // The page is the fight's, and going on from it is going on to the end.
     expect(Held.page(frame)).toBe('combat');
     expect(ChoiceList.all(ChoiceList.combat(fight)).map(c => c.label)).toEqual(['Go on']);

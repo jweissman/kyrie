@@ -19,6 +19,7 @@ const six: CreatureGenerationContext[] = [
   { name: 'Tamsin', raceId: 'human', classId: 'bard', backgroundId: 'fabulist' },
   { name: 'Ivo', raceId: 'human', classId: 'mage', backgroundId: 'scholar' },
 ] as CreatureGenerationContext[];
+// The company's first is the one who plays: "you" (OR-10936); the others by name.
 const told = (j: Journey) => j.taken.map(x => `${x.page} ${x.told}`).join('\n');
 const longman = 'data/campaigns/the-long-man.campaign.json', pellam = 'data/campaigns/the-liberty-of-the-ice.campaign.json';
 const visit = async (j: Journey, place: string) => { j.put('party', place); await j.play('=+1'); };
@@ -29,7 +30,7 @@ describe('calling voices: the Long Man', () => {
     await visit(j, 'longman__nave');
     expect(told(j)).toMatch(/Dori lays a hand flat on the font/);
     await visit(j, 'longman__crest');
-    expect(told(j)).toMatch(/Elen goes down on one knee by a stump/);
+    expect(told(j)).toMatch(/You go down on one knee by a stump/);
   }, 240000);
 
   it('(b) fires in a campaign whose company has other callings (two companies of three, six callings between them)', async () => {
@@ -55,7 +56,7 @@ describe('calling voices: the Long Man', () => {
     const { s, rid } = await ProvincePlay.enter('kite', 'longman', { party: six });
     const j = Journey.of(s);
     await visit(j, `${rid}__nave`);
-    expect(told(j)).toMatch(/Dori lays a hand flat on the font/);
+    expect(told(j)).toMatch(/You lay a hand flat on the font/);
     await visit(j, `${rid}__taproom`);
     expect(told(j)).toMatch(/Tamsin sits a while with an ear turned to the room/);
   }, 600000);
@@ -65,18 +66,18 @@ describe('calling voices: the Liberty of the Ice', () => {
   it('(a) fires in the shipped standalone campaign (a bard at the Lamb)', async () => {
     const j = await Journey.start(pellam, 'port-a');
     await visit(j, 'pellam__lamb');
-    expect(told(j)).toMatch(/Tamsin sits with an ear turned to the room/);
+    expect(told(j)).toMatch(/You sit with an ear turned to the room/);
   }, 240000);
 
   it('(b) fires for other callings (a mage at the Glove, a thief at the rope-walk), and not for a calling that is not there', async () => {
     const mage = await Journey.start(pellam, 'port-b1', { party: [six[5]!] });
     await visit(mage, 'pellam__freezeland');
-    expect(told(mage)).toMatch(/Ivo walks once round the foot of the mast/);
+    expect(told(mage)).toMatch(/You walk once round the foot of the mast/);
     await visit(mage, 'pellam__saffery_shop');
     expect(mage.holds('pellam__heardHatch', 'party')).toBe(false);
     const thief = await Journey.start(pellam, 'port-b2', { party: [six[3]!] });
     await visit(thief, 'pellam__saffery_shop');
-    expect(told(thief)).toMatch(/Nell walks the length of the rope-walk/);
+    expect(told(thief)).toMatch(/You walk the length of the rope-walk/);
   }, 240000);
 
   it('(c) fires in a drawn world (a province, installed as ppellam)', async () => {

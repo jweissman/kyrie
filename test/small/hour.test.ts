@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { FictionalTime } from '../../src/time/fictional-time';
 import { VoiceContext } from '../../src/narrative/voice-context';
 
 // Under the ground there is no hour to speak of: Tessary's clerks in a hall under the sea said "Mind how you go in the
@@ -24,5 +25,9 @@ describe('the hour, as the voice tables have it, on a green', () => {
     expect(hour(t)).toEqual(['night', 'outdoors']);
     t.journey.put('party', 't__adit');
     expect(hour(t)).toEqual(['day', 'underground']);
+  });
+  it('is read of a watch by its number, and never out of a town\'s name (OR-10999)', () => {
+    expect(FictionalTime.prose('the store at Grovewatch 50 coin')).toBe('the store at Grovewatch 50 coin');
+    expect(FictionalTime.prose('back by watch 3')).toMatch(/^back by Day \d+, \d+:\d\d [ap]\.m\.$/);
   });
 });

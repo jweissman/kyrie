@@ -67,7 +67,7 @@ export class QualityBands {
     unsensed: 'Sentences of no sense, four first hours', mixed: 'Sentences of more than one sense, four first hours',
     wordsOnly: 'Commands with only words or clock bookkeeping, the three continuity walks',
     tabled: 'Changes covered by the kernel\'s table alone, no line witnessing them, the continuity walks',
-    told: 'The telling\'s contract broken (untold, false, lie, inert, retold), the continuity walks and three lives',
+    told: 'The telling\'s contract broken (untold, false, lie, inert, retold, named), the continuity walks and three lives',
     verbs: 'Verbs the rows offer, four first hours (distinct)',
     surfaces: 'Kinds of page asked from, four first hours (distinct)',
     resources: 'Kinds counted in the purse, four first hours (distinct)',

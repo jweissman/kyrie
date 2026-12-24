@@ -123,7 +123,7 @@ export class Quality {
   // The telling's contract over the census's walks (read with breaches) and its lives (walked here).
   static async told(): Promise<Reading> {
     for (const life of ContinuityCensus.lives) { await ContinuityCensus.lived(life); }
-    const all = ContinuityCensus.contracted, kinds = ['untold', 'false', 'lie', 'inert', 'retold'];
+    const all = ContinuityCensus.contracted, kinds = ['untold', 'false', 'lie', 'inert', 'retold', 'named'];
     for (const b of all) { console.log(`telling's contract, ${b.walk} t${b.turn}: ${b.what}`); }
     return { value: all.length, note: kinds.map(k => `${k} ${all.filter(b => b.invariant === k).length}`).join(', ') };
   }

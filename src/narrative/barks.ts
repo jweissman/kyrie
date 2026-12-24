@@ -2,6 +2,7 @@ import type { CombatEvent, Fighter } from '../model';
 import { Voice } from './voice';
 import { VoiceContext } from './voice-context';
 import { Editor } from './editor';
+import { SecondPerson } from 'kyr-lang';
 
 type BarkFighter = Pick<Fighter, 'id' | 'name'> & Partial<Pick<Fighter, 'team' | 'classId' | 'maxHp' | 'equipment'>>;
 
@@ -23,8 +24,12 @@ export class Barks {
   // bout: a fight in which no one is killed (Morale.yielded): one who falls in it falls, and is no kill (OR-10021:
   // "Gytha stands over what is left a moment" of a rat beaten in a bout).
   private readonly bout: boolean;
+  // The one who plays, told of as "you".
+  private readonly you?: string;
   constructor(private readonly fighters: readonly BarkFighter[], private readonly seed: string,
-    private readonly said?: ReadonlyMap<string, string>, at: { before?: readonly string[]; bout?: boolean } = {}) {
+    private readonly said?: ReadonlyMap<string, string>, at: { before?: readonly string[]; bout?: boolean;
+      you?: string } = {}) {
+    this.you = at.you;
     this.used = Editor.recency([...at.before ?? []]);
     this.bout = !!at.bout;
   }
@@ -50,8 +55,15 @@ export class Barks {
     if (!line || this.used.has(line.id)) { return undefined; }
     Editor.said(this.used, line.id);
     // One fighter is one, whatever the pronoun said of them: "'Oh, well struck,' say Haze" (the laboratory).
+    if (fighter.id === this.you) { return { id: line.id, actor: fighter.id, text: Barks.yours(line.text) }; }
     return { id: line.id, actor: fighter.id, text: Voice.render(line.text, {
       actor: fighter.name.replace(/^an? /, 'the '), pronoun: this.said?.get(fighter.id) ?? 'they', many: false }) };
+  }
+  // A line of the one who plays: "You wince, and still look round"; and "you say", where anyone else "says Wenna".
+  private static yours(text: string): string {
+    const said = text.replace(/\[(\w+)\|\w+\] \{actor\}/g, `${SecondPerson.mark} $1`).replace(/\[(\w+)\|\w+\]/g, '$1');
+    return SecondPerson.worded(said.replace(/\{actor\}/gi, SecondPerson.mark).replace(/\{their\}/g, SecondPerson.their),
+      true);
   }
   // The turning point of an exchange: someone falling, a kill, a blow that tells, a flight, a miss.
   private moment(events: CombatEvent[]): [string, string, string?] | undefined {

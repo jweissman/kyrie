@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'bun:test';
+import { Narration } from '../../src/presentation/narration';
+import { CombatPresenter } from '../../src/presentation/combat-presenter';
+import type { CombatEvent } from '../../src/model';
+import { Tiny } from '../support/tiny';
+import { ToldYou } from '../support/told-you';
+
+// Whoever plays is "you" in every line that is not someone's speech, in company as alone, and a companion keeps their
+// name (OR-10936, DR-383; the owner, 28 December: "Inconsistent narratology. 'Sibyl takes your sister's cloak pin'. But
+// Sibyl is you (the protag) so -- this is _her_ sister").
+const yard = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Company party "You" of 2 at yard.
+  Kind pin_kind "a cloak pin" is treasure worth 2 weighing 1.
+  Item pin "your sister's cloak pin" is pin_kind at yard.
+  Item cup "Sibyl's Comfort" is pin_kind at yard.
+  Goal false.`;
+const company = () => Tiny.start(yard, { horizon: ['belongings'], party: [
+  { name: 'Sibyl', raceId: 'human', classId: 'warrior' }, { name: 'Bran', raceId: 'human', classId: 'warrior' }] });
+const [sibyl, bran] = ['t__member_party_1', 't__member_party_2'] as const;
+const done = async (t: Tiny, command: string) => {
+  await t.perform(command);
+  return t.leaf.exchange?.lines.map(l => l.text) ?? [];
+};
+describe('the one who plays, told in company', () => {
+  it('takes her own sister\'s cloak pin as "you", and a companion takes it by name', async () => {
+    expect(await done(await company(), `take_item(party,t__pin,pin_kind,${sibyl},t__yard)`))
+      .toEqual(["You take your sister’s cloak pin."]);
+    expect(await done(await company(), `take_item(party,t__pin,pin_kind,${bran},t__yard)`))
+      .toEqual(["Bran takes your sister’s cloak pin."]);
+  });
+  it('gives to a companion, and is given to, each by who stands where in the act', async () => {
+    const t = await company();
+    expect((await done(t, `transfer_item(party,t__party_1__torch,${sibyl},${bran})`))[0]).toBe('You hand a torch to Bran.');
+    expect((await done(t, `transfer_item(party,t__party_2__candle,${bran},${sibyl})`))[0]).toBe('Bran hands a candle to you.');
+  });
+  it('leaves a thing called by her name as it is called: no name is looked for in the words', async () => {
+    expect(await done(await company(), `take_item(party,t__cup,pin_kind,${sibyl},t__yard)`))
+      .toEqual(["You take Sibyl’s Comfort."]);
+  });
+  it('gains with her company as "You and Bran", and falls in a fight as "you"', () => {
+    const state = { you: 'a', combatants: [{ id: 'a', name: 'Sibyl' }, { id: 'b', name: 'Bran' }] } as never;
+    const event = (type: string, actor: string) => ({ type, turn: 0, actor, target: actor, detail: 'experience',
+      amount: 28 }) as unknown as CombatEvent;
+    expect(['a', 'b'].map(id => CombatPresenter.format(event('death', id), state))).toEqual(['You fall.', 'Bran falls.']);
+    const gained = ['a', 'b'].map(id => ({ kind: 'event', text: 'Gained.', ...Narration.gain(event('gain', id), state) }));
+    expect(Narration.tidied(gained, false).map(l => l.text)).toEqual(['You and Bran each gain 28 experience.']);
+  });
+  it('is held by the telling\'s contract: her name in a line is a breach, in speech or a thing\'s name beside it none',
+    async () => {
+      const { campaign } = await company();
+      expect(ToldYou.named(campaign, ['Sibyl takes the pin.', 'You take the pin.', '‘Good day, Sibyl,’ says Ama.',
+        'Bran falls.'].map(text => ({ text })))).toEqual(['Sibyl takes the pin.']);
+    });
+});

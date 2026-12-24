@@ -5,7 +5,7 @@ import { Content } from '../content';
 import { Conditions } from '../ports/conditions';
 import type { BattleState, CombatEvent } from '../model';
 import { ItemCatalog } from '../item-catalog';
-import { ItemNames } from 'kyr-lang';
+import { ItemNames, SecondPerson } from 'kyr-lang';
 import { Counted } from '../counted';
 import { Words } from './words';
 import { DefenseTelling } from './defense-telling';
@@ -25,6 +25,13 @@ export class CombatPresenter {
     const own = when === 'held' || when === 'out' ? undefined : Conditions.exact(resolved)?.[when];
     return own ?? voice[resolved]?.[when] ?? voice[id]?.[when];
   }
+  // Someone in a line, by name, or the mark that is said "you" (SecondPerson) where they are the one who plays.
+  static called(state: BattleState, id: string): string {
+    return SecondPerson.called([...state.combatants, ...state.departed ?? []].find(f => f.id === id)?.name ?? id,
+      id === state.you);
+  }
+  // A condition's own words, of whoever it is on.
+  private static of(words: string, target: string): string { return SecondPerson.of(words, '{target}', target); }
   // The dice behind a blow, for the chronicle: the roll, then each adjustment. A foe's hit points are not said: how it
   // stands is told in words on its card (the owner, 7 November); only one of the company's is counted here.
   private static damage(event: Extract<CombatEvent, { type: 'damage' | 'heal' }>, target: string,
@@ -56,12 +63,13 @@ export class CombatPresenter {
   private static gained(event: { detail?: string; amount?: number; trait?: string }, target: string): string {
     // A perk, a feat or a gift taken up says what it changed: "Tam: Bearing (Charisma +1)." (OR-10881).
     const trait = event.trait ? Traits.of(event.trait) : undefined, changed = trait && PerkText.changes(trait);
-    if (changed) { return `${target}: ${trait!.name} (${changed}).`; }
+    const about = target === SecondPerson.mark ? '' : `${target}: `;
+    if (changed) { return `${about}${trait!.name} (${changed}).`; }
     const what = event.detail ?? '';
     switch (this.gotten(event)) {
-      case 'none': return `${target}: ${what}.`;
+      case 'none': return `${about}${what}.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
-      case 'taken': return `${target} takes ${this.theirs(what)}.`;
+      case 'taken': return `${target} takes ${what}.`;
       case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;
       default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
     }
@@ -81,9 +89,6 @@ export class CombatPresenter {
   }
   // A thing by its name's article or owner ("the deeds of the held", "Davy's red coat", "your shortbow").
   private static readonly owned = /^(the|a|an|your) |\w['’]s /i;
-  // Of one of the company named, a thing called "your" is "the" ("Gytha gains 1 your shortbow": OR-9902), as where
-  // several are told together (ToldConsequences.owned).
-  private static theirs(what: string): string { return what.replace(/^your /i, 'the '); }
   // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
     const what = event.detail ?? '';
@@ -104,7 +109,7 @@ export class CombatPresenter {
   static got(event: { detail?: string; amount?: number }, target: string): { who: string; what: string } | undefined {
     const what = event.detail ?? '';
     if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
-    if (this.taken(event)) { return { who: target, what: this.theirs(what) }; }
+    if (this.taken(event)) { return { who: target, what }; }
     if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: Words.article(what.toLowerCase()) }; }
     return { who: target, what: this.counted(event) };
   }
@@ -160,17 +165,19 @@ export class CombatPresenter {
   // ability's name, never its id ("Krex learns true_sight": round 11, T).
   static learnt(events: readonly CombatEvent[], state: BattleState): string {
     const [first] = events, who = first && 'target' in first ? first.target : '';
-    const name = [...state.combatants, ...state.departed ?? []].find(f => f.id === who)?.name ?? who;
-    return `${name} learns ${Words.listed(events.flatMap(e => e.type === 'learn'
-      ? [Content.abilities.find(a => a.id === e.detail)?.name ?? e.detail] : []))}.`;
+    return SecondPerson.worded(`${this.called(state, who)} learns ${Words.listed(events.flatMap(e => e.type === 'learn'
+      ? [Content.abilities.find(a => a.id === e.detail)?.name ?? e.detail] : []))}.`);
   }
   // A line as the act's telling says it, made from its event as format makes the chronicle's (OR-5203): a blow with
   // what one of the company has left, its dice the chronicle's alone ("Wenna takes 7 slashing damage (8 HP left)."),
   // a foe's with nothing counted; a save said as resisted ("Bran resists (wisdom)."). Undefined where the telling says
   // the line as made.
   static retold(event: CombatEvent, state: BattleState): string | undefined {
-    const known = [...state.combatants, ...state.departed ?? []];
-    const target = 'target' in event ? known.find(f => f.id === event.target)?.name ?? event.target : '';
+    const said = this.saidAgain(event, state);
+    return said === undefined ? undefined : SecondPerson.worded(said);
+  }
+  private static saidAgain(event: CombatEvent, state: BattleState): string | undefined {
+    const target = 'target' in event ? this.called(state, event.target) : '';
     if (event.type === 'damage') {
       const type = event.damageType === 'true' ? '' : event.damageType ?? '';
       return `${target} takes ${event.amount} ${type} damage${this.foe(event, state) ? '' : ` (${event.hp} HP left)`}.`;
@@ -189,13 +196,16 @@ export class CombatPresenter {
   }
   // dice: whether a blow's rolls are said ("rolled 5, needed 14"): the chronicle's, not a scene's (see blows in
   // ActionFeedbackView: a flight had been told with them); rolls: whether a check's and a save's are (see undiced).
+  // Of the one who plays, "you", whoever else is in it by name (BattleState.you, SecondPerson).
   static format(event: CombatEvent, state: BattleState, dice = true, rolls = true): string {
-    const known = [...state.combatants, ...state.departed ?? []];
-    const actor = 'actor' in event ? known.find(f => f.id === event.actor)?.name ?? event.actor : '';
-    const target = 'target' in event ? known.find(f => f.id === event.target)?.name ?? event.target : '';
+    return SecondPerson.worded(this.formatted(event, state, dice, rolls));
+  }
+  private static formatted(event: CombatEvent, state: BattleState, dice: boolean, rolls: boolean): string {
+    const actor = 'actor' in event ? this.called(state, event.actor) : '';
+    const target = 'target' in event ? this.called(state, event.target) : '';
     switch (event.type) {
       case 'action': {
-        const name = state.combatants.find(f => f.id === event.command.actor)?.name ?? event.command.actor;
+        const name = this.called(state, event.command.actor);
         const ability = Content.abilities.find(a => a.id === event.command.ability)?.name ?? event.command.ability;
         if (event.source?.kind === 'trap') { return `${event.source.name ?? ability} triggers.`; }
         // A blow is told by its hit or miss, not as "uses Melee Attack" before it (register M19-121).
@@ -211,24 +221,28 @@ export class CombatPresenter {
       case 'intercept': return `${actor} steps in front of ${target}.`;
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}, ready to strike ${target} next turn.`;
-      case 'interrupt': return `${actor} loses the ${event.detail.toLowerCase()} it was gathering.`;
+      case 'interrupt': return `${actor} loses the ${event.detail.toLowerCase()} ${actor === SecondPerson.mark ? 'you were'
+        : 'it was'} gathering.`;
       case 'skip': return `${actor} cannot act.`;
-      case 'random': return `${actor} is not in their right mind, and does whatever comes first.`;
+      case 'random': return `${actor} is not in ${SecondPerson.whose(actor)} right mind, and does whatever comes first.`;
       case 'attack': return `${actor} ${event.success ? event.critical ? 'critically hits' : 'hits' : event.evaded
         ? 'is evaded by' : 'misses'} ${target}${dice ? ` (rolled ${event.die}, needed ${event.need})` : ''}.`;
       case 'flee': return event.success ? `${actor} gets away.` : `${actor} tries to get away, and cannot.`;
-      case 'initiative': return `Initiative: ${event.order.map(o => `${state.combatants.find(f => f.id === o.id)?.name ?? o.id}`
+      case 'initiative': return `Initiative: ${event.order.map(o => `${this.called(state, o.id)}`
         + ` ${o.roll}`).join(', ')}.`;
       // A foe's death save is nothing to the player ("the rat fails the death save … against 25": the owner, 8
       // November).
       case 'save': return event.kind === 'death' && this.foe(event, state) ? '' : this.save(event, target, rolls);
       case 'check': return this.check(event, actor, rolls);
-      case 'status': if (this.told(event.detail, 'begins')) { return this.told(event.detail, 'begins')!.replaceAll('{target}', target); }
+      case 'status': if (this.told(event.detail, 'begins')) { return this.of(this.told(event.detail, 'begins')!, target); }
         return `${target} gains ${event.detail} `
         + (event.clock === 'until-removed' ? 'until removed.' : event.clock === 'world-time'
           ? `for ${FictionalTime.duration(event.amount ?? 0)}.` : `for ${event.amount ?? 0} turns.`);
       case 'remove': return `${target} loses ${event.detail}.`;
-      case 'expire': return this.told(event.detail, 'ends')?.replaceAll('{target}', target) ?? `${target}'s ${event.detail} expires.`;
+      case 'expire': {
+        const ends = this.told(event.detail, 'ends');
+        return ends ? this.of(ends, target) : `${target}'s ${event.detail} expires.`;
+      }
       // One beaten in a bout to yielding gets up again, beaten (see Morale).
       case 'revive': return this.revived(event.detail, target, event.amount ?? 0);
       case 'gain': return this.gained(event, target);
@@ -242,7 +256,7 @@ export class CombatPresenter {
         event.outcome === 'goblins' ? event.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.' :
           event.outcome !== 'escaped' ? 'The fight ends with neither side the better.'
             : event.fled?.team === 'goblins'
-              ? `${state.combatants.find(f => f.id === event.fled!.actor)?.name ?? event.fled.actor} flees the fight.`
+              ? `${this.called(state, event.fled.actor)} flees the fight.`
               : 'You are clear of the fight.';
     }
   }

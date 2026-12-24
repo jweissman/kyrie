@@ -124,7 +124,7 @@ describe('The Long Man, the company', () => {
     const b = Dale.said(await Dale.act(s, '^Out to Merrow green', '^To the Hall yard'));
     expect(b).toContain('Bran walks round the cart once');
     const c = Dale.said(await Dale.act(s, '^To the crest'));
-    expect(c).toContain('Elen goes down on one knee by a stump');
+    expect(c).toContain('You go down on one knee by a stump');
     // Once: coming back to the font is not another remark.
     const d = Dale.said(await Dale.act(s, '^To the Hall yard', '^To Merrow green', '^Into the Chapel'));
     expect(d).not.toContain('lays a hand flat');

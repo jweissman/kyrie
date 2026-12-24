@@ -114,7 +114,7 @@ describe('Choice › Asked in turn', () => {
       await say(t, 'Say you are only passing through');
       const lines = said(t);
       // The roll first, as the talk tells it, then what she says back.
-      expect(lines[0]).toMatch(/^roll: Ama (makes|fails) the deception check/);
+      expect(lines[0]).toMatch(/^roll: You (make|fail) the deception check/);
       expect(lines.join(' ')).toContain(roll === 'pass' ? 'A boar runs there.' : 'and laughs');
       expect(roll === 'pass' ? t.journey.holds('knows', 'party', 't__runs_known')
         : t.journey.holds('t__doubted', 'party')).toBe(true);

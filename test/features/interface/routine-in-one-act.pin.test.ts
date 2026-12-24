@@ -41,11 +41,11 @@ describe('Interface › Routine in one act', () => {
     const before = t.session.campaign.history.length, done = await ask(r, { act: pile.id });
     // One act, which says who gathered it up, and each thing found once, all in one sentence (OR-8133).
     expect(t.session.campaign.history.length - before).toBe(1);
-    expect(done.scene.prose[0]).toBe('Odile gathers up what lies here.');
+    expect(done.scene.prose[0]).toBe('You gather up what lies here.');
     for (const thing of ['an antique compass', 'a broken crown', 'a coil of rope']) {
       expect(done.scene.prose.slice(1).filter(l => l.includes(thing)).length).toBe(1);
     }
-    expect(done.scene.prose.slice(1).filter(l => l.startsWith('Odile gathers ') && l.includes('a coil of rope')))
+    expect(done.scene.prose.slice(1).filter(l => l.startsWith('You gather ') && l.includes('a coil of rope')))
       .toHaveLength(1);
     const w = t.session.campaign.world, odile = w.related('memberOf').find(m => m.args[1] === 'party')!.args[0]!;
     expect(['compass', 'crown', 'coil'].map(id => w.one('ownedItem', `t__${id}`))).toEqual([odile, odile, odile]);

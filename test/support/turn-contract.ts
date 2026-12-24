@@ -5,11 +5,14 @@ import { CombatModel } from '../../src/ui/combat-model';
 import { RoundsTold } from '../../src/ui/rounds-told';
 import type { CombatController } from '../../src/session/command-carrier';
 import type { CombatEvent } from '../../src/model';
+import { FoeIntents } from '../../src/foe-intents';
+import { ToldYou } from './told-you';
 
 // The telling's contract for each turn of a fight, held at every question it asks (OR-10871, OR-10872; the impatient
 // presser of 28 December, impatient-presser-v3-4):
 // - a turn of the company's own is told, and is among what a phone says again where its eye is, first (P15: "Let Aled
 //   Hale fight this turn", and only the rat's two bites said of it; P130, Wenna's turn, and only the bear's blows);
+// - no line of it, a blow or what a foe means to do, names the one who plays, who is "you" (ToldYou, OR-10936);
 // - each who fell in an exchange is told to fall there (P54: one swing killed four bats, and one bat fell).
 export class TurnContract {
   static breaches(c: Campaign, battle: Battle): string[] {
@@ -20,7 +23,9 @@ export class TurnContract {
     const before = battle.previous ? told.length : 0;
     return [...!before && own.length < acts.length ? [`${acts.length} turns of the company's, ${own.length} told`] : [],
       ...own.length && fresh[0]?.text !== own.at(-1)!.text ? [`"${own.at(-1)!.text}" not said first on a phone`] : [],
-      ...this.fallen(battle.events, told)];
+      ...this.fallen(battle.events, told),
+      ...ToldYou.named(c, [...told, ...FoeIntents.lines(battle, BandNames.of(c)).map(text => ({ text }))])
+        .map(t => `"${t}" names the one who plays`)];
   }
   // A controller of a walk's, each question it is asked held to the contract first.
   static held(c: Campaign, how: CombatController, keep: (breach: string) => void): CombatController {
@@ -31,7 +36,7 @@ export class TurnContract {
   }
   private static fallen(events: readonly CombatEvent[], told: readonly { text: string }[]): string[] {
     const dead = new Set(events.flatMap(e => e.type === 'death' ? [e.actor] : [])).size;
-    const said = told.reduce((n, t) => n + (t.text.match(/\bfalls\b/g) ?? []).length, 0);
+    const said = told.reduce((n, t) => n + (t.text.match(/\bfalls\b|\bYou fall\b/g) ?? []).length, 0);
     return said < dead ? [`${dead} fell, ${said} told`] : [];
   }
 }

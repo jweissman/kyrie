@@ -803,9 +803,34 @@ Feature: Narration
 
   @OR-10936 @P1 @requirement
   Scenario: The one who plays is "you" in everything told outside speech, in company as alone
+    Spec: test/small/told-to-you.test.ts
+    In: the one who plays, told in company
+    Test: takes her own sister's cloak pin as "you", and a companion takes it by name
     Wanted: No telling outside speech names the one who plays or says whose their things are as though they were another
       ("Sibyl takes your sister's cloak-pin", of Sibyl's own sister): each is made of who acts, what they do, to whom and
       whose, and worded in one place, with a count of the tellings still turned after they are written, which only falls |
       the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+    Status: closed (28 Dec, you-1228) · measured: over the continuity census's six walks and lives, 3,124 lines told,
+      202 named the one who plays before and none after; 12 were turned after they were written, and none is
+      (SecondPerson.turn is gone). Whoever words a telling puts a mark where the one who plays stands, by their id, and
+      SecondPerson.worded says it once; the telling's contract and the fight's hold it at none (kind "named", ToldYou).
+      The rows and the fight's cards are apart (OR-10997, OR-10998)
+    When: M22-beta, Game
+
+  @OR-10997 @P1 @requirement
+  Scenario: A row that is about the one who plays says "you", as what it comes to does
+    Wanted: "Collect your sister's cloak pin for Sibyl", "Gather up what lies here, for Sibyl", "Light on Sibyl" and "Give
+      to Sibyl" are rows of a page whose telling answers "You take your sister's cloak pin". A row made of a rule's own
+      words (Requires a member in one of its places) is worded for the one who plays by the same structure: who it is for
+      said "for yourself" or not at all, a companion by name. Rows are found by their words in many specs and journeys,
+      and by players of the terminal, so this is its own slice | you-1228, after OR-10936 (DR-383)
+    Status: open (28 Dec)
+    When: M22-beta, Game
+
+  @OR-10998 @P2 @requirement
+  Scenario: The fight's tallies and cards say whether the one who plays is "you" or is named, in one way
+    Wanted: The told blows, what a foe means to do and what each gained say "you"; the order of the fight, the cards of
+      its two sides, the head of a turn ("Ulf's turn"), the arrow from a foe to whom it means to strike and what a fight cost ("Ulf 11 of 25") keep the
+      name, as a card is called by it. One choice for all of them, looked at on the page | you-1228, after OR-10936
     Status: open (28 Dec)
     When: M22-beta, Game

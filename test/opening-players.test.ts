@@ -553,7 +553,7 @@ describe("World › Wenna's knowledge, paced", () => {
 // - OR-10123: Aled, standing, stays at his mill in words that say so (he had been "laid by his mill");
 // - OR-10124: the toll-silver's half counted into the company's hand, the sack Aled's;
 // - OR-10125: the riders' word comes to the one who paid for their ride, and Wenna claims nothing the world keeps not;
-// - OR-10126: Garrick's wolves, twelve coin, kept among the aims; OR-10129: one of the company named gathers "the";
+// - OR-10126: Garrick's wolves, twelve coin, kept among the aims; OR-10129: what she gathers told to her;
 // and at every turn the telling's contract holds (ToldContract, OR-10066: a roll, a bargain). The life: ToldWalk.gytha.
 describe('the careful reader\'s third run, replayed', () => {
   it('tells the debt over the dark as the life begins', async () => {
@@ -565,8 +565,8 @@ describe('the careful reader\'s third run, replayed', () => {
     await played(['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
       ['Ask Wenna how to get out', 'pass'], 'Bank the fire', ['Take Kell as he steps off the ladder', 'pass'],
       'To the wheel-race cellar', 'Cut Aled Hale loose', 'Gather up what lies here');
-    // One of the company named gathers "the" things, never "your" (OR-10129).
-    expect([/Gytha gathers the \w/.test(j.latest), /gathers your/.test(j.latest)]).toEqual([true, false]);
+    // She is the one who plays: "you gather", never "Gytha gathers" (OR-10129, OR-10936).
+    expect([/You gather \w/.test(j.latest), /Gytha gathers/.test(j.latest)]).toEqual([true, false]);
     for (let n = 0; n < 12 && j.offers('Attack'); n++) { await played('Attack'); }
     await played('Take the iron bar off the wheel-shaft', 'Lever up the race-grating', 'Cut the bell-rope',
       'Lift the wheel-pit flags and dig', 'Up to the mill yard', ['Tell Morrow the silver lies', 'fail']);

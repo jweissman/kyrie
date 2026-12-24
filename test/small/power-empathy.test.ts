@@ -30,7 +30,7 @@ describe('Empathy, a telepath\'s power', () => {
     await t.play(read);
     expect(aud(t).state.mana).toBe(points - 1);
     expect(t.world.test({ kind: 'call', name: 'knows', args: ['party', 't__uneasy'] })).toBe(true);
-    expect(t.campaign.history.at(-1)!.response).toBe('Aud listens past the words. Tilda is uneasy about the ring under the bench.');
+    expect(t.campaign.history.at(-1)!.response).toBe('You listen past the words. Tilda is uneasy about the ring under the bench.');
     // Read once: it is known now, and asked after.
     expect(labels(t)).not.toContain(read);
     expect(labels(t)).toContain(ask);

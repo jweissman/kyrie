@@ -16,6 +16,7 @@ export class EntityIndex {
   private readonly order = new Map<string, number>();
   private readonly types = new Map<string, Entity[]>();
   private readonly exits = new Map<string, Entity[]>();
+  private readonly bodies = new Map<string, Entity>();
   // The entities called otherwise until something is known (a place by what it looks like), in the module's order.
   readonly aliased: Entity[] = [];
   // And those known by a role until they are known by name (a traveller with a pack), in the module's order.
@@ -28,12 +29,15 @@ export class EntityIndex {
       if (e.exit) { EntityIndex.add(this.exits, e.exit.origin, e); }
       if (e.alias) { this.aliased.push(e); }
       if (e.roles) { this.roled.push(e); }
+      if (e.creatureId && !this.bodies.has(e.creatureId)) { this.bodies.set(e.creatureId, e); }
     });
   }
   private static add(index: Map<string, Entity[]>, key: string, e: Entity) {
     const those = index.get(key);
     if (those) { those.push(e); } else { index.set(key, [e]); }
   }
+  // Whose body a creature is, the first the module has of it.
+  bodied(creature: string): Entity | undefined { return this.bodies.get(creature); }
   // The entities of a type, in the module's order.
   typed(type: string): readonly Entity[] { return this.types.get(type) ?? []; }
   // The ways out of a place (entities with an exit from it), in the module's order.

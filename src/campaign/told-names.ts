@@ -2,6 +2,7 @@ import { ActionParts, type Operator } from 'kyr-lang';
 import { Interruption, type BrokenBy } from './interruption';
 import { CommandResolutions } from './command-resolution';
 import type { Campaign } from './campaign';
+import { Membership } from './membership';
 
 // The places a command's telling named, kept with it in the history (CampaignEvent.places): the lead it gave, by the
 // entity its words were written with ({region__s1_taproom}), never by finding a name in its words. Its act's words (a
@@ -11,11 +12,12 @@ import type { Campaign } from './campaign';
 // the market led there.
 export class ToldNames {
   static act(campaign: Campaign, action: Operator, success: boolean) {
-    const { world, playerActor } = campaign;
+    const { world, playerActor } = campaign, you = Membership.you(campaign);
     if (!success && action.resolve?.name === 'expose' && !action.otherwise) {
-      return { response: CommandResolutions.downed(action, world), places: [], names: [] };
+      return { response: CommandResolutions.downed(action, world, you), places: [], names: [] };
     }
-    return ActionParts.account(action, success, world, Interruption.dark(world, playerActor));
+    return ActionParts.account(action, success, world, { dark: Interruption.dark(world, playerActor),
+      ...you ? { you } : {} });
   }
   static response(response: string | undefined, places: string[], interrupted: BrokenBy | undefined,
     deferred: boolean) {

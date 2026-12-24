@@ -18,12 +18,12 @@ describe('a torch burning out', () => {
     const dark = await start(adit(true));
     await dark.perform('light_item(t__party_1__torch)');
     await dark.perform('wait_hour');
-    expect((dark.leaf.exchange?.lines ?? []).map(l => l.text)).toContain('Ama’s torch gutters out.');
+    expect((dark.leaf.exchange?.lines ?? []).map(l => l.text)).toContain('Your torch gutters out.');
     expect(dark.screen.dark).toBe(true);
     const lit = await start(adit(false));
     await lit.perform('light_item(t__party_1__torch)');
     await lit.perform('wait_hour');
-    expect((lit.leaf.exchange?.lines ?? []).map(l => l.text)).not.toContain('Ama’s torch gutters out.');
+    expect((lit.leaf.exchange?.lines ?? []).map(l => l.text)).not.toContain('Your torch gutters out.');
   });
   // A search the light gives out on is not made, and says so: review A's search of the rats' nest had told nothing at
   // all as the torch guttered (T48: T24-17); it can be made again by a light.

@@ -369,7 +369,7 @@ export class ActionFeedbackView {
   static downed(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): { downed?: string[] } {
     if (!event.combat.some(e => e.type === 'end')) { return {}; }
     const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
-    return fallen.length ? { downed: fallen.map(p => p.name) } : {};
+    return fallen.length ? { downed: fallen.map(p => LineMoments.fell(after, p)) } : {};
   }
   // Of several fights in one command, the last's place among its ends (see bout).
   private static bout(event: CampaignEvent): { bout?: number } {
@@ -386,7 +386,7 @@ export class ActionFeedbackView {
       ? 'Your opponent flees, and the ground is yours.' : 'You are clear of the fight.'
       : ended.outcome === 'goblins' ? ended.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.'
         : 'The fight ends with neither side the better.'}`
-      + `${fallen.length ? ` ${fallen.map(p => p.name).join(', ')} ${fallen.length === 1 ? 'is' : 'are'} down.` : ''}`;
+      + `${fallen.length ? ` ${Narration.downed(fallen.map(p => LineMoments.fell(after, p)))}` : ''}`;
   }
   // What was learned from words said in the moment (a rule that says and teaches): those words stand for it, and the
   // fact's own text is the journal's (the page read the fact before the rule's words: the register's NAR-10).

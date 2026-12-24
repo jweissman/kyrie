@@ -248,8 +248,8 @@ export class Campaign implements WatchHost {
   }
   plan(moduleId?: string) { return CampaignPlan.plan(this, moduleId); }
   encounterBattle(actionId: string, assault = false): Battle {
-    const { seed, participants, options } = this.encounterOf(actionId, assault);
-    return Battle.encounter(this.creatures, participants, { seed, ...options });
+    const { seed, participants, options } = this.encounterOf(actionId, assault), you = this.partyIds[0];
+    return Object.assign(Battle.encounter(this.creatures, participants, { seed, ...options }), { you });
   }
   encounterOf(actionId: string, assault = false): Encounter {
     const action = this.operator(actionId);

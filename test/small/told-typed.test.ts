@@ -102,7 +102,7 @@ describe('what came of an act, typed', () => {
   it('gives a roll its die and need, and the page draws the die from them', async () => {
     const t = await Gate.plead('fail');
     const roll = t.leaf.exchange!.lines.find(l => l.kind === 'roll');
-    expect(roll?.roll).toMatchObject({ who: 'Aud', what: 'persuasion', kind: 'check', made: false });
+    expect(roll?.roll).toMatchObject({ who: 'you', what: 'persuasion', kind: 'check', made: false });
     const html = renderToStaticMarkup(createElement(Told.Happened, { exchange: t.leaf.exchange!, looked: true }));
     expect(html).toContain('class="roll throw missed"');
     // Words alone are not a roll: the same exchange with its fields gone draws the sentence, not the die.

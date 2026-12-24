@@ -1,5 +1,5 @@
 import type { CreatureStore } from '../creature-store';
-import { ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type Module, type Operator, type World } from 'kyr-lang';
 import type { CampaignActor } from './definition';
 
 export interface LiveCache { base: CampaignActor[]; key: string; actors: CampaignActor[] }
@@ -10,6 +10,11 @@ interface Current { partyIds: string[]; inhabitants: Record<string, string[]>; e
 // moves their creatures into it, and their own group is left empty. Until anyone joins, the actors are the
 // definition's own, so nothing that caches on them is disturbed.
 export class Membership {
+  // The one who plays, as the world has them: whose body the company's first is.
+  static you(of: { module: Pick<Module, 'entities'>; partyIds?: readonly string[] }): string | undefined {
+    const first = of.partyIds?.[0];
+    return first === undefined ? undefined : EntityIndex.of(of.module.entities).bodied(first)?.id;
+  }
   // The members who represent a group, including those currently with the company.
   static references(world: World, group: string): string[] {
     return [...world.relatedTo('memberOf', group), ...world.relatedTo('joinedAs', group)].map(f => f.args[0]!);
