@@ -40,13 +40,17 @@ describe('Interface › The crystal ball', () => {
       engine: { request: () => Promise.resolve({ build: { commit: 'c', stamp: 's' }, save: { checkpoint: 1, kept: 1 } }) },
       setState(s: object) { Object.assign((this as unknown as { state: object }).state, s); } } as unknown as
       ReaderApp & { state: { phase: string } };
-    const g = globalThis as Record<string, unknown>;
-    Object.assign(g, { innerWidth: g.innerWidth ?? 390, innerHeight: g.innerHeight ?? 800,
-      devicePixelRatio: g.devicePixelRatio ?? 1 });
+    // A window's size for the ball's report, put away after: left standing, it had told the next spec of the same
+    // process that it was in a browser.
+    const g = globalThis as Record<string, unknown>, sized = { innerWidth: 390, innerHeight: 800, devicePixelRatio: 1 };
+    const lent = Object.keys(sized).filter(k => !(k in g));
+    lent.forEach(k => { g[k] = sized[k as keyof typeof sized]; });
     g.navigator ??= { userAgent: 'test' };
-    PageBall.open(app);
-    await new Promise(r => setTimeout(r, 0));
-    expect(app.state.phase).toBe('ball');
+    try {
+      PageBall.open(app);
+      await new Promise(r => setTimeout(r, 0));
+      expect(app.state.phase).toBe('ball');
+    } finally { lent.forEach(k => { delete g[k]; }); }
     const page = BeginMenu.page(app);
     PageActs.send(app, back(page).act);
     expect(app.state.phase).toBe('options');
