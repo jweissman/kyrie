@@ -113,7 +113,8 @@ export class PlaceQuestion {
     const says = opener.focus ?? thing?.about ?? thing?.note;
     // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
-    const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
+    const first = all.filter(c => this.staked(c) || !!c.cast && all.some(o => this.staked(o) && this.same(o, c)));
+    const rows = [...first, ...all.filter(c => !first.includes(c))];
     // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
     // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
     // page, never a control beside it.
@@ -124,6 +125,11 @@ export class PlaceQuestion {
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
     return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
       ...says ? { says: this.unsaid(frame, says) } : {} });
+  }
+  private static staked(c: Choice): boolean { return !!c.grave || !!c.risk; }
+  // One act done by hand and with a spell cast for it, which stand side by side.
+  private static same(o: Choice, c: Choice): boolean {
+    return !o.cast && o.does === c.does && JSON.stringify(o.binds) === JSON.stringify(c.binds);
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';

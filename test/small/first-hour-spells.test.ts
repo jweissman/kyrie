@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { FirstSpells } from '../../src/creation/first-spells';
 import { Canon } from '../../src/canon/canon';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import type { Frame } from '../../src/creation/protocol';
 import { Doable, type Row } from '../../src/presentation/doable';
 
 // What a caster of the first level knows answers what a first hour asks (OR-11120, DR-395): twelve lives of a mage, a
@@ -82,6 +85,11 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
   it('a hand for locks may try the catch, and the spell is offered beside it where the hand may well fail', async () => {
     const t = await as('bard', undefined, 'thief'), felt = live(t, /feel along the lid/i);
     expect([...new Set(felt)]).toEqual(['Edric', 'you cast Detect Secret Doors · 1st-level slot']);
+    // Side by side, on the first page of what the casket asks, the try that may fail and the spell that does not.
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const asked = PlaceQuestion.asking({ ...frame, menu: MenuTree.kept(frame) }, 't__casket#look')!.rows.slice(0, 2);
+    expect(asked.map(r => [/^Feel along/.test(r.label), r.cast?.split(' · ')[0]]))
+      .toEqual([[true, undefined], [true, 'you cast Detect Secret Doors']]);
   });
   it('a transmuter stands tall enough for what is too heavy', async () => {
     const t = await as('mage', 'transmuter');
