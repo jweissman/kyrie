@@ -31,11 +31,11 @@ called closed.
 
 | Row | Condition | Stream | Acceptance | State |
 |---|---|---|---|---|
-| OR-7614 | 1, 3 | speed | An ordinary act's settled p95 under 300 ms at both sizes, asserted on CI | open |
-| OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | open |
-| OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | open |
-| OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | open |
-| OR-9665 | 1 | speed | The engine's held heap under a budget, or its largest holders named | open |
+| OR-7614 | 1, 3 | speed | An ordinary act's settled p95 under 300 ms at both sizes, asserted on CI | met: 214 to 268 ms over three browser runs at two sizes, scaled to the usual runner, asserted by test/input-answered-browser |
+| OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | met: the slowest of the first three ways 236 to 270 ms, asserted there |
+| OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | met; the wait that is left is OR-10800 |
+| OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | met: the world drawn in the page about 5.8 s, from 6.5; a world made ahead answers a first press inside 1.5 s; what is left is OR-10800 |
+| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | open |
 | OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | open |
 | OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | open |
 | OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
