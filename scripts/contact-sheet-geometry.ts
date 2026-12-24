@@ -18,21 +18,24 @@ import { Pressable } from '../test/support/pressable';
 // the owner's playtest, 12 December, night, OR-8367);
 // stray: a thing that can be pressed anywhere but the menu or the rail, whatever it is drawn as, but what is named with
 // why (Pressable; the owner, 13 December: the character sheet drew "quasi-menu rows" of its own, OR-8545);
+// cut: a line of text cut across its height by its own box with nothing to say there is more (OR-9801: the character's
+// aims had ended on half a line);
 // wrap: a row's words drawn on more than one line (the owner's playtest, 13 December, OR-8558: a title on two lines
 // unreadable on a client narrower than the page);
 // height: rows of one menu (one list) of unequal height (OR-8485: a subtitle broken onto two lines had made its row
 // taller than the others), a quiet control or move among them apart.
 // The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
 // its touches are.
-export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'stray' | 'wrap' | 'height';
+export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'stray' | 'cut' | 'wrap' | 'height';
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
 // node: a line's text node, by its order in the page (its own line boxes never one over another).
+// cut: a line shown in part, nothing saying there is more (GeometryKit.cut).
 // stray: to be pressed outside the menu and the rail, and named nowhere (Pressable).
 // row: drawn as a menu row (.choice-row); menu: the list it stands in, by its order in the page (a quiet control none).
 // title: a line of a row's words (.choice-row > .row-label). tall: a row's whole height, unclipped (a row cut by the
 // frame's foot or a scroller is its own height still: its clipped box had read as a row of another height).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string; node?: number; row?: true; stray?: true; menu?: number; title?: true; tall?: number }
+  text?: string; node?: number; cut?: true; row?: true; stray?: true; menu?: number; title?: true; tall?: number }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -72,6 +75,7 @@ export class SheetGeometry {
       if (a.row && !SheetGeometry.rowed.includes(a.slot)) {
         SheetGeometry.say(found, { kind: 'row', slots: [a.slot], where: SheetGeometry.named(a) });
       }
+      if (a.cut) { SheetGeometry.say(found, { kind: 'cut', slots: [a.slot], where: SheetGeometry.named(a) }); }
       if (a.stray) { SheetGeometry.say(found, { kind: 'stray', slots: [a.slot], where: SheetGeometry.named(a) }); }
     }
     SheetGeometry.rows(m.pieces, found);
@@ -146,7 +150,10 @@ export class SheetGeometry {
       const title = !!el.closest('.choice-row > .row-label');
       for (const r of range.getClientRects()) {
         const p = r.width >= 2 && r.height >= 2 ? kit.piece(el, 'text', r, text.slice(0, 40)) : undefined;
-        if (p) { out.push({ ...p, node: nodes, ...title ? { title: true as const } : {} }); }
+        if (p) {
+          out.push({ ...p, node: nodes, ...title ? { title: true as const } : {},
+            ...kit.cut(el, r, p.rect) ? { cut: true as const } : {} });
+        }
       }
     }
     return out;
