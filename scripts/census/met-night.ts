@@ -48,10 +48,13 @@ export class MetNight {
     const over = this.falling.filter(k => now[k]! > (kept[k] ?? Infinity) * (1 + this.slack));
     return [...out, ...over].map(k => `${k}: ${now[k]}, kept ${kept[k]}`);
   }
-  // What the skills asked for in vain were, by how many places asked.
-  static asked(lives: readonly Life[]): [string, number][] {
+  // What the skills asked for in vain were, by how many places asked; and what led lives back over their own ground,
+  // by the reason the page gave, by how many moves.
+  static asked(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.asked)); }
+  static crossed(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.crossed)); }
+  private static summed(of: readonly Record<string, number>[]): [string, number][] {
     const sum = new Map<string, number>();
-    for (const l of lives) { for (const [k, n] of Object.entries(l.asked)) { sum.set(k, (sum.get(k) ?? 0) + n); } }
+    for (const [k, n] of of.flatMap(r => Object.entries(r))) { sum.set(k, (sum.get(k) ?? 0) + n); }
     return [...sum].sort((a, b) => b[1] - a[1]);
   }
   // Placed in the world by the catalogue's own reading, and met by none of these lives.
@@ -64,6 +67,9 @@ export class MetNight {
     const { things, spells } = this.unmet(lives);
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
+      `Led back over their own ground by: ${this.crossed(lives).map(([k, n]) => `${k} ${n}`).join(', ')}.`, '',
+      ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back${l.stopped
+        ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',
       `Placed and met by none: ${things.length} things (${things.join(', ')}).`, '',
