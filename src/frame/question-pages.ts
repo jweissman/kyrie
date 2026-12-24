@@ -5,6 +5,8 @@ export interface Group { label: string; at: number }
 // A page of the question: its rows, the pages see more and Back turn to (none where there is none), and see more's
 // words.
 export interface Page { rows: Choice[]; label: string; groups?: Group[] }
+// The pages of a question, and how many of them each counted row of the first turns to, in order after it.
+export interface Paged { pages: Page[]; counted: number[] }
 
 // A question's rows cut into its pages (doc/design/menu-items.md rules 2 and 3): three acts a page after the first, its
 // fourth place the way back's. The place's question lays its rest out by these (PlaceQuestion).

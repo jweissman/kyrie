@@ -5,7 +5,7 @@ import { ChoiceWords } from '../presentation/choice-words';
 import { SceneModel, type SceneSubject } from '../presentation/scene';
 import type { MenuNode } from './menu-tree';
 import type { Laid } from './onward-rows';
-import { QuestionPages, type Page } from './question-pages';
+import { QuestionPages, type Page, type Paged } from './question-pages';
 
 type Lit = Pick<Frame, 'screen' | 'leaf'>;
 // What the page is laid by: its room, the way back, the gold's rows among the four, and the company's own rows.
@@ -26,13 +26,19 @@ export class DangerRows {
   // The question's pages, those its counted rows turn to right after the four, each kind of them a run of its own
   // (runs: what can be done about a danger here, the ways on), and how many pages each run has, the rest being a lens
   // away; in the pitch dark, where none is drawn, all of them one run, turned to by More….
-  static paged(frame: Lit, pages: Page[], runs: Page[][]): { pages: Page[]; counted: number[] } {
+  static paged(frame: Lit, pages: Page[], runs: Page[][], came: Choice | undefined): Paged {
     const [first, ...rest] = pages, on = runs.flat();
     if (!this.unlit(frame) || !first!.rows.some(r => r.command === this.more.command)) {
       return { pages: [first!, ...on, ...rest], counted: runs.map(r => r.length) };
     }
     const all = QuestionPages.recounted([...on, ...rest]);
-    return { pages: [first!, ...all], counted: [all.length] };
+    return { pages: [{ ...first!, rows: this.last(first!.rows, came) }, ...all], counted: [all.length] };
+  }
+  // More… after everything done here, before the way back alone.
+  private static last(rows: Choice[], came: Choice | undefined): Choice[] {
+    const more = rows.filter(r => r.id === this.more.id), back = more.length
+      ? rows.filter(r => !!came && r.command === came.command) : [];
+    return [...rows.filter(r => !more.includes(r) && !back.includes(r)), ...more, ...back];
   }
   // Whether no lens is drawn to hold what the first page has not room for: in the pitch dark (Surfaces.rail, OR-2321).
   private static unlit(frame: Lit): boolean {
@@ -74,8 +80,8 @@ export class DangerRows {
     const rest = [...at.bumped, ...at.kept].filter(c => !mine.includes(c));
     if (!this.unlit(frame) || p.four.length + rest.length <= p.room
       || !this.seats(p) && !this.gives(p)) { return at; }
-    const last = p.four.at(-1), end = p.four.length - Number(!!last && last.command === p.came?.command);
-    return { ...at, four: [...p.four.slice(0, end), this.more, ...p.four.slice(end)], bumped: [...p.put, ...at.bumped],
+    const back = p.four.findIndex(c => !!p.came && c.command === p.came.command), end = back < 0 ? p.four.length : back;
+    return { ...at, four: this.last([...p.four, this.more], p.came), bumped: [...p.put, ...at.bumped],
       promoted: p.put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
   }
   private static readonly more: Choice = { id: 'place:more', label: 'More…', tone: 'way', command: 'focus:page:1' };

@@ -401,6 +401,9 @@ export class MechanicsText {
     [/floor\(#castingLevel \/ 2\)/g, 'half the caster level']];
   static readonly references: Record<string, string> = { bonusSpellDC: 'the caster\'s spell bonus', level: 'level',
     str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+  private static terms(e: Expression): Expression[] {
+    return e.kind === 'operation' && e.operator === '+' ? e.args.flatMap(a => this.terms(a)) : [e];
+  }
   private static format(e: Expression): string {
     switch (e.kind) {
       case 'value': return String(e.value);
@@ -410,8 +413,10 @@ export class MechanicsText {
       case 'operation': {
         const args = e.args.map(a => this.format(a));
         if (e.operator === '+') {
-          const [dice, rest] = [args.filter((_, i) => e.args[i]!.kind === 'dice'), args.filter((_, i) => e.args[i]!.kind !== 'dice')];
-          return [...dice, ...rest].join(' + ').replace(/\+ -/g, '− ');
+          // The dice first, the figures added up (a monk's kick had read "1d4 + 1 + 1").
+          const terms = this.terms(e), sum = terms.reduce((n, t) => t.kind === 'value' ? n + Number(t.value) : n, 0);
+          const said = [...terms.filter(t => t.kind === 'dice'), ...terms.filter(t => t.kind !== 'dice' && t.kind !== 'value')];
+          return [...said.map(t => this.format(t)), ...sum || !said.length ? [String(sum)] : []].join(' + ').replace(/\+ -/g, '− ');
         }
         if (['-', '*', '/'].includes(e.operator)) { return args.join(` ${e.operator === '*' ? '×' : e.operator} `); }
         return this.preview.explain(e).text;
