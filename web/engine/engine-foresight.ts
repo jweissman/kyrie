@@ -51,7 +51,7 @@ export class EngineForesight {
     return setting;
   }
   // What a life is told that takes a perk with an opening of its own (StockOpenings.perks), where the country offers
-  // that perk; none where it offers none (the reference game asks for no perk).
+  // that perk; none where it offers none.
   private static async begun({ origins, offers }: Setting): Promise<Setting['begun']> {
     const open = Object.entries(StockOpenings.perks)
       .filter(([perk]) => origins && (offers?.perks?.includes(perk) ?? true));
