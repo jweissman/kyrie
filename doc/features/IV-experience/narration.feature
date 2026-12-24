@@ -373,6 +373,15 @@ Feature: Narration
     In: the opening's meeting
     Test: is drawn on the painted page as prose and its answers, no portrait or name set over it
 
+  @OR-11152 @P2 @defect
+  Scenario: What came of the answer on the road leaves the way on in view
+    Spec: test/small/opening-meeting-prose.test.ts
+    In: the opening's meeting
+    Test: told out: of a fight it came to, what the world says of it alone; of anything else, its own telling
+    Status: closed (28 Dec): after the fight with the robbers on the road the page told every blow again, a paragraph each,
+      and its one row stood 739 px down in a window of 650 (the browser lane's painted hour, on whichever new life drew
+      the robbers); the engine now says which lines tell it, for both clients (OpeningQuestion.came)
+
   @OR-6082 @P3 @direction
   Scenario: The story's prism, the one exception to the Atlas's colours
     Wanted: The story's prism, the one exception to the Atlas's colours: a still, low-chroma hue circle on a legend's

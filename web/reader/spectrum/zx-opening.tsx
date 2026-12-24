@@ -4,6 +4,7 @@ import { Shell } from '../shell';
 import type { ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
+import { OpeningQuestion } from '../../../src/frame/opening-question';
 
 // A new game's opening in the Spectrum's page template (OR-2222): the way in's painting, filtered; the chapter at the
 // head; one paragraph at a time, the engine's one way on as its one row (Told.on); whoever is met on the road, told
@@ -28,9 +29,7 @@ export class ZxOpening {
       return { ...base, ...picture, id: 'opening:meeting', lines: [{ text: ZxPages.plain(met.text) }],
         rows: rows.map(c => ({ id: c.command!, label: ZxPages.plain(c.label), go: () => PrologueStage.answer(app, c) })) };
     }
-    const exchange = s.pending ? undefined : s.frame?.leaf.exchange, lines = exchange?.lines ?? [];
-    const telling = lines.some(l => l.kind === 'telling' || l.kind === 'speech');
-    const said = lines.filter(l => l.kind !== 'roll' && !(telling && l.kind === 'change'));
+    const said = OpeningQuestion.came(s.pending ? [] : s.frame?.leaf.exchange?.lines ?? []);
     return { ...base, ...picture, id: 'opening:after', rows: s.pending ? [] : [on], lit: 0,
       ...s.pending ? { busy: ZxPages.plain(s.pending.said) } : {},
       lines: said.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })) };

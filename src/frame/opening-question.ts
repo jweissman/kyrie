@@ -1,6 +1,7 @@
 import type { Choice } from '../presentation/choice-list';
 import type { Focus } from '../session/focus';
 import { Focusing } from '../session/focus';
+import type { ExchangeLine } from '../presentation/narrator';
 import type { Told } from '../presentation/prologue';
 
 // A new game's opening, asked page by page by the engine (OR-2412): the page of it up, from the session's focus (each
@@ -24,5 +25,14 @@ export class OpeningQuestion {
     if (answered) { return { kind: 'after' }; }
     if (at < n) { return { kind: 'beat', at, last: at === n - 1 && !told.meeting }; }
     return told.meeting && at === n ? { kind: 'meeting' } : { kind: 'after' };
+  }
+  // What came of the answer, as every client tells it: the act's own telling, never a die, nor the state it left told
+  // after it; and where it came to a fight, which had its own pages, what the world says of it alone (OR-11152: every
+  // blow told again, a paragraph each, had put the way on under a laptop's window, 739 px down in 650).
+  static came(lines: readonly ExchangeLine[]): ExchangeLine[] {
+    const told = lines.some(l => l.kind === 'telling' || l.kind === 'speech');
+    const said = lines.filter(l => l.kind !== 'roll' && !(told && l.kind === 'change'));
+    const after = lines.some(l => l.concluded) ? said.filter(l => l.kind !== 'fight') : said;
+    return after.length ? after : said.filter(l => l.kind !== 'fight' || l.concluded);
   }
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Prologue, type Meeting, type Told } from '../../src/presentation/prologue';
+import type { ExchangeLine } from '../../src/presentation/narrator';
 import { OpeningQuestion } from '../../src/frame/opening-question';
 import { PrologueStage } from '../../web/reader/stage/prologue-stage';
 import { ZxOpening } from '../../web/reader/spectrum/zx-opening';
@@ -51,5 +52,16 @@ describe('the opening\'s meeting', () => {
     expect(parts.title).toBeUndefined();
     expect(JSON.stringify(parts.picture ?? {})).toContain('way-in');
     expect(parts.rows?.map(r => r.label)).toEqual(['Stand up to the robbers', 'Leave the pedlar to them']);
+  });
+  // The way on had stood 739 px down in a window of 650 (OR-11152): the fight's blows told again above it.
+  it('told out: of a fight it came to, what the world says of it alone; of anything else, its own telling', () => {
+    const line = (text: string, kind: ExchangeLine['kind'], o: Partial<ExchangeLine> = {}): ExchangeLine => ({ text, kind, ...o });
+    const blow = line('You hit the bigger robber, for 6.', 'fight'), won = line('The fight is won.', 'fight', { concluded: true });
+    const run = line('The two of them break and run over the field.', 'event');
+    const said = (...lines: ExchangeLine[]) => OpeningQuestion.came(lines).map(l => l.text);
+    expect(said(blow, blow, won, run)).toEqual([run.text]);
+    expect(said(blow, won)).toEqual([won.text]);
+    expect(said(line('17, needed 9', 'roll'), line('The cart comes out of the ditch.', 'telling'), line('The cart is on the road.', 'change')))
+      .toEqual(['The cart comes out of the ditch.']);
   });
 });
