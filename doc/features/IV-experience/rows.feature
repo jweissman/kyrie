@@ -1237,14 +1237,27 @@ Feature: Rows, lenses and the frame
   @OR-8546 @P1 @defect
   Scenario: The Options page rethought whole
     Wanted: The Options page is miserable on mono, worse on the Spectrum: it does not work and is deeply unpleasant. Acceptance: an engine page with no more than four promoted rows, its settings said plainly, seen on mono at 1280 and 390 and on the Spectrum, the owner's verdict asked | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/options-rows.test.ts
+    In: the options page
+    Test: is four rows at most on every page of it, in both dresses, each setting said as it is now on the first
+    Status: closed (28 Dec, defects-1228): test/small/options-rows. Options is a page of the engine's, four rows at
+      most on each of its pages, Back the last of them; its first page says each setting as it is now, and the page,
+      the dice, saves and reports are a page each. Looked at on contact sheets at 1280 and 390 on mono and on the
+      Spectrum; the owner's verdict is asked in the hand-over, and no row waits on it (AGENTS.md: no gate waits on a
+      human) · before: open (13 Dec)
     How: a design pass with contact sheets before and after; Options as an engine page (Every screen is an engine page)
     When: M22-beta, Game
 
   @OR-8548 @P1 @defect
   Scenario: The Spectrum shows all its options at once, under one line or none
     Wanted: On the Spectrum, Options needs every option seen at once; its header takes two rows (one is enough, none better); the menu is fixed hard to the bottom (it would float a little above it); and far more than four menu rows are shown, against the basic principle. Acceptance: no Spectrum page over four promoted rows; Options one list on one screen; a one-line header or none | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/options-rows.test.ts
+    In: the options page
+    Test: is one list on one of the Spectrum's screens, under its name alone, its menu a cell over the foot
+    Status: closed (28 Dec, defects-1228): test/small/options-rows. No Spectrum page draws over four rows, More… and
+      Back counted; its Options is one list on one screen, every option of the page seen at once; its header is one
+      line, its name, or none, and the bright band above it goes where there is nothing to say; the menu stands a
+      cell over the foot · before: open (13 Dec)
     How: the Spectrum's frame (ZxFrame) and its Options page; the four-row census extended to the Spectrum's frames
     When: M22-beta, Game
 
