@@ -9,7 +9,7 @@ Module world_services "Lodging, goods and camping" {
   // as a guest once: the next bed and supper are on the house. (Not "guest": an adventure of its own may say that.)
   Relation onTheHouse(group, group).
   Action take_lodging(actor: group, host: group, service: service, site: place) "Take {service} from {host}" {
-    Description "A night under a roof: the company wakes rested, mended and fed, the fallen too.".
+    Description "The company wakes rested, mended and fed, the fallen too.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
       and serviceOf(service, lodging) and quantity(actor, gold) >= fee(service).
@@ -20,7 +20,7 @@ Module world_services "Lodging, goods and camping" {
     Result "You eat what is put in front of you, and sleep long, under a roof.".
   }
   Action take_lodging_guest(actor: group, host: group, service: service, site: place) "Take {service} from {host}, on the house" {
-    Description "A night under a roof: the company wakes rested, mended and fed, the fallen too.".
+    Description "The company wakes rested, mended and fed, the fallen too.".
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and onTheHouse(host, actor) and offers(host, service) and serviceOf(service, lodging).
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
@@ -103,7 +103,7 @@ Module world_services "Lodging, goods and camping" {
   // night's vigil: the companion comes back weak, with half their health, and what killed them gone.
   Action take_raising(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to raise {lost} from the dead" {
     Speaker healer.
-    Description "A night's vigil at the shrine, and its price. They come back with half their health.".
+    Description "A night's vigil. They come back with half their health.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, raising)
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
@@ -115,7 +115,7 @@ Module world_services "Lodging, goods and camping" {
   // shrine: an hour's prayer, for a price; nothing else gives them back.
   Action take_restoration(actor: group, healer: group, service: service, lost: member, site: place) "Ask {healer} to restore {lost}" {
     Speaker healer.
-    Description "An hour's prayer at the shrine, and its price. Every level the dead took comes back.".
+    Description "An hour's prayer. Every level the dead took comes back.".
     Requires able(actor) and able(healer) and distinct(actor, healer) and at(actor, site) and at(healer, site)
       and not refusesService(healer, actor) and offers(healer, service) and serviceOf(service, restoring)
       and memberOf(lost, actor) and levelDrained(lost) and quantity(actor, gold) >= fee(service).
@@ -141,7 +141,7 @@ Module world_services "Lodging, goods and camping" {
   Query haggleable(m: group, site: place) means (soldBy(?w, m) and forSale(?w) and at(?w, site) and price(?w) > 1)
     or (sells(m, ?g) and quantity(m, ?g) >= 1 and goodsPrice(m, ?g) > 1).
   Action haggle_wares(actor: group, merchant: group, site: place) "Haggle with {merchant}" {
-    Description "Argue for a better price on everything they sell, and be heard or not.".
+    Description "A better price on everything they sell, or none.".
     Requires able(actor) and at(actor, site) and able(merchant) and at(merchant, site) and distinct(actor, merchant)
       and not refusesService(merchant, actor) and haggleable(merchant, site) and not haggledWith(merchant, actor).
     Time 3 minutes.

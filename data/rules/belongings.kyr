@@ -141,7 +141,7 @@ Module belongings "What the company carries" {
   }
   Action put_in(actor: group, cargo: item, carrier: member, box: thing, site: place) "Put {cargo} in {box}" {
     Time 1 minute.
-    Description "Set it in, on or into the thing, where it stays until someone takes it out.".
+    Description "It stays there until someone takes it out.".
     Requires able(actor) and at(actor, site) and at(box, site) and receptacle(box) and not shut(box)
       and noticed(box, actor) and not benighted(actor)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(cargo, carrier).
@@ -200,7 +200,7 @@ Module belongings "What the company carries" {
   // not, and is the company's meal: one act for it, not a "Use … on" beside an "Eat" (the adit's bait-bag had both).
   Relation food(itemkind).
   Action eat_item(actor: group, dose: item, form: itemkind, eater: member) "Eat {dose}" {
-    Description "Eaten now, it is the company's meal: hunger lifts, and no ration is eaten for a day. It mends no wound.".
+    Description "The company's meal: hunger lifts, and no ration is eaten for a day. It mends no wound.".
     Time 5 minutes.
     Requires able(actor) and memberOf(eater, actor) and awake(eater) and ownedItem(dose, eater) and itemKind(dose, form)
       and food(form).
@@ -256,7 +256,7 @@ Module belongings "What the company carries" {
   }
   Action give(actor: group, gift: item, form: itemkind, carrier: member, recipient: group, site: place) "Give {gift} to {recipient}" {
     Time 1 minute.
-    Description "Hand it to someone who will take it. What they do with it is theirs to decide.".
+    Description "What they do with it is theirs to decide.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
       and wants(recipient, form) and not valuable(form).
@@ -268,7 +268,7 @@ Module belongings "What the company carries" {
   // handed over on one touch).
   Action give_valuable(actor: group, gift: item, form: itemkind, carrier: member, recipient: group, site: place) "Give {gift} to {recipient}" {
     Time 1 minute.
-    Description "Hand it to someone who will take it. What they do with it is theirs to decide.".
+    Description "What they do with it is theirs to decide.".
     Grave "Once it is given it is theirs, and you will not have it back.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
@@ -280,7 +280,7 @@ Module belongings "What the company carries" {
   // What was taken in front of its owner can be handed back: they will not forget it, but they need not fight for it.
   Action give_back(actor: group, gift: item, carrier: member, owner: group, site: place) "Give {gift} back to {owner}" {
     Time 1 minute.
-    Description "Hand back what is theirs. They will remember it was taken; they need not fight you for it.".
+    Description "They will remember it was taken; they need not fight you for it.".
     Requires able(actor) and at(actor, site) and able(owner) and at(owner, site) and memberOf(carrier, actor)
       and awake(carrier) and ownedItem(gift, carrier) and owns(owner, gift) and objected(owner, gift).
     Resolve drop(gift, carrier).
@@ -289,7 +289,7 @@ Module belongings "What the company carries" {
   }
   Action sell(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Sell {ware} to {buyer}" {
     Time 3 minutes.
-    Description "Someone who buys this kind of thing pays what they said they would, if they have the coin.".
+    Description "As much as they said they would pay, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and pays(buyer, form) >= 1 and quantity(buyer, gold) >= pays(buyer, form) and not refusesService(buyer, actor).
@@ -300,7 +300,7 @@ Module belongings "What the company carries" {
   }
   Action sell_valuable(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Sell {ware} to {buyer}" {
     Time 3 minutes.
-    Description "Someone who deals in valuables pays half what a thing is worth, if they have the coin.".
+    Description "Half its worth, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and dealerPays(form) >= 1 and pays(buyer, form) < 1
@@ -312,7 +312,7 @@ Module belongings "What the company carries" {
   }
   Action sell_ware(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, trade: tradeclass, site: place) "Sell {ware} to {buyer}" {
     Time 3 minutes.
-    Description "Someone of the trade buys the goods they deal in at half their worth, if they have the coin.".
+    Description "Half its worth, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and dealsIn(buyer, trade) and tradeOf(form, trade) and not valuable(form) and dealerPays(form) >= 1
@@ -325,7 +325,7 @@ Module belongings "What the company carries" {
   // A dealer without the coin for a treasure still says what it is worth, and whether to wait or go elsewhere.
   Action appraise(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Show {ware} to {buyer}" {
     Time 2 minutes.
-    Description "Someone who deals in valuables says what a thing is worth, when they have not the coin for it.".
+    Description "What it is worth, though they have not the coin for it.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and worth(form) >= 1 and pays(buyer, form) < 1
@@ -336,7 +336,7 @@ Module belongings "What the company carries" {
   }
   Action appraise_beyond(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Show {ware} to {buyer}" {
     Time 2 minutes.
-    Description "Someone who deals in valuables says what a thing is worth, when it is worth more than they ever have.".
+    Description "What it is worth, from one who deals in valuables.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and buysValuables(buyer) and valuable(form) and worth(form) >= 1 and pays(buyer, form) < 1
@@ -373,7 +373,7 @@ Module belongings "What the company carries" {
   // Bought of one who draws them (the first town's surveyor: src/world/surveyors.ts).
   Action buy_survey(actor: group, maker: group, site: place) "Buy a map of the country from {maker}" {
     Time 2 minutes.
-    Description "A map of the land round about, its roads and landmarks, drawn by one who walks them: five coin.".
+    Description "The land round about, its roads and landmarks, drawn by one who walks them: five coin.".
     Requires not earned(actor, the_map) and not mapHad(actor) and able(actor) and company(actor) and at(actor, site)
       and able(maker) and at(maker, site) and drawsMaps(maker) and distinct(actor, maker) and quantity(actor, gold) >= 5.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Give map to actor. Assert mapHad(actor). }

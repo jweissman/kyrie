@@ -88,7 +88,7 @@
   "contrast.1280x800,390x844": {"direction":"min","value":0},
   "contrast.1280x800,820x1180,390x844": {"direction":"min","value":1},
   "contrast.390x844,820x1180": {"direction":"min","value":210},
-  "corpus.read": {"direction":"min","value":1579173},
+  "corpus.read": {"direction":"min","value":1579142},
   "creation.presses": {"direction":"min","value":9},
   "empty-words.indeterminate": {"direction":"min","value":241},
   "empty-words.similes": {"direction":"min","value":70},
