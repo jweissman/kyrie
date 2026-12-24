@@ -34,21 +34,41 @@ export class QuantityPlaces {
     if (this.place(c, at)) { return 'place'; }
     return NoviceCountry.containing(c, at, 'settlement') ? 'town' : 'road';
   }
-  // A turn's time and fights, put to the ground it began on; and an expedition begun, gone on or ended.
+  // A turn's time, put to the ground it began on, and its fights, each to the ground it was fought on; and an
+  // expedition begun, gone on or ended.
   static turn(c: Campaign, g: Grounds, at: { from: string; to: string; minutes: number; events: CampaignEvent[];
     gold: number }) {
-    const ground = this.ground(c, at.from), fights = at.events.filter(e => e.combat.some(x => x.type === 'initiative'))
-      .length;
-    if (ground !== 'town') { g[ground].minutes += at.minutes; g[ground].fights += fights; }
-    if (g.below && this.below(c, at.from)) { g.below.minutes += at.minutes; g.below.fights += fights; }
+    const ground = this.ground(c, at.from), fought = this.fought(at.from, at.events, c.playerActor);
+    if (ground !== 'town') { g[ground].minutes += at.minutes; }
+    if (g.below && this.below(c, at.from)) { g.below.minutes += at.minutes; }
+    for (const where of fought) {
+      const on = this.ground(c, where);
+      if (on !== 'town') { g[on].fights++; }
+      if (g.below && this.below(c, where)) { g.below.fights++; }
+    }
     const was = this.place(c, at.from), now = this.place(c, at.to), open = g.expeditions.at(-1);
     const reward = at.gold > 0 || at.events.some(e => e.changes.some(x => /^\+ ownedItem\(/.test(x)
       && this.valuable(c, x)));
     if (was && open && open.place === was) {
-      open.fights += fights;
+      open.fights += fought.length;
       open.reward ||= reward;
     }
     if (now && now !== was) { g.expeditions.push({ place: now, fights: 0, reward: false }); }
+  }
+  // Where each of a turn's fights was fought: where the company had come to by then. One met on coming in is of the
+  // place come into (a1's crawler and dogs, four rooms and seven into the workings under the town, had been two fights
+  // of the cellar those turns began in, and so of the town: 2.33 combats a game day off the first dungeon).
+  static fought(from: string, events: readonly Pick<CampaignEvent, 'action' | 'changes' | 'combat'>[], actor = 'party'):
+    string[] {
+    const out: string[] = [];
+    let at = from;
+    for (const e of events) {
+      // One met as a step ends is met where the step goes, though it drove the company back before the step was told.
+      if (e.combat.some(x => x.type === 'initiative')) { out.push(/^go\(.*?([^,\s]+)\)/.exec(e.action)?.[1] ?? at); }
+      const come = e.changes.map(x => /^\+ at\(([^,]+),\s*([^)]+)\)/.exec(x)).find(m => m?.[1] === actor);
+      at = come?.[2] ?? at;
+    }
+    return out;
   }
   private static valuable(c: Campaign, change: string): boolean {
     const item = /^\+ ownedItem\(([^,]+),/.exec(change)?.[1], kind = item && c.world.one('itemKind', item);

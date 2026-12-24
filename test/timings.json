@@ -2742,6 +2742,7 @@
     "test/small/keeper-roused-by-delay.test.ts": 2800,
     "test/small/deep-shapes.test.ts": 3300,
     "test/small/heavy-blow.test.ts": 2270,
-    "test/small/aim-waits-place-leads.test.ts": 700
+    "test/small/aim-waits-place-leads.test.ts": 700,
+    "test/small/quantity-fought-where.test.ts": 1520
   }
 }
