@@ -249,8 +249,8 @@ export class PlaceQuestion {
     const base = !on.length && four.length + others.length <= room ? [{ rows: [...four, ...others], label: '' }]
       : this.turned(frame, menu, { four, rest: others, bumped });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
-    const { pages, counted } = DangerRows.paged(frame, rested, on), yours = QuestionPages.counted(mine!.rows, 'Yourself');
-    return this.pager(menu, [...pages, ...yours], { ...at, chain: pages.length, counted });
+    const { pages, counted } = DangerRows.paged(frame, rested, on, came);
+    return this.pager(menu, [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], { ...at, chain: pages.length, counted });
   }
   // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
   // away and no page turned on to it, a row of the rest that bears the aim's gold, where none of the four does, takes

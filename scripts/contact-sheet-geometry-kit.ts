@@ -72,7 +72,9 @@ export class GeometryKit {
     for (let e: Element | null = el; e; e = e.parentElement) {
       if (getComputedStyle(e).overflowY === 'visible') { continue; }
       const b = e.getBoundingClientRect();
-      if (r.top < b.top - 1 || r.bottom > b.bottom + 1) { return !e.matches('[data-more], [data-above]'); }
+      // By what cuts it, never by a box that trims a hair of its font's own height (a row's words in their own box, at
+      // an upright tablet's size: the row under the sign had been named a cut though its list said there was more).
+      if (Math.max(0, b.top - r.top) + Math.max(0, r.bottom - b.bottom) > 3) { return !e.matches('[data-more], [data-above]'); }
     }
     return true;
   }

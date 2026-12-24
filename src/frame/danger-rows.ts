@@ -35,12 +35,18 @@ export class DangerRows {
   // The question's pages, those about a danger here right after the four, and how many the first page's counted row
   // turns through, each turning on by a counted row itself (menu-items.md rule 2): the danger's, the rest being a lens
   // away; all of them in the pitch dark, where none is drawn.
-  static paged(frame: Lit, pages: Page[], on: Page[]): { pages: Page[]; counted: number } {
+  static paged(frame: Lit, pages: Page[], on: Page[], came: Choice | undefined): { pages: Page[]; counted: number } {
     const [first, ...rest] = pages;
     if (!first!.rows.some(r => r.command === this.more.command)) { return { pages, counted: 0 }; }
     if (!this.unlit(frame)) { return { pages: [first!, ...on, ...rest], counted: on.length }; }
     const all = QuestionPages.recounted([...on, ...rest]);
-    return { pages: [first!, ...all], counted: all.length };
+    return { pages: [{ ...first!, rows: this.last(first!.rows, came) }, ...all], counted: all.length };
+  }
+  // More… after everything done here, before the way back alone.
+  private static last(rows: Choice[], came: Choice | undefined): Choice[] {
+    const more = rows.filter(r => r.id === this.more.id), back = more.length
+      ? rows.filter(r => !!came && r.command === came.command) : [];
+    return [...rows.filter(r => !more.includes(r) && !back.includes(r)), ...more, ...back];
   }
   // Whether no lens is drawn to hold what the first page has not room for: in the pitch dark (Surfaces.rail, OR-2321).
   private static unlit(frame: Lit): boolean {
@@ -81,8 +87,8 @@ export class DangerRows {
     const rest = [...at.bumped, ...at.kept].filter(c => !mine.includes(c));
     if (!this.unlit(frame) || p.four.length + rest.length <= p.room
       || !this.seats(p) && !this.gives(p)) { return at; }
-    const last = p.four.at(-1), end = p.four.length - Number(!!last && last.command === p.came?.command);
-    return { ...at, four: [...p.four.slice(0, end), this.more, ...p.four.slice(end)], bumped: [...p.put, ...at.bumped],
+    const back = p.four.findIndex(c => !!p.came && c.command === p.came.command), end = back < 0 ? p.four.length : back;
+    return { ...at, four: this.last([...p.four, this.more], p.came), bumped: [...p.put, ...at.bumped],
       promoted: p.put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
   }
   private static readonly more: Choice = { id: 'place:more', label: 'More…', tone: 'way', command: 'focus:page:1' };
