@@ -262,7 +262,7 @@ export class CompanyRecall {
     const byId = EntityIndex.of(campaign.module.entities).byId, town = this.town(byId, kept);
     return town && [...Knowing.of(campaign).visited].some(p => this.town(byId, p) === town) ? kept : undefined;
   }
-  private static town(byId: Map<string, Entity>, place: string): string | undefined {
+  static town(byId: Map<string, Entity>, place: string): string | undefined {
     return Spatial.ancestry(byId, place).find(e => e.space?.kind === 'settlement')?.id;
   }
   // Each where the company knows it to be (see whereabouts), or itself where it knows nowhere.
