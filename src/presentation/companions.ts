@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { CompanySenses } from './company-senses';
+import { FullReading } from './full-reading';
 import { PresenterNode } from './presenter-graph';
 import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lang';
 
@@ -10,10 +11,12 @@ import { ModuleWriter, type Operator, type Predicate, type World } from 'kyr-lan
 export class Companions {
   private static readonly making = new WeakMap<object, Operator[]>();
   // Only those the company could pay to join it (CompanySenses.affordable; OR-8851: on pufopude a would-be companion
-  // had been marked as one who might join, and no row asked them, the company short of their price).
+  // had been marked as one who might join, and no row asked them, the company short of their price). And no one, while
+  // it is as many as it can be (OR-10900): on owner10 the gold had gone to and fro between the aim and a man at the inn
+  // who would have come, and whom a company of four could not ask.
   static possible(campaign: CampaignView): Set<string> {
     const actor = campaign.playerActor, world = campaign.world;
-    if (!actor || !world.relates('willing')) { return new Set(); }
+    if (!actor || FullReading.full(campaign) || !world.relates('willing')) { return new Set(); }
     return this.seen.of(world, actor);
   }
   // An unrelated turn leaves the answer alone. A changed price, purse, roster or condition of asking can change it.
