@@ -6,6 +6,7 @@ import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import type { PlayerSnapshot } from '../../src/presentation/player-view';
 import { MenuTree, type Told } from '../../src/frame/menu-tree';
 import type { LensAsked } from '../../src/frame/lens-question';
+import { LensKept } from '../../src/presentation/lens-kept';
 import type { ToldBreach } from './told-contract';
 
 // A lens never leaves the company without the way on (OR-10270; careful-reader-v3-6, P86, P91-P92, P105: with the
@@ -16,7 +17,8 @@ import type { ToldBreach } from './told-contract';
 // - the aim's step (the gold);
 // - a way out of the scene, where the scene leads with one: at least one of them;
 // - an act the last act opened where the company stayed (ActionFeedback.opened: offered now and not before it, what a
-//   told line just pointed to).
+//   told line just pointed to), where the lens has room: it keeps three of the scene's at most (LensKept.most), and a
+//   candle lit had opened four at once (s0's thief in the barrow's passage).
 // Each one a lens reaches nowhere is a breach (false: the page says there is no way on where the world has one).
 export class LensWay {
   // now: every act the page offers after the turn, by its command (ToldContract.acts); snapshot: what the company had
@@ -36,9 +38,10 @@ export class LensWay {
     return Object.entries(lenses).flatMap(([lens, asked]) => {
       const reached = this.reached(asked);
       const has = (a: Promoted) => reached.has(a.choice) || (!!a.command && reached.has(a.command));
+      const full = led.filter(has).length >= LensKept.most;
       const lost = [...gold.filter(a => !has(a)).map(a => `the aim's step "${a.label}"`),
         ...ways.length && !ways.some(has) ? [`every way out (${ways.map(a => `"${a.label}"`).join(', ')})`] : [],
-        ...opened.filter(a => !has(a) && !gold.includes(a)).map(a => `"${a.label}", just opened`)];
+        ...full ? [] : opened.filter(a => !has(a) && !gold.includes(a)).map(a => `"${a.label}", just opened`)];
       return lost.map(what => ({ kind: 'false' as const, act, change: `under the ${lens} lens, ${what} not reached`,
         telling: led.map(a => a.label) }));
     });
