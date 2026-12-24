@@ -5,6 +5,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Wounded } from './support/wounded';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
 // the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at Holgar's the
@@ -30,7 +31,7 @@ describe('the drove road, after the third cold play', () => {
   it('leads at the customs-house with the drove, not the taproom', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
-    // CL-26: the first turn says who the one who plays is, as the page's card does (Toughness hers, three hit points: OR-11016).
+    // CL-26: the first turn says who the one who plays is, as the page's card does (Toughness hers: OR-11016).
     expect(r.said().you).toBe('Wenna, human warrior, 15 of 15');
     let s: Said | undefined;
     for (const act of ['drove__owain_count_t', 'go(drove__customs_door,drove__customs)', 'drove__bran_count_t',
@@ -52,6 +53,9 @@ const rlRows = (s: Said) => [...s.offer.primary, ...s.offer.rest];
 describe('the first reference-loop cold round', () => {
   it('keeps its peace, its talk and its words honest along the replay', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']));
+    // The restless dead of the stair-foot worn down before they are drawn out: on the SRD's blows (OR-11018) she
+    // falls to them at line 80, and the lines after are of her on her feet.
+    Wounded.at(journey.session.campaign, 'region__s1_ud_halls_stair_foot_dwellers', 4);
     const r = new Runner(journey.session);
     const at = new Map<number, Said>();
     // Its fights fought to their ends, however many turns they take now (OR-10497): a line of a fight already over is
