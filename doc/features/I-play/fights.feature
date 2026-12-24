@@ -925,6 +925,18 @@ Feature: Fights that cost
       kept only if an order changes who wins or what it costs, then OR-8489's queue and clock on the page
     Status: open (28 Dec): gamma's first experiment in fights
 
+  @OR-11007 @P1 @requirement
+  Scenario: A life that follows the page stands after its first hour
+    Wanted: A life of any calling that takes what the page leads with is standing after fifty moves, but for a fight the
+      page had called grave and it chose. Measured 28 December (scripts/census/first-hours.ts): 4 of 19 fell with the new
+      openings (s0's thief and ranger, s1's warrior, s4's mage at the fifth move), 4 of 15 before them; each came alone,
+      led on a way with a band at its end that its row did not say, or led to search a room with a hard fight in it
+    Status: open (28 Dec)
+    How: the row of a way says the fight at its end; a company of one is led to whoever would come along before it goes
+      down; the walks' player takes the threshold's way out of a fight reckoned beyond it (DR-378), so that the count is of
+      the page and not of its own stubbornness. Moves every kept walk: a landing of its own
+    When: M22-beta, Game
+
   @OR-10938 @P1 @requirement
   Scenario: A first fight asks for a decision worth making
     Wanted: In the first hour's fights, over many seeds, most rounds the player is asked about hold two choices that lead to

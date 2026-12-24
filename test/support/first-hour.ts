@@ -33,9 +33,9 @@ export interface Hour {
 export class FirstHour {
   static readonly seed = 's0';
   // opening 'none': a spec whose claim is the town's or the deep's, not the opening's, begins without it (7 December).
-  static async made(calling: string, opening?: 'none'): Promise<{ s: PlaySession; state: CreationState }> {
+  static async made(calling: string, opening?: 'none', seed = this.seed): Promise<{ s: PlaySession; state: CreationState }> {
     const host = new EngineHost(() => undefined);
-    await host.handle({ kind: 'world', seed: this.seed });
+    await host.handle({ kind: 'world', seed });
     const first = await host.handle({ kind: 'creation' }) as CreationState;
     const state = await host.handle({ kind: 'creation', step: 'calling', value: calling }) as CreationState;
     const f = await host.handle({ kind: 'set-out', ...opening ? { opening } : {} }) as Frame;
@@ -68,8 +68,8 @@ export class FirstHour {
   static readonly words = /^(Ask .+ to let you by|Warn .+ off|Tell .+ you are after the same thing)\b/;
   // failing: whether words to a band the page leads with fail, whatever the die would say (OR-2091: the robbers'
   // captain's parley, led at an even chance, had killed a thief and a monk when it failed).
-  static async walk(calling: string, moves = 40, failing = false): Promise<Hour> {
-    const { s, state } = await this.made(calling), c = s.campaign, h = new HonestPlayer(s);
+  static async walk(calling: string, moves = 40, failing = false, seed = this.seed): Promise<Hour> {
+    const { s, state } = await this.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const offered = new Set<string>(), used = new Map<string, number>(), points: [number, number][] = [];
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
