@@ -19,8 +19,10 @@ export interface ZxPlace { left: number; width: number; top: number; most: numbe
 export interface ZxRect { left: number; top: number; width: number; height: number }
 export interface ZxField { foes: ZxRect; actions: ZxRect; log: ZxRect }
 export class ZxGrids {
-  static of(width: number, height: number, dpr: number): ZxGrid {
-    const narrow = width <= 900, k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
+  // beside: the party's aside stands beside it (DR-382), the page a desk's still, with a narrower one's letters until
+  // it has the whole desk's width again (the fight's foes keep twelve cells, and their names whole).
+  static of(width: number, height: number, dpr: number, beside = false): ZxGrid {
+    const narrow = width <= (beside ? 1279 : 900), k = !narrow ? 2 : dpr >= 3 ? 4 / 3 : 1.5, cell = 16 * k;
     // A cell less each way than the page holds, the rest each side (half a cell or more) the painting's bleed.
     const cols = Math.max(8, Math.floor(width / cell) - 1), rows = Math.max(8, Math.floor(height / cell) - 1);
     const sx = Math.max(0, (width - cols * cell) / 2), sy = Math.max(0, (height - rows * cell) / 2);
@@ -59,7 +61,8 @@ export class ZxGrids {
   static now(): ZxGrid {
     if (typeof innerWidth !== 'number') { return ZxGrids.of(1280, 800, 1); }
     const z = Number(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
-    return ZxGrids.of(innerWidth / z - AsideStands.taken(), innerHeight / z, (devicePixelRatio || 1) * z);
+    const aside = AsideStands.taken();
+    return ZxGrids.of(innerWidth / z - aside, innerHeight / z, (devicePixelRatio || 1) * z, aside > 0);
   }
   // The box of words, in one place on every page (the owner, 29 November: "We shouldn't flip between full screen menus
   // and side menus; let's choose one menu style and stick to it"; OR-3053): on a phone the whole width at the foot (the
