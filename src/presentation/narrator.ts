@@ -20,7 +20,7 @@ import { Succession } from './succession'; import { Readings } from './readings'
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
-import { Glance } from './glance'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
+import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines'; import { AskedAbout } from './asked-about';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
@@ -111,6 +111,9 @@ export class Narrator {
     return opening ? this.told(...a) : PlayerRevision.of(campaign).keyed('leaf', [Grounds.of(campaign), screen, told],
       () => this.told(...a));
   }
+  // The page the player is shown, by the client that draws it: its leaf, and what it leads with remembered against the
+  // next command. Whatever else asks a leaf only reads it (a card, the map, the page read ahead; LedPages).
+  static shown(...a: Parameters<typeof Narrator.leafed>): Leaf { return LedPages.shown(a[0], this.leaf(...a)); }
   private static told(...a: Parameters<typeof Narrator.leafed>): Leaf {
     return Costs.time('leaf', () => a[0].within(() => Narrator.leafed(...a)));
   }
@@ -178,9 +181,9 @@ export class Narrator {
       { kept, known, changed: fresh, opened: !!opening, ...opening ? { apart: this.apart(screen, opening) } : {} }));
     const whole = { ...ToldOnce.changed(glance, leaf), ...Succession.next(campaign, screen, told),
       ...Compass.of(campaign, screen, glance) };
-    return { ...Introduced.said(leaf, glance, screen), ...Toasts.on(campaign, told?.event, leaf),
+    return LedPages.with({ ...Introduced.said(leaf, glance, screen), ...Toasts.on(campaign, told?.event, leaf),
       instruments: Instruments.of(campaign, screen),
-      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) };
+      glance: Likenesses.with(LensSubjects.with(campaign, screen, whole), screen) }, LedPages.of(glance));
   }
   // What came of a command and what the place come to says, as the leaf's telling begins: read by the leaf, and by a
   // journey's leg passed, told by what came of it alone (see passed).

@@ -107,6 +107,10 @@ export class LedUnchosen {
     by.set(log.length, { here, shown, owed, led: new Set(led),
       drawn: new Set([...led, ...cands.map(c => this.key(c))]) });
   }
+  // The page remembered for the next command: the last one shown (LedPages), none where none was since the last.
+  static remembered(campaign: Pick<CampaignView, 'history'>): Drawn | undefined {
+    return this.logs.get(campaign.history)?.get(campaign.history.length);
+  }
   // How many commands running it was led before, and not chosen: a command it was not drawn before at all (the company
   // elsewhere, a journey's later legs, a fight's blows) is passed over, so that a row passed over in the kitchen is
   // still passed over on coming back from the cellar; one it was drawn before and not led ends the run. Read back no

@@ -56,7 +56,7 @@ export class Playtext {
     const first = ScreenModel.build(s.campaign);
     const out = [`# ${world.report.region.name}: a walk of ${steps}`, '',
       `Seed \`${seed}\`, origin \`${origin}\`, calling \`${classId}\`. Written by \`bin/kyrie playtext\`.`, '',
-      ...this.page(Narrator.leaf(s.campaign, first), first.place.name, first.clock, args.includes('--glance'))];
+      ...this.page(Narrator.shown(s.campaign, first), first.place.name, first.clock, args.includes('--glance'))];
     for (let i = 0; i < Number(steps); i++) {
       const choices = PlayerFrame.of(s.campaign).rows.filter(c => !this.skip.test(c.choice.id))
         .flatMap(c => this.favoured.test(c.choice.id) ? [c, c, c] : [c]);
@@ -64,7 +64,7 @@ export class Playtext {
       const c = choices[rng.number(`1d${choices.length}`) - 1]!;
       // Told by the command's own telling, its screen the command's projection's (OR-9503).
       const done = await s.command({ key: c.choice.id, act: c.action.id }), now = ScreenModel.of(done.projection());
-      out.push(`**${i + 1}. ${c.choice.name}**`, '', ...this.page(Narrator.leaf(s.campaign, now,
+      out.push(`**${i + 1}. ${c.choice.name}**`, '', ...this.page(Narrator.shown(s.campaign, now,
         done.telling().told(c.choice.name)), now.place.name, now.clock, args.includes('--glance')));
     }
     console.log(out.join('\n'));
