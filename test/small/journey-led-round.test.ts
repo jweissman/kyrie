@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { KnownWays } from '../../src/presentation/known-ways';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
@@ -56,5 +57,20 @@ describe('a journey led', () => {
     expect(led.again('t__stones', 'travel:t__store', ['held'])).toBe(true);
     // The step up the slope was never taken for itself: it may still be led.
     expect(led.again('t__stones', up, ['onward'])).toBe(false);
+  });
+  // The company's meals are no part of its story: a ration eaten on each day's walk had counted as something come of
+  // it, and the landing and the barrow led to each other three times over (a mage's first hour on s0).
+  it('is counted as led again though a ration was eaten on the way', async () => {
+    const t = await Tiny.start(row.replace('Goal false.', 'Initially Set quantity(party, rations) to 5.\n  Goal false.'),
+      { horizon: ['needs'] });
+    const walk = ['go(t__slope,t__ride)', 'go(t__slope,t__stones)'];
+    for (const step of walk) { await t.perform(step); }
+    const { mark } = LedAgain.of(t.campaign), watch = t.world.number(ModuleWriter.call('watch', 'clock'));
+    t.campaign.commitWorld(t.world.apply([{ kind: 'set', call: ModuleWriter.call('nextMeal', 'party'),
+      value: ModuleWriter.number(watch) }]));
+    t.campaign.refreshProjection();
+    for (const step of walk) { await t.perform(step); }
+    expect(t.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBe(4);
+    expect(LedAgain.of(t.campaign).mark).toBe(mark);
   });
 });

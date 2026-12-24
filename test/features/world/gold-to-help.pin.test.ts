@@ -68,8 +68,8 @@ describe('World › Gold to the help', () => {
     const gold = () => [...new Map(GoldFollower.rows(f).filter(x => x.tone === 'gold')
       .map(x => [x.row.command ?? x.row.id, x.row.label] as const).reverse()).values()].reverse();
     // Out to the stair, at the first level's own depth since the stair is one down from the hill (OR-9201: it had been
-    // four down, and the way up to it from the deep's doorway said Down).
-    expect(gold()).toEqual(['Out to the stair under the fallen stones']);
+    // four down, and the way up to it from the deep's doorway said Down). The way back says where it goes (OR-8550).
+    expect(gold()).toEqual(['Back to the stair under the fallen stones']);
     expect(f.leaf.glance?.need?.some(n => /ask Alma, at the stair under the fallen stones/.test(n))).toBe(true);
     f = await host.handle(MenuModel.request('go(region__s1_ud_in,region__s1_ud)')) as Frame;
     expect(gold()).toContain('Talk to Alma');
@@ -90,8 +90,10 @@ describe('World › Gold past the snare', () => {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     for (const c of ['follow:origin__marked', 'travel:region__s1_wood_stones', 'search(region__s1_wood_stones)',
       'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',
-      // Talked to, the one waiting is asked as her talk opens (the four lead it for that: OR-2324, one press).
-      'talk_to(region__s1_ud_waiting)', 'recruit(region__s1_ud_waiting)', 'focus:place',
+      // Asked by hand: the aim that the dead man's box opened is followed here (OR-10865), and leads on in, where with
+      // none followed the four had led the talk for the asking.
+      'talk_to(region__s1_ud_waiting)', 'region__s1_ud_waiting_ask(party,region__s1_ud)',
+      'recruit(region__s1_ud_waiting)', 'focus:place',
       'light_item(region__party_1__torch)', 'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
       'go(region__s1_ud_porch_mouth__s1_ud_porch_doors,region__s1_ud_porch_doors)',
       'go(region__s1_ud_porch_doors__s1_ud_porch_gallery,region__s1_ud_porch_gallery)',
@@ -209,9 +211,10 @@ describe('World › The leave carries the aim on', () => {
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
     // Ten golds end in the adit, its mouth's wolves fought (re-pinned 28 December, OR-10497: the first level's fights
-    // go otherwise, their techniques come to later; at its mouth before).
+    // go otherwise, their techniques come to later; at its mouth before). And past it, at the winze's foot, since her
+    // pin's own aim is followed from the air shaft straight into the workings (OR-10865).
     // The aim's place known, its line says so, never that what it waits on is still to be found (OR-10378).
-    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_adit_adit', back: [ImpatientWalk.known, []],
+    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_haulage_winze_foot', back: [ImpatientWalk.known, []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);
 });

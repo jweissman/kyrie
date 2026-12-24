@@ -127,7 +127,10 @@ export class GoldRounds {
     within: number; far: boolean; breaches: string[]; log: string[] }> {
     const { host } = await this.begun(life), s = host.played!, c = s.campaign;
     let h = new HonestPlayer(s);
-    for (let n = 0; n < 60 && c.running && Undertakings.followed(c); n++) { if (!(await h.step())) { break; } }
+    // The opening's aims are its own modules'; the country's (region__), which one of them may lead on into (OR-10865),
+    // is past it.
+    const opening = () => /^(?!region__)/.test(Undertakings.followed(c)?.id ?? 'region__');
+    for (let n = 0; n < 60 && c.running && opening(); n++) { if (!(await h.step())) { break; } }
     const here = c.world.one('at', 'party') ?? '';
     // The first work whose site lies across the hex from where the opening left the company.
     const work = (c.module.objectives ?? []).map(o => o.id).filter(id => /__w\d+_sought$/.test(id))

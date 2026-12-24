@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, Spatial } from 'kyr-lang';
 import { Passages } from './passages';
 import { Threshold } from './threshold';
 import { AimLeading } from './aim-lead';
@@ -95,10 +95,12 @@ export class LeadsOn {
     return { ...back, ...on.length ? { onward: on } : {} };
   }
   // Never while the company is at a hand of cards or a riddle, whose moves the page is for (Engaged), nor in the dark,
-  // whose first need is a light.
+  // whose first need is a light; nor out of doors in a town, whose page is its people's and its trades' first and whose
+  // ways are a lens away (the hired hand's row on Porthalen's green had given its place to the old stones').
   private static untaken(campaign: CampaignView, screen: Screen, recall: CompanyRecall, enclosed: boolean): string[] {
     const here = screen.place.id, byId = EntityIndex.of(campaign.module.entities).byId;
-    if (screen.dark || (Engaged.holds(screen) && !screen.warned)) { return []; }
+    const streets = !enclosed && Spatial.ancestry(byId, here).some(e => e.space?.kind === 'settlement');
+    if (streets || screen.dark || (Engaged.holds(screen) && !screen.warned)) { return []; }
     const inside = enclosed && !Itineraries.house(campaign, here), mine = SiteOutsides.siteOf(byId, here);
     return screen.exits.filter(e => !e.blocked && e.acts.length > 0 && (e.visited
       ? SiteOutsides.siteOf(byId, e.destination.id) !== mine && this.beyond(campaign, screen, recall, e.destination.id)
