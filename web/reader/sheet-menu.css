@@ -2,13 +2,13 @@
    never hidden by a fold or a scroll): the character, a note and the log scroll by themselves, and the menu stands
    beside them at a desk, at the head of its own column, and at the foot of the page below 1101 px, always in view. The
    company's faces, the page's rail, stand between the head and the sheet and do not scroll either. ---- */
-:root .shell .book-frame[data-sheet][data-theme="folio"] { grid-template-rows: auto auto minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr); }
-.book-frame[data-sheet] > .book-head { grid-row: 1; }
-.book-frame[data-sheet] > .roster { grid-row: 2; }
-.book-frame[data-sheet] > .book { grid-row: 3; }
-.book-frame[data-sheet] > .sheet-menu { grid-row: 4; box-sizing: border-box; min-height: 0; max-height: calc(var(--vh) * .58); display: flex;
-  flex-direction: column; padding: 10px var(--safe-r) 0 var(--safe-l); border-top: 1px solid var(--edge); }
+/* Placed by the frame's own hint of what it holds (data-sheet), its parts by name, at a desk and below it. */
+.shell #page[data-sheet] { grid-template: "head" auto "company" auto "read" minmax(0, 1fr) "menu" auto / minmax(0, 1fr); }
+[data-sheet] > .book-head { grid-area: head; }
+[data-sheet] > .roster { grid-area: company; }
+[data-sheet] > .book { grid-area: read; }
+[data-sheet] > .sheet-menu { grid-area: menu; box-sizing: border-box; min-height: 0; max-height: calc(var(--vh) * .58);
+  display: flex; flex-direction: column; padding: 10px var(--safe-r) 0 var(--safe-l); border-top: 1px solid var(--edge); }
 .sheet-menu > ol.led { flex: none; margin: 0; }
 .sheet-menu > .sheet-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: var(--row-gap);
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
@@ -20,23 +20,21 @@
   place-items: center; box-shadow: inset 0 0 0 1px var(--hair); overflow: hidden; }
 .asked-plate img { width: 84%; height: 84%; object-fit: contain; }
 .asked-plate > .card-face { height: 100%; width: auto; }
+:root [data-sheet][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: var(--read-r, var(--safe-r)); }
 @media (min-width: 1101px) {
-  :root .shell .book-frame[data-sheet][data-theme="folio"] { grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-columns: minmax(0, 1fr) calc(320px + var(--safe-r)); }
-  .book-frame[data-sheet] > .book-head { grid-column: 1 / -1; }
-  .book-frame[data-sheet] > .roster { grid-column: 1; }
-  .book-frame[data-sheet] > .book { grid-column: 1; }
-  :root [data-sheet][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: 28px; }
-  .book-frame[data-sheet] > .sheet-menu { grid-column: 2; grid-row: 2 / span 2; max-height: none; padding: 16px var(--safe-r) 0 0;
-    border-top: 0; }
+  .shell #page[data-sheet] { --read-r: 28px;
+    grid-template: "head head" auto "company menu" auto "read menu" minmax(0, 1fr) / minmax(0, 1fr) calc(320px + var(--safe-r)); }
+  [data-sheet] > .sheet-menu { max-height: none; padding: 16px var(--safe-r) 0 0; border-top: 0; }
 }
+/* A sheet longer than its room says so at its foot, a line shown whole or not at all, by the telling's own sign (rest.css;
+   OR-9801: the character's aims had ended on a line cut through its middle). */
+[data-sheet] > .book[data-more]::after { content: ''; position: sticky; z-index: 1; flex: none; display: block; pointer-events: none;
+  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: 0 0 calc(-1 * var(--cut-foot, 14px));
+  background: var(--sign) no-repeat 50% calc(100% - 3px) var(--folio-paper); }
 /* The notes, held up as the encyclopedia's cards: the cards are the menu's own, scrolled within it, under them the
    page's rows, always in view. */
-:root .shell .book-frame[data-sheet="cards"][data-theme="folio"] { grid-template-rows: auto auto minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr); }
-:root [data-sheet="cards"][data-theme="folio"] .folio-leaf.folio-leaf { padding-right: var(--safe-r); }
-.book-frame[data-sheet="cards"] > .book { grid-row: 2; }
-.book-frame[data-sheet="cards"] > .sheet-menu { grid-column: 1; grid-row: 3; max-height: none; padding: 0 var(--safe-r) 0 var(--safe-l);
-  border-top: 0; }
+.shell #page[data-sheet="cards"] { --read-r: var(--safe-r);
+  grid-template: "head" auto "read" auto "menu" minmax(0, 1fr) / minmax(0, 1fr); }
+[data-sheet="cards"] > .sheet-menu { max-height: none; padding: 0 var(--safe-r) 0 var(--safe-l); border-top: 0; }
 .sheet-menu > .note-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 10px;
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
