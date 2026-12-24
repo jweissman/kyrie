@@ -72,7 +72,7 @@ export class CombatPresenter {
       case 'handed': return `${target} has ${this.thing(what)} now.`;
       case 'level': return `${target} reaches ${what} (+${event.amount} HP).`;
       case 'taken': return `${target} takes ${what}.`;
-      case 'one': return `${target} takes ${Words.article(what.toLowerCase())}.`;
+      case 'one': return `${target} takes ${this.named(what)}.`;
       default: return `${target} gains ${event.amount} ${this.counted(event)}.`;
     }
   }
@@ -94,9 +94,15 @@ export class CombatPresenter {
   }
   // A thing by its name's article or owner ("the deeds of the held", "Davy's red coat", "your shortbow").
   private static readonly owned = /^(the|a|an|your) |\w['’]s /i;
+  // One of a kind the catalogue names, with an article, but none where the name is of several: "a lantern", "healing
+  // herbs" (a bunch picked had been told "You take a healing herbs", OR-11051).
+  private static named(what: string): string {
+    const said = what.toLowerCase();
+    return Counted.several(said) ? said : Words.article(said);
+  }
   // A thing handed over, by its name's own article or owner, or an article given it.
   private static thing(what: string): string {
-    return this.owned.test(what) ? what : Words.article(what.toLowerCase());
+    return this.owned.test(what) ? what : this.named(what);
   }
   // One thing taken into the hands.
   private static taken(event: { detail?: string; amount?: number }): boolean {
@@ -121,7 +127,7 @@ export class CombatPresenter {
     if (this.gotten(event) === 'handed') { return { who: target, what: this.thing(what) }; }
     if (event.amount !== 1 || what.startsWith('level ')) { return undefined; }
     if (this.taken(event)) { return { who: target, what }; }
-    if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: Words.article(what.toLowerCase()) }; }
+    if (/^[A-Z][a-z]+( [a-z]+)*$/.test(what)) { return { who: target, what: this.named(what) }; }
     return { who: target, what: this.counted(event) };
   }
   private static counted(event: { detail?: string; amount?: number }): string {

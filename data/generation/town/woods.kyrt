@@ -172,7 +172,7 @@
     On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Give minor_healing_potion to actor. }
     Result "{{dealer}} stoppers it hot.".
   }
-  Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "Ask {{dealer}} for something for cuts.".
+  Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
   Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
   Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and within(party, {t}) and not within(party, {w}) and not holding(party, minor_healing_potion) toward {dealer} "Have your herbs steeped, by {{dealer}}.".
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when not been(actor, {w}) {

@@ -12,6 +12,8 @@ describe('what is gained, told', () => {
   it('says one named thing as taken, with its article', () => {
     expect(CombatPresenter.format(gain('Lantern', 1), state)).toBe('Ilse takes a lantern.');
     expect(CombatPresenter.format(gain('Ivory comb', 1), state)).toBe('Ilse takes an ivory comb.');
+    // One whose name is of several, with none (a bunch picked was "a healing herbs": OR-11051).
+    expect(CombatPresenter.format(gain('Healing herbs', 1), state)).toBe('Ilse takes healing herbs.');
   });
   it('keeps counts as counts, and a thing already said with its article as it is', () => {
     expect(CombatPresenter.format(gain('Lantern', 2), state)).toBe('Ilse gains 2 lanterns.');
