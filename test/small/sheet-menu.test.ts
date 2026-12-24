@@ -53,6 +53,8 @@ describe('the sheet\'s menu', () => {
         expect(p.rows.at(-1)!.command).toBe(p.back === undefined ? 'view:here' : `sheet:${p.back}`);
         expect(new Set(p.rows.map(r => r.id)).size).toBe(p.rows.length);
         expect(p.rows.filter(r => !r.label.trim() || r.children)).toEqual([]);
+        // Options is the party's aside's alone (DR-382), never a second time on a sheet beside it.
+        expect(p.rows.filter(r => r.label === 'Options')).toEqual([]);
         const faces = pages === alone ? [] : frame.screen.party.map(m => m.id);
         expect(p.rail.map(r => MenuModel.book(r.command!)?.at)).toEqual(faces);
       }

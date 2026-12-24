@@ -68,12 +68,11 @@ export class SheetRows {
         <span className="n">{c.label}</span></Act.View>;
     })}</nav>;
   }
-  // What a row of a sheet does that is the client's own to do: a page of the sheet turned to, Options over the game
-  // paused, an entry of the encyclopedia opened over it, a card's whole picture. Whether it was one of these.
+  // What a row of a sheet does that is the client's own to do: a page of the sheet turned to, an entry of the
+  // encyclopedia opened over it, a card's whole picture. Whether it was one of these.
   static take(app: ReaderApp, c: Choice): boolean {
     const page = SheetMenu.turned(c.command), [, kind, at = ''] = /^(read|whole):(.+)$/.exec(c.command ?? '') ?? [];
     if (page !== undefined) { app.setState({ sheet: page, cursor: 0 }); }
-    else if (c.command === SheetMenu.options.command) { SheetRows.options(app); }
     else if (kind === 'read') { app.setState({ entry: at }); }
     else if (kind === 'whole') { SheetRows.whole(app, at); }
     else { return false; }
@@ -84,6 +83,4 @@ export class SheetRows {
     const item = app.state.frame?.screen.items.find(i => i.id === id);
     if (item?.plate?.card) { CardWhole.open(item.plate.card, item.name); }
   }
-  // Options over the game, paused: the sheet put away beneath it, and back to it as it stood.
-  static options(app: ReaderApp) { app.setState({ phase: 'options', optionsAt: undefined, view: 'here', sheet: undefined }); }
 }

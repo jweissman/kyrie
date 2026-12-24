@@ -57,7 +57,7 @@ describe('Interface › Your notes, your encyclopedia', () => {
     const cards = renderToStaticMarkup(createElement(Sheet.Cards, { app: app as never, frame: frame as never }));
     const rows = app.menu.page!.rows.map(r => r.id);
     expect([...cards.matchAll(/data-choice="(note:[^"]*)"/g)].map(m => m[1]!)).toEqual(rows.slice(0, 4));
-    expect(rows.slice(4)).toEqual(['options', 'sheet:back']);
+    expect(rows.slice(4)).toEqual(['sheet:back']);
     const html = read + cards;
     expect(html).not.toMatch(/Follow this|What you know|Told you, not yet seen/);
   });
