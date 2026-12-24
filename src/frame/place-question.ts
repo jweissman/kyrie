@@ -12,6 +12,7 @@ import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { QuestionPages, type Group, type Page } from './question-pages';
+import { DangerRows } from './danger-rows';
 import { WayBack } from './way-back';
 import { OnwardRows, type Laid } from './onward-rows';
 import { SpeechOwed } from '../presentation/speech-owed';
@@ -70,9 +71,10 @@ export interface PersonLens extends Choice { on: boolean }
 export interface Elsewhere { id: string; label: string; command: string }
 // How a question's pages are turned (PlaceQuestion.pager): the page shown, how many of the first page lead, where Back
 // goes from the first page (out of a focus; else the way the company came), how many pages next turns through.
-// lensed: the rest is the lenses' (rule 4), so no page is turned on from the first.
-interface Paging { page: number; promoted: number; out?: string; came?: Choice; chain?: number; lensed?: boolean;
-  ways?: Page[] }
+// lensed: the rest is the lenses' (rule 4), so no page is turned on from the first. counted: how many pages each
+// counted row of the first page turns to (DangerRows, OnwardRows).
+interface Paging { page: number; promoted: number; out?: string; came?: Choice | undefined; chain?: number;
+  lensed?: boolean; counted?: number[] }
 // A kind of row on the page after the four, under its heading.
 interface Kind { id: string; label: string }
 // What a row's standing on the page after the four is read from (PlaceQuestion.standing).
@@ -225,30 +227,32 @@ export class PlaceQuestion {
       bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, same) }, lensed && !gold, room);
     const out = frame.leaf.glance?.compass?.out?.command;
     const ranked = lensed && out !== came?.command ? OnwardRows.out(gilt, out, c => this.golden(menu, c)) : gilt;
-    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, ranked, { room, came, out });
+    const danger = DangerRows.laid(frame, menu, ranked, { room, came,
+      golden: ranked.four.filter(c => this.golden(menu, c)), mine: ranked.kept.filter(c => this.kind(c) === 'yours') });
+    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, danger, { room, came, out });
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
     // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
     const rest = [...bumped, ...kept.filter(c => !this.apart(c))];
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
-    const at = { page, promoted, ways: QuestionPages.of(on, 'Ways from here'), ...came ? { came } : {},
-      ...lensed ? { lensed } : {} };
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
     const here = four.length + rest.length > room ? kept.filter(c => this.ofPlace(c)) : [];
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
-    const whole = !on.length && four.length + others.length <= room;
+    const runs = [danger.on, QuestionPages.counted(on, 'Ways from here')];
+    const whole = !runs.flat().length && four.length + others.length <= room;
     const base = whole ? [{ rows: [...four, ...others.filter(c => c.command !== came?.command)], label: '' }]
       : this.turned(frame, menu, { four, rest: others, bumped });
-    const pages = QuestionPages.onward(
-      QuestionPages.onward([base[0]!, ...at.ways, ...base.slice(1)], acts, 'Things here'), time!.rows, 'Time');
-    return this.pager(menu, [...pages, ...QuestionPages.counted(mine!.rows, 'Yourself')], { ...at, chain: pages.length });
+    const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
+    const { pages, counted } = DangerRows.paged(frame, rested, runs), yours = QuestionPages.counted(mine!.rows, 'Yourself');
+    return this.pager(menu, [...pages, ...yours], { page, promoted, chain: pages.length, counted, came, lensed });
   }
   // Each open way on not yet taken has its place among them (OR-10864, OnwardRows).
-  private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, ranked: Laid,
+  private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, at: ReturnType<typeof DangerRows.laid>,
     { room, came, out }: { room: number; came: Choice | undefined; out: string | undefined }) {
-    const { four } = ranked;
-    return OnwardRows.laid(ranked, { room, stays: four.filter(c => this.stays(menu, c)),
+    const { four } = at;
+    return OnwardRows.laid(at, { room, page: at.on.length + 1,
+      stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
       golden: four.filter(c => this.golden(menu, c)), onward: four.filter(c => OnwardRows.onward(frame, c)),
       out: four.find(c => !!out && c.command === out),
       ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
@@ -282,9 +286,10 @@ export class PlaceQuestion {
   }
   // A row that would do nothing (OR-6160): no command, and no page of its own (a way whose acts an engagement held
   // back); or the look at what the company is engaged in, every move of which is among the four (the cards on the
-  // window table while the hand is dealt: its page would be the four again).
+  // window table while the hand is dealt: its page would be the four again); or the dark waited for by one who stands
+  // in it already (a lightless cellar at noon: "The light goes. It is dark.").
   private static idle(frame: Pick<Frame, 'screen'>, menu: MenuNode, c: Choice, led: ReadonlySet<string>): boolean {
-    if (c.command || c.focus) { return false; }
+    if (c.command || c.focus) { return !!frame.screen.dark && c.does === 'wait_for_dark'; }
     const engaged = frame.screen.warned ? undefined : frame.screen.engaged?.id;
     if (!/#(look|talk)$/.test(c.id)) { return !c.children?.length; }
     if (c.id !== `${engaged}#look`) { return false; }
@@ -320,32 +325,32 @@ export class PlaceQuestion {
   // of what the pages they turn to hold; the way back only where it is a way (a page turned back is a page's quiet
   // concept, no Atlas colour: the owner, 29 November), and the person lens none while pressed.
   private static pager(menu: MenuNode, pages: Page[], at: Paging): PlaceAsked {
-    const { promoted, out, came } = at, chain = at.chain ?? pages.length;
+    const { promoted, out, came, counted = [] } = at, chain = at.chain ?? pages.length;
     const n = Math.max(0, Math.min(at.page, pages.length - 1)), shown = pages[n]!, mine = n >= chain;
-    const marks = this.marks(menu, shown.rows), last = mine ? pages.length - 1 : chain - 1;
-    const end = at.lensed && !n && !mine ? 0 : last;
-    const to = mine ? `focus:page:${n === chain ? 0 : n - 1}` : n ? `focus:page:${n - 1}` : out;
+    const { from, last, own } = QuestionPages.run(n, { counted, chain, of: pages.length }), next = n ? n + 1 : from;
+    const marks = this.marks(menu, shown.rows), end = at.lensed && !n && !mine ? 0 : last;
+    const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    const turn: Choice | undefined = n < last ? { id: this.more, label: pages[n + 1]!.label
-      ? `${pages[n + 1]!.label} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${n + 1}` } : undefined;
-    const on = mine ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
-    const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself',
-      tone: 'company', command: `focus:page:${mine ? 0 : chain}`, on: mine }
-      : undefined;
+    const turn: Choice | undefined = next <= last ? { id: this.more, label: pages[next]!.label
+      ? `${pages[next]!.label} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
+    const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
+    const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
+      command: `focus:page:${mine ? 0 : chain}`, on: mine } : undefined;
     // A look after More needs the same session focus as a promoted look (OR-10346).
     // The menu keeps its children on the subject, away from the displayed row.
     const rows = shown.rows.map(c => !c.command && this.look.test(c.id) && this.opener(menu, c.id)
       ? this.looked(c) : c);
-    // The company's own turn on by a counted More… row, never a control beside four (menu-items.md rules 1 and 2).
-    if (turn && mine) { rows.push({ ...turn, label: 'More…' }); }
+    // The company's own, and pages a row turned to, turn on by a counted More…, never a control beside four (rule 2).
+    if (turn && own) { rows.push({ ...turn, label: 'More…' }); }
     if (back && !rows.some(r => r.command === back.command)) { rows.push(back); }
     return { rows, promoted: n ? 0 : promoted,
       page: { at: n, of: pages.length, top: pages.length, ...self ? { own: chain } : {} },
       controls, ...shown.groups?.length ? { groups: shown.groups } : {}, ...back ? { back } : {},
       ...self ? { self } : {}, ...lens ? { lens } : {},
-      marks: { ...marks, ...n || !at.ways?.length ? {} : { [OnwardRows.id]: this.held(menu, marks, at.ways) },
-        ...turn ? { [this.more]: this.held(menu, marks, pages.slice(n + 1, last + 1)) } : {},
+      marks: { ...marks, ...n ? {} : Object.fromEntries(QuestionPages.turnings(pages, { counted, chain })
+        .map(([id, to]) => [id, this.held(menu, marks, to)])),
+        ...turn ? { [this.more]: this.held(menu, marks, pages.slice(next, last + 1)) } : {},
         ...back && !to ? { [back.id]: this.way(menu, back) } : {},
         ...self && !mine ? { [this.person]: this.held(menu, marks, pages.slice(chain)) } : {} },
       others: this.elsewhere(pages, n) };

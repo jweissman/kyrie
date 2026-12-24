@@ -10,10 +10,10 @@ import { WayBack } from './way-back';
 // offer has them.
 export interface Laid { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number }
 // What the page is laid by: how many rows it has for acts; of the four, which never give way (the aim's gold, a
-// danger), which are the aim's gold, which go by a way on, and the whole way out (Compass); and the ways on the page
-// has no row for.
+// danger), which are the aim's gold, which go by a way on, and the whole way out (Compass); the ways on the page has no
+// row for; and the page More ways… turns to, after any others a counted row does (DangerRows).
 interface Laying { room: number; stays: readonly Choice[]; golden: readonly Choice[]; onward: readonly Choice[];
-  out: Choice | undefined; ways: Choice[] }
+  out: Choice | undefined; ways: Choice[]; page: number }
 
 // Each open way on not yet taken (LeadsOn.onward) has its place on the first page, within its four rows (DR-267;
 // OR-10864): its own row, where one row can give way to it; else one counted row, More ways…, which names them and
@@ -42,7 +42,7 @@ export class OnwardRows {
   private static risked(menu: MenuNode, id: string): Choice | undefined {
     return Attending.all(menu.choices).find(c => WayBack.under(c, id) && !!c.command && !c.disabled);
   }
-  // on: the ways the row More ways… turns to, on the page after the four. One row gives its place to them, and others
+  // on: the ways the row More ways… turns to, on a page of their own. One row gives its place to them, and others
   // only while the page turned to has not room for the rest, so that none is further than two presses.
   static laid(at: Laid, by: Laying): Laid & { on: Choice[] } {
     const four = [...at.four], put: Choice[] = [];
@@ -58,7 +58,8 @@ export class OnwardRows {
     if (!by.ways.length || !seats) { return { ...at, on: [] }; }
     const on = ways.slice(own.length), end = by.out && four.at(-1) === by.out ? four.length - 1 : four.length;
     const taken = new Set(ways.map(c => c.command));
-    return { four: [...four.slice(0, end), ...own, ...on.length ? [this.more(on)] : [], ...four.slice(end)], on,
+    const more = on.length ? [this.more(on, by.page)] : [];
+    return { four: [...four.slice(0, end), ...own, ...more, ...four.slice(end)], on,
       bumped: [...put, ...at.bumped].filter(c => !taken.has(c.command)),
       kept: at.kept.filter(c => !taken.has(c.command)),
       promoted: put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
@@ -73,8 +74,8 @@ export class OnwardRows {
     return four.findLast(c => c !== out && !stays.includes(c) && !onward.includes(c))
       ?? four.findLast(c => c !== out && onward.includes(c) && !golden.includes(c)) ?? four.find(c => c === out);
   }
-  private static more(on: Choice[]): Choice {
-    return { id: this.id, label: 'More ways…', tone: 'way', command: 'focus:page:1',
+  private static more(on: Choice[], page: number): Choice {
+    return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`,
       note: on.map(c => Typography.plain(c.label).replace(/^To /, '').split(' — ')[0]!).join(', ') };
   }
 }

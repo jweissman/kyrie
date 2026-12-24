@@ -2730,6 +2730,8 @@
     "test/small/rows-to-you.test.ts": 1900,
     "test/small/lens-held.test.ts": 2200,
     "test/small/a-bed-found.test.ts": 3000,
-    "test/small/sheet-menu.test.ts": 2450
+    "test/small/sheet-menu.test.ts": 2450,
+    "test/small/danger-reached.test.ts": 2400,
+    "test/small/lens-strip.test.ts": 5
   }
 }
