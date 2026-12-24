@@ -42,6 +42,15 @@ export class HeldActs {
     return [...kept.slice(0, n), pull, ...kept.slice(n)];
   }
   private static readonly bare: ReadonlySet<string> = new Set(['out', 'way', 'present', 'keeper']);
+  // In an adventure, or at its way in, a way toward an aim of elsewhere is after the place's own leads, as the aim is
+  // (with): at seven ways in one after another the way to the store, where the town's next word was to be asked for,
+  // had led over the way on, and a commoner the town had sent to each turned back at its door (OR-8125).
+  static within(acts: Promoted[], story?: string): Promoted[] {
+    const away = acts.filter(a => a.why === 'held' && !!story && HeldActs.to(a)?.startsWith(`${story}__`) === false);
+    if (!away.length) { return acts; }
+    const own = acts.filter(a => !away.includes(a)), at = own.findIndex(a => this.bare.has(a.why));
+    return at < 0 ? [...own, ...away] : [...own.slice(0, at), ...away, ...own.slice(at)];
+  }
   // Of the acts led, the ways the aim to take up leads by (by choice): left out of the four, and never filled back in
   // (Offers.scene), the way led for the aim known only here (Promoted.aim; a candidate has none).
   static beside(acts: readonly Promoted[], pull?: Promoted, screen?: Pick<Screen, 'aims'>): ReadonlySet<string> {
