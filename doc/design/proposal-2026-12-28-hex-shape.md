@@ -39,12 +39,13 @@ changed unless a table cannot say this.
 
 ## Positions
 
-One solver, `src/topology`: a graph and a seed in, a place for each on a grid out. It lays the longest run first, bends
-each ring round, and puts stubs in free cells beside their place; ways that join are neighbours, and none cross where
-that can be had. For a hex, a way's length follows its minutes and its bearing where one is said (OR-9521: the side a
-province lies on, made a fact). A graph it cannot lay is an error that names the shape, the level and the way, and a spec
-draws hundreds so that none is. Meaning is no longer read off a coordinate: five readers take `y === 1` for "on the run" or the largest `x` for "the
-far end" (`deep-placement`, `deep-pacing`, `deep-order`, `town-tally`, `region-undertown`), and will ask the graph.
+One solver, `src/topology`: a graph and a seed in, a place for each on a grid out. It lays the longest run first,
+bends each ring round, and puts stubs in free cells beside their place; ways that join are neighbours, and none cross
+where that can be had. For a hex, a way's length follows its minutes and its bearing where one is said (OR-9521: the
+side a province lies on, made a fact). A graph it cannot lay is an error that names the shape, the level and the way,
+and a spec draws hundreds so that none is. Meaning is no longer read off a coordinate: five readers take `y === 1` for
+"on the run" or the largest `x` for "the far end" (`deep-placement`, `deep-pacing`, `deep-order`, `town-tally`,
+`region-undertown`), and will ask the graph.
 
 ## What the page asks and draws: one scale of four
 
