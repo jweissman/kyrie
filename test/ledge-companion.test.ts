@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { KyrTemplates } from '../src/world/kyr-template';
 import { Tiny } from './support/tiny';
 import { ModuleWriter, World } from 'kyr-lang';
+import { Undertakings } from '../src/presentation/undertakings';
 
 // The one who waits on the ledge above the first deep is a companion with a story of their own (OR-7452; the owner,
 // 4 December: "always have at least a few stories … a paragon quest that grants a perk, a turn in a personal arc
@@ -37,6 +38,8 @@ class Ledge {
     const members = store.definition.actors.find(a => a.id === 'party')!.members.map(id => store.creatures.peek(id));
     return members.find(m => m.name === name)?.traits ?? [];
   }
+  // Whether the company is after what the one who waits came down for (OR-11099).
+  static sought(t: Tiny): boolean { return Undertakings.held(t.campaign).some(o => o.id === 'p__ledge_wt_sought'); }
   // A fact of the module's own ids (p__…), the company's by default.
   static holds(t: Tiny, name: string, ...args: string[]): boolean {
     return t.world.holds(World.key(ModuleWriter.call(`p__${name}`, ...(args.length ? args.map(a => `p__${a}`) : ['party']))));
@@ -50,7 +53,9 @@ describe('the companion on the ledge above the first deep', () => {
     await t.play('Ask Lambert about the old ore', 'Ask Lambert about his mother', 'Ask Lambert why he came alone');
     for (const n of [1, 2, 3]) { expect(t.world.holds(World.key(ModuleWriter.call('knows', 'party', `p__ledge_wt_story${n}`)))).toBe(true); }
     expect(j.offers('Search the far wall')).toBe(false);
+    expect(Ledge.sought(t)).toBe(true);
     await t.play('>p__far', 'Search the far wall for the hammer and star with Lambert');
+    expect(Ledge.sought(t)).toBe(false);
     expect(Ledge.traits(t, 'Lambert')).toContain('searcher');
     expect(Ledge.holds(t, 'ledge_wt_found')).toBe(true);
     // Not having seen the bottom, he turns for home, and at the Company's house keeps a quiet life.
@@ -91,7 +96,10 @@ describe('the companion on the ledge above the first deep', () => {
   // below to go on after.
   it('finds the brother at the bottom, his leg bound so that he walks out with the company', async () => {
     const t = await Ledge.start('mourner', 'Initially Give herbs to party.');
-    await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join', '>p__far', '>p__bottom');
+    expect(Ledge.sought(t)).toBe(false);
+    await t.play('Ask Lambert whether he would come down with you', 'Ask Lambert to join');
+    expect(Ledge.sought(t)).toBe(true);
+    await t.play('>p__far', '>p__bottom');
     expect(t.where('p__ledge_wt_brother')).toBe('p__bottom');
     await t.play('Bind Lambert\'s brother\'s leg with herbs');
     expect(t.world.holds(World.key(ModuleWriter.call('travelsWith', 'p__ledge_wt_brother', 'party')))).toBe(true);
