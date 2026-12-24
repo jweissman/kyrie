@@ -317,7 +317,9 @@ export class AimAside {
     // Where the way is to be waited out and nothing here waits it out now, that it is shut and by what (OR-10860).
     const shut = lead.source === 'placed' && def && KnownWays.shut(campaign, here, Processes.of(campaign, def).about);
     if (shut) { return shut; }
-    if (!['toward', 'route'].includes(lead.source)) { return due ?? (def && this.idle(campaign, here, def)) ?? this.unfound; }
+    if (!['toward', 'route'].includes(lead.source)) {
+      return due ?? (def && (this.idle(campaign, here, def) ?? this.apart(campaign, here, def))) ?? this.unfound;
+    }
     // Known where a journey there is planned (OR-6020: said with Thea down, the way to Skelder Moor's gate planned), or
     // the company has been there; else, where no way it knows comes there, not.
     if (!Itineraries.plan(campaign, bar) && !this.been(campaign, bar)) {
@@ -362,6 +364,13 @@ export class AimAside {
     const other = (def.toward ?? []).find(id => byId.get(id)?.space && !line.has(id) && !this.been(campaign, id));
     return other && !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, other), { barred: true })
       ? this.unknown(campaign, other) : this.idled;
+  }
+  // Elsewhere, its rules naming a place its author sends no one toward, and no way known comes there: that said, never
+  // that what it waits on is still to be found (OR-8125: that Hightown drifts north, an aim taken up in the Corrow,
+  // said nothing of Hightown there or anywhere outside).
+  private static apart(campaign: CampaignView, here: string, def: Objective): string | undefined {
+    const to = [...Processes.of(campaign, def).about].find(id => AimLeading.unknown(campaign, here, id));
+    return to && this.unknown(campaign, to);
   }
   private static unknown(campaign: CampaignView, place: string): string {
     return `You do not know the way to ${CompanySenses.label(campaign, place)} yet.`;
