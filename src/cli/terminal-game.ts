@@ -1,5 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { OpeningPages, type EnginePage, type PageRow } from '../creation/opening-pages';
+import { PartyAside } from '../creation/party-aside';
+import type { Framed } from '../frame/rail-marks';
 import { Oracle, type OracleAct } from '../presentation/oracle';
 import { BuildStamp } from '../session/build-stamp';
 import { ScreenModel } from '../ui/screen-model';
@@ -7,36 +9,46 @@ import type { PlaySession } from '../session/play-session';
 import type { Asking } from './terminal-input';
 import { TerminalSlots } from './terminal-slots';
 
-// The terminal's way out of play (OpeningPages.game, OR-4480) and its crystal ball (OR-1151, OpeningPages.ball): the
-// engine's own pages, as numbered lines, typed `game` (or `ball`, the ball at once). Options are the page's in a
-// browser, said and listed so (the letters, the dice, the client); the crystal ball prints the oracle's report and
-// saves the game's record (the transcript the replay tools read) as a file here. Nothing leaves the machine.
+// The party's aside as the terminal prints it (PartyAside, DR-382), typed `party` (or `game`): the hour, the company
+// and how they are, what they go by, the aim, and its rows as numbered lines, the book, Yourself and the game's own
+// (the way out of play, OR-4480); and the crystal ball (OR-1151, OpeningPages.ball), typed `ball`. Options are the
+// page's in a browser, said and listed so (the letters, the dice, the client); the crystal ball prints the oracle's
+// report and saves the game's record (the transcript the replay tools read) as a file here. Nothing leaves the machine.
+// The page asked is the engine's, or the aside, whose rows of play are commands typed.
+interface Typed { id: string; label: string; typed: string }
+interface Asked { ask: EnginePage['ask']; report?: string[]; rows: (PageRow | Typed)[] }
 export class TerminalGame {
-  static readonly words = new Set(['game', 'ball']);
-  // The page taken, and what the terminal is to do after: 'q' to quit, else nothing.
-  static async asked(session: PlaySession, answer: string, input: Asking, last?: OracleAct)
-    : Promise<string | undefined> {
-    let page: EnginePage = answer === 'ball' ? this.ball(session, last) : OpeningPages.game(session.campaign.running);
+  static readonly words = new Set(['party', 'game', 'ball']);
+  // The page taken, and the command the row stands for (the book's `character`, Yourself's `you`), else none ('').
+  static async asked(session: PlaySession, answer: string, input: Asking,
+    { last, current }: { last?: OracleAct; current?: Framed } = {}): Promise<string> {
+    let page: Asked = answer === 'ball' ? this.ball(session, last) : this.aside(session, current);
     for (;;) {
       const row = await this.row(page, input);
-      if (!row) { return undefined; }
+      if (!row) { return ''; }
+      if ('typed' in row) { return row.typed; }
       switch (row.act.kind) {
-        case 'play': return undefined;
+        case 'play': return '';
         // Save and quit: kept in the engine's one slot, as `save` keeps it, and the input closed, which ends play;
         // where it could not be kept, said, and play goes on (OR-5262).
         case 'quit':
-          if (!TerminalSlots.keep(session)) { return undefined; }
+          if (!TerminalSlots.keep(session)) { return ''; }
           input.close();
-          return 'q';
-        case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return undefined;
+          return '';
+        case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return '';
         case 'options': console.log(this.options()); break;
         case 'ball': page = this.ball(session, last); break;
         case 'copy': console.log('The report is above, to copy as it stands.'); break;
         case 'record': console.log(`Saved the game's record: ${this.record(session)}`); break;
-        case 'game': page = OpeningPages.game(session.campaign.running); break;
-        default: return undefined;
+        default: return '';
       }
     }
+  }
+  // The aside as it stands now: its lines, then its rows.
+  static aside(session: PlaySession, frame?: Framed): Asked {
+    const shown = PartyAside.of(frame ?? { screen: ScreenModel.build(session.campaign), leaf: {} });
+    return { ask: shown.name, report: PartyAside.lines(shown), rows: [...shown.rows.map(r => ({ id: r.choice.id,
+      label: r.choice.label, typed: r.book ? 'character' : 'you' })), ...shown.foot] };
   }
   static ball(session: PlaySession, last?: OracleAct): EnginePage {
     const report = Oracle.text(Oracle.of(BuildStamp.about, session, ScreenModel.build(session.campaign), last));
@@ -53,10 +65,10 @@ export class TerminalGame {
     return ['Options (the page\'s, in a browser; here, as the terminal reads):',
       ...page.rows.filter(r => r.act.kind === 'set').map(r => `  ${r.label}: ${r.aside ?? ''}`)].join('\n');
   }
-  private static async row(page: EnginePage, input: Asking): Promise<PageRow | undefined> {
+  private static async row(page: Asked, input: Asking): Promise<Asked['rows'][number] | undefined> {
     console.log(`\n${page.ask}`);
     for (const line of page.report ?? []) { console.log(`  ${line}`); }
-    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${r.label}${r.say ? ` · ${r.say}` : ''}`); });
+    page.rows.forEach((r, i) => { console.log(`${i + 1}. ${r.label}${'say' in r && r.say ? ` · ${r.say}` : ''}`); });
     const answer = await input.ask('> ');
     if (answer === null) { return undefined; }
     return page.rows[Number(answer) - 1]

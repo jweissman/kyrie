@@ -131,10 +131,10 @@ class ArcanaSheets {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(800);
   }
-  // The character's page, by its key (the book's mark: data-key c), or its mark on the rail.
+  // The character's page, by its key (the book's mark: data-key c).
   static async character(page: Page) {
     await page.waitForTimeout(1200);
-    const mark = page.locator('[data-action="mode"][data-key="c"], [data-action="keep"]').first();
+    const mark = page.locator('[data-action="mode"][data-key="c"]').first();
     if (await mark.count()) { await mark.click(); } else { await page.keyboard.press('c'); }
     await page.waitForSelector('.character', { timeout: 30000 }).catch(() => console.log('no character page'));
     await page.waitForTimeout(1200);

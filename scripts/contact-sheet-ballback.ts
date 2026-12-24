@@ -5,7 +5,7 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620): the title, its hammer (Options), the
-// crystal ball, then Back to Options and Back to the title, in both clients; never the game's page, never seen here.
+// crystal ball, then Back to Options and Back to the title, in both clients; never a page not seen here.
 //   bun scripts/contact-sheets.ts --walks ballback --sizes 1280x800,390x844
 export class SheetBallBack {
   static async walk(run: SheetRun): Promise<void> {

@@ -1,11 +1,12 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
+import { Rail } from '../test/support/rail';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
 // The way out of play (OR-4480) and the Spectrum's embers (OR-4490), in both clients: the title (the Spectrum's
-// embers), a life set out on at once, its place with the game's quiet mark, the game's page by Escape, Options at its
+// embers), a life set out on at once, its place with the mark of the party's aside, the aside by Escape, Options at its
 // Larger letters and the place again with the mark at them, a conversation where there is one, and A new life held,
 // to how it begins (the Spectrum's embers again) and the new life's first place, the page never loaded again.
 //   bun scripts/contact-sheets.ts --walks wayout --sizes 1366x650,390x844
@@ -20,7 +21,8 @@ export class SheetWayOut {
       await page.close();
     }
   }
-  static row(zx: boolean, id: string): string { return zx ? `.zx [data-row="${id}"]` : `[data-action="${id}"]`; }
+  // The aside's rows are drawn alike in both.
+  static row(zx: boolean, id: string): string { return `${zx ? `.zx [data-row="${id}"], ` : ''}[data-action="${id}"]`; }
   static async played(page: Page) {
     await page.waitForFunction(() => ['explore', 'prologue'].includes((window as unknown as {
       kyrieMono: { inspect: () => { mode: string } } }).kyrieMono.inspect().mode), undefined, { timeout: 120000 });
@@ -49,33 +51,32 @@ export class SheetWayOut {
     await cam.step('title', `${name}: the title`, () => page.waitForSelector(row('begin'), { timeout: 120000 }));
     if (zx && page.viewportSize()?.width === 390 && !cam.broken) { await this.measure(page); }
     await cam.step('begin', `${name}: New Game`, () => page.click(row('begin')));
-    await cam.step('place', `${name}: a life at once, its place, the game's mark`, async () => {
+    await cam.step('place', `${name}: a life at once, its place, the aside's mark`, async () => {
       await page.click(row('set-out-now')); await SheetWayOut.played(page);
       await page.keyboard.press('Escape'); await page.waitForTimeout(600);
       if (await page.locator(row('anew')).count()) { await page.keyboard.press('Escape'); }
       await page.waitForTimeout(1500);
     });
-    await cam.step('game', `${name}: the game's page, by Escape`, async () => {
+    await cam.step('aside', `${name}: the party's aside, by Escape`, async () => {
       await page.keyboard.press('Escape'); await page.waitForSelector(row('anew'));
     });
-    await cam.step('options', `${name}: Options, from the game's page, Larger`, async () => {
+    await cam.step('options', `${name}: Options, from the aside, Larger`, async () => {
       await page.click(row('options'));
       await page.click(zx ? '.zx [data-row="option:size:larger"]' : '[data-key="size"][data-id="larger"]');
     });
-    await cam.step('place-larger', `${name}: the place at Larger, the game's mark`, async () => {
-      await page.keyboard.press('Escape'); await page.waitForSelector(row('anew'));
-      await page.keyboard.press('Escape'); await page.waitForSelector('[data-control="game-mark"]');
+    await cam.step('place-larger', `${name}: the place at Larger, the aside's mark`, async () => {
+      await page.keyboard.press('Escape'); await Rail.aside(page, false);
       await page.waitForTimeout(800);
     });
     // Someone to talk with, where the new life's first place has one.
     const talk = page.locator(zx ? '.zx [data-row]' : '[data-choice]', { hasText: /^(talk to|speak with) /i }).first();
     if (await talk.count()) {
-      await cam.step('talk', `${name}: a conversation, the game's mark`, async () => {
+      await cam.step('talk', `${name}: a conversation, the aside's mark`, async () => {
         await talk.click(); await page.waitForTimeout(1500);
       });
     }
     await cam.step('anew', `${name}: A new life, held: how it begins, asked once`, async () => {
-      await page.click('[data-control="game-mark"]');
+      await Rail.aside(page, true);
       await page.locator(row('anew')).first().hover();
       await page.mouse.down(); await page.waitForTimeout(1400); await page.mouse.up();
       await page.waitForSelector(row('set-out-now'));

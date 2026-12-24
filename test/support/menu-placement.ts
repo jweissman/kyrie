@@ -83,10 +83,12 @@ export class MenuPlacement {
     }
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
-    for (const [label, s] of [['The map', 'map'], ['Your book', 'book']] as const) {
-      const mark = page.locator(`.rail-mark[aria-label="${label}"]`);
-      if (!await mark.count()) { continue; }
-      await mark.click(); await d.settle(); await page.waitForTimeout(1200); await at(s);
+    for (const s of ['map', 'book'] as const) {
+      // The map by its mark on the rail, the book by its row in the party's aside (DR-382).
+      const map = page.locator('.rail-mark[aria-label="The map"]');
+      if (s === 'map' ? !await map.count() : !await Rail.read(page)) { continue; }
+      if (s === 'map') { await map.click(); }
+      await d.settle(); await page.waitForTimeout(1200); await at(s);
       if (s === 'book') {
         await page.click('[data-action="options"]'); await page.waitForSelector('[data-mode="options"]'); await at('options');
         await page.click('.options-page [data-action="back"]');

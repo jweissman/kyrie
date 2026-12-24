@@ -577,14 +577,11 @@ export class MonoDriver {
       await this.click('[data-action="back"]');
     }
     if (!await this.page.locator(tab).count()) {
-      // A conversation has no rail (OR-503: nothing floats over its words; the keys still open the book): by touch,
-      // the company turns away from it first, as a player would, and opens the book from the place: the book where the
-      // journal is earned, else the character's own page by its mark (Rail.keep), else by the one menu's row for it
-      // (Your character, view:company: the backstage is the character, OR-1492, whose pack is on its page).
+      // By the party's aside (DR-382): the book where the journal is earned, else the character's own page (Rail.keep),
+      // else by the one menu's row for it (Your character, view:company: the backstage is the character, OR-1492, whose
+      // pack is on its page).
       const has = async (s: string) => (await this.page.locator(s).count()) > 0;
-      if (!await has('[data-action="book"]') && !await has('[data-action="keep"]')) { await this.away(); }
-      if (await has('[data-action="book"]')) { await this.click('[data-action="book"]'); }
-      else if (await has('[data-action="keep"]')) { await this.click('[data-action="keep"]'); }
+      if (await Rail.read(this.page)) { this.presses += 2; await this.settle(); }
       else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }
       // Your character opens their display page (HeroPage, DR-377): the sheet, the pack and the tabs are a row on.
       await this.reconfigure();

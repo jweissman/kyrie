@@ -1,4 +1,3 @@
-import { News } from '../news';
 import type { ReaderApp } from '../reader-app';
 import { Explorer } from './explorer';
 import { Glyphs } from '../creation/glyphs';
@@ -16,8 +15,6 @@ import { Look } from '../look';
 import { WorldStage } from './world-stage';
 import { PageFrame } from '../page-frame';
 import { Folded } from './folded-rail';
-import { Surfaces } from '../../../src/presentation/surfaces';
-import { Act, type Draw } from './act';
 import { RailMarks, type RailMark } from '../../../src/frame/rail-marks';
 import type { RailLens } from '../../../src/presentation/glance-types';
 
@@ -29,14 +26,15 @@ type Standing = { lit?: Attested } | { dim: true } | { shut: string } | Record<s
 
 // The scene's few touches, apart from what is told and what is led with: a small rail of marks at the foot of the
 // screen's right side, well inside its edges (the owner: "a tiny rail of icons at the hard bottom right", nothing of
-// a web page's bar). Go, Look, Wait and Search open in the scene's own panel (see Explorer); the map and the book are
-// their own. Each says in words what it is, to a pointer and to a reader of the page.
+// a web page's bar). Go, Look, Wait and Search open in the scene's own panel (see Explorer); the map is
+// its own; the book and Yourself are the party's aside's (AsideView, OR-9217).
+// Each says in words what it is, to a pointer and to a reader of the page.
 export class SceneRail {
   // The rail as the engine lists it (RailMarks, OR-8296; the owner, 12 December: "the Rail is a _mess_ now"): one list,
   // every mark drawn by one component (SceneRail.Drawn): the lenses, then the tools (no way back: OR-8724). Two or more lenses are
   // gathered behind the diamond (OR-1084), folded or unfolded at it; one lens stands alone. Folded, the strip cannot be
   // pressed: the diamond alone is.
-  static View({ app, onMap, alone }: { app: ReaderApp; draw?: Draw; onMap?: boolean; alone?: boolean }) {
+  static View({ app, onMap, alone }: { app: ReaderApp; onMap?: boolean; alone?: boolean }) {
     const list = SceneRail.list(app, onMap), lenses = RailMarks.folded(list);
     const tools = list.marks.filter(m => m.kind === 'tool');
     const open = list.gathered && Folded.open(app);
@@ -44,7 +42,7 @@ export class SceneRail {
     return (
       <nav {...PageFrame.slot('rail')} className={`scene-rail${open ? ' unfolded' : ''}${onMap ? ' on-map' : ''}`}
         {...list.gathered ? { 'data-fold': 'folded' } : {}} data-alone={alone || undefined}
-        aria-label="The lenses, the compass and your book">
+        aria-label="The lenses, the compass and the map">
         {list.gathered ? <><div className="lenses-fold" id="lenses-fold" role="group" aria-label="The lenses">
           {lenses.map(drawn)}</div><Folded.Mark app={app} open={open} /></> : lenses.map(drawn)}
         {tools.length > 0 && lenses.length > 0 && <span className="rail-gap" aria-hidden="true" />}
@@ -64,7 +62,6 @@ export class SceneRail {
   static Drawn({ app, mark }: { app: ReaderApp; mark: RailMark }) {
     const search = Pastime.search(app), wait = Pastime.wait(app);
     switch (mark.part) {
-      case 'person': return <SceneRail.Person app={app} mark={mark} />;
       case 'talk': return <SceneRail.Talk app={app} />;
       case 'look': return <SceneRail.Mark app={app} part="look" glyph={mark.glyph} words={mark.label}
         standing={SceneRail.look(app)} />;
@@ -81,12 +78,8 @@ export class SceneRail {
         onClick={() => app.explore('look')}><Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
       case 'compass': return <SceneRail.Compass app={app} />;
       case 'map': return <SceneRail.MapMark app={app} onMap={mark.on} />;
-      case 'book': return <button type="button" className="rail-mark" data-action="book" aria-label={mark.label}
-        onClick={() => app.show(SceneRail.book(app))}>
-        <Glyphs.View id={mark.glyph} className="rail-glyph" /><News.Pip app={app} /></button>;
-      case 'keep': return <button type="button" className="rail-mark keep-mark" data-action="keep" data-view={mark.view}
-        aria-label={mark.label} onClick={() => app.show(mark.view ?? 'company')}>
-        <Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
+      // The party's aside's, never listed on a rail (RailMarks.asided).
+      default: return null;
     }
   }
   // Whether who is here is shown: the talk lens on, or someone here who means the company harm (a foe is never put
@@ -118,17 +111,6 @@ export class SceneRail {
   // bar of Map and Book across its top).
   static Books({ app, onMap }: { app: ReaderApp; alone?: boolean; onMap?: boolean }) {
     return <SceneRail.View app={app} onMap={onMap} alone />;
-  }
-  // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"), given from the first
-  // page of a life: the company's own acts on a page of their own (PlaceAsked.self), pressed while it is shown, and
-  // touched again back to the four. Its mark one glyph of its own, always the same (OR-8724: never the calling's); one of
-  // the lenses, gathered with them (OR-8296).
-  static Person({ app, mark }: { app: ReaderApp; mark: RailMark }) {
-    const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
-    return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph"
-      className={`rail-mark person-mark${mark.on ? ' pressed' : ''}${lit ? ' lit' : ''}`} said={mark.label}>
-      <Glyphs.View id={Glyphs.has(mark.glyph) ? mark.glyph : 'someone'} className="rail-glyph" />
-      <Pip.View mark={lit} /></Act.View>;
   }
   // The compass (CN-02, CN-03; OR-1880): the ways out of the structure the company is in and between the places within
   // its hex, which is the places lens (Go), never a way into another hex, which is the map's (OR-1242). Its pip the
@@ -169,10 +151,6 @@ export class SceneRail {
       <Glyphs.View id={glyph} className="rail-glyph" />
       {!shut && <Pip.View mark={lit} />}
     </button>;
-  }
-  // The book's page it opens at: the notes where the journal is earned, else the company, its one page (OR-1244).
-  static book(app: ReaderApp): 'journal' | 'company' {
-    return Surfaces.has(app.state.frame?.screen, 'the_journal') ? 'journal' : 'company';
   }
   // No way on from here that can be taken: none, or every one refused (the gallery from the adit's fall, unlit).
   static noWayOn(app: ReaderApp): boolean { return Wayfinder.ways(app).every(w => w.c.disabled); }

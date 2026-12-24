@@ -48,6 +48,8 @@ import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { HeroPage } from '../../src/frame/hero-page';
+import { AsideStands } from './aside-stands';
+import { AsideView } from './aside-view';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
@@ -57,7 +59,7 @@ import type { Authoring } from '../../src/presentation/source-links';
 
 // begin: how a new game begins, asked over the title (see FirstChoice); closed: the game put away by Quit
 // (OpeningPages.closed); book: a page of the encyclopedia in the frame (BookPages, OR-2514).
-export type Phase = 'title' | 'begin' | 'closed' | 'game' | 'ball' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
+export type Phase = 'title' | 'begin' | 'closed' | 'ball' | 'options' | 'book' | 'campaigns' | 'company' | 'loading' | 'play';
 // Where the company last chose in a fight: how many exchanges had been told, and how each fighter then stood, so the
 // page can show what happened since and what each blow took; and how the company stood as it began, for what the fight
 // cost it (see FightStage.Aftermath).
@@ -90,7 +92,9 @@ export interface AppState {
   // Where the author's checkout is, as the author's own server told it (AuthorLink, OR-9994); never on Pages.
   authoring?: Authoring;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
-  ball?: { report: string[]; done?: 'copy' | 'record'; from?: BallFrom };
+  ball?: { report: string[]; done?: 'copy' | 'record'; from?: BallFrom; over?: Phase };
+  // The party's aside unfolded: play's, or the one before play, each put away or left open apart (AsideStands).
+  aside?: 'play' | 'before';
   // Whether the protagonist's name is one the player wrote: a name drawn for them is drawn again for a new people.
   named?: boolean;
   // Someone who died in this country before, whom it will remember when it is begun again.
@@ -528,11 +532,11 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (s.view !== 'here') { app.setState({ view: 'here', cursor: 0 }); }
     else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
     else if (s.examined) { app.setState({ examined: undefined, cursor: 0 }); }
-    // Nothing nearer to go back to: the game's own page (OpeningPages.game, OR-4480), the way out of play.
-    else { app.pause(); }
+    // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480).
+    else { app.aside(); }
   }
-  // The game's page over play, as its quiet mark and Escape open it (OR-4480); Continue comes back to play as it stood.
-  readonly pause = () => { if (this.state.frame) { this.setState({ phase: 'game', help: false }); } };
+  // The party's aside unfolded, or put away, as its mark and Escape do (DR-382): play goes on beside it.
+  readonly aside = () => { this.setState(AsideStands.toggled(this)); };
   show(asked: View, who?: string) {
     if (this.state.frame?.combat && asked !== 'here') { return; }
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
@@ -612,7 +616,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const armed = command ? Attending.all(menu.choices).find(c => c.command === command)
       ?? ArmedRow.row(command, frame.question!)
       : undefined;
-    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', game: 'game', ball: 'ball', options: 'options', book: 'book',
+    const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
       : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
@@ -645,11 +649,12 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // (OpeningPages.theme, OR-2222), every page the Spectrum draws in its dress, the title too (Spectrum.dressed), and
   // the rest as painted.
   override render(): ReactNode {
-    return Spectrum.dressed(this) ? <><Spectrum.View app={this} /><EncyclopediaOverlay.View app={this} /></> : <Shell.View app={this}>{this.page()}</Shell.View>;
+    return <>{Spectrum.dressed(this) ? <><Spectrum.View app={this} /><EncyclopediaOverlay.View app={this} /></>
+      : <Shell.View app={this}>{this.page()}</Shell.View>}<AsideView.View app={this} /></>;
   }
   private page(): ReactNode {
     switch (this.state.phase) {
-      case 'title': case 'begin': case 'closed': case 'game': case 'ball': return <TitlePage.View app={this} />;
+      case 'title': case 'begin': case 'closed': case 'ball': return <TitlePage.View app={this} />;
       case 'options': return <OptionsPage.View app={this} />;
       case 'book': return <BookPage.View app={this} />;
       case 'campaigns': return <CampaignPage.View app={this} />;

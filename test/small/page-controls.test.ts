@@ -17,15 +17,15 @@ const why: Record<Why, string> = {
   'before play': 'the title, the choice of a campaign and of a company, creation\'s rail: no engine of play yet',
   notice: 'an error said, put away',
   developer: 'the oracle (OR-1151): a developer\'s, drawn in a dev build or under ?oracle alone, never in a player\'s game',
-  'way out': 'the way out of play (OR-4480): the engine\'s quiet mark (OpeningPages.mark), one a client, to the game\'s page',
+  'way out': 'the party\'s aside (DR-382, OR-4480): the engine\'s mark (OpeningPages.mark), one a client, unfolding it'
+    + ' (its rows are the one row\'s)',
   unreached: 'drawn by no page since the panel over a place went (Wayfinder.View, rendered only by specs: AT-07 I6)',
 };
 const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/act.tsx': [['choice', 'row'], ['mode', 'book']],
   'web/reader/stage/choice-row.tsx': [['row', 'row']],
   // The book's mark, and the company's own page kept within reach where the book is not earned (Rail.keep, OR-1685).
-  'web/reader/stage/scene-rail.tsx': [['lens', 'lens'], ['explore', 'lens'], ['explore', 'lens'], ['map-mark', 'map'],
-    ['book', 'book'], ['keep', 'book']],
+  'web/reader/stage/scene-rail.tsx': [['lens', 'lens'], ['explore', 'lens'], ['explore', 'lens'], ['map-mark', 'map']],
   'web/reader/stage/lenses.tsx': [['lens-tile', 'lens']],
   // The lenses folded at rest into one diamond (OR-1084): the rail's lens marks behind one more of the rail's own.
   'web/reader/stage/folded-rail.tsx': [['lenses', 'lens']],
@@ -171,9 +171,10 @@ describe('the page\'s own controls', () => {
   // dice toggle gone (OR-2081, 1 December: the dice are the engine's log's). 51 with a card opened whole (OR-8188, the
   // owner, 10 December), the card itself read closer. 50 with the encyclopedia over the game the engine's page of the
   // book (OR-8504), its way back to the place a row of the frame's (OR-8545), not a button of its own.
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 50 now', async () => {
+  // 48 with the book's and your character's marks off the rail, rows of the party's aside (DR-382).
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 48 now', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<button').map(t => Source.button(t)));
-    expect(Object.values(drawn).flat().length).toBe(50);
+    expect(Object.values(drawn).flat().length).toBe(48);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

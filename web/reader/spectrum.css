@@ -245,8 +245,6 @@
 .zx-embers { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;
   image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-console-line { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
-/* The way out of play (OR-4480): the console line's right, by the diamond's cell, in its dim ink; the ink bright under
-   the hand or the keys, nothing else; two cells from the line, as its own halves stand apart (OR-8694). */
-.zx-game { all: unset; box-sizing: border-box; flex: none; margin-left: 2ch; color: var(--zx-dim); cursor: pointer;
-  white-space: nowrap; }
-.zx-game:is(:hover, :focus-visible) { color: var(--zx-bright); }
+/* The way to the party's aside (DR-382): three lines in a cell of the console line's right, by the diamond's, in its dim
+   ink (.zx-mark), bright where what it unfolds holds something new. */
+.zx-game.holds { color: var(--zx-bright); }

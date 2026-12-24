@@ -33,8 +33,10 @@ export class ActionCensus {
       + 'rows (the owner, 2 December: an instrument per creation page): a press reads it, a hold takes it as its row does'],
     ['.draw-card[data-control="draw-card"]', "a card of the making's draw (CardDraw, OR-8188): a press turns it over or reads "
       + "it, a hold takes it as its row does; the menu's rows choose as before"],
-    ['.game-mark', "the way out of play, the engine's quiet mark in the frame's corner on every page of play and the making "
-      + '(OpeningPages.mark, OR-4480: the owner, 29 November, night: "resorted to hard-refresh"), never one of the four'],
+    ['.game-mark', "the mark that unfolds the party's aside, the engine's, in the frame's corner on every page of play and "
+      + 'the making (OpeningPages.mark, DR-382; OR-4480), never one of the four'],
+    ['.aside *', "the party's aside (PartyAside, DR-382): the frame's, beside the page and none of its four; unfolded only "
+      + 'by its mark and Escape'],
     ['.stages-rail [data-control="stage"]', "a stage of the making done, a press back to it (5e6639580, the owner's "
       + 'phases), as Back is: the engine goes back, the page chooses nothing'],
   ];
@@ -197,10 +199,12 @@ export class ActionCensus {
     }
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
-    for (const [label, s] of [['The map', 'map'], ['Your book', 'book']] as const) {
-      const mark = page.locator(`.rail-mark[aria-label="${label}"]`);
-      if (!await mark.count()) { continue; }
-      await mark.click(); await d.settle(); await page.waitForTimeout(1200); await at(s);
+    for (const s of ['map', 'book'] as const) {
+      // The map by its mark on the rail, the book by its row in the party's aside (DR-382).
+      const map = page.locator('.rail-mark[aria-label="The map"]');
+      if (s === 'map' ? !await map.count() : !await Rail.read(page)) { continue; }
+      if (s === 'map') { await map.click(); }
+      await d.settle(); await page.waitForTimeout(1200); await at(s);
       await page.keyboard.press('Escape'); await d.settle();
     }
     return found;

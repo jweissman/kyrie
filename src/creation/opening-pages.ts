@@ -37,14 +37,14 @@ export interface PageHints { backdrop?: Backdrop; instrument?: Instrument; headi
 // kept here taken up; New Game, which asks how a new life begins; a new life begun, built or at once; this country
 // again after a death in it; Options; the game put away (Quit); back to the title; back into the game paused; a
 // setting set, to what; a save file opened; an address opened apart (the encyclopedia); a page of the encyclopedia
-// in the frame (BookPages: the four, the callings, a calling's own; OR-2514); a row that waits; and the game's own page
-// from play (OpeningPages.game, OR-4480). A new life let go of (letGo) was asked for by a hold already: it is not asked
-// again on the page of how it begins.
+// in the frame (BookPages: the four, the callings, a calling's own; OR-2514); a row that waits; and the party's aside
+// unfolded or put away (PartyAside, DR-382), which leaves the page where it is. A new life let go of (letGo) was asked
+// for by a hold already: it is not asked again on the page of how it begins.
 export type PageAct = { kind: 'continue' } | { kind: 'new'; letGo?: true } | { kind: 'begin'; how: Beginning } | { kind: 'again' }
   | { kind: 'world'; campaign: string }
   | { kind: 'options' } | { kind: 'quit' } | { kind: 'title' } | { kind: 'play' }
   | { kind: 'set'; key: keyof Settings; value: string } | { kind: 'file' } | { kind: 'read'; href: string }
-  | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'game' }
+  | { kind: 'book'; at: string } | { kind: 'wait' } | { kind: 'aside' }
   // The crystal ball (OpeningPages.ball): its page, its report copied, the game's record saved.
   | { kind: 'ball' } | { kind: 'copy' } | { kind: 'record' };
 // A row: its id, its words, what it does (act), and as needed what it does said to a reader (said), what the row the
@@ -60,9 +60,9 @@ export interface PageRow {
   // How it is taken (Press, OR-1975): held where it cannot be undone (a new life at once, over a game kept here).
   press?: Press;
 }
-// The pages the crystal ball is opened from (OpeningPages.ball's Back).
-export type BallFrom = 'game' | 'options';
-export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'game' | 'ball';
+// Where the crystal ball is opened from (OpeningPages.ball's Back): Options, or the aside's foot over play or a making.
+export type BallFrom = 'aside' | 'options';
+export type PageId = 'title' | 'begin' | 'options' | 'closed' | 'waiting' | 'book' | 'ball';
 export interface EnginePage {
   id: PageId; ask: string; chosen: string; rows: PageRow[]; hints: PageHints;
   // A line said under the rows, plainly, never a row (a kept game this build could not open).
@@ -136,7 +136,7 @@ export class OpeningPages {
   // book icon by itself, down near the Rail where the book normally is for a player … options could become a
   // tool/hammer and live in the rail next to the book"): two quiet marks, each the engine's row with its own act and
   // its emblem, drawn where play's rail stands (the book at the corner, the tools beside it) and never among the rows.
-  // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the game's page's.
+  // In play the encyclopedia stays unearned until a library is stood in (OR-2514); Options there is the aside's.
   static readonly book: PageRow = { id: 'encyclopedia', label: 'The encyclopedia', glyph: 'the_book',
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
@@ -161,37 +161,35 @@ export class OpeningPages {
   }
   // The way out of play (the owner, 29 November, night, OR-4480: "I got pretty frustrated not being able to find the
   // options page or 'start a new life' for a character; resorted to hard-refresh which we really don't want to train
-  // people to do"): the game's own page, one press from anywhere in play (its quiet mark, OpeningPages.mark) and Escape
-  // where nothing nearer is open. Continue; Options; A new life, held where a life in play would be let go (a life
-  // ended loses nothing); Save and quit, the game kept as it stands (it is kept as each act is done) and put away.
-  // Before play (a life being made: the owner, 30 November, night, Options reachable from every page), the same page
-  // without a game: Options, the crystal ball, and back to the title.
-  static game(alive: boolean, playing = true): EnginePage {
+  // people to do"): the game's own few rows, at the foot of the party's aside (PartyAside; DR-382: "it just unfolds an
+  // aside with _some_ of those options"), one press from anywhere in play (OpeningPages.mark) and Escape where nothing
+  // nearer is open. Options; A new life, held where a life in play would be let go (a life ended loses nothing); the
+  // crystal ball; Save and quit, the game kept as it stands (it is kept as each act is done) and put away.
+  // Before play (a life being made: the owner, 30 November, night, Options reachable from every page), without a game:
+  // Options, the crystal ball, and back to the title.
+  static foot(alive: boolean, playing = true): PageRow[] {
     const options: PageRow = { id: 'options', label: 'Options', act: { kind: 'options' },
       say: 'The size of the letters, the dice, the client, a save file.' };
     if (!playing) {
-      return { id: 'game', ask: 'The game', chosen: 'options', hints: { backdrop: 'dark' }, rows: [options,
-        OpeningPages.crystal, { id: 'title', label: 'Back to the title', act: { kind: 'title' } }] };
+      return [options, OpeningPages.crystal, { id: 'title', label: 'Back to the title', act: { kind: 'title' } }];
     }
-    return { id: 'game', ask: 'The game', chosen: 'play', hints: { backdrop: 'dark' }, rows: [
-      { id: 'play', label: 'Continue', say: 'Back to the game, as it stands.', act: { kind: 'play' } }, options,
-      { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
-        say: alive ? 'Let this life go, and begin another in a country never seen. Hold it to let go.'
-          : 'Begin another life, in a country never seen.',
-        ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} }, OpeningPages.crystal,
-      { id: 'quit', label: 'Save and quit', said: 'Save and quit: the game kept as it stands, and put away',
-        say: 'The game is kept as it stands; Continue on the title takes it up again.', act: { kind: 'quit' } }] };
+    return [options, { id: 'anew', label: 'A new life', act: alive ? { kind: 'new', letGo: true } : { kind: 'new' },
+      say: alive ? 'Let this life go, and begin another in a country never seen. Hold it to let go.'
+        : 'Begin another life, in a country never seen.',
+      ...alive ? { press: Presses.hold('Let this life go, and begin another') } : {} }, OpeningPages.crystal,
+    { id: 'quit', label: 'Save and quit', said: 'Save and quit: the game kept as it stands, and put away',
+      say: 'The game is kept as it stands; Continue on the title takes it up again.', act: { kind: 'quit' } }];
   }
-  // The crystal ball's row (the owner, 30 November, night: "enable a crystal ball on every platform"): on the game's
-  // page and Options, never a row among the four.
+  // The crystal ball's row (the owner, 30 November, night: "enable a crystal ball on every platform"): at the aside's
+  // foot and on Options, never a row among the four.
   static readonly crystal: PageRow = { id: 'ball', label: 'The crystal ball', act: { kind: 'ball' }, glyph: 'diviner',
     say: 'What a bug report needs: the build, the world and its seed, the life, the last acts.' };
   // Its page: the report (CrystalBall.report) under its question, copied as one block of text, the game's record saved
   // for the replay tools where a game is in play, and back to where it was opened from. Nothing leaves the client.
-  // Back is the engine's record of the page the ball was opened from (from: Options or the game's page), never a page
-  // assumed (the owner's play, 5 December, OR-7620: Options' hammer, then the ball, then Back had opened the game's
-  // page, never seen from the title).
-  static ball(report: string[], playing: boolean, done?: 'copy' | 'record', from: BallFrom = 'game'): EnginePage {
+  // Back is the engine's record of the page the ball was opened from (from: Options, or the aside's foot), never a page
+  // assumed (the owner's play, 5 December, OR-7620: Options' hammer, then the ball, then Back had opened a page never
+  // seen from the title).
+  static ball(report: string[], playing: boolean, done?: 'copy' | 'record', from: BallFrom = 'aside'): EnginePage {
     return { id: 'ball', ask: 'The crystal ball', chosen: 'copy', hints: { backdrop: 'dark' }, report,
       ...done ? { line: done === 'copy' ? 'The report is copied.' : 'The game\'s record is saved.' } : {}, rows: [
       { id: 'copy', label: 'Copy the report', act: { kind: 'copy' }, say: 'The report, as one block of text.' },
@@ -199,12 +197,13 @@ export class OpeningPages {
         say: 'The transcript the replay tools read, to play this turn again.' }] : [],
       { id: 'back', label: 'Back', glyph: 'back', act: OpeningPages.backTo(from) }] };
   }
-  // The act that goes back to the page the ball was opened from.
-  static backTo(from: BallFrom): PageAct { return from === 'options' ? { kind: 'options' } : { kind: 'game' }; }
-  // The quiet way to the game's page, always in view in play (OR-4480): the engine's row, drawn apart from the page's
-  // rows in a corner of the frame and never one of the four.
-  static readonly mark: PageRow = { id: 'game', label: 'Game', said: 'The game: Continue, Options, A new life, Save and quit',
-    act: { kind: 'game' } };
+  // The act that goes back to where the ball was opened from: Options, or play (or the making) as it stood.
+  static backTo(from: BallFrom): PageAct { return from === 'options' ? { kind: 'options' } : { kind: 'play' }; }
+  // The way to the party's aside, always in view in play (OR-4480, DR-382: no word "Game", "just … a hamburger"): the
+  // engine's row, drawn as three short lines in a corner of the frame, its words said to a reader alone, and never one
+  // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left.
+  static readonly mark: PageRow = { id: 'aside', label: 'The party', said: 'The party, your book and the game\'s options',
+    act: { kind: 'aside' } };
   // Quit (OR-1072): a page cannot close the browser's tab it is in, so Quit puts the game away and says so, honestly,
   // in the dark: what is kept stays kept, the page may be closed, and one row back to the title.
   static closed(kept: boolean): EnginePage {

@@ -95,7 +95,7 @@ interface Turn {
 // PlayerView decides what is legal, ScreenModel/Narrator what the player knows, and PlaySession performs every act.
 export class Terminal {
   static readonly commands = 'Commands: a number · things · people · places · time · here · all · look · map · character · you · back'
-    + ' · aims · follow <n> · about <n> · journeys · save [path] · game · ball · oracle · q';
+    + ' · aims · follow <n> · about <n> · journeys · save [path] · party · ball · oracle · q';
   static readonly lenses = new Set(['things', 'people', 'places', 'time', 'here']);
   // A fight's turn, as TerminalFight takes it (typed, or picked in the human mode).
   static command(state: BattleState, legal: Command[], input: Asking, onward?: () => void): Promise<Command | null> {
@@ -319,7 +319,7 @@ export class Terminal {
       all: offered.rest ? [...offered.first, ...offered.rest] : offered.all.filter(c => !folded.has(c.id)),
       ...offered.lens ? { lens: offered.lens.name } : {}, instruments: turn.current?.leaf.instruments,
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
-      ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
+      ...turn.current ? { marks: [...RailMarks.of(turn.current).marks, ...RailMarks.asided(turn.current)] } : {},
       ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with) } : {},
       ...attention.attended ? { focus: attention.attended } : {} });
     const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
@@ -373,7 +373,9 @@ export class Terminal {
     if (answer === 'map') { TerminalBooks.map(session); return true; }
     // What a developer needs to reproduce what is seen, as the page's oracle says it (the engine's report, OR-1151).
     if (answer === 'oracle') { console.log(Terminal.oracle(session, turn)); return true; }
-    if (TerminalGame.words.has(answer)) { await TerminalGame.asked(session, answer, input, turn.last); return true; }
+    // The party's aside and the crystal ball; a row of the aside's is a command, as it would have been typed.
+    const then = TerminalGame.words.has(answer) ? await TerminalGame.asked(session, answer, input, turn) : undefined;
+    if (then !== undefined) { return !then || this.aside(session, then, all, { turn, input }); }
     if (answer === 'character' || answer === 'dossier') { TerminalBooks.dossier(session); turn.spaced = false; return true; }
     if (answer === 'aims' && TerminalInput.picks(input)) {
       return this.aside(session, await this.aim(session, input), all, { turn, input });

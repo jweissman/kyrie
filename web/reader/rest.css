@@ -390,6 +390,13 @@
 .rail-mark.lenses-mark .glint { position: absolute; inset: 9px; background: var(--glint, rgba(236, 230, 217, .16));
   clip-path: polygon(33.3% 18.75%, 66.7% 18.75%, 83.3% 39.6%, 50% 83.3%, 16.7% 39.6%); opacity: .9; }
 .rail-mark.lenses-mark .facets { position: relative; stroke-width: 1.2; }
+/* Unused, the diamond fades (the owner, 28 December, DR-382: "the diamond would be the only thing left and it can fade
+   when not in use"): with its ground where it is the rail's one mark, and by itself beside a way's; one holding
+   something fades less. Whole again under the hand, the keys or unfolded; F and a finger find it where it stands. */
+.scene-rail { transition: opacity var(--quick); }
+.scene-rail:has(> .lenses-mark):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .55; }
+.scene-rail:has(> .glinting):not(.unfolded, :hover, :focus-within, :has(> .rail-mark:not(.lenses-mark))) { opacity: .85; }
+.scene-rail:not(.unfolded, :hover, :focus-within) > .lenses-mark.dim { opacity: .35; }
 .rail-mark { all: unset; box-sizing: border-box; position: relative; display: inline-grid; place-items: center; width: 40px;
   height: 40px; border-radius: 50%; cursor: pointer; color: rgba(236, 230, 217, .94);
   transition: color var(--quick), background var(--quick), opacity var(--quick); }

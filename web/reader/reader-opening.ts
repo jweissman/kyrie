@@ -357,7 +357,7 @@ export class ReaderOpening {
   // A new game: first, how it begins (FirstChoice, the engine's question: build a character, or set out now), asked at
   // once, the country it will begin in drawn meanwhile if it is not drawn already (see foresee).
   // seed: the country it begins in, where the title names one (New character in the world kept here).
-  // released: the life in play let go of already, by the game's page's hold (OpeningPages.game, OR-4480), so that how
+  // released: the life in play let go of already, by its row's hold (OpeningPages.foot, OR-4480), so that how
   // the new one begins asks nothing of it again.
   readonly anew = (seed?: string, released = false) => {
     this.released = released;
@@ -403,7 +403,7 @@ export class ReaderOpening {
   beginAs(how: Beginning) {
     const foreseen = this.foreseen, kept = this.kept()?.seed;
     this.foreseen = undefined; this.released = false;
-    // The saved game replaced as the new life sets out (OR-1271), as its row said, or as the game's page's hold did.
+    // The saved game replaced as the new life sets out (OR-1271), as its row said, or as that row's hold did.
     if (kept) { ReaderStore.forget(kept); }
     void (async () => {
       const seed = await foreseen?.ready.catch(() => undefined) ?? await this.fresh();
