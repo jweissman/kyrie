@@ -119,6 +119,59 @@ describe('how the aim followed goes on', () => {
     expect(t.gold.map(a => a.command)).toEqual(['t__cut_down(party,t__leads)']);
     expect(t.glance.continuance?.kind).toBe('step');
   });
+  // Whom the aim is pursued toward has asked something of the company, and nothing else is said to them until it is
+  // answered: their talk leads, in no gold, and the page says why, never that nothing here bears on the aim (OR-8125).
+  it('says that whom it is pursued toward waits for an answer', async () => {
+    const t = await Tiny.start(`
+      Place house "the house" is room at 0, 0 indoors.
+      Person fin "Finnan" at house { Role "the innkeeper". Ancestry human. Peaceable. Pronouns he. }
+      Company party "You" of 1 at house.
+      Entity cloth: fact "The cloth came down the road.". Entity news: fact "The ford is up.".
+      Topic fin_news with fin "Ask Finnan for news" when true once {
+        Says "'The ford is up,' says Finnan.". On discuss { Assert knows(actor, news). }
+      }
+      Topic fin_cloth with fin "Ask Finnan about the cloth" when true once {
+        Says "'It came down the road,' says Finnan.". On discuss { Assert knows(actor, cloth). }
+      }
+      Topic fin_why with fin "Finnan asks what brings you here" when addressed(fin, actor) once {
+        Says "'What brings you here?' says Finnan.".
+      }
+      Topic fin_herbs with fin "Say you have come for herbs" answering fin_why when true {
+        Says "'Herbs, then,' says Finnan.".
+      }
+      Objective asking when not knows(party, cloth) toward fin "Ask {fin} about the cloth.".
+      Goal false.`, { horizon: ['inhabitants', 'services'] });
+    await t.follow('asking').perform('t__fin_news');
+    const first = t.glance.acts[0]!;
+    expect([first.why, first.label]).toEqual(['answer', 'Talk to Finnan']);
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance).toEqual({ kind: 'led', witness: first.choice,
+      said: 'Finnan waits for your answer first.' });
+    await t.perform('t__fin_herbs');
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Finnan']);
+  });
+  // Two aims that wait, each at the other's end of a way: beside the one followed, the other is offered; taken up, the
+  // one set aside for it is not offered back while it waits in its turn, or the gold goes round between them. The nest
+  // to be burnt, with nothing to burn it, and the finding of one's feet, thirty acts (OR-8125).
+  it('does not offer back the aim set aside for the one that waits now', async () => {
+    const t = await Tiny.start(`
+      Place house "the house" is room at 0, 0 indoors.
+      Place barn "the barn" is room at 0, 1 indoors.
+      Passage door "the barn door" is door between house and barn.
+      Company party "You" of 1 at barn.
+      Entity burnt: fact "The nest is burnt.". Entity settled: fact "You have found your feet.".
+      Objective nest when not knows(party, burnt) toward barn "Burn the nest in the barn.".
+      Objective feet when not knows(party, settled) toward house "Find your feet at the house.".
+      Goal false.`);
+    const offered = () => t.glance.acts.filter(a => a.command?.startsWith('follow:')).map(a => a.command);
+    await t.follow('nest');
+    expect(t.glance.continuance?.kind).toBe('frontier');
+    expect(offered()).toEqual(['follow:t__feet']);
+    await t.follow('feet').play('To the house');
+    expect(t.campaign.following?.aside).toEqual(['t__nest']);
+    expect(t.glance.continuance?.kind).toBe('frontier');
+    expect(offered()).toEqual([]);
+  });
   // At the place the aim names, what its words are about is the step: the pawl to be brought up out of the gate-well,
   // lying there, is taken for it, gold (cold play 5, CL-33: "Collect the sea-gate's pawl" unmarked, and the frontier
   // saying nothing here bore on the aim).
