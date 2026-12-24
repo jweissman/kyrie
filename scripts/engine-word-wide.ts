@@ -59,7 +59,7 @@ export class EngineWordWide {
     ['src/presentation/likeness-frame.ts', /pcs/, 'catalog-words'],
     ['src/presentation/line-moments.ts', /level /, 'own-words-back'],
     ['src/presentation/map-earned.ts', /startsWith\(`\$\{a\}\(`\)/, 'act-by-spelling'],
-    ['src/presentation/mechanics-text.ts', /amount|tempHp|random enemies/, 'catalog-words'],
+    ['src/presentation/mechanics-text.ts', /amount|tempHp|random enemies|exec\((expression|count)\)/, 'catalog-words'],
     ['src/presentation/mechanics-text.ts', /strength/, 'shaping'],
     ['src/presentation/moods.ts', /asleep/, 'own-words-back'],
     ['src/presentation/moods.ts', /sing|forest|mountain/, 'kind-by-name'],
