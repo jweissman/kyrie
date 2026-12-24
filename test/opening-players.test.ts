@@ -618,7 +618,7 @@ describe("the careful reader's fourth run, replayed", () => {
     await walk.played('Up to the sluice bank', 'Draw the gate-bolt', 'To the mill yard');
     await walk.fought(debt, ToldWalk.idle, 'fail');
     // Dropped back in the pit: the one aim says the frontier (OR-10156).
-    saw(j.holds('captured', 'oubliette__captain', 'party'), /^The bolt is shot[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
+    saw(j.holds('captured', 'oubliette__captain', 'party'), /^You are bolted in[^|]*$/.test(j.screen().aims!.map(a => a.text).join('|')));
     // Searched as it is thrown back, it has nothing left on it; Kell, thrown back past, is loosed (OR-10876).
     const [hero] = j.campaign.readout.partyIds;
     const has = () => j.campaign.readout.creatures.find(x => x.id === hero)!.state.inventory!.map(i => i.id);

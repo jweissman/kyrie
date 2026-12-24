@@ -239,6 +239,8 @@ Morrow is not in the cellar: not at(captain, cellar)
 Morrow is below: at(captain, cellar) or (at(captain, pit) and not captured(you, captain))
 Morrow comes down: at(captain, cellar) and not at(captain, yard) and peaceable(captain) and arrivedAt(captain) == watch(clock)
 Morrow is on his way: witnessed(you, tread)
+aboveYou(you): company(you) and at(captain, yard)
+he has yet to come down: aboveYou(you)
 Morrow is not on his way: not witnessed(you, tread)
 Morrow has yet to miss the race: not witnessed(captain, hush)
 Morrow has heard the race stop: witnessed(captain, hush)
@@ -377,12 +379,12 @@ MILL HELD: The mill at the ford (at the pit)
 ## Aims
 o_dark: Pitch dark. Make a light.; when the pit is dark and you are in the pit and you hold no more than three matches and the draught still stands
 o_morrow: Morrow stands over the only way out. Hear his price.; when Morrow is at the grate and you are in the pit and the grate still holds and you are not caged
-o_out: Kell has the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged
+o_out: Kell has the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and you have yet to hear Wenna's plan and Kell is on the grate and the grate still holds and you are not caged
 o_ruse: Bank the fire, and take Kell as he comes down.; when you know Wenna's plan and the ruse is untried and Kell is not on the ladder and the grate still holds and Kell is on the grate and you are in the pit and you are not caged; toward the pit grate
 o_kell: Take Kell as he steps off the ladder.; when Kell is on the ladder and the ruse is untried
 o_drain: The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are out of the wheel-pit and you are not caged; toward the wheelpit
 o_pit: Up the ladder, through the grate.; when the grate is forced and you have yet to see the cellar and you are not caged; toward the cellar
-o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and you are in the cellar and you have never taken his word and the grate is forced
+o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and he has yet to come down and you are in the cellar and you have never taken his word and the grate is forced
 o_still: Lie still.; when you lie hidden and you are in the cellar
 o_gear: Fetch your gear from the cellar.; when you are out of the pit and your gear lies in the heap and the heap is not yet gathered and you are in the mill; toward the cellar
 o_miller: Cut Aled Hale loose from his wheel-shaft.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; toward Aled
@@ -402,8 +404,8 @@ o_take: Take up the silver.; when the silver is still his price and the silver i
 o_pay: Take Morrow his silver.; when the silver is still his price and you carry the toll-silver and the silver is unpaid and you are in the mill and the steps are no trap to you; toward the yard
 o_yard: Captain Morrow keeps the mill yard. Put him out.; when you have seen the cellar and Morrow holds the mill and you have no word of Morrow's and you are in the mill and you are not caged and Morrow is not routed; toward the yard
 o_slip: Morrow is too much for you. The wheel-slot goes out.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and you are not caged; toward the wheelpit
-o_caged: The bolt is shot. Wait it out.; when you are caged and the cage is bolted
-o_let_out: The bolt is drawn. Climb out.; when you are caged and the cage is unbolted and Kell is free
+o_caged: You are bolted in. Wait it out.; when you are caged and the cage is bolted
+o_let_out: Climb out of the pit.; when you are caged and the cage is unbolted and Kell is free
 ---
 ## Places
 THE PIT: The oubliette
