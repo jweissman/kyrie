@@ -195,7 +195,13 @@ export class MonoDriver {
     const opener = holder && { look: '[data-action="look-about"]', ways: '.all-ways', more: '[data-action="more"]' }[holder];
     if (opener && await has(opener)) { await this.click(opener); }
     else if (!await has(shown) && await has('.all-ways')) { await this.click('.all-ways'); }
-    await this.click(await has(raised) ? raised : shown);
+    await this.click(await has(raised) ? raised : shown)
+      .catch((e: Error) => { throw MonoDriver.unfound(e, id, state); });
+  }
+  // A row sought on every page and lens and drawn on none, said with what the engine offered there.
+  private static unfound(e: Error, id: string, at: MonoInspection): Error {
+    return new Error(`${id} at ${at.place?.name ?? '?'}, sought and not drawn (offered ${at.choices.map(c => c.id).join(' | ')}; `
+      + `asked ${(at.asked ?? []).map(c => c.id).join(' | ')}): ${e.message}`);
   }
   // Who is here, shown: the talk lens turned on where it is off (see SceneRail.Talk).
   // Who is here is drawn, their likenesses over the picture, while the talk lens is on (WorldStage.Portraits), and the
