@@ -90,7 +90,7 @@ Feature: Generated stories that play authored patterns with local people, places
   Scenario: A command's authored place is the script line its author wrote
     Spec: test/opening-players.test.ts
     In: the oubliette's knot
-    Test: is talked round: Morrow rides off whole, the lord's share left for the reeve
+    Test: is talked round: turned by what he owes, Morrow rides off whole before his six wake
     Wanted: A command's authored place read to the script line its author wrote: a drawn world's opening
       (world-<seed>/opening/opening.kyr) is the scene lowered and templated, so SceneMap, kept by the lowered text,
       no longer finds it, and `inspect --why command` says the lowered Kyr's line (opening.kyr:242 for "Strike a

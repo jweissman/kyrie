@@ -2754,6 +2754,14 @@
     "test/small/who-comes-asks.test.ts": 4500,
     "test/small/mill-morrow.test.ts": 8500,
     "test/small/mill-water.test.ts": 9000,
-    "test/mill-dead-ends.test.ts": 700000
+    "test/mill-dead-ends.test.ts": 1500000,
+    "test/small/mill-led.test.ts": 7600,
+    "test/small/mill-round.test.ts": 3700,
+    "test/small/mill-endings.test.ts": 7600,
+    "test/small/mill-page-words.test.ts": 3000,
+    "test/small/mill-colours.test.ts": 4900,
+    "test/small/scene-questions.test.ts": 1200,
+    "test/opening-adit.test.ts": 21000,
+    "test/mill-dead-ends-b.test.ts": 1500000
   }
 }

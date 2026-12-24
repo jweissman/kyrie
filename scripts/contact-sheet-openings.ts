@@ -5,6 +5,7 @@ import { LensPages } from '../test/support/lens-pages';
 import { MonoDriver } from '../test/support/mono-driver';
 import type { SheetCamera } from './contact-sheet-camera';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
+import { refused } from '../test/support/mill-journey';
 
 // The second and third openings' first minutes (OR-2310;
 // doc/design/direction-2026-11-28-openings.md (archived: docs-prune-2026-12-28)), as the
@@ -59,27 +60,32 @@ export class SheetOpenings {
     ['edge', 'Out along the strand to the foot of the headland'],
     ['cliff', 'Up the cliff path']] };
   static walkCoast(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.coast); }
-  // The contested opening as rebuilt (doc/design/oubliette-situation-2026-12-12.md (archived: docs-prune-2026-12-28)):
-  // its first clicks, the pit in the
-  // dark and Wenna's whisper from the wet pen, three matches against the draught and her flint,
-  // her plan through the bars when she is asked, the ruse on Kell (or the grate climbed to where
-  // he gets away), the cellar, the gear, the rats fought, Aled's iron bar and Wenna levered out from under the
-  // race-grating (OR-7911, OR-7921, OR-8322, OR-8733).
+  // The mill at the ford as it was made good (28 December, DR-390, OR-11019): the pit in the dark, three matches
+  // against the draught and Wenna's flint, Morrow come to the grate for the light, his question and his offer, his
+  // word taken, the cellar and the heap, Kell asked what is owed, Aled cut loose, round past the loft to the sluice
+  // and down the dry race to the rats and Wenna's grating, and up by the mill ladder to Morrow in his yard.
   static readonly oubliette: Opening = { id: 'oubliette', begun: { campaign: 'world', seed: 's0', origin: 'order', opening: 'oubliette',
     party: SheetOpenings.party }, steps: [
     ['pit', 'The pit in the dark: three matches against the draught'],
     ['shelter', 'The back turned to the draught: the matches within reach'],
-    ['match', 'The first match: the draught snuffs it, the rider and Morrow overhead'],
-    ['second', 'The second match: Wenna in the dark; one match left'],
-    ['flint', 'The last match: Wenna\'s flint through the bars, and Morrow\'s threat through the grate'],
-    ['out', 'Wenna asked how to get out: her plan through the bars (OR-8721)'],
-    ['bank', 'The fire banked, Wenna calling up to Kell, the ladder coming down'],
-    ['kell', 'Kell taken off the ladder (stealth), or missed and the grate climbed to'],
-    ['cellar', 'Up to the wheel-race cellar: the heap, the iron bar, Wenna under the race-grating'],
-    ['gear', 'The gear taken back: the rats come up on the race-edge'],
-    ['rats', 'The rats fought: the first fight, Wenna still below'],
-    ['bar', 'Aled\'s iron bar taken off the wheel-shaft'],
-    ['wenna', 'The race-grating levered up: Wenna joins']] };
+    ['match', 'The first match: the draught snuffs it'],
+    ['second', 'The second match; one match left'],
+    ['flint', 'The last match: Wenna\'s flint through the bars, and Morrow at the grate, his question put'],
+    ['clerk', 'Called the lord\'s clerk, he makes his offer'],
+    ['word', 'His word taken: the ladder down, and Wenna through the grille'],
+    ['cellar', 'Up to the wheel cellar: the heap, the roped steps, Aled at his shaft, Kell'],
+    ['gear', 'The gear taken back'],
+    ['pay', 'Kell asked what Morrow pays him'],
+    ['aled', 'Aled cut loose from his wheel-shaft'],
+    ['stones', 'The grinding floor, and Morrow through the yard door'],
+    ['loft', 'The sack loft: Morrow\'s blanket, his saddlebag'],
+    ['bank', 'The sluice bank, the race in full'],
+    ['sluice', 'The sluice wound shut: what runs dry'],
+    ['race', 'Down the dry race to the wheel-pit: the rats'],
+    ['rats', 'The rats fought: the first fight'],
+    ['wenna', 'Wenna\'s grating lifted: she joins, and Aled tells where the silver lies'],
+    ['yard', 'Round by the ladder to the yard: Morrow asks for his silver'],
+    ['turn', 'Morrow told there is no pay in this mill']] };
   static walkOubliette(run: SheetRun): Promise<void> { return SheetOpenings.walk(run, SheetOpenings.oubliette); }
   // The careful reader's Search lens, including the redraw after taking the armour (OR-10041).
   static walkCollect(run: SheetRun): Promise<void> {
@@ -87,9 +93,12 @@ export class SheetOpenings {
       origin: 'debt', opening: 'oubliette',
       party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger', weapon: 'shortbow', armor: 'leather' }] },
     steps: [['pit', 'Gytha in the dark'], ['fire', 'Sheltered from the draught, the straw lit'],
-      ...SheetOpenings.oubliette.steps.slice(5, 9), ['heap', 'The second page of Search'],
-      ['shortbow', 'The bow recovered through Search'],
-      ['leather armor', 'The armour recovered, the race rats warned'], ['bedroll', 'The bedroll taken under threat']] });
+      ['refuse', 'Morrow at the grate, refused'], ['out', 'Wenna asked how to get out: her plan (OR-8721)'],
+      ['bank-fire', 'The fire banked, Wenna calling up to Kell, the ladder coming down'],
+      ['kell', 'Kell taken off the ladder (stealth), or missed and fought on it'],
+      ['cellar', 'Up to the wheel cellar: the heap'], ['heap', 'The second page of Search'],
+      ['shortbow', 'The bow recovered through Search'], ['leather armor', 'The armour recovered'],
+      ['bedroll', 'The bedroll taken']] });
   }
   private readonly began = performance.now();
   constructor(readonly page: Page, readonly d: MonoDriver, readonly cam: SheetCamera,
@@ -107,14 +116,10 @@ export class SheetOpenings {
     }
     await page.close();
   }
-  // One try at Kell; missed, the second way, the grate climbed to and its bar wrenched out (OR-8092: a roll of brawn
-  // each pull, a failure loosening it, never held there).
+  // One try at Kell; missed, the bout with him on his own ladder (OR-11019).
   private async kell(): Promise<void> {
     await this.d.choose('Take Kell as he steps off the ladder');
-    for (let n = 0; n < 8; n++) {
-      if (!await this.page.locator('[data-choice]', { hasText: 'Climb to the grate' }).count()) { return; }
-      await this.d.choose('Climb to the grate');
-    }
+    if (await this.page.locator('.fight').count()) { await this.d.fight(); }
   }
   private async logged(said: string) {
     const time = Math.round(performance.now() - this.began);
@@ -154,14 +159,28 @@ export class SheetOpenings {
       case 'flint': return d.choose('Strike a match, one left');
       case 'straw': return d.choose('Feel through the straw');
       case 'out': return d.askAtPlace('Ask Wenna how to get out');
-      case 'bank': await d.away(); return d.choose('Bank the fire under the straw');
+      case 'refuse': return d.choose(...refused);
+      case 'bank-fire': await d.away(); return d.choose('Bank the fire');
       case 'kell': return this.kell();
-      case 'cellar': return d.choose('To the wheel-race cellar');
-      case 'gear': return d.choose('Gather up what lies here');
       case 'rats': return this.fight(/rats\/0:Attack/);
-      case 'bar': return d.choose('Take the iron bar off the wheel-shaft');
-      case 'wenna': return d.choose('Lever up the race-grating');
-
+      default: return this.mill(name);
+    }
+  }
+  // The mill above the pit, each step the row it presses.
+  private static readonly rows: Record<string, string> = { clerk: 'Say you are the lord\'s clerk', word: 'Take his word',
+    cellar: 'To the wheel cellar', gear: 'Gather up what lies here', pay: 'Ask Kell what Morrow pays him',
+    aled: 'Cut Aled Hale loose', stones: 'Up to the grinding floor', loft: 'To the sack loft', bank: 'To the sluice bank',
+    sluice: 'Wind the sluice shut', race: 'Down to the wheel-pit', wenna: 'Lift Wenna\'s grating' };
+  private async mill(name: string): Promise<void> {
+    const { d } = this;
+    if (name === 'yard') { return d.choose('To the wheel cellar', 'Up to the grinding floor', 'To the mill yard'); }
+    if (name === 'turn') { return d.choose('Tell Morrow there is no pay in this mill'); }
+    const row = SheetOpenings.rows[name];
+    return row ? d.choose(row) : this.abroad(name);
+  }
+  private async abroad(name: string): Promise<void> {
+    const { d } = this;
+    switch (name) {
       case 'strand': return d.go('region__s1_green');
       case 'house': return d.go('region__s1_taproom');
       case 'shrine': await d.go('region__s1_green'); return d.go('region__s1_shrine');

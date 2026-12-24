@@ -263,3 +263,23 @@ Feature: Conversation held to its focus
     Spec: test/talk-focus.test.ts
     In: what is said, as attention holds it
     Test: puts news of whatever they have heard last
+
+  @OR-11080 @P1 @requirement
+  Scenario: Someone who comes to you with something to ask speaks first, and the page is their talk
+    Wanted: Someone who arrives where the company stands, by an act not the company's, and has a question of their own
+      for it, puts it: the page turns to their talk until they are answered or left. It is read from the world (who came,
+      whether they have anything to ask, whether they can and would speak to it), never from a flag a script sets |
+      the owner, 28 December ("Morrow isn't a _character_, just a gate at the end"; asks/2026-12-28-perfect-the-oubliette.md);
+      DR-390
+    Spec: test/small/who-comes-asks.test.ts
+    In: whoever comes with a question
+    Test: asks it of a company that stood where they came, and the page is their talk
+    Status: closed (28 Dec, pit-1228): Comers (src/campaign/comers.ts), spoken as a watch passes. A company that comes to
+      them is spoken to as before. In the written country only Magister Callow, on the ice (The Liberty of the Ice), is
+      both moved by the world and has a question to put; a town's innkeeper has five, and keeps to the taproom
+    When: M22-beta, Game
+
+  Scenario: Someone the company comes to says nothing first (OR-11080)
+    Spec: test/small/who-comes-asks.test.ts
+    In: whoever comes with a question
+    Test: says nothing first to a company that comes to them
