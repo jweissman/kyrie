@@ -345,10 +345,11 @@ export class Glance {
   }
   // Nor whoever a promise was made to (AimWords.promised): it is kept by its deed, and the way back to them is no step.
   private static names(campaign: CampaignView, def: Objective): Set<string> {
-    let kept = this.namings.get(campaign.module);
-    if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
-    if (!kept.has(def.id)) { kept.set(def.id, AimWords.promised(def) ? new Set() : Processes.of(campaign, def).about); }
-    return new Set([...kept.get(def.id)!, ...AimLeads.sellers(campaign, def)]);
+    const m = campaign.module, kept = this.namings.get(m) ?? this.namings.set(m, new Map()).get(m)!;
+    // Where what is to be handed over is to be had turns on the world (ProcessWaits.fetched): kept by it too.
+    const aim = Processes.of(campaign, def), key = [def.id, ...aim.waitsOn.fetched].join('|');
+    if (!kept.has(key)) { kept.set(key, AimWords.promised(def) ? new Set() : aim.about); }
+    return new Set([...kept.get(key)!, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
   // aims name: when it lies in the same settlement or site, or two legs away at most. Found over the known ways (see
