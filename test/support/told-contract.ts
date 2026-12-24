@@ -69,7 +69,8 @@ import { CaptureContract } from './capture-contract';
 // after), read by values; a fall told is followed by what comes of a fall (a company spared lifted to one: Mercy),
 // told as its own. And the body by the delta too (BodyContract, OR-10210): experience, mana and coin moved, each told,
 // and a level earned said.
-// - named: a line that is not speech names the one who plays, who is "you" (ToldYou, OR-10936).
+// - named: a line that is not speech, or a row of the page after it, names the one who plays, who is "you" (ToldYou,
+//   OR-10936, OR-10997).
 export type ToldKind = 'untold' | 'false' | 'lie' | 'inert' | 'retold' | 'named';
 export interface ToldBreach { kind: ToldKind; act: string; change: string; telling: string[] }
 // A fight begun under a forecast, followed to its end.
@@ -132,6 +133,8 @@ export class ToldContract {
     }), ...this.company.turn(c, all, c.history.at(-1)?.action ?? ''),
     ...this.capture.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen),
     ...ToldContract.cared(c, screen),
+    ...ToldYou.rows(c, screen).map(text => ({ kind: 'named' as const, act: c.history.at(-1)?.action ?? '',
+      change: 'the one who plays, by name in a row', telling: [text] })),
     ...LensWay.breaches(c, { screen, snapshot: at.snapshot, now: ToldContract.acts(screen), moved }),
     ...this.times.kept(c, screen).map(change => ({ kind: 'lie' as const, act: 'look', change, telling: [] })),
     ...ReckonedContract.for(this).turn(c, screen), ...ToldDrawn.breaches(c, at)];

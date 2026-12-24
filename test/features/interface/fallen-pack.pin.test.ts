@@ -36,8 +36,8 @@ describe('a fallen companion\'s pack', () => {
     for (const [k, os] of Object.entries(lenses)) {
       if (k !== 'gear') { expect(RunnerOffer.flat(os).filter(o => take.test(o.does ?? ''))).toEqual([]); }
     }
-    // The pack: under each thing Elen carries, who can take it.
-    const elen = ChoiceList.pack(screen).find(x => x.title === 'Elen carries')!;
+    // The pack: under each thing Elen, the player's own, carries, who can take it.
+    const elen = ChoiceList.pack(screen).find(x => x.title === 'You carry')!;
     const rope = elen.choices.find(c => c.label === 'A coil of rope')!;
     expect(rope.children?.map(c => c.label)).toEqual(['Take for Bran', 'Take for Dori']);
     const done = await r.ask(JSON.stringify({ act: rope.children![0]!.command }));

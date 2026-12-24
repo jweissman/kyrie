@@ -17,7 +17,7 @@ describe('the undercroft, opened in the reference country', () => {
     const b = await OpeningBeats.walk({ world: 's0', origin: 'order', strict: true });
     console.log(OpeningBeats.table(b));
     expect(b.dark.acts).toBeLessThanOrEqual(3);
-    expect(b.dark.labels.every(l => /light|Feel along the wall/.test(l))).toBe(true);
+    expect(b.dark.labels.every(l => /light|Feel along the wall/i.test(l))).toBe(true);
     expect(b.beats.light?.acts).toBe(1);
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }
     expect(b.beats.undertaking?.acts).toBe(2);

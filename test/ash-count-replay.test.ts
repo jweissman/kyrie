@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    '17effc1e5216e62a', [
+    '328d8ee890dfbfd6', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -43,7 +43,7 @@ const cases: Case[] = [
       'Hold the sill against the deserters']],
   ['the-dorothea', 'the-dorothea', 'dorothea', 'pharos_lamp', 'road_end',
     'booked(actor) and holding(actor, dorothea_netting)',
-    '182d7d8b2b56a5ae', [
+    '87ab917cff8ddc43', [
       'Prise out the freshly puttied pane',
       'Offer the old coin as passage through the road books',
       'Show the company’s place on the Ash board',
@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    'ea716d84f3ab86ed', [
+    '88e7be8e87b399ed', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '0e5949555b24885e', [
+    '40488bbdb7fba987', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -115,7 +115,7 @@ const cases: Case[] = [
       'Show Pinch’s bridge token at the bar',
       'Hold the bridge against Captain Latter']],
   ['wrongboat', 'wrongboat', 'wrongboat', 'hold', 'road', 'bessAlly(actor)',
-    'da2e4b7904c769ab', [
+    '0ba5db2bc1778fbe', [
       'Cut the red sailcloth from the onion sack in the Mary’s hold',
       'Offer the blank coin as the old ferrymen’s toll',
       'Show the company’s place on the Ash board',
@@ -202,6 +202,9 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 28 December (OR-10936: the one who plays is "you"), each compared path by path against the commit before:
 // all thirteen moved by who a line names alone, "Elen falls." now "You fall.", each fight's blows, its end and every
 // other word the same.
+// Re-pinned 28 December (OR-10997: a row of the one who plays leaves them out or says "you"), each compared path by path
+// against the commit before: skerrow's, the-dorothea's, the-long-man's, thrume's and wrongboat's moved by their rows'
+// labels alone.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

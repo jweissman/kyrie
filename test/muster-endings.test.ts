@@ -17,7 +17,7 @@ const toGate = async (j: Journey) => {
   await j.play(...steps.to_pass, ...steps.giant, 'To the head of the descent', ...steps.deserters, ...steps.gate.slice(1));
 };
 const ended = (j: Journey) => j.choices()
-  .filter(c => !/Give to|Set down|prepare spells|Pack/.test(c.label)).length === 0;
+  .filter(c => !/Give to|Take it from|Set down|[Pp]repare spells|Pack/.test(c.label)).length === 0;
 
 describe('the endings of the crossing', () => {
   it('is turned back at Octavius when the snow comes before the arch', async () => {

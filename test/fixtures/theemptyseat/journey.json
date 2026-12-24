@@ -25,6 +25,6 @@
     "Ask Cadi to join the company",
     ">theemptyseat__counting_room",
     "Search here",
-    "Take"
+    "^Take$"
   ]
 }

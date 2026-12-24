@@ -25,7 +25,7 @@ class Night {
       { origin: 'wanderer', party: [{ name: 'Sable', raceId: 'catfolk', classId: 'cleric' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
     this.apply(s, [{ kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__s1_shop') }]);
-    for (const buy of [/^Buy a lantern for Sable/, /^Buy a flask of lamp oil for Sable/]) { await this.take(s, buy); }
+    for (const buy of [/^Buy a lantern/, /^Buy a flask of lamp oil/]) { await this.take(s, buy); }
     // The mine with nobody in it, down in the dark, at nightfall.
     const groups = s.campaign.module.entities.filter(e => e.type === 'group' && e.id.startsWith('region__w9_'))
       .map(e => e.id);

@@ -47,7 +47,7 @@ describe('a fallen companion', () => {
     const given = PlayerView.choices(s.campaign).map(x => x.choice.id);
     expect(given.some(id => id.startsWith('transfer_item(region__party_1__'))).toBe(false);
     expect(given.some(id => id.startsWith('transfer_item(region__party_2__'))).toBe(true);
-    const take = Fallen.choice(s, /^Take a coil of rope from Elen for Bran$/);
+    const take = Fallen.choice(s, /^Take a coil of rope from you for Bran$/);
     expect(take).toBeDefined();
     // Elen is the one who plays: taken from "you", fallen as standing (OR-10936).
     const taken = await Played.leg(s, take!.choice.id) as { response?: string };

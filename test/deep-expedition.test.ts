@@ -115,7 +115,7 @@ describe('a deep site, from the inn', () => {
     const { s } = await Delve.start('warrior', 6);
     // A second torch from the smith, for the second day.
     await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
-      /^Take Ulfgar's door/, /^Buy a torch for Wenna/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,
+      /^Take Ulfgar's door/, /^Buy a torch/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,
       /^Take the gallery to the crossing$/]);
     const w = s.campaign.world, here = w.one('at', 'party');
     Wounded.at(s.campaign, w.related('at').find(r => r.args[1] === here && /_dwellers$/.test(r.args[0]!))!.args[0]!);

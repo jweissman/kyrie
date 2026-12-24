@@ -157,7 +157,7 @@ describe('A Trade of One\'s Own: the Chandler\'s stall, and the Procession', () 
     set(g, 'cm_in', 'party', 'cm_t_ferry'); set(g, 'cm_in', 'party', 'cm_t_lamp');
     await g.play('Wait a while');
     expect(g.measure('cm_trades', 'party')).toBe(3);
-    await g.play('Have Wren take on the work of three trades');
+    await g.play('Take on the work of three trades');
     expect(g.holds('cm_body_endowed', 'party')).toBe(true);
   }, 240000);
 

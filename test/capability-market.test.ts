@@ -29,7 +29,7 @@ describe('the capability market of a town', () => {
     const j = await start('ranger');
     await j.play('^To the market-place of Glenwatch', '^To the drill-yard');
     expect(j.taken.at(-1)!.page).toMatch(/teaches .+, \d+ coin a lesson/);
-    const lesson = j.choices().find(c => /^Train › .+ — Aud$/.test(c.label))!;
+    const lesson = j.choices().find(c => /^Train › [^—]+$/.test(c.label))!;
     expect(lesson).toBeDefined();
     const before = gold(j);
     await j.play(lesson.label);
@@ -61,6 +61,6 @@ describe('the capability market of a town', () => {
     expect(ranger.choices().some(c => /^Train › /.test(c.label))).toBe(false);
     const mage = await start('mage');
     await mage.play('^To the market-place of Glenwatch', '^To the scrivener', 'after the older books', '^To the room behind');
-    expect(mage.choices().some(c => /^Train › .+ — Aud$/.test(c.label))).toBe(true);
+    expect(mage.choices().some(c => /^Train › [^—]+$/.test(c.label))).toBe(true);
   }, 60000);
 });

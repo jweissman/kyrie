@@ -77,7 +77,7 @@ describe('Pleasure › Fog at the window table', () => {
     expect(WindowTable.coin(t)).toBe(coin - 1);
     expect(row(t, sit)).toBeUndefined();
     const pledged = await WindowTable.sit(['bonfire']);
-    await pledged.play('Pack › Aud: Set the Bonfire in bonds');
+    await pledged.play('Pack › Set the Bonfire in bonds');
     await hand(pledged, 'pass');
     expect(carried(pledged)).toEqual(['bonfire']);
     expect(row(pledged, sit)).toBeDefined();

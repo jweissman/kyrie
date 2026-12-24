@@ -108,7 +108,7 @@ describe('The Cast-Room: the Hands', () => {
     }, burglar());
     await g.play('Take the Menders', ...out, '>ombra__mk_loft', 'Show Slee what you carried out');
     expect(g.holds('th_hands_name', 'party')).toBe(true);
-    await g.play('Have Sam shown the Hands');
+    await g.play('Have Slee show you the Hands');
     expect(g.holds('th_lesson_given', 'party')).toBe(true);
   });
 });

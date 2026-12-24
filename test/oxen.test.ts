@@ -52,7 +52,7 @@ describe('the thing that took the oxen', () => {
       Oxen.set(s, [{ kind: 'assert', call: ModuleWriter.call('peaceable', `${den}__beasts`) }]);
       GeneratedWorld.put(s, drover.bindings.lair!);
       await Played.leg(s, 'wait');
-      await Oxen.take(s, /^Collect the drover's ox-yoke for Wenna$/);
+      await Oxen.take(s, /^Collect the drover's ox-yoke$/);
       GeneratedWorld.put(s, `${drover.bindings.town}_taproom`);
       await Played.leg(s, 'wait');
       const hung = await Oxen.take(s, /^Hang the yoke over the hearth/);

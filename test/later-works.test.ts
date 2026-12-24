@@ -40,8 +40,8 @@ describe('the later kingdom\'s works', () => {
     // Without the old script the copies cannot be read.
     expect(Later.has(s, /^Read the copied inscriptions/)).toBe(false);
     await Later.choose(s, /^Pick the book-press's lock/);
-    await Later.choose(s, /^Take the brothers' glossary .* out of the book-press for Elen$/);
-    await Later.choose(s, /^Equip the brothers' glossary .* on Elen$/);
+    await Later.choose(s, /^Take the brothers' glossary .* out of the book-press$/);
+    await Later.choose(s, /^Equip the brothers' glossary .*$/);
     await Later.choose(s, /^Read the copied inscriptions/);
     const first = w.report.region.history!.makers[0]!.art, great = w.report.region.sites.find(x => x.work?.great)!;
     // The copies say who the old people were; how they ended is cut in the oldest stone, which the brothers made

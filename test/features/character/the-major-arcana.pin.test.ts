@@ -62,7 +62,7 @@ describe('Character › The Major Arcana', () => {
     expect([offered(t, kin), offered(none, kin)]).toEqual([true, false]);
     // No coin, no offering: only the card keeps the observance.
     expect(offered(none, /^Leave an offering/)).toBe(false);
-    await t.play('Keep the observance at the standing stone as one of its own, for Aud');
+    await t.play('Keep the observance at the standing stone as one of its own');
     expect(aud(t).state.conditions.some(c => c.id === 'favor_light')).toBe(true);
     expect([attacks(t, 'brute'), attacks(none, 'brute')]).toEqual([false, true]);
   }, 30000);

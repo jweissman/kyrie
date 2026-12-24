@@ -151,7 +151,7 @@ describe('a risk that fails', () => {
         State fallen "The river has fallen.".
         Hurts with torrent when high then fallen.
       }`);
-    const risk = PlayerView.choices(s.campaign).find(c => /^Risk deep water.*; Ama goes first/.test(c.choice.name))!;
+    const risk = PlayerView.choices(s.campaign).find(c => /^Risk deep water.*; you go first/.test(c.choice.name))!;
     const done = await Steps.leg(s, risk.choice.id);
     expect(done.response).toContain('The torrent brings you down, and the company does not cross.');
     expect(done.response).not.toContain('exposed adventurer');
@@ -166,7 +166,7 @@ describe('in the dark', () => {
     const screen = ScreenModel.build(s.campaign);
     expect(screen.dark).toBe(true);
     // Said as one row in whole words, whom it is cast on with it (PB-29).
-    const cast = ChoiceList.all(ChoiceList.explore(screen)).find(c => c.label === 'Osric: cast Light on Osric')!;
+    const cast = ChoiceList.all(ChoiceList.explore(screen)).find(c => c.label === 'Cast Light')!;
     expect(cast.command).toMatch(/^field_spell\(.*conjure_light/);
     await Steps.leg(s, cast.command!);
     expect(ScreenModel.build(s.campaign).dark).toBe(false);
@@ -266,7 +266,7 @@ describe('one of the company who is down', () => {
     const theirs = ChoiceList.pack(screen).find(x => x.title === `${name} carries`)!;
     const taking = leaves(theirs.choices).filter(c => /^take_from\(/.test(c.command ?? ''));
     expect(taking.length).toBeGreaterThan(1);
-    expect(taking.every(c => c.label === `Take for ${screen.party[0]!.name}`)).toBe(true);
+    expect(taking.every(c => c.label === 'Take it')).toBe(true);
     expect(new Set(taking.map(c => c.command)).size).toBe(taking.length);
   }, 60000);
 });

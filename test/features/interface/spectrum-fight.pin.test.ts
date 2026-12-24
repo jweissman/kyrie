@@ -26,7 +26,7 @@ class Fight {
   static screen(exchanges = 2): CombatScreen {
     const foes = [Fight.fighter('rat1', 'the first rat', 7), Fight.fighter('rat2', 'the second rat', 3,
       { statuses: ['Prone'], boons: ['Guarded'] }), Fight.fighter('rat3', 'the third rat', 0, { down: true })];
-    return { turn: 4, actor: 'wenna', actorName: 'Wenna', ours: true, outcome: null, round: 2, foes,
+    return { turn: 4, actor: 'wenna', actorName: 'Wenna', whose: 'Your turn', ours: true, outcome: null, round: 2, foes,
       allies: [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14 })], order: ['wenna'], log: [],
       coming: ['The first rat means to bite Wenna.'],
       abilities: [{ id: 'melee', name: 'Strike', text: 'A blow.', cost: 0, price: '', cooldown: 0, scope: 'enemy',
@@ -119,7 +119,7 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // The actions: the menu the engine projects for the fight, walked a level at a time, under whose turn it is.
     const rows = ZxTree.rows(app, app.menu.sections, { path: [], go: () => undefined });
     expect([...html.matchAll(/data-row="([^"]+)"/g)].map(m => m[1])).toEqual(rows.map(r => r.id));
-    expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Wenna&#x27;s turn'
+    expect(html).toContain('<div class="zx-region-inner"><div class="zx-text"><h1 class="zx-title">Your turn'
       + '</h1></div><ol class="zx-rows"');
     // The log: how the fight began, then each exchange in order, the newest last, each round said where it begins and
     // what came since the company last acted the newest (RoundsTold), then how the fight stands.

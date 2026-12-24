@@ -99,7 +99,7 @@ ${given}  }
     await act(t.gold[0]!.label);
     expect(t.gold.map(a => a.command)).toEqual([`go(${id('ruts')},t__ridge)`]);
     await act('To the ridge road');
-    await act('Take');
+    await act('^Take$');
     await act('To the yard');
     await act('To the hole');
     expect(t.gold.map(a => a.subject ?? a.command)).toEqual([id('standard')]);
@@ -256,7 +256,7 @@ ${given}  }
 
   it('bought off with the farm\'s crock: Hob goes down the lane with it', async () => {
     const broken: string[] = [], t = await held(broken);
-    await played(t, broken, 'Take', 'Push the farm\'s crock up through the gap');
+    await played(t, broken, '^Take$', 'Push the farm\'s crock up through the gap');
     expect([has(t, 'hobPaid'), knows(t, 'hob_paid'), knows(t, 'head_mark')]).toEqual([true, true, true]);
     expect(t.journey.holds('state', id('hurdle'), id('open'))).toBe(true);
     expect(t.campaign.world.one('at', id('crock'))).toBeUndefined();

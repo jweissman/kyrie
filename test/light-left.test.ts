@@ -25,12 +25,12 @@ describe('the company\'s light', () => {
     expect(ScreenModel.build(s.campaign).expedition.light).toBe('Nothing lit · 1 torch, 1 candle to spare');
     await Played.leg(s, PlayerView.choices(s.campaign).find(x => x.choice.name === 'Light a torch')!.choice.id);
     expect(ScreenModel.build(s.campaign).expedition.light)
-      .toMatch(/^Wenna's torch, (an hour|\d+ minutes) left · 1 candle to spare$/);
+      .toMatch(/^your torch, (an hour|\d+ minutes) left · 1 candle to spare$/);
     // Out in the day the torch is put out, and keeps what is left of it: said as burning, it read as burning on
     // (play 7).
     c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', 'party', 'region__w8_barrow_chamber') },
       { kind: 'assert', call: ModuleWriter.call('at', 'party', 'region__w8') }]));
     expect(ScreenModel.build(s.campaign).expedition.light)
-      .toMatch(/^Wenna's torch, ready for the dark with (an hour|\d+ minutes) left · 1 candle to spare$/);
+      .toMatch(/^your torch, ready for the dark with (an hour|\d+ minutes) left · 1 candle to spare$/);
   }, 60000);
 });

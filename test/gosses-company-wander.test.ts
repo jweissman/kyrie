@@ -22,7 +22,8 @@ describe("Gosse's Company, wandered", () => {
       try {
         for (let i = 0; i < steps && j.campaign.running; i++) {
           // Mostly what the place offers; sometimes a long wait, so that the week's clocks are walked too.
-          const offered = j.choices().filter(c => !/Set down here|Give to|advance ›|prepare spells/i.test(c.label));
+          const offered = j.choices()
+            .filter(c => !/Set down here|Give to|Take it from|advance ›|prepare spells/i.test(c.label));
           if (!offered.length) { break; }
           const waits = offered.filter(c => /Wait (an hour|until)/.test(c.label));
           const pool = waits.length && next() < 0.2 ? waits : offered;

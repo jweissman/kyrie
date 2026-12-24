@@ -34,7 +34,7 @@ describe('a deep site after its makers', () => {
       { kind: 'assert', call: ModuleWriter.call('at', 'party', `${deep}_haulage_hall`) }]));
     const names = PlayerView.choices(s.campaign).map(x => x.choice.name);
     expect(names).toEqual(expect.arrayContaining(['Read the brothers\' tablet',
-      'Collect a chapel cup of pewter and star-iron for Wenna']));
+      'Collect a chapel cup of pewter and star-iron']));
   }, 60000);
   it('in another world, after other successors, is other: a warlords\' gate and barricade, a raiders\' post', async () => {
     const { s, region, deep } = await After.world('otter');

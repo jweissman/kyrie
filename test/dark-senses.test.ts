@@ -15,7 +15,7 @@ describe('the dark', () => {
     expect(j.holds('knows', 'party', 'p__sea_near')).toBe(true);
     await j.play('a torch: Light');
     expect(said()).toContain('A grey shore of shingle');
-    await j.play("Put out Ama's light");
+    await j.play("Put out your light");
     expect(j.holds('capable', 'party', 'light')).toBe(false);
     expect(said()).not.toContain('A grey shore of shingle');
   }, 30000);

@@ -8,7 +8,8 @@ const walks = Number(process.argv[2] ?? 10), steps = Number(process.argv[3] ?? 1
 
 class Fuzz {
   static readonly skip = [
-    /^The company: Wait and watch/, /^Pack/, /Give to/, /Set down here/, /prepare spells/i, /Prepare spells/,
+    /^The company: Wait and watch/, /^Pack/, /Give to/, /Take it from/,
+    /Set down here/, /prepare spells/i, /Prepare spells/,
   ];
   static readonly hard = [
     'arcs stay within 0..4', 'regard stays within 0..12', 'gold is not negative', 'at most six wards lit',

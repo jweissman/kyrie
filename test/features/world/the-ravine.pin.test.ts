@@ -111,7 +111,7 @@ ${given}  }
     expect(t.journey.holds('knows', 'party', id('wheel_mark'))).toBe(true);
     expect(t.gold.map(a => a.command)).toEqual([`go(${id('stair')},t__landing)`]);
     await act('To the landing');
-    await act('Take');
+    await act('^Take$');
     await act('To the engine gallery');
     await act('To the foot of the cut');
     expect(t.gold.map(a => a.subject ?? a.command)).toEqual([id('wheel')]);
@@ -209,7 +209,7 @@ describe("the ravine's knot", () => {
 
   it('bought off with the purse from the scree: Teague goes with it', async () => {
     const broken: string[] = [], t = await held(broken);
-    await played(t, broken, 'Take', 'Throw the purse from the scree up to Teague');
+    await played(t, broken, '^Take$', 'Throw the purse from the scree up to Teague');
     expect([has(t, 'teaguePaid'), knows(t, 'teague_paid'), roped(t)]).toEqual([true, true, true]);
     expect(t.campaign.world.one('at', id('purse'))).toBeUndefined();
     expect(broken).toEqual([]);

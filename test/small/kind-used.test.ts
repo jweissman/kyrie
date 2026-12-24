@@ -43,9 +43,9 @@ describe('a kind of the module\'s own, used', () => {
     // had opened its one way out of sight and closed it again, nothing tended and nothing said).
     const [tend, ...more] = SceneModel.build(ScreenModel.build(t.campaign)).you.filter(c => c.id.startsWith('mend:'));
     expect(more).toEqual([]);
-    expect(tend).toMatchObject({ label: 'Tend Ama: use a day tonic', command: expect.stringMatching(/^use_item\(/) });
+    expect(tend).toMatchObject({ label: 'Tend yourself: use a day tonic', command: expect.stringMatching(/^use_item\(/) });
     expect(tend!.children).toBeUndefined();
-    await t.play('Tend Ama: use a day tonic');
+    await t.play('Tend yourself: use a day tonic');
     const healed = hp(t).hp - before;
     expect(healed).toBeGreaterThanOrEqual(2);
     expect(healed).toBeLessThanOrEqual(8);

@@ -8,9 +8,9 @@
 ^Take Hallon's door
 ^Ask Hallon what the matter is
 ^Ask Hallon what is down in the cisterns
-^Buy a torch for Wenna
-^Buy a torch for Wenna
-^Buy a coil of rope for Wenna
+^Buy a torch(?! for)
+^Buy a torch(?! for)
+^Buy a coil of rope(?! for)
 ^Buy one ration from Hallon
 ^Take Hallon's door
 ^Take the door of the Laughing Flame to the taproom
@@ -23,11 +23,11 @@
 ^Take the way in to the doorway
 ^Take the conduit to the gate-hall
 ^Gather up the coins
-^Collect a silver ladle for Wenna
+^Collect a silver ladle(?! for)
 ^Take the conduit to the master sluice
 ^Gather up the coins
-^Collect a bronze sluice-key for Wenna
-^Collect a huge princess-cut zircon blue for Wenna
+^Collect a bronze sluice-key(?! for)
+^Collect a huge princess-cut zircon blue(?! for)
 ^Take the conduit to the gate-hall
 ^Take the passage to the reading-room
 ^Read the brothers' tablet
@@ -45,7 +45,7 @@
 ^Take the path into Ashgrove to the landing
 ^Take Hallon's door
 ^Sell a silver ladle to Hallon
-^Take a brothers' ewer from Arlen for Wenna
+^Take a brothers' ewer from Arlen(?! for)
 ^Sell a brothers' ewer to Hallon
 ^Sell a huge princess-cut zircon
 ^Take Hallon's door
@@ -57,10 +57,10 @@
 ^Take the door of the Laughing Flame to the landing
 ^Take the road to the east-west road over the woods$
 ^Take the road to the old stones at Swampland
-^Buy a ten-foot pole for Wenna
-^Buy a lantern for Wenna
-^Buy a flask of lamp oil for Wenna
-^Buy a flask of lamp oil for Wenna
+^Buy a ten-foot pole(?! for)
+^Buy a lantern(?! for)
+^Buy a flask of lamp oil(?! for)
+^Buy a flask of lamp oil(?! for)
 ^Take the road to the east-west road over the woods$
 ^Take the road to the reed-yard at Brooktown
 ^Ask Yoriel whether
@@ -103,11 +103,11 @@
 ^Rest and recover at the colonnade
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Take a minor potion of healing out of a rotted pack for Wenna
+^Take a minor potion of healing out of a rotted pack(?! for)
 ^Take the conduit to the great wheel
 ^Drive the bronze pin home
 ^Gather up the coins
-^Collect a hand mirror for Wenna
+^Collect a hand mirror(?! for)
 ^Take the conduit to the colonnade
 ^Take the conduit to the foot of the stair
 ^Take the stair behind the bronze gate to the head

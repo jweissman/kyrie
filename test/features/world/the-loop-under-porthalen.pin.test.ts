@@ -27,9 +27,9 @@ const flat = (rs: Row[]): Row[] => rs.flatMap(r => [r, ...flat(r.opens ?? [])]);
 const rows = (s: Said): Row[] => flat([...s.offer?.primary ?? [], ...s.offer?.rest ?? [],
   ...Object.values(s.offer?.lenses ?? {}).flat()] as Row[]);
 const established = ['~Read the notice on the well-post', "~To Holgar's salt-house",
-  '~Holgar: the rats in the corn-store', '~Buy a torch for', '~Buy one ration from Holgar',
+  '~Holgar: the rats in the corn-store', '~Buy a torch', '~Buy one ration from Holgar',
   '~To the old corn-store', '~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
-  'through', '~Down to the nest', '~Attack the old buck rat', 'through', '~light a candle', '~Search here',
+  'through', '~Down to the nest', '~Attack the old buck rat', 'through', '~Light a candle', '~Search here',
   // Up and out by the corn-store's door, on the market street now (ways follow topology, OR-8098).
   '~Out to the market street', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
   '~market street', '~To the landing at Porthalen', '~Into the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',

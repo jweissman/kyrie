@@ -55,10 +55,10 @@ describe('World › The opening dungeon, unmistakable', () => {
       `^Ask ${hand.name.split(', ')[0]} to join the company`]);
     expect(c.readout.partyIds.length).toBe(2);
     // Prepare: light and a ration, at the salter's; then explore, face danger, discover and return.
-    await play(["^To Holgar's salt-house", '^Holgar: the rats in the corn-store', '^Buy a torch for',
+    await play(["^To Holgar's salt-house", '^Holgar: the rats in the corn-store', '^Buy a torch',
       '^Buy one ration from Holgar', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar',
       '^To the rat-runs', '^Attack the rats', 'through', '^Down to the nest', '^Attack the old buck rat', 'through',
-      'light a candle', '^Search here', '^Out to the market street', "^To Holgar's salt-house",
+      '^Light a candle', '^Search here', '^Out to the market street', "^To Holgar's salt-house",
       '^Tell Holgar the rats under the corn-store are dead']);
     expect(fights).toBe(2);
     expect(holds('region__s1_u_paid', 'region__s1_u_rats_job')).toBe(true);

@@ -151,7 +151,7 @@ describe('Hold One Season', () => {
 
   it('J9, the Neck: a mark scratched at the waterline is found dry days later', async () => {
     const j = await Journey.start();
-    await j.play(...outfit, ...down.slice(0, 5), 'Scratch a mark', "The company: Put out Tamsin's light for good");
+    await j.play(...outfit, ...down.slice(0, 5), 'Scratch a mark', "The company: Put out your light for good");
     const dried = await j.waitUntil(() => j.measure('season__airGap', 'season__neck_water') >= j.measure('season__markedAt', 'party') + 2,
       'The company: Wait until', 60);
     if (process.env.JOURNEY_TRACE) { console.log('air', j.measure('season__airGap', 'season__neck_water'), 'mark', j.measure('season__markedAt', 'party'), j.measure('day', 'clock')); }

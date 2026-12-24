@@ -86,7 +86,7 @@ describe('somewhere high', () => {
     const w = await WorldAssembler.assemble('high30', NodeBundleSource.shared, { standing: [] });
     const s = await PlaySession.start(w.path, 'high30', w.source), c = s.campaign;
     await GeneratedWorld.travel(s, 's1_shop');
-    const buy = PlayerView.choices(c).find(x => x.choice.name === 'Buy a spyglass for Elen · 15 coin')!;
+    const buy = PlayerView.choices(c).find(x => x.choice.name === 'Buy a spyglass · 15 coin')!;
     await Played.leg(s, buy.choice.id);
     await GeneratedWorld.travel(s, 's1_shrine');
     const climb = PlayerView.choices(c).find(x => /^Climb the tower/.test(x.choice.name))!;

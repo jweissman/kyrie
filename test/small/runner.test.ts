@@ -72,7 +72,7 @@ describe('the runner', () => {
     const attack = r.said().offer.primary.find(o => o.type === 'fight')!;
     let turn = said(await r.ask(JSON.stringify({ act: attack.id })));
     expect(turn.moment).toBe('fight');
-    expect(turn.offer.primary.map(o => o.label)).toEqual(expect.arrayContaining(['Flee', 'Let Ama fight this turn']));
+    expect(turn.offer.primary.map(o => o.label)).toEqual(expect.arrayContaining(['Flee', 'Fight this turn']));
     // Not fought on before the company has made its opening choice (OR-10893), nor said to be won before it is (CL-59).
     expect(turn.offer.primary.map(o => o.id)).not.toContain('fight:through');
     // An aim followed in a fight is said not to be offered, not thrown (CL-62: it had ended the runner).

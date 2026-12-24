@@ -54,8 +54,8 @@ describe('an expedition among Orsino\'s things', () => {
       .toBe('equipment:amulet_of_health');
     await Expedition.take(s, 'w9_haulage_seal', [/^Collect a huge cushion-cut carnelian/]);
     await Expedition.take(s, 'w9_drowned_furnace', [/^Collect a ring of strength/, /^Collect an amulet of health/]);
-    await Expedition.choose(s, /^Equip a ring of strength on Wenna$/);
-    await Expedition.choose(s, /^Equip an amulet of health on Wenna$/);
+    await Expedition.choose(s, /^Equip a ring of strength$/);
+    await Expedition.choose(s, /^Equip an amulet of health$/);
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     expect(store.get(s.campaign.state.partyIds[0]!).state.inventory?.filter(i => i.equipped).map(i => i.definition))
       .toEqual(expect.arrayContaining(['ring_of_strength', 'amulet_of_health']));

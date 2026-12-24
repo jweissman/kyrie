@@ -39,7 +39,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(said(s)).toMatch(/Rid me of it in two days, or I lay poison/);
     const given = Store.fork(j);
     s = await Store.walk(r, s, /^(To|Out to) the market/, /^To the old corn-store/, /^Down to the corn-store cellar/,
-      /light a torch/);
+      /^Light a torch/);
     expect(said(s)).toMatch(/a child.s bare prints/);
     s = await Store.walk(r, s, /^To the crawl behind the cellar wall/);
     expect(said(s)).toMatch(/She will be down the hole at the back if you come a step nearer/);

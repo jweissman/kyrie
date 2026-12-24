@@ -17,7 +17,7 @@ const taproom = [
   'Company party "You" of 1 at p.', 'Goal false.',
 ].join('\n');
 const as = (way: string) => [{ name: 'Aud', raceId: 'human', classId: 'mystic', traits: [way] }];
-const read = 'Have Aud reach for what Tilda feels', ask = 'Ask Tilda about the ring under the bench';
+const read = 'Reach for what Tilda feels', ask = 'Ask Tilda about the ring under the bench';
 const labels = (t: Tiny) => t.journey.choices().map(c => c.label);
 const aud = (t: Tiny) => t.campaign.readout.creatures.find(c => c.id === t.campaign.readout.partyIds[0])!;
 describe('Empathy, a telepath\'s power', () => {

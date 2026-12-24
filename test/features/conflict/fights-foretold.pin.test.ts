@@ -168,5 +168,6 @@ it('tells a level earned in a command\'s first fight where the command is told, 
   const told = c.history.at(-1)!.combat, ours = last!.state.combatants.filter(f => f.team === 'fighters');
   const whole = FightChange.of(told, ours);
   expect(told.filter(e => e.type === 'initiative').length).toBeGreaterThanOrEqual(2);
-  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => FightChange.cost(whole.get(f.id)!, f)));
+  expect(CombatModel.ended(last!, told).cost).toEqual(ours.map(f => FightChange.cost(whole.get(f.id)!,
+    f.id === last!.state.you ? { ...f, name: 'You' } : f)));
 }, 60000);

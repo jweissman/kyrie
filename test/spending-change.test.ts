@@ -17,9 +17,9 @@ describe('a change consuming a thing of the adventure\'s own kind', () => {
     const s = await PlaySession.start(campaign, 'socket', NodeBundleSource.shared);
     await Played.leg(s, 'take_item(world__idol,world__member_party_1)');
     const altar = ScreenModel.build(s.campaign).things.find(t => t.id === 'world__altar')!;
-    // One row, in whole words (PB-29), who carries it beside it.
+    // One row, in whole words (PB-29); the player's own thing, so nobody said to carry it (OR-10997).
     const set = altar.acts.find(a => a.label === 'Set the idol in the altar using the Idol of Ash')!;
-    expect([set.command, set.by]).toEqual([expect.stringMatching(/^change_thing_spending\(/), ['Nell']]);
+    expect([set.command, set.by]).toEqual([expect.stringMatching(/^change_thing_spending\(/), undefined]);
     await Played.leg(s, set.command!);
     const holds = (name: string, ...args: string[]) => s.campaign.world.test(ModuleWriter.call(name, ...args));
     expect(holds('state', 'world__altar', 'world__filled')).toBe(true);

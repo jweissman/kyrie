@@ -83,11 +83,11 @@ describe('the path to companionship with the first town', () => {
   });
   it('raises her once for the observance kept at the shrine\'s own altar', async () => {
     const t = await S.start(provider);
-    await t.play('^Leave an offering, and ask the god\'s favour for Wenna');
+    await t.play('^Leave an offering, and ask the god\'s favour');
     await t.play('Wait a while');
     expect(S.standing(t)).toBe(1);
     await t.play('Wait until dark', 'Wait until first light', 'Wait an hour');
-    await t.play('^Leave an offering, and ask the god\'s favour for Wenna');
+    await t.play('^Leave an offering, and ask the god\'s favour');
     await t.play('Wait a while');
     expect(S.standing(t)).toBe(1);
   });
@@ -146,7 +146,7 @@ describe('the path to companionship with the first town', () => {
     await t.play('To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green', 'To the shrine of Lugh',
       '?^Talk to Samwise', '^Give Samwise the bell from under the stones');
     const coin = S.coin(t, 'party');
-    await t.play('^Ask Samwise to ring the bell over Wenna');
+    await t.play('^Ask Samwise to ring the bell over you');
     expect([S.holds(t, 'honored', 'party', 't__oak_altar'), S.coin(t, 'party')]).toEqual([true, coin]);
   });
   it('holds each bond in the book\'s bonds, the screen\'s rows every client draws on the character\'s page', async () => {

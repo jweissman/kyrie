@@ -53,7 +53,7 @@ describe('The Banns at Hessel, wandered', () => {
         };
         try {
           for (let i = 0; i < steps && j.campaign.running; i++) {
-            const offered = j.choices().filter(c => !/Set down here|Give to|Make camp/.test(c.label));
+            const offered = j.choices().filter(c => !/Set down here|Give to|Take it from|Make camp/.test(c.label));
             if (!offered.length) { break; }
             const waits = offered.filter(c => /Wait (an hour|until)/.test(c.label));
             const pool = waits.length && next() < 0.12 ? waits : offered.filter(c => !/^Wait/.test(c.label));

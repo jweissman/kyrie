@@ -173,9 +173,9 @@ describe('The Fit', () => {
     expect(g.holds('mg_taught', 'party')).toBe(true);
     await g.play('Ask him for a copy of the treatise');
     expect(g.carries('mg_treatise')).toBe(true);
-    await g.play('Have Ilse read Thole');
+    await g.play('Read Thole');
     expect(g.holds('mg_studied', 'party')).toBe(true);
-    expect(g.j.matches('Have Ilse read Thole').length).toBe(0);
+    expect(g.j.matches('Read Thole').length).toBe(0);
     await drawing(g);
     await g.play('Cast the Likeness of Cost');
     expect(g.holds('mg_burden_shared', 'party')).toBe(true);

@@ -22,7 +22,7 @@ describe('What Tessary Owes, wandered', () => {
       try {
         for (let i = 0; i < steps && j.campaign.running; i++) {
           // Mostly what the place offers; sometimes a long wait, so that the fortnight's clocks are walked too.
-          const offered = j.choices().filter(c => !/Set down here|Give to/.test(c.label));
+          const offered = j.choices().filter(c => !/Set down here|Give to|Take it from/.test(c.label));
           if (!offered.length) { break; }
           const waits = offered.filter(c => /Wait (an hour|until)/.test(c.label));
           const pool = waits.length && next() < 0.15 ? waits : offered;

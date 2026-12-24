@@ -157,14 +157,14 @@ describe('the planes\' laws and Plane Shift', () => {
 
   it('carries the company by Plane Shift to the named plane\'s threshold, for the slot, and the Fire then burns it', async () => {
     const t = await prepared(await start('hall', [ysabel]));
-    expect(names(t)).toContain('Have Ysabel cast Plane Shift to the Plane of Fire');
+    expect(names(t)).toContain('Cast Plane Shift to the Plane of Fire');
     const ready = JSON.stringify(t.campaign.readout.creatures[0]!.state.ready);
-    await t.play('Have Ysabel cast Plane Shift to the Plane of Fire');
+    await t.play('Cast Plane Shift to the Plane of Fire');
     expect(t.where()).toBe('inner_fire_threshold');
     expect(told(t).some(e => e.type === 'travel' && e.detail === 'inner_fire_threshold')).toBe(true);
     expect(JSON.stringify(t.campaign.readout.creatures[0]!.state.ready)).not.toBe(ready);
     // Not offered again to where the company already is; offered to another plane.
-    expect(names(t)).not.toContain('Have Ysabel cast Plane Shift to the Plane of Fire');
+    expect(names(t)).not.toContain('Cast Plane Shift to the Plane of Fire');
     const before = hp(t);
     await t.play('Wait an hour');
     expect(hp(t)).toBeLessThan(before);

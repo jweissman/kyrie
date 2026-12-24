@@ -14,7 +14,7 @@ describe('the gold goes on into the dark (OR-326)', () => {
     const s = journey.session, h = new HonestPlayer(s), been: string[] = [];
     for (let i = 0; i < 14 && await h.step(); i++) { been.push(s.campaign.world.one('at', 'party') ?? ''); }
     const pit = been.filter(p => p === 'region__s1_u_pit').length;
-    expect(h.log.join('\n')).toContain('light a torch');
+    expect(h.log.join('\n')).toContain('Light a torch');
     expect(been).toContain('region__s1_u_brood');
     expect(pit).toBeLessThan(4);
   }, 120000);

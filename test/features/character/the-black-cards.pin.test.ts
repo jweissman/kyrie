@@ -49,7 +49,7 @@ describe('Character › The black cards', () => {
     await hours(t, 71);
     expect(t.journey.choices().some(c => /Take to heart what the Bonfire/.test(c.label))).toBe(false);
     await hours(t, 2);
-    await t.play('Pack › Aud: Take to heart what the Bonfire has taught');
+    await t.play('Pack › Take to heart what the Bonfire has taught');
     expect(aud(t).base.constitution).toBe(before + 1);
     expect(t.journey.choices().some(c => /Take to heart/.test(c.label))).toBe(false);
   }, 30000);

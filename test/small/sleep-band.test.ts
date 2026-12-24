@@ -46,7 +46,7 @@ const slots = (t: Tiny) => JSON.stringify(t.campaign.readout.creatures.find(c =>
 
 describe('Sleep cast over a band outside a fight', () => {
   it('is offered by name to a caster who knows it, and to no one who does not', async () => {
-    expect(names(await Tiny.start(run('rats'), { party: [enchanter] }))).toContain('Have Ysabel cast Sleep over the rats');
+    expect(names(await Tiny.start(run('rats'), { party: [enchanter] }))).toContain('Cast Sleep over the rats');
     expect(names(await Tiny.start(run('rats'), { party: [evoker] })).filter(n => /Sleep/.test(n))).toEqual([]);
   });
 
@@ -61,7 +61,7 @@ describe('Sleep cast over a band outside a fight', () => {
         t.journey.put('party', 'lab__low_u_warren');
         const caster = () => t.campaign.readout.creatures.find(c => c.id === 'lab__party_1')!;
         const before = JSON.stringify(caster().state.ready);
-        await t.play('Have Ysabel cast Sleep over the rats in the run');
+        await t.play('Cast Sleep over the rats in the run');
         const event = t.campaign.events.find(e => e.action.includes('rats_slept'))!;
         expect(event.combat.filter(e => e.type === 'save').map(e => e.success)).toEqual([...saves]);
         expect(event.response).toContain(words);
@@ -72,7 +72,7 @@ describe('Sleep cast over a band outside a fight', () => {
   });
   it('spends the slot, rolls each save, and lays the band asleep, not dead, until a separate act does for them', async () => {
     const t = await Tiny.start(run('rats'), { party: [enchanter], seed: 'lull' }), before = slots(t);
-    await t.play('Have Ysabel cast Sleep over the rats');
+    await t.play('Cast Sleep over the rats');
     const combat = t.campaign.events.at(-1)!.combat;
     expect(combat.find(e => e.type === 'action')).toMatchObject({ command: { actor: 't__party_1', ability: 'sleep' } });
     expect(combat.filter(e => e.type === 'save').length).toBe(3);
@@ -82,7 +82,7 @@ describe('Sleep cast over a band outside a fight', () => {
     // Asleep: not able, so no fight is offered with them and none falls on the company; killing them is its own act.
     expect(able(t)).toBe(false);
     expect(names(t)).not.toContain('Attack the rats');
-    expect(names(t)).not.toContain('Have Ysabel cast Sleep over the rats');
+    expect(names(t)).not.toContain('Cast Sleep over the rats');
     // Kept as it is across a save and a reload.
     const kept = PlaySession.resume(JSON.parse(JSON.stringify(t.session.checkpoint())));
     expect(kept.campaign.readout.creatures.filter(c => /^t__band_person/.test(c.id))
@@ -94,12 +94,12 @@ describe('Sleep cast over a band outside a fight', () => {
     const text = run('rats').replace('Species rat. Numbers 3.', 'Species dog. Variant drove. Numbers 3. Level 7.');
     const t = await Tiny.start(text, { party: [enchanter], seed: 'lull' });
     expect(band(t).every(c => c.raceId === 'dog/drove' && c.base.level === 7)).toBe(true);
-    await t.play('Have Ysabel cast Sleep over the rats');
+    await t.play('Cast Sleep over the rats');
     expect(t.campaign.events.at(-1)!.combat.filter(e => e.type === 'save').length).toBe(3);
   });
   it('wears off as the world\'s clock runs, and those who wake come at the company', async () => {
     const t = await Tiny.start(run('rats'), { party: [enchanter], seed: 'lull' });
-    await t.play('Have Ysabel cast Sleep over the rats');
+    await t.play('Cast Sleep over the rats');
     expect(fell(t)).toBe(false);
     // At Ysabel's fifth level, the SRD's minute a level is fifty rounds and therefore fifty watches outside a fight
     // (FieldUse: as many watches as turns).
@@ -111,7 +111,7 @@ describe('Sleep cast over a band outside a fight', () => {
   });
   it('lays none of the dead asleep, and they come at the company at once', async () => {
     const t = await Tiny.start(run('dead'), { party: [enchanter] });
-    await t.play('Have Ysabel cast Sleep over the barrow dead');
+    await t.play('Cast Sleep over the barrow dead');
     const told = t.campaign.events.flatMap(e => e.combat), cast = told.findIndex(e => e.type === 'action');
     expect(told.slice(cast, cast + 4).filter(e => e.type === 'save' && e.immune).length).toBe(3);
     expect(band(t).some(c => c.state.conditions.some(s => s.id === 'asleep'))).toBe(false);

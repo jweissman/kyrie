@@ -25,7 +25,7 @@ describe('an adventure\'s own kinds', () => {
     const mere = await Locals.start('mere');
     expect(Locals.kinds(mere)).toEqual({ glass: { name: 'a shard of moonglass', category: 'treasure' },
       hound: { name: 'a mere hound', like: 'wolf' } });
-    expect(PlayerView.choices(mere.campaign).map(c => c.choice.name)).toContain('Collect a shard of moonglass for Ama');
+    expect(PlayerView.choices(mere.campaign).map(c => c.choice.name)).toContain('Collect a shard of moonglass');
     const works = await Locals.start('works');
     expect(Locals.kinds(works)).toEqual({ glass: { name: 'a moonglass lens', category: 'equipment' },
       hound: { name: 'a mere hound', like: 'dog' } });

@@ -31,7 +31,7 @@ describe('the debt, at Ironkeep', () => {
       if (s.at?.startsWith('region__w6')) { arrived = true; }
     }
     expect(arrived).toBe(true);
-    expect(golds).toContain('Collect a steel coin for Wenna');
+    expect(golds).toContain('Collect a steel coin');
     expect(golds.filter(l => Debt.out.test(l))).toEqual([]);
   }, 240000);
 });

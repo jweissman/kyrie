@@ -118,6 +118,6 @@ describe('the Water-Wardens\' cisterns from the same generator as the mine', () 
     await Cisterns.take(s, /^Equip the Wardens' oath-tablet/);
     Cisterns.enter(s, room('still_shore'));
     expect(await Cisterns.take(s, /^Take .* to the still water$/)).toContain('draws back from the words into the source');
-    expect(Cisterns.names(s)).toContain('Collect the Wardens\' reading-glass for Wenna');
+    expect(Cisterns.names(s)).toContain('Collect the Wardens\' reading-glass');
   }, 90000);
 });

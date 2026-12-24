@@ -38,7 +38,7 @@ describe('the remedies of what grows', () => {
     expect(Canon.items.bay_gathered).toMatchObject({ category: 'consumable', use: 'Heal (1d4) health to ally.' });
     expect(Canon.items.herb_poultice?.category).toBe('consumable');
     const s = await Herbs.start(), names = PlayerView.choices(s.campaign).map(c => c.choice.name);
-    expect(names.filter(n => /^Ama: make /.test(n)).map(n => n.replace(/ of (a|an|the) .*/, ''))).toEqual(expect.arrayContaining([
-      'Ama: make Herb poultice', 'Ama: make Minor Potion of Healing', 'Ama: make Antidote']));
+    expect(names.filter(n => /^Make /.test(n)).map(n => n.replace(/ of (a|an|the) .*/, ''))).toEqual(expect.arrayContaining([
+      'Make Herb poultice', 'Make Minor Potion of Healing', 'Make Antidote']));
   }, 60000);
 });

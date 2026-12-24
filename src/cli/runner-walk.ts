@@ -86,7 +86,9 @@ export class RunnerWalk {
     return led.length ? led[(seed * 7919) % led.length] : all[0];
   }
   private static flee(s: Said): Offered | undefined {
-    const who = /^Let (.+) fight this turn$/.exec(s.offer.primary.find(o => /^Let /.test(o.label))?.label ?? '')?.[1];
+    // The player's own turn is "Fight this turn" (OR-10997), and they stand first of the company.
+    const turn = s.offer.primary.find(o => o.id === 'fight:auto')?.label ?? '';
+    const who = /^Let (.+) fight this turn$/.exec(turn)?.[1] ?? (turn ? '^\\D+' : undefined);
     const hp = who && new RegExp(`(?:^| · )${who} (\\d+)/(\\d+)`).exec(s.scene.lines.at(-1) ?? '');
     return hp && Number(hp[1]) * 2 < Number(hp[2]) ? s.offer.primary.find(o => o.label === 'Flee') : undefined;
   }

@@ -9,8 +9,8 @@ door.of.the.Wooden
 Ulfgar's.door
 ^Ask Ulfgar what the matter is
 what.the.old.workings
-Buy.a.torch.for.Wenna
-Buy.a.crowbar.for.Wenna
+Buy.a.torch(?! for)
+Buy.a.crowbar(?! for)
 Ulfgar's.door
 path.up.onto.Ironedge.to.the.foot
 to.the.foot.of.Ironedge$
@@ -19,14 +19,14 @@ way.in
 passage.to.the.adit$
 Light.a.torch
 Darkness
-Take .* out of the stone casket for Wenna
+Take .* out of the stone casket(?! for)
 gallery to the smithy
 Gather up the coins
 gallery to the adit$
 gallery to the crossing
 Attack the goblins
 Gather up the coins
-Collect a string of star-iron beads for Wenna
+Collect a string of star-iron beads(?! for)
 Look closely at the wire across the way
 Hook the wire with the pole
 to the old stope
@@ -39,17 +39,17 @@ gap behind the rubble
 Unstrap the notebook
 Gather up the coins
 Collect a coil of rope
-Collect a torch for Wenna
+Collect a torch(?! for)
 gap behind the rubble to the old stope
 drift to the shaft head
-Collect a lump of star-iron for Wenna
+Collect a lump of star-iron(?! for)
 Gather up the coins
-Collect a large heart-cut tanzanite for Wenna
+Collect a large heart-cut tanzanite(?! for)
 drift to the ore pass
 Light a torch
 Collect a lump of star-iron
 Lay a hand on the shifting wall
-Collect a string of star-iron beads for Wenna
+Collect a string of star-iron beads(?! for)
 drift to the shaft head
 drift to the old stope
 gap behind the rubble to the air shaft
@@ -69,9 +69,9 @@ door of the Wooden Wolf
 Take a bed and supper
 door of the Wooden Wolf
 Ulfgar's door
-Buy a torch for Wenna
-Buy a lantern for Wenna
-Buy a flask of lamp oil for Wenna
+Buy a torch(?! for)
+Buy a lantern(?! for)
+Buy a flask of lamp oil(?! for)
 Ulfgar's door
 path up onto Ironedge to the foot
 to the foot of Ironedge( by Grassview)?$

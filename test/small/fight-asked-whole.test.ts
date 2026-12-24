@@ -23,7 +23,7 @@ describe('a fight', () => {
     s = await RunnerFind.act(r, s, /^Attack/);
     expect(s.moment).toBe('fight');
     expect(s.offer.primary.map(o => o.label).some(l => /^Use /.test(l))).toBe(false);
-    expect(s.offer.rest.map(o => o.label)).toContain('Use a minor potion of healing on Wat');
+    expect(s.offer.rest.map(o => o.label)).toContain('Use a minor potion of healing on yourself');
     for (const ask of [{ more: true }, { look: true }, { lens: 'things' }]) {
       const again = said(await r.ask(JSON.stringify(ask)));
       expect([again.moment, again.offer.primary.length > 0]).toEqual(['fight', true]);

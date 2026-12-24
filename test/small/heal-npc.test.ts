@@ -34,7 +34,7 @@ describe('casting a healing spell on another person', () => {
     const keeper = () => t.campaign.readout.creatures.find(c => c.id.startsWith('t__patient_person'))!;
     const caster = () => t.campaign.readout.creatures.find(c => c.id === 't__party_1')!;
     const hp = keeper().state.hp, slots = JSON.stringify(caster().state.ready);
-    await t.play('Have Aud cure the keeper');
+    await t.play('Cure the keeper');
     expect(keeper().state.hp).toBeGreaterThan(hp);
     expect(JSON.stringify(caster().state.ready)).not.toBe(slots);
     expect(t.campaign.events.at(-1)!.combat.some(e => e.type === 'heal' && e.target === keeper().id)).toBe(true);

@@ -47,9 +47,9 @@ export class DescentFights {
     '~To the landing at Porthalen'];
   // The loop pin's route, by the words of its rows (see the pin for what each part is).
   static readonly established = ['~Read the notice on the well-post', "~To Holgar's salt-house",
-    '~Ask Holgar about the rats in the corn-store', '~Buy a torch for', '~Buy one ration from Holgar',
+    '~Ask Holgar about the rats in the corn-store', '~Buy a torch', '~Buy one ration from Holgar',
     '~To the old corn-store', '?~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
-    'through', '~Down to the nest', '~Attack the old buck rat', 'through', '?~light a candle', '~Search here',
+    'through', '~Down to the nest', '~Attack the old buck rat', 'through', '?~Light a candle', '~Search here',
     '~Out to the landing at Porthalen', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
     '~To the taproom of the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',
     "~To Holgar's salt-house", '~Fill a lantern', '~To the landing at Porthalen'];

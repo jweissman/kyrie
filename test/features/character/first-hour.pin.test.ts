@@ -43,7 +43,7 @@ describe('Character › Each calling\'s first hour', () => {
     begun(h);
     // Cast, or known and waiting on a rest: since she sets out with a blow to throw (28 December, OR-10937; her three
     // spells had been wards), her two slots are spent in the oubliette's yard before the walk begins.
-    const light = /use Light on|cast Light on|prepare Light .+ ready after the next rest/;
+    const light = /use Light|cast Light|prepare Light .+ ready after the next rest/i;
     expect([...h.offered].some(l => light.test(l))).toBe(true);
   }, 60000);
   it('as a thief: down under the stones, still standing, never led into words that could cost her life', async () => {

@@ -52,7 +52,7 @@ describe('the landmarks of wild country', () => {
     expect(looked).toContain('Inside, the hut is dry and smells of smoke: a bed of bracken, and a crock with a broken lip.');
     expect(looked).toContain('Stuck in the turf over the doorway is a pine-knot torch, pitched and ready, as burners leave'
       + ' one for whoever comes after.');
-    await Wild.act(s, /^Collect a pine-knot torch for Aud/);
+    await Wild.act(s, /^Collect a pine-knot torch/);
     expect(Wild.seen(s).some(l => /pine-knot torch/.test(l))).toBe(false);
     expect(s.campaign.world.one('at', `${hut}_find`)).toBeUndefined();
   }, 120000);

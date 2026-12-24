@@ -447,7 +447,7 @@ const wander = async (o: Ombra, seed: string, steps: number) => {
   const next = random(seed);
   for (let i = 0; i < steps && o.running; i++) {
     const offered = o.j.choices()
-      .filter(c => !/Set down here|Give to|Make camp|prepare spells|Prepare spells|Drop|Take$/.test(c.label));
+      .filter(c => !/Set down here|Give to|Take it from|Make camp|[Pp]repare spells|Drop|Take$/.test(c.label));
     if (!offered.length) { break; }
     const waits = offered.filter(c => /Wait (an hour|until)/.test(c.label));
     const pool = waits.length && next() < 0.15 ? waits : offered.filter(c => !/^Wait/.test(c.label));

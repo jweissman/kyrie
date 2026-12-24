@@ -42,7 +42,7 @@ describe('World › Reading by art', () => {
     s = r.said('look');
     const marks = /^Read the marks on the kerb-stones/;
     expect(rows(s).some(x => marks.test(x.label))).toBe(false);
-    await act('^Use .*comprehend languages on Wenna');
+    await act('^Use .*comprehend languages');
     const read = rows(s).find(x => marks.test(x.label));
     expect(read?.aspects).toContain('knowledge');
     const fact = c.module.observations!.find(o => o.id === P('ud_makers_learned'))!.teaches!;

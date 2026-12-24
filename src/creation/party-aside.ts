@@ -70,7 +70,7 @@ export class PartyAside {
   // is none; the food by the day and when it is next eaten; the coin where it is counted (OR-7451: a prince's is not).
   private static facts(s: Screen): AsideFact[] {
     const e = s.expedition, p = s.purse;
-    const light: AsideFact[] = e.light || s.dark ? [{ id: 'light', label: 'Light', value: e.light ?? 'None',
+    const light: AsideFact[] = e.light || s.dark ? [{ id: 'light', label: 'Light', value: e.light ? Words.upper(e.light) : 'None',
       ...s.dark ? { pressing: true } : {} }] : [];
     const food: AsideFact = { id: 'food', label: 'Food', value: p.rations ? `${p.rations} ${p.rations === 1 ? 'ration' : 'rations'}`
       : 'None', ...e.hungry ? { note: 'hungry' } : e.nextMeal ? { note: `next at ${e.nextMeal}` } : {},

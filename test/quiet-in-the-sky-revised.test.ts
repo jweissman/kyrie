@@ -56,12 +56,12 @@ describe('The Quiet in the Sky: the Account, kept', () => {
     expect(j.holds('knows', 'party', k('ice_burial'))).toBe(true);
     await j.play('>larum__the_ring', 'Talk to Torold', 'Offer to help Torold Hame bury', '^Take your leave');
     expect(j.page).toMatch(/a bell down there that rings three and three/);
-    expect(j.matches('Tell Dori that Bran is right').length).toBe(1);
-    expect(j.matches('Tell Bran that Dori is right').length).toBe(1);
-    await j.play('Tell Dori that Bran is right');
+    expect(j.matches('Tell Dori that you are right').length).toBe(1);
+    expect(j.matches('Agree that Dori is right').length).toBe(1);
+    await j.play('Tell Dori that you are right');
     expect(j.holds('larum__sidedUp', 'party')).toBe(true);
     expect(j.holds('larum__iceChosen', k('torold'))).toBe(true);
-    expect(j.matches('Tell Bran that Dori is right').length).toBe(0);
+    expect(j.matches('Agree that Dori is right').length).toBe(0);
     await j.play('Carry Halvard Eld to the Old Ice');
     expect(j.holds('larum__buriedIce', k('torold'))).toBe(true);
     expect(j.page).toMatch(/said the lowland office over a man of the Field/);

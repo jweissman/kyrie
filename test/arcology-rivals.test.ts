@@ -86,7 +86,7 @@ describe('allying with, racing, being robbed by and fighting the expedition', ()
     expect(j.page).toMatch(/That line breaks at the right/);
     expect(Rivals.is(j, 'knows', 'party', 'crew_read')).toBe(true);
     j.roll('pass');
-    await j.play('Have .* step out and face Brannock');
+    await j.play('^Step out and face Brannock');
     j.roll();
     expect(Rivals.is(j, 'tolerates', 'crew', 'party')).toBe(true);
     expect(Rivals.is(j, 'cowed', 'crew')).toBe(true);

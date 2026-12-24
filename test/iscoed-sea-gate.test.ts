@@ -46,7 +46,7 @@ describe('the sea-gate at Gatesend', () => {
   it('comes round for one without the arms for it, at low water, to the pawl and the wardens\' slate', async () => {
     const j = Journey.of(await DrawnWorld.start('iscoed', { origin: 'weir',
       party: [{ name: 'Wenna', raceId: 'elf', classId: 'mage' }] }, NodeBundleSource.shared));
-    await j.play('To the sea-bank', 'To the Wardens\' gatehouse', 'Search', 'To the gate-well', 'Wenna: cast Light', 'Search',
+    await j.play('To the sea-bank', 'To the Wardens\' gatehouse', 'Search', 'To the gate-well', 'Cast Light', 'Search',
       'the sea-gate\'s pawl: Take', 'To the sluice gallery', 'To the wardens\' tide-room', 'the wardens\' tide-table: Take',
       'the wardens\' tide-table: Read', 'To the sluice gallery', 'To the gate-well', 'To the Wardens\' gatehouse', '=16:10',
       'Wind the sea-gate shut at low water');

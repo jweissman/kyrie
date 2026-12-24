@@ -48,7 +48,7 @@ describe('a way that asks who goes first', () => {
     const way = Wayfinder.ways(page.app).find(x => x.name === 'the garrison strongroom')!;
     const goings = Wayfinder.goings(way);
     // Each a row of the engine's own, said whole (PB-29), a button each.
-    const said = ['Wenna goes first', 'Brand goes first'].map(w => expect.stringMatching(new RegExp(`^To the garrison strongroom — risk .+ — ${w}$`)));
+    const said = ['you go first', 'Brand goes first'].map(w => expect.stringMatching(new RegExp(`^To the garrison strongroom — risk .+ — ${w}$`)));
     expect(goings.map(x => x.label)).toEqual(said);
     expect(goings.every(x => /^risk\(/.test(x.command ?? ''))).toBe(true);
     page.state = { ...page.state, hovered: way.c.id };

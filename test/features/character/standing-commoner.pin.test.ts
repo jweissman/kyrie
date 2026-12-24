@@ -87,7 +87,7 @@ describe('Character › The commoner lives in the engine', () => {
     }
     let s = r.said('look');
     for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house", '^Holgar: the rats in the corn-store',
-      '^Buy a torch for', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
+      '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
       const way = await TalkWay.find(r, s, x => new RegExp(step, 'i').test(x.label));
       s = way.said;
       const said = await AsMeant.ask(r, JSON.stringify({ act: way.o?.id ?? RunnerFight.through }));
@@ -113,7 +113,7 @@ describe('Character › The commoner lives in the engine', () => {
       const screen = j.screen();
       expect([j.at('party'), holds('benighted', 'party'), screen.dark, CompanyLight.of(c, screen)])
         .toEqual([j.at('party'), false, false, {}]);
-      expect(screen.expedition.light).toMatch(/^\w+'s Bonfire/);
+      expect(screen.expedition.light).toMatch(/^your Bonfire/);
       expect(j.choices().some(o => /light for good/.test(o.label))).toBe(false);
     };
     // The made life holds the card, and begins in the dark of the fall, which it sees by.

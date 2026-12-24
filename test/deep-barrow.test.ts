@@ -80,7 +80,7 @@ describe('a king-barrow from the same generator as the mine', () => {
     await Barrow.take(s, /^Equip a jar of noonlight/);
     Barrow.enter(s, room('grave_antechamber'));
     expect(await Barrow.take(s, /^Take .* to the king's hall$/)).toContain('goes back from it, step by step, into the deep grave');
-    expect(Barrow.names(s)).toContain('Collect the crown of the first king for Wenna');
+    expect(Barrow.names(s)).toContain('Collect the crown of the first king');
   }, 90000);
   it('has a forecourt under the open sky, where a company may camp, as it may not in the passage', async () => {
     const { s, room } = await Barrow.world('a1');

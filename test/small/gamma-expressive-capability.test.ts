@@ -145,7 +145,7 @@ describe('Gamma expressive capability probes', () => {
         Result "The beam rises together: Ivo under the first end, Sera at the stone before it falls.".
       }`, 2), { party });
     const act = t.journey.choices().find(c => c.command.startsWith('t__raise_beam('))!;
-    expect(act.label).toMatch(/Ivo.*Sera|Sera.*Ivo/);
+    expect(act.label).toBe('You heave while Sera sets the stone under the beam');
     await t.perform(act.command);
     expect(t.world.test(call('t__beamRaised', 'party'))).toBe(true);
   });

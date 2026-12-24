@@ -24,7 +24,7 @@ describe('World › Fire meets things', () => {
     expect(torch.told).toMatch(/resined linen catches at once/);
   }, 60000);
   it('burns it alike by Fire Bolt cast at it, from its own row', async () => {
-    const spell = await burns('human/mage/Wenna', /light a candle$/i, /^Have Wenna cast Firebolt at the embalmers' linen/,
+    const spell = await burns('human/mage/Wenna', /light a candle$/i, /^Cast Firebolt at the embalmers' linen/,
       j => Embalmers.firebolt(j));
     expect(spell).toMatchObject({ linen: true, lit: true, exposed: true });
     expect(spell.told).toMatch(/resined linen catches at once/);

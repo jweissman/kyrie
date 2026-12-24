@@ -17,7 +17,7 @@ describe('the hole, opened in the reference country', () => {
     const b = await OpeningBeats.walk({ world: 's0', origin: 'order', opening: 'hole', strict: true });
     console.log(OpeningBeats.table(b));
     expect(b.dark.acts).toBeLessThanOrEqual(3);
-    expect(b.dark.labels.every(l => /light|gap in the hurdle/.test(l))).toBe(true);
+    expect(b.dark.labels.every(l => /light|gap in the hurdle/i.test(l))).toBe(true);
     expect(b.dark.lines).toEqual([expect.stringMatching(/^Overhead the army goes over the hurdle/)]);
     expect(b.beats.light?.acts).toBe(1);
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }

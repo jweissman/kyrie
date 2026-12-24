@@ -33,7 +33,7 @@ class Exposed {
 describe('a failed exposure', () => {
   it('says what its author wrote, or what came of it, and nothing of a crossing', async () => {
     const s = await Exposed.start();
-    const heaved = await Exposed.choose(s, /^Heave; Ama/);
+    const heaved = await Exposed.choose(s, /^Heave; you/);
     expect(heaved.result).toBe('failure');
     // Ama is the one who plays: "you" (OR-10936).
     expect(heaved.response).toStartWith('You are brought down');

@@ -36,7 +36,7 @@ const wat = (t: Tiny) => t.campaign.readout.creatures.find(c => c.name === 'Wat'
 
 describe('a party cleric\'s Raise Dead between fights', () => {
   it('is offered on the dead, and nothing that only heals is', async () => {
-    expect(on(await dead(true), 'Wat').map(c => c.name)).toEqual(['Have Aud use Raise Dead on Wat']);
+    expect(on(await dead(true), 'Wat').map(c => c.name)).toEqual(['Use Raise Dead on Wat']);
     expect(on(await dead(false), 'Wat')).toEqual([]);
   });
   it('spends the slot and brings the dead back with the spell\'s share of their health', async () => {

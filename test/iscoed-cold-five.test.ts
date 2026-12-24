@@ -144,7 +144,7 @@ describe('Gatesend, after the fifth cold play', () => {
   // CL-38: a spell prepared in place of one already cast waits for a rest, and its row says so before it is chosen.
   it('says on the row that a spell prepared in place of one cast waits for the next rest', async () => {
     const { s } = await play('elf/mage/Ilse/scholar', lines(5, 8));
-    const prepare = labels(s).filter(l => /^Have Ilse prepare/.test(l));
+    const prepare = labels(s).filter(l => /^Prepare/.test(l));
     expect(prepare.filter(l => / in place of Light,/.test(l)).every(l => l.endsWith(' · ready after the next rest')))
       .toBe(true);
     expect(prepare.filter(l => / in place of Second Sight,/.test(l)).some(l => l.includes('next rest'))).toBe(false);

@@ -44,7 +44,7 @@ describe('A Winter in Carth: the first leaf of the Register', () => {
 
     const a = await at(build('cleric'), 'penitentiary', 20);
     expect(a.at('hawise')).toBe('penitentiary');
-    await a.play('Have Sefa read the first leaf');
+    await a.play('Read the first leaf');
     expect(a.knows('first_leaf')).toBe(true);
     expect(a.page).toMatch(/Thirty-two named; thirty-one received/);
     expect(a.page).toMatch(/It does not say where he went/);
@@ -61,7 +61,7 @@ describe('A Winter in Carth: the first leaf of the Register', () => {
 
     // Used on the Lady: she is moved a step, and the woodmen keep the wood.
     const b = await at(build('cleric'), 'penitentiary', 20);
-    await b.play('Have Sefa read the first leaf');
+    await b.play('Read the first leaf');
     const before = b.measure('hawiseReasons', 'hawise');
     await b.play('Lay the nine lines of the first leaf before Dame Hawise');
     expect(b.page).toMatch(/Thirty-one,’ she says/);

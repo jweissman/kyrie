@@ -16,39 +16,39 @@ async function bearer(gear = ['masked_heart', 'the_fool']) {
     party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', gear }] });
 }
 const holds = (t: Tiny, name: string, ...args: string[]) => t.world.test({ kind: 'call', name, args });
-const rows = (t: Tiny) => t.journey.choices().map(c => c.label).filter(l => /^Pack › Aud: (Set|Take)/.test(l));
+const rows = (t: Tiny) => t.journey.choices().map(c => c.label).filter(l => /^Pack › (Set|Take)/.test(l));
 async function hours(t: Tiny, count: number) { for (let i = 0; i < count; i++) { await t.play('Wait an hour'); } }
 describe('Character › A card in the book', () => {
   it('offers each card in each of the five tiers on its bearer\'s page, one card to a tier', async () => {
     const t = await bearer();
     expect(rows(t)).toEqual(expect.arrayContaining(['skills', 'abilities', 'spells and effects', 'legend', 'bonds']
-      .map(tier => `Pack › Aud: Set the Masked Heart in ${tier}`)));
-    await t.play('Pack › Aud: Set the Masked Heart in skills');
-    expect(rows(t)).not.toContain('Pack › Aud: Set the Fool in skills');
-    expect(rows(t)).not.toContain('Pack › Aud: Set the Masked Heart in abilities');
-    expect(rows(t)).toContain('Pack › Aud: Set the Fool in abilities');
-    await t.play('Pack › Aud: Take the Masked Heart out of skills');
-    expect(rows(t)).toContain('Pack › Aud: Set the Fool in skills');
+      .map(tier => `Pack › Set the Masked Heart in ${tier}`)));
+    await t.play('Pack › Set the Masked Heart in skills');
+    expect(rows(t)).not.toContain('Pack › Set the Fool in skills');
+    expect(rows(t)).not.toContain('Pack › Set the Masked Heart in abilities');
+    expect(rows(t)).toContain('Pack › Set the Fool in abilities');
+    await t.play('Pack › Take the Masked Heart out of skills');
+    expect(rows(t)).toContain('Pack › Set the Fool in skills');
   });
   it('in skills gives its skill, and in abilities its knack, for as long as it is set there', async () => {
     const t = await bearer();
     expect([holds(t, 'capable', 'party', 'deception'), holds(t, 'capable', 'party', 'climbing')]).toEqual([false, false]);
-    await t.play('Pack › Aud: Set the Masked Heart in skills');
-    await t.play('Pack › Aud: Set the Fool in abilities');
+    await t.play('Pack › Set the Masked Heart in skills');
+    await t.play('Pack › Set the Fool in abilities');
     await t.play('Wait a while');
     expect([holds(t, 'capable', 'party', 'deception'), holds(t, 'capable', 'party', 'climbing')]).toEqual([true, true]);
-    await t.play('Pack › Aud: Take the Masked Heart out of skills');
+    await t.play('Pack › Take the Masked Heart out of skills');
     await t.play('Wait a while');
     expect(holds(t, 'capable', 'party', 'deception')).toBe(false);
   });
   it('in spells and effects holds off its first price, and in legend turns its second to a name', async () => {
     const spells = await bearer(['masked_heart']);
-    await spells.play('Pack › Aud: Set the Masked Heart in spells and effects');
+    await spells.play('Pack › Set the Masked Heart in spells and effects');
     await hours(spells, 25);
     expect(spells.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] })).toBe(5);
     const legend = await Tiny.start(`${yard} Initially Assert willing(rook, party).`, { horizon: ['arcana'], seed: 'book',
       party: [{ name: 'Aud', raceId: 'human', classId: 'warrior', gear: ['masked_heart'] }] });
-    await legend.play('Pack › Aud: Set the Masked Heart in legend');
+    await legend.play('Pack › Set the Masked Heart in legend');
     await legend.play('Wait a while');
     expect(holds(legend, 'willing', 't__rook', 'party')).toBe(true);
     const said = legend.campaign.history.flatMap(h => (h.perceptions ?? []).map(p => p.text)).join(' ');

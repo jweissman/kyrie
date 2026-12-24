@@ -5,7 +5,7 @@
 ^Ask Adrian about the cave that sings
 ^Ask Gareth whether
 ^Ask Gareth to join
-^Buy a torch for Wenna
+^Buy a torch(?! for)
 ^Buy a torch for Gareth
 ^Take the door of the Silk Ship to the bailey
 ^Take the path into Elmgrove
@@ -15,11 +15,11 @@
 ^Take the passage to the hall of doors
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Collect a rose-quartz note for Wenna
+^Collect a rose-quartz note(?! for)
 ^Collect a coil of rope for Gareth
 ^Collect a torch for Gareth
-^Take gloves of dexterity out of a rotted pack for Wenna
-^Equip gloves of dexterity on Wenna
+^Take gloves of dexterity out of a rotted pack(?! for)
+^Equip gloves of dexterity(?! on)
 ^Take the smooth passage to the echoing gallery
 ^Gather up the coins
 ^Take the curving way to the head of the stair
@@ -35,7 +35,7 @@
 ^Ask Liora what is in the singing halls
 ^Sell a rose-quartz note to Liora
 ^Buy a crowbar for Gareth
-^Buy a ten-foot pole for Wenna
+^Buy a ten-foot pole(?! for)
 ^Buy a lantern for Gareth
 ^Buy a flask of lamp oil for Gareth
 ^Buy a flask of lamp oil for Gareth
@@ -59,7 +59,7 @@
 ^Take the smooth passage to the choir
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Gather up what lies here, for Wenna
+^Gather up what lies here(?!, for)
 ^Look closely at the (?:arcane glyph|shimmering glyph)
 ^Unsay the glyph
 ^Take .* to the cantors' rooms

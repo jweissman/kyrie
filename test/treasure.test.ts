@@ -24,7 +24,7 @@ class Hoard {
     GeneratedWorld.put(s, `${barrow}_right`);
     await Played.leg(s, 'wait');
     await Hoard.choose(s, /^Light a torch$/);
-    await Hoard.choose(s, /^Collect .* for Elen$/);
+    await Hoard.choose(s, /^Collect (?!.* for \w+$)/);
   }
   static choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
@@ -47,7 +47,7 @@ describe('treasure', () => {
     // The chamber is dark: the warrior's torch first.
     await Hoard.choose(s, /^Light a torch$/);
     const before = xp();
-    await Hoard.choose(s, /^Collect .* for Elen$/);
+    await Hoard.choose(s, /^Collect (?!.* for \w+$)/);
     // Each learns it as their traits say (FieldUse.learned: a human, a Fast Learner, a tenth more).
     expect(xp()).toEqual(before.map((x, i) => x + FieldUse.learned(s.campaign.state.party[i]!, Math.floor(worth / 4))));
     GeneratedWorld.put(s, `${region.settlements[0]!.id}_shop`);

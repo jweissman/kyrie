@@ -65,7 +65,7 @@ describe('what it takes, as the page tells it', () => {
       /will not move\. Or by the gap over the portal stone: you would need climbing or a coil of rope\.$/);
     // With a rope, the climb is open, whatever else it might have wanted.
     Barrow.put(s, 's1_shop');
-    await Barrow.take(s, /^Buy a coil of rope for Wenna/);
+    await Barrow.take(s, /^Buy a coil of rope/);
     Barrow.put(s, 'w8_barrow_back_stone');
     expect(Barrow.names(s)).toContain('Take the gap over the portal stone to the foot of the stair');
   }, 60000);
@@ -74,14 +74,14 @@ describe('what it takes, as the page tells it', () => {
     // Called by what is seen of it until it is understood (CB-19's UNT-109), then by what it is.
     // a1's carved wall stands on the way from the long gallery to the embalmers' room (as the deep's draws are keyed
     // by room since OR-1234), and the gallery's zombies are taken out of it, so that looking is not a fight.
-    const blind = /^Risk the carved wall on the way to the embalmers' room; Wenna goes first/;
-    const risk = /^Risk the hidden switch on the way to the embalmers' room; Wenna goes first/;
+    const blind = /^Risk the carved wall on the way to the embalmers' room/;
+    const risk = /^Risk the hidden switch on the way to the embalmers' room/;
     Barrow.clear(s, 'w8_halls_gallery_dwellers', 'w8_halls_gallery_dwellers_beside');
     Barrow.put(s, 'w8_halls_gallery');
     expect(Barrow.names(s).find(n => blind.test(n))).toBe(
-      'Risk the carved wall on the way to the embalmers\' room; Wenna goes first');
+      'Risk the carved wall on the way to the embalmers\' room');
     await Barrow.take(s, /^Look closely at the carved wall$/);
-    expect(Barrow.names(s).find(n => risk.test(n))).toMatch(/goes first · it would hurt badly$/);
+    expect(Barrow.names(s).find(n => risk.test(n))).toMatch(/embalmers. room · it would hurt badly$/);
     expect(Barrow.wanting(s)).toContain(
       'Push the switch in with the pole\'s end, standing clear: Needs a ten-foot pole, and the company has none.');
   }, 60000);
@@ -96,7 +96,7 @@ describe('what it takes, as the page tells it', () => {
   it('tells a sale as a sale, not as setting the thing down', async () => {
     const s = await Barrow.start();
     Barrow.put(s, 'w8_barrow_mouth');
-    await Barrow.take(s, /^Collect a simple ring for Wenna$/);
+    await Barrow.take(s, /^Collect a simple ring$/);
     Barrow.put(s, 's1_shop');
     // What it fetches is said before it is sold (the follow-up review sold a lamp and learned the price after).
     const offered = Barrow.every(SceneModel.build(ScreenModel.build(s.campaign)).subjects.flatMap(x => x.choices))
@@ -137,8 +137,8 @@ describe('what it takes, as the page tells it', () => {
   it('offers a remedy only to whoever it would help', async () => {
     const s = await Barrow.start();
     Barrow.put(s, 's4_green');
-    await Barrow.take(s, /^Buy bandages for Wenna/);
-    const offered = () => Barrow.names(s).some(n => /^Use bandages on Wenna$/.test(n));
+    await Barrow.take(s, /^Buy bandages/);
+    const offered = () => Barrow.names(s).some(n => /^Use bandages$/.test(n));
     expect(offered()).toBe(false);
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire([s.campaign.readout.partyIds[0]!]);

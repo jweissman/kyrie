@@ -13,15 +13,15 @@ const world = [
 ].join('\n');
 const as = (classId: string) => [{ name: 'Aud', raceId: 'human', classId }];
 const lit = (t: Tiny) => t.campaign.fighters[0]!.statuses.some(x => x.id === 'lit');
-// The row as a company of one says it ("Aud: cast Light on Aud"; with others beside, "Have Aud use Light on …").
-const light = (t: Tiny) => t.journey.choices().map(c => c.label).filter(l => /^Aud: cast Light on /.test(l));
+// The row as a company of one says it ("Cast Light"; with others beside, "Cast Light on yourself").
+const light = (t: Tiny) => t.journey.choices().map(c => c.label).filter(l => /^Cast Light/.test(l));
 describe('Character › The mage\'s first hour', () => {
   it('casts Light in the dark out of a fight, from a first-level slot, and the company sees', async () => {
     const t = await Tiny.start(world, { party: as('mage'), horizon: ['care', 'canon'] });
     expect(lit(t)).toBe(false);
-    expect(light(t)).toEqual(['Aud: cast Light on Aud']);
+    expect(light(t)).toEqual(['Cast Light']);
     const slots = t.campaign.fighters[0]!.slots![0]!;
-    await t.play('Aud: cast Light on Aud');
+    await t.play('Cast Light');
     expect(t.campaign.fighters[0]!.slots![0]).toBe(slots - 1);
     expect(lit(t)).toBe(true);
   });

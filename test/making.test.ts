@@ -33,8 +33,8 @@ describe('making a thing of two', () => {
   it('is offered of what the company carries, a remedy with its odds', async () => {
     const s = await Making.start('m');
     expect(Making.names(s)).toEqual(expect.arrayContaining([
-      expect.stringMatching(/^Ama: make Minor Potion of Healing of some willow bark and a twist of meadowsweet · /),
-      'Ama: make Oil firebomb of a flask of lamp oil and a strip of linen']));
+      expect.stringMatching(/^Make Minor Potion of Healing of some willow bark and a twist of meadowsweet · /),
+      'Make Oil firebomb of a flask of lamp oil and a strip of linen']));
   }, 60000);
   it('makes a remedy to use or sell, or spoils the first of what it takes', async () => {
     const outcomes = new Map<string, PlaySession>();

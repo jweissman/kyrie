@@ -441,8 +441,12 @@ export class ChoiceList {
       const f = fighters.find(x => x.id === t.id);
       const note = [this.odds(t.odds), f && `${f.hp}/${f.maxHp}`, ...new Set(f?.statuses ?? []), t.against]
         .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: this.upper(RowPerson.aimed(c, t.id) ?? t.name), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
+      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {} };
     }) };
+  }
+  private static aimed(c: CombatScreen, t: { id: string; name: string }): string {
+    const you = RowPerson.aimed(c, t.id);
+    return you ? this.upper(you) : t.name;
   }
   // A blow's chance as people put it: "1 in 4", "2 in 3", "almost always".
   static odds(p?: number): string {

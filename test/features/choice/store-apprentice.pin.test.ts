@@ -40,7 +40,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     expect(said(s)).toContain('and never a hole gnawed');
     const given = Store.fork(j);
     s = await Store.walk(r, s, /^To the market(?! street)/, /^To the old corn-store/, /^Down to the corn-store cellar/,
-      /light a candle/);
+      /^Light a candle/);
     // Shown before the crux: no droppings, and a path swept to the hole in the wall.
     expect(said(s)).toMatch(/A broom has swept a path through it/);
     expect(j.holds('knows', 'party', 'region__s1_u_apprentice_swept')).toBe(true);

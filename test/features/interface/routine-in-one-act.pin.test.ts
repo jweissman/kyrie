@@ -35,7 +35,7 @@ describe('Interface › Routine in one act', () => {
     const r = new Runner(t.session), here = await ask(r, { look: true });
     // The four lead with the pile, not with each of its finds; the finds are still each to be had, among the rest.
     const pile = here.offer.primary.find(o => /^take_pile\(/.test(o.does ?? ''))!;
-    expect(pile.label).toBe('Gather up what lies here, for Odile');
+    expect(pile.label).toBe('Gather up what lies here');
     expect(here.offer.primary.filter(o => /^take_item\(/.test(o.does ?? ''))).toEqual([]);
     expect(flat(here.offer.rest).filter(o => /^take_item\(/.test(o.does ?? '')).length).toBe(3);
     const before = t.session.campaign.history.length, done = await ask(r, { act: pile.id });

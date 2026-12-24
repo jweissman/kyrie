@@ -21,6 +21,6 @@ describe('a draught carried into a fight', () => {
     s = await RunnerFind.act(r, s, /^Attack/);
     const all = (x: Said) => [...x.offer.primary, ...x.offer.rest].map(o => o.label);
     expect(s.moment).toBe('fight');
-    expect(all(s)).toContain('Use a minor potion of healing on Wat');
+    expect(all(s)).toContain('Use a minor potion of healing on yourself');
   }, 60000);
 });

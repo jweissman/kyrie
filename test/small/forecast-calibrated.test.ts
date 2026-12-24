@@ -47,7 +47,7 @@ describe('a fight\'s forecast, held to the fights it forecasts', () => {
   it('says who the ghouls could down, never only "not unhurt"', () => {
     const ghouls = positions.find(p => /haulage_stores/.test(p.label))!;
     // Either of the two, as the tactics have it: Wenna Hale, and Tam since a hold is weighed (OR-10500).
-    expect(ghouls.reckoning.text).toMatch(/you should beat them, though (?:Wenna Hale|you) could go down\./);
+    expect(ghouls.reckoning.text).toMatch(/[Yy]ou should beat them, though (?:Wenna Hale|you) could go down\./);
     expect(ghouls.reckoning.falls).toMatch(/^(?:Wenna Hale|you)$/);
   });
   // The fight joined is reckoned on its own terms (OR-10211): a bout had been played out by the banner's reckoning as a

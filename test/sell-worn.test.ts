@@ -19,7 +19,7 @@ describe('a sale of what is in hand', () => {
       { kind: 'assert', call: ModuleWriter.call('at', 'party', shop) }]));
     const text = JSON.stringify(ScreenModel.build(c));
     expect(text).toContain('sell_ware(region__party_1__longsword');
-    expect(text).toContain('"grave":"Ralf would go without it"');
+    expect(text).toContain('"grave":"you would go without it"');
   }, 120000);
   // Gold is a viable next step, not any act that raises the purse (the owner, 15 November: the debt's gold recommended
   // selling the weapon the company lives by). With the debt followed and the buyer at hand, nothing worn is led, and

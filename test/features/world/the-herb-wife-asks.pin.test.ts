@@ -74,7 +74,7 @@ describe('World › The herb-wife asks, and the shrine tests', () => {
     expect(knows('wood_wort')).toBe(true);
     // Taught for coin: woodcraft, an hour's lesson.
     const purse = s.purse!.coin;
-    await act(`^Pay ${dealer} 5 coin to teach Wenna to read the woods`);
+    await act(`^Pay ${dealer} 5 coin to teach you to read the woods`);
     expect(s.purse!.coin).toBe(purse - 5);
     expect(rows(s).some(x => /^Pay .* to teach/.test(x.label))).toBe(false);
     // The ride shows the boar's runs to one who can read them, and the way along them is known.

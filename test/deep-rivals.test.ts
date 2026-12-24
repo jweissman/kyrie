@@ -109,7 +109,7 @@ describe('rivals for a deep site\'s prize', () => {
     // Where they fell, they lie, and what they carried is there to be taken.
     Rivals.put(s, bottom);
     expect(Rivals.seen(s)).toContain('Here the brothers met whatever is below');
-    expect(Rivals.names(s).some(n => /^Collect a lantern for Wenna$/.test(n))).toBe(true);
+    expect(Rivals.names(s).some(n => /^Collect a lantern$/.test(n))).toBe(true);
   }, 60000);
   it('bring the prize up to their head when the keeper is gone, and the company\'s errand is over', async () => {
     const s = await Rivals.start();
@@ -126,7 +126,7 @@ describe('rivals for a deep site\'s prize', () => {
     const s = await Rivals.start();
     Rivals.set(s, [{ kind: 'assert', call: ModuleWriter.call('at', 'region__w9_heart', 'region__s1_green') }]);
     Rivals.put(s, 'region__s1_green');
-    await Rivals.take(s, /^Collect the heart of the vein for Wenna$/);
+    await Rivals.take(s, /^Collect the heart of the vein$/);
     // Held, the prize is not asked after, nor an advance to go down for it (cold play 4's 26, CL-46).
     expect(Rivals.names(s).filter(n => /old workings|go down with/.test(n))).toEqual([]);
     expect(await Rivals.take(s, /^Sell the heart of the vein to the prior$/)).toContain('carried away under a cloth');

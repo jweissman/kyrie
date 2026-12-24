@@ -40,12 +40,12 @@ describe('the count', () => {
   it('lets a thief take each disc quietly, and the last one closes the count on Merren', async () => {
     const j = await counting('count-thief', 'thief');
     expect(j.offers('Put a spear in')).toBe(false);
-    await j.play('Have Wenna lift what Rill by the trough carries in her coat');
+    await j.play('Lift what Rill by the trough carries in her coat');
     j.put('party', 'taproom');
-    await j.play('Have Wenna lift what Rill at Lowen\'s table carries in her coat');
+    await j.play('Lift what Rill at Lowen\'s table carries in her coat');
     expect(j.holds('lcCountClosed', 'party')).toBe(false);
     j.put('party', 'bank');
-    await j.play('Have Wenna lift what Rill on the bank carries in her coat');
+    await j.play('Lift what Rill on the bank carries in her coat');
     expect(j.holds('lcCountClosed', 'party')).toBe(true);
     expect(j.holds('lcMerrenCounted', 'party')).toBe(true);
     expect(j.holds('at', 'lc_quartermaster', 'taproom')).toBe(false);
@@ -61,16 +61,16 @@ describe('the count', () => {
     expect(j.offers('Put a spear in')).toBe(false);
     await j.play('Watch how Rill by the trough holds her spear');
     expect(j.offers('Put a spear in Rill by the trough\'s right hand')).toBe(true);
-    await j.fight('Have Wenna spar with Rill by the trough');
+    await j.fight('Spar with Rill by the trough');
     const initiative = j.taken.at(-1)!.event.combat.find(e => e.type === 'initiative');
     expect(initiative).toBeDefined();
   }, 15000);
 
   it('lets a bard sing down a Rill who answered the question, and the Rill on the bank point at the prints', async () => {
     const j = await counting('count-bard', 'bard');
-    expect(j.offers('Have Wenna sing Rill\'s mother\'s song to Rill by the trough')).toBe(false);
+    expect(j.offers('Sing Rill\'s mother\'s song to Rill by the trough')).toBe(false);
     await j.play('Ask Rill whether there are four of her');
-    await j.play('Have Wenna sing Rill\'s mother\'s song to Rill by the trough');
+    await j.play('Sing Rill\'s mother\'s song to Rill by the trough');
     expect(j.holds('lcDiscHeld', 'lc_rill_trough')).toBe(true);
     j.put('party', 'bank');
     await j.play('Ask Rill whether there are four of her');
@@ -130,7 +130,7 @@ describe('the reflection in Merren\'s chair', () => {
 describe('the panes', () => {
   it('opens the counting city only at the pane the discs sum to, and the others bite', async () => {
     const j = await counting('panes', 'thief');
-    await j.play('Have Wenna lift what Rill by the trough carries in her coat');
+    await j.play('Lift what Rill by the trough carries in her coat');
     await j.play(`==${j.measure('lcCountClose', 'party')}`);
     Placed.at(j, 'tallow__lc_mirror_array');
     expect(j.offers('Step along to the next pane')).toBe(false);

@@ -41,7 +41,7 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Lonecrag is Lonelyhill, Brockfield is Grassland).
     expect(j.screen().path.map(p => p.name)).toContain('Lonelyhill');
     expect(j.offers('Out to Joygate')).toBe(true);
-    await j.play('>raidersHold__cache', '^Wenna: light a torch', '^a chapel handbell: Take');
+    await j.play('>raidersHold__cache', '^Light a torch', '^a chapel handbell: Take');
     expect(Walk.told(j)).toContain('THIEVES!');
     expect(Walk.told(j)).toContain('nobody here will let you by');
     await j.play('^Ring the bell', '>raidersHold__cavern', '^Ring the bell');

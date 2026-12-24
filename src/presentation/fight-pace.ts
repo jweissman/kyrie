@@ -7,11 +7,13 @@ export class FightPace {
   // it is left to fight it by the company's own tactics, and the fight fought on, each turn so, until something changes
   // (on). Their commands are the fight's own (fight:auto, fight:through).
   static of(c: CombatScreen): Section[] {
-    const choices: Choice[] = [{ id: 'fight:auto', label: c.you && c.you === c.actor ? 'Fight this turn' : `Let ${c.actorName} fight this turn`, tone: 'ability',
+    const choices: Choice[] = [{ id: 'fight:auto', label: this.turn(c.actorName, !!c.you && c.you === c.actor), tone: 'ability',
       command: 'fight:auto', note: 'by your own tactics' },
     ...this.on(c, FightThreshold.acted(c))];
     return [{ id: 'pace', title: 'The fight\'s pace', tone: 'ability', glyph: '⚔', choices }];
   }
+  // The turn left to the one it is, as the page and the runner say it.
+  static turn(name: string, yours: boolean): string { return yours ? 'Fight this turn' : `Let ${name} fight this turn`; }
   // The fight fought on, offered once the company has made its opening choice (opened): OR-10893, the owner's B03 of 21
   // December ("after a meaningful opening decision, commit to letting a fight play out"), and both blind runs of 28
   // December (sixteen turns a press each at Morrow, twelve at a bear). It had been offered only of a fight as good as

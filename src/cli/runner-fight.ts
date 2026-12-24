@@ -9,6 +9,7 @@ import { ItemNames } from 'kyr-lang';
 import { CombatChoices } from '../ui/combat-choices';
 import { CombatTelling, type Telling } from '../ui/combat-telling';
 import { FightPace } from '../presentation/fight-pace';
+import { RowPerson } from '../presentation/row-person';
 import { FightStopped } from '../ui/fight-stopped';
 import type { ActType } from '../presentation/offer';
 import { ActionFeedbackView, type ActionFeedback } from '../presentation/action-feedback';
@@ -113,11 +114,11 @@ export class RunnerFight {
       .flatMap(c => c.commands.map(m => ({ id: `fight:${m.ability}:${m.target}`, type: 'fight' as const, marks: [],
         aspects: ['flee', 'demand'].includes(c.ability.id) ? [] : ['danger'],
         label: RunnerFight.called(b, c.ability, m.target, c.requiresTarget) })));
-    const actor = RunnerFight.name(b, state.actor);
+    const turn = FightPace.turn(RunnerFight.name(b, state.actor), state.actor === state.you);
     // Fought on where the page offers it (FightPace.on): once the company has acted, or as good as won.
     const sides = { foes: state.combatants.filter(f => f.team !== 'fighters'),
       allies: state.combatants.filter(f => f.team === 'fighters') }, ours = new Set(sides.allies.map(f => f.id));
-    return [...hand, { id: RunnerFight.auto, label: `Let ${actor} fight this turn`, type: 'fight', aspects: [], marks: [] },
+    return [...hand, { id: RunnerFight.auto, label: turn, type: 'fight', aspects: [], marks: [] },
       ...FightPace.on(sides, b.events.some(e => e.type === 'action' && ours.has(e.command.actor)))
         .map(c => ({ id: c.id, label: c.label, type: 'fight' as const, aspects: [], marks: [] }))];
   }
@@ -132,10 +133,12 @@ export class RunnerFight {
       .filter((c, i, list): c is FightChoice => !!c && list.indexOf(c) === i);
     return { primary, rest: all.filter(c => !primary.includes(c)) };
   }
-  // A carried thing is used ("Use a minor potion of healing on Wenna"), as the page calls it; an ability is aimed.
+  // A carried thing is used ("Use a minor potion of healing on Wenna"), as the page calls it; an ability is aimed. The
+  // one who plays is "yourself" on their own turn and "you" on another's (OR-10997).
   private static called(b: Battle, ability: { id: string; name: string }, target: string, aimed: boolean): string {
-    if (ItemCatalog.carried(ability.id)) { return `Use ${ItemNames.called(ability.name)}${aimed ? ` on ${RunnerFight.name(b, target)}` : ''}`; }
-    return aimed ? `${ability.name} at ${RunnerFight.name(b, target)}` : ability.name;
+    const whom = RowPerson.aimed(b.state, target) ?? RunnerFight.name(b, target);
+    if (ItemCatalog.carried(ability.id)) { return `Use ${ItemNames.called(ability.name)}${aimed ? ` on ${whom}` : ''}`; }
+    return aimed ? `${ability.name} at ${whom}` : ability.name;
   }
   private static side(b: Battle, ours: boolean): string {
     return b.state.combatants.filter(f => (f.team === 'fighters') === ours).map(f => `${f.name} ${f.hp}/${f.maxHp}`)
@@ -147,9 +150,9 @@ export class RunnerFight {
   whose(id: string): string {
     const b = this.pending?.battle, [, , actor] = /^fight:([^:]+):(.+)$/.exec(id) ?? [];
     if (!b) { return ''; }
-    const now = RunnerFight.name(b, b.state.actor);
-    return actor && actor !== b.state.actor && b.state.combatants.some(f => f.id === actor && f.team === 'fighters')
-      ? ` (it is ${now}'s turn)` : ` (${now} acts now)`;
+    const { state } = b, now = RunnerFight.name(b, state.actor), yours = state.actor === state.you;
+    return actor && actor !== state.actor && state.combatants.some(f => f.id === actor && f.team === 'fighters')
+      ? ` (it is ${yours ? 'your' : `${now}'s`} turn)` : ` (${yours ? 'you act' : `${now} acts`} now)`;
   }
   // The agent's choice for the turn, by its id.
   choose(id: string): boolean {

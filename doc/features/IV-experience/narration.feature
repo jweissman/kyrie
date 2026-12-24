@@ -814,23 +814,33 @@ Feature: Narration
       202 named the one who plays before and none after; 12 were turned after they were written, and none is
       (SecondPerson.turn is gone). Whoever words a telling puts a mark where the one who plays stands, by their id, and
       SecondPerson.worded says it once; the telling's contract and the fight's hold it at none (kind "named", ToldYou).
-      The rows and the fight's cards are apart (OR-10997, OR-10998)
+      The rows and the fight's tallies followed (OR-10997, OR-10998)
     When: M22-beta, Game
 
   @OR-10997 @P1 @requirement
-  Scenario: A row that is about the one who plays says "you", as what it comes to does
+  Scenario: A row that is about the one who plays leaves them out or says "you", and one of a companion names them
+    Spec: test/small/rows-to-you.test.ts
+    In: the rows of a page
+    Test: say a companion by name and the one who plays by none, their ids and commands as they were
     Wanted: "Collect your sister's cloak pin for Sibyl", "Gather up what lies here, for Sibyl", "Light on Sibyl" and "Give
-      to Sibyl" are rows of a page whose telling answers "You take your sister's cloak pin". A row made of a rule's own
-      words (Requires a member in one of its places) is worded for the one who plays by the same structure: who it is for
-      said "for yourself" or not at all, a companion by name. Rows are found by their words in many specs and journeys,
-      and by players of the terminal, so this is its own slice | you-1228, after OR-10936 (DR-383)
-    Status: open (28 Dec)
+      to Sibyl" were rows of a page whose telling answers "You take your sister's cloak pin". The player's own act leaves
+      them out, alone or in company ("Collect the dirge bell", "Light a candle"); a companion's names them ("Collect the
+      dirge bell for Gareth"); a thing had back is "Take it from Gareth" | you-1228, after OR-10936 (DR-383)
+    Status: closed (28 Dec, rows-you-1228) · measured: over the continuity census's six walks and lives, 55,276 rows, their
+      ids and commands the same to the byte; 8,202 named the one who plays before and 415 after, each a card of the
+      company's own page headed by whose it is. Worded by who stands in each of the act's places (RowPerson), never by a
+      name looked for in finished words; a row's id keeps the words it had. The page's contract and the fight's hold it
+      (ToldYou.rows)
     When: M22-beta, Game
 
   @OR-10998 @P2 @requirement
   Scenario: The fight's tallies and cards say whether the one who plays is "you" or is named, in one way
-    Wanted: The told blows, what a foe means to do and what each gained say "you"; the order of the fight, the cards of
-      its two sides, the head of a turn ("Ulf's turn"), the arrow from a foe to whom it means to strike and what a fight cost ("Ulf 11 of 25") keep the
-      name, as a card is called by it. One choice for all of them, looked at on the page | you-1228, after OR-10936
-    Status: open (28 Dec)
+    Spec: test/small/rows-to-you.test.ts
+    In: the rows of a page
+    Test: and the tallies of a fight say "you" of the one who plays, a card alone called by its name (OR-10998)
+    Wanted: The told blows, what a foe means to do and what each gained say "you"; the order of the fight, the head of a
+      turn ("Ulf's turn"), the arrow from a foe to whom it means to strike and what a fight cost ("Ulf 11 of 25") kept
+      the name | you-1228, after OR-10936
+    Status: closed (28 Dec, rows-you-1228): the order, the turn's head ("Your turn"), the arrow ("→ you") and the cost
+      ("You 11 of 25") say "you"; a card, which is called by its name, keeps it
     When: M22-beta, Game

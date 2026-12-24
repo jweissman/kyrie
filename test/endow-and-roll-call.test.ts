@@ -23,15 +23,15 @@ describe('a Manual and a roll call', () => {
     expect(s.campaign.world.number(ModuleWriter.call('levelOf', 'p__member_party_1'))).toBe(3);
     const before = ama().base.intelligence;
     await act(s, /Collect the grey manual/);
-    const e = await act(s, /read the grey manual/);
+    const e = await act(s, /read the grey manual/i);
     expect(ama().base.intelligence).toBe(Math.min(25, before + 2));
     expect(JSON.stringify(e.combat)).toContain('Intelligence is now');
-    expect(PlayerView.choices(s.campaign).some(x => /read the grey manual/.test(x.choice.name))).toBe(false);
+    expect(PlayerView.choices(s.campaign).some(x => /read the grey manual/i.test(x.choice.name))).toBe(false);
   });
   it('is not offered to a reader who has not come far enough', async () => {
     const s = await start('test/fixtures/probes/manual/novice.campaign.json');
     await act(s, /Collect the grey manual/);
-    expect(PlayerView.choices(s.campaign).some(x => /read the grey manual/.test(x.choice.name))).toBe(false);
+    expect(PlayerView.choices(s.campaign).some(x => /read the grey manual/i.test(x.choice.name))).toBe(false);
   });
   it('tells a rule\'s words once for each member it finds, and what it teaches is learned', async () => {
     const s = await start('test/fixtures/probes/roll-call/probe.campaign.json');

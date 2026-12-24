@@ -39,11 +39,11 @@ describe('The Patient Star: what the descent costs, and the Crown\'s train', () 
     // The company comes up to the Collar after the train, into its warning.
     await j.play(...toCollarTop);
     expect(j.choices().some(c => /Have Elen lead the carts/.test(c.full))).toBe(true);
-    expect(j.choices().some(c => /Have Tamsin draw the linchpins/.test(c.full))).toBe(true);
+    expect(j.choices().some(c => /Draw the linchpins/.test(c.full))).toBe(true);
     expect(j.choices().some(c => /Have Dori ask the Waiting/.test(c.full))).toBe(true);
   }, 600000);
 
-  for (const [name, label] of [['the thief draws the linchpins', 'Have Tamsin draw the linchpins'], ['the ranger leads them by the herd-way', 'Have Elen lead the carts'],
+  for (const [name, label] of [['the thief draws the linchpins', '^Draw the linchpins'], ['the ranger leads them by the herd-way', 'Have Elen lead the carts'],
     ['the cleric sits the Waiting in the road', 'Have Dori ask the Waiting'], ['anyone pays the foreman', 'Pay the foreman forty crowns']] as const) {
     it(`turns the train: ${name}`, async () => {
       const s = await P.start(late('a'));
@@ -61,7 +61,7 @@ describe('The Patient Star: what the descent costs, and the Crown\'s train', () 
     const s = await P.start(late('b'));
     const j = P.j(s);
     await j.play('==+1200', ...toCollarTop);
-    await j.play('Have Mira read the foreman');
+    await j.play('Read the foreman');
     expect(P.holds(s, 'trainTurned', 'ghessil')).toBe(true);
   }, 600000);
 

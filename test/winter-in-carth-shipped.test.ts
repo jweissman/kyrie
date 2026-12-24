@@ -11,7 +11,7 @@ describe('A Winter in Carth as shipped (a lone bard)', () => {
     await g.play(...p.road!, ...p.carth!, ...p.row!, 'Into the Penitentiary');
     expect(g.j.offers('read the first leaf of the Register')).toBe(false);
     expect(g.j.offers('Lay the nine lines of the first leaf before Dame Hawise')).toBe(false);
-    await g.play('Have Wren sit with the clerks');
+    await g.play('Sit with the clerks');
     expect(g.knows('first_leaf_ear')).toBe(true);
     expect(g.knows('first_leaf')).toBe(false);
     expect(g.page).toMatch(/It does not carry/);

@@ -105,7 +105,7 @@ describe('the Stone-Singers\' hall from the same generator as the mine', () => {
     await Hall.take(s, /^Take .* to the long hall$/);
     Hall.safe(s, `${room('still_heart')}_snare`);
     expect(await Hall.take(s, /^Take .* to the last hall$/)).toContain('goes back from you into the root of the hill');
-    expect(Hall.names(s)).toContain('Collect the tuning-stone of the Stone-Singers for Wenna');
+    expect(Hall.names(s)).toContain('Collect the tuning-stone of the Stone-Singers');
   }, 90000);
   // The follow-up independent review: the listening-room's prose invited listening, and offered none.
   it('carries what is about its business in the upper hall to whoever listens at the listening-room\'s bowl', async () => {

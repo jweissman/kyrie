@@ -69,8 +69,8 @@ describe('the adit\'s three statements, in the script dialect', () => {
   });
   it('plays them: the member picked goes first, and the bread is eaten, not used', async () => {
     const t = await Tiny.start([prelude, body(lowered(script))], { horizon: ['belongings'] });
-    // Offered once for each who might go first, by name (`Climb the broken steps — Ama goes first`).
-    expect(t.journey.matches('Climb the broken steps').map(c => c.label)).toEqual([expect.stringMatching(/ goes first$/)]);
+    // One who has come alone goes first, and is not said to; of a company it is asked by name (`… — Ama goes first`).
+    expect(t.journey.matches('Climb the broken steps').map(c => c.label)).toEqual(['Climb the broken steps']);
     await t.play('Take', 'Climb the broken steps');
     expect(t.where()).toBe('t__yard');
     expect(t.world.one('at', 't__bar')).toBe('t__cellar');

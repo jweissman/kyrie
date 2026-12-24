@@ -35,7 +35,7 @@ describe('a lesson at the drill-yard', () => {
     expect(s.scene.lines.join(' ')).toMatch(/You have earned a lesson\. Come back with 20 coin/);
     j.coin(25);
     // The lesson is had of her under her Trade (the talk's question: OR-1451).
-    const taught = /^Train Wenna in (Taunt|Riposte|Rapid Strike)/;
+    const taught = /^Train in (Taunt|Riposte|Rapid Strike)/;
     const lesson = await TalkWay.find(r, r.said() as Said, o => taught.test(o.label));
     expect(lesson.o?.label).toMatch(taught);
   }, 120000);

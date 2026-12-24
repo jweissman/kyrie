@@ -35,7 +35,7 @@ export class SheetFight {
         await page.waitForSelector(zx ? '.zx [data-row]' : '[data-mode="explore"]', { timeout: 120000 });
         await d.settle();
         // A candle lit where the company has one (the save's company may carry none: then the attack, below).
-        if (zx) { await SheetFight.press(page, /light a candle/); }
+        if (zx) { await SheetFight.press(page, /light a candle/i); }
         else if ((await d.offered()).some(SheetFight.candle)) { await d.pick(SheetFight.candle, 'a candle'); }
         // A band that does not come on at once is attacked: the fight begun by the company, its reckoning told.
         const came = await page.waitForSelector(root, { timeout: 3000 }).then(() => true, () => false);

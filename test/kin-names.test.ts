@@ -47,6 +47,6 @@ describe('the family come home to', () => {
     expect(kin).not.toContain('Harbek');
     GeneratedWorld.put(s, 's1_general');
     await Played.leg(s, 'wait');
-    expect(PlayerView.choices(s.campaign).some(c => /^Buy a blanket for Harbek/.test(c.choice.name))).toBe(true);
+    expect(PlayerView.choices(s.campaign).some(c => /^Buy a blanket/.test(c.choice.name))).toBe(true);
   }, 120000);
 });

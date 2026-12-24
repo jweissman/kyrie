@@ -8,7 +8,7 @@ export const start = () => Journey.start(campaign, 'muster');
 export { steps };
 export type Who = 'marra' | 'fenn' | 'none';
 export const ended = (j: Journey) => j.choices()
-  .filter(c => !/Give to|Set down|prepare spells|Pack/.test(c.label)).length === 0;
+  .filter(c => !/Give to|Take it from|Set down|[Pp]repare spells|Pack/.test(c.label)).length === 0;
 
 // Home from the gate: the Viaduct is crossed by its parapet unless the Cohort has shown the rope-way.
 export const homeNoRope = [...steps.home.slice(0, steps.home.indexOf('To the north head of the Viaduct')), 'To the parapet of the fifth arch',

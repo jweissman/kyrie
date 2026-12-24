@@ -66,7 +66,7 @@ describe('the silent lord alone: malice, and the signal before it', () => {
     await j.play('Wait a while');
     expect(Keep.knows(j, 'oath_known')).toBe(true);
     j.assert('befriended', k('chaplain'), 'party');
-    await j.play('Have .* say the office of release');
+    await j.play('Say the office of release');
     expect(Keep.holds(j, 'castellan_ready', k('house'))).toBe(true);
   }, 120000);
   it('lets a warrior read the garrison at dawn, and the marshal answer to it', async () => {

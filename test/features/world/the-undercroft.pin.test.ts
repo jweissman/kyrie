@@ -97,7 +97,7 @@ ${given}  }
     expect(t.journey.holds('knows', 'party', id('gear_mark'))).toBe(true);
     expect(t.gold.map(a => a.command)).toEqual([`go(t__on,t__forecourt)`]);
     await act('To the forecourt');
-    await act('Take');
+    await act('^Take$');
     await act('To the long passage');
     await act('To the undercroft');
     expect(t.gold.map(a => a.subject ?? a.command)).toEqual([id('orrery')]);

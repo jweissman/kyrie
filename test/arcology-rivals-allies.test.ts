@@ -36,7 +36,7 @@ describe('what each calling reads in the House', () => {
     Placed.at(j, 'arcology__gantry');
     await j.play('Wait a while');
     expect(Rivals.is(j, 'knows', 'party', 'shift_known')).toBe(true);
-    await j.play('Have .* say the office for the tenants');
+    await j.play('^Say the office for the tenants');
     expect(Rivals.is(j, 'state', 'winch_a', 'wound')).toBe(true);
     expect(Rivals.is(j, 'state', 'winch_b', 'wound')).toBe(true);
   }, 120000);

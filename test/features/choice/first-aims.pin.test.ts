@@ -42,7 +42,7 @@ describe('Choice and consequence › The First Aims', () => {
     };
     // Down into the workings under the town, by the corn-store: found; and with that, two things done, the undertaking.
     await play(['^Read the notice on the well-post', "^To Holgar's salt-house",
-      '^Holgar: the rats in the corn-store', '^Buy a torch for', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']);
+      '^Holgar: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']);
     expect(achieved()).toEqual(['aims__help_gained', 'aims__dungeon_found']);
     expect(aim()).toBe(true);
     expect(followed()).not.toBe('aims__orient');
@@ -52,7 +52,7 @@ describe('Choice and consequence › The First Aims', () => {
     const xp = () => ScreenModel.build(c).party.map(m => m.experience);
     // Up and out by the corn-store's door, on the market street now, then to the landing (ways follow topology,
     // OR-8098).
-    await play(['^Attack the old buck rat', 'through', 'light a candle', '^Out to the market street',
+    await play(['^Attack the old buck rat', 'through', '^Light a candle', '^Out to the market street',
       '^To the landing at Porthalen']);
     for (let tries = 0; tries < 20 && !achieved().includes('aims__far_learnt'); tries++) {
       await play(['^Search under the notices for the Rì\'s commission']);

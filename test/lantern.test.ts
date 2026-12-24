@@ -41,9 +41,9 @@ class Lamp {
 describe('a lantern and its oil', () => {
   it('is filled from any one of the flasks carried, and burns', async () => {
     const s = await Lamp.start();
-    await Lamp.take(s, /^Buy a lantern for Wenna/);
-    await Lamp.take(s, /^Buy a flask of lamp oil for Wenna/);
-    await Lamp.take(s, /^Buy a flask of lamp oil for Wenna/);
+    await Lamp.take(s, /^Buy a lantern/);
+    await Lamp.take(s, /^Buy a flask of lamp oil/);
+    await Lamp.take(s, /^Buy a flask of lamp oil/);
     // Two flasks alike are one choice: either will do.
     const fills = Lamp.names(s).filter(n => n === 'Fill a lantern from a flask of lamp oil and light it');
     expect(fills).toHaveLength(1);
@@ -54,8 +54,8 @@ describe('a lantern and its oil', () => {
   }, 60000);
   it('burns only while it is wanted: not in a lit room, nor while the company sleeps', async () => {
     const s = await Lamp.start();
-    await Lamp.take(s, /^Buy a lantern for Wenna/);
-    await Lamp.take(s, /^Buy a flask of lamp oil for Wenna/);
+    await Lamp.take(s, /^Buy a lantern/);
+    await Lamp.take(s, /^Buy a flask of lamp oil/);
     await Lamp.take(s, /^Fill a lantern from a flask of lamp oil and light it$/);
     const lit = () => s.campaign.readout.creatures.some(c => c.state.conditions.some(x => x.id === 'lamplit'));
     for (let i = 0; i < 7; i++) { await Lamp.take(s, /^Wait an hour$/); }
@@ -98,8 +98,8 @@ describe('a lantern and its oil', () => {
     const flasks = () => s.campaign.world.number(ModuleWriter.call('shelf', 'region__s1_merchant', 'lamp_oil'));
     const stock = flasks();
     expect(stock).toBeGreaterThan(1);
-    await Lamp.take(s, /^Buy a lantern for Wenna/);
-    for (let i = 0; i < stock; i++) { await Lamp.take(s, /^Buy a flask of lamp oil for Wenna/); }
+    await Lamp.take(s, /^Buy a lantern/);
+    for (let i = 0; i < stock; i++) { await Lamp.take(s, /^Buy a flask of lamp oil/); }
     expect([flasks(), Lamp.names(s).some(n => /^Buy a flask of lamp oil/.test(n))]).toEqual([0, false]);
     await Lamp.take(s, /^Fill a lantern from a flask of lamp oil and light it$/);
     const watch = () => s.campaign.world.number(ModuleWriter.call('watch', 'clock')), start = watch();

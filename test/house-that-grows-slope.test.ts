@@ -55,7 +55,7 @@ describe('The House That Grows: the Slope', () => {
     const said = Ring.said(await Ring.act(s, '^To the Slope'));
     expect(said).toContain('She is not looking away either');
     expect(Ring.offered(s, 'Knock the eleven at the gate')).toBe(false);
-    await Ring.act(s, 'Stare at the gate with');
+    await Ring.act(s, 'Stare at the gate until');
     expect(Ring.holds(s, 'state', 'hhg__gate_leaf', 'hhg__open')).toBe(true);
     expect(Ring.holds(s, 'hhg__gateStared', 'party')).toBe(true);
     expect(Ring.holds(s, 'hhg__gateAnswered', 'party')).toBe(false);
@@ -134,7 +134,7 @@ describe('The House That Grows: the Slope', () => {
   it('lets a company that cut the Netters\' knot from below pay the Knot House its fee, or show Sabe\'s knot, rather than fight', async () => {
     const paid = await Ring.start();
     await Ring.up(paid);
-    await Ring.act(paid, '^To the dormitory stair', 'light a candle', 'Undo the Netters. knot', 'Out to the foot of Rigging Row');
+    await Ring.act(paid, '^To the dormitory stair', 'Light a candle', 'Undo the Netters. knot', 'Out to the foot of Rigging Row');
     expect(Ring.holds(paid, 'hhg__knotBroken', 'hhg__rigging_foot')).toBe(true);
     expect(Ring.holds(paid, 'at', 'hhg__riggers', 'hhg__rigging_foot')).toBe(true);
     expect(Ring.offered(paid, 'Pay the riggers four coin')).toBe(true);
@@ -143,7 +143,7 @@ describe('The House That Grows: the Slope', () => {
     const shown = await Ring.start();
     await Ring.up(shown);
     await Ring.act(shown, '^To the Slope', 'Ask Sabe about the Netters', 'Ask Sabe for a Netters. token', '^To the Long Hall',
-      '^To the dormitory stair', 'light a candle', 'Undo the Netters. knot', 'Out to the foot of Rigging Row');
+      '^To the dormitory stair', 'Light a candle', 'Undo the Netters. knot', 'Out to the foot of Rigging Row');
     expect(Ring.offered(shown, "Show the riggers Sabe Orrel's knot")).toBe(true);
     await Ring.act(shown, "Show the riggers Sabe Orrel's knot");
     expect(Ring.holds(shown, 'hhg__riggersSettled', 'party')).toBe(true);

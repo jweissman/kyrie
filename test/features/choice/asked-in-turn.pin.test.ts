@@ -126,8 +126,8 @@ describe('Choice › Asked in turn', () => {
   it('teaches for coin a skill that then notices what it is for', async () => {
     const t = await start();
     await t.play('Talk to Nell', 'Say you have come for herbs');
-    expect(rows(t).some(c => /^Pay Nell 5 coin to teach Ama to read the woods/.test(c.label))).toBe(true);
-    await t.play('Pay Nell 5 coin to teach Ama');
+    expect(rows(t).some(c => /^Pay Nell 5 coin to teach you to read the woods/.test(c.label))).toBe(true);
+    await t.play('Pay Nell 5 coin to teach you');
     // Taught: Ama brings woodcraft now, and is not offered the lesson again.
     expect(rows(t).some(c => /^Pay Nell/.test(c.label))).toBe(false);
     expect(t.campaign.world.number({ kind: 'call', name: 'quantity', args: ['party', 'gold'] })).toBe(15);

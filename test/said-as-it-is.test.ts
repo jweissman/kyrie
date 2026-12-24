@@ -45,7 +45,7 @@ describe('a place says what is so', () => {
     const s = await Galleries.start();
     Galleries.put(s, 'region__w1_adit');
     expect(Galleries.seen(s)).toContain('A crowbar lies where one of them left it');
-    await Galleries.take(s, /^Collect a miner's crowbar for Wenna/);
+    await Galleries.take(s, /^Collect a miner's crowbar/);
     expect(Galleries.seen(s)).not.toContain('A crowbar lies');
     expect(Galleries.seen(s)).toContain('rough pit-props stand among the Delvers\' oak');
   }, 60000);

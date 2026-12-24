@@ -86,7 +86,7 @@ describe('The Patient Star probes', () => {
     const j = await Journey.start('data/campaigns/hold-one-season.campaign.json', 'p', { pages: 'read' });
     await j.play('Rusk.*Buy › A flask', 'Rusk.*Buy › A flask');
     expect(PlayerView.choices(j.campaign).filter(c => /^(Use|Set down) a flask of lamp oil/.test(c.choice.name))
-      .map(c => c.choice.name)).toEqual(['Use a flask of lamp oil on Tamsin', 'Set down a flask of lamp oil']);
+      .map(c => c.choice.name)).toEqual(['Use a flask of lamp oil', 'Set down a flask of lamp oil']);
   }, 60000);
 
   // Repaired at integration: it stopped play ("Invalid quantity for p__dose(party)"), naming neither rule nor line.

@@ -81,7 +81,7 @@ describe('Let One Remember, the revision pass', () => {
     const said = await W.play(s, ['^(Down |Up )?To the Gaol', '^(Down |Up )?To the collapsed', '^(Down |Up )?To the edge of the Glass', '^(Down |Up )?To the Diggings', '?Shutter every light', '^(Down |Up )?To the trough',
       '^(Down |Up )?(To )?under the Breach', '?a torch: Light', '^(Down |Up )?To the Underfloor river', '?a torch: Light', '^(Down |Up )?To the neck of the sump', '?a torch: Light']);
     expect(said).toContain('It strikes where the water moves');
-    const after = await W.play(s, ['Have Elen lead the company along the dry shelf']);
+    const after = await W.play(s, ['Lead the company along the dry shelf']);
     expect(after).toContain('Eighty years in the dark');
     expect(W.holds(s, 'tolerates', 'corrow__old_silver', 'party')).toBe(true);
     expect(W.is(s, 'fed', 'old_silver')).toBe(false);

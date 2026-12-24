@@ -29,15 +29,15 @@ describe('who goes first at a hazard', () => {
     const t = await Tiny.start(arch(1), { horizon: ['probing'], party: two });
     const hp = t.session.campaign.readout.creatures.filter(c => t.session.campaign.state.partyIds.includes(c.id))
       .map(c => c.state.hp);
-    const whole = hp[0]! >= hp[1]! ? 0 : 1, names = ['Odile', 'Reed'];
-    expect(risks(t)).toEqual([`To the long passage — risk the glowing rune — ${names[whole]} goes first`]);
+    const whole = hp[0]! >= hp[1]! ? 0 : 1, who = ['you go', 'Reed goes'];
+    expect(risks(t)).toEqual([`To the long passage — risk the glowing rune — ${who[whole]} first`]);
     // The one who was most whole hurt, the other goes first.
     hurt(t, whole, 4);
-    expect(risks(t)).toEqual([`To the long passage — risk the glowing rune — ${names[1 - whole]} goes first`]);
+    expect(risks(t)).toEqual([`To the long passage — risk the glowing rune — ${who[1 - whole]} first`]);
   });
   it('is asked of each where it would do one of them worse', async () => {
     const t = await Tiny.start(arch(6), { horizon: ['probing'], party: two });
     hurt(t, 0, 3);
-    expect(risks(t).map(l => /(\w+) goes first/.exec(l)?.[1]).sort()).toEqual(['Odile', 'Reed']);
+    expect(risks(t).map(l => /— (\w+) goe?s? first/.exec(l)?.[1]).sort()).toEqual(['Reed', 'you']);
   });
 });

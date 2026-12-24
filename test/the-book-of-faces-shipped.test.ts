@@ -14,7 +14,7 @@ describe('The Book of Faces as shipped (a lone warrior)', () => {
     expect(j.matches('feel under the pan').length).toBe(0);
     await j.play('Look the Pound.s case over');
     expect(j.page).toContain('you have not the eye for it');
-    await j.play('Have Wren force the Pound.s case with a bar');
+    await j.play('Force the Pound.s case with a bar');
     expect(j.holds('carries', 'party', k('rv_page'))).toBe(true);
     expect(j.holds(k('rv_mould_broken'), 'party')).toBe(true);
     expect(j.page).toContain('a ruined note');

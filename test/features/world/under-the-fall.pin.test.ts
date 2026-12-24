@@ -46,7 +46,7 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(holds('benighted', 'party')).toBe(true);
     // The first frame: a few rows, lighting a torch among the first of them.
     expect(s.offer!.primary.length).toBeLessThanOrEqual(4);
-    expect(s.offer!.primary.slice(0, 3).map(x => x.label).join(' | ')).toMatch(/light a torch/);
+    expect(s.offer!.primary.slice(0, 3).map(x => x.label).join(' | ')).toMatch(/Light a torch/);
     let acts = 0;
     const step = async (words: RegExp) => { acts++; s = await take(r, s, words); return s; };
     // Darkness, then light: the way on opens, the bread is seen, and the badger will be a bout, not a fight to the end.
@@ -223,7 +223,7 @@ describe('the knot under the fall', () => {
       const g = Glanced.of(j.session), b = GoldRounds.breach(j.campaign, g.glance, g.screen);
       if (b) { broken.push(`${words}: ${b}`); }
     };
-    for (const step of ['light a torch', 'To the old gallery', 'To the old drift']) { await played(step); }
+    for (const step of ['Light a torch', 'To the old gallery', 'To the old drift']) { await played(step); }
     for (let n = 0; n < 16 && j.offers('Attack'); n++) { await played('Attack'); }
     expect(j.campaign.world.one('at', 'adit__old_bar')).toMatch(/_adit_drift$/);
     await played('Tell Ivor over the fallen prop', 'pass');

@@ -2,6 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { RowPerson } from '../../src/presentation/row-person';
 import { ChoiceList, type Choice } from '../../src/presentation/choice-list';
 import { PlayerView } from '../../src/presentation/player-view';
+import type { CombatScreen } from '../../src/presentation/screen-types';
+import { CombatModel } from '../../src/ui/combat-model';
+import { PlaySession } from '../../src/session/play-session';
+import type { Battle } from '../../src/battle';
 import { Tiny } from '../support/tiny';
 
 const you = 'me', gareth = 'g';
@@ -106,4 +110,29 @@ describe('the rows of a page', () => {
     expect(taken.every(c => c.id.endsWith('/0:Give to Sibyl'))).toBe(true);
     expect(Rows.of(t).filter(c => /Sibyl/.test(`${c.label} ${c.note ?? ''}`))).toEqual([]);
   });
+  it('light a torch in the dark: the player\'s own said as it is, a companion\'s by who carries it', async () => {
+    const dark = yard(2).replace('is room at 0, 0 outdoors.', 'is room at 0, 0 underground.\n  Initially Assert unlit(yard).');
+    const t = await Tiny.start(dark, { horizon: ['belongings', 'care'], party: [Rows.sibyl, Rows.bran] });
+    const lights = Rows.of(t).filter(c => c.id.startsWith('light:')).map(c => c.label);
+    expect(lights).toEqual(['Light a candle', 'Bran: light a torch']);
+  });
+  it('and the tallies of a fight say "you" of the one who plays, a card alone called by its name (OR-10998)', async () => {
+    const t = await Tiny.start(`
+      Place yard "the yard" is room at 0, 0 outdoors.
+      Company party "You" of 2 at yard.
+      Person goblins "the goblins" at yard { Role "raiders". Species goblin. Numbers 5. Level 1. Temperament territorial. Lair yard. }
+      Goal false.`, { horizon: ['inhabitants'], party: [Rows.sibyl, Rows.bran].map(m => ({ ...m, level: 3 })) });
+    const seen: CombatScreen[] = [];
+    let last: Battle | undefined;
+    await t.journey.fight('^Attack', b => { last = b; seen.push(CombatModel.build(b)); return PlaySession.auto(b); });
+    seen.push(CombatModel.ended(last!, last!.events));
+    expect([...new Set(seen.map(s => s.whose))].sort()).toEqual(expect.arrayContaining(["Bran's turn", 'Your turn']));
+    expect(seen[0]!.order).toEqual(expect.arrayContaining(['You', 'Bran']));
+    expect(seen.at(-1)!.cost!.join(' ')).toMatch(/^You (\d+ of \d+|unhurt)/);
+    expect(seen.flatMap(s => [s.whose, ...s.order, ...s.cost ?? [], ...s.foes.map(f => f.intent ?? '')])
+      .filter(x => /Sibyl/.test(x ?? ''))).toEqual([]);
+    expect(seen[0]!.allies.map(f => f.name)).toEqual(['Sibyl', 'Bran']);
+    const whom = ChoiceList.all(ChoiceList.combat(seen.find(s => s.whose === 'Your turn')!)).filter(c => c.targets?.length);
+    expect(whom.filter(c => /Sibyl/.test(c.label))).toEqual([]);
+  }, 30000);
 });

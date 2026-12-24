@@ -39,7 +39,7 @@ describe('a module teaching a spell', () => {
     await Taught.read(s);
     expect(Taught.knows(s)).toBe(true);
     expect(s.campaign.readout.creatures[0]!.state.advances?.spells ?? 0).toBe(advances);
-    expect(PlayerView.choices(s.campaign).some(c => /^Have Ama prepare Drench/i.test(c.choice.name))).toBe(true);
+    expect(PlayerView.choices(s.campaign).some(c => /^Prepare Drench/i.test(c.choice.name))).toBe(true);
   }, 60000);
   it('teaches one who casts no spells nothing', async () => {
     const s = await Taught.start('warrior');

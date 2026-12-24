@@ -6,13 +6,14 @@ import { RoundsTold } from '../../src/ui/rounds-told';
 import type { CombatController } from '../../src/session/command-carrier';
 import type { CombatEvent } from '../../src/model';
 import { FoeIntents } from '../../src/foe-intents';
+import { ChoiceList } from '../../src/presentation/choice-list';
 import { ToldYou } from './told-you';
 
 // The telling's contract for each turn of a fight, held at every question it asks (OR-10871, OR-10872; the impatient
 // presser of 28 December, impatient-presser-v3-4):
 // - a turn of the company's own is told, and is among what a phone says again where its eye is, first (P15: "Let Aled
 //   Hale fight this turn", and only the rat's two bites said of it; P130, Wenna's turn, and only the bear's blows);
-// - no line of it, a blow or what a foe means to do, names the one who plays, who is "you" (ToldYou, OR-10936);
+// - no line of it, a blow, what a foe means to do or a row of it, names the one who plays (ToldYou, OR-10936);
 // - each who fell in an exchange is told to fall there (P54: one swing killed four bats, and one bat fell).
 export class TurnContract {
   static breaches(c: Campaign, battle: Battle): string[] {
@@ -24,7 +25,9 @@ export class TurnContract {
     return [...!before && own.length < acts.length ? [`${acts.length} turns of the company's, ${own.length} told`] : [],
       ...own.length && fresh[0]?.text !== own.at(-1)!.text ? [`"${own.at(-1)!.text}" not said first on a phone`] : [],
       ...this.fallen(battle.events, told),
-      ...ToldYou.named(c, [...told, ...FoeIntents.lines(battle, BandNames.of(c)).map(text => ({ text }))])
+      ...ToldYou.named(c, [...told, ...FoeIntents.lines(battle, BandNames.of(c)).map(text => ({ text })),
+        ...ChoiceList.combat(screen).flatMap(s => s.choices).flatMap(x => [x, ...x.children ?? []])
+          .map(x => ({ text: x.label }))])
         .map(t => `"${t}" names the one who plays`)];
   }
   // A controller of a walk's, each question it is asked held to the contract first.

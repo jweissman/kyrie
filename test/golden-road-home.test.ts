@@ -36,7 +36,7 @@ class Route {
       if (blow && r.said().moment !== 'fight') { at.push(at[at.length - 1] ?? r.said()); continue; }
       if (!blow && r.said().moment === 'fight') { await r.ask(JSON.stringify({ act: 'fight:through' })); }
       let s = await AsMeant.ask(r, line);
-      for (let n = 0; blow && 'error' in s && / acts now\)/.test(s.error) && n < 6; n++) {
+      for (let n = 0; blow && 'error' in s && / acts? now\)/.test(s.error) && n < 6; n++) {
         await r.ask(JSON.stringify({ act: 'fight:auto' }));
         s = r.said().moment === 'fight' ? await AsMeant.ask(r, line) : r.said();
       }

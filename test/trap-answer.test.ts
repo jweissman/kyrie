@@ -27,7 +27,7 @@ describe('a trap on the way', () => {
     // look a row of its own beside the risk (PB-29), where a look at the wall had opened on it.
     const look = ways.find(c => c.command === 'look_closely(p__hall_snare)');
     expect(look?.label).toBe('To the gallery — look closely at the carved wall');
-    expect(risk).toMatchObject({ label: 'To the gallery — risk the carved wall — Hild goes first',
+    expect(risk).toMatchObject({ label: 'To the gallery — risk the carved wall',
       note: ChoiceList.unexamined, risk: true });
   }, 60000);
   it('shows a cleric its answer on a closer look, and the way is gone by unharmed', async () => {

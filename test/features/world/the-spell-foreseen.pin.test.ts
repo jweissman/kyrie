@@ -12,8 +12,8 @@ import { Embalmers } from '../../support/embalmers';
 // installed it is not. The mage sees by a conjured light, which is no flame.
 describe('World › The spell foreseen', () => {
   it('marks Fire Bolt at the linen to learn by what it would burn, and it teaches what it showed', async () => {
-    const at = await Embalmers.enter('human/mage/Wenna', /cast Light on Wenna$/i, j => Embalmers.firebolt(j));
-    const cast = /^Have Wenna cast Firebolt at the embalmers' linen/, c = at.campaign;
+    const at = await Embalmers.enter('human/mage/Wenna', /^Cast Light$/, j => Embalmers.firebolt(j));
+    const cast = /^Cast Firebolt at the embalmers' linen/, c = at.campaign;
     expect(Embalmers.rows(at.said).filter(x => cast.test(x.label)).flatMap(x => x.aspects)).toContain('knowledge');
     expect(Embalmers.rows(at.said).some(x => /^Hold a flame/.test(x.label))).toBe(false);
     // The same act, foreseen in an installation that lowers nothing, teaches nothing.

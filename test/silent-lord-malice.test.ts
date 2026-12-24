@@ -18,7 +18,7 @@ describe('the silent lord: malice, at the generated keep', () => {
     await j.play('==day 10 23:00');
     Placed.at(j, `region__${site}`);
     j.roll('pass');
-    await j.play('Have .* lift the wicket');
+    await j.play('Lift the wicket');
     j.roll();
     expect(Keep.holds(j, 'night_open', k('house'))).toBe(true);
   }, 600000);

@@ -15,7 +15,7 @@ describe('the ravine, opened in the reference country', () => {
     const b = await OpeningBeats.walk({ world: 'sutukeba', origin: 'order', opening: 'ravine', strict: true });
     console.log(OpeningBeats.table(b));
     expect(b.dark.acts).toBeLessThanOrEqual(3);
-    expect(b.dark.labels.every(l => /light|scree for the lantern/.test(l))).toBe(true);
+    expect(b.dark.labels.every(l => /light|scree for the lantern/i.test(l))).toBe(true);
     expect(b.dark.lines).toEqual([expect.stringMatching(/^Somewhere below .* drips/)]);
     expect(b.beats.light?.acts).toBe(1);
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }

@@ -47,7 +47,8 @@ describe('The Liberty of the Ice, wandered', () => {
         };
         try {
           for (let i = 0; i < steps && j.campaign.running; i++) {
-            const offered = j.choices().filter(c => !/Set down here|Give to|Make camp|prepare spells/i.test(c.label));
+            const offered = j.choices()
+              .filter(c => !/Set down here|Give to|Take it from|Make camp|prepare spells/i.test(c.label));
             if (!offered.length) { break; }
             // Mostly what the place offers; now and then a long wait, so that the three days are walked too.
             const waits = offered.filter(c => /Wait (an hour|until)/.test(c.label));
