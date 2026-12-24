@@ -5,6 +5,7 @@ import { Prologue } from '../src/presentation/prologue';
 import { Origins } from '../src/world/origins';
 import { AtlasOrigins } from '../src/world/origin-atlas';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
+import { Walked } from './support/walked';
 
 // Every reason for having come that a country holds sets a life going with a first goal, said plainly once at the first
 // place, kept in the log's opening ("Your first goal: …", OR-5140) and held in the notes, that names a place the map
@@ -53,6 +54,30 @@ describe('the first goal of every reason for having come', () => {
       const reach = Begun.reachable(earned);
       expect(aim!.places?.some(p => reach.has(p))).toBe(true);
     }, 120000);
+});
+
+// Whoever is met on the road answered and the opening gone on from, the first place is told as one come to for the
+// first time, its first goal with it (OR-11021): it had been the answer's own frame told again, with no word of the
+// place and no goal on it, for every life that answered.
+describe('the first place after the road\'s meeting is answered', () => {
+  const says = (pick: number) => async () => {
+    const host = new EngineHost(() => undefined);
+    let f = await host.handle({ kind: 'begin', campaign: 'world', seed: Begun.seed, party: Begun.party,
+      origin: 'lost', apart: true }) as Frame;
+    for (let n = 0; n < 8 && f.question?.opening; n++) {
+      const { page, rows } = f.question.opening;
+      f = await Walked.fought(host, rows.at(page.kind === 'meeting' ? pick : 0)!.command!);
+    }
+    const told = f.question?.told ?? [], place = told.find(p => p.kind === 'setting');
+    expect(f.screen.place.id).toMatch(/_approach$/);
+    expect(told.filter(p => p.kind === 'goal').length).toBe(1);
+    expect(place?.kind === 'setting' && !place.look && place.lines.length).toBeGreaterThan(0);
+    // Said once: gone from the page as soon as anything is done there.
+    const wait = f.screen.running ? await host.handle({ kind: 'perform', command: 'wait' }) as Frame : f;
+    expect((wait.question?.told ?? []).filter(p => p.kind === 'goal')).toEqual([]);
+  };
+  it('says the first goal and something of the place, whoever is met left to it', says(-1), 120000);
+  it('says them after the first answer too, a fight or a try', says(0), 120000);
 });
 
 describe('the three new origins', () => {

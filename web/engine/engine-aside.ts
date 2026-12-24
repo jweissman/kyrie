@@ -1,6 +1,7 @@
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Commanded } from '../../src/session/command-coordinator';
+import { FirstPlace } from './first-place';
 import { Focusing } from '../../src/session/focus';
 import { QuestionAsked } from '../../src/frame/question-asked';
 import { SceneBudget } from '../../src/presentation/scene-budget';
@@ -14,6 +15,7 @@ import type { Question } from '../../src/frame/talk-question';
 // question asked anew, nothing of the world built again for it (§5: a focus command rebuilds only the question).
 export class EngineAside {
   private shown?: Frame;
+  readonly first = new FirstPlace();
   static focus(command: string): boolean { return Focusing.is(command); }
   // The frame with the question asked of it (its resting scene's menu among it: MenuTree), the views its step draws
   // laid on its screen (QuestionAsked.drawn: a talk's counters), kept as the last told.
@@ -24,12 +26,15 @@ export class EngineAside {
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
   // conversation's lines.
   // Gone on from the opening into the place, what came of the answer on the road was told on its last page, and is
-  // not told again under the place (OR-2412: the page had cleared it itself).
+  // not told again under the place (OR-2412: the page had cleared it itself): undefined, for the place is come to for
+  // the first time, and its frame is told so (FirstPlace).
   // keep: the command done (Commanded), held by the host as its last, and the game kept.
   async again(session: PlaySession, command: string, keep: (done: Commanded) => void): Promise<Frame | undefined> {
     // Told nothing of but what is said (Given.quiet): nothing perceived before it, no telling worked out for it.
-    const opening = session.focus.kind === 'opening', done = await session.command({ key: command, quiet: true });
+    const answered = FirstPlace.answered(session), opening = session.focus.kind === 'opening';
+    const done = await session.command({ key: command, quiet: true });
     const said = done.result.response; keep(done);
+    if (this.first.come(session, answered)) { return undefined; }
     const shown = EngineAside.over(this.shown);
     const left = opening && session.focus.kind !== 'opening' && shown
       ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
@@ -51,7 +56,7 @@ export class EngineAside {
     return { ...frame, leaf: { ...frame.leaf, ...g ? { glanced: SceneBudget.held(g) } : {},
       exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
-  forget() { this.shown = undefined; }
+  forget() { this.shown = undefined; this.first.forget(); }
   // What was done, as the engine words it: a way by the label the screen it last sent gave it, anything else by what
   // the action was (see PlayTranscript.entry). But one question standing for many (NewsFold) is told as the row asked
   // it, "You ask Leif for news.", never by the matter it came to next (OR-8010).

@@ -213,9 +213,11 @@ export class EngineHost {
     }
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).
-    if (EngineAside.focus(command)) { return await this.aside.again(session, command, this.keeping) ?? this.settled(); }
+    // None to tell again, it is told as come to: the first place, gone on to from the opening (FirstPlace).
+    if (EngineAside.focus(command)) { return await this.aside.again(session, command, this.keeping) ?? this.afresh(); }
     await this.act(command, context); return this.settled();
   }
+  private afresh() { this.told = undefined; return this.settled(); }
   // The command done and kept as told, its frame not yet built: what the company perceives after it.
   // A journey's leg (way: the act of the way taken) is read as its receipt tells it (PlayerView.glimpse: OR-1361), its
   // frame built only where the journey ends; the row it was offered in is the way Travel chose, said in its own words.
@@ -226,7 +228,8 @@ export class EngineHost {
     // Pressing on is for the fight it was pressed in: carried on, the next two fights at the hobs' hold, their chief's
     // among them, were fought out with no page at all (Mission 20's fourth round, F 144, 147).
     // A foregone fight (easily won) is one act: begun pressing, fought through unless it turns (see Foregone).
-    this.fought = undefined; this.began = campaign.history.length; this.pressing = Foregone.is(this.screen, command);
+    this.aside.first.acted(); this.fought = undefined; this.began = campaign.history.length;
+    this.pressing = Foregone.is(this.screen, command);
     const row = context.way ? undefined : PlayerFrame.of(campaign).row(command);
     this.doing = context.way ? context.said : row?.choice.name;
     try {
@@ -479,7 +482,7 @@ export class EngineHost {
     // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
     // copy its travel question is asked on (TravelQuestion.on).
     const leaf = this.session!.spend('narrate', () => TravelQuestion.on(Narrator.leaf(campaign, screen, this.told,
-      prologue?.opening), screen, campaign));
+      this.aside.first.apart(prologue?.opening)), screen, campaign));
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = { ...leaf.exchange, held: true }; }
