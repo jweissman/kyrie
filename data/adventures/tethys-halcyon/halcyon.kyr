@@ -85,20 +85,20 @@ Module halcyon "Tethys: The Ship That Answered" {
   // (or an actual historical account!)"): watched, the episode is the player's own page of it (Frame.serial), by the
   // fact's name; and that it was watched is kept, and read by Sully and in the Gloriana's last hail.
   Thing bar_set "the set over the bar" at comet {
-    State on "Westernesse is on, with the sound down: a cart in a ditch, and a horse standing quiet.".
+    State on "Westernesse is on, the sound down: a cart in a ditch, a horse standing quiet.".
   }
-  Relation viewed(group, fact).
-  Entity a_fever_on_the_green: fact "In an old episode of Westernesse, a traveller sits up with a sick child until the fever breaks.".
-  Entity westernesse_record: fact "Sully holds that Westernesse is no story, but the record of the first landing, kept by people who had lost the ship's words for things.".
+  Relation viewed(group, fact). Relation overheard(group).
+  Entity a_fever_on_the_green: fact "In an old Westernesse, a traveller sits up with a sick child until the fever breaks.".
+  Entity westernesse_record: fact "Sully holds that Westernesse is the record of the first landing.".
   Initially Assert state(bar_set, on).
   Action watch_westernesse(actor: group, site: place) "Watch Westernesse on the set over the bar" {
     Requires able(actor) and at(actor, site) and at(actor, comet).
     Time 3.
     On success { Assert viewed(actor, a_fever_on_the_green). }
-    Result "Sully turns the sound down again. Half the bar had stopped talking for the fever, and nobody mentions it.".
+    Result "Sully turns the sound down again. Half the bar had stopped talking for the fever.".
   }
   Topic sully_westernesse with barkeep "Ask Sully whether Westernesse was ever a real place" when viewed(actor, a_fever_on_the_green) once {
-    Says "'My grandmother had it from hers that it's the record of the first landing,' Sully says, 'kept by people who had lost the ship's words for things. A lockwright was a systems engineer. The fever was the fever.' He looks up at the set. 'The studio says it's made up. The studio paid a lot of lawyers to say it.'".
+    Says "'My grandmother said it's the record of the first landing,' Sully says, 'kept by people who had lost the ship's words for things. A lockwright was a systems engineer. The fever was the fever. The studio says it's made up. The studio paid a lot of lawyers to say it.'".
     On discuss { Assert knows(actor, westernesse_record). }
   }
 
@@ -135,12 +135,13 @@ Module halcyon "Tethys: The Ship That Answered" {
     On discuss { Increase quantity(actor, gold) by 25. Assert sold(actor). }
   }
   // The cliffhanger: once the relay is reported, the dead liner's hail changes, and this time no timer explains it.
-  Rule the_hail_changes when reported(party) and not state(shuttle, hailed) and not viewed(party, a_fever_on_the_green)
-    says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Then the docking ring's lights go out. To be continued." {
-    Assert state(shuttle, hailed).
+  // First, to whoever has watched it, the show itself, playing aboard her (DR-393).
+  Rule the_set_aboard when reported(party) and viewed(party, a_fever_on_the_green) and not overheard(party)
+    says "Faint, over the docking ring's speakers, a dog barks at the first house, and a man says to take the horse's head, if you're stopping. Somebody out there has a set on." {
+    Assert overheard(party).
   }
-  Rule the_hail_plays when reported(party) and not state(shuttle, hailed) and viewed(party, a_fever_on_the_green)
-    says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Behind it, faint, someone aboard has a set on: a dog barks at the first house, and a man says to take the horse's head, if you're stopping. Then the docking ring's lights go out. To be continued." {
+  Rule the_hail_changes when reported(party) and not state(shuttle, hailed) and (overheard(party) or not viewed(party, a_fever_on_the_green))
+    says "Every speaker on the ring crackles at once. The Gloriana's hail again, but not the recording: a new voice, thirty years too young, reading out your shuttle's registry. Then the docking ring's lights go out. To be continued." {
     Assert state(shuttle, hailed).
   }
   Goal state(shuttle, hailed).
