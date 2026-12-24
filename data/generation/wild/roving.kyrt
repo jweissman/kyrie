@@ -8,29 +8,34 @@
 // empty"; most stretches hold nothing, by design, and nothing came to them). Not more monsters: of the options, one is
 // a danger, written only for a rover that keeps away from the roads and the towns, and it warns first.
 //
-// {met} is how it comes: over the stretches it roams, on the watch's die ({odds}); or, in the first town's wild, by the
-// hour's exploring that crosses its path, and no die (crossesPath: data/rules/exploring.kyr; RegionExplore).
+// How an option's rover comes is a fact of it, said as it does ({r}_comes): over the stretches it roams, by the country's
+// one rule (roams_by); in the first town's wild, by an hour's exploring (data/rules/exploring.kyr; RegionExplore).
 //
 // {r} is the rover's id; {home} the stretch it starts in; {folk} the country's people; {town} the nearest town's
 // name; {he}, {his}, {him} whoever it is. An option with a ">> lead" line names a site beyond, as a meeting's does:
 // {site}, {seen}, {toward}. The stretches it ranges over are written as roams({r}, stretch) by the code. Add an option
 // to add a rover; nothing in the engine needs to change.
 --- country
-  // Where each rover goes about, and which have come upon the company already.
-  Relation roams(group, place). Relation roved(group). Relation roverDone(entity).
+  // Where each rover goes about.
+  Relation roams(group, place). Relation roverDone(entity).
   // The marches a road's band keeps to, where the country's roads go out, far from any town (OR-9580).
   Relation haunts(group, place).
   // The day the road's band last came on the company: it may come again on another (OR-9580).
   Measure rovedDay(group).
+  // How many days in a hundred it comes on a company that is on its ground; and who goes about in the dark alone.
+  Measure roamOdds(group). Relation byNight(group).
+  // One rule for them all, asked as the company moves, where each had asked for itself.
+  Rule roams_by when at(party, ?p) and roams(?r, ?p) and not roved(?r) and fortune(?r, ?p) <= roamOdds(?r)
+    and (byNight(?r) and dark() or not byNight(?r) and not dark()) and able(?r) and comesAs(?r, ?how) says "{?how}" {
+    Assert at(?r, ?p). Assert roved(?r).
+  }
 --- any pedlar 3
   // A pedlar on the drove-ways, with a pack and the news: asked, tells of a place off the roads, and the way to it.
   Person {r} "a pedlar" at {home} {
     Role "with a pack on a frame and a staff, walking the drove-ways between the farms". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner cheerful.
   }
-  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 15 and able({r})
-    says "A pedlar is coming the other way along the sheep-track, bent under a pack on a frame, and lifts {his} staff to you from a long way off." {
-    Assert at({r}, ?p). Assert roved({r}).
-  }
+  Initially Set roamOdds({r}) to 15.
+  Entity {r}_comes: fact "A pedlar is coming the other way along the sheep-track, bent under a pack on a frame, and lifts {his} staff to you from a long way off.". Initially Assert comesAs({r}, {r}_comes).
   Topic {r}_news with {r} "Ask the pedlar what news there is off the roads" when not knows(actor, {site}_found) once {
     Says "'There's {seen} off to the {toward},' says the pedlar. 'I don't go near it, but you might.' The way is told by gates, stiles and the lone thorn.".
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
@@ -46,10 +51,8 @@
   Person {r} "a shepherd" at {home} {
     Role "with a crook and a young dog at heel, looking about as if for something lost". Ancestry {folk}. Background herdsman. Peaceable. Pronouns {he}. Manner stoic.
   }
-  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 15 and able({r})
-    says "A whistle, and a young dog comes bounding at you through the grass and stops short, and behind it a shepherd, crook in hand, who calls it off and looks you over." {
-    Assert at({r}, ?p). Assert roved({r}).
-  }
+  Initially Set roamOdds({r}) to 15.
+  Entity {r}_comes: fact "A whistle, and a young dog comes bounding at you through the grass and stops short, and behind it a shepherd, crook in hand, who calls it off and looks you over.". Initially Assert comesAs({r}, {r}_comes).
   Entity {r}_ewe: fact "A ewe astray in the bracken, caught by her fleece.".
   Topic {r}_ask with {r} "Ask the shepherd what is lost" when not knows(actor, {r}_lost) once {
     Says "'A ewe, Old Blackface,' says the shepherd. 'She'll be in the bracken somewhere hereabouts, caught by the fleece as like as not. If you come on her, I'd thank you.'".
@@ -69,10 +72,8 @@
     Warns "The two wolves stop on a rise and watch you, heads low. The nearer lifts its lip. They will not come closer if you go on your way.".
   }
   Initially Set encounterXp({r}) to 40.
-  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 10 and able({r})
-    says "Two grey wolves keep pace with you a long stone's throw off, now in sight and now gone." {
-    Assert at({r}, ?p). Assert roved({r}).
-  }
+  Initially Set roamOdds({r}) to 10.
+  Entity {r}_comes: fact "Two grey wolves keep pace with you a long stone's throw off, now in sight and now gone.". Initially Assert comesAs({r}, {r}_comes).
 >> danger
 --- road footpads
   // On a long road, now and then, footpads (the owner, 24 November: "I'm fine with roads having a little more danger;
@@ -100,10 +101,8 @@
     Warns "Eyes in the dark, low down, two pairs and then three. The pack stands off at the edge of the light, heads low. They will let you go if you go on.".
   }
   Initially Set encounterXp({r}) to 60.
-  Rule {r}_comes when at(party, ?p) and roams({r}, ?p) and not roved({r}) and dark() and fortune({r}, ?p) <= 15 and able({r})
-    says "Out in the dark a wolf howls, close, and another answers it from across the way." {
-    Assert at({r}, ?p). Assert roved({r}).
-  }
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Entity {r}_comes: fact "Out in the dark a wolf howls, close, and another answers it from across the way.". Initially Assert comesAs({r}, {r}_comes).
 --- night ghouls 1
   // Or the hungry dead, up out of an old burying-ground and going about the fields until light; they warn as the pack
   // does.
@@ -112,7 +111,5 @@
     Warns "Two stooping shapes come up out of the dark ahead and stop when the light finds them. They hiss, and do not come on yet.".
   }
   Initially Set encounterXp({r}) to 60.
-  Rule {r}_comes when at(party, ?p) and roams({r}, ?p) and not roved({r}) and dark() and fortune({r}, ?p) <= 15 and able({r})
-    says "Ahead in the dark there is a sound of digging with bare hands, and then it stops." {
-    Assert at({r}, ?p). Assert roved({r}).
-  }
+  Initially Set roamOdds({r}) to 15. Initially Assert byNight({r}).
+  Entity {r}_comes: fact "Ahead in the dark there is a sound of digging with bare hands, and then it stops.". Initially Assert comesAs({r}, {r}_comes).

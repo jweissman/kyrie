@@ -22,8 +22,8 @@ describe('the gold over twenty lives, the second ten', () => {
 // at the inn, bought of the surveyor up the outside stair: MapEarned.sought), and then sets out across the country
 // (the map's ways). Every turn keeps the gold's contract (GoldRounds.breach) and no frontier stands unmoved
 // (GoldRounds.stalls). On pufopude and s1; CI's suite and the night's (about fifteen seconds a life). Told that what
-// keeps the tower wants more seasoning than a commoner has, pufopude's first goes over the woods above the town, find by
-// find (Explore: OR-8560), and sets out the next morning.
+// keeps the tower wants more seasoning than a commoner has, pufopude's goes over the woods above the town first, find
+// by find (Explore: OR-8560), and sets out the next morning.
 describe('an aim across the hex with no map carried', () => {
   for (const seed of ['pufopude', 's1']) {
     it(`leads to the map in the first town and sets out (${seed})`, async () => {
