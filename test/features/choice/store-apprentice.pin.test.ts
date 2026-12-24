@@ -36,7 +36,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     let s = await Store.walk(r, r.said() as Said, /^To the market(?! street)/, /^Read the notice/);
     expect(said(s)).toContain('GRAIN going from the old corn-store, a sack a night. Rats, says Caw.');
     // Caw is turned to for the question the notice sent the company to ask, his talk led with it (OR-199).
-    s = await Store.walk(r, s, /chandlery/, /^Caw: the rats in the corn-store$/);
+    s = await Store.walk(r, s, /^To Caw's chandlery/, /^Caw: the rats in the corn-store$/);
     expect(said(s)).toContain('and never a hole gnawed');
     const given = Store.fork(j);
     s = await Store.walk(r, s, /^To the market(?! street)/, /^To the old corn-store/, /^Down to the corn-store cellar/,
@@ -55,15 +55,15 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
     j.roll('pass');
     s = await Store.walk(r, s, /^Promise the apprentice your silence, if it ends tonight/);
     expect(j.holds('region__s1_u_apprentice_kept', job)).toBe(true);
-    s = await Store.walk(r, s, /^Up to the old corn-store/, /chandlery/, /^Tell Caw the grain is safe now/);
+    s = await Store.walk(r, s, /^Up to the old corn-store/, /^To Caw's chandlery/, /^Tell Caw the grain is safe now/);
     expect(said(s)).toMatch(/Six, for a thing I.m not to know/);
     s = await Store.walk(r, s, /^To the market(?! street)/, /^Into the Lucky Pixie/, /Show .*factor.s brass tally/);
     expect(j.holds('knows', 'party', 'region__s1_u_apprentice_factor')).toBe(true);
-    s = await Store.walk(r, s, /^Take your leave/, /chandlery/, /^The apprentice: the old drain/);
+    s = await Store.walk(r, s, /^Take your leave/, /^To Caw's chandlery/, /^The apprentice: the old drain/);
     expect(j.holds('knows', 'party', 'region__s1_u_drain_warm')).toBe(true);
     let m = await Store.walk(marched.r, marched.r.said() as Said, /^Take the apprentice up to Caw/);
     // The bounty is asked by its short title, or, too long for one, by Caw's plain talk, which asks it whole (OR-802).
-    m = await Store.walk(marched.r, m, /^Up to the old corn-store/, /chandlery/,
+    m = await Store.walk(marched.r, m, /^Up to the old corn-store/, /^To Caw's chandlery/,
       /^(Ask Caw for the ten coin|Caw: the ten coin|Talk to Caw$)/);
     expect(said(m)).toMatch(/I.d sooner it had been rats/);
     expect([marched.journey.holds('region__s1_u_apprentice_exposed', job),

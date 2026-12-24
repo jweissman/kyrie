@@ -54,8 +54,10 @@ describe('the opening, as the page leads it', () => {
       return won() && carried().some(id => !before.has(id));
     }, 50)).toBe(true);
     // Down under the town, or, the aim now followed first (HeldActs.follow), at the raiders' ledge, or, its gold step
-    // first of the four (the owner, 18 November, OR-110), in the deep site the aim names: a fight won.
-    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+_/);
+    // first of the four (the owner, 18 November, OR-110), in the deep site the aim names: a fight won. Or on the road
+    // to it since 28 December (OR-8125): told the works' tower is beyond him, he is offered another aim he holds beside
+    // it, takes his brother along to it, and is met on the way there; he had wandered back under the town.
+    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+_|region__t\d+$/);
   }, 300000);
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's

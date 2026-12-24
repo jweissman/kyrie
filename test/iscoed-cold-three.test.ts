@@ -66,6 +66,9 @@ describe('the first reference-loop cold round', () => {
       const blow = line.includes('"fight:');
       if (blow && !fighting) { continue; }
       for (let i = 0; i < 40 && fighting && !blow; i++) { await ask(JSON.stringify({ act: RunnerFight.through })); }
+      // Re-pinned 28 December (OR-8125): the innkeeper's talk is led first for what was seen on the landing, once the
+      // company is home, so he is turned to once more for the board's next job, as he was then.
+      if (n + 1 === 123) { await ask(line); }
       const s = await ask(line);
       if (!('error' in s)) { at.set(n + 1, s); }
       // Re-pinned 28 December (OR-10660): the captain, drawn out of his recess on the first visit and lied to, had
