@@ -73,7 +73,10 @@ describe('the first reference-loop cold round', () => {
       // Re-pinned 28 December (OR-8125): the innkeeper's talk is led first for what was seen on the landing, once the
       // company is home, so he is turned to once more for the board's next job, as he was then.
       if (n + 1 === 123) { await ask(line); }
-      const s = await ask(line);
+      let s = await ask(line);
+      // Finnan may have one thing more to say than he had of her (what is said of the Lull, OR-8125): heard out, her
+      // press of his talk for the next job is made again.
+      if (n + 1 === 124 && !('error' in s) && !rlRows(s).some(o => /^Claim /.test(o.label))) { s = await ask(line); }
       if (!('error' in s)) { at.set(n + 1, s); }
       // Re-pinned 28 December (OR-10660): the captain, drawn out of his recess on the first visit and lied to, had
       // stood in the chamber ever after; he has gone home overnight, and is drawn out again as he was then (line 65).
