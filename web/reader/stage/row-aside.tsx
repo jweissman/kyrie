@@ -8,10 +8,11 @@ export class RowAside {
   // note: an act's own note (Act.View), which keeps its older class beside the aside's.
   // One that says its reason and then more of it ("for the night: take a pallet by the fire, 1 coin") says the reason
   // alone where the row has no room for the rest (OR-10894: on a phone it had been dropped whole).
-  static View({ children, note }: { children: ReactNode; note?: boolean }) {
+  static View({ children, note, brief }: { children: ReactNode; note?: boolean; brief?: string }) {
     const className = `${note ? 'note' : 'why-said'} row-aside`;
     const at = typeof children === 'string' ? children.indexOf(': ') : -1;
-    return at > 0 ? <RowAside.Fitted className={className} brief={(children as string).slice(0, at)}>{children}</RowAside.Fitted>
+    const few = brief || (at > 0 ? (children as string).slice(0, at) : undefined);
+    return few ? <RowAside.Fitted className={className} brief={few}>{children}</RowAside.Fitted>
       : <span className={className} ref={RowAside.useFit()}>{children}</span>;
   }
   // What a row risks, or asks before it is done: whole where the row has room for it, else in the few words the engine

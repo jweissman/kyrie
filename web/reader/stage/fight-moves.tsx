@@ -189,7 +189,9 @@ export class FightMoves {
   private static attack(c: Choice): string {
     return Words.shown(c.label).replace(/^Strike/, 'Attack') || 'Attack';
   }
-  private static stake(c: Choice): { aside?: string } { return c.stake ? { aside: Typography.curl(c.stake) } : {}; }
+  private static stake(c: Choice): { aside?: string; brief?: string } {
+    return c.stake ? { aside: Typography.curl(c.stake), ...c.stakeBrief ? { brief: c.stakeBrief } : {} } : {};
+  }
   private static verb(c: Choice): string { return Words.shown(c.label).replace(/^Strike/, 'Attack').toLowerCase(); }
   // Something to do: at once when it is done to nobody or to one alone, the kind it was chosen from put away; else
   // aimed on the field, the kind kept open beneath the aim, for Not now to come back to (OR-1561).

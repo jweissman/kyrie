@@ -7,8 +7,17 @@ type Move = CombatScreen['abilities'][number];
 // first rows for that turn, beside the blow.
 export class FightStakes {
   static of(a: Move): string | undefined {
-    const best = [...a.targets].filter(t => t.breaks).sort((x, y) => y.breaks!.odds - x.breaks!.odds)[0];
+    const best = this.likeliest(a);
     return a.turns ?? (best && this.breaks(best));
+  }
+  private static likeliest(a: Move): Move['targets'][number] | undefined {
+    return [...a.targets].filter(t => t.breaks).sort((x, y) => y.breaks!.odds - x.breaks!.odds)[0];
+  }
+  // As its row carries it: whole, and in few words for a row with no room for the whole ("Fist → the revenant" on a
+  // phone, which had said nothing of the blow; its card names it).
+  static row(a: Move): { stake?: string; stakeBrief?: string } {
+    const stake = this.of(a), best = this.likeliest(a);
+    return !stake ? {} : { stake, stakeBrief: a.turns ? 'turns it aside' : `${Odds.said(best!.breaks!.odds)} breaks it` };
   }
   // The odds first: a phone's row cuts its end.
   static breaks(t: Move['targets'][number]): string {
