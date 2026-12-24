@@ -14,6 +14,10 @@
 // whether the company has been down to the last level ({last}); and an exit the world keeps: gone on into the dark
 // below, or, talked out of it, a quiet life at the Company's house in {town} ({house}). {t} is the town's id.
 --- left
+  // Whoever stands on the stair has somewhere to go, by whatever road they came to it (OR-11099: the aim to go to the
+  // stones ended here, and a life went down with none): the far side of the first level, then the bottom.
+  Objective {w}_down when been(party, {w}) and not been(party, {first}) toward {first} "The stair goes down into {site}. Find the way through its first level.".
+  Objective {w}_bottom when been(party, {first}) and not been(party, {last}) toward {last} "{site} goes on down. Find the bottom of it.".
   // An earlier party's cache on the ledge, under a slab: a lantern with oil in it, food, a rope.
   Discovery {w}_ledge_cache "Under a loose slab at the back of the ledge, an earlier party's cache." {
     Found by searching {w} "A slab at the back of the ledge rocks under your hand. Under it lies a bundle in oilcloth, left by a party that meant to come back.".
@@ -48,6 +52,7 @@
     Says "'The others laughed at me,' says {name}. 'My mother swore the vein runs on under the bottom of it all. Nobody believed her.'".
     On discuss { Assert knows(actor, {w}_wt_story3). }
   }
+  Objective {w}_wt_sought when knows(party, {w}_wt_story2) and travelsWith({w}_waiting, party) and not {w}_wt_found(party) toward {first} "{name}'s mother cut her last hammer and star in a wall on the first level of {site}. Help {him} find it.".
   // The paragon quest: {his} mother's last face, found only by the mark {he} told of; reading it teaches {him} to find
   // what was put away (the Searcher perk).
   Action {w}_wt_quest(actor: group, member: member, site: place) "Search the far wall for the hammer and star with {name}" {
@@ -92,6 +97,7 @@
     Says "'The bottom,' says {name}. 'He told the whole taproom so. That is why the rest came up without him.'".
     On discuss { Assert knows(actor, {w}_wt_story3). }
   }
+  Objective {w}_wt_sought when travelsWith({w}_waiting, party) and not {w}_wt_saved(party) toward {last} "{name}'s brother went down into {site} at the turn of the year. Find him, and bring him up.".
   // The paragon quest: the lamp, found by its blue glass; keeping watch where he last stood teaches {him} the Watchful
   // perk.
   Action {w}_wt_quest(actor: group, member: member, site: place) "Look for the blue glass with {name}" {
