@@ -69,6 +69,7 @@ export class KnowledgeDoor {
       "Knowing.of(campaign): the projection of one player revision (here, present, inView, visited, marvels, knows, foresees, taught, teaches); Knowing.here(campaign), where the company stands, for what works the rows out",
       "PlayerView.observe(campaign): what is perceived now (the snapshot)",
       "PlayerView.chronicle(campaign): what has happened, as the company has it",
+      "PlayerView.aim(campaign, objective): an aim held, in its words (the session tells one taken up)",
       "PlayerFrame.of(campaign): the rows, legal by the runtime and worded and warranted by the projection",
       "CompanyKnowledge.of(campaign, actor, labels): what was learnt",
       "CompanyMap.of(campaign, actor, travel): the places remembered and the ways known",

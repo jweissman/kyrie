@@ -318,7 +318,7 @@ export class PlayerView {
       // The aims held by the one test every client counts by (Undertakings.held), each in its words.
       ...(campaign.module.objectives?.length ? { objectives: aiming ? Undertakings.held(campaign)
         .toSorted((a, b) => PlayerView.own(a) - PlayerView.own(b))
-        .map(o => ({ id: o.id, text: AimWords.render(world, o) })) : [] } : {}),
+        .map(o => ({ id: o.id, text: this.aim(campaign, o) })) : [] } : {}),
       map: CompanyMap.of(campaign, actor, publicChoices.filter(c => c.choice.category === 'travel').map(c => c.action)) };
   }
   // What the company holds and is, by the world's measures and facts of it, each said by the names it labels by. Not
@@ -340,6 +340,8 @@ export class PlayerView {
   private static rest(call: Call, labels: Names): string {
     return call.args.slice(1).map(id => labels.get(id) ?? id).join(', ');
   }
+  // An aim in its words, for the list of those held and for the session, which tells the one just taken up.
+  static aim(campaign: CampaignView, o: Objective): string { return AimWords.render(campaign.world, o); }
   // Your own errand before what the country holds (the page's aim had wandered to whatever was heard of last: the lone
   // tower, then the cisterns, while the brothers' errand was under way: play 7).
   private static own(o: Objective): number { return InstalledBy.of(o) === InstalledBy.origin ? 0 : 1; }
