@@ -69,6 +69,17 @@ describe('the ways on from a room of a site', () => {
     expect(Page.of(t).rows.at(-1)).toMatchObject({ id: PlaceQuestion.wayCame, label: 'Back to the hall',
       command: 'go(t__to0,t__hall)' });
   });
+  // The wall broken, its line is told at the stair's foot; come back to, the room above it tells it too, once. It had
+  // counted as told already, so that the room said nothing of the way now open (P89).
+  it('are told as they now are at each end, once', async () => {
+    const t = await Page.in(1, walled.replace('Thing pail',
+      `Observe hall_scene at hall when true "The hall runs back into the hill. Pit props lean along one side.".
+  Thing pail`));
+    for (const c of ['change_thing(t__wall_break)', 'go(t__to0,t__way0)', 'go(t__to0,t__hall)']) { await t.perform(c); }
+    expect(t.glance.changed).toEqual(['The wall lies in pieces, and the stair is open.']);
+    for (const c of ['go(t__to0,t__way0)', 'go(t__to0,t__hall)']) { await t.perform(c); }
+    expect(t.glance.changed).toEqual([]);
+  });
   // A town's page is its people's and its trades' first, its ways a lens away: the hired hand's row on a town's green
   // had given its place to the way up to the old stones beside it.
   it('take no row of a town\'s streets', async () => {
