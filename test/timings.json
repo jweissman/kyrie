@@ -43,7 +43,7 @@
     "test/advancement.test.ts": 18834,
     "test/adventure-library.test.ts": 9697,
     "test/adventure-names.test.ts": 11320,
-    "test/adventures-entered.test.ts": 254492,
+    "test/adventures-entered.test.ts": 248270,
     "test/adventures-played-census-1.test.ts": 750000,
     "test/adventures-played-census-2.test.ts": 750000,
     "test/adventures-played-census-3.test.ts": 750000,
