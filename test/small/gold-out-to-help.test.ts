@@ -4,7 +4,7 @@ import { Tiny } from '../support/tiny';
 // Where the aim's fight is beyond the company and whoever would go along is in the town, the way out to them leads
 // before the ways on to the unseen (OR-10869; test/gold-rounds-c, a warrior of talirawe: at the adit's mouth, told to
 // ask Thamior in the town, she had been led back in, out again, in again, and then nowhere).
-const row = `
+const row = (more = '') => `
   Place holm "Holm" is settlement at 0, 0.
   Place green "the green" is room within holm at 0, 0 outdoors.
   Place workings "the workings" is site at 0, 2.
@@ -25,16 +25,36 @@ const row = `
   Initially Assert willing(hob, party). Initially Set hire(hob) to 0.
   Objective slay when not dead(troll) toward troll "Put down {troll}.".
   Company party "You" of 1 at green.
+  ${more}
   Goal false.`;
+
+// The adit dark, and an hour's work in it.
+const work = `
+  Initially Assert unlit(adit).
+  Relation walled(place). Relation levered(place). Initially Assert walled(adit).
+  Action lever(actor: group, site: place) "Lever the small stones out of the wall" {
+    Requires able(actor) and at(actor, site) and walled(site) and not levered(site). Time 60 minutes.
+    On success { Assert levered(site). }
+  }`;
 
 describe('the way out to whoever would go along', () => {
   it('leads from a site before its ways on to the unseen', async () => {
-    const t = await Tiny.start(row, { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
+    const t = await Tiny.start(row(), { horizon: ['conflict'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
     t.follow('slay');
     for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)', 'go(t__way_in,t__mouth)']) {
       await t.perform(step);
     }
     expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
     expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Out to the ford']);
+  }, 60000);
+  // Nor does an hour's work there keep them, that the light would give out in the middle of.
+  it('leads before a long work the light will not last through', async () => {
+    const t = await Tiny.start(row(work), { horizon: ['conflict', 'belongings'],
+      party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
+    t.follow('slay');
+    for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
+      'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait']) { await t.perform(step); }
+    expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
+    expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Up to the adit mouth']);
   }, 60000);
 });

@@ -63,7 +63,8 @@ export class AimContinuity {
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
   static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
-    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, at);
+    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen,
+      SnareRound.unstayed(screen, at, Guarded.hostile.bind(Guarded, campaign)));
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
