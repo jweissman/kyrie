@@ -59,6 +59,8 @@ export interface GroupingContext {
   catalog: ItemCatalog;
   // How a fight with a group would go, for a choice that begins one (see DangerSense).
   reckon?: (group: string, assault?: boolean) => NonNullable<Act['reckoned']> | undefined;
+  // A band known to be where a way goes, that the company reckons could end it (WayPast): by name where seen there.
+  past?: (place: string) => { band: string; who?: string } | undefined;
   // How a check looks to the one who would make it, the odds its row says (ChoiceWording.chance), for a choice whose
   // failure could come to a fight (ChoiceFight.risky).
   odds?: (action: Operator) => Odds | undefined;

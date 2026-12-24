@@ -1,0 +1,148 @@
+import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
+import { Processes } from '../process';
+import type { Continuance } from './aim-continuity';
+import { CompanyBed } from './company-bed';
+import { CompanyLight } from './company-light';
+import { CompanyLodging } from './company-lodging';
+import { CompanyRecall } from './company-recall';
+import type { Promoted } from './glance-types';
+import { Guarded } from './guarded';
+import { Knowing } from './knowing';
+import { KnownWays } from './known-ways';
+import { PlayerRevision } from './player-revision';
+import { Promotion, type Candidate } from './promotion';
+import type { Screen } from './screen-types';
+import { SiteOutsides } from './site-outsides';
+import { Undertakings } from './undertakings';
+
+// The one way there passes a band: where it goes to, its first place from here, the band's own place and who they are,
+// and whether they were last seen there.
+export interface Past { whither: string; first: string; place: string; band: string; seen: boolean }
+type Led = { acts: Promoted[]; continuance?: Continuance | undefined };
+
+// The way home from inside a site or under the ground, or to a light in the dark, where it passes a band the company
+// reckons could end the one who plays (Guarded.dreading). Where a clear way goes round them, that is the way (first).
+// Where none does, the page still leads by the one there is, plain and never gold, its row marked with what is known
+// to be there, and says so; and what would make the going better, where it can be done here, leads before it (OR-11001:
+// a monk of two hit points on s0, the long gallery between him and the stair, was led back down through every room he
+// had done and then nowhere; a warrior of talirawe, her light gone, was led in gold in among the goblins of the adit).
+export class WayPast {
+  // The first place on the way to somewhere: the nearest, or, where that passes such a band, the nearest clear one.
+  static first(campaign: CampaignView, here: string, to: (id: string) => boolean): string | undefined {
+    const legs = KnownWays.way(campaign, here, to, { able: true })?.legs;
+    const band = legs && this.enclosed(campaign, here) && legs.some(l => this.dreads(campaign, l.to));
+    return (band ? this.round(campaign, here, to) : undefined) ?? legs?.[0]?.to;
+  }
+  // The first place on the way by the fewest legs that goes into no such band, over ways that stand open; where a way
+  // at a risk will do (risky), never one from here into a place to avoid.
+  static round(campaign: CampaignView, here: string, to: (id: string) => boolean,
+    { avoid, risky }: { avoid?: ReadonlySet<string>; risky?: boolean } = {}): string | undefined {
+    const graph = KnownWays.graph(campaign), first = new Map<string, string>([[here, here]]);
+    for (const open = [here]; open.length;) {
+      const at = open.shift()!;
+      if (at !== here && to(at)) { return first.get(at); }
+      for (const w of graph.get(at) ?? []) {
+        if ((risky ? w.status === 'needs' : w.status !== 'open') || first.has(w.to) || (at === here && avoid?.has(w.to))
+          || Guarded.dreading(campaign, w.to)) { continue; }
+        first.set(w.to, at === here ? w.to : first.get(at)!);
+        open.push(w.to);
+      }
+    }
+    return undefined;
+  }
+  // The ways from here that pass such a band with no way round: to a light, in the dark with none, and home.
+  static of(campaign: CampaignView, here: string | undefined = Knowing.here(campaign)): Past[] {
+    if (!here || !this.enclosed(campaign, here)) { return []; }
+    return PlayerRevision.of(campaign).reading(`ways past|${Undertakings.followed(campaign)?.id ?? ''}|${here}`, () => {
+      const town = this.townly(campaign);
+      const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
+      const lit = CompanyLight.wanted(campaign, here);
+      return [...lit ? [this.to(campaign, here, lit, 'The way to a light')] : [],
+        this.to(campaign, here, home, 'The way out')].filter(p => !!p);
+    });
+  }
+  private static to(campaign: CampaignView, here: string, to: (id: string) => boolean, whither: string):
+    Past | undefined {
+    const legs = KnownWays.way(campaign, here, to, { able: true })?.legs ?? [];
+    const place = legs.map(l => l.to).find(id => this.dreads(campaign, id));
+    if (!place || this.round(campaign, here, to)) { return undefined; }
+    const band = Guarded.dreading(campaign, place)!;
+    return { whither, first: legs[0]!.to, place, band, seen: CompanyRecall.where(campaign, band) === place };
+  }
+  // Such a band where a way from here goes, for the mark its row bears wherever it is drawn, the only way or not: by
+  // name where they were seen there ("The goblins are").
+  static met(campaign: CampaignView, place: string): { band: string; who?: string } | undefined {
+    const here = Knowing.here(campaign);
+    if (!here || !this.enclosed(campaign, here) || !this.dreads(campaign, place)) { return undefined; }
+    const band = Guarded.dreading(campaign, place)!, seen = CompanyRecall.where(campaign, band) === place;
+    return { band, ...seen ? { who: this.who(campaign, band) } : {} };
+  }
+  private static who(campaign: CampaignView, band: string): string {
+    const name = Guarded.named(campaign, band);
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${Guarded.many(campaign, name) ? 'are' : 'is'}`;
+  }
+  // Where the company has been, and a band there that it reckons could end it; not one the aim followed is about, whose
+  // meeting is the aim's own (Morrow in the yard of the mill).
+  private static dreads(campaign: CampaignView, place: string): boolean {
+    if (!CompanyRecall.of(campaign).been(place)) { return false; }
+    const band = Guarded.dreading(campaign, place), aim = band && Undertakings.followed(campaign);
+    const about = aim ? Processes.of(campaign, aim).about : undefined;
+    return !!band && !about?.has(band) && !about?.has(place);
+  }
+  static said(campaign: CampaignView, { whither, place, band, seen }: Past): string {
+    const name = EntityIndex.of(campaign.module.entities).byId.get(place)?.name ?? place;
+    const who = Guarded.named(campaign, band);
+    return `${whither} is by ${name}, where ${seen ? `${who} ${Guarded.many(campaign, who) ? 'are' : 'is'}`
+      : 'something waits that you may not get past'}.`;
+  }
+  // The four, where they lead by such a way or have nothing to lead by but ways already taken: that way first, after
+  // what would better the going. cands: every candidate, those held too, for a way in among them is (Marks.dreaded).
+  static led(campaign: CampaignView, screen: Screen, at: Led & { cands: readonly Candidate[]; dying?: unknown }):
+    Led & { said?: string } {
+    const { acts, continuance } = at, ways = campaign.fighting ? [] : this.of(campaign, screen.place.id);
+    const to = new Map(screen.exits.map(e => [e.id, e.destination.id])), lead = to.get(acts[0]?.exit ?? '');
+    // Nothing to lead by but bare ways into rooms already been to: one not yet tried still leads as it did.
+    const recall = CompanyRecall.of(campaign);
+    const idle = !screen.warned && acts.every(a => a.why === 'way' && !a.continues && recall.been(to.get(a.exit ?? '') ?? ''));
+    const past = ways.find(p => p.first === lead) ?? (idle ? ways.at(-1) : undefined);
+    const way = past && at.cands.find(c => c.kind === 'way' && !c.barred && c.does === 'go'
+      && to.get(c.exit ?? '') === past.first);
+    if (!past || !way) { return at; }
+    const said = this.said(campaign, past), door = past.first === past.place, gold = acts.find(a => a.continues);
+    const row = door || idle ? Promotion.ledFor(way, 'out') : acts[0]!;
+    const better = this.better(campaign, screen, at), rest = idle ? [] : acts.slice(1);
+    const four = [...better ? [Promotion.ledFor(better, 'hurt')] : [], row,
+      ...rest.filter(a => a.choice !== better?.choice)].slice(0, Promotion.all);
+    return { acts: four, said, ...door && gold ? { continuance: { kind: 'led', witness: row.choice, said, need: true } }
+      : continuance ? { continuance } : {} };
+  }
+  // A hurt tended, or a rest that rests where any is hurt: once, never the same again at once, for what it did not mend
+  // it will not.
+  private static better(campaign: CampaignView, screen: Screen, at: { cands: readonly Candidate[]; dying?: unknown }):
+    Candidate | undefined {
+    const hurt = screen.party.some(m => m.hp > 0 && m.hp < m.maxHp), last = campaign.history.at(-1)?.action;
+    const open = hurt ? at.cands.filter(c => !c.barred && !c.held && !!c.command && c.command !== last) : [];
+    return open.find(c => c.kind === 'tend' && c.whys.includes('hurt'))
+      ?? (at.dying ? undefined : open.find(c => CompanyLodging.mends(c)));
+  }
+  private static outside(campaign: CampaignView, id: string): boolean { return !this.enclosed(campaign, id); }
+  // In a site, or under the ground.
+  private static enclosed(campaign: CampaignView, id: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId, space = byId.get(id)?.space;
+    return space?.shelter === 'underground' || !!space?.depth || !!SiteOutsides.siteOf(byId, id);
+  }
+  // Whether a place is of the town the way out leads toward, a site's way out too (Glance.outward): of the first town,
+  // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
+  // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
+  // glasshouse in the old woods had stood for the town on seed owner10).
+  static townly(campaign: CampaignView): (id: string) => boolean {
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return this.town.bind(this, byId, CompanyBed.home(campaign, byId, false));
+  }
+  private static town(byId: Map<string, Entity>, home: string | undefined, id: string): boolean {
+    const line = Spatial.ancestry(byId, id), space = byId.get(id)?.space;
+    const at = line.findIndex(e => home ? e.id === home : e.space?.kind === 'settlement');
+    return space?.shelter !== 'underground' && !space?.depth && at >= 0 && !line.slice(0, at).some(e => e.space?.kind === 'site');
+  }
+}

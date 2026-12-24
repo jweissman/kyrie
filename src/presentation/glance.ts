@@ -5,8 +5,7 @@ export type { Host };
 import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
 import { Affordances, type Reading } from './affordances';
-import { Knowing } from './knowing';
-import { Attending } from './attending';
+import { Knowing } from './knowing'; import { Attending } from './attending';
 import { GlanceSituation } from './glance-situation';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
@@ -24,7 +23,7 @@ import { Alternatives } from './alternatives'; import { CompanyRecall } from './
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides';
-import { LeadsOn } from './leads-on';
+import { LeadsOn } from './leads-on'; import { WayPast } from './way-past';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -75,12 +74,13 @@ export class Glance {
     // led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840). Nor a way on to an adventure
     // only heard of, before the place's own (CompanySenses.heardWays).
     const near = DoableJourneys.within(screen, led), leadable = LedUnchosen.leadable(campaign, screen, near);
-    const { acts: picked, continuance } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
+    const { acts: picked, continuance: next } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
       cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
-    const on = main.length ? main : GlanceSituation.fallback([near, led], reading.needs,
-      cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} }));
+    const { acts: on, continuance, said: past } = WayPast.led(campaign, screen, { ...s, cands, continuance: next,
+      acts: main.length ? main : GlanceSituation.fallback([near, led], reading.needs,
+        cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led }, HeldActs.follow(screen), screen);
     const acts = DoableJourneys.within(screen, Charge.once(LedWords.with(campaign, HeldActs.with(folded.acts,
@@ -99,8 +99,8 @@ export class Glance {
     const said = aim && !screen.dark && !(arrival === 'opening' && telling.opened) && !told?.feedback.aims?.includes(aim)
       && (['opening', 'resume'].includes(arrival) || bearing || turned);
     const need = [...this.need(screen, cands.some(c => c.kind === 'light' && !c.barred), !!reading.needs.dark),
-      ...Threshold.barred(screen, reading.named, campaign),
-      ...GoldSaid.drawn(continuance, helped, acts), ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)],
+      ...Threshold.barred(screen, reading.named, campaign), ...GoldSaid.drawn(continuance, helped, acts, past),
+      ...EmptyBelow.said(PlayerRevision.of(campaign), screen, cands)],
       after = told && this.after(campaign, told, { screen, acts, scene });
     // The first page says the company's own errand as its first goal, once, followed or not (round 13, PL-30).
     const goal = arrival === 'opening' && !screen.dark ? screen.aims?.find(a => a.own)?.text : undefined;
@@ -208,7 +208,7 @@ export class Glance {
     const touches = new Map(rows.map(r => [r.choice.id,
       new Set((r.action.success ?? []).flatMap(c => c.call?.args ?? []))]));
     // With an aim followed and the dark ahead, nothing to see by: whoever sells a light is the aim's way.
-    const light = CompanyLight.of(campaign, screen, to => KnownWays.first(campaign, here, to, { able: true }));
+    const light = CompanyLight.of(campaign, screen, to => WayPast.first(campaign, here, to));
     const seller = screen.aims?.some(a => a.followed) ? light.sellers : null;
     const named = AimRoute.routed(campaign, screen, this.inside(campaign, screen, this.whereabouts(campaign, screen,
       new Set([...this.named(campaign), ...seller ?? [], ...this.saidHere(campaign, screen)]),
@@ -491,8 +491,8 @@ export class Glance {
   // led with nothing at all: Mission 20's honest play; OR-8094: the root cellar's way out down the seam to the stair).
   private static outward(campaign: CampaignView, screen: Screen,
     at: { byId: Map<string, Entity>; site: string }): Set<string> {
-    const first = KnownWays.first(campaign, screen.place.id, AimContinuity.townly(campaign, at.byId), { able: true })
-      ?? KnownWays.first(campaign, screen.place.id, id => this.siteOf(at.byId, id) !== at.site, { able: true });
+    const first = WayPast.first(campaign, screen.place.id, WayPast.townly(campaign))
+      ?? WayPast.first(campaign, screen.place.id, id => this.siteOf(at.byId, id) !== at.site);
     const exit = first && screen.exits.find(e => e.destination.id === first && !e.blocked);
     return new Set(exit ? [`^${exit.id}`] : []);
   }
@@ -500,7 +500,7 @@ export class Glance {
   private static outOf(campaign: CampaignView, screen: Screen): string | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, screen.place.id);
     if (!site) { return undefined; }
-    const first = KnownWays.first(campaign, screen.place.id, id => this.siteOf(byId, id) !== site, { able: true });
+    const first = WayPast.first(campaign, screen.place.id, id => this.siteOf(byId, id) !== site);
     return first && screen.exits.some(e => e.destination.id === first && !e.blocked) ? first : undefined;
   }
   private static siteOf(byId: Map<string, Entity>, id: string): string | undefined {

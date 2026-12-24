@@ -564,3 +564,17 @@ Feature: Aims and the gold thread
     Spec: test/small/aim-lead.test.ts
     In: the aim followed and its next step
     Test: is never a room that would only bring about what is done already
+
+  @OR-11001 @P1 @defect
+  Scenario: The one way home past a band the company could not beat is led still, and says who is there
+    Wanted: A hurt company deep in a site, whose only way home, or to a light, passes a band it reckons could end the
+      one who plays, was led nowhere, or in among them without a word: a monk of two hit points on s0 back down
+      through every room he had done, and at move 86 nowhere (the long gallery's dwellers between him and the stair);
+      a warrior of talirawe, her light gone, in gold in among the goblins of the adit. Acceptance: a clear way round
+      leads where there is one; else that way leads, plain and never gold, its row marked with who is known to be
+      there and the need naming them, after what would better the going where it can be done; never a round of the
+      rooms already done, never nothing | CI run 51495243509 and the gold on talirawe, 28 December
+    Spec: test/small/way-past-a-band.test.ts
+    In: the one way home past a band the company met there
+    Test: is led still, plain, its row marked with who is there, and the need names it
+    When: M22-beta r5, trust floor

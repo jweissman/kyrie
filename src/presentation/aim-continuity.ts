@@ -4,7 +4,7 @@ import type { Screen } from './screen-types';
 import type { Candidate, Situation } from './promotion';
 import { Promotion } from './promotion';
 import { PlayerFrame } from './player-frame';
-import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
+import { EntityIndex } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 import { CompanyLight } from './company-light';
@@ -24,6 +24,7 @@ import { CompanyBed } from './company-bed';
 import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
+import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
 import { SnareRound } from './snare-round';
 import { HeldActs } from './held-acts';
@@ -213,7 +214,7 @@ export class AimContinuity {
   private static lightward(campaign: CampaignView, screen: Screen, at: Led):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const lit = !at.cands.some(c => c.kind === 'light') && CompanyLight.of(campaign, screen,
-      to => KnownWays.first(campaign, screen.place.id, to, { able: true })).lit;
+      to => WayPast.first(campaign, screen.place.id, to)).lit;
     const way = lit && at.cands.find(c => c.whys.includes('retreat') && !!c.exit
       && screen.exits.some(e => e.id === c.exit && e.destination.id === lit));
     if (!way) { return undefined; }
@@ -303,7 +304,7 @@ export class AimContinuity {
   // healer had been gold on "Risk the humming thing … it could kill").
   private static bed(campaign: CampaignView, screen: Screen, cands: Candidate[]): { bed?: Candidate; past?: string } {
     const healer = CompanyBed.way(campaign, screen, cands), bed = healer ?? this.homeward(campaign, cands);
-    const town = this.townly(campaign), risky = AimCare.risky(bed, screen, this.grave);
+    const town = WayPast.townly(campaign), risky = AimCare.risky(bed, screen, this.grave);
     const past = risky ?? (bed && AimCare.past(campaign, screen, bed, healer ? undefined : town));
     const avoid = AimCare.risks(cands, screen, this.grave);
     const around = past && (!healer || risky) ? AimCare.around(campaign, cands, town, avoid) : undefined;
@@ -348,22 +349,10 @@ export class AimContinuity {
     return way ? [back ? Promotion.ledFor(way, 'way') : Promotion.wayOut(way)] : at.acts;
   }
   private static homeward(campaign: CampaignView, cands: Candidate[]): Candidate | undefined {
-    const here = Knowing.here(campaign), town = this.townly(campaign);
+    const here = Knowing.here(campaign), town = WayPast.townly(campaign);
     // In the town already, no way of it is the way to it (OR-2430: the green and the store had each led to the other).
-    const first = here && !town(here) ? KnownWays.first(campaign, here, town, { able: true }) : undefined;
+    const first = here && !town(here) ? WayPast.first(campaign, here, town) : undefined;
     return first ? cands.find(c => !!c.exit && c.exit.endsWith(first)) : undefined;
-  }
-  // Whether a place is of the town the way out leads toward, a site's way out too (Glance.outward): of the first town,
-  // where the notice on the well-post is, before any other, where the company has seen it (OR-881), else of any
-  // settlement; on the ground, not under it; and of the town, not of a site about it (OR-8094: the root cellar of the
-  // glasshouse in the old woods had stood for the town on seed owner10).
-  static townly(campaign: CampaignView, byId = EntityIndex.of(campaign.module.entities).byId): (id: string) => boolean {
-    return this.town.bind(this, byId, CompanyBed.home(campaign, byId, false));
-  }
-  private static town(byId: Map<string, Entity>, home: string | undefined, id: string): boolean {
-    const line = Spatial.ancestry(byId, id), space = byId.get(id)?.space;
-    const at = line.findIndex(e => home ? e.id === home : e.space?.kind === 'settlement');
-    return space?.shelter !== 'underground' && !space?.depth && at >= 0 && !line.slice(0, at).some(e => e.space?.kind === 'site');
   }
   // The aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
   // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the

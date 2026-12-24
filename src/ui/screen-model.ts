@@ -19,7 +19,7 @@ import { FictionalTime, Calendar } from '../time';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { CampaignView } from '../campaign-view';
 import { Withheld } from './withheld'; import { LightLeft } from './light-left'; import { Wandering } from './wandering';
-import { DangerSense } from '../presentation/danger-sense';
+import { DangerSense } from '../presentation/danger-sense'; import { WayPast } from '../presentation/way-past';
 import { FightHelp } from '../presentation/fight-help';
 import { ChoiceGrouping } from './choice-grouping'; import type { Grouped } from '../presentation/grouping-types';
 import { Carriers } from '../presentation/carriers';
@@ -88,7 +88,7 @@ export class ScreenModel {
       offTrail: knowing.offTrail.bind(knowing), ...Exposure.of(world),
       ...view.party.length === 1 ? { solo: true } : {},
       world, reckon: DangerSense.reckon.bind(DangerSense, campaign), worn: Carriers.worn(campaign),
-      holder: Carriers.holder.bind(Carriers, campaign),
+      holder: Carriers.holder.bind(Carriers, campaign), past: WayPast.met.bind(WayPast, campaign),
       odds: ChoiceWording.of.bind(ChoiceWording, campaign),
       ...bare ? { rows: true as const } : { ground, ...foresight },
       catalog, ...(view.actor ? { carrier: Carriers.carrier.bind(null, catalog, world, view.actor) } : {}) });
