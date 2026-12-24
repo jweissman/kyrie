@@ -12,9 +12,10 @@ export class GoldSaid {
   // What of the continuance the page draws among the needs: its words where they are a need, help, or a stop; and
   // with nothing led at all and nothing said, that it is so (the warrior's walk of talirawe, no aim held, every way
   // from the spring's head gone and come back by, had stood with nothing led and nothing said).
-  static drawn(k: Continuance | undefined, helped: boolean, acts: readonly Promoted[]): string[] {
+  // past: what the way led by goes in among, where it is the only one (WayPast), said once.
+  static drawn(k: Continuance | undefined, helped: boolean, acts: readonly Promoted[], past?: string): string[] {
     const said = k && 'said' in k && k.said && ((('need' in k) && k.need) || helped || this.stops(k)) ? [k.said] : [];
-    return [...said, ...!acts.length && !k ? [this.quiet] : []];
+    return [...said, ...past && !said.includes(past) ? [past] : [], ...!acts.length && !k ? [this.quiet] : []];
   }
   static readonly quiet = 'Nothing here leads on that has not been tried: what is left is yours to choose.';
 }

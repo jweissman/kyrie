@@ -35,6 +35,12 @@ export class ChoiceFight {
     return { ...after, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
     }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
   }
+  // A band known to be where a way goes: named where it was seen there, else said as heard (WayPast).
+  static past({ band, who }: { band: string; who?: string }, reckon: (group: string, assault?: boolean) => Reckoned
+    | undefined): Reckoned | undefined {
+    const met = [reckon(band, true), reckon(band)].find(r => r && ChoiceFight.asks(r));
+    return met && { ...met, text: who ? `${who} in there. ${met.text}` : ChoiceFight.hear(met) };
+  }
   // Whether the row is a risk, as an attack is, and so never the danger's lead (Affordances.gentle): a fight it begins,
   // and words whose failure could end a life unless the page says they are likely or sure to come off (odds: the
   // check's, as its row says them, ChoiceWording.of, never read back from the row's words, OR-9547: talking a band

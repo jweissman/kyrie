@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import type { CreatureStore } from '../../src/creature-store';
+
+// The one way home, or to a light, past a band the company reckons could end it, which it has met there (WayPast,
+// OR-11001). On s0 a monk of two hit points, the long gallery's dwellers between him and the stair, was led back down
+// through every room he had done, and then nowhere; and a warrior of talirawe, her light gone, was led in gold in
+// among the goblins of the adit with no word of them on the row. The same in miniature: Captain Rook in the yard,
+// or in the drain, and the company below him.
+const rook = (at: string) => `Person rook "Captain Rook, a sell-sword" at ${at} { Role "a sell-sword". Ancestry human.
+  Calling warrior. Level 8. Temperament territorial. Lair ${at}. }`;
+const cellars = ({ keeper = true, round = false, bed = false } = {}) => `
+  Place town "Hythe" is settlement.
+  Place green "the green" is room within town at 0, 0 outdoors.
+  Place yard "the yard" is room at 1, 0 outdoors.
+  Place cellar "the cellar" is room at 2, 0 underground 1 down.
+  Place vault "the vault" is room at 3, 0 underground 1 down.
+  Passage road "the ford road" is road between green and yard taking 10 minutes.
+  Passage steps "the stone steps" is path between yard and cellar.
+  Passage arch "the low arch" is path between cellar and vault.
+  ${bed ? 'Initially Assert restful(cellar).' : ''}
+  ${round ? `Place culvert "the culvert" is room at 3, 1 underground 1 down.
+  Passage grate "the grate" is path between culvert and green.
+  Passage gap "the gap" is path between vault and culvert.` : ''}
+  ${keeper ? rook('yard') : ''}
+  Company party "You" of 2 at green.
+  Initially Set quantity(party, rations) to 6.`;
+const workings = `
+  Place vale "the vale" is region.
+  Place mere "Mere" is settlement within vale at 0, 0.
+  Place green "the green" is room within mere at 0, 0 outdoors.
+  Place adit "the adit" is room within mere at 0, 1 underground 1 down.
+  Place drain "the old drain" is room within mere at 1, 1 underground 1 down.
+  Place runs "the rat-runs" is room within mere at 2, 1 underground 1 down.
+  Place nest "the nest" is room within mere at 3, 1 underground 1 down.
+  Passage mouth "the adit mouth" is stair between green and adit.
+  Passage cut "the cut" is passage between adit and drain.
+  Passage gap "the gap" is passage between drain and runs.
+  Passage hole "the hole" is passage between runs and nest.
+  Initially Assert unlit(adit). Initially Assert unlit(drain). Initially Assert unlit(runs). Initially Assert unlit(nest).
+  ${rook('drain')}
+  Company party "You" of 2 at green.
+  Relation cleared(group).
+  Objective rats when not cleared(party) toward nest "Clear the rats out of the nest.".`;
+const party = ['Wenna', 'Thea'].map(name =>
+  ({ name, raceId: 'human' as const, classId: 'warrior' as const, outfit: 'own' as const }));
+class Below {
+  static async under(kyr: string, ...to: string[]): Promise<Tiny> {
+    const t = await Tiny.start(kyr, { party, seed: 'shock0',
+      horizon: ['care', 'needs', 'services', 'belongings', 'inhabitants'] });
+    for (const place of to) { await this.go(t, place); }
+    return t;
+  }
+  static async go(t: Tiny, place: string): Promise<void> {
+    const way = this.way(t, place);
+    await t.perform(way!.command!);
+    expect(t.where()).toBe(`t__${place}`);
+  }
+  // The act of going there, as the page's rows have it.
+  static way(t: Tiny, place: string) {
+    return t.screen.exits.find(e => e.destination.id === `t__${place}`)?.acts.find(a => a.does === 'go');
+  }
+  static hurt(t: Tiny): Tiny {
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
+    const lease = store.acquire([...t.campaign.readout.partyIds]);
+    try {
+      for (const c of lease.creatures) { c.state.hp = 2; }
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    return t.look();
+  }
+  static led(t: Tiny): string[] { return t.glance.acts.map(a => a.label); }
+}
+const out = 'The way out is by the yard, where Captain Rook is.';
+describe('the one way home past a band the company met there', () => {
+  it('is led still, plain, its row marked with who is there, and the need names it', async () => {
+    const t = Below.hurt(await Below.under(cellars(), 'yard', 'cellar', 'vault'));
+    await Below.go(t, 'cellar');
+    expect(Below.led(t)).toEqual(['Up to the yard']);
+    expect(t.gold).toEqual([]);
+    expect(t.glance.need).toContain(out);
+    expect(t.glance.acts[0]!.marks).toContainEqual(expect.objectContaining({ kind: 'fight', ask: true,
+      said: expect.stringContaining('Captain Rook is in there.') as string }));
+  });
+  it('is led toward from further in, and said there too', async () => {
+    const t = Below.hurt(await Below.under(cellars(), 'yard', 'cellar', 'vault'));
+    expect(Below.led(t)).toEqual(['To the cellar']);
+    expect(t.glance.need).toContain(out);
+  });
+  it('never leads before a room not yet tried', async () => {
+    const t = await Below.under(cellars(), 'yard', 'cellar');
+    expect(Below.led(t)[0]).toBe('To the vault');
+    expect(t.glance.need ?? []).not.toContain(out);
+  });
+  it('is not said where a clear way goes round, and his door is marked', async () => {
+    const t = Below.hurt(await Below.under(cellars({ round: true }), 'culvert', 'vault', 'culvert', 'green', 'yard',
+      'cellar'));
+    expect(Below.led(t)[0]).toBe('To the vault');
+    expect(t.glance.need).not.toContain(out);
+    expect(Below.way(t, 'yard')?.reckoned?.text).toContain('Captain Rook is in there.');
+  });
+  it('comes after a rest, where one can be had, and leads once rested', async () => {
+    const t = Below.hurt(await Below.under(cellars({ bed: true }), 'yard', 'cellar', 'vault', 'cellar'));
+    expect(t.glance.acts[0]).toMatchObject({ label: expect.stringMatching(/^Rest/) as string, why: 'hurt' });
+    await t.perform(t.glance.acts[0]!.command!);
+    expect(t.screen.party.every(m => m.hp === m.maxHp)).toBe(true);
+    expect(Below.led(t)[0]).toBe('Up to the yard');
+    expect(t.glance.need).toContain(out);
+  });
+  it('is as it was with nobody there', async () => {
+    const t = Below.hurt(await Below.under(cellars({ keeper: false }), 'yard', 'cellar', 'vault', 'cellar'));
+    expect(Below.led(t)).toEqual(['Up to the yard']);
+    expect(t.glance.acts[0]!.marks).toEqual([]);
+    expect(t.glance.need).not.toContain(out);
+  });
+});
+describe('the one way to a light past such a band', () => {
+  it('is led plain where the aim\'s gold would go in, marked, and said', async () => {
+    const t = await Below.under(workings, 'adit', 'drain', 'runs');
+    t.follow('rats');
+    expect(t.glance.acts[0]).toMatchObject({ label: 'To the old drain' });
+    expect(t.gold).toEqual([]);
+    expect(t.glance.need).toContain('The way to a light is by the old drain, where Captain Rook is.');
+    expect(t.glance.acts[0]!.marks).toContainEqual(expect.objectContaining({ kind: 'fight', ask: true }));
+  });
+});

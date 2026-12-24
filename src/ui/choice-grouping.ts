@@ -204,10 +204,12 @@ export class ChoiceGrouping {
     if (/^sell/.test(action.schema ?? action.id) && b.ware && context.worn?.has(b.ware)) {
       Object.assign(leaf, { grave: `${context.names.get(b.carrier ?? '') ?? 'they'} would go without it` });
     }
-    const reckoned = context.reckon && ChoiceFight.of(action, Provocation.read(action, context), context.reckon);
     // A way in reckoned for what is heard there (Provocation.arrival) is said so and stays a way: a risk, it would be
     // led never, and the aim led back to it from outside (OR-2761); a ward is led before it (Wards).
-    const going = (action.schema ?? action.id) === 'go';
+    // And one known to be there (WayPast).
+    const going = (action.schema ?? action.id) === 'go', past = going && b.destination ? context.past?.(b.destination) : undefined;
+    const reckoned = context.reckon && (ChoiceFight.of(action, Provocation.read(action, context), context.reckon)
+      ?? (past && ChoiceFight.past(past, context.reckon)));
     const risk = !going && !!reckoned && ChoiceFight.risky(reckoned, context.odds?.(action));
     if (reckoned) { Object.assign(leaf, { reckoned, ...risk ? { risk: true } : {} }); }
     const on = Object.entries(b).filter(([k]) => k !== 'actor' && k !== 'site').map(([, v]) => v);

@@ -3,6 +3,7 @@ import { PresenterNode } from './presenter-graph';
 import { ModuleWriter, type World } from 'kyr-lang';
 import type { Screen } from './screen-types';
 import { CompanyRecall } from './company-recall';
+import { Ways } from '../process';
 
 // What the company has to see by: where none of it carries a light or has one going, the kinds of thing that light
 // (for one who sells it: Affordances.served), and the ways from here into somewhere unlit, which lead nowhere it can
@@ -33,6 +34,16 @@ export class CompanyLight {
     const shops = new Set([...sellers ?? []].flatMap(p => CompanyRecall.shop(campaign, p) ?? []));
     return { unlit: lights, ...dark.size ? { dark } : {}, ...sellers?.size ? { sellers, shops } : {},
       ...toward ? { lit: toward } : {} };
+  }
+  // In the dark with nothing to see by, what would be somewhere to see again; none where it can see, or has a light.
+  static wanted(campaign: CampaignView, here: string): ((id: string) => boolean) | undefined {
+    const w = campaign.world, party = campaign.playerActor;
+    if (!party || !w.relates('lightsUp') || !w.relates('ownedItem') || !Ways.dark(w, party)
+      || this.carried.of(w, party)) { return undefined; }
+    return this.seen.bind(this, w, here);
+  }
+  private static seen(w: CampaignView['world'], here: string, id: string): boolean {
+    return id !== here && !this.unlit(w, id);
   }
   private static unlit(w: CampaignView['world'], place: string): boolean { return w.test(ModuleWriter.call('unlit', place)); }
   // A flame, a light-bearing charm, or a lamp and its fuel in any two packs.

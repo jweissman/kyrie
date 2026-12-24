@@ -2,6 +2,7 @@ import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
+import { WayPast } from './way-past';
 import { Knowing } from './knowing';
 import { EntityIndex } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
@@ -75,19 +76,9 @@ export class AimCare {
     avoid: ReadonlySet<string> = new Set()): Candidate | undefined {
     const here = Knowing.here(campaign);
     if (!here) { return undefined; }
-    const graph = KnownWays.graph(campaign), first = new Map<string, string>([[here, here]]);
     const safe = cands.filter(c => !c.barred && !!c.exit && !c.marks.some(m => AimCare.graves.includes(m.kind)));
-    for (const open = [here]; open.length;) {
-      const at = open.shift()!;
-      if (at !== here && town(at)) { return safe.find(c => c.exit!.endsWith(first.get(at)!)); }
-      for (const w of graph.get(at) ?? []) {
-        if (w.status === 'needs' || first.has(w.to) || Guarded.dreading(campaign, w.to)
-          || (at === here && avoid.has(w.to))) { continue; }
-        first.set(w.to, at === here ? w.to : first.get(at)!);
-        open.push(w.to);
-      }
-    }
-    return undefined;
+    const first = WayPast.round(campaign, here, town, { avoid, risky: true });
+    return first ? safe.find(c => c.exit!.endsWith(first)) : undefined;
   }
   // The marks of a way at a risk, never the way to a bed (AimContinuity.grave's, but a fight: one met on the way is
   // the band's to say, past).
