@@ -81,11 +81,13 @@ export class DangerRows {
   }
   // In the pitch dark the rest is no lens away: where the page has not room for it all, a counted row, More…, turns to
   // it (doc/design/menu-items.md rule 2), last before the way back. The company's own are the person lens's, which is
-  // drawn there.
+  // drawn there. Where every row of it is one that stays, the last of several in the aim's gold gives its place, for
+  // one leads on: an aim that two ways bore on had filled the page beside the light, and nothing turned to the rest
+  // (OR-10850).
   private static blind(frame: Lit, p: Laying, at: Laid, mine: readonly Choice[]): Laid {
     const rest = [...at.bumped, ...at.kept].filter(c => !mine.includes(c));
     if (!this.unlit(frame) || p.four.length + rest.length <= p.room
-      || !this.seats(p) && !this.gives(p)) { return at; }
+      || !this.seats(p) && !this.gives(p) && !this.puts(p, p.golden.length > 1 ? p.golden : [])) { return at; }
     const back = p.four.findIndex(c => !!p.came && c.command === p.came.command), end = back < 0 ? p.four.length : back;
     return { ...at, four: this.last([...p.four, this.more], p.came), bumped: [...p.put, ...at.bumped],
       promoted: p.put.reduce((n, c) => Math.min(n, at.four.indexOf(c)), Math.min(at.promoted, end)) };
@@ -122,8 +124,9 @@ export class DangerRows {
   private static blow(this: void, c: Choice): boolean { return c.does === 'attack'; }
   private static seats(p: Laying): number { return p.room - p.spare - p.four.length - p.own.length; }
   // The last row that may give its place, put off the page.
-  private static gives(p: Laying): boolean {
-    const i = p.four.findLastIndex(c => !p.stays.includes(c));
+  private static gives(p: Laying): boolean { return this.puts(p, p.four.filter(c => !p.stays.includes(c))); }
+  private static puts(p: Laying, among: readonly Choice[]): boolean {
+    const i = p.four.findLastIndex(c => among.includes(c));
     if (i >= 0) { p.put.unshift(p.four.splice(i, 1)[0]!); }
     return i >= 0;
   }

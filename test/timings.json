@@ -2748,6 +2748,7 @@
     "test/deep-aims.test.ts": 6000,
     "test/small/trait-perks.test.ts": 1022,
     "test/small/perks-read.test.ts": 3400,
-    "test/small/perks-in-a-fight.test.ts": 1860
+    "test/small/perks-in-a-fight.test.ts": 1860,
+    "test/small/walker-warned-off.test.ts": 1255
   }
 }
