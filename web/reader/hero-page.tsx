@@ -1,20 +1,24 @@
-import { Fragment, useState, type CSSProperties } from 'react';
+import { Fragment, useState, useSyncExternalStore, type CSSProperties, type HTMLAttributes } from 'react';
 import type { ReaderApp } from './reader-app';
 import type { HeroBar, HeroFact, HeroShown } from '../../src/presentation/hero-shown';
 import { HeroPage as Asked } from '../../src/frame/hero-page';
 import { Typography } from '../../src/presentation/typography';
+import { HeroLooked } from './hero-looked';
 import { PageFrame, type PageParts } from './page-frame';
 import { Act } from './stage/act';
 import { ChoiceRow } from './stage/choice-row';
 
 // Someone of the company shown, and nothing changed (DR-377; the owner, 28 December: "reuse the basic composition from
 // conversation … big left-3/4 portrait of the hero, then almost all details on the right, but again -- stripped down,
-// just the core"): their likeness in the sitter's column, and beside it who they are, the six attributes as a prismatic
-// histogram, the three figures of a fight and what made them, over the engine's rows (HeroPage). One composition in
-// two places: setting out, the making's last page (ComposedGo), and Your character, in play.
-// What is looked at (the hand on it, a touch, a reader's focus) is said whole in the one line kept for it under the
-// histogram, so that nothing floats over the page and nothing moves; it is read, never pressed.
+// just the core"): their likeness in the sitter's column, and beside it who they are, with the six attributes as a
+// small prismatic histogram at the right of their name (DR-389; the owner, the same day, of the page as it was first
+// drawn: it "overemphasizes the histogram; that should be smaller and maybe put alongside the header"), what made them
+// and the three figures of a fight, over the engine's rows (HeroPage). One composition in two places: setting out, the
+// making's last page (ComposedGo), and Your character, in play.
+// What is looked at (the hand on it, a touch, a reader's focus) is said whole in the one line kept for it (HeroLooked),
+// so that nothing floats over the page and nothing moves; it is read, never pressed.
 export class HeroPage {
+  static readonly looked = new HeroLooked();
   static View({ app }: { app: ReaderApp }) {
     const asked = Asked.of(app.state.frame!.screen, app.state.member), draw = Act.draw(app);
     if (!asked) { return null; }
@@ -38,37 +42,41 @@ export class HeroPage {
   }
   static Head({ hero }: { hero: HeroShown }) {
     return <header className="hero-head">
-      <p className="hero-line">{Typography.curl(hero.line)}</p>
-      <h1 className="hero-name">{Typography.curl(hero.name)}</h1>
+      <div><p className="hero-line">{Typography.curl(hero.line)}</p>
+        <h1 className="hero-name">{Typography.curl(hero.name)}</h1></div>
+      <ul className="hero-bars" aria-label="Attributes">{hero.bars.map(b => <HeroPage.Bar key={b.id} bar={b} />)}</ul>
     </header>;
   }
+  // A part that has words of its own, looked at by a hand, a touch or a reader's focus.
+  static at({ id, said }: { id: string; said?: string }): HTMLAttributes<HTMLElement> {
+    const { looked } = HeroPage, on = looked.look.bind(looked, id), off = looked.look.bind(looked, undefined);
+    return said ? { tabIndex: 0, 'aria-label': said, onPointerEnter: on, onPointerLeave: off, onFocus: on, onBlur: off } : {};
+  }
   static Told({ hero }: { hero: HeroShown }) {
-    const [looked, look] = useState<string>();
-    const at = (said?: string) => said ? { tabIndex: 0, 'aria-label': said, onPointerEnter: () => look(said),
-      onPointerLeave: () => look(undefined), onFocus: () => look(said), onBlur: () => look(undefined) } : {};
+    const id = useSyncExternalStore(HeroPage.looked.subscribe, HeroPage.looked.now, HeroPage.looked.now);
+    const parts = [...hero.bars, ...hero.made, ...hero.known?.spells ?? [], ...hero.figures];
     return <div className="hero-told">
       {hero.made.length > 0 && <p className="hero-made">{hero.made.map((p, i) => <Fragment key={p.id}>{i > 0 && ', '}
-        <span data-fact={p.id} {...at(p.said)}>{Typography.curl(p.value)}</span></Fragment>)}</p>}
+        <span data-fact={p.id} {...HeroPage.at(p)}>{Typography.curl(p.value)}</span></Fragment>)}</p>}
       {hero.known && <p className="hero-made hero-known">{hero.known.head}: {hero.known.spells.map((p, i) => <Fragment key={p.id}>
-        {i > 0 && ', '}<span data-spell={p.id} {...at(p.said)}>{Typography.curl(p.value)}</span></Fragment>)}
+        {i > 0 && ', '}<span data-spell={p.id} {...HeroPage.at(p)}>{Typography.curl(p.value)}</span></Fragment>)}
         {hero.known.more && ` and ${hero.known.more}`}</p>}
       {hero.told && <p className="hero-like">{Typography.curl(hero.told)}</p>}
-      <ul className="hero-bars" aria-label="Attributes">{hero.bars.map(b => <HeroPage.Bar key={b.id} bar={b} at={at} />)}</ul>
-      <p className="hero-said" aria-hidden="true">{Typography.curl(looked ?? hero.rests)}</p>
-      <dl className="hero-figures">{hero.figures.map(f => <HeroPage.Fact key={f.id} fact={f} at={at} />)}</dl>
+      <p className="hero-said" aria-hidden="true">{Typography.curl(parts.find(p => p.id === id)?.said ?? hero.rests)}</p>
+      <dl className="hero-figures">{hero.figures.map(f => <HeroPage.Fact key={f.id} fact={f} />)}</dl>
     </div>;
   }
   // A bar as tall as the score, in its attribute's own light; where the score is changed now, a rule at what it was
   // born at. Its modifier and its short name under it, in ink.
-  static Bar({ bar: b, at }: { bar: HeroBar; at: (said?: string) => object }) {
+  static Bar({ bar: b }: { bar: HeroBar }) {
     const lights = { '--high': `${b.high * 100}%`, ...b.born === undefined ? {} : { '--born': `${b.born * 100}%` } } as CSSProperties;
-    return <li data-quality={b.id} {...at(b.said)}>
+    return <li data-quality={b.id} {...HeroPage.at(b)}>
       <span className="hero-bar" aria-hidden="true" style={lights}><i />{b.born !== undefined && <u />}</span>
       <b className="hero-mod" aria-hidden="true">{b.mod}</b>
       <span className="hero-short" aria-hidden="true">{b.short}</span></li>;
   }
-  static Fact({ fact: f, at }: { fact: HeroFact; at: (said?: string) => object }) {
-    return <div data-fact={f.id} {...at(f.said)}><dt>{f.label}</dt>
+  static Fact({ fact: f }: { fact: HeroFact }) {
+    return <div data-fact={f.id} {...HeroPage.at(f)}><dt>{f.label}</dt>
       <dd>{Typography.curl(f.value)}{f.note && <span className="hero-note">{Typography.curl(f.note)}</span>}</dd></div>;
   }
 }
