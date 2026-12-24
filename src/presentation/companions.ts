@@ -21,6 +21,9 @@ export class Companions {
     read: Companions.read,
   });
   private static read(world: World, actor: string): Set<string> {
+    // No one, while the company is full (people.kyr's companyFull: OR-10900): on owner10 the gold had gone to and fro
+    // between the aim and a man at the inn who would have come, and whom a company of four could not ask.
+    if (world.relates('companyFull') && world.test(ModuleWriter.call('companyFull', actor))) { return new Set(); }
     const ours = new Set(world.related('travelsWith').map(r => r.args[0]!));
     // The willing at a price the company can pay; one whose answer is still to be asked, whatever their price now
     // (the answer sets the terms: Juliana Pendle's, on the Company, sets hers to nothing).
