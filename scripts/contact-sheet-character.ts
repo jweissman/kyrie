@@ -84,10 +84,12 @@ export class SheetCharacter {
       });
       await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
       // The frame's menu beside it (SheetMenu, OR-8545): what they carry, one thing of it, and an act read.
-      await cam.step('menu-carries', `The character, ${company.caption}: the list of what they carry`,
-        () => d.pick(c => c.id === 'carries', 'what they carry'));
-      await cam.step('menu-thing', `The character, ${company.caption}: one thing of it`,
-        () => d.click('.sheet-list .choice-row >> nth=1'));
+      // Where they carry anything; else the acts and qualities, the longest list there is of them.
+      const list = (await d.inspect()).choices.some(c => c.id === 'carries') ? 'carries' : 'read';
+      await cam.step(`menu-${list}`, `The character, ${company.caption}: the list of what they ${list === 'read' ? 'can do'
+        : 'carry'}`, () => d.pick(c => c.id === list, list));
+      await cam.step('menu-thing', `The character, ${company.caption}: one of it`,
+        () => d.click('.sheet-menu .choice-row >> nth=1'));
       await cam.step('menu-back', `The character, ${company.caption}: back at the first page`, async () => {
         await d.key('Escape'); await d.key('Escape');
       });
