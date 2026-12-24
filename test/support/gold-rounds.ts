@@ -121,6 +121,15 @@ export class GoldRounds {
       installed: c.installed, breaches: [...breaches, ...this.stalls(frontiers, marks)], lost: [...lost], turned,
       ended: !c.running && !risked, told };
   }
+  // One life followed until it stands somewhere the walk is for (in an adventure: OR-8125), or its moves are done, or
+  // the page leads with nothing: where it came.
+  static async until(life: Life, moves: number, there: (place: string) => boolean):
+    Promise<{ life: string; at: string }> {
+    const { host, life: name } = await this.begun(life), s = host.played!, c = s.campaign, h = new HonestPlayer(s);
+    const at = () => c.world.one('at', 'party') ?? '';
+    for (let n = 0; n < moves && c.running && !there(at()); n++) { if (!(await h.step())) { break; } }
+    return { life: name, at: at() };
+  }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
   // for up to sixty moves (forty, before there was a day's exploring by the town), until the map is had and a journey
