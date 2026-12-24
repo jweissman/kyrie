@@ -129,9 +129,10 @@ describe('World › The reference loop', () => {
     // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
     await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     expect(ScreenModel.build(c).party.every(m => m.hp === m.maxHp)).toBe(true);
-    // What the woods gave is sold where the woods' things are bought.
+    // What the woods gave is sold where the woods' things are bought: the bunch picked on the ride is healing herbs,
+    // one kind however often it is picked (OR-11051), no more a stand of its own by the plant's name.
     const before = coin();
-    await to('green'); await to('taproom'); await talk(dealer); await act('^Sell .*woundwort');
+    await to('green'); await to('taproom'); await talk(dealer); await act('^Sell healing herbs');
     expect(coin()).toBeGreaterThan(before);
     // The second trip prepared for: the shrine-keeper, asked what lies past the first level, says what the second
     // wants (bones turn a blade; the wrapped dead burn: WoodsCounsel, from what lives there), and the store sells it.

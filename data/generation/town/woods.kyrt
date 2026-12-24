@@ -53,7 +53,7 @@
     Found by searching {t}_wood_burners "Under the turf bench in the hut is a lamp with oil still in it. Scratched into the bench above it are a row of standing stones and a mark like a shut door.".
   }
   Discovery {t}_wood_wort "Woundwort grows along the ride where the sun gets in." {
-    Found by searching {t}_wood_ride "Woundwort stands thick in a gap where an oak came down. You pick what you can carry.".
+    Found by searching {t}_wood_ride "Woundwort stands thick in a gap where an oak came down.".
   }
   // The beast of the woods: it fights for its wallow, and it is there again a season later.
   Person {t}_wood_boar "the old boar of the woods" at {t}_wood_wallow {
@@ -147,8 +147,9 @@
   // The herbs' loop (OR-11051, DR-381): a bunch brought to the one who knows herbs is a draught to go down with, for
   // no coin (healing is never shut by a price), and it comes up again the third dawn after it is picked, but not in
   // winter. It is spoken of from the dawn after the first descent (due): the evening of the return has the board's pay
-  // and its news. Out of draughts, the company then has it for an aim by daylight. Only what it has picked itself
-  // (fresh): the dried bunches on the dealer's own shelf, a coin each, would have been a seventeen-coin draught.
+  // and its news. Out of draughts, the company then has it for an aim by daylight, in the town and the woods and never
+  // below. Only what it has picked itself (fresh): the dried bunches on the dealer's own shelf, a coin each, would have
+  // been a seventeen-coin draught.
   Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_due(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group).
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
@@ -171,7 +172,8 @@
     On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Give minor_healing_potion to actor. }
     Result "{{dealer}} stoppers it hot.".
   }
-  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "{herb} is up: pick a bunch for {{dealer}}.".
+  Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "You have nothing for cuts. {{dealer}} knows herbs.".
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "{herb} is up: pick a bunch for {{dealer}}.".
   Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {dealer} "Take the bunch to {{dealer}}.".
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when not been(actor, {w}) {
     Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
@@ -452,7 +454,7 @@
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's turf bench. A row of stones is scratched into the bench above it, and a closed eye.".
   }
   Discovery {t}_wood_wort "Scurvy-grass grows along the cliff path where the gulls nest." {
-    Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests. You pick what you can carry.".
+    Found by searching {t}_wood_ride "Scurvy-grass grows thick on a ledge under the path, among the gulls' old nests.".
   }
   // The beast of the headland: it fights for its pool, and another comes in a season later.
   Person {t}_wood_boar "the old conger of the pool" at {t}_wood_wallow {
@@ -709,7 +711,7 @@
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the bench above it, and a closed eye.".
   }
   Discovery {t}_wood_wort "Bog-myrtle grows along the causeway where the stones are sunk." {
-    Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it. You pick what you can carry.".
+    Found by searching {t}_wood_ride "Bog-myrtle grows thick where the causeway's stones have sunk, sweet when you crush it.".
   }
   // The beast of the fen: it fights for its mere, and another comes in a season later.
   Person {t}_wood_boar "the old pike of the mere" at {t}_wood_wallow {
@@ -968,7 +970,7 @@
     Found by searching {t}_wood_burners "A lamp with oil still in it lies under the hut's bench. A row of stones is scratched into the slate above it, and a spiral.".
   }
   Discovery {t}_wood_wort "Wild thyme grows along the drove-way where the walls have fallen." {
-    Found by searching {t}_wood_ride "Wild thyme grows thick where the wall has come down, sharp when you crush it. You pick what you can carry.".
+    Found by searching {t}_wood_ride "Wild thyme grows thick where the wall has come down, sharp when you crush it.".
   }
   // The beast of the fell: it fights for its cave, and another comes in a season later.
   Person {t}_wood_boar "the old bear of the crag" at {t}_wood_wallow {

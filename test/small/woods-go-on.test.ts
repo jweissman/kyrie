@@ -48,7 +48,7 @@ describe('the old woods', () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
       Initially Assert knows(party, n_wood_door). Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
     { horizon: ['probing', 'inhabitants', 'belongings'] });
-    const aims = () => (t.screen.aims ?? []).map(a => a.id).filter(id => /_wood_(fetch|bring)$/.test(id));
+    const aims = () => (t.screen.aims ?? []).map(a => a.id).filter(id => /_wood_(ask|fetch|bring)$/.test(id));
     const kinds = () => t.world.related('ownedItem').filter(r => /member_/.test(r.args[1]!))
       .map(r => t.world.one('itemKind', r.args[0]!)).filter(k => /herbs|minor_healing/.test(k ?? ''));
     const coin = () => t.world.number(call('quantity', 'party', 'gold'));
@@ -58,6 +58,7 @@ describe('the old woods', () => {
     expect(aims()).toEqual([]);
     await t.play('?Take your leave');
     await days(t, 1);
+    expect(aims()).toEqual(['t__n_wood_ask']);
     await t.play('?Talk to Sable');
     // She has it to say, and it is the aim's from there: gold all the way, its own act at each end.
     t.follow('n_wood_fetch');
@@ -85,10 +86,14 @@ describe('the old woods', () => {
   // company round at the way in (the world gate's indebted lives, 28 December).
   it('call nobody back from the stair for their herbs', async () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
-      Initially Assert n_wood_steeps(party). Initially Assert knows(party, n_wood_wort).\nGoal false.`,
+      Initially Assert n_wood_steeps(party). Initially Assert n_wood_due(party).
+      Initially Assert knows(party, n_wood_wort). Initially Assert knows(party, n_wood_door).
+      Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
     { horizon: ['probing', 'inhabitants', 'belongings'] });
     expect((t.screen.aims ?? []).map(a => a.id)).not.toContain('t__n_wood_fetch');
     expect(t.world.test(call('t__n_wood_steeps', 'party'))).toBe(true);
+    await t.play('>t__n_wood_ride');
+    expect((t.screen.aims ?? []).map(a => a.id)).toContain('t__n_wood_fetch');
   });
   it('show the boar\'s runs in the rain, and bring an oak down in bad weather once the company has been under them', async () => {
     // A mage, who has no woodcraft to see the runs by in fair weather.

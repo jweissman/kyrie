@@ -242,9 +242,10 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Spec: test/small/woods-go-on.test.ts
     In: the old woods
     Test: are gone back to for a draught, and again once it is gone
-    Status: closed (28 Dec, loops2-1228): back from the first descent, the dealer says so unasked; a bunch picked on
-      the ride is steeped into a draught for no coin; it is up again the third dawn, as often as it is picked, but not
-      in winter; and it is an aim only while the company carries no draught of the kind
+    Status: closed (28 Dec, loops2-1228): from the morning after the first descent a company in the town with no
+      draught of the kind has it for an aim to ask the dealer, who says it unasked; a bunch picked on the ride is
+      steeped into a draught for no coin; it is up again the third dawn, as often as it is picked, but not in winter;
+      and it is an aim by daylight alone and never below
     When: M22-beta, World
 
   @OR-11054 @P2 @requirement

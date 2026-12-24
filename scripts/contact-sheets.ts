@@ -25,6 +25,7 @@ import { SheetLake } from './contact-sheet-lake';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import { SheetRail } from './contact-sheet-rail';
 import { SheetTurn } from './contact-sheet-turn';
+import { SheetHerbs } from './contact-sheet-herbs';
 import { SheetHome } from './contact-sheet-home';
 import { SheetSure } from './contact-sheet-sure';
 import { SheetFight } from './contact-sheet-fight';
@@ -59,7 +60,7 @@ export class ContactSheets {
   // (OR-7190..7192); the encyclopedia by the owner's emblems, its book in both renderings and its pages apart
   // (OR-7170, OR-7171); the character's page with a company of one, three and five, hurt and at act II (OR-7410,
   // OR-7412); the sky instrument opened by lying back, to one who cannot read the stars and one who can (OR-9700);
-  // a lake and the hut by it (OR-10375).
+  // a lake and the hut by it (OR-10375); the herbs' errand, its asking, its picking and its steeping (OR-11051).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
@@ -67,7 +68,7 @@ export class ContactSheets {
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['aside', SheetAside.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
     ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk],
-    ['lake', SheetLake.walk]];
+    ['lake', SheetLake.walk], ['herbs', SheetHerbs.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for
   // a design review (OR-1091: SheetCore); held to no ratchet, the whole run's to hold.
   static readonly core = '1280x800,820x1180,390x844';
