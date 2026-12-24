@@ -1007,14 +1007,18 @@ Feature: Fights that cost
 
   @OR-11132 @P1 @requirement
   Scenario: A fight's rows are portraits with a fight beside them
+    Spec: test/fight-fit-browser.test.ts
+    In: a fight that fits its window
+    Test: a company of 4 against 6, at every size
     Wanted: Each foe's picture fills its row's whole height at the left edge, no border and no plate round it, its name,
       its health and what it is about to do beside it; the rows closer, so that the whole field is seen at once at 390
-      and 1280; blows land on the picture as they are struck, and between the player's own choices the fight goes on by
-      itself | the owner's play, 28 December ("pictures should take up the entire height and be pinned to the lhs -- no
-      borders … more compact, more tense, more active, happening on their own"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
-    Status: open (28 Dec)
-    How: the row first, looked at on a contact sheet beside today's; then the pace, which is active time's (OR-10930)
-    When: M22-beta, Game
+      and 1280; blows land on the picture as they are struck | the owner's play, 28 December ("pictures should take up the
+      entire height and be pinned to the lhs -- no borders … more compact, more tense, more active, happening on their
+      own"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+    Status: closed (28 Dec): measured for one to four against one to six at five desks' sizes and a phone's: every picture
+      from its row's head to its foot at its left edge, nothing with a border, every foe in view (six on a phone two and
+      two); a blow is seen on the picture it lands on. The company's hit points in number are said to a hand over them.
+      The fight that goes on by itself between choices is active time's (OR-10930)
 
   @OR-11151 @P1 @defect
   Scenario: What readies a company comes before the way into a hard fight

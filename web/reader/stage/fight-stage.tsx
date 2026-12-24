@@ -207,8 +207,9 @@ export class FightStage {
     </div>;
   }
   // The company, a block of its own under the foes (OR-8024: it had been a line of numbers in the head): each by a
-  // small face, name and numbers over a bar, the one acting marked by a tick at its side (it had been underlined), one
-  // down said so.
+  // small face, the name over a bar, the one acting marked by a tick at its side (it had been underlined), one down said
+  // so. How many hit points are left is the bar's to show (the owner, 28 December: "I still don't like this "1 of 2"
+  // style we have for presenting HP"); the number is said to a hand over them, in room kept for it, and to a reader.
   static Company({ allies }: { allies: CombatantRow[] }) {
     return <ul className="side ours company" aria-label="The company" data-region="company">{allies.map(a => {
       const down = a.down || a.hp <= 0 || !!a.yielded;
@@ -216,7 +217,7 @@ export class FightStage {
         aria-current={a.acting || undefined}>
         <FightStage.Face fighter={a} />
         <span className="who"><b>{Typography.curl(Words.short(a.name))}</b>
-          <span className="of">{a.yielded ? 'yields' : down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
+          <span className={`of${down ? '' : ' points'}`}>{a.yielded ? 'yields' : down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
         <span className="hp" aria-hidden="true"><i style={{ width: `${down || !a.maxHp ? 0 : (a.hp / a.maxHp) * 100}%` }} /></span>
       </li>;
     })}</ul>;

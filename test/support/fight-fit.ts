@@ -139,6 +139,22 @@ export class FightFit {
       }).map(f => `a card under the field's fold: ${(f.textContent ?? '').trim().slice(0, 30)}`);
     });
   }
+  // Each foe's row a picture with the fight beside it (OR-11132; the owner, 28 December: "pictures should take up the
+  // entire height and be pinned to the lhs -- no borders"): the picture from the row's head to its foot at its left
+  // edge, with no edge or ground of its own, the row bare of a border too.
+  static async pictures(page: Page): Promise<string[]> {
+    return page.evaluate(() => [...document.querySelectorAll('.fight .foes .fighter')].flatMap(f => {
+      const face = f.querySelector(':scope > .face'), who = (f.textContent ?? '').trim().slice(0, 30);
+      if (!face) { return [`a foe with no picture: ${who}`]; }
+      const r = f.getBoundingClientRect(), p = face.getBoundingClientRect(), s = getComputedStyle(face);
+      const off = ([['left', p.left - r.left], ['head', p.top - r.top], ['foot', r.bottom - p.bottom]] as const)
+        .filter(([, by]) => Math.abs(by) > 0.75).map(([edge, by]) => `${edge} by ${by.toFixed(1)}`);
+      const edged = [s, getComputedStyle(f)]
+        .some(x => parseFloat(x.borderTopWidth) + parseFloat(x.borderLeftWidth) > 0);
+      return [...off.length ? [`a picture short of its row (${off.join(', ')}): ${who}`] : [],
+        ...edged ? [`a border about a foe's row or its picture: ${who}`] : []];
+    }));
+  }
   // The cards' sizes, foe and friend: one box for both sides (the owner, 29 November).
   static async sizes(page: Page): Promise<string[]> {
     return page.evaluate(() => [...new Set([...document.querySelectorAll('.fight .fighter')]

@@ -438,43 +438,42 @@
   font: 500 13.5px/1.3 var(--do); color: var(--ivory); }
 .fight .company .member .who b { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fight .company .member .of { flex: none; font: 400 12.5px/1.3 var(--do); color: var(--dim); font-variant-numeric: tabular-nums; }
+/* Their hit points in number, to a hand over them: at the name's end, over it, so that nothing makes room. */
+.fight .company .member .of.points { position: absolute; top: 4px; right: 10px; padding-left: 6px;
+  background: var(--ground); color: var(--ivory); opacity: 0; transition: opacity var(--quick); }
+.fight .company .member:hover .of.points { opacity: 1; }
 .fight .company .member .hp { display: block; height: 5px; margin-top: 4px; background: rgba(236, 230, 217, .1); overflow: hidden; }
 .fight .company .member .hp i { display: block; height: 100%; background: var(--life); transition: width var(--settle) var(--ease); }
 .fight .company .member.acting::after { content: ''; position: absolute; right: 0; top: 50%; width: 3px; height: 22px;
   margin-top: -11px; background: var(--ivory); border-radius: 1px; }
 .fight .company .member.down .who { color: var(--dim); }
 .fight .company .member.down .face { filter: grayscale(1); }
-:root .fight.layout-field .foes { display: flex; flex-direction: column; gap: 6px; }
-:root .fight.layout-field .foes .fighter { padding: 8px 12px; min-height: 0; }
-/* A foe with a painting keeps it, a plate at the card's left (the owner, 2 December: the foes' pictures "are very
-   important"; the field had hidden them, bcbcc48d9): the card as tall as its plate, its words to the plate's right. */
-/* The likeness is the card's first thing, large (the owner, 2 December: "these are very important"; a 48 px plate had not
-   carried them): --plate as large as the field can hold for the band's size, 112 px for one to three foes on a desk,
-   76 for four or five, 56 for six (each smaller on a short stage and on a phone), so that every foe is still in view
-   from 1366 by 650 up and the log keeps its room. The painting fills the plate, held on the creature (its painting is
-   the whole creature on its parchment: a little closer than whole, the margin of paper cut), never shown whole and
-   small with paper round it. */
+:root .fight.layout-field .foes { display: flex; flex-direction: column; gap: 3px; }
+:root .fight.layout-field .foes .fighter { padding: 8px 12px; min-height: 0; border: 0; background: var(--ground); }
+:root .fight.layout-field .foes .fighter.acting { box-shadow: inset -3px 0 0 var(--ivory); }
+:root .fight.layout-field .foes .fighter.acting::before { content: none; }
+/* A foe's row is its picture with the fight beside it (OR-11132, DR-397; the owner, 28 December: "pictures should take up
+   the entire height and be pinned to the lhs -- no borders, take full advantage"): the painting fills the row from its
+   head to its foot at the left edge, --plate wide, with no edge, plate or margin about it, and the rows stand close.
+   Its name, how hurt, its bar and what it means to do are beside it. A beast's square painting is the whole creature; a
+   person's portrait is held at its face (FightStage.Face: the painting's own focus, across and down). */
 .fight.layout-field { --plate: 96px; }
 .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 72px; }
-.fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 56px; }
-@media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
-  .fight.layout-field { --plate: 80px; }
-  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 50px; }
-  .fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 36px; }
-}
+.fight.layout-field:has(.foes > .fighter:nth-child(6)) { --plate: 60px; }
 @media (max-width: 600px), (max-width: 899px) and (orientation: landscape) {
-  /* A small likeness on a phone, so that three foes leave the hand its rows (OR-8306). */
-  .fight.layout-field { --plate: 30px; }
-  .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 30px; }
+  .fight.layout-field, .fight.layout-field:has(.foes > .fighter:nth-child(4)) { --plate: 60px; }
 }
-:root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 24px); min-height: calc(var(--plate) + 12px);
-  align-content: center; }
-:root .fight.layout-field .foes .fighter.faced .face { top: 6px; left: 8px; width: var(--plate); height: var(--plate); }
-/* The painting drawn whole in its plate, never enlarged past it: a beast's or a monster's square painting is the whole
-   creature, and the plate shows all of it (the owner, 3 December: the cards "cut the enemy portrait a bit strangely";
-   a scale of 1.15 at 50% 42% had cut the wolf's tail and feet and the banshee's crown). A person's portrait, taller than
-   its plate, is held at its face (FightStage.Face: the painting's own focus, across and down). */
+:root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 14px); min-height: var(--plate);
+  box-sizing: border-box; align-content: center; }
+:root .fight.layout-field .foes .fighter.faced > .face { inset: 0 auto 0 0; width: var(--plate); height: 100%; border: 0;
+  border-radius: 0; background: none; }
 :root .fight.layout-field .foes .fighter .face img { object-fit: cover; padding: 0; object-position: 50% 30%; }
+/* A blow lands on the picture, which gives under it and comes back: no colour, and the row does not move. */
+.fight.layout-field .foes .fighter.struck { animation: none; }
+.fight.layout-field .foes .fighter.struck .face img { animation: blow 420ms var(--ease) both; }
+@keyframes blow { 0% { transform: none; } 16% { transform: translate(5%, 2%) scale(1.14) rotate(-1.5deg); }
+  42% { transform: translate(-2%, 0) scale(1.05); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fight.layout-field .foes .fighter.struck .face img { animation: none; } }
 :root .fight.layout-field .foes .fighter .tags { display: none; }
 :root .fight.layout-field .foes .fighter .hp { margin: 4px 0 2px; }
 .fight.layout-field .beat .told { margin: 0 0 .35em; font-size: 15.5px; line-height: 1.45; color: var(--faint); }
@@ -488,18 +487,18 @@
      approximately 1/5-1/6 the height of the screen"). The left column, the frame's menu column's width, holds the head,
      the law, the company, the telling's heading, the telling (a fixed share of the stage, so that the rows under it
      never move), whose turn and the rows: cause over answer (OR-8024). The right is the field, whole: a row for each
-     foe, a share of the stage's height, less where more than four stand (--n), its likeness as tall as the row. */
+     foe, a share of the stage's height, less where more than four stand (--n), its likeness the row's whole height. */
   :root .fight.layout-field.fight { --cols: 1; --card-w: clamp(20rem, 32vw, 26rem); --n: 4;
-    --row: min(calc(var(--frame-h) / 5.5), calc((var(--frame-h) - var(--safe-t) - var(--safe-b) - 24px) / var(--n) - 6px));
-    --plate: calc(var(--row) - 16px);
+    --row: min(calc(var(--frame-h) / 5.5), calc((var(--frame-h) - var(--safe-t) - var(--safe-b) - 24px) / var(--n) - 3px));
+    --plate: calc(var(--row) * 1.1);
     /* The telling's share, all that is left once the hand's four rows, whose turn, the company and the head have theirs
        above the zone's foot (OR-8306); held, so that the rows never move. */
     --tell-h: clamp(4.5rem, calc(var(--frame-h) - var(--safe-b) - 37.5rem), 20rem);
     grid-template-rows: auto auto auto auto var(--tell-h) auto minmax(0, 1fr);
     grid-template-columns: minmax(calc(var(--safe-l) + var(--menu-rows)), 1fr) minmax(0, calc(var(--card-w) + var(--safe-r))); }
-  :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(4)) { --plate: calc(var(--row) - 16px); }
+  :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(4)) { --plate: calc(var(--row) * 1.1); }
   :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(5)) { --n: 5; }
-  :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(6)) { --n: 6; --plate: calc(var(--row) - 16px); }
+  :root .fight.layout-field.fight:has(.foes > .fighter:nth-child(6)) { --n: 6; --plate: calc(var(--row) * 1.1); }
   /* Ended, the hand is one row (the way on): the telling takes the room the hand's rows had, so that the last blows
      and how it ended stand in view together (the owner's playtest, 13 December, OR-8422). */
   :root .fight.layout-field.fight.ended { --tell-h: clamp(10rem, calc(var(--frame-h) - var(--safe-b) - 24rem), 30rem); }
@@ -513,14 +512,8 @@
   :root .fight.layout-field > .slot > .company { grid-row: 3; grid-template-columns: none; grid-auto-flow: column;
     grid-auto-columns: minmax(0, 13rem); gap: 0 14px; justify-content: start; }
   :root .fight.layout-field > .slot > .company::before { display: none; }
-  /* Each their name whole over their bar, the numbers at its right, so that four or five stand in one line. */
-  :root .fight.layout-field > .slot > .company .member { grid-template-columns: var(--mface) minmax(0, 1fr) auto;
-    --mface: 32px; column-gap: 8px; padding-right: 10px; }
-  :root .fight.layout-field > .slot > .company .who { display: contents; }
-  :root .fight.layout-field > .slot > .company .who b { grid-column: 2 / -1; font: 500 13.5px/1.3 var(--do);
-    color: var(--ivory); }
-  :root .fight.layout-field > .slot > .company .who .of { grid-column: 3; grid-row: 2; }
-  :root .fight.layout-field > .slot > .company .hp { grid-column: 2; grid-row: 2; margin-top: 0; }
+  /* Each their name whole over their bar, so that four or five stand in one line. */
+  :root .fight.layout-field > .slot > .company .member { --mface: 32px; column-gap: 8px; padding-right: 10px; }
   :root .fight.layout-field .telling > .telling-head { grid-row: 4; margin-top: 10px; }
   :root .fight.layout-field .telling > .beat { grid-row: 5; align-self: start; max-height: 100%; min-height: 0;
     overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 0; }
@@ -529,23 +522,34 @@
   :root .fight.layout-field .foes { align-items: start; }
   :root .fight.layout-field .foes > .fighter { width: 100%; max-width: var(--card-w); box-sizing: border-box;
     flex: 0 0 var(--row); min-height: 0; padding-top: 6px; padding-bottom: 6px; }
-  :root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 24px); min-height: 0; }
+  :root .fight.layout-field .foes .fighter.faced { padding-left: calc(var(--plate) + 16px); min-height: 0; }
   :root .fight.layout-field > .slot > :is(.turn, .moves) { grid-column: 1; justify-self: start; box-sizing: border-box;
     width: calc(var(--safe-l) + var(--menu-rows)); padding: 0 0 0 var(--safe-l); }
   :root .fight.layout-field > .slot > .turn { grid-row: 6; }
   :root .fight.layout-field > .slot > .moves { grid-row: 7; align-self: stretch; min-height: 0; overflow-y: auto; }
 }
-/* On a phone the foes close set (OR-8306, the lead: "three wolves should not take a third of a phone"): a small
-   likeness (--plate, below), the name and the bar on one line, what it means to do under them; the hand keeps the room
-   for its rows. */
+/* On a phone the foes close set (OR-8306, the lead: "three wolves should not take a third of a phone"): the name
+   and the bar on one line, what it means to do under them; the hand keeps the room for its rows. */
 @media (max-width: 600px) {
   :root .fight.layout-field .foes .fighter.faced.faced { display: flex; flex-wrap: wrap; align-items: center;
     column-gap: 10px; row-gap: 2px; }
-  :root .fight.layout-field .foes .fighter.faced > .n { flex: 0 1 auto; }
+  :root .fight.layout-field .foes .fighter.faced > .n { flex: 0 1 auto; margin: 0; }
   :root .fight.layout-field .foes .fighter.faced > .hp { flex: 1 1 40px; }
   :root .fight.layout-field .foes .fighter.faced > :is(.tags, .intent, .intent-held) { flex: 0 0 100%; }
   :root .fight.layout-field .foes .fighter.faced > :is(.tags:not(:has(.part)), .intent-held) { display: none; }
-  :root .fight.layout-field .foes { gap: 4px; }
+  :root .fight.layout-field .foes .fighter.faced.faced { height: 54px; min-height: 0;
+    padding: 4px 10px 4px calc(var(--plate) + 10px); }
+  /* Four or more stand two and two, so that six are in view over the hand: the bar alone says how hurt. */
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) { display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); --plate: 46px; }
+  :root .fight .foes:has(> .fighter:nth-child(4))::before { grid-column: 1 / -1; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .n { flex: 0 0 100%; font-size: 14px; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .n > .hurt { display: none; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .hp { flex: 0 0 100%; height: 5px; margin: 0; }
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .intent { margin: 0; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 18px; }
+  /* At whom alone: with what had run past half a phone's width ("venomous bite", cut across). */
+  :root .fight.layout-field .foes:has(> .fighter:nth-child(4)) > .fighter > .intent > .what { display: none; }
 }
 /* The company's line on the dark at every size, as the foes' cards are (one down, its name in the dim ink, had stood at
    4.46:1 over the bailey's painting at 820 by 1180, and at 3.9 on a phone). */
@@ -568,7 +572,6 @@
 /* A short stage (a laptop's 1366 by 650, six foes, the larger type): the foes' cards close set, so that six are in view
    at once, each still its name and how hurt, its bar and what it means to do. */
 @media (min-width: 900px) and (orientation: landscape) and (max-height: 780px) {
-  :root .fight.layout-field .foes { gap: 4px; }
   :root .fight.layout-field .foes .fighter { padding-top: 4px; padding-bottom: 4px; }
   :root .fight.layout-field .foes .fighter .hp { margin: 2px 0 1px; }
   /* Six in the larger type closer still: the sixth's intent had stood 3 px under the window's foot at 1366 by 650

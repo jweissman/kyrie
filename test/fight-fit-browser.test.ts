@@ -76,8 +76,11 @@ describe('a fight that fits its window', () => {
       const at = `${width}x${height}${size === 'normal' ? '' : ` ${size}`}`;
       // On a phone the field scrolls: what is past its fold is not cut (its fade says it goes on).
       faults.push(...(await FightFit.faults(page, width >= 900)).map(f => `${at}: ${f}`));
-      if (width < 900 || size !== 'normal') { return; }
+      faults.push(...(await FightFit.pictures(page)).map(f => `${at}: ${f}`));
+      if (size !== 'normal') { return; }
+      // Every foe in view as first drawn, on a phone as on a desk (OR-11132): six stand two and two over the hand.
       faults.push(...(await FightFit.scrolled(page)).map(f => `${at}: ${f}`));
+      if (width < 900) { return; }
       const sizes = await FightFit.sizes(page), gap = await FightFit.gap(page);
       if (sizes.length !== 1) { faults.push(`${at}: cards of ${sizes.length} sizes (${sizes.join(' ')})`); }
       if (gap > 72) { faults.push(`${at}: ${gap} px of the field's track past its cards`); }
