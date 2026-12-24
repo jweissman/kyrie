@@ -40,8 +40,7 @@ Perk condemned "Condemned" major trade-off glyph curse offered at creation
 // trait in the big eco matrix"), offered only to one whose word for it stands in the upper half of its scale: a word of
 // four or more, or, for the six a quality's score says (might is strength's, presence charisma's), that quality at
 // fourteen or more. One of the three perks a level offers is such a one, where the person has one (Advancement). Each
-// is said by what it lets them do; what it adds beside is said by its row. Twenty-two stand so far; the rest wait on two
-// effects of their own.
+// is said by what it lets them do; what it adds beside is said by its row.
 Perk ox_shouldered "Ox-Shouldered" minor boost offered when level >= 2 and strength >= 14
   says "You can force open with your bare hands what others would take a crowbar to." {
   Teach brawn. Raise strength by 1.
@@ -86,7 +85,7 @@ Perk smooth_it_over "Smooth It Over" minor rule offered when level >= 2 and soph
   says "You can make your peace with somebody who will not deal with you, once each." { }
 Perk word_carries "Word Carries" minor rule offered when level >= 2 and sway >= 4
   says "A band talked round lets you by from then on, and not for a day alone." { }
-Perk challenge "Challenge" major rule glyph brave offered when level >= 2 and valor >= 4
+Perk dares_a_bout "Challenge" major rule glyph brave offered when level >= 2 and valor >= 4
   says "You can dare a band to a bout, which is over at the first fall and kills nobody." { }
 Perk good_for_it "Good for It" minor rule offered when level >= 2 and integrity >= 4
   says "You can have a bed at an inn on your word, and pay for it when you are next there." { }
@@ -96,6 +95,17 @@ Perk good_company "Good Company" minor rule offered when level >= 2 and warmth >
   says "You can ask people along without paying them a hire." { }
 Perk asks_again "Asks Again" minor rule offered when level >= 2 and resolve >= 4
   says "You can ask once more when a band or a trader has refused you." { }
+
+// Those that are their holder's own, in a fight: a technique granted, or a one thrown again (in a check too). Not
+// offered to one whose calling has the technique, or will have it at a level to come (TraitPerks.adds).
+Perk second_breath "Second Wind" minor grant offered when level >= 2 and vigor >= 4
+  says "You can get some health back in a fight, once between rests." { Grant second_wind. }
+Perk sharp_tongue "Sharp Tongue" minor grant offered when level >= 2 and wit >= 4
+  says "You can goad a foe and draw all their blows, unless they keep their temper." { Grant taunt. }
+Perk sits_it_out "Long Breath" minor grant offered when level >= 2 and philosophy >= 4
+  says "You can sit out three turns of a fight to get health back, as often as it takes." { Grant long_breath. }
+Perk lands_on_their_feet "Lands on Their Feet" minor rule offered when level >= 2 and disposition >= 4
+  says "You can roll a 1 over again, in a fight or out of it." { Reroll ones. }
 
 // A trade-off for each: a quality lowered for more elsewhere, both halves said before it is taken. Those of the
 // design's §4 the rules can carry now (Unlettered Cunning, Single Mind, Head in the Clouds); the rest the design's

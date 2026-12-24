@@ -94,6 +94,15 @@ Feature: Perks that make possible what was impossible
     In: Character › A trait's perk
     Test: is offered by the word on its taker's page, which the page says, first of the level's perks
 
+  Scenario: A perk for each trait of the persona, offered to whoever has it
+    Spec: test/small/trait-perks.test.ts
+    In: a perk for a trait
+    Test: is one for each of the persona's twenty-six words, and each gives something to do or to notice
+    Sources: DR-394; the owner, 28 December ("give a perk for each personality trait in the big eco matrix",
+      asks/2026-12-28-perk-for-each-trait.md). Read from the condition a perk is offered on (data/rules/perks.mercy);
+      thirteen by a skill or a check, nine by a rule of the world that asks who holds it (core.kyr's holdsPerk), four by
+      a technique granted or a one thrown again (OR-11094)
+
   Scenario: a trait's perk is offered only by a word in the upper half of its scale
     Spec: test/small/trait-perks.test.ts
     In: a perk for a trait
@@ -118,6 +127,16 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/perks-read.test.ts
     In: the perks the rules read
     Test: are each declared as the rules name them, and each without an effect of its own is one of them
+
+  Scenario: a perk grants a technique its taker's calling never had, and it can be used in a fight
+    Spec: test/small/perks-in-a-fight.test.ts
+    In: a perk that is its holder's own
+    Test: grants a technique their calling never had: each can be used in a fight by one who holds it, by no one else
+
+  Scenario: a natural 1 is thrown again by one who holds the perk for it
+    Spec: test/small/perks-in-a-fight.test.ts
+    In: a perk that is its holder's own
+    Test: Lands on Their Feet throws a one again, in a check
 
   Scenario: every perk declared in Mercy changes what its holder can do
     Spec: test/small/perk-forms.test.ts
@@ -195,25 +214,13 @@ Feature: Perks that make possible what was impossible
       a fake bonus; a fragment spec for owl, otter, mole, crow and hedgehog; the perk map counting the family
     When: M22-beta, World
 
-  @OR-11094 @P2 @requirement
-  Scenario: A perk for each trait of the persona, offered to whoever has it
-    Wanted: A perk for each of the persona's twenty-six traits (verve to justice: src/ports/persona.ts), offered only to
-      one whose own word stands in the scale's upper half, the offer saying the word it comes from; each giving
-      something to do or to notice on what the rules hold already, never a small bonus alone; one that must wait for a
-      seam named as waiting | the owner, 28 December (asks/2026-12-28-perk-for-each-trait.md; DR-394)
-    Status: open (28 Dec): twenty-two of the twenty-six stand; vigor, disposition, wit and philosophy wait on two
-      effects of Mercy's (an ability granted, a natural 1 thrown again)
-    How: the persona's measure read by the Perk form's `offered when`; the effects from the perk map; two lives of one
-      calling and different words offered different perks, on a fragment
-    When: M22-beta, Game
-
   @OR-11095 @P2 @requirement
   Scenario: A standing trait for each of the sixteen archetypes
     Wanted: Each of the sixteen roles, by the four temperaments (champion, healer, teacher, counselor; inventor,
       architect, fieldmarshal, mastermind; performer, composer, persuader, crafter; provider, protector, supervisor,
       inspector), one trait held from the start and drawn with the person, read in the people met as in the player's
       own | the owner, 28 December ("We could also have traits for the archetypes"; DR-394)
-    Status: open (28 Dec): after OR-11094
+    Status: open (28 Dec)
     How: the role a world fact of the person beside the persona's words; the town natures' temperament the same fact
     When: M22-beta, Game
 

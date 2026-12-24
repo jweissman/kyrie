@@ -211,7 +211,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // act for a room and the place beyond it, whoever stands there and by whichever ways (two had been two acts of the
   // same words, and the engine refused to draw the page: the reference loop).
   Action steal_by(actor: group, origin: place, thruroom: place, farside: place) "Steal through {thruroom} to {farside}" {
-    Description "One who moves quietly takes the company through, keeping to the dark, and on by the far way. Seen, there is a fight.".
+    Description "One who moves quietly takes the company through in the dark, and on by the far way. Seen, there is a fight.".
     Requires able(actor) and company(actor) and at(actor, origin) and capable(actor, stealth) and mobile(actor)
       and connects(?in, origin, thruroom) and passable(?in, actor) and equippedInto(actor, ?in, thruroom)
       and at(?b, thruroom) and able(?b) and temperament(?b, temper_savage) and not tolerates(?b, actor)
@@ -321,10 +321,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // where that never fails either, in place of the asking.
   Query paysFirst(c: group, g: group) means companyHolds(c, purse_first) and tribute(g) == 0
     and quantity(c, gold) >= count(memberOf(?m, g)) * 10.
-  Query daresNotLies(c: group) means companyHolds(c, challenge) and not companyHolds(c, believed).
-  Query daresNotWarns(c: group) means companyHolds(c, challenge) and companyHolds(c, believed)
+  Query daresNotLies(c: group) means companyHolds(c, dares_a_bout) and not companyHolds(c, believed).
+  Query daresNotWarns(c: group) means companyHolds(c, dares_a_bout) and companyHolds(c, believed)
     and not companyHolds(c, the_laws_voice).
-  Query daresNotAsks(c: group) means companyHolds(c, challenge) and companyHolds(c, believed)
+  Query daresNotAsks(c: group) means companyHolds(c, dares_a_bout) and companyHolds(c, believed)
     and companyHolds(c, the_laws_voice).
   Action talk_round(actor: group, hearers: group, site: place) "Ask {hearers} to let you by" before hearers {
     Time 3 minutes.
@@ -347,14 +347,14 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       Set patience(hearers) to watch(clock) + 2 - min(max(patience(hearers), watch(clock)) - watch(clock), 1)
         * (watch(clock) + 2 - patience(hearers)). }
     Result "You talk it over with {hearers}, and in the end you are let be.".
-    Otherwise "You talk it over with {hearers}, and get nowhere. You have not done asking."
+    Otherwise "{hearers} will not have it. You have not done asking."
       when askedAgain(hearers, actor) and not spokenTo(hearers, actor).
     Otherwise "You talk it over with {hearers}, and get nowhere: there will be no more patience for you here.".
   }
   // Paid, a band gives its word as one talked round does, and no one has to be persuaded: ten coin for each of them.
   Action pay_way(actor: group, hearers: group, site: place) "Pay {hearers} to let you by" before hearers {
     Time 2 minutes.
-    Description "Ten coin for each of them, and they let you be. No one has to be talked round.".
+    Description "Ten coin for each of them, and they let you be.".
     Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and paysFirst(actor, hearers).
@@ -363,7 +363,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).
       Assert admits(hearers, actor).
       If not companyHolds(actor, word_carries), Set admittedUntil(hearers, actor) to watch(clock) + 144. }
-    Result "You count the coin out where {hearers} can see it, and the way is yours.".
+    Result "You count the coin out, and the way is yours.".
   }
   // A band dared to a bout (Challenge) takes it up, and fights as one does that yields (conflict.kyr): it is over at
   // the first fall, and whoever fell gets up. Once it is over the band is as it was, should it come to blows again,
@@ -371,13 +371,13 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Relation dared(group, group).
   Action dare(actor: group, hearers: group, site: place) "Dare {hearers} to a bout" before hearers {
     Time 1 minute.
-    Description "They take it up at once. It is over at the first fall, and nobody dies of it.".
+    Description "Over at the first fall, and nobody dies of it.".
     Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
-      and not routed(hearers) and not spokenTo(hearers, actor) and not yields(hearers) and companyHolds(actor, challenge).
+      and not routed(hearers) and not spokenTo(hearers, actor) and not yields(hearers) and companyHolds(actor, dares_a_bout).
     On success { Assert spokenTo(hearers, actor). Assert dared(hearers, actor). Assert yields(hearers).
       Assert assails(hearers, actor). }
-    Result "You dare {hearers} to settle it with a bout, first fall to end it, and the dare is taken.".
+    Result "You dare {hearers} to a bout, first fall to end it, and they take the dare.".
   }
   Rule bout_over when dared(?g, ?c) and (routed(?g) or yielded(?c, ?g) or not able(?g)) {
     Retract dared(?g, ?c). Retract yields(?g).

@@ -256,7 +256,7 @@ Module belongings "What the company carries" {
   }
   Action give(actor: group, gift: item, form: itemkind, carrier: member, recipient: group, site: place) "Give {gift} to {recipient}" {
     Time 1 minute.
-    Description "Hand it to someone who has asked for it, or will take it. What they do with it is theirs to decide.".
+    Description "Hand it to someone who will take it. What they do with it is theirs to decide.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
       and wants(recipient, form) and not valuable(form).
@@ -268,7 +268,7 @@ Module belongings "What the company carries" {
   // handed over on one touch).
   Action give_valuable(actor: group, gift: item, form: itemkind, carrier: member, recipient: group, site: place) "Give {gift} to {recipient}" {
     Time 1 minute.
-    Description "Hand it to someone who has asked for it, or will take it. What they do with it is theirs to decide.".
+    Description "Hand it to someone who will take it. What they do with it is theirs to decide.".
     Grave "Once it is given it is theirs, and you will not have it back.".
     Requires able(actor) and at(actor, site) and able(recipient) and at(recipient, site) and distinct(actor, recipient)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(gift, carrier) and itemKind(gift, form)
@@ -312,7 +312,7 @@ Module belongings "What the company carries" {
   }
   Action sell_ware(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, trade: tradeclass, site: place) "Sell {ware} to {buyer}" {
     Time 3 minutes.
-    Description "Someone of the trade buys back what they deal in, at half what it is worth, if they have the coin.".
+    Description "Someone of the trade buys the goods they deal in at half their worth, if they have the coin.".
     Requires able(actor) and at(actor, site) and able(buyer) and at(buyer, site) and distinct(actor, buyer)
       and memberOf(carrier, actor) and awake(carrier) and ownedItem(ware, carrier) and itemKind(ware, form)
       and dealsIn(buyer, trade) and tradeOf(form, trade) and not valuable(form) and dealerPays(form) >= 1
@@ -377,7 +377,7 @@ Module belongings "What the company carries" {
     Requires not earned(actor, the_map) and not mapHad(actor) and able(actor) and company(actor) and at(actor, site)
       and able(maker) and at(maker, site) and drawsMaps(maker) and distinct(actor, maker) and quantity(actor, gold) >= 5.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Give map to actor. Assert mapHad(actor). }
-    Result "{maker} unrolls a sheet across the table and inks in the roads and the landmarks while you watch, then rolls it up and ties it for you.".
+    Result "{maker} inks the roads and the landmarks onto a sheet while you watch, then rolls it up for you.".
   }
   // Copied out where books are kept (a library: what has stood in one has the encyclopedia too).
   Action copy_map(actor: group, site: place) "Copy out the map of the country kept here" {
@@ -386,6 +386,6 @@ Module belongings "What the company carries" {
     Requires not earned(actor, the_map) and not mapHad(actor) and able(actor) and company(actor) and at(actor, site)
       and library(site) and not benighted(actor).
     On success { Give map to actor. Assert mapHad(actor). }
-    Result "You spend an hour over the map kept among the books, and trace its roads and landmarks onto a sheet of your own.".
+    Result "You spend an hour over the map among the books, and trace its roads and landmarks for yourself.".
   }
 }

@@ -98,13 +98,7 @@ export class CreatureFacts {
       if (scope.has.has('swappable')) { changes.push(...this.swaps(world, members, scope.references, scope.abilityIds)); }
       if (scope.has.has('learnable')) { changes.push(...this.lessons(world, members, scope.references)); }
       if (scope.has.has('featOpen')) { changes.push(...this.feats(world, members, scope.references)); }
-      if (scope.has.has('perkOpen')) {
-        changes.push(...this.choices(world, 'perkOpen', members.map(c => [scope.references.get(c.id)!,
-          DeclaredChoices.of(world.module, 'perk', Advancement.perks(c, PersonaFacts.company(world, actor.id, members)))])));
-      }
-      if (actor.player && scope.has.has('holdsPerk')) {
-        changes.push(...this.choices(world, 'holdsPerk', DeclaredChoices.perks(world.module, members, scope.references)));
-      }
+      changes.push(...this.perks(world, actor, members, scope));
       if (scope.has.has('skillOpen')) { changes.push(...this.schooling(world, members, scope)); }
       if (scope.has.has('temperament')) { changes.push(...this.temperament(world, actor.id, members, scope.catalog)); }
     }
@@ -228,6 +222,13 @@ export class CreatureFacts {
     return Earned.now(world, actor.id, { learning: this.done(members).has('learning'), mapped, level, perks })
       .map(s => ({ kind: 'assert' as const, call: ModuleWriter.call('earned', actor.id, s) }));
   }
+  // The perks each could take now, and those each of the player's company has.
+  private static perks(world: World, actor: CampaignActor, members: Creature[], scope: Scope): Change[] {
+    const { has, references } = scope, company = PersonaFacts.company(world, actor.id, members);
+    return [...has.has('perkOpen') ? this.choices(world, 'perkOpen', members.map(c => [references.get(c.id)!,
+      DeclaredChoices.of(world.module, 'perk', Advancement.perks(c, company))])) : [],
+    ...actor.player && has.has('holdsPerk')
+      ? this.choices(world, 'holdsPerk', DeclaredChoices.perks(world.module, members, references)) : []]; }
   // Who of the player's company is a companion: everyone but the one who plays (the first); one who has left is not.
   private static companions(world: World, members: Creature[], scope: Scope): Change[] {
     const refs = members.map(c => scope.references.get(c.id)).filter((r): r is string => !!r);

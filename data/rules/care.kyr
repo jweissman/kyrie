@@ -40,7 +40,7 @@ Module care "Rest, mending and lessons" {
   Goal false.
   Action field_spell(actor: group, caster: member, technique: ability, recipient: member, site: place) "Have {caster} use {technique} on {recipient}" {
     Time 2 minutes.
-    Description "A healing, a cleansing or a ward, or a raising of one of the company who has died, used between fights, for its usual cost in mana.".
+    Description "A healing, a cleansing, a ward, or a raising of a companion who has died, for its usual cost in mana.".
     Requires able(actor) and at(actor, site) and memberOf(caster, actor) and memberOf(recipient, actor)
       and fieldUsable(technique) and awake(caster) and (awake(recipient) or slain(recipient)) and canCast(caster, technique)
       and treatable(recipient, technique).
@@ -71,44 +71,44 @@ Module care "Rest, mending and lessons" {
     Result "{caster} spends an hour over {incoming}.".
   }
   Action raise_quality(actor: group, member: member, quality: quality) "Have {member} raise {quality}" {
-    Description "Each level gained gives a companion one development: a point of a quality, or a skill their calling teaches. Strength lands blows and Dexterity turns them; Constitution adds hit points at the next level; Intelligence, Wisdom or Charisma feeds a caster's spells and what they can be talked or taught into.".
+    Description "One for each level gained: a point of a quality, or a skill their calling teaches. Strength lands blows, Dexterity turns them, and Constitution adds hit points at the next level. Intelligence, Wisdom or Charisma feeds a caster's spells.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and improvable(member).
     Resolve improve(member, quality).
     Result "{member} grows in {quality}.".
   }
   Action learn_skill(actor: group, member: member, skill: capability) "Have {member} take up {skill}" {
-    Description "Each level gained gives a companion one development: a point of a quality, or a skill their calling teaches. A skill opens what it is for (a lock picked, a wound bound, a lie told) and counts as trained in every check that rests on it.".
+    Description "One for each level gained: a point of a quality, or a skill their calling teaches. A skill opens what it is for (a lock picked, a wound bound, a lie told) and helps every check that rests on it.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and skillOpen(member, skill).
     Resolve school(member, skill).
     Result "{member} takes up {skill}.".
   }
   Action learn_spell(actor: group, member: member, spell: ability) "Have {member} learn {spell}" {
-    Description "Each level gained lets a caster add a spell of their tradition, of a level they can cast, to what they know. It can be prepared from then on.".
+    Description "One for each level gained: a spell of their tradition, of a level they can cast, to be prepared from then on.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and learnable(member, spell).
     Resolve learn(member, spell).
     Result "{member} learns {spell}.".
   }
   Action take_feat(actor: group, member: member, choice: feat) "Have {member} take up {choice}" {
-    Description "At the fifth, tenth and fifteenth levels a companion takes up one of their calling's feats. Some rule others out: a knight is no barbarian.".
+    Description "One of their calling's feats, at the fifth, tenth and fifteenth levels. Some rule others out: a knight is no barbarian.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and featOpen(member, choice).
     Resolve feat(member, choice).
     Result "{member} takes up {choice}.".
   }
   Action take_perk(actor: group, member: member, choice: perk) "Have {member} take {choice}" {
-    Description "Each level gained gives a companion a perk: one of a few, by who they are and where they began.".
+    Description "One for each level gained, by who they are and where they began.".
     Requires able(actor) and memberOf(member, actor) and awake(member) and perkOpen(member, choice).
     Resolve perk(member, choice).
     Result "{member} takes {choice}.".
   }
   // The dead the company cannot have raised it lays to rest, and goes on without them.
   Action bury_companion(actor: group, lost: member, site: place) "Lay {lost} to rest" {
-    Description "A grave dug and words said over it: an hour. They leave the company, and what they carried goes with them.".
+    Description "An hour, a grave and words said over it. What they carried goes with them.".
     Requires able(actor) and at(actor, site) and memberOf(lost, actor) and slain(lost) and not indoors(site).
     Time 6. Resolve inter(lost).
     Result "You dig a grave for {lost} and lay them in it, and say what can be said over them. Then you go on without them.".
   }
   Action rest(actor: group, site: place) "Rest and recover at {site}" {
-    Description "Six hours and a ration, somewhere safe. The living get their strength and mana back, and bleeding is stopped; poison is not mended. Whoever has fallen comes round if bound, or may die (a d20 and their Constitution against 10). The world does not wait while you sleep.".
+    Description "Six hours and a ration. The living get their strength and mana back, and bleeding is stopped; poison is not mended. Whoever has fallen comes round if bound, or may die (a d20 and their Constitution against 10).".
     Requires able(actor) and at(actor, site) and restful(site) and quantity(actor, rations) >= 1.
     Time 36. Resolve recover(actor). Interrupted when threatened(actor).
     // Asleep while it lasts: what happens to a company awake in those hours is neither done to it nor told it on

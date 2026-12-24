@@ -10,9 +10,10 @@ type Node = ohm.Node;
 export type PerkKind = 'boost' | 'trade-off' | 'rule' | 'grant' | 'lens';
 // A tier is a budget, not a strength (the perk design, perkdesign-1201 §1): a major and above has a glyph.
 export type PerkTier = 'micro' | 'minor' | 'major' | 'legendary' | 'legend';
-export type PerkVerb = 'teach' | 'prove' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks' | 'saves' | 'quality';
-// One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour), and
-// by how much, signed (Lower is negative).
+export type PerkVerb = 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks'
+  | 'saves' | 'quality';
+// One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour, an
+// ability granted), and by how much, signed (Lower is negative). A natural 1 thrown again touches nothing named.
 export interface PerkEffect { verb: PerkVerb; target?: string; by?: number }
 export interface PerkCondition {
   kind: 'level' | 'calling' | 'profession' | 'terrain' | 'holding' | 'quality';
@@ -101,8 +102,8 @@ export class MercyPerks {
   }
   private static effect(this: void, node: Node): PerkEffect {
     const alt = node.children[0]!, verb = alt.ctorName.replace('PerkEffect_', '') as PerkVerb, parts = alt.children;
-    if (verb === 'teach') { return { verb, target: parts[1]!.sourceString }; }
-    if (verb === 'prove') { return { verb, target: parts[1]!.sourceString }; }
+    if (verb === 'reroll') { return { verb }; }
+    if (verb === 'teach' || verb === 'prove' || verb === 'grant') { return { verb, target: parts[1]!.sourceString }; }
     const sign = parts[0]!.sourceString === 'Lower' ? -1 : 1;
     const by = sign * Number(parts.find(p => p.ctorName === 'integer')!.sourceString);
     if (verb === 'initiative' || verb === 'search') { return { verb, by }; }

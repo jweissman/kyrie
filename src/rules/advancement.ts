@@ -207,8 +207,14 @@ export class Advancement {
   // Takes a perk with a level's choice of one: the trait, held from then on.
   static perk(creature: Creature, id: string, company?: CompanyWords) {
     if (!this.perks(creature, company).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }
-    creature.traits = [...creature.traits ?? [], id];
+    this.held(creature, id);
     creature.state.advances!.perks!--;
+  }
+  // Holds a trait from now on, and the abilities it grants (a feat's, a perk's).
+  private static held(creature: Creature, id: string) {
+    creature.traits = [...creature.traits ?? [], id];
+    creature.base.abilities = [...new Set([...creature.base.abilities, ...(Traits.of(id)!.grants?.abilities ?? [])
+      .filter(a => Creation.executable(a))])];
   }
   // Given a perk for a deed (Resolve bestow: a companion's paragon quest done, OR-7452), no level's choice spent; one
   // already held, or a member senseless, is given nothing. The perk is named as the module that gives it names it,
@@ -216,15 +222,13 @@ export class Advancement {
   static bestow(creature: Creature, named: string): boolean {
     const id = Traits.of(named) ? named : named.replace(/^\w*?__/, '');
     if (creature.state.hp === 0 || creature.traits?.includes(id) || Traits.of(id)?.category !== 'perk') { return false; }
-    creature.traits = [...creature.traits ?? [], id];
+    this.held(creature, id);
     return true;
   }
   // Takes a feat: the trait, and the abilities it grants.
   static feat(creature: Creature, id: string) {
     if (!this.feats(creature).includes(id)) { throw new Error(`${creature.id} cannot take ${id}`); }
-    creature.traits = [...creature.traits ?? [], id];
-    creature.base.abilities = [...new Set([...creature.base.abilities, ...(Traits.of(id)!.grants?.abilities ?? [])
-      .filter(a => Creation.executable(a))])];
+    this.held(creature, id);
     creature.state.advances!.feats!--;
   }
   // The skills a member could take up with a development: those their calling teaches (Callings.table()' `learns`)

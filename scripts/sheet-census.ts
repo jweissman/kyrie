@@ -127,7 +127,7 @@ export class SheetCensus {
     'Spell damage': /^mod:bonusSpellDamage$/, Healing: /^mod:bonusHealing$/, 'To evade': /^mod:evasion$/,
     'Turns aside': /^mod:resist$/,
     'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/,
-    'To find what is hidden': /^(search|score:wisdom)$/, 'Out of reach': /^mod:untargetable$/ };
+    'To find what is hidden': /^(search|score:wisdom)$/, 'Rolls again': /^mod:rerollNaturalOnes$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.
   private static wear(c: Creature, id: string): Creature {
