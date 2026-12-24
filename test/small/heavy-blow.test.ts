@@ -105,7 +105,8 @@ describe('a heavy blow', () => {
       const hand = FightHand.of(ChoiceList.combat(screen), false), rows = hand.levels[FightHand.top]![0]!.rows;
       expect(rows.length).toBeLessThanOrEqual(4);
       const answer = rows.find(r => r.stake && !/melee|ranged/.test(r.id));
-      if (gathered(b).length && does(b, 'defend')) { expect(answer?.stake).toMatch(/^turns its .* aside$/); risen++; }
+      if (gathered(b).length && does(b, 'defend')) { expect([answer?.stake, answer?.stakeBrief])
+        .toEqual([expect.stringMatching(/^turns its .* aside$/), 'turns it aside']); risen++; }
       if (!gathered(b).length) { expect(rows.filter(r => r.stake)).toEqual([]); quiet++; }
     };
     for (const seed of seeds.slice(0, 6)) { play(fight('zombie', 2, seed), best, seen); }

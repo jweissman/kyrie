@@ -27,7 +27,8 @@ export interface Choice {
   // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
   alone?: string; apart?: string;
   // In a fight, what it does to a heavy blow gathered against the company, said on its row (FightStakes).
-  stake?: string;
+  // stakeBrief: in few words, for a row with no room for the whole.
+  stake?: string; stakeBrief?: string;
   // What it is done in place of (see Act.instead).
   instead?: string; versus?: string;
   // One question standing for many it folds (see Act.folds).
@@ -430,8 +431,8 @@ export class ChoiceList {
     const ends = ({ flee: 'ends the fight for all', demand: 'ends the fight if they yield' } as Record<string, string>)[a.id];
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
-    const note = [a.turns, cost, a.gist, scope].filter(Boolean).join(' · '), stake = FightStakes.of(a);
-    const base = { id: `ability:${a.id}`, ...stake ? { stake } : {}, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
+    const note = [a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
+    const base = { id: `ability:${a.id}`, ...FightStakes.row(a), label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([a.id]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const fighters = [...c.foes, ...c.allies];

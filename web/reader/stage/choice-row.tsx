@@ -21,7 +21,8 @@ export type Plain = 'neutral' | 'chosen' | 'blow' | 'every' | 'knowing';
 export interface RowParts {
   // Its indicator: an opportunity's, made only of the glance's witnesses (Attest); or a plain kind; or none.
   indicator?: Attested; plain?: Plain;
-  label: ReactNode; aside?: ReactNode; number?: number; extra?: ReactNode;
+  // brief: its aside in few words, where the row has no room for the whole.
+  label: ReactNode; aside?: ReactNode; brief?: string; number?: number; extra?: ReactNode;
   // An emblem drawn in ink beside its words, right of them (a spell's school: see Glyphs), never a tone and never in
   // the label (DR-252, OR-8547).
   glyph?: string;
@@ -48,7 +49,7 @@ export class ChoiceRow {
   // row with none, an arrow at its left instead, had been drawn beside the menu).
   // No number is drawn (the Spectrum's lesson, OR-2555: the numbers had been the loudest thing in the menu, louder
   // than the colour): the indicator is the row's one mark, and its key stays an unseen shortcut, said in Help.
-  static Parts({ indicator, plain, label, aside, extra, glyph, look, more, figure }: RowParts) {
+  static Parts({ indicator, plain, label, aside, brief, extra, glyph, look, more, figure }: RowParts) {
     const fill = indicator?.tone ? `var(--tone-${indicator.tone})` : ChoiceRow.plains[plain ?? 'neutral'];
     return <>
       <i className={`prism-bar row-mark${!indicator?.tone && (plain ?? 'neutral') === 'neutral' ? ' neutral' : ''}`}
@@ -64,7 +65,7 @@ export class ChoiceRow {
         {figure ? <Figures.View figure={figure} size="icon" className="row-figure" />
           : glyph && <Glyphs.View id={glyph} className="row-glyph" />}
         {indicator?.companion && <Glyphs.View id="companion" className="led-icon" label="could join you" />}</span>}
-      {aside && <RowAside.View>{aside}</RowAside.View>}
+      {aside && <RowAside.View brief={brief}>{aside}</RowAside.View>}
       {extra}
       {more}
     </>;
@@ -78,7 +79,7 @@ export class ChoiceRow {
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint } : {}} glyph={parts.glyph ?? choice.emblem}
+      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint, brief: '' } : {}} glyph={parts.glyph ?? choice.emblem}
         {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.
