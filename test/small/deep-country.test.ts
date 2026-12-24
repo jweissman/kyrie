@@ -64,6 +64,17 @@ describe('the first dungeon\'s own country', () => {
       expect([art, bands > 0, led > 0]).toEqual([art, true, true]);
     }
   });
+  // A room is called the same in every world: drawn by its id alone, the same rooms had held the country's beast in all
+  // of them and the rest in none.
+  it('lets the country lead one room in one world and not in another', () => {
+    const odds = DeepCountries.odds.elite;
+    const snow = DeepCountries.dress(DeepPurposes.of('bone')!, 'frost'), tiger = DeepCountries.table.elites.frost![0]!;
+    const own = { id: 'ud_barrow_chamber_dwellers', level: 3, elite: true, group: { ...tiger, species: 'rat' } };
+    const led = keys.map(key => DeepCountries.band(own, snow, key).group).filter(g => g !== own.group);
+    expect(led.length / keys.length).toBeGreaterThan(odds / 2);
+    expect(led.length / keys.length).toBeLessThan((1 + odds) / 2);
+    expect(new Set(led.map(kind)).size).toBeGreaterThan(1);
+  });
   it('scales generated trap DC tiers with depth', () => {
     for (const purpose of DeepPurposes.order) {
       for (const plan of plans(DeepPurposes.of(purpose)!)) {

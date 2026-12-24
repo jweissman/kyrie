@@ -47,10 +47,11 @@ export class DeepPacing {
   // could pay it only by selling its own gear.
   static readonly purse = 4;
   static plan(purpose: DeepPurpose, layout: DeepLayout, key: string): DeepContent[] {
-    return layout.levels.flatMap(level => this.level({ purpose, layout, level }, new Draw(`${key}:pace:${level.index}`)));
+    return layout.levels.flatMap(level => this.level({ purpose, layout, level, key }, new Draw(`${key}:pace:${level.index}`)));
   }
-  private static level(at: { purpose: DeepPurpose; layout: DeepLayout; level: DeepLevel }, draw: Draw): DeepContent[] {
-    const { purpose, layout, level } = at, order = this.order(layout, level);
+  private static level(at: { purpose: DeepPurpose; layout: DeepLayout; level: DeepLevel; key: string },
+    draw: Draw): DeepContent[] {
+    const { purpose, layout, level, key } = at, order = this.order(layout, level);
     const sequence = draw.pick(this.tables.sequences[draw.pick(this.flavors)]!);
     const groups = draw.shuffle(this.groups(purpose.dwellers, level.index));
     const elites = draw.shuffle(this.groups(purpose.elites ?? purpose.dwellers, level.index));
@@ -74,12 +75,12 @@ export class DeepPacing {
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index,
           i: feet.has(room.id) ? 0 : i }, !!odds.challenging, new Draw(`${room.id}:dwellers`));
         // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
-        if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose); }
+        if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose, key); }
         stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
         // Below the first level, a party of the canon's creatures in place of the deep's own; but a leader of the
         // second level the country's own, one time in two, as the deep's leader drawn (DeepCountries.leader, OR-8901).
         if (level.index > 0) {
-          const led = level.index === 1 ? DeepCountries.leader(content.dwellers, purpose) : content.dwellers;
+          const led = level.index === 1 ? DeepCountries.leader(content.dwellers, purpose, key) : content.dwellers;
           content.dwellers = led !== content.dwellers ? led : this.composed(content.dwellers, purpose);
         }
       }

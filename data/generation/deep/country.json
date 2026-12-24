@@ -154,6 +154,13 @@
         "label": "the snow tiger",
         "role": "a white tiger that lairs in the first hall, out of the wind",
         "temperament": "territorial"
+      },
+      {
+        "species": "leopard",
+        "count": 1,
+        "label": "the leopard",
+        "role": "a leopard come in out of the snow, that lies on a ledge above the first hall",
+        "temperament": "territorial"
       }
     ],
     "hills": [
