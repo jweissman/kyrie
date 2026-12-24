@@ -6,17 +6,13 @@ import { Wounded } from '../support/wounded';
 // Where the mill's page leads, played on the mill alone (MillAlone): the gold on the act that serves the aim, plain
 // where that act could be lost, and no plan made by a way that Morrow shuts.
 describe('where the mill leads', () => {
-  // A plan heard and not led is the first fault a player meets (the lead, 28 December).
-  it('leads into Wenna\'s plan once she has told it', async () => {
+  // A plan heard and not led is the first fault a player meets (the lead, 28 December). And the step at Kell's ladder
+  // can be lost, so no gold is on it; the page had said nothing there bore on the aim (OR-11083).
+  it('leads into Wenna\'s plan once told, and says the step at the ladder is its aim\'s way at a risk', async () => {
     const t = await MillAlone.lit();
     await t.play('Say nothing', 'Tell him to find it himself', 'Ask Wenna how to get out');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/^Bank the fire/)]);
-  });
-  // The step at Kell's ladder can be lost, so no gold is on it; the page had said nothing there bore on the aim
-  // (OR-11083).
-  it('says the step at the ladder is its aim\'s way at a risk, and draws no gold on it', async () => {
-    const t = await MillAlone.lit();
-    await t.play('Say nothing', 'Tell him to find it himself', 'Ask Wenna how to get out', 'Bank the fire');
+    await t.play('Bank the fire');
     expect([t.gold, t.leaf.glance!.continuance]).toEqual([[], expect.objectContaining({ kind: 'led',
       said: 'Take Kell as he steps off the ladder: your aim\'s way, at a risk.' })]);
   });

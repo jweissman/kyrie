@@ -389,9 +389,9 @@ Feature: Openings
     Status: open (28 Dec): built (pit-1228) and played headlessly by its builder to each of its endings; it waits on a
       cold player's account of it. Eight rooms, two ways into most, tied by the water; Morrow at the grate by the second
       act, on his own talk page; his round to hide from; the roped steps and the drain; Wenna and Aled in either order.
-      Its proof: test/small/mill-morrow, mill-round, mill-water, mill-endings, mill-colours, mill-page-words, and every
-      state walked, which is the night's (test/mill-dead-ends and -b). Walked whole before the walk followed what is said
-      with Morrow, 3,915 states left a way out of each; as it stands it has been walked only in part, and the night's
+      Its proof: test/small/mill-morrow, mill-round, mill-water, mill-endings, mill-after, mill-colours, mill-page-words,
+      and every state walked, which is the night's (test/mill-dead-ends and -b). Walked whole before the walk followed
+      what is said with Morrow, 3,915 states left a way out of each; as it stands it is walked only in part, and the night's
       first run is to say the rest
     How: played as it stands, a design of two pages, then built (pit-1228)
     When: M22-beta, Game
