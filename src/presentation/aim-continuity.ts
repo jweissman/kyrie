@@ -429,7 +429,8 @@ export class AimContinuity {
   // since the reckoning plays plain blows too (OR-10310), had been gold (GoldBreach's fatal). A drop made safe to go
   // down (the ore pass, looked down first) stays the step; but not one with something in wait below it that is beyond
   // the company (Guarded.over), with no coming back. A fight it should win, however hard, is no reason to turn round,
-  // its row saying what waits: refused, the aim had led talirawe's warrior from the ore pass out of the deep and in again.
+  // its row saying what waits: refused, the aim had led talirawe's warrior from the ore pass out of the deep and in
+  // again.
   private static risks(campaign: CampaignView, screen: Screen, a: Pick<Promoted, 'marks' | 'exit'> | undefined): boolean {
     const has = new Set(a?.marks.map(m => m.kind)), to = screen.exits.find(e => e.id === a?.exit)?.destination.id;
     return !!a?.marks.some(m => m.kind === 'fight' && !!m.ask)
