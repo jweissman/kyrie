@@ -39,7 +39,7 @@ export class LensDrawn {
   static worded<T extends LensAct>(at: FourAt, a: T): T {
     const { glance: g, screen } = at;
     const one = g && screen && /#(look|talk)$/.test(a.choice) ? Doable.one(g, screen, a.choice, a.command) : undefined;
-    return one?.only ? { ...a, label: one.label } : a;
+    return one?.only ? { ...a, label: one.label, ...!a.command && one.does ? { command: one.does } : {} } : a;
   }
   // Whether the lens is drawn by focus: more than four, or something focused already (LensQuestion).
   static focused(drawn: Drawn, focused: readonly string[] = []): boolean {

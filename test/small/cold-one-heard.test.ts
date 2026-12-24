@@ -62,7 +62,9 @@ describe('cold play 1, heard', () => {
     const labels = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(framed, { kind: 'place', page: n })!.place!.rows.map(r => r.label)).flat();
     expect(labels.filter(l => /^(Take|Ask (him|her|them) )/.test(l))).toEqual([]);
-    expect(labels).toEqual(expect.arrayContaining(['Look at a cord of rings', 'Look at a moonstone', 'Talk to Faz',
+    // Each find holds one act, its taking, so its row is that act, named by the thing (OR-8049); it had been "Look at a
+    // cord of rings", a page whose one row was "Take".
+    expect(labels).toEqual(expect.arrayContaining(['Collect a cord of rings', 'Collect a moonstone', 'Talk to Faz',
       'Talk to Osmund Pyle']));
     // Inside each talk, the ask to join says whom.
     const joins = t.journey.choices().filter(c => /join|come with you/.test(c.full)).map(c => c.full);

@@ -60,7 +60,10 @@ export class RowDepth {
   }
   // What the title says beyond its intent, where the intent is its head: the phrases cut from it ("for Wenna",
   // "· likely · one try", "Wenna goes first"), and nothing where they would say its words again.
-  static beyond(intent: string, title: string): string | undefined {
+  static beyond(drawn: string, full: string): string | undefined {
+    // Of a thing named before its act, what the act says beyond the act drawn ("And let her deal you a hand").
+    const thing = this.titled.exec(full), act = this.titled.exec(drawn);
+    const [title, intent] = thing ? [this.upper(thing[2]!), this.upper(act?.[2] ?? drawn)] : [full, drawn];
     if (intent === title || !title.startsWith(intent)) { return undefined; }
     const rest = title.slice(intent.length).replace(/^[\s,;:·—–-]+/, '').trim();
     return rest && !this.repeats(intent, rest) ? this.upper(rest) : undefined;
@@ -85,14 +88,14 @@ export class RowDepth {
   // asked or told is called by the first of their names ("Ask Dai Probert to join the company": "Ask Dai to join the
   // company"), and a telling of how something stands is the telling of it ("Tell Holgar the fuel boat is at the quay":
   // "Tell Holgar of the fuel boat").
-  static intent(title: string): string {
+  static intent(title: string, room = this.width): string {
     let t = title.trim();
     for (const step of this.steps) {
-      if (!this.wide(t)) { return t; }
+      if (t.length <= room) { return t; }
       const next = step === 'clause' && this.speech(t) ? undefined : this.step(step, t);
       if (next && this.whole(next)) { t = next; }
     }
-    while (this.wide(t) && !this.speech(t)) {
+    while (t.length > room && !this.speech(t)) {
       const next = this.shed(t);
       if (!next) { break; }
       t = next;
@@ -103,7 +106,8 @@ export class RowDepth {
   // the first of two acts joined ("Sit down across from Morwen", of "… and let her deal you in"), the help given
   // without whom it is given to (as the asking is: "Help take the old pump apart"), one sat with or come from by
   // the first of their names ("from Morwen Ashlock": "from Morwen"), and a road named by the places it is between.
-  private static readonly steps = ['noted', 'dashed', 'bearing', 'asked', 'clause', 'anded', 'nameless', 'named',
+  // And a thing named before its one act (DR-389, ThingTitle), kept by a shorter name where the act goes with that.
+  private static readonly steps = ['noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded', 'nameless', 'named',
     'firsted', 'between', 'told'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
@@ -141,6 +145,29 @@ export class RowDepth {
     if (!m) { return undefined; }
     return /^(Talk to|To|Into|Out|Up|Down|Across|Through|Back|Over|Under) /.test(m[1]!) ? this.upper(m[2]!) : m[1];
   }
+  // "The cards on the doorstep: play the hand out" as "The cards: play the hand out": the thing by the longest name
+  // that leaves room for its act whole, else by the shortest, the act taken down to go with it; none where no words
+  // do, and the act is then said alone (asked). Never a question put to someone ("The factor: where his drove went").
+  private static thing(t: string): string | undefined {
+    const m = this.titled.exec(t);
+    if (!m) { return undefined; }
+    const names = this.called(m[1]!), least = names.at(-1)!, act = this.upper(m[2]!);
+    const said = names.some(n => n.length + 2 + act.length <= this.width) ? act
+      : this.intent(act, this.width - least.length - 2);
+    const name = names.find(n => n.length + 2 + said.length <= this.width);
+    return name && `${name}: ${said.charAt(0).toLowerCase()}${said.slice(1)}`;
+  }
+  private static readonly titled = new RegExp('^((?:The|A|An|Some) [^:]+): '
+    + '(?!(?:what|whether|where|why|how|who|if|when|the|a|an|his|her|their|its|your|some)\\b)(.+)$');
+  // A thing's names, the longest first: to its first phrase of place ("The fiddle" of "… over the settle"), without its
+  // owner's ("The fiddle" of "The old man's fiddle"), and by its noun alone ("The bird" of "The clockwork bird").
+  private static called(name: string): string[] {
+    const head = name.split(this.placed)[0]!;
+    const owned = head.replace(/^.*[’']s /, 'The ');
+    return [name, head, owned, / of /.test(owned) ? owned : `The ${owned.split(' ').at(-1)!}`];
+  }
+  private static readonly placed =
+    / (?=(?:\w+ed )?(?:in|on|at|by|over|under|across|round|near|beside|behind|from|with|of the) )/;
   // Of "Gek: the coin on the cord", the question asked after it; of "Wenna: light a torch", the act.
   private static asked(t: string): string | undefined {
     const m = /^([A-Z][^:]{0,40}): (.+)$/.exec(t);

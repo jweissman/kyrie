@@ -41,7 +41,7 @@
     State dealt "She sweeps the cards up and deals two hands. 'Buttons,' she says. 'I don't play for coin.'".
     State beaten "Kings and knaves go back and forth. Then she turns two queens and laughs like a gate. She gives your buttons back.".
     State won "This time the cards come your way. You take her ace with a knave. She looks at it a long while. 'Tomorrow,' she says.".
-    Change sit "Sit down on the step and let her deal you in" from patience to dealt.
+    Change sit "Sit down to a hand of cards" from patience to dealt.
     Change play "Play the hand out" from dealt to beaten.
     Change redeal "Ask for another hand" from beaten to won.
   }

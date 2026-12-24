@@ -10,6 +10,7 @@ import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
 import { QuestionTitle } from './question-title';
+import { ThingTitle } from './thing-title';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
 // offered choice is, what taking it does, and what it opens, read once from the scene the page draws its menu from
@@ -387,7 +388,11 @@ export class Doable {
     const one = only.length === 1 ? only[0] : undefined;
     if (one?.does && !c?.focus) {
       const went = one.to ? { to: one.to, ...one.step ? { step: one.step } : {} } : {};
-      return this.made({ ...base, label: one.label, does: one.does, ...went, only: true }, legal);
+      // Its words alone where they name the thing, else after its name (ThingTitle), the act's own its short under it.
+      const thing = id.endsWith('#look') ? /^Look at (.+)$/.exec(full)?.[1] : undefined;
+      const said = thing ? ThingTitle.of(thing, one.label) : one.label;
+      const named = said === one.label ? {} : { short: one.label };
+      return this.made({ ...base, label: said, ...named, does: one.does, ...went, only: true }, legal);
     }
     return this.made({ ...base, opens, ...c?.focus ? { says: c.focus } : {} }, legal);
   }
