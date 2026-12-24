@@ -26,13 +26,13 @@ describe('the water in the mill', () => {
   it('runs dry at the sluice, which says what will, and each room it leaves says so', async () => {
     const t = await MillAlone.lit();
     await t.play(...bank);
-    expect(told(t)).toContain('goes in under the wheel, fast and black');
-    expect(about(t, 'wind_the_sluice_shut')).toMatch(/run dry, and the wheel-pit, the pen and the drain with it/);
+    expect(told(t)).toContain('the race goes in fast and black');
+    expect(about(t, 'wind_the_sluice_shut')).toMatch(/The wheel-pit, the pen and the drain will run dry/);
     await t.play('Wind the sluice shut');
-    expect(told(t)).toContain('The race is a ditch of wet stones');
+    expect(told(t)).toContain('Rats squeal somewhere along the bare race');
     await t.play('To the wheel-pit');
     expect([here(t), told(t)]).toEqual(['wheelpit', expect.stringContaining('left the flags bare and wet')]);
-    expect(told(t)).toContain('no water on it now');
+    expect(told(t)).toContain('no water on it');
     await t.play('To the oubliette');
     expect([here(t), told(t)]).toEqual(['pit', expect.stringContaining('The drain has run dry')]);
   });
@@ -44,7 +44,7 @@ describe('the water in the mill', () => {
     for (let n = 0; n < 6 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
     expect(here(t)).toBe('pit');
     await t.play('Sit in the straw');
-    expect(t.journey.latest).toContain("the wheel won't stop for him");
+    expect(t.journey.latest).toContain('The bolt scrapes back');
     await t.play('Climb out past Kell');
     expect(here(t)).toBe('road');
   }, 20_000);

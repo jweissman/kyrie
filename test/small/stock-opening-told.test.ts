@@ -15,7 +15,7 @@ describe('a stock opening\'s own first lines, told while the world is drawn', ()
     expect([told.title, told.dark, told.beats.length]).toEqual(['The mill at the ford', true, 1]);
     // Said in the script as Wenna's whisper, heard in the dark (OR-8097: speech as lines, its manner with it); her
     // origin's line and the stake follow on the first page, each life's own.
-    expect(told.beats[0]).toStartWith('\'Wake up,\' says Wenna, a fierce whisper, off to your left, low to the stone.');
+    expect(told.beats[0]).toStartWith('\'Wake up!\' says Wenna, off to your left.');
     expect(told.beats.every(b => !/[{}]/.test(b))).toBe(true);
     const origins = Origins.told([{ id: 'lost', title: 'Lost', choice: 'x', opening: { title: 'Gone under', beats: ['A forest.'] } }],
       'oubliette', told);

@@ -8,10 +8,16 @@ import { Wounded } from './wounded';
 
 // Every state the mill can come to, by the acts its pages offer, and whether a way out of it is left from each (the
 // lead, 28 December: "No dead ends, proved"; DR-390). A state is where the company stands, the water, the bar, the
-// bell, the gate, Wenna, Aled, the silver, the cage and Morrow's standing toward the company: two states that differ
-// only in what is known, or in what else is carried, are one. From each, every act offered is played on a copy of the
+// bell, Wenna and her plan, Aled, the cage, Morrow's standing toward the company and the question he waits on. Two
+// that differ only in what else is known, or carried, are one (so it is walked knowing nothing, and knowing all that
+// can be learned in it: what each way with Morrow asks). From each, every act offered is played on a copy of the
 // game: its check passed and failed, its fight won and lost. A state from which no road out is reached is a dead end;
 // one whose page has nothing to do but wait, where it is not a cage, leads with nothing.
+// Folded, since none of them can shut a way: the gate-bolt, which joins the yard to the bank and is read by nothing
+// else (they are joined already, by the stones, the loft and the hoist); the silver dug up, which only opens one more
+// way out (paid to Morrow: test/small/mill-endings); and the wounds of a fight, mended after it as the pit's straw
+// mends them, for a ration and six hours (test/opening-players, OR-8805). And a room walked into from a state that
+// differs from one already met by the room alone is not walked into again.
 export interface MillState { key: string; path: string[]; acts: number }
 type Read = (c: Campaign) => string;
 export class MillWalk {
@@ -25,17 +31,18 @@ export class MillWalk {
   // What changes nothing a state is told by: the waits but the hour's, talk that only tells, gear shifted from hand to
   // hand, a word with someone who may let the company by (the fight had else is walked), and a blow at a friend.
   private static readonly idle = new RegExp(`^(${['wait\\(', 'wait_for_dark', 'wait_watch', 'search\\(', 'rest_',
-    'talk_to', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds',
-    'talk_round', 'face_down', 'pass_off', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
-    `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(feel_through|why_|aled_|clear_the_weed)`,
-    `${MillWalk.own}wenna_(who|silver|next|caged|father)`].join('|')})`);
+    'talk_to', 'take_leave', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds',
+    'talk_round', 'face_down', 'pass_off', 'look_down', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
+    `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(feel_through|why_|aled_|kell_|clear_the_weed|look_in|read_the_tallies)`,
+    `${MillWalk.own}captain_(silence|clerk|loft)\\(party,${MillWalk.own}(yard|cellar)`,
+    `${MillWalk.own}wenna_(who|silver|next|caged|father|morrow)`].join('|')})`);
   private static readonly foes = ['kell', 'rats', 'captain', 'riders'];
   // What a state is told by, each a reading of the world. In the cage, only what opens it is; and once Morrow is gone,
   // only the ways: what is still to be done in the mill then holds nobody in it.
   private static readonly ways: Record<string, Read> = {
     room: c => this.at(c, 'party'), grate: c => this.state(c, 'pitgrate'), sluice: c => this.state(c, 'sluice'),
-    gate: c => this.state(c, 'gatebolt'), morrow: c => this.at(c, this.id('captain')) === 'pit' ? 'Morrow at the grate'
-      : this.holds(c, 'holds', this.id('captain'), this.id('yard')) ? 'Morrow holds' : 'Morrow gone' };
+    morrow: c => this.holds(c, 'holds', this.id('captain'), this.id('yard'))
+      ? `Morrow at ${this.at(c, this.id('captain'))}` : 'Morrow gone' };
   private static readonly caged: Record<string, Read> = {
     cage: c => this.holds(c, 'captured', this.id('captain'), 'party') ? 'caged' : 'loose',
     bar: c => this.holds(c, 'recovered', this.id('bar')) ? 'bar out' : 'bar in',
@@ -48,12 +55,25 @@ export class MillWalk {
       : `Aled at ${this.at(c, this.id('miller'))}${this.holds(c, 'freedBy', this.id('miller'), 'party') ? ', free' : ''}`,
     wenna: c => this.state(c, 'pengrate'), word: c => this.word(c) ? 'on his word' : 'on no word',
     bell: c => this.state(c, 'bellrope') === 'bellrope rung' ? 'bell rung' : 'bell quiet',
-    silver: c => this.state(c, 'flagslab') === 'flagslab up' ? 'silver up' : 'silver down' };
-  private static readonly hours = /^(wait_hour\(|oubliette__sit_in_the_straw)/;
+    // What he has asked and waits on, there before the company: who holds the light, or whether it is a bargain.
+    asks: c => this.at(c, this.id('captain')) !== this.at(c, 'party') || !this.holds(c, 'asks', this.id('captain'), 'party')
+      ? 'nothing asked' : this.holds(c, 'receipt', 'oubliette:act:captain_offer') ? 'his offer put' : 'asked who it is',
+    // Wenna's plan told and not yet tried, which opens the ruse on Kell.
+    ruse: c => this.holds(c, 'knows', 'party', this.id('plan')) && !this.holds(c, 'witnessed', this.id('kell'),
+      this.id('plan')) && this.state(c, 'pitgrate') === 'pitgrate bolted' ? 'the ruse open' : 'no ruse',
+    // His step on its way down, and the company lying behind the shaft from it.
+    heard: c => this.holds(c, 'witnessed', 'party', this.id('tread')) ? 'his step heard'
+      : this.holds(c, 'unseen', 'party', this.id('captain')) ? 'hidden' : 'in the open' };
+  private static readonly hours = /^(wait_hour\(|oubliette__(sit_in_the_straw|lie_still))/;
   private static key(c: Campaign): string {
     const loose = this.caged['cage']!(c) === 'loose', gone = this.ways['morrow']!(c) === 'Morrow gone';
     return [this.ways, ...gone ? [] : [this.caged], ...gone || !loose ? [] : [this.mill]]
       .flatMap(of => Object.values(of).map(read => read(c))).join(', ');
+  }
+  // The company rested: whoever is hurt or down whole again, and the dead dead.
+  private static mend(c: Campaign): void {
+    const dead = this.facts(c, 'slain').map(f => String(f.args[0]).replace('member_', ''));
+    Wounded.company(c, m => dead.includes(m.id) ? m.state.hp : m.base.maxHp);
   }
   private static word(c: Campaign): boolean { return this.holds(c, 'admits', this.id('captain'), 'party'); }
   private static id(name: string): string { return `${this.own}${name}`; }
@@ -74,7 +94,12 @@ export class MillWalk {
     while (walk.queue.length) { await walk.expand(walk.queue.shift()!); }
     return walk;
   }
-  static async whole(): Promise<MillWalk> { return this.from((await MillAlone.lit()).session); }
+  // All that can be learned in the mill, or said of oneself there, that a way with Morrow asks.
+  private static readonly learned = ['knows(party, debt)', 'knows(party, charter)', 'knows(party, mark)',
+    'toldBy(captain, party, clerk)'];
+  static async whole(knowing: 'nothing' | 'all'): Promise<MillWalk> {
+    return this.from((await MillAlone.lit(knowing === 'all' ? { given: this.learned } : {})).session);
+  }
 
   // The states no road out is reached from, each with the acts that led there.
   get deadEnds(): string[] {
@@ -102,21 +127,32 @@ export class MillWalk {
     if (!MillWalk.out(key)) { this.queue.push({ state, session }); }
   }
   private async expand({ state, session }: { state: MillState; session: PlaySession }): Promise<void> {
-    const acts = session.campaign.offered().map(o => o.id).filter(id => !MillWalk.idle.test(id));
-    state.acts = acts.length;
-    for (const act of acts) {
-      if (!this.fought.has(act)) { await this.play(state, session, { act, roll: 'pass' }); }
-      if (this.checked.has(act)) { await this.play(state, session, { act, roll: 'fail' }); }
-      if (this.fought.has(act)) {
-        await this.play(state, session, { act, roll: 'pass', weak: 'us' });
-        await this.play(state, session, { act, roll: 'pass', weak: 'them' });
+    const acts = new Map(session.campaign.offered().map(o => o.id).filter(id => !MillWalk.idle.test(id))
+      // Whoever of the company goes first at a risk: one of them, the first to be offered it.
+      .reverse().map(id => [id.replace(/member_\w+/, 'member'), id]));
+    state.acts = acts.size;
+    for (const [does, act] of acts) {
+      if (this.met(state.key, act)) { continue; }
+      const passed = !this.fought.has(does) && await this.play(state, session, { act, does, roll: 'pass' });
+      if (this.checked.has(does)) { await this.play(state, session, { act, does, roll: 'fail' }); }
+      // A fight an act comes to at some hours and not others is lost, and only then won.
+      if ((passed || this.fought.has(does)) && await this.play(state, session, { act, does, roll: 'pass', weak: 'us' })) {
+        await this.play(state, session, { act, does, roll: 'pass', weak: 'them' });
       }
     }
   }
-  // An act on a copy, its check as asked, one side of whatever fight it comes to brought to its last hit point. Hours
-  // passed that change nothing are passed again, a day at most: noon comes to a cage.
-  private async play(from: MillState, session: PlaySession, { act, roll, weak }: { act: string; roll: 'pass' | 'fail';
-    weak?: 'us' | 'them' }): Promise<void> {
+  // A room gone into, all else as it is: a state already met is come to from this one too, and not played again.
+  private met(from: string, act: string): boolean {
+    const to = /^go\(party,\w+,\w+,(\w+)\)$/.exec(act)?.[1]?.replace(MillWalk.own, '');
+    const key = to && from.replace(/^\w+/, to);
+    if (!key || !this.states.has(key)) { return false; }
+    this.before.set(key, (this.before.get(key) ?? new Set<string>()).add(from));
+    return true;
+  }
+  // An act on a copy, its check as asked, one side of whatever fight it comes to brought to its last hit point, and
+  // whether it came to one. Hours passed that change nothing are passed again, a day at most: noon comes to a cage.
+  private async play(from: MillState, session: PlaySession, { act, does, roll, weak }: { act: string; does: string;
+    roll: 'pass' | 'fail'; weak?: 'us' | 'them' }): Promise<boolean> {
     const s = session.copy(), c = s.campaign, journey = Journey.of(s, true);
     let asked = false;
     Object.defineProperty(c, 'forced', { configurable: true, get: () => { asked = true; return roll; } });
@@ -126,10 +162,14 @@ export class MillWalk {
     for (let n = 0; n < 12 && MillWalk.hours.test(act) && MillWalk.key(c) === from.key; n++) {
       event = await Played.leg(s, act);
     }
-    if (asked) { this.checked.add(act); }
-    if (event.combat.length) { this.fought.add(act); }
+    if (asked) { this.checked.add(does); }
+    // A fight, and not a trap's harm: one of them strikes.
+    const fought = MillWalk.foes.some(f => JSON.stringify(event.combat).includes(`"actor":"${MillWalk.id(f)}`));
+    if (fought) { this.fought.add(does); }
+    if (fought || weak === 'us') { MillWalk.mend(c); }
     this.edges++;
     const label = act.replace(/\(party,?/, '(').replaceAll(MillWalk.own, '');
     this.found(journey.session, [...from.path, `${label}${weak === 'us' ? ' lost' : weak ? ' won' : ''} ${roll}`], from.key);
+    return fought;
   }
 }

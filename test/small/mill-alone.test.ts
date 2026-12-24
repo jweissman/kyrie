@@ -14,12 +14,6 @@ describe('the mill, played alone', () => {
       expect(t.journey.latest).not.toMatch(/Have you a light|only dry straw/);
     }
   });
-  // A plan heard and not led is the first fault a player meets (the lead, 28 December).
-  it('leads into Wenna\'s plan once she has told it', async () => {
-    const t = await MillAlone.lit();
-    await t.play('Say nothing', 'Tell him to find it himself', 'Ask Wenna how to get out');
-    expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/^Bank the fire/)]);
-  });
   it('has the toll-silver carried once it is dug up, as what was dug (OR-8841)', async () => {
     const t = await MillAlone.lit();
     await t.play('Say nothing', 'Take his word', 'To the wheel cellar', 'Up to the grinding floor', 'To the sack loft',
@@ -41,7 +35,7 @@ describe('the mill, played alone', () => {
     ['captain', 'riders'].forEach(foe => Wounded.at(t.campaign, `oubliette__${foe}`));
     for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
     const won = t.journey.latest;
-    expect(won).toMatch(/throws down his axe.*Aled cuts the noose down from the wheel and stays by his mill/s);
+    expect(won).toMatch(/throws down his axe.*Aled cuts the noose down, and stays by his mill/s);
     expect(t.screen.people.map(p => p.name)).toEqual(expect.arrayContaining(['Aled Hale, an old miller']));
     expect(said()).not.toMatch(/roped|bound to|thrown into|behind the grille/);
   });

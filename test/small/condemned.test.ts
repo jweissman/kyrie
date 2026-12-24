@@ -52,7 +52,7 @@ describe('the condemned', () => {
     // Told the dark it begins in as it sets out, not the road its reason would have brought it by (OR-8021).
     const origin = setting.origins![0]!.id, told = ReaderOpening.told(setting, origin, 'condemned');
     expect([told?.title, told?.dark]).toEqual(['The mill at the ford', true]);
-    expect(told!.beats.at(-1)).toStartWith('\'Wake up,\'');
+    expect(told!.beats.at(-1)).toStartWith('\'Wake up!\'');
     expect(ReaderOpening.told(setting, origin, 'haggler')?.dark).toBeUndefined();
   }, 60000);
 });

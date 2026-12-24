@@ -1,14 +1,16 @@
 ---
 id: oubliette
 title: The mill at the ford
-description: A life that begins in the dark, in the toll-pit under the mill at the ford above {town}. Morrow, a sellsword after forty years of toll-silver, took the mill at midnight and threw you down the pit. At noon he hangs the miller from his own wheel.
+description: A life that begins in the dark, under the mill at the ford above {town}. At noon Captain Morrow hangs the miller from his own wheel.
 cast: captain (Captain Morrow), wenna (Wenna Hale), miller (Aled Hale), kell (Kell), riders (Morrow's riders), rats (the race rats)
 carries: 3 matches
 gear: taken from you and thrown in a heap in the cellar
-things: pitgrate (the pit grate), bellrope (the bell-rope), sluice (the sluice), bar (the iron bar), pengrate (the pen grating), gatebolt (the gate-bolt), flagslab (the loose flag), tollsack (the toll-silver), river (the river's face)
+things: pitgrate (the pit grate), bellrope (the bell-rope), sluice (the sluice), bar (the iron bar), pengrate (the pen grating), gatebolt (the gate-bolt), flagslab (the loose flag), tollsack (the toll-silver), river (the stone mouth)
 bound: storekeeper (the store-keeper)
 known: why {reason}
-facts: gleam (A light shone in the toll-pit.), ban (Morrow barred you from the mill.), flight (Morrow caught you on the wheel.), decoy (The silver lies in the toll-pit.), alarm (The prisoners are loose in the toll-pit.), charter (The mill keeps the ford toll by an old charter. Aled Hale has hidden the lord's share under the wheel-pit floor for forty years.), tollpit (The pit under the mill is the toll-pit, where the ford-keepers put toll-dodgers.), plan (Wenna's plan: told she will show him the silver, Kell will come down the ladder alone, with the grate's key.), band (Morrow is a sellsword. His band of six sleeps in the barn.), bargain (Morrow's word: find him the silver before noon, and you walk.), both (Morrow's word: find him the silver before noon, and you and Wenna walk.), why default (You paid your penny at dusk and slept in the mill loft. At midnight Morrow's riders came in, and you broke Kell's nose.), why order (You crossed the ford at dusk with the brothers' letter under seal. Morrow saw the seal and took you for the lord's clerk.), why map (Morrow's men found the dead man's map on you at the ford. Its cross made Morrow take you for a treasure-hunter.), why lost (You came to the mill asking after your sister. Aled Hale saw her cross the ford at midsummer.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon. The mill at the ford is Morrow's.), freed mill (The mill at the ford is the Hales' again, and Morrow's riders are gone.), lawless (Morrow holds the mill by no right. The charter is the Hales'.), reeve (The lord's share of the toll is kept for the lord's reeve to count.), backer ({storekeeper} at the store in {town} paid for Morrow's ride, for a third of the toll-silver.), shut ({storekeeper} at the store in {town} will not deal with you until the loss of Morrow's ride is made good.)
+harms: the falling weight (1d4 unless a dexterity save against 12)
+start: the rope is strung across the steps, they are all Morrow's men, his word needs no telling
+facts: gleam (A light.), tread (Morrow's tread on the cellar steps.), clerk (You are the lord's clerk.), ban (Morrow barred you from the mill.), flight (Morrow saw you on the wheel.), decoy (Silver in the pit.), charter (The lord's share of the toll lies under the wheel-pit floor.), plan (Wenna's plan: Kell will come down alone, with the key, to be shown the silver.), band (Morrow's six sleep in the barn.), debt (Morrow owes his six a winter's pay by noon, or Kell leads them.), hush (The race has stopped.), bargain (Morrow's word: the silver by noon, and you walk.), both (Morrow's word: the silver by noon, and you both walk.), why default (You slept in the mill loft, and broke Kell's nose.), why order (You carry a sealed letter, and Morrow took you for the lord's clerk.), why map (Morrow found a dead man's map on you.), why lost (You came asking after your sister, who crossed the ford at midsummer.), threat (Captain Morrow hangs Aled Hale the miller from his own wheel at noon, unless the toll-silver is found.), hanged (Morrow hanged Aled Hale from his own wheel at noon.), freed mill (The mill at the ford is the Hales' again.), mark (The lord's mark is three fishes, heads down.), turned (Morrow rode off before noon, his six unpaid.), sold (You gave Morrow the Hales' silver.), reeve (The lord's reeve will count the toll.), backer ({storekeeper} at the store paid for Morrow's ride.), shut ({storekeeper} at the store will not deal with you until Morrow's ride is paid for.)
 company: You
 ---
 // The oubliette, made good (the owner, 28 December: "Morrow isn't a character, just a gate at the end; the situation
@@ -19,22 +21,21 @@ company: You
 //                  ford road
 //                      |          gate, bolted on the bank's side
 //                   YARD ============//============ SLUICE BANK
-//      steps, the  /   |                             ^      |
-//      bell-rope  /    | door            sack-hoist, |      | the race,
-//                /     |                     one way |      | one way
+//      steps, the  /   |                             |      |
+//      bell-rope  /    | door             sack-hoist |      | the race,
+//                /     |                             |      | when dry
 //               /   GRINDING FLOOR ---ladder--- SACK LOFT   |
 //              /   / ladder                                 |
-//       WHEEL CELLAR ----------hatch---------- WHEEL-PIT <--+
+//       WHEEL CELLAR ----------hatch---------- WHEEL-PIT ---+
 //              | grate, Kell's ladder         /       \ grating
 //              |                    drain    /         \
 //           TOLL-PIT -----------------------+        WET PEN
 //              +------- a grille, to talk through -------+
 //
 // The water. As found, the race is full and the wheel stands, an iron bar through its shaft: the pen is waist deep, the
-// drain is drowned and the silver lies under water. The sluice wound shut, pen, drain and flag are open, the rats come
-// up. The bar out with the race full, the wheel turns: it carries the noose out of reach, and would carry Aled with it,
-// so he is cut loose first.
-// The drops nobody climbs back up, and the bell-rope's weight, are in mill.kyr beside this.
+// drain is drowned and the silver lies under water. The sluice wound shut, pen, drain, flag and race are open, and the
+// rats come up between the company and Wenna. The bar out with the race full, the wheel turns: it carries the
+// noose out of reach, and would carry Aled with it, so he is cut loose first.
 // What the lost bout, the hanging and the road out do is kept from the opening as it was (OR-10203, OR-10876, OR-10480).
 ## Glossary
 gearInHeap(you): company(you) and restores(?i) and at(?i, cellar)
@@ -54,19 +55,18 @@ you can see: not benighted(you)
 Wenna has seen your own light: witnessed(wenna, gleam)
 Wenna has yet to see your own light: not witnessed(wenna, gleam)
 you know Morrow's threat: knows(you, threat)
-you know the pit is the toll-pit: knows(you, tollpit)
 you know of Morrow's band: knows(you, band)
 you know Wenna's plan: knows(you, plan)
 you have yet to hear Wenna's plan: not knows(you, plan)
-Morrow has no right to the mill: knows(you, lawless)
-you have grounds against Morrow: knows(you, lawless) or knows(you, charter)
+you know the lord's mark: knows(you, mark)
+you have yet to learn the lord's mark: not knows(you, mark)
 you know where the silver lies: knows(you, charter)
 Aled has yet to tell of the silver: not knows(you, charter)
 you know who paid Morrow's ride: knows(you, backer)
-your reason is the loft: knows(you, why_default)
-your reason is the brothers' letter: knows(you, why_order)
-your reason is the dead man's map: knows(you, why_map)
 your reason is your sister: knows(you, why_lost)
+your reason is a bed: knows(you, why_default)
+your reason is a letter: knows(you, why_order)
+your reason is a map: knows(you, why_map)
 // Where the company is, and has been.
 inMill(you): at(you, pit) or at(you, cellar) or at(you, wheelpit) or at(you, pen) or at(you, stones) or at(you, loft) or at(you, bank) or at(you, yard)
 you are in the mill: inMill(you)
@@ -74,6 +74,7 @@ you are out of the mill: not inMill(you)
 you are in the pit: at(you, pit)
 you are out of the pit: not at(you, pit)
 you are in the cellar: at(you, cellar)
+you are out of the cellar: not at(you, cellar)
 you come up in the wheel-pit: at(you, wheelpit) and not at(you, pit)
 you are in the wheel-pit: at(you, wheelpit)
 you are out of the wheel-pit: not at(you, wheelpit)
@@ -82,13 +83,17 @@ you are out of the yard: not at(you, yard)
 you have seen the cellar: been(you, cellar)
 you have yet to see the cellar: not been(you, cellar)
 you have seen the wheel-pit: been(you, wheelpit)
-you have seen the bank: been(you, bank)
-you have yet to see the yard: not been(you, yard)
+you have yet to see the wheel-pit: not been(you, wheelpit)
+you have seen the grinding floor: been(you, stones)
+you have yet to see the grinding floor: not been(you, stones)
+you have seen the loft: been(you, loft)
+you have yet to see the loft: not been(you, loft)
 you have seen the yard: been(you, yard)
 // The water, the wheel and the bar.
 the race runs: state(sluice, running)
 the race is dry: state(sluice, dry)
 the race has yet to stop: not state(sluice, dry)
+what you came for lies under the race: ((at(wenna, pen) or at(wenna, pit)) and state(pengrate, wedged) and (been(you, wheelpit) or freedBy(miller, you)) and not carries(you, bar)) or (knows(you, charter) and owing(you) and not carries(you, tollsack))
 the grating is down: not state(pengrate, lifted)
 the sluice is wound shut: state(sluice, dry)
 the sluice is wound open: state(sluice, running)
@@ -98,10 +103,20 @@ you have the iron bar: carries(you, bar)
 you draw the bar: recovered(bar) and handed(bar, you)
 the wheel strains: state(sluice, running) and not recovered(bar)
 the wheel turns: state(sluice, running) and recovered(bar)
-the wheel would take Aled round: state(sluice, running) and at(miller, cellar) and not freedBy(miller, you)
 the wheel would take nobody: not (state(sluice, running) and at(miller, cellar) and not freedBy(miller, you))
 // The steps and the gate.
+// The rope is a hazard on the steps while it is taut, by the rules' own words for one (passages' harmsWhen), so that the
+// steps say so and are drawn as any trapped way is (DR-009). Trodden, its weight falls and the gate-bell rings.
+the rope is strung across the steps: on(bellrope, yard_steps) and harmsWhen(bellrope, taut) and hurtsWith(bellrope, risk_falling_weight) and hurtsInto(bellrope, rung)
 the bell-weight hangs: state(bellrope, taut)
+the steps are no trap to you: not at(you, cellar) or not state(bellrope, taut)
+// Asked by name, so that an aim that waits on it is not led to whatever could change a part of it (a blow at Kell).
+tellable(you): inMill(you) and holds(captain, yard) and not captured(captain, you) and knows(you, debt) and not toldBy(captain, you, debt) and freedBy(miller, you)
+there is his debt to tell him: tellable(you)
+askable(you): inMill(you) and holds(captain, yard) and not captured(captain, you) and freedBy(miller, you) and (captured(you, kell) or (admits(captain, you) and at(kell, cellar) and able(kell)))
+there is his pay to ask after: askable(you)
+business(you): (owing(you) and carries(you, tollsack) and not knows(you, sold)) or (at(captain, yard) and tellable(you)) or (holds(captain, yard) and not admits(captain, you) and day(clock) <= 1 and hour(clock) < 12 and not routed(captain))
+you have business in the yard: business(you)
 the bell is quiet: state(bellrope, taut) or state(bellrope, tied)
 the bell-weight is tied off: state(bellrope, tied)
 the bell has rung: state(bellrope, rung)
@@ -110,28 +125,41 @@ the bank gate is open: state(gatebolt, unbolted)
 you draw the gate-bolt: state(gatebolt, unbolted)
 // Wenna: in the pen until she is let out of it, and come to its grille while someone is in the pit to talk to.
 Wenna is penned: (at(wenna, pen) or at(wenna, pit)) and state(pengrate, wedged)
+// Asked by name too: what is done with Morrow bears on her as well, and an aim to lift the grating leads to the grating.
+penned(you): inMill(you) and not captured(captain, you) and (at(wenna, pen) or at(wenna, pit)) and state(pengrate, wedged)
+Wenna is under it: penned(you)
+prising(you): carries(you, bar) and penned(you)
+the bar will lift it: prising(you)
+drained(you): state(sluice, dry) and not carries(you, bar) and penned(you)
+the water is off it: drained(you)
 Wenna is at the grille: at(wenna, pit)
 Wenna is back in the water: at(wenna, pen)
 Wenna comes to the grille: at(wenna, pit) and not at(wenna, pen)
 Wenna goes back into the water: at(wenna, pen) and not at(wenna, pit)
 Wenna is out of the pen: state(pengrate, lifted) and not at(wenna, pen) and not at(wenna, pit)
+Wenna is fetched out: not at(wenna, pen) and not at(wenna, pit)
 Wenna is with you: travelsWith(wenna, you)
 you are without Wenna: not travelsWith(wenna, you)
 Wenna is willing: willing(wenna, you)
 Wenna is no longer Morrow's: not captured(captain, wenna)
 Wenna told you Aled hanged: toldBy(you, wenna, hanged)
 Wenna stays to bury him: not travelsWith(wenna, you) and at(wenna, yard)
+Wenna goes in to her father: not travelsWith(wenna, you) and at(wenna, yard)
+Wenna is taken down to the road: at(wenna, road) and not at(wenna, pen) and not at(wenna, pit)
+Wenna waits on the road: at(wenna, road) and not travelsWith(wenna, you) and not willing(wenna, you)
+he never promised her: knows(you, bargain) and not knows(you, both)
+he promised you both: knows(you, both)
+you never had his word: not knows(you, bargain) and not knows(you, both)
 the company has room: not companyFull(you)
 // Aled.
 Aled is roped in the cellar: at(miller, cellar) and not freedBy(miller, you)
-Aled is still bound: not freedBy(miller, you)
 Aled is still below: not at(miller, yard) and not (memberOf(?m, miller) and slain(?m))
 Aled is free: freedBy(miller, you)
 Aled is no longer Morrow's: not captured(captain, miller)
 Aled leaves the wheel-shaft: not at(miller, cellar)
 Aled is with you: travelsWith(miller, you)
 Aled is not with you: not travelsWith(miller, you)
-Aled is by you: travelsWith(miller, you) or (at(miller, cellar) and at(you, cellar))
+Aled is by you: travelsWith(miller, you) or (at(you, cellar) and at(miller, cellar))
 Aled is on the rope: at(miller, yard) and holds(captain, yard) and not freedBy(miller, you)
 Aled is dead: memberOf(?m, miller) and slain(?m)
 Aled is still alive: not (memberOf(?m, miller) and slain(?m))
@@ -141,17 +169,26 @@ Aled's hour is up: not inMill(you) or day(clock) > 1 or hour(clock) >= 13
 Aled is up: able(miller) or (joinedAs(?m, miller) and awake(?m))
 Aled is down: not able(miller) and not (joinedAs(?m, miller) and awake(?m))
 Aled stays at his mill: not travelsWith(miller, you) and grateful(miller, you) and at(miller, yard)
+Aled stands by his mill: at(miller, yard) and able(miller) and freedBy(miller, you)
+Aled turns you off: not travelsWith(miller, you) and at(miller, yard)
 Aled is dragged back to the cellar: not travelsWith(miller, you) and at(miller, cellar) and not freedBy(miller, you) and captured(captain, miller)
 // The gear and the silver.
 your gear lies in the heap: gearInHeap(you)
 your gear is back: not gearInHeap(you)
 the heap is not yet gathered: not pileGathered(you, cellar)
 the silver is under the floor: state(flagslab, down)
+the flag has yet to be lifted: not state(flagslab, up)
 the silver is dug up: state(flagslab, up) and at(tollsack, wheelpit)
 Aled uncovers the silver: state(flagslab, up)
 you carry the toll-silver: carries(you, tollsack)
-Morrow has the toll-silver: carries(captain, tollsack)
+the silver is not in your hands: not carries(you, tollsack)
 Morrow is unpaid: not carries(captain, tollsack)
+// Aled is what the silver was to buy: once he is loose, his captor's debt is the way with him, and the silver only when
+// that has been tried.
+owing(you): holds(captain, yard) and admits(captain, you) and (not freedBy(miller, you) or toldBy(captain, you, debt))
+the silver is still his price: owing(you)
+buried(you): owing(you) and state(flagslab, down)
+his price is still to be found: buried(you)
 // Kell, on the grate until he is taken: off his own ladder, or fought.
 the grate is forced: state(pitgrate, raised)
 the grate still holds: not state(pitgrate, raised)
@@ -163,43 +200,87 @@ Kell is not on the ladder: not state(pitgrate, lowered)
 Kell turns on you: at(kell, pit) and not at(kell, cellar) and assails(kell, you)
 Kell is taken: captured(you, kell)
 Kell is bound in the pit: captured(you, kell) and tolerates(kell, you) and at(kell, pit) and not at(kell, cellar) and state(pitgrate, raised)
+Kell will talk: captured(you, kell) or (admits(captain, you) and at(kell, cellar) and able(kell))
 Kell is free: not captured(you, kell)
 Kell is loosed: not captured(you, kell) and at(kell, cellar) and not at(kell, pit)
+Kell is loose in the mill: (at(kell, cellar) or at(kell, pit)) and not captured(you, kell)
+Kell goes after them: not at(kell, cellar) and not at(kell, pit) and not captured(you, kell)
 Kell is beaten: (routed(kell) or yielded(kell, you)) and not captured(you, kell)
 Kell has the better of you: yielded(you, kell)
 Kell goes back to the grate: not yielded(you, kell) and not assails(kell, you) and at(kell, cellar) and not at(kell, pit) and state(pitgrate, bolted) and at(you, pit) and not at(you, cellar)
 the ruse is untried: not witnessed(kell, plan)
 Kell knows the ruse: witnessed(kell, plan)
 // The rats.
-the rats are down: not able(rats)
-the rats are routed: routed(rats)
 the rats have given up: yielded(rats, you)
 the rats are in the wheel-pit: at(rats, wheelpit)
 the rats are gone into the race: not at(rats, wheelpit)
-you yielded to the rats: yielded(you, rats)
 clear(you): not able(rats) or routed(rats) or yielded(you, rats)
 the rats are dealt with: clear(you)
-the rats are alive: not dead(rats)
+the rats had the better of you: yielded(you, rats)
+the rats are not dealt with: able(rats) and not routed(rats) and not yielded(you, rats)
 // Morrow.
 // He comes to the grate for a light under it, and stands on the cellar's last step: he goes no lower, for anything but
-// the silver. Nobody can lay a hand on him there (peaceable), nor he on them.
+// the silver. Nobody can lay a hand on him there (peaceable), nor he on them. How long he has stood where he is, is
+// counted as a company's standing is (arrivedAt).
 Morrow saw the light: witnessed(captain, gleam)
 Morrow has yet to see the light: not witnessed(captain, gleam)
 Morrow is at the grate: at(captain, pit) and not captured(you, captain)
 Morrow is not at the grate: not at(captain, pit)
-Morrow comes to the grate: at(captain, pit) and not at(captain, yard) and peaceable(captain)
-Morrow goes back up: at(captain, yard) and not at(captain, pit) and not peaceable(captain) and not called(captain, you) and not heardOut(captain, you) and not addressed(captain, you)
-you called up to him: called(captain, you)
-you have not called him: not called(captain, you)
-Morrow has made his offer: made(captain, you)
-Morrow has heard you out: heardOut(captain, you)
-Morrow is tired of waiting: stands(captain) and not addressed(captain, you) and watch(clock) >= stoodSince(captain) + 2
+Morrow comes to the grate: at(captain, pit) and not at(captain, yard) and peaceable(captain) and arrivedAt(captain) == watch(clock)
+Morrow goes back up: at(captain, yard) and not at(captain, pit) and not at(captain, cellar) and not peaceable(captain) and not addressed(captain, you) and not unseen(you, captain) and not witnessed(you, tread) and not witnessed(captain, tread) and arrivedAt(captain) == watch(clock)
+// His round. At the half of every hour until noon he comes down to put his question to Aled again, and stands twenty
+// minutes on the cellar's last step; and he comes when he hears the race stop. The yard is empty while he is down. The
+// company is caught there, hides, or is elsewhere: low, he never comes. Once the bell has rung he keeps the yard.
+it is his hour: watch(clock) - watch(clock) / 6 * 6 == 3
+it is near his hour: watch(clock) - watch(clock) / 6 * 6 == 2
+Morrow walks his round: at(captain, yard) and holds(captain, yard) and not peaceable(captain) and not state(bellrope, rung) and day(clock) <= 1 and hour(clock) < 12 and not captured(captain, you) and inMill(you) and not at(you, yard) and watch(clock) >= arrivedAt(captain) + 2
+Morrow is in the cellar: at(captain, cellar)
+Morrow is not in the cellar: not at(captain, cellar)
+Morrow is below: at(captain, cellar) or (at(captain, pit) and not captured(you, captain))
+Morrow comes down: at(captain, cellar) and not at(captain, yard) and peaceable(captain) and arrivedAt(captain) == watch(clock)
+Morrow is on his way: witnessed(you, tread)
+Morrow is not on his way: not witnessed(you, tread)
+Morrow has yet to miss the race: not witnessed(captain, hush)
+Morrow has heard the race stop: witnessed(captain, hush)
+// Seen where he came down, he does not forget it as they walk away (a talk ends with its people apart: people.kyr).
+Morrow has seen you there: witnessed(captain, tread)
+Morrow has yet to see you there: not witnessed(captain, tread)
+Morrow sees you there: addressed(captain, you) and witnessed(captain, tread)
+Morrow speaks to you: addressed(captain, you)
+you are hidden: unseen(you, captain)
+you are in the open: not unseen(you, captain)
+you lie hidden: unseen(you, captain) and not witnessed(you, tread)
+you have lain still: witnessed(you, tread)
+you have never taken his word: not knows(you, bargain) and not knows(you, both)
+Kell is at his post: at(kell, cellar) and able(kell) and not captured(you, kell)
+Kell is not at his post: not (at(kell, cellar) and able(kell) and not captured(you, kell))
+you know his debt: knows(you, debt)
+you have yet to learn his debt: not knows(you, debt)
+// What is said on the cellar steps is heard through the grate over the pit, from behind the shaft, and from the wheel-pit
+// while no water runs under it.
+you can hear the cellar: at(you, pit) or (at(you, cellar) and unseen(you, captain)) or ((at(you, wheelpit) or at(you, pen)) and state(sluice, dry))
+// He comes down on the hour, or because the race has stopped; and what is said then is heard once the rats are quiet.
+he is on the last step with nobody to talk to: (watch(clock) - watch(clock) / 6 * 6 == 3 and at(captain, yard) and holds(captain, yard) and not peaceable(captain) and not state(bellrope, rung) and day(clock) <= 1 and hour(clock) < 12 and not captured(captain, you) and inMill(you) and not at(you, yard) and watch(clock) >= arrivedAt(captain) + 2) or (at(captain, cellar) and witnessed(captain, hush) and not witnessed(captain, tread) and clear(you))
+the cellar tells you nothing new: knows(you, debt) or not (at(you, pit) or ((at(you, wheelpit) or at(you, pen)) and state(sluice, dry)))
+you are up in the mill: at(you, stones) or at(you, loft) or at(you, bank)
+Morrow is left without an answer: at(captain, cellar) and witnessed(captain, tread) and (not at(you, cellar) or watch(clock) >= arrivedAt(captain) + 2)
+Morrow is tired of waiting: watch(clock) >= arrivedAt(captain) + 2
+// Who answers to him: what he gives his word on binds them (inhabitants' admits); and he says so himself.
+they are all Morrow's men: serves(kell, captain) and serves(riders, captain)
+his word needs no telling: wordTold(captain, you)
+// His offer, and what is said to it.
+Morrow has named his price: done(captain_offer)
+Morrow waits for your answer: asks(captain, you)
+Morrow has his answer: not asks(captain, you)
+you ask for Wenna: toldBy(captain, you, both)
+you have yet to ask for Wenna: not toldBy(captain, you, both)
 // His word: till noon, for the silver. It holds everyone who answers to him (admits), and is no peace (underWord).
 Morrow gave you his word: admits(captain, you)
 you have no word of Morrow's: not admits(captain, you)
 Morrow's word is up: not admits(captain, you)
 Morrow holds the mill: holds(captain, yard)
 Morrow is in the yard: at(captain, yard)
+Morrow is before you: (at(captain, yard) and at(you, yard)) or (at(captain, cellar) and at(you, cellar) and not unseen(you, captain))
 Morrow is alive: not dead(captain)
 Morrow is dead: dead(captain)
 Morrow is not routed: not routed(captain)
@@ -208,26 +289,36 @@ the mill is free of Morrow: not holds(captain, yard)
 Morrow's side is broken: routed(captain) or routed(riders) or dead(captain)
 you have beaten Morrow: (routed(captain) or routed(riders) or dead(captain)) and not holds(captain, yard)
 Morrow is beaten: not holds(captain, yard) and not at(riders, yard) and not at(captain, yard)
-Morrow rides away paid: handed(tollsack, captain) and not holds(captain, yard) and not at(captain, yard) and not at(riders, yard)
-Morrow rides off talked round: toldBy(captain, you, lawless) and not holds(captain, yard) and not at(captain, yard) and not at(riders, yard)
-you talked Morrow round: knows(you, reeve)
+// How he goes. His men go with him, or after him.
+Morrow rides away paid: handed(tollsack, captain) and not holds(captain, yard) and not at(captain, yard) and not at(captain, cellar) and not at(riders, yard)
+Morrow rides away: quit(captain) and not holds(captain, yard) and not at(captain, yard) and not at(captain, cellar) and not at(riders, yard)
+Morrow hears of his debt: toldBy(captain, you, debt)
+the debt is untold: not toldBy(captain, you, debt)
+you turned Morrow: knows(you, turned)
+Morrow hears his charter: toldBy(captain, you, reeve)
+the charter is unread: not toldBy(captain, you, reeve)
 the lord's share is kept for the reeve: knows(you, reeve)
+Morrow takes you for a clerk: toldBy(captain, you, clerk)
 you have penned Morrow: captured(you, captain)
-Morrow is penned in the toll-pit: captured(you, captain) and at(captain, pit) and not at(captain, yard) and not holds(captain, yard) and not at(riders, yard)
-Morrow would not hear you: toldBy(captain, you, lawless)
+Morrow is penned in the toll-pit: captured(you, captain) and at(captain, pit) and not at(captain, yard) and not holds(captain, yard) and not at(riders, yard) and state(pitgrate, rebolted)
 Morrow saw through you: toldBy(captain, you, decoy) and assumesFalse(captain, decoy)
-the talk is untried: not toldBy(captain, you, lawless)
-the talk is spent: toldBy(captain, you, lawless) or not (knows(you, lawless) or knows(you, charter)) or state(bellrope, rung)
 the trick is untried: not captured(you, captain) and not toldBy(captain, you, decoy)
+the talk is spent: (toldBy(captain, you, debt) or not knows(you, debt)) and (toldBy(captain, you, reeve) or not toldBy(captain, you, clerk))
+Morrow knows where the silver lies: toldBy(captain, you, charter) and holds(captain, yard)
+you sold the silver: knows(you, sold)
+the silver is unpaid: not knows(you, sold)
+Morrow rode off by the road: (knows(you, sold) or knows(you, reeve)) and not holds(captain, yard)
+the Hales are done with you: witnessed(miller, sold)
+the Hales have yet to judge you: not witnessed(miller, sold)
 Morrow was broken by your hand: (routed(captain) or routed(riders) or dead(captain)) and not holds(captain, yard) or captured(you, captain)
+you sent Morrow off: knows(you, turned) or captured(you, captain) or ((routed(captain) or routed(riders) or dead(captain)) and not holds(captain, yard))
 the riders are in the yard: at(riders, yard)
+the six are asleep: not state(bellrope, rung)
 the mill is won back: knows(you, freed_mill)
 the mill is not yet won back: not knows(you, freed_mill)
 // The clock.
 it is noon: day(clock) > 1 or hour(clock) >= 12
 it is before noon: day(clock) <= 1 and hour(clock) < 12
-the noose still waits for Aled: day(clock) <= 1 and hour(clock) < 12 and not travelsWith(miller, you)
-the noose waits for no one: day(clock) > 1 or hour(clock) >= 12 or travelsWith(miller, you)
 // Thrown out, the company is searched as it was not at midnight, and loses what it carries (OR-10876): Morrow keeps the
 // silver and the bar with the purse; Kell gives back the rest on the road; Morrow gone, what he kept is the company's.
 Morrow's men search you: frisked(captain, you) and keeps(captain, tollsack) and keeps(captain, bar)
@@ -240,22 +331,24 @@ you are still on your feet: not knows(captain, ban)
 you are dropped back in the pit: state(pitgrate, rebolted) and captured(captain, you) and at(you, pit) and not at(you, yard)
 you are caged: captured(captain, you)
 you are not caged: not captured(captain, you)
+the cage has held long enough: (memberOf(?m, miller) and slain(?m)) or ((day(clock) > 1 or hour(clock) >= 12) and state(sluice, running) and recovered(bar))
 the cage is unbolted: state(pitgrate, raised)
 the cage is bolted: state(pitgrate, rebolted)
 the cage is opened for you: state(pitgrate, raised)
 you are let out: knows(captain, ban) and not captured(captain, you) and at(you, road) and not at(you, pit)
 // The ways out.
-you slipped out: done(slip_out_by_the_wheel_slot_to_the_ford)
+you slipped out: done(slip_out_by_the_wheel_slot_to_the_ford) or done(walk_out_by_the_ford_gate)
 the wheel-slot is untried: not done(slip_out_by_the_wheel_slot_to_the_ford) and not witnessed(captain, flight)
 Morrow has not seen you on the wheel: not witnessed(captain, flight)
 you are on the road below the mill: at(you, road) and not at(you, wheelpit)
+you go out at the ford gate: at(you, road) and not at(you, yard)
 you are pitched into the ford: witnessed(captain, flight) and knows(captain, ban) and at(you, road) and not at(you, wheelpit)
-you are out of it: not holds(captain, yard) or done(slip_out_by_the_wheel_slot_to_the_ford) or knows(captain, ban)
+you are out of it: not holds(captain, yard) or done(slip_out_by_the_wheel_slot_to_the_ford) or done(walk_out_by_the_ford_gate) or knows(captain, ban)
 the mill holds you: contested(pit) or contested(cellar) or contested(wheelpit) or contested(pen) or contested(stones) or contested(loft) or contested(bank) or contested(yard)
 the mill lets you go: not contested(pit) and not contested(cellar) and not contested(wheelpit) and not contested(pen) and not contested(stones) and not contested(loft) and not contested(bank) and not contested(yard)
 // Thrown out, told not to come back, the company is turned back at the ford while Morrow holds the mill. By night the
 // gate is unwatched, and it can come back for him (OR-10480).
-the ford lets you pass: not at(you, yard) and (not knows(captain, ban) or dark())
+the ford lets you pass: not inMill(you) and (not knows(captain, ban) or dark())
 // Whom Morrow answers to.
 the store-keeper has yet to hear of you: not knows(you, shut)
 the riders tell the store-keeper: toldBy(storekeeper, riders, freed_mill)
@@ -269,34 +362,47 @@ the pit is not yet a bed: not restful(pit)
 // The knots stand side by side, in any order: Wenna in the water, Aled and the silver. Only the grate is before them,
 // by the ways' own conditions, and Morrow before the ford road.
 MILL HELD: The mill at the ford (at the pit)
-    dark: the dark of the oubliette: a light made; of you; resolved when you can see
-    grate: the pit grate, with Kell on it; of Kell; resolved when the grate is forced or you have seen the wheel-pit
-    wenna will: Wenna Hale, waist deep in the wet pen; of Wenna; resolved when Wenna is with you or Wenna is willing
-    miller: Aled Hale, roped to his own wheel-shaft; of Aled; resolved when Aled is free
-    bell: the bell-rope across the yard steps; of the bell-rope; resolved when the bell-weight is tied off or the bell has rung
-    core captain: Captain Morrow, who holds the mill; of Morrow; resolved when Morrow is gone
-    turn: Morrow is gone from the mill; when Morrow is gone
+    dark: the dark: a light made; of you; resolved when you can see
+    grate: the pit grate; of Kell; resolved when the grate is forced or you have seen the wheel-pit
+    wenna will: Wenna Hale; of Wenna; resolved when Wenna is with you or Wenna is willing
+    miller: Aled Hale; of Aled; resolved when Aled is free
+    water: the race; of the sluice; resolved when the race is dry or the bar is off the shaft
+    silver: the toll-silver; of the loose flag; resolved when not the silver is under the floor
+    bell: the bell-rope; of the bell-rope; resolved when the bell-weight is tied off or the bell has rung
+    core captain: Captain Morrow; of Morrow; resolved when Morrow is gone
+    turn: Morrow is gone; when Morrow is gone
     done when you slipped out or you were thrown out or Morrow is gone and you are in the yard
     left: Captain Morrow still holds the mill at the ford. Put him out.; toward the yard
 ---
 ## Aims
 o_dark: Pitch dark. Make a light.; when the pit is dark and you are in the pit and you hold no more than three matches and the draught still stands
 o_morrow: Morrow stands over the only way out. Hear his price.; when Morrow is at the grate and you are in the pit and the grate still holds and you are not caged
-o_out: Kell sits on the grate with the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged
-o_ruse: Wenna's plan: bank the fire, and take Kell as he comes down with the key.; when you know Wenna's plan and the ruse is untried and Kell is not on the ladder and the grate still holds and Kell is on the grate and you are in the pit and you are not caged; toward the pit grate
-o_kell: Kell's lantern comes down the ladder. Take him as he steps off it.; when Kell is on the ladder and the ruse is untried
-o_drain: Kell won't be fooled twice. The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are out of the wheel-pit and you are not caged; toward the wheelpit
+o_out: Kell has the key. Ask Wenna how to get out.; when the pit is lit and Wenna is at the grille and Morrow is not at the grate and you are in the pit and you have yet to hear Wenna's plan and the grate still holds and you are not caged
+o_ruse: Bank the fire, and take Kell as he comes down.; when you know Wenna's plan and the ruse is untried and Kell is not on the ladder and the grate still holds and Kell is on the grate and you are in the pit and you are not caged; toward the pit grate
+o_kell: Take Kell as he steps off the ladder.; when Kell is on the ladder and the ruse is untried
+o_drain: The drain goes out under the wall.; when Kell knows the ruse and the grate is bolted and you are in the pit and you are out of the wheel-pit and you are not caged; toward the wheelpit
 o_pit: Up the ladder, through the grate.; when the grate is forced and you have yet to see the cellar and you are not caged; toward the cellar
-o_gear: Your gear lies in a heap in the wheel cellar. Take it back.; when you are out of the pit and your gear lies in the heap and the heap is not yet gathered and you are in the mill; toward the cellar
-o_miller: Aled Hale is roped to his own wheel-shaft. Cut him loose.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; toward Aled
-o_wenna: The iron bar will lift the grating over Wenna.; when you have the iron bar and Wenna is penned and the grating is down and you are in the mill and you are not caged; toward the wheelpit
-o_water: The race holds Wenna's grating down. The sluice is up on the bank.; when you have seen the wheel-pit and Wenna is penned and the race runs and the race has yet to stop and not you have the iron bar and you are in the mill and you are not caged; toward the bank
-o_pen: The water is off Wenna's grating. Lift it.; when the race is dry and Wenna is penned and the grating is down and not you have the iron bar and you are in the mill and you are not caged; toward the wheelpit
-o_yard: Captain Morrow keeps the mill yard. Put him out before noon.; when you have seen the cellar and Morrow holds the mill and you are in the mill and it is before noon and you are not caged and Morrow is not routed; toward the yard
-o_yard_late: Captain Morrow keeps the mill yard, and it is past noon. Put him out.; when you have seen the cellar and Morrow holds the mill and you are in the mill and it is noon and you are not caged and Morrow is not routed; toward the yard
-o_slip: Morrow is too much for you. Slip out by the wheel-slot, and Aled hangs at noon.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose still waits for Aled and you are not caged; toward the wheelpit
-o_slip_late: Morrow is too much for you. Slip out by the wheel-slot.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and the noose waits for no one and you are not caged; toward the wheelpit
-o_caged: The bolt is shot over the pit. Wait it out.; when you are caged and the cage is bolted
+o_hide: Morrow is on his way down. Hide.; when Morrow is on his way and you are in the cellar and you have never taken his word and the grate is forced
+o_still: Lie still.; when you lie hidden and you are in the cellar
+o_gear: Fetch your gear from the cellar.; when you are out of the pit and your gear lies in the heap and the heap is not yet gathered and you are in the mill; toward the cellar
+o_miller: Cut Aled Hale loose from his wheel-shaft.; when you have seen the cellar and Aled is roped in the cellar and you are in the mill and the company has room and you are not caged; toward Aled
+o_up: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have yet to see the grinding floor; toward the stones
+o_loft: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have seen the grinding floor and you have yet to see the loft; toward the loft
+o_bank: Shut the sluice, past the loft.; when what you came for lies under the race and the race has yet to stop and you are in the mill and you are not caged and you have seen the grinding floor and you have seen the loft; toward the bank
+o_girl: Get Wenna out from under the wheel.; when you have seen the cellar and you have yet to see the wheel-pit and Wenna is under it and the race has yet to stop; toward the wheelpit
+o_wenna: The iron bar will lift Wenna's grating.; when the bar will lift it and the grating is down; toward the wheelpit
+o_rats: Drive the rats off.; when the race is dry and you are in the wheel-pit and the rats are in the wheel-pit and the rats are not dealt with; toward the race rats
+o_pen: The water is off Wenna's grating. Lift it.; when the water is off it and the grating is down; toward the wheelpit
+o_learn: Ask Kell what Morrow pays him.; when there is his pay to ask after and you have yet to learn his debt; toward Kell
+o_turn_round: The steps are roped. Go round by the ladder.; when you have business in the yard and you are in the cellar and the bell-weight hangs; toward the stones
+o_turn: Morrow can't pay his six. Say so.; when there is his debt to tell him and the debt is untold; toward the yard
+o_ask: Morrow wants the silver by noon. Ask Aled.; when you have seen the cellar and his price is still to be found and Aled has yet to tell of the silver and Aled is still alive and you are in the mill; toward Aled
+o_dig: The race is off the loose flag. Lift it.; when the silver is still his price and you know where the silver lies and the race is dry and the flag has yet to be lifted and you are in the mill; toward the wheelpit
+o_take: Take up the silver.; when the silver is still his price and the silver is dug up and you are in the mill; toward the toll-silver
+o_pay: Take Morrow his silver.; when the silver is still his price and you carry the toll-silver and the silver is unpaid and you are in the mill and the steps are no trap to you; toward the yard
+o_yard: Captain Morrow keeps the mill yard. Put him out.; when you have seen the cellar and Morrow holds the mill and you have no word of Morrow's and you are in the mill and you are not caged and Morrow is not routed; toward the yard
+o_slip: Morrow is too much for you. The wheel-slot goes out.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and you are not caged; toward the wheelpit
+o_caged: The bolt is shot. Wait it out.; when you are caged and the cage is bolted
 o_let_out: The bolt is drawn. Climb out.; when you are caged and the cage is unbolted and Kell is free
 ---
 ## Places
@@ -311,15 +417,18 @@ THE YARD: The mill yard
 THE ROAD: The road below the mill
 ---
 ## Ways
-the ladder, up through the grate: a stair from the pit to the cellar, open when the grate is forced and you are not caged
+the ladder: a stair from the pit to the cellar, open when the grate is forced and you are not caged
     shut: The grate overhead is beyond your reach.
 the old drain: a passage from the pit to the wheelpit, open when the race is dry and you are not caged
-    shut: Black water fills the drain to its roof.
+    shut: The drain is drowned.
 the wheel-hatch: a stair from the cellar to the wheelpit
-the stone steps up into the yard: a stair from the cellar to the yard
+the yard steps: a stair from the cellar to the yard
 the mill ladder: a stair from the cellar to the stones
 the mill door: a door from the stones to the yard
 the loft ladder: a stair from the stones to the loft
+the sack-hoist: a shaft from the loft to the bank, 1 minute
+the mill-race: a passage from the bank to the wheelpit, 1 minute, open when the race is dry
+    shut: The race runs full.
 the bank gate: a gate from the yard to the bank, open when the bank gate is open
     shut: The bank gate is bolted on the bank's side.
 the pen grating: a passage from the wheelpit to the pen, open when Wenna is out of the pen
@@ -329,75 +438,78 @@ the ford road down into {town}: a road from the yard to the road, 20 minutes, op
 ---
 ## Things
 THE PIT GRATE: the pit grate (nowhere)
-    bolted: Bolted, and Kell on it.
-    lowered: Kell descends.
-    raised: The grate stands open.
-    rebolted: The bolt is shot over the pit.
+    bolted: Bolted.
+    lowered: Down.
+    raised: Open.
+    rebolted: Bolted.
 THE BELL-ROPE: the bell-rope (in the cellar)
-    taut: The rope runs from the third step up to the gate-bell. The iron weight on it would drop at a tread.
-    tied: The bell-weight is tied off to a ring in the wall.
-    rung: The bell-weight lies on the steps.
+    taut: The rope runs up to the gate-bell. Its iron weight would drop at a tread.
+    tied: The bell-weight is tied off.
+    rung: The bell-rope hangs slack.
     * Tie the bell-weight off with the straw rope [taut to tied; when you have the straw rope; refused: It wants a rope.]
 THE SLUICE: the sluice (nowhere)
-    running: The sluice stands open.
-    dry: The sluice is down.
+    running: Open.
+    dry: Shut.
 THE IRON BAR: Aled's iron bar, a crowbar (nowhere)
 THE PEN GRATING: the pen grating (nowhere)
-    wedged: The grating is down.
-    lifted: The grating leans on the wall.
+    wedged: Down.
+    lifted: Up.
 THE GATE-BOLT: the gate-bolt (nowhere)
-    bolted: The gate is bolted on this side.
-    unbolted: The gate is unbolted.
+    bolted: Bolted.
+    unbolted: Open.
 THE LOOSE FLAG: the loose flag (nowhere)
-    down: One flag has been lifted and laid again.
-    up: An empty hole.
+    down: Down.
+    up: Up.
 THE TOLL-SILVER: the toll-silver, toll silver (nowhere)
-THE RIVER'S FACE: the river's face (in the pen)
-    weeded: A pale stone looks out of the weed on the pen wall.
-    bare: A stone face, older than the mill, its mouth packed with black pennies.
-    * Clear the weed off the pale stone [weeded to bare]
-    a wonder, historical and rare, for spiritual and cultural: A stone face, older than the mill, its mouth packed with black pennies. The ford was paid before there was a mill.
+THE STONE MOUTH: the stone mouth (in the pen)
+    weeded: Weed hangs down the wall.
+    bare: A stone face, older than the mill.
+    * Clear the weed off the stone mouth [weeded to bare]
+    a wonder, historical and rare, for spiritual and cultural: Under the weed a stone mouth is packed with black pennies. The ford was paid before there was a mill.
 ---
 ## Cast
 // A miller and his daughter as warriors is the old Kyr's choice, kept so that their fights stay as they were weighed.
-CAPTAIN MORROW: Captain Morrow, a sellsword captain in a buff jerkin and a red sash (in the yard)
+CAPTAIN MORROW: Captain Morrow, a sellsword captain in a red sash (in the yard)
     a human warrior of the fourth level, in chainmail, with a battleaxe; he; territorial, keeps the yard; yields; worth 60 experience
     holds the yard; has spoken to you
     warns: Captain Morrow turns from the wheel, his axe already out.
     comes: Morrow comes at you across the cobbles.
     pleads: Morrow throws down his axe.
     CAPTAIN MORROW. Enough! Enough. Take your mill.
-MORROW'S RIDERS: Morrow's riders, Morrow's band of sellswords, half-dressed, woken by the bell (nowhere)
+MORROW'S RIDERS: Morrow's riders, sellswords, half-dressed (nowhere)
     six human warriors of the first level; they; territorial, keeps the yard; yields; worth 30 experience; beside Morrow
     has spoken to you
     arrives in the yard when you are in the yard and the bell has rung and Morrow holds the mill
     arrives: Six riders tumble out of the barn, belts in their hands.
-    warns: Six riders stand at the captain's back, blades out.
+    warns: Six riders stand at his back, blades out.
 KELL: Kell, a rider of Morrow's, a youth with a broken nose (in the cellar)
     a human warrior, with a dagger; he; territorial, keeps the cellar; yields; worth 25 experience
-    seen when Kell is taken: Kell lies in the straw, tied with his own belt.
+    seen when Kell is taken: Kell lies in the straw, tied.
     warns: Kell gets up off the grate, a knife in his hand.
     comes: Kell comes at you with the knife.
     pleads: Kell drops the knife and holds up both hands.
+    greets when Kell is taken: 'My own belt,' says Kell.
+    greets when Morrow gave you his word: 'Captain says I'm not to touch you,' says Kell, and touches his nose.
+    farewell when Morrow gave you his word: 'Mind the third step,' says Kell. 'I sleep under that bell.'
 WENNA HALE: Wenna Hale, the miller's daughter (in the pit)
     a human warrior, with a handaxe; she; peaceable, grim; held by Morrow
-    joins: Wenna wrings the race-water out of her hair and takes a handaxe from the wall.
+    joins: Wenna takes a handaxe from the wall.
     greets when Wenna is penned: 'I'm up to my waist in it,' says Wenna. 'Be quick.'
     greets again when Wenna is penned: 'Still here,' says Wenna. 'Still wet.'
     seen when you can see and Wenna is at the grille and Wenna is penned: Wenna Hale stands behind the grille, her arms wrapped round her.
-    seen bitter when Wenna told you Aled hanged and you slipped out: Wenna Hale sits under the wheel and will not look at you.
+    seen bitter when Wenna told you Aled hanged and you slipped out: Wenna Hale will not look at you.
 ALED HALE: Aled Hale, an old miller (in the cellar)
     a human warrior, with a light flail; he; peaceable, stoic; held by Morrow
-    joins: Aled takes his flail down off its hook.
+    joins: Aled takes down his flail.
     greets when Aled is roped in the cellar: 'I'd get up,' says Aled, and the ropes creak.
     greets again when Aled is roped in the cellar: 'I've not gone far,' says Aled.
     seen when Aled is roped in the cellar: Aled Hale is roped to his own wheel-shaft.
-THE RACE RATS: the race rats, the rats of the millrace, fat on the mill's grain (nowhere)
+THE RACE RATS: the race rats, rats of the millrace (nowhere)
     two midden rats of the first level; territorial; yields; worth 20 experience
     arrives in the wheelpit when you are in the wheel-pit and the race is dry
-    warns: Two rats the size of dogs come up out of the drained race, squealing.
-    comes: The rats come at your ankles, both together.
-    pleads: The rats slide back down the race and are gone.
+    warns: Two rats the size of dogs come up the race.
+    comes: The rats come at your ankles.
+    pleads: The rats slide back down the race.
 ---
 // The clock: noon, the hour Morrow hangs Aled. With the company in the mill, Aled is taken up to the wheel, and hangs
 // within the hour; with the company gone from it, he hangs at noon. While the wheel turns there is no hanging anyone
@@ -408,41 +520,37 @@ EVENT noon_wheel when it is noon and Morrow holds the mill and you are in the mi
 EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still alive and Aled is not with you and not the wheel turns and Aled's hour is up
 (Aled dies) (Aled is taken from the cellar) (Aled is taken from the yard)
 ---
-// Where Wenna stands in her pen: at its grille while someone is in the pit to talk to, else back in the water.
-EVENT wenna_grille when Wenna is penned and Wenna is back in the water and you are in the pit
-(Wenna comes to the grille)
----
-EVENT wenna_water when Wenna is penned and Wenna is at the grille and you are out of the pit
-(Wenna goes back into the water)
----
 SCENE IN THE PIT at pit
 // Waited out until something comes of it (OR-10200).
-* Sit in the straw and wait [when you are caged and the cage is bolted; 6 hours; watchful; about: Bolted in. Listen to the yard.]
-    *You sit in the straw and listen to the yard overhead.*
+* Sit in the straw and wait [when you are caged and the cage is bolted; 6 hours; watchful]
+    *You sit, and listen to the yard overhead.*
 * Climb out past Kell [when you are caged and the cage is unbolted and Kell is free; 20 minutes]
-    *Kell marches you to {road}, his knife at your back, and drops your gear at your feet.*
-    KELL. That's yours. The rest is the captain's.
+    *Kell marches you to {road}, and drops your gear.*
+    KELL. The rest is the captain's.
     (Kell gives your gear back) (you are let out)
-* Feel through the straw [once; 5 minutes; about: Old straw, a foot deep. Toll-dodgers slept on it.]
-    *Under the straw your hands find a coil of rope, plaited from straw and rag.*
+* Untie Kell [when Morrow is gone and Kell is taken and you are not caged; 1 minute]
+    KELL. Paid?
+    *You shake your head. He puts his belt on, and goes.* (Kell goes after them) (Kell likes you) -> back
+* Feel through the straw [once; 5 minutes]
+    *Under it is a rope, plaited from straw and rag.*
     (+1 rope) -> back
 ---
 SCENE THE PIT, DARK at pit when the pit is dark
-[when no match is struck yet and Wenna is at the grille] WENNA (a fierce whisper, off to your left). Wake up. Wake up! Kell threw you down himself.
+[when no match is struck yet and Wenna is at the grille] WENNA (off to your left). Wake up! Kell threw you down himself.
 [when no match is struck yet and Wenna is at the grille and Morrow holds the mill and it is before noon] [teaches the threat] WENNA (through the bars). Morrow hangs my father at noon. You're lying on the only dry straw. Have you a light?
-[when no match is struck yet and Wenna is at the grille and Aled is on the rope] [teaches the threat] WENNA (through the bars). They're taking Father up to the wheel. You're lying on the only dry straw. Have you a light?
-[when no match is struck yet and Wenna is at the grille and Aled is dead] [teaches the threat] WENNA (through the bars, low). They've hanged Father. You're lying on the only dry straw. Have you a light?
-[as felt] [when no match is struck yet and Kell is on the grate] *Morrow's men missed three dry matches. Overhead, Kell sits on the grate.*
+[when no match is struck yet and Wenna is at the grille and Aled is on the rope] [teaches the threat] WENNA (through the bars). They're taking Father up to the wheel. Have you a light?
+[when no match is struck yet and Wenna is at the grille and Aled is dead] [teaches the threat] WENNA (through the bars). They've hanged Father. Have you a light?
+[as felt] [when no match is struck yet and Kell is on the grate] *They took your gear, and missed three matches. Overhead, Kell sits on the grate.*
 [as felt] [when two matches are left] *Pitch dark. Two matches left.*
 [as felt] [when one match is left] *Pitch dark. One match left.*
-* Turn your back to the draught [when you have a match left and you face the draught; 1 minute; press hold; about: Shield the flame from the draught and Kell's eyes.]
-    *You crouch with your back to the grate and your coat held open.*
+* Turn your back to the draught [when you have a match left and you face the draught; 1 minute; press hold]
+    *You crouch, your coat held open.*
     (the draught against 12) -> again
-* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last; about: Dry sulphur in oilcloth. Mind the draught.]
+* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last]
     success: *The straw takes.* -> the pit, lit
-    failure: *The match flares blue, and the draught snuffs it.* -> again
+    failure: *The draught snuffs it.* -> again
 * when two matches are left and you face the draught and Kell is on the grate:
-    WENNA. Not in the open! Turn your back to it. Cup it.
+    WENNA. Not in the open! Turn your back to it.
 * when two matches are left and your back is to the draught:
     WENNA. Again. Slower.
 * when one match is left:
@@ -456,95 +564,203 @@ SCENE THE PIT, DARK at pit when the pit is dark
     WENNA. There. Now I can see your face. -> the pit, lit
 ---
 // Morrow at the grate. A light under his floor brings him, and a shout; answered, or left alone in it, he goes back up.
-// What he asks, and what can be said to him, is his talk (mill.kyr).
+// He owes six men a winter's pay, and has promised it by noon out of silver nobody has found; he talks low, in sums and
+// offers; he will not go under ground; and he has never broken his word, to the letter of it. What he asks, and what can
+// be said to him, is his talk.
 EVENT morrow_comes when the pit is lit and you can see and you are in the pit and Morrow is in the yard and Morrow holds the mill and Morrow has yet to see the light and Kell is on the grate and you are not caged and it is before noon
 *Somebody comes whistling down the cellar steps, and stops on the last one, with the daylight behind him.*
 (Morrow saw the light) (Morrow comes to the grate)
 ---
-EVENT morrow_called when you called up to him and you are in the pit and Morrow is in the yard and Morrow holds the mill
-*Morrow comes down as far as the last step, and no farther.*
-(Morrow comes to the grate)
----
-EVENT morrow_goes when Morrow is at the grate and Morrow has heard you out
-*He goes back up the steps, whistling.*
+EVENT morrow_tires when Morrow is below and Morrow is tired of waiting and you are hidden
+*He goes back up.*
 (Morrow goes back up)
 ---
-EVENT morrow_tires when Morrow is at the grate and Morrow is tired of waiting
-*'Noon,' says Morrow, and goes back up the steps, whistling.*
+EVENT morrow_bored when Morrow is at the grate and Morrow is tired of waiting
+*He goes back up.*
 (Morrow goes back up)
 ---
 EVENT morrow_left when Morrow is at the grate and you are out of the pit
 (Morrow goes back up)
 ---
-EVENT morrows_noon when Morrow gave you his word and it is noon and Morrow holds the mill
-MORROW (from the yard). Noon! That's my word kept.
+// Left standing with no answer and no word between you, or kept waiting for one, he wakes his six. On his word, he goes
+// back up, and asks again the next hour.
+EVENT morrow_rings when Morrow is left without an answer and you have no word of Morrow's
+*He goes back up, and the gate-bell rings and rings.*
+(Morrow goes back up) (the bell has rung)
+---
+EVENT morrow_waits when Morrow is in the cellar and Morrow has seen you there and Morrow is tired of waiting and Morrow gave you his word
+MORROW. Noon.
+*He goes back up.*
+(Morrow goes back up)
+---
+EVENT morrow_shrugs when Morrow is in the cellar and you are out of the cellar and Morrow has seen you there and Morrow gave you his word
+(Morrow goes back up)
+---
+EVENT morrow_ends when Morrow is in the cellar and Morrow is tired of waiting
+(Morrow goes back up)
+---
+EVENT whistle when it is near his hour and Morrow walks his round and Morrow is not on his way and you are in the cellar and you are in the open and not the wheel turns
+*Overhead somebody comes whistling toward the steps.*
+(Morrow is on his way)
+---
+// Nobody lies hidden behind the shaft who has left the cellar; and gone, he holds nobody to a word.
+EVENT unhidden when you are hidden and you are out of the cellar
+(you are in the open)
+---
+EVENT word_gone when Morrow gave you his word and Morrow is gone
 (Morrow's word is up)
+---
+// Each place the company can be as he comes down hears it as it can. (What is overheard the first time teaches, and is
+// told as the day goes on.)
+EVENT round_seen when it is his hour and Morrow walks his round and you are in the cellar and you are in the open
+*Morrow comes down, and stops on the last step, one hand flat to the wall.*
+(Morrow comes down)
+---
+EVENT round_again when it is his hour and Morrow walks his round and you are hidden and you know his debt
+(Morrow comes down)
+---
+EVENT round_above when it is his hour and Morrow walks his round and you are up in the mill
+(Morrow comes down)
+---
+EVENT round_below when it is his hour and Morrow walks his round and you are out of the cellar and the cellar tells you nothing new
+*Boots on the cellar steps.*
+(Morrow comes down)
+---
+EVENT round_hush when the race is dry and Morrow has yet to miss the race and Morrow walks his round
+*The whistling in the yard stops. Boots go down to see why.*
+(Morrow has heard the race stop) (Morrow comes down)
+---
+// Walked in on, he speaks first.
+EVENT walked_in when you are in the cellar and Morrow is in the cellar and you are in the open and Morrow has yet to see you there
+(Morrow sees you there)
+---
+// Noon. He rings it for his six, who come out to be paid; and his word ends to the letter, as it was given.
+EVENT noon when it is noon and the bell is quiet and Morrow holds the mill and you are in the mill and you are not caged
+*The gate-bell rings noon, and six men come out of the barn to be paid.*
+(the bell has rung)
+---
+EVENT noon_for_you when Morrow gave you his word and he never promised her and it is noon and Morrow holds the mill and you are in the mill
+MORROW (from the yard). Noon! I said you walk. I never said the miller.
+(Morrow's word is up)
+---
+EVENT noon_for_both when Morrow gave you his word and he promised you both and it is noon and Morrow holds the mill and you are in the mill
+MORROW (from the yard). Noon! Two, I said. I never said three.
+(Morrow's word is up)
+---
+EVENT noon_away when Morrow gave you his word and it is noon and Morrow holds the mill and you are out of the mill
+(Morrow's word is up) (the bell has rung)
 ---
 SCENE THE PIT, LIT at pit when the pit is lit
 *A bottle-shaped pit of wet stone. In the wall, a drain, and beside it a grille.*
 [as sign] [when the race runs] *Black water fills the drain to its roof.*
-[as sign] [when the race is dry] *The drain has run dry, and goes in under the wall, wide enough to crawl.*
-* Call up to Morrow [when Morrow has made his offer and you have no word of Morrow's and Morrow is in the yard and Morrow holds the mill and the grate is bolted and Kell is on the grate and you are not caged and it is before noon; 5 minutes; about: He asks for the silver, and offers you your life.]
-    *You shout until the whistling stops.* (you called up to him) -> back
+[as sign] [when the race is dry] *The drain has run dry, wide enough to crawl.*
+* Call up to Morrow [when Morrow saw the light and you have no word of Morrow's and Morrow is in the yard and Morrow holds the mill and the grate is bolted and the bell is quiet and you are not caged and it is before noon; 5 minutes]
+    *You shout until the whistling stops, and Morrow comes back down.* (Morrow comes to the grate) (Morrow speaks to you) -> back
+// Asked for as well, Wenna is one more thing he will not have to feed. Refused, his offer stands as it was.
+* Take it, if Wenna walks too [id captain_girl; speaker Morrow; when Morrow is at the grate and Wenna is at the grille and Morrow has named his price and you have yet to ask for Wenna and you have no word of Morrow's; persuasion against fair; 1 minute]
+    success: (you ask for Wenna) (he promised you both) (Morrow gave you his word) (Morrow has his answer) (the grate is forced) (Morrow goes back up) -> back
+        MORROW. Two, for the price of one. Done, if you can get her out. Kell, the ladder.
+        *He goes back up, whistling.*
+    failure: (you ask for Wenna) -> back
+        MORROW. One. I said one.
 * when Morrow gave you his word and Morrow is not at the grate and you are in the pit and Wenna is at the grille:
     WENNA (through the grille). You gave him your word. On our silver.
-* Bank the fire under the straw, and wait in the dark at the ladder's foot [when you know Wenna's plan and the grate is bolted and the ruse is untried and Kell is on the grate and you are not caged and Morrow is not at the grate; 5 minutes]
-    *You heap wet straw over the fire until only a red eye shows under it.*
-    WENNA (calling up). Kell! Kell, I'll show you where Father hid it. You alone.
-    KELL (above). Me alone? And the stranger?
-    WENNA. Hasn't stirred. Dead, or near it.
-    *A bolt drawn back. The ladder comes down, and a lantern after it.* (Kell comes down the ladder) -> back
+* Bank the fire, and wait in the dark at the ladder's foot [when you know Wenna's plan and the grate is bolted and the ruse is untried and Kell is on the grate and you are not caged and Morrow is not at the grate; 5 minutes]
+    *You heap wet straw on the fire until only a red eye shows.*
+    WENNA (calling up). Kell! I'll show you where Father hid it. You alone.
+    KELL (above). And the stranger?
+    WENNA. Dead, or near it.
+    *A bolt drawn back. The ladder comes down.* (Kell comes down the ladder) -> back
 * Take Kell as he steps off the ladder [when Kell is on the ladder; stealth against the ambush 13, or 10 when you have the straw rope; 1 minute; cost: Missed, he has a knife, and you have your hands.]
-    success: *You come at him out of the dark, and Kell goes down under you.* (Kell knows the ruse) (Kell is bound in the pit) -> back
-        WENNA (through the bars). Tie him with his own belt. Now get me out of here.
-    failure: *Kell twists round, a knife in his fist.* (Kell knows the ruse) (Kell turns on you) -> back
+    success: *You come at him out of the dark, and Kell goes down.* (Kell knows the ruse) (Kell is bound in the pit) -> back
+        WENNA (through the bars). Tie him with his own belt. And get me out.
+    failure: *Kell twists round, a knife out.* (Kell knows the ruse) (Kell turns on you) -> back
 // The drain, with the race full: black water to its roof, and the wheel-pit beyond. The way past Kell for whoever would
 // sooner drown than bargain.
-* Swim the drain [when the race runs and you can see and you are not caged and Kell is not on the ladder and Morrow is not at the grate; 2 minutes; about: Three yards of black water, with no air in it. It comes up in the wheel-pit.; whoever goes first risks the drain's roof: 1d4 unless a constitution save against 11]
+* Swim the drain [when the race runs and you can see and you are not caged and Kell is not on the ladder and Morrow is not at the grate; 2 minutes; about: Three yards of black water, and no air. It comes up in the wheel-pit.; whoever goes first risks the drain's roof: 1d4 unless a constitution save against 11]
     *You go under. Stone scrapes your back the whole way.* (you come up in the wheel-pit)
 ---
 // Kell beaten, by whichever way it came to blows, goes down his own ladder and is tied; and whoever he has the better of
 // is back under his grate.
 EVENT kell_beaten when Kell is beaten and you are not caged
-*You tie Kell with his own belt and leave him in the pit.* (Kell knows the ruse) (Kell is bound in the pit)
+*You leave Kell in the pit, tied.* (Kell knows the ruse) (Kell is bound in the pit)
 ---
 EVENT kell_wins when Kell has the better of you and you are not caged
 *Kell drops you through the grate and shoots the bolt.* (Kell knows the ruse) (Kell goes back to the grate)
 ---
 SCENE wenna-talk with wenna
 > [id wenna_who] [once] Ask Wenna who she is
-WENNA (CONT'D). Wenna Hale. Morrow took our mill at midnight, and I spat in his face. So he threw me in the wet pen to cool off.
-> [id why_default] [once] [when your reason is the loft and you are in the pit] Ask Wenna how you came to be down here
-WENNA (CONT'D). You paid a penny to sleep in our loft, and broke Kell's nose when Morrow's riders came in.
-> [id why_order] [once] [when your reason is the brothers' letter and you are in the pit] Ask Wenna how you came to be down here
-WENNA (CONT'D). You came over the ford with a sealed letter. Morrow took you for the lord's clerk, come to count our tolls.
-> [id why_map] [once] [when your reason is the dead man's map and you are in the pit] Ask Wenna how you came to be down here
-WENNA (CONT'D). They found a dead man's map on you. Morrow thinks you came for our silver.
-> [id why_lost] [once] [when your reason is your sister and you are in the pit] Ask Wenna how you came to be down here
-WENNA (CONT'D). You were at Father's table, asking after your sister, when Morrow's riders came in.
+WENNA (CONT'D). Wenna Hale. I spat in Morrow's face. He put me in here to cool off.
 > [id wenna_out] [once] [when the pit is lit and Wenna is at the grille and you have yet to hear Wenna's plan and the grate is bolted and Kell is on the grate and you are not caged and Morrow is not at the grate] Ask Wenna how to get out
-WENNA (CONT'D). Kell wants the silver more than Morrow does. If I say I'll show him where it's hid, he'll come down for it alone, with the key. Or there's the drain, if you can hold your breath.
-(you know Wenna's plan) (you know the pit is the toll-pit)
-> [id wenna_silver] [once] [when you know Morrow's threat and Morrow holds the mill] Ask Wenna about the toll-silver
-WENNA (CONT'D). Forty years of the lord's share, and Father won't tell even me where it lies.
-> [id wenna_next] [once] [when Wenna is with you and Morrow holds the mill and you are not caged] Ask Wenna what now
-WENNA (CONT'D). Morrow. I owe him another face full of spit.
-> [id wenna_caged] [once] [when you are caged and Wenna is with you] Ask Wenna what now
-WENNA (CONT'D). Nothing. We listen.
+WENNA (CONT'D). Kell wants the silver for himself. If I say I'll show him, he'll come down alone, with the key. Or there's the drain, if you can hold your breath.
+(you know Wenna's plan)
 > [id wenna_father] [once] [when Aled is dead] Ask Wenna about her father
 WENNA (CONT'D). Not today.
-> [id wenna_morrow] [once] [when you know Morrow's threat and Morrow holds the mill and not the riders are in the yard] Ask Wenna about Morrow
-WENNA (CONT'D). A sellsword who calls himself captain. {storekeeper} at the store paid his ride, for a third of our silver. His six are asleep in our barn. The gate-bell would wake them.
-(you know of Morrow's band) (Morrow has no right to the mill) (you know who paid Morrow's ride)
+> [id wenna_morrow] [once] [when you know Morrow's threat and Morrow holds the mill and the bell is quiet] Ask Wenna about Morrow
+WENNA (CONT'D). A sellsword. {storekeeper} at the store paid his ride. His six are asleep in our barn, and the gate-bell would wake them.
+(you know of Morrow's band) (you know who paid Morrow's ride)
+---
+SCENE morrow-talk with captain
+// At the grate: who is holding the light, and his offer.
+> [id captain_who] [asks] [when Morrow is at the grate] Who you are
+MORROW (CONT'D). A light, under my floor. Who's holding it?
+> [id captain_loft] [answers captain_who] [when your reason is a bed] Say you paid a penny for a bed
+MORROW (CONT'D). A penny. Then you were robbed twice tonight.
+> [id captain_letter] [answers captain_who] [when your reason is a letter] Say you carry a letter to the brothers
+MORROW (CONT'D). Under a seal. I took you for the lord's clerk. I may yet.
+> [id captain_map] [answers captain_who] [when your reason is a map] Say you had the map off a dead man
+MORROW (CONT'D). So had I. Off you. And neither of us can find the place.
+> [id captain_sister] [answers captain_who] [when your reason is your sister] Say you are looking for your sister
+MORROW (CONT'D). I've a sister. She doesn't look for me.
+> [id captain_clerk] [answers captain_who] Say you are the lord's clerk
+MORROW (CONT'D). Good. I've a charter upstairs, and no one to read it to me.
+(Morrow takes you for a clerk)
+> [id captain_silence] [answers captain_who] Say nothing
+MORROW (CONT'D). Nothing. That's cheap, at least.
+> [id captain_offer] [asks] [when Morrow is below and you have no word of Morrow's] His offer
+MORROW (CONT'D). Forty years of silver are hid in this mill. Find it for me by noon, and you walk. My word on it. Is it a bargain?
+> [id captain_take] [answers captain_offer] [when Morrow is at the grate and Morrow has named his price and you have no word of Morrow's] Take his word
+MORROW (CONT'D). Kell, the ladder. I said you walk. I never said the girl.
+*He goes back up, whistling.*
+(Morrow gave you his word) (he never promised her) (the grate is forced) (Morrow goes back up)
+> [id captain_no] [when Morrow is at the grate and Morrow has named his price and Morrow waits for your answer] Tell him to find it himself
+MORROW (CONT'D). I shall. Call up, when you tire of the dark.
+*He goes back up, whistling.*
+(Morrow goes back up)
+// Met on the cellar's last step, on his round. With no word between you his offer stands as it was put; and refused there,
+// he wakes his six. On his word, he asks what he is owed, and asks it again until he has it.
+> [id captain_yes] [answers captain_offer] [when Morrow is in the cellar and Morrow has named his price and you have no word of Morrow's] Take his word
+MORROW (CONT'D). Noon, then. And you never touched my prisoners.
+*He goes back up, whistling.*
+(Morrow gave you his word) (he never promised her) (the grate is forced) (Morrow goes back up)
+> [id captain_never] [when Morrow is in the cellar and Morrow has named his price and Morrow waits for your answer and you have no word of Morrow's] Refuse him to his face
+MORROW (CONT'D). Then tell it to my six.
+*He goes back up, and the gate-bell rings and rings.*
+(Morrow goes back up) (the bell has rung)
+> [id captain_hour] [asks] [when Morrow gave you his word and Morrow is not at the grate] His silver
+MORROW (CONT'D). Well? Where's my silver?
+> [id captain_nothing] [when Morrow gave you his word and Morrow waits for your answer and Morrow is in the cellar] Say you have found nothing
+MORROW (CONT'D). Nothing. I've six men I pay with that already.
+(Morrow goes back up)
+> [id captain_flag] [answers captain_hour] [when you know where the silver lies and the silver is still his price and the silver is not in your hands] Tell him it lies under the wheel-pit floor
+MORROW (CONT'D). Under the floor.
+*He looks down, and does not move.*
+MORROW (CONT'D). Kell! Get the six up, and a spade.
+(Morrow knows where the silver lies)
+---
+SCENE kell-talk with kell
+> [id kell_pay] [once] [when Morrow holds the mill and Kell will talk] Ask Kell what Morrow pays him
+KELL (CONT'D). A winter's pay, at noon, to all six. No silver, no captain.
+(you know his debt)
 ---
 SCENE aled-talk with miller
-> [id aled_silver] [once] [when Aled has yet to tell of the silver and Morrow holds the mill and Wenna is penned] Ask Aled where the silver is
+> [id aled_silver] [once] [when Aled has yet to tell of the silver and the silver is under the floor and Morrow holds the mill and Wenna is penned] Ask Aled where the silver is
 ALED (CONT'D). Not while my girl's in the water.
-> [id aled_told] [once] [when Aled has yet to tell of the silver and Morrow holds the mill and Wenna is out of the pen] Ask Aled where the silver is
-ALED (CONT'D). Under the loose flag in the wheel-pit, and three foot of race on top of it. I never spent a penny.
-(you know where the silver lies)
-> [id aled_water] [once] [when Aled is still alive and the race runs and Morrow holds the mill] Ask Aled about the water
-ALED (CONT'D). Shut the sluice, up on the bank, and it all runs dry down here. Or draw my bar out of the shaft and the wheel turns, with whatever's roped to it.
+> [id aled_water] [once] [when Aled is roped in the cellar and Aled is still alive and the race runs and Morrow holds the mill] Ask Aled about the water
+ALED (CONT'D). Shut the sluice, out past the loft, and it all runs dry. Or draw my bar, and the wheel turns, and me with it.
+> [id aled_mark] [once] [when Aled is still alive and Morrow holds the mill and Morrow takes you for a clerk and you have yet to learn the lord's mark] Ask Aled about the lord's mark
+ALED (CONT'D). Three fishes, heads down. It's on every tally in the pen.
+(you know the lord's mark)
 > [id aled_morrow] [once] [when Aled is still alive and Morrow holds the mill] Ask Aled about Morrow
 ALED (CONT'D). He fights for pay. He won't die for my pennies.
 ---
@@ -552,186 +768,251 @@ ALED (CONT'D). He fights for pay. He won't die for my pennies.
 // that broke it until the loss is made good, here, at its price.
 SCENE backer-talk with storekeeper
 > [id backer_square] [when the store-keeper will not deal with you] Pay for Morrow's ride
-STOREKEEPER. Fifteen for his horses. Then we'll say no more of Morrow.
+STOREKEEPER. Fifteen, and we'll say no more.
 (pay the store-keeper 15 gold) (the store-keeper deals with you again)
-> [id backer_aled] [once] [when Aled is dead and Morrow holds the mill] Ask about Aled Hale
-STOREKEEPER (CONT'D). I sent Morrow for the lord's silver, and a third was to be mine. I never sent him to hang a man.
-STOREKEEPER. He won't come off that mill for my asking now.
 ---
 SCENE THE CELLAR at cellar
-[when the bell-weight hangs] *Daylight falls down the yard steps, past a rope stretched across the third tread and the iron weight hung on it.*
+[when the bell-weight hangs] *Daylight falls down the yard steps, past a rope across the third tread, hung with an iron weight.*
 [when not the bell-weight hangs] *Daylight falls down the yard steps.*
-[as sign] [when the wheel strains] *The race roars under the floor, and the wheel strains at an iron bar through its shaft.*
+[as sign] [when the wheel strains] *The race roars under the floor. An iron bar jams the wheel's shaft.*
 [as sign] [when the wheel turns] *The shaft goes round, and the whole floor shakes.*
-[as sign] [when the race is dry and the bar is on the shaft] *Under the floor, the race has stopped. An iron bar is jammed through the shaft.*
-[as sign] [when the race is dry and the bar is off the shaft] *Under the floor, the race has stopped.*
+[as sign] [when the race is dry and the bar is on the shaft] *The race has stopped. An iron bar jams the wheel's shaft.*
+[as sign] [when the race is dry and the bar is off the shaft] *The race has stopped.*
 [when Aled is dead] *Cut ropes lie round the shaft.*
+[as sign] [when Morrow is in the cellar and Morrow has yet to see you there] *Morrow stands on the last step.*
 * when you are in the cellar and Aled is roped in the cellar and you are without Wenna:
     ALED. If you're Morrow's, get it over with.
 * when you are in the cellar and Aled is roped in the cellar and Wenna is with you:
     ALED. Wenna? Wenna, girl, is that you?
-* Draw the iron bar out of the wheel-shaft [when the bar is on the shaft and the race is dry; 1 minute; about: The wheel will be free to turn, when there is water to turn it.]
-    *The bar is cold and heavy, and as long as your arm.* (you draw the bar) -> back
-* Draw the iron bar, and let the wheel go [id let_the_wheel_go; when the bar is on the shaft and the race runs and the wheel would take nobody; 1 minute; about: The wheel will turn, and take Morrow's noose round with it.]
-    *The bar jumps out of your hands. The shaft groans, and the whole mill begins to turn.* (you draw the bar) -> back
+* Get down behind the wheel-shaft [when Morrow is on his way and Morrow is not in the cellar and Kell is not at his post and you are in the open; stealth against his ear 12, or 7 when the wheel turns; 1 minute; about: Seen, you will have to answer him.]
+    success: *You lie down in the wet behind the shaft.* (you lie hidden) -> back
+    failure: *A board cracks under you. The whistling stops.* (Morrow comes down) -> back
+* Lie still until he goes [id lie_still; when you are hidden; 40 minutes]
+    *You breathe through your mouth, and listen.* (you have lain still) -> back
+* Draw the iron bar [id draw_the_bar; when the bar is on the shaft and the race is dry; 1 minute; about: The wheel will turn, once there is water.]
+    *It comes out at a pull.* (you draw the bar) -> back
+* Draw the iron bar [id let_the_wheel_go; when the bar is on the shaft and the race runs and the wheel would take nobody; 1 minute; about: The wheel will turn, and take Morrow's noose round with it.]
+    *The bar jumps. The shaft groans, and the whole mill begins to turn.* (you draw the bar) -> back
 * Cut Aled Hale loose [id cut_aled_hale_loose_from_the_wheel_shaft; speaker Aled; when Aled is roped in the cellar and the company has room; 2 minutes]
-    *You saw the ropes through on a sickle from the wall.*
+    *You cut the ropes with a sickle from the wall.*
     ALED. I'll stand with you.
     (Aled is free) (Aled is no longer Morrow's) (Aled joins you) (Aled leaves the wheel-shaft) -> back
+* when Aled is with you and Aled is up and Wenna is penned and the race runs and the bar is on the shaft:
+    ALED. Shut the sluice, out past the loft, and my girl's grating will lift.
 * when Aled is free and Aled is with you and your reason is your sister:
-    ALED. Your sister? Midsummer. She crossed with two from {town}, up toward the woods. They came back over the ford. She didn't.
+    ALED. Your sister? She crossed at midsummer with two from {town}. They came back over the ford. She didn't.
 ---
 SCENE THE WHEEL-PIT at wheelpit
-[when the wheel strains] *The race pours past the still wheel, waist deep, and out through a slot of daylight.*
-[when the wheel turns] *The wheel thrashes round an arm's length off, and the race goes out under it through a slot of daylight.*
-[when the race is dry] *The race has run out from under the wheel, and left the flags bare and wet.*
-[as sign] [when Wenna is penned and the race runs] *Wenna's fingers grip a grating that the weight of the water holds down.*
-[as sign] [when Wenna is penned and the race is dry] *Wenna's fingers grip a grating with no water on it now.*
+[when the wheel strains] *The race pours past the still wheel and out through a slot of daylight.*
+[when the wheel turns] *The wheel thrashes round an arm's length off, over a slot of daylight.*
+[when the race is dry] *The race has run out, and left the flags bare and wet.*
+[as sign] [when Wenna is penned and the race runs] *Wenna's fingers grip a grating held down by the race.*
+[as sign] [when Wenna is penned and the race is dry] *Wenna's fingers grip a grating with no water on it.*
 * when you are in the wheel-pit and Wenna is penned and Wenna is back in the water:
     WENNA (through the grating). Get this up!
-* Lever Wenna's grating up with the iron bar [when Wenna is penned and you have the iron bar and the race runs and the company has room; 5 minutes; about: The bar will hold it against the water.]
-    *The grating comes up out of the water on the bar. Wenna comes after it, gasping.* (Wenna is out of the pen) (Wenna is no longer Morrow's) (Wenna joins you) -> back
+* Lever up Wenna's grating [id lever_the_grating; when Wenna is penned and you have the iron bar and the race runs and the company has room; 5 minutes]
+    *The grating comes up on the bar, and Wenna after it, gasping.* (Wenna is out of the pen) (Wenna is no longer Morrow's) (Wenna joins you) -> back
     WENNA. Took you long enough.
-* Lift Wenna's grating [when Wenna is penned and the race is dry and the company has room; 2 minutes; about: With the water off it, two hands will do.]
-    *It comes up at a heave. Wenna climbs out, blue with cold.* (Wenna is out of the pen) (Wenna is no longer Morrow's) (Wenna joins you) -> back
+* Lift Wenna's grating [when Wenna is penned and the race is dry and the rats are dealt with and the company has room; 2 minutes]
+    *It comes up, and Wenna after it, blue with cold.* (Wenna is out of the pen) (Wenna is no longer Morrow's) (Wenna joins you) -> back
     WENNA. Took you long enough.
-* Lift the loose flag [when the race is dry and the silver is under the floor and the rats are dealt with; 20 minutes; about: One flag has been lifted and laid again.]
-    *Under the flag, a sack of black pennies: forty years of the Hales' tolls.* (the silver is dug up) -> back
-* when you carry the toll-silver and Aled is by you and Morrow holds the mill:
-    ALED. Forty years, and I never spent one.
-* when you carry the toll-silver and Wenna is with you and Aled is still alive and Morrow holds the mill:
-    WENNA. That's the silver? Give him it, if it keeps Father off the wheel.
-* Slip out by the wheel-slot to the ford [once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13, or 8 when the wheel turns; 10 minutes; cost: Seen, you're pitched into the ford. Whoever you leave roped hangs at noon.]
-    success: *Under the wheel, down the race. Over your head Morrow whistles at his noose.* (you are on the road below the mill) -> back
+* Lift the loose flag [when the race is dry and the silver is under the floor and the rats are dealt with; 20 minutes]
+    *Under the flag, a sack of black pennies. Forty years of tolls.* (the silver is dug up) -> back
+// Beaten by them, a life is told how it mends (OR-8805).
+* when the rats had the better of you and Wenna is penned and you are in the wheel-pit:
+    WENNA (through the grating). Go and lie on the straw, till you're whole.
+* when you carry the toll-silver and Wenna is with you and Aled is still alive and not Aled is free and Morrow holds the mill:
+    WENNA. Give him it, if it keeps Father off the wheel.
+* Slip out by the wheel-slot to the ford [once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13, or 8 when the wheel turns; 10 minutes; cost: Whoever is still roped hangs at noon.]
+    success: *Under the wheel, down the race. Overhead Morrow whistles at his noose.* (you are on the road below the mill) -> back
     failure: *A paddle groans. Morrow looks down.* (you are pitched into the ford) -> back
         MORROW. Rats in my wheel!
-        *His men haul you out and pitch you into the ford.*
+        *His men pitch you into the ford.*
         MORROW. Come back, and you hang beside him.
 ---
 SCENE THE WET PEN at pen
-[when the race runs] *Black water stands waist deep between walls scratched with tallies.*
-[when the race is dry] *The pen has drained, and its walls are scratched with tallies to the floor.*
+[when the race runs] *Black water, waist deep, between walls scratched with tallies.*
+[when the race is dry] *Drained, the pen is tallied down to the floor.*
+* Read the tallies [once; 5 minutes]
+    *Every tally ends in three fishes, heads down.* (you know the lord's mark) -> back
 ---
 SCENE THE GRINDING FLOOR at stones
 [when not the wheel turns] *Two millstones stand still, and every board creaks.*
-[when the wheel turns] *The millstones go round on nothing, and nobody could hear you over them.*
-[as sign] [when Morrow is in the yard and Morrow holds the mill] *Through the crack of the yard door you can see Morrow at the wheel, tying a noose.*
+[when the wheel turns] *The millstones go round on nothing. Nobody could hear you over them.*
+[as sign] [when Morrow is in the yard and Morrow holds the mill] *Through the yard door, Morrow ties a noose.*
 ---
 SCENE THE SACK LOFT at loft
-*Flour sacks, straw at a penny a night, and a sack-hoist hung out of the far door over the sluice bank.*
+*Flour sacks, straw at a penny a night, and a sack-hoist hung out over the sluice bank.*
+[when Morrow holds the mill] *Morrow's blanket lies in the straw, in a ring of burnt-down candle-ends.*
+* Look in Morrow's saddlebag [once; when Morrow holds the mill; 5 minutes]
+    *Six names, a winter's pay set against each, and none struck out.* (you know his debt) -> back
 ---
 SCENE THE SLUICE BANK at bank
-[when the race runs] *The sluice stands open, and the mill-race goes in under the wheel, fast and black.*
-[when the race is dry] *The sluice is down. The race is a ditch of wet stones, going in under the wheel.*
-* Wind the sluice shut [when the race runs; 10 minutes; about: The race will run dry, and the wheel-pit, the pen and the drain with it.]
-    *You wind the sluice down. The roar under the mill drops, and stops.* (the sluice is wound shut) -> back
-* Wind the sluice open [when the race is dry; 10 minutes; about: The race will fill the wheel-pit, the pen and the drain.]
-    *You wind the sluice up. The race goes in under the mill with a roar.* (the sluice is wound open) -> back
-* Draw the gate-bolt [when the bank gate is bolted; 1 minute; about: The bank will open on the yard.]
+[when the race runs] *The sluice stands open, and the race goes in fast and black.*
+[when the race is dry] *The sluice is down. Rats squeal somewhere along the bare race.*
+* Wind the sluice shut [when the race runs; 10 minutes; about: The wheel-pit, the pen and the drain will run dry.]
+    *The roar under the mill drops, and stops.* (the sluice is wound shut) -> back
+* Wind the sluice open [when the race is dry; 10 minutes; about: The wheel-pit, the pen and the drain will fill.]
+    *The race goes in with a roar.* (the sluice is wound open) -> back
+* Draw the gate-bolt [when the bank gate is bolted; 1 minute; about: It opens on the yard.]
     *The bolt slides back.* (you draw the gate-bolt) -> back
 ---
 SCENE THE YARD at yard
-[when Morrow holds the mill and Aled is still below and not the wheel turns] *Full daylight, and a noose hung from the rim of the still wheel.*
-[when Morrow holds the mill and Aled is still below and the wheel turns] *Full daylight. The wheel turns over the ford, and the noose goes round with it.*
-[when Aled is on the rope] *Aled Hale stands on the wheel's rim with the noose round his neck.*
-[when the mill is free of Morrow] *The wheel stands over the ford, and nobody hangs from it.*
-[when Aled is dead and Morrow holds the mill] [teaches hanged] *Aled Hale hangs from the rim of his own wheel.*
-* when you are in the yard and Morrow gave you his word and Morrow holds the mill:
-    MORROW. Out, and breathing. Well? Where is it?
-* when you are in the yard and Morrow holds the mill and it is before noon and you have no word of Morrow's: [teaches backer]
-    MORROW. The pit-rat! Out of my hole, and before noon. Touch me, and {storekeeper} hears who did it.
-* when you are in the yard and Morrow holds the mill and Aled is on the rope: [teaches backer]
-    MORROW. Out of my hole? Too late. He's on the rope. Touch me, and {storekeeper} hears who did it.
-* when you are in the yard and Aled is with you and Morrow holds the mill:
+[as sign] [when Morrow is in the cellar] *Nobody is in the yard. Six men snore in the barn.*
+[when Morrow holds the mill and Aled is still below and not the wheel turns] *Full daylight, and a noose hung from the still wheel.*
+[when Morrow holds the mill and Aled is still below and the wheel turns] *The wheel turns, and the noose goes round with it.*
+[when Aled is on the rope] *Aled Hale stands on the wheel's rim, the noose round his neck.*
+[when the mill is free of Morrow and Aled is still alive] *The wheel stands, and nobody hangs from it.*
+[when Aled is dead and Morrow holds the mill] [teaches hanged] *Aled Hale hangs from his own wheel.*
+* when you are in the yard and Morrow is in the yard and Morrow gave you his word and Morrow holds the mill:
+    MORROW. Out, and breathing. (Morrow speaks to you)
+* when you are in the yard and Morrow is in the yard and Morrow holds the mill and it is before noon and you have never taken his word: [teaches backer]
+    MORROW. The pit-rat! Out of my hole, and before noon. Touch me, and {storekeeper} hears of it.
+* when you are in the yard and Morrow is in the yard and Morrow holds the mill and Aled is on the rope:
+    MORROW. Out of my hole? Too late. He's on the rope.
+* when you are in the yard and Morrow is in the yard and Aled is with you and Aled is up and Morrow holds the mill:
     ALED. Get off my mill, Morrow.
-* Tell Morrow he has no right to the mill [when Morrow is in the yard and Morrow holds the mill and the talk is untried and you have grounds against Morrow; persuasion against temper 16, or 7 when the bell is quiet; 5 minutes; cost: Talked round, he rides off whole. Fail, and he has heard enough.]
-    success: *Morrow hears you out, his axe on his shoulder.* (Morrow rides off talked round) (the lord's share is kept for the reeve) -> back
-        MORROW. The lord's share, is it? And the lord's men on my heels for ever, for a sack of pennies.
-        *He spits. His band saddles, and they splash away over the ford.*
-    failure: *Morrow laughs in your face.* (Morrow would not hear you) -> back
-        MORROW. Law? Here's my law.
-* Tell Morrow the silver lies in the toll-pit [when Morrow is in the yard and Morrow holds the mill and the trick is untried and the grate is forced; deception against greed 15, or 11 when Wenna is with you; 5 minutes; cost: He goes down for it, and you draw the ladder up after him. Seen through, he will hear no more.]
-    success: *Morrow takes a lantern and goes down the ladder. You draw it up after him.* (Morrow is penned in the toll-pit) -> back
-        MORROW (from the pit). Hale! Hale, you dog!
-        *Without their captain, his riders saddle and splash away over the ford.*
-    failure: *Morrow looks from you to the cellar steps.* (Morrow saw through you) -> back
-        MORROW. Down my own hole? After you.
-* Give Morrow the toll-silver [speaker Morrow; when Morrow is in the yard and you carry the toll-silver and Morrow holds the mill and Morrow is unpaid; 5 minutes; cost: Forty years of the Hales' tolls, given to the man who would hang Aled for them.]
-    *Morrow weighs the sack and laughs.*
-    MORROW. Forty years of pennies. {storekeeper} will be glad of the third. The mill's yours.
-    *His band saddles, and they splash away over the ford.*
-    (Morrow rides away paid) (the mill is won back) (the store-keeper likes you) -> back
+// While he is down in the cellar nobody keeps the gate, unless the bell has woken his six: past the barn is still a roll
+// (DR-174: leaving is earned, never walked).
+* Walk out by the ford gate [once; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet; stealth against the sleepers 10; 10 minutes; cost: Whoever is still roped hangs at noon.]
+    success: *You lift the latch. Nobody calls out.* (you go out at the ford gate) -> back
+    failure: *A horse whinnies. Someone runs for the gate-bell.* (the bell has rung) -> back
+* Give Morrow the toll-silver [id give_morrow_the_toll_silver; speaker Morrow; when Morrow is in the yard and you carry the toll-silver and Morrow holds the mill and Morrow is unpaid; 5 minutes; cost: The Hales have kept it forty years.]
+    *Morrow weighs the sack, and pays his six.*
+    MORROW. Forty years, and it's mostly black. It'll spend.
+    *His band saddles, and rides.*
+    (Morrow rides away paid) (the mill is won back) (you sold the silver) (the store-keeper likes you) -> back
+// What can be said to him, on his talk page: each way with him needs something learned below.
+* Tell Morrow there is no pay in this mill [id turn_him; speaker Morrow; when Morrow is in the yard and Morrow holds the mill and you know his debt and the debt is untold and the six are asleep; persuasion against temper 16, or 9 when Aled is free; 5 minutes; cost: He rides off whole.]
+    success: *Morrow looks at the barn a long while. Then he leads one horse out over the grass, where it makes no noise.* (Morrow hears of his debt) (Morrow rides away) (you turned Morrow) -> back
+        MORROW. Tell Kell he's captain.
+    failure: *Morrow looks at the barn.* (Morrow hears of his debt) -> back
+        MORROW. There's forty years of pay in here. There had better be.
+* Tell the six there is no silver [id tell_the_six; speaker Morrow; when the riders are in the yard and Morrow holds the mill and you know his debt and the debt is untold; persuasion against patience 14, or 8 when it is noon; 5 minutes; about: They have come out to be paid.]
+    success: *The six look at Morrow. One goes for the horses, and then they all do.* (Morrow hears of his debt) (Morrow rides away) (you turned Morrow) (the mill is won back) -> back
+        MORROW. By dark! Boys! I'll have it by dark!
+        *He goes after them, on foot.*
+    failure: *Somebody laughs.* (Morrow hears of his debt) -> back
+        MORROW. A pit-rat, and it talks.
+* Read Morrow his charter [id read_it; speaker Morrow; when Morrow is in the yard and Morrow holds the mill and Morrow takes you for a clerk and the charter is unread; deception against the seal 16, or 8 when you know the lord's mark; 5 minutes; about: He can't read it.]
+    success: *He hands it to you upside down. You read that the lord's men come at noon to count the toll.* (Morrow hears his charter) (Morrow rides away) (the lord's share is kept for the reeve) -> back
+        MORROW. Everybody wants noon.
+        *His band saddles, and rides.*
+    failure: *You are too long about it.* (Morrow hears his charter) -> back
+        MORROW. How many fishes on the seal, clerk?
+* Tell Morrow Kell has gone down for the silver [id kell_below; speaker Morrow; when Morrow is in the yard and Morrow holds the mill and you know his debt and Kell is taken and the trick is untried; deception against greed 15, or 11 when Wenna is with you; 5 minutes; about: He goes lower than the last step for nothing else.]
+    success: *Morrow stops on the cellar's last step. Then he takes a candle in each hand, and goes on down. You shoot the bolt.* (Morrow is penned in the toll-pit) -> back
+        MORROW (from the pit). Kell? Kell! The light's going!
+        *His six saddle, and ride.*
+    failure: *He looks at the cellar steps.* (Morrow saw through you) -> back
+        MORROW. Kell? He couldn't find his own feet.
 * when Morrow holds the mill and Morrow's side is broken:
     (Morrow is beaten)
-* when you talked Morrow round and you are in the yard and the mill is not yet won back: [teaches freed mill]
-    *Hoofbeats on the ford, going away.*
+* when you turned Morrow and you are in the yard and the mill is not yet won back: [teaches freed mill]
+    *The six find no captain and no pay, and ride.*
 * when you have penned Morrow and you are in the yard and the mill is not yet won back: [teaches freed mill]
     *Under the boards, Morrow shouts himself hoarse.*
 * when you have beaten Morrow and Morrow is dead and you are in the yard and the mill is not yet won back: [teaches freed mill]
-    *Hoofbeats fade. Morrow lies still.*
+    *Hoofbeats fade, toward {town}. Morrow lies still.*
 * when you have beaten Morrow and Morrow is alive and you are in the yard and the mill is not yet won back: [teaches freed mill]
-    MORROW. Ride! Ride, curse you! {storekeeper} will hear of you, pit-rat.
-    *Morrow's riders saddle in a hurry and splash away over the ford.*
+    MORROW. Ride, curse you!
+    *His riders splash away over the ford.*
 // Whom Morrow answers to (OR-9160): a hand laid on his sellsword, beaten or penned, and his riders carry it to
 // {storekeeper}, who will not deal with the company until the loss is made good. Talked round, Morrow rides off whole;
 // paid, the backer has his third.
 * when Morrow was broken by your hand and you are in the yard and the store-keeper has yet to hear of you: [teaches shut]
-    *The riders will name you to their paymaster.* (the riders tell the store-keeper) (the store-keeper will not deal with you)
-* when Morrow was broken by your hand and you are in the yard and Aled is free and the silver is under the floor:
-    ALED. Forty years of tolls. Half is yours.
-    *Aled unearths the sack.* (Aled uncovers the silver) (+30 gold)
-* when you talked Morrow round and you are in the yard and Aled is free and the silver is under the floor:
-    ALED. You told him it was the lord's share. Then the lord's reeve can count it. This much is mine to give. (+10 gold)
-* when Morrow was broken by your hand and you are in the yard and Aled is free and you carry the toll-silver:
-    ALED. You had it up already, and still fought him for it. Half is yours. (-1 toll_silver) (+30 gold)
+    *They will tell {storekeeper}.* (the riders tell the store-keeper) (the store-keeper will not deal with you)
+* when you sent Morrow off and you are in the yard and Aled is free and the silver is under the floor:
+    ALED. Forty years of tolls. Half is yours. (Aled uncovers the silver) (+30 gold)
+* when you sent Morrow off and you are in the yard and Aled is free and you carry the toll-silver:
+    ALED. You had it up already. Half is yours. (-1 toll_silver) (+30 gold)
+* when the lord's share is kept for the reeve and you are in the yard and Aled is free and the silver is under the floor:
+    ALED. Then the lord's reeve can count it. This much is mine. (+10 gold)
 ---
 SCENE AS THE DAY GOES ON
+* when Morrow is before you and Aled is with you and Morrow gave you his word and Morrow holds the mill:
+    *Morrow looks at Aled's wrists, and lets it go.*
+* when Morrow knows where the silver lies: [teaches sold]
+    *His six go down, and come up with a sack. Morrow counts it in the light.*
+    (the sluice is wound shut) (Aled uncovers the silver) (Morrow rides away paid) (Morrow gives up what he took) (the store-keeper likes you)
+* when Morrow rode off by the road and the mill is not yet won back: [teaches freed mill]
+    *Hoofbeats on the ford, going away.*
+* when he is on the last step with nobody to talk to and you can hear the cellar and Kell is at his post and you have yet to learn his debt: [teaches debt]
+    *Morrow comes down as far as the last step.* (Morrow comes down)
+    KELL. A winter's pay, you said.
+    MORROW. I said noon.
+    KELL. And if there's none?
+    MORROW. There's forty years of it. Ask him.
+* when he is on the last step with nobody to talk to and you can hear the cellar and Kell is not at his post and you have yet to learn his debt: [teaches debt]
+    *Morrow stops on the last step, and looks at the open grate.* (Morrow comes down)
+    MORROW. Kell?
+    *Nobody answers.*
+    MORROW (low). I owe the six of you a winter's pay by noon, and you'd go for the lot without me.
 // The riders' word come to the one who paid for their ride, said as the company stands before him (OR-10125).
 * when the riders tell the store-keeper and the store-keeper will not deal with you and you are with the store-keeper:
-    STOREKEEPER. Morrow's riders came through. Fifteen for his horses, or you buy nothing.
+    STOREKEEPER. Morrow's riders came through. Fifteen, or you buy nothing.
 // The pit's dry straw is a bed (OR-8805): beaten, a life lies up there, at the hours it costs.
 * when the pit is lit and the pit is not yet a bed:
     (the pit is a bed)
 * when the rats have given up and the rats are in the wheel-pit:
     (the rats are gone into the race)
 * when Aled is on the rope and you are in the mill:
-    *'Noon!' Boots overhead. Morrow's men drag Aled Hale up to his wheel.*
+    *Boots overhead. His men drag Aled Hale up to his wheel.*
+* when Aled is on the rope and you are in the mill and you never had his word and Morrow holds the mill:
+    MORROW. He was asked. So were you.
 * when Aled is on the rope and you are caged and Wenna is with you:
     WENNA (at the grate). Father!
+// The silver sold with Aled safe already, the Hales will not have the company back; sold for his neck, they will.
+// Kell goes when his captain goes; tied in the pit, he goes when he is untied.
+* when Morrow is gone and Kell is loose in the mill and you are in the cellar and you are not caged:
+    *Kell takes the yard steps three at a time.* (Kell goes after them)
+* when Morrow is gone and Kell is loose in the mill and you are out of the cellar and you are not caged:
+    (Kell goes after them)
+* when you sold the silver and the Hales have yet to judge you and Aled is with you and Aled is up:
+    ALED. You'd no call to pay him. Get off my mill. (Aled disliked that) (Aled turns you off) (the Hales are done with you)
+* when the Hales are done with you and Wenna is with you:
+    *Wenna goes in after him.* (Wenna disliked that) (Wenna goes in to her father)
+* when you sold the silver and Wenna is penned and he never promised her:
+    *They bring Wenna up, her hands tied.*
+    MORROW. She rides with me as far as the road, so nobody follows.
+    (Wenna is taken down to the road)
+* when Wenna waits on the road and you are on the road below the mill:
+    *Wenna Hale sits on the bank, her hands tied.*
+    WENNA. As far as the road, he said. He never said untied. (Wenna is willing)
 * when Morrow is gone and Aled is with you and Aled is up:
-    *Aled cuts the noose down from the wheel and stays by his mill.* (Aled stays at his mill)
+    *Aled cuts the noose down, and stays by his mill.* (Aled stays at his mill)
 * when Morrow is gone and Aled is with you and Aled is down:
     *You lay Aled by his mill.* (Aled stays at his mill)
+// Left in the water by a company that goes: her father goes in for her, if there is anyone to.
+* when Morrow is gone and Wenna is penned and you are on the road below the mill and Aled stands by his mill:
+    *Behind you Aled Hale goes in to get his girl out.* (Wenna is fetched out) (Wenna is no longer Morrow's) (Wenna goes in to her father)
+* when Morrow is gone and Wenna is penned and you are on the road below the mill and not Aled stands by his mill:
+    *Behind you somebody still calls, under the mill.*
 * when Morrow is gone and Wenna is with you:
     WENNA. They rode for {town}. I'm coming.
-* when Aled is dead and you are in the mill and you are not caged and you are out of the yard and Morrow holds the mill: [teaches hanged]
+// Asked while his girl was in the water, he would not say; she is out of it.
+* when Aled has yet to tell of the silver and the silver is under the floor and Wenna is out of the pen and Aled is by you and Aled is up and Morrow holds the mill: [teaches charter]
+    ALED. It's under the loose flag in the wheel-pit. I never spent a penny.
+* when Aled is dead and you are in the mill and you are out of the yard and Morrow holds the mill: [teaches hanged]
     *Overhead, the wheel creaks once under a weight.*
-* when you are caged and Morrow has the toll-silver and Wenna is with you and Aled is still alive:
-    WENNA. He has the silver, and he'll hang Father all the same.
 * when Morrow is gone and Morrow has what he took off you and you are in the yard:
-    *What Morrow took off you lies in the barn, by his saddle-pegs.* (Morrow gives up what he took)
-* when Aled is dead and you are caged and the cage is bolted: [teaches hanged]
-    *Overhead, the yard goes quiet. The wheel creaks once under a weight.*
+    *What Morrow took off you lies in the barn.* (Morrow gives up what he took)
 * when Aled is dead and you are caged and Wenna is with you:
     *Wenna turns her face to the wall.*
-* when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna and not Morrow has the toll-silver and not you carry the toll-silver:
+* when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna:
     STOREKEEPER. They hanged Aled Hale. I paid for silver.
-* when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna and Morrow has the toll-silver:
-    STOREKEEPER. They hanged Aled Hale, and Morrow sits on my third of the silver.
-* when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna and you carry the toll-silver:
-    STOREKEEPER. They hanged Aled Hale. And you come in here with his pennies on your belt.
 * when Aled is dead and Wenna is with you and you are out of the mill and you slipped out: [teaches hanged]
-    WENNA. Father's dead. I'm going back to cut him down.
+    WENNA. I'm going back to cut him down.
     *She goes back up the ford road alone.* (Wenna stays to bury him)
 ---
 EVENT thrown_out when you yielded in the yard and Morrow holds the mill and you are in the yard and you are still on your feet and you are not caged
-*Morrow's men search you to the boots this time, and drop you through the grate. The bolt shoots home over your head.*
-MORROW (CONT'D). Back in your hole. You can listen to him swing.
+*Morrow's men search you to the boots, and drop you through the grate. The bolt shoots home.*
+MORROW (CONT'D). You can listen to him swing.
 (Morrow's men search you) (you are dropped back in the pit)
 ---
 // Found on the company as it is searched, the silver is spoken of (OR-10876).
 EVENT silver_found when you are caged and you carry the toll-silver
-MORROW (through the grate). Forty years of pennies, and you carried them up the steps to me!
+MORROW (through the grate). Forty years of pennies, and you carried them up to me!
 ---
 // Kell, tied below, is cut loose as the company is thrown back past him, and it is he who lets it out at noon
 // (OR-8902, OR-10203).
@@ -741,19 +1022,21 @@ EVENT kell_loosed when you are caged and Kell is taken
 EVENT dragged_back when you are caged and Aled is with you
 *Aled they rope to his wheel-shaft again.* (Aled is dragged back to the cellar)
 ---
-EVENT cage_opened when you are caged and Aled is dead and you are in the pit and the cage is bolted
-*The bolt scrapes back, and the ladder comes down. Kell climbs down, a knife in his fist. 'Captain says you've seen enough. Out, and don't come back.'*
-(the cage is opened for you)
----
-// With the wheel turning nobody hangs from it, noon or no, and the cage is opened all the same: a cage that waited on
-// a hanging had held for ever.
-EVENT cage_opened_late when you are caged and it is noon and the wheel turns and Aled is still alive and you are in the pit and the cage is bolted
-*The bolt scrapes back, and Kell comes down with a knife in his fist. 'Noon, and the wheel won't stop for him. He wants you off his mill. Out.'*
+// A cage that waited on a hanging had held for ever, with the wheel turning: nobody hangs from it, noon or no.
+EVENT cage_opened when you are caged and the cage has held long enough and you are in the pit and the cage is bolted
+*The bolt scrapes back. Kell comes down, a knife in his fist. 'Captain wants you off his mill. Out.'*
 (the cage is opened for you)
 ---
 EVENT buried when you were thrown out and Aled is dead and Wenna is with you
-WENNA. I'm staying. He's not hanging there till dark. I'll cut him down.
-*She turns back up the ford road toward the mill.* (Wenna stays to bury him)
+WENNA. I'm going back to cut him down.
+*She goes back up the ford road alone.* (Wenna stays to bury him)
 ---
 EVENT released when you are out of it and the mill holds you
 (the mill lets you go)
+---
+// Where Wenna stands in her pen: at its grille while someone is in the pit to talk to, else back in the water.
+EVENT wenna_grille when Wenna is penned and Wenna is back in the water and you are in the pit
+(Wenna comes to the grille)
+---
+EVENT wenna_water when Wenna is penned and Wenna is at the grille and you are out of the pit
+(Wenna goes back into the water)
