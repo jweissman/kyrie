@@ -10,7 +10,8 @@
   color: var(--dim); cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .game-mark:is(:hover, :focus-visible) { color: var(--ivory); }
 .game-mark:focus-visible { outline: 1.5px solid var(--edge-strong); outline-offset: -6px; border-radius: 10px; }
-.game-mark-lines { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round;
+.game-mark-lines { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round;
   filter: drop-shadow(0 0 2px rgba(10, 11, 14, .9)); }
 .game-mark > .unread { position: absolute; top: 9px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
   background: var(--ivory); box-shadow: 0 0 0 2px rgba(10, 11, 14, .94); }
@@ -65,7 +66,8 @@
 /* The rest of them, a line each, their likeness small: the same ring, and how they are at the right. */
 .aside-company { display: grid; gap: 10px; margin-top: 16px !important; }
 .aside-other { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
-.aside .aside-other :is(.aside-who, .aside-who.act-glyph) { grid-template-columns: 48px minmax(0, 1fr); align-items: center;
+.aside .aside-other :is(.aside-who, .aside-who.act-glyph) { grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
   justify-items: start; gap: 0 12px; }
 .aside-other .aside-round { width: 48px; margin: 0; }
 .aside-other .aside-likeness { inset: 3px; }
@@ -92,26 +94,33 @@
 :root .aside .aside-foot .choice-row.choice-row { min-height: 36px; padding: 4px 12px 4px 10px; font: var(--type-note);
   color: var(--dim); }
 :root .aside .aside-foot .choice-row.choice-row:is(:hover, [data-considered]) { color: var(--ivory); }
-:root .aside.aside .aside-foot .choice-row.choice-row:not(:hover, [data-considered], :active) { background-color: transparent; }
+:root .aside.aside .aside-foot .choice-row.choice-row:not(:hover, [data-considered], :active) {
+  background-color: transparent; }
 :root .aside .aside-foot .choice-row.choice-row > .row-mark { display: none; }
 .aside-said { margin-top: 6px !important; font: var(--type-note); color: var(--dim); }
 .aside-foot:only-child { margin-top: 0; border: 0; }
 .aside-foot:only-child ul { grid-template-columns: minmax(0, 1fr); }
 @media (pointer: coarse) { :root .aside .aside-foot .choice-row.choice-row { min-height: 44px; } }
 
-/* In the Spectrum's dress: its face and its inks, square and solid; a chosen row in inverse video. Its letters are wide,
-   so it takes a little more of the window. */
-:root[data-render="spectrum"] { --aside-w: 424px; --scene-least: 800px; }
+/* In the Spectrum's dress: its face and its inks, square and solid; a chosen row in inverse video. Its letters are the
+   grid's (ZxGrids): one and a half pixels to each of the face's, the most whole ones a phone's screen has, and two
+   where the window is wide enough for the scene to keep its own. */
+:root[data-render="spectrum"] { --zx-aside: 12px; }
+@media (max-width: 600px) { :root[data-render="spectrum"] { --zx-aside: calc(40px / 3); } }
+@media (min-width: 1704px) { :root[data-render="spectrum"] { --zx-aside: 16px; --aside-w: 424px; } }
 :root[data-render="spectrum"] .aside { --told: 'Unscii', monospace; --do: 'Unscii', monospace; --ivory: #FFFFFF;
   --dim: #9A9A9A; --edge: #9A9A9A; --raised: #000000; background: #000000; border-left-width: 2px;
   font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
 :root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
 :root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .row-label) {
-  font: 400 16px/1.25 'Unscii', monospace !important; letter-spacing: 0; }
+  font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
 :root[data-render="spectrum"] .aside-ring .left { stroke: #FFFFFF; }
-:root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 96px minmax(0, 1fr); }
+:root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);
+  font-size: var(--zx-aside); }
+:root[data-render="spectrum"] .aside-foot ul { grid-template-columns: minmax(0, 1fr); }
+:root[data-render="spectrum"] .aside-other .aside-how { max-width: 190px; }
 :root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row { min-height: 32px; padding: 4px 8px 4px 24px;
   border-radius: 0; background-color: #000000; opacity: 1; }
 :root[data-render="spectrum"] .aside.aside.aside .aside-foot .choice-row.choice-row { padding-left: 10px; }
