@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test';
 import { Runner } from '../../src/cli/runner';
 import { Tiny } from '../support/tiny';
 import { LedUnchosen } from '../../src/presentation/led-unchosen';
+import { Delta } from 'kyr-lang';
+import { JourneyLeg } from '../../src/record';
 
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['inhabitants'], ...options });
 
@@ -113,5 +115,33 @@ describe('a row led and passed over', () => {
     expect(ways()).toBe(2);
     await t.perform('wait(party)');
     expect(ways()).toBe(1);
+  });
+  // A lesson bought of Finnan was a row of the four, and was chosen from it each time it was bought (OR-10830); what is
+  // asked in his talk was chosen from the talk's own page.
+  it('counts an act with someone that was a row of the four itself', () => {
+    const act = 'lesson(party,wenna,green)', row = 'lesson(wenna,green)', way = 'to:chapel';
+    const run = (shown: string[]) => {
+      const history = Array.from({ length: LedUnchosen.after }, () => ({ action: act, speaker: 'finnan' }));
+      const campaign = { history, changed: () => Delta.none } as unknown as Parameters<typeof LedUnchosen.run>[0];
+      const rows = new Set([...shown, way]);
+      return LedUnchosen.run(campaign, new Map(history.map((_, i) =>
+        [i, { here: 'green', shown: rows, led: rows, drawn: rows, owed: new Set<string>() }])), way);
+    };
+    expect([run([row]), run([])]).toEqual([LedUnchosen.after, 0]);
+  });
+  // A place gone through on the way to another was not chosen: the edge of the woods, crossed from the wolf hollow to
+  // Finnan's house, had begun its run again (OR-10830).
+  it('takes a journey as chosen for where it ended', () => {
+    const rows = new Set(['to:edge', 'to:house']), way = ['edge', 'green', 'house'];
+    const wait = { action: 'wait(party)' }, legs = way.map(p => ({ action: `go(party,path,${p})` }));
+    const history = [wait, wait, ...legs, wait] as unknown as Parameters<typeof LedUnchosen.run>[0]['history'];
+    legs.slice(1).forEach(l => JourneyLeg.mark(l as unknown as Parameters<typeof JourneyLeg.mark>[0]));
+    const changed = (e: { action: string }) => Delta.made(way.filter(p => e.action === `go(party,path,${p})`)
+      .map(p => ({ name: 'at', args: ['party', p], sign: '+' as const })));
+    const at = { here: 'hollow', shown: rows, led: rows, drawn: rows, owed: new Set<string>() };
+    const by = new Map([0, 1, 2, 5].map(i => [i, at]));
+    const campaign = { history, changed } as unknown as Parameters<typeof LedUnchosen.run>[0];
+    const run = (key: string) => LedUnchosen.run(campaign, by, key);
+    expect([run('to:edge'), run('to:house')]).toEqual([4, 1]);
   });
 });
