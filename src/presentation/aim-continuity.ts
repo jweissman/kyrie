@@ -545,9 +545,10 @@ export class AimContinuity {
     const led = next && recall.been(next) ? next : undefined;
     const first = led ?? KnownWays.first(campaign, screen.place.id, id => !recall.been(id) && !grave.has(id)
       && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id), { able: true });
-    // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round.
+    // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round. Nor is the
+    // lead's own step, the rest of the site the same from wherever in it the company stands.
     const only = screen.exits.filter(e => !e.blocked).length === 1;
-    if (first === undefined || (first === recall.came && !only)) { return undefined; }
+    if (first === undefined || (first === recall.came && !only && !led)) { return undefined; }
     return eligible.find(c => c.kind === 'way' && !!c.exit && to.get(c.exit)?.destination.id === first
       && !c.marks.some(m => this.grave.includes(m.kind)));
   }
