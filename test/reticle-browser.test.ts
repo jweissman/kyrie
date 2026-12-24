@@ -86,9 +86,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pointer is the reticle', () => 
     expect(tones.length).toBeGreaterThan(0);
     expect(tones.filter(own => own !== 'rgb(236, 230, 217)')).toEqual([]);
     // One click commits a row taken at a press (a row the engine holds, data-press="hold", is taken by a hold:
-    // OR-1975; the oubliette's first row, its aim, is one).
+    // OR-1975; the oubliette's first row, its aim, is one). Never a look (a life begun beside the wagoner's cart leads
+    // with one): it opens what can be done with the thing, and does nothing yet.
     const told = (await d.inspect()).log.length;
-    await page.locator(`${row}[data-act]:not([aria-expanded]):not([data-act^="follow:"]):not([data-press="hold"])`).first()
+    await page.locator(`${row}[data-act]:not([aria-expanded]):not([data-act^="follow:"]):not([data-press="hold"])`
+      + ':not([data-act$="#look"])').first()
       .click(); await d.settle();
     expect((await d.inspect()).log.length).toBeGreaterThan(told);
     expect(errors).toEqual([]);
