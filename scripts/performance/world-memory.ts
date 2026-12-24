@@ -42,7 +42,9 @@ class WorldMemory {
     this.installing++;
     try { return await this.install!.apply(campaign, a); } finally {
       this.installing--;
-      const done = this.installs.findLast(i => i.id === id)!;
+      // One loaded by no load of its own (the adventures' heads, joined at once: HeadDrafts) is written here.
+      const done = this.installs.findLast(i => i.id === id) ?? { id, ms: 0, loadMs: 0 };
+      if (!this.installs.includes(done)) { this.installs.push(done); }
       done.ms = performance.now() - t;
       if (this.heap) { done.kb = await this.kb() - before; }
     }
