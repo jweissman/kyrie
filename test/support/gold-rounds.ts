@@ -152,7 +152,8 @@ export class GoldRounds {
     const named = ModuleWriter.call('knows', 'party', work.replace(/_sought$/, '_named'));
     c.commitWorld(c.world.apply([{ kind: 'assert', call: named }]));
     c.refreshProjection();
-    h = new HonestPlayer(s);
+    // One who keeps to it: another aim is offered beside it once it is said to be beyond the company (OR-8125).
+    h = new HonestPlayer(s, /^follow:/);
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
     let mapped = -1, set = false, within = -1;
