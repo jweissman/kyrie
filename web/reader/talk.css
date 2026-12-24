@@ -249,3 +249,8 @@
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */
 .talk { background: var(--ground); }
+/* And to the glass's edges: the page's own clearances above and below it are its ground too, never a band of the
+   place's painting cut off hard by the conversation (OR-11098: a strip of water under every talk on a phone). */
+@media (max-width: 1023px), (orientation: portrait) {
+  .talk { box-shadow: 0 calc(-1 * var(--page-safe-t, 0px)) 0 var(--ground), 0 var(--page-safe-b, 0px) 0 var(--ground); }
+}

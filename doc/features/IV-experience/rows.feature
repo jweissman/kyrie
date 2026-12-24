@@ -1110,6 +1110,12 @@ Feature: Rows, lenses and the frame
       the landing at Lowmouth's lenses folded, the diamond filled with the knowledge blue the look lens holds
     When: M22-beta, Game
 
+  @OR-11097
+  Scenario: Who told of a question, and that it was asked, is its aside: whole beside its words, or not said
+    Spec: test/small/row-words-whole.test.ts
+    In: a row's words
+    Test: leave who told of a question, and that it was asked, to its aside
+
   @OR-8558 @P1 @defect
   Scenario: A row's title is one line, on every client
     Spec: test/small/row-words-whole.test.ts

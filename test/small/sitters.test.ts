@@ -70,4 +70,15 @@ describe('a sitter for whoever they fit', () => {
     const old = [...Likeness.sitters.keys()].filter(id => !Sitters.is(id));
     expect(old.filter(id => Likeness.portrait(id).cut)).toEqual([]);
   });
+  // Whoever no sitter fits is an old master's of the years said of them, in their role or as they are met: a small grey
+  // woman over her spectacles had been a girl with a guitar, and an old boatwoman a grown rogue (OR-11096).
+  it('leaves nobody to an old master of other years than are said of them', () => {
+    const asked = (role: string, seen: string[] = []) => Likeness.of({ role, seen, sex: 'woman', key: role })!;
+    const years = (id: string) => Likeness.sitters.get(id)?.age;
+    expect(years(asked("the players' prompter", ['A small grey woman sits on the tail-board with a book on her knee.'])))
+      .toBe('old');
+    expect(years(asked("the players' prompter"))).not.toBe('old');
+    expect(years(asked('an old boatwoman playing patience at the window table'))).toBe('old');
+    expect(years(asked("a girl of fourteen in a travelling cloak, the lord's ward"))).toBe('young');
+  });
 });

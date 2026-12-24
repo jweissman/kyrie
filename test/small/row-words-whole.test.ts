@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TalkStage } from '../../web/reader/stage/talk-stage';
+import type { Choice } from '../../src/presentation/choice-list';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ColourCensus } from '../support/colour-census';
@@ -48,5 +52,20 @@ describe('a row\'s words', () => {
       && /choice-row/.test(r.selector)).map(r => r.selector)).toEqual([]);
     expect(rules.filter(r => /--choice-h:\s*56px/.test(r.body))
       .map(r => `${r.f}: ${r.selector}`)).toEqual([]);
+  });
+  // Who told of a question, and that it was asked already, had been part of its words, and cut with them on a phone
+  // ("· aske"): they are its aside, dropped whole where there is no room, and never say again what its words say.
+  it('leave who told of a question, and that it was asked, to its aside', () => {
+    const draw = { index: new Map(), open: new Set(), app: { state: {}, numbered: new Map() } } as unknown as
+      Parameters<typeof TalkStage.Reply>[0]['draw'];
+    const drawn = (label: string, asked: boolean) => {
+      const choice = { id: 'a', label, command: 'ask(a)', note: 'Gosse told you' } as unknown as Choice;
+      const html = renderToStaticMarkup(createElement(TalkStage.Reply, { choice, draw, asked }));
+      return [/row-label"[^>]*>(.*?)<\/span><\/span>/s.exec(html)?.[1]?.replace(/<[^>]+>/g, ''),
+        /row-aside"[^>]*>(.*?)<\/span>/s.exec(html)?.[1]];
+    };
+    expect(drawn('Ask Hepzibah about Lem', true)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you · asked']);
+    expect(drawn('Ask Hepzibah again about Lem', true)).toEqual(['Ask Hepzibah again about Lem', '· Gosse told you']);
+    expect(drawn('Ask Hepzibah about Lem', false)).toEqual(['Ask Hepzibah about Lem', '· Gosse told you']);
   });
 });

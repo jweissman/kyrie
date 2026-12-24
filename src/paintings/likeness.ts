@@ -3,11 +3,14 @@ import likeness from '../../data/paintings/likeness.json';
 import unfit from '../../data/paintings/unfit.json';
 import pcs from '../../data/paintings/pcs.json';
 import { PaintingConcepts } from './painting-concepts';
+import { LikenessWords } from './likeness-words';
 
 // Who a portrait shows, as recorded by looking at it (data/paintings/seen.json, through bun scripts/paintings.ts).
 // What is said of someone a painting is chosen for (see Likeness.of).
 export interface Asked { own?: string; background?: string; profession?: string; role?: string; name?: string;
-  sex?: 'man' | 'woman' }
+  sex?: 'man' | 'woman';
+  // The lines a player reads of them when they are met, which may say their years ("A small grey woman sits …").
+  seen?: readonly string[] }
 export interface Sitter { sex: 'man' | 'woman'; age?: string; station?: string; era: string; face: number }
 // A sitter painted for the talk page: the callings they sit for, a space between, and what the painting shows.
 export interface Sitting { callings: string; shows: string }
@@ -17,7 +20,9 @@ export interface Wanted { sex?: 'man' | 'woman'; age?: string; stations?: string
   // Someone's parent, painted by no young sitter (see Likeness.parents).
   elder?: boolean;
   // Said in so many words to be young (a lad, a girl), painted as no one grown (see Likeness.youths).
-  youth?: boolean }
+  youth?: boolean;
+  // Their years said in so many words: a painting of those years and no other (see Likeness.of, which asks so first).
+  years?: string }
 
 // The painting shown beside someone: one of the corpus (data/paintings), chosen by what it shows, not by its file's
 // name. It is not a picture of them; it is a painting of someone who could be: of their sex, their station and, where
@@ -73,7 +78,8 @@ export class Likeness {
     let best: string | undefined, score = -Infinity;
     for (const [id, s] of this.sitters) {
       if ((who.sex && s.sex !== who.sex) || this.unfit.has(id) || this.sittings[id] || at.taken.has(id)
-        || (who.elder && s.age === 'young') || (at.fitting && !this.fits(id, who))) {
+        || (who.elder && s.age === 'young') || (who.years && s.age !== who.years)
+        || (at.fitting && !this.fits(id, who))) {
         continue;
       }
       // For one known only by whose they are, being at home is their station, and their age says which.
@@ -137,7 +143,10 @@ export class Likeness {
     const station = read && (concept === read ? own ?? family : own || family);
     const title = this.titles[(at.name ?? '').split(' ')[0]!.toLowerCase()];
     const sex = at.sex ?? title?.sex ?? (kin && this.kin[kin]);
-    const age = words.map(w => this.ages[w]).find(Boolean) ?? title?.age;
+    // The years their words give them, as a sitter for the talk page is held to (LikenessWords): an old boatwoman had
+    // been painted as a grown rogue, and a small grey woman over her spectacles as a girl with a guitar (OR-11096).
+    const told = LikenessWords.years(at), said = told === 'child' ? 'young' : told;
+    const age = said ?? words.map(w => this.ages[w]).find(Boolean) ?? title?.age;
     if (!sex && concept && this.sitters.has(concept) && !this.unfit.has(concept) && !at.taken?.has(concept)
       && !at.held?.has(concept)) { return concept; }
     // Someone known only by whose they are (the child's mother, the drover's son) is one of the working people; and
@@ -154,13 +163,18 @@ export class Likeness {
     const homely = !concept && !!kin && (this.clauses(at.role ?? '').length === 1 || parent);
     const painted = station ?? (kin ? 'labouring' : 'middling'), wanted: Wanted = { ...sex ? { sex } : {}, ...concept ? { concept } : {},
       ...age ? { age } : {}, ...mourning ? { mourning } : {}, ...homely ? { homely } : {},
-      ...parent ? { elder: true } : {}, ...words.some(w => this.youths.has(w)) ? { youth: true } : {} };
+      ...parent ? { elder: true } : {},
+      ...said === 'young' || words.some(w => this.youths.has(w)) ? { youth: true } : {} };
     // Where none of their station is left to them (the country's people hold every grown woman of the working people's
     // paintings), one of the station beside it: a sick child's mother in a middling woman's cap and collar.
-    for (const stations of [[painted], ...(this.beside[painted] ?? []).map(s => [s])]) {
-      const id = this.best({ ...wanted, stations }, at.key ?? words.join(' '),
-        { taken: at.taken ?? new Set(), ...at.held ? { held: at.held } : {}, fitting: true });
-      if (id) { return id; }
+    // And of the years said of them before any other, as one of the common folk where their own station shows none.
+    const beside = this.beside[painted] ?? [], common = ['middling', 'labouring'].filter(s => s !== painted);
+    for (const years of said ? [said, undefined] : [undefined]) {
+      for (const near of [painted, ...years ? common : beside]) {
+        const id = this.best({ ...wanted, stations: [near], ...years ? { years } : {} }, at.key ?? words.join(' '),
+          { taken: at.taken ?? new Set(), ...at.held ? { held: at.held } : {}, fitting: true });
+        if (id) { return id; }
+      }
     }
     return undefined;
   }

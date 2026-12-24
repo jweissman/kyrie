@@ -17,7 +17,7 @@ export class LikenessWords {
   private static readonly counted = new RegExp(`(?:^|\\b(?:girl|boy|lad|lass|child|youth) of |, )(${
     this.numbers.join('|')})(?=,|$| who| in\\b)`, 'i');
   static readonly ages: [RegExp, Years][] = [
-    [/\b(?:old|oldest|elderly|aged|white-haired|gr[ea]y-haired|crone|grandmother|grandfather|gaffer|gammer)\b/i, 'old'],
+    [/\b(?:old|oldest|elderly|aged|white-haired|gr[ea]y-haired|gr[ea]y (?:wo)?man|crone|grandmother|grandfather|gaffer|gammer)\b/i, 'old'],
     [/\b(?:young|youth|lad|lass|boy|girl)\b/i, 'young'], [/\b(?:middle-aged|grown)\b/i, 'adult']];
   // Someone's parent is no younger than a grown child.
   static readonly parents = /\b(?:mother|father|widow|widower)\b/i;
@@ -64,7 +64,7 @@ export class LikenessWords {
     const n = this.numbers.indexOf(this.counted.exec(role)?.[1]?.toLowerCase() ?? '');
     if (n >= 0) { return n + 5 < this.grown ? 'child' : 'young'; }
     // What is seen of someone says what they are only where it begins with them ("A boy sits among the stolen sheep").
-    const met = (at.seen ?? []).map(t => /^(?:An?|The) (?:\w+ )?(?:boy|girl|man|woman|lad|lass)\b/.exec(t)?.[0] ?? '');
+    const met = (at.seen ?? []).map(t => /^(?:An?|The) (?:[\w-]+,? ){0,3}(?:boy|girl|man|woman|lad|lass)\b/.exec(t)?.[0] ?? '');
     const words = [this.own(role), ...role.split(', ').slice(1).map(r => /^an? .*/i.test(r) ? this.own(r) : ''),
       this.own(name), ...met];
     return words.map(w => this.ages.find(([said]) => said.test(w))?.[1]).find(Boolean);
