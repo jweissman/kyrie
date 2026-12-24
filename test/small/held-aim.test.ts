@@ -42,10 +42,11 @@ describe('an aim of elsewhere, in an adventure', () => {
   it('has the way toward it behind the way on too, and a way within the adventure where it was', () => {
     const way = (to: string, why: Promoted['why']) => act(`exit:${to}`, why, 1);
     const shop = way('region__s1_shop', 'held'), on = way('pwray__road', 'deeper'), hall = way('pwray__hall', 'held');
-    expect(rows(HeldActs.within([shop, hall, on, acts[3]!], 'pwray')))
+    const its = (place: string) => place === 'pwray__hall' || place === 'pwray__road';
+    expect(rows(HeldActs.within([shop, hall, on, acts[3]!], its)))
       .toEqual([hall, on, shop, acts[3]!].map(a => a.choice));
-    expect(rows(HeldActs.within([shop, on]))).toEqual([shop, on].map(a => a.choice));
-    expect(rows(HeldActs.within([shop, on], 'pwray'))).toEqual([on, shop].map(a => a.choice));
+    expect(rows(HeldActs.within([shop, on], its))).toEqual([on, shop].map(a => a.choice));
+    expect(rows(HeldActs.within([hall, on], its))).toEqual([hall, on].map(a => a.choice));
   });
   it('is beside a way on into the adventure, which its way in in the town\'s wild goes into', () => {
     const at = 'region__way_wray', byId = new Map(), world = { related: () => [] } as never;

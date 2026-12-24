@@ -45,8 +45,9 @@ export class HeldActs {
   // In an adventure, or at its way in, a way toward an aim of elsewhere is after the place's own leads, as the aim is
   // (with): at seven ways in one after another the way to the store, where the town's next word was to be asked for,
   // had led over the way on, and a commoner the town had sent to each turned back at its door (OR-8125).
-  static within(acts: Promoted[], story?: string): Promoted[] {
-    const away = acts.filter(a => a.why === 'held' && !!story && HeldActs.to(a)?.startsWith(`${story}__`) === false);
+  // its: whether a place is the adventure's own.
+  static within(acts: Promoted[], its: (place: string) => boolean): Promoted[] {
+    const away = acts.filter(a => a.why === 'held' && !!HeldActs.to(a) && !its(HeldActs.to(a)!));
     if (!away.length) { return acts; }
     const own = acts.filter(a => !away.includes(a)), at = own.findIndex(a => this.bare.has(a.why));
     return at < 0 ? [...own, ...away] : [...own.slice(0, at), ...away, ...own.slice(at)];

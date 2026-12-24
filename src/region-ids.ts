@@ -12,9 +12,8 @@ export class RegionIds {
     const at = id.indexOf('__');
     return at > 1 && id.startsWith('p') && has(`${this.region}__${this.room(id.slice(1, at))}`);
   }
-  // The room a province is entered by, in its country; the module installed for it.
+  // The room a province is entered by, in its country.
   static room(id: string): string { return `gate_${id}`; }
-  static install(id: string): string { return `p${id}`; }
   // A province's way in within the first town's own hex (OR-8125), apart from its gate out on the country's land.
   static way(id: string): string { return `way_${id}`; }
   // Whether a place of the world is one, by its id; and the fact the town's lead to it, or finding it, tells
@@ -36,4 +35,6 @@ export class RegionIds {
     const id = new RegExp(`^${this.region}__${this.room('(\\w+)')}_lead_(?:asking|aim)$`).exec(aim)?.[1];
     return id && this.install(id);
   }
+  // The module installed for a province.
+  static install(id: string): string { return `p${id}`; }
 }

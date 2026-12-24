@@ -108,7 +108,7 @@ export class HeldLead {
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
     const pull = this.pull(campaign, screen) ?? this.other(campaign, screen, at);
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
-    const acts = HeldActs.within(at.acts, story);
+    const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story) : at.acts;
     return { ...this.folded(campaign, { ...at, acts }, screen, pull), elsewhere: !!story && !!of && of !== story };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test';
 import { GoldRounds } from './support/gold-rounds';
-import { HonestPlayer } from './support/honest-player';
 import { AdventureCensus } from '../scripts/adventure-census';
 import kept from '../ratchets.json';
 
@@ -14,19 +13,13 @@ import kept from '../ratchets.json';
 describe('the corpus entered by led lives on the reference seeds', () => {
   const ledger = kept as unknown as Record<string, { value: number }>, moves = 100;
   const lives = [['hero', 'warrior'], ['hero', 'thief'], ['hero', 'mage'], ['commoner', '']] as const;
-  // One life followed until it is in an adventure, or its moves are done.
-  const led = async (seed: string, standing: string, calling: string) => {
-    const { host, life } = await GoldRounds.begun({ seed, standing, calling }), s = host.played!, c = s.campaign;
-    const h = new HonestPlayer(s), at = () => c.world.one('at', 'party') ?? '';
-    for (let n = 0; n < moves && c.running && !AdventureCensus.inside(at()); n++) { if (!(await h.step())) { break; } }
-    return { life, at: at(), into: AdventureCensus.inside(at()) };
-  };
   for (const seed of AdventureCensus.seeds) {
     it(`${seed}: each life is in an adventure within a hundred moves, and no fewer are entered than kept`, async () => {
       const entered = new Set<string>(), left: string[] = [];
       for (const [standing, calling] of lives) {
-        const r = await led(seed, standing, calling);
-        if (r.into) { entered.add(r.into); } else { left.push(`${r.life}: at ${r.at}`); }
+        const r = await GoldRounds.until({ seed, standing, calling }, moves, p => !!AdventureCensus.inside(p));
+        const into = AdventureCensus.inside(r.at);
+        if (into) { entered.add(into); } else { left.push(`${r.life}: at ${r.at}`); }
       }
       expect(left).toEqual([]);
       expect(entered.size).toBeGreaterThanOrEqual(ledger[`adventure-census.${seed}.entered`]!.value);
