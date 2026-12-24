@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { FiveLoops } from '../../scripts/five-loops';
+import { ColourHoldings } from '../../scripts/five-loops/colour-holdings';
 import { RegionWoods } from '../../src/world/region-woods';
 import type { Settlement } from '../../src/world/region-writer';
 
@@ -42,7 +42,7 @@ describe('the old woods', () => {
       expect([picked, up()]).toEqual([picked, false]);
     }
   });
-  // The herbs' loop (OR-11051): once the company has been below, out of draughts, the herb is an aim; a bunch brought
+  // The herbs' loop (OR-11051): from the dawn after the first descent, out of draughts, the herb is an aim; a bunch brought
   // is a draught for no coin; with a draught in the pack nothing is asked for, and with it gone it is asked again.
   it('are gone back to for a draught, and again once it is gone', async () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
@@ -53,7 +53,10 @@ describe('the old woods', () => {
       .map(r => t.world.one('itemKind', r.args[0]!)).filter(k => /herbs|minor_healing/.test(k ?? ''));
     const coin = () => t.world.number(call('quantity', 'party', 'gold'));
     await t.play('>t__n_wood_ride', '>t__n_wood_edge', '>t__n_green');
+    // The evening of the return has its own business, and nothing is said of it.
+    await t.play('?Talk to Sable');
     expect(aims()).toEqual([]);
+    await days(t, 1);
     await t.play('?Talk to Sable');
     // She has it to say, and it is the aim's from there: gold all the way, its own act at each end.
     t.follow('n_wood_fetch');
@@ -68,7 +71,7 @@ describe('the old woods', () => {
     await t.play('>t__n_wood_edge', '>t__n_green');
     expect(gold()).toEqual(['Talk to Sable']);
     // The week's reading sees what the company carries (scripts/five-loops.ts).
-    const held = () => { const h = FiveLoops.holdings(t); return [h.green.size, h.draughts]; };
+    const held = () => { const h = ColourHoldings.holdings(t); return [h.green.size, h.draughts]; };
     expect(held()).toEqual([1, 0]);
     await t.play('^Have Sable steep your herbs');
     expect([aims(), kinds(), coin(), held()]).toEqual([[], ['minor_healing_potion'], had, [0, 1]]);

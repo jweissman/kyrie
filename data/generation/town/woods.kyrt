@@ -97,7 +97,7 @@
   // stones, the next wind brings an oak down across the ride, with something in its roots.
   Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
-  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the woundwort, it has come up again in the gap where the oak came down.".
+  Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the woundwort, it has come up again.".
   Person {t}_wood_young "a young boar" at elsewhere {
     Role "a young boar, black-bristled, that has taken the old one's wallow". Species boar. Numbers 1. Level 1. Temperament territorial. Lair {t}_wood_wallow.
   }
@@ -134,23 +134,26 @@
   // bound: the company has said it goes to the stones, or been seen through; the one who asked has more to ask it then
   // (bond.kyrt's `mother`).
   Relation {t}_wood_met(group). Relation {t}_wood_shown(group). Relation {t}_wood_bound(group).
+  // Both of the dealer's questions are for a company not yet below: left open they stood before the draught, and the
+  // gold talk opened on "Say you are going up to the old stones" to one come back from under them.
   Topic {t}_wood_why with {dealer} "{{dealer}} asks what brings you {whither}" when addressed({dealer}, actor) and not been(actor, {w}) once {
     Says "{{dealer}} looks at your {eyed} before your face. '{stranger} What brings you {whither}?'".
     On discuss { Assert {t}_wood_met(actor). }
   }
-  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when true {
-    Says "'{herb}, then: bring me a bunch, and I'll steep you a draught,' says {{dealer}}. '{grows}'".
+  Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when not been(actor, {w}) {
+    Says "'{herb}, then,' says {{dealer}}. 'Bring me a bunch for a draught. {grows}'".
     On discuss { Assert knows(actor, {t}_wood_wort). Assert {t}_wood_steeps(actor). }
   }
   // The herbs' loop (OR-11051, DR-381): a bunch brought to the one who knows herbs is a draught to go down with, for
   // no coin (healing is never shut by a price), and it comes up again the third dawn after it is picked, but not in
-  // winter. Out of draughts, a company that has been below has it for an aim: the next thing to go out for once the
-  // board has nothing left (s0's page had led nowhere from its 102nd turn). Only what the company has picked itself
+  // winter. It is spoken of from the dawn after the first descent (due): the evening of the return has the board's pay
+  // and its news. Out of draughts, the company then has it for an aim by daylight. Only what it has picked itself
   // (fresh): the dried bunches on the dealer's own shelf, a coin each, would have been a seventeen-coin draught.
-  Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group).
+  Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_due(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group).
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
-  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and been(party, {w}) and not {t}_wood_steeps(party) "{{dealer}} looks you over for cuts. '{herb} closes those. {grows} Bring me a bunch, and I'll steep you a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
+  Rule {t}_wood_morning when been(party, {w}) and untilLight(clock) == 1 and not {t}_wood_due(party) { Assert {t}_wood_due(party). }
+  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and {t}_wood_due(party) and not {t}_wood_steeps(party) "'{herb} closes cuts,' says {{dealer}}. '{grows} Bring me a bunch for a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
   Rule {t}_wood_growing when not {t}_wood_up({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
   Rule {t}_wood_grown when not {t}_wood_up({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 { Assert {t}_wood_up({t}_wood). Assert {t}_wood_grownback({t}_wood). }
   Rule {t}_wood_inhand when {t}_wood_fresh(?c) and holding(?c, herbs) and not {t}_wood_had(?c) { Assert {t}_wood_had(?c). }
@@ -161,22 +164,22 @@
     On success { Give herbs to actor. Assert {t}_wood_fresh(actor). Retract {t}_wood_up({t}_wood). Set {t}_wood_regrow({t}_wood) to 3. }
     Result "You pick what you can carry.".
   }
-  Action {t}_wood_steep(actor: group, site: place) "Have {{dealer}} steep your herbs into a draught" {
+  Action {t}_wood_steep(actor: group, site: place) "Have {{dealer}} steep your herbs" {
     Speaker {dealer}.
     Requires able(actor) and at(actor, site) and at({dealer}, site) and {t}_wood_steeps(actor) and {t}_wood_fresh(actor) and holding(actor, herbs).
     Time 6.
     On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Give minor_healing_potion to actor. }
-    Result "{{dealer}} strains it through a cloth and stoppers it hot.".
+    Result "{{dealer}} stoppers it hot.".
   }
-  Objective {t}_wood_fetch when {t}_wood_steeps(party) and been(party, {w}) and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "{herb} is up. {{dealer}} steeps a draught of it for whoever brings a bunch.".
-  Objective {t}_wood_bring when {t}_wood_steeps(party) and been(party, {w}) and {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {dealer} "{{dealer}} will steep your herbs into a draught.".
-  Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when true {
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "{herb} is up: pick a bunch for {{dealer}}.".
+  Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {dealer} "Take the bunch to {{dealer}}.".
+  Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when not been(actor, {w}) {
     Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
   }
   Action {t}_wood_why_lie(actor: group, site: place) "Say you are only passing through" {
     Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor).
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_met(actor) and not been(actor, {w}).
     Time 1 minute.
     Resolve check(actor, deception, dc_fair).
     On success { Assert knows(actor, {t}_wood_tracks). }
@@ -184,20 +187,20 @@
     Result "'Then {beware},' says {{dealer}}. '{beast}'".
     Otherwise "'Passing through,' says {{dealer}}, and laughs. '{seen} {slope} See the shrine first.'".
   }
-  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) once {
+  Topic {t}_wood_plant with {dealer} "{{dealer}} asks about the herbs you carry" when addressed({dealer}, actor) and holding(actor, herbs) and {t}_wood_met(actor) and not been(actor, {w}) once {
     Says "{{dealer}} has {noticed} in your pack. 'Show me that. Do you know what you've got there?'".
     On discuss { Assert {t}_wood_shown(actor). }
   }
   Action {t}_wood_plant_named(actor: group, site: place) "Name the plant" {
     Speaker {dealer}.
-    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor).
+    Requires able(actor) and at(actor, site) and at({dealer}, site) and asks({dealer}, actor) and {t}_wood_shown(actor) and not been(actor, {w}).
     Time 1 minute.
     Resolve check(actor, woodcraft, dc_fair).
     On success { Give yarrow_poultice to actor. }
     Result "{herb}: {known} gives it away. {{dealer}} nods, and gives you yarrow. 'For the next one of you that bleeds.'".
     Otherwise "You call it {mistaken}. '{herb},' says {{dealer}}. '{look} I could teach you to read {ground}. Five coin.'".
   }
-  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when true {
+  Topic {t}_wood_plant_unknown with {dealer} "Say you do not know" answering {t}_wood_plant when not been(actor, {w}) {
     Says "'{herb}, for {cures},' says {{dealer}}. 'I could teach you to read {ground}. Five coin.'".
   }
   Action {t}_wood_lesson(actor: group, pupil: member, site: place) "Pay {{dealer}} 5 coin to teach {pupil} to read {ground}" {
