@@ -37,9 +37,15 @@ interface Done { mark: number; times: number; whys: Set<Why>; aim: string; aimed
 interface Stepped { here: string; step: string; was?: Done; journey: readonly [string, Set<Why>]; aim: string }
 // The company's last move, where the page led it for the aim: from where, to where, and how the story stood then.
 interface Gold { from: string; to: string; mark: number; aim: string }
+// Where the page said that the aim followed goes no further (AimContinuity's frontier): what it said, and whether what
+// holds the aim there is beyond the company (held), or nothing was known there to go on by.
+export interface Stop { said: string; held: boolean }
+// stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
+// without the steps that brought only somewhere new, and with each rest, which may put a fight within reach).
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
-  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped; gold?: Gold }
-interface Shown { acts: Map<string, Set<Why>>; aim: string }
+  done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped; gold?: Gold;
+  acted: number; stops: Map<string, Stop & { acted: number }> }
+interface Shown { acts: Map<string, Set<Why>>; aim: string; stop?: Stop }
 export class LedAgain {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
   // What the page led with before each command, by the command's place in the log: each act and its reasons, and the
@@ -57,16 +63,19 @@ export class LedAgain {
   private static readonly timed = new Set(['wait', 'rest', 'camp', 'study']);
   // A command that lets time pass and does nothing else.
   private static readonly idle = /^(wait|rest|camp)\w*\(/;
+  // One that lets enough of it pass for something to have come within reach: a night slept, the dark waited for; never
+  // the moment stood after a journey.
+  private static readonly long = /^(wait_|rest|camp)\w*\(/;
   private constructor(private readonly r: Read, private readonly aim = '') {}
   // What the page shown leads with now, kept against the next command (see LedPages): each act, what it is led for,
-  // and every reason its candidate had.
-  static led(campaign: CampaignView, acts: readonly Promoted[], cands: readonly Candidate[]) {
+  // and every reason its candidate had; and where the aim goes no further from here, that it does not (stop).
+  static led(campaign: CampaignView, acts: readonly Promoted[], cands: readonly Candidate[], stop?: Stop) {
     const log = campaign.history, by = this.leads.get(log) ?? this.leads.set(log, new Map()).get(log)!;
     // Every candidate's reasons for one choice: a keeper's warning is answered by an act that is a candidate of its own
     // too (OR-482: the word to the man with the black candle, led for the danger and for the warning, kept only one).
     const whys = new Map<string, Why[]>();
     for (const c of cands) { whys.set(c.choice, [...whys.get(c.choice) ?? [], ...c.whys]); }
-    by.set(log.length, { aim: this.following(campaign),
+    by.set(log.length, { aim: this.following(campaign), ...stop ? { stop } : {},
       acts: new Map(acts.flatMap(a => [a.for, a.command].filter((c): c is string => !!c)
         .map(c => [c, new Set([a.why, ...whys.get(a.choice) ?? []])] as const))) });
   }
@@ -78,7 +87,8 @@ export class LedAgain {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
     let r = this.logs.get(log);
     if (!r || r.actor !== actor || log.length < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
-      r = { actor, read: 0, mark: 0, at: new Map(), done: new Map(), seen: new Set(), came: new Map() };
+      r = { actor, read: 0, mark: 0, at: new Map(), done: new Map(), seen: new Set(), came: new Map(),
+        acted: 0, stops: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
@@ -89,7 +99,7 @@ export class LedAgain {
       const event = log[r.read]!;
       this.take(r, event, { company, delta: campaign.changed(event), step: this.step(campaign, event),
         whom: CompanyRecall.whom(campaign, event), led: leads?.get(r.read)?.acts,
-        aim: leads?.get(r.read)?.aim ?? '' });
+        aim: leads?.get(r.read)?.aim ?? '', stop: leads?.get(r.read)?.stop });
     }
     r.last = log[r.read - 1];
     return new LedAgain(r, this.following(campaign));
@@ -113,6 +123,15 @@ export class LedAgain {
     return [...this.r.done.get(place) ?? []].some(([led, d]) => d.mark === this.r.mark
       && d.times >= (d.aim === this.aim && (d.aimed ? waits : journey || (d.step && back)) ? 1 : 2)
       && whys.every(w => d.whys.has(w)) && CompanyRecall.same(command, led));
+  }
+  // What stood where the aim followed came to a stop, at a place, while nothing but walking has happened since: the aim
+  // has no more to do there than it had, from wherever the company now stands (OR-11102: with the levy's clerk to be
+  // paid in a torc nobody had, every shop of a town led its gold back to the market-place, which said each time that
+  // nothing there bore on the aim, twenty-nine moves of two lives' hundred; and a hall held by what was beyond a
+  // warrior had been led back to from each way out of it).
+  stopped(place: string): Stop | undefined {
+    const stop = this.r.stops.get(`${this.aim}|${place}`);
+    return stop?.acted === this.r.acted ? stop : undefined;
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
@@ -175,9 +194,10 @@ export class LedAgain {
   }
   private static take(r: Read, event: CampaignEvent,
     at: { company: Set<string>; delta: WorldDelta; step: boolean; whom?: string;
-      led?: Map<string, Set<Why>>; aim: string }) {
+      led?: Map<string, Set<Why>>; aim: string; stop?: Stop }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
+    if (at.stop && here) { r.stops.set(`${at.aim}|${here}`, { ...at.stop, acted: r.acted }); }
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a
@@ -187,6 +207,7 @@ export class LedAgain {
       .filter(([key, c]) => !r.seen.has(key) && this.story(c, passed, at.company));
     for (const [key] of fresh) { r.seen.add(key); }
     if (fresh.length) { r.mark++; }
+    if (moved ? fresh.some(([, c]) => c.name !== 'been') : fresh.length || this.long.test(event.action)) { r.acted++; }
     // The act as it was led: by its command; a talk led for nothing in it, by whatever was said to them in it (b2's
     // Honoria asked how the larder stands again and again, the talk led each time); or a journey led about the town
     // or across the country (travel:) whose first leg this is.
