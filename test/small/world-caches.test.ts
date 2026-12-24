@@ -79,7 +79,7 @@ describe('a value kept for a world, used again inside a reading', () => {
       Relation able(thing). Entity party: thing "the company". Entity wenna: thing "Wenna".
       Initially Assert willing(wenna, party). Initially Assert able(wenna). }`);
     const r = held(w, w.apply([retract('able', 'wenna')]),
-      x => [...Companions.possible({ world: x, module: m, playerActor: 'party' } as unknown as Campaign)]);
+      x => [...Companions.possible({ world: x, module: m, playerActor: 'party', partyIds: [] } as unknown as Campaign)]);
     expect([r.before, r.after]).toEqual([['wenna'], []]);
     expect(r.holds).toBe(false);
   });

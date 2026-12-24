@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { Companions } from '../../src/presentation/companions';
 
 const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: [], ...options });
 
@@ -28,10 +29,15 @@ describe('a company of four', () => {
     expect(fourth?.disabled).toMatch(/company is full/);
     expect(t.campaign.offered().some(a => a.schema === 'recruit')).toBe(false);
     expect(t.campaign.fighters).toHaveLength(4);
+    // Nor is she held up as one who might join, or as help for an aim: the gold had led to and fro to such a one
+    // (OR-10900).
+    expect(Companions.possible(t.campaign).size).toBe(0);
+    expect(t.glance.acts.filter(a => a.why === 'companion' || a.why === 'help')).toEqual([]);
     // One told to stay behind makes room, and the fourth can be asked again.
     const stay = t.campaign.offered().find(a => a.schema === 'hold_here');
     expect(stay).toBeDefined();
     await t.perform(stay!.id);
+    expect(Companions.possible(t.campaign).size).toBeGreaterThan(0);
     expect(recruit(ScreenModel.build(t.campaign), 'Fenn')?.command).toBeDefined();
   });
 });
