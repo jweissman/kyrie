@@ -18,7 +18,7 @@ export class SpellKinds {
     electric: 'spark', sonic: 'thunder', thunder: 'thunder', acid: 'venom', poison: 'venom', necrotic: 'drain' };
   private static readonly laid: Record<string, SpellKind> = {
     lit: 'light', flight: 'move', unbarring: 'craft', luminous_blade: 'craft', keen: 'craft', ghost_touch: 'harm',
-    misted: 'move', unremarked: 'move', enlarged: 'craft', augured: 'sight', insight: 'sight', charmed: 'charm', distracted: 'charm', mocked: 'charm', confused: 'charm',
+    misted: 'move', unremarked: 'move', grown_tall: 'craft', augured: 'sight', insight: 'sight', charmed: 'charm', distracted: 'charm', mocked: 'charm', confused: 'charm',
     calm: 'sleep', asleep: 'sleep', paralyzed: 'sleep', stun: 'sleep', fear: 'fear', fleeing: 'fear', despair: 'fear' };
   // One whose effect is not what it is for: Orsino's dancing lights are cast to be seen by, and distract besides.
   private static readonly chosen: Record<string, SpellKind> = { dancing_lights: 'light' };

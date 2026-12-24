@@ -40,7 +40,8 @@ describe('compositional creature generation', () => {
     // WIS 14, whose modifier of 2 is a bonus slot at both (OR-1396).
     expect([low.base.maxSlots, high.base.maxSlots]).toEqual([[2], [4, 3]]);
     expect(low.state.slots).toEqual([2]);
-    expect(high.base.abilities).toEqual(['defend', 'cure_minor', 'sanctify', ...spells]);
+    expect(high.base.abilities).toEqual(['defend', 'cure_minor', 'comprehend_languages_divine', 'obscuring_mist_divine',
+      'sanctify', ...spells]);
     expect(new Content('attributes').generate('attributes', { strength: 18 }).strength).toBe(18);
   });
   it('keeps kind and class independent of allegiance, and a species free of any class', () => {
