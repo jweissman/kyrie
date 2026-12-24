@@ -98,7 +98,7 @@ describe('the old woods', () => {
     { horizon: ['probing', 'inhabitants', 'belongings'] });
     const herbs = () => (t.screen.aims ?? []).map(a => a.id).filter(id => /_wood_(ask|fetch|bring)$/.test(id));
     expect(herbs()).toEqual([]);
-    await t.play('>t__n_ud$');
+    await t.play('>t__n_ud');
     expect(herbs()).toEqual([]);
     await t.play('>t__n_wood_ride');
     expect(herbs()).toEqual(['t__n_wood_fetch']);

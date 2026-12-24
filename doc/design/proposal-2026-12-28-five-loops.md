@@ -36,8 +36,8 @@ gone to (rumours), old makers' coins (ancient coins).
 
 From the morning after the first descent, a company in the town with no draught has one more aim: ask the one who knows
 herbs. The answer: "Bring me a bunch for a draught." The bunch grows on the ride, an hour off, and is up again the
-third dawn after it is picked, but not in winter. The draught costs no coin. The aim is held by daylight, never below,
-and stands behind any aim already followed.
+third dawn after it is picked, but not in winter. The draught costs no coin. The aim is held by daylight, in the town
+and its woods and never below, and stands behind any aim already followed.
 
 | The same sixteen lives | Main at 51f8137fa | With the draught |
 |---|---|---|
@@ -49,17 +49,19 @@ and stands behind any aim already followed.
 
 - **The draught saved two lives.** On s2 and s3 the gold's follower fell on the second day; now each has a draught by
   then, drinks it and lives on.
-- **Nobody following the gold went out twice.** Two kept their draught to the end; two drank it, and were not home by
-  daylight again before their turns or their week ran out.
+- **Nobody following the gold went out twice.** Two kept their draught to the end. Two drank it: s2 came to its last
+  turn, and s3 sat out its last four days in the deep's doorway. Its way home was on the page, though not among the
+  first four rows, and this player looks no further.
 - **The careful player proves less.** It runs the errand whenever the page holds it, so it shows that the loop can be
   gone round, not that it is wanted.
-- **The two readings stand on different mains,** fifty-eight commits apart. s4 and s7, read again on today's main without
-  the draught, came out as they had before. The other lives were not read again so; s1's change is not the draught's,
-  for it had none. The aims' wording was mended after the second reading.
+- **The two readings stand on different mains,** fifty-eight commits apart. s4 and s7, read again on the later main
+  without the draught, came out as they had before; the others were not. s1's change is not the draught's: it had none.
+- **What landed differs a little from what was read** (c67b7b038): the aims are worded as deeds, and are held in the
+  town and its woods alone. In the reading they were still held in the deep's rooms (on s3, last of four aims).
 
 **Where nothing leads now.** s7's town goes from 121 such turns to 10. s4's does not close: 218 before, 268 now, most of
 them on its second and third days with a draught in the pack. On s0 the board's jobs lead on into the Lull, and it is
-there, not in the town, that nothing leads for a hundred turns (OR-11059): the second trip out was not what s0 lacked.
+there, not in the town, that nothing leads for ninety-two turns (OR-11059): the second trip out was not what s0 lacked.
 
 ## What would close the others
 

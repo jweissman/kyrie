@@ -173,8 +173,8 @@
     Result "{{dealer}} stoppers it hot.".
   }
   Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "Ask {{dealer}} for something for cuts.".
-  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
-  Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and not within(party, {w}) and not within(party, {w}_site) and not holding(party, minor_healing_potion) toward {dealer} "Have your herbs steeped, by {{dealer}}.".
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
+  Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and within(party, {t}) and not within(party, {w}) and not holding(party, minor_healing_potion) toward {dealer} "Have your herbs steeped, by {{dealer}}.".
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when not been(actor, {w}) {
     Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
