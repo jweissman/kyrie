@@ -88,10 +88,16 @@ export class MillWalk {
   private static state(c: Campaign, thing: string): string { return `${thing} ${this.of(c, 'state', this.id(thing))}`; }
   private static number(c: Campaign, clock: string): number { return c.world.number(ModuleWriter.call(clock, 'clock')); }
 
+  // The oldest first, which tells a state by its shortest way; but each that waits holds a game, some four megabytes,
+  // so past this many the newest goes first, and no more gather (a runner of the night was stopped with two such walks
+  // on it, 24 December).
+  private static readonly waiting = 100;
   static async from(session: PlaySession): Promise<MillWalk> {
     const walk = new MillWalk();
     walk.found(session, [], undefined);
-    while (walk.queue.length) { await walk.expand(walk.queue.shift()!); }
+    while (walk.queue.length) {
+      await walk.expand((walk.queue.length > this.waiting ? walk.queue.pop() : walk.queue.shift())!);
+    }
     return walk;
   }
   // All that can be learned in the mill, or said of oneself there, that a way with Morrow asks.
