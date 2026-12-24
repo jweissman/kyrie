@@ -61,9 +61,13 @@ export class SheetHour {
     for (const [key, name, said] of [['i', 'pack', 'The book: pack'], ['c', 'character', 'The book: character']] as const) {
       await cam.step(name, said, () => d.mode(key));
       // From the pack, a thing's entry in the encyclopedia, opened over the game (EncyclopediaOverlay), then put away.
-      if (key === 'i' && !cam.broken && await page.locator('.pack-entry').count()) {
+      const entry = '.sheet-menu [data-choice^="entry:"]';
+      if (key === 'i' && !cam.broken) {
+        await cam.step('pack-thing', 'A thing carried, chosen from the menu', () => d.click('.sheet-list .choice-row >> nth=0'));
+      }
+      if (key === 'i' && !cam.broken && await page.locator(entry).count()) {
         await cam.step('encyclopedia-entry', 'The encyclopedia over the game: a thing\'s entry', async () => {
-          await page.click('.pack-entry'); await page.waitForSelector('.enc-overlay .enc-page');
+          await page.click(entry); await page.waitForSelector('.enc-overlay .enc-page');
           await page.waitForTimeout(1200);
         });
         await page.keyboard.press('Escape');

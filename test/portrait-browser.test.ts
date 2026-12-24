@@ -38,7 +38,7 @@ class Measure {
     }));
   }
   static members(page: Page) {
-    return page.evaluate(() => Array.from(document.querySelectorAll('.character .members > .act'))
+    return page.evaluate(() => Array.from(document.querySelectorAll('.members.roster > .act'))
       .map(m => {
         const r = m.getBoundingClientRect();
         return [Math.round(r.top), Math.round(r.height)] as [number, number];
@@ -78,7 +78,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the portraits as drawn', () => {
       expect([size, new Set(of.map(x => x.top)).size, new Set(of.map(x => x.bottom)).size]).toEqual([size, 1, 1]);
     }
     await d.mode('c');
-    await page.waitForSelector('.character .members > .act');
+    await page.waitForSelector('.members.roster > .act');
     const members = await Measure.members(page);
     expect(members.length).toBeGreaterThan(1);
     // Each the same height, and those on one line at one top (on a tablet they run to a second line).

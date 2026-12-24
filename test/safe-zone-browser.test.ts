@@ -82,7 +82,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the safe zone', () => {
       // The job taken up, followed from the notes (a list of what is held); the place's own offer is the scene's.
       await driver.mode('j');
       await page.locator('.notes-group[data-kind="matter"] .note-card').last().click();
-      await page.locator('.note-page .keep [data-action="follow"]:not(.shut)').click(); await driver.settle();
+      await page.locator('.sheet-menu [data-choice^="notes:follow:"]').click(); await driver.settle();
       // Followed, as any act is done, the page is back at the scene.
       await p.to('region__s2_u_store');
       await p.to('region__s2_u_cellar');

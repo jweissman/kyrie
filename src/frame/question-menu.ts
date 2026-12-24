@@ -7,30 +7,47 @@ import { TalkQuestion } from './talk-question';
 import { SheetTree, type Books, type SheetNode } from './sheet-tree';
 import type { Menu, View } from './menu-model';
 import { HeroPage } from './hero-page';
+import { SheetMenu, type SheetAt, type SheetPage } from './sheet-menu';
 
 // The menu a client draws of the frame's question (OR-2803: the page's own builder, MenuModel.build, retired), for the
 // view it shows and the folds it has open, reading the question alone: in a talk, the talk's rows (TalkQuestion); a
-// thing looked at, its page of the scene (Attending.thing); a fight's hand (Question.fight); the pack and each of the
-// company's own page (Question.books), and their display page (HeroPage); else the
-// resting scene (Question.resting) with its folds open.
-// Which view, which thing and which of the company are still the client's (the map's, the sheets' and examination's
-// focus are OR-1452 to OR-1454).
-// examined: the thing looked at; member: the one of the company whose page is shown, the first where none is.
+// thing looked at, its page of the scene (Attending.thing); a fight's hand (Question.fight); the pack (Question.books);
+// a sheet read over the scene, the page of its own menu that is shown (SheetMenu: the character's, the notes', the
+// log's), and a character's display page (HeroPage); else the resting scene (Question.resting) with its folds open.
+// Which view, which thing, which of the company and which page of a sheet are still the client's (the map's, the
+// sheets' and examination's focus are OR-1452 to OR-1454).
+// examined: the thing looked at; member: the one of the company whose page is shown, the first where none is; page:
+// the page of the sheet's menu, its first where none is.
 export class QuestionMenu {
   static readonly none: Menu = { sections: [], choices: [] };
   static drawn(frame: Pick<Frame, 'screen' | 'question' | 'combat'> | undefined, view: View, open: string[],
-    at: { examined?: string; member?: string } = {}): Menu {
+    at: SheetAt & { examined?: string } = {}): Menu {
     if (!frame) { return this.none; }
-    const q = frame.question, opened = new Set(open);
+    const q = frame.question, opened = new Set(open), sheet = frame.combat ? undefined : this.sheet(frame, view, at);
+    if (sheet) { return this.paged(sheet); }
     if (view === 'hero' && !frame.combat) {
       return { sections: [], choices: HeroPage.of(frame.screen, at.member)?.rows ?? [] };
     }
-    if (!frame.combat && !['pack', 'company'].includes(view)) {
+    if (!frame.combat && view !== 'pack') {
       const attended = q?.talk ? TalkQuestion.menu(frame) : at.examined
         ? this.examining(SceneModel.build(frame.screen), opened, at.examined) : undefined;
       return attended ?? (q?.resting ? MenuTree.opened(q.resting, opened) : this.none);
     }
     return SheetTree.opened(frame.combat ? q?.fight : this.book(q?.books, frame.screen, view, at.member), opened);
+  }
+  // The page shown of a sheet that is read over the scene; none for any other view.
+  private static sheet(frame: Pick<Frame, 'screen' | 'question'>, view: View, at: SheetAt): SheetPage | undefined {
+    const books = frame.question?.books;
+    if (view === 'company') {
+      const sections = this.book(books, frame.screen, view, at.member)?.sections ?? [];
+      return SheetMenu.character(frame.screen, sections, at, books?.notes);
+    }
+    return view === 'journal' ? SheetMenu.notes(books?.notes, at.page) : view === 'story' ? SheetMenu.log() : undefined;
+  }
+  // Its rows and its rail, as the menu every client draws.
+  private static paged(page: SheetPage): Menu {
+    return { page, sections: [{ id: `sheet:${page.id}`, title: page.ask, tone: 'member', glyph: '·', choices: page.rows }],
+      choices: [...page.rows, ...page.rail] };
   }
   // The pack, or one of the company's own page: the one shown, the first where none is (or they are gone).
   static book(books: Books | undefined, screen: Frame['screen'], view: View, member?: string): SheetNode | undefined {

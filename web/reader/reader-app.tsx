@@ -50,6 +50,7 @@ import { Attending } from '../../src/presentation/attending';
 import { ArmedRow } from '../../src/frame/armed-row';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { HeroPage } from '../../src/frame/hero-page';
+import { SheetRows } from './sheet-rows';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
@@ -100,6 +101,8 @@ export interface AppState {
   // Someone who died in this country before, whom it will remember when it is begun again.
   memorial?: import('../../src/memorial').Memorial;
   frame?: Frame; view: View; cursor: number; hovered?: string; member: string;
+  // The page of the open sheet's own menu that is shown (SheetMenu, OR-8545): its first where none is said.
+  sheet?: string;
   // The aim the player follows, chosen in the Notes (see Followed).
   // When the page of a new game's opening up came (its page and the opening itself are the engine's question:
   // OpeningQuestion, OR-2412), so that it is read before it is gone on from (see PrologueStage.next).
@@ -295,18 +298,17 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // Not kept (the browser's storage is full, or refused): the player is told, and given the save to take.
     else if (!this.state.unkept) { this.setState({ unkept: true }); }
   }
-  private built?: { frame?: Frame; view: View; open: string[]; examined?: string; member: string; menu: Menu };
-  // What can be chosen now, drawn once for each frame, view, thing looked at, member shown and set of open choices:
+  private built?: { frame?: Frame; view: View; open: string[]; examined?: string; member: string; sheet?: string; menu: Menu };
+  // What can be chosen now, drawn once for each frame, view, thing looked at, member and page shown and open choices:
   // the engine's question as it is (QuestionMenu.drawn, OR-2803: a talk's rows, the resting scene's, a fight's hand,
   // the pack and the company's pages), as every client has it.
   get menu(): Menu {
-    const { frame, view, open, examined, member } = this.state, b = this.built;
-    if (b && b.frame === frame && b.view === view && b.open === open && b.examined === examined && b.member === member) {
-      return b.menu;
-    }
+    const { frame, view, open, examined, member, sheet } = this.state, b = this.built;
+    if (b && b.frame === frame && b.view === view && b.open === open && b.examined === examined && b.member === member
+      && b.sheet === sheet) { return b.menu; }
     const thing = ReaderApp.attending(this.state);
-    this.built = { frame, view, open, examined, member, menu: QuestionMenu.drawn(frame, view, open,
-      { ...thing.kind === 'thing' ? { examined: thing.id } : {}, member }) };
+    this.built = { frame, view, open, examined, member, sheet, menu: QuestionMenu.drawn(frame, view, open,
+      { ...thing.kind === 'thing' ? { examined: thing.id } : {}, member, page: sheet }) };
     return this.built.menu;
   }
   // A choice made: what it opens is shown beneath it (or put away again); a fight goes on; or the company does it.
@@ -330,8 +332,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const turned = TalkLines.turn(choice);
     if (turned && turned.kind !== 'person' && !/#leave$/.test(choice.id)) { this.attend(choice, turned); return; }
     if (turned && choice.command) { void this.perform(choice, choice.label); return; }
+    if (SheetRows.take(this, choice)) { return; }
     if (choice.children) { Folds.toggle(this, choice); return; }
-    if (!choice.command) { if (this.state.view === 'company') { this.setState({ member: choice.id }); } return; }
+    if (!choice.command) { return; }
     // A pointer to a book (a development to spend is spent in the character).
     const book = MenuModel.book(choice.command);
     // The map at a place (a row led with across the country: Row.chart), charted there.
@@ -519,12 +522,16 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // A book page up (the character, the pack, the notes) is put away first, the scene coming back as it stood beneath
   // it: a row unfolded under the book (the lenses opened before the character was) had been folded by the book's own
   // way back, out of sight, so that "← the oubliette under the mill" did nothing (careful-reader-v3-3, P35: OR-10121).
+  // From a page of the sheet's menu, to the page it was turned to from, as its Back row does (SheetPage.back).
   static backOf(app: ReaderApp): void {
     const s = app.state;
     if (s.frame?.combat?.outcome) { app.onward(); }
     else if (s.help) { app.setState({ help: false }); }
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
-    else if (s.view !== 'here' && s.view !== 'map') { app.setState({ view: 'here', cursor: 0 }); }
+    else if (s.view !== 'here' && s.view !== 'map') {
+      const back = app.menu.page?.back;
+      app.setState({ view: back === undefined ? 'here' : s.view, sheet: back, cursor: 0 });
+    }
     else if (s.frame?.question?.focus.kind === 'talk' && s.frame.question.focus.trading && app.menu.talk) {
       app.choose(app.menu.choices.find(c => c.id === TalkQuestion.back) ?? app.menu.talk.leave);
     }
@@ -541,7 +548,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   // The game's page over play, as its quiet mark and Escape open it (OR-4480); Continue comes back to play as it stood.
   readonly pause = () => { if (this.state.frame) { this.setState({ phase: 'game', help: false }); } };
-  show(asked: View, who?: string) {
+  // A page of the Book, or the map; who: the one of the company it is of, asked for by name, whose page is shown
+  // wherever it is asked from (asked for again without one, the page is put away); page: the page of its menu.
+  show(asked: View, who?: string, page?: string) {
     if (this.state.frame?.combat && asked !== 'here') { return; }
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
     const screen = this.state.frame?.screen, view = ReaderApp.earned(Spectrum.dressed(this) ? HeroPage.sheet(asked) : asked, screen);
@@ -563,9 +572,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       this.outdoor(true); return;
     }
     const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
-    // Asked for again it is put away; another of the company's asked for is turned to.
-    const again = this.state.view === view && member === this.state.member;
-    this.setState({ view: again ? 'here' : view, cursor: 0, open: [], hovered: undefined, member });
+    this.setState({ view: this.state.view === view && who === undefined ? 'here' : view, cursor: 0, open: [],
+      hovered: undefined, member, sheet: page });
     if (view === 'story' && this.state.view !== 'story') {
       this.setState({ story: undefined });
       void this.engine.request<Entry[]>({ kind: 'story' }).then(story => { this.setState({ story }); });

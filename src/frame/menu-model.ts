@@ -12,6 +12,7 @@ import { Leaving } from '../presentation/leaving';
 import { MenuTree, type Told } from './menu-tree';
 import { Surfaces } from '../presentation/surfaces';
 import { MapWays } from '../presentation/map-ways';
+import type { SheetPage } from './sheet-menu';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
 // held on the screen for its own sake.
@@ -36,6 +37,8 @@ export interface Menu {
   // Where each choice at a place is drawn besides the glance (see Glance): who and what is here and the place's own
   // acts under Look about, the ways under Every way, the company's own under More. It places them; it ranks nothing.
   sheets?: Sheets;
+  // Over the scene, the page of the open sheet's own menu (SheetMenu, OR-8545): the character's, the notes', the log's.
+  page?: SheetPage;
 }
 export interface Sheets { look: string[]; ways: string[]; more: string[] }
 

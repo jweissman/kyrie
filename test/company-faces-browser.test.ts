@@ -22,7 +22,7 @@ class Frames {
   static measure(page: Page, where: string): Promise<{ frames: Framed[]; floating: string[]; over: string[] }> {
     return page.evaluate(at => {
       const box = (e: Element) => e.getBoundingClientRect();
-      const frames = [...document.querySelectorAll('.character :is(.head-of .likeness, .roster .face)')].map(e => {
+      const frames = [...document.querySelectorAll(':is(.character .head-of .likeness, .roster .face)')].map(e => {
         const r = box(e), img = e.querySelector(':scope > img'), i = img ? box(img) : r;
         const holder = box(e.closest('.roster > .act') ?? e.closest('.head-of')!);
         const radius = getComputedStyle(e).borderTopLeftRadius;
@@ -37,7 +37,7 @@ class Frames {
           inside: r.left >= holder.left - 0.5 && r.right <= holder.right + 0.5 && r.top >= holder.top - 0.5
             && r.bottom <= holder.bottom + 0.5 };
       });
-      const roster = document.querySelector('.character .members.roster');
+      const roster = document.querySelector('.members.roster');
       const floating = roster && ['fixed', 'absolute', 'sticky'].includes(getComputedStyle(roster).position)
         ? [`${at}: the company's row is ${getComputedStyle(roster).position}`] : [];
       // Across the top of the page, above the frame's columns

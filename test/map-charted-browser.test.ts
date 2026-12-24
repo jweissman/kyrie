@@ -30,12 +30,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an aim\'s place, on the map from th
     await driver.mode('j');
     // The aim that names it opened (a note's page of your own encyclopedia, OR-5141), then its place by the name the
     // Notes give it (the common names renamed the old ones: Gaudumport is now another).
-    const cards = await page.locator('.notes-group[data-kind="matter"] .note-card').count(), at = '[data-action="chart"][data-id="region__w1"]';
+    const cards = await page.locator('.notes-group[data-kind="matter"] .note-card').count(), at = '[data-choice="notes:chart:region__w1"]';
     for (let n = 0; n < cards && !await page.locator(at).count(); n++) {
-      if (await page.locator('.note-page').count()) { await page.click('[data-action="note-back"]'); }
+      if (await page.locator('.note-page').count()) { await page.click('.sheet-menu [data-choice="sheet:back"]'); }
       await page.locator('.notes-group[data-kind="matter"] .note-card').nth(n).click();
     }
-    const named = (await page.textContent(at))!.replace(/, on the map$/, '');
+    const named = (await page.textContent(`${at} .row-label`))!.replace(/, on the map$/, '');
     await page.click(at);
     await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
     await page.waitForTimeout(2500);

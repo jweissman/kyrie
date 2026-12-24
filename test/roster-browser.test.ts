@@ -1,11 +1,11 @@
 /// <reference lib="dom" />
 // The company chosen by their faces (OR-308, the owner's playtests of 23-24 November: the roster took some 40% of the
-// backstage to choose among four): on the character's page, a small row of portraits across its top (above the frame's
-// columns since doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): they choose whose page it
-// is, so they head it), in the page's
-// flow (OR-7412: it had floated over the pack at the foot of the right side, and nothing floats over text), inside the
-// safe zone, taking a small part of the page; each the choice of whose page it is, the one shown ringed. At a desk's
-// size and a phone's. Opt in with KYRIE_BROWSER=1.
+// backstage to choose among four): on the character's page, a small row of portraits across its top, the page's rail,
+// which does not scroll away with the sheet (OR-8545; above the frame's columns since
+// doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): they choose whose page it is, so they
+// head it), in the page's flow (OR-7412: it had floated over the pack at the foot of the right side, and nothing floats
+// over text), inside the safe zone, taking a small part of the page; each the choice of whose page it is, the one shown
+// ringed. At a desk's size and a phone's. Opt in with KYRIE_BROWSER=1.
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -15,7 +15,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 const roster = (page: Page) => page.evaluate(() => {
-  const nav = document.querySelector('.character .members.roster')!.getBoundingClientRect();
+  const nav = document.querySelector('.book-frame > .members.roster')!.getBoundingClientRect();
   const shell = getComputedStyle(document.querySelector('.shell')!), px = (v: string) => {
     const probe = document.createElement('div'); probe.style.width = v; document.body.append(probe);
     const w = probe.getBoundingClientRect().width; probe.remove(); return w;
@@ -23,8 +23,8 @@ const roster = (page: Page) => page.evaluate(() => {
   return { share: (nav.width * nav.height) / (innerWidth * innerHeight),
     inside: nav.right <= innerWidth - px(shell.getPropertyValue('--safe-r')) + 1
       && nav.bottom <= innerHeight - px(shell.getPropertyValue('--safe-b')) + 1,
-    flowing: getComputedStyle(document.querySelector('.character .members.roster')!).position === 'static'
-      && !!document.querySelector('.character > .members.roster'), here: document.querySelector('.character .members > .act.here')?.getAttribute('data-choice'),
+    flowing: getComputedStyle(document.querySelector('.book-frame > .members.roster')!).position === 'static',
+    here: document.querySelector('.members.roster > .act.here')?.getAttribute('data-choice'),
     who: document.querySelector('.character h2.who')?.textContent };
 });
 describe.skipIf(!process.env.KYRIE_BROWSER)('the company chosen by their faces', () => {
@@ -36,11 +36,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the company chosen by their faces',
       const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: '?campaign=low-water' });
       await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
       await d.mode('c');
-      await page.waitForSelector('.character .members.roster > .act');
+      await page.waitForSelector('.book-frame > .members.roster > .act');
       // The leaf come up (folio.css, leaf-up: 220 ms), the roster measured where it stands: measured while the leaf
       // was still rising, it stood two pixels low, past the safe zone at 390.
       await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
-      const faces = page.locator('.character .members.roster > .act');
+      const faces = page.locator('.book-frame > .members.roster > .act');
       expect(await faces.count()).toBeGreaterThan(1);
       const first = await roster(page);
       expect([first.share < 0.05, first.inside, first.flowing]).toEqual([true, true, true]);
