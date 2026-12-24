@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { OrsinoRegistry } from '../src/registry/orsino-registry';
 import { CatalogLedger } from '../src/registry/catalog-ledger';
 import { OrsinoInventory } from '../src/registry/orsino-inventory';
@@ -46,9 +48,14 @@ describe('the Orsino inventory', () => {
     }
   });
 
+  // In a tree of its own: the inventory is kept in no checkout, and written into the working tree it had changed the
+  // tree's hash for every world another spec was starting (OR-10827).
   it('builds the inventory as computed', async () => {
-    expect(await OrsinoRegistryTool.main(['inventory'])).toBe(0);
-    expect(JSON.parse(readFileSync('data/sources/orsino/inventory.json', 'utf8'))).toEqual(JSON.parse(JSON.stringify(inventory)));
-    expect(readFileSync('doc/architecture/orsino-inventory.md', 'utf8')).toBe(OrsinoInventoryReport.render(inventory));
+    const root = mkdtempSync(join(tmpdir(), 'kyrie-inventory-')), read = (path: string) => readFileSync(join(root, path), 'utf8');
+    try {
+      expect(await OrsinoRegistryTool.main(['inventory', '--root', root])).toBe(0);
+      expect(JSON.parse(read('data/sources/orsino/inventory.json'))).toEqual(JSON.parse(JSON.stringify(inventory)));
+      expect(read('doc/architecture/orsino-inventory.md')).toBe(OrsinoInventoryReport.render(inventory));
+    } finally { rmSync(root, { recursive: true, force: true }); }
   });
 });
