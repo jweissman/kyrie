@@ -62,7 +62,7 @@ export class ZxPlay {
     const s = app.state, frame = s.frame!, asked = frame.question?.place;
     const depths = (asked as { depths?: Depths } | undefined)?.depths;
     // Its acts, then its controls (see more, Back) at the list's foot, where they always stand (PlaceQuestion.drawn);
-    // Yourself is the party's aside's (DR-382), as on the painted page.
+    // the person lens a mark of the console line, as it is one of the painted page's rail.
     const listed = asked ? PlaceQuestion.drawn(asked).filter(c => c !== asked.self) : app.menu.choices;
     const rows = listed.map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {}, depths }));
     const armed = frame.question?.armed, lit = armed ? Math.max(0, listed.findIndex(c => c.command === armed.command)) : 0;
@@ -70,8 +70,14 @@ export class ZxPlay {
     // never paged again.
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}`,
       ...asked ? { paged: true } : {},
-      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit,
+      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
       lines: ZxPlay.told(app, frame), ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+  }
+  // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
+  static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
+    const m = RailMarks.of(frame).marks.find(x => x.part === 'person'), act = m?.act;
+    return m && act ? { rail: [{ id: m.part, label: ZxPages.plain(m.label), said: ZxPages.plain(m.label), glyph: m.glyph,
+      ...m.on ? { on: true } : {}, go: () => app.choose(act) }] } : {};
   }
   static busy(said: string): string { return `${ZxPages.plain(Words.echo(Words.lastSaid(said)))}…`; }
   // What the scene tells, as the engine composes it (Question.told: SceneTold, OR-2413), each part a line or a few, in

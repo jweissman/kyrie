@@ -16,6 +16,7 @@ import { WorldStage } from './world-stage';
 import { PageFrame } from '../page-frame';
 import { Folded } from './folded-rail';
 import { LensHeld } from './lens-held';
+import { Act } from './act';
 import { RailMarks, type RailMark } from '../../../src/frame/rail-marks';
 import type { RailLens } from '../../../src/presentation/glance-types';
 
@@ -28,7 +29,7 @@ type Standing = { lit?: Attested } | { dim: true } | { shut: string } | Record<s
 // The scene's few touches, apart from what is told and what is led with: a small rail of marks at the foot of the
 // screen's right side, well inside its edges (the owner: "a tiny rail of icons at the hard bottom right", nothing of
 // a web page's bar). Go, Look, Wait and Search open in the scene's own panel (see Explorer); the map is
-// its own; the book and Yourself are the party's aside's (AsideView, OR-9217).
+// its own; the book is opened from the party's aside (AsideView).
 // Each says in words what it is, to a pointer and to a reader of the page.
 export class SceneRail {
   // The rail as the engine lists it (RailMarks, OR-8296; the owner, 12 December: "the Rail is a _mess_ now"): one list,
@@ -79,8 +80,7 @@ export class SceneRail {
         onClick={() => app.explore('look')}><Glyphs.View id={mark.glyph} className="rail-glyph" /></button>;
       case 'compass': return <SceneRail.Compass app={app} mark={mark} />;
       case 'map': return <SceneRail.MapMark app={app} mark={mark} />;
-      // The party's aside's, never listed on a rail (RailMarks.asided).
-      default: return null;
+      case 'person': return <SceneRail.Person app={app} mark={mark} />;
     }
   }
   // Whether who is here is shown: the talk lens on, or someone here who means the company harm (a foe is never put
@@ -112,6 +112,15 @@ export class SceneRail {
   // bar of Map and Book across its top).
   static Books({ app, onMap }: { app: ReaderApp; alone?: boolean; onMap?: boolean }) {
     return <SceneRail.View app={app} onMap={onMap} alone />;
+  }
+  // The person lens (OR-8198; the owner: "'Yourself' I think just becomes the person lens again"): the company's own acts
+  // on a page of their own (PlaceAsked.self), pressed while it is shown, and touched again back to the four. Its mark
+  // one glyph of its own, always the same (OR-8724: never the calling's); one of the lenses, gathered with them (OR-8296).
+  static Person({ app, mark }: { app: ReaderApp; mark: RailMark }) {
+    const lit = Fold.mark(mark.leaves ?? [], Guidance.shown(app));
+    return <Act.View choice={mark.act!} draw={Act.draw(app)} variant="glyph" said={mark.label} hover={RailMarks.hover(mark)}
+      className={`rail-mark person-mark${mark.on ? ' pressed' : ''}${lit ? ' lit' : ''}`}>
+      <Glyphs.View id={mark.glyph} className="rail-glyph" /><Pip.View mark={lit} /></Act.View>;
   }
   // The compass (CN-02, CN-03; OR-1880): the ways out of the structure the company is in and between the places within
   // its hex, which is the places lens (Go), never a way into another hex, which is the map's (OR-1242). Its pip the

@@ -172,7 +172,7 @@ export class ActionCensus {
     const talk = page.locator('[data-act$="#talk"]').first();
     if (await talk.count()) { await talk.click(); await d.settle(); await at('talk'); await d.away(); }
     for (const s of ['map', 'book'] as const) {
-      // The map by its mark on the rail, the book by its row in the party's aside (DR-382).
+      // The map by its mark on the rail, the book by the aim in the party's aside (DR-389).
       const map = page.locator('.rail-mark[aria-label="The map"]');
       if (s === 'map' ? !await map.count() : !await Rail.read(page)) { continue; }
       if (s === 'map') { await map.click(); }

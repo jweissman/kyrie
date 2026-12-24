@@ -1,19 +1,15 @@
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
-import { PartyAside, type AsideFact, type AsideMember, type AsideRow, type AsideShown } from '../../src/creation/party-aside';
-import { RailMarks } from '../../src/frame/rail-marks';
+import { PartyAside, type AsideAim, type AsideFact, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
 import type { PageRow } from '../../src/creation/opening-pages';
-import { Fold } from '../../src/presentation/fold';
 import { Typography } from '../../src/presentation/typography';
 import { AsideStands } from './aside-stands';
 import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
 import { GameMark } from './game-mark';
-import { Guidance } from './guidance';
 import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
-import { ChoiceRow } from './stage/choice-row';
 
 // The party's aside, unfolded by the frame's mark (GameMark) and put away by it (DR-382; the owner, 28 December: "a
 // hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"): the
@@ -23,7 +19,7 @@ import { ChoiceRow } from './stage/choice-row';
 export class AsideView {
   static of(app: ReaderApp): AsideShown {
     const s = app.state;
-    return PartyAside.of(s.phase === 'play' ? s.frame : undefined, s.exploring ?? (s.talking ? 'talk' : undefined));
+    return PartyAside.of(s.phase === 'play' ? s.frame : undefined);
   }
   // Words as the page's dress draws them: the Spectrum's face has no curled quote.
   static words(this: void, s: string): string {
@@ -34,7 +30,7 @@ export class AsideView {
     const over = AsideStands.use(app) === 'over';
     if (!AsideStands.open(app)) { return null; }
     const shown = AsideView.of(app), draw = Act.draw(app), [lead, ...others] = shown.members;
-    // A row of play's taken where the aside covers play puts it away, so that what it opens is seen.
+    // A page opened from it where it covers play puts it away, so that what is opened is seen.
     const taken = (e: MouseEvent) => { if (over && (e.target as Element).closest('button')) { app.aside(); } };
     return <aside className="aside" data-region="aside" aria-label={shown.name}
       {...over ? { role: 'dialog', 'aria-modal': true } : {}}>
@@ -48,9 +44,7 @@ export class AsideView {
             <AsideView.Other m={m} draw={draw} /></li>)}</ul>}
         </div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
-        {shown.aim && <div className="aside-aim"><p>{shown.aim.label}</p><p>{AsideView.words(shown.aim.text)}</p></div>}
-        {shown.rows.length > 0 && <ol className="aside-rows" onClick={taken}>{shown.rows.map(r => <li key={r.choice.id}>
-          <AsideView.Row app={app} row={r} draw={draw} /></li>)}</ol>}
+        {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
       </div>
     </aside>;
@@ -105,10 +99,14 @@ export class AsideView {
     return <div data-fact={f.id} className={f.pressing ? 'pressing' : undefined}><dt>{f.label}</dt>
       <dd>{AsideView.words(f.value)}{f.note && <span>{AsideView.words(f.note)}</span>}</dd></div>;
   }
-  static Row({ app, row, draw }: { app: ReaderApp; row: AsideRow; draw: Draw }) {
-    return <ChoiceRow.Act choice={row.choice} draw={draw} className={row.on ? 'pressed' : undefined} label={row.choice.label}
-      {...ChoiceRow.mark(Fold.mark(row.leaves, Guidance.shown(app)))}
-      {...row.book ? { extra: <News.Pip app={app} /> } : {}} />;
+  // The aim, which opens the page the aims are kept on; by its label, whether something new is written there (News), said
+  // here and never on the way in (the owner, 28 December: "Why is there a notification on the hamburger").
+  static Aim({ app, aim, draw }: { app: ReaderApp; aim: AsideAim; draw: Draw }) {
+    const said = <><span className="aside-aim-of">{aim.label}{aim.opens && <News.Pip app={app} />}</span>
+      <span className="aside-aim-text">{AsideView.words(aim.text)}</span></>;
+    return aim.opens ? <Act.View choice={aim.opens} draw={draw} variant="glyph" className="aside-aim"
+      said={`${aim.label}: ${Typography.plain(aim.text)}. ${aim.opens.label}${app.state.news?.length ? ', something new' : ''}`}>{said}</Act.View>
+      : <div className="aside-aim">{said}</div>;
   }
   // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one under the
   // hand does is said in the line kept for it, so that nothing moves.
@@ -121,12 +119,5 @@ export class AsideView {
       <SaidLine.View className="aside-said" said={drawn.find(r => r.id === lit)?.say ?? ''} all={drawn.map(r => r.say)}
         render={AsideView.words} />
     </div>;
-  }
-  // Whether the mark that unfolds it has something to say of what is in it: news unread in the book, or an opportunity
-  // among what is Yourself's. A plain pip, no hue (DR-031): the colour is the row's.
-  static holds(app: ReaderApp): boolean {
-    const s = app.state, frame = s.phase === 'play' && !s.frame?.combat ? s.frame : undefined;
-    return !!s.news?.length
-      || RailMarks.asided(frame).some(m => !!Fold.mark(m.leaves ?? [], Guidance.shown(app))?.tone);
   }
 }

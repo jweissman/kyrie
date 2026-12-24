@@ -51,7 +51,7 @@ export class Stage {
     );
   }
   static mode(app: ReaderApp): Mode {
-    const s = app.state, frame = s.frame!, menu = app.menu, held = Held.page(frame);
+    const s = app.state, frame = s.frame!, menu = app.menu, held = Held.page(frame, s.view);
     if (Stage.prologue(app)) { return 'prologue'; }
     if (held) { return held; }
     if (s.view !== 'here') { return 'book'; }

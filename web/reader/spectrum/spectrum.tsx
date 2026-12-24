@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { OpeningPages } from '../../../src/creation/opening-pages';
 import { AsideStands } from '../aside-stands';
-import { AsideView } from '../aside-view';
 import { GameMark } from '../game-mark';
 import { Stage } from '../stage/stage';
 import { Toast } from '../toast';
@@ -83,7 +82,7 @@ export class Spectrum {
   static mark(app: ReaderApp): ZxAsideMark | undefined {
     if (!GameMark.shown(app) || AsideStands.open(app)) { return undefined; }
     const row = OpeningPages.mark;
-    return { said: row.said ?? row.label, go: PageActs.take(app, row), ...AsideView.holds(app) ? { holds: true } : {} };
+    return { said: row.said ?? row.label, go: PageActs.take(app, row) };
   }
   // A level gained in what was just told, as the engine types the line (Typed's levelled): the console's line pulses
   // once (OR-3057), as a Spectrum game's border answered its moment.

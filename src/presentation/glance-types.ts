@@ -264,22 +264,18 @@ export interface Unjustified { id: string; aspect: Aspect; label: string; why: s
 export type RailLens = 'talk' | 'go' | 'look' | 'wait' | 'search';
 // The rail as the owner set it (27 November, late, OR-1880), every client drawing it alike:
 // tools: what the character has from the start, beside the diamond and never folded: the compass (the ways out of a
-// structure and between the places within the hex: the places lens, Go's, is the compass's), and the book, unless the
-// character cannot read.
+// structure and between the places within the hex: the places lens, Go's, is the compass's).
 // lenses: the lenses had (Surfaces), folded behind the diamond; the compass's Go is never among them.
 // diamond: always drawn; what the folded lenses hold, by their rows (Lensed.aspects), a coloured opportunity or someone
 // who might join, in the one precedence; none, and it is dim.
 // unfolded: whether the lenses stand open beside it: never of the engine's own accord since OR-8423 (the diamond
 // absorbs them, lit by what they hold); the player unfolds them at the diamond.
-// keep: the company's own page (HeroPage), reachable from every resting scene whatever is earned (the owner's play, 27
-// November, OR-1685: "minimally we may always want the book available, even if tucked away"): what the book opens.
-export type RailTool = 'compass' | 'book';
+export type RailTool = 'compass';
 // why: what each colour of the diamond signifies here, and how the company knows it, each from the grounds of the
 // folded lenses' rows (Grounds.rail): the near-diamond explanation's one source.
 // drawn: whether the diamond stands at all: a lens had that adds a row to the menu (Surfaces.rail, OR-2108).
-export interface Rail { fold: 'folded'; lenses: RailLens[]; keep?: Keep; tools: RailTool[]; diamond: Aspect[];
+export interface Rail { fold: 'folded'; lenses: RailLens[]; tools: RailTool[]; diamond: Aspect[];
   unfolded: boolean; drawn: boolean; why?: { aspect: Aspect; said: string; source: Source; signal: Signal }[] }
-export interface Keep { view: 'hero'; label: string }
 // What pulls once an aim is seen through (PL-06): the deed's own consequence (the yoke, to be hung over the drover's
 // hearth: at, where) or a lead not followed (an aim held, to follow; or a place something known leads to). Its words
 // are the act's, the aim's or the fact's, one sentence at most; the choice is the command or the aim's following.

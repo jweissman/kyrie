@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The rail as the owner set it (27 November, late; OR-1880), refining the lenses folded at rest (OR-1084): the engine
-// says it of the resting scene, for every client (Glance.rail). The character's compass and book from the start; every
+// says it of the resting scene, for every client (Glance.rail). The compass from the start; every
 // lens out from the start (the owner, 15 December, OR-8629), none earned, folded behind the diamond, which is lit by
 // what they hold and dim with nothing; and the lenses kept folded into it, lit or not, the player unfolding them at the
 // diamond (the owner's playtest, 13 December, OR-8423: unfolded whenever lit, it had never absorbed them). The diamond
@@ -20,12 +20,11 @@ const yard = `
   Company party "You" of 1 at yard.`;
 const wenna = (more: { level?: number; perk?: string } = {}) => ({ name: 'Wenna', raceId: 'human', classId: 'warrior',
   level: 1, backgroundId: 'soldier', ...more });
-const keep = { view: 'hero' as const, label: 'Your character' };
 describe('the rail', () => {
-  it('is, in act I, the compass and the book, every lens folded, no diamond drawn where none adds a row', async () => {
+  it('is, in act I, the compass, every lens folded, no diamond drawn where none adds a row', async () => {
     const first = await Tiny.start(yard, { horizon: [], party: [wenna()] });
-    expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: ['talk', 'look', 'wait', 'search'], keep,
-      tools: ['compass', 'book'], diamond: [], unfolded: false, drawn: false });
+    expect(first.leaf.glance?.rail).toEqual({ fold: 'folded', lenses: ['talk', 'look', 'wait', 'search'],
+      tools: ['compass'], diamond: [], unfolded: false, drawn: false });
   });
   it('is the same with a perk that once earned a lens early: every lens is out already', async () => {
     const keen = await Tiny.start(yard, { horizon: [], party: [wenna({ perk: 'keen_eyed' })] });
@@ -35,7 +34,7 @@ describe('the rail', () => {
   it('holds every lens but the compass\'s once act I is over, folded into the diamond', async () => {
     const later = await Tiny.start(yard, { horizon: [], party: [wenna({ level: 4 })] });
     expect(later.leaf.glance?.rail).toMatchObject({ lenses: ['talk', 'look', 'wait', 'search'],
-      tools: ['compass', 'book'] });
+      tools: ['compass'] });
     const rail = later.leaf.glance!.rail!;
     expect(rail.unfolded).toBe(false);
   });
@@ -103,7 +102,7 @@ describe('the diamond', () => {
 });
 describe('the rail\'s marks on the page', () => {
   const app = (rail: Partial<Rail>) => ({ state: { options: { guide: 'shown' }, frame: { screen: { place: { id: 'p' } },
-    leaf: { glance: { rail: { fold: 'folded', lenses: ['look'], tools: ['compass', 'book'], diamond: [],
+    leaf: { glance: { rail: { fold: 'folded', lenses: ['look'], tools: ['compass'], diamond: [],
       unfolded: false, drawn: true, ...rail } } } } } }) as unknown as ReaderApp;
   const mark = (rail: Partial<Rail>) => renderToStaticMarkup(createElement(Folded.Mark,
     { app: app(rail), open: false }));

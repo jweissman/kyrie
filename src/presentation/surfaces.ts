@@ -1,6 +1,6 @@
 import { Earned, type Surface } from 'kyr-lang';
 import type { Screen } from './screen-types';
-import type { Aspect, Keep, Lens, Lensed, Rail, RailLens, RailTool } from './glance-types';
+import type { Aspect, Lens, Lensed, Rail, RailLens, RailTool } from './glance-types';
 import { Emphasis } from './emphasis';
 import { Indicator } from './indicator';
 import type { Offer } from './offer';
@@ -20,18 +20,18 @@ export class Surfaces {
   static has(screen: Pick<Screen, 'surfaces'> | undefined, surface: Surface): boolean {
     return Earned.has(screen?.surfaces, surface);
   }
-  // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass and the book from the start; the
-  // lenses had folded behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim
-  // with nothing. The lenses stay folded into it, whatever the act and however lit: the player unfolds them at the
-  // diamond (the owner's playtest, 13 December, OR-8423: "it still feels we've completely lost the diamond to absorb
-  // lenses"; unfolded whenever it was lit, the diamond had never held what it showed, the lenses' own pips beside it).
-  // In the pitch dark nothing is drawn the company cannot perceive (the owner, 28 November: "you begin in the dark"):
-  // no compass to read nor book to open until there is a light (the undercroft's first frame, OR-2321).
-  // The diamond is drawn only where it holds a lens that would change the menu (the owner's play of 28 November,
-  // OR-2108: "We shouldn't even show the Diamond unless there are (a) lenses available and (b) lenses that change/add
-  // an action to the list"): a lens had, one of whose acts is not among the menu's four (offer: the glance's).
-  // Nor the compass where every way from here is shut (a prison: the oubliette's pit, its grate bolted), whose Go would
-  // open on nothing to press: "The compass" had changed nothing there (OR-10025).
+  // The resting scene's rail (OR-1880, the owner, 27 November, late): the compass from the start; the lenses had folded
+  // behind the diamond, the compass's Go never among them; the diamond lit by what they hold, dim with nothing. The
+  // lenses stay folded into it, whatever the act and however lit: the player unfolds them at the diamond (the owner's
+  // playtest, 13 December, OR-8423: "it still feels we've completely lost the diamond to absorb lenses"; unfolded
+  // whenever it was lit, the diamond had never held what it showed, the lenses' own pips beside it). In the pitch dark
+  // nothing is drawn the company cannot perceive (the owner, 28 November: "you begin in the dark"): no compass to read
+  // until there is a light (the undercroft's first frame, OR-2321). The diamond is drawn only where it holds a lens
+  // that would change the menu (the owner's play of 28 November, OR-2108: "We shouldn't even show the Diamond unless
+  // there are (a) lenses available and (b) lenses that change/add an action to the list"): a lens had, one of whose
+  // acts is not among the menu's four (offer: the glance's). Nor the compass where every way from here is shut (a
+  // prison: the oubliette's pit, its grate bolted), whose Go would open on nothing to press: "The compass" had changed
+  // nothing there (OR-10025).
   static rail(screen: Pick<Screen, 'surfaces' | 'party' | 'dark'> & Partial<Pick<Screen, 'exits'>>,
     lensed?: Partial<Record<Lens, Lensed>>, offer?: Offer): Rail {
     // Every lens out from the start, folded behind the diamond (the owner, 15 December, OR-8629: "Every lens is out
@@ -42,9 +42,8 @@ export class Surfaces {
     const diamond = Emphasis.lights.filter(a => held.has(a));
     const drawn = lenses.some(l => Surfaces.adds(lensed?.[Surfaces.drawn[l]], offer));
     const shut = !!screen.exits?.length && screen.exits.every(e => e.blocked);
-    const tools = screen.dark ? [] : Surfaces.tools().filter(t => t !== 'compass' || !shut);
-    return { fold: 'folded', lenses, keep: Surfaces.keep, tools, diamond,
-      unfolded: false, drawn };
+    const tools: RailTool[] = screen.dark || shut ? [] : ['compass'];
+    return { fold: 'folded', lenses, tools, diamond, unfolded: false, drawn };
   }
   // Whether a lens, turned on, would show an act the menu's four do not: any, where the four are not known.
   static adds(lens: Lensed | undefined, offer?: Offer): boolean {
@@ -85,10 +84,6 @@ export class Surfaces {
     return { tones: Emphasis.ranked(held).flatMap(a => Emphasis.tones[a] ?? []), words: Indicator.words(held),
       companion: held.includes('companionship') };
   }
-  // What the character has from the start: the compass, and the book. Nothing yet says a character cannot read
-  // (OR-1881): when something does, the book is left out for them here, and every client with it.
-  static tools(): RailTool[] { return ['compass', 'book']; }
-  static readonly keep: Keep = { view: 'hero', label: 'Your character' };
   // Whether a lens stands on the rail: had, or the rail said nothing of what is (a frame without the hint). The
   // compass's Go stands wherever the compass does.
   static lens(rail: Rail | undefined, lens: RailLens): boolean {

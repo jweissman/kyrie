@@ -60,8 +60,7 @@ export class TerminalMenus {
         s: { command: 'save', said: 'save' } },
       ...s.focus ? { focus: s.focus } : {} };
   }
-  // The rail's marks as keys, in its order (RailMarks): each lens and tool by its key; and the party's aside's
-  // (DR-382), Yourself by y.
+  // The rail's marks as keys, in its order (RailMarks): each lens and tool by its key, the person lens's page by y.
   private static readonly railKeys: Partial<Record<RailPart, [string, Lens | 'map' | 'you']>> = { talk: ['t', 'people'],
     compass: ['g', 'places'], look: ['l', 'things'], wait: ['w', 'time'], map: ['m', 'map'], person: ['y', 'you'] };
   private static marked(s: Scene): Record<string, { command: string; said: string }> {

@@ -327,10 +327,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening and the choice of a lif
       const place = (await page.textContent('.world-page .focus'))!, opens = (t: string) => /^.*?[.!?](?=\s|$)/.exec(t)?.[0] ?? t;
       expect([place.includes(opens(first)), place.includes(opens(second)), place.includes('looking for work')])
         .toEqual([false, false, false]);
-      // The character's book in reach, in the party's aside (DR-382): the notes where the journal is earned, else the
-      // company's own page (OR-1685, OR-1880).
+      // The character in reach, by their face in the party's aside, and the page their aims are kept on, by the aim
+      // (OR-1685, OR-1880, DR-389).
       await Rail.aside(page, true);
-      expect(await page.locator('.aside :is([data-choice="aside:book"], [data-choice="aside:keep"])').count()).toBe(1);
+      expect(await page.locator('.aside-lead button.aside-who').count()).toBe(1);
+      expect(await page.locator(Rail.book).count()).toBe(1);
       expect(errors).toEqual([]);
       await page.close();
     }, 240000);

@@ -14,9 +14,8 @@ import type { Frame } from '../../src/creation/protocol';
 // is on while its page is the place's question (PlaceAsked.self.on); a lens the page holds open over the scene (Look,
 // Wait, Talk, the compass's places) takes no time and changes no world, and while it is open it is the one on, the
 // person lens's page under it. The rail as the engine lists it says which (RailMarks.of, every client alike), and the
-// page draws its marks pressed by that alone: Yourself had stayed pressed with Look open over its page. Yourself is
-// the party's aside's since 28 December (DR-382), and on there by the same rule (RailMarks.asided).
-const rail: Rail = { fold: 'folded', lenses: ['look', 'wait'], tools: ['compass', 'book'], diamond: [], unfolded: false,
+// page draws its marks pressed by that alone: Yourself had stayed pressed with Look open over its page.
+const rail: Rail = { fold: 'folded', lenses: ['look', 'wait'], tools: ['compass'], diamond: [], unfolded: false,
   drawn: false };
 const self = { id: 'place:self', label: 'Yourself', tone: 'company', command: 'focus:page:0', on: true };
 const yard = `
@@ -48,21 +47,19 @@ const buttons = async (exploring?: string, world = yard) => {
 const pressed = async (exploring?: string) => {
   return (await buttons(exploring)).filter(b => !/data-action="lenses"/.test(b))
     .filter(b => /class="[^"]*\bpressed\b/.test(b) || /aria-expanded="true"/.test(b) || /aria-pressed="true"/.test(b))
-    .map(b => /data-part="(\w+)"/.exec(b)?.[1] ?? '?');
+    .map(b => /data-part="(\w+)"/.exec(b)?.[1] ?? (/person-mark/.test(b) ? 'person' : '?'));
 };
 describe('one lens on at a time', () => {
   it('is the lens open over the scene, else the person lens while its page is the question\'s', () => {
     const f = framed as unknown as Framed;
-    expect(RailMarks.on(RailMarks.of(f))).toBeUndefined();
-    expect(RailMarks.asided(f).find(m => m.on)?.part).toBe('person');
+    expect(RailMarks.on(RailMarks.of(f))).toBe('person');
     for (const open of ['look', 'wait', 'go'] as const) {
       const list = RailMarks.of(f, { open });
       expect(list.marks.filter(m => m.on).map(m => m.part)).toEqual([open === 'go' ? 'compass' : open]);
-      expect(RailMarks.asided(f, open).filter(m => m.on)).toEqual([]);
     }
   });
   it('draws one mark pressed on the page, whichever is open', async () => {
-    expect(await pressed()).toEqual([]);
+    expect(await pressed()).toEqual(['person']);
     expect(await pressed('look')).toEqual(['look']);
     expect(await pressed('wait')).toEqual(['wait']);
   });
@@ -71,7 +68,7 @@ describe('one lens on at a time', () => {
   it('names on a hover the kind of thing each mark marks', async () => {
     const marks = (await buttons()).filter(b => !/data-action="lenses"/.test(b));
     expect(marks.map(b => /data-names="([^"]*)"/.exec(b)?.[1])).toEqual(['Look: things here', 'Wait: time and rest',
-      'The compass: places and the ways to them']);
+      'Yourself: your own acts', 'The compass: places and the ways to them']);
   });
   // The mark of a lens that is on puts it away, though nothing is left to do under it (Low Water's gauge read, the
   // nightly of 28 December: Look stood open and its mark shut).

@@ -19,8 +19,8 @@ describe('the compass', () => {
   it('stands where a way on is open, and not where every way is shut', async () => {
     const t = await Tiny.start(pit, { horizon: ['probing'], party: [{ name: 'Gytha', raceId: 'human', classId: 'ranger' }] });
     expect(t.screen.exits.every(e => e.blocked)).toBe(true);
-    expect(t.glance.rail?.tools).toEqual(['book']);
+    expect(t.glance.rail?.tools).toEqual([]);
     await t.play('Draw the bolt');
-    expect(t.glance.rail?.tools).toEqual(['compass', 'book']);
+    expect(t.glance.rail?.tools).toEqual(['compass']);
   });
 });

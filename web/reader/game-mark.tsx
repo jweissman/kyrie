@@ -1,7 +1,6 @@
 import type { ReaderApp } from './reader-app';
 import { OpeningPages } from '../../src/creation/opening-pages';
 import { AsideStands } from './aside-stands';
-import { AsideView } from './aside-view';
 import { PageActs } from './page-acts';
 import { PressGuard } from './press-guard';
 
@@ -10,7 +9,9 @@ import { PressGuard } from './press-guard';
 // the window's top right corner, no word drawn, the engine's (OpeningPages.mark) said to a reader. Pressed, the aside
 // unfolds, or is put away, by the same mark in the same corner; Escape does the same where nothing nearer is open. The
 // game's own rows are at its foot, on every page of play (OR-4480: "I got pretty frustrated not being able to find the
-// options page"). No opportunity, so no colour of the Atlas's: a plain pip where the aside holds something new.
+// options page"). No opportunity, so no colour of the Atlas's, and nothing marked on it: what is new is marked within,
+// by the aim (AsideView.Aim; the owner, 28 December: "Why is there a notification on the hamburger, is there something
+// you're supposed to do?").
 export class GameMark {
   // On every page of play, and on every page before it but the title, whose rows hold Options already (the owner,
   // 30 November, night: Options, and the crystal ball, reachable from every page, two presses at most): how a life
@@ -22,7 +23,7 @@ export class GameMark {
     if (!GameMark.shown(app) || open !== within) { return null; }
     return <button type="button" className="game-mark" data-control="game-mark" data-action={row.id}
       aria-label={row.said} aria-expanded={open} {...PressGuard.once(PageActs.take(app, row))}>
-      <GameMark.Lines />{!open && AsideView.holds(app) && <i className="unread" aria-hidden="true" />}</button>;
+      <GameMark.Lines /></button>;
   }
   // Three short lines, the mark a reader of any game knows for its menu.
   static Lines() {
