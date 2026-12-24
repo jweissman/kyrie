@@ -52,6 +52,14 @@ export class Guarded {
     return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
       && DangerSense.asks(campaign, g));
   }
+  // The lairs a way from here leads into, whose sign shows at its mouth (lurks), and whose keeper the company reckons
+  // could end it: never led into, as a room is not whose dwellers could be drawn out of it (Marks.dreaded). What lies
+  // in wait cannot be drawn out, so no act there told it: the way on had been said to be held, and led in gold all the
+  // same, and the company died of it (OR-10952).
+  static lairs(campaign: CampaignView,
+    exits: readonly { lurks?: boolean; destination: { id: string } }[]): Set<string> {
+    return new Set(exits.filter(e => e.lurks && this.hostile(campaign, e.destination.id)).map(e => e.destination.id));
+  }
   // Whether a fight beyond the company (DangerSense.beyond, not one it could only be hurt in) holds a place it has not
   // been to, that no act it knows of answers (far).
   static over(campaign: CampaignView, place: string): boolean {

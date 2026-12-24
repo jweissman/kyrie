@@ -240,7 +240,7 @@ export class Glance {
       args, touches, authored, serves: Undertakings.serving(campaign, rows),
       ...RowSets.of(campaign, rows),
       named, held, occupied: AimLeads.occupied(campaign, named), companions: Companions.possible(campaign),
-      sensed: Perception.notes(campaign, at.sensed),
+      sensed: Perception.notes(campaign, at.sensed), lairs: Guarded.lairs(campaign, screen.exits),
       opened: Leaves.brought(at.told, at.told && campaign.changed(at.told.event)),
       ...this.ways(campaign, screen, { named, held, idle }), ...back ? { back } : {}, here, pointed: at.pointed,
       signs: this.signs(campaign, screen, recall), marvels: Knowing.marvels(campaign, seen),
