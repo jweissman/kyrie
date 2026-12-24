@@ -4,6 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { EngineAhead } from '../web/engine/engine-ahead';
 import type { AheadIndex } from '../web/engine/first-kept';
+import type { Setting } from '../src/creation/protocol';
+import { StockOpenings } from '../src/world/stock-openings';
+import { Scenarios } from '../web/scenarios';
 
 // The page's New Game from a world made ahead (EngineAhead, OR-2711): a seed of the site's pool made as the site's
 // build makes it (scripts/site-snapshots.ts), then Set out now through the page's engine host, once drawing its world
@@ -32,6 +35,16 @@ describe('the page\'s Set out now on a world made ahead', () => {
     expect(built.exitCode).toBe(0);
   }, 120000);
   afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
+  // The condemned's first lines too (OR-10895): read from the oubliette's own scene in the page's worker, they had kept
+  // every new life waiting a third of a second for its country (A new world in the page, 28 December).
+  it('keeps with the country what a life whose perk begins it elsewhere is told', async () => {
+    const index = JSON.parse(readFileSync(join(dir, `${EngineAhead.indexKey}.json`), 'utf8')) as AheadIndex;
+    const kept = JSON.parse(readFileSync(join(dir, `${index.seeds[seed]!.setting}.json`), 'utf8')) as Setting;
+    const told = StockOpenings.told(await StockOpenings.load(Scenarios.source(), StockOpenings.perks.condemned!))!;
+    expect(told.beats.length).toBeGreaterThan(0);
+    const opening = kept.begun?.condemned?.[0]?.opening;
+    expect([opening?.title, opening?.beats.slice(-told.beats.length)]).toEqual([told.title, told.beats]);
+  });
   it('tells the frames the world drawn tells, without drawing it', () => {
     const index = JSON.parse(readFileSync(join(dir, `${EngineAhead.indexKey}.json`), 'utf8')) as AheadIndex;
     expect(Object.keys(index.seeds)).toEqual([seed]);
