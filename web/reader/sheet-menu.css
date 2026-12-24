@@ -10,9 +10,10 @@
 [data-sheet] > .sheet-menu { grid-area: menu; box-sizing: border-box; min-height: 0; max-height: calc(var(--vh) * .58);
   display: flex; flex-direction: column; padding: 10px var(--safe-r) 0 var(--safe-l); border-top: 1px solid var(--edge); }
 .sheet-menu > ol.led { flex: none; margin: 0; }
-.sheet-menu > .sheet-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: var(--row-gap);
+.sheet-menu > ol.sheet-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: var(--row-gap);
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
-.sheet-asked { flex: 0 1 auto; min-height: 3.2em; overflow-y: auto; margin: 0 0 10px; }
+.sheet-asked { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: 0 0 10px; }
+.sheet-asked:has(p) { min-height: 3.2em; }
 .sheet-asked::after { content: ''; display: block; clear: both; }
 .sheet-asked .asked { margin: 0 0 4px; font: 400 var(--fs-subtitle)/1.2 var(--told); color: var(--ink); }
 .sheet-asked p { margin: 0 0 4px; max-width: 62ch; font: 400 var(--fs-body)/1.45 var(--told); color: var(--ink); }
@@ -27,14 +28,16 @@
   [data-sheet] > .sheet-menu { max-height: none; padding: 16px var(--safe-r) 0 0; border-top: 0; }
 }
 /* A sheet longer than its room says so at its foot, a line shown whole or not at all, by the telling's own sign (rest.css;
-   OR-9801: the character's aims had ended on a line cut through its middle). */
-[data-sheet] > .book[data-more]::after { content: ''; position: sticky; z-index: 1; flex: none; display: block; pointer-events: none;
+   OR-9801: the character's aims had ended on a line cut through its middle); a list of the menu's and the notes' cards
+   the same. */
+:is([data-sheet] > .book, .sheet-menu > .sheet-list, .sheet-menu > .note-cards)[data-more]::after { content: ''; position: sticky; z-index: 1; flex: none; display: block; pointer-events: none;
   bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: 0 0 calc(-1 * var(--cut-foot, 14px));
   background: var(--sign) no-repeat 50% calc(100% - 3px) var(--folio-paper); }
 /* The notes, held up as the encyclopedia's cards: the cards are the menu's own, scrolled within it, under them the
    page's rows, always in view. */
 .shell #page[data-sheet="cards"] { --read-r: var(--safe-r);
   grid-template: "head" auto "read" auto "menu" minmax(0, 1fr) / minmax(0, 1fr); }
+:root [data-sheet="cards"][data-theme="folio"] :is(.folio-leaf.folio-leaf, .folio-sheet.folio-sheet) { padding-bottom: 0; }
 [data-sheet="cards"] > .sheet-menu { max-height: none; padding: 0 var(--safe-r) 0 var(--safe-l); border-top: 0; }
 .sheet-menu > .note-cards { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 10px;
   scrollbar-width: thin; scrollbar-color: var(--edge-strong) transparent; }
