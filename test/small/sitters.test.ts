@@ -14,7 +14,7 @@ const ask = (role: string, more: Partial<Sought> = {}) =>
   Sitters.of({ role, sex: 'man', folk: 'human', key: `one ${role}`, ...more });
 describe('a sitter for whoever they fit', () => {
   it('has every sitter looked at, with a sex, an age and callings, served in both sizes and cut out', () => {
-    expect(ids.length).toBe(34);
+    expect(ids.length).toBe(42);
     for (const id of ids) {
       const s = Likeness.sitter(id)!;
       expect([id, s.sex, s.age].join(' ')).toMatch(/^sitting-\w+ (?:man|woman) (?:young|adult|old)$/);

@@ -9898,6 +9898,16 @@
    "face": 29,
    "callings": "artist painter limner portraitist miniaturist muralist illuminator illustrator engraver draughtswoman actress player performer dancer singer entertainer poet storyteller fortune-teller sibyl seer jeweller embroiderer florist prompter minstrel musician bard weaver potter charm-seller courtesan sylph lady"
   },
+  "sitting-contemplative": {
+   "form": "portrait",
+   "shows": "balding dark-bearded man in a grey doublet with plum sleeves, standing, a hand at his chin, looking down as he thinks",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "learned",
+   "face": 34,
+   "callings": "contemplative philosopher scholar scribe clerk notary lawyer physician astronomer mathematician teacher schoolmaster tutor librarian archivist chronicler historian poet playwright theologian student investigator inquirer examiner surveyor architect mapmaker cartographer engineer steward bookkeeper book-keeper alchemist translator secretary man"
+  },
   "sitting-drover": {
    "form": "portrait",
    "shows": "lean weathered man with a grey-brown beard in a broad brown hat, an olive coat and a brown cloak over one shoulder, standing, looking off to the right",
@@ -9907,6 +9917,16 @@
    "station": "labouring",
    "face": 27,
    "callings": "drover shepherd herdsman cowherd carter carrier wagoner hedger pedlar peddler tinker ferryman ferry-keeper farmer woodcutter trapper gamekeeper reed-cutter peat-cutter hunter forester woodsman warden bounds-keeper foreman quarrier houndsman honey-hunter wayfarer nomad digger laborer labourer peasant fisher fisherman eel-catcher boatman pilgrim guide"
+  },
+  "sitting-earl": {
+   "form": "portrait",
+   "shows": "bearded man in a plum velvet cap, a white ruff and a black brocade doublet, seated, looking down past his hands",
+   "era": "early",
+   "sex": "man",
+   "age": "adult",
+   "station": "high",
+   "face": 37,
+   "callings": "earl lord baron count duke prince nobleman knight castellan governor magnate patron heir claimant landowner squire gentleman courtier chancellor ambassador envoy marshal regent warden burgrave alderman mayor guildmaster merchant banker owner master widower brother"
   },
   "sitting-elder": {
    "form": "portrait",
@@ -9958,6 +9978,16 @@
    "face": 29,
    "callings": "girl lass maid maiden daughter sister niece granddaughter apprentice ring-girl goose-girl gooseherd milkmaid dairymaid weaver spinner florist picker gleaner servant acolyte pupil student ward prompter runner gardener fruit-seller seamstress messenger farmer shepherd fiddler woman"
   },
+  "sitting-governess": {
+   "form": "portrait",
+   "shows": "dark-haired woman with her hair up, in a green gown with a red front, standing, one hand over the other, looking off to the right",
+   "era": "early",
+   "sex": "woman",
+   "age": "adult",
+   "station": "middling",
+   "face": 27,
+   "callings": "governess teacher schoolmistress tutor housekeeper chaperone matron nurse companion steward chatelaine warden librarian clerk bookkeeper book-keeper abbess prioress nun sister superintendent mistress keeper reeve bailiff official officer envoy messenger courier captain widow aunt lady woman"
+  },
   "sitting-healer": {
    "form": "portrait",
    "shows": "old grey-haired woman in a white headcloth and a plum gown, a brown shawl over one shoulder, seated, looking down to the right",
@@ -9987,6 +10017,16 @@
    "station": "middling",
    "face": 31,
    "callings": "herb-wife herbwife herbalist housekeeper goodwife innkeeper landlady hostess alewife brewer baker cook matron mistress dame steward proprietress mother grandmother midwife nurse shopkeeper chandler clothier weaver woman governess teacher reeve farmer miller salter"
+  },
+  "sitting-homilist": {
+   "form": "portrait",
+   "shows": "young woman in a grey-green headcloth and a slate bodice with plum sleeves, seated, a blue ribbon in her hands, looking down at it",
+   "era": "early",
+   "sex": "woman",
+   "age": "young",
+   "station": "middling",
+   "face": 38,
+   "callings": "homilist preacher acolyte novice postulant deaconess lay-sister reader seamstress ribbon-maker milliner lacemaker embroiderer dressmaker weaver spinner haberdasher bride betrothed sweetheart daughter sister wife maid mourner ward girl maiden student gleaner dyer"
   },
   "sitting-lady": {
    "form": "portrait",
@@ -10068,6 +10108,16 @@
    "face": 31,
    "callings": "physician doctor surgeon medic apothecary barber alchemist chemist healer pharmacist herbalist alienist psychologist psychoanalyst scientist scholar scribe copyist schoolmaster teacher luthier engraver printer astronomer mathematician philosopher necromancer mystic preacher priest chaplain curate missionary inquisitor esotericist scrivener"
   },
+  "sitting-plaintiff": {
+   "form": "portrait",
+   "shows": "old man with a long grey beard in a broad brown hat and a dark coat, standing, a hand on his breast, looking up as he swears to it",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "middling",
+   "face": 30,
+   "callings": "plaintiff petitioner witness claimant complainant pilgrim traveller traveler wayfarer farmer drover grazier shepherd herdsman carter elder patriarch grandfather father freeholder tenant miller fisherman ferryman boatman hermit prophet preacher beggar veteran juror ploughman man"
+  },
   "sitting-professor": {
    "form": "portrait",
    "shows": "stout old man with a full white beard in a red velvet cap and a dark green gown with ochre cuffs, seated, his hands on his knees, smiling kindly",
@@ -10077,6 +10127,26 @@
    "station": "learned",
    "face": 33,
    "callings": "professor teacher schoolmaster tutor naturalist botanist zoologist geologist scholarch academician toymaker brewer vintner innkeeper bookseller beekeeper gardener orchardist nurseryman miller cook chocolatier chef storyteller baker grandfather father guest-master inventor engineer mathematician"
+  },
+  "sitting-reader": {
+   "form": "portrait",
+   "shows": "smiling young man in a mustard cap, a green doublet and red sleeves, seated, a folded letter in his hand",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "middling",
+   "face": 37,
+   "callings": "reader messenger courier letter-carrier runner page student scholar clerk scribe copyist secretary poet lutenist minstrel player actor singer suitor lover bridegroom apprentice printer bookseller bookbinder herald journeyman factor broker gambler squire nephew cousin brother son lad"
+  },
+  "sitting-rhetorician": {
+   "form": "portrait",
+   "shows": "young man with a small moustache in a rust doublet with green sleeves, seated, a hand raised as he makes a point, looking off to the right",
+   "era": "early",
+   "sex": "man",
+   "age": "young",
+   "station": "learned",
+   "face": 32,
+   "callings": "rhetorician orator advocate lawyer pleader speaker debater preacher teacher tutor philosopher student scholar diplomat envoy negotiator agent organiser organizer agitator pamphleteer playwright actor storyteller herald auctioneer salesman merchant trader broker clerk notary interpreter"
   },
   "sitting-rogue": {
    "form": "portrait",
@@ -10157,6 +10227,16 @@
    "station": "learned",
    "face": 32,
    "callings": "thinker philosopher hermit sage astrologer mystic monk theologian ascetic oneiromancer diviner prophet seer oracle augur soothsayer druid priest penitent pilgrim magus wizard necromancer kabbalist esotericist hermeticist metaphysician preacher mendicant homilist reader keeper convert"
+  },
+  "sitting-tinker": {
+   "form": "portrait",
+   "shows": "old grey-bearded man in a black skullcap, a dark jerkin and brown sleeves, seated, folding a scrap of cloth in his hands, looking down at it",
+   "era": "early",
+   "sex": "man",
+   "age": "old",
+   "station": "labouring",
+   "face": 41,
+   "callings": "tinker mender peddler pedlar rag-man ragman cobbler tailor clockmaker locksmith toymaker knife-grinder glover saddler harness-maker basket-maker net-maker carpenter joiner turner potter chandler bookbinder instrument-maker caretaker sexton gravedigger watchman porter widower grandfather uncle hermit"
   },
   "sitting-trader": {
    "form": "portrait",
