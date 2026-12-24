@@ -113,15 +113,19 @@ export class LedUnchosen {
   // further than `reach` commands.
   static run(campaign: Pick<CampaignView, 'history' | 'changed'>, by: Map<number, Drawn>, key: string): number {
     const log = campaign.history;
-    let n = 0;
+    let n = 0, ended: CampaignEvent | undefined;
     for (let i = log.length - 1; i >= Math.max(0, log.length - this.reach); i--) {
-      // A journey's legs after its first are one decision (test/journey-receipt); and what was said in a talk was
+      // A journey's legs after its first are one decision (test/journey-receipt), made for where it ended: a place gone
+      // through on the way elsewhere was not chosen (OR-10830); and what was said in a talk was
       // chosen from the talk's own page, the place's four not on it (OR-10273: "To Myriil's store" passed over for
       // the questions put to Dayereth). But the first word to someone the four led with, and one owed them, was
       // chosen from the four: in Quillet the church green was passed over for each of three people.
       const at = by.get(i);
-      if (JourneyLeg.is(log[i]!) || (this.talked(log[i]!) && !this.turned(log, i, at))) { continue; }
-      if (this.chosen(campaign, log[i]!, key)) { return n; }
+      if (JourneyLeg.is(log[i]!)) { ended ??= log[i]!; continue; }
+      const came = ended ?? log[i]!;
+      ended = undefined;
+      if (this.talked(log[i]!) && !this.turned(log, i, at)) { continue; }
+      if (this.chosen(campaign, came, key)) { return n; }
       if (!at?.drawn.has(key)) { continue; }
       if (!at.led.has(key)) { return n; }
       n++;
@@ -130,9 +134,12 @@ export class LedUnchosen {
   }
   // A command chosen from a talk's page: a word put to someone (its speaker), or the leave taken of them.
   static talked(event: CampaignEvent): boolean { return !!event.speaker || event.action.startsWith('take_leave('); }
-  // The first word to someone the four led with, or one owed them; never what else is said to the same one.
+  // The first word to someone the four led with, or one owed them, or an act with them that was a row of the four
+  // itself (Finnan's lesson to one after another of the company, on s0, had passed over the way to the woods three
+  // turns uncounted: OR-10830); never what else is said to the same one.
   private static turned(log: readonly CampaignEvent[], i: number, at: Drawn | undefined): boolean {
-    const who = log[i]!.speaker;
+    const who = log[i]!.speaker, act = log[i]!.action;
+    if (who && at && !act.startsWith('talk_to(') && [...at.shown].some(k => CompanyRecall.same(k, act))) { return true; }
     if (!who || !at?.shown.has(`talk_to(${who})`)) { return false; }
     return log[i - 1]?.speaker !== who || at.owed.has(log[i]!.action.replace(/\(.*$/, ''));
   }
