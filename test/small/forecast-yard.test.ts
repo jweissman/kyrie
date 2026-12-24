@@ -33,11 +33,16 @@ describe('Morrow\'s yard bout, held to the fights it forecasts', () => {
       expect(yard.reckoning.text).toMatch(/could beat Captain Morrow, but it could go against you/);
     }
   });
-  it('is true of whole fights, of plain blows, and of both by turns', () => {
-    const untrue = yards.flatMap(yard => (['mixed', 'whole', 'plain'] as const).flatMap(play =>
-      ForecastCalibration.read(yard, 200, play).untrue.map(u => `${yard.label} ${play}: ${u}`)));
-    expect(untrue).toEqual([]);
-  });
+  // Each company and each way to play it by itself, two hundred fights to each: all six in one had come within a few
+  // seconds of a spec's limit wherever the machine was shared.
+  const plays = { whole: 'whole fights', plain: 'plain blows', mixed: 'both by turns' } as const;
+  for (const yard of yards) {
+    for (const play of Object.keys(plays) as (keyof typeof plays)[]) {
+      it(`is true of ${plays[play]} (${yard.label})`, () => {
+        expect(ForecastCalibration.read(yard, 200, play).untrue).toEqual([]);
+      });
+    }
+  }
   it('finds a plain blow in what a fight offers', () => {
     expect(PlainBlows.of([{ ability: 'ensnare' }, { ability: 'ranged' }] as never)?.ability).toBe('ranged');
     expect(PlainBlows.of([{ ability: 'defend' }] as never)).toBeUndefined();
