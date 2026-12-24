@@ -139,7 +139,7 @@ export class LedUnchosen {
   // turns uncounted: OR-10830); never what else is said to the same one.
   private static turned(log: readonly CampaignEvent[], i: number, at: Drawn | undefined): boolean {
     const who = log[i]!.speaker, act = log[i]!.action;
-    if (who && at && !act.startsWith('talk_to(') && [...at.shown].some(k => CompanyRecall.same(k, act))) { return true; }
+    if (who && at && [...at.shown].some(k => CompanyRecall.same(k, act))) { return true; }
     if (!who || !at?.shown.has(`talk_to(${who})`)) { return false; }
     return log[i - 1]?.speaker !== who || at.owed.has(log[i]!.action.replace(/\(.*$/, ''));
   }
