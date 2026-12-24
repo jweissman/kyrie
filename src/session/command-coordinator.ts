@@ -145,7 +145,8 @@ export class CommandCoordinator {
   // they named.
   private static told(campaign: Campaign, barked: Voiced[], digest: string): CampaignEvent {
     const result = campaign.result!, event = result.kept, { told, unsaid } = RuleWords.tell(campaign, event);
-    const voiced = [...barked, ...told, ...Telling.tell(campaign, event)], places = ToldPlaces.places(event, unsaid);
+    const voiced = [...barked, ...told, ...Telling.tell(campaign, event, unsaid)];
+    const places = ToldPlaces.places(event, unsaid);
     return result.close({ ...places.length ? { places } : {}, ...voiced.length || unsaid.length ? { voiced } : {},
       ...unsaid.length ? { unsaid } : {} }, digest);
   }

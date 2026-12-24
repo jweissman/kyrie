@@ -57,9 +57,10 @@ describe('speech said by a declared speaker', () => {
   // fevered child's mother, answering the herbs (a1's first talk), the innkeeper on the company's wounds (OR-10828).
   // Not one whose words tell what came to the purse, which is a change and said whatever the room (OR-696), nor one
   // said by whichever of the company it finds, whom a rule cannot name.
-  it('is signed wherever a rule of the first town has somebody speak', () => {
-    const unsigned = [...new Glob('data/{generation/town,goings-on/fever}/*.{kyr,kyrt}').scanSync('.')].flatMap(f =>
-      readFileSync(f, 'utf8').split('\n').filter(l => /^\s*Rule .* says "(?:'|[^"]* ')[A-Z][^"]*[.,!?]'/.test(l)
+  it('is signed wherever a rule of the first town, or of a life\'s beginning, has somebody speak', () => {
+    const files = new Glob('data/{generation/town,goings-on/fever,origins,origins/*}/*.{kyr,kyrt}');
+    const unsigned = [...files.scanSync('.')].flatMap(f =>
+      readFileSync(f, 'utf8').split('\n').filter(l => /^\s*Rule .* says "(?:['‘]|[^"]* ['‘])[A-Z][^"]*[.,!?]['’]/.test(l)
         && !l.includes('said by') && !/_thanks |says "\{\?m\}/.test(l)).map(l => `${f}: ${l.trim().slice(0, 60)}`));
     expect(unsigned).toEqual([]);
   });

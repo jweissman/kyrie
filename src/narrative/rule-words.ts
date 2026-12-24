@@ -82,6 +82,10 @@ export class RuleWords {
     }
     return out;
   }
+  // Whoever spoke in the world's words a command is told in: the lines `said by` them.
+  static speakers(event: Pick<CampaignEvent, 'perceptions' | 'unsaid'>): Set<string> {
+    return new Set(this.said(event).flatMap(p => p.lines ?? []).flatMap(l => l.by ? [l.by] : []));
+  }
   // Who puts the question a rule puts, by its id; none of any other rule.
   private static question(module: Module, id: string): string | undefined {
     const rule = id.endsWith('_put') ? module.rules?.find(r => r.id === id) : undefined;
