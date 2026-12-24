@@ -50,7 +50,8 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'proficient',
   // What a member may train or take at a level gained (care.kyr), as canTrain: the projection's reckoning, the level's
   // own page telling what it opens (OR-9518's guard, test/small/kernel-relations-classified).
-  'improvable', 'learnable', 'skillOpen', 'featOpen', 'perkOpen',
+  // And the perks they hold (core.kyr's holdsPerk), read by the rules that go by one; its act tells the taking.
+  'improvable', 'learnable', 'skillOpen', 'featOpen', 'perkOpen', 'holdsPerk',
   // Who each of the company is and what work they have done (core.kyr, inhabitants.kyr), as persona, and the
   // company's watch (keenness, the SRD's passive Perception), as capable: the projection's, read by what notices them,
   // never news.
@@ -61,7 +62,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // A band's terms (a bout or not: conflict.kyr's yields) are its disposition, as peaceable is: what comes
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
   // (OR-8576), and nothing has happened yet that a line could tell.
-  'yields',
+  'yields', 'dared',
   // How long a word given lasts, who lets the company by for it alone, and that it was told (inhabitants.kyr's admits,
   // OR-10604): a disposition, as tolerates is; its giving and its end are told in words.
   'admittedUntil', 'underWord', 'wordTold',
@@ -71,7 +72,7 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'brideMeal', 'empressMeal', 'feverSlept', 'maskedHeartPaid', 'winterSpoiled', 'heldSince',
   // A haggle's once-only marks (services.kyr, OR-9563): the price moved by it is told by the haggle's words, and the
   // mark only keeps it from moving again, as tried keeps a try.
-  'haggled', 'haggledItem',
+  'haggled', 'haggledItem', 'eased', 'easedItem',
   // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
   // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.

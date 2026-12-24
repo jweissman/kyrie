@@ -1,5 +1,5 @@
-import { type Operator, ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate, type Value,
-  World, Transitions } from 'kyr-lang';
+import { type Operator, Guards, ModuleWriter, EntityIndex, ObservationText, type Call, type Module, type Predicate,
+  type Value, World, Transitions } from 'kyr-lang';
 import { Knowing } from './knowing';
 import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
@@ -49,7 +49,7 @@ export class ChoiceWording {
       const odds = this.odds(campaign, resolve), by = this.maker(campaign, resolve);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
         + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
-          : this.final(action, campaign.module) ? ' · one try' : ''}`;
+          : this.final(Guards.settled(world, action), campaign.module) ? ' · one try' : ''}`;
     }
     // Risking a hazard says what it would do to whoever goes first, once it is understood.
     const hurt = resolve?.name === 'expose' && action.schema === 'risk' ? this.hurt(campaign, action, resolve) : undefined;
@@ -59,7 +59,9 @@ export class ChoiceWording {
     if (resolve?.name === 'prepare' && this.spent(campaign, resolve)) { name += ' · ready after the next rest'; }
     // A perk says what it changes, by the row that takes it: it is for good (OR-10881).
     const perk = resolve?.name === 'perk' && Traits.declared(resolve.args[1]!);
-    if (perk) { name += ` · ${PerkText.changes(perk)}`; }
+    // One a rule goes by changes nothing on the sheet: its own words say what it lets them do (PerkWord).
+    const changed = perk && PerkText.changes(perk);
+    if (changed) { name += ` · ${changed}`; }
     // What is someone else's says so before it is taken (cold play 5, CL-39's 33: the Hall's silver music box had been
     // "Collect a silver music box for Ilse", nothing said of whose it was until the steward showed the company out).
     const theirs = resolve?.name === 'acquire' && Knowing.theirs(world, resolve.args[0]!, campaign.playerActor ?? 'party');
@@ -75,7 +77,7 @@ export class ChoiceWording {
     const actor = action.bindings?.actor ?? player ?? 'party';
     const values = action.success.flatMap(c => c.kind === 'decrease' && c.call.name === 'quantity'
       && c.call.args[0] === actor && c.call.args[1] === 'gold' ? [c.value] : []);
-    return values.reduce((n, v: Value) => n + (v.kind === 'number' ? v.value : v.kind === 'call' ? world.number(v) : 0), 0);
+    return values.reduce((n, v: Value) => n + (v.kind === 'deem' ? 0 : world.number(v)), 0);
   }
   // Whether the spell a preparation replaces is no longer ready in its slot (Spellcasting.prepare: ready at once only
   // in place of one still ready).

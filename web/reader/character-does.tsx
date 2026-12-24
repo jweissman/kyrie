@@ -33,6 +33,7 @@ export class CharacterDoes {
       </section>}
       <CharacterDoes.Skills heading="Skills" skills={sheet.skills.filter(k => !k.means)} />
       <CharacterDoes.Skills heading="Holds" skills={sheet.skills.filter(k => k.means)} />
+      <CharacterDoes.Perks perks={sheet.perks ?? []} />
     </>;
   }
   // A group of acts under its heading, a line each.
@@ -94,6 +95,12 @@ export class CharacterDoes {
       <span key={k.id}>{i > 0 && ' · '}{k.name}{k.sure ? ' (never fails)'
         : k.check !== undefined && <b className="check"> {CharacterDoes.signed(k.check)}</b>}
       </span>)}</p></section>;
+  }
+  // The perks their levels gave them, each by its name and what it lets them do.
+  static Perks({ perks }: { perks: { name: string; lets: string }[] }) {
+    if (!perks.length) { return null; }
+    return <section className="skills-of"><h3>Perks</h3>{perks.map(p =>
+      <p key={p.name} className="skill-line"><b>{p.name}.</b> {Typography.curl(p.lets)}</p>)}</section>;
   }
   static signed(n: number): string { return n >= 0 ? `+${n}` : `−${-n}`; }
   static ordinal(n: number): string { return Words.ordinals[n - 1] ?? `${n}th`; }

@@ -92,6 +92,19 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Relation dark().
   Relation refusesService(group, group).
   Relation capable(group, capability). Relation brings(member, capability).
+  // A perk held (data/rules/perks.mercy), where a rule reads one itself (OR-11094, DR-394): written by the engine for
+  // the player's company alone (CreatureFacts), though anyone may be named. Each perk a rule goes by is named here, as
+  // it is declared there (test/small/perks-read), and each act or rule that goes by it asks it last.
+  Kind perk. Relation holdsPerk(entity, perk).
+  Query companyHolds(c: group, p: perk) means memberOf(?m, c) and awake(?m) and holdsPerk(?m, p).
+  Entity iron_gut: perk "Iron Gut". Entity purse_first: perk "Purse First".
+  Entity smooth_it_over: perk "Smooth It Over". Entity word_carries: perk "Word Carries".
+  Entity challenge: perk "Challenge". Entity good_for_it: perk "Good for It".
+  Entity spoken_to_first: perk "Spoken To First". Entity good_company: perk "Good Company".
+  Entity asks_again: perk "Asks Again". Entity believed: perk "Believed". Entity the_laws_voice: perk "The Law's Voice".
+  // Who has refused a company and been asked once more, by one who does not take the first no (Asks Again).
+  Relation askedAgain(group, group).
+  Query asksAgain(c: group, g: group) means companyHolds(c, asks_again) and not askedAgain(g, c).
   // What the company can do for a while by what it has done, not by what it carries (a brand lit at the ox fire and
   // held up high: flame, for two hours): Assert granted(party, flame). Set grantedUntil(party, flame) to watch(clock) +
   // 12. It ends when that watch comes; one given no end lasts until it is retracted (the Liberty of the Ice's 23: a

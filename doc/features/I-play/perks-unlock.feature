@@ -104,6 +104,21 @@ Feature: Perks that make possible what was impossible
     In: a perk for a trait
     Test: is none that teaches what they know already: a thief goes unseen, a warrior has brawn
 
+  Scenario: a rule reads the perk somebody holds, and opens an act by it
+    Spec: test/small/perks-read.test.ts
+    In: the perks the rules read
+    Test: Purse First: a band is paid in place of being asked, where there is the coin
+
+  Scenario: a band is dared to a bout that is over at the first fall
+    Spec: test/small/perks-read.test.ts
+    In: the perks the rules read
+    Test: Challenge: a band is dared to a bout in place of the lie, and it ends at the first fall
+
+  Scenario: a perk without an effect of its own is one the rules go by, and each the rules name is declared
+    Spec: test/small/perks-read.test.ts
+    In: the perks the rules read
+    Test: are each declared as the rules name them, and each without an effect of its own is one of them
+
   Scenario: every perk declared in Mercy changes what its holder can do
     Spec: test/small/perk-forms.test.ts
     In: the perk form
@@ -186,9 +201,8 @@ Feature: Perks that make possible what was impossible
       one whose own word stands in the scale's upper half, the offer saying the word it comes from; each giving
       something to do or to notice on what the rules hold already, never a small bonus alone; one that must wait for a
       seam named as waiting | the owner, 28 December (asks/2026-12-28-perk-for-each-trait.md; DR-394)
-    Status: open (28 Dec): thirteen of the twenty-six stand (brawn, cunning, agility, guile, worldliness, acuity,
-      gravity, education, presence, empathy, faith, demeanor, justice); nine wait on Kyr that reads a perk held
-      (holdsPerk), four on two effects of Mercy's (an ability granted, a natural 1 thrown again)
+    Status: open (28 Dec): twenty-two of the twenty-six stand; vigor, disposition, wit and philosophy wait on two
+      effects of Mercy's (an ability granted, a natural 1 thrown again)
     How: the persona's measure read by the Perk form's `offered when`; the effects from the perk map; two lives of one
       calling and different words offered different perks, on a fragment
     When: M22-beta, Game

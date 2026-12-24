@@ -10,10 +10,11 @@ export class TalkFocus {
   static readonly most = 3;
   static readonly flat = 3;
   // The kinds of act had of someone for coin or work (Choice.does, never the command's words).
-  static readonly services = new Set(['take_lodging', 'take_lodging_guest', 'take_healing', 'work_keep', 'sing_supper',
-    'sell', 'sell_valuable', 'sell_ware', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward']);
+  static readonly services = new Set(['take_lodging', 'take_lodging_guest', 'take_lodging_on_word', 'settle_bed',
+    'take_healing', 'work_keep', 'sing_supper', 'sell', 'sell_valuable', 'sell_ware', 'buy_goods', 'haggle', 'haggle_wares', 'train_member', 'learn_skill', 'learn_spell', 'learn_reward']);
   // A bed had of someone, of the kinds above (Choice.does).
-  static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest']);
+  static readonly lodging: ReadonlySet<string> = new Set(['take_lodging', 'take_lodging_guest',
+    'take_lodging_on_word']);
   // Never a compound act (the owner, 17 November): "Ask › about the mill" is one act, drawn as one simple row with the
   // words of both, and an act that opens others is none of them but its parts.
   // A part with words of its own standing alone (Choice.alone: "Buy a torch for Wenna · 1 coin") says those, the

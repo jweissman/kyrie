@@ -51,10 +51,32 @@ Module world_services "Lodging, goods and camping" {
   Action work_keep(actor: group, host: group, service: service, site: place) "Work for {host} for your keep" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
       and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
-      and serviceOf(service, lodging) and fee(service) > 0 and not genteel(actor).
+      and serviceOf(service, lodging) and fee(service) > 0 and not genteel(actor) and not companyHolds(actor, good_for_it).
     Time 18.
     On success { Assert onTheHouse(host, actor). }
     Result "You fetch water, carry kegs up from the cellar and scrub the long table, and {host} says the bed and supper are yours tonight.".
+  }
+  // One whose word is good has a bed on it, in place of working for one (Good for It: OR-11094), and owes the house for
+  // the night until it is settled there; a house still owed gives no second.
+  Measure owedBed(group, group).
+  Action take_lodging_on_word(actor: group, host: group, service: service, site: place) "Take {service} from {host} on your word" {
+    Description "A night under a roof, to be paid for when you can: the company wakes rested, mended and fed, the fallen too.".
+    Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
+      and not refusesService(host, actor) and not onTheHouse(host, actor) and offers(host, service)
+      and serviceOf(service, lodging) and fee(service) > 0 and owedBed(host, actor) == 0
+      and companyHolds(actor, good_for_it).
+    Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
+    On success { Set owedBed(host, actor) to fee(service). Retract hungry(actor). Increase nextMeal(actor) by 144.
+      Set lastSlept(actor) to watch(clock) + untilMorning(clock). Retract weary(actor). }
+    Result "{host} puts it on the slate and asks for nothing. You eat, and sleep long, under a roof.".
+  }
+  Action settle_bed(actor: group, host: group, site: place) "Settle with {host} for the bed" {
+    Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
+      and owedBed(host, actor) >= 1 and quantity(actor, gold) >= owedBed(host, actor).
+    Time 1 minute.
+    On success { Decrease quantity(actor, gold) by owedBed(host, actor). Increase quantity(host, gold) by owedBed(host, actor).
+      Set owedBed(host, actor) to 0. }
+    Result "{host} wipes the slate clean. Your word is as good as it was.".
   }
   Action sing_supper(actor: group, host: group, service: service, site: place) "Sing for your supper at {host}'s" {
     Requires able(actor) and able(host) and distinct(actor, host) and at(actor, site) and at(host, site)
@@ -123,8 +145,13 @@ Module world_services "Lodging, goods and camping" {
     Time 3 minutes.
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert haggledWith(merchant, actor). Assert haggledDown(merchant). }
-    On failure { Assert haggledWith(merchant, actor). Assert haggledUp(merchant). }
+    On failure {
+      If asksAgain(actor, merchant), Assert askedAgain(merchant, actor).
+      If not asksAgain(actor, merchant) { Assert haggledWith(merchant, actor). Assert haggledUp(merchant). }
+    }
     Result "{merchant} thinks it over, and asks a coin less for each thing on the shelf.".
+    Otherwise "{merchant} will not hear of it. You have not done asking."
+      when askedAgain(merchant, actor) and not haggledWith(merchant, actor).
     Otherwise "{merchant} will not be argued with, and everything on the shelf is a coin dearer for the asking.".
   }
   Rule haggled_down when haggledDown(?m) and soldBy(?w, ?m) and forSale(?w) and price(?w) > 1 and not haggledItem(?w) {
@@ -139,6 +166,22 @@ Module world_services "Lodging, goods and camping" {
   Rule haggled_goods_up when haggledUp(?m) and sells(?m, ?g) and not haggled(?m, ?g) {
     Increase goodsPrice(?m, ?g) by 1. Assert haggled(?m, ?g).
   }
+  // Someone who will not deal with the company, or asks it more for a haggle that went badly, is won back by one who
+  // knows how (Smooth It Over: OR-11094), once each. What is owed is owed still.
+  Relation smoothedOver(group, group). Relation easedItem(item). Relation eased(group, good).
+  Action smooth_over(actor: group, person: group, site: place) "Make your peace with {person}" {
+    Speaker person.
+    Time 5 minutes.
+    Requires able(actor) and able(person) and distinct(actor, person) and at(actor, site) and at(person, site)
+      and (refusesService(person, actor) or haggledUp(person)) and not smoothedOver(person, actor)
+      and companyHolds(actor, smooth_it_over).
+    On success { Assert smoothedOver(person, actor). Retract refusesService(person, actor). }
+    Result "You say the right thing, and then have the sense to stop. {person} will deal with you again, as before.".
+  }
+  Rule eased_item when smoothedOver(?m, ?c) and haggledUp(?m) and soldBy(?w, ?m) and forSale(?w) and haggledItem(?w)
+    and not easedItem(?w) { Decrease price(?w) by 1. Assert easedItem(?w). }
+  Rule eased_goods when smoothedOver(?m, ?c) and haggledUp(?m) and sells(?m, ?g) and haggled(?m, ?g)
+    and not eased(?m, ?g) { Decrease goodsPrice(?m, ?g) by 1. Assert eased(?m, ?g). }
   // A favour remembered in trade: one grateful to a company asks a coin less of it for each of their wares (the
   // remembered-favour pin, CO-16: gratitude had changed words and never a price). Once a ware, and never below one.
   Relation thanksPriced(group, good).

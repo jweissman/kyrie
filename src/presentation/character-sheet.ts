@@ -80,6 +80,9 @@ export interface CharacterSheet {
   born?: { sign: string; gifts: string[] };
   // The perk a life began with, by its name and what it says (OR-1975's "what sets one apart").
   apart?: { name: string; line: string };
+  // The perks their levels gave them, each by its name and what it lets them do (OR-11094): one a rule goes by is in no
+  // figure of theirs, and once taken had been said nowhere again.
+  perks?: { name: string; lets: string }[];
   // Who they are, told as a story of eco's graded words (PersonaStory), as the world holds them (core.kyr's persona),
   // never a figure; a quality's own faculty (the brawn of strength, the acuity of intelligence) is said once, by the
   // quality's word, not again here (OR-7999).
@@ -205,7 +208,7 @@ export class CharacterSheets {
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
       battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
       worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
-      ...this.specialty(c), ...this.born(c), ...this.apart(c) };
+      ...this.specialty(c), ...this.born(c), ...this.apart(c), ...this.perks(c) };
   }
   // What a check on a quality adds: its modifier, rounded down.
   private static check(catalog: ItemCatalog, c: Creature, id: Attribute): number {
@@ -220,6 +223,10 @@ export class CharacterSheets {
   private static apart(c: Creature): Pick<CharacterSheet, 'apart'> {
     const perk = (c.traits ?? []).map(id => Traits.of(id)).find(t => t?.category === 'perk' && t.perk?.offered === 'creation');
     return perk ? { apart: { name: perk.name, line: perk.description ?? '' } } : {};
+  }
+  private static perks(c: Creature): Pick<CharacterSheet, 'perks'> {
+    const perks = (c.traits ?? []).map(id => Traits.of(id)).filter(t => t?.category === 'perk' && t.perk?.offered !== 'creation');
+    return perks.length ? { perks: perks.map(t => ({ name: t!.name, lets: t!.description ?? '' })) } : {};
   }
   // A gift by name and what it does, the name said once: a gift whose one perk is called as it is ("Lamplit eye:
   // +2 to searching") already begins with it (OR-258).

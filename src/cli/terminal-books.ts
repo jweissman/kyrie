@@ -65,6 +65,7 @@ export class TerminalBooks {
       console.log(`Skills: ${sheet.skills.map(k => `${k.name}${k.sure ? ' (never fails)' : k.check === undefined ? '' : ` ${CharacterSheets.signed(k.check)}`}`)
         .join(' · ')}`);
     }
+    if (sheet.perks) { console.log(`Perks: ${sheet.perks.map(p => `${p.name}. ${p.lets}`).join(' ')}`); }
   }
   // What they carry, as the sheet says it (slice 4, one projection): each slot of the body plan with something in it,
   // the flame borne (lit, or put out and carried), and the load.
