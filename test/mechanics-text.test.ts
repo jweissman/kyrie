@@ -40,6 +40,9 @@ describe('ability text comes from the typed mechanics', () => {
     for (const a of Content.abilities) {
       expect([a.id, MechanicsText.full(a, caster)])
         .not.toEqual([a.id, expect.stringMatching(/\b(roll|ceil|floor|min|max)\(/)]);
+      // And its figures added up: a monk's kick had read "1d4 + 1 + 1".
+      expect([a.id, MechanicsText.full(a, caster)])
+        .not.toEqual([a.id, expect.stringMatching(/(^|[ (])\d+ \+ \d+\b(?!d)/)]);
       expect([a.id, MechanicsText.full(a)]).not.toEqual([a.id, expect.stringMatching(/\broll\(/)]);
     }
   });

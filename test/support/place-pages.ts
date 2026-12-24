@@ -22,6 +22,7 @@ export class PlacePages {
     // Back to the first page. A page for each kind, each kind's rows paging within it (PlaceQuestion.turned, the lead's
     // call of 10 December), so a town's green runs to a dozen pages (its people nine pages on, the old woman's riddle
     // after them on the tenth: OR-7120), more than the eight this had turned when the kinds were folded (OR-1495).
+    if (!await page.locator(find).count()) { await PlacePages.unlensed(page, settle); }
     const back = page.locator(PlacePages.backable);
     for (let turns = 0; turns < PlacePages.most && !await page.locator(find).count() && await back.count(); turns++) {
       await back.click(); await settle();
@@ -41,6 +42,15 @@ export class PlacePages {
       await more.click(); await settle();
     }
     return false;
+  }
+  // A lens left on is kept from place to place (LensHeld, OR-8539) and shows its own rows in place of the four: put
+  // away first, as a player does by its mark (the hour's walk had stood at the churchyard with the talk lens on, the
+  // door's row on no page it turned).
+  private static async unlensed(page: Page, settle: () => Promise<unknown>): Promise<void> {
+    for (const lens of PlacePages.lenses) {
+      const on = `.rail-mark.opens-${lens}:is([aria-pressed="true"], [aria-expanded="true"])`;
+      if (await page.locator(on).count()) { await Rail.click(page, on); await settle(); }
+    }
   }
   // Through each lens on the rail (the places, what is at hand, the waits, who is here), its own pages turned (its
   // More…), left open where it holds what is sought, put away where it does not.

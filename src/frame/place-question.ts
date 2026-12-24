@@ -244,17 +244,17 @@ export class PlaceQuestion {
     const base = whole ? [{ rows: [...four, ...others.filter(c => c.command !== came?.command)], label: '' }]
       : this.turned(frame, menu, { four, rest: others, bumped });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
-    const { pages, counted } = DangerRows.paged(frame, rested, runs), yours = QuestionPages.counted(mine!.rows, 'Yourself');
+    const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
+    const yours = QuestionPages.counted(mine!.rows, 'Yourself');
     return this.pager(menu, [...pages, ...yours], { page, promoted, chain: pages.length, counted, came, lensed });
   }
   // Each open way on not yet taken has its place among them (OR-10864, OnwardRows).
   private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, at: ReturnType<typeof DangerRows.laid>,
     { room, came, out }: { room: number; came: Choice | undefined; out: string | undefined }) {
     const { four } = at;
-    return OnwardRows.laid(at, { room, page: at.on.length + 1,
-      stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
+    return OnwardRows.laid(at, { room, stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
       golden: four.filter(c => this.golden(menu, c)), onward: four.filter(c => OnwardRows.onward(frame, c)),
-      out: four.find(c => !!out && c.command === out),
+      out: four.find(c => !!out && c.command === out), page: at.on.length + 1,
       ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
   }
   // The aim's next step among the four (rule 4: "the urgent first, then the aim's next step"): with the rest a lens
