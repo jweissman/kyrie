@@ -32,6 +32,7 @@ export class TerminalGame {
         case 'new': console.log('A new life: quit (q), and begin it from the title (bin/kyrie adventure).'); return undefined;
         case 'options': page = this.options(row.act.at); break;
         case 'set': console.log('That is the page\'s, in a browser; here the terminal reads as it stands.'); break;
+        case 'export': if (TerminalSlots.keep(session)) { console.log('Kept, as save keeps it.'); } break;
         case 'file': console.log('A save file is opened on the page, in a browser.'); break;
         case 'ball': page = this.ball(session, last, 'options'); break;
         case 'copy': console.log('The report is above, to copy as it stands.'); break;

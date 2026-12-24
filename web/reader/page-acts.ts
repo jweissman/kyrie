@@ -38,6 +38,7 @@ export class PageActs {
       case 'ball': PageBall.open(app); return;
       case 'copy': PageBall.copy(app); return;
       case 'record': PageBall.record(app); return;
+      case 'export': app.download(); return;
     }
   }
   private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {

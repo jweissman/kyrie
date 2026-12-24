@@ -114,12 +114,13 @@ export class ZxScreen {
           ZxGrids.bleed(grid)) } : {}}
         {...shaken ? { shaken: [shaken[0] * grid.cell, shaken[1] * grid.cell] as [number, number] } : {}} />}
       {parts.backdrop === 'embers' && <ZxEmbers.View grid={grid} />}
-      <header className="zx-head" {...PageFrame.slot('header')}>
+      {/* No bar where it would say nothing (Options, the ball: OR-8548, under one line or none). */}
+      {(!!parts.head?.length || !!parts.status || !!parts.emblem) && <header className="zx-head" {...PageFrame.slot('header')}>
         {parts.emblem && ZxScreen.udg[parts.emblem] && <svg className="zx-emblem" viewBox="0 0 8 8" aria-hidden="true"
           focusable="false" shapeRendering="crispEdges"><path d={ZxScreen.cells(ZxScreen.udg[parts.emblem]!)} /></svg>}
         <span className="zx-where">{(parts.head ?? []).join(' · ')}</span>
         {parts.status && <span className="zx-status" data-region="status">{parts.status}</span>}
-      </header>
+      </header>}
       {parts.field
         ? <ZxField.View grid={grid} field={parts.field} {...aimed ? { aimed } : {}}>{text}{menu}</ZxField.View>
         : <ZxScreen.Box grid={grid} pictured={!!parts.picture}>{text}
