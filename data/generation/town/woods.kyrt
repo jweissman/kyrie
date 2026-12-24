@@ -92,9 +92,9 @@
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} asks what the old ones cut on the fallen stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones in the old woods a stair goes down into the dark. Take more light than you think you need.".
   // The woods go on without the company (OR-641), by the world's own clock: woundwort grows back on the ride a few
-  // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a young one takes its
-  // wallow; rain shows the boar's runs to anyone; and once the company has been down under the stones, the next wind
-  // brings an oak down across the ride, with something in its roots.
+  // days after it is picked (the dealer's rules, below), and not in winter; some nights after the old boar is killed a
+  // young one takes its wallow; rain shows the boar's runs to anyone; and once the company has been down under the
+  // stones, the next wind brings an oak down across the ride, with something in its roots.
   Measure {t}_wood_boarless(place).
   Initially Set {t}_wood_boarless({t}_wood) to 5.
   Observe {t}_wood_regrown at {t}_wood_ride as sign when {t}_wood_up({t}_wood) and {t}_wood_grownback({t}_wood) "Where you picked the woundwort, it has come up again in the gap where the oak came down.".
