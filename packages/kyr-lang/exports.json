@@ -1,5 +1,5 @@
 {
- "version": "0.8.3",
+ "version": "0.8.4",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -215,6 +215,7 @@
   "PhraseMatch": "interface { phrase, words }",
   "PlaceDefinition": "interface { depth?, grid?, kind, parent?, shelter? }",
   "PlaceKind": "type 'plane' | 'region' | 'settlement' | 'wilderness' | 'site' | 'building' | 'level' | 'room'",
+  "PlainCopy": "class { static of }",
   "Plan": "interface { binding, changes, events, means?, phases }",
   "Provenance": "interface { construct, generator }",
   "Pursuit": "interface { actor, id, label?, planning?, priority, target, using?, when }",

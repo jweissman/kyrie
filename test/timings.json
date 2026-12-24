@@ -2699,6 +2699,7 @@
     "test/small/hearsay-ways.test.ts": 550,
     "test/small/bare-label.test.ts": 239,
     "test/small/runner-speed.test.ts": 877,
-    "test/small/drawn-ahead-turns.test.ts": 2700
+    "test/small/drawn-ahead-turns.test.ts": 2700,
+    "test/small/plain-copy.test.ts": 1100
   }
 }

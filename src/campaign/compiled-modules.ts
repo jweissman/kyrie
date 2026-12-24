@@ -1,5 +1,5 @@
 import { Costs } from '../costs';
-import { ParseCache, TextHash, type VocabularyContext, type ReadAmong, type KindReads } from 'kyr-lang';
+import { ParseCache, PlainCopy, TextHash, type VocabularyContext, type ReadAmong, type KindReads } from 'kyr-lang';
 
 // A module's own files compiled: read each among the kinds its files declare, joined, and its names that the shared
 // rules name too made its own (see ModuleBundle.loading). What that comes to depends on nothing but the texts, the
@@ -55,7 +55,7 @@ export class CompiledModules {
     if (!kept?.module) { return undefined; }
     Costs.note('compiled kept', 0, { bytes: size });
     context.install(kept.module.catalog);
-    return shared ? kept : structuredClone(kept);
+    return shared ? kept : PlainCopy.of(kept);
   }
   // The module compiled before, its semantic records said to be of this loading's own files: kept by its texts, it
   // was compiled by whatever read them first, wherever it found them (one source names a country's files absolutely,
@@ -78,7 +78,7 @@ export class CompiledModules {
       store.set(key, context.keep(this.stored(key), { value: compiled, reads }) as unknown as Module);
       return;
     }
-    const variants = context.keep(this.kept.get(key), { value: structuredClone(compiled), reads });
+    const variants = context.keep(this.kept.get(key), { value: PlainCopy.of(compiled), reads });
     this.remember(key, variants);
     store?.set(key, variants as unknown as Module);
   }

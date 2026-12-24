@@ -4,6 +4,7 @@ import type { Declared } from './module-source';
 import { VocabularyContext, type ReadAmong } from './vocabulary';
 import { KeptParses } from './kept-parses';
 import { ParseCache } from './parse-cache';
+import { PlainCopy } from './plain-copy';
 import { ModuleMade } from './module-made';
 import { DeclaredValues } from './declared-values';
 import { DeclarationParses, type Parts } from './declaration-parses';
@@ -28,7 +29,7 @@ export class ModuleReads {
     const began = performance.now();
     if (known) {
       context.install(known.catalog);
-      const copy = structuredClone(known);
+      const copy = PlainCopy.of(known);
       ModuleMade.filed(copy, text);
       this.abilities(context, copy, text); return ModulePhases.cached(copy);
     }

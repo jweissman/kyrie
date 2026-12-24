@@ -624,6 +624,11 @@ Feature: Start-up and loading
       OR-1138 and OR-23, 28 December (speed-1228)
     Status: open (28 Dec)
     Note: held from growing by test/world-in-the-page-browser's `drawn` (test/world-in-the-page.json), which only falls
+    Note: taken out of it already (speed-1228, 28 December): the parses it copies are copied by a plain copy (PlainCopy,
+      test/small/plain-copy) and not by structuredClone, which had been a tenth of it, 900,000 objects; a module's file
+      is copied once and not twice as its kinds are settled (ModuleBundle.own); and a declaration's names are read from
+      where each list had come to (DeclarationSites.since). In V8, alternated pairs on one seed, the same world to the
+      byte: some 6 parts in a hundred of its processor time in the quiet pairs, more in the noisy ones
     How: the country drawn once, its texts made from the first drawing; then its people placed as they are come to
     When: M22-beta, Instruments
 

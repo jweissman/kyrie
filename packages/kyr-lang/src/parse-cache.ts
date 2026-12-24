@@ -1,6 +1,7 @@
 import type { Module } from './module';
 import type { VocabularyContext, ReadAmong } from './vocabulary';
 import { Caches } from './caches';
+import { PlainCopy } from './plain-copy';
 
 // What has been parsed, kept: in the process, the last few dozen texts (the same shared rules come again and again),
 // and, where the process has a file system, on disk between processes (see ParseStore). Parsing is the costliest part
@@ -72,7 +73,7 @@ export class ParseCache {
     // Given a store that copies, its writing is the copy (made before the caller changes what it parsed), and the
     // readings it holds already are kept beside it.
     const variants = copies ? context.keep(this.variants(key), reading)
-      : context.keep(this.parsed.peek(key)?.variants, { value: structuredClone(reading.value), reads: reading.reads });
+      : context.keep(this.parsed.peek(key)?.variants, { value: PlainCopy.of(reading.value), reads: reading.reads });
     if (!copies) { this.remember(key, variants, size); }
     const stored = performance.now();
     this.store?.set(key, variants as unknown as Module);
