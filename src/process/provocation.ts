@@ -1,5 +1,6 @@
 import type { Operator, World } from 'kyr-lang';
 import { Conjuncts } from '../campaign/conjuncts';
+import { Ways } from './ways';
 
 // The one an action's success sets on whoever does it (a challenge to single combat sets the knight on the one who
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
@@ -29,18 +30,25 @@ export class Provocation {
   // nothing, and a lone seer was led down into them and died.
   // Or one that lies in wait and would spring on a company with no keen eyes to see it first (inhabitants.kyr's
   // temper_springs): the pump-room's spiders, heard from the haulage way, fell on a commoner and ended her, the way in
-  // reckoned by nothing (OR-8981).
+  // reckoned by nothing (OR-8981). Whether or not it can be drawn out: one that only lies in wait cannot, and s4's
+  // thief and her friend were led in gold to the spider in the ore bin, its sign on the row, its fight on none
+  // (OR-11151).
   // Or one that keeps its ground and can be heard there: it warns before it falls on the company, but a way in to a
   // fight that would end it is said before it is gone in at (OR-10761: a wyvern in its ring-room, up a broken wall it
   // could not be drawn down).
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
-    if (!world?.relates('drawable') || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) {
-      return undefined;
-    }
-    return world.related('drawable').map(f => f.args[0]!).find(g => world.one('at', g) === to
+    if (!world || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) { return undefined; }
+    const drawn = world.relates('drawable') ? world.related('drawable') : [];
+    const bands = this.signed(action, world) ? [...drawn, ...world.related('lurks')] : drawn;
+    return bands.map(f => f.args[0]!).find(g => world.one('at', g) === to
       && this.heard(world, g, here) && !this.holds(world, 'routed', g)
       && this.falls(world, g, b.actor) && !(b.actor && this.holds(world, 'tolerates', g, b.actor)));
+  }
+  // Whether what a way's going leads into lies in wait there, its sign showing at the way (Ways.lurking).
+  private static signed(action: Operator, world: World): boolean {
+    const { actor, origin, destination } = action.bindings ?? {}, to = action.movement?.destination ?? destination;
+    return !!actor && !!origin && !!to && Ways.lurking(world, actor, origin, to);
   }
   private static falls(world: World, band: string, actor?: string): boolean {
     return this.holds(world, 'temperament', band, 'temper_savage')
@@ -59,10 +67,11 @@ export class Provocation {
   }
   // All three, for one who reads what an act would bring on (ChoiceFight): the arrival read in the world it is given.
   static read(action: Operator, at: { world?: World } = {}): { foe?: string; failing?: { band: string; now: boolean };
-    arrival?: string } {
+    arrival?: string; signed?: boolean } {
     const foe = this.of(action), failing = foe ? undefined : this.failing(action);
     const arrival = foe || failing ? undefined : this.arrival(action, at.world);
-    return { ...foe ? { foe } : {}, ...failing ? { failing } : {}, ...arrival ? { arrival } : {} };
+    return { ...foe ? { foe } : {}, ...failing ? { failing } : {}, ...arrival
+      ? { arrival, signed: this.signed(action, at.world!) } : {} };
   }
   // Who a failure asserts holds so toward the actor (assails, warned).
   private static set(action: Operator, name: string, actor?: string): string | undefined {

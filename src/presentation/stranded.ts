@@ -10,17 +10,22 @@ import { Guarded } from './guarded';
 // pass feet first into the haulage level, whose cage up the shaft wanted climbing or a rope and whose ladders in the
 // winze came up to a keeper it dreaded; the gold went round at the shaft bottom). Leaving is a way known from where the
 // drop comes down back to where it goes from, that the company can take now (never one that wants a climb or a rope it
-// has not got), through no place it dreads. The way is still drawn, under Go…: only never led.
+// has not got), through no place it dreads. The way is still drawn, under Go…: only never led. Nor is a drop with
+// something seen in wait at its foot, for any aim but the one followed, whatever way there is back: a thief of the
+// first level, her friend hurt, was led by an aim set aside feet first down that same ore pass onto the spider the
+// page said was there, and neither got up.
 export class Stranded {
   // The reasons that are the aim's own or a need's: these lead a drop all the same.
   private static readonly asked = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help',
     'night', 'retreat']);
   static hold(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate[] {
-    const drops = new Map(screen.exits.filter(e => e.oneWay).map(e => [e.id, e.destination.id]));
+    const drops = new Map(screen.exits.filter(e => e.oneWay).map(e => [e.id, e]));
     if (!drops.size) { return cands; }
     return cands.map(c => {
-      const to = c.exit ? drops.get(c.exit) : undefined;
-      return to && !c.held && !c.whys.some(w => this.asked.has(w)) && !this.leaves(campaign, to, screen.place.id)
+      const drop = c.exit ? drops.get(c.exit) : undefined;
+      if (!drop || c.held) { return c; }
+      const asked = c.whys.some(w => this.asked.has(w) && !(drop.lurks && w === 'held'));
+      return !asked && (drop.lurks || !this.leaves(campaign, drop.destination.id, screen.place.id))
         ? { ...c, held: true } : c;
     });
   }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { Tiny } from '../support/tiny';
 
 // A drop is never led into ground the company could not leave (OR-8094): owner10's commoner, no aim followed, was led
@@ -28,5 +29,17 @@ describe('a drop into ground with no way out', () => {
     const take = t.journey.choices().find(c => /^take_item\(.*coil/.test(c.command ?? ''));
     await t.perform(take!.command!);
     expect(chute(t).length).toBe(1);
+  });
+  // Something seen in wait at the foot, for an aim set aside: a thief and her hurt friend had been led so, and fell.
+  it('is not led for an aim set aside where something lies in wait below, the stair up or no', async () => {
+    const aim = `Objective look when not been(party, gallery) toward gallery "See the gallery.".
+  Objective low when not been(party, pit) toward pit "See the bottom of the shaft.".`;
+    const back = 'Passage ladder "the ladder" is stair between pit and top.';
+    const spider = `Person spider "the spider" at pit { Role "a spider". Species spider. Numbers 1. Level 1. Temperament ambush. Lair pit. }
+  ${DeepSounds.lines({ site: 's', levels: [], links: [{ id: 'chute', a: 'top', b: 'pit', kind: 'shaft', name: 'the chute',
+    minutes: 2 }] }, { id: 'spider', room: 'pit', temperament: 'ambush' }).join('\n')}`;
+    const horizon = ['probing', 'belongings', 'inhabitants', 'canon'];
+    expect(chute(await Tiny.start(shaft(`${aim}\n  ${back}`), { party, horizon })).length).toBe(1);
+    expect(chute(await Tiny.start(shaft(`${aim}\n  ${back}\n  ${spider}`), { party, horizon }))).toEqual([]);
   });
 });

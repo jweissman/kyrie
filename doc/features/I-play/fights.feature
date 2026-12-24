@@ -1025,7 +1025,10 @@ Feature: Fights that cost
       went a level down into the restless dead and on by the hardest of three doors, and fell within forty moves on
       three countries of four; the first quarter's thief stands again (test/features/character/first-hour.pin.test.ts).
       One hurt under half below, with nowhere to rest, is led home before the next room (AimHurt). And a snare on
-      the way is looked at closely, and undone by what the look taught, before the page leads through it
+      the way is looked at closely, and undone by what the look taught, before the page leads through it. Something
+      lying in wait is reckoned at its way in by its sign, as a band heard there is by its sound, and asked of first
+      where it could end someone (Provocation.arrival, test/small/aim-continuity): s4's thief and her friend had been
+      led in gold into the spider's ore bin. Each of s4's four lives now enters an adventure
 
   @OR-11133 @P1 @requirement
   Scenario: A life meets ten times the fights, and they are harder

@@ -52,9 +52,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a thing on a way', () => {
     await page.waitForSelector('[data-mode="explore"]', { timeout: 60000 });
     // The gate is the yard's one way on, offered on the scene as itself, "To the shed…" (M19-109). A way with a risk
     // on it asks first (the owner's play, 31 October: nothing that may hurt is done unasked).
-    // The one way on, among the engine's four (Glance.offer) or as itself.
-    const way = page.locator('.act.opens-go, ol.led [data-act^="exit:"][data-act*="/0:"]').first();
-    expect(await way.innerText()).toMatch(/^(to the shed|risk the tripwire)/i);
+    // The crossing itself, by its own words: a close look at the snare leads before it (OR-11151, Readied).
+    const way = page.locator('.act.opens-go, ol.led [data-act^="exit:"][data-act*="/0:"]')
+      .filter({ hasText: /^(to the shed|risk the tripwire)/i }).first();
     await way.click();
     await driver.settle();
     expect(await page.locator('.grave-said').count()).toBeGreaterThan(0);

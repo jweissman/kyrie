@@ -16,14 +16,17 @@ export class ChoiceFight {
   // The fight its success begins (foe) or its failure (failing), as Provocation reads them from the act.
   // And the band a way goes into that falls on whoever comes in, heard from here (arrival: Provocation.arrival), where
   // that fight could be lost or fell the one who plays: said as heard, as what is drawn out is (OR-2662).
-  static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string },
+  static of(action: Operator, at: { foe?: string; failing?: { band: string; now: boolean }; arrival?: string;
+    signed?: boolean },
     reckon: (group: string, assault?: boolean) => Reckoned | undefined): Reckoned | undefined {
     const { foe, failing, arrival } = at, drawn = (action.schema ?? action.id) === 'draw_out';
     const reckoned = foe ? reckon(foe) : undefined;
     if (reckoned) { return drawn ? { ...reckoned, text: ChoiceFight.hear(reckoned) } : reckoned; }
     // As it falls on the company coming in, on the moment it gives (DangerSense.assault, OR-8981).
     const met = arrival ? reckon(arrival, true) : undefined;
-    if (arrival && met && ChoiceFight.asks(met)) { return { ...met, band: arrival, text: ChoiceFight.hear(met) }; }
+    if (arrival && met && ChoiceFight.asks(met)) {
+      return { ...met, band: arrival, text: ChoiceFight.hear(met, at.signed) };
+    }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).
     const after = failing && reckon(failing.band, true);
@@ -50,9 +53,10 @@ export class ChoiceFight {
   static risky(r: Reckoned, odds?: Odds): boolean { return !r.failed || (odds !== 'sure' && odds !== 'likely'); }
   // Where it could be lost, or fell the one who plays (as Marks.asks has it): any other is the words' own risk.
   private static asks(r: Reckoned): boolean { return r.danger === 'grave' || r.danger === 'deadly' || !!r.mortal; }
-  // As heard, with why it changed where it did (ForecastCause).
-  private static hear(r: Reckoned): string {
-    const said = ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
+  // As heard, or by its sign where it lies in wait and makes no sound, with why it changed (ForecastCause).
+  private static hear(r: Reckoned, signed = false): string {
+    const by = ChoiceFight.doubtful(r) ? ChoiceFight.doubt : ChoiceFight.heard[r.danger];
+    const said = signed ? by.replace('By the sound of it', 'By the look of it') : by;
     return r.cause ? ForecastCause.told(said, r.cause) : said;
   }
   // A hard fight the company would win less than three times in four: never said to be likely won, heard as met
