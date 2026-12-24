@@ -39,7 +39,7 @@ describe('every resting page of the census walks', () => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', w.as]));
       const s = journey.session, r = new Runner(s), honest = new HonestPlayer(s), wrong: string[] = [];
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
-      const pages: Counted[] = [], paged: { of: number; top: number }[] = [];
+      const pages: Counted[] = [], paged: { at: string; of: number; top: number }[] = [];
       let across = 0;
       const left: ReturnType<typeof MarkedLeft.page>[] = [];
       for (const [turn, line] of turns.entries()) {
@@ -54,7 +54,7 @@ describe('every resting page of the census walks', () => {
         const c = MenuCensus.count(MenuCensus.html(frame));
         pages.push(c);
         const place = frame.question?.place;
-        if (place) { paged.push({ of: place.page.of, top: place.page.top ?? place.page.of }); }
+        if (place) { paged.push({ at: screen.place.id, of: place.page.of, top: place.page.top ?? place.page.of }); }
         const lost = MenuCensus.unreached(frame), unnamed = MenuCensus.unnamed(frame);
         const crossed = MenuCensus.crossing(s.campaign, frame);
         across += MenuCensus.across(s.campaign).length;
@@ -77,9 +77,14 @@ describe('every resting page of the census walks', () => {
         + `${sum(c => c.sources.question ?? 0)}, the page's own ${sum(c => c.sources.opener ?? 0)}; most promoted `
         + `${Math.max(0, ...pages.map(c => c.promoted))}; rails ${pages.filter(c => c.rail).length}`);
       // Pages per place (OR-1495): all of them, and those Something else… turns through before coming round.
-      const mean = (xs: number[]) => (xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length)).toFixed(1);
-      console.log(`${w.name}: pages per place ${mean(paged.map(p => p.of))} (most ${Math.max(0, ...paged.map(p => p.of))}),`
-        + ` turned through ${mean(paged.map(p => p.top))} (most ${Math.max(0, ...paged.map(p => p.top))})`);
+      // Each place once, by the mean of its own pages: read by the turn until 28 December, a walk that came home to a
+      // town's hub read higher than one that ended in a ruin, and no page had grown (gold 7.5 by the turn and 6.1 by
+      // the place, then 7.7 and 5.8, another band fought at Redkeep).
+      const flat = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / Math.max(1, xs.length);
+      const mean = (of: (p: { of: number; top: number }) => number) =>
+        flat([...Map.groupBy(paged, p => p.at).values()].map(ps => flat(ps.map(of)))).toFixed(1);
+      console.log(`${w.name}: pages per place ${mean(p => p.of)} (most ${Math.max(0, ...paged.map(p => p.of))}),`
+        + ` turned through ${mean(p => p.top)} (most ${Math.max(0, ...paged.map(p => p.top))})`);
       expect(pages.length).toBeGreaterThan(turns.length / 4);
       // Since OR-8098 the pages are four rows at most, a page for each kind, turned by the frame's own controls: pages
       // per place held by a ratchet that only falls (the lead's ceiling is six; a town's hub of twenty-odd ways is what
@@ -88,7 +93,7 @@ describe('every resting page of the census walks', () => {
       // three acts and Back, so the same rows take a third more pages (gold 7.7 to 9, mage 6 to 7, warrior 7.5 to 9.2).
       // Lowered on 28 December (gold 7.5, mage 6.9, warrior 8.7): a kind begins where the last page has room (OR-8658).
       const ceiling = (kept as Record<string, { value: number } | undefined>)[`menu-pages.${w.name}`]?.value ?? 6;
-      expect(Number(mean(paged.map(p => p.of)))).toBeLessThanOrEqual(ceiling);
+      expect(Number(mean(p => p.of))).toBeLessThanOrEqual(ceiling);
       console.log(`${w.name}: acts across the hex held open by the world: ${across}`);
       met.set(w.name, across);
       marked.set(w.name, MarkedLeft.sum(left));

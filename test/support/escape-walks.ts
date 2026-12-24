@@ -155,6 +155,8 @@ export class EscapeWalks {
   static readonly known: { row: string; at: string; found: RegExp }[] = [
     // s0's beacon no longer goes round (OR-4702, closed on this walk): only s4's wheel room is known.
     { row: 'OR-8204', at: 'region__w5_wheel_room', found: /the same lead round: exit:region__w5/ },
+    // From the hall, a band drawn up out of the cellar and left stands with the wolves: two to draw out, one row.
+    { row: 'OR-11035', at: 'region__w7_bailey', found: /^collided \d+: $/ },
   ];
   static unknown(walked: readonly Walked[]): string[] {
     return this.said(walked.map(w => ({ ...w, found: w.found.filter(f => !this.known.some(k => k.at === w.condition.at

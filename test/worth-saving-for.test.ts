@@ -8,8 +8,8 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // The careful player makes five expeditions twice, with and without the hire, on a life whose purse comes to her price.
 // The property: the trips are the same until the purse first holds her price; she is taken on at the next, which then
 // spends more than a third of what it brought home; and she is worth it: with her the trips after bring home more, and
-// the company falls on no more of them. On s4 (28 December: the second return holds 342, and she is taken on at the
-// third; on s5, the life read before, a second way round the second level (OR-10610) brings 583 coin from one trip,
+// the company falls on no more of them. On s4 (28 December: the fourth return holds 308, and she is taken on at the
+// fifth; on s5, the life read before, a second way round the second level (OR-10610) brings 583 coin from one trip,
 // which is no saving up). About seventy seconds: CI's suite and the night's.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
 const price = 300, seed = 's4';
@@ -36,7 +36,10 @@ describe('something in the first town worth saving for', () => {
     const k = b.findIndex(r => r.coin >= price);
     expect(k).toBeGreaterThanOrEqual(0);
     expect(k).toBeLessThanOrEqual(3);
-    expect(a.slice(0, k + 1).map(r => r.coin)).toEqual(b.slice(0, k + 1).map(r => r.coin));
+    // Up to the trip that brings her price, which goes to ask it first and so meets another hour's dice (308 coin and
+    // 306); both come home with it.
+    expect(a.slice(0, k).map(r => r.coin)).toEqual(b.slice(0, k).map(r => r.coin));
+    expect(a[k]!.coin).toBeGreaterThanOrEqual(price);
     // Bought at the next: her hire paid, a price no trip before it brought home (so it is saved for, not earned in
     // one). Not read against the trip she is bought on: a third of a rich trip says nothing of whether she was worth
     // saving for.
