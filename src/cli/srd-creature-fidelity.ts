@@ -56,12 +56,12 @@ export class CreatureFidelity {
       resolution: this.passes(cells, this.resolution) ? 'pass' : 'fail',
       identity: this.identities[id] && this.passes(cells, ['specials']) ? 'proved' : 'unassessed' } };
   }
-  // Every blow's chance to hit the census's mark, SRD AC 15 (Westernesse 6), in the source's order.
+  // Every blow's chance to hit the census's mark, a person at SRD AC 15 (Westernesse 5), in the source's order.
   private static chance(need: number): number { return Math.min(19, Math.max(1, 21 - need)) / 20; }
   private static chances(values: number[]): string { return values.map(v => `${Math.round(v * 100)}%`).join(' / '); }
   static hit(f: Fighter, m: SrdMonster): Cell {
     const combatant = Effects.combatant(f);
-    const mark = { ...combatant, armorAc: 4, hide: 0, dexterity: 10, modifiers: {} };
+    const mark = { ...combatant, armorAc: 5, hide: 0, dexterity: 10, modifiers: {}, fixedToHit: undefined };
     const ours = (f.equipment.routine ?? [f.equipment.weapon])
       .map(weapon => Fighting.chance({ ...combatant, weapon }, mark));
     const theirs = m.attacks.flatMap(a => Array.from({ length: a.count }, () => this.chance(15 - a.bonus)));

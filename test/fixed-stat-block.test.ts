@@ -52,7 +52,7 @@ describe('the SRD rat, a fixed stat block', () => {
   it('hits SRD AC 15 half the time at any rank, by the roll and its forecast alike', () => {
     for (const level of [1, 4, 9]) {
       const rat = Effects.combatant(fighter(content.createCreature(ItemCatalog.canon, `h${level}`, { raceId: 'rat/cellar', level })));
-      const mark = { ...rat, armorAc: 4, dexterity: 10, modifiers: {}, fixedToHit: undefined };
+      const mark = { ...rat, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       expect([level, Fighting.chance(rat, mark)]).toEqual([level, 0.5]);
       expect([level, Fighting.attack(rat, mark, () => 10).need]).toEqual([level, 11]);
     }

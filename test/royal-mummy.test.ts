@@ -45,7 +45,7 @@ describe('the king under the mound by the SRD mummy\'s numbers', () => {
   it('strikes SRD AC 15 seventeen times in twenty at any rank, by the roll and its forecast alike', () => {
     for (const level of [1, 12]) {
       const m = Effects.combatant(content.creature('mummy/royal', `h${level}`, 'goblins', level));
-      const mark = { ...m, armorAc: 4, dexterity: 10, modifiers: {}, fixedToHit: undefined };
+      const mark = { ...m, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       expect([level, Fighting.chance(m, mark), Fighting.attack(m, mark, () => 10).need]).toEqual([level, 0.85, 4]);
     }
   });

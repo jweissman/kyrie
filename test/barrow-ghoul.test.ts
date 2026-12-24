@@ -32,7 +32,7 @@ describe('the barrow ghoul by the SRD\'s numbers', () => {
   it('strikes SRD AC 15 two times in five at any rank, by the roll and its forecast alike', () => {
     for (const level of [1, 2, 5]) {
       const g = Effects.combatant(content.creature('ghoul/barrow', `h${level}`, 'goblins', level));
-      const mark = { ...g, armorAc: 4, dexterity: 10, modifiers: {}, fixedToHit: undefined };
+      const mark = { ...g, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       expect([level, Fighting.chance(g, mark)]).toEqual([level, 0.4]);
       expect([level, Fighting.attack(g, mark, () => 10).need]).toEqual([level, 13]);
     }
@@ -40,7 +40,8 @@ describe('the barrow ghoul by the SRD\'s numbers', () => {
   it('strikes with the bite and secondary claws separately while retaining their paralysis riders', () => {
     for (const level of [1, 5]) {
       const g = content.creature('ghoul/barrow', `g${level}`, 'goblins', level);
-      const combatant = Effects.combatant(g), mark = { ...combatant, armorAc: 4, dexterity: 10, modifiers: {} };
+      const combatant = Effects.combatant(g);
+      const mark = { ...combatant, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       const strikes = g.equipment.routine!;
       expect(strikes.map(w => [w.attackBonus, w.damageBonus])).toEqual([[2, 1], [0, 0], [0, 0]]);
       expect(strikes.map(w => Fighting.attack({ ...combatant, weapon: w }, mark, () => 10).need))
