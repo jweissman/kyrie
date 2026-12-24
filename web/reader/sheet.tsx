@@ -43,7 +43,7 @@ export class Sheet {
   }
   // The note whose page is open, if one is.
   static noted(app: ReaderApp, frame: Frame): Note | undefined {
-    const open = /^note:(.+)$/.exec(app.menu.page?.id ?? '')?.[1];
+    const open = app.menu.page?.of;
     return open ? Notebook.all(frame.question?.books?.notes).find(n => n.id === open) : undefined;
   }
   // The notes' cards, a group to a kind, as the encyclopedia's four are the menu of its first page (BookPage).
