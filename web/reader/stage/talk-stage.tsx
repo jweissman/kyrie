@@ -25,6 +25,7 @@ import { ChoiceRow } from './choice-row';
 import { RowDepths } from './row-depths';
 import { SecondLook } from './second-look';
 import { SceneSurface } from './scene-surface';
+import { TalkScroll } from './talk-scroll';
 import type { Depth } from '../../../src/frame/row-depth';
 import { PageFrame } from '../page-frame';
 import type { Promoted } from '../../../src/presentation/glance-types';
@@ -199,26 +200,6 @@ export class TalkStage {
   // (round 5: "A new aim" fell below the room for talk, and was seen only in the notes).
   // How deep the fade over what was said before is (talk.css .lines[data-above]).
   static readonly fade = 48;
-  static roomForLeave(leaveBottom: number, viewBottom: number, replyTop: number, viewTop: number): number {
-    return Math.min(Math.max(0, leaveBottom - viewBottom), Math.max(0, replyTop - viewTop));
-  }
-  // Where what is said comes into view: the top of what scrolls, or the foot of the likeness that stays over it.
-  static head(box: HTMLElement): number {
-    const stays = box.querySelector<HTMLElement>('.sitter');
-    return stays && getComputedStyle(stays).position === 'sticky' ? stays.getBoundingClientRect().bottom
-      : box.getBoundingClientRect().top;
-  }
-  static scroll(target: HTMLElement | null, start: boolean) {
-    if (!target) { return; }
-    let box = target.parentElement;
-    while (box && !['auto', 'scroll'].includes(getComputedStyle(box).overflowY)) { box = box.parentElement; }
-    if (!box) { return; }
-    const item = target.getBoundingClientRect(), view = box.getBoundingClientRect(), top = this.head(box);
-    const delta = start ? item.top - top : item.top < top ? item.top - top
-      : item.bottom > view.bottom ? item.bottom - view.bottom : 0;
-    box.scrollTop += delta;
-    return box;
-  }
   static Lines({ lines, pending, ready, app }: { lines: TalkLine[]; pending?: string; ready?: string; app?: ReaderApp }) {
     const end = useRef<HTMLDivElement>(null), newest = useRef<HTMLParagraphElement>(null);
     const aim = useRef<HTMLParagraphElement>(null), answer = useRef<HTMLParagraphElement>(null);
@@ -234,14 +215,8 @@ export class TalkStage {
     useLayoutEffect(() => {
       // One page (OR-149): what you said last brought to the head of the view, the answer under it; the page
       // scrolls, not a box of its own.
-      const scroller = TalkStage.scroll(newest.current ?? end.current, !!newest.current);
-      const leave = scroller?.querySelector<HTMLElement>('.leave .choice-row');
-      const reply = answer.current ?? newest.current ?? end.current?.parentElement?.querySelector<HTMLElement>('.line');
-      if (!pending && scroller && leave && reply) {
-        const view = scroller.getBoundingClientRect();
-        scroller.scrollTop += TalkStage.roomForLeave(leave.getBoundingClientRect().bottom, view.bottom,
-          reply.getBoundingClientRect().top, TalkStage.head(scroller));
-      }
+      TalkScroll.settle(newest.current, end.current, pending ? undefined
+        : answer.current ?? newest.current ?? end.current?.parentElement?.querySelector<HTMLElement>('.line'));
       const box = end.current?.parentElement, first = newest.current;
       if (box && first && first.getBoundingClientRect().top < box.getBoundingClientRect().top) {
         box.scrollTop -= box.getBoundingClientRect().top - first.getBoundingClientRect().top;
@@ -298,7 +273,7 @@ export class TalkStage {
     return (
       <section className="recruit" aria-label="What they would bring">
         <p className="summary">{Typography.curl(Words.upper(RecruitSaid.summary(r, coin)))}</p>
-        <p className="bearing">{Typography.curl(r.sheet.fighting.map(b => `${b.label}: ${b.value}`).join(' · '))}</p>
+        <p className="bearing">{Typography.curl(RecruitSaid.fight(r) ?? '')}</p>
         <p className="qualities-line">{r.sheet.qualities.map(q => `${q.name} ${q.word}`).join(' · ')}</p>
         {(r.sheet.skills.length > 0 || r.techniques.length > 0) && <p className="skills-line">{Typography.curl([
           r.sheet.skills.some(s => !s.means)

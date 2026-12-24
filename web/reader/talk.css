@@ -228,7 +228,7 @@
      place's painting cut off hard by the conversation (a strip of water under every talk on a phone). */
   .talk { overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; height: var(--frame-h);
     border: 0 solid var(--ground); border-top-width: var(--page-safe-t, 0px);
-    border-bottom-width: var(--page-safe-b, 0px); }
+    border-bottom-width: var(--page-safe-b, 0px); scroll-padding-bottom: 24px; }
   /* The likeness a little over a quarter of the screen, giving way to what is said down to a face's height, so that a
      speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
@@ -239,18 +239,23 @@
   /* Whoever is painted stands from the very top of the glass, and stays while what is said goes by beneath (OR-8557: on
      a phone the talk's own face had been scrolled away before it was seen; an old master had been a slit across the
      forehead under an empty band); the one cut out, in the middle of the place, head and shoulders. */
-  .talk:has(.sitter:not(.unpainted)) { border-top-width: 0; }
+  .talk:has(.sitter:not(.unpainted)) { border-top-width: 0; scroll-padding-top: var(--page-safe-t, 0px); }
   .sitter:not(.unpainted) { position: sticky; top: 0; z-index: 2; min-height: calc(var(--page-safe-t, 0px) + 96px); }
+  /* An answer too long to stand beneath it with its replies and the leave takes it up with the page (TalkScroll.settle),
+     and what goes by then goes under the clearance's ground, never under the marks at the head. */
+  .talk[data-long] .sitter:not(.unpainted) { position: relative; }
+  .talk:has(.sitter:not(.unpainted))::before { content: ''; flex: none; position: sticky; top: 0; z-index: 1;
+    height: var(--page-safe-t, 0px); margin-bottom: calc(-1 * var(--page-safe-t, 0px)); background: var(--ground); }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
     height: calc(100% - var(--page-safe-t, 0px) * .55); }
   /* What goes on below the foot fades there, never a row cut through its letters. */
   .talk::after { content: ''; flex: none; position: sticky; bottom: 0; height: 24px; margin-top: -24px; pointer-events: none;
     background: linear-gradient(to bottom, transparent, var(--ground)); }
+  /* What someone would bring in two lines: their six qualities are read on their own page, once they are along. */
+  .recruit .qualities-line { display: none; }
   /* The page's own foot is clear of the glass's already. */
   .talk .dialogue { flex: none; max-height: none; overflow: visible;
     padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }
-  /* Room for one line of coin come or gone, not three. */
-  .talk .answer > .stage-toasts { min-height: 1.4em; }
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */

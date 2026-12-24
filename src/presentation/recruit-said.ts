@@ -1,4 +1,5 @@
 import type { Recruit } from './character-sheet';
+import { Words } from './words';
 
 // Someone who would join the company, said as the page's talk says it and the terminal says it: what they are, how
 // seasoned, what they ask, and what they can do. The terminal and the runner had said nothing of a hireling's calling
@@ -10,6 +11,15 @@ export class RecruitSaid {
   static summary(r: Recruit, coin: number): string {
     const ask = r.hire ? `${r.hire} coin${r.hire > coin ? ', more than you have' : ''}` : 'nothing';
     return `${this.article(r.line)} of level ${r.level}, asking ${ask}`;
+  }
+  // Their fight in the figures one would ask of them: "Longsword 1d8+4 slashing · armour class 6, ring mail · 11 hit
+  // points". The whole working is their own page's, once they have joined: said here, it had filled a phone's screen
+  // and put what might be answered them, and the leave, under its foot (test/frame-browser).
+  static fight(r: Recruit): string | undefined {
+    const b = r.sheet.battle, weapon = b?.best.find(x => x.kind === 'weapon');
+    return b && [`${weapon ? `${Words.upper(weapon.name)} ` : ''}${b.blow}`,
+      `armour class ${b.armour}${b.worn ? `, ${b.worn}` : ''}`,
+      `${b.hp < b.maxHp ? `${b.hp} of ` : ''}${b.maxHp} hit points`].join(' · ');
   }
   // "Carlin would join the company: a human ranger of level 1, asking 6 coin. Can shoot, call animal companion."
   static line(name: string, r: Recruit, coin: number): string {

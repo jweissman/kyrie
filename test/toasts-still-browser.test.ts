@@ -14,11 +14,16 @@ import { MonoBrowser } from './support/mono-browser';
 class Lines {
   static readonly short = '+14 coin · +22 experience each';
   static readonly long = 'Gave up a flask of lamp oil and two bone combs · +22 experience each · 3 notes in the Book';
-  static boxes(page: Page, of: string): Promise<string[]> {
+  static boxes(page: Page, of: string): Promise<number[][]> {
     return page.evaluate(q => [...document.querySelectorAll(q)].map(e => {
       const r = e.getBoundingClientRect();
-      return [r.x, r.y, r.width, r.height].map(n => n.toFixed(1)).join(',');
+      return [r.x, r.y, r.width, r.height];
     }), of);
+  }
+  // How far any row's box moved, in pixels: one laid out at 559.25 is read a hair to either side of it, still.
+  static moved(a: number[][], b: number[][]): number {
+    return a.length !== b.length ? Infinity
+      : Math.max(...a.flatMap((box, i) => box.map((n, k) => Math.abs(n - b[i]![k]!))));
   }
   static async say(page: Page, text: string): Promise<void> {
     await page.evaluate(t => { document.querySelector('[data-id="toasts"]')!.textContent = t; }, text);
@@ -31,7 +36,7 @@ class Lines {
     expect(empty.length).toBeGreaterThan(0);
     for (const text of [Lines.short, Lines.long]) {
       await Lines.say(page, text);
-      expect(await Lines.boxes(page, rows)).toEqual(empty);
+      expect(Lines.moved(await Lines.boxes(page, rows), empty)).toBeLessThan(0.2);
     }
     if (process.env.KYRIE_TOAST_SHOTS) { await page.screenshot({ path: join(process.env.KYRIE_TOAST_SHOTS, `${name}.png`) }); }
     expect(await page.evaluate(() => {

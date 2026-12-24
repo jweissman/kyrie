@@ -60,18 +60,23 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
           lines.append(extra);
           talk.scrollTop = talk.scrollHeight;
           const zone = document.createElement('div');
-          zone.style.cssText = 'position:fixed;inset:var(--safe-t) 0 var(--safe-b)';
+          zone.style.cssText = 'position:fixed;inset:var(--safe-t) 0 var(--safe-b);pointer-events:none';
           document.body.append(zone);
-          const result = { top: talk.getBoundingClientRect().top, bottom: talk.getBoundingClientRect().bottom,
-            safe: zone.getBoundingClientRect().top, safeBottom: zone.getBoundingClientRect().bottom,
-            scrolled: talk.scrollTop, overflow: getComputedStyle(talk).overflowY };
+          const safe = zone.getBoundingClientRect(), of = lines.closest('.dialogue')!;
+          // Where the words are seen: the page's box goes to the glass's edges, so that nothing of the place shows in
+          // a band above and below it, and what scrolls is hidden in the clearances, under the likeness or its ground.
+          const words = (y: number) => [40, 120, 195, 270, 350].filter(x => document.elementsFromPoint(x, y)
+            .findIndex(e => of.contains(e)) === 0).length;
+          const result = { above: words(safe.top - 3) + words(safe.top / 2), below: words(safe.bottom + 3),
+            within: words((safe.top + safe.bottom) / 2), scrolled: talk.scrollTop,
+            overflow: getComputedStyle(talk).overflowY };
           zone.remove(); extra.remove();
           return result;
         });
         expect(scroll.overflow).toBe('auto');
         expect(scroll.scrolled).toBeGreaterThan(0);
-        expect(scroll.top).toBeGreaterThanOrEqual(scroll.safe - 0.5);
-        expect(scroll.bottom).toBeLessThanOrEqual(scroll.safeBottom + 0.5);
+        expect(scroll.within).toBeGreaterThan(0);
+        expect([scroll.above, scroll.below]).toEqual([0, 0]);
       }
       expect(errors).toEqual([]);
       await page.close();

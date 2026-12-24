@@ -30,10 +30,13 @@ class Frame {
     return page.evaluate(([a, b]) => document.querySelector(a!)!.getBoundingClientRect().top
       < document.querySelector(b!)!.getBoundingClientRect().top, [first, second]);
   }
+  // Seen whole: inside the window, and nothing over it (a phone's dark foot had hidden the leave from any player, its
+  // box still inside the glass).
   static inView(page: Page, selector: string): Promise<boolean> {
     return page.locator(selector).evaluate(e => {
-      const r = e.getBoundingClientRect();
-      return r.top >= 0 && r.bottom <= innerHeight && r.width > 0;
+      const r = e.getBoundingClientRect(), x = r.left + r.width / 2;
+      return r.top >= 0 && r.bottom <= innerHeight && r.width > 0
+        && [r.top + 4, r.bottom - 4].every(y => e.contains(document.elementFromPoint(x, y)));
     });
   }
 }

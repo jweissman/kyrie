@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
+import { TalkScroll } from '../../web/reader/stage/talk-scroll';
 import { TalkLines } from '../../src/frame/talk-lines';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
@@ -16,10 +17,10 @@ const nest = 'Nest makes the persuasion check (d20 17 + charisma 0 = 17 against 
 const roll = { roll: { who: 'Nest', what: 'persuasion', kind: 'check' as const, die: 17, need: 13, made: true } };
 describe('a conversation\'s lines', () => {
   it('makes room for the leave row without scrolling the reply out of view', () => {
-    expect(TalkStage.roomForLeave(800, 760, 200, 80)).toBe(40);
-    expect(TalkStage.roomForLeave(900, 760, 150, 80)).toBe(70);
-    expect(TalkStage.roomForLeave(700, 760, 200, 80)).toBe(0);
-    expect(TalkStage.roomForLeave(800, 760, 60, 80)).toBe(0);
+    expect(TalkScroll.roomForLeave(800, 760, 200, 80)).toBe(40);
+    expect(TalkScroll.roomForLeave(900, 760, 150, 80)).toBe(70);
+    expect(TalkScroll.roomForLeave(700, 760, 200, 80)).toBe(0);
+    expect(TalkScroll.roomForLeave(800, 760, 60, 80)).toBe(0);
   });
   it('know a check\'s dice by what the engine says the line is, and nothing else', () => {
     const lines: { text: string; roll?: object }[] = [{ text: nest, ...roll },
