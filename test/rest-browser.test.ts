@@ -52,10 +52,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at rest, and the pack', () 
     expect(await Rest.touchable(page)).toBe(true);
     // The cart is one row of the things here, and its acts are on the scene itself, its words with them (DR-397: "it
     // should all just be options on the one screen").
-    await LensPages.seek(page, '.glance .lens [data-act]:has-text("the cart")');
-    await page.locator('.glance .lens [data-act]:has-text("the cart")').first().click(); await d.settle();
+    const heave = '.glance .lens [data-act] >> text=/heave the wheel out/i';
+    expect(await LensPages.seek(page, heave)).toBe(true);
     expect(await Rest.count(page, '.explorer')).toBe(0);
-    await page.locator('.glance [data-act] >> text=/heave the wheel out/i').first().click(); await d.settle();
+    await page.locator(heave).first().click(); await d.settle();
     // Done, it is not offered again, what came of it is told on the place, and the wagoner is owed.
     expect(await Rest.count(page, '.glance [data-act] >> text=/heave the wheel out/i')).toBe(0);
     expect(await page.locator('.focus').innerText()).toMatch(/The cart is back on the road|cart out of the ditch/);
