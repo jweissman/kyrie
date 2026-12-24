@@ -98,7 +98,10 @@ export class AimContinuity {
     // Or nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further
     // in, is its step, and what else there is to do leads, or the way out toward the town (OR-2430).
     const going = !gold || !!back || !!gold.command?.startsWith('travel:');
-    const shut = world.shut ?? (going ? world.spent : undefined);
+    // Never of the rooms only still to be seen, beside an act here that moves the aim on (OR-10841: on the gatehouse
+    // leads, the three to be cut down there, the page had said that the gate-ward's door barred the way, offered no
+    // word of the rail, and led down to the bank and up again, round).
+    const shut = (going || lead.source !== 'deeper' ? world.shut : undefined) ?? (going ? world.spent : undefined);
     if (shut) { return this.besaid(campaign, { acts, cands }, shut); }
     if (world.far && !at.risked) { return this.risked(campaign, screen, { ...at, risked: true }, world.far); }
     if (demand) { return demand; }
