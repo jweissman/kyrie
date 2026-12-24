@@ -402,8 +402,8 @@ Feature: Fights that cost
   Scenario: In a grave fight, how you fight decides more than the dice
     Wanted: Fight by fight on the same dice, the best play and the plain blow end a hard or grave fight differently more
       often than the best play does on the next dice | the combat study, 29 November; split from OR-3304
-    Status: open (28 Dec): over s0's deep, 16 trials a band, hard fights are at 47% against luck's 48% (21% against 47%
-      before), grave ones at 54% against 70% (33% against 61%). What is left is in fights of one or two turns, where
+    Status: open (28 Dec): over s0's deep, 16 trials a band, hard fights are at 41% against luck's 48% (21% against 47%
+      before), grave ones at 52% against 69% (33% against 61%). What is left is in fights of one or two turns, where
       three or four foes each strike an ordinary blow and one lucky hit fells anyone
     How: scripts/fight-study.ts --trials 16
     When: M22-beta, Game
