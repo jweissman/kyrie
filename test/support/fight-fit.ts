@@ -161,7 +161,8 @@ export class FightFit {
     return page.evaluate(() => [...document.querySelectorAll('.fight .hand-menu > *')].flatMap(e => {
       let box = e.parentElement;
       while (box && !['auto', 'scroll'].includes(getComputedStyle(box).overflowY)) { box = box.parentElement; }
-      const r = e.getBoundingClientRect(), foot = Math.min(innerHeight, box?.getBoundingClientRect().bottom ?? innerHeight);
+      const r = e.getBoundingClientRect();
+      const foot = Math.min(innerHeight, box?.getBoundingClientRect().bottom ?? innerHeight);
       return r.height && r.bottom > foot + 1
         ? [`a row under the hand's fold by ${Math.round(r.bottom - foot)}: ${(e.textContent ?? '').trim().slice(0, 30)}`] : [];
     }));
