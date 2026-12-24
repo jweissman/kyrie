@@ -122,11 +122,16 @@ export class Outmatched {
     }
     return undefined;
   }
+  // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
+  // said "Not on your own" of the fight with Kell, whom he had set on it).
+  private static warns(campaign: CampaignView, giver: string, band: string | undefined): boolean {
+    return !!band && band !== giver && !campaign.world.test(ModuleWriter.call('allied', giver, band));
+  }
   // What the one who gave an aim says of it, where its fight is beyond the company: by those aims just taken.
   static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[]): string | undefined {
     const giver = campaign.operator(event.action)?.speaker, ids = new Set(taken.map(t => t.id));
     const given = (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
-    if (!giver || !given.some(o => this.band(campaign, o))) { return undefined; }
+    if (!giver || !given.some(o => this.warns(campaign, giver, this.band(campaign, o)))) { return undefined; }
     const w = campaign.world, helper = this.helper(campaign);
     const voice = PresentationResources.voice<{ help: string; here: string; alone: string }>('outmatched');
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
