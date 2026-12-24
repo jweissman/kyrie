@@ -1,5 +1,6 @@
 import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
+import { AimBesides } from './aim-besides';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
 import type { Screen } from './screen-types';
@@ -26,8 +27,7 @@ export class AimHurt {
         ?? open.find(c => c.whys.includes('night'))
       : undefined;
     if (!rest) { return undefined; }
-    const others = at.acts.filter(a => a.choice !== rest.choice && !a.continues
-      && !Promotion.continuing.includes(a.why));
+    const others = AimBesides.of(at.acts).filter(a => a.choice !== rest.choice);
     return { acts: Promotion.continued([Promotion.gild(rest), ...others].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: rest.choice, said: this.said, need: true } };
   }

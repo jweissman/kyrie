@@ -7,7 +7,7 @@ import { Leaving } from '../presentation/leaving';
 import type { Offered } from './runner';
 import type { Glance } from '../presentation/glance-types';
 import type { Continuance } from '../presentation/aim-continuity';
-import { Promotion } from '../presentation/promotion';
+import { LensKept } from '../presentation/lens-kept';
 
 // Which of the four act on the aim followed's next step (US-07's AimLead): done to or with what the step names, or
 // going where it is. A turn that leads with one is led, gold or not: the speaking door's words are a1's step at
@@ -36,7 +36,7 @@ export class RunnerLed {
   // What the glance says of the aim: its lead, its acts drawn toward the aim (gilt) and its way on.
   static glanced(g: Glance | undefined): { lead: AimLead | undefined; gilt: string[]; going?: Continuance } {
     return { lead: g?.lead, going: g?.continuance, gilt: (g?.acts ?? [])
-      .filter(a => a.facets?.includes('aimed') && Promotion.continuing.includes(a.why)).map(a => a.choice) };
+      .filter(a => a.facets?.includes('aimed') && LensKept.continuing.includes(a.why)).map(a => a.choice) };
   }
   private static stepped(frame: PlayerFrame, screen: Screen, four: Offered[],
     { lead, gilt, rest }: { lead: AimLead | undefined; gilt: readonly string[]; rest: Offered[] }): string[] {

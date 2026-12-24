@@ -8,6 +8,7 @@ import { Undertakings } from './undertakings';
 import { KnownWays } from './known-ways';
 import { Knowing } from './knowing';
 import { Promotion, type Candidate } from './promotion';
+import { AimBesides } from './aim-besides';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
 import type { Screen } from './screen-types';
@@ -83,7 +84,7 @@ export class AimWaits {
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const wait = this.of(campaign);
     if (!wait) { return this.opening(campaign, at); }
-    const off = at.acts.filter(a => !a.continues && !Promotion.continuing.includes(a.why));
+    const off = AimBesides.of(at.acts);
     const open = wait.sleep ? at.cands.filter(c => !c.barred && !c.held) : [];
     const bed = open.find(c => c.whys.includes('night'))
       ?? (wait.said === this.light ? open.find(c => c.does === 'wait_for_light') : undefined);
@@ -100,7 +101,7 @@ export class AimWaits {
     if (!wait?.next.includes(Knowing.here(campaign) ?? '')) { return undefined; }
     const step = at.cands.find(c => !c.barred && !c.held && wait.acts.has(c.does ?? ''));
     if (!step) { return undefined; }
-    const rest = at.acts.filter(a => a.choice !== step.choice && !a.continues && !Promotion.continuing.includes(a.why));
+    const rest = AimBesides.of(at.acts).filter(a => a.choice !== step.choice);
     // The way on shut by the hour, that said beside the wait, and by what (OR-10860).
     const said = KnownWays.shut(campaign, Knowing.here(campaign)!, Processes.of(campaign, def!).about);
     return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
@@ -121,7 +122,7 @@ export class AimWaits {
     if (!bed || (step && !['way', 'travel', 'step'].includes(step.kind)) || gold?.choice === bed.choice) {
       return undefined;
     }
-    const rest = at.acts.filter(a => a.choice !== bed.choice && !a.continues && !Promotion.continuing.includes(a.why));
+    const rest = AimBesides.of(at.acts).filter(a => a.choice !== bed.choice);
     return { acts: Promotion.continued([Promotion.gild(bed), ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: bed.choice, said: this.rest, need: true } };
   }

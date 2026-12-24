@@ -19,7 +19,7 @@ export class Obligations {
   static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'opportunity', 'relevance'];
   // What will not wait (Promotion's first tier), and a hurt while someone of the company lies senseless.
   static readonly urgent: readonly Why[] = ['helpless', 'dark', 'answer', 'danger', 'warned', 'retreat', 'opened'];
-  // The aim followed's own (Promotion.continuing): what it waits on, what it names, a way toward it.
+  // The aim followed's own (LensKept.continuing): what it waits on, what it names, a way toward it.
   static readonly purpose: readonly Why[] = ['advance', 'named', 'toward', 'bound', 'kin', 'about'];
   static duty(x: Weighed, down = false): Duty {
     if (x.whys.includes('keeper')) { return 'keeper'; }
