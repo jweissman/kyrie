@@ -40,7 +40,7 @@ called closed.
 | OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | met: closed 28 December clause by clause, played on s0, a1 and talirawe; what the blind runs say of it next is theirs |
 | OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
 | The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | three P0 or P1 live on main of the supported hour: OR-9660, OR-9665, OR-8125. OR-5320 and OR-4881 left the count by being split (OR-10801, OR-10802), not by being met |
-| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | building (openings-1228), not landed |
+| OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | landed: a new life begins on the way into its town; the oubliette is for the perk that means it |
 | OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | landed (DR-377): OR-8633 closed; OR-9686's sheet and company of three, and the owner's eye on OR-1977, left |
 | OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
 
@@ -48,6 +48,11 @@ Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play strea
 
 **Landed beside them:** Explore as a draw into the unknown (OR-8560); a fight's threshold of two rows, its page turned
 across (OR-10899, DR-378); whoever plays is "you" in everything told and on every row (OR-10936, OR-10997, DR-383).
+A second set the same day: the aside answers over a fight's report (OR-11070, OR-11071, DR-389); what is read back from
+the parse store is what was made (OR-11010); painted sitters in conversations, and Westernesse as a programme, from the
+title page and on the set at Tethys; the floors below the makers' works drawn by shape (OR-10951, OR-10952); a heavy blow
+that is gathered and can be answered, and a fight easily won told in a line (OR-3304, DR-386).
+
 **The next:** stories decomposed into tables (DR-344, OR-9211), measured by the words no table holds.
 
 **Held:** the five colours as an economy (OR-7715), fatigue as a budget (OR-8737), a shape drawn by Deem (OR-10896), a fight in active time (OR-10930);
