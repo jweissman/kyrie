@@ -2,8 +2,11 @@
 // (OR-11104; DR-396). A brick is a situation of the library written as a script:
 //   order: situation                       (a complication, a situation or a frame: it holds bricks of a lower order)
 //   stakes: livelihood, legitimacy         (what may be lost or won in it: SceneSockets.stakes, DR-323's list)
-//   bound: home (the house, a place), keeper (the keeper), near (somebody in the town, or nobody),
-//       snag (a complication of belonging)
+//   bound:
+//     home: the house, a place
+//     keeper: the keeper
+//     near: somebody in the town, or nobody
+//     snag: a complication of belonging
 // Each entry is a socket: its name, what it is called until it is filled, and its kind, a person where none is said.
 // `or nobody` may be left empty. `a mark` is a relation of whoever stages it, which it makes so. A brick's socket for
 // another brick is a staging of its own (Stage … of any complication about belonging), at its first place.
@@ -40,24 +43,26 @@ export class SceneSockets {
   static holds(order: string, inner: string | undefined): boolean {
     return !!inner && this.orders.indexOf(inner) < this.orders.indexOf(order);
   }
-  // The first thing a front matter says wrongly of its brick or its sockets, and the key it says it under.
-  static wrong(front: Record<string, string>): { key: string; said: string } | undefined {
+  // The first thing a front matter says wrongly of its brick or its sockets, the key it says it under, and the socket.
+  static wrong(front: Record<string, string>): { key: string; name?: string; said: string } | undefined {
     const brick = this.brick(front), sockets = this.of(front.bound), inner = sockets.filter(s => s.any);
     if (brick && !this.orders.includes(brick.order)) {
       return { key: 'order', said: `${brick.order}: no order of brick (${this.orders.join(', ')})` };
     }
-    const asked = [...(brick?.stakes ?? []).map(stake => ({ key: 'stakes', stake })),
-      ...inner.map(s => ({ key: 'bound', stake: s.any!.about }))];
+    const asked = [...(brick?.stakes ?? []).map(stake => ({ key: 'stakes', name: stake, stake })),
+      ...inner.map(s => ({ key: 'bound', name: s.id, stake: s.any!.about }))];
     const odd = asked.find(a => !this.stakes.includes(a.stake));
-    if (odd) { return { key: odd.key, said: `${odd.stake}: no stake (${this.stakes.join(', ')})` }; }
+    if (odd) { return { key: odd.key, name: odd.name, said: `${odd.stake}: no stake (${this.stakes.join(', ')})` }; }
     if (brick && !brick.stakes.length) { return { key: 'order', said: 'a brick says its stakes (stakes: livelihood)' }; }
     const high = inner.find(s => !brick || !this.holds(brick.order, s.any!.order));
     if (high) {
-      return { key: 'bound', said: `${high.id} (${high.name}): ${brick ? `a ${brick.order} holds only bricks of a lower order`
+      return { key: 'bound', name: high.id, said: `${high.id} (${high.name}): ${brick
+        ? `a ${brick.order} holds only bricks of a lower order`
         : 'a script holds a brick only where it says its own order (order: situation)'}` };
     }
-    return inner.length && !this.place(sockets) ? { key: 'bound', said: `${inner[0]!.id}: a brick stands at a place, and `
-      + 'this script is bound to none (home (the house, a place))' } : undefined;
+    return inner.length && !this.place(sockets) ? { key: 'bound', name: inner[0]!.id,
+      said: `${inner[0]!.id}: a brick stands at a place, and this script is bound to none (home (the house, a place))` }
+      : undefined;
   }
   // Where it stands: the first of its places.
   static place(sockets: readonly Socket[]): string | undefined { return sockets.find(s => s.type === 'place')?.id; }

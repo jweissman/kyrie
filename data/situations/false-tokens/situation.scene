@@ -4,10 +4,17 @@ title: The false tokens
 order: situation
 stakes: livelihood, legitimacy
 unclocked: the market's man may search no house, and sits there until somebody talks
-bound: home (the house, a place), keeper (the keeper), near (somebody in the town, or nobody), snag (a complication of belonging)
+bound:
+  home: the house, a place
+  keeper: the keeper
+  near: somebody in the town, or nobody
+  snag: a complication of belonging
 cast: against (the market's man)
 flags: named, buried, aside, unsettled
-facts: tokens told ({keeper} casts false market tokens for farms that cannot pay for a stall.), stalls kept (The market's man went home from {keeper}'s with no name. Nine farms still have their stalls.), stalls lost (The market has shut {keeper}'s lead-pot. Nine farms have lost their stalls.)
+facts:
+  tokens told: {keeper} casts false market tokens for farms that cannot pay for a stall.
+  stalls kept: The market's man went home from {keeper}'s with no name. Nine farms still have their stalls.
+  stalls lost: The market has shut {keeper}'s lead-pot. Nine farms have lost their stalls.
 ---
 // From Quittance's Mark-Forger: somebody makes a false mark for people who cannot pay for a true one, and the man paid
 // to find the maker sits within earshot. What might turn him is the complication's to say (snag).
