@@ -500,7 +500,9 @@ export class Promotion {
   private static ranked(x: { c: Candidate; best: Why }): number {
     return this.rank(x.best) + (x.c.kind === 'attack' && x.c.marks.some(m => m.danger === 'deadly') ? 5 : 0);
   }
-  private static found(x: { c: Candidate; best: Why }): number { return Number(x.best === 'own' && !!x.c.subject); }
+  // Of the place's own acts, a thing's found in it after its own; and of what mends one badly hurt, another's bed or
+  // healing for coin after the company's own (a bard with a cure ready had been led to the priest: OR-11120).
+  private static found({ c, best }: Fit) { return +(best === 'own' ? !!c.subject : best === 'hurt' && c.kind === 'talk'); }
   private static best(whys: Why[]): Why { return [...whys].sort((a, b) => this.rank(a) - this.rank(b))[0]!; }
   private static rank(w: Why): number { const [tier, n] = this.tiers[w]; return tier * 10 + n; }
   private static way(c: Candidate): boolean { return ['way', 'travel', 'step'].includes(c.kind); }
