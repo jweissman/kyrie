@@ -10,8 +10,7 @@ import { Words } from '../../src/presentation/words';
 import { Typography } from '../../src/presentation/typography';
 import { CharacterSheet } from '../../src/frame/character-sheet';
 import { Told } from '../../web/reader/stage/told';
-import { CharacterDoes } from '../../web/reader/character-does';
-import { Act } from '../../web/reader/stage/act';
+import { SheetMenu } from '../../src/frame/sheet-menu';
 import { Tiny } from '../support/tiny';
 import { Played } from '../support/played';
 
@@ -73,9 +72,9 @@ describe('the page reads the engine\'s fields, not its words', () => {
           expect(field).toBeDefined();
         }
       }
-      const html = renderToStaticMarkup(createElement(CharacterDoes.View, { member: m, swaps,
-        draw: Act.draw({ state: { open: [] }, menu: { choices: [], sections: [] } } as never) }));
-      expect(html.match(/Or prepare instead/g)).toHaveLength(levels.flatMap(l => l.slots).length);
+      // Each is a row of the character's own menu, on the page that prepares (SheetMenu, OR-8545).
+      const page = SheetMenu.character(t.screen, CharacterSheet.character(t.screen), { page: 'prepare' })!;
+      expect([page.id, ...page.rows.map(r => r.id)]).toEqual(['prepare', ...swaps.map(c => c.id), SheetMenu.scene.id]);
     }
   }, 20000);
 });

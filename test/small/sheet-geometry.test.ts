@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { SheetGeometry, type Piece } from '../../scripts/contact-sheet-geometry';
+import { Pressable } from '../support/pressable';
 
 // The frame's geometry census (OR-8297): the breaches of one page's measured pieces, as the contact sheets reckon them
 // (scripts/contact-sheet-geometry.ts), each kind once a pair of slots.
@@ -36,6 +37,15 @@ describe('the frame\'s geometry census', () => {
     const found = SheetGeometry.breaches({ pieces: [row('menu', [640, 200, 480, 44]), row('rail', [960, 680, 40, 40]),
       row('header', [128, 600, 400, 36]), row('background', [128, 560, 200, 36])] });
     expect(found.breaches.map(b => `${b.kind} ${b.slots.join('/')}`)).toEqual(['row header', 'row background']);
+  });
+  // Menu rows are the frame's alone (OR-8545): what is pressed on a page outside its menu and its rail is a breach,
+  // whatever it is drawn as, but what is named with why (Pressable).
+  it('names a thing pressed anywhere but the menu or the rail, unless it is named with why', () => {
+    const found = SheetGeometry.breaches({ pieces: [piece('menu', 'touch', [640, 200, 480, 44]),
+      { ...piece('narrative', 'touch', [128, 300, 88, 88]), stray: true, text: 'A candle' },
+      piece('narrative', 'touch', [128, 600, 40, 20])] });
+    expect(found.breaches).toEqual([{ kind: 'stray', slots: ['narrative'], where: 'narrative touch div "A candle"' }]);
+    expect(Pressable.allowed.filter(([, why]) => why.length < 20)).toEqual([]);
   });
   // A row's words one line, and the rows of one menu one height (OR-8558, OR-8485).
   it('names a row\'s words on two lines, and rows of one list of unequal height, a quiet control apart', () => {

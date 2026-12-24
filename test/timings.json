@@ -2729,6 +2729,7 @@
     "test/small/told-to-you.test.ts": 1100,
     "test/small/rows-to-you.test.ts": 1900,
     "test/small/lens-held.test.ts": 2200,
-    "test/small/a-bed-found.test.ts": 3000
+    "test/small/a-bed-found.test.ts": 3000,
+    "test/small/sheet-menu.test.ts": 2450
   }
 }

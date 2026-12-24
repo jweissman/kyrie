@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { GeometryKit } from './contact-sheet-geometry-kit';
+import { Pressable } from '../test/support/pressable';
 
 // The frame's geometry census (OR-8297; the owner, 12 December: "lots of composition errors … narrative text block
 // overlapping the title hero area"): on every page a contact sheet pictures, the frame's slots measured as boxes, and
@@ -15,20 +16,23 @@ import { GeometryKit } from './contact-sheet-geometry-kit';
 // it);
 // row: a thing drawn as a menu row (.choice-row) anywhere but the menu or the rail (the four axiom made structural:
 // the owner's playtest, 12 December, night, OR-8367);
+// stray: a thing that can be pressed anywhere but the menu or the rail, whatever it is drawn as, but what is named with
+// why (Pressable; the owner, 13 December: the character sheet drew "quasi-menu rows" of its own, OR-8545);
 // wrap: a row's words drawn on more than one line (the owner's playtest, 13 December, OR-8558: a title on two lines
 // unreadable on a client narrower than the page);
 // height: rows of one menu (one list) of unequal height (OR-8485: a subtitle broken onto two lines had made its row
 // taller than the others), a quiet control or move among them apart.
 // The background's paintings and grounds stand behind every slot by design and are no piece of it; its text and
 // its touches are.
-export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'wrap' | 'height';
+export type GeometryKind = 'text' | 'overlap' | 'outside' | 'row' | 'stray' | 'wrap' | 'height';
 export type PieceKind = 'text' | 'touch' | 'image' | 'ground';
 // node: a line's text node, by its order in the page (its own line boxes never one over another).
+// stray: to be pressed outside the menu and the rail, and named nowhere (Pressable).
 // row: drawn as a menu row (.choice-row); menu: the list it stands in, by its order in the page (a quiet control none).
 // title: a line of a row's words (.choice-row > .row-label). tall: a row's whole height, unclipped (a row cut by the
 // frame's foot or a scroller is its own height still: its clipped box had read as a row of another height).
 export interface Piece { slot: string; kind: PieceKind; rect: [number, number, number, number]; where: string;
-  text?: string; node?: number; row?: true; menu?: number; title?: true; tall?: number }
+  text?: string; node?: number; row?: true; stray?: true; menu?: number; title?: true; tall?: number }
 export interface GeometryBreach { kind: GeometryKind; slots: string[]; where: string }
 // slots: the slots found on the page (none: a page drawn outside the one frame).
 export interface PageGeometry { slots: string[]; breaches: GeometryBreach[] }
@@ -68,6 +72,7 @@ export class SheetGeometry {
       if (a.row && !SheetGeometry.rowed.includes(a.slot)) {
         SheetGeometry.say(found, { kind: 'row', slots: [a.slot], where: SheetGeometry.named(a) });
       }
+      if (a.stray) { SheetGeometry.say(found, { kind: 'stray', slots: [a.slot], where: SheetGeometry.named(a) }); }
     }
     SheetGeometry.rows(m.pieces, found);
     return { slots, breaches: [...found.values()] };
@@ -119,7 +124,8 @@ export class SheetGeometry {
   private static async pieces(page: Page): Promise<Measured> {
     await SheetGeometry.install(page);
     const texts = await page.evaluate(SheetGeometry.texts);
-    const drawn = await page.evaluate(SheetGeometry.drawn, SheetGeometry.touched);
+    const drawn = await page.evaluate(SheetGeometry.drawn, { touched: SheetGeometry.touched,
+      named: Pressable.allowed.map(([s]) => s).join(', ') });
     const zone = await page.evaluate(SheetGeometry.zone);
     return { pieces: [...texts, ...drawn], ...zone ? { zone } : {} };
   }
@@ -147,7 +153,7 @@ export class SheetGeometry {
   };
   // Each thing of a slot that can be touched, each picture and each ground (not the background's pictures and grounds,
   // which stand behind every slot by design, nor what is inside a thing that can be touched, which is its own).
-  private static readonly drawn = (touched: string): Piece[] => {
+  private static readonly drawn = ({ touched, named }: { touched: string; named: string }): Piece[] => {
     const kit = (window as unknown as { GeometryKit: typeof GeometryKit }).GeometryKit, out: Piece[] = [];
     const lists = [...document.querySelectorAll('ol, ul')];
     for (const el of document.querySelectorAll('[data-slot] *, [data-slot], .world-bar .title-block')) {
@@ -162,9 +168,10 @@ export class SheetGeometry {
           : el.matches('img, svg, canvas, video') ? 'image' : ground ? 'ground' : undefined;
       const p = kind && kit.piece(el, kind, r);
       const list = el.matches('.choice-row:not(.quiet-row, .quiet)') ? el.closest('ol, ul') : null;
+      const stray = kind === 'touch' && !el.closest('[data-menu], [data-rail]') && !el.matches(named);
       if (p) {
-        out.push(el.matches('.choice-row') ? { ...p, row: true, tall: r.height, ...list ? { menu: lists.indexOf(list) } : {} }
-          : p);
+        out.push({ ...p, ...stray ? { stray: true as const } : {}, ...el.matches('.choice-row') ? { row: true as const,
+          tall: r.height, ...list ? { menu: lists.indexOf(list) } : {} } : {} });
       }
     }
     return out;

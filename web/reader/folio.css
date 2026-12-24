@@ -38,7 +38,7 @@
 [data-theme="folio"] .book-head, [data-theme="folio"] .folio-head {
   margin: 0; padding: var(--safe-t) var(--safe-r) 10px var(--safe-l); background: none; border: 0; }
 [data-theme="folio"] .book-head { border-bottom: 1px solid var(--hair); }
-[data-theme="folio"] .book-head .back-to { color: var(--ink); border-right-color: var(--edge); }
+[data-theme="folio"] .book-head :is(.back-to, .at-place) { color: var(--ink); border-right-color: var(--edge); }
 [data-theme="folio"] .sheet-key:is(:hover, :focus-visible) { color: var(--ink); }
 [data-theme="folio"] .folio-head { font: 500 var(--fs-caption)/40px var(--do); letter-spacing: .24em; text-transform: uppercase;
   color: var(--dim); }
@@ -143,36 +143,36 @@
 /* ---- The character's home (doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28), slice 1: the
    frame and the body; the owner, 10
    December: "stats are completely hidden or abstracted"), on the folio's dark table: one fixed frame, no boxes, the
-   sections parted by space and a rule. The company's faces across the top in the page's flow (they choose whose page
-   it is); then three columns at a desk: A, the character and the body (about 300 px, its own width); B, what they do,
+   sections parted by space and a rule. The company's faces across the top, the page's rail (they choose whose page it
+   is, and do not scroll away with it); then three columns at a desk: A, the character and the body (about 300 px, its own width); B, what they do,
    with E, the build, under it (the widest); C, what they carry, with D, where they stand, under it (about 340 px).
-   Between 641 and 1100 px A and B side by side, C and D under them, E across; on a phone one column: A, a development
-   to spend, B, C, E, D. Before (OR-5143, 4 December) the qualities had stood in one ruled line of words. ---- */
+   Below that, where the frame's menu (sheet-menu.css) or the party's aside has a column of its own beside it, A and B side by
+   side, C and D under them, E across; on a phone one column: A, a development to spend, B, C, E, D. Before (OR-5143, 4 December) the qualities had stood in one ruled line of words. ---- */
 :root [data-theme="folio"] .book-page:has(.character) { max-width: 78rem; padding-top: clamp(10px, 2vh, 18px); }
 :root [data-theme="folio"] .character { display: block; padding-bottom: 0; }
 /* The company by their faces, across the top: a likeness each, the one shown ringed in ink. */
 /* Its box the faces' own (width: fit-content): a block flex had stretched it the page's whole width, a band across the
    head where the faces take a corner of it (OR-8746). */
-:root [data-theme="folio"] .character > .members.roster { position: static; display: flex; flex-wrap: wrap; gap: 10px;
+:root [data-theme="folio"] > .members.roster { position: static; display: flex; flex-wrap: wrap; gap: 10px;
   width: fit-content; max-width: 100%;
-  margin: 0 0 12px; padding: 0; border: 0; background: none; backdrop-filter: none; }
-:root [data-theme="folio"] .character .members.roster > .act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center;
+  margin: 0; padding: 12px var(--safe-r) 4px var(--safe-l); border: 0; background: none; backdrop-filter: none; }
+:root [data-theme="folio"] > .members.roster > .act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center;
   gap: 6px; width: 56px; }
-:root [data-theme="folio"] .character .members.roster > .act::before,
-:root [data-theme="folio"] .character .members.roster > .act::after { display: none; }
-:root [data-theme="folio"] .character .members.roster > .act .face { width: 44px; box-shadow: 0 0 0 1px var(--edge); opacity: .8;
+:root [data-theme="folio"] > .members.roster > .act::before,
+:root [data-theme="folio"] > .members.roster > .act::after { display: none; }
+:root [data-theme="folio"] > .members.roster > .act .face { width: 44px; box-shadow: 0 0 0 1px var(--edge); opacity: .8;
   transition: opacity var(--quick); }
-:root [data-theme="folio"] .character .members.roster > .act:is(:hover, :focus-visible, .sel, .here) .face { opacity: 1; }
-:root [data-theme="folio"] .character .members.roster > .act .face.initial { display: grid; place-items: center; font: 400 var(--fs-subtitle)/1 var(--told);
+:root [data-theme="folio"] > .members.roster > .act:is(:hover, :focus-visible, .sel, .here) .face { opacity: 1; }
+:root [data-theme="folio"] > .members.roster > .act .face.initial { display: grid; place-items: center; font: 400 var(--fs-subtitle)/1 var(--told);
   color: var(--ink); }
-:root [data-theme="folio"] .character .members.roster > .act > .n { position: static; transform: none; opacity: 1; max-width: 100%; overflow: hidden;
+:root [data-theme="folio"] > .members.roster > .act > .n { position: static; transform: none; opacity: 1; max-width: 100%; overflow: hidden;
   text-overflow: ellipsis; white-space: nowrap; padding: 0; background: none; font: 500 var(--fs-caption)/1.2 var(--do);
   letter-spacing: .02em; color: var(--dim); }
-:root [data-theme="folio"] .character .members.roster > .act:is(:hover, :focus-visible, .sel, .here) { outline: none; }
-:root [data-theme="folio"] .character .members.roster > .act.here { box-shadow: none; }
-:root [data-theme="folio"] .character .members.roster > .act.here .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
-:root [data-theme="folio"] .character .members.roster > .act.here > .n { color: var(--ink); }
-:root [data-theme="folio"] .character .members.roster > .act:focus-visible .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
+:root [data-theme="folio"] > .members.roster > .act:is(:hover, :focus-visible, .sel, .here) { outline: none; }
+:root [data-theme="folio"] > .members.roster > .act.here { box-shadow: none; }
+:root [data-theme="folio"] > .members.roster > .act.here .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
+:root [data-theme="folio"] > .members.roster > .act.here > .n { color: var(--ink); }
+:root [data-theme="folio"] > .members.roster > .act:focus-visible .face { box-shadow: 0 0 0 2px var(--folio-paper), 0 0 0 3.5px var(--ink); }
 /* The frame: three columns, each its sections one under the other, each section under a rule. */
 :root [data-theme="folio"] .character .sheet-frame { display: grid; grid-template-columns: 288px minmax(0, 1fr) 312px; gap: 0 clamp(20px, 2.2vw, 28px);
   align-items: start; }
@@ -184,9 +184,9 @@
   color: var(--dim); }
 /* A, the character and the body. A likeness is a round frame its painting covers, held by its face (LikenessFrames:
    the transform is the engine's). */
-:root [data-theme="folio"] .character :is(.likeness, .roster .face) { position: relative; display: block; overflow: hidden; aspect-ratio: 1;
+:root [data-theme="folio"] :is(.character .likeness, .roster .face) { position: relative; display: block; overflow: hidden; aspect-ratio: 1;
   border-radius: 50%; box-sizing: border-box; background: var(--raised); }
-:root [data-theme="folio"] .character :is(.likeness, .roster .face) > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+:root [data-theme="folio"] :is(.character .likeness, .roster .face) > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; }
 :root [data-theme="folio"] .character .head-of { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 0 14px; margin: 0;
   padding: 12px 0 10px; border: 0; }
@@ -219,12 +219,8 @@
 :root [data-theme="folio"] .character .values > div { display: grid; gap: 0; padding: 10px 8px 6px 0; align-content: start; justify-items: start; }
 :root [data-theme="folio"] .character .values dt { font: 500 var(--fs-caption)/1.2 var(--do); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 :root [data-theme="folio"] .character .values dd { margin: 0; }
-:root [data-theme="folio"] .character .values dd button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 0; justify-items: start; }
-:root [data-theme="folio"] .character .values dd button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
 :root [data-theme="folio"] .character .values .figure-of { font: 400 var(--fs-title)/1.1 var(--told); color: var(--ink); font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character .values .word { font: italic 400 var(--fs-body)/1.25 var(--told); color: var(--dim); }
-:root [data-theme="folio"] .character .values dd button[aria-pressed="true"] .word { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-:root [data-theme="folio"] .character .quality-grid .read { margin: 6px 0 8px; font: 400 var(--fs-body)/1.45 var(--do); color: var(--ink); }
 /* The saves the SRD's way: a line each, what it holds out against small under it. */
 :root [data-theme="folio"] .character .saves { list-style: none; margin: 0; padding: 0; }
 :root [data-theme="folio"] .character .saves li { display: grid; gap: 0; padding: 4px 0; border-top: 1px solid var(--hair); }
@@ -235,17 +231,15 @@
 :root [data-theme="folio"] .character .persona p { margin: 2px 0 0; font: 400 var(--fs-body)/1.5 var(--told); color: var(--ink); }
 /* B, what they do; E, the build; C, what they carry; D, where they stand. */
 :root [data-theme="folio"] .character :is(.progress, .development) { font-size: var(--fs-body); }
-/* What they do (slice 2): each act a line read in place, its name, its kind small, its dice, its figures quiet after;
+/* What they do (slice 2): each act a line, its name, its kind small, its dice, its figures quiet after;
    the blow's need and who goes first under it. A school is its emblem in ink, never a hue; a slot a circle in ink,
    filled while ready, empty when spent, never lit. */
 :root [data-theme="folio"] .character .does > .acts-group:first-child h3 { margin-top: 4px; }
 :root [data-theme="folio"] .character .does h4 { margin: 10px 0 2px; font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 :root [data-theme="folio"] .character .acts-done { list-style: none; margin: 0; padding: 0; }
 :root [data-theme="folio"] .character .acts-done li { border-top: 1px solid var(--hair); }
-:root [data-theme="folio"] .character .acts-done button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-wrap: wrap;
-  align-items: baseline; gap: 0 10px; width: 100%; padding: 5px 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
-:root [data-theme="folio"] .character .acts-done button:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
-:root [data-theme="folio"] .character .acts-done button[aria-pressed="true"] .name { text-decoration: underline; text-underline-offset: 3px; }
+:root [data-theme="folio"] .character .acts-done .act-line { margin: 0; max-width: none; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 0 10px; padding: 5px 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
 :root [data-theme="folio"] .character .acts-done .act-head { display: inline-flex; align-items: baseline; gap: 6px; }
 :root [data-theme="folio"] .character .acts-done .name { font-weight: 500; }
 :root [data-theme="folio"] .character .acts-done .kind { font: 500 var(--fs-caption)/1 var(--do); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
@@ -261,12 +255,8 @@
 :root [data-theme="folio"] .character .slots li { font: 400 var(--fs-body)/1.5 var(--do); color: var(--ink); }
 :root [data-theme="folio"] .character .slots li.spent { color: var(--dim); }
 :root [data-theme="folio"] .character .slots .circle { margin-right: 6px; color: var(--ink); }
-:root [data-theme="folio"] .character .slots .instead { flex-basis: 100%; margin: 2px 0; }
-:root [data-theme="folio"] .character .slots .instead .label { font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); }
-:root [data-theme="folio"] .character .slots .acts.swaps { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; }
 :root [data-theme="folio"] .character .not-yet { margin: 10px 0 0; font: 400 var(--fs-body)/1.45 var(--do); color: var(--dim); }
 :root [data-theme="folio"] .character .not-yet .label { margin-right: 6px; font: 500 var(--fs-caption)/1 var(--do); letter-spacing: .12em; text-transform: uppercase; }
-:root [data-theme="folio"] .character .does > .read { margin: 8px 0 0; max-width: 62ch; font: 400 var(--fs-body)/1.45 var(--do); color: var(--ink); }
 :root [data-theme="folio"] .character .skill-line .check { font-weight: 500; font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character .development { padding-top: 4px; }
 :root [data-theme="folio"] .character .build { padding-top: 12px; }
@@ -280,12 +270,8 @@
 :root [data-theme="folio"] .character .rows dt { font: 500 var(--fs-caption)/1.5 var(--do); color: var(--dim); }
 :root [data-theme="folio"] .character .rows dd { margin: 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink); }
 :root [data-theme="folio"] .character .skill-line { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
-:root [data-theme="folio"] .character .kit .pack-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
 :root [data-theme="folio"] .character .kit ul.pack-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 :root [data-theme="folio"] .character .kit .pack-owner > h3 { display: none; }
-:root [data-theme="folio"] .character .kit .pack-chosen .pack-large { width: 56px; height: 56px; }
-:root [data-theme="folio"] .character .kit .pack-chosen .card-face.pack-large { width: auto; height: 100px; }
-:root [data-theme="folio"] .character .kit .pack-chosen h4 { font-size: var(--fs-body); }
 /* What they carry (section C, slice 4): the body plan, the worn slots laid out by the body, head to foot (no
    silhouette: the likeness is the body), each cell its slot's name in small capitals and the thing in it, an empty one its
    name alone in the quiet ink; cells edged by a hairline, never filled. Under it the pack, every thing in the same
@@ -297,20 +283,17 @@
     "charm focus tool" ". book ."; }
 :root [data-theme="folio"] .character .body-plan > li { margin: 0; min-width: 0; display: grid; border: 1px solid var(--hair); }
 :root [data-theme="folio"] .character .body-plan > li.empty { border-style: dashed; }
-:root [data-theme="folio"] .character .body-plan .worn-thing,
-:root [data-theme="folio"] .character .body-plan .worn-thing.act { all: unset; box-sizing: border-box; display: grid; align-content: start;
+:root [data-theme="folio"] .character .body-plan .worn-thing { box-sizing: border-box; display: grid; align-content: start;
   gap: 1px; width: 100%; min-width: 0; min-height: 44px; padding: 5px 7px 6px; }
-:root [data-theme="folio"] .character .body-plan .worn-thing:not(.still) { cursor: pointer; }
-:root [data-theme="folio"] .character .body-plan .worn-thing.act::before,
-:root [data-theme="folio"] .character .body-plan .worn-thing.act::after { display: none; }
-:root [data-theme="folio"] .character .body-plan .worn-thing:focus-visible { outline: 1px solid var(--ink); outline-offset: 1px; }
 :root [data-theme="folio"] .character .body-plan .slot { font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .12em;
   text-transform: uppercase; color: var(--dim); }
 :root [data-theme="folio"] .character .body-plan :is(.worn-name, .flame) { font: 400 var(--fs-body)/1.25 var(--do); color: var(--ink);
   overflow-wrap: anywhere; }
 :root [data-theme="folio"] .character .body-plan .flame small { display: block; font: 400 var(--fs-caption)/1.3 var(--do); color: var(--dim); }
-:root [data-theme="folio"] .character .body-plan :is(.worn-thing.chosen, .worn-thing.act.opened) .worn-name { text-decoration: underline;
+/* The one act, quality or thing worn that the frame's menu stands on (SheetPage.of), underlined where it is read. */
+:root [data-theme="folio"] .character :is(.act-line.read-of .name, .values .read-of .word, .worn-thing.chosen .worn-name) { text-decoration: underline;
   text-underline-offset: 3px; }
+:root [data-theme="folio"] .character .values .read-of .word { color: var(--ink); }
 :root [data-theme="folio"] .character .kit .pack-plate,
 :root [data-theme="folio"] .character .kit .pack-plate.blank { width: 64px; height: 64px; margin: 0; border: 0; border-radius: 0;
   background: none; box-shadow: inset 0 0 0 1px var(--hair); }
@@ -319,11 +302,12 @@
 :root [data-theme="folio"] .character .kit .burden { margin: 10px 0 0; font: 400 var(--fs-body)/1.4 var(--do); color: var(--ink);
   font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character :is(.bonds, .company-goals) h3 { margin-top: 16px; }
-/* Between 641 and 1100 px of the sheet's own page, narrower than the window where the party's aside stands beside it: A
-   and B side by side, C and D under them in two columns, E across beneath. The page is the container and never the
-   shell: a size container there leaves the whole window unpainted as the phase changes (Chromium). */
-.book-frame[data-theme="folio"] { container: folio / inline-size; }
-@container folio (max-width: 1100px) {
+/* Between 641 px and a desk's three columns: A and B side by side, C and D under them, E across beneath. It is asked of
+   the room the sheet itself is read in, narrower than the window by the frame's menu and by the party's aside where
+   they stand beside it. What is read is the container and never the shell: a size container there leaves the whole
+   window unpainted as the phase changes (Chromium). */
+.book-frame[data-theme="folio"] > .book { container: folio / inline-size; }
+@container folio (max-width: 1190px) {
   :root [data-theme="folio"] .character .sheet-frame { grid-template-columns: minmax(260px, 288px) minmax(0, 1fr);
     grid-template-areas: "one acts-of" "kit stands" "build build"; }
   :root [data-theme="folio"] .character :is(.col.two, .col.three) { display: contents; }
@@ -344,15 +328,15 @@
   :root [data-theme="folio"] .character .build { order: 5; }
   :root [data-theme="folio"] .character .stands { order: 6; }
   :root [data-theme="folio"] .character .head-of .likeness { width: 72px; }
-  :root [data-theme="folio"] .character .members.roster > .act { width: 50px; }
-  :root [data-theme="folio"] .character .members.roster > .act .face { width: 40px; }
+  :root [data-theme="folio"] > .members.roster > .act { width: 50px; }
+  :root [data-theme="folio"] > .members.roster > .act .face { width: 40px; }
   :root [data-theme="folio"] .character .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---- Typography on the paper (the external review weighed by the lead, 1 December, OR-5145): the strict scale's sizes
    above (--fs-title, --fs-subtitle, --fs-body, --fs-caption) on every page of the Book, the log's and the tabs' too;
    and what is read set to a measure of 45 to 75 characters a line (66ch), however wide the window. ---- */
-[data-theme="folio"] .sheet-key, [data-theme="folio"] .book-head .back-to { font-size: var(--fs-caption); }
+[data-theme="folio"] .sheet-key, [data-theme="folio"] .book-head :is(.back-to, .at-place) { font-size: var(--fs-caption); }
 [data-theme="folio"] .folio-sheet :is(.story > h2, .pack > h2) { font: 300 var(--fs-title)/1.1 var(--do); }
 [data-theme="folio"] .story h3 { font: 500 var(--fs-caption)/1.3 var(--do); letter-spacing: .2em; color: var(--dim); }
 [data-theme="folio"] .story p, [data-theme="folio"] .story .none { font: 400 var(--fs-body)/1.55 var(--told); }

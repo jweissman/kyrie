@@ -12,7 +12,8 @@ import { LensPages } from './support/lens-pages';
 // offers no close look that finds nothing, opens over the picture alone with the telling and the place's touches still
 // to hand, and goes away once nothing is left at hand; the wagoner whose thanks would pay two coin is badged, and
 // named with a capital where his page heads; taking leave is drawn whole, not dashed; everyone in the market-place is
-// on the picture, with no likeness set into the telling; the pack is a grid of plates, the one chosen said beside it.
+// on the picture, with no likeness set into the telling; the pack is a grid of plates, the one chosen said beside
+// it, in the menu.
 // Opt in with KYRIE_BROWSER=1.
 class Rest {
   static count(page: Page, selector: string) { return page.locator(selector).count(); }
@@ -76,9 +77,11 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a place at rest, and the pack', () 
     expect([await Rest.count(page, '.portrait.more'), await Rest.count(page, '.told-col img')]).toEqual([0, 0]);
     await d.mode('i');
     expect(await Rest.count(page, '.pack-grid .pack-tile .pack-plate img')).toBeGreaterThan(2);
-    await d.click('.pack-tile >> text=/^A torch$/');
-    expect(await page.locator('.pack-chosen h4').innerText()).toBe('A torch');
-    expect(await Rest.count(page, '.pack-chosen .act')).toBeGreaterThan(0);
+    // A thing carried is chosen from the menu's list of them, its page beside the sheet (SheetMenu, OR-8545).
+    await d.choose('A torch');
+    expect(await page.locator('.sheet-menu .asked').innerText()).toBe('A torch');
+    expect(await page.locator('.pack-tile.chosen .n').innerText()).toBe('A torch');
+    expect(await Rest.count(page, '.sheet-menu .act')).toBeGreaterThan(1);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);

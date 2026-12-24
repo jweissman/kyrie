@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Notebook } from '../../../src/frame/notebook';
 import { Sheet } from '../../../web/reader/sheet';
 import type { Screen } from '../../../src/presentation/screen-types';
+import { QuestionMenu } from '../../../src/frame/question-menu';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › Your notes, your encyclopedia (the
 // owner's play, 1 December, OR-5141: "Notes is incomprehensible. The first action is 'Follow this' but — follow what?
@@ -48,10 +49,16 @@ describe('Interface › Your notes, your encyclopedia', () => {
   });
   it('draws them as the encyclopedia\'s cards, with no row of the page\'s own but the book\'s', () => {
     const notes = Notebook.of(screen()), frame = { screen: screen(), question: { books: { notes } } };
-    const app = { state: { frame, view: 'journal' }, download: () => undefined };
-    const html = renderToStaticMarkup(createElement(Sheet.Journal, { app: app as never, frame: frame as never }));
-    expect(html).toContain('class="journal notes-book"');
-    expect([...html.matchAll(/class="book-card note-card[^"]*"/g)].length).toBe(4);
+    // The heading is read; the cards are the frame's menu's own, each a row of the notes' list (SheetMenu.notes).
+    const app = { state: { frame, view: 'journal' }, menu: QuestionMenu.drawn(frame as never, 'journal', []) };
+    const read = renderToStaticMarkup(createElement(Sheet.Journal, { app: app as never, frame: frame as never }));
+    expect(read).toContain('class="journal notes-book"');
+    expect(read).not.toMatch(/<button|<a /);
+    const cards = renderToStaticMarkup(createElement(Sheet.Cards, { app: app as never, frame: frame as never }));
+    const rows = app.menu.page!.rows.map(r => r.id);
+    expect([...cards.matchAll(/data-choice="(note:[^"]*)"/g)].map(m => m[1]!)).toEqual(rows.slice(0, 4));
+    expect(rows.slice(4)).toEqual(['options', 'sheet:back']);
+    const html = read + cards;
     expect(html).not.toMatch(/Follow this|What you know|Told you, not yet seen/);
   });
 });

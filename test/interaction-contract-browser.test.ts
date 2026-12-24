@@ -16,14 +16,14 @@ interface Control { act: string | null; action: string | null; text: string }
 class Census {
   static readonly presentation = new Set(['lens', 'lens-page', 'back', 'back-to-place', 'back-to-map', 'book', 'mode',
     'close', 'journey', 'map-nearer', 'map-further', 'map-here', 'map-place', 'map-unchoose', 'dismiss',
-    'help', 'sheet', 'tab', 'details', 'unfold', 'explore', 'export', 'title', 'put-away-map', 'consider-aim',
-    // A note of your own encyclopedia opened, its way back, and its place on the map (Notebook, OR-5141).
-    'note', 'note-back', 'chart',
+    'help', 'sheet', 'tab', 'details', 'unfold', 'explore', 'title', 'put-away-map', 'consider-aim',
+    // A note of your own encyclopedia opened (Notebook, OR-5141).
+    'note',
     // A place viewed on the map, and a thing or a riddle's words focused in a lens: attention (OR-62, OR-59); the
     // map's places turned a page (More places…, OR-152), as a lens's are.
     'map-view', 'focus', 'defocus', 'more-places',
     // The page's own instruments, named (test/small/page-controls: OR-94's allowed set).
-    'lens-tile', 'likeness-still', 'way-row', 'ability', 'consider-item', 'change-companion', 'fight-log', 'dice',
+    'lens-tile', 'likeness-still', 'way-row', 'ability', 'change-companion', 'fight-log', 'dice',
     // Leaving the game for how a new one begins (Begin a new life, in the notes), as Back to the title is: the page's
     // own way out, nothing done in the game (the game left is kept until a new one begins: OR-160).
     'anew',

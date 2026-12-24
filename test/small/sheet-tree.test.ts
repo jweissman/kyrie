@@ -7,6 +7,7 @@ import type { Choice, Section } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Battle } from '../../src/battle';
+import { SheetMenu } from '../../src/frame/sheet-menu';
 
 // The fight's hand, the pack and each of the company's own page are nodes of the engine's frame (OR-2062): every row
 // and what it is inside, worked out once by the engine, a client choosing only which folds are open (SheetTree.opened)
@@ -57,8 +58,10 @@ describe('the sheets as nodes of the frame', () => {
     expect(books.pack.sections.length).toBeGreaterThan(0);
     const after = { ...fight, combat: undefined } as Frame;
     expect(QuestionMenu.drawn(after, 'pack', []).sections).toBe(books.pack.sections);
-    expect(QuestionMenu.drawn(after, 'company', [], { member: ilse }).sections).toBe(books.company[ilse]!.sections);
+    // The character is read, its rows the pages of its own menu (SheetMenu, OR-8545), over the same sections.
+    const page = SheetMenu.character(after.screen, books.company[ilse]!.sections, { member: ilse }, books.notes);
+    expect(QuestionMenu.drawn(after, 'company', [], { member: ilse }).page).toEqual(page!);
     // A member the frame has no page for is shown as the first of the company.
-    expect(QuestionMenu.drawn(after, 'company', [], { member: 'nobody' }).sections).toBe(books.company[ilse]!.sections);
+    expect(QuestionMenu.drawn(after, 'company', [], { member: 'nobody' }).page).toEqual(page!);
   });
 });

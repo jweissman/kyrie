@@ -5,7 +5,7 @@ import { Tiny } from '../support/tiny';
 import { Glanced } from '../support/glanced';
 import { Undertakings } from '../../src/presentation/undertakings';
 import { CompanyGoals } from '../../web/reader/company-goals';
-import type { AppState, ReaderApp } from '../../web/reader/reader-app';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { Pursuit } from '../../src/session/pursuit';
 
 // The gold follows the job taken up (OR-7985). On the cold round of 7 December Edith, following "Earn your living",
@@ -65,14 +65,17 @@ describe('a job taken up', () => {
     await t.play('Talk to Holgar', 'for news');
     expect(Undertakings.followed(c)?.id).toBe('standing__living');
   }, 30000);
-  it('can be set aside for any aim held, by the Follow rows the company\'s page draws', async () => {
+  it('can be set aside for any aim held, by the Follow rows of the company\'s menu', async () => {
     const t = await start();
     Pursuit.follow(t.campaign, 'standing__living'); t.look();
     await t.play('Talk to Holgar', 'about the rats in the corn-store', 'Take your leave');
-    const frame = Glanced.of(t.session).frame(), state = { frame, view: 'here', open: [], cursor: 0 } as unknown as AppState;
-    const app = { get state() { return state; } } as unknown as ReaderApp;
-    const page = renderToStaticMarkup(createElement(CompanyGoals.View, { app }));
-    expect(page).toContain('Following Clear the rats out of the corn-store');
-    expect(page).toContain('data-act="follow:standing__living"');
+    const frame = Glanced.of(t.session).frame();
+    const page = renderToStaticMarkup(createElement(CompanyGoals.View, { frame }));
+    expect(page).toMatch(/aim-card followed">Clear the rats out of the corn-store/);
+    // The rows are the frame's menu's, on a page of it (SheetMenu, OR-8545): what is followed is no row to press.
+    const rows = ['aims', 'else>aims'].map(at => QuestionMenu.drawn(frame, 'company', [], { page: at }).page!)
+      .find(p => p.id.endsWith('aims'))!.rows;
+    expect(rows.map(r => r.command)).toContain('follow:standing__living');
+    expect(rows.map(r => r.label)).not.toContainEqual(expect.stringMatching(/^Following/));
   }, 30000);
 });

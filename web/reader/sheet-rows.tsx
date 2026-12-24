@@ -1,0 +1,86 @@
+import type { ReactNode } from 'react';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { SheetPage } from '../../src/frame/sheet-menu';
+import type { ItemRow } from '../../src/presentation/screen-types';
+import type { ReaderApp } from './reader-app';
+import { SheetMenu } from '../../src/frame/sheet-menu';
+import { Typography } from '../../src/presentation/typography';
+import { Act } from './stage/act';
+import { ChoiceRow } from './stage/choice-row';
+import { CardFace } from './card-face';
+import { CardWhole } from './card-whole';
+import { CharacterPage } from './character-page';
+import { PageFrame } from './page-frame';
+
+// A sheet's own rows, drawn by the frame beside what is read (OR-8545; the owner, 13 December: "Menu rows are the
+// frame's alone"): the engine's page of them (SheetMenu, Menu.page), its heading and what it says over its rows, a
+// list the engine hints scrolled within the menu's place with its way back under it; and the company by their faces,
+// the page's rail. Nothing else on a sheet is pressed. Which page is shown is the client's alone (AppState.sheet).
+export class SheetRows {
+  // over: the page's list held up as something else than rows (the notes' cards).
+  static View({ app, over }: { app: ReaderApp; over?: ReactNode }) {
+    const page = app.menu.page;
+    if (!page) { return null; }
+    const at = page.list ?? 0;
+    return <div className="sheet-menu" {...PageFrame.slot('menu')} data-sheet-page={page.id}>
+      {over}
+      {page.id !== '' && app.state.view === 'company' && <SheetRows.Asked app={app} page={page} />}
+      {!over && at > 0 && <ol className="led sheet-list" data-list aria-label={page.ask}>{page.rows.slice(0, at).map(c =>
+        <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>}
+      <ol className="led" aria-label="What can be done">{page.rows.slice(at).map(c =>
+        <SheetRows.Row key={c.id} app={app} choice={c} />)}</ol>
+    </div>;
+  }
+  // What the page is about: a thing carried by its plate, its heading, and what the engine says of it.
+  private static Asked({ app, page }: { app: ReaderApp; page: SheetPage }) {
+    const item = app.state.frame?.screen.items.find(i => i.id === page.of);
+    return <div className="sheet-asked" aria-live="polite">
+      {item?.plate && <SheetRows.Plate item={item} />}
+      <h2 className="asked">{Typography.curl(page.ask)}</h2>
+      {page.says.map(s => <p key={s}>{Typography.curl(s)}</p>)}
+    </div>;
+  }
+  private static Plate({ item }: { item: ItemRow }) {
+    return <span className="asked-plate" aria-hidden="true">{item.plate!.card
+      ? <CardFace.View picture={item.plate!.card} /> : <img src={item.plate!.src} alt="" decoding="async" />}</span>;
+  }
+  private static Row({ app, choice: c }: { app: ReaderApp; choice: Choice }) {
+    return <li><ChoiceRow.Act choice={c} draw={Act.draw(app)} plain="neutral" label={Typography.curl(c.label)}
+      {...c.note ? { aside: Typography.curl(c.note) } : {}} /></li>;
+  }
+  // Who of the company the page is of, chosen by their faces (OR-308, the owner's playtests of 23-24 November: the
+  // roster had taken some 40% of the page to choose among four): a small row of likenesses under the head, the one
+  // shown ringed, each its name beneath it; one with no portrait painted, their initial. It is the page's rail, always
+  // in view: it had scrolled away with the sheet.
+  static Roster({ app }: { app: ReaderApp }) {
+    const rail = app.menu.page?.rail ?? [], party = app.state.frame?.screen.party ?? [];
+    if (!rail.length) { return null; }
+    const here = party.find(p => p.id === app.state.member) ?? party[0];
+    return <nav {...PageFrame.slot('rail')} className="members roster" aria-label="The company">{rail.map(c => {
+      const x = party.find(p => p.id === c.id);
+      return <Act.View key={c.id} choice={c} draw={Act.draw(app)} variant="glyph" said={`${c.label}, ${c.note ?? ''}`}
+        className={`member${c.id === here?.id ? ' here' : ''}`}>
+        {x?.likeness ? <CharacterPage.Likeness frame={x.likeness} className="face" />
+          : <span className="face initial" aria-hidden="true">{c.label.charAt(0)}</span>}
+        <span className="n">{c.label}</span></Act.View>;
+    })}</nav>;
+  }
+  // What a row of a sheet does that is the client's own to do: a page of the sheet turned to, Options over the game
+  // paused, an entry of the encyclopedia opened over it, a card's whole picture. Whether it was one of these.
+  static take(app: ReaderApp, c: Choice): boolean {
+    const page = SheetMenu.turned(c.command), [, kind, at = ''] = /^(read|whole):(.+)$/.exec(c.command ?? '') ?? [];
+    if (page !== undefined) { app.setState({ sheet: page, cursor: 0 }); }
+    else if (c.command === SheetMenu.options.command) { SheetRows.options(app); }
+    else if (kind === 'read') { app.setState({ entry: at }); }
+    else if (kind === 'whole') { SheetRows.whole(app, at); }
+    else { return false; }
+    return true;
+  }
+  // A card carried, its picture over the whole screen (OR-8188).
+  private static whole(app: ReaderApp, id: string) {
+    const item = app.state.frame?.screen.items.find(i => i.id === id);
+    if (item?.plate?.card) { CardWhole.open(item.plate.card, item.name); }
+  }
+  // Options over the game, paused: the sheet put away beneath it, and back to it as it stood.
+  static options(app: ReaderApp) { app.setState({ phase: 'options', optionsAt: undefined, view: 'here', sheet: undefined }); }
+}

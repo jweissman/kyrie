@@ -33,10 +33,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await driver.settle();
         await page.waitForTimeout(3000);
         const before = (await driver.inspect()).place?.id;
-        // Options at the foot of the character's page (the backstage is the character: OR-1492), the game paused, its
+        // Options on the character's page (the backstage is the character: OR-1492), the game paused, its
         // last row back to the game; and the title from the game's own page, by Save and quit (OR-8546).
         await driver.mode('c');
-        await page.click('[data-action="options"]');
+        await driver.choose('Options');
         await page.waitForSelector('[data-mode="options"]', { timeout: 5000 });
         expect(await page.$$eval('.options-page .rows [data-action]', els => els.map(e => e.textContent?.trim()).at(-1)))
           .toBe('Back to the game');

@@ -1,6 +1,7 @@
 /// <reference lib="dom" />
 import type { Page } from 'playwright-core';
 import { MonoBrowser } from '../test/support/mono-browser';
+import type { MonoDriver } from '../test/support/mono-driver';
 import { CharacterCompanies } from '../test/support/character-companies';
 import { PlacePages } from '../test/support/place-pages';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
@@ -17,11 +18,38 @@ export class SheetCharacter {
   static async still(page: Page): Promise<void> {
     await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished)));
   }
+  // The same company on the Spectrum: the statbox over the menu's first page, the list of what they carry, a thing.
+  static async dressed(run: SheetRun, save: string, caption: string, id: string): Promise<void> {
+    const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '?render=spectrum',
+      reduced: run.reduced, deviceScaleFactor: run.size.width === 390 ? 3 : 1 });
+    page.setDefaultTimeout(30000);
+    const cam = SheetWalks.camera(run, page, `character-${id}-spectrum`, d);
+    await cam.step('first', `The character on the Spectrum, ${caption}`, async () => {
+      await page.waitForFunction(() => 'kyrieMono' in window);
+      await page.evaluate(`window.kyrieMono.resume(${JSON.stringify(save)})`);
+      await page.waitForSelector('.zx-rows [data-row]', { timeout: 120000 });
+      await d.key('c');
+    });
+    await cam.step('carries', `The character on the Spectrum, ${caption}: what they carry`, async () => {
+      await d.key('c'); await d.key('i');
+    });
+    await cam.step('thing', `The character on the Spectrum, ${caption}: one thing of it`, () => d.key('Enter'));
+    await page.close();
+  }
+  // The frame's menu beside it (SheetMenu, OR-8545): what they carry, one thing of it, and an act read.
+  static async menu(cam: ReturnType<typeof SheetWalks.camera>, d: MonoDriver, caption: string): Promise<void> {
+    await cam.step('menu-carries', `The character, ${caption}: the list of what they carry`,
+      () => d.pick(c => c.id === 'carries', 'what they carry'));
+    await cam.step('menu-thing', `The character, ${caption}: one thing of it`,
+      () => d.click('.sheet-list .choice-row >> nth=1'));
+    await cam.step('menu-back', `The character, ${caption}: back at the first page`, async () => {
+      await d.key('Escape'); await d.key('Escape');
+    });
+  }
   static async walk(run: SheetRun): Promise<void> {
     for (const company of CharacterCompanies.all) {
       const text = await CharacterCompanies.save(company);
-      const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '',
-        reduced: run.reduced });
+      const { page, driver: d } = await MonoBrowser.page(run.browser, run.size, { site: run.site, query: '', reduced: run.reduced });
       page.setDefaultTimeout(30000);
       const cam = SheetWalks.camera(run, page, `character-${company.id}`, d);
       await cam.step('rests', `At rest, ${company.caption}`, async () => {
@@ -65,7 +93,9 @@ export class SheetCharacter {
         await d.settle();
       });
       await page.evaluate(() => document.querySelectorAll('.folio-leaf, .book-page').forEach(e => { e.scrollTop = 0; }));
-      const faces = page.locator('.character .members.roster > .act');
+      await SheetCharacter.menu(cam, d, company.caption);
+      await SheetCharacter.dressed(run, text, company.caption, company.id);
+      const faces = page.locator('.members.roster > .act');
       for (let i = 1; i < await faces.count(); i++) {
         await cam.step(`member-${i + 1}`, `The character, ${company.caption}: the ${['', 'second', 'third', 'fourth',
           'fifth'][i]} of them`, async () => {
