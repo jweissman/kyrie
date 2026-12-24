@@ -25,6 +25,15 @@ const town = `
   Company party "You" of 1 at green.
   Goal paid(party).`;
 const start = async () => (await Tiny.start(town, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+// The clerk out on a bridge past the town, the aim's place the gatehouse on it, which no way the company knows goes up
+// to: at Wrayford every new street had led back to the bridge's end, eleven times in a cleric's last thirty moves.
+const bridge = town.replace('  Passage forgedoor', `  Place bridge "Glenwatch Bridge" is settlement at 1, 0.
+  Place end "the bridge end" is room within bridge at 0, 0 outdoors.
+  Passage causeway "the causeway" is road between green and end taking 10 minutes.
+  Passage forgedoor`).replace('Person clerk "the clerk" at green', 'Person clerk "the clerk" at end').replace('toward clerk', 'toward house')
+  .replace('  Passage causeway', `  Place house "the gatehouse" is building within bridge.
+  Place leads "the gatehouse leads" is room within house at 1, 0 outdoors.
+  Passage causeway`);
 describe('an aim that has come to a stop', () => {
   it('is not led back to where it stopped, and says so', async () => {
     const t = await start();
@@ -43,5 +52,11 @@ describe('an aim that has come to a stop', () => {
     await t.perform('go(t__forgedoor,t__forge)');
     await t.play('Ask the smith about iron');
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__green']);
+  });
+  it('is not led back to for a place in it that no known way comes to, by a walk or a journey', async () => {
+    const t = (await Tiny.start(bridge, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    for (const go of ['causeway,t__end', 'causeway,t__green', 'storedoor,t__store']) { await t.perform(`go(t__${go})`); }
+    expect(t.screen.destinations?.map(d => [d.id, d.stops?.at(-1)])).toEqual([['t__bridge', 't__end']]);
+    expect(t.gold.map(a => a.label)).toEqual([]);
   });
 });
