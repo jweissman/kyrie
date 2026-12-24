@@ -14,7 +14,8 @@ describe('the reference opening, alone', () => {
     // Into the old woods by a way whose name says so already is said once.
     const woods = labels.filter(l => /old woods/.test(l));
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
-    expect(woods).toEqual(['Into the old woods above Streamhold']);
+    // And again: an hour's exploring in them is another thing to do there than going in (OR-8560).
+    expect(woods).toEqual(['Explore the old woods above Streamhold', 'Into the old woods above Streamhold']);
   }, 30000);
   it('says what walking on from the wagoner is: leaving him to it, not only leaving', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna']));

@@ -24,8 +24,9 @@ Module world_exploring "What an hour off the tracks turns up" {
   Query soonerFound(a: group, w: place, x: entity) means (placeNext(a, w, ?found) and exploreTurn(?found) < exploreTurn(x))
     or (someoneNext(a, w, ?met) and exploreTurn(?met) < exploreTurn(x)).
   // Holds while the hour lasts (an act's own writes come after its time): the company goes in under the trees as it
-  // begins, and what is come on comes at the end of it. A place says for itself that it is come to, and teaches its
-  // way (`Rule … when comesTo(party, <the way>) says … teaches <the way> { Assert at(party, <it>). }`).
+  // begins, and what is come on comes at the end of it. A place says for itself that it is come to, and teaches its way
+  // (`Rule … when exploring(party, <the wild>) and comesTo(party, <the way>) says … teaches <the way> { … }`). Each rule
+  // here asks first whether anyone is exploring, and is passed over while nobody is.
   Relation exploring(group, place) private. Measure exploreDue(group) private. Relation explored(group, place) private.
   Rule exploring_begun when exploring(?a, ?w) and at(?a, ?s) and exploredFrom(?s, ?o, ?w)
     and exploreDue(?a) < watch(clock) {
@@ -42,7 +43,8 @@ Module world_exploring "What an hour off the tracks turns up" {
     On success { Assert explored(actor, wilds). }
   }
   // One hour, one find: whichever comes ends the exploring.
-  Rule explored_with when hourGone(?a, ?w) and someoneNext(?a, ?w, ?g) and not soonerFound(?a, ?w, ?g) and at(?a, ?p) {
+  Rule explored_with when exploring(?a, ?w) and hourGone(?a, ?w) and at(?a, ?p) and someoneNext(?a, ?w, ?g)
+    and not soonerFound(?a, ?w, ?g) {
     Retract exploring(?a, ?w). Assert crossesPath(?g, ?p).
   }
   Goal false.

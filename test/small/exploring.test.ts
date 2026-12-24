@@ -33,6 +33,8 @@ const country = `
   Rule glade_come when comesTo(party, gladefact) says "You come to {glade}." teaches gladefact { Retract exploring(party, wood). Assert at(party, glade). }
   Rule hollow_come when comesTo(party, hollowfact) says "You come to {hollow}." teaches hollowfact { Retract exploring(party, wood). Assert at(party, hollow). }
   Person pedlar "a pedlar" at elsewhere { Role "with a pack". Peaceable. }
+  Topic pedlar_news with pedlar "Ask what is on the road" when true { Says "'Mud,' says the pedlar.". On discuss { Assert knows(actor, mud). } }
+  Entity mud: fact "The road is mud.".
   Rule pedlar_comes when crossesPath(pedlar, ?p) and at(pedlar, elsewhere) says "A pedlar comes by." { Assert at(pedlar, ?p). }
   Person wolves "two wolves" at elsewhere { Role "lean and grey". Species wolf. Numbers 2. Temperament territorial. Lair elsewhere. }
   Rule wolves_come when crossesPath(wolves, ?p) and at(wolves, elsewhere) says "Two wolves stop on the rise." { Assert at(wolves, ?p). }
@@ -56,8 +58,10 @@ describe('exploring', () => {
     await t.play(explore);
     expect(t.where()).toBe('t__glade');
     // What goes about there and is a danger is not come on by one alone at a first level.
-    await t.play(explore);
+    await t.perform(t.journey.choices().find(c => c.label === explore)!.command);
     expect([t.where('t__pedlar'), t.where('t__wolves')]).toEqual(['t__glade', 't__elsewhere']);
+    // Whoever is come on leads the page, before the ways on.
+    expect(t.glance.offer!.primary[0]?.label).toBe('Talk to a pedlar');
     await t.play(explore);
     expect(t.where()).toBe('t__hollow');
     expect(t.journey.offers(explore)).toBe(false);

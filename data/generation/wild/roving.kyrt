@@ -8,8 +8,8 @@
 // empty"; most stretches hold nothing, by design, and nothing came to them). Not more monsters: of the options, one is
 // a danger, written only for a rover that keeps away from the roads and the towns, and it warns first.
 //
-// One of the first town's wild comes on the hour's exploring that crosses its path instead (crossesPath: data/rules/
-// exploring.kyr; RegionExplore).
+// {met} is how it comes: over the stretches it roams, on the watch's die ({odds}); or, in the first town's wild, by the
+// hour's exploring that crosses its path, and no die (crossesPath: data/rules/exploring.kyr; RegionExplore).
 //
 // {r} is the rover's id; {home} the stretch it starts in; {folk} the country's people; {town} the nearest town's
 // name; {he}, {his}, {him} whoever it is. An option with a ">> lead" line names a site beyond, as a meeting's does:
@@ -27,7 +27,7 @@
   Person {r} "a pedlar" at {home} {
     Role "with a pack on a frame and a staff, walking the drove-ways between the farms". Ancestry {folk}. Background laborer. Peaceable. Pronouns {he}. Manner cheerful.
   }
-  Rule {r}_comes when at(party, ?p) and (roams({r}, ?p) and fortune({r}, ?p) <= 15 or crossesPath({r}, ?p)) and not roved({r}) and not dark() and able({r})
+  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 15 and able({r})
     says "A pedlar is coming the other way along the sheep-track, bent under a pack on a frame, and lifts {his} staff to you from a long way off." {
     Assert at({r}, ?p). Assert roved({r}).
   }
@@ -46,7 +46,7 @@
   Person {r} "a shepherd" at {home} {
     Role "with a crook and a young dog at heel, looking about as if for something lost". Ancestry {folk}. Background herdsman. Peaceable. Pronouns {he}. Manner stoic.
   }
-  Rule {r}_comes when at(party, ?p) and (roams({r}, ?p) and fortune({r}, ?p) <= 15 or crossesPath({r}, ?p)) and not roved({r}) and not dark() and able({r})
+  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 15 and able({r})
     says "A whistle, and a young dog comes bounding at you through the grass and stops short, and behind it a shepherd, crook in hand, who calls it off and looks you over." {
     Assert at({r}, ?p). Assert roved({r}).
   }
@@ -69,7 +69,7 @@
     Warns "The two wolves stop on a rise and watch you, heads low. The nearer lifts its lip. They will not come closer if you go on your way.".
   }
   Initially Set encounterXp({r}) to 40.
-  Rule {r}_comes when at(party, ?p) and (roams({r}, ?p) and fortune({r}, ?p) <= 10 or crossesPath({r}, ?p)) and not roved({r}) and not dark() and able({r})
+  Rule {r}_comes when at(party, ?p) and {!met}({r}, ?p) and not roved({r}) and not dark() and {!odds} <= 10 and able({r})
     says "Two grey wolves keep pace with you a long stone's throw off, now in sight and now gone." {
     Assert at({r}, ?p). Assert roved({r}).
   }
