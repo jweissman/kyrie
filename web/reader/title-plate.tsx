@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react';
 import { Identity } from '../../src/presentation/identity';
 import { Figures } from './creation/figures';
 
@@ -17,7 +16,7 @@ export class TitlePlate {
   static readonly corner = { w: 104, h: 42, x: 20, y: 34 } as const;
   static View({ game, line, edition }: { game: string; line?: string; edition?: readonly [string, string] }) {
     const { w, h, figure, x, y } = TitlePlate.plate, name = `${game.toLowerCase()}.`, scale = figure / 64;
-    return <header className="title-plate" style={{ '--fit': TitlePlate.fit(name) } as CSSProperties}>
+    return <header className="title-plate">
       <svg className="plate" viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
         <defs><clipPath id="plate-rays"><path clipRule="evenodd" d={TitlePlate.field()} /></clipPath></defs>
         <rect className="paper" width={w} height={h} />
@@ -27,13 +26,13 @@ export class TitlePlate {
         {edition && <><text className="edition" x={TitlePlate.corner.x} y={TitlePlate.corner.y}>{edition[0]}</text>
           <text className="edition" x={w - TitlePlate.corner.x} y={TitlePlate.corner.y} textAnchor="end">{edition[1]}</text></>}
       </svg>
-      <h1 className="mark" aria-label={Identity.spoken(game)}><span>{name}</span></h1>
+      <h1 className="mark" aria-label={Identity.spoken(game)}><span style={{ fontSize: TitlePlate.fit(name) }}>{name}</span></h1>
       {line && <p className="title-line">{line}</p>}
     </header>;
   }
   // How much of the plate's own size of letter a name is set at: a name longer than the game's is set smaller, so that
   // no name asked for (?name=) runs past the plate.
-  static fit(name: string): number { return +Math.min(1, Identity.game.length / (name.length - 1)).toFixed(3); }
+  static fit(name: string): string { return `${Math.floor(Math.min(1, Identity.game.length / (name.length - 1)) * 100)}%`; }
   // The rays, one path: each from the edge of the clear middle to past the plate's furthest corner.
   static rays(): string {
     const { w, x, y, clear, rays } = TitlePlate.plate;

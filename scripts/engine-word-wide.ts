@@ -46,7 +46,6 @@ export class EngineWordWide {
     ['src/presentation/held-lead.ts', /startsWith\(`\$\{said\}/, 'shaping'],
     ['src/presentation/held-lead.ts', /\[a-z0-9_\]/, 'command-grammar'],
     ['src/presentation/home.ts', /\[\^\)\]/, 'command-grammar'],
-    ['src/presentation/identity.ts', /LAMPS/, 'catalog-words'],
     ['src/presentation/item-known.ts', /lit\$/, 'kind-by-name'],
     ['src/presentation/item-known.ts', /enem/, 'catalog-words'],
     ['src/presentation/item-uses.ts', /enem/, 'catalog-words'],

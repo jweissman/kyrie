@@ -101,7 +101,7 @@ html, body { overflow: hidden; }
 .title-plate .rays { fill: none; stroke: var(--deep-top); stroke-width: .7; opacity: .6; }
 .title-plate .ink { color: var(--deep-top); }
 .title-plate .edition { font: 600 19px/1 var(--do); letter-spacing: .14em; text-transform: uppercase; fill: var(--deep-top); }
-.title-plate .mark { margin: .1em 0 0; font: 400 calc(var(--title-w) * .186 * var(--fit, 1))/1 var(--told); letter-spacing: -.02em;
+.title-plate .mark { margin: .1em 0 0; font: 400 calc(var(--title-w) * .186)/1 var(--told); letter-spacing: -.02em;
   color: var(--ivory); text-align: center; white-space: nowrap; }
 .title-plate .title-line { position: absolute; top: 0; right: calc(100% + 12px); margin: 0; writing-mode: vertical-rl;
   font: 500 max(12px, calc(var(--title-w) * .0175))/1 var(--do); letter-spacing: .3em; text-transform: uppercase;

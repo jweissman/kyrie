@@ -1,7 +1,9 @@
-import { watch, type FSWatcher } from 'node:fs';
+import { existsSync, watch, type FSWatcher } from 'node:fs';
 import { mkdir, mkdtemp, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { AtomicFile } from './atomic-file';
+import { LookbookRows } from './lookbook-rows';
 import { LookbookSite } from './lookbook-site';
 import { SiteBuild } from './site-build';
 
@@ -9,13 +11,14 @@ import { SiteBuild } from './site-build';
 // December: "it would be nice to have a hot-reloadable lookbook!", OR-11137): served from the checkout, its
 // stylesheets the files themselves. A stylesheet saved is taken up where it is, nothing reloaded; a component saved is
 // built again and the frames drawn again, the page itself and where it is scrolled to left as they are. The rows are
-// those kept (web/lookbook/rows.generated.json): `bin/kyrie lookbook` makes them again from the engine.
+// those kept (web/lookbook/rows.generated.json), made first where the checkout has none yet; `bin/kyrie lookbook` makes
+// them again from the engine.
 export type Saved = 'css' | 'page';
 export class LookbookWatch {
   static readonly port = 8090;
   private readonly told = new Set<ReadableStreamDefaultController<string>>();
   private pending?: ReturnType<typeof setTimeout>;
-  private constructor(private readonly site: string) {}
+  private constructor(private readonly site: string, private readonly build: (out: string) => Promise<void>) {}
   static async main(args: string[]): Promise<void> {
     const live = await LookbookWatch.of(), at = args.indexOf('--port');
     const server = Bun.serve({ port: at >= 0 ? Number(args[at + 1]) : LookbookWatch.port, idleTimeout: 0,
@@ -24,7 +27,7 @@ export class LookbookWatch {
     console.log(`The lookbook, live: http://localhost:${server.port}/lookbook/index.html`);
   }
   // Its small site: the game's faces, paintings and stylesheets linked to, never copied, and the lookbook built.
-  static async of(): Promise<LookbookWatch> {
+  static async of(build: (out: string) => Promise<void> = LookbookWatch.built): Promise<LookbookWatch> {
     const site = await mkdtemp(join(tmpdir(), 'kyrie-lookbook-live-')), out = join(site, 'lookbook');
     await mkdir(out);
     for (const file of [...SiteBuild.sheets, 'fonts', 'paintings']) {
@@ -32,8 +35,14 @@ export class LookbookWatch {
     }
     await symlink(join(SiteBuild.root, 'web/lookbook/lookbook.css'), join(out, 'lookbook.css'));
     await LookbookSite.pages(out);
+    await build(out);
+    return new LookbookWatch(site, build);
+  }
+  // Its frames' script, with the rows made first where the checkout has none kept.
+  private static async built(out: string): Promise<void> {
+    const rows = join(SiteBuild.root, LookbookRows.file);
+    if (!existsSync(rows)) { await AtomicFile.write(rows, LookbookRows.text(await LookbookRows.make())); }
     await LookbookSite.bundle(out);
-    return new LookbookWatch(site);
   }
   // What a file saved asks of the page: its styles taken up, or its frames drawn again; nothing for any other.
   static saved(file: string): Saved | undefined {
@@ -51,7 +60,7 @@ export class LookbookWatch {
   async take(what: Saved, file: string): Promise<void> {
     const started = performance.now();
     if (what === 'page') {
-      try { await LookbookSite.bundle(join(this.site, 'lookbook')); } catch (error) {
+      try { await this.build(join(this.site, 'lookbook')); } catch (error) {
         console.log(`${file}: not built; the page keeps the last build. ${String(error)}`);
         return;
       }
