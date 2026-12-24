@@ -1155,7 +1155,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The tinker's daughter says her father carries a lockwrights' ledger. The ledger is not here. She does not know whether he will return.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the tinker's daughter why she was left behind" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "The lock clicks open. 'He'll be back at harvest, with the lockwrights' ledger on his cart. One coin.'".
+    Says "The lock in her lap clicks open. 'He'll be back at harvest, with the lockwrights' ledger on his cart. One coin.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
   }
 // Who is on the green is drawn by how the company's life began, where the life has its own people (the difference
