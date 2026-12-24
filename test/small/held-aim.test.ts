@@ -39,6 +39,19 @@ describe('an aim of elsewhere, in an adventure', () => {
     const four = [acts[1]!, acts[2]!, act('a', 'asked', 3), act('b', 'sign', 3)];
     expect(rows(HeldActs.with({ acts: four, pull, before: HeldActs.bare })).indexOf(pull.choice)).toBe(3);
   });
+  it('beside an aim that waits, takes no way it leads by off the page where that is all there is', () => {
+    const way = (to: string, why: Promoted['why'] = 'held') => ({ ...act(`exit:${to}`, why, 3), exit: `exit:${to}` });
+    const offered = { ...pull, choice: 'follow:rescue', aim: 'rescue' } as Promoted, green = way('green');
+    const screen = (followed: boolean) => ({ aims: [{ id: 'rescue', places: ['green'] },
+      { id: 'tower', ...followed ? { followed: true } : {} }] }) as unknown as Parameters<typeof HeldActs.with>[1];
+    const held = (its: Promoted[], followed: boolean) =>
+      rows(HeldActs.with({ acts: its, pull: offered, before: HeldActs.idle }, screen(followed)));
+    expect(held([green], true)).toEqual(['follow:rescue', 'exit:green']);
+    expect(held([way('hill'), green], true)).toEqual(['exit:hill', 'follow:rescue']);
+    expect(held([green], false)).toEqual(['follow:rescue']);
+    // And comes before a way led only as the way on to what has not been.
+    expect(held([way('hill', 'onward')], true)).toEqual(['follow:rescue', 'exit:hill']);
+  });
   it('has the way toward it behind the way on too, and a way within the adventure where it was', () => {
     const way = (to: string, why: Promoted['why']) => act(`exit:${to}`, why, 1);
     const shop = way('region__s1_shop', 'held'), on = way('pwray__road', 'deeper'), hall = way('pwray__hall', 'held');
