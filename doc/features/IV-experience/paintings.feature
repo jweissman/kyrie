@@ -420,3 +420,20 @@ Feature: Paintings and portraits
       nothing flashes a colour (test/small/no-flash); the weather a field reads where the outside is seen (paintings
       answer the weather)
     When: M22-gamma, Game
+
+  @OR-10940 @P2 @requirement
+  Scenario: Whoever a painted sitter fits is drawn as one, and no two people of a town share a sitter
+    Wanted: The 31 sitters of assets/sittings brought into the corpus with what each shows, and chosen first for a
+      person whose calling, sex and age they fit; the old masters for everyone else; never a face against the words
+      said of them | the owner, 28 December (asks/2026-12-28-sittings-illustrations.md; DR-379)
+    How: the corpus's own way in (seen.json, the registry, the page's copies) and its one choice of a likeness; a
+      person already painted in a life keeps their face; looked at on the talk page in both sizes
+    Status: open (28 Dec)
+
+  @OR-10941 @P2 @requirement
+  Scenario: The books' chapters are opened by plates in the books' own look
+    Wanted: The six illustrations of assets/illustrations made into plates that belong on parchment, each at the head of
+      the one chapter it shows | the owner, 28 December (asks/2026-12-28-sittings-illustrations.md; DR-379)
+    How: a script from the original to the plate, so that another picture is made the same way; treatments tried side by
+      side and one chosen by looking; the words' contrast and the page's weight held
+    Status: open (28 Dec)
