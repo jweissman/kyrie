@@ -1,13 +1,6 @@
-import type { CampaignView } from '../campaign-view';
-import { EntityIndex, Spatial } from 'kyr-lang';
+import type { AimWays } from './aim-stand';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
-import type { AimLead } from './aim-lead';
-import { CompanyRecall } from './company-recall';
-import { Guarded } from './guarded';
-import { KnownWays } from './known-ways';
-import { SiteOutsides } from './site-outsides';
-import { VisitedPlaces } from './visited-places';
 
 // The gold over ground the company has walked goes as far along the known way as one row here goes, as a way that
 // leads on to the unseen does (LeadsOn): the walk about the town, which passes only through places it has been. Home
@@ -20,15 +13,14 @@ import { VisitedPlaces } from './visited-places';
 export class AimStride {
   // The walk that goes furthest along the way to the lead's step, past where this row goes; none where the row is the
   // furthest there is.
-  static of(campaign: CampaignView, screen: Screen, at: { lead: AimLead; step: Pick<Candidate, 'exit' | 'choice'>;
+  static of(screen: Screen, ways: AimWays, at: { step: Pick<Candidate, 'exit' | 'choice'>;
     cands: readonly Candidate[]; grave: readonly string[] }): Candidate | undefined {
     const around = screen.around ?? [], to = this.to(screen, at.step);
-    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party');
-    if (!to || !around.length || !been.has(to)) { return undefined; }
-    const on = this.way(campaign, screen.place.id, at.lead), from = on.indexOf(to);
+    if (!to || !around.length || !ways.been(to)) { return undefined; }
+    const on = ways.from(screen.place.id), from = on.indexOf(to);
     if (from < 0) { return undefined; }
-    const walks = new Map(around.filter(d => !d.descent && !d.crosses && d.stops?.every(id => been.has(id)
-      && !Guarded.fallOn(campaign, id))).map(d => [d.id, `travel:${d.id}`]));
+    const walks = new Map(around.filter(d => !d.descent && !d.crosses && d.stops?.every(id => ways.been(id)
+      && !ways.falls(id))).map(d => [d.id, `travel:${d.id}`]));
     for (const place of on.slice(from + 1).reverse()) {
       const walk = at.cands.find(c => c.choice === walks.get(place) && !c.held && !c.barred
         && !c.marks.some(m => at.grave.includes(m.kind)));
@@ -42,29 +34,5 @@ export class AimStride {
   static to(screen: Screen, row: Pick<Candidate, 'exit' | 'choice'>): string | undefined {
     const journey = [...screen.around ?? [], ...screen.destinations ?? []].find(d => row.choice === `travel:${d.id}`);
     return screen.exits.find(e => e.id === row.exit)?.destination.id ?? journey?.stops?.at(-1) ?? journey?.id;
-  }
-  // The places on the known way to the lead's step, the first first: where the company knows it to be, or, where no way
-  // it knows comes there, into the site it is a room of (AimLeading.mouth), or as near as the building or settlement
-  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
-  static way(campaign: CampaignView, here: string, lead: AimLead): string[] {
-    const byId = EntityIndex.of(campaign.module.entities).byId;
-    const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
-    const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
-    const known = this.known(campaign, here, id => [...step].some(s => KnownWays.within(byId, id, s)));
-    if (known.length || sites.has(SiteOutsides.siteOf(byId, here) ?? '')) { return known; }
-    if (sites.size) { return this.known(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '')); }
-    for (const whole of [...step].flatMap(id => Spatial.ancestry(byId, id).slice(1))) {
-      if (!whole.space || !this.held.has(whole.space.kind)) { continue; }
-      if (KnownWays.within(byId, here, whole.id)) { return []; }
-      const near = this.known(campaign, here, id => KnownWays.within(byId, id, whole.id));
-      if (near.length) { return near; }
-    }
-    return [];
-  }
-  private static readonly held = new Set<string>(['building', 'settlement']);
-  private static known(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
-    const way = KnownWays.way(campaign, here, to, { able: true, clear: true })
-      ?? KnownWays.way(campaign, here, to, { able: true });
-    return way?.legs.map(l => l.to) ?? [];
   }
 }

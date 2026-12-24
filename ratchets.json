@@ -152,8 +152,6 @@
   "knowledge-door.[\"src/presentation/action-feedback.ts\",\"world\"]": {"direction":"min","value":5},
   "knowledge-door.[\"src/presentation/aim-aside.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/aim-aside.ts\",\"world\"]": {"direction":"min","value":1},
-  "knowledge-door.[\"src/presentation/aim-continuity.ts\",\"facts\"]": {"direction":"min","value":2},
-  "knowledge-door.[\"src/presentation/aim-continuity.ts\",\"world\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/aim-lead.ts\",\"facts\"]": {"direction":"min","value":1},
   "knowledge-door.[\"src/presentation/aim-lead.ts\",\"world\"]": {"direction":"min","value":2},
   "knowledge-door.[\"src/presentation/aim-leads.ts\",\"facts\"]": {"direction":"min","value":6},

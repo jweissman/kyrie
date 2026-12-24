@@ -1,5 +1,6 @@
 import type { AimLead } from './aim-lead';
 import type { Stand } from './stand';
+import type { Stop } from './led-again';
 
 // What stands in the aim's way, by kind: a keeper met beyond the company on its way (guard), its place shut to the
 // company (shut), its end across the hex held by what is beyond it (far) or its site spent (spent), someone here who
@@ -14,6 +15,18 @@ export interface Standing {
   // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
   within: boolean; deeper: string;
 }
+// The ways toward the lead's step as the company knows them, for the gold that goes along them (AimStride) and the
+// stops on them (AimStops).
+export interface AimWays {
+  // The places on the known way from one place to the step, the first first (AimLeading.along).
+  from(place: string): readonly string[];
+  been(place: string): boolean;
+  // Whether a band there would fall on the company, met already or not (Guarded.fallOn).
+  falls(place: string): boolean;
+  // What the page said where the aim came to a stop, nothing but walking done since (LedAgain.stopped).
+  stopped(place: string): Stop | undefined;
+  readonly byId: ReadonlyMap<string, { name: string }>;
+}
 // The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make
 // Stand the authoritative read model and AimContinuity a much smaller projection policy"): its lead, and what stands
 // in its way, each read from the world by AimAside (standing), never from the page's rows; read once a glance, each
@@ -21,7 +34,7 @@ export interface Standing {
 // from these.
 export class AimStand {
   private readonly kept = new Map<keyof Standing, unknown>();
-  constructor(readonly stand: Stand, readonly lead: AimLead,
+  constructor(readonly stand: Stand, readonly lead: AimLead, readonly ways: AimWays,
     private readonly reads: (kind: keyof Standing, stand: Stand, lead: AimLead) => Standing[keyof Standing]) {}
   get guard(): Standing['guard'] { return this.read('guard'); }
   get shut(): Standing['shut'] { return this.read('shut'); }

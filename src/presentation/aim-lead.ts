@@ -389,6 +389,30 @@ export class AimLeading {
   static way(campaign: CampaignView, from: string, to: string): string[] {
     return KnownWays.places(campaign, from, to, { barred: true });
   }
+  // The places on the known way to the lead's step, the first first: where the company knows it to be, or, where no way
+  // it knows comes there, into the site it is a room of (mouth), or as near as the building or settlement
+  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
+  static along(campaign: CampaignView, lead: AimLead, here: string): string[] {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
+    const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
+    const known = this.gone(campaign, here, id => [...step].some(s => KnownWays.within(byId, id, s)));
+    if (known.length || sites.has(SiteOutsides.siteOf(byId, here) ?? '')) { return known; }
+    if (sites.size) { return this.gone(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '')); }
+    for (const whole of [...step].flatMap(id => Spatial.ancestry(byId, id).slice(1))) {
+      if (!whole.space || !this.wholes.has(whole.space.kind)) { continue; }
+      if (KnownWays.within(byId, here, whole.id)) { return []; }
+      const near = this.gone(campaign, here, id => KnownWays.within(byId, id, whole.id));
+      if (near.length) { return near; }
+    }
+    return [];
+  }
+  private static readonly wholes = new Set<string>(['building', 'settlement']);
+  private static gone(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
+    const way = KnownWays.way(campaign, here, to, { able: true, clear: true })
+      ?? KnownWays.way(campaign, here, to, { able: true });
+    return way?.legs.map(l => l.to) ?? [];
+  }
   // Toward a place in a site by the ways known: there, where they go there; else as far as they go into that site, to
   // the nearest room of it the company knows of and has not been in (the well-room beyond the hall, from the porch):
   // the room the aim waits on is said, never the way to it through rooms not yet seen.
