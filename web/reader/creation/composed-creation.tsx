@@ -59,7 +59,7 @@ export class ComposedCreation {
           action={e.act === 'set-out' ? 'start' : e.act} label={e.label} {...e.glyph ? {} : { words: true }}
           go={app.opening.edge.bind(app.opening, e.act)} />)}
       </nav>,
-      over: <Signature.View app={app} likeness={!step || step.write !== undefined} passed={step ? ids.slice(0, i) : ids} /> };
+      over: <Signature.View app={app} likeness={ids.slice(0, step ? i + 1 : undefined).includes('name')} passed={step ? ids.slice(0, i) : ids} /> };
     // One page from the first step to setting out, never keyed by its step: a step's change is the same page with its
     // words changed, its root the node it was (FM-01: the page had been made again at every choice, and faded up).
     return <ComposedCreation.Step app={app} step={step} onward={next} frame={frame} />;

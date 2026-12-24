@@ -48,7 +48,7 @@ export class CreationReview {
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     standing: 'Standing',
     calling: 'Calling', specialty: 'Way', learn: 'First spells', before: 'Before this', trade: 'Trade',
-    perk: 'Sets you apart', card: 'Carries', name: 'Name' };
+    perk: 'Perk', card: 'Carries', name: 'Name' };
   static review(steps: CreationStep[], name?: string): Reviewed[] {
     return steps.flatMap(step => {
       const value = step.chosen ?? step.drawn;

@@ -51,14 +51,14 @@ export class CreationPortrait {
   // The making's phases (the owner, 29 November: "let's make sure we do work out phases so we can show steps of
   // creation"), each the steps it gathers in the order they are asked: who one is (how one presents, the people, the
   // stars), the standing born to (a phase of its own: the owner, 29 November, evening), the calling (its way, its
-  // first spells), the life before (its trade, and what sets one apart, which it gave), and the name. A step of no
+  // first spells), the life before and its trade, the name, and the perk. A step of no
   // phase stands as a phase of its own, by its review's head.
   static readonly phases: { id: string; label: string; steps: CreationStepId[] }[] = [
     { id: 'who', label: 'Who', steps: ['presenting', 'you', 'sign'] },
     { id: 'standing', label: 'Standing', steps: ['standing'] },
     { id: 'calling', label: 'Calling', steps: ['calling', 'specialty', 'learn'] },
-    { id: 'before', label: 'Before', steps: ['before', 'trade', 'perk'] },
-    { id: 'name', label: 'Name', steps: ['name'] }];
+    { id: 'before', label: 'Before', steps: ['before', 'trade'] },
+    { id: 'name', label: 'Name', steps: ['name'] }, { id: 'perk', label: 'Perk', steps: ['perk'] }];
   private static named(id: string): string {
     return CreationPortrait.phases.find(p => p.id === id)?.label ?? CreationReview.heads[id as CreationStepId] ?? id;
   }

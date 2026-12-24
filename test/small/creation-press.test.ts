@@ -28,8 +28,9 @@ describe('the press each choice of creation is taken by', () => {
     const steps = e.state().steps;
     const held = steps.filter(s => s.press?.kind === 'hold').map(s => s.id);
     // The first spells and the name held too since OR-2228 (a spell itself still taken or let go at a press), and how
-    // one presents, the one step a press takes, asked first: the making teaches its grammar in turn.
-    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'learn', 'before', 'perk', 'name']);
+    // one presents, the one step a press takes, asked first: the making teaches its grammar in turn. The perk last of
+    // all since DR-383, after the name.
+    expect(held).toEqual(['you', 'sign', 'calling', 'specialty', 'learn', 'before', 'name', 'perk']);
     expect(steps.filter(s => !s.press).map(s => s.id)).toEqual(['presenting']);
     expect(steps[0]!.how).toBe('Press one to choose it.');
     const you = steps.find(s => s.id === 'you')!;
@@ -57,7 +58,9 @@ describe('the press each choice of creation is taken by', () => {
       { step: 'you', head: 'Ancestry', name: 'Elf' }, { step: 'sign', head: 'Born under', name: 'The Fox' },
       // The calling with its figure, where the sheet has one (OR-2512).
       { step: 'calling', head: 'Calling', name: 'Warrior', figure: { sheet: 'callings', at: 2, of: 7 } }]);
-    expect(review.at(-1)).toEqual({ step: 'name', head: 'Name', name: e.state().member.name! });
+    expect(review.at(-2)).toEqual({ step: 'name', head: 'Name', name: e.state().member.name! });
+    // And the perk a life not asked is given, said there to be changed (OR-153).
+    expect(review.at(-1)).toMatchObject({ step: 'perk', head: 'Perk' });
     e.choose('to', 'sign');
     expect([e.state().at, e.state().on]).toEqual(['sign', 'go']);
     e.choose('sign', 'sign_swan');

@@ -18,18 +18,20 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'stages', names)],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'] } };
+  offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'] } };
 const made = () => { const e = new EngineCreation(); e.begun(core, { campaign: 'generated', seed: 'stages' }); return e; };
 describe('Interface › Creation\'s stages and the life made', () => {
   it('says the making\'s stages, setting out last, the done ones reached back to from the rail', () => {
     const e = made();
     e.choose('presenting', 'he'); e.choose('sign', 'sign_fox');
     const stages = e.state().stages;
-    // Its phases (OR-2480): who one is, the calling, the name, and setting out last; each step asked in one of them.
-    expect(stages.map(s => s.id)).toEqual(['who', 'calling', 'name', 'go']);
+    // Its phases (OR-2480): who one is, the calling, the name, the perk, and setting out last; each step asked in one
+    // of them.
+    expect(stages.map(s => s.id)).toEqual(['who', 'calling', 'name', 'perk', 'go']);
     expect(stages.flatMap(s => s.steps!.map(t => t.id))).toEqual([...e.state().steps.map(s => s.id), 'go']);
     expect(stages.map(s => [s.id, s.state, !!s.reach, s.to])).toEqual([['who', 'done', true, 'presenting'],
-      ['calling', 'here', false, undefined], ['name', 'ahead', false, undefined], ['go', 'ahead', false, undefined]]);
+      ['calling', 'here', false, undefined], ['name', 'ahead', false, undefined], ['perk', 'ahead', false, undefined],
+      ['go', 'ahead', false, undefined]]);
     // Back to a done stage from the way, and on from there as before (not straight back to setting out).
     e.choose('to', 'presenting');
     expect([e.state().at, e.state().on]).toEqual(['presenting', 'sign']);

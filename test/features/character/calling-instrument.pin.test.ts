@@ -24,7 +24,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'instrument', names)],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'] } };
+  offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'] } };
 const made = () => { const e = new EngineCreation(); e.begun(core, { campaign: 'generated', seed: 'instrument' }); return e; };
 const told = { look: () => undefined, read: () => undefined, choose: () => undefined };
 describe('Character › The calling as an instrument', () => {

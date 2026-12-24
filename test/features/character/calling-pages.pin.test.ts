@@ -27,7 +27,7 @@ import making from '../../../data/origins/making.json';
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
 const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [Creation.protagonist('human', 'pages', names)],
-  offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, unasked: ['before', 'trade'] } };
+  offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'] } };
 // Its place among folk, one continuous account after its definition, never under heads (OR-8552).
 const account = (id: string) => CallingPage.account(Canon.classes[id]!);
 const lines = ['Hit die', 'Leans on', 'Saves', 'Armour', 'Weapons', 'Carries', 'Coin'];

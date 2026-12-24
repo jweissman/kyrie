@@ -47,7 +47,7 @@ describe('Interface › The cards in the Spectrum', () => {
     const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
       names: { human: { she: ['Wenna'] } }, party: [{ name: 'Wenna', raceId: 'human', classId: 'mage', pronouns: 'she',
         traits: ['necromancer'] }],
-      offers: { ancestries: making.ancestries, callings: making.callings, perks: making.perks, cards: making.cards } };
+      offers: { ancestries: making.ancestries, callings: making.callings, cards: making.cards } };
     const flow = new CreationFlow(setting, Creation.catalog()), step = () => flow.steps().find(s => s.id === 'card')!;
     expect(step().cards.slice(0, 3).map(c => ZxCards.drawn(c.face)?.kind)).toEqual(['back', 'back', 'back']);
     for (const c of step().cards.slice(0, 3)) { flow.choose('face', c.id); }

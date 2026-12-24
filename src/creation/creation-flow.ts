@@ -313,13 +313,6 @@ export class CreationFlow {
           .map(k => ({ id: k.id, name: k.name, line: k.does, emblem: `life_${k.id}`, ...k.life ? { say: k.life } : {},
             ...CreationFlow.has(CardDraw.marked(c, k.entry, k.difficult)) })) },
       ...this.trades(),
-      // A perk, the last thing chosen of who one is (OR-153): one of each of the Atlas's five families (CreationPerks),
-      // all five at once as one list among the four, as the kinds of life are: as rows, five in the menu had passed the
-      // four (the nightly's census, 28 November; OR-2012).
-      ...c.perks?.length ? [{ id: 'perk' as const, ask: 'What sets you apart?', present: 'list' as const, all: true as const,
-        ...this.mine('perk', m.perk), cards: c.perks.map(x => ({ id: x.id, name: x.name, line: x.line,
-          say: CreationPerks.said(x),
-          emblem: CreationPerks.emblems[x.id] ?? x.id })) }] : [],
       ...this.card(),
       // The names of your people as one list, a hand of them at a time (creation's one dense menu: the owner, 17
       // November), another hand dealt on asking, and a field to write your own in.
@@ -328,6 +321,8 @@ export class CreationFlow {
         write: 'Or write your own',
         roll: 'other names of your people', again: 'Roll again', cards: CreationDefaults.table(m, this.setting, this.rolls)
           .map(name => ({ id: name, name, say: '' })), names: CreationDefaults.names(m, this.setting) },
+      // A perk, the last thing chosen before the life made is shown (OR-153, DR-383).
+      ...c.perks?.length ? [{ ...CreationPerks.step(c.perks), ...this.mine('perk', m.perk) }] : [],
     ];
   }
   // The lot the life begins in, where the setting offers standings (the owner, 29 November, evening: "a phase of

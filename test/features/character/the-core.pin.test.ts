@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { CreationReview } from '../../../src/creation/creation-review';
+import { CreationPerks } from '../../../src/creation/creation-perks';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
 import { ReferenceSettlement } from '../../../src/world/reference-settlement';
@@ -9,23 +10,25 @@ import type { Region } from '../../../src/world/region-writer';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › The core's making (the owner, 28
 // November, "really dialing things back": "assume the character is human … one of four classes: wizard, monk, thief,
-// fighter/warrior … no perks"; register OR-2090). A reference country offers what data/origins/making.json declares:
-// one people, so the ancestry is not asked (a step with one card asks nothing and is not shown); the warrior, the mage,
-// the thief, the monk and the ranger (the mystic one calling with the monk: the owner, 9 December); and no perk, so
-// none is asked or drawn. The touch grammar's how is said at the first step that is asked. A life set out at once is of
-// the same set. Every other drawn country offers the same callings (the owner, 28 November, evening, OR-2250; the
-// ranger and the mystic, 29 November), its people and perks whole: an elf, who is no monk nor mystic, is offered four.
-// A setting that offers nothing in particular offers the whole catalog, as the specs of the wider sets do.
+// fighter/warrior … no perks"; register OR-2090; the perks back on 28 December, "Still no perks page during creation":
+// OR-153, DR-383). A reference country offers what data/origins/making.json declares: one people, so the ancestry is
+// not asked (a step with one card asks nothing and is not shown); the warrior, the mage, the thief, the monk and the
+// ranger (the mystic one calling with the monk: the owner, 9 December); and every perk offered at creation, asked last.
+// The touch grammar's how is said at the first step that is asked. A life set out at once is of the same set. Every
+// other drawn country offers the same callings (the owner, 28 November, evening, OR-2250; the ranger and the mystic, 29
+// November), its people and perks whole: an elf, who is no monk nor mystic, is offered four. A setting that offers
+// nothing in particular offers the whole catalog, as the specs of the wider sets do.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { she: ['Aelin'], he: ['Ivo'],
   they: ['Sefa'] } };
 const wide: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' }, names,
   party: [{ name: 'Aelin', raceId: 'elf', classId: 'ranger', pronouns: 'she', perk: 'haggler' }] };
-const core: Setting = { ...wide, offers: { ancestries: making.ancestries, callings: making.callings,
-  perks: making.perks } };
+const core: Setting = { ...wide, offers: { ancestries: making.ancestries, callings: making.callings } };
 describe('Character › The core\'s making', () => {
-  it('asks no ancestry and no perk, and offers the callings', () => {
+  it('asks no ancestry, offers the callings, and asks the perk last', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
-    expect(steps.map(s => s.id).filter(id => id === 'you' || id === 'perk')).toEqual([]);
+    expect(steps.map(s => s.id).filter(id => id === 'you')).toEqual([]);
+    expect(steps.at(-1)!.id).toBe('perk');
+    expect(steps.at(-1)!.cards.map(c => c.id)).toEqual(CreationPerks.offered.map(([id]) => id));
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'cleric',
       'ranger', 'monk']);
     // How a choice is taken, said where each way is first asked: a press at the first, a hold at the stars (OR-2228).
@@ -33,13 +36,13 @@ describe('Character › The core\'s making', () => {
       ['sign', CreationReview.hows.hold]]);
     expect(steps.at(-1)!.place).toEqual({ at: steps.length, of: steps.length + 1 });
   });
-  it('makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with no perk', () => {
+  it('makes whoever it begins with one of the set: a human, of an offered calling, named as humans are, with a perk of its own', () => {
     const flow = new CreationFlow(core, Creation.catalog());
     expect([flow.member.raceId, flow.member.classId, flow.member.name, flow.member.perk])
-      .toEqual(['human', 'ranger', 'Wenna', undefined]);
+      .toEqual(['human', 'ranger', 'Wenna', 'haggler']);
     flow.choose('presenting', 'he');
     flow.rolled();
-    expect([flow.member.raceId, flow.member.classId, flow.member.perk]).toEqual(['human', 'ranger', undefined]);
+    expect([flow.member.raceId, flow.member.classId, flow.member.perk]).toEqual(['human', 'ranger', 'haggler']);
     expect(flow.life()[0]).toBe('A human ranger.');
   });
   // Every other drawn country offers the same callings, its people and perks whole (the owner, 28 November,

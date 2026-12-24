@@ -43,7 +43,7 @@
   "canon-reads.client classes": {"direction":"min","value":5},
   "canon-reads.client resolve": {"direction":"min","value":4},
   "canon-reads.client rules": {"direction":"min","value":1},
-  "canon-reads.client skills": {"direction":"min","value":7},
+  "canon-reads.client skills": {"direction":"min","value":1},
   "canon-reads.client traits": {"direction":"min","value":3},
   "canon-reads.runtime abilities": {"direction":"min","value":13},
   "canon-reads.runtime ancestries": {"direction":"min","value":6},

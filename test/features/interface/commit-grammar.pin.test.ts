@@ -26,7 +26,7 @@ const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] }, elf: { s
 const country = (offers?: Setting['offers']): Setting => ({ title: 'Marshfen', generated: true,
   pitch: { heading: '', text: '' }, names, party: [Creation.protagonist('human', 'grammar', names)],
   ...offers ? { offers } : {} });
-const reference: Setting['offers'] = { ancestries: making.ancestries, callings: making.callings, perks: making.perks,
+const reference: Setting['offers'] = { ancestries: making.ancestries, callings: making.callings,
   unasked: ['before', 'trade'] };
 const elsewhere = ReferenceSettlement.offers({ settlements: [] } as unknown as Region) as Setting['offers'];
 // The weights of a making, step by step and setting out last, for a calling.

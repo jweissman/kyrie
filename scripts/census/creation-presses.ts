@@ -20,11 +20,11 @@ export class CreationPresses {
       long: 0, steps: [] };
     for (let at = flow.current(); at !== 'go' && out.steps.length < 40; at = flow.current()) {
       const step = flow.steps().find(s => s.id === at);
-      // The last step chosen stands until the life is made: its long hold makes it.
-      if (!step || step.chosen) { break; }
+      if (!step) { break; }
       out.steps.push(step.id);
       if (step.press?.kind === 'hold') { out.holds++; } else { out.taps++; }
-      flow.choose(step.id as never, step.drawn ?? step.cards[0]?.id ?? '');
+      // A name taken from its list, which goes on (one written stays till it is gone on from).
+      flow.choose(step.id === 'name' ? 'drawn' : step.id, step.drawn ?? step.cards[0]?.id ?? '');
     }
     out.long++;
     return out;
