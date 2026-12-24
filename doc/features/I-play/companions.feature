@@ -186,8 +186,14 @@ Feature: Companions and hirelings
       the owner's play, 28 November morning (the deployed page at 37fec5ea4)
     Status: open (28 Nov): a requirement; acceptance by the owner's eye on a contact sheet, built on
       doc/design/notes-2026-11-27-book-and-charms.md (archived: docs-prune-2026-12-28); 28 Dec: the display page apart
-      from the form (HeroPage, DR-377), the form a row on from it, awaiting the owner's eye
+      from the form (HeroPage, DR-377), the form a row on from it, awaiting the owner's eye; the same evening, by the
+      owner's word that it "overemphasizes the histogram", its six bars small at the right of the name (DR-389)
     When: M22-beta, Game
+
+  Scenario: The character's six attributes stand small in the head of their page, beside the name
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: has the six bars in its head beside the name, and says what is looked at of whoever is shown (DR-389)
 
   @OR-7341 @P1 @requirement
   Scenario: A companion lost on the way, alive: left injured, captured, held
