@@ -6,6 +6,10 @@ import { RowWords } from '../../web/reader/stage/row-words';
 import { Worded } from '../../src/presentation/worded';
 import { OpeningPages } from '../../src/creation/opening-pages';
 import { MonoBrowser } from '../support/mono-browser';
+import { Battle } from '../../src/arena';
+import { Content } from '../../src/content';
+import { CombatModel } from '../../src/ui/combat-model';
+import { ChoiceList } from '../../src/presentation/choice-list';
 
 // The one choice row's construction (the owner, 24 November, OR-188: a row drawn beside the menu with no indicator,
 // an arrow standing at its left in its words): every row has its indicator, the neutral line where it is nothing in
@@ -53,5 +57,14 @@ describe('the one row is made with its indicator and no sign of its own in its w
     for (const w of plain) { expect(() => button(w)).not.toThrow(); }
     expect(['', '?world=s0', '?render=spectrum'].map(q => MonoBrowser.dressed(q))).toEqual(
       ['?render=painted&strict', '?world=s0&render=painted&strict', '?render=spectrum&strict']);
+  });
+  // A move that could be made at one foe alone had read "Fist → the old buck rat" (28 December).
+  it('names the one foe a move can be made at in words, a fight\'s rows by the engine\'s check too', () => {
+    const battle = new Battle({ id: 'bout', combatants: [new Content('w').character('warrior', 'w', 'fighters', 'human'),
+      new Content('r').creature('rat', 'r', 'goblins', 1)], abilities: Content.abilities }, 'row-contract');
+    while (battle.state.actor !== 'w' && !battle.state.outcome) { battle.step(battle.legalCommands()[0]!); }
+    const rows = ChoiceList.combat(CombatModel.build(battle)).flatMap(x => x.choices);
+    expect(rows.filter(r => r.targets?.length).map(r => r.label)).toContainEqual(expect.stringMatching(/^\w.*: \w/));
+    expect(Worded.rows(rows, 'fight')).toEqual([]);
   });
 });
