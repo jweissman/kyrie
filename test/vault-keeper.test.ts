@@ -7,6 +7,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Narrator } from '../src/presentation/narrator';
 import { PlayerView } from '../src/presentation/player-view';
 import { Played } from './support/played';
+import { Wounded } from './support/wounded';
 
 // The keeper of the sealed vault, on the first quarter hour's walk (the World agent's, 21 November: iscoed, the debt,
 // a warrior). At the vault the keeper warns; the gold is the answer to it (the attack), not the way out; drawn back to
@@ -19,13 +20,15 @@ const spec = { seed: 'iscoed', origin: 'debt', policy: 'gold' as const, steps: 1
   protagonist: { name: 'Wenna', raceId: 'human', classId: 'warrior' } };
 describe('the keeper of the vault', () => {
   it('is not led into, at the vault or from the undercroft, and what stands between is said', async () => {
-    const q = await FirstQuarter.walk('iscoed', 'debt', 'warrior', { steps: 45, asked });
+    // (The buck rat worn down first, as in test/first-quarter: OR-11018.)
+    const worn = 'region__s1_u_buck', q = await FirstQuarter.walk('iscoed', 'debt', 'warrior', { steps: 45, asked, worn: [worn] });
     // The walk goes down by the corn-store's rats, back up to be paid, and down again by the drain to the undercroft,
     // where the lettered flag is opened (the rats come up behind the first job met and fought on the way: OR-413).
     const opened = q.steps.findIndex(x => x.command === 'region__s1_u_flag_pressed(party,region__s1_u_undercroft)');
     expect(opened).toBeGreaterThan(0);
     const s = await AutoplayRun.start(spec, AutoplayRun.empty()), c = s.campaign;
     for (const a of asked) { for (const x of KnownWays.quarterFirst(s.campaign, a)) { await Played.leg(s, x); } }
+    Wounded.at(c, worn);
     for (const x of q.steps.slice(0, opened + 1)) { await Played.leg(s, x.command); }
     const look = () => {
       Pursuit.follow(c, 'region__s1_u_vault_sought');

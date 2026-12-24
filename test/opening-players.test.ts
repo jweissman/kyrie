@@ -147,10 +147,12 @@ describe('the oubliette\'s yard, run from', () => {
     }
     expect(met).toBe(true); expect(at()).toBe('region__s1_oubliette_cellar');
     expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. \w[\w ]* (is|are) down\./);
-    // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12 and
-    // Aled down. Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or
-    // worse: "A fight: beyond you"), and says what stands in its place.
+    // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12,
+    // Aled down, and Morrow whole (on the SRD's blows, OR-11018, this bout leaves him a hit point, no match for them).
+    // Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or worse: "A
+    // fight: beyond you"), and says what stands in its place.
     Wounded.company(c, m => m.name === 'Gytha' ? 4 : /Aled/.test(m.name) ? 0 : m.state.hp);
+    Wounded.whole(c, 'oubliette__captain');
     s = r.said('look');
     expect(DangerSense.grave.has(DangerSense.there(c, 'oubliette__captain')!.danger)).toBe(true);
     for (let n = 0; n < 4 && s.going?.kind === 'gilded' && s.going.act !== `exit:${yard}`; n++) {

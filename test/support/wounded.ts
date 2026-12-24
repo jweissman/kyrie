@@ -8,6 +8,10 @@ export class Wounded {
   static at(campaign: Journey['campaign'], who: string, hp = 1): void {
     this.set(campaign, this.members(campaign, who), c => Math.min(c.state.hp, hp));
   }
+  // Or a band as whole as it was made, whatever a fight already had of it.
+  static whole(campaign: Journey['campaign'], who: string): void {
+    this.set(campaign, this.members(campaign, who), c => c.base.maxHp);
+  }
   private static members(campaign: Journey['campaign'], who: string): string[] {
     const { actors } = (campaign as unknown as TickHost).tickState.definition;
     const members = actors.find(a => a.id === who)?.members ?? [];
@@ -19,7 +23,7 @@ export class Wounded {
     this.set(campaign, [...campaign.readout.partyIds], hp);
   }
   private static set(campaign: Journey['campaign'], ids: string[],
-    hp: (c: { name: string; state: { hp: number } }) => number) {
+    hp: (c: { name: string; state: { hp: number }; base: { maxHp: number } }) => number) {
     const lease = (campaign as unknown as TickHost).tickState.creatures.acquire(ids);
     try {
       for (const c of lease.creatures) { c.state.hp = hp(c); }
