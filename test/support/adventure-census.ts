@@ -34,8 +34,9 @@ export class AdventureCensus {
     const w = await TwoExpeditions.start({ follow: true });
     const { region } = await WorldDrawings.of('s0', NodeBundleSource.shared);
     const t = ReferenceSettlement.of(region)!.id;
-    w.campaign.commitWorld(w.world.apply(['back', 'hail'].map(x => ({ kind: 'assert' as const,
-      call: ModuleWriter.call(`${RegionWriter.id}__${t}_${x}`, 'party') }))));
+    const of = (x: string) => ModuleWriter.call(`${RegionWriter.id}__${t}_${x}`, 'party');
+    w.campaign.commitWorld(w.world.apply([{ kind: 'assert', call: of('due') }, { kind: 'assert', call: of('hail') },
+      { kind: 'set', call: of('deepest'), value: ModuleWriter.number(1) }]));
     w.campaign.refreshProjection();
     // Met at the inn as a life back from the deep has been: the keeper asked of the old woods, and the question he
     // asks back answered (else his other talk stays folded under it).
