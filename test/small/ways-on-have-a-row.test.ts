@@ -9,7 +9,7 @@ import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
 // presses, never over four rows. The way down the winze (impatient-presser-v3-4, P68 to P71) and the stair behind the
 // wall just broken (P89) had been on no row until the compass was pressed.
 // A mine of one hall with things in it to do, a way out, and so many ways on.
-const names = ['the winze', 'the race', 'the old stope', 'the ore bin', 'the stores'];
+const names = ['the winze', 'the race', 'the old stope', 'the ore bin', 'the stores', 'the sump', 'the flue'];
 const mine = (ways: number) => `
   Place fell "the fell" is room at 0, 0 outdoors.
   Place works "the old works" is site at 1, 0.
@@ -43,6 +43,21 @@ describe('the ways on from a room of a site', () => {
       const turned = Page.of(t, 1);
       expect([turned.rows.length <= PlaceQuestion.room, turned.rows.at(-1)?.label]).toEqual([true, 'Back']);
     }
+  });
+  // With the lenses out too, the page they are turned to is four to press at most, Back and a counted More… among them:
+  // three ways, Back and a Next page beside them had been five (OR-11020; the old woods on s0).
+  it.each([4, 5, 6, 7].map(n => [n]))('turned to with the lenses out, %i of them are four to press at most', async n => {
+    const t = await Page.in(n), glance = { ...t.glance, lenses: { place: { promoted: [], rest: [] },
+      things: { promoted: [], rest: [] } } } as unknown as typeof t.glance;
+    const lensed = { screen: t.screen, leaf: { ...t.leaf, glance } }, first = WaysShown.page(lensed)!;
+    const pages = [first], seen = first.rows.map(r => r.command ?? '');
+    expect(first.rows.map(r => r.id)).toContain(OnwardRows.id);
+    for (let p = first; p.rows.some(r => /^focus:page:/.test(r.command ?? '') && /…$/.test(r.label));) {
+      p = WaysShown.page(lensed, Number(p.rows.find(r => /…$/.test(r.label))!.command!.replace('focus:page:', '')))!;
+      pages.push(p); seen.push(...p.rows.map(r => r.command ?? ''));
+    }
+    expect(pages.map(p => p.rows.length + p.controls.length).filter(n => n > PlaceQuestion.room)).toEqual([]);
+    expect(t.glance.onward!.filter(w => !seen.some(c => c.includes(w.replace(/^exit:/, ''))))).toEqual([]);
   });
   it('are gone from it once each is taken, and what there is to do there comes back', async () => {
     const t = await Page.in(1);
