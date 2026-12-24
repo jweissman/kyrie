@@ -1,4 +1,5 @@
 import type { AimWays } from './aim-stand';
+import type { Continuance } from './aim-continuity';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 
@@ -27,6 +28,15 @@ export class AimStride {
       if (walk) { return walk; }
     }
     return undefined;
+  }
+  // The aim's ways, but the way out a walk led begins by: it goes the walk's way and no further, and is no gold beside
+  // it (at Arannis's house the green had been gilded with the walk through it to the fallen stones; one thread,
+  // OR-7700).
+  static past(screen: Screen, led: Continuance | undefined, ways: readonly string[]): string[] {
+    const walk = led && 'witness' in led ? led.witness : undefined;
+    const first = screen.around?.find(d => walk === `travel:${d.id}`)?.stops?.[0];
+    const by = new Set(screen.exits.filter(e => first && e.destination.id === first && e.id !== walk).map(e => e.id));
+    return [...new Set(ways)].filter(id => !by.has(id));
   }
   // Where a row comes to: a way out's place, a walk's about the town, or the last place of a journey, which is named by
   // the whole it goes to (to Wrayford Bridge, its end under the gatehouse: the aim stopped there, and every street of
