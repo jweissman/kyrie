@@ -1,0 +1,41 @@
+{
+  "about": "The plates that open the books' chapters (DR-379, OR-10941): each chapter, the picture of assets/illustrations printed for it (scripts/book-openings.py) and what the picture shows, said to whoever cannot see it. The width and height are written by the script.",
+  "openings": {
+    "wonders": {
+      "from": "wonder",
+      "alt": "An old man with a staff reaches out to a great brass armillary, a globe of stars turning at its heart; four companions stand close behind him with a lantern.",
+      "width": 960,
+      "height": 640
+    },
+    "arms": {
+      "from": "treasure",
+      "alt": "Five companions round an open chest by lantern light: one holds up a gem, and a helm, a sword and a suit of armour on its stand lie about them.",
+      "width": 960,
+      "height": 640
+    },
+    "creatures": {
+      "from": "encounter",
+      "alt": "Five companions crouch behind fallen stones in a ruined hall, a lantern held out; two hulking ogres have turned to look at them.",
+      "width": 960,
+      "height": 640
+    },
+    "conditions": {
+      "from": "clash",
+      "alt": "A giant swings a stone club down on a man braced behind his shield; an archer draws, one runs with a lantern, and two shelter by a broken pillar.",
+      "width": 960,
+      "height": 540
+    },
+    "lives": {
+      "from": "descent",
+      "alt": "Two climbers go down a cliff on ropes with a lantern, while three companions at a shrine on the ledge above hold the ropes fast.",
+      "width": 700,
+      "height": 1050
+    },
+    "history": {
+      "from": "bridge",
+      "alt": "Five travellers cross a great stone bridge by lantern among ruined arcades and an aqueduct, under a hooded figure of stone.",
+      "width": 960,
+      "height": 640
+    }
+  }
+}

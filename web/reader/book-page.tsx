@@ -72,6 +72,8 @@ export class BookPage {
   private static leaf(leaf: BookLeaf) {
     const e = leaf.entry;
     return <div className="creation-book book-sheet" data-region="leaf">
+      {leaf.opening && <img className={`book-opening${leaf.opening.height > leaf.opening.width ? ' standing' : ''}`}
+        {...leaf.opening} loading="lazy" />}
       {leaf.plate && <img className="book-plate" src={leaf.plate} alt="" loading="lazy" />}
       {e.statbox ? <CreationCards.Statbox entry={e} />
         : (e.scores || e.groups?.length || e.gives?.length) && <CreationCards.Gives entry={e} />}

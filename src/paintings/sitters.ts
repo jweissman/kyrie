@@ -13,15 +13,15 @@ export interface Sought extends Asked, Said { folk?: string; key: string; taken?
 export class Sitters {
   // The peoples the sitters show.
   static readonly folk = new Set(['human']);
-  static readonly callings: ReadonlyMap<string, ReadonlySet<string>> = new Map(Object.entries(Likeness.sittings)
-    .map(([id, s]) => [id, new Set(s.callings.split(' '))]));
-  static is(id: string): boolean { return this.callings.has(id); }
+  static readonly callings: Readonly<Record<string, ReadonlySet<string>>> = Object.fromEntries(Object
+    .entries(Likeness.sittings).map(([id, s]) => [id, new Set(s.callings.split(' '))]));
+  static is(id: string): boolean { return id in this.callings; }
   // The sitter for someone, of those that fit them and nobody has: the one who sits for the first of the words they are
   // called by; among those as near, by their own name, so that a town's innkeeper is not one face in every world.
   static of(at: Sought): string | undefined {
     if (!at.sex || !at.folk || !this.folk.has(at.folk) || LikenessWords.other(at)) { return undefined; }
     const called = this.called(at);
-    const fit = [...this.callings].filter(([id]) => Likeness.sitter(id)!.sex === at.sex && !at.taken?.has(id)
+    const fit = Object.entries(this.callings).filter(([id]) => Likeness.sitter(id)!.sex === at.sex && !at.taken?.has(id)
       && !at.held?.has(id)).map(([id, callings]) => ({ id, rank: called.findIndex(w => callings.has(w)) }))
       .filter(f => f.rank >= 0);
     if (!fit.length) { return undefined; }

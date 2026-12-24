@@ -19,8 +19,9 @@ export class EncyclopediaData {
   }
   data(): BookData { return { chapters: this.book.chapters.map(c => this.chapter(c)) }; }
   private chapter(c: Encyclopedia['chapters'][number]): BookChapter {
+    const opening = EncyclopediaPlates.opening(c.id);
     return { id: c.id, title: c.title, lede: c.lede.map(p => this.plain(p).text),
-      sections: c.sections.map(s => this.section(s)) };
+      sections: c.sections.map(s => this.section(s)), ...opening ? { opening } : {} };
   }
   private section(s: Section): BookSection {
     const entries = [...(s.entries ?? []).map(e => this.entry(e)), ...s.table ? this.rows(s.table) : []];

@@ -118,7 +118,8 @@ export class EncyclopediaHtml {
   chapter(c: Chapter): string {
     const lead = EncyclopediaWords.html(c.lede, this.where, 'lede');
     const body = `<main class="layout" id="book"><header class="chapter-head">${EncyclopediaContents.over(c)}`
-      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${lead}${this.gathering.chapter(c.id)}</header>`
+      + `<h1>${EncyclopediaHtml.esc(c.title)}</h1>${EncyclopediaHtml.opening(c.id)}${lead}${
+        this.gathering.chapter(c.id)}</header>`
       + `<aside class="toc"><input type="search" id="find" placeholder="Search ${
         EncyclopediaHtml.esc(c.title.toLowerCase())}" aria-label="Search chapter">`
       + `<details id="chapter-contents" open><summary>Contents</summary><nav aria-label="Contents">${
@@ -126,6 +127,12 @@ export class EncyclopediaHtml {
         c.sections.map(s => this.section(s, 2)).join('')}`
       + '<p id="nothing" hidden>Nothing here by that name.</p></div></main>';
     return this.page(`${c.title} · ${EncyclopediaHtml.title}`, body, c.id);
+  }
+  // The plate the chapter opens with, beside its first words (OR-10941), or none.
+  private static opening(chapter: string): string {
+    const o = EncyclopediaPlates.opening(chapter);
+    return o ? `<img class="opening${o.height > o.width ? ' standing' : ''}" src="../${EncyclopediaHtml.esc(o.src)}" alt="${
+      EncyclopediaHtml.esc(o.alt)}" width="${o.width}" height="${o.height}" loading="lazy">` : '';
   }
   // A section headed by its category's emblem (OR-7171).
   private section(s: Section, depth: number): string {
@@ -318,7 +325,7 @@ ${EncyclopediaGathering.css}
    right; a drop cap where a chapter or an entry begins, nowhere else, in the page's ink. */
 p { text-align: left; hyphens: manual; }
 .text + .text, .lede + .lede, .intro + .intro, .rules p + p { margin-top: 0; text-indent: 1.4em; }
-.entry .text:first-of-type::first-letter, .chapter-head h1 + .lede::first-letter { float: left; margin: .06em .08em 0 0;
+.entry .text:first-of-type::first-letter, .chapter-head :is(h1, .opening) + .lede::first-letter { float: left; margin: .06em .08em 0 0;
   font: 400 3.1em/.82 var(--told); font-style: normal; color: var(--rubric); }
 .rules { margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--rule); font-size: 16px; } .rules p { margin: 4px 0; }
 .see { font-size: 15px; margin: 10px 0 0; } .see .label { margin-right: 8px; }

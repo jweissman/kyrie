@@ -13,7 +13,11 @@ export interface BookEntry { id: string; title: string; kind?: string; category?
   origin?: Origin; rulesFrom?: (Origin | null)[] }
 export interface BookSection { id: string; title: string; category?: string; intro?: string[]; entries?: BookEntry[];
   sections?: BookSection[] }
-export interface BookChapter { id: string; title: string; lede: string[]; sections: BookSection[] }
+// The plate a chapter opens with, printed in the books' ink (EncyclopediaPlates.opening, OR-10941): what it shows said
+// in alt, its own size given so that the page is laid out before it comes.
+export interface BookOpening { src: string; alt: string; width: number; height: number }
+export interface BookChapter { id: string; title: string; lede: string[]; sections: BookSection[];
+  opening?: BookOpening }
 export interface BookData { chapters: BookChapter[] }
 // A part of the book: one of the owner's ontology emblems and the chapters it holds.
 export interface Part { id: string; title: string; emblem: string; chapters: string[] }

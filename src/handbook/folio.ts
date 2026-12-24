@@ -121,6 +121,15 @@ body { display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-col
 .keys { position: absolute; width: 0; height: 0; overflow: hidden; }
 .entry .painting { float: right; width: min(44%, 168px); height: auto; margin: 4px 0 12px 16px; padding: 0; border: 0;
   background: none; image-rendering: auto; }
+/* The plate a chapter opens with (OR-10941): a scene to its edges, so bound by one fine rule set off it, as a plate is
+   on its sheet; beside the chapter's first words, or across a phone's page under its name. */
+.opening { float: right; box-sizing: border-box; width: min(54%, 480px); height: auto; margin: 6px 0 14px 28px;
+  padding: 5px; border: 1px solid var(--rule); }
+.opening.standing { width: min(34%, 232px); }
+.chapter-head::after { content: ''; display: block; clear: both; }
+.chapter-head .frieze { clear: both; }
+@media (max-width: 760px) { .opening, .opening.standing { float: none; display: block; width: 100%; margin: 4px 0 16px; }
+  .opening.standing { width: min(64%, 232px); margin-inline: auto; } }
 `;
   // A book built beside the game, the handbooks: on the paper across the whole page, as the encyclopedia is (the owner,
   // 29 November: "it needs to take up the whole page"), its words within a measure in the middle of it.
