@@ -207,7 +207,7 @@ export class OpeningPages {
   // The way to the party's aside, always in view in play (OR-4480, DR-382: no word "Game", "just … a hamburger"): the
   // engine's row, drawn as three short lines in a corner of the frame, its words said to a reader alone, and never one
   // of the four. Pressed, the aside unfolds beside play, or is put away; play is neither paused nor left.
-  static readonly mark: PageRow = { id: 'aside', label: 'The party', said: 'The party, your book and the game\'s options',
+  static readonly mark: PageRow = { id: 'aside', label: 'The party', said: 'The party and your aim, and the game\'s options',
     act: { kind: 'aside' } };
   // Quit (OR-1072): a page cannot close the browser's tab it is in, so Quit puts the game away and says so, honestly,
   // in the dark: what is kept stays kept, the page may be closed, and one row back to the title.

@@ -2,8 +2,8 @@
    column of dark glass it unfolds. Where the window has the room for both (AsideStands: --scene-least beside --aside-w)
    it stands beside the scene, which is laid out in the width left of it as in a narrower window; on any other it takes
    the whole window, its words in one column. One composition: the hour, a large round likeness with the health of whom
-   it shows as the ring about it, the rest of the company, what they go by, the aim, the two rows of play, and the
-   game's own at the foot, quieter than all of them. No box within it; space and three hairlines part it. ---- */
+   it shows as the ring about it, the rest of the company, what they go by, the aim, and the game's own at the foot,
+   quieter than all of them; no row of play's (DR-389). No box within it; space and three hairlines part it. ---- */
 :root { --aside-w: 360px; --scene-least: 880px; }
 .game-mark { all: unset; box-sizing: border-box; position: fixed; z-index: 60; top: max(4px, env(safe-area-inset-top));
   right: max(6px, env(safe-area-inset-right)); width: 44px; height: 44px; display: grid; place-items: center;
@@ -16,8 +16,6 @@
 .game-mark::before { content: ''; position: absolute; inset: 4px; border-radius: 50%;
   background: rgba(10, 11, 14, .8); }
 .aside .game-mark::before { content: none; }
-.game-mark > .unread { position: absolute; top: 9px; right: 8px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--ivory); box-shadow: 0 0 0 2px rgba(10, 11, 14, .94); }
 
 /* Beside it the scene is a narrower window: what is fixed to the window is fixed to the scene (contain), and what is
    measured of the window's width is measured of what is left. */
@@ -87,10 +85,16 @@
 .aside-facts dd span { color: var(--dim); }
 .aside-facts dd span::before { content: ', '; }
 .aside-facts .pressing :is(dd, dd span) { color: #fff; font-weight: 600; }
-.aside-aim { display: grid; gap: 4px; font: var(--type-note); }
-.aside-aim p:first-child { color: var(--dim); }
-.aside-aim p:last-child { font: var(--t-tell); }
-.aside-rows { display: grid; gap: 4px; margin: 0 -10px !important; }
+.aside :is(.aside-aim, .aside-aim.act-glyph) { all: unset; box-sizing: border-box; display: grid; gap: 4px; width: 100%;
+  font: var(--type-note); cursor: default; -webkit-tap-highlight-color: transparent; }
+.aside button.aside-aim { cursor: pointer; }
+.aside-aim-of { color: var(--dim); }
+.aside-aim-text { font: var(--t-tell); }
+.aside button.aside-aim:is(:hover, :focus-visible) .aside-aim-text { text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* Something new written there, by the label of what opens it. */
+.aside-aim .unread { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%;
+  vertical-align: 1px; background: var(--ivory); }
 
 /* The game's own, smaller and dim, held to the foot; before play, where there is nothing else, at the head. */
 .aside-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--edge); }
@@ -116,7 +120,8 @@
   --dim: #9A9A9A; --edge: #9A9A9A; --raised: #000000; background: #000000; border-left-width: 2px;
   font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
 :root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
-:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .row-label) {
+:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text,
+  .row-label) {
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }

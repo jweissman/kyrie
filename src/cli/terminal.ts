@@ -319,7 +319,7 @@ export class Terminal {
       all: offered.rest ? [...offered.first, ...offered.rest] : offered.all.filter(c => !folded.has(c.id)),
       ...offered.lens ? { lens: offered.lens.name } : {}, instruments: turn.current?.leaf.instruments,
       ...turn.current?.screen.surfaces ? { surfaces: turn.current.screen.surfaces } : {},
-      ...turn.current ? { marks: [...RailMarks.of(turn.current).marks, ...RailMarks.asided(turn.current)] } : {},
+      ...turn.current ? { marks: RailMarks.of(turn.current).marks } : {},
       ...session.focus.kind === 'talk' ? { with: this.whom(turn.current?.screen, session.focus.with) } : {},
       ...attention.attended ? { focus: attention.attended } : {} });
     const picked = await input.pick({ ...menu, attend: attention.attend.bind(attention) });
@@ -373,9 +373,8 @@ export class Terminal {
     if (answer === 'map') { TerminalBooks.map(session); return true; }
     // What a developer needs to reproduce what is seen, as the page's oracle says it (the engine's report, OR-1151).
     if (answer === 'oracle') { console.log(Terminal.oracle(session, turn)); return true; }
-    // The party's aside and the crystal ball; a row of the aside's is a command, as it would have been typed.
-    const then = TerminalGame.words.has(answer) ? await TerminalGame.asked(session, answer, input, turn) : undefined;
-    if (then !== undefined) { return !then || this.aside(session, then, all, { turn, input }); }
+    // The party's aside and the crystal ball.
+    if (TerminalGame.words.has(answer)) { await TerminalGame.asked(session, answer, input, turn); return true; }
     if (answer === 'character' || answer === 'dossier') { TerminalBooks.dossier(session); turn.spaced = false; return true; }
     if (answer === 'aims' && TerminalInput.picks(input)) {
       return this.aside(session, await this.aim(session, input), all, { turn, input });

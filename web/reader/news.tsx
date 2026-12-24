@@ -2,6 +2,8 @@ import type { Frame } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
 import { Noted } from '../../src/presentation/noted';
 import { Words } from '../../src/presentation/words';
+import { Surfaces } from '../../src/presentation/surfaces';
+import type { View } from '../../src/frame/menu-model';
 
 // What the company has come to know, and the aims it has taken up, kept for the Book rather than told over the place
 // (the owner, 17 November: "true system level info (details about new aims) like the toasts … could go in a 'news'
@@ -31,7 +33,13 @@ export class News {
       text: `${Words.upper(l.ended.what)}: ${l.ended.who} ${l.ended.gain} ${l.ended.amount} experience.` }] : []);
     return [...aims, ...notes, ...ended, ...levels].filter(i => !seen.has(i.text) && (seen.add(i.text), true));
   }
-  // What the Book's mark carries while anything is unread: a pip in ivory, or none; never a count, never a pip of the
+  // The page the aims are kept on opened (AsideAim.opens): what was unread is read there, and the pip goes. Before there
+  // is a journal it is the character's sheet, whose opening had left the pip lit for good.
+  static read(app: ReaderApp, view: View) {
+    const kept = Surfaces.has(app.state.frame?.screen, 'the_journal') ? 'journal' : 'company';
+    if (view === kept && app.state.news?.length) { app.setState({ reading: app.state.news, news: [] }); }
+  }
+  // What the aside's aim carries while anything is unread: a pip in ivory, or none; never a count, never a pip of the
   // Atlas's tones (the owner, 25 November, OR-513: "just a pip or not, no counter"). What is written down is no
   // opportunity to act (the owner's trust contracts, 18 November, D: the Book's blue or violet pip had read as a
   // promise like the lenses' beside it).

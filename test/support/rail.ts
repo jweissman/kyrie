@@ -34,17 +34,18 @@ export class Rail {
     return page.locator(selector).first()
       .evaluate((e, f) => !!e.closest(`${f} .lenses-fold`), Rail.folded).catch(() => false);
   }
-  // The party's aside (DR-382), where the book and Yourself are: unfolded by the frame's mark, and put away by it, as a
-  // player does. A press on what is in it unfolds it first and leaves the scene its whole width after.
+  // The party's aside (DR-382), whose faces and aim open their pages: unfolded by the frame's mark, and put away by it,
+  // as a player does. A press on what is in it unfolds it first and leaves the scene its whole width after.
   static readonly mark = '[data-control="game-mark"]';
-  static readonly asided = /aside:|place:self/;
+  static readonly asided = /aside:/;
   static async aside(page: Page, open: boolean, touch = false): Promise<void> {
     if (!!await page.locator('.aside').count() === open || !await page.locator(Rail.mark).count()) { return; }
     if (touch) { await page.tap(Rail.mark); } else { await page.click(Rail.mark); }
     await page.waitForSelector('.aside', { state: open ? 'visible' : 'detached' });
   }
-  // The book opened by its row in the aside (or, unearned, your character's page): false where it has none.
-  static readonly book = '.aside :is([data-choice="aside:book"], [data-choice="aside:keep"])';
+  // The book opened by the aim in the aside, at the notes (or, with no journal, the character's sheet, which has the
+  // aims): false where it opens nothing (in the dark, in a fight).
+  static readonly book = '.aside [data-choice="aside:aim"]';
   static async read(page: Page, touch = false): Promise<boolean> {
     await Rail.aside(page, true, touch);
     const there = await page.locator(Rail.book).count() > 0;

@@ -799,7 +799,7 @@ Feature: Rows, lenses and the frame
   Scenario: the way back the fourth row, never on the rail, nor the person lens
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail, nor the person lens
+    Test: the way back the fourth row, never on the rail; the person lens on it
 
   Scenario: is the way the company came into a site, on the first page
     Spec: test/small/way-back-on-the-compass.test.ts
@@ -952,7 +952,7 @@ Feature: Rows, lenses and the frame
   Scenario: Back and Yourself out of the four: a way back on the compass, the person lens from the start
     Spec: test/small/way-back-on-the-compass.test.ts
     In: the way back and the person lens
-    Test: the way back the fourth row, never on the rail, nor the person lens
+    Test: the way back the fourth row, never on the rail; the person lens on it
     Wanted: Back becomes an icon on the place's way back (a nav path), found from the compass; Yourself becomes the person lens again, given from the beginning. Both made in the engine's question (the frame controls of four-1215), every client alike. Acceptance: the four rows hold only the place's own acts at every size; a fragment proves the way back is offered on the compass and the person lens at the first page | the owner, 11 December (asks/2026-12-11-resting-scene.md (archived: docs-decisions-2026-12-28))
     Status: closed (12 Dec, back-1219, landed in batch5): the way back an icon beside the compass (place:back; a site's way in, place:came), the person lens (place:self) from the first page holding the company's own acts; neither among the four, on every client; its first half taken back by OR-8724 (19 Dec: the owner, 18 December, "There should be no 'back' icon in the rail"): the way back the last of the rows again, the person lens kept, by a glyph of its own
 
@@ -960,7 +960,7 @@ Feature: Rows, lenses and the frame
   Scenario: The rail as one list: lenses in the fold, the diamond back, one highlight
     Spec: test/small/rail-marks.test.ts
     In: the rail as one list
-    Test: lists the lenses, then the tools, and gathers them; the book and Yourself the aside's; never the way back
+    Test: lists the lenses, the person lens among them, then the tools, and gathers them; never the way back
     Wanted: The rail drawn from the engine's one list (each mark a lens, a tool or a way, on or lit), the way back and
       the person lens in it; the person lens (the inner sense) one of the lenses; the diamond whenever two lenses or
       more are offered; a mark on shown by its lit ground alone, the underline gone; no ground behind a mark not on.
@@ -968,7 +968,8 @@ Feature: Rows, lenses and the frame
       12 December (asks/2026-12-12-rail-and-composition.md (archived: docs-decisions-2026-12-28);
       doc/design/frame-leverage-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: closed (13 Dec, frame-1223 and frame-1224): the rail drawn from the engine's one list (RailMarks: each mark a way, a lens or a tool, on or lit by its leaves), the way back and the person lens in it, every mark drawn by one component (SceneRail.Drawn), the terminal's keys and the runner's turn listing the same marks; the person lens one of the lenses, in the fold; the diamond whenever two lenses or more are offered (RailMarks.gathered; test/small/folded-rail); a mark on shown by its lit ground alone, the underline bar gone; no ground behind a mark not on (the hover's and the keys' ground gone, the keys' focus a ring). Acceptance: the geometry census at zero on the rail (the whole run of 13 December at 1280, 820 and 390: no breach names the rail, the making's edge clear of its column and the unfolded strip under the rail upright), the contact sheets at 1280, 820 and 390 looked at page by page. The Spectrum's diamond still read by Rail.drawn is OR-8302.
-      The person lens and the book left it for the party's aside on 28 December (DR-382, OR-8668)
+      The person lens and the book left it for the party's aside on 28 December (DR-382, OR-8668); the person lens is
+      among the lenses again since that evening, the aside holding no row of play (DR-389, OR-9217)
     When: M22-beta, Game
 
   @OR-8297 @P1 @requirement
@@ -1398,9 +1399,12 @@ Feature: Rows, lenses and the frame
       Escape at rest, it unfolds one page of the engine's (PartyAside) in both of the page's dresses and the terminal
       (`party`): the first of the company large and round, their health the ring about them, the rest a line each,
       what ails them and who is down; light, food, coin, the hour and the aim followed, made afresh of every frame, in
-      a fight from the fight's own standing; the book and Yourself, off the rail (OR-9217); Options, a new life, the
+      a fight from       a fight from the fight's own standing; Options, a new life, the
+, a new life, the
       crystal ball and Save and quit at its foot. Beside the scene where 880 px are left to it, over the page on any
-      other window. Looked at, at 1280 and 390, painted and in the Spectrum (the contact sheets' walk `aside`)
+      other window. Looked at, at 1280 and 390, painted and in the Spectrum (the contact sheets' walk `aside`). Its rows
+      of the book and Yourself, kept there a day, went the same evening (DR-389): each likeness opens the character, the
+      aim the page the aims are kept on, and Yourself is one of the rail's lenses
     When: M22-beta, Game
 
   Scenario: The aside says who is in the company and how each is, what they go by, the hour and the aim
@@ -1413,10 +1417,25 @@ Feature: Rows, lenses and the frame
     In: the party's aside
     Test: follows play: a wound, what ails them, and one down, with why
 
-  Scenario: The terminal prints the aside, its rows the commands they stand for
+  Scenario: The aside holds no row of play: a face opens the character, and the aim the page the aims are kept on
     Spec: test/small/party-aside.test.ts
     In: the party's aside
-    Test: is printed by the terminal, its rows the commands they stand for
+    Test: has no row of play: a face opens the character, and the aim the page the aims are kept on
+
+  Scenario: Over the report of a fight that has ended, the aside answers as it does at rest (OR-11070)
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: opens the character and the notes over the report of a fight that has ended, and the report is there again after
+
+  Scenario: What is new is marked in the aside, by the aim, and never on the way in (OR-11071)
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: marks what is new by the aim, where it is read, and never on the way in; read, the mark is gone
+
+  Scenario: The terminal prints the aside, its foot's rows numbered
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: is printed by the terminal, its foot's rows numbered
 
   @OR-8670 @P2 @requirement
   Scenario: One-off page templates counted, the count only falling

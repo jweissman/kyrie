@@ -37,7 +37,7 @@ export interface ZxPicture { src: string; focus?: number; across?: number; sitte
 // A mark of the page's rail (the title's Options and encyclopedia, OR-4850): the engine's row, drawn in the console
 // line by its emblem as the machine would draw it, one cell of eight by eight (ZxScreen.udg), its words said to a
 // pointer and a reader; its words themselves where it has no emblem (the making's Set out now and Back).
-export interface ZxMark { id: string; label: string; said?: string; glyph?: string; go: () => void }
+export interface ZxMark { id: string; label: string; said?: string; glyph?: string; on?: boolean; go: () => void }
 export interface ZxParts {
   kind: ZxKind;
   // What the screen is: its light, its armed row and its page are let go when this changes.
@@ -68,7 +68,7 @@ export interface ZxParts {
   // itself, never paged among the rows beside it (OR-9020).
   fixed?: number;
   back?: () => void;
-  // The page's rail (the title's): marks in the console line, by the diamond.
+  // The page's rail (the title's; the person lens, in play): marks in the console line, by the diamond.
   rail?: ZxMark[];
   // What the engine hints stands behind the page (PageHints.backdrop): the embers drawn in the Spectrum's dress where
   // it is 'embers' (ZxEmbers, OR-4490); any other, the black paper.
@@ -132,11 +132,11 @@ export class ZxScreen {
     </div>;
   }
   // The way to the party's aside (DR-382), in the console line's right: three lines in a cell of the machine's own
-  // graphics, no word, bright where what it unfolds holds something new.
+  // graphics, no word.
   private static Aside() {
     const mark = useContext(ZxConsole.Aside);
     if (!mark) { return null; }
-    return <button type="button" className={`zx-mark zx-game${mark.holds ? ' holds' : ''}`} data-control="game-mark"
+    return <button type="button" className="zx-mark zx-game" data-control="game-mark"
       data-action="aside" aria-label={mark.said} aria-expanded={false} onClick={mark.go}>
       <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <path d={ZxScreen.cells(ZxScreen.udg.the_aside!)} /></svg></button>;
@@ -145,16 +145,17 @@ export class ZxScreen {
   // under the hand or the keys; its words said to a pointer and a reader.
   private static Mark({ mark }: { mark: ZxMark }) {
     const cell = mark.glyph ? ZxScreen.udg[mark.glyph] : undefined;
-    return <button type="button" className={`zx-mark${cell ? '' : ' words'}`} data-control="title-mark" data-action={mark.id}
-      aria-label={mark.said ?? mark.label} onClick={mark.go}>
+    return <button type="button" className={`zx-mark${cell ? '' : ' words'}`} data-control="rail-mark" data-action={mark.id}
+      aria-label={mark.said ?? mark.label} aria-pressed={mark.on} onClick={mark.go}>
       {cell ? <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false" shapeRendering="crispEdges">
         <path d={ZxScreen.cells(cell)} /></svg> : mark.label.toUpperCase()}</button>;
   }
   // The rail's emblems as the machine draws them, a character cell of eight rows of eight pixels each (# lit): the
   // book open, its two pages meeting at the spine; the hammer from the side, its face at the left of its head, its
-  // claw split at the right, its handle under it.
+  // claw split at the right, its handle under it; yourself, a head over shoulders.
   static readonly udg: Readonly<Record<string, readonly string[]>> = {
     the_book: ['........', '.##..##.', '###..###', '###..###', '###..###', '###..###', '.######.', '........'],
+    yourself: ['...##...', '..####..', '..####..', '...##...', '.######.', '.######.', '.######.', '........'],
     the_aside: ['........', '.######.', '........', '.######.', '........', '.######.', '........', '........'],
     // The fight's sword (RoundsTold.head's emblem), point up and to the right: blade, guard, grip and pommel.
     fight: ['......##', '.....###', '....###.', '#..###..', '.####...', '..##....', '.#.##...', '#...#...'],

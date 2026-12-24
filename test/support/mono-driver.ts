@@ -185,7 +185,7 @@ export class MonoDriver {
     // A place at rest draws only who is here, what is pressing and searching: a way is gone by from Go… (chosen there,
     // then gone), a thing's acts are in its pane under Look…, waiting under Wait….
     if (await this.opened(index, raised)) { return; }
-    // The company's own rows (a second light in the dark, a wait) under Yourself, in the party's aside (DR-382).
+    // The company's own rows (a second light in the dark, a wait) under Yourself.
     if (await PlacePages.yours(this.page, shown, () => this.settle())) { await this.click(shown); return; }
     // Where there is no explorer (a road, a book), the old sheets that hold it, or every way.
     const state = await this.inspect(), id = state.choices[index]?.id ?? '';
@@ -199,11 +199,8 @@ export class MonoDriver {
       .catch((e: Error) => { throw MonoDriver.unfound(e, id, state); });
   }
   // Whether there is a page to turn to from here: a control of the question's, a kind folded into a page of its own
-  // (Face…), or, at a place at rest, Yourself in the party's aside, which no longer stands on the rail (DR-382).
-  private async turns(): Promise<boolean> {
-    return await this.page.locator(PlacePages.turn).count() > 0
-      || ((await this.inspect()).mode === 'explore' && await this.page.locator(Rail.mark).count() > 0);
-  }
+  // (Face…), or the person lens on the rail.
+  private async turns(): Promise<boolean> { return await this.page.locator(PlacePages.turn).count() > 0; }
   // A row sought on every page and lens and drawn on none, said with what the engine offered there.
   private static unfound(e: Error, id: string, at: MonoInspection): Error {
     return new Error(`${id} at ${at.place?.name ?? '?'}, sought and not drawn (offered ${at.choices.map(c => c.id).join(' | ')}; `
@@ -606,9 +603,9 @@ export class MonoDriver {
       for (let i = 0; i < 4 && await this.page.locator('.sheet-menu').count(); i++) { await this.back(); }
     }
     if (!await this.page.locator(tab).count()) {
-      // By the party's aside (DR-382): the book where the journal is earned, else the character's own page (Rail.keep),
-      // else by the one menu's row for it (Your character, view:company: the backstage is the character, OR-1492, whose
-      // pack is on its page).
+      // By the aim in the party's aside: the notes where the journal is earned, else the character's sheet; else by the
+      // one menu's row for it (Your character, view:company: the backstage is the character, OR-1492, whose pack is on
+      // its page).
       const has = async (s: string) => (await this.page.locator(s).count()) > 0;
       if (await Rail.read(this.page)) { this.presses += 2; await this.settle(); }
       else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }

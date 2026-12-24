@@ -69,8 +69,9 @@ const allowed: Record<string, [string, Why][]> = {
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
   // The Spectrum's (OR-2222): its one row, every engine row drawn by it, and its diamond, the lens's mark.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
-  // And the title's rail's marks in its console line (OpeningPages.rail, OR-4850), never rows.
-  'web/reader/spectrum/zx-screen.tsx': [['title-mark', 'before play'], ['diamond', 'lens'], ['game-mark', 'way out']],
+  // And the rail's marks in its console line (the title's, OpeningPages.rail, OR-4850; the person lens, RailMarks),
+  // never rows.
+  'web/reader/spectrum/zx-screen.tsx': [['rail-mark', 'lens'], ['diamond', 'lens'], ['game-mark', 'way out']],
 };
 // The rows of the one row that are no engine choice of their own, by kind (data.action, else the data's first key),
 // file by file: the menu's turns (a page, a focus, out of one, a kind of move opened), a talk's Trade, the map's

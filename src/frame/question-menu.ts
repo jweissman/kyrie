@@ -23,17 +23,19 @@ export class QuestionMenu {
   static drawn(frame: Pick<Frame, 'screen' | 'question' | 'combat'> | undefined, view: View, open: string[],
     at: SheetAt & { examined?: string } = {}): Menu {
     if (!frame) { return this.none; }
-    const q = frame.question, opened = new Set(open), sheet = frame.combat ? undefined : this.sheet(frame, view, at);
+    // A fight's own hand while it goes on, and its report's once it has ended, but for a page opened over the report.
+    const fight = !!frame.combat && !(frame.combat.outcome && view !== 'here');
+    const q = frame.question, opened = new Set(open), sheet = fight ? undefined : this.sheet(frame, view, at);
     if (sheet) { return this.paged(sheet); }
-    if (view === 'hero' && !frame.combat) {
+    if (view === 'hero' && !fight) {
       return { sections: [], choices: HeroPage.of(frame.screen, at.member)?.rows ?? [] };
     }
-    if (!frame.combat && view !== 'pack') {
+    if (!fight && view !== 'pack') {
       const attended = q?.talk ? TalkQuestion.menu(frame) : at.examined
         ? this.examining(SceneModel.build(frame.screen), opened, at.examined) : undefined;
       return attended ?? (q?.resting ? MenuTree.opened(q.resting, opened) : this.none);
     }
-    return SheetTree.opened(frame.combat ? q?.fight : this.book(q?.books, frame.screen, view, at.member), opened);
+    return SheetTree.opened(fight ? q?.fight : this.book(q?.books, frame.screen, view, at.member), opened);
   }
   // The page shown of a sheet that is read over the scene; none for any other view.
   private static sheet(frame: Pick<Frame, 'screen' | 'question'>, view: View, at: SheetAt): SheetPage | undefined {

@@ -16,6 +16,7 @@ import { MenuModel, type Menu, type Travel, type View } from '../../src/frame/me
 import { WorldStage } from './stage/world-stage';
 import { Explorer, type Part } from './stage/explorer';
 import { LensHeld } from './stage/lens-held';
+import { Held } from './stage/held';
 import type { Lens } from '../../src/presentation/glance-types';
 import { TalkLines } from '../../src/frame/talk-lines';
 import { TalkQuestion } from '../../src/frame/talk-question';
@@ -260,7 +261,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           ...ReaderApp.aimed(message.frame) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
-        examined: undefined, charted: undefined,
+        examined: undefined, charted: undefined, view: combat ? 'here' : this.state.view,
         outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') },
         () => { LensHeld.told(this); });
       if (this.props.query.has('earned') && message.frame.screen.surfaces?.length !== Earned.surfaces.length) {
@@ -327,7 +328,9 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   readonly choose = (choice: Choice, again = false) => {
     const { frame, pending } = this.state;
     if (pending || choice.disabled || !frame) { return; }
-    if (frame.combat?.outcome) { this.onward(); return; }
+    const book = MenuModel.book(choice.command);
+    // A fight's report goes on by its one row; a page opened over it is opened as from anywhere (OR-11070).
+    if (frame.combat?.outcome && this.state.view === 'here' && !book) { this.onward(); return; }
     // A thing looked at, or looked away from, on the page's own (until OR-1452); someone talked to, or left, is the
     // engine's, by the row's command (talk_to or focus:talk, take_leave or focus:place).
     // A thing of several acts is the engine's focus, asked in place of the four in the one frame (OR-8669), never a
@@ -341,7 +344,6 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (choice.children) { Folds.toggle(this, choice); return; }
     if (!choice.command) { return; }
     // A pointer to a book (a development to spend is spent in the character).
-    const book = MenuModel.book(choice.command);
     // The map at a place (a row led with across the country: Row.chart), charted there.
     if (book?.view === 'map' && book.at) { this.chart(book.at); return; }
     if (book) { this.show(book.view as View, book.at); return; }
@@ -356,7 +358,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // The fight's pace (ChoiceList.pace): its own requests.
     if (choice.command === 'fight:auto') { this.auto(); return; }
     if (choice.command === 'fight:through') { this.through(); return; }
-    if (frame.combat) {
+    if (frame.combat && !frame.combat.outcome) {
       this.setState({ pending: { said, taken: choice.id }, fight: ReaderApp.mark(frame, this.state.fight) });
       this.engine.request({ kind: 'fight', choice: choice.command }).catch(this.failed);
       return;
@@ -456,7 +458,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         open: keeps ? this.state.open : this.kept(next, attention), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
-        view: !going && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
+        view: !going && !next.combat && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
         examined: attention.kind === 'thing' ? attention.id : undefined,
         // A journey across the land (from one hex to another) is told on the map, and come to a town the company is at
         // its gate, not yet in it: entering is the player's. Set out on from the scene, the scene is back once the walk
@@ -530,7 +532,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // From a page of the sheet's menu, to the page it was turned to from, as its Back row does (SheetPage.back).
   static backOf(app: ReaderApp): void {
     const s = app.state;
-    if (s.frame?.combat?.outcome) { app.onward(); }
+    if (s.frame?.combat?.outcome && s.view === 'here') { app.onward(); }
     else if (s.help) { app.setState({ help: false }); }
     else if (s.exploring) { LensHeld.hold(app); app.setState({ exploring: undefined }); }
     else if (s.view !== 'here' && s.view !== 'map') {
@@ -556,12 +558,13 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // A page of the Book, or the map; who: the one of the company it is of, asked for by name, whose page is shown
   // wherever it is asked from (asked for again without one, the page is put away); page: the page of its menu.
   show(asked: View, who?: string, page?: string) {
-    if (this.state.frame?.combat && asked !== 'here') { return; }
+    // Never in a fight; over the report of one that has ended, any but the map (OR-11070).
+    const fight = this.state.frame?.combat;
+    if (fight && asked !== 'here' && (!fight.outcome || asked === 'map')) { return; }
     // Only what is earned (Surfaces): no map yet, and the notes and the story only with the journal; else the company.
     const screen = this.state.frame?.screen, view = ReaderApp.earned(Spectrum.dressed(this) ? HeroPage.sheet(asked) : asked, screen);
     if (!view) { return; }
-    // The Book's notes opened: what was unread is read there, and the pip goes.
-    if (view === 'journal' && this.state.news?.length) { this.setState({ reading: this.state.news, news: [] }); }
+    News.read(this, view);
     // The map is the one map, wherever the company is in a country that has one: raised over the stage, not a page,
     // and left by entering where the company stands (its card's ENTER). Raised over a town or a building, asking for it
     // again puts it away, as Escape does: a player who pressed Map to close it pressed set-out instead (round 5).
@@ -635,7 +638,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       : undefined;
     const mode = s.phase !== 'play' ? { title: 'title', begin: 'begin', closed: 'closed', ball: 'ball', options: 'options', book: 'book',
       campaigns: 'campaigns', company: 'create', loading: 'create' }[s.phase]
-      : Stage.prologue(this) ? 'prologue' : frame?.combat ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
+      : Stage.prologue(this) ? 'prologue' : frame && Held.page(frame, s.view) === 'combat' ? 'combat' : s.view === 'here' && this.attention.kind !== 'place'
         ? { person: 'talk', thing: 'examine' }[this.attention.kind] : { here: 'explore', hero: 'hero', company: 'party', pack: 'pack',
           journal: 'journal', map: 'map', story: 'story' }[s.view];
     return { mode, observed: this.observed(), place: frame?.screen.place, path: frame?.screen.path,

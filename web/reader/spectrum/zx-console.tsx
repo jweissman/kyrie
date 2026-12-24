@@ -9,8 +9,8 @@ import { ZxSky } from './zx-sky';
 // stab, the prismatic wizard, is the one stab of both clients (the owner, 30 November, night; OR-4851). No border
 // stands about its screen (the owner, 1 December: the mood's border had taken from the painting, "thought we were
 // getting rid of it"); and its bottom row is its status line: the machine, the page, the hour.
-// said: the mark's words to a reader; holds: something new in what it unfolds.
-export interface ZxAsideMark { said: string; go: () => void; holds?: true }
+// said: the mark's words to a reader.
+export interface ZxAsideMark { said: string; go: () => void }
 export class ZxConsole {
   static readonly maker = 'KYR STUDIOS';
   static readonly rom = '© 2026 KYR STUDIOS';

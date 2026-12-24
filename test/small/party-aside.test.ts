@@ -9,7 +9,11 @@ import { TerminalGame } from '../../src/cli/terminal-game';
 import type { Frame } from '../../src/creation/protocol';
 import type { CombatScreen, MemberRow, Screen } from '../../src/presentation/screen-types';
 import type { Asking } from '../../src/cli/terminal-input';
-import type { ReaderApp } from '../../web/reader/reader-app';
+import { ReaderApp, type AppState } from '../../web/reader/reader-app';
+import { GameMark } from '../../web/reader/game-mark';
+import { News } from '../../web/reader/news';
+import { Stage } from '../../web/reader/stage/stage';
+import { PageCensus } from '../support/page-census';
 import { AsideView } from '../../web/reader/aside-view';
 import { AsideStands } from '../../web/reader/aside-stands';
 
@@ -17,6 +21,8 @@ import { AsideStands } from '../../web/reader/aside-stands';
 // immersion breaking … It needs to just be a hamburger that activates a thin aside … it should reflect HUD-style
 // information about your party, it could bear the book link … it doesn't change or pause the game"): one page of the
 // engine's (PartyAside) that the painted page, the Spectrum and the terminal draw alike, made afresh of every frame.
+// No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be _any_ in the aside"): its
+// faces open the character and its aim the page the aims are kept on.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place lane "the lane" is room at 1, 0 outdoors.
@@ -49,8 +55,24 @@ describe('the party\'s aside', () => {
     expect(a.facts.map(f => f.id)).toEqual(['food', 'coin']);
     // The light only where it bears on anything: the dark with none.
     expect(PartyAside.of(changed({ dark: true })).facts[0]).toEqual({ id: 'light', label: 'Light', value: 'None', pressing: true });
-    // Your character, and Yourself, which were the rail's.
-    expect(a.rows.map(r => r.choice.label)).toEqual(['Your character', 'Yourself']);
+  });
+  // Each held an act of play as a row until 28 December: "Your character" beside "Yourself", which read as one.
+  it('has no row of play: a face opens the character, and the aim the page the aims are kept on', () => {
+    const lead = frame.screen.party[0]!.id, aims = [{ id: 'q', text: 'Find the miller. He is owed.', followed: true }];
+    const at = (screen: object, more: Partial<Asided> = {}) =>
+      PartyAside.of(changed(screen as Partial<Screen>, more)).aim;
+    expect(at({ aims, surfaces: ['the_journal'] })).toMatchObject({ label: 'Your aim', text: 'Find the miller. He is owed.',
+      opens: { command: 'view:journal' } });
+    // With no journal the aims are on the character's sheet; with none followed, the way in is there still.
+    expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}`);
+    expect(at({ aims: [], surfaces: ['the_journal'] })).toMatchObject({ text: 'None followed', opens: { command: 'view:journal' } });
+    // Nothing is read in the dark, in a fight, or once the life is over.
+    expect(at({ aims, dark: true })).toEqual({ label: 'Your aim', text: 'Find the miller. He is owed.' });
+    expect(at({ aims }, { combat: { allies: [] } as unknown as CombatScreen })?.opens).toBeUndefined();
+    expect(at({ aims, running: false }, { ending: {} })?.opens).toBeUndefined();
+    const html = drawn();
+    expect([...html.matchAll(/<button[^>]*class="[^"]*choice-row/g)]).toHaveLength(PartyAside.of(frame).foot.length);
+    expect([...html.matchAll(/data-choice="(aside:\w+)/g)].map(m => m[1])).toEqual(['aside:member', 'aside:member', 'aside:aim']);
   });
   it('follows play: a wound, what ails them, and one down, with why', () => {
     const hurt = PartyAside.of(changed(members((m, i) => i ? { hp: 0, fallen: 'Dying: 2 rounds left.' }
@@ -66,12 +88,41 @@ describe('the party\'s aside', () => {
     const a = PartyAside.of(changed({}, { combat }));
     expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp}`, ['prone'], undefined],
       ['Down', [], undefined]]);
-    expect(a.rows).toEqual([]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'anew', 'ball', 'quit']);
+  });
+  // OR-11070 (the owner, 28 December: "the aside seems broken when you're in the after-action battle report (I couldn't
+  // click or use anything?)"): the report still holds its fight, so no face was a button, the aim and the book were
+  // gone, and a page asked for was refused. The presses in the browser: test/way-out-browser.
+  it('opens the character and the notes over the report of a fight that has ended, and the report is there again after', () => {
+    const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow];
+    const combat = { outcome: 'fighters', allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: ['Prone'] }],
+      exchanges: [], foes: [] } as unknown as CombatScreen;
+    const report = { ...frame, combat } as Frame, a = PartyAside.of(report as Asided);
+    expect(a.members.map(m => m.opens?.command)).toEqual([`view:hero:${ilse.id}`, `view:hero:${odo.id}`]);
+    // Each as they stand now, not as the fight last had them.
+    expect(a.members.map(m => m.ails)).toEqual([[], []]);
+    expect(a.aim?.opens).toBeDefined();
+    const page = PageCensus.app(report), set: Partial<AppState>[] = [];
+    (page as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { set.push(s); };
+    expect(Stage.mode(page)).toBe('combat');
+    page.show('hero', odo.id);
+    expect(set.at(-1)).toMatchObject({ view: 'hero', member: odo.id });
+    const html = PageCensus.html(report, { view: 'hero', member: odo.id });
+    expect(html).toContain('data-mode="hero"');
+    expect(words(html)).toContain('Change gear and skills');
+    // Its way back is to the report, never past it.
+    const over = PageCensus.app(report, { view: 'hero' });
+    (over as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { set.push(s); };
+    ReaderApp.backOf(over);
+    expect(set.at(-1)).toEqual({ view: 'here', sheet: undefined, cursor: 0 });
+    // In the fight itself, nothing is opened over it.
+    const fighting = PageCensus.app({ ...frame, combat: { ...combat, outcome: null } } as Frame), had = set.length;
+    fighting.show('hero', odo.id);
+    expect(set).toHaveLength(had);
   });
   it('is its foot alone before play', () => {
     const a = PartyAside.of();
-    expect([a.members, a.facts, a.rows, a.when, a.aim]).toEqual([[], [], [], undefined, undefined]);
+    expect([a.members, a.facts, a.when, a.aim]).toEqual([[], [], undefined, undefined]);
     expect(a.foot.map(r => r.id)).toEqual(['options', 'ball', 'title']);
   });
   it('is drawn beside play, the first of them large, with the mark that puts it away and no word "game" on that mark', () => {
@@ -79,7 +130,7 @@ describe('the party\'s aside', () => {
     expect(html).toMatch(/^<aside class="aside" data-region="aside" aria-label="The party">/);
     expect(html.match(/class="aside-lead"/g)).toHaveLength(1);
     expect(html.match(/class="aside-other"/g)).toHaveLength(1);
-    for (const said of ['Ilse', 'Odo', 'Food', 'Your character', 'Yourself', 'Options', 'Save and quit']) {
+    for (const said of ['Ilse', 'Odo', 'Food', 'Your aim', 'Options', 'Save and quit']) {
       expect(words(html)).toContain(said);
     }
     expect(html).toMatch(/<button[^>]*class="game-mark"[^>]*aria-expanded="true"/);
@@ -105,16 +156,33 @@ describe('the party\'s aside', () => {
     expect(holds.length).toBeGreaterThan(0);
     expect(holds.map(m => m[1]!.trim()).filter(s => /\.shell(?![^,]*[\s>])/.test(s))).toEqual([]);
   });
-  it('is printed by the terminal, its rows the commands they stand for', async () => {
+  // The owner, 28 December: "Why is there a notification on the hamburger, is there something you're supposed to do?"
+  it('marks what is new by the aim, where it is read, and never on the way in; read, the mark is gone', () => {
+    const news = [{ text: 'A new aim: find the miller.' }];
+    expect(drawn({ news })).toMatch(/aside-aim-of">Your aim<span class="unread"/);
+    const mark = (state: object) => renderToStaticMarkup(createElement(GameMark.View,
+      { app: app({ aside: undefined, ...state }) }));
+    expect(mark({ news })).toBe(mark({}));
+    // The page the aims are kept on reads them, whichever it is: with no journal it is the sheet, which never had.
+    for (const [surfaces, view] of [[['the_journal'], 'journal'], [[], 'company']] as const) {
+      const set: Partial<AppState>[] = [];
+      const page = PageCensus.app(changed({ surfaces: [...surfaces] }) as Frame, { news });
+      (page as unknown as { setState: (s: Partial<AppState>) => void }).setState = s => { set.push(s); };
+      News.read(page, 'hero');
+      expect(set).toEqual([]);
+      News.read(page, view);
+      expect(set).toEqual([{ reading: news, news: [] }]);
+    }
+  });
+  it('is printed by the terminal, its foot\'s rows numbered', async () => {
     const said: string[] = [], log = console.log;
     console.log = (line: string) => { said.push(line); };
     const taking = (answer: string): Asking => ({ ask: () => Promise.resolve(answer), close: () => undefined });
     try {
-      expect(await TerminalGame.asked(t.session, 'party', taking('1'), { current: frame })).toBe('character');
-      expect(await TerminalGame.asked(t.session, 'party', taking('2'), { current: frame })).toBe('you');
+      await TerminalGame.asked(t.session, 'party', taking(''), { current: frame });
     } finally { console.log = log; }
     const text = said.join('\n');
     expect(text).toMatch(/The party\n {2}.*\n {2}Ilse, .*: \d+, unhurt/);
-    expect(text).toContain('1. Your character\n2. Yourself\n3. Options');
+    expect(text).toMatch(/\n1\. Options.*\n2\. A new life/);
   });
 });

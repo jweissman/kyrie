@@ -205,8 +205,8 @@ export class ZxHour {
     await this.look('a thing sold');
     await this.find(/^Back$/);
     await this.take(ZxHour.leave);
-    // Yourself, in the party's aside (DR-382).
-    await Rail.click(this.page, '.aside [data-choice="place:self"]', this.touch);
+    // Yourself, a mark of the console's line, by the diamond.
+    await Rail.click(this.page, '.zx [data-action="person"]', this.touch);
     await this.look('yourself');
     await this.take(/^Your character/);
     await this.look('the character');

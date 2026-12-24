@@ -7,6 +7,8 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { FightSave } from './support/fight-save';
 import { FightFit } from './support/fight-fit';
+import { OverReport } from './support/over-report';
+import { Rail } from './support/rail';
 
 // A fight fits its window (OR-4280, OR-4281, OR-4282; the owner, 29 November, at about 1744 by 887: "lots of things
 // being cut off on the right", a thief and an elf ranger against three zombies, the company's cards, the telling and
@@ -18,6 +20,10 @@ import { FightFit } from './support/fight-fit';
 // field as wide as its cards, not an empty track (the hand's column the frame's menu column since OR-8024, the
 // painting between them); and the fight in the app's own dark value,
 // the painting held far down under it (the owner, 2 December, after the folio of OR-4285).
+// And its report, once it has ended, leaves the party's aside its use (the owner, 28 December, OR-11070: "the aside
+// seems broken when you're in the after-action battle report (I couldn't click or use anything?)"), in both clients,
+// standing beside the scene and over it: a face opens the character and the aim the page their aims are kept on, each
+// closed back onto the report, which waits. The engine's half is test/small/party-aside.
 const wide = [[1366, 650], [1536, 730], [1744, 887], [1920, 960], [1280, 800]] as const;
 
 // Read in a browser only (KYRIE_BROWSER): each case says nothing where there is none.
@@ -89,4 +95,34 @@ describe('a fight that fits its window', () => {
   it('a company of 4 against 6, at every size', () => fits(4, 6), 300000);
   it('a company of 1 against 6, at every size', () => fits(1, 6), 300000);
   it('a company of 4 against 1, at every size', () => fits(4, 1), 300000);
+  const answers = async (render: 'painted' | 'spectrum', stands: 'beside' | 'over') => {
+    if (!asked) { return; }
+    const size = stands === 'beside' ? { width: 1440, height: 900 } : { width: 390, height: 844 };
+    const { page, driver: d, errors } = await MonoBrowser.page(browser, size, { site, query: `?render=${render}` });
+    page.setDefaultTimeout(20000);
+    await OverReport.fought(page, d);
+    expect(await OverReport.told(d)).toBe(true);
+    await Rail.aside(page, true);
+    expect(await page.evaluate(() => document.documentElement.dataset.aside)).toBe(stands);
+    expect(await page.locator('.aside button.aside-who').count()).toBe(4);
+    expect(await OverReport.opened(page, d, '.aside button.aside-who')).toBe(render === 'painted' ? 'hero' : 'party');
+    // With no journal, the page their aims are kept on is the character's sheet.
+    expect(await OverReport.opened(page, d, Rail.book)).toBe('party');
+    // The game's own rows: Options opened from the foot, and left.
+    await Rail.aside(page, true);
+    await page.locator('.aside-foot [data-action="options"]').click();
+    await page.waitForSelector('[data-action="options:page"], .zx [data-row="options:page"]');
+    await page.keyboard.press('Escape');
+    await Rail.aside(page, false);
+    // The report still says how it ended, and its one row goes on.
+    await page.locator('[data-choice="onward"], .zx [data-row="onward"]').first().click();
+    await page.waitForFunction(() => (window as unknown as { kyrieMono: { inspect(): { mode: string } } })
+      .kyrieMono.inspect().mode !== 'combat');
+    expect(errors).toEqual([]);
+    await page.close();
+  };
+  it('its report leaves the aside its use, beside the scene', () => answers('painted', 'beside'), 240000);
+  it('its report leaves the aside its use, over it', () => answers('painted', 'over'), 240000);
+  it('its report leaves the aside its use, beside the scene, in the Spectrum', () => answers('spectrum', 'beside'), 240000);
+  it('its report leaves the aside its use, over it, in the Spectrum', () => answers('spectrum', 'over'), 240000);
 });

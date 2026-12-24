@@ -66,9 +66,9 @@ export class SheetRail {
     });
     await page.close();
   }
-  // Yourself pressed, in the party's aside (Rail).
+  // Yourself pressed, folded behind the diamond at rest or out on the rail (Rail).
   private static async yourself(page: Page, d: MonoDriver): Promise<void> {
-    await Rail.click(page, `.aside ${PlacePages.self}`); await d.settle();
+    await Rail.click(page, `.scene-rail ${PlacePages.self}`); await d.settle();
   }
   // The compass's mark pressed, where it stands; else the places lens's, as before the compass was a tool of its own.
   private static async compass(page: Page, d: MonoDriver): Promise<void> {
