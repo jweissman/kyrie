@@ -141,15 +141,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the opening\'s pages read before th
     }
     expect(await Opening.beat(page)).toBe('meeting');
     await page.waitForTimeout(800);
-    // Answered, and the hand goes on clicking where it answered, every 120 ms for two seconds. By the last answer,
-    // leaving them to it, which is settled at once: a1's first, standing up to a pedlar's robbers, is a try that may
-    // come to a fight, with no page of what came of it before the fight is over.
+    // Answered, and the hand goes on clicking where it answered, every 120 ms until the place comes. By the last
+    // answer, leaving them to it, which is settled at once: a1's first, standing up to a pedlar's robbers, is a try
+    // that may come to a fight, with no page of what came of it before the fight is over.
     const answer = (await page.locator('.prologue-page [data-action="answer"]').last().boundingBox())!;
     const at = { x: answer.x + answer.width / 2, y: answer.y + answer.height / 2 };
-    const watched = Opening.stood(page, 6000);
+    const watched = Opening.stood(page, 20000);
     // Then where the way on has come up, as a hand that answered there would have it under it.
     const on = page.locator('[data-beat="after"] .go-on').first();
-    for (let i = 0; i < 17; i++) {
+    // Until the place has come: the hand had stopped after seventeen clicks, two seconds of them, and on a runner a
+    // third slower than most the answer came so late that they were over before the way on could be pressed (nightly
+    // 51558645513, 28 December). A page that never went on would still be the last seen when the watch ends.
+    for (const t0 = Date.now(); Date.now() - t0 < 20000 && await page.locator('[data-beat]').count();) {
       const up = await on.count() ? await on.boundingBox({ timeout: 500 }).catch(() => null) : null;
       await page.mouse.click(up ? up.x + up.width / 2 : at.x, up ? up.y + up.height / 2 : at.y);
       await page.waitForTimeout(120);

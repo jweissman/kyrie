@@ -52,6 +52,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await driver.settle();
         expect((await driver.inspect()).place?.id).toBe(before);
         // A kept game this build cannot open: tried, refused, said; and after a reload, said again, Continue gone.
+        // Spoilt from the title, where nothing is being kept: spoilt in play, the game taken up had been kept again
+        // after it on a slow runner, up to four seconds late, and Continue opened that (nightly 51558645513).
+        await page.goto(`${base}?render=painted`);
+        await page.waitForSelector('[data-action="continue"]', { timeout: 60000 });
         await page.evaluate(() => {
           const about = JSON.parse(localStorage.getItem('kyrie.mono.v1.summary')!) as { stateSlot: string };
           localStorage.setItem(`kyrie.mono.v1.${about.stateSlot}`, '{"version":2,"world":"gone"}');
