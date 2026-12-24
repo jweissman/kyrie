@@ -3,6 +3,8 @@ import { Tiny } from '../support/tiny';
 import { WaysShown } from '../support/ways-shown';
 import { OnwardRows } from '../../src/frame/onward-rows';
 import { PlaceQuestion, type PlaceAsked } from '../../src/frame/place-question';
+import { CompanyRecall } from '../../src/presentation/company-recall';
+import { LeadsOn } from '../../src/presentation/leads-on';
 
 // Every open way on not yet taken has its place on the page of a site's room (OR-10864; the cold players of 28
 // December): its own row, or a counted row, More ways…, that names it and turns to it; with no lens, in at most two
@@ -94,6 +96,15 @@ describe('the ways on from a room of a site', () => {
     expect(t.glance.changed).toEqual(['The wall lies in pieces, and the stair is open.']);
     for (const c of ['go(t__to0,t__way0)', 'go(t__to0,t__hall)']) { await t.perform(c); }
     expect(t.glance.changed).toEqual([]);
+  });
+  // A way into an adventure only heard of is none of them: it comes after the place's own, and fills none of the four
+  // (OR-10726). Eight of them, heard of at an inn, had taken the page of the woods' edge (OR-11022).
+  it('are the place\'s own, never a way to an adventure only heard of', async () => {
+    const t = await Page.in(3), recall = CompanyRecall.of(t.campaign), [first, ...rest] = t.glance.onward!;
+    const heard = { ...t.screen, exits: t.screen.exits.map(e => e.id === first
+      ? { ...e, destination: { ...e.destination, id: 'region__way_far' } } : e) };
+    expect(LeadsOn.onward(t.campaign, t.screen, recall).onward).toEqual([first!, ...rest]);
+    expect(LeadsOn.onward(t.campaign, heard, recall).onward).toEqual(rest);
   });
   // A town's page is its people's and its trades' first, its ways a lens away: the hired hand's row on a town's green
   // had given its place to the way up to the old stones beside it.

@@ -206,10 +206,9 @@ export class EngineHost {
     // aim taken up as the first act after an opening with no act of its own, the order's and the debt's, put the whole
     // opening back up, prologue and all; "I genuinely thought the game was broken").
     if (command.startsWith('follow:')) {
-      const done = await session.command({ key: command, quiet: true }); this.kept(done); this.told = undefined;
-      this.crossed = true;
+      const done = await session.command({ key: command, quiet: true }); this.kept(done); this.crossed = true;
       // Its question asked again over the line (what the scene tells: SceneTold, OR-2413).
-      return this.asked(EngineAside.followed(this.settled(), done.result.response));
+      return this.asked(EngineAside.followed(this.afresh(), done.result.response));
     }
     // A command of the focus (turning to someone, a page of the talk, the wares): the session's, no world act, so the
     // frame last told is told again with its question asked anew (EngineAside).

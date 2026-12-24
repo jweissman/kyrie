@@ -96,13 +96,18 @@ export class LeadsOn {
   }
   // Never while the company is at a hand of cards or a riddle, whose moves the page is for (Engaged), nor in the dark,
   // whose first need is a light; nor out of doors in a town, whose page is its people's and its trades' first and whose
-  // ways are a lens away (the hired hand's row on Porthalen's green had given its place to the old stones').
+  // ways are a lens away (the hired hand's row on Porthalen's green had given its place to the old stones'). Nor a way
+  // into an adventure only heard of (CompanySenses.heardOnly), which comes after the place's own and fills none of the
+  // four: the news asked for at an inn, eight tracks to other countries had taken the page of the woods' edge from the
+  // shepherd met there, three and four presses deep (OR-11022).
   private static untaken(campaign: CampaignView, screen: Screen, recall: CompanyRecall, enclosed: boolean): string[] {
     const here = screen.place.id, byId = EntityIndex.of(campaign.module.entities).byId;
     const streets = !enclosed && Spatial.ancestry(byId, here).some(e => e.space?.kind === 'settlement');
     if (streets || screen.dark || (Engaged.holds(screen) && !screen.warned)) { return []; }
     const inside = enclosed && !Itineraries.house(campaign, here), mine = SiteOutsides.siteOf(byId, here);
-    return screen.exits.filter(e => !e.blocked && e.acts.length > 0 && (e.visited
+    const open = screen.exits.filter(e => !e.blocked && e.acts.length > 0
+      && !CompanySenses.heardOnly(campaign, e.destination.id));
+    return open.filter(e => (e.visited
       ? SiteOutsides.siteOf(byId, e.destination.id) !== mine && this.beyond(campaign, screen, recall, e.destination.id)
       : inside || !!SiteOutsides.siteOf(byId, e.destination.id))).map(e => e.id);
   }
