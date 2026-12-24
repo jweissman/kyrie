@@ -57,7 +57,7 @@
     says "{{t}_merchant} is out at the corn-store door, turning the torn hasp over. A look round, and back inside." {
     Assert {t}_u_hasp_found({t}_u_store_lock).
   }
-  Rule {t}_u_hasp_seen when state({t}_u_store_lock, torn) and {t}_u_hasp_found({t}_u_store_lock) and together({t}_merchant, party) and not {t}_u_hasp_noted({t}_u_store_lock) says "{{t}_merchant} does not look up. 'Somebody tore the hasp out of my corn-store door. I had a key for whoever asked.' A look at your hands, then. 'I'll know them by the splinters.'" { Assert {t}_u_hasp_noted({t}_u_store_lock). }
+  Rule {t}_u_hasp_seen when state({t}_u_store_lock, torn) and {t}_u_hasp_found({t}_u_store_lock) and together({t}_merchant, party) and not {t}_u_hasp_noted({t}_u_store_lock) says "{{t}_merchant} does not look up. 'Somebody tore the hasp out of my corn-store door. I had a key for whoever asked.' A look at your hands, then. 'I'll know them by the splinters.'" said by {t}_merchant { Assert {t}_u_hasp_noted({t}_u_store_lock). }
   Observe {t}_u_store_lock_shut near {t}_u_store_lock of {t}_u_store_lock when state({t}_u_store_lock, locked) "A padlock the size of a fist hangs on the corn-store door, its hasp bolted through the old oak.".
   Place {t}_u_yard "the churchyard" is room within {t} at 1, 2 outdoors.
   Passage {t}_u_yard_gate "the lych-gate" is gate between {t}_green and {t}_u_yard.
@@ -139,7 +139,7 @@
   // The company's state noticed by the one who would see it (sprint 3: a settlement that responds): come into the inn
   // hurt, the innkeeper says so, once, in the house's own terms.
   Relation {t}_u_hurt_told().
-  Rule {t}_u_hurt_talk when memberOf(?m, party) and needsCare(?m) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_hurt_told() says "'Sit,' says {{t}_innkeeper}, and pulls out a chair without being asked. 'Bleed on my floor and I'll charge you for the sand.'" { Assert {t}_u_hurt_told(). }
+  Rule {t}_u_hurt_talk when memberOf(?m, party) and needsCare(?m) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_hurt_told() says "'Sit,' says {{t}_innkeeper}, and pulls out a chair without being asked. 'Bleed on my floor and I'll charge you for the sand.'" said by {t}_innkeeper { Assert {t}_u_hurt_told(). }
 --- store apprentice 1
   // Taken by the trapdoor (the variety study, doc/history/missions/22/variety-study/report.md (archived: docs-archive-2026-12-28) §5.1 and §8): the merchant's
   // apprentice lets a buyer's men up the drain by night, and the merchant blames rats. From the green it is the same
@@ -734,7 +734,7 @@
   Rule {t}_u_pickers_young_go when {t}_u_done({t}_u_pickers) and able({t}_u_pickers) and at({t}_u_pickers_young, {t}_u_charnel) { Retract at({t}_u_pickers_young, {t}_u_charnel). }
   Rule {t}_u_pickers_cleared when {t}_u_done({t}_u_pickers) and not {t}_u_done({t}_u_pickers_job) { Assert {t}_u_done({t}_u_pickers_job). }
   // The town answers it: the sexton found out is talked of at the inn, once; and he is seen mending what he spoiled.
-  Rule {t}_u_sexton_talk when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) once says "'Job Dunstall was in last night,' says {{t}_innkeeper}, low. 'Bought nobody a drink, for once. He says you found him out. He said it like a man let off a debt.'" { }
+  Rule {t}_u_sexton_talk when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) once says "'Job Dunstall was in last night,' says {{t}_innkeeper}, low. 'Bought nobody a drink, for once. He says you found him out. He said it like a man let off a debt.'" said by {t}_innkeeper { }
   Observe {t}_u_sexton_mending near {t}_u_sexton as sign when {t}_u_done({t}_u_pickers) and knows(party, {t}_u_sexton_sold) "Job Dunstall is stitching the cut cloth of the old dead's shelves back together with a sail-needle. He does not look up.".
   Milestone {t}_u_pickers_laid "laid to rest what was eating the churchyard's old dead" worth 150 when {t}_u_done({t}_u_pickers).
   Objective {t}_u_pickers_job_aim when {t}_u_given({t}_u_pickers_job) and not {t}_u_done({t}_u_pickers_job) toward {t}_u_pickers by {t}_u_yard "Find what comes up out of {{t}_u_crypt} under {{t}_u_yard} at {town}, and lay it.".
@@ -1113,7 +1113,7 @@
   // The town answers it: word that the company has been through the lettered flag gets up to the inn before it does,
   // and the innkeeper says so, once.
   Relation {t}_u_vault_talked().
-  Rule {t}_u_vault_talk when been(party, {t}_u_vault) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_vault_talked() says "'They're saying you've been under the undercroft,' says {{t}_innkeeper}. 'Through a door in the floor. My grandfather said there was a door down there nobody opened, and nobody believed him either.'" { Assert {t}_u_vault_talked(). }
+  Rule {t}_u_vault_talk when been(party, {t}_u_vault) and at(party, {innkeeperat}) and at({t}_innkeeper, {innkeeperat}) and not {t}_u_vault_talked() says "'They're saying you've been under the undercroft,' says {{t}_innkeeper}. 'Through a door in the floor. My grandfather said there was a door down there nobody opened, and nobody believed him either.'" said by {t}_innkeeper { Assert {t}_u_vault_talked(). }
   // A way past the keeper that knowledge and a price open, not strength (the lead's call, OR-198): the raiser's book of
   // the dead, carried to the chair, has a page for a keeper set at a door; said with a gift laid at its feet, the
   // rite sits the keeper down, and it lets the giver by to the stair behind its chair (RegionUndertown: the stair is

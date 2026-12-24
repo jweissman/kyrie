@@ -361,7 +361,7 @@
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
   }
   // The exit: on the green, bound for the road, the traveller says goodbye; an hour on, unless asked to stay, gone.
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the green. 'This is me,' says {{t}_traveller}, looking down the road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the green. 'This is me,' says {{t}_traveller}, looking down the road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
   Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
     Speaker {t}_traveller.
     Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
@@ -370,7 +370,7 @@
     Result "{{t}_traveller} looks down the road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
   }
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} takes the bench nearest the Company's fire. 'This is where I stop,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} takes the bench nearest the Company's fire. 'This is where I stop,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the boar.".
 // The coast's wild beside its first town (settlement archetypes, OR-7590): the headland beyond the strand, its
 // groups the woods' own under the prefix "coast" (SettlementArchetypes.coast), the same ids written.
@@ -628,7 +628,7 @@
     Says "'Onward,' says {{t}_traveller}. 'I came for the conger. Next time we are on the strand, I go.'".
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
   }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the strand. 'This is me,' says {{t}_traveller}, looking down the coast road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the strand. 'This is me,' says {{t}_traveller}, looking down the coast road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
   Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
     Speaker {t}_traveller.
     Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
@@ -637,7 +637,7 @@
     Result "{{t}_traveller} looks down the coast road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
   }
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the coast road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the conger.".
 // The marsh's wild beside its first town (settlement archetypes, OR-7591): the fen beyond the town's last staithe, its
 // groups the woods' own under the prefix "marsh" (SettlementArchetypes.marsh), the same ids written. {t} is the town's
@@ -892,7 +892,7 @@
     Says "'Onward,' says {{t}_traveller}. 'I came for the pike. Next time we are on the staithes, I go.'".
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
   }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the staithe. 'This is me,' says {{t}_traveller}, looking down the dyke road." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the staithe. 'This is me,' says {{t}_traveller}, looking down the dyke road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
   Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
     Speaker {t}_traveller.
     Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
@@ -901,7 +901,7 @@
     Result "{{t}_traveller} looks down the dyke road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
   }
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the dyke road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the pike.".
 // The mountain's first town (OR-8753): a village of slate roofs under a pass, where the shepherds bring the flocks down
 // and the quarry stands idle. Its wild is the fell above it, written as the woods' groups are, under the prefix
@@ -1157,7 +1157,7 @@
     Says "'Onward,' says {{t}_traveller}. 'I came for the bear. Next time we are in the village, I go over the pass.'".
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
   }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack at the foot of the pass road. 'This is me,' says {{t}_traveller}, looking up at the pass." { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack at the foot of the pass road. 'This is me,' says {{t}_traveller}, looking up at the pass." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
   Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
     Speaker {t}_traveller.
     Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
@@ -1166,5 +1166,5 @@
     Result "{{t}_traveller} looks up at the pass a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
   }
   Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the first bend of the pass road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
   Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the bear.".

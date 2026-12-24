@@ -28,7 +28,7 @@
   Observe {t}_room_candle at {t}_room as sign when dark() and {t}_rented(party) "{{t}_innkeeper} has lit a candle in the window for you.".
   // Coming back to it after time away (half a day or more out of {town}): the keeper says so, and the room.
   Rule {t}_room_goes when {t}_rented(party) and {!away} and not {t}_room_away(party) { Assert {t}_room_away(party). Set {t}_room_left(party) to watch(clock). Retract {t}_keeper_saw(party). }
-  Rule {t}_keeper_back heard at {t}_taproom when {t}_room_away(party) and at(party, {t}_taproom) and at({t}_innkeeper, {t}_taproom) and watch(clock) >= {t}_room_left(party) + 72 and not {t}_keeper_saw(party) says "'Back, then,' says {{t}_innkeeper}. 'I kept your room.'" { Assert {t}_keeper_saw(party). }
+  Rule {t}_keeper_back heard at {t}_taproom when {t}_room_away(party) and at(party, {t}_taproom) and at({t}_innkeeper, {t}_taproom) and watch(clock) >= {t}_room_left(party) + 72 and not {t}_keeper_saw(party) says "'Back, then,' says {{t}_innkeeper}. 'I kept your room.'" said by {t}_innkeeper { Assert {t}_keeper_saw(party). }
   Rule {t}_room_welcome heard at {t}_room when {t}_room_away(party) and at(party, {t}_room) and watch(clock) >= {t}_room_left(party) + 72 says "Your room is as you left it, the chest where it stood." { Retract {t}_room_away(party). Assert {t}_room_kept(party). }
   Rule {t}_room_soon when {t}_room_away(party) and at(party, {t}_room) and watch(clock) < {t}_room_left(party) + 72 { Retract {t}_room_away(party). }
 // The letter from home, where the town has a scrivener to send it up from (not the reference game's town).

@@ -38,8 +38,9 @@ describe('a job beyond a company alone', () => {
   it('is said so by whoever gives it, to a lone mage and to a lone warrior whom it could fell', async () => {
     const mage = await Quarry.asked('mage'), warrior = await Quarry.asked('warrior');
     for (const told of [mage, warrior]) { expect(told).toContain('You take the key to the quarry gate.'); }
-    expect(mage).toContain('‘Not on your own,’ says Eamon. ‘Cyril at the taproom of the Lucky Phoenix is looking for '
-      + 'work.’');
+    // Said across the taproom from Cyril, who is pointed to and not placed (speak-1228: Finnan, in her own house, had
+    // said "Thea at Finnan's house is looking for work").
+    expect(mage).toContain('‘Not on your own,’ says Eamon. ‘Cyril there is looking for work.’');
     // And to a lone warrior too, since the reckoning's fights fell her (OR-412: what could end the one who plays is
     // beyond one alone; it had been said only of what she would likely lose).
     expect(warrior).toContain('Not on your own');
