@@ -128,6 +128,16 @@ export class LedAgain {
   private static waits(whys: readonly Why[]): boolean {
     return whys.includes('held') && !whys.some(w => w !== 'held' && LedAgain.aimed.has(w));
   }
+  // A journey for an aim only held, led once already from anywhere, nothing having happened since: it had nothing to do
+  // there then. The store and the fallen stones had led to each other from the green, the woods' edge and the shrine in
+  // turn, once from each (OR-10869: a commoner of pufopude, her two aims held).
+  private gone(command: string, whys: readonly Why[]): boolean {
+    return command.startsWith('travel:') && LedAgain.waits(whys)
+      && [...this.r.done.values()].some(led => {
+        const d = led.get(command);
+        return d?.mark === this.r.mark && d.whys.has('held');
+      });
+  }
   // The aim's step straight back to where the aim's own lead has just brought the company from, nothing having happened
   // since: gold that turns back on itself, which goes round from its first turn (OR-8125: up on Wrayford's gatehouse
   // leads there was nothing the aim could do yet and the gold led out to look further, and on the road below it led
@@ -148,7 +158,7 @@ export class LedAgain {
   // Whether a candidate has gone round here: what it is led for, or a talk, itself or all that it could be led for.
   private round(place: string, c: Candidate): boolean {
     const leaves = Object.values(c.leaves ?? {});
-    if (c.command && this.left(c.command, c.whys)) { return true; }
+    if (c.command && (this.left(c.command, c.whys) || this.gone(c.command, c.whys))) { return true; }
     if (c.for) { return this.again(place, c.for, c.whys); }
     return (!!c.command && this.again(place, c.command, c.whys))
       || (!!leaves.length && leaves.every(a => this.again(place, a, c.whys)));

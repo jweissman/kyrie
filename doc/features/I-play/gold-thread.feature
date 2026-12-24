@@ -34,6 +34,16 @@ Feature: Aims and the gold thread
     In: the way out of a site walked through
     Test: gives way at the fallen stones to the way on toward the working unseen below the stair
 
+  Scenario: From a site with only its ways on to the unseen left, the way out leads to whoever would go along (OR-10869)
+    Spec: test/small/gold-out-to-help.test.ts
+    In: the way out to whoever would go along
+    Test: leads from a site before its ways on to the unseen
+
+  Scenario: A journey for an aim only held is led once from anywhere until something has happened (OR-10869)
+    Spec: test/small/journey-led-round.test.ts
+    In: a journey led
+    Test: is led once from anywhere for an aim only held, with nothing done since
+
   Scenario: A tower whose way in wants climbing or a rope says the need at its foot and leads to whoever sells it, then in and up (OR-8980)
     Spec: test/small/tower-foot-means.test.ts
     In: a tower whose way in wants climbing or a rope

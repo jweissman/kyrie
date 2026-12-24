@@ -398,10 +398,17 @@ export class AimContinuity {
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
-    if (!step) { return { acts: this.besides(campaign, at), continuance: { kind: 'frontier', need: true, said } }; }
+    if (!step) { return { acts: this.toHelp(campaign, at), continuance: { kind: 'frontier', need: true, said } }; }
     const rest = at.acts.filter(a => a.choice !== step.choice).map(a => AimBesides.plain(a));
     return { acts: Promotion.continued([step, ...rest].slice(0, Promotion.all)),
       continuance: { kind: 'gilded', witness: step.choice, said } };
+  }
+  // With no help here, and nothing leading here but ways on to the unseen, the way out toward the town leads in their
+  // place: whom to ask is there (OR-10869: a warrior of talirawe, told at the adit's mouth to ask Thamior in the town,
+  // had been led back in among the goblins and out again, and then nowhere).
+  private static toHelp(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>): Promoted[] {
+    const own = this.nearer(at.acts), out = own.some(a => a.why !== 'leads') ? at.acts : this.townward(campaign, at);
+    return out === at.acts ? this.besides(campaign, at) : out;
   }
   // The help led, in the aim's gold; a talk with them, for the asking to come along inside it.
   private static asking(a: Promoted): Promoted {
