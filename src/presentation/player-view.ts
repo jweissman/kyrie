@@ -4,6 +4,7 @@ import type { Names } from './known-names';
 import { PresentedNames } from './presented-names';
 import { ReadoutReads } from '../campaign/readout-reads';
 import { Crossing } from '../campaign/crossing';
+import { SpellActs } from '../campaign/spell-act';
 import { ContestedOpening } from '../process';
 import { OwnWords } from './own-words';
 import { type Operator, Spatial, type Call, type Entity, type MovementMode, ModuleWriter, World, ObservationText,
@@ -147,7 +148,8 @@ export class PlayerView {
     const world = campaign.world, unnamed = Masked.unnamed(world), actor = campaign.playerActor ?? '';
     const here = ChoiceWording.here(campaign), who = CampaignReading.player(campaign);
     // Nothing can be done to someone the company does not see.
-    const seen = world.module.seen ? offered.filter(a => this.sees(world, actor, a)) : offered;
+    const once = SpellActs.once(offered);
+    const seen = world.module.seen ? once.filter(a => this.sees(world, actor, a)) : once;
     const visible = OwnWords.unasked(world.module, seen);
     // A row whose wording throws is dropped and counted, the rest drawn (the soft prune: PlayCensus.row).
     const rows = ActionPresentation.choices(visible, campaign.schemaList).flatMap(row => PlayCensus.row(() => {

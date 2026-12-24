@@ -267,7 +267,7 @@ export class ChoiceGrouping {
       .map(([, v]) => context.names.get(v) ?? '').filter(Boolean);
     const leaf = { ...ChoiceGrouping.withheld(row, context), ...ChoiceGrouping.timed(row, context),
       ...(action.description ? { about: action.description } : {}),
-      ...(row.by?.length && !context.solo ? { by: row.by } : {}),
+      ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
       ...(choice.fee ? { costs: choice.fee } : {}), ...choice.decides ? { decides: true as const } : {},

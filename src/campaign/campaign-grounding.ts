@@ -4,6 +4,8 @@ import type { Module, Operator, World } from 'kyr-lang';
 import { Crossing } from './crossing';
 import { Membership } from './membership';
 import type { Campaign } from './campaign';
+import { type Bodies, SpellAnswers } from './spell-answers';
+import { SpellActs } from './spell-act';
 
 // A campaign's actions grounded on demand: its operators, made again only when its module, its actions, its entities
 // or its controllers change; and the actions open to the player, worked out once for each world. A thing given the
@@ -12,6 +14,8 @@ import type { Campaign } from './campaign';
 export class CampaignGrounding {
   private grounded?: { module: Module; length: number; entities: number; actors: CampaignActor[] | undefined;
     operators: Operators };
+  // bodies: the creatures and the actors as they stand (the campaign), which a spell cast for an act is tried on.
+  constructor(private readonly bodies: Bodies) {}
   private applicable?: { world: World; player: CampaignActor | undefined; actions: Operator[] };
   operators(module: Module, actors: CampaignActor[] | undefined): Operators {
     const g = this.grounded;
@@ -31,7 +35,8 @@ export class CampaignGrounding {
       return memo.actions.find(a => a.id === id);
     }
     const at = { module: operators.module, world, ...player ? { playerActor: player.id } : {} };
-    const action = operators.one(world, id, player?.id);
+    const action = SpellActs.read(id) ? this.answered(world, player, operators, new Set([operators.get(id)?.schema ?? '']))
+      .find(a => a.id === id) : operators.one(world, id, player?.id);
     const found = action && (!player || player.allActions || player.actions.includes(action.schema ?? action.id))
       && !Crossing.carried(at, action) ? action : undefined;
     if (CampaignGrounding.checking) { CampaignGrounding.check(this.offered(world, player, operators), id, found); }
@@ -49,7 +54,8 @@ export class CampaignGrounding {
   offered(world: World, player: CampaignActor | undefined, operators: Operators): Operator[] {
     const memo = this.applicable;
     if (memo?.world === world && memo.player === player) { return memo.actions; }
-    const actions = this.open(world, player, operators, operators.applicable(world, player?.id));
+    const actions = this.open(world, player, operators, [...operators.applicable(world, player?.id),
+      ...this.answered(world, player, operators)]);
     this.applicable = { world, player, actions };
     return actions;
   }
@@ -60,15 +66,20 @@ export class CampaignGrounding {
     if (memo?.world === world && memo.player === player) {
       return memo.actions.filter(a => only.has(a.schema ?? a.id));
     }
-    return this.open(world, player, operators, operators.legalOf(world, player?.id, only));
+    return this.open(world, player, operators, [...operators.legalOf(world, player?.id, only),
+      ...this.answered(world, player, operators, only)]);
+  }
+  // Those a spell of the company's answers, after the rest: each asks for a skill nobody of it has (SpellAnswers).
+  private answered(world: World, player: CampaignActor | undefined, operators: Operators, only?: ReadonlySet<string>) {
+    return player ? SpellAnswers.of({ world, actor: player.id, operators, bodies: this.bodies }, only) : [];
   }
   // The oracle (OR-10217, test/small/offered-equals-cold): the player's actions as Campaign.offered gives them between
   // commands, worked out cold, by a grounding and operators of their own that keep nothing (every schema grounded
   // afresh, none passed over or held as kept), to hold offered to after every command. Cold across worlds only where
   // nothing read is carried either (each reading said to read everything, as the spec does it: Twins.afresh).
-  static cold(c: Pick<Campaign, 'world' | 'module' | 'actors' | 'readout'>): readonly Operator[] {
+  static cold(c: Pick<Campaign, 'world' | 'module' | 'actors' | 'readout'> & Bodies): readonly Operator[] {
     const actors = c.actors.length ? [...c.actors] : undefined, player = actors?.find(a => a.player);
-    const all = new CampaignGrounding().offered(c.world, player, new Operators(c.module, actors));
+    const all = new CampaignGrounding(c).offered(c.world, player, new Operators(c.module, actors));
     return Membership.fitted(all, c.readout) ?? [];
   }
   private open(world: World, player: CampaignActor | undefined, operators: Operators, actions: Operator[]): Operator[] {
