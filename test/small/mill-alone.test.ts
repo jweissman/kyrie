@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { MillAlone } from '../support/mill-alone';
+import { Wounded } from '../support/wounded';
 
 // What the mill tells and holds as it is played, on the mill alone (MillAlone), no country drawn round it.
 describe('the mill, played alone', () => {
@@ -14,8 +15,12 @@ describe('the mill, played alone', () => {
     }
   });
   it('has the toll-silver carried once it is dug up, as what was dug (OR-8841)', async () => {
-    const t = await MillAlone.freed();
-    await t.play('Lift the wheel-pit flags');
+    const t = await MillAlone.lit();
+    await t.play('Say nothing', 'Take his word', 'To the wheel cellar', 'Up to the grinding floor', 'To the sack loft',
+      'To the sluice bank', 'Wind the sluice shut', 'To the wheel-pit');
+    Wounded.at(t.campaign, 'oubliette__rats');
+    for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
+    await t.play('Lift the loose flag', 'the toll-silver: Take');
     expect(t.journey.latest).toContain('a sack of black pennies');
     expect(t.screen.items.find(i => i.name === 'the toll-silver')).toMatchObject({ stow: 'carried',
       description: 'A sack of old toll money: mixed coin and hack-silver.' });
@@ -26,11 +31,12 @@ describe('the mill, played alone', () => {
     const t = await MillAlone.freed();
     const said = () => [t.journey.seen(), ...t.screen.people.map(p => p.name)].join(' ');
     expect(said()).not.toMatch(/roped|bound to|thrown into|behind the grille/);
-    await t.play('Cut the bell-rope', 'Up to the mill yard');
+    await t.play('To the wheel cellar', 'Up to the mill yard');
+    ['captain', 'riders'].forEach(foe => Wounded.at(t.campaign, `oubliette__${foe}`));
     for (let n = 0; n < 12 && t.journey.offers('Attack'); n++) { await t.play('Attack'); }
     const won = t.journey.latest;
     expect(won).toMatch(/throws down his axe.*Aled cuts the noose down from the wheel and stays by his mill/s);
-    expect(t.screen.people.map(p => p.name)).toEqual(expect.arrayContaining(['Aled Hale, the miller at the ford']));
+    expect(t.screen.people.map(p => p.name)).toEqual(expect.arrayContaining(['Aled Hale, an old miller']));
     expect(said()).not.toMatch(/roped|bound to|thrown into|behind the grille/);
   });
 });

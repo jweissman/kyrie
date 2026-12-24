@@ -1,0 +1,76 @@
+Module oubliette "The mill at the ford" {
+  // What the scene dialect has no words for (opening.scene is the opening; this is read as one module with it): the two
+  // drops nobody climbs back up, and what the rope across the yard steps does to whoever treads there.
+  Passage sack_hoist "the sack-hoist, down" is shaft between loft and bank one way taking 1 minutes.
+  Passage mill_race "the mill-race, down" is passage between bank and wheelpit one way taking 1 minutes.
+  // The rope is a hazard on the steps while it is taut, by the rules' own words for one (passages' harmsWhen), so the
+  // steps say so, and are drawn, as any trapped way is (DR-009). Trodden, its weight falls and the gate-bell rings.
+  Hazard bell_weight "An iron weight falls down the steps" means { Deal (1d4) physical damage to ally unless dexterity save against (12). }
+  Initially Assert on(bellrope, stone_steps_up_into_the_yard).
+  Initially Assert harmsWhen(bellrope, taut).
+  Initially Assert hurtsWith(bellrope, bell_weight).
+  Initially Assert hurtsInto(bellrope, rung).
+  // Kell and the six answer to Morrow: what he gives his word on binds them (inhabitants' admits).
+  Initially Assert serves(kell, captain).
+  Initially Assert serves(riders, captain).
+  // ---- Captain Morrow at the grate. Who he is: he owes six men a winter's pay, and has promised it by noon out of
+  // silver nobody has found; he talks low, in sums and offers; he will not go under ground, and stops on the cellar's
+  // last step; and he has never broken his word, to the letter of it. He came down for the light (morrow_comes), so his
+  // questions are his to put, and the page is his talk until he is answered or left.
+  Relation called(group, group). Relation made(group, group). Relation heardOut(group, group).
+  Relation claimed(group, group). Relation haggled(group, group).
+  // How long he has stood there, for a company that says nothing more to him.
+  Relation stands(group). Measure stoodSince(group).
+  Rule morrow_stands when at(captain, pit) and not stands(captain) { Assert stands(captain). Set stoodSince(captain) to watch(clock). }
+  Rule morrow_stood when stands(captain) and not at(captain, pit) { Retract stands(captain). }
+  // The generic word said of a leader's people is not wanted: he says it himself.
+  Initially Assert wordTold(captain, party).
+  Topic captain_who with captain "Morrow asks who you are" when addressed(captain, actor) and at(captain, pit) once {
+    Says "'A light, under my floor,' says Morrow. 'Who's holding it?'".
+  }
+  Topic captain_loft with captain "Say you paid a penny for a bed" answering captain_who when knows(actor, why_default) {
+    Says "'A penny,' says Morrow. 'Then you were robbed twice tonight.'".
+  }
+  Topic captain_letter with captain "Say you carry a letter to the brothers" answering captain_who when knows(actor, why_order) {
+    Says "'Under a seal,' says Morrow. 'I took you for the lord's clerk. I may yet.'".
+  }
+  Topic captain_map with captain "Say you had the map off a dead man" answering captain_who when knows(actor, why_map) {
+    Says "'So had I, then,' says Morrow. 'Off you. And neither of us can find the place.'".
+  }
+  Topic captain_sister with captain "Say you are looking for your sister" answering captain_who when knows(actor, why_lost) {
+    Says "'I've a sister,' says Morrow. 'She doesn't look for me.'".
+  }
+  Topic captain_clerk with captain "Say you are the lord's clerk" answering captain_who when true {
+    Says "'Good,' says Morrow. 'I've a charter upstairs, and no one to read it to me.'".
+    On discuss { Assert claimed(actor, captain). }
+  }
+  Topic captain_silence with captain "Say nothing" answering captain_who when true {
+    Says "'Nothing,' says Morrow. 'That's cheap, at least.'".
+  }
+  Topic captain_offer with captain "Morrow makes you an offer" when addressed(captain, actor) and at(captain, pit) once {
+    Says "'Forty years of silver are hid in this mill,' he says. 'Find it for me by noon, and you walk. My word on it.' He has not come down off the last step. 'Well?'".
+    On discuss { Assert made(captain, actor). }
+  }
+  Topic captain_take with captain "Take his word" answering captain_offer when true {
+    Says "'Kell, the ladder,' says Morrow. 'I said you walk. I never said the girl.'".
+    On discuss { Assert admits(captain, actor). Assert state(pitgrate, raised). Assert knows(actor, bargain). Assert heardOut(captain, actor). }
+  }
+  // Asked for as well, she is one more thing he will not have to feed. Refused, the offer stands as it was.
+  Action captain_girl(actor: group, site: place) "Take it, if Wenna walks too" {
+    Speaker captain.
+    Description "Refused, his offer stands as it was.".
+    Requires able(actor) and at(actor, site) and at(captain, site) and made(captain, actor) and not haggled(captain, actor)
+      and not admits(captain, actor) and at(captain, pit) and at(wenna, pit).
+    Time 1 minute.
+    Resolve check(actor, persuasion, dc_fair).
+    On success { Assert haggled(captain, actor). Assert admits(captain, actor). Assert state(pitgrate, raised). Assert knows(actor, both).
+      Retract asks(captain, actor). Assert heardOut(captain, actor). }
+    On failure { Assert haggled(captain, actor). }
+    Result "'Two, for the price of one,' says Morrow. He does the sum. 'Done, if you can get her out of that water. Kell, the ladder.'".
+    Otherwise "'One,' says Morrow. 'I said one.'".
+  }
+  Topic captain_no with captain "Tell him to find it himself" when made(captain, actor) and asks(captain, actor) {
+    Says "'I shall,' says Morrow. 'Call up, when you tire of the dark.'".
+    On discuss { Assert heardOut(captain, actor). }
+  }
+}

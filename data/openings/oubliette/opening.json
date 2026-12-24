@@ -1,8 +1,13 @@
-{ "id": "oubliette", "title": "The mill at the ford", "source": "opening.scene", "contested": true, "holds": "cellar",
+{ "id": "oubliette", "title": "The mill at the ford", "source": ["opening.scene", "mill.kyr"], "contested": true, "holds": "cellar",
   "told": "the pit, dark: its first one voice",
   "rooms": [
     { "id": "pit", "name": "the oubliette under the mill", "under": true, "unlit": true },
-    { "id": "cellar", "name": "the wheel-race cellar", "under": true },
+    { "id": "cellar", "name": "the wheel cellar", "under": true },
+    { "id": "wheelpit", "name": "the wheel-pit", "under": true },
+    { "id": "pen", "name": "the wet pen", "under": true },
+    { "id": "stones", "name": "the grinding floor", "indoors": true },
+    { "id": "loft", "name": "the sack loft", "indoors": true },
+    { "id": "bank", "name": "the sluice bank" },
     { "id": "yard", "name": "the mill yard at the ford above {town}" }
   ],
   "start": "pit", "rules": ["bonds"],
