@@ -42,8 +42,8 @@ describe('the old woods', () => {
       expect([picked, up()]).toEqual([picked, false]);
     }
   });
-  // The herbs' loop (OR-11051): from the dawn after the first descent, out of draughts, the herb is an aim; a bunch brought
-  // is a draught for no coin; with a draught in the pack nothing is asked for, and with it gone it is asked again.
+  // The herbs' loop (OR-11051): from the dawn after the first descent, out of draughts, the herb is an aim; a bunch
+  // brought is a draught for no coin; with one in the pack nothing is asked for, and with it gone it is asked again.
   it('are gone back to for a draught, and again once it is gone', async () => {
     const t = await Tiny.start(`${woods('rainy')}\nCompany party "You" of 1 at n_ud.
       Initially Assert knows(party, n_wood_door). Initially Assert knows(party, n_wood_stones_known).\nGoal false.`,
@@ -56,6 +56,7 @@ describe('the old woods', () => {
     // The evening of the return has its own business, and nothing is said of it.
     await t.play('?Talk to Sable');
     expect(aims()).toEqual([]);
+    await t.play('?Take your leave');
     await days(t, 1);
     await t.play('?Talk to Sable');
     // She has it to say, and it is the aim's from there: gold all the way, its own act at each end.
