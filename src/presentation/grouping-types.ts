@@ -6,6 +6,7 @@ import type { Operator, World } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import type { ExitActs } from './passages';
 import type { Act, Passage } from './screen-types';
+import type { CastSaid } from './spell-words';
 import type { Names } from './known-names';
 import type { Odds } from '../rules/checks';
 import type { Creature } from '../creature';
@@ -39,7 +40,7 @@ export interface Grouped {
 }
 // A legal command, or one the company could make with a skill it lacks (wanting says which), and who it needs.
 // cast: the spell cast for it, by whom, and what it spends (SpellWords.cast).
-export interface Row { choice: PublicChoice; action: Operator; wanting?: string; by?: string[]; cast?: string }
+export interface Row { choice: PublicChoice; action: Operator; wanting?: string; by?: string[]; cast?: CastSaid }
 export interface GroupingContext {
   names: Names; prices: Map<string, number>; present: Set<string>; passageOf: Map<string, string>;
   fees?: Map<string, number>; several?: Set<string>;

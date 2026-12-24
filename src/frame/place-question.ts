@@ -219,7 +219,8 @@ export class PlaceQuestion {
     const ranked = lensed && out !== came?.command ? OnwardRows.out(gilt, out, c => this.golden(menu, c)) : gilt;
     const danger = DangerRows.laid(frame, menu, ranked, { room, came,
       golden: ranked.four.filter(c => this.golden(menu, c)), mine: ranked.kept.filter(c => this.kind(c) === 'yours') });
-    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, danger, { room, came, out });
+    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, danger,
+      { room, came, out, first: chosen[0] });
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
     // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
@@ -238,11 +239,14 @@ export class PlaceQuestion {
     const yours = QuestionPages.counted(mine!.rows, 'Yourself');
     return this.pager(menu, [...pages, ...yours], { page, promoted, chain: pages.length, counted, came, lensed });
   }
-  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows).
+  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with
+  // first (the ward to raise before the stair had been led, and stood on no first page: OR-11128).
   private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, at: ReturnType<typeof DangerRows.laid>,
-    { room, came, out }: { room: number; came: Choice | undefined; out: string | undefined }) {
+    { room, came, out, first }: { room: number; came: Choice | undefined; out: string | undefined;
+      first: Choice | undefined }) {
     const { four } = at;
-    return OnwardRows.laid(at, { room, stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
+    return OnwardRows.laid(at, { room, first,
+      stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
       golden: four.filter(c => this.golden(menu, c)), onward: four.filter(c => OnwardRows.onward(frame, c)),
       out: four.find(c => !!out && c.command === out), page: at.on.length + 1,
       ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });

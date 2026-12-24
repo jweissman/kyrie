@@ -25,7 +25,7 @@ export class FourWords {
   }
   private static worded(row: Row, a: Promoted): Promoted {
     const said: Promoted = { ...a, label: this.called(row, a) };
-    if (row.cast) { said.note = row.cast; delete said.aimSaid; }
+    if (row.cast) { said.note = row.cast.said; delete said.aimSaid; }
     return said;
   }
   private static called(row: Row, a: Promoted): string { return row.called ?? (row.only ? row.label : a.label); }

@@ -10,7 +10,7 @@ import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
 import { QuestionTitle } from './question-title';
-import { ThingTitle } from './thing-title';
+import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
 // offered choice is, what taking it does, and what it opens, read once from the scene the page draws its menu from
@@ -44,7 +44,7 @@ export interface Row {
   note?: string;
   // The spell cast for it, by whom and what it spends (Choice.cast), of a row that does it: among the four, said
   // beside it in place of why it is led (FourWords).
-  cast?: string;
+  cast?: CastSaid;
   // A journey set out on from the map, not drawn in the rest (DoableJourneys: JourneyFold's, the runner's alone till
   // MT-18).
   map?: true;
@@ -106,12 +106,13 @@ export class Doable {
     // And what it asks before it is done, as the scene's own choice says it (Grave.asks: what cannot be undone, a fight
     // that could be lost), so that no client takes a grave act at one press for having made the choice here (the
     // founder's statue broken at a touch from the things lens: OR-2821).
-    // A look that holds one act is that act: what it asks is that act's.
+    // A look that holds one act is that act: what it asks is that act's; and the spell cast for it (Choice.cast).
     const held = row ? this.read(glance, screen).at.tree.get(id) : undefined;
     const scene = held && row?.does && held.command !== row.does
       ? (held.children ?? []).find(k => k.command === row.does) ?? held : held;
     const asks = scene ? { ...scene.grave ? { grave: scene.grave } : {}, ...scene.risk ? { risk: scene.risk } : {},
-      ...scene.about ? { about: scene.about } : {}, ...scene.marks?.length ? { marks: scene.marks } : {} } : {};
+      ...scene.about ? { about: scene.about } : {}, ...scene.marks?.length ? { marks: scene.marks } : {},
+      ...scene.cast ? { cast: scene.cast, ...scene.emblem ? { emblem: scene.emblem } : {} } : {} } : {};
     return row?.does || shut ? { id: row!.id, label: row!.called ?? row!.label, tone: 'thing', ...asks,
       ...row!.does ? { command: row!.does } : {}, ...shut ? { disabled: shut } : {} } : undefined;
   }

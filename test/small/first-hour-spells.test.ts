@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { WaysShown } from '../support/ways-shown';
 import { FirstSpells } from '../../src/creation/first-spells';
 import { Canon } from '../../src/canon/canon';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -69,6 +70,9 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     const t = await as('cleric', 'oceanist');
     expect(live(t, /^Read the letters/)).toEqual(['you cast Comprehend Languages · 1st-level slot']);
     expect(live(t, /^Steal by/)).toEqual(['you cast Obscuring Mist · 1st-level slot']);
+    // In a lens too, where the act is drawn by the row made for it (Doable.choice).
+    const led = Object.values(t.glance.lenses).flatMap(l => [...l.promoted, ...l.rest]).find(l => /^Read|stone/.test(l.label))!;
+    expect(Doable.choice(t.glance, t.screen, led.choice, led)).toMatchObject({ cast: { brief: 'Comprehend Languages' } });
     // What no prayer of the first level does stays shut.
     expect([live(t, /^Heave the block/), live(t, /feel along the lid/i)]).toEqual([[], []]);
     await t.perform(rows(t, /^Steal by/).find(r => r.does)!.does!);
@@ -88,8 +92,11 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     // Side by side, on the first page of what the casket asks, the try that may fail and the spell that does not.
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const asked = PlaceQuestion.asking({ ...frame, menu: MenuTree.kept(frame) }, 't__casket#look')!.rows.slice(0, 2);
-    expect(asked.map(r => [/^Feel along/.test(r.label), r.cast?.split(' · ')[0]]))
+    expect(asked.map(r => [/^Feel along/.test(r.label), r.cast?.said.split(' · ')[0]]))
       .toEqual([[true, undefined], [true, 'you cast Detect Secret Doors']]);
+    // Told apart on a phone too, where neither has room for who does it: the spell's name alone, and its emblem.
+    expect(asked[1]).toMatchObject({ cast: { brief: 'Detect Secret Doors' }, emblem: expect.any(String) });
+    expect(asked[0]!.emblem).toBeUndefined();
   });
   it('a transmuter stands tall enough for what is too heavy', async () => {
     const t = await as('mage', 'transmuter');
@@ -105,6 +112,22 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     // An hour, which outlasts whatever is met in it.
     expect(t.campaign.creatureStore.peek('t__party_1').state.conditions)
       .toContainEqual(expect.objectContaining({ id: 'mage_armored', clock: 'world-time' }));
+  });
+  it('the ward led first stands on the page itself, though every other row of it is a way on', async () => {
+    const t = await as('mage', 'abjurer', undefined, of => `
+      Place fell "the fell" is room at 0, 0 outdoors. Place works "the old works" is site at 1, 0.
+      Place hall "the hall" is room within works at 1, 0 underground 1 down.
+      Place race "the race" is room within works at 0, 2 underground.
+      Place stope "the old stope" is room within works at 1, 2 underground.
+      Place foot "the foot of the stair" is room within works at 2, 2 underground 2 down.
+      Passage mouth "the mouth" is path between fell and hall. Passage cutting "the cutting" is path between hall and race.
+      Passage level "the level" is path between hall and stope. Passage stair "the stair" is stair between hall and foot.
+      Company party "You" of ${of} at fell. Goal false.`);
+    await t.perform('go(t__mouth,t__hall)');
+    expect([t.glance.acts[0]!.label, t.glance.onward!.length]).toEqual(['Raise Mage Armor', 3]);
+    const page = WaysShown.page(t)!;
+    expect([page.rows[0]!.label, page.rows.at(-1)!.label]).toEqual(['Raise Mage Armor', 'Back to the fell']);
+    expect([page.rows.length, WaysShown.lost(t)]).toEqual([PlaceQuestion.room, []]);
   });
   it('no mage is given for a first spell what a mage can do already', () => {
     const first = Canon.classes.mage!.specializations!.map(way => FirstSpells.picks(way, FirstSpells.own('mage')).slice(0, 3));
