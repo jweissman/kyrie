@@ -1,4 +1,5 @@
 import type { Module, Objective, Operator, Predicate } from 'kyr-lang';
+import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource, ProcessWait } from './process-view';
@@ -78,7 +79,7 @@ export class ProcessOpenings {
     const by = [...(module.rules ?? []).map(r => ({ when: r.when, made: r.effects })),
       ...module.actions.map(a => ({ when: a.requires, made: a.success }))];
     return [...ends, ...by.filter(x => x.made.some(c => c.kind === 'assert'
-      && ends.some(e => e.kind === 'call' && ProcessNeeds.meets(c.call, e))))
+      && ends.some(e => e.kind === 'call' && Bringing.meets(c.call, e))))
       .flatMap(x => ProcessNeeds.conjuncts(x.when))];
   }
 }

@@ -1,4 +1,5 @@
 import type { Call, Change, Module, Objective, Predicate, Value, World } from 'kyr-lang';
+import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
 import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
@@ -58,7 +59,7 @@ export class ProcessDays {
   }
   private static makes(c: Change, want: Call, own: ReadonlySet<string>): boolean {
     if (c.kind !== 'assert') { return false; }
-    return ProcessNeeds.meets({ ...c.call, args: c.call.args.map(x => own.has(x) ? `?${x}` : x) }, want);
+    return Bringing.meets({ ...c.call, args: c.call.args.map(x => own.has(x) ? `?${x}` : x) }, want);
   }
   private static hour(when: Predicate | undefined): Hours[number] | undefined {
     for (const p of ProcessNeeds.conjuncts(when)) {

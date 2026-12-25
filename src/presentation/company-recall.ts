@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity, type WorldDelta, Delta } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
@@ -42,6 +42,10 @@ interface Read {
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
+  // The memory last made of it, for as long as its last command and what is declared are what they were, all that it
+  // reads: a page asks where each trader and each thing of an aim was last seen, and had put the last command together
+  // again for every one.
+  now?: { module: Module; last?: CampaignEvent; is: CompanyRecall };
 }
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
@@ -75,7 +79,14 @@ export class CompanyRecall {
     }
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
     r.last = log[r.read - 1];
-    const last = log.at(-1), talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);
+    const last = log.at(-1), { module } = campaign;
+    if (r.now?.module !== module || r.now.last !== last) {
+      r.now = { module, ...last ? { last } : {}, is: this.made(campaign, r, last) };
+    }
+    return r.now.is;
+  }
+  private static made(campaign: CampaignView, r: Read, last: CampaignEvent | undefined): CompanyRecall {
+    const { actor } = r, talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);
     if (last) {
       const whom = this.whom(campaign, last);
       if (whom) { talked.add(whom); }

@@ -1,6 +1,6 @@
 import { type Call, type Module, type Operator, type World, type Wanted, type Way, Bearing, ModuleLine, ModuleWriter, WorldMade } from 'kyr-lang';
+import { Bringing } from './bringing';
 import { ProcessMemo } from './process-memo';
-import { ProcessNeeds } from './process-needs';
 
 // What an act brings about, and which way; the thing taken, where it takes one.
 interface Brought { kind: string; call: Call; way?: Way; thing?: string }
@@ -42,7 +42,7 @@ export class ProcessActs {
     const params = new Set((schema.parameters ?? []).map(p => p.name));
     return this.brings(schema).some(c => calls.some(x => {
       const free = { ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) };
-      return x.name === c.call.name && ((Bearing.with(x, c) && ProcessNeeds.meets(free, x))
+      return x.name === c.call.name && ((Bearing.with(x, c) && Bringing.meets(free, x))
         || this.displaces(module, { ...c, call: free }, x));
     }));
   }
@@ -53,7 +53,7 @@ export class ProcessActs {
     const [as, now] = [c.call.args.slice(0, -1), c.call.args.at(-1)], was = x.args.at(-1);
     return c.kind === 'assert' && x.way === 'down' && x.name === c.call.name && x.args.length === c.call.args.length
       && !!now && !!was && ![now, was].some(a => a.startsWith('?')) && now !== was
-      && ProcessNeeds.meets({ ...c.call, args: as }, { ...x, args: x.args.slice(0, -1) })
+      && Bringing.meets({ ...c.call, args: as }, { ...x, args: x.args.slice(0, -1) })
       && this.single(module).has(x.name);
   }
   private static single(module: Module): ReadonlySet<string> {
@@ -79,7 +79,7 @@ export class ProcessActs {
   // worthSelling): every flower gathered had matched it. A fact of nobody in particular (`settled()`) names itself.
   private static match(c: { call: Call; thing?: string }, x: Call): boolean {
     if (x.args.length && x.args.every(a => a.startsWith('?'))) { return false; }
-    return c.thing ? x.name === c.call.name && x.args.at(-1) === c.thing : ProcessNeeds.meets(c.call, x);
+    return c.thing ? x.name === c.call.name && x.args.at(-1) === c.thing : Bringing.meets(c.call, x);
   }
   // What an act brings about: its own changes, and what its resolution makes so. A thing taken is carried, which its
   // changes do not say (they take it from where it lay): the dead man's box, found, had not been led as the aim's next
@@ -101,6 +101,6 @@ export class ProcessActs {
   }
   // Whether the world holds a call, an unknown of it standing for anything.
   static held(world: World, c: Call): boolean {
-    return world.relates(c.name) && world.related(c.name).some(r => ProcessNeeds.meets(r, c));
+    return world.relates(c.name) && world.related(c.name).some(r => Bringing.meets(r, c));
   }
 }
