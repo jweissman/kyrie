@@ -8,7 +8,7 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // The careful player makes five expeditions twice, with and without the hire, on a life whose purse comes to her price.
 // The property: the trips are the same until the purse first holds her price; she is taken on at the next, which then
 // spends more than a third of what it brought home; and she is worth it: with her the trips after bring home more, and
-// the company falls on no more of them. On s15 (28 December: the third return holds 339, and she is taken on at the
+// the company falls on no more of them. On s15 (24 December: the third return holds 339, and she is taken on at the
 // fourth). On s4, the life read before, the fourth return holds 293 since foes' blows land as the SRD says and
 // toughness is no armour (OR-11016, OR-11018; it held 308); on s5, before that, a second way round the second level
 // (OR-10610) brings 583 coin from one trip, which is no saving up. About seventy seconds: CI's suite and the night's.

@@ -64,7 +64,12 @@ export class Spellcasting {
       if (!slots.length) { return creature; }
       creature.base.maxSlots = slots; creature.state.slots = [...slots];
     }
-    const most = creature.base.maxSlots, known = this.known(creature);
+    // Its own spells first, and what every one of its calling may say after them: a cleric's two prayers of letters and
+    // of fog had taken both her slots, her cure in neither (OR-11120).
+    const calling = Creation.classOf(creature.classId)?.abilities ?? [], shared = new Set(calling);
+    const all = this.known(creature);
+    const known = [...all.filter(id => !shared.has(id)), ...all.filter(id => shared.has(id))];
+    const most = creature.base.maxSlots;
     const prepared = this.fill(most, known, creature.state.prepared);
     if (!creature.state.prepared || prepared.some((p, i) => p.length !== (creature.state.prepared![i]?.length ?? 0))) {
       // Ready spells are the prepared ones not yet spent: as many of each level as the slots still unspent.
