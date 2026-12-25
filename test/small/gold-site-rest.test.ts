@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { Tiny } from '../support/tiny';
 
 // Gold on through a site's rooms been to, toward the rest of it (OR-7363). With the first deep varied by seed, lives
@@ -63,6 +64,27 @@ describe('gold on through a site\'s rooms been to', () => {
       expect(golden(await at(chute, bears))).toEqual([expect.stringMatching(/hall/)]);
       expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
     }
+  });
+  // The barrow's forecourt had led on by the long passage toward the cross-chamber, beyond the company, and the passage
+  // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
+  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
+    const band = (id: string, at: string, by: string, of: string) => `
+  Person ${id} "the ${id}" at ${at} { Role "a band". Species ${of}. Temperament territorial. Lair ${at}. }
+  Initially Assert drawable(${id}).
+  ${DeepSounds.beside({ id, room: at, temperament: 'territorial' }, [by]).join('\n')}`;
+    const t = await Tiny.start(hold().replace('of 1 at door', 'of 2 at door').replace('  Company party', `
+  Place pit "the pit" is room within hold at 1, 2 underground.
+  Passage chute "the chute" is shaft between crack and pit.
+  Place den "the den" is room within hold at 0, 1 underground.
+  Passage gap "the gap" is path between hall and den.
+  ${band('bears', 'pit', 'crack', 'bear. Numbers 3')}
+  ${band('goblins', 'den', 'hall', 'goblin. Numbers 2. Level 1')}
+  Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'mage' },
+      { name: 'Car', raceId: 'human', classId: 'warrior' }] });
+    await t.follow('jar').play('To the hall', 'To the passage', 'To the store', 'To the passage', 'To the hall', 'To a spy-crack', 'To the hall');
+    for (const to of ['door', 'hall']) { await t.perform(`go(t__way_in,t__${to})`); }
+    expect(golden(t)).toEqual([]);
+    expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
   });
   // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
   // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:

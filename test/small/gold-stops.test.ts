@@ -53,6 +53,16 @@ describe('an aim that has come to a stop', () => {
     await t.play('Ask the smith about iron');
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__green']);
   });
+  // The page of the aim taken up had stood for both: s7's commoner took up another at the barrow's mouth, went out by
+  // it, and was led back in for the first, twice over.
+  it('is not led back to after another aim was taken up there', async () => {
+    const t = (await Tiny.start(town.replace('  Company party', `  Objective high when not been(party, loft) toward loft "See the loft.".
+  Company party`), { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    expect(t.glance.continuance?.kind).toBe('frontier');
+    expect(t.follow('high').gold.map(a => a.exit)).toEqual(['exit:t__store']);
+    await t.perform('go(t__storedoor,t__store)');
+    expect(t.follow('levy').gold.map(a => a.label)).toEqual([]);
+  });
   it('is not led back to for a place in it that no known way comes to, by a walk or a journey', async () => {
     const t = (await Tiny.start(bridge, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
     for (const go of ['causeway,t__end', 'causeway,t__green', 'storedoor,t__store']) { await t.perform(`go(t__${go})`); }
