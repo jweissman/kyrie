@@ -341,7 +341,9 @@ export class CatalogContext {
     const species = this.isBody(creature.raceId) ? this.creature(creature.raceId) : undefined;
     const natural = species?.statistics;
     const wielded = equipped.find(i => this.get(i.definition).weapon);
-    const worn = equipped.find(i => this.get(i.definition).armor);
+    // Of two armours worn (a coat, and bracers that guard as one), the better: they do not add (the SRD's armor bonus).
+    const worn = equipped.filter(i => this.get(i.definition).armor)
+      .sort((a, b) => this.get(b.definition).armor!.ac - this.get(a.definition).armor!.ac)[0];
     const routine = !wielded && natural?.attacks?.length ? natural.attacks.map((id, i) => ({
       ...this.body(id, natural), ...id !== natural.weapon ? { lesser: true } : {}, ...natural.strikes?.[i],
     })) : undefined;

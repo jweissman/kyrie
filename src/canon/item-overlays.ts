@@ -47,7 +47,7 @@ export class ItemOverlays {
   static refused(base: ItemKind, ids: string[]): string | undefined {
     const unknown = ids.find(id => !this.overlays[id]);
     if (unknown) { return `no item variation ${unknown}`; }
-    const kind = base.weapon && !base.weapon.natural ? 'weapon' : base.armor ? 'armor' : '';
+    const kind = base.weapon && !base.weapon.natural ? 'weapon' : base.armor || base.slot === 'shield' ? 'armor' : '';
     const unfit = ids.find(id => !this.overlays[id]!.kinds.includes(kind));
     if (unfit) { return `${this.overlays[unfit]!.word} is not for ${base.name}`; }
     const axes = ids.map(id => this.overlays[id]!.axis), twice = axes.find((a, i) => axes.indexOf(a) !== i);
@@ -61,7 +61,8 @@ export class ItemOverlays {
     const over = [...ids].sort((x, y) => this.axes.indexOf(this.overlays[x]!.axis)
       - this.axes.indexOf(this.overlays[y]!.axis)).map(o => [o, this.overlays[o]!] as const);
     const steps = this.sum(over, 'steps'), plus = this.sum(over, 'plus'), toHit = this.sum(over, 'toHit');
-    const modifiers = this.modifiers(b.modifiers, over.map(([, o]) => o), b.weapon ? toHit : 0);
+    const borne = b.slot === 'shield' ? plus + this.sum(over, 'armor') : 0;
+    const modifiers = this.modifiers(b.modifiers, over.map(([, o]) => o), { toHit: b.weapon ? toHit : 0, borne });
     // Its price: the base's, times what makes it dearer, and what is worked into it besides.
     const value = over.reduce((v, [, o]) => v * (o.value?.times ?? 1), b.value ?? 0)
       + over.reduce((v, [, o]) => v + (o.value?.plus ?? 0), 0);
@@ -85,13 +86,16 @@ export class ItemOverlays {
   static rare(id: string): boolean {
     return this.composed(id) && id.split('/').slice(1).some(o => this.overlays[o]?.rare);
   }
-  private static modifiers(own: Modifiers | undefined, over: ItemOverlay[], toHit: number): Modifiers | undefined {
+  // A shield's own guard is its modifier (armour class is better when lower): what is laid over it takes it down.
+  private static modifiers(own: Modifiers | undefined, over: ItemOverlay[],
+    more: { toHit: number; borne: number }): Modifiers | undefined {
     const parts = [own ?? {}, ...over.map(o => o.modifiers ?? {})];
     const out: Modifiers = Object.assign({}, ...parts) as Modifiers;
     const dice = parts.map(p => p.bonusDamage).filter(d => d !== undefined);
     if (dice.length) { out.bonusDamage = dice.length === 1 ? dice[0]! : dice.map(String).join(' + '); }
-    const hit = (own?.toHit ?? 0) + toHit + over.reduce((n, o) => n + (o.modifiers?.toHit ?? 0), 0);
+    const hit = (own?.toHit ?? 0) + more.toHit + over.reduce((n, o) => n + (o.modifiers?.toHit ?? 0), 0);
     if (hit) { out.toHit = hit; }
+    if (more.borne) { out.ac = (own?.ac ?? 0) - more.borne; }
     return Object.keys(out).length ? out : undefined;
   }
   // A damage with a bonus more (or less): "1d6" +1 is "1d6+1", "1d8+2" +1 is "1d8+3".

@@ -379,6 +379,14 @@ Feature: Perks that make possible what was impossible
       skill a check rests on and offered to one who knows it (a perk's condition `knowing`); Great Cleave is met by
       Cleave, which carries on through every foe it fells
 
+  Scenario: A loadout is a perk whose things a life begins with, worn where its calling is trained
+    Spec: test/small/loadouts.test.ts
+    In: the loadouts
+    Test: are taken up from the start: the armour worn, the shield borne, the first weapon in hand
+    Sources: DR-415 (the owner, 25 December). Nineteen named loadouts (data/rules/perks.mercy, `Carry`), thirty things
+      written for them (a round shield the enchantments are laid over, the displacer cloak, gauntlets of ogre power,
+      boots of speed, the staff of striking and the rest); arms and armour a calling has no training in stay in the pack
+
   Scenario: Power Attack and Combat Expertise are acts of a fight, and the feats that stand on them ask for them
     Spec: test/small/srd-feats.test.ts
     In: the SRD's feats, taken as perks

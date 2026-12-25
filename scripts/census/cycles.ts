@@ -139,11 +139,11 @@ export class ContentCycles {
         return { key: `${kind}/${axis}/${value}`, ...hole ? { hole } : {} };
       })));
   }
-  // What kind of thing of the grid a thing of the catalog is: a staff, a ring, a wand (charged), a blade (any other
-  // weapon of power).
+  // What kind of thing of the grid a thing of the catalog is: a staff, a ring, a wand (charged, and no arm thrown:
+  // a brace of javelins is spent as a wand is and is none), a blade (any other weapon of power).
   static kindOf(item: Row): string | undefined {
     const weapon = item.weapon as { kind?: string } | undefined;
-    return weapon?.kind === 'staff' ? 'staff' : item.slot === 'ring' ? 'ring' : item.charges ? 'wand'
+    return weapon?.kind === 'staff' ? 'staff' : item.slot === 'ring' ? 'ring' : item.charges && !/javelin/i.test(String(item.name)) ? 'wand'
       : weapon && (item.hooks || item.grants) ? 'blade' : undefined;
   }
   // Kind by axis, from the catalog alone: each cell the things of that kind the catalog puts at that value.

@@ -32,11 +32,11 @@ export class PerkForms {
     blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search', 'insanity', 'penetration'],
     red: ['initiative', 'hits', 'guard', 'strength', 'constitution', 'dexterity', 'fortitude', 'reflex', 'brawn',
       'climbing', 'tumbling', 'intimidation', 'stealth', 'digging', 'poison', 'death'],
-    green: ['persuasion', 'deception', 'performance', 'charisma'],
+    green: ['persuasion', 'deception', 'performance', 'charisma', 'carry'],
     violet: ['mathematics', 'lockwork', 'trapwork', 'mending', 'intelligence'] };
   // The verbs that touch a fight whatever they name (a kind of weapon, a type of armour), and what each counts as.
   static readonly fought: Readonly<Partial<Record<PerkEffect['verb'], string>>> = {
-    hits: 'hits', harm: 'hits', threat: 'hits', unseen: 'hits', guard: 'guard', armour: 'guard' };
+    hits: 'hits', harm: 'hits', threat: 'hits', unseen: 'hits', guard: 'guard', armour: 'guard', carry: 'carry' };
   private static expanded?: PerkDeclaration[];
   // The perks as read, expanded over the catalog. What Mercy reads of the text is kept as its reading
   // (perks.read.generated.json, written by `bun scripts/perk-map.ts --write` and held to the text by
@@ -79,6 +79,7 @@ export class PerkForms {
       if (e.verb === 'teach') { t.skills = [...t.skills ?? [], e.target!]; }
       if (e.verb === 'prove') { t.automaticChecks = [...t.automaticChecks ?? [], e.target!]; }
       if (e.verb === 'grant') { t.grants = { abilities: [...t.grants?.abilities ?? [], e.target!] }; }
+      if (e.verb === 'carry') { t.carries = [...t.carries ?? [], e.target!]; }
       if (e.verb === 'reroll') { m.rerollNaturalOnes = true; }
       if (e.verb === 'unseen') { m.rerollConcealment = true; }
       if (e.verb === 'penetration') { m.spellPenetration = (m.spellPenetration ?? 0) + n; }

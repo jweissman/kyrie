@@ -11,9 +11,10 @@ export type PerkKind = 'boost' | 'trade-off' | 'rule' | 'grant' | 'lens';
 // A tier is a budget, not a strength (the perk design, perkdesign-1201 §1): a major and above has a glyph.
 export type PerkTier = 'micro' | 'minor' | 'major' | 'legendary' | 'legend';
 export type PerkVerb = 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks'
-  | 'saves' | 'quality' | 'harm' | 'threat' | 'armour' | 'unseen' | 'penetration';
+  | 'saves' | 'quality' | 'harm' | 'threat' | 'armour' | 'unseen' | 'penetration' | 'carry';
 // One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour, an
-// ability granted), and by how much, signed (Lower is negative). A natural 1 thrown again touches nothing named.
+// ability granted, a thing carried from the start: its kind, with what varies it, as plate/plus1), and by how much,
+// signed (Lower is negative). A natural 1 thrown again touches nothing named.
 export interface PerkEffect { verb: PerkVerb; target?: string; by?: number }
 export interface PerkCondition {
   kind: 'level' | 'calling' | 'profession' | 'terrain' | 'holding' | 'knowing' | 'quality';
@@ -22,8 +23,9 @@ export interface PerkCondition {
 export interface PerkDeclaration {
   id: string; name: string; tier: PerkTier; kind: PerkKind; glyph?: string; says?: string;
   each?: { domain: string; variable: string };
-  // At creation (a life's first perk), or when every condition holds (at a level gained); none, never offered.
-  offered?: 'creation' | PerkCondition[];
+  // At creation (a life's first perk; by lot, one of them drawn for the life, never the whole list), or when every
+  // condition holds (at a level gained); none, never offered.
+  offered?: 'creation' | 'lot' | PerkCondition[];
   effects: PerkEffect[]; line: number;
 }
 export class MercyPerks {
@@ -86,9 +88,10 @@ export class MercyPerks {
       ...says.numChildren ? { says: JSON.parse(says.children[0]!.children[1]!.sourceString) as string } : {},
       effects: effects.children[1]!.children.map(MercyPerks.effect) };
   }
-  private static offer(offer: Node): 'creation' | PerkCondition[] {
+  private static offer(offer: Node): 'creation' | 'lot' | PerkCondition[] {
     const alt = offer.children[0]!;
     if (alt.ctorName === 'PerkOffer_creation') { return 'creation'; }
+    if (alt.ctorName === 'PerkOffer_lot') { return 'lot'; }
     return alt.children[2]!.asIteration().children.map(c => MercyPerks.condition(c.children[0]!));
   }
   private static condition(c: Node): PerkCondition {
@@ -103,7 +106,7 @@ export class MercyPerks {
   private static effect(this: void, node: Node): PerkEffect {
     const alt = node.children[0]!, verb = alt.ctorName.replace('PerkEffect_', '') as PerkVerb, parts = alt.children;
     if (verb === 'reroll' || verb === 'unseen') { return { verb }; }
-    if (verb === 'teach' || verb === 'prove' || verb === 'grant') { return { verb, target: parts[1]!.sourceString }; }
+    if (['teach', 'prove', 'grant', 'carry'].includes(verb)) { return { verb, target: parts[1]!.sourceString }; }
     const sign = parts[0]!.sourceString === 'Lower' ? -1 : 1;
     const by = sign * Number(parts.find(p => p.ctorName === 'integer')!.sourceString);
     if (['initiative', 'search', 'armour', 'penetration'].includes(verb)) { return { verb, by }; }

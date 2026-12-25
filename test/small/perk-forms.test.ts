@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import emblems from '../../data/paintings/emblems.json';
+import { Loadouts } from '../../src/rules/loadouts';
 import { PerkForms } from '../../src/canon/perk-forms';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
@@ -36,6 +37,7 @@ const reading = (e: PerkEffect, c: Creature): number => {
     case 'prove': return Checks.maker(catalog, [made('rival', [], { base: { ...c.base, intelligence: 18, dexterity: 18,
       wisdom: 18 } }), c], e.target!) === c ? 1 : 0;
     case 'grant': return c.base.abilities.includes(e.target!) ? 1 : 0;
+    case 'carry': return (c.traits ?? []).some(t => Loadouts.of(t).includes(e.target!)) ? 1 : 0;
     case 'reroll': { const die = [1, 20]; return Fighting.natural(() => die.shift()!, Effects.modifiers(f)); }
     case 'checks': return Checks.racial(c, e.target!);
     case 'saves': return Effects.saveModifier(f, e.target);

@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'bun:test';
+import { Creation } from '../../web/engine/creation';
+import { Battle } from '../../src/battle';
+import { Content } from '../../src/content';
+import { CreatureStore } from '../../src/creature-store';
+import { ItemCatalog } from '../../src/item-catalog';
+import { CanonValidation } from '../../src/canon/canon-validation';
+import { CreationFlow } from '../../src/creation/creation-flow';
+import { CreationLots } from '../../src/creation/creation-lots';
+import type { Setting } from '../../src/creation/protocol';
+import { Loadouts } from '../../src/rules/loadouts';
+import { Traits } from '../../src/ports/traits';
+
+// The loadouts (the owner, 25 December; DR-415): a life's starting equipment as a perk, each named, one drawn for a
+// life by lot; a calling that wears cloth alone always draws simple gear.
+const catalog = ItemCatalog.canon, simple = ['conjurers_trunk', 'unseen_guest', 'diviners_ring', 'duellists_bequest',
+  'long_stride', 'hedge_walker'];
+const made = (classId: string, perk?: string) => new Content('lot').createCreature(catalog, `${classId}-${perk}`,
+  { raceId: 'human', classId, ...perk ? { perk } : {} });
+// What a life has taken up, and what it only carries.
+const kit = (classId: string, perk?: string) => {
+  const c = made(classId, perk), all = c.state.inventory ?? [];
+  return { c, worn: all.filter(i => i.equipped).map(i => i.definition),
+    packed: all.filter(i => !i.equipped).map(i => i.definition), ...catalog.equipment(c) };
+};
+const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
+const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading: '', text: '' },
+  origins: [{ id: 'wanderer', title: 'Wandering', choice: 'You come with your trade', background: 'drifter' }], names,
+  party: [Creation.protagonist('human', 'perk', names)] };
+
+describe('the loadouts', () => {
+  it('are nineteen perks, each named and offered by lot, each thing it carries one of the catalog', () => {
+    const all = Loadouts.all(), said = all.map(id => Traits.of(id)!.name);
+    expect([all.length, new Set(said).size]).toEqual([19, 19]);
+    expect(all.flatMap(id => Loadouts.of(id).filter(kind => !catalog.has(kind)).map(kind => `${id}: ${kind}`))).toEqual([]);
+    expect(all.filter(id => !Loadouts.of(id).length || !Traits.of(id)!.description)).toEqual([]);
+    expect(CanonValidation.problems()).toEqual([]);
+  });
+  it('are drawn among the simple alone by a calling that wears cloth and nothing else: a mage, a monk', () => {
+    expect(Loadouts.all().filter(id => Loadouts.simple(catalog, id))).toEqual(simple);
+    expect(['mage', 'monk', 'mystic'].map(c => Loadouts.table(catalog, c))).toEqual([simple, simple, simple]);
+    expect(['warrior', 'cleric', 'thief', 'ranger'].map(c => Loadouts.table(catalog, c).length)).toEqual([19, 19, 19, 19]);
+    const keys = Array.from({ length: 40 }, (_, i) => `life ${i}`);
+    expect(new Set(keys.map(k => Loadouts.drawn(Loadouts.table(catalog, 'warrior'), k))).size).toBeGreaterThan(10);
+    expect(keys.map(k => Loadouts.drawn(simple, k))).toEqual(keys.map(k => Loadouts.drawn(simple, k)));
+  });
+  it('are taken up from the start: the armour worn, the shield borne, the first weapon in hand', () => {
+    const plain = kit('warrior'), bishop = kit('warrior', 'bishops_panoply');
+    expect(bishop.worn).toEqual(['heavy_mace/plus3', 'plate/plus3', 'round_shield/plus3']);
+    expect([bishop.armorAc, bishop.shield, bishop.weapon.damage, bishop.modifiers.toHit])
+      .toEqual([10, 4, catalog.get('heavy_mace/plus3').weapon!.damage, 3]);
+    expect([plain.shield, plain.worn.length]).toEqual([undefined, 2]);
+    expect(kit('mage', 'conjurers_trunk')).toMatchObject({ modifiers: { evasion: 20, ac: -1, toHit: 2 },
+      packed: expect.arrayContaining(['wand_of_magic_missile']) as string[] });
+  });
+  it('leave in the pack the arms and armour a calling has no training in: a monk keeps their hands free', () => {
+    const monk = kit('monk', 'long_stride'), thief = kit('thief', 'flamebearers_harness');
+    expect(monk.packed).toEqual(expect.arrayContaining(['battleaxe/plus1', 'dagger/plus1']));
+    expect([monk.armorAc, monk.weapon.damage, monk.modifiers.initiative]).toEqual([7, kit('monk').weapon.damage, 2]);
+    expect(thief.packed).toEqual(expect.arrayContaining(['plate/plus1']));
+    expect(thief.worn).toEqual(expect.arrayContaining(['round_shield/plus2', 'ring_of_fire_resistance']));
+    expect(thief.modifiers.resistances).toEqual({ fire: 0.5 });
+  });
+});
+
+describe('the things the loadouts carry', () => {
+  it('a shield is a base the enchantments are laid over, each a point more', () => {
+    expect(['round_shield', 'round_shield/plus1', 'round_shield/plus3'].map(k => [catalog.get(k).name, catalog.get(k).modifiers?.ac]))
+      .toEqual([['Round shield', -1], ['+1 round shield', -2], ['+3 round shield', -4]]);
+    expect(catalog.get('round_shield/plus2').value).toBeGreaterThan(catalog.get('round_shield').value!);
+  });
+  it('bracers guard as a coat does and do not add to one: of two armours worn, the better counts', () => {
+    expect(kit('warrior', 'storm_walker')).toMatchObject({ armorAc: catalog.get('chainmail/plus2').armor!.ac,
+      worn: expect.arrayContaining(['chainmail/plus2', 'bracers_of_defense']) as string[] });
+    expect(kit('mage', 'long_stride').armorAc).toBe(catalog.get('plate').armor!.ac);
+  });
+  it('boots of speed quicken and a ring of invisibility hides whoever wears them as a fight begins', () => {
+    const [quick, unseen, foe] = [made('thief', 'quick_hand'), made('thief', 'unseen_guest'), made('warrior')];
+    const b = Battle.encounter(new CreatureStore(catalog, [quick, unseen, foe]), [
+      { creatureId: quick.id, team: 'fighters' as const }, { creatureId: unseen.id, team: 'fighters' as const },
+      { creatureId: foe.id, team: 'goblins' as const }], { seed: 'lot' });
+    const laid = b.events.flatMap(e => (e.type === 'status' ? [`${e.detail} on ${e.target}`] : []));
+    expect(laid).toEqual(expect.arrayContaining([`srd_hastened on ${quick.id}`, `invisible on ${unseen.id}`]));
+  });
+  it('a rope of climbing is a rope wherever a way asks for one, and the staff of striking strikes twice', () => {
+    expect(catalog.get('rope_of_climbing')).toMatchObject({ serves: ['rope'] });
+    expect(catalog.equipment(made('cleric', 'last_rites')).hooks.onAttackHit).toMatchObject([{ kind: 'damage',
+      damageType: 'force' }]);
+  });
+});
+
+describe('a loadout at creation', () => {
+  const lots = Creation.catalog().perks.filter(p => p.lot).map(p => p.id);
+  const perkStep = (flow: CreationFlow) => flow.steps().find(s => s.id === 'perk')!;
+  it('is one row of the perk step beside the gifts, on its first page, the same for the same life', () => {
+    const flow = new CreationFlow(setting, Creation.catalog()), cards = perkStep(flow).cards.map(c => c.id);
+    const drawn = cards.filter(id => lots.includes(id));
+    expect([lots.length, drawn.length, cards.indexOf(drawn[0]!)]).toEqual([19, 1, CreationLots.after]);
+    expect(perkStep(new CreationFlow(setting, Creation.catalog())).cards.map(c => c.id)).toEqual(cards);
+    const row = perkStep(flow).cards.find(c => c.id === drawn[0])!;
+    expect([row.name, !!row.aside, (row.say ?? '').includes('You begin with')]).toEqual([Traits.of(drawn[0]!)!.name, true, true]);
+    expect(lots).not.toContain(flow.member.perk ?? '');
+  });
+  it('is the life\'s own: another name draws again, and a mage who took one holds a simple one', () => {
+    const flow = new CreationFlow(setting, Creation.catalog()), c = Creation.catalog();
+    const draws = ['Wenna', 'Odo', 'Wren', 'Aldith', 'Bram', 'Cuthwin'].map(name => CreationLots.drawn(c,
+      { ...flow.member, name, classId: 'warrior' }, setting.title)!.id);
+    expect(new Set(draws).size).toBeGreaterThan(2);
+    flow.member.classId = 'warrior';
+    const lot = CreationLots.drawn(c, flow.member, setting.title)!.id;
+    flow.choose('perk', lot);
+    expect(flow.member.perk).toBe(lot);
+    flow.member.classId = 'mage';
+    CreationLots.kept(c, flow.member, setting.title);
+    expect(simple).toContain(flow.member.perk ?? '');
+    expect(simple).toContain(CreationLots.drawn(c, { ...flow.member, classId: 'monk' }, setting.title)!.id);
+  });
+});

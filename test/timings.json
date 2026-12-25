@@ -1717,6 +1717,7 @@
     "test/small/inventory.test.ts": 756,
     "test/small/item-overlays.test.ts": 467,
     "test/small/item-pipeline.test.ts": 820,
+    "test/small/loadouts.test.ts": 1700,
     "test/small/spell-pipeline.test.ts": 3530,
     "test/small/creature-pipeline.test.ts": 2450,
     "test/small/content-flow.test.ts": 795,

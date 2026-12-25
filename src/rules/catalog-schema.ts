@@ -113,7 +113,10 @@ export interface Trait {
   // A perk's place among perks, where it is one declared in Mercy (data/rules/perks.mercy, OR-6090): its tier, its
   // kind, its glyph, its Atlas colour read from what its effects touch, and when it is offered (at creation, or at a
   // level gained when each condition holds: Advancement.perks).
-  perk?: { tier: PerkTier; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | PerkCondition[] };
+  perk?: { tier: PerkTier; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | 'lot' | PerkCondition[] };
+  // The things a life that begins with it carries from the start (a loadout: data/rules/perks.mercy), each a kind of
+  // the item catalog with what varies it (plate/plus1).
+  carries?: string[];
 }
 export type AbilityKind = 'technique' | 'spell' | 'natural';
 export interface Ability {

@@ -286,3 +286,90 @@ Perk howdy_sheriff "Howdy, Sheriff" major boost glyph order
 // so a life comes by it through this grant, whatever its calling.
 Perk whims "Whims" minor grant offered when level >= 2 and profession oneiromancer or dream_conductor
   says "You can make a small wish in a fight, once a night: a cantrip you never learned, drawn by chance." { Grant whim. }
+
+// The loadouts (the owner, 25 December; DR-415): a life's starting equipment as a perk, each named, one drawn for a
+// life at creation by lot and offered beside the gifts. A calling whose own armour is cloth alone (a mage, a monk)
+// draws among the simple ones, those with no armour heavier than cloth and no shield (Loadouts). Each thing is a kind
+// of the item catalog with what varies it (plate/plus1). The old game's arrows and bolts are not counted: their
+// enchantment is the bow's.
+Perk conjurers_trunk "Conjurer's Trunk" minor grant offered at creation by lot
+  says "A dead conjurer's trunk, left to you with the key in the lock." {
+  Carry cloak_of_displacement. Carry ring_of_minor_protection. Carry dagger/plus2. Carry wand_of_magic_missile.
+}
+Perk bishops_panoply "Bishop's Panoply" minor grant offered at creation by lot
+  says "Arms a bishop rode to war in, and was buried without." {
+  Carry plate/plus3. Carry round_shield/plus3. Carry heavy_mace/plus3.
+}
+Perk flamebearers_harness "Flamebearer's Harness" minor grant offered at creation by lot
+  says "The harness of an order that fought fire with fire, its sword still burning." {
+  Carry plate/plus1. Carry round_shield/plus2. Carry longsword_of_flames/plus1. Carry ring_of_fire_resistance.
+}
+Perk marcher_captains_arms "Marcher Captain's Arms" minor grant offered at creation by lot
+  says "A border captain's arms, kept oiled through twenty winters of watch." {
+  Carry splint/plus2. Carry round_shield/plus2. Carry longbow/plus1. Carry longsword/plus1.
+}
+Perk scroll_thiefs_haul "Scroll-Thief's Haul" minor grant offered at creation by lot
+  says "Mail, a short sword, and four scrolls lifted from a wizard's desk on the way out." {
+  Carry chainmail/plus1. Carry round_shield/plus3. Carry shortsword/plus2. Carry scroll_of_burning_hands.
+  Carry scroll_of_levitate. Carry scroll_of_disintegrate. Carry scroll_of_dispel_magic.
+}
+Perk ogres_grip "Ogre's Grip" minor grant offered at creation by lot
+  says "Gauntlets that close like an ogre's hands, and a hammer worth closing them on." {
+  Carry ring/plus1. Carry round_shield/plus3. Carry gauntlets_of_ogre_power. Carry light_warhammer/plus2.
+}
+Perk quick_hand "Quick Hand" minor grant offered at creation by lot
+  says "Soft leather, a dagger, and boots that are already somewhere else." {
+  Carry leather/plus1. Carry ring_of_minor_protection. Carry dagger/plus1. Carry boots_of_speed.
+}
+Perk unseen_guest "Unseen Guest" minor grant offered at creation by lot
+  says "A ring to leave by, and a bag that holds the house's silver." {
+  Carry cloak_of_major_protection. Carry ring_of_invisibility. Carry shortsword/plus1. Carry dagger/plus1.
+  Carry bag_of_holding.
+}
+Perk last_rites "Last Rites" minor grant offered at creation by lot
+  says "A chaplain's plate and staff, and two prayers written out against the worst day." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry staff_of_striking. Carry scroll_of_cure_critical_wounds.
+  Carry scroll_of_raise_dead.
+}
+Perk storm_walker "Storm Walker" minor grant offered at creation by lot
+  says "Boots that stand on air, and a wand that answers with thunder." {
+  Carry chainmail/plus2. Carry round_shield/plus1. Carry boots_of_levitation. Carry light_mace/plus1.
+  Carry bracers_of_defense. Carry wand_of_lightning. Carry dagger/plus2.
+}
+Perk diviners_ring "Diviner's Ring" minor grant offered at creation by lot
+  says "No coat and no blade: a ring that turns blows, a wand that knows a charm, a rope that climbs." {
+  Carry ring_of_sovereign_protection. Carry wand_of_magic_detection. Carry rope_of_climbing.
+}
+Perk changelings_spear "Changeling's Spear" minor grant offered at creation by lot
+  says "A spear with a long memory, and a flask that makes a beast of a foe." {
+  Carry splint/plus1. Carry round_shield/plus1. Carry spear/plus3. Carry potion_of_polymorph.
+}
+Perk witchfinders_staff "Witchfinder's Staff" minor grant offered at creation by lot
+  says "Plate, a staff that strikes twice, and dust for whatever hides." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry staff_of_striking. Carry dust_of_appearance.
+}
+Perk duellists_bequest "Duellist's Bequest" minor grant offered at creation by lot
+  says "A sword that won thirty meetings, willed to you by the loser of the last." {
+  Carry cloak_of_protection. Carry longsword/plus3. Carry dagger/plus1. Carry healing_potion.
+}
+Perk elf_friend "Elf-Friend" minor grant offered at creation by lot
+  says "A cloak and boots given at parting by people who do not give things twice." {
+  Carry scale/plus1. Carry round_shield/plus1. Carry cloak_of_elvenkind. Carry boots_of_elvenkind. Carry light_mace/plus1.
+}
+Perk sharpshooters_case "Sharpshooter's Case" minor grant offered at creation by lot
+  says "A crossbow in a fitted case, with a draught packed beside it." {
+  Carry chainmail/plus1. Carry ring_of_minor_protection. Carry light_crossbow/plus2. Carry healing_potion.
+}
+Perk long_stride "Long Stride" minor grant offered at creation by lot
+  says "Bracers in place of a coat, and boots that take a ditch at a step." {
+  Carry bracers_of_greater_defense. Carry boots_of_striding_and_springing. Carry battleaxe/plus1. Carry dagger/plus1.
+}
+Perk thunder_thrower "Thunder-Thrower" minor grant offered at creation by lot
+  says "Two javelins that are lightning once thrown, and a draught to throw them from above." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry javelin_of_lightning. Carry light_warhammer/plus1.
+  Carry potion_of_flying.
+}
+Perk hedge_walker "Hedge Walker" minor grant offered at creation by lot
+  says "A robe nobody looks at twice, and a sling that does its own looking." {
+  Carry robe_of_blending. Carry ring_of_minor_protection. Carry sling/plus2. Carry shortsword/plus1.
+}

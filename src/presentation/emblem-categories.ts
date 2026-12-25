@@ -37,7 +37,7 @@ export class EmblemCategories {
     [/\b(focus|wardstone|aeon stone|singing stone)\b/i, 'mundane:focus_stone'],
     [/\b(censer|thurible)\b/i, 'mundane:censer'],
     [/\b(talons?|claws?)\b/i, 'mundane:talons'],
-    [/\b(jar|urn|pot|flask|bottle|vial|phial)\b/i, 'mundane:jar'],
+    [/\b(jar|urn|pot|flask|bottle|vial|phial|potion|elixir|draught|tonic|philtre)\b/i, 'mundane:jar'],
     [/\b(scroll|map|letter|deed|writ)\b/i, 'mundane:scroll'],
     [/\b(glossary|book|tome|primer|almanac|ledger|breviary)\b/i, 'mundane:book'],
     [/\b(shirt|tunic|doublet|hose)\b/i, 'mundane:shirt'],

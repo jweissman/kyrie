@@ -17,6 +17,7 @@ import { Scenarios } from '../scenarios';
 import { Origins } from '../../src/world/origins';
 import type { Catalog, CompanyView, Member, Setting } from '../../src/creation/protocol';
 import { CreationPerks } from '../../src/creation/creation-perks';
+import { CreationLoadouts } from './creation-loadouts';
 import { Standings } from '../../src/world/standings';
 import { Traits } from '../../src/ports/traits';
 import { CreatureSchema } from '../../src/creature';
@@ -73,11 +74,11 @@ export class Creation {
       presets: companies.map(c => ({ ...c, members: structuredClone(c.members) })),
       signs: sky.signs.map(s => ({ ...structuredClone(s), gifts: s.gifts.map(g => Creation.skyGift(g)),
         entry: ReferenceCatalog.entry(`sign:${s.id}`) })),
-      perks: CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
+      perks: [...CreationPerks.offered.map(([id, family]) => ({ id, name: Traits.of(id)?.name ?? id,
         line: Traits.of(id)?.description ?? '', family, buys: Creation.buys(Traits.of(id)),
         gives: Creation.gives(Traits.of(id)),
         ...Creation.difficult((Traits.of(id) as { difficult?: string } | undefined)?.difficult),
-        ...StockOpenings.perks[id] ? { begins: StockOpenings.perks[id] } : {} })),
+        ...StockOpenings.perks[id] ? { begins: StockOpenings.perks[id] } : {} })), ...CreationLoadouts.rows()],
       cards: CreationArcana.cards(),
       // The standings a life may begin in (Standings), as the setting offers them.
       standings: Standings.all.map(x => ({ id: x.id, name: x.name, line: x.line, say: x.say,
@@ -224,9 +225,10 @@ export class Creation {
   private static armour(calling: string): string {
     const c = Canon.classes[Canon.resolve('classes', calling)], p = c?.proficiencies.armor;
     if (!p || p.all) { return 'any armour'; }
-    // Ordinary armour: a wonder (a robe of the archmagi) is found, not a calling's wear.
+    // Ordinary armour, worn on the body: a wonder (a robe of the archmagi, bracers that guard as a coat) is found, not
+    // a calling's wear.
     const worn = ItemCatalog.canon.definitions.map(id => [id, ItemCatalog.canon.definition(id)!] as const)
-      .filter(([id, i]) => i.armor && !i.modifiers && !i.hooks
+      .filter(([id, i]) => i.armor && i.slot === 'body' && !i.modifiers && !i.hooks
       && RulesCreation.canEquip(ItemCatalog.canon, calling, id))
       .map(([, i]) => i.name.toLowerCase());
     return worn.length ? worn.join(', ') : 'no armour';

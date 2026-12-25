@@ -94,6 +94,7 @@ describe('a thing that does the work of what is asked', () => {
   });
   it('names only what something can ask for', () => {
     const serving = Object.entries(Canon.items).filter(([, i]) => i.serves?.length).map(([id, i]) => [id, i.serves]);
-    expect(serving).toEqual([['climbing_harness', ['rope']], ['flint_and_steel', ['flame']], ['piton', ['iron_spikes']]]);
+    expect(serving).toEqual([['climbing_harness', ['rope']], ['flint_and_steel', ['flame']], ['piton', ['iron_spikes']],
+      ['rope_of_climbing', ['rope']]]);
   });
 });

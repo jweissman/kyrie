@@ -35,7 +35,7 @@ describe('the cycles\' map', () => {
     () => {
     const grid = ContentCycles.grid();
     expect(grid.blade!.energy!.lightning).toEqual(['bolt_blade']);
-    expect(grid.wand!.school!.evocation).toEqual(['wand_of_magic_missile']);
+    expect(grid.wand!.school!.evocation).toEqual(['wand_of_magic_missile', 'wand_of_lightning']);
     expect(grid.wand!.energy!.force).toEqual(['wand_of_magic_missile']);
     expect(grid.ring!.energy!.cold).toEqual(['ring_of_the_firmament']);
     expect(grid.spell!.school!.divination).toEqual(['true_strike', 'comprehend_languages', 'comprehend_languages_divine',

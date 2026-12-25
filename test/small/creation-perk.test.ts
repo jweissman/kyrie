@@ -5,6 +5,7 @@ import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import type { Region } from '../../src/world/region-writer';
 import { CreationFlow } from '../../src/creation/creation-flow';
 import { CreationPerks } from '../../src/creation/creation-perks';
+import { CreationLots } from '../../src/creation/creation-lots';
 import type { Setting } from '../../src/creation/protocol';
 import { Content } from '../../src/content';
 import { Traits } from '../../src/ports/traits';
@@ -22,11 +23,12 @@ const setting: Setting = { title: 'Marshfen', generated: true, pitch: { heading:
 const reference = { settlements: [{ id: 'first' }], at: [0, 0], terrain: 'forest', ancestry: 'human' } as unknown as Region;
 
 describe('a perk chosen at creation', () => {
-  it('is asked of every life last of all, one of each of the five families', () => {
+  it('is asked of every life last of all, one of each of the five families, and the life\'s loadout beside them', () => {
     const flow = new CreationFlow(setting, Creation.catalog());
     const steps = flow.steps(), perk = steps.at(-1)!;
     expect([steps.at(-2)!.id, perk.id]).toEqual(['name', 'perk']);
-    expect(perk.cards.map(c => c.id).sort()).toEqual(CreationPerks.offered.map(([id]) => id).sort());
+    const lot = CreationLots.drawn(Creation.catalog(), flow.member, setting.title)!.id;
+    expect(perk.cards.map(c => c.id).sort()).toEqual([...CreationPerks.offered.map(([id]) => id), lot].sort());
     expect([...new Set(Creation.catalog().perks.map(p => p.family))].sort())
       .toEqual(['blue', 'gold', 'green', 'red', 'violet']);
     for (const c of perk.cards) { expect(Traits.of(c.id)?.category).toBe('perk'); }
