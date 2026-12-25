@@ -1,0 +1,52 @@
+{
+  "arrive": [
+    "To Aberdoon green"
+  ],
+  "nest": [
+    "Into the Two Cups",
+    "Ask Teg who she is",
+    "Ask Teg how it began",
+    "Ask Teg how to get to the hill",
+    "Ask Nest about Aberdoon",
+    "Turn the second cup over",
+    "Put the cup in Nest",
+    "Out to Aberdoon green"
+  ],
+  "stile": [
+    ">stile",
+    "Ask Dunmore what his form asks",
+    "Ask Cai if you can see",
+    "Ask Hettie what you could say",
+    "Put the spoon back"
+  ],
+  "eluned": [
+    ">chart_room",
+    "Ask Eluned about the Sheet",
+    "Ask Eluned what became",
+    "Tell Eluned you know what the clerk wrote",
+    "Tell Eluned that someone in the valley remembers"
+  ],
+  "scarf": [
+    ">stile",
+    "Ask Dunmore about the scarf",
+    ">bell_barn",
+    "Ask Hywel about the bell",
+    "Show Hywel the scarf",
+    ">stile",
+    "Give Dunmore his scarf"
+  ],
+  "cord": [
+    ">bell_barn",
+    "Tell Hywel why Eluned scraped",
+    ">chart_room",
+    "Ask Eluned about the Sheet",
+    "Tell Eluned you know what the clerk wrote",
+    "Lay Hywel's cord on the Sheet"
+  ],
+  "bell": [
+    "Ask Hywel about the bell",
+    ">chapel",
+    "=until duskNow()",
+    "Untie the ribbon"
+  ]
+}
