@@ -96,7 +96,7 @@ const wild = (seed: string) => {
   const facts = far ? [`Place ${far} "a far place" is site at 9, 9.`,
     ...['named', 'found'].map(f => `Entity ${far}_${f}: fact "It is told of.".`)] : [];
   return { archetype: archetype.id, text: [`Place ${t} "Newmeet" is settlement at 0, 0.`,
-    `Place ${t}_green "the green" is room within ${t} at 1, 1 outdoors.`,
+    `Place ${t}_green "the green" is room within ${t} at 1, 1 outdoors.`, `Place ${t}_ud_site "the deep" is site within ${t}.`,
     'Place elsewhere "elsewhere" is room at 90, 90.', person('innkeeper'), person('priest'), ...facts, written,
     `Company party "You" of 1 at ${t}_green.`, 'Goal false.'].join('\n') };
 };

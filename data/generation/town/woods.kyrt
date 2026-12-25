@@ -149,7 +149,7 @@
   // winter. It is spoken of from the dawn after the first descent (due): the evening of the return has the board's pay
   // and its news. Out of draughts, the company then has it for an aim by daylight, in the town and the woods and never
   // below. Only what it has picked itself (fresh): the dried bunches on the dealer's own shelf, a coin each, would have
-  // been a seventeen-coin draught.
+  // been a seventeen-coin draught. Below is the stair and the site past it, which stands in the town's own ground.
   Measure {t}_wood_regrow(place). Relation {t}_wood_up(place). Relation {t}_wood_grownback(place). Relation {t}_wood_steeps(group). Relation {t}_wood_due(group). Relation {t}_wood_had(group). Relation {t}_wood_fresh(group).
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
@@ -172,9 +172,9 @@
     On success { Spend herbs from actor. Retract {t}_wood_fresh(actor). Give minor_healing_potion to actor. }
     Result "{{dealer}} stoppers it hot.".
   }
-  Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
-  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
-  Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and within(party, {t}) and not within(party, {w}) and not holding(party, minor_healing_potion) toward {dealer} "Have your herbs steeped, by {{dealer}}.".
+  Objective {t}_wood_ask when {t}_wood_due(party) and not {t}_wood_steeps(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not holding(party, minor_healing_potion) toward {dealer} "Find a draught: ask {{dealer}}.".
+  Objective {t}_wood_fetch when {t}_wood_steeps(party) and {t}_wood_due(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not dark() and {t}_wood_up({t}_wood) and not {t}_wood_fresh(party) and not holding(party, minor_healing_potion) toward {t}_wood_ride "Pick the {bunch}, for {{dealer}} to steep.".
+  Objective {t}_wood_bring when {t}_wood_steeps(party) and {t}_wood_due(party) and {t}_wood_fresh(party) and within(party, {t}) and not within(party, {w}) and not within(party, {w}_site) and not holding(party, minor_healing_potion) toward {dealer} "Have your herbs steeped, by {{dealer}}.".
   Topic {t}_wood_why_stones with {dealer} "Say you are going {up} to the old stones" answering {t}_wood_why when not been(actor, {w}) {
     Says "'Then {keep},' says {{dealer}}. '{slope} Go to the shrine first: {{t}_priest} knows what is under the stones.'".
     On discuss { Assert knows(actor, {t}_wood_stones_known). Assert {t}_wood_bound(actor). }
