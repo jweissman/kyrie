@@ -71,7 +71,8 @@
 .aside-how > * { display: block; }
 .aside-how b { font-weight: 600; color: var(--ivory); }
 
-/* The rest of them, a line each, their likeness small: the same ring, and how they are at the right. */
+/* The rest of them, a row each, their likeness small: the same ring, what they are under their name, and how they are at
+   the right. */
 .aside-company { display: grid; gap: 10px; margin-top: 16px !important; }
 .aside-other { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; }
 .aside .aside-other :is(.aside-who, .aside-who.act-glyph) { grid-template-columns: 48px minmax(0, 1fr);
@@ -83,6 +84,7 @@
 .aside-other .aside-ring { stroke-width: 2.6; }
 .aside-other .aside-ring .left { stroke-width: 4.4; }
 .aside-other .aside-name { font: var(--t-choice); overflow-wrap: anywhere; }
+.aside-other .aside-named > * { display: block; }
 .aside-other .aside-how { max-width: 150px; text-align: right; }
 
 /* The hex they are in: the world map near, the width of the column and past its margins to the aside's own edges, its

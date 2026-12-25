@@ -87,12 +87,14 @@ export class AsideView {
       <AsideView.How m={m} />
     </section>;
   }
+  // Another of them, in a row: their face small, their name, and what they are under it.
   static Other({ m, draw }: { m: AsideMember; draw: Draw }) {
     return <div className="aside-other" data-member={m.id}>
       <AsideView.Opens m={m} draw={draw} className="aside-who">
         <span className="aside-round">
           <AsideView.Face m={m} /><AsideView.Ring m={m} /></span>
-        <span className="aside-name">{AsideView.words(m.name)}</span>
+        <span className="aside-named"><span className="aside-name">{AsideView.words(m.name)}</span>
+          <span className="aside-line">{AsideView.words(m.line)}</span></span>
       </AsideView.Opens>
       <AsideView.How m={m} />
     </div>;

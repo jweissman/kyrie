@@ -18,6 +18,7 @@ import { OpeningPages, type PageRow } from './opening-pages';
 // on. Made afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each, and only
 // read. A fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
 export interface AsideMember {
+  // line: what they are, in one line: their level, their people and their calling ("Level 3 dwarf warrior"; OR-11376).
   id: string; name: string; line: string; likeness?: LikenessFrame;
   hp: number; maxHp: number;
   // Whether they are hurt: their hit points are drawn on the hurt alone (DR-422), and one who is whole is known by the
@@ -97,7 +98,7 @@ export class PartyAside {
     const hp = Math.max(0, now?.hp ?? m.hp);
     const down = now ? now.down || hp <= 0 : !!m.fallen || hp <= 0;
     const ails = [...new Set((now ? now.statuses : m.conditions).map(c => c.toLowerCase()))];
-    return { id: m.id, name: m.name, line: Words.upper(m.line), ...m.likeness ? { likeness: m.likeness } : {},
+    return { id: m.id, name: m.name, line: `Level ${m.level} ${m.line}`, ...m.likeness ? { likeness: m.likeness } : {},
       hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : hp < maxHp ? `${hp} of ${maxHp} hit points`
         : `${hp} hit points, unhurt`,
       ...down ? { down: m.fallen ?? 'Down, and out of the fight.' } : {}, ails,
@@ -120,7 +121,7 @@ export class PartyAside {
   // they go by, the aim.
   static lines(a: AsideShown): string[] {
     return [...a.when ? [`${a.when.hour} · ${a.when.day}`] : [],
-      ...a.members.map(m => `${m.name}, ${m.line}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
+      ...a.members.map(m => `${m.name}, ${m.line.toLowerCase()}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
         + `${m.down ? `. ${m.down}` : ''}`),
       ...a.followers.map(f => `${f.name}, ${f.said}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
