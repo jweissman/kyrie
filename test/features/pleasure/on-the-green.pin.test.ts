@@ -15,9 +15,9 @@ describe('a town\'s green', () => {
     expect(late.rows).toEqual([]);
   });
   it('has a barber who has never been beaten by a head', async () => {
-    const said: Record<string, [RegExp, RegExp]> = { human: [/his sister's goose/, /see the back of your head/],
+    const said: Record<string, [RegExp, RegExp]> = { human: [/his sister's goose/, /pleased with the back of your head/],
       catfolk: [/heap of fur/, /nest is the colour of your fur/], birdfolk: [/may keep it/, /long feather in his hat/],
-      lizardfolk: [/who hasn't bled/, /The label says SCALES/] };
+      lizardfolk: [/who hasn't bled/, /drawn you on the label/] };
     for (const ancestry of Object.keys(said)) {
       const p = await Pastime.met('barbers-chair', { outdoors, ancestry });
       expect(p.rows).toHaveLength(1);
@@ -35,7 +35,7 @@ describe('a town\'s green', () => {
     const by = await Pastime.met('wedding-barley', { outdoors });
     await by.back();
     expect(by.rows).toEqual([]);
-    expect(await by.tomorrow()).toMatch(/barley between all the stones/);
+    expect(await by.tomorrow()).toMatch(/barley all over the green/);
   });
   it('has a wolf behind a pig, and somebody in a coat like yours ever after', async () => {
     const p = await Pastime.met('puppet-wolf', { outdoors });
@@ -48,11 +48,11 @@ describe('a town\'s green', () => {
   });
   it('has a feast with a place at it, and knows the guest in the morning', async () => {
     const said: [string, RegExp, RegExp][] = [['Take the jug', /everybody wants you to try theirs/, /her plum one/],
-      ['Sit by the oldest', /She calls you Tam/, /'Tam!' she calls to you/],
+      ['Sit by the oldest', /She calls you Tam/, /'Tam!' an old woman calls to you/],
       ['Get up when', /will not let you stop/, /four steps of the dance/]];
     for (const [row, told, after] of said) {
       const p = await Pastime.met('long-table', { outdoors, night });
-      expect(p.page).toMatch(/A man moves up to make room for you/);
+      expect(p.page).toMatch(/a man moves up to make room for you/);
       expect(await p.does(row)).toMatch(told);
       expect(p.left).toEqual(Pastime.forItself);
       expect(await p.tomorrow()).toMatch(after);

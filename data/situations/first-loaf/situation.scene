@@ -17,7 +17,7 @@ it is baked: plait(you) or hedgehog(you)
 you have been away: away(you)
 ---
 SCENE THE BAKEHOUSE DOOR at home
-[as feature] [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10] *The top half of the bakehouse door is open, and the heat comes out over the bottom half. The baker has nobody to help her this morning. She drops a lump of dough in front of you. 'Make that into something.'*
+[as feature] [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10] *The baker drops a lump of dough in front of you, on the bottom half of the bakehouse door. She has nobody to help her this morning. 'Make that into something,' she says.*
 [as feature] [when you made a plait and you have been away and not dark()] *There is one plait among the round loaves on the baker's board. A woman asks for it before she has said good day.*
 [as feature] [when you made a hedgehog and you have been away and not dark()] *There are nine hedgehogs on the baker's board, and four children with their chins on the edge of it.*
 * Plait the dough in three [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10; 30 minutes]

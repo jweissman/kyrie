@@ -17,9 +17,9 @@ the show is over: warned(you) or howled(you)
 you have been away: away(you)
 ---
 SCENE THE BOOTH at home when not dark()
-[as feature] [when the wolf is behind the pig] *A puppet booth stands on the green. The wolf is behind the pig. Fourteen children are screaming at the pig, and the pig cannot make out a word of it.*
+[as feature] [when the wolf is behind the pig] *In the puppet booth on the green the wolf is behind the pig. Fourteen children are screaming at the pig, and the pig cannot make out a word of it.*
 [as feature] [when you warned the pig and you have been away] *There is a new puppet in the booth on the green, a tall one in a coat like yours. All it ever says is 'Behind you!' The children say it too.*
-[as feature] [when you howled and you have been away] *The children on the green keep well back from you. Three of them are hoping that you will do it again.*
+[as feature] [when you howled and you have been away] *The children on the green keep well back from you, and three of them are hoping that you will do it again.*
 * Shout with the children: 'Behind you!' [when the wolf is behind the pig; 10 minutes]
     *You are much the loudest. The pig turns round at last, and the wolf has gone. The pig looks straight at you, and asks the children who has been telling lies.*
     (you warned the pig)

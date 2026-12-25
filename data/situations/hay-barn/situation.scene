@@ -18,8 +18,8 @@ you are awake: slept(you) or moved(you)
 you have been away: away(you)
 ---
 SCENE THE BARN at home when not dark()
-[as feature] [when there is room] *A hay barn stands open. A boy is asleep in it with a dog across his feet. A brown hen is asleep on the dog. There is room for you.*
-[as feature] [when you slept in your boots and you have been away] *The brown hen is standing at the door of the hay barn. She looks at your boots.*
+[as feature] [when there is room] *In an open hay barn a boy is asleep under a dog, and a brown hen is asleep on the dog. There is room for you.*
+[as feature] [when you slept in your boots and you have been away] *The brown hen is standing at the door of the hay barn, looking at your boots.*
 [as feature] [when you gave her the boot and you have been away] *The brown hen is sitting on an old boot in the hay barn. The boy says that there are five eggs under her, and that it was your idea.*
 * Lie down in the hay for a minute [when there is room; an hour]
     *When you open your eyes the light has moved right across the floor. There is a warm egg in the top of your left boot. The hen is looking the other way.*

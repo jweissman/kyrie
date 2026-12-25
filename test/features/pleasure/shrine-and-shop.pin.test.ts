@@ -12,10 +12,10 @@ describe('the shrine\'s garden and the merchant\'s clock', () => {
     expect(await p.back()).toMatch(/nothing at the foot of it/);
     expect(await p.tomorrow()).toMatch(/as fine as a hair/);
     expect(await p.tomorrow()).toMatch(/a crooked neck/);
-    expect(await p.tomorrow()).toMatch(/two leaves, and it has found the stick/);
+    expect(await p.tomorrow()).toMatch(/two leaves. It has found the stick/);
   });
   it('has a clock with an empty door, and carves whoever is said to live there', async () => {
-    const said: [string, RegExp, RegExp][] = [['a fox', /running the wrong way/, /A fox is looking out of it/],
+    const said: [string, RegExp, RegExp][] = [['a fox', /running the wrong way/, /A fox is looking out of the clock's last door/],
       ['the man who made it', /a piece of pear wood/, /along the street that he made/]];
     for (const [who, told, after] of said) {
       const p = await Pastime.met('clock-street', { keeper: true });

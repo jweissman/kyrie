@@ -18,7 +18,7 @@ you have shouted: named(you) or rude(you)
 you have been away: away(you)
 ---
 SCENE THE HEIGHT at home when not dark()
-[as feature] [when nobody has shouted] *The hill across the valley is close, and steep as a wall. You cough, and it coughs.*
+[as feature] [when nobody has shouted] *You cough, and the hill across the valley coughs. It is close, and steep as a wall.*
 [as feature] [when you shouted your name and you have been away] *You are hardly up when it comes over the valley: 'Huw!' A speck on the other hill is waving its hat.*
 [as feature] [when you were rude and you have been away] *From the other hill a man shouts something quite new. He has been working on it.*
 * Shout your name across the valley [when nobody has shouted; 10 minutes]

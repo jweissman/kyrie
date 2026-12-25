@@ -25,11 +25,11 @@ your bean is climbing: climbing(you)
 ---
 SCENE THE GREEN DOOR at home
 [as feature] [when you have not been through and {keeper} is here and not dark()] *A green door stands open behind the altar, with a garden on the other side of it. 'Go through,' says {keeper}. 'It's only beans.'*
-[as feature] [when you have walked there and no bean is in and not dark()] *The green door is open. A towel has been hung on a nail beside it, low down, for people's feet.*
+[as feature] [when you have walked there and no bean is in and not dark()] *A towel has been hung beside the green door, low down, for people's feet.*
 [as feature] [when your bean is in and not cracked(you) and not dark()] *Through the green door you can see a stick with nothing at the foot of it. That is your bean.*
-[as feature] [when the ground has cracked and not up(you) and not dark()] *Through the green door you can see your stick. There is a crack in the ground at the foot of it, as fine as a hair.*
-[as feature] [when your bean is up and not climbing(you) and not dark()] *Through the green door you can see your bean. It has a crooked neck, and it is wearing its skin for a hat.*
-[as feature] [when your bean is climbing and not dark()] *Through the green door you can see your bean. It has two leaves, and it has found the stick.*
+[as feature] [when the ground has cracked and not up(you) and not dark()] *Through the green door you can see a crack in the ground at the foot of your stick, as fine as a hair.*
+[as feature] [when your bean is up and not climbing(you) and not dark()] *Through the green door you can see your bean, up, and wearing its skin for a hat. It has a crooked neck.*
+[as feature] [when your bean is climbing and not dark()] *Through the green door you can see your bean, with two leaves. It has found the stick.*
 * Walk down the garden in your bare feet [when not walked(you) and {keeper} is here and not dark(); 20 minutes]
     *You carry your boots. The path is camomile, wet, and smells of apples where you tread on it. There is a bench at the bottom. You cannot hear the town from it.*
     (you have walked there)

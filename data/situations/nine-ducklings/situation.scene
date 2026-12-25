@@ -17,7 +17,7 @@ they are over: stopped(you) or carried(you)
 you have been away: away(you)
 ---
 SCENE THE DUCK at home when not dark()
-[as feature] [when they are crossing] *A duck is taking her ducklings over the cart-track, in a line. There are nine. A cart is coming, not fast.*
+[as feature] [when they are crossing] *A duck is taking nine ducklings over the cart-track in a line, and a cart is coming, not fast.*
 [as feature] [when you stopped the cart and you have been away] *There are nine ducklings on the pond. You count them twice.*
 [as feature] [when you carried them and you have been away] *There are nine ducklings on the pond. The duck sees your hat, and takes them all to the far side.*
 * Stand in front of the cart with your hand up [when they are crossing; 10 minutes]

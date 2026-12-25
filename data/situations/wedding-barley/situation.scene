@@ -18,8 +18,8 @@ a night has gone: night(you)
 it is the day after: morning(you)
 ---
 SCENE THE WEDDING at home when not dark()
-[as feature] [when they are coming] *A wedding comes across the green behind two fiddles. Everybody has a pocketful of barley. A girl gives you half of hers and does not ask who you are.*
-[as feature] [when it is the day after and not held(you)] *There is barley between all the stones of the green. The sparrows have been at it since it was light, and have brought their friends.*
+[as feature] [when they are coming] *A wedding comes across the green behind two fiddles, and a girl in it gives you half her pocketful of barley. She does not ask who you are.*
+[as feature] [when it is the day after and not held(you)] *There is barley all over the green, and the sparrows have been at it since it was light. They have brought their friends.*
 [as feature] [when it is the day after and you held the ribbon] *The small boy has the ribbon round his hat. 'You can't go by,' he tells you. He thinks about it. 'You can.'*
 * Throw your barley at the bride and groom [when they are coming]
     *You get the groom in the ear. The bride laughs so much that she has to hold on to him. The fiddles do not miss a note.*

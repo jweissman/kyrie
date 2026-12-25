@@ -9,10 +9,10 @@ describe('the water, the hill and the wild', () => {
     const p = await Pastime.met('skimming-stones', { outdoors });
     expect(await p.does('Skim a flat')).toMatch(/'Seven,' says the girl/);
     expect(p.left).toEqual(Pastime.forItself);
-    expect(await p.back()).toMatch(/'Eight,' she says, as soon as she sees you/);
+    expect(await p.back()).toMatch(/'Eight,' says the small girl .* as soon as she sees you/);
     const rock = await Pastime.met('skimming-stones', { outdoors });
     expect(await rock.does('Drop the biggest')).toMatch(/a cow falling into a well/);
-    expect(await rock.back()).toMatch(/She has been keeping it for you/);
+    expect(await rock.back()).toMatch(/keeping a rock for you/);
   });
   it('has three boys at the end of a jetty who want somebody to go first', async () => {
     const p = await Pastime.met('cold-swim', { outdoors, season: 2 });
@@ -45,7 +45,7 @@ describe('the water, the hill and the wild', () => {
     const p = await Pastime.met('stone-for-somebody', { outdoors });
     expect(await p.does('and say the name')).toMatch(/It sounds the same as it did/);
     expect(p.left).toEqual(Pastime.forItself);
-    expect(await p.back()).toMatch(/set a small white one against it/);
+    expect(await p.back()).toMatch(/set a small white stone against yours/);
   });
   it('has fireflies that learn who stood among them, and answer a small light', async () => {
     const p = await Pastime.met('fireflies', { outdoors, night, season: 2 });
