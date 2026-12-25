@@ -1,6 +1,7 @@
 import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
+import { ChoiceWords } from '../presentation/choice-words';
 import { Deals } from '../presentation/deals';
 import { Knowing } from '../presentation/knowing';
 import { TalkFocus } from '../presentation/talk-focus';
@@ -37,7 +38,7 @@ export class TradeUse {
     const wanted = this.needs.flatMap(need => {
       const ware = wares.filter(w => this.lacks(need, w.kind, had) && !!this.leaf(w.buy))
         .sort((a, b) => a.price - b.price)[0];
-      return ware ? [this.bought(this.leaf(ware.buy)!)] : [];
+      return ware ? [this.bought(ware, this.leaf(ware.buy)!)] : [];
     });
     return { useful, wanted };
   }
@@ -65,8 +66,8 @@ export class TradeUse {
     return kind === 'rations' && had.rations < 1 && !had.kinds.has('rations');
   }
   // Said as the act it is, out of the counter's list, where each ware's row is its name alone ("A ration").
-  static bought(c: Choice): Choice {
-    return /^(A|An|Some) /.test(c.label) ? { ...c, label: `Buy ${c.label.charAt(0).toLowerCase()}${c.label.slice(1)}` } : c;
+  static bought({ list }: Pick<Ware, 'list'>, c: Choice): Choice {
+    return list ? { ...c, label: ChoiceWords.joined(list, c.label) } : c;
   }
   // The purchase itself, done for the first of the company where it is made for each in turn ("Buy a torch: for Aud").
   private static leaf(buy: Choice | undefined): Choice | undefined {

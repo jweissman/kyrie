@@ -58,7 +58,7 @@ describe('work to be had at certain hours', () => {
   it('waits for the light where no work is to be had till then, and leads to a bed, never to the store', async () => {
     const t = change(await living(), 'assert', 't__stacked', 'party');
     change(t, 'assert', 'dark');
-    expect(gold(t)).toEqual(['To the inn']);
+    expect(gold(t)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
   it('says who it waits for, where they are not there', async () => {

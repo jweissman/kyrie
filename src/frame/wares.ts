@@ -5,8 +5,10 @@ import { Attending } from '../presentation/attending';
 // What someone has for sale, each thing with the choice that buys it: a seller's wares had been a run-on line above
 // what could be said, and buying a list opened inside the replies (the owner's interim report; play 7). A thing with
 // no choice to buy it is still shown, as what is on the counter.
+// list: the words of the list its buying stands in ("Buy"), where it is one of several there, named by itself alone
+// ("A ration").
 export interface Ware {
-  name: string; price: number; stock: number; kind: string; good?: true; use?: string; buy?: Choice;
+  name: string; price: number; stock: number; kind: string; good?: true; use?: string; buy?: Choice; list?: string;
 }
 export class Wares {
   // Each thing on the counter with the choice that buys it, matched by what it is (the kind the choice is done with),
@@ -17,9 +19,11 @@ export class Wares {
     const containers = replies.filter(c => !c.does && !!c.children?.length
       && Attending.all(c.children).filter(k => !k.children?.length).every(Attending.ware));
     const candidates = [...containers.flatMap(c => c.children!), ...replies.filter(c => !containers.includes(c))];
+    const lists = new Map(containers.flatMap(c => c.children!.map(k => [k, c.label] as const)));
     const wares = counter.sells.map(g => {
       const buy = candidates.find(c => Wares.bought(c, kinds) === g.kind);
-      return { ...g, ...buy ? { buy } : {} };
+      const list = buy && lists.get(buy);
+      return { ...g, ...buy ? { buy } : {}, ...list ? { list } : {} };
     });
     const used = new Set(wares.flatMap(w => w.buy ? [w.buy.id] : []));
     return { wares, rest: replies.filter(c => !containers.includes(c) && !used.has(c.id)) };
