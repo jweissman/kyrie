@@ -15,7 +15,7 @@ import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
 import { Engaged } from './engaged'; import { AimCare } from './aim-care'; import { Stakes } from './stakes';
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
-import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
+import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity'; import { AimAsked } from './aim-asked';
 import { Home } from './home'; import { Stranded } from './stranded';
 import { AimAside } from './aim-aside'; import { AimStride } from './aim-stride'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
@@ -73,9 +73,9 @@ export class Glance {
     // led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840). Nor a way on to an adventure
     // only heard of, before the place's own (CompanySenses.heardWays).
     const near = DoableJourneys.within(screen, led), leadable = LedUnchosen.leadable(campaign, screen, near);
-    const { acts: picked, continuance: next, stop } = AimContinuity.of(campaign, screen, {
-      acts: Promotion.pick(leadable, s), cands: led.filter(c => !c.held), s,
-      ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
+    const { acts: picked, continuance: next, stop } = AimAsked.before(reading.asks, led, AimContinuity.of(campaign,
+      screen, { acts: Promotion.pick(leadable, s), cands: led.filter(c => !c.held), s,
+        ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} }));
     const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
     const { acts: on, continuance, said: past } = WayPast.led(campaign, screen, { ...s, cands, continuance: next,
       acts: main.length ? main : GlanceSituation.fallback([near, led], { ...reading.needs, leadable, s },

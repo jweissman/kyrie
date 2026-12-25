@@ -226,7 +226,7 @@ Module world_arcana "The arcana: cards that are charms" {
   // Paid by the day, as the Masked Heart's coin (day(clock): a rule woken once a day, never each watch).
   Measure winterSpoiled(group).
   Rule winter_due when company(?c) and holding(?c, winter) and winterSpoiled(?c) < 1 { Set winterSpoiled(?c) to day(clock). }
-  Rule winter_dearth when company(?c) and holding(?c, winter) and winterSpoiled(?c) >= 1
+  Rule winter_dearth when company(?c) and winterSpoiled(?c) >= 1 and holding(?c, winter)
     and day(clock) > winterSpoiled(?c) and not firstHeld(?c, winter)
     says "A ration has spoiled in the pack. Winter takes its due each day." {
     Decrease quantity(?c, rations) by 1 or to nothing. Set winterSpoiled(?c) to day(clock).

@@ -3,6 +3,8 @@ import { ProcessEnds } from './process-ends';
 import { ProcessMemo } from './process-memo';
 import type { ProcessSource } from './process-view';
 
+export interface Asking { here: boolean; left?: number }
+
 // What somebody who goes with the company has put to it (a favour: OR-11135): a story whose core is theirs ("what
 // {asker} asks; of asker"). Each of its ends is an answer, waited for as the answer to a question just put is.
 export class ProcessAsks {
@@ -11,21 +13,17 @@ export class ProcessAsks {
     const story = action.identity?.installation;
     return !!story && this.asked(at).has(story) && ProcessEnds.ending(at, action);
   }
-  // Where such an answer stands: owed, wanted sooner than the company could rest and rise (favourBy, bonds.kyr's; a rest
-  // is six hours), before any step of the aim's; here, where it was asked; else away, to be given when they are looked
-  // for, and no row of a page's own. A life led by the page, asked to have a bite cut out within eight hours, was
-  // led on for two of them and then to a rest of six, and whoever had asked died of it while the company slept; and
-  // its two answers beside every page after were fourteen pages of one thing.
-  static stands(at: ProcessSource, action: Operator): 'owed' | 'here' | 'away' | undefined {
+  // Where such an answer stands: here, where it was asked, and how many minutes are left to the hour it is wanted by
+  // (favourBy, bonds.kyr's; a watch is ten).
+  static stands(at: ProcessSource, action: Operator): Asking | undefined {
     if (!this.answers(at, action)) { return undefined; }
-    const { world, playerActor: company } = at, now = world.number(ModuleWriter.call('watch', 'clock'));
-    const asks = this.cores(at.module).filter(c => c.story === action.identity!.installation);
-    const soon = world.relates('askedFavour') && asks.some(c => c.of.some(who =>
-      world.test(ModuleWriter.call('askedFavour', who))
-      && world.number(ModuleWriter.call('favourBy', who)) - now <= ProcessAsks.rest));
-    return soon ? 'owed' : asks.some(c => c.place && world.one('at', company!) === c.place) ? 'here' : 'away';
+    const { world, playerActor: company } = at, asks = this.cores(at.module).filter(c =>
+      c.story === action.identity!.installation);
+    const by = !world.relates('askedFavour') ? undefined : asks.flatMap(c => c.of).find(who =>
+      world.test(ModuleWriter.call('askedFavour', who)));
+    return { here: asks.some(c => c.place && world.one('at', company!) === c.place), ...by ? { left:
+      10 * (world.number(ModuleWriter.call('favourBy', by)) - world.number(ModuleWriter.call('watch', 'clock'))) } : {} };
   }
-  private static readonly rest = 6 * 6;
   // The stories, each by its installation, whose core is of one who goes with the company.
   private static asked(at: ProcessSource): ReadonlySet<string> {
     return ProcessMemo.once(at, 'asks', () => {
