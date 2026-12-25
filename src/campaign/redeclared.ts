@@ -14,10 +14,10 @@ type Entity = Module['entities'][number];
 // had been taken as everything changed. What a projection reads of the facts the installation writes is found as
 // before, by what differs (Projection); this is the rest, read off the two modules' declarations:
 //   - everyone, where it changes a relation or measure the projection writes or reads or an ability (which anyone's
-//     could turn on), takes away a capability or a kind, adds a kind used up that relieves whoever takes it, or
-//     changes the words a temperament is spoken in;
+//     could turn on), takes away a capability or a kind, or changes the words a temperament is spoken in;
 //   - the company, where it adds a kind (what the company could wield);
-//   - one a kind it adds would do good, used up on them (a healing draught, for one who is hurt: see relieves);
+//   - one a kind it adds would do good, used up on them (a healing draught, for one who is hurt; a potion of barkskin,
+//     for anyone), for what relieves them alone (see relieved);
 //   - one who has, is granted, brings or could take up a capability it adds (the stars, for one who reads them);
 //   - one whose things, calling, people or binding to the world it declares otherwise.
 // Its own newcomers are projected anyway, never having been.
@@ -39,7 +39,7 @@ export class Redeclared {
       : this.added(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id));
     const relief = (kinds ?? []).flatMap(k => CreatureFacts.relief(catalog, k) ?? []);
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
-      || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds || relief.some(r => !CreatureFacts.remedy(r))
+      || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds
       || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
     return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
       items: carried ? new Set(carried.filter(e => e.type === 'item' && !a.itemIds.has(e.id)).map(e => e.id))
@@ -69,9 +69,10 @@ export class Redeclared {
   }
   // Whether a remedy it adds would help one of them: of all their facts, only what relieves them (CreatureFacts'
   // relieves) reads it (OR-8418: an elixir of strength or a salve a company brings had read every actor of a kept
-  // country again, 232 of its 315, for the one relation).
+  // country again, 232 of its 315, for the one relation). One that is no remedy helps whoever takes it: a potion of
+  // barkskin in a hoard over the march had every actor of the world read whole at the crossing, 699 of them.
   static relieved(joined: Joined, members: readonly Creature[]): boolean {
-    return members.some(c => joined.remedies.some(r => CreatureFacts.helps(r, c)));
+    return members.some(c => joined.remedies.some(r => !CreatureFacts.remedy(r) || CreatureFacts.helps(r, c)));
   }
   // Whether it has, is granted, brings or could take up a capability added: else it is written of it as it was, not
   // capable (CreatureFacts.capabilities, schooling).
