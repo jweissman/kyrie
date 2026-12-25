@@ -17,6 +17,10 @@ export class Keepers {
     return [...new Set(DeclaredReads.optional(w, 'warning').map(r => r.args[0]!))]
       .filter(g => there.has(g) && w.one('at', g) === place && w.test(ModuleWriter.call('able', g)));
   }
+  // Whoever holds a way against those come to it from a place (barsFrom: a level's gate).
+  static barring({ world: w }: At, place: string): string[] {
+    return DeclaredReads.optional(w, 'barsFrom').filter(r => r.args[1] === place).map(r => r.args[0]!);
+  }
   // The bands standing able at a place, none of the company's own, nor peaceable: where each is asked only of those
   // standing there (Nearby.standing; every band of the world had been asked after for every place weighed, some 440
   // questions a still turn of the golden walk: OR-8596).

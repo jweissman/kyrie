@@ -104,12 +104,11 @@ describe('World › The reference loop', () => {
     // whatever she is first asked; the way out of the store leaves the talk.
     const keeper = c.module.entities.find(e => e.id === P('merchant'))!.name.split(', ')[0]!;
     const store = async () => { await to('shop'); await act(`^(Talk to|Ask) ${keeper}`); };
-    // Someone's talk is opened by its row, the bare talk or the question it is led with, titled short (OR-802:
-    // "Finnan: what is out in the country round"), which asks it and stays in the talk.
-    // Or, where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with
-    // that question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up
-    // ("Resolve to ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him), or
-    // that aim folded into the talk that asks it ("Ask Finnan about the old woods", OR-8069).
+    // Someone's talk is opened by its row, the bare talk or the question it is led with, titled short (OR-802). Or,
+    // where a life's aim leads to them (come over the hills, the work is asked after: OR-1075), the talk led with that
+    // question ("Ask Finnan"), which it asks. Or the aim to take up that names them, said as taking it up ("Resolve to
+    // ask Finnan", OR-8003: worded "Ask Finnan", it had only ever taken up the aim, never asked him), or that aim
+    // folded into the talk that asks it ("Ask Finnan about the old woods", OR-8069).
     const talk = (who: string) => act(`^(Talk to ${who}\\b|${who}: |Ask ${who}( about .*)?$|Resolve to ask ${who}$)`);
     // The settlement: three working places off its heart, and the woods.
     await to('green');
@@ -137,8 +136,7 @@ describe('World › The reference loop', () => {
     // An hour among the stones, as long as the searches and the way round by the burners' clearing that had found
     // them took: the loop's own clock kept, so that what walks the first level is where this walk has always met it
     // (the dead of the mound gone off the back-stone). Later trips go up by the burners' deer-path, as they did.
-    await act('^Wait an hour');
-    await act('^Light a torch'); await to('ud');
+    await act('^Wait an hour'); await act('^Light a torch'); await to('ud');
     expect(s.scene.lines.join(' ')).toMatch(/older than the woods above it/);
     // The ledge: what the last party left. Then the first level, and what holds it.
     await act('^Search here'); await act('^Collect a hooded lantern');
@@ -146,9 +144,8 @@ describe('World › The reference loop', () => {
     for (let i = 0; i < 3 && await maybe('^Attack the'); i++) { await lit(); }
     expect(rows(s).some(x => /^Attack the/.test(x.label))).toBe(false);
     // Retreat: out, the whole way, as one act; then the shrine, to rest.
-    await act(`^Out to ${c.module.entities.find(e => e.id === P('green'))!.name}`);
-    expect(at()).toBe(P('green'));
-    // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
+    await act(`^Out to ${c.module.entities.find(e => e.id === P('green'))!.name}`); expect(at()).toBe(P('green'));
+    // Nothing left to eat (each descent eats a ration: OR-5442): the keep worked for, a night on the house.
     await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     expect(ScreenModel.build(c).party.every(m => m.hp === m.maxHp)).toBe(true);
     // What the woods gave is sold where the woods' things are bought: the bunch picked on the ride is healing herbs,

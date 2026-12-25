@@ -101,8 +101,7 @@ describe('gold on through a site\'s rooms been to', () => {
   // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
   // Nor for one whose fight its own row would ask of again (the last two presses of the walk): s4's warrior went from
   // the haulage way, beside the shaft bottom, to the winze's foot for the ore bin, and back for the shaft bottom.
-  it.each([['beyond the company', 'bear. Numbers 3'], ['at a risk too', 'goblin. Numbers 2. Level 1']])(
-    'leads on toward no room %s where the one other way on is at a risk, and says so', async (_, pit) => {
+  const risky = async (pit: string) => {
     const band = (id: string, at: string, by: string, of: string) => `
   Person ${id} "the ${id}" at ${at} { Role "a band". Species ${of}. Temperament territorial. Lair ${at}. }
   Initially Assert drawable(${id}).
@@ -120,7 +119,11 @@ describe('gold on through a site\'s rooms been to', () => {
     for (const to of ['door', 'hall']) { await t.perform(`go(t__way_in,t__${to})`); }
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
-  });
+  };
+  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', () =>
+    risky('bear. Numbers 3'));
+  it('leads on toward no room at a risk where the one other way on is at a risk too', () =>
+    risky('goblin. Numbers 2. Level 1'));
   // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
   // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:
   // she had put beads in a casket there and taken them out again, seven times over, in gold.

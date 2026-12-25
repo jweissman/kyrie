@@ -5,7 +5,7 @@ import type { Screen } from './screen-types';
 import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
 import { Marks } from './marks';
-import { Provocation } from '../process';
+import { Keepers, Provocation } from '../process';
 
 // A one-way way (a drop, a chute) is never led into ground the company could not leave with what it has now, unless
 // the aim or a need asks for that very place (OR-8094: owner10's commoner, no aim followed, was led down the mine's ore
@@ -29,7 +29,7 @@ export class Stranded {
   static hold(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate[] {
     const calling = this.calling(screen), held = this.held(campaign, screen, cands)
       .map((c): Candidate => calling.has(c.does) ? { ...c, held: true, passed: true } : c);
-    const most = Math.max(...screen.party.map(m => m.hp));
+    const most = screen.party.reduce((most, m) => Math.max(most, m.hp), 0);
     const fells = new Set(screen.exits.flatMap(e => (e.harm ?? 0) >= most ? [e.id] : []));
     const drops = new Map(screen.exits.filter(e => e.oneWay).map(e => [e.id, e]));
     if (!drops.size && !fells.size) { return held; }
@@ -48,9 +48,9 @@ export class Stranded {
     return screen.people?.some(Marks.threat) ? Provocation.draws : new Set();
   }
   private static held(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate[] {
-    const here = screen.place.id, keeper = campaign.world.relatedTo('barsFrom', here).map(r => r.args[0]);
+    const here = screen.place.id, keeper = Keepers.barring(campaign, here);
     const back = new Set(screen.exits.filter(e => keeper.length && e.passage === 'guarded' && e.visited).map(e => e.id));
-    if (!back.size || !keeper.includes(Guarded.keeper(campaign, here))) { return cands; }
+    if (!back.size || !keeper.includes(Guarded.keeper(campaign, here) ?? '')) { return cands; }
     return cands.map(c => c.exit && back.has(c.exit) ? { ...c, held: true } : c);
   }
   // Whether the company knows a way it can take now from where the drop comes down back to where it goes from, through

@@ -47,6 +47,7 @@
     "recalls": {"tier": "projection", "by": ["src/presentation/choice-ids.ts", "src/presentation/row-sets.ts"], "note": "the question a topic asked again asks once more, set by its copy (WorldConstructs.recall): known so by every client, never by its id's suffix"},
     "actor": {"tier": "host-only", "by": ["src/time/action-time.ts", "src/campaign/action-schemas.ts"]},
     "addressee": {"tier": "lowered", "by": ["packages/kyr-lang/src/module-declarations.ts", "src/campaign/action-schemas.ts"], "note": "a Speaker naming one of the act's own parameters (a word of the rules said to whoever it binds: OR-9500), lowered as it is read; each grounding's speaker is whom it binds, carried on as speaker is"},
+    "found": {"tier": "reference", "by": ["packages/kyr-lang/src/act-finds.ts"], "note": "written by the act itself as it is done, never by an author"},
     "schema": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/operators.ts"]},
     "bindings": {"tier": "host-only", "by": ["src/campaign/action-schemas.ts", "src/campaign/operators.ts"]},
     "id": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-interpreter.ts"]},

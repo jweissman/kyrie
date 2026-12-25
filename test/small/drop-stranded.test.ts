@@ -63,16 +63,16 @@ const gate = (at: string) => `
   Relation lightened(group).
   Goal false.`;
 describe('a level\'s gate, held against going down', () => {
-  const thief = { party: [{ name: 'Ilse', raceId: 'human' as const, classId: 'thief' as const }],
-    horizon: ['probing', 'belongings', 'inhabitants', 'canon'] };
+  const below = () => Tiny.start(gate('foot'), { party: [{ name: 'Ilse', raceId: 'human', classId: 'thief' }],
+    horizon: ['probing', 'belongings', 'inhabitants', 'canon'] });
   it('is open to whoever comes up from below, who meets its holder above and not at the foot', async () => {
-    const t = await Tiny.start(gate('foot'), thief), up = t.screen.exits.find(e => e.destination.id === 't__head')!;
+    const t = await below(), up = t.screen.exits.find(e => e.destination.id === 't__head')!;
     expect([up.passage, t.screen.people.map(p => p.id)]).toEqual(['open', []]);
     await t.perform(up.acts.find(a => a.command)!.command!);
     expect(t.screen.exits.find(e => e.destination.id === 't__foot')!.passage).toBe('guarded');
   });
   it('is not led past to where she came up from, while its holder could fell her', async () => {
-    const t = await Tiny.start(gate('foot'), thief);
+    const t = await below();
     await t.perform(t.screen.exits[0]!.acts[0]!.command!);
     expect(t.screen.exits.find(e => e.destination.id === 't__foot')!.acts.map(a => a.label))
       .toEqual(['Slip past the burned men']);
