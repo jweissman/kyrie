@@ -729,6 +729,48 @@ Feature: Aims and the gold thread
     Test: leads to another aim held that has a step to take now, first of the four, and says so
     Sources: OR-11106; DR-423
 
+  Scenario: Other work for a company that waits is of this country before any that leads out of it
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to work in this country before work that leads out of it, whichever was held first
+    Sources: OR-11544
+
+  Scenario: An aim that waits on hands leads to someone the company was told is looking for work, before any other work
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to someone it was only told would come, before other work, and says who and where
+    Sources: OR-11544
+
+  Scenario: An aim set aside because it waited is taken up again first once someone has come along, by the player's own press
+    Spec: test/small/aim-again.test.ts
+    In: an aim set aside because it waited
+    Test: is taken up again first once someone has come along, by the player's own press, and the page says why
+    Sources: OR-11543
+
+  Scenario: An aim set aside because it waited is kept while it has no step, and taken up when it has one
+    Spec: test/small/aim-again.test.ts
+    In: an aim set aside because it waited
+    Test: is not gone back to while it waits, when the one taken up meanwhile is done, and is kept for when it does not
+    Sources: OR-11543
+
+  Scenario: An aim done where the company stands waits on no band beside it there
+    Spec: test/small/keeper-in-no-site.test.ts
+    In: an aim done in the room the company stands in
+    Test: waits on no band beside it there
+    Sources: OR-11541
+
+  Scenario: A bar named is said again as the bar from the next place, and led back to once something has changed of it, not before
+    Spec: test/small/bar-said-again.test.ts
+    In: a bar on the aim's way
+    Test: is said again from the green as the gap in the bridge, and is led back to once it is mended, not before
+    Sources: OR-11542
+
+  Scenario: A flooded way under a site is said again up the stair and at the door, and led back to once the water has run down
+    Spec: test/small/bar-said-again.test.ts
+    In: a bar on the aim's way
+    Test: is said again up the stair and at the door as the water in the hall, and led back to once it has run down
+    Sources: OR-11542
+
   Scenario: The gold leads on to the rest of the site before a way in among what could end the company
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
