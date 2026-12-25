@@ -1,4 +1,8 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
+import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 // The serial as it is drawn (DR-393), stepped through moment by moment on the title's set, at a desk's size and a
@@ -7,12 +11,16 @@ import { MonoBrowser } from './support/mono-browser';
 // had worn the side panel's own class, OR-11196). Whatever kind of words a moment has, they stand at the foot of the
 // picture, whole and on the screen, and never the height of it.
 describe.skipIf(!process.env.KYRIE_BROWSER)('the serial on the painted stage', () => {
-  let browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
-  beforeAll(async () => { browser = await MonoBrowser.launch(); });
-  afterAll(async () => { await browser?.close(); });
+  let site = '', built = false, browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
+  beforeAll(async () => {
+    site = process.env.KYRIE_SPEC_SITE ?? '';
+    if (!site) { site = await mkdtemp(join(tmpdir(), 'kyrie-serial-')); await SiteBuild.site(site, {}); built = true; }
+    browser = await MonoBrowser.launch();
+  }, 240000);
+  afterAll(async () => { await browser?.close(); if (built) { await rm(site, { recursive: true, force: true }); } });
   for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
     it(`keeps every moment's words at the foot of the picture, at ${size.width}`, async () => {
-      const { page, errors } = await MonoBrowser.page(browser, size, { query: '' });
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '' });
       await page.locator('[aria-label^="Westernesse, the serial"]').first().click({ timeout: 60000 });
       await page.locator('[aria-label="Pause"]').first().click();
       const stage = page.locator('.serial'), seen = new Set<string>(), wrong: string[] = [];
