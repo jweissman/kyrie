@@ -48,7 +48,9 @@ export class KeyedReads {
   private static keys(module: WorldDefinition, part: Part, keys: Set<string>) {
     if (part.kind === 'call' && this.stored(module, part.name)) {
       const [first, second] = part.args;
-      if (this.given(first)) { keys.add(this.exact(part.name, first!, this.given(second) ? second : undefined)); return; }
+      if (this.given(first)) {
+        keys.add(this.exact(part.name, first!, this.given(second) ? second : undefined)); return;
+      }
       if (this.given(second)) { keys.add(Stamps.key(part.name, second!, 1)); return; }
     }
     switch (part.kind) {
