@@ -93,7 +93,8 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   // survive; the colonnade's fish-folk fought fresh after a night at the Flame, the bronze pin driven at the great
   // wheel, the master sluice-gate swung to empty the deep cistern of black water, the plate torn from the deep gate,
   // the drowned hall's band, the uneven flag leant on with the pole, and the archive's keeper, to the Wardens'
-  // oath-tablet. (28 December: with techniques dealt along the levels, OR-10497, Arlen falls in the pipe gallery's
+  // oath-tablet. (25 December, by the clock: the master sluice holds a tiger eye where a zircon and coins were.)
+  // (28 December: with techniques dealt along the levels, OR-10497, Arlen falls in the pipe gallery's
   // fight; his wounds are bound, and the company goes back to the colonnade to rest before it goes on. On the SRD's
   // bodies, DR-367, the rats at the head of the stair fell him first: he is bound up, and Wenna sells his ewer.) The
   // still water's shore past it ends a company of the first level, and the deep renews at the stair's foot while it
@@ -105,6 +106,7 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
     const r = s.campaign.readout;
     expect(r.partyIds.every(id => (r.creatures.find(c => c.id === id)?.state.hp ?? 0) > 0)).toBe(true);
   }, 900000);
+  // (25 December, by the clock: the page says "Bind your wounds" of Wenna, whom the player plays.)
   // (28 December: with a fight's rounds as they are now told and fled (OR-10870 to OR-10873), Wenna is down from the
   // chorus's fight, and the unsung stone over the dirge bell ended the two still standing: she is bound up, and the
   // company goes back to the cantors' rooms to rest before it takes the bell.)

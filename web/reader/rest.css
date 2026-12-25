@@ -775,6 +775,9 @@
   letter-spacing: .02em; text-transform: none; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.stage-purse, .stage-aim) { display: inline;
   margin: 0; font-size: 10.5px; line-height: 1.4; }
+/* The purse and the aim run on one line there, parted as the purse's own counts are, at their own line's height. */
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .title-block { font-size: 10.5px; line-height: 1.4; }
+.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-purse + .stage-aim::before { content: ' · '; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
 .shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
   :is(.chapter, .stage-aim, .sky-sense) { display: none; }
