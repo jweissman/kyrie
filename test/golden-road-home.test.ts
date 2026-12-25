@@ -18,17 +18,25 @@ class Route {
   // played: where the game now plays the recording's line itself, the line kept in its place by what the act before it
   // said (a led talk asks what it is led for: the reeve's talk, led in the four, asks the sea-gate at once), or where
   // the world no longer holds what the line asked of (a thread dealt to another town), the line passed over in place.
+  // asked: an act more after the line, no turn of the run's: how whoever goes along is answered, their favour asked
+  // there (OR-11135), or a journey set out on again where it was broken off.
   static async played(as: string, file: string, upto: number,
-    { after = {}, instead = {}, played = [] }:
-    { after?: Record<number, string[]>; instead?: Record<number, string>; played?: number[] } = {}):
+    { after = {}, instead = {}, played = [], asked = {} }: { after?: Record<number, string[]>;
+      instead?: Record<number, string>; played?: number[]; asked?: Record<number, string[]> } = {}):
     Promise<{ at: Said[]; c: Campaign }> {
     const lines = readFileSync(`doc/architecture/mission-22/s3-0/${file}`, 'utf8').split('\n').filter(Boolean)
       .slice(0, upto)
-      .flatMap((line, i) => [played.includes(i + 1) ? '' : instead[i + 1] ?? line, ...after[i + 1] ?? []]);
+      .flatMap((line, i) => [played.includes(i + 1) ? '' : instead[i + 1] ?? line,
+        ...(asked[i + 1] ?? []).map(a => `+${a}`), ...after[i + 1] ?? []]);
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', as]));
     const r = new Runner(journey.session), at: Said[] = [];
     for (const line of lines) {
       if (!line) { at.push(at[at.length - 1]!); continue; }
+      if (line.startsWith('+')) {
+        const answer = await r.ask(JSON.stringify({ act: line.slice(1) }));
+        if ('error' in answer) { throw new Error(`${line}: ${answer.error}`); }
+        continue;
+      }
       const blow = line.includes('"fight:');
       // The recording's fights as the dice now fall (OR-6302: a fight's draws keyed by who draws them): a blow the
       // fight is over before is passed over; a companion whose turn comes first plays it as the rules would, and the
@@ -81,7 +89,9 @@ describe('the road home, on the warrior\'s route', () => {
   // question is asked by line 30's talk.
   beforeAll(async () => {
     ({ at } = await Route.played('human/warrior/Wenna', 'warrior-lines.txt', 52,
-      { after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
+      { asked: { 23: ['regionfavourroad__tell_asker_it_is_no_debt_of_yours'],
+        24: ['company/0:Wait a while', 'fight:through'] },
+        after: { 50: [JSON.stringify({ act: 'travel:region__s1' })] }, played: [31],
         // The road out is a minute longer through the market street now (into Holgar's, and out of the chandlery to
         // the reeve: ways follow topology, OR-8098, OR-8151), so the company goes weary a leg sooner, short of the
         // Wolds, which are no way on from there: the night is camped where it stops, twice (it wakes at ten, and sleeps
@@ -126,9 +136,13 @@ describe('the road home, on the mage\'s route', () => {
   // Her step 29 asked the merchant of Gatesend's thread, the coin on the cord; the country's threads are dealt to
   // its towns by their ids now (OR-10361), and Gatesend's is the levy, the innkeeper's to tell: the merchant has no
   // coin to ask of, so the line is passed over, kept in its place, and the talk goes on to the store as before.
+  // Gesk's bite is cut out in the gatehouse (OR-11135: left, he was dead on the road home), in half an hour. The store
+  // is not searched for it (line 32), its trap standing open before that: or weariness would stop them a hex short of
+  // Porthalen's own road.
   beforeAll(async () => {
     ({ at, c } = await Route.played('elf/mage/Ilse/scholar', 'mage-lines.txt', 51,
-      { instead: { 33: JSON.stringify({ act: prepared }) }, played: [29] }));
+      { asked: { 23: ['regionfavourindoors__hold_asker_s_arm_and_cut_out_the_bite'] },
+        instead: { 33: JSON.stringify({ act: prepared }) }, played: [29, 32] }));
   }, 180000);
   it('says why the journey home stopped short', () => {
     expect([at[49]!.at, at[49]!.scene.lines]).toEqual(['region__s5_s2_way',

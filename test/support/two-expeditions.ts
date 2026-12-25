@@ -9,6 +9,7 @@ import { RunnerFind } from './runner-find';
 import { MarkTruth } from './mark-truth';
 import { TrustCensus } from './trust-census';
 import { GoldPath } from './gold-path';
+import { FavourAsked } from './favour-asked';
 
 // The reference life's two expeditions on s0, walked and measured (the owner's focus strike, 29 November, late night:
 // "make the second expedition categorically different from the first"; data/generation/town/notice.kyrt's return
@@ -30,6 +31,7 @@ export class TwoExpeditions {
   readonly breaches: string[] = [];
   readonly told: Record<string, string> = {};
   private readonly held = new Set<string>();
+  private heard?: string;
   trip = 'town';
   scene?: string;
   // The gold followed, read at every act (GoldPath): a dead end, a loop, a lost fight in the aim's gold.
@@ -65,7 +67,8 @@ export class TwoExpeditions {
   at(): string | undefined { return this.world.one('at', 'party'); }
   holds(name: string, ...args: string[]): boolean { return this.world.test(ModuleWriter.call(name, ...args)); }
   n(name: string, ...args: string[]): number { return this.world.number(ModuleWriter.call(name, ...args)); }
-  said(): string { return this.s.scene.lines.join(' '); }
+  // What the last act came to, whatever a companion asked after it and was answered (FavourAsked).
+  said(): string { return this.heard ?? this.s.scene.lines.join(' '); }
   name(x: string): string {
     return this.campaign.module.entities.find(e => e.id === TwoExpeditions.P(x))?.name.split(', ')[0] ?? x;
   }
@@ -110,6 +113,14 @@ export class TwoExpeditions {
     const gold = [...new Set(this.rows().filter(x => x.aspects.includes('undertaking')).map(x => x.label))];
     this.steps.push({ trip: this.trip, kind: fought ? 'fight' : TwoExpeditions.kind(id, label), label, told, wrote,
       minutes: this.n('watch', 'clock') - t0, gold, ...this.s.aim ? { aim: this.s.aim } : {} });
+    this.heard = undefined;
+    const asked = FavourAsked.answer(this.rows()), heard = this.said();
+    // The act's own step kept the last, and what it came to what was heard, for whoever reads the walk by its acts.
+    if (asked) {
+      const own = this.steps.pop()!;
+      await this.say(asked.id, asked.label);
+      this.steps.push(own); this.heard = heard;
+    }
   }
   // A gold-follower: the newest aim taken is followed, as a player follows the job just taken; else, nothing followed,
   // the first held.
@@ -211,8 +222,9 @@ export class TwoExpeditions {
     await this.maybe('^Lever the jammed counterweight'); await this.lit();
     this.scene = `problem-${choice}`;
     await this.act('^Down to the foot of the stair');
-    // What going down told, before any light made after it (whoever bore the torch may fall there).
-    this.told.foot = this.steps.at(-1)!.told.join(' ');
+    // What going down told, before any light made after it (whoever bore the torch may fall there); and what the page
+    // holds of it for a look, where a band of the level walks in on them first and takes its room (OR-11166).
+    this.told.foot = [...this.steps.at(-1)!.told, ...this.r.leaf?.glanced?.unsaid ?? []].join(' ');
     await this.lit();
     if (choice === 'hand') { await this.maybe('^Attack'); await this.lit(); }
     if (this.wiped()) { return; }

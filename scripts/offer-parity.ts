@@ -19,6 +19,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { Doable, type Row } from '../src/presentation/doable';
 import { ScreenModel } from '../src/ui/screen-model';
 import { ClientParity } from './client-parity';
+import { AsMeant } from '../test/support/as-meant';
 import { GoldenWalk } from '../test/support/golden-walk';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { Focusing } from '../src/session/focus';
@@ -46,7 +47,7 @@ export class OfferParity {
       for (const line of lines) {
         // A walk's own "through" for a fight this has already played through by the runner's hand (below).
         if (line.includes(RunnerFight.through)) { continue; }
-        let said = await runner.ask(line);
+        let said = await AsMeant.ask(runner, line);
         const before = new Set(out);
         // A fight a line brings on is played through by the runner's own hand (fight:auto), as the conger's spec plays
         // it (CP-18): a walk cannot say how many rounds it takes, and a fight's turns are its own surface (below).

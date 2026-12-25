@@ -2,6 +2,7 @@ import type { Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why }
 import type { Scene } from './scene';
 import type { Choice } from './choice-list'; import { BareWays } from './bare-ways';
 import { Attending } from './attending';
+import { AskedFirst } from './asked-first';
 import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
@@ -423,7 +424,7 @@ export class Promotion {
   static continued(acts: Promoted[]): Promoted[] {
     const next = acts.filter(a => a.aspects.includes('undertaking'))
       .sort((a, b) => this.continuance(a) - this.continuance(b))[0];
-    return this.goldFirst(acts.map(a => {
+    return AskedFirst.ordered(acts.map(a => {
       if (a === next) { return { ...a, continues: true as const }; }
       const rest = Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'continues')) as Promoted;
       if (!a.aspects.includes('undertaking')) { return a.continues ? rest : a; }
@@ -435,10 +436,6 @@ export class Promotion {
       return { ...rest, aspects, ...aspects.length || a.why === 'retreat' ? {} : { weighs: true as const },
         ...inside ? { inside } : {} };
     }));
-  }
-  private static goldFirst(acts: Promoted[]): Promoted[] {
-    const i = acts.findIndex(a => a.continues);
-    return i <= 0 ? acts : [acts[i]!, ...acts.slice(0, i), ...acts.slice(i + 1)];
   }
   // Whether there is room for one more of its kind: never twice the same choice; one for each subject (a danger two,
   // and so may a place with nothing else); two ways; one of the place's own; a way not yet taken only while fewer than
@@ -484,7 +481,9 @@ export class Promotion {
     // while the Guild's bailiffs stood waiting, and a commoner led there was cut down (OR-8125).
     const rouses = s.warned && c.marks.some(m => ['warned', 'fight'].includes(m.kind));
     const whys = c.whys.filter(w => (w !== 'unvisited' || (s.settled || c.whys.includes('entry')) && !s.threat && !s.warned)
-      && !(c.known && w === 'held') && !(rouses && this.tiers[w][0] >= 3));
+      && !(c.known && w === 'held') && !(rouses && this.tiers[w][0] >= 3)
+      // Nor does a favour asked keep the company from a danger here.
+      && !(w === 'answer' && s.threat && AskedFirst.owed(c)));
     if (c.kind === 'wait') { return whys.filter(w => w === 'dark'); }
     // Or for what the aim followed waits on, hidden here (the dead man's box under the door-stone): that had been
     // reckoned the aim's step and then dropped here, and the gold led on into the keep (test/small/gold-thread). Not

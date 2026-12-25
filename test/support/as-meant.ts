@@ -14,6 +14,8 @@ import { KnownWays } from '../../src/presentation/known-ways';
 // - a fight the play's own blows ended that its lines no longer end (the corn-store's buck, the SRD's dire rat since
 //   srd-proving-cases.md case 64, still up after the elf mage's two blows) is fought on to its end by the game's
 //   tactics ("Press on to the end"), as a player who pressed on would, before the line after it.
+// - a wait until dark, where the walk comes to it by night already (the hour that somebody who goes along takes of it:
+//   OR-11135), is a wait of an hour: a watch goes by, as it did.
 // Nothing else is changed: a line refused for any other reason is refused, as the play's own log kept it.
 export class AsMeant {
   static async ask(r: Runner, line: string): Promise<Said | { error: string }> {
@@ -47,6 +49,7 @@ export class AsMeant {
   private static ways(r: Runner, act: string): string[][] {
     const c = r.session.campaign, topic = c.module.actions.find(a => a.id === act && a.topic);
     if (topic?.speaker) { return [[`talk:${topic.speaker}`, act], [`talk_to(${topic.speaker})`, act]]; }
+    if (act === 'company/0:Wait until dark') { return [['company/0:Wait an hour']]; }
     // Talk to someone whose talk the four now lead for an act of theirs (a telling that moves them: CL-31): turned
     // to, as the page turns to them, the talk:<person> the runner names for it.
     const who = /^talk_to\((.+)\)$/.exec(act)?.[1];

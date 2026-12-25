@@ -6,6 +6,7 @@ import { Itineraries } from '../src/presentation/itinerary';
 import { MenuTree } from '../src/frame/menu-tree';
 import type { Frame } from '../src/creation/protocol';
 import { AsMeant } from './support/as-meant';
+import { FavourAsked } from './support/favour-asked';
 import { HonestPlayer } from './support/honest-player';
 import { MenuCensus, type Counted } from './support/menu-census';
 import { ContinuityCensus } from '../scripts/continuity-census';
@@ -49,10 +50,13 @@ describe('every resting page of the census walks', () => {
       if (!w.lines) { for (const band of ['region__w5_wolves', 'region__w5_denned']) { Wounded.at(s.campaign, band); } }
       const turns = w.lines ? ContinuityCensus.lines(w.lines) : Array.from({ length: w.steps ?? 0 }, () => '');
       const pages: Counted[] = [], paged: { at: string; of: number; top: number }[] = [];
-      let across = 0;
+      let across = 0, said: Awaited<ReturnType<typeof AsMeant.ask>> | undefined;
       const left: ReturnType<typeof MarkedLeft.page>[] = [];
       for (const [turn, line] of turns.entries()) {
-        if (w.lines) { await AsMeant.ask(r, line); } else if (!await honest.step()) { break; }
+        // Whoever goes along and asks a favour is answered before the next line, as a player would (OR-11135).
+        if (w.lines) {
+          await FavourAsked.answered(r, said); said = await AsMeant.ask(r, line);
+        } else if (!await honest.step()) { break; }
         if (!w.lines) { r.said(); }
         const leaf = r.leaf;
         left.push(MarkedLeft.page(s, leaf?.glance));

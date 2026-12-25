@@ -40,12 +40,20 @@ export class Consequences {
   // What a world holds of a relation the shared rules' care or belongings declare, none where it declares it not (a
   // world of the kernel alone: BX-02).
   private static held(world: TickHost['world'], name: string) { return world.relates(name) ? world.related(name) : []; }
+  // The bodies of whoever is named: a group's; and theirs among the company's, of one who has joined it, whose own
+  // group is left empty (Membership.enlist): struck dead or made whole, a companion had been neither (OR-11135).
+  private static bodies(host: TickHost, named: readonly { args: string[] }[]): string[] {
+    const { definition } = host.tickState, of = EntityIndex.of(host.module.entities).byId;
+    return [...new Set(named.flatMap(({ args: [group] }) => [
+      ...definition.actors.find(a => a.id === group)?.members ?? [],
+      ...Consequences.held(host.world, 'joinedAs').filter(r => r.args[1] === group)
+        .flatMap(r => of.get(r.args[0]!)?.creatureId ?? [])]))];
+  }
   static restore(host: TickHost): boolean {
     const whole = Consequences.held(host.world, 'madeWhole');
     if (!whole.length) { return false; }
-    const { definition, creatures } = host.tickState;
-    const ids = [...new Set(whole.flatMap(r => definition.actors.find(a => a.id === r.args[0])?.members ?? []))];
-    const lease = creatures.acquire(ids);
+    const { creatures } = host.tickState;
+    const lease = creatures.acquire(this.bodies(host, whole));
     try {
       for (const c of lease.creatures) { c.state.hp = c.base.maxHp; c.state.conditions = []; }
       lease.commit(lease.creatures);
@@ -60,9 +68,8 @@ export class Consequences {
   static slay(host: TickHost): boolean {
     const doomed = Consequences.held(host.world, 'struckDead');
     if (!doomed.length) { return false; }
-    const { definition, creatures } = host.tickState, slain = RuleConstants.combat.ids.slain;
-    const ids = [...new Set(doomed.flatMap(r => definition.actors.find(a => a.id === r.args[0])?.members ?? []))];
-    const lease = creatures.acquire(ids);
+    const { creatures } = host.tickState, slain = RuleConstants.combat.ids.slain;
+    const lease = creatures.acquire(this.bodies(host, doomed));
     try {
       for (const c of lease.creatures) {
         c.state.hp = 0;

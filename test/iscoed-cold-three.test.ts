@@ -6,6 +6,7 @@ import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Wounded } from './support/wounded';
+import { FavourAsked } from './support/favour-asked';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
 // the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at Holgar's the
@@ -82,6 +83,9 @@ describe('the first reference-loop cold round', () => {
       // Re-pinned 28 December (OR-10660): the captain, drawn out of his recess on the first visit and lied to, had
       // stood in the chamber ever after; he has gone home overnight, and is drawn out again as he was then (line 65).
       if (n + 1 === 251) { at.set(251, said(await ask(lines[64]!))); }
+      // Whoever goes with her asks a favour of her as they stop (OR-11135), and is answered there, as she would.
+      const asked = 'error' in s ? undefined : FavourAsked.answer(rlRows(s));
+      if (asked) { await ask(JSON.stringify({ act: asked.id })); }
     }
     const turn = (n: number) => at.get(n)!;
     // OR-7532: the bounty claimed at the board is the standing bounty on bands put down, said so, beside the job just

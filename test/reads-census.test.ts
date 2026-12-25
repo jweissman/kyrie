@@ -172,6 +172,11 @@ import kept from '../ratchets.json';
 // next-1224 (24 December): with the spells, the rounds, the levels and the fights beside it, one grounding more is
 // asked and gives nothing, 2,391 -> 2,392 and 1,944 -> 1,945, against main's 2,457 and 2,012, and one more is grounded
 // whole, 700 -> 701, against main's 769; the rest the same.
+// favours-1224 (OR-11135): whoever goes with the walk asks a favour of it where the boat is poled back, a line of the
+// walk more answers it, and what comes of it is met on the way home, a turn later in the day (held 584 -> 595: ten of
+// the eleven the time a thing lingers). It is the walk's first story to come in on the way, and every act is grounded
+// once more over a module joined, none of its groundings kept: groundings 2,392 -> 2,741, nothing 1,945 -> 2,261, whole
+// 701 -> 752; rules 3,622 -> 3,675, some hundred of them once more each.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each

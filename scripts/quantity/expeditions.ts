@@ -16,7 +16,7 @@ import { QuantityDays } from './days';
 import { QuantityWay } from './way';
 import { QuantityReturns } from './returns';
 import { QuantityHands } from './hands'; import { QuantityWaits } from './waits';
-import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played';
+import { QuantityTrace } from './expedition-trace'; import { Played } from '../../test/support/played'; import { FavourAsked } from '../../test/support/favour-asked';
 
 // Five expeditions on the reference seed (OR-1390, the economy review's Priority 0: doc/reviews/conflict-economy-
 // boredom-stimulation.md §8, §9): a rung-3 player with an explicit policy, not a search.
@@ -398,11 +398,12 @@ export class QuantityExpeditions {
     try {
       const below = this.here(s).startsWith('region__s1_ud'), from = s.campaign.history.length;
       const f = QuantityTrace.forecast(s, id), event = await Played.leg(s, id, b => Promise.resolve(this.fight(b)));
-      QuantityTrace.said(s, id, f);
-      this.pressed[this.kind(id)]++;
+      QuantityTrace.said(s, id, f); this.pressed[this.kind(id)]++;
       for (const e of s.campaign.history.slice(from)) {
         if (['traversal', 'administration'].includes(this.kind(e.action))) { this.tally[below ? 'below' : 'above']++; }
       }
+      // Whoever goes along and asks a favour is answered (OR-11135): left, the first hand taken on died of his bite.
+      await FavourAsked.put(s.campaign.history.slice(from), () => this.ids(s), x => this.act(s, x));
       return event;
     } catch { return undefined; }
   }

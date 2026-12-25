@@ -83,6 +83,11 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     Test: has its socket filled by a complication, which ends it another way and leaves its own mark
 
   @OR-11111
+  Scenario: A brick's sockets are called what its author likes, and a second story comes in at the same place (OR-11164)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: leaves the shared rules their words, whatever its sockets are called
+
   Scenario: A brick distilled from an adventure is heard of in a generated country, come to, and ended (OR-11111)
     Spec: test/wild-meetings.test.ts
     In: somebody living by a lake

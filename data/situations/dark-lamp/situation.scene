@@ -1,0 +1,67 @@
+---
+id: dark-lamp
+title: The lamp on the post
+order: complication
+stakes: belonging, safety
+rules: core, bonds
+bound:
+  home: the room, a place
+  green: the green, a place
+  asker: somebody who goes with you
+cast: uncle (the old man with the pack)
+flags: lit, refused, come, thanked
+facts:
+  lamp lit: The old lamp on {green} burns at night again.
+---
+// From Quittance's Round, whose lamplighter could never keep a thing alight that was not on a pole. Whoever has his
+// wicks goes with the company, and the lamplighter is out on the hill.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not lit(asker) and not refused(asker) and not come(uncle)
+the lamp is lit: lit(asker)
+the lamp stays dark: refused(asker)
+the post is dark: not lit(asker) and not come(uncle)
+he is in: lit(asker) and not come(uncle) and favourDue(asker)
+he is not in: travelsWith(asker, you) and not lit(asker) and not come(uncle) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+word can reach you: lit(asker) and come(uncle) and travelsWith(asker, you) and not thanked(you) and at(you, ?p) and not indoors(?p)
+it is over: come(uncle)
+the lamp burns late: come(uncle) and not lit(asker)
+it is settled: lit(asker) or refused(asker) or come(uncle)
+---
+## Stakes
+THE FAVOUR: The lamp on the post (at home)
+    core answer: what {asker} asks; of asker; resolved when the lamp is lit or the lamp stays dark
+    done when it is settled
+---
+## Cast
+UNCLE: the old man with the pack, who lit the lamps once (nowhere)
+    a human commoner; he; peaceable
+    seen when the lamp is lit: An old man with a pack sits by the wall with his boots off, and his feet are cut.
+---
+SCENE THE POST at green
+[as feature] [when the post is dark] *A lamp-post stands on the green with its glass black.*
+[as feature] [when the lamp is lit] *The lamp on the post burns. The glass is clean, and there is a new wick in it.*
+[as feature] [when the lamp burns late] *The lamp on the post burns, though it is late for that. There is a pair of cut boots at the foot of it.*
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *'My uncle is coming over the hill,' says {asker}. 'He sees nothing after sundown, and the lamp on the green has been out for years. He will be on the quarry path in four hours. I have his wicks. Hold the ladder for me.'*
+* Go out and hold the ladder for {asker} [when nobody has answered; 30 minutes]
+    *{asker} wipes the glass, sets the wick and lights it, and stays up the ladder a while longer than the work needs.*
+    (the lamp is lit) ({asker} is obliged to you) (the inns hear of lamp lit)
+* Tell {asker} there is no time for the lamp [when nobody has answered]
+    *{asker} puts the wicks away.*
+    (the lamp stays dark) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 4 hours)
+---
+EVENT in when he is in
+(it is over) (the old man with the pack is brought to home)
+---
+EVENT word when word can reach you
+*A carter calls to {asker} and hands down a cheese. 'From your uncle. He came in by the lamp, and wants to know who held the ladder.' {asker} cuts it for everybody.*
+(thanked) (+3 rations)
+---
+EVENT out when he is not in
+*A carter stops by {asker}. They have found {their asker} uncle at the foot of the quarry, forty yards off the road. {asker} gives you back your blanket, and goes home to bury him.*
+(it is over) ({asker} leaves you for green)

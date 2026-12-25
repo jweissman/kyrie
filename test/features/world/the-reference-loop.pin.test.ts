@@ -3,6 +3,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { Runner, type Said } from '../../../src/cli/runner';
 import { RunnerFight } from '../../../src/cli/runner-fight';
 import { ScreenModel } from '../../../src/ui/screen-model';
+import { FavourAsked } from '../../support/favour-asked';
 import { TalkWay } from '../../support/talk-way';
 import { RunnerFind } from '../../support/runner-find';
 import { Gauntlet } from '../../support/gauntlet';
@@ -46,6 +47,9 @@ describe('World › The reference loop', () => {
       for (let i = 0; i < 40 && s.moment === 'fight' && !s.end; i++) {
         s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
       }
+      // Whoever goes along and asks a favour is answered (OR-11135), the loop's own moves counted without it.
+      const asked = FavourAsked.answer(rows(s));
+      if (asked) { await say(asked.id); moves--; }
     };
     const to = (place: string) => say(`exit:${P(place)}`);
     // What someone of the company fights in or with is never sold by the walk: its sale is asked about first (OR-2660:
