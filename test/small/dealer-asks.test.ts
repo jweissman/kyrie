@@ -55,7 +55,8 @@ describe('the one who buys what the wild gives', () => {
     expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
   });
   // The gold follower of 24 December (gold-follower-v3-1, P57 to P109) was told "the foot of the stair", went twice to
-  // the room of that name in the deep below, and never found her (OR-11210).
+  // the room of that name in the deep below, and never found her (OR-11210). It is her mother she sends them to look
+  // for: the bell, she is sure, went off in a tinker's sack (data/situations/missing-bell).
   it('makes an aim of where to look, whose gold goes to the stair and to the search, past a room called its foot', async () => {
     const t = await bound('Place oak_low "the foot of the stair" is room within oak at 1, 8 underground. '
       + 'Passage oak_lower "the lower steps" is steps between oak_ud and oak_low.');
@@ -64,7 +65,7 @@ describe('the one who buys what the wild gives', () => {
     await t.play("To Finnan's house", '^Talk to Finnan', '^Say you found no one');
     await t.perform('follow:t__oak_bell_find');
     expect(t.screen.aims?.find(a => a.followed)?.text)
-      .toBe("Search the stair under the fallen stones for the shrine's bell.");
+      .toBe("Search the stair under the fallen stones for Finnan's mother.");
     const gold = () => t.glance.acts.filter(a => a.continues).map(a => a.choice);
     await t.play('?^Take your leave');
     expect(gold()).toEqual(['exit:t__oak_green']);
