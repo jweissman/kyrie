@@ -25,6 +25,12 @@ export class Keepers {
     return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
       && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
   }
+  // Those of them that fall on whoever comes with no warning first (inhabitants.kyr's temper_falls_on: a savage one).
+  static unwarning(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
+    const w = campaign.world;
+    return !w.relates('temperament') ? [] : this.bands(campaign, place)
+      .filter(g => w.test(ModuleWriter.call('temperament', g, 'temper_savage')));
+  }
   // Whether an act of the author's names one, in what it asks or does (as Engaged knows an act that answers a threat),
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book
   // of the dead, is no answer to one who has not read it (it had made the keeper answered for every company, and the
