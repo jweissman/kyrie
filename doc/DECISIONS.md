@@ -2199,6 +2199,17 @@ Source: asks/2026-12-25-keep-an-intention.md. Adds to: DR-416, DR-411, DR-388. C
 - **A pin retired on purpose is shown as one** beside its replacement at landing (OR-11327); the newer haystack is pinned in a change of its own (OR-11328).
 Source: asks/2026-12-25-haystack-98.md. Adds to: DR-011, DR-380. Capability: VI-platform/architecture.feature. Rows: OR-11327, OR-11328, OR-11254, OR-7281.
 
+### DR-422 · Who a character is makes a difference; the page is reviewed as one · 2026-12-25 · active
+
+"maybe the single most important playtesting thing would be introducing variability and meaningful differentiation (not just being able to _create_ a different character but having that difference make a difference in the world)." The lead's calls, which can be taken back:
+
+- **Difference is read before it is written** (OR-11380): one country walked by lives unlike each other, and the share of what each meets that the others do not. The least is raised first, out of tables and scenes. Trade-off: a day goes to the reading before a player feels anything.
+- **The page's notes are one review of the page,** the Friday's in place of Cosmopolite, each looked at in photographs: the toast above the portraits in plain words that fade, saying what was learned or nothing; a talk that opens at its first words, its speaker told in the margin; the menu at the foot without what Options holds; the aim's line plain, the places, people and events in it links, "View in journal" its own words.
+- **Hit points are drawn on the hurt alone, in oxblood.** This takes the place of DR-415's colour before it was landed. Trade-off: one who is whole is known by the want of a mark.
+- **The colours are put on one sheet** read from where they are defined, with pastels, neons and metals beside them. The Atlas's own values change only after the owner has seen it.
+- **Twenty to thirty more pleasures** are pinned (OR-11379), some shapes serving several.
+Source: asks/2026-12-25-friday-playtest.md. Adds to: DR-415, DR-035, DR-409, DR-397. Capability: I-play/distinctions.feature, II-world/pleasures-not-errands.feature, IV-experience/visual-atlas.feature. Rows: OR-11370, OR-11371, OR-11372, OR-11373, OR-11374, OR-11375, OR-11376, OR-11377, OR-11378, OR-11379, OR-11380.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

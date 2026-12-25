@@ -1,0 +1,19 @@
+# A Friday's play: the toast, the talk, the colours, and a character who makes a difference · 25 December 2026
+
+The owner's words, while the lead was at work on the batch.
+
+Playtesting Notes
+> I was imagining the toast could live in the negative space above the portrait rows, not at the top-center of the screen (which I think interferes with readability). Also we should see if it works as plain text that faded away, no scrim. And it should always have a point -- the information must be clear and specific and make a difference; it shouldn't just say "Noted in the book" (ie noted _what_ in the book? Either say what we learned or omit the message) or "Inisght 14 against 4, missed" (ie missed against _what contested situation_? Can we not even lightly gloss the event?)
+> Conversation shouldn't start scrolled if we can avoid it; ideally things start out brief (greetings etc) but -- we could explore different layouts so that the header/title isn't in the reading area (maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card...? Worth some experimentation in any case)
+> The bright lime is really _not_ working, maybe we should try something more subdued. It would be interesting to have a clear lookbook if only for the atlas/foundations/indicator colors -- it would be worth revisting their values aesthetically (what do they look like as pastels? neons? We could even assign them rough ranking and do metallics like silver and gold); but also interesting to be able to see _other_ colors elsewhere in the app. In any case it could be good to think through as a design thinking exercise. I would say _don't even show_ the meter _unless_ they're injured; in which case it's red (because they're hurt) but oxblood and not confusable with the red atlas indicator. Party member rows should show their level/ancestry/class combination. It still all feels a bit strange and incoherent in any case; take the menu at the bottom -- the crystal ball and save-and-quit belong under 'options', they should already be there, so this is duplicative. "Your aim" is currently underlined which looks gross and unreadable; but it's rather the specific _elements_ (places, faces, important events) that should be underlined and made hyperlinks into the encyclopedia. If we want to deeplink into the backstage journal we can do that but make it explicit ("view in journal" next to Your aim perhaps)
+
+Happy Friday, by the way! We should make a concerted effort to made 20-30 more experience pins from the delightful activities list. And in general maybe just continue the content buildout and try to find ways to deepen and enhance the experience in different ways. But that said a cool fun friday activity might be Cosmopolite, or just a general overall UI/UX crit/review/overhaul. However maybe the single most important playtesting thing would be introducing variability and meaningful differentiation (not just being able to _create_ a different character but having that difference make a difference in the world)
+
+## Reading
+
+What is asked, in the order it is taken (DR-422):
+
+1. **A difference that makes a difference** is called the single most important. It is read first, by the same country walked by lives unlike each other, and then raised (OR-11380).
+2. **The page's notes** are taken as one review of the page, looked at in photographs: the toast (OR-11370, OR-11371), the talk (OR-11372, OR-11373), the hit points (OR-11374), the colours on one sheet (OR-11375), the party's rows (OR-11376), the menu at the foot (OR-11377), the aim (OR-11378).
+3. **Twenty to thirty experience pins** of the pleasures (OR-11379), each a small thing to do that is its own reward.
+4. **Cosmopolite** is not today's. The owner gave it or a review of the page, and the page's notes are that review. The sketch stands (doc/design/cosmopolite-sketch.md).

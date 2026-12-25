@@ -20,3 +20,16 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
       correspondences (OR-453); a letter home (the Fun Friday pin) already writes to the character's own people by
       origin
     When: M22-gamma, World
+
+  @OR-11380 @P1 @requirement
+  Scenario: Who a character is makes a difference in the world they walk
+    Wanted: "introducing variability and meaningful differentiation (not just being able to _create_ a different character
+      but having that difference make a difference in the world)." Read first: one country, one road through it, walked by
+      lives unlike each other in ancestry, calling, birth and temper, and the share of what each is offered, told, asked
+      and charged that the others are not. Then raised where it is least, from what the content already says of who people
+      are: who greets them and how, what they notice, which way past a thing is theirs, who will not deal with them, what
+      they can ask for | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md; DR-422)
+    Status: open (25 Dec)
+    How: a reading in scripts/census beside what lives meet, its number kept as a ratchet that rises; then the differences
+      in tables and scenes, each heard of on the page
+    When: M22-beta, Game
