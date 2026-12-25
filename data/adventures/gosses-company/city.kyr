@@ -1,4 +1,12 @@
 Module pentrice "Gosse's Company" {
+  // What the country below says of Pentrice (the bills of the Trial): once the Trial's verdict is read, it is old news.
+  Entity word: fact "What is said of Pentrice in the country below.".
+  // What the players on the green, in the country below, told this country of the company (see herald.kyr).
+  Entity joined: fact "You have taken service with Gosse's Company for the season.".
+  Entity freed: fact "You got the players' wagon off the chain, in a town on the west road.".
+  Entity seen_show: fact "You have seen Gosse's Company play, in a town on the west road.".
+  Entity lem_kept: fact "Lem Coyle, the players' chain-man, was paid what he was owed, and has gone to see the Trial.".
+  Entity hat_gone: fact "Absalom Gosse went west to Pentrice bareheaded: the players' hat never came back to him.".
   // ── The country ─────────────────────────────────────────────────────────────────────────────────────────────────
   Place vale "the vale of the Arle" is region.
   Place west_road "the West Road" is wilderness within vale at 0, 1.
