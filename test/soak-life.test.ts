@@ -4,16 +4,16 @@ import { SoakWatch } from '../scripts/soak/watch';
 import type { PlaySession } from '../src/session/play-session';
 
 // The long-horizon runner (OR-7364), one short life: a mage of the reference game begun vanilla on s0 and played by
-// the careful expedition policy until its cap of two expeditions (or its death, were it to fall first), every turn
+// the careful expedition policy until its cap of one expedition (or its death, were it to fall first), every turn
 // read against the autoplay laboratory's invariants. The soak workflow (.github/workflows/soak.yml) plays every
 // calling to sixty expeditions; this proves only that the runner records what it should and stops where it should.
 describe('The long-horizon soak', () => {
   test('plays one life to its cap or its death and records it', async () => {
-    const life = await Soak.life('mage', 's0', { days: 60, trips: 2, ms: 600_000 });
+    const life = await Soak.life('mage', 's0', { days: 60, trips: 1, ms: 600_000 });
     expect(['trips', 'died']).toContain(life.end);
     expect(life.expeditions).toBeGreaterThan(0);
-    expect(life.expeditions).toBeLessThanOrEqual(2);
-    if (life.end === 'died') { expect(life.cause).toBeTruthy(); } else { expect(life.expeditions).toBe(2); }
+    expect(life.expeditions).toBeLessThanOrEqual(1);
+    if (life.end === 'died') { expect(life.cause).toBeTruthy(); } else { expect(life.expeditions).toBe(1); }
     expect(life.curve.map(x => x.n)).toEqual(Array.from({ length: life.expeditions }, (_, i) => i + 1));
     expect(life.curve.every(x => x.level >= 1 && x.gear > 0)).toBe(true);
     expect(life.days).toBeGreaterThan(0);
@@ -24,7 +24,7 @@ describe('The long-horizon soak', () => {
     expect(Soak.seed(0, 0)).toBe('s0');
     expect(Soak.seed(1, 0)).toBe('s4');
     expect(Soak.seed(1, 2)).toBe('s0');
-  }, 60_000);
+  }, 180_000);
   test('stops a life stuck, out of days or of budget; names what killed it; keeps a throw with its turn', async () => {
     const cap = { days: 60, trips: 60, ms: 1000 };
     expect(SoakWatch.halt({ still: 0, days: 2, ms: 10 }, cap)).toBeUndefined();

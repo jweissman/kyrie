@@ -2600,7 +2600,7 @@
     "test/small/whom-named.test.ts": 1128,
     "test/small/work-status.test.ts": 514,
     "test/small/world-starters.test.ts": 433,
-    "test/soak-life.test.ts": 36988,
+    "test/soak-life.test.ts": 31000,
     "test/subtitle-census.test.ts": 110798,
     "data/adventures/weatherdrove/specs": 1299,
     "test/prepared-toward.test.ts": 43501,
