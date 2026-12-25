@@ -22,6 +22,9 @@ import { NoviceViability } from '../scripts/novice-viability';
 // toughness no armour (OR-11018, OR-11016), against the 0.75 held below. Over a hundred and twenty it is 3739 of 5191
 // (0.720) and 3834 of 5158 (0.743), a scatter of 0.008 on each: running saves her a little less often than it did, and
 // still in many.
+// 25 December, once beasts and chiefs gather their blows (OR-11142): 3822 of 5088 (0.751) by running at half her hit
+// points alone, which a leap for 11 to 26 at her seven never leaves her at. Its card says so a turn ahead, and a
+// careful player runs from it: 3427 of 5088 (0.674).
 const trials = 120, all = Number.MAX_SAFE_INTEGER;
 const kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard || b.shut;
