@@ -254,7 +254,7 @@ export class CombatTelling {
     const turned = rest.some(e => e.type === 'status' && e.target === c.actor && e.detail === 'overreached');
     const landed = attack?.image ? CombatTelling.imaged(attack)
       : turned ? `, and ${CombatTelling.whose(this.name(c.target ?? ''), 'guard')} turns it`
-      : record ? record.landed ? `, and it lands${CombatTelling.weight(record)}` : ', and misses' : '';
+      : record ? record.landed ? `, and it lands${this.weight(record)}` : ', and misses' : '';
     // What came to nothing says so: "Ithil uses Soot Cloud." was all a cloud of soot told, with nothing hidden for it
     // to show (the play-structure investigation's PT-23).
     const nothing = !attack && !rest.some(e => e.type !== 'initiative' && e.type !== 'end') ? ', to no effect' : '';
@@ -264,8 +264,11 @@ export class CombatTelling {
   private static imaged(attack: Of<'attack'>): string {
     return `, and it falls on an image${attack.success ? ', which vanishes' : ' and misses it'}`;
   }
-  // What a blow that landed did, by its record alone: "for 6", "to no harm" where it was dealt nothing, else nothing.
-  private static weight(r: BlowRecord): string {
+  // What a blow that landed did, by its record alone: "for 6", "to no harm" where it was dealt nothing, else nothing;
+  // and where a barrier stood before its target, that it took it, or what came past it ("for 3 past your guard").
+  private weight(r: BlowRecord): string {
+    const guard = r.kept?.barrier ? CombatTelling.whose(this.name(r.whom), 'guard') : undefined;
+    if (guard) { return r.applied ? `, for ${r.told} past ${guard}` : `, and ${guard} takes it`; }
     return r.applied ? `, for ${r.told}` : r.harms.length ? ', to no harm' : '';
   }
   private blow(kind: string, { attack, record }: Blow): string {
@@ -294,7 +297,7 @@ export class CombatTelling {
     const with_ = natural || !weapon ? '' : ` with the ${weapon}`;
     // A blow that lands and does no harm says so, not "for 0", nor nothing: "Zombie 2's claws catch Wenna." had read
     // as a hit whose number was lost (cold play 3, CL-17; a 1 on the die, a tenth turned aside, floored to nothing).
-    return `${how} ${verb} ${target}${with_}${CombatTelling.weight(record)}.`;
+    return `${how} ${verb} ${target}${with_}${this.weight(record)}.`;
   }
   // What a creature's defenses did in the exchange: silver passing a unicorn's guard, fire stopping a troll's mending.
   private guards(events: CombatEvent[]): string[] {
@@ -334,7 +337,7 @@ export class CombatTelling {
     const who = this.name(r.whom);
     if (e.type === 'heal') { return r.healed ? `${who} recovers ${r.healed}.` : undefined; }
     if (e.modifiers?.resistance === 1) { return `${who} is not harmed by it.`; }
-    if (!r.applied) { return undefined; }
+    if (!r.applied) { return r.kept?.barrier ? `${CombatTelling.whose(who, 'guard')} takes it.` : undefined; }
     return r.kind === 'bleed' ? `${who} bleeds, for ${r.applied}.`
       : r.kind && r.kind !== 'physical' && r.kind !== 'true' ? `${who} takes ${r.told} ${r.kind} damage.`
         : `${who} is hurt, for ${r.told}.`;

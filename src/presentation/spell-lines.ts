@@ -14,7 +14,7 @@ type Laid = Extract<Effect, { kind: 'apply' }>;
 export class SpellLines {
   // A first-level caster of middling qualities, for what a formula comes to without its formula.
   static readonly actor = { level: 1, castingLevel: 1, strength: 10, dexterity: 10, constitution: 10, intelligence: 10,
-    wisdom: 10, charisma: 10, castingScore: 10, bonusSpellDC: 0 };
+    wisdom: 10, charisma: 10, castingScore: 10, bonusSpellDC: 0, shield: 0 };
   // What laying a condition does, as a verb with its object ({o}) or the object's possessive ({p}).
   private static readonly verbs: Record<string, string> = {
     minor_warded: 'wards {o} lightly', warded: 'wards {o}', major_warded: 'wards {o} strongly', shielded: 'shields {o}',
@@ -24,7 +24,7 @@ export class SpellLines {
     ghost_touch: 'gives {o} a rotting touch', barkskin: 'turns {p} skin to bark', cunning: 'sharpens {p} wits',
     augured: 'gives {o} an omen', insight: 'clears {p} mind', mind_blank: 'shuts {p} mind to charms and fear',
     protected: 'protects {o}', courage: 'emboldens {o}', darkproof: 'guards {o} against darkness',
-    fireproof: 'guards {o} against fire', death_ward: 'guards {o} against death', inspired: 'inspires {o}',
+    fireproof: 'guards {o} against fire', protected_from_fire: 'guards {o} against fire', death_ward: 'guards {o} against death', inspired: 'inspires {o}',
     battlecry: 'rouses {o}', consecrated: 'hallows the ground about {o}', ion_shield: 'charges {o} with lightning',
     flight: 'lifts {o} into the air', unbarring: 'lets {o} open locks at a touch',
     slow: 'slows {o}', deafened: 'deafens {o}', hexed: 'hexes {o}', cursed: 'curses {o}', confused: 'confuses {o}',

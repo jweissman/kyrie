@@ -57,7 +57,8 @@ export class Conditions {
       + Math.sign(modifiers.evasion ?? 0) + Math.sign(modifiers.allRolls ?? 0)
       + Math.sign(modifiers.saveVersusAll ?? 0) + this.sum(modifiers.saves) + this.sum(modifiers.attributes)
       + this.sum(modifiers.resistances) + this.sum(modifiers.resist) + (modifiers.immune?.length ?? 0)
-      + (modifiers.tempHp ? 1 : 0) + (modifiers.images ? 1 : 0) + (heals ? 1 : 0)
+      + (modifiers.tempHp || modifiers.barrier || modifiers.absorbs || modifiers.reduces ? 1 : 0)
+      + (modifiers.images ? 1 : 0) + (heals ? 1 : 0)
       + (modifiers.concealment || modifiers.rangedConcealment ? 1 : 0) - (modifiers.noActions && !heals ? 2 : 0)
       - (modifiers.noSpellcasting ? 1 : 0);
   }

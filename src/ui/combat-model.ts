@@ -12,6 +12,7 @@ import { AbilityUse } from '../ability-use';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
+import { Pools } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
 import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers';
@@ -215,8 +216,14 @@ export class CombatModel {
       // A place's law is everyone's and is told once for the fight, not worn by each.
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       boons: worn.filter(s => ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
-      acting: f.id === state.actor,
+      ...this.stands(f), acting: f.id === state.actor,
       down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state) };
+  }
+  // What stands before anyone's hit points that a client draws beside them (Pools), either side's: a guard's barrier,
+  // and temporary hit points; an absorption is the boon that lays it.
+  private static stands(f: Fighter): Pick<CombatantRow, 'barrier' | 'temporary'> {
+    const barrier = Pools.standing(f.statuses, 'barrier'), temporary = Pools.standing(f.statuses, 'temporary');
+    return { ...barrier ? { barrier } : {}, ...temporary ? { temporary } : {} };
   }
   // What the company can read off a foe: what it means to do this round, and what it shrugs off or fears.
   private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'defenses'> {

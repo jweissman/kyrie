@@ -509,6 +509,9 @@ export interface CombatantRow {
   // told: how it is told apart from others called alike ("Beetle 2"), said only while a target is chosen
   // (CombatModel.told).
   told?: string; slots?: number[]; maxSlots?: number[];
+  // What stands before its hit points, each its own number and none of it counted in hp (Pools): the barrier a guard
+  // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last.
+  barrier?: number; temporary?: number;
   // Conditions by name: those that hurt, and those that help (a guard, a blessing).
   statuses: string[]; boons?: string[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).

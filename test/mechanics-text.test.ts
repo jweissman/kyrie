@@ -17,7 +17,11 @@ describe('ability text comes from the typed mechanics', () => {
       .toBe('2d6 + 6 (8–18) fire damage to everyone between you and where it is aimed, friend or foe (a Constitution '
         + 'save against 18 halves it; may leave whoever it hurts burning: a Constitution save against 15 avoids it). Burning: takes 1d3 '
         + '(1–3) fire damage each turn. Again after 3 turns. 3 times a day, until a night\'s rest.');
-    expect(MechanicsText.condition('defending')).toBe('Defending: 2 harder to hit.');
+    // A guard's barrier by its number for whoever stands behind it; how it grows, where no one is named (OR-11181).
+    expect(MechanicsText.full(ability('defend'), { ...actor, level: 4, shield: 0 }))
+      .toContain('Defending: 2 harder to hit, a guard that takes the first 6 harm.');
+    expect(MechanicsText.condition('defending')).toBe('Defending: 2 harder to hit, a guard that takes the first 5 '
+      + '(1 more every 4 levels, and what a shield is worth) harm.');
     expect(MechanicsText.condition('blessed')).toBe('Blessed: +1 to hit, +1 damage.');
   });
   it('states the conditions a damage type sets off', () => {

@@ -1,4 +1,5 @@
 import type { CombatEvent } from '../model';
+import { Pools, type Kept } from '../rules/pools';
 import { BlowWeight } from './blow-weight';
 
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
@@ -10,11 +11,12 @@ type Attack = Extract<CombatEvent, { type: 'attack' }>;
 // hold (impatient-presser-v3-2: a bite "for 3" read beside a miss of the same rat, the hit points unmoved between).
 // at: its first event's place in the fight's events; harms: the places of the harm and mending it holds; before and
 // after: where it touched its target's body (a miss touches none).
+// kept: what each thing before the body took of it (a barrier, an absorption, temporary hit points: see Pools).
 // told: the number its line says, the die's weight where it laid its target low (BlowWeight, BP-02), else applied.
 export interface BlowRecord {
   at: number; by: string; whom: string; attack: boolean; landed: boolean; image?: true;
   rolled: number; applied: number; healed: number; before?: number; after?: number; fell: boolean; told: number;
-  kind?: string; harms: number[];
+  kind?: string; kept?: Kept; harms: number[];
 }
 export class BlowRecords {
   // The fight's record of its blows, in the order they fell: one per attack (its own harm, and plain harm that came
@@ -53,10 +55,11 @@ export class BlowRecords {
     const applied = healing ? 0 : all.reduce((n, d) => n + d.amount, 0);
     const rolled = all.reduce((n, d) => n + d.rolled, 0), healed = healing ? first.amount : 0;
     const before = healing ? first.hp - first.amount : first.hp + first.amount;
-    const fell = !healing && last.hp === 0 && applied > 0;
+    const fell = !healing && last.hp === 0 && applied > 0, kept = Pools.sum(all.map(d => d.modifiers?.kept));
     return { at: at[0]!, by: first.actor, whom: first.target, attack: false, landed: !healing, rolled, applied,
       healed, before, after: last.hp, fell, told: healing ? healed : BlowWeight.of({ amount: applied, rolled,
-        hp: last.hp }), ...first.damageType ? { kind: first.damageType } : {}, harms: at };
+        hp: last.hp }), ...first.damageType ? { kind: first.damageType } : {},
+      ...Pools.total(kept) ? { kept } : {}, harms: at };
   }
   // Harm told as no more than being hurt (no kind of its own, never a bleed, nothing turned aside whole).
   static plain(d: Harm): boolean {

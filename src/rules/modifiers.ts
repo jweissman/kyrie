@@ -19,7 +19,10 @@ export interface Modifiers {
   // The share of a blow its holder sends back on whoever dealt it (Orsino's reflect).
   reflectDamagePercent?: number;
   resistances?: Record<string, number>; immune?: string[]; noActions?: boolean; noSpellcasting?: boolean;
-  bonusHealing?: Dice; bonusSpellDC?: number; tempHp?: string; onTurnEnd?: Periodic[];
+  bonusHealing?: Dice; bonusSpellDC?: number; onTurnEnd?: Periodic[];
+  // What stands before its holder's hit points, thrown as the condition is laid (see Pools): a barrier, until its
+  // holder's next turn; an absorption against each kind of harm it names; and temporary hit points.
+  barrier?: string; absorbs?: Record<string, string>; tempHp?: string;
   // Figments that take blows meant for their holder, thrown as the condition is laid (see Images).
   images?: string;
   // Added to the harm of every spell its bearer casts (Orsino's bonusSpellDamage: a singing stone's one).
@@ -39,6 +42,9 @@ export interface Modifiers {
   // A flat resistance to a kind of harm (the SRD's Resist Energy, srd-proving-cases.md case 38): that much off each
   // blow of it, after any fraction; of two sources, the better for each kind, never summed (the SRD's rule).
   resist?: Record<string, number>;
+  // A reduction of blows laid on its holder (the SRD's Stoneskin, 10/adamantine): that much off each, but one whose tag
+  // passes it; of two reductions the better, whatever gives them (see Defenses).
+  reduces?: { amount: number; unless?: string[] };
   // Orsino's flee status: a foe so marked leaves the fight when the next round begins.
   flee?: boolean;
   // Orsino's invisible: no one picks it out as the one foe they go for, unless they see the invisible (truesight).
@@ -67,7 +73,8 @@ export class ModifierSet {
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
     'controlledActions', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
-    'resistances', 'immune', 'tempHp', 'onTurnEnd', 'force', 'resist', 'images', 'concealment', 'rangedConcealment',
+    'resistances', 'immune', 'barrier', 'absorbs', 'tempHp', 'reduces', 'onTurnEnd', 'force', 'resist', 'images',
+    'concealment', 'rangedConcealment',
     'xpMultiplier'];
   // Orsino's gatherEffects: numbers add, maps add per key, flags and lists accumulate.
   static sum(list: Modifiers[]): Modifiers {
@@ -98,6 +105,7 @@ export class ModifierSet {
       if (m.rangedConcealment !== undefined) {
         out.rangedConcealment = Math.max(out.rangedConcealment ?? 0, m.rangedConcealment);
       }
+      if (m.reduces && m.reduces.amount > (out.reduces?.amount ?? 0)) { out.reduces = m.reduces; }
       for (const [k, v] of Object.entries(m.resist ?? {})) { (out.resist ??= {})[k] = Math.max(out.resist[k] ?? 0, v); }
     }
     return out;
@@ -153,11 +161,25 @@ export class ModifierSet {
         throw new Error(`${where}: a flat resistance is a whole number off a known harm`);
       }
     }
+    ModifierSet.pools(m, where, vocabulary.damageTypes);
     for (const p of m.onTurnEnd ?? []) {
       if (!['damage', 'heal'].includes(p.kind) || typeof p.amount !== 'string' || !p.amount.trim()
         || (p.kind === 'damage' && (!p.damageType || !vocabulary.damageTypes.includes(p.damageType)))) {
         throw new Error(`${where}: invalid turn-end effect`);
       }
+    }
+  }
+  // What it puts before its holder's hit points (Pools), each a formula, and what it takes off a blow (Defenses).
+  private static pools(m: Modifiers, where: string, harms: readonly string[]): void {
+    for (const text of [m.barrier, m.tempHp, ...Object.values(m.absorbs ?? {})]) {
+      if (text !== undefined && !(typeof text === 'string' && text.trim())) {
+        throw new Error(`${where}: what stands before its hit points is a formula`);
+      }
+    }
+    const strange = Object.keys(m.absorbs ?? {}).find(type => !harms.includes(type));
+    if (strange) { throw new Error(`${where}: unknown damage type ${strange}`); }
+    if (m.reduces && !(Number.isSafeInteger(m.reduces.amount) && m.reduces.amount > 0)) {
+      throw new Error(`${where}: a reduction is a whole number off each blow`);
     }
   }
 }
