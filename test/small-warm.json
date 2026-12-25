@@ -1323,7 +1323,6 @@
   "test/small/way-led-once.test.ts": 233,
   "test/small/way-past-a-band.test.ts": 1090,
   "test/small/way-under-water.test.ts": 58,
-  "test/small/talk-settles.test.ts": 60,
   "test/small/way-wanted.test.ts": 75,
   "test/small/ways-found.test.ts": 72,
   "test/small/ways-kept.test.ts": 129,

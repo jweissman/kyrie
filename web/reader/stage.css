@@ -22,13 +22,14 @@
 /* What the last act came to (ToastLine): plain words over the painting, in its empty corner, above the company's
    likenesses where it has them (--faces-h) and clear of the head, the telling and the rows; on a phone and an upright
    screen at the foot, under the rows. No band behind them (the owner, 25 December: "plain text that faded away, no
-   scrim"): each letter has its own dark edge, by which it is read over a pale sky. It stays as long as it takes to read
-   (--stays) and fades, and nothing moves by it. */
+   scrim"): each letter has its own dark edge, by which it is read over the palest sky (4.5 to 1 at every part of it, and
+   mostly 15). It stays as long as it takes to read (--stays) and fades, and nothing moves by it. */
 .toast-line { position: fixed; z-index: 6; left: var(--safe-x, 28px);
   bottom: calc(var(--safe-y, 28px) + var(--faces-h, 0px)); width: max-content;
   max-width: min(25rem, calc(100% - var(--panel-w, 0px) - 2 * var(--safe-x, 28px) - 24px)); margin: 0; pointer-events: none;
-  text-shadow: 0 0 1px var(--ground), 0 0 1px var(--ground), 0 0 2px var(--ground), 0 0 2px var(--ground),
-    0 0 3px var(--ground), 0 0 5px var(--ground), 0 0 9px var(--ground), 0 1px 2px var(--deep); }
+  text-shadow: 1px 1px 1px var(--ground), -1px 1px 1px var(--ground), 1px -1px 1px var(--ground),
+    -1px -1px 1px var(--ground), 0 0 2px var(--ground), 0 0 2px var(--ground), 0 0 3px var(--ground),
+    0 0 3px var(--ground), 0 0 5px var(--ground), 0 0 9px var(--ground); }
 .toast-line > span { display: block; color: var(--ivory); font: 500 15px/1.45 var(--do); text-wrap: pretty;
   animation: toast-gone .9s ease-in var(--stays, 5.5s) forwards; }
 @media (max-width: 899px), (orientation: portrait) {

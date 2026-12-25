@@ -27,13 +27,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('an answer that brings an aim', () =
     await page.waitForSelector('[data-mode="explore"]', { timeout: 120000 });
     await driver.go('s2_green'); await driver.talk();
     await page.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait'); await driver.settle();
-    // The talk opens at its first words, under the card of whoever says them (OR-11372, OR-11373).
+    // The talk opens at its first words, under the card of whoever says them, whole (OR-11372, OR-11373, OR-11316).
     expect(await page.evaluate(() => {
       const card = document.querySelector('.talk .speaker')!.getBoundingClientRect(), talk = document.querySelector('.talk')!;
       const first = document.querySelector('.talk .line')!.getBoundingClientRect();
+      const likeness = document.querySelector('.talk .sitter')!.getBoundingClientRect();
       return { scrolled: talk.scrollTop + document.querySelector('.dialogue')!.scrollTop,
+        named: card.top >= likeness.bottom - 1,
         under: first.top >= card.bottom && first.top - card.bottom < 40, seen: first.bottom < innerHeight };
-    })).toEqual({ scrolled: 0, under: true, seen: true });
+    })).toEqual({ scrolled: 0, named: true, under: true, seen: true });
     // The job is asked after once told what the matter is (OR-423, OR-370).
     await driver.pick(c => /what the matter is/.test(c.label), 'what the matter is');
     await driver.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');

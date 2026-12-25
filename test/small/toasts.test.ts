@@ -234,7 +234,7 @@ describe('a toast', () => {
     expect(rule('.toast-line')).toContain('bottom: calc(var(--safe-y, 28px) + var(--faces-h, 0px))');
     const span = rule('.toast-line > span');
     for (const drawn of [rule('.toast-line'), span]) { expect(drawn).not.toMatch(/background|border|backdrop/); }
-    expect(rule('.toast-line')).toMatch(/text-shadow: 0 0 1px var\(--ground\)/);
+    expect(rule('.toast-line')).toMatch(/text-shadow: 1px 1px 1px var\(--ground\)/);
     expect(span).toMatch(/color: var\(--ivory\)/);
     expect(span).toMatch(/animation: toast-gone \S+ \S+ var\(--stays, 5\.5s\) forwards/);
     // Only its going is moved, and never a colour.
