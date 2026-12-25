@@ -36,6 +36,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Entity mathematics: capability "Mathematics".
   Entity structural_sense: capability "the sense of load and strain".
   Entity climbing: capability "Climbing". Entity light: capability "Light". Entity flame: capability "Flame".
+  Entity cooking: capability "Cooking".
   Entity sunlight: capability "Sunlight". Entity perception: capability "Keen eyes".
   // What a keeper of the deep fears that only its makers' own bane brings: the Stone-Singers' bell, the Wardens' oath.
   Entity knell: capability "The singers' knell". Entity oath: capability "The Wardens' oath".

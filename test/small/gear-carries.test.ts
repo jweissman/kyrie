@@ -48,3 +48,37 @@ describe('a pack', () => {
     expect(laden(t)).toBe(false);
   });
 });
+
+// A pot (OR-9860): a ration cooked in one keeps the company four hours longer, the day's meal (noon's, on the first
+// day) and a rest's alike (needs.kyr's meal, care.kyr's rest_meal).
+const camp = `
+  Place vale "the vale" is settlement.
+  Place yard "the yard" is room within vale at 0, 0 outdoors.
+  Initially Assert restful(yard).
+  Item camp_pot "a pot" is pot at yard.
+  Company party "You" of 1 at yard.
+  Initially Set quantity(party, rations) to 3.
+  Goal false.`;
+const measured = (t: Tiny, name: string, ...args: string[]) => t.world.number(ModuleWriter.call(name, ...args));
+const camped = async (pot: boolean) => {
+  const t = await Tiny.start(camp, { party, horizon: ['care', 'needs', 'belongings'] });
+  if (pot) { await take(t, 'camp_pot'); }
+  return t;
+};
+
+describe('a pot', () => {
+  it('makes a ration last four hours longer, at the day\'s meal and at a rest\'s', async () => {
+    for (const [pot, lasts] of [[false, 144], [true, 168]] as const) {
+      const day = await camped(pot);
+      for (let hour = 0; hour < 12; hour++) { await day.perform('wait_hour(party)'); }
+      expect(measured(day, 'quantity', 'party', 'rations')).toBe(2);
+      expect(measured(day, 'nextMeal', 'party')).toBe(72 + lasts);
+      const rest = await camped(pot);
+      await rest.play('^Rest');
+      await rest.perform('wait_hour(party)');
+      expect(measured(rest, 'quantity', 'party', 'rations')).toBe(2);
+      // Eaten as the hour after the rest's six begins.
+      expect(measured(rest, 'nextMeal', 'party')).toBe(37 + lasts);
+    }
+  });
+});

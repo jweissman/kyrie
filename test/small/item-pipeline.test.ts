@@ -5,9 +5,9 @@ import { ItemPipeline } from '../../scripts/census/item-pipeline';
 // The catalog's things through their pipeline (the owner, 24 December: defined, usable, aligned, placed, useful,
 // integrated; OR-9860): each stage's count only rises (ratchets.json's item-pipeline.<stage>), and the census reads
 // what it says of the owner's own examples.
-// 24 December (OR-11118): four of the counts are one less, usable, aligned, useful and integrated. The cooking pot had
-// been counted as asked for by a story's telling of a lead-pot, its front matter's sentence in brackets read as a
-// condition; written over more lines it is not, and nothing has ever asked for the pot.
+// The cooking pot had been counted as asked for by a story's telling of a lead-pot, its front matter's sentence in
+// brackets read as a condition; written over more lines it is not (OR-11118). A meal asks for it now
+// (test/small/gear-carries).
 describe('the things of the catalog, defined to integrated', () => {
   const readings = ItemPipeline.read(), of = (id: string) => readings.find(r => r.id === id)!.stages;
   it('holds each stage at its count or above', () => {

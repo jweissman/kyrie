@@ -124,6 +124,7 @@ Module care "Rest, mending and lessons" {
   Relation rested(group). Measure restedAt(group).
   Rule rest_meal when rested(?g) and nextMeal(?g) < restedAt(?g) + 108 and quantity(?g, rations) >= 1 {
     Decrease quantity(?g, rations) by 1. Set nextMeal(?g) to watch(clock) + 144. Retract hungry(?g). Retract rested(?g).
+    If servesAs(?k, cooking) and holding(?g, ?k), Increase nextMeal(?g) by 24.
   }
   Rule rest_fed when rested(?g) and (nextMeal(?g) >= restedAt(?g) + 108 or quantity(?g, rations) < 1) {
     Retract rested(?g).
