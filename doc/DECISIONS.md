@@ -2218,6 +2218,24 @@ A company told that its aim wants "more hands, or more seasoning, first" was tol
 - **The aim followed does not change.** It waits, and the page says that it waits. Trade-off: for a while the gold is of one aim and the aim's line of another; the page says so rather than setting down what the player chose.
 Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106.
 
+### DR-424 · A fight that should be won comes before the aim's way past it · 2026-12-25 · active
+
+Now that the page nearly always knows the aim's next step, that step went by the fights that should be won: over sixteen led lives the kinds of foe fought fell from 52 to 19. The lead's call, which can be taken back:
+
+- **The fight leads, and the gold stands next to it,** where the first led row is a way on or an act in place for the aim and a band here should be beaten without asking. A talk still comes before a fight.
+- **A company whose aim waits goes on first** to a way not yet taken, by a snare to be looked at too, where nothing there is beyond it; and home only when there is none. A drop it could not come back by is no such way.
+Trade-off: an aim is reached some moves later, and with fewer hit points. Kinds fought were 33 with the first of the two.
+Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-397, DR-423. Capability: I-play/fights.feature, I-play/gold-thread.feature. Rows: OR-11334, OR-11106.
+
+### DR-425 · In a fight both sides wear one card, and a condition is on it · 2026-12-25 · active
+
+"In combat, if you have a condition, it should be right there on your card as a glyph with a pip holding the number of turns. Incidentally the player card should be the same component as the enemy; there should be symmetry." And "we _could_ experiment with the opposite flow". The lead's calls, which can be taken back:
+
+- **One component** draws whoever is in a fight, friend or foe: the likeness, the name, the hit points of the hurt, the conditions.
+- **A condition is a glyph with its turns left in a pip,** its name and what it does where it is pointed at or held; one with no count has no pip.
+- **The exchange of sides is a trial** in the lookbook, looked at beside what stands (DR-378 has a fight's orders at the left). Trade-off: the hand stays where it is learnt until the pictures say otherwise.
+Source: asks/2026-12-25-fight-cards.md. Adds to: DR-378, DR-422. Capability: I-play/fights.feature. Rows: OR-11335, OR-11336, OR-11337.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

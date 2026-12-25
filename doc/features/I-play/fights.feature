@@ -1224,3 +1224,31 @@ Feature: Fights that cost
     How: what comes to a life (the road, the camp, the rooms gone back through), then who stands in the rooms, then their
       numbers, then whom a life has beside it; each read by the nightly's met lane before the next
     When: M22-beta, Game
+
+  @OR-11335 @P2 @requirement
+  Scenario: A condition is on the card of whoever has it, with the turns it has left
+    Wanted: "if you have a condition, it should be right there on your card as a glyph with a pip holding the number of
+      turns" | the owner's play, 25 December (asks/2026-12-25-fight-cards.md; DR-425)
+    How: a glyph for each condition a fight can lay on anyone, its turns left in a pip, on the company's cards and the
+      foes' alike; one with no count has no pip; its name and what it does where it is pointed at or held; the same marks
+      from the engine's rows on every client
+    Status: open (25 Dec)
+    When: M22-beta, Game
+
+  @OR-11336 @P2 @requirement
+  Scenario: The company's card in a fight is the foe's, drawn by one component
+    Wanted: "the player card should be the same component as the enemy; there should be symmetry" | the owner's play, 25
+      December (asks/2026-12-25-fight-cards.md; DR-425)
+    How: one component for whoever is in a fight, and the two it replaces deleted; looked at on contact sheets at 1280 and
+      390, one against one to four against six
+    Status: open (25 Dec)
+    When: M22-beta, Game
+
+  @OR-11337 @P3 @direction
+  Scenario: The resting scene's menu on the left and a fight's on the right, tried beside what stands
+    Wanted: "we could experiment with the opposite flow (normal resting scene menu on the left, and combat's on the rhs)" |
+      the owner's play, 25 December (asks/2026-12-25-fight-cards.md; DR-425)
+    How: both dresses of both pages in the lookbook at 1280, photographed side by side; the phone, which has one column, is
+      not touched
+    Status: open (25 Dec)
+    When: M22-beta, Game
