@@ -8,15 +8,57 @@
     }
   },
   "complication": {
-    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake; and the favours somebody who goes with the company may ask (OR-11135), by the ground each is asked on (Stage … of any complication on road): data/generation/scenes/fellows.kyrt.",
+    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake; and the favours somebody who goes with the company may ask (OR-11135), by the ground each is asked on (Stage … of any complication on road): data/generation/scenes/fellows.kyrt. The small pleasures of a country (OR-11379) stand on ground of their own, pastime, which nothing asks for: src/world/region-pastimes.ts deals them out from data/generation/scenes/pastimes.json.",
     "discriminator": "stakes",
     "groups": {
-      "belonging": ["own-kin", { "brick": "dark-lamp", "on": ["town"] }],
-      "livelihood": [{ "brick": "tin-bird", "on": ["road"] }],
+      "belonging": [
+        "own-kin",
+        { "brick": "dark-lamp", "on": ["town"] },
+        { "brick": "barbers-chair", "on": ["pastime"] },
+        { "brick": "bean-draughts", "on": ["pastime"] },
+        { "brick": "brown-dog", "on": ["pastime"] },
+        { "brick": "cold-swim", "on": ["pastime"] },
+        { "brick": "copper-tub", "on": ["pastime"] },
+        { "brick": "first-to-the-gate", "on": ["pastime"] },
+        { "brick": "guest-book", "on": ["pastime"] },
+        { "brick": "hand-shadows", "on": ["pastime"] },
+        { "brick": "lap-cat", "on": ["pastime"] },
+        { "brick": "limner", "on": ["pastime"] },
+        { "brick": "long-table", "on": ["pastime"] },
+        { "brick": "puppet-wolf", "on": ["pastime"] },
+        { "brick": "skimming-stones", "on": ["pastime"] },
+        { "brick": "strong-arm", "on": ["pastime"] },
+        { "brick": "wall-song", "on": ["pastime"] },
+        { "brick": "wedding-barley", "on": ["pastime"] }
+      ],
+      "livelihood": [
+        { "brick": "tin-bird", "on": ["road"] },
+        { "brick": "first-loaf", "on": ["pastime"] },
+        { "brick": "red-cow", "on": ["pastime"] }
+      ],
       "truth": ["missing-bell"],
       "safety": [
         { "brick": "black-hand", "on": ["indoors"] },
         { "brick": "dark-lamp", "on": ["town"] }
+      ],
+      "preservation": [
+        { "brick": "clock-street", "on": ["pastime"] },
+        { "brick": "gap-in-the-wall", "on": ["pastime"] },
+        { "brick": "shrine-garden", "on": ["pastime"] },
+        { "brick": "stone-for-somebody", "on": ["pastime"] }
+      ],
+      "discovery": [
+        { "brick": "far-storm", "on": ["pastime"] },
+        { "brick": "fireflies", "on": ["pastime"] },
+        { "brick": "hill-echo", "on": ["pastime"] },
+        { "brick": "star-glass", "on": ["pastime"] }
+      ],
+      "subsistence": [
+        { "brick": "hay-barn", "on": ["pastime"] },
+        { "brick": "hedge-side", "on": ["pastime"] }
+      ],
+      "passage": [
+        { "brick": "nine-ducklings", "on": ["pastime"] }
       ]
     }
   }

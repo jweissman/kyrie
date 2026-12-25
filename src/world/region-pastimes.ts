@@ -1,4 +1,4 @@
-import text from '../../data/generation/scenes/pastimes.kyrt' with { type: 'text' };
+import text from '../../data/generation/scenes/features.kyrt' with { type: 'text' };
 import tables from '../../data/generation/scenes/pastimes.json';
 import { Communities } from './community/community';
 import { Draw } from './land/draw';
@@ -20,7 +20,7 @@ export interface Pastime { at: string; brick: string; ground: Ground; hour: Hour
 
 // The small pleasures of a country (OR-11379): which situation of the library stands at which of its places, dealt from
 // data/generation/scenes/pastimes.json, one by day and one by night to a place and none twice in the country. Each is
-// staged when the company comes there at its time (pastimes.kyrt), so that a country pays for none it is not at. Those
+// staged when the company comes there at its time (features.kyrt), so that a country pays for none it is not at. Those
 // of the wild, and those one who goes with the company begins by day, are staged once, wherever they first can be.
 export class RegionPastimes {
   static readonly template = KyrTemplates.parse(text);
