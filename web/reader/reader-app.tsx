@@ -522,8 +522,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   private walk(way: number[], known?: number[]): Promise<void> {
     const { promise, resolve } = Promise.withResolvers<void>();
     setTimeout(resolve, ReaderApp.longest);
-    const { frame } = this.state;
-    this.setState({ ...frame ? { frame: this.charts.laid(frame) ?? frame } : {}, outdoors: true, view: 'here', exploring: undefined,
+    const { frame } = this.state, laid = frame && this.charts.laid(frame);
+    this.setState({ ...laid && laid !== frame ? { frame: laid } : {}, outdoors: true, view: 'here', exploring: undefined,
       walking: { way, done: resolve, ...known ? { known } : {} } });
     return promise;
   }

@@ -4,6 +4,7 @@ import type { SnapshotStore } from '../../src/session/start-snapshots';
 import { FirstKept, type AheadIndex, type FirstAnswers } from '../../web/engine/first-kept';
 import { EngineClient } from '../../web/reader/engine-client';
 import { KeptStart } from '../../web/reader/kept-start';
+import { ChartHeld } from '../../web/reader/chart-held';
 import type { AppState, ReaderApp } from '../../web/reader/reader-app';
 import { ReaderOpening } from '../../web/reader/reader-opening';
 
@@ -114,6 +115,7 @@ const setOut = async (store: Memory & SnapshotStore, own: Frame, query = '') => 
       if (patch.frame) { drawn.push(patch.frame.title); }
     } };
   KeptStart.from(store);
+  Object.assign(app, { charts: new ChartHeld(app as unknown as ReaderApp) });
   const opening = new ReaderOpening(app as unknown as ReaderApp);
   opening.anew('ford'); opening.beginAs('set-out-now');
   for (let i = 0; i < 20; i++) { await turn(); }

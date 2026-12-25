@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
+import { ChartHeld } from '../../web/reader/chart-held';
 import { ReaderApp, type AppState } from '../../web/reader/reader-app';
 
 // A journey set out on from the scene is walked on the map, hex by hex to where it came to, and the scene is back at
@@ -18,6 +19,7 @@ const frame = (id: string, here: number, legs?: { id: string }[]) => ({
 const journeyed = async (outdoors: boolean): Promise<Set[]> => {
   const app = Object.create(ReaderApp.prototype) as ReaderApp & { state: AppState }, set: Set[] = [];
   app.state = { view: 'here', open: [], outdoors, frame: frame('heath', 0) } as unknown as AppState;
+  Object.assign(app, { charts: new ChartHeld(app) });
   Object.assign(app, {
     engine: { request: () => Promise.resolve(frame('town', 3, [{ id: 'town' }])) },
     kept: () => [],
