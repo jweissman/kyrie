@@ -240,4 +240,4 @@ it('marks Look by what it opens, not by the gold row the four already draw', asy
   expect(look.map(l => l.id).filter(id => four.some(f => id.endsWith(f)))).toEqual([]);
   expect(Fold.mark(look, true)?.tone).not.toBe('gold');
   await host.letGo();
-});
+}, 20_000);

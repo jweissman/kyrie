@@ -29,8 +29,9 @@ const all = async (): Promise<Life[]> => {
   await Promise.all(Array.from({ length: Math.min(3, availableParallelism()) }, hand));
   return done.sort((a, b) => seeds.indexOf(a.seed) - seeds.indexOf(b.seed));
 };
-// The trip she is taken on at: the one that pays her price.
-const from = (l: Life) => l.hired.findIndex(r => r.spent.hand === price);
+// The trip she is taken on at: the one that pays her price, and the traveller's six coins beside it where one waits at
+// the house, who comes along in both lives (QuantityHands).
+const from = (l: Life) => l.hired.findIndex(r => (r.spent.hand ?? 0) >= price);
 const sum = (ns: number[]) => ns.reduce((n, x) => n + x, 0);
 const brought = (rs: Life['hired']) => sum(rs.map(r => EconomyLoop.total(r.earned)));
 let bought: Life[] = [];
