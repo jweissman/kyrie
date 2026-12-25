@@ -54,7 +54,7 @@ EVENT dead_found when deadBody(?b) and not buried(?b) and not borne(?b) and not 
 (Assert at(?b, reeve_yard).) (Assert deadFound(wray).)
 ---
 EVENT dead_found_told when deadFound(wray)
-*A constable's boy tells it in the Market: the reeve's men have found the dead where they were left, and carried them up to the Guildhall yard under a sheet.*
+*A constable's boy tells it in the Market: the reeve's men have found the dead where they were left, and carried them to the Guildhall yard under a sheet.*
 (Retract deadFound(wray).)
 ---
 EVENT wat_coat_left when buriedByNight(wray) and homecomer(party) and not coatGiven(maudie)
@@ -109,8 +109,12 @@ SCENE kit-claimed with hulme
 ---
 SCENE kit-sworn-for with gault
 * Ask Gault to tell the reeve that the ropes rotted [id gault_swears; 10 minutes; when kitBlamed(kit) and kitTaken(kit) and gaultTurned(gault)]
-    *'River damp,' says Gault. 'So I told her, so I'll tell him.' He buckles his belt and goes. Within the hour Kit Pardoe is let out.*
+    *'River damp,' says Gault. 'So I told her, so I'll tell him.' He buckles his belt and goes. Within the hour Kit is let out.*
     (Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
+---
+// Whoever owns to it is taken in his place, and he goes free.
+EVENT kit_let_go when ownedTo() and kitBlamed(kit) and kitTaken(kit)
+(Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
 ---
 SITUATION stop-maudie
 > [id stop_maudie] [if stranger] [if maudieWelcomes] [when at(maudie, site) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie)] Stand in Maudie Pardoe's way, and do not move

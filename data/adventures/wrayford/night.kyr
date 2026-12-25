@@ -98,21 +98,21 @@ Module wrayford "The Third Night" {
     On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Assert reckoned(wray). Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "Simon Hulme hears you out with his eyes shut. 'I know,' he says at last. 'I knew when I heard. Who else.' He calls his constable. At the door of the cellar he puts his hand on your shoulder, once, and takes it away.".
   }
-  // Kit taken for what you did: you may take his place.
+  // Kit taken for what you did: you may take his place, and he is let go for it (night.scene, kit_let_go). Asked by a
+  // name of its own, so that no aim takes handing yourself in for its next step: that is yours to choose (OR-11583).
+  Query ownedTo() means gaveSelfUp(party).
   Action free_kit(actor: group, site: place) "Tell the reeve it was you who cut them down, not Kit, and that he is to let your brother go" before hulme {
     Grave "He will have to take you for it.".
     Requires kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and homecomer(actor) and not dark().
     Time 1.
-    On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2.
-      Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
+    On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "Simon Hulme does not reach for his pen. 'I know,' he says. 'I knew it was you before he said a word, and so did he, and he said nothing, which is your father all over.' He calls the constable. Kit passes you on the cellar stair coming up as you go down, and stops, and you do not let him say anything.".
   }
   Action free_kit_stranger(actor: group, site: place) "Tell the reeve it was you who cut them down, and that Kit Pardoe had nothing to do with it" before hulme {
     Grave "He will have to take you for it.".
     Requires kitBlamed(kit) and kitTaken(kit) and not gaveSelfUp(actor) and stranger(actor) and not dark().
     Time 1.
-    On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2.
-      Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
+    On success { Assert gaveSelfUp(actor). Assert arrestedParty(actor). Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "The reeve takes in the stranger: coat, boots, empty hands. 'Why?' he asks. You tell him. He writes it down in his own hand, not his son's. 'Wrayford will owe you for that,' he says, 'and will not know it,' and calls the constable.".
   }
   Relation reckoningDue(place).

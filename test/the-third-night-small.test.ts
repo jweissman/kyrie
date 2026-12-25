@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { AimAdvances } from '../src/presentation/aim-advances';
+import { PlayerFrame } from '../src/presentation/player-frame';
+import { Pursuit } from '../src/session/pursuit';
 import { Wrayford, build, w } from './support/wrayford';
 
 // The Third Night's small adventures, each played by the labels a player sees from the steps in test/fixtures/wrayford,
@@ -158,7 +161,13 @@ describe('The Third Night: Kit Pardoe, held for the three the company cut down',
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
     await g.play('Out to the Bridge End', 'Wait until dark', 'Make camp', '=142');
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([true, true]);
-    await g.play('Into the gatehouse', 'Ask Gault to tell the reeve that the ropes rotted');
+    // To hand oneself in is offered before the reeve, with what it costs, and is never the aim's next step, which the
+    // page would have in gold (OR-11596).
+    await g.play('To the Market Cross', 'To Mercer Hill', 'Into the reeve\'s house');
+    Pursuit.follow(g.j.campaign, w('free_kit'));
+    const { rows } = PlayerFrame.of(g.j.campaign), own = rows.find(r => r.choice.name.startsWith('Tell the reeve it was you'));
+    expect([!!own?.action.grave, AimAdvances.of(g.j.campaign, rows).has(own!.choice.id)]).toEqual([true, false]);
+    await g.play('Out to Mercer Hill', 'To the Market Cross', 'To the Bridge End', 'Into the gatehouse', 'Ask Gault to tell the reeve that the ropes rotted');
     expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
   }, 240000);
 });
