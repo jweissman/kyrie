@@ -17,8 +17,10 @@ export class Scrolled {
     const box = Scrolled.column(el);
     if (!box) { return; }
     const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
-    if (r.height > b.height || r.top < b.top) { box.scrollTop += r.top - b.top; }
-    else if (r.bottom > b.bottom) { box.scrollTop += Math.min(r.bottom - b.bottom + Scrolled.fade, r.top - b.top); }
+    // Its beginning clear of the sign that something stands above it, which had covered its first line.
+    const top = r.top - b.top - Scrolled.sign;
+    if (r.height > b.height || top < 0) { box.scrollTop += top; }
+    else if (r.bottom > b.bottom) { box.scrollTop += Math.min(r.bottom - b.bottom + Scrolled.fade, top); }
   }
   static readonly fade = 48;
   // The nearest column about it that scrolls and has more than it shows.
@@ -89,10 +91,12 @@ export class Scrolled {
   // of the weir and the six-day tide, last in the gate-yard's telling, had faded out mid-sentence under the rows at
   // 1280 by 800. Not where what was just done is told in it: that is brought into view by its own beginning
   // (useNewest).
-  static useEnd(at: RefObject<HTMLElement | null>, key: unknown) {
-    useEffect(() => {
+  // on: whether what the column holds is told at all (a page of settings is read from its head). Before it is painted,
+  // so that no frame shows the older lines and then jumps.
+  static useEnd(at: RefObject<HTMLElement | null>, key: unknown, on = true) {
+    useLayoutEffect(() => {
       const el = at.current;
-      if (!el) { return undefined; }
+      if (!el || !on) { return undefined; }
       const state = { read: false };
       const end = Scrolled.end.bind(Scrolled, el, state), reading = Scrolled.reading.bind(Scrolled, state);
       end();
@@ -101,8 +105,10 @@ export class Scrolled {
       for (const child of el.children) { seen.observe(child); }
       for (const kind of Scrolled.reads) { el.addEventListener(kind, reading, { passive: true }); }
       return Scrolled.unend.bind(Scrolled, el, seen, reading);
-    }, [at, key]);
+    }, [at, key, on]);
   }
+  // What came of the last press, in each dress: the painted page's part, and the Spectrum's lines (ZxTold).
+  static readonly answer = '.happened, .zx-now';
   // What the reader does to a column that says they are reading it where they please.
   private static readonly reads = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
   private static reading(state: { read: boolean }) { state.read = true; }
@@ -114,11 +120,12 @@ export class Scrolled {
     Scrolled.newest(el);
     if (!state.read && el.scrollHeight > el.clientHeight + 1) {
       // The rows can change height after useNewest ran. Keep the answer in sight through that resize, until
-      // the reader takes over (OR-10041). On arrival leave the place's own opening in view as before.
+      // the reader takes over (OR-10041). Come to a new place too: what came of the act that led there is told under
+      // the place, and had been left under the column's foot, the place's own lines over it (OR-11203: "You lift the
+      // latch. Nobody calls out.", the end of the mill's story, on no phone).
       // What an act asks before it is done is the newest of all, and last (SceneTold.asking).
-      const answer = el.querySelector('[data-id="asked"]') ? null : el.querySelector<HTMLElement>('.happened');
-      if (!answer) { el.scrollTop = el.scrollHeight; }
-      else if (answer.hasAttribute('data-newest')) { Scrolled.reveal(answer); }
+      const answer = el.querySelector('[data-id="asked"]') ? null : el.querySelector<HTMLElement>(Scrolled.answer);
+      if (!answer) { el.scrollTop = el.scrollHeight; } else { Scrolled.reveal(answer); }
     }
     Scrolled.mark(el);
   }

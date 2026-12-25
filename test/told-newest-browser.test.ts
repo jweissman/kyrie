@@ -16,11 +16,18 @@ import { MonoBrowser } from './support/mono-browser';
 // inside the page, the rows still in view, and what came before it is what is cut, at its head, faded and said
 // (data-above). At a desk and on a phone, at the weir's first page and coming back into the gate-yard by the cold
 // plays' own lines. Opt in with KYRIE_BROWSER=1.
+// And in either dress (OR-11203, the careful reader's phone and the wanderer's desk of 24 December, in the Spectrum):
+// asked for news, Myriil's six lines were laid out under the rows and drawn nowhere, the older lines whole over their
+// place; and what came of an act that led to a new place ("You lift the latch. Nobody calls out.") stood under the
+// place's own lines, past the foot of the column, on either page. After every press, its answer is whole in view.
 class Newest {
-  static async begin(page: Page) {
+  static readonly weir = { campaign: 'world', seed: 'iscoed', origin: 'weir',
+    party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', backgroundId: 'scholar' }], opening: 'none' };
+  static readonly mill = { campaign: 'world', seed: 'talirawe', opening: 'oubliette',
+    party: [{ name: 'Nest', raceId: 'human', classId: 'ranger' }] };
+  static async begin(page: Page, life: object = Newest.weir) {
     await page.waitForFunction(() => 'kyrieMono' in window, null, { timeout: 120000 });
-    await page.evaluate(`window.kyrieMono.begin(${JSON.stringify({ campaign: 'world', seed: 'iscoed', origin: 'weir',
-      party: [{ name: 'Ilse', raceId: 'elf', classId: 'mage', backgroundId: 'scholar' }], opening: 'none' })})`);
+    await page.evaluate(`window.kyrieMono.begin(${JSON.stringify(life)})`);
     await page.waitForFunction('window.kyrieMono.inspect().mode === "explore"', null, { timeout: 180000 });
   }
   static async play(page: Page, commands: string[]) {
@@ -28,6 +35,22 @@ class Newest {
       await page.evaluate(`window.kyrieMono.act(${JSON.stringify(command)}, ${JSON.stringify(command)})`);
       await page.waitForFunction('!window.kyrieMono.inspect().pending', null, { timeout: 60000 });
     }
+  }
+  // What the last press was answered by, in either dress: its words, and whether each line of it is drawn whole, inside
+  // the column that holds it and clear of the sign over what is cut.
+  static answer(page: Page) {
+    return page.evaluate(() => {
+      const col = document.querySelector<HTMLElement>('.focus .told-col, .zx-text');
+      const box = col?.getBoundingClientRect(), now = col?.querySelector<HTMLElement>('.happened, .zx-now')
+        ?? [...col?.querySelectorAll<HTMLElement>('.zx-line') ?? []].at(-1);
+      if (!col || !box || !now) { return undefined; }
+      const cut = (side: string, on: string) => col.hasAttribute(on)
+        ? parseFloat(col.style.getPropertyValue(side)) || 0 : 0;
+      const head = box.top + cut('--cut-head', 'data-above'), foot = box.bottom - cut('--cut-foot', 'data-more');
+      const lines = [...now.matches('p') ? [now] : now.querySelectorAll('p')].map(p => ({ words: p.innerText, at: p.getBoundingClientRect() }));
+      return { words: lines.map(l => l.words).join(' '),
+        lost: lines.filter(l => l.at.top < head - 1 || l.at.bottom > foot + 1).map(l => l.words) };
+    });
   }
   // The last paragraph told: whether it is whole in view (inside the page, every clipping box about it, above the
   // first row of what can be done), and its words; and whether a column that holds more than it shows says so.
@@ -114,6 +137,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the newest telling, whole', () => {
         expect(read.half).toEqual([]);
         expect(read.room).toBe(true);
       }
+      expect(errors).toEqual([]);
+    }, 400000);
+  }
+  // The phone whole, and with the browser's own bars about the page; and a desk.
+  for (const [render, width, height] of [['spectrum', 390, 844], ['spectrum', 390, 664], ['spectrum', 1280, 800],
+    ['painted', 390, 844], ['painted', 390, 664], ['painted', 1280, 800]] as const) {
+    it(`at ${width}x${height} in the ${render} dress: what an act that leads elsewhere came to, and a talk's answers`, async () => {
+      const { page, errors } = await MonoBrowser.page(browser, { width, height },
+        { site, query: `?render=${render}` });
+      await Newest.begin(page, Newest.mill);
+      const met: string[] = [], lost: string[] = [];
+      for (const act of ['talk_to(oubliette__wenna)', 'oubliette__wenna_who', 'oubliette__wenna_morrow',
+        'take_leave(oubliette__wenna)', 'oubliette__turn_your_back_to_the_draught', 'oubliette__strike_a_match_three_left',
+        'oubliette__captain_silence', 'oubliette__captain_no', 'oubliette__swim_the_drain(region__member_party_1)']) {
+        await Newest.play(page, [act]);
+        const read = await Newest.answer(page);
+        met.push(read?.words ?? ''); lost.push(...read?.lost ?? []);
+      }
+      expect(met.at(-1)).toContain('You go under.');
+      expect(lost).toEqual([]);
       expect(errors).toEqual([]);
     }, 400000);
   }

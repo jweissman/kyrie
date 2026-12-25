@@ -71,10 +71,12 @@ export class ZxGrids {
   // floats a little over it, as the fight's regions do), whether or not a painting stands beside it (the title,
   // Options and the making of a life too, which had stood in a box in the middle). The fight's actions stand in the
   // same columns (ZxGrids.field). Its height is its words', in whole cells (rows), no more than most.
-  static place(grid: ZxGrid, pictured: boolean, rows: number): ZxPlace {
+  // need: the cells the answer to the last press takes, whole (ZxTold.need): the painting gives way to it.
+  static place(grid: ZxGrid, pictured: boolean, rows: number, need = 0): ZxPlace {
     const { cols } = grid;
     if (grid.phone) {
-      const most = pictured ? grid.rows - 3 - Math.ceil(grid.rows / 3) : grid.rows - 3, h = Math.min(rows, most);
+      const all = grid.rows - 3, most = pictured ? Math.min(all, Math.max(all - Math.ceil(grid.rows / 3), need)) : all;
+      const h = Math.min(rows, most);
       return { left: 0, width: cols, most, top: grid.rows - 2 - h };
     }
     // The status line across the top, the console's line across the foot.

@@ -22,8 +22,7 @@ export class ZxTrade {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, who = t.talk.subject, purse = frame.screen.purse;
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c));
-    const heard: ZxLine[] = t.lines.slice(-ZxTrade.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
-      kind: l.kind }));
+    const heard = ZxPlay.said(t.lines, ZxTrade.heard);
     // A side of the trade the engine hints a list (TalkAsked.list, doc/design/menu-items.md rule 10) is longer than the
     // Spectrum's screen holds: its frame turns it, as any list is turned there (ZxScreen.paged); else the rows as they are.
     // The rows beside the list (the turn to the other side, Back) stand under every page of it: the list one item

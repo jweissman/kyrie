@@ -25,9 +25,17 @@ export class HeadYield {
     useLayoutEffect(() => {
       const el = page.current;
       if (!el) { return undefined; }
-      const watch = new HeadWatch(el, HeadYield.fit.bind(HeadYield, el));
+      const watch = new HeadWatch(el, HeadYield.kept.bind(HeadYield, el));
       return watch.stop.bind(watch);
     }, [page, key]);
+  }
+  // The telling where it was scrolled to, whatever is tried of its height on the way: tried taller for a moment, it had
+  // been let back to where the taller column ends, and its height at last being what it was, nothing brought it down
+  // again (OR-11203: what came of an act that led to a new place, under the foot of the column).
+  private static kept(el: HTMLElement) {
+    const told = el.querySelector<HTMLElement>('.world-body > .focus > .glance > .told-col'), at = told?.scrollTop ?? 0;
+    HeadYield.fit(el);
+    if (told && told.scrollTop !== at) { told.scrollTop = at; }
   }
   static fit(el: HTMLElement) {
     const card = el.querySelector<HTMLElement>('.world-bar > .title-block');
