@@ -10,12 +10,15 @@ import { Emblems } from '../../src/presentation/emblems';
 const country = `
   Place green "the green" is room at 0, 0 outdoors.
   Place cellar "the cellar" is room at 0, 1 underground.
+  Place house "the merchant's house" is building at 0, 2. Place hall "the hall" is room within house at 0, 0.
+  Place under "the cellars" is level within house. Place vault "the wine vault" is room within under at 0, 1 underground.
   Place pit "the Pit" is site at 1, 0.
   Place first "the first level" is level within pit. Place second "the second level" is level within pit.
   Place landing "the landing" is room within first at 0, 0 underground.
   Place gallery "the gallery" is room within first at 1, 0 underground.
   Place sump "the sump" is room within second at 0, 0 underground.
   Passage hatch "the trapdoor" is stair between green and cellar.
+  Passage door "the door" is path between green and hall. Passage steps "the cellar steps" is stair between hall and vault.
   Passage stair "the stair" is stair between green and landing.
   Passage drift "the passage" is path between landing and gallery.
   Passage winze "the winze" is ladder between gallery and sump.
@@ -31,6 +34,11 @@ describe('the ground the company stands on', () => {
     expect(Depth.where(t.screen.place)).toBeUndefined();
     expect(await at('hatch', 'cellar')).toEqual(['1 level down', '']);
     expect(await at('hatch', 'green')).toEqual([undefined, '']);
+    // The one level under a house is its cellar, though its author laid it out as a level (OR-11170).
+    await at('door', 'hall');
+    expect(await at('steps', 'vault')).toEqual(['1 level down', '']);
+    expect(await at('steps', 'hall')).toEqual([undefined, '']);
+    await at('door', 'green');
     expect(await at('stair', 'landing')).toEqual(['Dungeon, level 1', 'Into the dungeon, level 1']);
     expect(await at('drift', 'gallery')).toEqual(['Dungeon, level 1', '']);
     expect(await at('winze', 'sump')).toEqual(['Dungeon, level 2', 'Down to level 2']);
