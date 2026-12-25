@@ -1,4 +1,3 @@
-import { ApartRows } from '../../src/frame/apart-rows';
 import { RowDepths } from '../../src/frame/row-depths';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -117,6 +116,17 @@ export class PageCensus {
     return [...RowDepths.of(frame.question).values()].some(d => d.intent !== d.title && said(d.intent));
   }
   private static plain(s: string): string { return s.replace(/[\u2018\u2019]/g, '\'').replace(/\s+/g, ' ').trim(); }
+  // What a row means to do (rule 5), as the census reads it: its act's operator, so that lighting a torch and a candle
+  // are one intention; a way, a person talked with or asked to come, a page turned, each its own (the places lens
+  // and the people lens hold them all, and two ways to two places are two things to do).
+  // A thing's own change (change_thing: reading a tablet, shouldering a trapdoor) is its own as well; lighting is one
+  // intention whatever is lit and by what (rule 5's own example: a candle, a torch or the Light spell).
+  static intention(c: Pick<Choice, 'id' | 'command'>): string {
+    const cmd = c.command ?? c.id, op = /^([a-z_:]+?)\(/.exec(cmd)?.[1];
+    if (op && /^light_/.test(op)) { return 'light'; }
+    return !op || /^(go|travel|talk_to|recruit|focus|view|follow|change_thing)$/.test(op)
+      || /^(exit|travel|focus|view):/.test(cmd) ? cmd : op;
+  }
   // A page counted: its items, those past four, its phantoms, its repeated intentions among the four at rest.
   static page(frame: Frame, patch: Partial<AppState> = {}, kind: Kind = this.kind(frame)): Page {
     const items = this.items(this.html(frame, patch));
@@ -124,7 +134,7 @@ export class PageCensus {
       : items.filter(i => !i.list && !this.engine(frame, i));
     const four = kind === 'rest' ? (frame.question?.place?.rows ?? []).slice(0, 4) : [];
     const seen = new Set<string>(), again = four.flatMap(c => {
-      const i = ApartRows.intention(c);
+      const i = this.intention(c);
       return seen.has(i) || !seen.add(i) ? [`${i} (${c.label})`] : [];
     });
     const [repeats, allowed] = this.another(frame, seen) ? [again, []] : [[], again];
@@ -136,7 +146,7 @@ export class PageCensus {
   // with the two ways out and nothing else of any account).
   private static another(frame: Frame, held: ReadonlySet<string>): boolean {
     return (frame.leaf?.glance?.offer?.rest ?? []).some(o => !!o.whys?.length
-      && !held.has(ApartRows.intention({ id: o.choice, ...o.command ? { command: o.command } : {} })));
+      && !held.has(this.intention({ id: o.choice, ...o.command ? { command: o.command } : {} })));
   }
   // An item of a lens drawn is the engine's where it is a row of the lens's question (Question.lenses: LensQuestion,
   // rule 6), on any of its pages, or a row of the place's question it keeps (Lensed.kept).
