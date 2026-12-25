@@ -5,9 +5,10 @@ import type { Origin } from './source-links';
 // at the site's build beside the book apart (encyclopedia/book.js: EncyclopediaData) and read as the books open.
 // Every id is the entry's anchor (what a link from play names: species-rat, item-lantern); its words plain, each
 // wikilink's label kept and its entry among its refs; its plate the ink print (EncyclopediaPlates).
-export interface BookEntry { id: string; title: string; kind?: string; category?: string; text?: string[];
-  parts?: [string, string][]; facts?: [string, string][]; rules?: string[]; refs?: string[]; plate?: string;
-  figure?: Figure;
+// seen: what one meeting it sees or hears of it, said first (Entry.seen); text: its account.
+export interface BookEntry { id: string; title: string; kind?: string; category?: string; seen?: string[];
+  text?: string[]; parts?: [string, string][]; facts?: [string, string][]; rules?: string[]; refs?: string[];
+  plate?: string; figure?: Figure;
   // Where it is read from, and each of its rules where that is an entry of its own (a creature's ability), for an
   // author's way to the line (SourceLinks, OR-9994): never drawn but where the author's server is.
   origin?: Origin; rulesFrom?: (Origin | null)[] }

@@ -35,20 +35,23 @@ const EncyclopediaReading = {
   row(row) {
     if (!row.matches('tr.item')) { return null; }
     const article = document.createElement('article'), title = document.createElement('h3');
-    const facts = document.createElement('dl'), [name, ...values] = row.cells;
+    const block = document.createElement('div'), facts = document.createElement('dl'), [name, ...values] = row.cells;
     const columns = row.closest('table').tHead.rows[0].cells;
     title.append(...name.childNodes);
     const link = title.querySelector('a');
     if (link) { link.replaceWith(...link.childNodes); }
     values.forEach((cell, i) => {
       if (!cell.textContent.trim()) { return; }
-      const term = document.createElement('dt'), value = document.createElement('dd');
+      const line = document.createElement('div'), term = document.createElement('dt'), value = document.createElement('dd');
       term.textContent = columns[i + 1].textContent;
       value.append(...cell.childNodes);
-      facts.append(term, value);
+      line.append(term, ' ', value);
+      facts.append(line);
     });
+    block.className = 'statblock'; facts.className = 'lines';
+    block.append(facts);
     article.className = 'entry';
-    article.append(title, facts);
+    article.append(title, block);
     return article;
   }
 };

@@ -188,24 +188,24 @@ export class CallingPage {
     const text = prose ? `<p class="prose">${esc(prose)}</p>` : '';
     const parts = (e.parts ?? []).map(([h, p]) => `<p class="text part"><b class="run-in">${esc(h)}.</b> ${esc(p)}</p>`).join('');
     return `<article class="item entry calling-page" id="${anchor}"><h3>${figure}${esc(e.title)}</h3>`
-      + (epigram ? `<p class="epigram">${esc(epigram)}</p>` : '')
-      + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : '')) + (StatBlock.html(e, esc) ?? '')
+      + (own.kind ?? (e.kind ? `<p class="kind">${esc(e.kind)}</p>` : ''))
+      + (epigram ? `<p class="seen epigram">${esc(epigram)}</p>` : '') + (StatBlock.html(e, esc) ?? '')
       + `<div class="scroll"><table class="levels"><thead><tr><th>Level</th><th>Experience</th>${casts}<th>Brings</th><th>Takes</th></tr>`
       + `</thead><tbody>${levels}</tbody></table></div>`
       + (classId ? CallingPage.aspects(classId, e.ways ?? [], esc) : '')
+      + text + parts
       + (e.rules?.length ? `<div class="rules"><p class="label">Rules</p>${e.rules.map(r => `<p>${esc(r)}</p>`).join('')}</div>` : '')
-      + text + parts + see + '</article>';
+      + see + '</article>';
   }
   // Its page's own setting, beside the encyclopedia's (the figure's sizes are the design system's: FigureMark.css).
   static readonly css = `
 .entries.pages { columns: 1; } .entries.pages .entry { max-width: 46em; }
 .calling-page:target { background: none; }
-.calling-page h3 { gap: 12px; font: 400 30px/1.15 var(--told); } .calling-page .entry-figure { color: var(--ink); }
-.calling-page .epigram { margin: 2px 0 10px; font: italic 400 1.12em/1.45 var(--told); color: var(--dim); max-width: 40em; }
-.calling-page .prose { margin: 12px 0; font-style: normal; }
-.calling-page .levels { width: 100%; font-size: 14.5px; } .calling-page .levels td:first-child { width: 3.5em; }
-.calling-page .feats { width: 100%; font-size: 14.5px; } .calling-page .feats td:first-child { white-space: nowrap; }
-.calling-page .feats-head { margin: 18px 0 4px; font: 600 16px/1.3 var(--told); letter-spacing: 0;
-  text-transform: none; color: var(--rubric); }
+.calling-page h3 { gap: 12px; font-size: 30px; } .calling-page .entry-figure { color: var(--ink); }
+.calling-page .prose { margin: .5em 0; }
+.calling-page .levels { width: 100%; } .calling-page .levels td:first-child { width: 3.5em; }
+.calling-page .feats { width: 100%; } .calling-page .feats td:first-child { white-space: nowrap; }
+.calling-page .feats-head { margin: 18px 0 4px; font: 600 .92em/1.3 var(--told); font-variant-caps: all-small-caps;
+  letter-spacing: .08em; color: var(--rubric); }
 ${FigureMark.css}`;
 }

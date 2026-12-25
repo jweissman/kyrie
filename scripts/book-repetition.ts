@@ -37,7 +37,7 @@ export class BookRepetition {
     const pages: Reading['pages'] = {}, by = new Map<string, Set<string>>();
     for (const c of data.chapters) {
       for (const e of this.entries(c.sections)) {
-        const said = [...e.text ?? [], ...e.rules ?? [], ...(e.parts ?? []).map(([, p]) => p)];
+        const said = [...e.seen ?? [], ...e.text ?? [], ...e.rules ?? [], ...(e.parts ?? []).map(([, p]) => p)];
         if (!said.length) { continue; }
         const at = pages[c.id] ??= { pages: 0, words: 0 };
         at.pages++;

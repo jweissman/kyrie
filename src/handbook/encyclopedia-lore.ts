@@ -43,7 +43,7 @@ export class EncyclopediaLore {
       kind: this.list(d.domains.map(x => domains[x]?.name ?? x)).toLowerCase(),
       // What a god is called by, or how it is kept where that is known; never a sentence made up of its domains again
       // (OR-8508: thin entries deepened or left short, never padded).
-      ...d.observance ? { text: [d.observance] } : d.epithet ? { text: [`${d.epithet.charAt(0).toUpperCase()}${
+      ...d.observance ? { text: [d.observance] } : d.epithet ? { seen: [`${d.epithet.charAt(0).toUpperCase()}${
         d.epithet.slice(1)}.`] } : {},
       facts: d.domains.map(x => [domains[x]?.name ?? x, domains[x]?.alignment ?? ''] as [string, string]) })) },
     { id: 'domains-all', title: 'The domains', entries: Object.entries(domains).map(([id, x]) => ({

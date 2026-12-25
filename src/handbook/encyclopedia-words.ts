@@ -26,7 +26,9 @@ export class EncyclopediaWords {
     const resolved = Wikilinks.resolve(text, this.index(where), at);
     return Wikilinks.spans(resolved).map(s => {
       const w = s.link ? where.get(s.link) : undefined;
-      return w ? `<a class="wikilink" href="${this.leaf(s.link!, w.chapter)}">${HandbookHtml.esc(s.text)}</a>`
+      // A spell's name in italics where it is spoken of, as the manuals set one (EncyclopediaHtml.css).
+      const spell = w && s.link!.startsWith('ability:') && /\bspell\b/.test(w.kind ?? '');
+      return w ? `<a class="wikilink${spell ? ' spell' : ''}" href="${this.leaf(s.link!, w.chapter)}">${HandbookHtml.esc(s.text)}</a>`
         : HandbookHtml.esc(s.text);
     }).join('');
   }

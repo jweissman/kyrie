@@ -38,7 +38,7 @@ export class CompanyChapters {
       rules: a.traits.filter(t => !every.includes(t))
         .flatMap(t => HandbookText.trait(t).map(line => line.startsWith(`${named(t)}:`) ? line : `${named(t)}: ${line}`)),
       // One continuous account after its description, never under heads (OR-8552).
-      text: [a.description, ...a.account ?? []],
+      seen: [a.description], ...a.account?.length ? { text: a.account } : {},
       // And what more its records tell, each under its head, after the account (OR-9721).
       ...PeopleFacts.parts(id).length ? { parts: PeopleFacts.parts(id) } : {},
       notes: HandbookStatus.notes(a),
@@ -88,7 +88,7 @@ export class CompanyChapters {
         + `${t.spellAccess.domain ? ` of the ${t.spellAccess.domain} domain` : ''}`] as [string, string]] : [],
       ...t.grants?.abilities?.length ? [['Brings', t.grants.abilities.map(a => HandbookText.ability(a)).join(', ')] as [string, string]] : []];
     return { id: `trait:${id}`, title, status: HandbookStatus.of(t), kind, facts, rules: HandbookText.trait(id),
-      ...t.description ? { text: [t.description] } : {}, notes: HandbookStatus.notes(t),
+      ...t.description ? { seen: [t.description] } : {}, notes: HandbookStatus.notes(t),
       refs: (t.grants?.abilities ?? []).map(a => `ability:${a}`) };
   }
   // A kind of life as the reference says it, beside its choice at creation as in its own section (OR-88): what it
@@ -110,7 +110,7 @@ export class CompanyChapters {
     const kinds = meanings.map(([id, meaning]): Entry => {
       const depth = this.kind(id, items);
       return { id: `background-kind:${id}`, title: meaning.name, status: 'kyr', kind: 'kind of life',
-        text: meaning.life ? [meaning.life] : [], facts: depth.facts, rules: depth.rules,
+        ...meaning.life ? { seen: [meaning.life] } : {}, facts: depth.facts, rules: depth.rules,
         refs: (meaning.skills ?? []).map(skill => `skill:${skill}`) };
     });
     const sections = meanings.map(([kind, meaning]): Section => {
@@ -138,7 +138,7 @@ export class CompanyChapters {
   // born under it has (OR-89, OR-117): creation sets this entry beside the sign considered.
   static signs(): Section {
     const entries = sky.signs.map((s): Entry => ({ id: `sign:${s.id}`, title: s.name.replace(/^the /, 'The '),
-      status: 'kyr', kind: `sign of ${s.month}`, text: [s.line],
+      status: 'kyr', kind: `sign of ${s.month}`, seen: [s.line],
       facts: [['Month', s.month], ['Gifts', s.gifts.map(g => Canon.traits[g]?.name ?? g).join(' and ')]],
       rules: s.gifts.map(g => CompanyChapters.gift(g)), refs: s.gifts.map(g => `trait:${g}`) }));
     return { id: 'signs', title: 'Signs of the sky', intro: ['A companion is born under one of the twelve signs of '
@@ -222,7 +222,7 @@ export class CompanyChapters {
           // A condition its harm may set off is named, its save told by the condition's own entry (OR-9872).
           ...MechanicsText.hooks(i.hooks, 'its bearer', undefined, { link: MechanicsText.conditionName.bind(MechanicsText) })]
           .map(m => `${m.charAt(0).toUpperCase()}${m.slice(1)}.`)],
-      ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) };
+      ...CompanyChapters.plate(i), seen: [i.description], notes: HandbookStatus.notes(i) };
   }
   private static usedAbilities(item: ItemKind): string[] {
     if (!item.use) { return []; }
@@ -240,7 +240,7 @@ export class CompanyChapters {
       + 'a huge flawless one is worth three times one of middling size and good water, a tiny clouded one a quarter.'],
     entries: stones.map(([id, i]): Entry => ({ id: `item:${id}`, title: i.name, status: HandbookStatus.of(i),
       kind: 'stone', facts: [['Rank', i.rank!.replace('_', ' ')], ['Worth', `${i.value}`]],
-      ...CompanyChapters.plate(i), text: [i.description], notes: HandbookStatus.notes(i) })) };
+      ...CompanyChapters.plate(i), seen: [i.description], notes: HandbookStatus.notes(i) })) };
   }
   // A thing's plate, where one is cut.
   private static plate(i: ItemKind): Pick<Entry, 'painting'> {

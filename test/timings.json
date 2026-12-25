@@ -1330,6 +1330,7 @@
     "test/small/blue-truthful.test.ts": 889,
     "test/small/board-lit-along.test.ts": 400,
     "test/small/body-told-from-delta.test.ts": 1359,
+    "test/small/book-anatomy.test.ts": 1360,
     "test/small/book-entries.test.ts": 1471,
     "test/small/book-sources.test.ts": 1210,
     "test/small/book-unread.test.ts": 42,
