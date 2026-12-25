@@ -75,7 +75,8 @@ export class TradeQuestion {
   // question of which, where both sides have something.
   static opens(q: Trading, drawn: Drawn): string {
     const sides = this.sides(q, { who: '', purse: Infinity });
-    const [buying, selling] = sides.map(x => Math.min(this.plain, ...x.entries.map(drawn))) as [number, number];
+    const [buying, selling] = sides.map(x => x.entries.map(drawn).reduce((a, b) => Math.min(a, b), this.plain)) as
+      [number, number];
     if (selling < buying) { return 'focus:trade:sell'; }
     return buying === this.plain && sides.every(x => x.entries.length) ? 'focus:trade:ask' : 'focus:trade:on';
   }

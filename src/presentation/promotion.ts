@@ -391,9 +391,9 @@ export class Promotion {
     const rest = Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'continues')) as Promoted;
     return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const } };
   }
-  // The way out toward where the next true lead is, said as that (see AimHome.townward; OR-411).
+  // The way out toward where the next true lead is, said as that (see WayPast.townward; OR-411).
   static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
-  // Led plain for one reason: that it is the way on (AimHome.townward), a bed (EmptyBelow), a snare's safe act
+  // Led plain for one reason: that it is the way on (WayPast.townward), a bed (EmptyBelow), a snare's safe act
   // (SnareRound).
   static ledFor(c: Candidate, why: Why): Promoted { return this.promoted(c, why, [why]); }
   // Where nothing is led with, the ways on, two at most, one not led and taken from here already first, then by the
