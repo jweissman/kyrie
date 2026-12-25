@@ -56,7 +56,7 @@ export class ZxRows {
   }
   // What is said of a row lit: what its press costs or risks, then the rest.
   static said(row: Pick<ZxRow, 'say' | 'more'>): string { return [row.say, row.more].filter(Boolean).join(' · '); }
-  // What a held row says once it is read: that a second press takes it.
+  // What a held row says once it is read, by the hand or the keys alike: that a second press takes it (OR-11208).
   static again(row: Pick<ZxRow, 'say' | 'label'>): string {
     return `${row.say ?? row.label} (press it again, or hold it, to take it)`;
   }
@@ -91,11 +91,13 @@ export class ZxRows {
   static readonly hold = 'HOLD';
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.
-  // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
-  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
-    armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
+  // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress). onRead:
+  // a held row read by the hand, whose second press takes it as Enter's does (OR-11208).
+  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight, onRead = onLight }: { row: ZxRow; n: number;
+    lit: boolean; armed: boolean; taken?: number; pressed?: boolean; onLight: () => void; onRead?: () => void }) {
     if (RowWords.signed(row.label)) { RowWords.unsigned(row.id, 'ZxRows.Row'); }
-    const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
+    const handlers = HeldPress.use(row.press, { choice: row.id, read: () => { onRead(); row.read?.(); },
+      take: row.go }, taken);
     const many = (row.tones?.length ?? 0) > 1, step = ZxRows.useFlow(many);
     const f = row.figure, inside = <>
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}${many ? ' tones' : ''}`} aria-hidden="true"

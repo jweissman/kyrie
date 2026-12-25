@@ -136,7 +136,8 @@ export class ZxCards {
     ctx.fillStyle = 'rgb(0,0,0)'; ctx.fillRect(0, 0, at.width, at.height);
     const out = ctx.getImageData(0, 0, at.width, at.height);
     for (const [i, card] of cards.entries()) {
-      const x = i * (ZxCards.w + at.gap), cell = await ZxCards.card(card);
+      // A page opened from a file may read no picture's pixels (OR-2417): that card's cell is left dark, the rest drawn.
+      const x = i * (ZxCards.w + at.gap), cell = await ZxCards.card(card).catch(() => undefined);
       if (cell) { ZxCards.blit(out, cell, x, 2); }
     }
     return out;

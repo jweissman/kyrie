@@ -2787,6 +2787,7 @@
     "test/resting-grounds-browser.test.ts": 60000,
     "test/small/resting-need.test.ts": 1300,
     "test/small/spectrum-answer.test.ts": 883,
-    "test/small/spectrum-said.test.ts": 1149
+    "test/small/spectrum-said.test.ts": 1149,
+    "test/small/press-twice.test.ts": 1167
   }
 }
