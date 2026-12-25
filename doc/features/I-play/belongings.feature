@@ -513,6 +513,12 @@ Feature: Belongings with a history
     Test: taken up, eases a company its load had slowed
     Sources: OR-9862 (the owner, 17 December: "all items should use usable and useful")
 
+  Scenario: Caltrops scattered under a foe slow it, and a net cast over one entangles it
+    Spec: test/small/gear-thrown.test.ts
+    In: gear used against a foe
+    Test: caltrops slow a foe that does not keep its feet, and the bag is spent either way
+    Sources: OR-9862 (the owner, 17 December: "Can you deploy caltrops")
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
