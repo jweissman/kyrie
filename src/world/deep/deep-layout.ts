@@ -30,6 +30,9 @@ export interface MeantLevel extends DeepLevel {
 }
 export interface DeepLayout<L extends DeepLevel = DeepLevel> { site: string; levels: L[]; links: DeepLink[] }
 
+// A level being laid out. key: the site's, the world's own in it, by which every draw is made (DR-013; OR-11175).
+interface Laying { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string; key: string }
+
 // How a deep site lies, drawn from its purpose: each level a spine of rooms from where it is entered, with branches
 // off the spine and loops back into it, every room at its own place on the level's grid; then the ways between
 // levels. Optional rooms (?role) are there or not by the draw; a connector whose rooms are not there is not made,
@@ -39,22 +42,20 @@ export class DeepLayouts {
     const draw = new Draw(`${key}:layout`), links: DeepLink[] = [];
     const levels: MeantLevel[] = [];
     for (const [index, spec] of purpose.levels.entries()) {
-      levels.push(spec.shaped ? this.shaped({ purpose, spec, index, site }, `${key}:${spec.id}`, links, levels.at(-1))
-        : this.level({ purpose, spec, index, site }, draw, links));
+      levels.push(spec.shaped ? this.shaped({ purpose, spec, index, site, key }, links, levels.at(-1))
+        : this.level({ purpose, spec, index, site, key }, draw, links));
     }
     for (const c of purpose.connectors) { this.connect({ levels, links, c, site }); }
     const rounds = levels.flatMap((level, n) => this.round(level, purpose.levels[n]!, key));
     return { site, levels, links: [...links, ...rounds] };
   }
-  private static level(at: { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string }, draw: Draw,
-    links: DeepLink[]): MeantLevel {
+  private static level(at: Laying, draw: Draw, links: DeepLink[]): MeantLevel {
     const { purpose, spec, index, site } = at, rooms: DeepRoom[] = [], taken = new Set<string>();
-    const ctx = { purpose, site, spec, index };
     let x = 0, last: DeepRoom | undefined;
     for (const token of spec.spine) {
       const role = this.drawn(token, draw);
       if (!role) { continue; }
-      const r = this.room(ctx, { role, x, y: 1 }, rooms);
+      const r = this.room(at, { role, x, y: 1 }, rooms);
       taken.add(`${x},1`);
       if (last) { links.push(this.walk(last, r, purpose, draw)); }
       last = r; x++;
@@ -67,7 +68,7 @@ export class DeepLayouts {
         if (!role) { continue; }
         const [bx, by] = this.free(taken, from.x, from.y);
         taken.add(`${bx},${by}`);
-        links.push(this.walk(from, this.room(ctx, { role, x: bx, y: by }, rooms), purpose, draw));
+        links.push(this.walk(from, this.room(at, { role, x: bx, y: by }, rooms), purpose, draw));
       }
     }
     for (const loop of spec.loops ?? []) {
@@ -85,9 +86,8 @@ export class DeepLayouts {
   }
   // A level drawn as a shape (DeepShapes), never the shape of the level above it: its rooms at the shape's beats, the
   // ways the shape's, each room lying where the ways put it. Drawn by a key of its own.
-  private static shaped(at: { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string }, key: string,
-    links: DeepLink[], above?: DeepLevel): MeantLevel {
-    const { spec, index, site } = at, shape = DeepShapes.drawn(`${key}:shape`, above?.shape?.name), rooms: DeepRoom[] = [];
+  private static shaped(at: Laying, links: DeepLink[], above?: DeepLevel): MeantLevel {
+    const { spec, index, site } = at, key = `${at.key}:${spec.id}`, shape = DeepShapes.drawn(`${key}:shape`, above?.shape?.name), rooms: DeepRoom[] = [];
     const ids = new Map([...DeepShapes.roles(spec, key)].map(([beat, role]) => {
       const room = this.room(at, { role, x: 0, y: 0 }, rooms), threat = shape.threat[beat];
       if (threat) { room.threat = threat; }
@@ -114,12 +114,11 @@ export class DeepLayouts {
   private static drawn(token: string, draw: Draw): string | undefined {
     return token.startsWith('?') ? (draw.next() < 0.5 ? token.slice(1) : undefined) : token;
   }
-  private static room(at: { purpose: DeepPurpose; site: string; spec: DeepLevelSpec; index: number },
-    where: { role: string; x: number; y: number }, rooms: DeepRoom[]): DeepRoom {
+  private static room(at: Laying, where: { role: string; x: number; y: number }, rooms: DeepRoom[]): DeepRoom {
     const { purpose, site, spec, index } = at, role = purpose.roles[where.role];
     if (!role) { throw new Error(`Deep site ${purpose.plan.id}: no role ${where.role}`); }
     const n = rooms.filter(r => r.role === where.role).length;
-    const draw = new Draw(`${site}:${spec.id}:${where.role}:${n}`);
+    const draw = new Draw(`${at.key}:${spec.id}:${where.role}:${n}`);
     const scene = draw.pick(role.scenes), finds = (role.finds ?? []).filter(f => scene.includes(f.cue));
     const r: DeepRoom = { id: `${site}_${spec.id}_${where.role}${n ? n + 1 : ''}`, level: index, role: where.role,
       x: where.x, y: where.y, name: role.names[n % role.names.length]!, scene,

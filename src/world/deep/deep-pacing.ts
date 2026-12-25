@@ -78,28 +78,31 @@ export class DeepPacing {
         // treasure as they were: more fights are not more coin.
         if (!stood && !odds.challenging) { this.standing(groups); }
         content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index,
-          i: feet.has(room.id) ? 0 : i }, !!odds.challenging, new Draw(`${room.id}:dwellers`));
+          i: feet.has(room.id) ? 0 : i }, !!odds.challenging, new Draw(`${key}:${room.id}:dwellers`));
         // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
         if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose, key); }
-        stood ||= !!odds.challenging || content.dwellers.group.temperament !== 'wary';
+        const own = content.dwellers;
         // Below the first level, a party of the canon's creatures in place of the deep's own; but a leader of the
         // second level the country's own, one time in two, as the deep's leader drawn (DeepCountries.leader, OR-8901).
         if (level.index > 0) {
           const led = level.index === 1 ? DeepCountries.leader(content.dwellers, purpose, key) : content.dwellers;
-          content.dwellers = led !== content.dwellers ? led : this.composed(content.dwellers, purpose);
+          content.dwellers = led !== content.dwellers ? led : this.composed(content.dwellers, purpose, key);
         }
+        // A party that would slink off never takes the place of the first that stands.
+        if (!stood && content.dwellers.group.temperament === 'wary') { content.dwellers = own; }
+        stood ||= content.dwellers.group.temperament !== 'wary';
       }
       if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
       if (draw.next() < odds.puzzle) { content.riddle = this.riddle(level.index, draw); }
       if (draw.next() < odds.wonder) { content.wonder = draw.pick(this.wonders(purpose)); }
-      content.treasure = this.treasure({ purpose, depth: level.index, key: room.id }, odds.treasure, draw);
+      content.treasure = this.treasure({ purpose, depth: level.index, key: `${key}:${room.id}` }, odds.treasure, draw);
       if (guide === 'special') { content.special = true; }
       return content;
     });
     // Who lives where, settled; then what lies where; then a riddle and a trap, where the level is sure of them.
     const lived = this.doored(this.secured(DeepPlacement.settled(drawn, layout, level), path), layout, kept);
     return this.assured(spec, DeepPlacement.hoarded(lived, hoards), { depth: level.index,
-      draw: new Draw(`${level.id}:assured`), kept, order, laid });
+      draw: new Draw(`${key}:${level.id}:assured`), kept, order, laid });
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or
@@ -248,10 +251,10 @@ export class DeepPacing {
   // of a group of creatures written for it, composed for the room's danger (its
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
-  private static composed(d: DeepDwellers, purpose: DeepPurpose): DeepDwellers {
+  private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
-    const draw = new Draw(`${d.id}:party`);
+    const draw = new Draw(`${key}:${d.id}:party`);
     if (!purpose.dwellerHabitats?.length || d.group.ancestry || !draw.chance(0.5)) { return d; }
     // For a company of one, as the written dwellers of these depths were (two ghouls of the second level).
     const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1,

@@ -103,12 +103,10 @@ describe('the reference game\'s settlement', () => {
     const { t, text } = written('s0');
     const from = text.indexOf(`Topic ${t}_ud_counsel_2`), counsel = text.slice(from, text.indexOf(`Topic ${t}_ud_counsel_3`)
       + 600);
-    // s0's halls of the dead keep bone hounds by the well and a mummy among their dwellers (every room of them has
-    // some, OR-1234); under the halls lies the king, a mummy.
+    // s0's halls of the dead keep bones that walk; under the halls lies the king, a mummy.
     expect(counsel).toContain('Topic s1_ud_counsel_2 with s1_priest "Ask {s1_priest} what lies past the passage-grave"'
       + ' when been(party, ?p) and deepLevelOf(?p, s1_ud_barrow)');
     const second = counsel.slice(0, counsel.indexOf('counsel_3'));
-    expect(second).toContain('Take fire');
     expect(second).toContain('a club');
     expect(counsel).toMatch(/counsel_3[^]*Take fire/);
     expect(counsel).not.toMatch(/counsel_3[^]*a club/);
