@@ -2861,6 +2861,7 @@
     "test/small/foe-guards.test.ts": 1450,
     "test/small/alike-foes.test.ts": 1228,
     "test/small/chart-laid.test.ts": 2528,
-    "test/small/aim-named.test.ts": 1370
+    "test/small/aim-named.test.ts": 1370,
+    "test/small/held-walk.test.ts": 4174
   }
 }
