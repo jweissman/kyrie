@@ -2,7 +2,7 @@ import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides'; import { Marks } from './marks';
 import type { Promoted } from './glance-types';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { AimStand } from './aim-stand';
 import type { Screen } from './screen-types';
 

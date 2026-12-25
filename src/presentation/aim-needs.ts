@@ -1,0 +1,103 @@
+import { AimAnswer, type Answer } from './aim-answer';
+import { AimCare } from './aim-care';
+import type { AimCase } from './aim-case';
+import { AimDemand } from './aim-demand';
+import { AimFriend } from './aim-friend';
+import { AimGrown } from './aim-grown';
+import { AimHurt } from './aim-hurt';
+import { AimInstead } from './aim-instead';
+import { AimStandoff } from './aim-standoff';
+import { AimStride } from './aim-stride';
+import { AimWaits } from './aim-waits';
+import { CompanyLight } from './company-light';
+import { CompanyLodging } from './company-lodging';
+import type { Promoted } from './glance-types';
+import { Outmatched } from './outmatched';
+import { Promotion, type Candidate } from './promotion';
+import { WayPast } from './way-past';
+
+// What the company needs before its aim's way on, each a rule of the aim's order (AimOrder).
+export class AimNeeds {
+  // A threat standing the company off (AimStandoff).
+  static threat(c: AimCase): Answer | undefined {
+    return this.interim(c, AimStandoff.of(c.screen, { acts: c.acts, cands: c.open, grave: AimAnswer.grave,
+      acting: c.bearing, past: c.round.bind(c) }));
+  }
+  // One of the company down (AimCare).
+  static down(c: AimCase): Answer | undefined {
+    return this.interim(c, AimCare.of(c.campaign, c.screen, { cands: c.open, ...c.at.s.down ? c.care() : {} }));
+  }
+  private static interim(c: AimCase, at: { step?: Candidate; said: string } | undefined): Answer | undefined {
+    return at && (at.step ? AimAnswer.interim(c.acts, at.step, at.said)
+      : AimAnswer.stands(AimAnswer.plain(c.acts), at.said));
+  }
+  // Weary with a bed to be had, the bed before the aim's way on (OR-7537).
+  static weary(c: AimCase): Answer | undefined { return AimWaits.rested(c.campaign, c.screen, c.at); }
+  // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
+  static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
+    return AimHurt.rested(c.campaign.playerActor, c.screen,
+      { acts, cands: c.cands, world: c.world, ...chosen ? { chosen } : {} }, () => c.care().bed);
+  }
+  // A level earned, the night that takes it before the company sets out (AimGrown).
+  static grown(c: AimCase): Answer | undefined {
+    return AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
+      () => CompanyLodging.setting(c.campaign, c.here, c.lead.next), c.at);
+  }
+  // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
+  // keeper met with someone to go along, a way from here or at a known journey's end). The aim's next step is then the
+  // help: the way to whoever would go along, or the talk with them, drawn in the aim's gold, and said (the owner's
+  // play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the stair drawn plain, and its
+  // successor was nowhere; OR-7350).
+  static help(c: AimCase): Answer | undefined {
+    const help = c.world.help;
+    if (!help) { return undefined; }
+    const said = Outmatched.need(c.campaign, help), step = this.helper(c);
+    if (step) { return AimAnswer.first(step, AimAnswer.plain(c.acts, step.choice), said); }
+    // With no help here, never the aim's ways on toward the fight beyond the company, even plain: what leads for its
+    // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
+    // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
+    // reckoning, the hounds deadly).
+    return { ...AimInstead.said(c.campaign, c.at, said),
+      ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
+  }
+  private static helper(c: AimCase): Promoted | undefined {
+    const led = c.acts.find(a => a.why === 'help' || c.cands.some(x => x.choice === a.choice && x.whys.includes('help')));
+    const cand = led ? undefined : c.cands.find(x => !x.held && !x.barred && x.whys.includes('help'));
+    return led ? AimFriend.asking(led) : cand && Promotion.gild(cand);
+  }
+  // Set aside while a keeper met bars its way (AimAside): no step, and the need says why. What leads for its own sake
+  // stays; with nothing but the bare ways on, the way toward the nearest town, where the notice or the next true lead
+  // is (the coordinator's call on OR-411: not to and fro outside; see AimInstead.besides).
+  static aside(c: AimCase): Answer | undefined {
+    return c.at.aside ? AimInstead.grown(c, AimInstead.said(c.campaign, c.at, c.at.aside)) : undefined;
+  }
+  // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
+  // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
+  static light(c: AimCase): Answer | undefined {
+    const lit = !c.cands.some(x => x.kind === 'light')
+      && CompanyLight.of(c.campaign, c.screen, to => WayPast.light(c.campaign, c.here, to)).lit;
+    const way = lit ? c.cands.find(x => x.whys.includes('retreat') && !!x.exit && c.to(x) === lit) : undefined;
+    if (!way) { return undefined; }
+    // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
+    const on = c.screen.around?.find(d => d.out)?.stops ?? [];
+    const walk = AimStride.of(c.screen, c.world.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
+    return AimAnswer.gold(c.acts.filter(a => !a.continues), way, undefined, walk);
+  }
+  // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it): met, it is the
+  // step; one nothing here meets is said only where no keeper beyond nor shut place says more (the weir route's drain:
+  // the centipede there, the old buck rat beyond it, is Guarded's to say), so that it is asked of twice.
+  static met(c: AimCase): Answer | undefined {
+    const met = this.demand(c);
+    return met && 'step' in met ? AimAnswer.interim(c.acts, met.step) : undefined;
+  }
+  static unmet(c: AimCase): Answer | undefined {
+    const met = this.demand(c);
+    return met && 'said' in met ? AimAnswer.stands(AimAnswer.plain(c.acts, met.on), met.said) : undefined;
+  }
+  private static demand(c: AimCase): ReturnType<typeof AimDemand.of> {
+    return AimDemand.of(c.campaign, { acts: c.acts, cands: c.open, acting: c.bearing, held: c.world.demand });
+  }
+  // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
+  // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
+  static waits(c: AimCase): Answer | undefined { return AimWaits.led(c.campaign, c.at); }
+}

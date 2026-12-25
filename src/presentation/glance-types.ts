@@ -1,6 +1,6 @@
 import type { AttentionReason } from './arrival-attention';
 import type { AfterAct } from './decision-frame';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { AimLead } from './aim-lead'; import type { Want } from './daily-needs';
 
 // A place at a glance (OWN-18, OWN-19): what the page leads with where the company stands, decided by the engine so

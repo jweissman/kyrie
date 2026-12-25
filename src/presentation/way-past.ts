@@ -1,7 +1,7 @@
 import { EntityIndex, Spatial, type Entity } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import { ContestedOpening, Processes } from '../process';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import { CompanyBed } from './company-bed';
 import { CompanyLight } from './company-light';
 import { CompanyLodging } from './company-lodging';

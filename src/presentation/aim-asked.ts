@@ -1,6 +1,6 @@
 import type { Asking } from '../process';
 import { AimBesides } from './aim-besides';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { Promoted } from './glance-types';
 import { Promotion, type Candidate } from './promotion';
 

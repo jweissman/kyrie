@@ -1,0 +1,158 @@
+import { EntityIndex } from 'kyr-lang';
+import { Processes } from '../process';
+import { AimAdvances } from './aim-advances';
+import { AimAnswer, type Answer, type Said } from './aim-answer';
+import { AimAside } from './aim-aside';
+import type { AimCase } from './aim-case';
+import { AimGold } from './aim-gold';
+import { AimInstead } from './aim-instead';
+import { AimStride } from './aim-stride';
+import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
+import { Guarded } from './guarded';
+import { KnownWays } from './known-ways';
+import { PlayerFrame } from './player-frame';
+import { Promotion, type Candidate } from './promotion';
+import { SiteOutsides } from './site-outsides';
+import { SnareRound } from './snare-round';
+import { Undertakings } from './undertakings';
+import { WayPast } from './way-past';
+
+// Nothing the glance read is the aim's step: the lead decides, each a rule of the aim's order (AimOrder), and the last
+// says what stands.
+export class AimLed {
+  static readonly dark = 'Your aim\'s way goes into the dark, and you have nothing to see by.';
+  // Where all there is to do here for the aim is to end it, one way or another (OR-11112), each end is led before all
+  // else and none in gold, and that is said: a life that had taken up what it owed the turf-cutter was led out of his
+  // hut to the wood's edge and in again, to and fro.
+  static forked(c: AimCase): Answer | undefined {
+    if (!AimAdvances.forked(c.campaign, PlayerFrame.of(c.campaign).rows)) { return undefined; }
+    const ends = c.open.filter(x => !x.barred && x.whys.includes('ends')).map(x => c.acts
+      .find(a => a.choice === x.choice) ?? Promotion.ledFor(x, 'ends')), rest = c.acts.filter(a => !ends.includes(a));
+    return AimAnswer.stands(AimAnswer.plain([...ends, ...rest].slice(0, Promotion.all)), AimAside.forked, {});
+  }
+  // Inside a site with nothing known to lie within (AimLeading.deeper): a frontier, named, its way on gold (inward).
+  static deeper(c: AimCase): Answer | undefined {
+    const into = c.lead.source === 'deeper' ? this.inward(c) : undefined;
+    return into?.continuance.kind === 'frontier' ? this.ended(c) ?? into : into;
+  }
+  // Never a way into the dark with nothing to see by (CompanyLight): said, the need beside it saying why. Somewhere
+  // lit, the aim's way on into it, the way toward the town, where a light is had, is the step (a lone warrior's candle
+  // burned out in the old workings: at their mouth the gold stopped, and the page led back into the dark and out of it
+  // five times over). None known there: said, and nothing gold.
+  static unseeing(c: AimCase): Answer | undefined {
+    return c.stepping.length && !this.seen(c).length ? this.unlit(c) : undefined;
+  }
+  private static seen(c: AimCase): Candidate[] { return c.stepping.filter(x => !x.exit || !c.dark(x)); }
+  private static unlit(c: AimCase): Said {
+    const home = WayPast.homeward(c.campaign, c.cands);
+    return home ? AimAnswer.gold(c.acts.filter(a => !a.continues), home, this.dark)
+      : AimAnswer.stands(c.acts, this.dark, {});
+  }
+  static safe(c: AimCase): Answer | undefined {
+    const step = this.seen(c).find(x => !AimAnswer.risky(x));
+    // Never the walk's first step beside the walk: the great hall, on the way to the forecourt, was led plain too.
+    return step && AimAnswer.gold(c.acts, step, undefined, this.walk(c, step));
+  }
+  // As far along as a walk here goes, over ground walked before (AimStride).
+  private static walk(c: AimCase, step: Candidate): Candidate | undefined {
+    return AimStride.of(c.screen, c.world.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
+  }
+  // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
+  static grave(c: AimCase): Answer | undefined {
+    const grave = this.seen(c)[0] ?? c.eligible.find(x => x.whys.includes('advance') && AimGold.risks(c, x));
+    return grave && AimAside.led(c.acts, AimAnswer.plain([Promotion.gild(grave)])[0]!);
+  }
+  static within(c: AimCase): Answer | undefined {
+    const into = c.world.within ? this.inward(c) : undefined;
+    return into?.continuance.kind === 'gilded' ? into : undefined;
+  }
+  // Its way comes to a stop further on (AimStops): that said here as it was there, and what leads besides.
+  static ended(c: AimCase): Said | undefined {
+    const said = c.at.ended ?? c.stops.ended(c.acting(c.able));
+    return said ? AimAnswer.stands(AimInstead.besides(c.campaign, c.at), said) : undefined;
+  }
+  // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
+  // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
+  // failed at the windlass, the frontier had said nothing here bore on the aim; the next try shut the gate).
+  static retry(c: AimCase): Answer | undefined {
+    const last = c.campaign.history.at(-1);
+    const again = last?.result === 'failure' ? c.cands.find(x => !x.barred && x.command === last.action) : undefined;
+    return again && AimAnswer.stands(c.acts, `${again.label.split(' · ')[0]}: that try did not come off.`
+      + ' Another may, or more hands.', {});
+  }
+  // Whom it is pursued toward is here, and waits for an answer to what they asked: nothing else is said to them until
+  // they have it (Affordances.opened), so that answering is the aim's step, gold as the way to them was (OR-10846:
+  // the gold had come to Finnan's house for word of the cloth and stopped at his door, "Nothing here bears on your
+  // aim now", for he had asked what brought the company up to the woods).
+  static owed(c: AimCase): Answer | undefined {
+    const about = Processes.of(c.campaign, Undertakings.followed(c.campaign)!).about;
+    const owed = c.open.find(x => x.kind === 'talk' && x.whys.includes('answer') && about.has(x.subject ?? ''));
+    const who = owed && CompanySenses.label(c.campaign, owed.subject!);
+    return who ? AimAnswer.gold(c.acts, owed, `${who.charAt(0).toUpperCase()}${who.slice(1)} waits for your answer first.`)
+      : undefined;
+  }
+  // Nothing here acts on the aim's step: what stands, said.
+  static stands(c: AimCase): Said {
+    // Something can be done to the bar, but none of it is the step yet (the speaking door's words, a guess until its
+    // letters are read): never "nothing here opens it".
+    const tried = PlayerFrame.of(c.campaign).rows.some(r => Object.entries(r.action.bindings ?? {})
+      .some(([k, v]) => k !== 'actor' && c.lead.next.includes(v)));
+    // With nothing led here but the bare ways on, the way out toward the town (OR-411: in the ossuary, the crypt's
+    // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
+    const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way');
+    return AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
+      AimAside.frontier(c.campaign, c.here, c.lead, tried), { stop: { held: false } });
+  }
+  // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
+  // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the
+  // company, or the dark with nothing to see by, never (the owner's play, 3 December: in the barrow, the crown's and
+  // the debt's gold had ended at the forecourt, and twenty acts went by with nothing gold; OR-7351, OR-7352. It had
+  // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
+  // within is known to hold it).
+  private static inward(c: AimCase): Said {
+    const { unlit } = c, said = c.world.deeper, next = c.lead.next[0], to = new Map(c.exits);
+    const into = c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
+      && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x))
+      .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));
+    const way = into[0] ?? SnareRound.safe({ eligible: c.eligible, cands: c.cands },
+      { to, grave: AimAnswer.grave, next, ...unlit ? { unlit } : {} }) ?? this.onward(c, next);
+    if (way) { return AimAnswer.gold(AimAnswer.plain(c.acts), way, said, this.walk(c, way)); }
+    if (unlit && !!next && unlit.has(next)) { return this.unlit(c); }
+    const risky = AimAside.risked(c.cands, AimAnswer.grave, x => c.to(x) === next);
+    const told = AimAnswer.stands(c.acts, risky ?? said, { stop: { held: !!risky } });
+    return !risky && AimAside.held(c.campaign, c.lead) ? AimInstead.grown(c, told) : told;
+  }
+  // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
+  // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the
+  // passage on toward the recesses not yet seen).
+  private static onward(c: AimCase, next?: string): Candidate | undefined {
+    const { campaign, here } = c, byId = EntityIndex.of(campaign.module.entities).byId;
+    const recall = CompanyRecall.of(campaign), site = SiteOutsides.siteOf(byId, here);
+    if (!site) { return undefined; }
+    const ways = c.eligible.filter(x => !c.dark(x));
+    const grave = new Set(ways.filter(x => x.exit && AimAnswer.risky(x)).map(x => c.to(x)));
+    // The nearest such room by the known ways from here, so that each step comes nearer it; never back the way the
+    // company came, which had led to and fro between the forecourt and the long passage (each nearer a room the other
+    // saw past a danger).
+    // The lead's own step back through a room been to, where it reads the rest of the site (AimLeading.rest).
+    const led = next && recall.been(next) ? next : undefined;
+    // Never toward one that reading passes by (Guarded.dreaded): the forecourt had led on to the long passage for the
+    // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times). Nor toward
+    // one whose fight its own row would ask of again (Guarded.dreading): from beside the shaft bottom s4's warrior was
+    // led to the winze's foot for the ore bin, whose row asked there, and back for the shaft's (25 December).
+    const first = led ?? KnownWays.first(campaign, here, id => !recall.been(id) && !grave.has(id)
+      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id)
+      && !Guarded.dreading(campaign, id), { able: true });
+    if (first === undefined || (first === recall.came && this.round(c, !!led))) { return undefined; }
+    return ways.find(x => x.kind === 'way' && !!x.exit && c.to(x) === first && !AimAnswer.risky(x));
+  }
+  // Whether a step back the way the company came is a round. Not where it is the only way there is (the robbers' camp,
+  // a dead end), nor is the lead's own step (led), the rest of the site the same from wherever in it the company
+  // stands. But from the room the aim names every other leads back (a cross on a map at the stones, and the woods
+  // about them), a dead end too: out of the pinfold and into it three times over (gold-rounds, life 0).
+  private static round(c: AimCase, led: boolean): boolean {
+    const only = c.screen.exits.filter(e => !e.blocked).length === 1, aim = Undertakings.followed(c.campaign);
+    return !!(aim && Processes.of(c.campaign, aim).about.has(c.here)) || !(only || led);
+  }
+}

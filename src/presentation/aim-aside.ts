@@ -3,7 +3,7 @@ import { type Objective, EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { PlayerRevision } from './player-revision';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { Promoted } from './glance-types';
 import { AimLeading, type AimLead } from './aim-lead';
 import type { Stand } from './stand';
@@ -394,7 +394,7 @@ export class AimAside {
   static risky(way: string): string { return `${way.split(' · ')[0]}: your aim's way, at a risk.`; }
   // The way on to the aim's step, but into a fight that could end the company, or with no coming back: that said, never
   // that the site is still to be explored.
-  static risked(cands: Candidate[], grave: string[], to: (c: Candidate) => boolean): string | undefined {
+  static risked(cands: Candidate[], grave: readonly string[], to: (c: Candidate) => boolean): string | undefined {
     const way = cands.find(c => c.kind === 'way' && to(c) && c.marks.some(m => grave.includes(m.kind)));
     return way && this.risky(way.label);
   }

@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Operator } from 'kyr-lang';
 import { AimAdvances } from './aim-advances';
 import { AimAside } from './aim-aside';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import { AimLeading } from './aim-lead';
 import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
