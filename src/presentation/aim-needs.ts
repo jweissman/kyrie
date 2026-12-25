@@ -66,7 +66,7 @@ export class AimNeeds {
     // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
     const way = AimMeanwhile.to(c, help);
-    return way ? { ...told, ...AimGrown.led(told.acts, way, said) } : told;
+    return way ? { ...told, ...AimMeanwhile.sent(c, told, way, said) } : told;
   }
   private static helper(c: AimCase): Promoted | undefined {
     const led = c.acts.find(a => a.why === 'help' || c.cands.some(x => x.choice === a.choice && x.whys.includes('help')));

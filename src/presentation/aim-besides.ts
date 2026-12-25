@@ -1,3 +1,4 @@
+import { Aspects } from './aspects';
 import { LensKept } from './lens-kept';
 import type { Promoted } from './glance-types';
 
@@ -10,9 +11,11 @@ export class AimBesides {
     return acts.filter(a => (!a.continues || a.why === 'retreat') && !LensKept.continuing.includes(a.why))
       .map(a => a.continues ? this.plain(a) : a);
   }
-  // An act no longer gold: not continuing, nor of the aim.
+  // An act no longer gold: not continuing, nor of the aim, nor is what it opens onto (the talk with Finnan, for the
+  // work chalked on his board, while the page's step was to take the barrow up again).
   static plain(a: Promoted): Promoted {
-    const rest = { ...a, aspects: a.aspects.filter(x => x !== 'undertaking') };
+    const inside = Aspects.ungilt(a.inside);
+    const rest = { ...a, aspects: a.aspects.filter(x => x !== 'undertaking'), ...inside ? { inside } : {} };
     delete rest.continues;
     return rest;
   }

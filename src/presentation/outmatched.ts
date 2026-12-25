@@ -11,7 +11,7 @@ import { CompanySenses } from './company-senses';
 import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
-import { KnownWays } from './known-ways'; import { SiteOutsides } from './site-outsides';
+import { Knowing } from './knowing'; import { KnownWays } from './known-ways'; import { SiteOutsides } from './site-outsides';
 import { PlayerRevision } from './player-revision';
 import { Processes } from '../process';
 
@@ -148,13 +148,17 @@ export class Outmatched {
   // Nor one whose hire the company cannot pay (OR-2430: a commoner mage outmatched in the barrow had been led to
   // Lambert at the stair, willing at a fee she had not got, and from the stair the help was not led, nothing having
   // changed, and the page led nothing at all).
+  // Whoever stands here first, then whoever it has met, then one it was only told of (Knowing.toldAt): on kite's
+  // market-place, Ide Godsell beside her, a cleric had been sent to the inn for one a rumour had named (OR-11544).
   static helper(campaign: CampaignView): Help | undefined {
     const purse = PlayerView.observe(campaign).resources?.find(r => r.id === 'gold')?.amount ?? 0;
+    const here = Knowing.here(campaign), met = CompanyRecall.of(campaign), ranked: Help[][] = [[], [], []];
     for (const who of Companions.possible(campaign)) {
       const at = CompanyRecall.where(campaign, who), hire = at ? CharacterSheets.hire(campaign, who) : 0;
-      if (at && hire <= purse) { return { who, at, ...hire > 0 ? { paid: true as const } : {} }; }
+      if (!at || hire > purse) { continue; }
+      ranked[at === here ? 0 : met.sawAt(who) ? 1 : 2]!.push({ who, at, ...hire > 0 ? { paid: true as const } : {} });
     }
-    return undefined;
+    return ranked.flat()[0];
   }
   // What the one who gave an aim says of it, where its fight is beyond the company: by those aims just taken.
   static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[]): string | undefined {

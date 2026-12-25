@@ -391,9 +391,10 @@ export class Promotion {
   // Gold only on the glance's own next step.
   private static gilded(p: Promoted, next: string | undefined): Promoted {
     if (p.choice === next) { return { ...p, continues: true }; }
-    const aspects = p.aspects.filter(a => a !== 'undertaking');
+    const aspects = p.aspects.filter(a => a !== 'undertaking'), inside = Aspects.ungilt(p.inside);
     const rest = Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'continues')) as Promoted;
-    return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const } };
+    return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const },
+      ...inside ? { inside } : {} };
   }
   // The way out toward where the next true lead is, said as that (see WayPast.townward; OR-411).
   static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
@@ -433,8 +434,7 @@ export class Promotion {
       const rest = Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'continues')) as Promoted;
       if (!a.aspects.includes('undertaking')) { return a.continues ? rest : a; }
       const aspects = a.aspects.filter(x => x !== 'undertaking');
-      const inside = rest.inside?.map(x => ({ ...x, aspects: x.aspects.filter(y => y !== 'undertaking') }))
-        .filter(x => x.aspects.length || x.weighs);
+      const inside = Aspects.ungilt(rest.inside);
       // Another way the aim goes, or another of its own, ranks as it did (Aspects.weighs) and promises what else it
       // is; the way back is neutral, as a need is (see Aspects).
       return { ...rest, aspects, ...aspects.length || a.why === 'retreat' ? {} : { weighs: true as const },

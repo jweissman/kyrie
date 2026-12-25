@@ -45,13 +45,10 @@ export class AimMeanwhile {
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const known = this.known(aim);
-    if (known) { return AimGrown.led(told.acts, known.step, `${said} ${known.said}`); }
+    if (known) { return this.sent(aim, told, known.step, `${said} ${known.said}`); }
     const other = HeldLead.instead(campaign, screen);
     if (other) {
-      const rest = AimBesides.of(told.acts).filter(a => a.choice !== other.choice);
-      return { acts: [{ ...other, continues: true as const }, ...rest].slice(0, Promotion.all),
-        continuance: { kind: 'gilded', witness: other.choice, need: true,
-          said: `${said} There is other work in hand meanwhile.` } };
+      return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
     }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(aim);
@@ -61,11 +58,15 @@ export class AimMeanwhile {
     }
     const home = this.home(aim);
     if (!home) { return undefined; }
-    const look = `${said} Look for either at ${home.name}.`;
-    // Said, and not led, where the way home is straight back out by the way the gold has just brought the company in.
-    return LedAgain.of(campaign).back(campaign, screen.place.id, home.step.command)
-      ? { acts: told.acts, continuance: { ...told.continuance, said: look } }
-      : AimGrown.led(told.acts, home.step, look);
+    return this.sent(aim, told, home.step, `${said} Look for either at ${home.name}.`);
+  }
+  // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
+  // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).
+  static sent({ campaign, here }: AimCase, told: { acts: Promoted[]; continuance?: Continuance },
+    step: Candidate, said: string): { acts: Promoted[]; continuance: Continuance } {
+    return LedAgain.of(campaign).back(campaign, here, step.command)
+      ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
+      : AimGrown.led(told.acts, step, said);
   }
   // Someone the company stands beside who could go with it, by their talk's row.
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {

@@ -3,7 +3,6 @@ import { AimAnswer, type Answer } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { HeldLead } from './held-lead';
-import { Promotion } from './promotion';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 
@@ -22,10 +21,8 @@ export class AimAgain {
       const was = waited[id], open = was && !AimAside.waits(campaign, id, was);
       const row = open ? HeldLead.taking(campaign, screen, id) : undefined;
       if (row) {
-        const led = { ...row, continues: true as const }, now = campaign.readout.partyIds.length;
-        return { acts: [led, ...AimAnswer.plain(acts, row.choice)].slice(0, Promotion.all),
-          continuance: { kind: 'gilded', witness: row.choice, need: true,
-            said: `${this.why(now, was!.hands)}: ${this.named(campaign, id)} can be tried again.` } };
+        const why = this.why(campaign.readout.partyIds.length, was!.hands);
+        return AimAnswer.taking(row, acts, `${why}: ${this.named(campaign, id)} can be tried again.`);
       }
     }
     return undefined;

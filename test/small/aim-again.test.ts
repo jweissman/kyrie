@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { TrustCensus } from '../support/trust-census';
 import { AimGrown } from '../../src/presentation/aim-grown';
 
 // An aim set aside because it waited on more hands or more seasoning keeps what it waited on, and is come back to when
@@ -22,8 +23,11 @@ const country = `
   Person nell "Nell" at smithy { Role "a soldier". Ancestry human. Calling warrior. Level 5. Peaceable. }
   Initially Set hire(nell) to 4.
   Topic along with nell "Ask {nell} along" when true once { Says "'Gladly,' says {nell}.". On discuss { Assert willing(nell, actor). } }
+  Person wat "Wat" at smithy { Role "a smith". Ancestry human. Peaceable. }
+  Topic board with wat "Ask {wat} what work is chalked on his board" when not told(actor) { Says "'None today,' says {wat}.".
+    On discuss { Assert told(actor). } }
   Person dead "the restless dead" at hall { Role "bones, and awake". Species wolf. Numbers 2. Level 2. Lair hall. }
-  Relation delved(group). Relation heard(group).
+  Relation delved(group). Relation heard(group). Relation told(group).
   Action inquire(actor: group, site: place) "Ask in the loft" {
     Requires able(actor) and at(actor, site) and at(actor, loft) and not heard(actor). On success { Assert heard(actor). } }
   Action ring(actor: group, site: place) "Ring the smith's bell over them" {
@@ -31,6 +35,7 @@ const country = `
     On success { Retract at(dead, hall). Assert at(dead, pit). } }
   Objective delve when not delved(party) toward hall "Go down into the barrow.".
   Objective ask when not heard(party) toward loft "Ask in {loft}.".
+  Objective work when not told(party) toward wat "Ask {wat} what work is chalked on his board.".
   Goal false.`;
 const start = () => Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
   horizon: ['services', 'needs', 'inhabitants', 'bonds'] });
@@ -55,6 +60,17 @@ describe('an aim set aside because it waited', () => {
     expect(t.campaign.following?.id).toBe('t__ask');
     t.follow('delve');
     expect([t.campaign.following, gold(t)]).toEqual([{ id: 't__delve', chosen: true, aside: ['t__ask'] }, ['To the yard']]);
+  }, 30000);
+  // One gold on the page: whoever the aim taken up meanwhile is to be asked of had stayed gold beside it, and what
+  // their talk opened onto (World › The second expedition: Finnan, for the work chalked on his board).
+  it('is the only gold, though whoever the one taken up meanwhile is to be asked of stands here', async () => {
+    const t = await waiting();
+    t.follow('work');
+    expect(gold(t)).toEqual(['Talk to Wat']);
+    await t.play('Ask Nell along');
+    await t.perform('recruit(t__nell)');
+    expect(gold(t)).toEqual([again]);
+    expect(TrustCensus.of(t.session, 'joined')).toEqual([]);
   }, 30000);
   it('is offered when what held it is gone, as well, and says that', async () => {
     const t = await waiting();
