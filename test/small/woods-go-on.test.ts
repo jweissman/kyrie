@@ -88,7 +88,7 @@ describe('the old woods', () => {
     expect(aims()).toEqual(['t__n_wood_fetch']);
   });
   // Below, the herb had been the aim, and the gold turned the company round at the stair and in the rooms past it (the
-  // world gate's indebted lives; s3's week, 28 December): the stair is the town's, the rooms the deep's own site's,
+  // world gate's indebted lives; s3's week, 24 December): the stair is the town's, the rooms the deep's own site's,
   // which itself stands in the town (tazegoze's cleric, led out of the barrow for a draught and straight back in).
   it('call nobody back from the deep for their herbs', async () => {
     const t = await Tiny.start(`${woods('rainy')}

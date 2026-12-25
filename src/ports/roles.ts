@@ -1,6 +1,6 @@
 import { Traits } from './traits';
 
-// The role a person has at heart, one of sixteen, four to each temperament (eco's archetypes; the owner, 28 December:
+// The role a person has at heart, one of sixteen, four to each temperament (eco's archetypes; the owner, 24 December:
 // "We could also have traits for the archetypes"; OR-11095, DR-394): drawn with the rest of them by the generation
 // setting's `person` template (data/generation/tables/persona.json's personaRole), kept on their record as it was drawn
 // (Creature.role), and never read back from their two highest words. The same sixteen the world's people have

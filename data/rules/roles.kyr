@@ -1,6 +1,6 @@
 Module world_roles "What people are at heart" {
   // Each of the sixteen roles a person may be at heart (bonds.kyr's socialrole; eco's archetypes) lets whoever has it do
-  // one thing nobody else can (the owner, 28 December: "We could also have traits for the archetypes"; OR-11095,
+  // one thing nobody else can (the owner, 24 December: "We could also have traits for the archetypes"; OR-11095,
   // DR-394). The company's own hold theirs as a perk from the start (core.kyr's born_provider and its fellows, written by
   // the engine from the record), and a town's keepers have theirs by roleOf, and do it for a company they are warm to.
   // A field marshal's is the band drawn out (inhabitants.kyr's drawnBy).

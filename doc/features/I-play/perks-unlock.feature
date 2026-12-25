@@ -218,7 +218,7 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/roles-read.test.ts
     In: what a person is at heart
     Test: is one of the sixteen a person is drawn with, and the one given where one is
-    Sources: DR-394; the owner, 28 December ("We could also have traits for the archetypes"). Drawn with the persona and
+    Sources: DR-394; the owner, 24 December ("We could also have traits for the archetypes"). Drawn with the persona and
       kept on the record (Creature.role), told at the end of the story and in the bond line of whoever knows the company
       (OR-11095). Ten let their holder do something (data/rules/perks.mercy's born_…, never offered; its acts in
       data/rules/roles.kyr); the six that wait are OR-11024 to OR-11029, below
@@ -285,8 +285,8 @@ Feature: Perks that make possible what was impossible
   Scenario: A composer at heart makes a song of what the company has brought to an end
     Wanted: One who is a composer at heart makes a song of a thing the company has finished (an undertaking come to
       its end, a deep place seen to its floor), an evening's work; a song made is theirs to sing at an inn, to give to
-      whoever it is about, or to sell to one who sings for a living | the lead, 28 December (OR-11095; DR-394)
-    Status: open (28 Dec)
+      whoever it is about, or to sell to one who sings for a living | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
     How: the memory of things finished (undertakings, Overcome) as what a song may be of; the song an item named for
       it; its hearers the room a performer plays to (roles.kyr's play_to_room). OR-3986 is anyone's song, OR-9274 the
       piper's pupil
@@ -296,8 +296,8 @@ Feature: Perks that make possible what was impossible
   Scenario: A persuader at heart learns from a band talked round what lies past it
     Wanted: One who is a persuader at heart asks a band that has let the company by, or thrown down its arms, what
       lies beyond it: the next room's holders, a way not seen, what is kept there; told once by each band, and true |
-      the lead, 28 December (OR-11095; DR-394)
-    Status: open (28 Dec)
+      the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
     How: waits for bands with something past them to tell (the content push, DR-395): the parley's teller of the
       tunnel (engagements.feature) made every band's, from the deep's own graph; then the ask, beside what the band
       already says
@@ -306,8 +306,8 @@ Feature: Perks that make possible what was impossible
   @OR-11026 @P3 @requirement
   Scenario: An inventor at heart finds out a recipe nobody has given them
     Wanted: One who is an inventor at heart tries things together where there is a bench or a fire and comes on a
-      recipe the company did not know, which is the company's from then on | the lead, 28 December (OR-11095; DR-394)
-    Status: open (28 Dec)
+      recipe the company did not know, which is the company's from then on | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
     How: waits for recipes that are begun unfound (the content push): `undiscovered` and `experiment` are in
       making.kyr and pinned (PV-01, test/small/alchemist), and every recipe a life meets is known from the start
     When: M22-beta, Game
@@ -315,9 +315,9 @@ Feature: Perks that make possible what was impossible
   @OR-11027 @P3 @requirement
   Scenario: An architect at heart knows where the way down is on a floor that was built
     Wanted: One who is an architect at heart, on coming to a floor somebody built, is told which way the stair down
-      lies and how far, as its makers would have set it; never on a floor that is a cave | the lead, 28 December
+      lies and how far, as its makers would have set it; never on a floor that is a cave | the lead, 24 December
       (OR-11095; DR-394)
-    Status: open (28 Dec)
+    Status: open (24 Dec)
     How: the floor's own graph and its purpose (src/world/deep: built or grown), told as an aim the map may follow;
       held against a hidden stair, which stays hidden and is only said to be near
     When: M22-beta, Game
@@ -327,7 +327,7 @@ Feature: Perks that make possible what was impossible
     Wanted: One who is a mastermind at heart watches a band from the next room for an hour and is told which of the
       words the parley offers it would take, and which would begin a fight; the watching may be seen | the lead, 28
       December (OR-11095; DR-394)
-    Status: open (28 Dec)
+    Status: open (24 Dec)
     How: the band's temper and its parley's checks (inhabitants.kyr, Parley) read as odds and said in words, beside
       the rows they are of; the hour spent as draw_out spends its wait
     When: M22-beta, Game
@@ -336,8 +336,8 @@ Feature: Perks that make possible what was impossible
   Scenario: A counselor at heart asks somebody what troubles them
     Wanted: One who is a counselor at heart asks a person who carries a feeling (uneasy, grieving, ashamed) what it
       is, is told it in their own words, and is thought well of for having asked; once with each person for each
-      feeling | the lead, 28 December (OR-11095; DR-394)
-    Status: open (28 Dec)
+      feeling | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
     How: waits for feelings that have something to say (the content push): bonds.kyr's feels, each kind of feeling
       with its telling drawn from a table by what caused it; the ask in the person's talk
     When: M22-beta, Game
