@@ -28,11 +28,13 @@ Module origin "Gone under" {
   // door, where nothing was to be found: CO-02).
   Discovery pin_found "In the dust at the door, where the light gives out, a cloak-pin of twisted copper shines. Your mother gave it to your sister the day she left." { Found by searching delving. }
   Item pin "your sister's cloak-pin" is cloak_pin at delving hidden until pin_found.
-  Objective gone when reasonKnown(party) and not carries(party, pin) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
+  // (Found for good, whatever becomes of the pin after.)
+  Relation signFound(group).
+  Objective gone when reasonKnown(party) and not carries(party, pin) and not signFound(party) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her").
-  Rule pin_taken when carries(party, pin) once says "On the back of the pin are her mark and the day: midsummer. You can take it home to your mother." { }
+  Rule pin_taken when carries(party, pin) once says "On the back of the pin are her mark and the day: midsummer. You can take it home to your mother." { Assert signFound(party). }
 {then}  Milestone m_pin "found your sister's cloak-pin" worth 100 when carries(party, pin).
   Goal carries(party, pin).
 }
