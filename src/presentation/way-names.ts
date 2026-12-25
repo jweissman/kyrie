@@ -1,5 +1,9 @@
 // What a way is called after where it leads, in a row of the ways on: said only where it tells the reader something.
 export class WayNames {
+  // What a walk out to a side of the hex costs, the way back with it (DR-409).
+  static outing(w: { days: number; rations: number }): string {
+    return `${w.days} days out and back · ${w.rations} rations`;
+  }
   // A way into an enclosure named for it ("the first flight of the Stair", into the Duelling Stair) is said without
   // the enclosure again: "Into the Duelling Stair by the first flight", where it had said the Stair twice (BOF-36).
   static unrepeated(way: string, scope?: string): string {

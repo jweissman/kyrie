@@ -207,12 +207,11 @@ export class ChoiceList {
   private static alike(labels: string[]): Set<string> {
     return new Set(labels.filter((l, i) => labels.indexOf(l) !== i));
   }
-  static outing(w: NonNullable<ExitRow['walk']>): string { return `${w.days} days out and back · ${w.rations} rations`; }
   private static way(e: ExitRow, label: string): Choice[] {
     const about = this.wayAbout(e), id = e.id, minutes = ChoiceKind.longest(e.acts);
     // Where the company has not been is on the map; the note is which way goes deeper, and how long the way takes; or,
     // of a walk out to a side of the hex, what the whole of it costs, said before it is set out on (DR-409, OR-11254).
-    const long = e.walk ? this.outing(e.walk) : minutes > 10 ? this.minutes(minutes) : '';
+    const long = e.walk ? WayNames.outing(e.walk) : minutes > 10 ? this.minutes(minutes) : '';
     const note = [e.deeper ? ChoiceList.deeper : '', long].filter(Boolean).join(' · ');
     const barred: Choice = { id, label, tone: 'way', disabled: e.blocked ?? 'Not possible from here right now.', about,
       note: 'barred', does: 'go' };
