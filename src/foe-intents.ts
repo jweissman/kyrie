@@ -4,6 +4,7 @@ import { Peril } from './peril';
 import { Telegraph } from './telegraph';
 import type { ItemCatalog } from './item-catalog';
 import { AlikeLines } from './alike-lines';
+import { Counted } from './counted';
 import { SecondPerson } from 'kyr-lang';
 
 type ArenaAbility = Battle['repertoire'][number];
@@ -51,7 +52,9 @@ export class FoeIntents {
     at: { catalog: ItemCatalog; name: (f: { id: string; name: string }) => string }): string {
     return Telegraph.of(at.catalog, foe, ability, { target, called: at.name }).line;
   }
-  private static joined(names: string[]): string {
+  // Those called alike named once ("the banshees", where "the banshee" had been said four times over).
+  private static joined(each: string[]): string {
+    const names = [...new Set(each)].map(n => each.filter(e => e === n).length > 1 ? Counted.plural(n) : n);
     return names.length < 2 ? names[0] ?? '' : `${names.slice(0, -1).join(', ')} and ${names.at(-1)!}`;
   }
   // The one who plays is "you" (BattleState.you, SecondPerson).
