@@ -11,9 +11,9 @@ import { Played } from './support/played';
 // abbey (a1), whose brothers copied the makers' inscriptions and wrote a glossary of the old script; a keep (ash),
 // whose roll tells how the kingdom fell and whose wall looks out over the country.
 class Later {
-  static async start(seed: string) {
+  static async start(seed: string, party?: Parameters<typeof PlaySession.start>[3]) {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { scenarios: 0, towns: 0, framework: null });
-    return { w, s: await PlaySession.start(w.path, seed, w.source) };
+    return { w, s: await PlaySession.start(w.path, seed, w.source, party) };
   }
   static async choose(s: PlaySession, pattern: RegExp) {
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
@@ -30,7 +30,10 @@ class Later {
 
 describe('the later kingdom\'s works', () => {
   it('an abbey\'s glossary lets a company with no scholar read the old script', async () => {
-    const { w, s } = await Later.start('a1'), abbey = w.report.region.sites.find(x => x.work?.plan === 'abbey')!;
+    // With no caster: a cleric's Comprehend Languages reads the copies without the glossary (OR-11120).
+    const { w, s } = await Later.start('a1', ['thief', 'warrior', 'monk']
+      .map((classId, i) => ({ name: `Aud ${i + 1}`, raceId: 'human', classId })));
+    const abbey = w.report.region.sites.find(x => x.work?.plan === 'abbey')!;
     GeneratedWorld.put(s, `${abbey.id}_chapter`);
     await Played.leg(s, 'wait');
     await Later.choose(s, /^Blow the dust off the chronicle/);
