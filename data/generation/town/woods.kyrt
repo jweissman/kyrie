@@ -121,6 +121,22 @@
     deep bound to {w}.
     buyer bound to {dealer}.
   }
+// What the shrine-keeper asks of whoever knows where the stones are, in every archetype's town but the woods', which has
+// its own (RegionWoods.beyond): the mark cut there ({mark}, said {how}), and the two that are not. It had been written
+// out three times.
+--- rite
+  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under {stones} only to one who can name the mark cut on them.".
+  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been {up} and seen what is cut on them.".
+  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under {stones}" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
+    Asks "'So you know where the stones are,' says {{t}_priest}. '{child} Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
+    Answer {t}_rite_sun "Say {wrongly}" "'{surely}?' says {{t}_priest}. 'Then you haven't been {up} there. Go {up} there, then come back.'".
+    Answer {t}_rite_door "Say {mark}{how}" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Answer {t}_rite_hand "Say {misread}" "'Then you haven't looked,' says {{t}_priest}. 'Go {up} to them. Come back when you have.'".
+    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut {mark} over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go {up} to them,' says {{t}_priest}. 'Come back when you have.'".
+    Again {t}_rite_again "Tell {{t}_priest} {mark} is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
+    Wrong teaches {t}_rite_look.
+    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
+  }
 // The one who buys what the wild gives, in whichever archetype's town (their words of it in the archetype's `folk`
 // below; RegionWoods.shared): asked, they ask back, and tell what they know of it. They ask the company in turn
 // (OR-850; packages/kyr-lang/src/put-questions.ts): what brings it there, as soon as it is spoken with, and what it
@@ -244,6 +260,14 @@
 >> lesson: out past the field wall for an hour: a deer's track beside a boar's, where a fox slept, a stem broken a day ago
 >> left: the burners left the woods
 >> lamp: My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.
+>> monster: boar
+>> lair: the holly
+>> brink: the edge of the holly
+>> within: in
+>> setoff: on the green, I go
+>> leave: on the green
+>> far: down the road
+>> bend: the bend of the road
 // The way up to the stones, drawn for each world (FirstDeep.approach, OR-7353: every seed had gone up the same old
 // ride to the same slope). Each option places the stones and the ways up to them; says how the stones are first seen,
 // and, known, the way as it is walked (OR-1972: a life told of the stones in the town had no way there it knew of; and
@@ -338,14 +362,9 @@
 // quest, the boar put down with them along and its tusk laid where the friend lies, that gives them a perk; a turn
 // once it is done, read from whether the company has been below the stones; and an exit the world keeps: gone down the
 // road out of {town}, or, asked to stay, a quiet life at the Company's fire in the taproom.
---- companion
-  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
-  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
-  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
-  Measure {t}_tr_at(group).
+--- tale
   Entity {t}_tr_story1: fact "Two winters ago the old boar broke its tusk on the spear of the traveller's friend. The friend died of the wound.".
   Entity {t}_tr_story2: fact "The charcoal-burners buried the traveller's friend under a cold hearth in their clearing, the winter before they left.".
-  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old boar dead, and has not dared the holly alone.".
   Entity {t}_tr_tusk: fact "The old boar's tusk lies on the cold hearth in the burners' clearing, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the old woods" when travelsWith({t}_traveller, actor) once {
     Says "'It broke a tusk on my friend's spear,' says {{t}_traveller}. 'Two winters ago. He walked home holding his side and was dead by the morning.'".
@@ -354,10 +373,6 @@
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The burners put him under a cold hearth in their clearing,' says {{t}_traveller}. 'Nobody has burned there since.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
-  }
-  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
-    Says "'The boar,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the holly and could not go in alone.'".
-    On discuss { Assert knows(actor, {t}_tr_story3). }
   }
   // The boar put down with the traveller along: the first half of the undertaking.
   Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old boar a long time, then works the broken stump of its tusk free with a knife." { Assert {t}_tr_stood(party). }
@@ -372,27 +387,40 @@
     Result "{{t}_traveller} finds the hearth by its ring of stones and sets the tusk on it. 'There,' says {{t}_traveller}, and walks back to the ride lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A boar's broken tusk lies on one cold hearth, yellow against the black.".
-  // The turn: what the traveller means to do with the boar dead, by whether the company has been below the stones.
+// The traveller's arc as every archetype's town has it, its words of the beast and of the road out in its `folk`; what
+// happened there, and the paragon quest, are each wild's own (its `tale`). Written once for the four towns (OR-11383's
+// words paid for): it had been written out four times.
+--- companion
+  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
+  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
+  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
+  Measure {t}_tr_at(group).
+  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old {monster} dead, and has not dared {lair} alone.".
+  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
+    Says "'The {monster},' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at {brink} and could not go {within} alone.'".
+    On discuss { Assert knows(actor, {t}_tr_story3). }
+  }
+  // The turn: what the traveller means to do with the beast dead, by whether the company has been below the stones.
   Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the woods. Next time we are in the taproom, I stay.'".
+    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows {ground}. Next time we are by its fire, I stay.'".
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
   }
   Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'Onward,' says {{t}_traveller}. 'I came for the boar. Next time we are on the green, I go.'".
+    Says "'Onward,' says {{t}_traveller}. 'I came for the {monster}. Next time we are {setoff}.'".
     On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
   }
   // The exit: on the green, bound for the road, the traveller says goodbye; an hour on, unless asked to stay, gone.
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the green. 'This is me,' says {{t}_traveller}, looking down the road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
+  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack {leave}. 'This is me,' says {{t}_traveller}, looking {far}." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
   Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
     Speaker {t}_traveller.
     Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
     Time 10 minutes.
     On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
-    Result "{{t}_traveller} looks down the road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
+    Result "{{t}_traveller} looks {far} a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
   }
-  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} takes the bench nearest the Company's fire. 'This is where I stop,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
-  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the boar.".
+  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from {bend}, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
+  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
+  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the {monster}.".
 // The coast's wild beside its first town (settlement archetypes, OR-7590): the headland beyond the strand, its
 // groups the woods' own under the prefix "coast" (SettlementArchetypes.coast), the same ids written.
 // A Kyr template (see src/world/kyr-template.ts), the coast's counterpart of woods.kyrt, written for the coast
@@ -459,18 +487,6 @@
   // Seen from the strand: the ground for asking after the headland.
   Entity {t}_wood_seen: fact "The headland stands out into the sea beyond the strand at {town}.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last boat the headland stands out into the sea, grey stones along its back." teaches {t}_wood_seen.
-  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the headland's stones only to one who can name the mark cut on them.".
-  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
-  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones on the headland" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
-    Asks "'So you know where the stones are,' says {{t}_priest}. 'Every child on the strand knows that. Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
-    Answer {t}_rite_sun "Say a wave, breaking" "'A wave?' says {{t}_priest}. 'Then you haven't been out there. Go out there, then come back.'".
-    Answer {t}_rite_door "Say a closed eye" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Answer {t}_rite_hand "Say a fish" "'Then you haven't looked,' says {{t}_priest}. 'Go out to them. Come back when you have.'".
-    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} a closed eye is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Wrong teaches {t}_rite_look.
-    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
-  }
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the headland. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the headland's stones.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the headland a stair goes down into the dark. Take more light than seems sensible.".
@@ -525,6 +541,21 @@
 >> lesson: along the tideline for an hour: where an otter ate, and weed torn an hour ago
 >> left: the salt-boilers left the cove
 >> lamp: My father left his lamp under the bench in the salt-boilers' hut. There's an eye cut on the stone, he said, shut.
+>> monster: conger
+>> lair: the pool
+>> brink: the edge of the pool
+>> within: down
+>> setoff: on the strand, I go
+>> leave: on the strand
+>> far: down the coast road
+>> bend: the bend of the coast road
+>> stones: the stones on the headland
+>> child: Every child on the strand knows that.
+>> wrongly: a wave, breaking
+>> surely: A wave
+>> mark: a closed eye
+>> how: 
+>> misread: a fish
 // The way out to the stones, drawn for each world (FirstDeep.approach): up the cliff path, round by the salt-boilers'
 // cove, or up the gully from the strand. The cove's way is the strand under the cliff, tide-bound (the sea covers it
 // but for the day's low water), with the goat-track up from the cove always open beside it; the gold leads by the goat-track.
@@ -598,14 +629,9 @@
 // The town's traveller, met at the fire (OR-7452): what the conger did to a friend of theirs, told on the way; the
 // conger put down with them along and its jaw laid on the friend's cairn in the cove, which gives them a perk; a turn
 // by whether the company has been below the stones; and an exit the world keeps.
---- coastcompanion
-  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
-  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
-  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
-  Measure {t}_tr_at(group).
+--- coasttale
   Entity {t}_tr_story1: fact "Two springs ago the old conger took the traveller's friend by the arm at the pool and pulled him under.".
   Entity {t}_tr_story2: fact "The salt-boilers raised a cairn for the traveller's friend in their cove, the winter before they left.".
-  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old conger dead, and has not dared the pool alone.".
   Entity {t}_tr_tusk: fact "The old conger's jaw lies on the cairn in the salt-boilers' cove, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the headland" when travelsWith({t}_traveller, actor) once {
     Says "'It took my friend by the arm at the pool,' says {{t}_traveller}. 'Two springs ago. He went under and did not come up.'".
@@ -614,10 +640,6 @@
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The salt-boilers raised a cairn for him in their cove,' says {{t}_traveller}. 'The sea gave him back a week later.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
-  }
-  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
-    Says "'The conger,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the pool and could not go down alone.'".
-    On discuss { Assert knows(actor, {t}_tr_story3). }
   }
   Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old conger a long time, then cuts its jaw free with a knife." { Assert {t}_tr_stood(party). }
   Action {t}_tr_quest(actor: group, member: member, site: place) "Lay the conger's jaw on the cairn with {{t}_traveller}" {
@@ -629,25 +651,6 @@
     Result "{{t}_traveller} finds the cairn above the tideline and sets the jaw on it. 'There,' says {{t}_traveller}, and walks back up the steps lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A conger's jaw lies on the cairn above the tideline, white against the grey.".
-  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the shore. Next time we are by its fire, I stay.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
-  }
-  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'Onward,' says {{t}_traveller}. 'I came for the conger. Next time we are on the strand, I go.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
-  }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the strand. 'This is me,' says {{t}_traveller}, looking down the coast road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
-  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
-    Speaker {t}_traveller.
-    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
-    Time 10 minutes.
-    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
-    Result "{{t}_traveller} looks down the coast road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
-  }
-  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the coast road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
-  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the conger.".
 // The marsh's wild beside its first town (settlement archetypes, OR-7591): the fen beyond the town's last staithe, its
 // groups the woods' own under the prefix "marsh" (SettlementArchetypes.marsh), the same ids written. {t} is the town's
 // id, {town} its name, {w} the deep place under the island in the fen and {site} its name, {old} the first makers as
@@ -710,18 +713,6 @@
   // Seen from the staithe: the ground for asking after the fen.
   Entity {t}_wood_seen: fact "Beyond the last staithe at {town} the fen goes out flat to an island of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Beyond the last staithe the reeds go out flat to the sky. Far out, an island stands up with grey stones along its back." teaches {t}_wood_seen.
-  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the stones in the fen only to one who can name the mark cut on them.".
-  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been out and seen what is cut on them.".
-  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones in the fen" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
-    Asks "'So you know where the stones are,' says {{t}_priest}. 'Every child on the staithes knows that. Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
-    Answer {t}_rite_sun "Say a heron, standing" "'A heron?' says {{t}_priest}. 'Then you haven't been out there. Go out there, then come back.'".
-    Answer {t}_rite_door "Say a closed eye" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Answer {t}_rite_hand "Say an eel" "'Then you haven't looked,' says {{t}_priest}. 'Go out to them. Come back when you have.'".
-    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a closed eye over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go out to them,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} a closed eye is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Wrong teaches {t}_rite_look.
-    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
-  }
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones lie {lie}, on the island in the fen. Nobody in {town} goes out there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones in the fen.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the island in the fen a stair goes down into the dark. Take more light than seems sensible.".
@@ -776,6 +767,21 @@
 >> lesson: along the reed-edge for an hour: where an otter ate, and reed bent an hour ago
 >> left: the reed-cutters left the staithe
 >> lamp: My father left his lamp under the bench in the cutters' hut. There's an eye cut on the stone out there, he said, shut.
+>> monster: pike
+>> lair: the mere
+>> brink: the edge of the mere
+>> within: in
+>> setoff: on the staithes, I go
+>> leave: on the staithe
+>> far: down the dyke road
+>> bend: the bend of the dyke road
+>> stones: the stones in the fen
+>> child: Every child on the staithes knows that.
+>> wrongly: a heron, standing
+>> surely: A heron
+>> mark: a closed eye
+>> how: 
+>> misread: an eel
 // The way out to the stones, drawn for each world (FirstDeep.approach): along the causeway, by boat from the
 // reed-cutters' staithe, or along the dyke from the end of the causeway. The staithe's way is the open water, a punt
 // poled across it, which the fen floods past poling but for the day's light; the reed-runs from the staithe always
@@ -850,14 +856,9 @@
 // The town's traveller, met at the fire (OR-7452): what the pike did to a friend of theirs, told on the way; the pike
 // put down with them along and its jaw laid on the friend's marker at the staithe, which gives them a perk; a turn by
 // whether the company has been below the stones; and an exit the world keeps.
---- marshcompanion
-  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
-  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
-  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
-  Measure {t}_tr_at(group).
+--- marshtale
   Entity {t}_tr_story1: fact "Two summers ago the traveller's friend went into the black mere after a shot duck. The old pike took him by the leg and held him under.".
   Entity {t}_tr_story2: fact "The reed-cutters set up a marker post for the traveller's friend at their staithe, the winter before they left.".
-  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old pike dead, and has not dared the mere alone.".
   Entity {t}_tr_tusk: fact "The old pike's jaw hangs on the marker post at the reed-cutters' staithe, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the fen" when travelsWith({t}_traveller, actor) once {
     Says "'It took my friend by the leg in the black mere,' says {{t}_traveller}. 'Two summers ago. He went in after a duck and did not come up.'".
@@ -866,10 +867,6 @@
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The reed-cutters set a post for him at their staithe,' says {{t}_traveller}. 'The fen never gave him back.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
-  }
-  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
-    Says "'The pike,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the edge of the mere and could not go in alone.'".
-    On discuss { Assert knows(actor, {t}_tr_story3). }
   }
   Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old pike a long time, then cuts its jaw free with a knife." { Assert {t}_tr_stood(party). }
   Action {t}_tr_quest(actor: group, member: member, site: place) "Hang the pike's jaw on the post with {{t}_traveller}" {
@@ -881,25 +878,6 @@
     Result "{{t}_traveller} finds the post at the end of the staithe and hangs the jaw on it. 'There,' says {{t}_traveller}, and walks back along the boards lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A pike's jaw hangs on the post at the end of the staithe, white against the black water.".
-  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the fen. Next time we are by its fire, I stay.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
-  }
-  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'Onward,' says {{t}_traveller}. 'I came for the pike. Next time we are on the staithes, I go.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
-  }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack on the staithe. 'This is me,' says {{t}_traveller}, looking down the dyke road." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
-  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
-    Speaker {t}_traveller.
-    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
-    Time 10 minutes.
-    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
-    Result "{{t}_traveller} looks down the dyke road a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
-  }
-  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the bend of the dyke road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
-  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the pike.".
 // The mountain's first town (OR-8753): a village of slate roofs under a pass, where the shepherds bring the flocks down
 // and the quarry stands idle. Its wild is the fell above it, written as the woods' groups are, under the prefix
 // "mountain" (SettlementArchetypes.mountain), the same ids written. {t} is the town's id, {town} its name, {w} the deep
@@ -963,18 +941,6 @@
   // Seen from the town: the ground for asking after the fell.
   Entity {t}_wood_seen: fact "Above the last roofs of {town} the fell goes up to a shoulder of stones.".
   Observe {t}_wood_above at {t}_green as fixture when true "Above the last roofs the fell goes up in grey scree. High on its shoulder, grey stones stand against the sky." teaches {t}_wood_seen.
-  Entity {t}_rite_asks: fact "{{t}_priest} tells what is under the stones on the fell only to one who can name the mark cut on them.".
-  Entity {t}_rite_look: fact "{{t}_priest} will say what is under the fallen stones to one who has been up and seen what is cut on them.".
-  Riddle {t}_rite with {t}_priest "Ask {{t}_priest} what is under the stones on the fell" when knows(actor, {t}_wood_stones_known) until knows(actor, {w}_named) {
-    Asks "'So you know where the stones are,' says {{t}_priest}. 'Every child who ever minded sheep knows that. Tell me the mark cut on them, and I'll tell you what is under them.'" teaches {t}_rite_asks.
-    Answer {t}_rite_sun "Say a ram's horn" "'A ram's horn?' says {{t}_priest}. 'Then you haven't been up there. Go up, then come back.'".
-    Answer {t}_rite_door "Say a spiral, winding in" rightly "{{t}_priest} lets out a breath. 'Then you've seen it: between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Answer {t}_rite_hand "Say a hammer" "'Then you haven't looked,' says {{t}_priest}. 'Go up to them. Come back when you have.'".
-    Recall {t}_rite_recall "Call to mind what the makers cut over their dead" by check(actor, lore, dc_fair) "The makers cut a spiral over a way down. You say so. 'Then you know,' says {{t}_priest}. 'A stair goes down between the stones, into {site}. Take more light.'" otherwise "Nothing comes to you. 'Then go up to them,' says {{t}_priest}. 'Come back when you have.'".
-    Again {t}_rite_again "Tell {{t}_priest} a spiral is cut on the stones" when (wrong(actor) and been(actor, {t}_wood_stones)) or knows(actor, {t}_wood_mark) "'So it is,' says {{t}_priest}. 'Between two of the stones a stair goes down, into {site}. Take more light than seems sensible.'".
-    Wrong teaches {t}_rite_look.
-    Solved { Assert knows(actor, {t}_wood_door). Assert knows(actor, {w}_named). }
-  }
   Objective {t}_wood_go when knows(party, {t}_wood_stones_known) and not been(party, {t}_wood_stones) and not knows(party, {t}_wood_door) toward {t}_wood_stones "The old stones stand {lie}, on the shoulder of the fell. Nobody in {town} goes up there.".
   Objective {t}_wood_answer when {t}_rite(put) and not knows(party, {t}_wood_door) toward {t}_priest "{{t}_priest} wants to hear what mark is cut on the stones on the fell.".
   Objective {t}_wood_below when knows(party, {t}_wood_door) and not been(party, {w}) toward {w} "Between two of the fallen stones on the shoulder of the fell a stair goes down into the dark. Take more light than seems sensible.".
@@ -1029,6 +995,21 @@
 >> lesson: along the walls for an hour: where a fox lay up, and a stone turned an hour ago
 >> left: the quarrymen left the quarry
 >> lamp: My father left his lamp under the bench in the quarry hut. There's a spiral cut on the stone up there, he said, winding in.
+>> monster: bear
+>> lair: the crag
+>> brink: the mouth of the cave
+>> within: in
+>> setoff: in the village, I go over the pass
+>> leave: at the foot of the pass road
+>> far: up at the pass
+>> bend: the first bend of the pass road
+>> stones: the stones on the fell
+>> child: Every child who ever minded sheep knows that.
+>> wrongly: a ram's horn
+>> surely: A ram's horn
+>> mark: a spiral
+>> how: , winding in
+>> misread: a hammer
 // The way up to the stones, drawn for each world (FirstDeep.approach): up the drove-way, by the quarry track and the
 // cutting beyond it, or up the gill from the head of the lane. The gill is a climb by a stream, which the dark makes
 // a fall; the quarry track always opens beside it; the gold leads by the road.
@@ -1103,14 +1084,9 @@
 // The town's traveller, met at the fire (OR-7452): what the bear did to a friend of theirs, told on the way; the bear
 // put down with them along and its claw laid on the friend's cairn at the quarry, which gives them a perk; a turn by
 // whether the company has been below the stones; and an exit the world keeps.
---- mountaincompanion
-  Relation {t}_tr_stood(group). Relation {t}_tr_laid(group). Relation {t}_tr_bound(group).
-  Relation {t}_tr_bound_stay(group). Relation {t}_tr_bound_road(group). Relation {t}_tr_parting(group).
-  Relation {t}_tr_gone(group). Relation {t}_tr_settled(group). Relation {t}_tr_perk_given(member, perk).
-  Measure {t}_tr_at(group).
+--- mountaintale
   Entity {t}_tr_story1: fact "Two summers ago the traveller's friend went up under the crag after a lost ewe. The old bear came out of the cave and broke him.".
   Entity {t}_tr_story2: fact "The quarrymen raised a cairn for the traveller's friend at their quarry, the winter before they left.".
-  Entity {t}_tr_story3: fact "The traveller came to {town} to see the old bear dead, and has not dared the crag alone.".
   Entity {t}_tr_tusk: fact "The old bear's claw lies on the cairn at the slate quarry, over the traveller's friend.".
   Topic {t}_tr_tell1 with {t}_traveller "Ask {{t}_traveller} about the fell" when travelsWith({t}_traveller, actor) once {
     Says "'It broke my friend under the crag,' says {{t}_traveller}. 'Two summers ago. He went up after a ewe and did not come down.'".
@@ -1119,10 +1095,6 @@
   Topic {t}_tr_tell2 with {t}_traveller "Ask {{t}_traveller} where the friend lies" when knows(actor, {t}_tr_story1) and travelsWith({t}_traveller, actor) once {
     Says "'The quarrymen raised a cairn for him at the quarry,' says {{t}_traveller}. 'They carried him down that far.'".
     On discuss { Assert knows(actor, {t}_tr_story2). }
-  }
-  Topic {t}_tr_tell3 with {t}_traveller "Ask {{t}_traveller} about {town}" when travelsWith({t}_traveller, actor) once {
-    Says "'The bear,' says {{t}_traveller}. 'I wanted to see it dead. Then I stood at the mouth of the cave and could not go in alone.'".
-    On discuss { Assert knows(actor, {t}_tr_story3). }
   }
   Rule {t}_tr_boar_down when travelsWith({t}_traveller, party) and not able({t}_wood_boar) and at(party, {t}_wood_wallow) and not {t}_tr_stood(party) says "{{t}_traveller} stands over the old bear a long time, then cuts a claw free with a knife." { Assert {t}_tr_stood(party). }
   Action {t}_tr_quest(actor: group, member: member, site: place) "Lay the bear's claw on the cairn with {{t}_traveller}" {
@@ -1134,22 +1106,3 @@
     Result "{{t}_traveller} finds the cairn on the quarry floor and lays the claw on its top stone. 'There,' says {{t}_traveller}, and walks back down the track lighter.".
   }
   Observe {t}_tr_tusk_seen at {t}_wood_burners as fixture when {t}_tr_laid(party) "A bear's claw lies on the top stone of the cairn on the quarry floor, black against the slate.".
-  Topic {t}_tr_turn_stay with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'You go down under the stones and come back,' says {{t}_traveller}. 'The Company could use a fellow at its fire who knows the fell. Next time we are by its fire, I stay.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_stay(actor). }
-  }
-  Topic {t}_tr_turn_road with {t}_traveller "Ask {{t}_traveller} what comes next" when travelsWith({t}_traveller, actor) and {t}_tr_laid(actor) and not been(actor, {w}) and not {t}_tr_bound(actor) once {
-    Says "'Onward,' says {{t}_traveller}. 'I came for the bear. Next time we are in the village, I go over the pass.'".
-    On discuss { Assert {t}_tr_bound(actor). Assert {t}_tr_bound_road(actor). }
-  }
-  Rule {t}_tr_farewell when {t}_tr_bound_road(party) and travelsWith({t}_traveller, party) and at(party, {t}_green) and not {t}_tr_parting(party) says "{{t}_traveller} shoulders a pack at the foot of the pass road. 'This is me,' says {{t}_traveller}, looking up at the pass." said by {t}_traveller { Assert {t}_tr_parting(party). Set {t}_tr_at(party) to watch(clock). }
-  Action {t}_tr_stay(actor: group, site: place) "Ask {{t}_traveller} to stay in {town}" {
-    Speaker {t}_traveller.
-    Requires able(actor) and at(actor, site) and {t}_tr_parting(actor) and travelsWith({t}_traveller, actor) and not {t}_tr_gone(actor).
-    Time 10 minutes.
-    On success { Retract travelsWith({t}_traveller, actor). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(actor). }
-    Result "{{t}_traveller} looks up at the pass a long while. 'A bed by the Company's fire, then,' says {{t}_traveller}.".
-  }
-  Rule {t}_tr_goes when {t}_tr_parting(party) and travelsWith({t}_traveller, party) and not {t}_tr_settled(party) and watch(clock) >= {t}_tr_at(party) + 6 says "{{t}_traveller} lifts a hand from the first bend of the pass road, and is gone." { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, elsewhere). Assert {t}_tr_gone(party). }
-  Rule {t}_tr_home when {t}_tr_bound_stay(party) and travelsWith({t}_traveller, party) and at(party, {t}_taproom) and not {t}_tr_settled(party) says "{{t}_traveller} sits down on the bench by the Company's fire. 'Here I stay,' says {{t}_traveller}." said by {t}_traveller { Retract travelsWith({t}_traveller, party). Assert at({t}_traveller, {t}_taproom). Assert {t}_tr_settled(party). }
-  Observe {t}_tr_settled_seen at {t}_taproom as fixture when {t}_tr_settled(party) "{{t}_traveller} keeps the bench by the Company's fire now, and tells newcomers about the bear.".

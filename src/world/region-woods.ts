@@ -35,8 +35,10 @@ export class RegionWoods {
       wet: this.weather(at.sky, ['rainy', 'stormy']), windy: this.weather(at.sky, ['windy', 'stormy', 'rainy']),
       named: q(this.fill(kind.words.named, s.name, at.site)), found: q(this.fill(kind.words.found, s.name, at.site)),
       awe: q(this.fill(kind.words.awe, s.name, at.site)) };
-    // The traveller's arc (the `companion` section, OR-7452) only where the town has a traveller at its fire.
-    return this.sections(kind, approach, !!door).filter(x => x.group !== `${kind.prefix}companion` || s.traveller)
+    // The traveller's arc (the `companion` section and the wild's `tale`, OR-7452) only where the town has a traveller
+    // at its fire.
+    const arc = ['companion', `${kind.prefix}tale`];
+    return this.sections(kind, approach, !!door).filter(x => !arc.includes(x.group) || s.traveller)
       .flatMap(x => KyrTemplates.declared(x.lines, values, 'woods'));
   }
   private static fill(x: string, town: string, site: string): string {
@@ -52,13 +54,15 @@ export class RegionWoods {
       || (door && x.group === `${p}topvia` && x.option === approach));
   }
   // The groups every archetype's town is written from, its own words of them given as values (its `folk`): the talk of
-  // the one who buys what the wild gives (OR-10824).
-  static readonly shared: ReadonlySet<string> = new Set(['dealer']);
+  // the one who buys what the wild gives (OR-10824), and the arc of the traveller at the fire.
+  static readonly shared: ReadonlySet<string> = new Set(['dealer', 'companion']);
+  // The groups of every archetype's town but the woods', which has its own: what its shrine-keeper asks.
+  static readonly beyond: ReadonlySet<string> = new Set(['rite']);
   // Whether a group of the template is an archetype's: under its prefix, or, for the woods, under none of another's; or
   // every archetype's.
   private static own(group: string, prefix: string): boolean {
-    return this.shared.has(group) || (prefix ? group.startsWith(prefix)
-      : !SettlementArchetypes.all.some(a => a.prefix && group.startsWith(a.prefix)));
+    return this.shared.has(group) || (prefix ? group.startsWith(prefix) || this.beyond.has(group)
+      : !this.beyond.has(group) && !SettlementArchetypes.all.some(a => a.prefix && group.startsWith(a.prefix)));
   }
   // What an approach says of itself for the generator (">> name: words"): where the stones lie, the herb-wife's word,
   // the way drawn on the brothers' letter, where the second door is off. With the archetype's words of its wild, as its

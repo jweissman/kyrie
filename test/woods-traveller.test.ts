@@ -2,18 +2,20 @@ import { describe, expect, it } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { ModuleWriter, World } from 'kyr-lang';
 import { KyrTemplates } from '../src/world/kyr-template';
+import { RegionWoods } from '../src/world/region-woods';
 import { Tiny } from './support/tiny';
 
 // The reference town's traveller, met at the fire, is a companion with a story of their own (OR-7452; the owner,
 // 4 December: "always have at least a few stories … a paragon quest that grants a perk, a turn in a personal arc
 // quest, a dramatic death or exit from the stage — although if you intervene they can live a quiet life"). Proved on
-// data/generation/town/woods.kyrt's own `companion` section, filled for a tiny town: the green, the taproom, the
-// boar's wallow (its boar already down), the burners' clearing and the stair under the stones, a step apart.
+// data/generation/town/woods.kyrt's own `companion` and `tale` sections, filled for a tiny town: the green, the
+// taproom, the boar's wallow (its boar already down), the burners' clearing and the stair under the stones, a step
+// apart.
 class Woods {
   static readonly template = KyrTemplates.parse(readFileSync('data/generation/town/woods.kyrt', 'utf8'));
   static async start() {
-    const values = { t: 'oak', town: 'Oakhythe', w: 'stair' };
-    const lines = this.template.sections.filter(s => s.group === 'companion')
+    const values = { t: 'oak', town: 'Oakhythe', w: 'stair', ...RegionWoods.said(RegionWoods.ride) };
+    const lines = this.template.sections.filter(s => ['tale', 'companion'].includes(s.group))
       .flatMap(s => KyrTemplates.fill(s.lines, values));
     const kyr = `Module p "The woods" {
       Place field "Field" is wilderness.
