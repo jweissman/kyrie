@@ -32,7 +32,7 @@ export class HonestPlayer {
   private get lead() {
     const acts = this.g.glance.acts.filter(a => !this.passes?.test(a.choice));
     const why = acts[0]?.why;
-    return why === 'ends' || why === 'answer' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
+    return why === 'ends' || why === 'answer' || why === 'favour' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
   }
   private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
   // Takes the page's lead, once; false when the page leads with nothing new.

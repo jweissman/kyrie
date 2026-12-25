@@ -8,7 +8,8 @@ import { HonestPlayer } from '../support/honest-player';
 class Picayune {
   // What a story gives that is not food or coin is of the belongings' rules (the oil of the lamp in the peat's hut).
   static readonly horizon: Record<string, string[]> = { 'peat-man': ['belongings'] };
-  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.'): Promise<Tiny> {
+  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune'):
+    Promise<Tiny> {
     return Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
   Place hut "the hut" is room at 2, 0 outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
@@ -18,7 +19,7 @@ class Picayune {
   Person seller "Nell" at road { Role "a fishwife". Peaceable. }
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.
-  Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed: 'picayune' });
+  Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed });
   }
 }
 
@@ -118,6 +119,16 @@ describe('a picayune', () => {
     expect(t.journey.seen()).toContain('a new chain');
     await t.play('Talk to Abel', 'Ask Abel about the chain');
     expect(t.journey.latest).toContain('six coins now');
+  });
+  // By day, with her keeper asked and set against it, the aim had no step at all, and the gold went off to another's.
+  it('and once he has refused to forgive her, the night is waited for beside her pound', async () => {
+    const t = await Picayune.start('pound-heifer', 'keeper bound to fisher.', 'c'), wait = 'Sit up with the girl until Abel';
+    await t.play('Talk to the girl', 'Ask the girl about the heifer');
+    expect(t.journey.offers(wait)).toBe(false);
+    await t.play('Ask Abel to forgive');
+    expect(t.journey.latest).toContain('what is the wall for');
+    await t.play(wait);
+    expect([t.journey.offers('Lift the gate'), t.journey.offers(wait)]).toEqual([true, false]);
   });
   // OR-8127: near, somebody of the town, is told how it ended, as it did and once, and nothing till then.
   it('is told of to somebody of the town as it ended, and not before', async () => {

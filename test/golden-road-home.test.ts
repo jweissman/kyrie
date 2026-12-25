@@ -101,9 +101,12 @@ describe('the road home, on the warrior\'s route', () => {
   }, 180000);
   it('leads out of the Wardens\' gatehouse toward the reeve, and to her at the landing', () => {
     // Step 48, the claim followed in the gatehouse: the way out toward her, gold on the page, is led; as far as one
-    // walk over the town's ground they have been goes since OR-11102 (AimStride), to Gatesend's green, where it had
-    // been the first of that walk's steps, out to the sea-bank.
-    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_green']]);
+    // walk over the town's ground they have been goes since OR-11102 (AimStride). To Gatesend's green, until the man
+    // with the adze was beaten on the road (OR-11135): with what he was worth, the gate wound shut is her second level,
+    // at one in the morning, and what is led is the brothers' guest-hall, a night under a roof before they set out
+    // home (OR-11141).
+    expect(at[47]!.scene.lines).toContain('Need: You are ready for level 2: a night under a roof before you set out.');
+    expect([at[47]!.at, at[47]!.led]).toEqual(['gate__gatehouse', ['travel:region__s4_taproom']]);
     // Step 52, come to the landing (one later for the stop at Gatesend): the claim itself, said to the reeve.
     expect([at[52]!.at, at[52]!.led]).toEqual(['region__s1_green', ['gate__claim_whole']]);
     // And says no need of another aim's there: the corn-store's padlock is nothing to the claim (GR-11).

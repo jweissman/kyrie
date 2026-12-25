@@ -29,6 +29,8 @@ export type Why =
   // Someone who would go along, or the way to them, where the aim followed leads into a fight the company reckons
   // beyond it going alone (see Outmatched).
   | 'help'
+  // What one who goes with the company has asked of it, and waits to hear: each answer is an end of their story too.
+  | 'favour'
   // In a site, a way further into it not yet taken: whatever aim is followed, a site is gone into, not out of.
   | 'deeper' | 'onward'
   // Out of a site gone through, toward the nearest place outside it: somewhere true to go, marked (OR-411).

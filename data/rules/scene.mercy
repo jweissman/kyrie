@@ -28,7 +28,7 @@ Phrase wantsBy(person: person, n: integer) reads "{person} wants it within {n} h
   Assert askedFavour(person). Set favourBy(person) to watch(clock) + n * 6. Set favourNext(clock) to watch(clock) + 36.
 }
 Phrase obliged(who: group, person: person) reads "{person} is obliged to you" {
-  Increase standingWith(person, who) by 2. Assert grateful(person, who).
+  Increase standingWith(person, who) by 2.
 }
 Phrase refusedFavour(who: group, person: person) reads "{person} is refused" {
   Decrease standingWith(person, who) by 1 or to nothing. Assert hushed(person).
