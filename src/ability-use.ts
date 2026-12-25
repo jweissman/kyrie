@@ -274,7 +274,7 @@ export class AbilityUse {
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).
     if (effect.kind === 'heal' && actor) { AbilityUse.hooks(actor, 'onHeal', target, context); }
-    if (took === 'partial' && effect.kind === 'damage') {
+    if (took === 'partial' && harms) {
       const hit = context.events.slice(start).find(e => e.type === 'damage');
       if (hit?.type === 'damage' && hit.modifiers) { hit.modifiers.halfSave = true; hit.rolled = rolled; }
     }

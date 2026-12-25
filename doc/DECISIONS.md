@@ -2414,6 +2414,13 @@ person of that world and let the tie shape the work. Two works of the same sort 
 
 Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-444, DR-445. Capability: II-world/deep-sites.feature.
 
+### DR-447 · A spell of each level in each arcane school · 2026-12-25 · active
+
+"Let's focus on arcane spells" and "a spell of each level". Each school has a cycle from cantrip to ninth level.
+~~These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
+judgments.~~ (DR-460) Each spell must be available to its school and castable from a legal command with the right cost.
+Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.

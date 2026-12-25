@@ -36,7 +36,8 @@ const company = async (classId: string, spell?: string, kyr = vault) => {
   // A while waited: the world's rules have read what the company can cast.
   return t.perform('wait');
 };
-const sonic = ['shatter', 'sound_burst', 'sound_lance', 'thunderclap', 'thunderstorm'];
+const sonic = ['bell_of_brass', 'glass_chime', 'shatter', 'sound_burst', 'sound_lance', 'the_iron_choir',
+  'thunderclap', 'thunderstorm'];
 describe('sound breaks what is brittle', () => {
   it('offers every sonic spell of the catalog at a thing that suits the try, by one rule', async () => {
     const t = await company('warrior');

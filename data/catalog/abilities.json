@@ -1,6 +1,767 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "dry_thread": {
+      "name": "Dry Thread", "kind": "spell",
+      "description": "Draw a dry thread through an ally’s sleeves to shake off drenching and halve cold damage for a round.",
+      "effects": [
+        {"kind": "remove", "status": "drenched", "target": "ally"},
+        {"kind": "apply", "status": "waterproof", "duration": 1, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "bell_wax": {
+      "name": "Bell Wax", "kind": "spell",
+      "description": "Stop an ally’s ears with yellow wax. Sonic damage falls by half for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "soundproof", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "copper_spindle": {
+      "name": "Copper Spindle", "kind": "spell",
+      "description": "Wind the lightning into a copper coil. One ally takes half damage from lightning and cold for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "stormproof", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "waterproof", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "the_broken_gag": {
+      "name": "The Broken Gag", "kind": "spell",
+      "description": "Snap the seal on an ally’s lips. Silence ends and the ally gains +2 on magic saves and takes half damage from force for three rounds.",
+      "effects": [
+        {"kind": "remove", "status": "silence", "target": "ally"},
+        {"kind": "apply", "status": "mageproof", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "arrow_cloister": {
+      "name": "Arrow Cloister", "kind": "spell",
+      "description": "Trace an arch above each head. For four rounds one ranged attack in five against the company goes astray.",
+      "effects": [
+        {"kind": "apply", "status": "entropic_ward", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "the_unbinding_knot": {
+      "name": "The Unbinding Knot", "kind": "spell",
+      "description": "Untie the black cord. Free the company from charm, domination and confusion.",
+      "effects": [
+        {"kind": "remove", "status": "charmed", "target": "party"},
+        {"kind": "remove", "status": "dominated", "target": "party"},
+        {"kind": "remove", "status": "confused", "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "mirror_toll": {
+      "name": "Mirror Toll", "kind": "spell",
+      "description": "Hang a silver coin over an ally’s heart. For four rounds half the harm of each blow turns back on the attacker.",
+      "effects": [
+        {"kind": "apply", "status": "reflect", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "the_sealed_crypt": {
+      "name": "The Sealed Crypt", "kind": "spell",
+      "description": "Bar the tomb from within. The company gains immunity to drain and necrotic damage and +5 on death saves for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "death_ward", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "sanctuary_of_ash": {
+      "name": "Sanctuary of Ash", "kind": "spell",
+      "description": "Shut an ally inside a ring of cold ash for three rounds. No one else can target them, and they can still act.",
+      "effects": [
+        {"kind": "apply", "status": "invulnerable", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "rampart_of_glass": {
+      "name": "Rampart of Glass", "kind": "spell",
+      "description": "Raise a wall of mirrors. For five rounds each ally shrugs off 10 damage per weapon blow unless it strikes with adamantine. The mirrors turn three quarters of the remaining harm back on the attacker.",
+      "effects": [
+        {"kind": "apply", "status": "stoneskin", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "major_reflect", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "abjuration"},
+      "source": {"kyr": true}
+    },
+    "bucket_of_rain": {
+      "name": "Bucket of Rain", "kind": "spell",
+      "description": "Tip a pail of rain over one ally to put out the flames.",
+      "effects": [
+        {"kind": "remove", "status": "burning", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "lampwrights_thumb": {
+      "name": "Lampwright’s Thumb", "kind": "spell",
+      "description": "Crack a flask over one foe. A failed Reflex save leaves it oiled for two rounds. Fire does triple harm.",
+      "effects": [
+        {"kind": "apply", "status": "oiled", "duration": 2, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "borrowed_stair": {
+      "name": "Borrowed Stair", "kind": "spell",
+      "description": "Raise a stair beneath an ally. For three rounds they gain +1 to hit and are five harder to hit.",
+      "effects": [
+        {"kind": "apply", "status": "high_ground", "duration": 3, "target": "ally"},
+        {"kind": "apply", "status": "ironskin", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "loose_keystone": {
+      "name": "Loose Keystone", "kind": "spell",
+      "description": "Drop a broken arch on up to two random foes for 3d6 bludgeoning damage each. A failed Reflex save knocks the victim prone for one round.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "bludgeoning", "target": "random enemies", "triggers": false, "count": {"kind": "literal", "value": 2}},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "random enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}, "count": {"kind": "literal", "value": 2}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "silken_updraft": {
+      "name": "Silken Updraft", "kind": "spell",
+      "description": "Tear one ally free of entanglement and lift them on a column of silk for five rounds of flight.",
+      "effects": [
+        {"kind": "remove", "status": "entangled", "target": "ally"},
+        {"kind": "apply", "status": "flight", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "second_watch": {
+      "name": "Second Watch", "kind": "spell",
+      "description": "Wind a brass key in the air. Two level 8 clockwork soldiers step out to fight for you.",
+      "effects": [
+        {"kind": "summon", "creature": "clockwork_soldier", "level": 8, "amount": {"kind": "literal", "value": 2}, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "rain_of_verdigris": {
+      "name": "Rain of Verdigris", "kind": "spell",
+      "description": "Rain acid on all foes for 8d6 damage, half on a Reflex save. Your company takes half damage from acid for five rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "acid", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "acidproof", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "the_drowned_stair": {
+      "name": "The Drowned Stair", "kind": "spell",
+      "description": "Flood the enemy ranks. Drench all foes for five rounds and knock each prone for two on a failed Fortitude save. Follow with cold or lightning.",
+      "effects": [
+        {"kind": "apply", "status": "drenched", "duration": 5, "target": "enemies"},
+        {"kind": "apply", "status": "prone", "duration": 2, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "the_glass_regiment": {
+      "name": "The Glass Regiment", "kind": "spell",
+      "description": "Call three level 12 glass golems from a broken mirror to fight for you.",
+      "effects": [
+        {"kind": "summon", "creature": "golem/glass", "level": 12, "amount": {"kind": "literal", "value": 3}, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "the_siege_door": {
+      "name": "The Siege Door", "kind": "spell",
+      "description": "Open a gate for a level 25 colossus. For five rounds its dust hardens your company’s skin against weapons, stopping 10 damage per blow unless the weapon is adamantine.",
+      "effects": [
+        {"kind": "summon", "creature": "colossus", "level": 25, "target": "self"},
+        {"kind": "apply", "status": "stoneskin", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "count_the_teeth": {
+      "name": "Count the Teeth", "kind": "spell",
+      "description": "Read the notches in a key. For two rounds you gain +2 on saves and +1 to spell difficulty.",
+      "effects": [
+        {"kind": "apply", "status": "minor_insight", "duration": 2, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "find_the_seam": {
+      "name": "Find the Seam", "kind": "spell",
+      "description": "Show an ally the gap in the mail. For two rounds they gain +2 to hit and damage, and their critical range widens by two.",
+      "effects": [
+        {"kind": "apply", "status": "keen", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "the_readers_margin": {
+      "name": "The Reader’s Margin", "kind": "spell",
+      "description": "An ally reads old letters and sees a blow just before it falls. For an hour they gain lore and +1 on saves and are one harder to hit.",
+      "effects": [
+        {"kind": "apply", "status": "lettered", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "forewarned", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "read_the_wrist": {
+      "name": "Read the Wrist", "kind": "spell",
+      "description": "See the stroke before the blade moves. For three rounds an ally gains 8 evasion, is one harder to hit and strikes back on a miss.",
+      "effects": [
+        {"kind": "apply", "status": "dodge", "duration": 3, "target": "ally"},
+        {"kind": "apply", "status": "riposte", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "the_red_thread": {
+      "name": "The Red Thread", "kind": "spell",
+      "description": "Strip concealment from one foe. A failed Will save marks it as prey for three rounds, two easier to hit and taking an extra 1d8 damage when struck.",
+      "effects": [
+        {"kind": "remove", "status": "concealed", "target": "enemy"},
+        {"kind": "apply", "status": "prey", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "divination", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_last_heartbeat": {
+      "name": "The Last Heartbeat", "kind": "spell",
+      "description": "Let one foe hear its own heart stop for 5d6 psychic damage. A failed Will save lowers all six attributes by four for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "doom", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "divination", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "scent_of_iron": {
+      "name": "Scent of Iron", "kind": "spell",
+      "description": "Smell the blood before it spills. For four rounds each ally gains 5 temporary hit points, +4 to hit, +1 damage, +5 evasion and +2 on saves.",
+      "effects": [
+        {"kind": "apply", "status": "keensense", "duration": 4, "target": "party"},
+        {"kind": "apply", "status": "inspired", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "witness_glass": {
+      "name": "Witness Glass", "kind": "spell",
+      "description": "Pass a shard of the watchman’s mirror from hand to hand. Cure blindness across the company. For six rounds all can see invisible foes and gain +5 to hit and +10 evasion.",
+      "effects": [
+        {"kind": "remove", "status": "blinded", "target": "party"},
+        {"kind": "apply", "status": "second_sight", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "the_missing_stroke": {
+      "name": "The Missing Stroke", "kind": "spell",
+      "description": "Trace the last stroke of every ally’s unfinished spell. For five rounds each gains +4 to spell difficulty, +4 to hit and +5 on magic saves.",
+      "effects": [
+        {"kind": "apply", "status": "major_focus", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "chorus_of_knives": {
+      "name": "Chorus of Knives", "kind": "spell",
+      "description": "Call out every killing stroke at once. Each ally’s next attack within two rounds gains +20 to hit and ignores ordinary concealment. All gain Keen and Major Augury for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "true_strike_focus", "duration": 2, "target": "party"},
+        {"kind": "apply", "status": "keen", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "major_augured", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "divination"},
+      "source": {"kyr": true}
+    },
+    "pocket_hymn": {
+      "name": "Pocket Hymn", "kind": "spell",
+      "description": "Hum a bar from home. One ally gains +4 on saves against fear for two rounds.",
+      "effects": [
+        {"kind": "apply", "status": "heartened", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "red_wager": {
+      "name": "Red Wager", "kind": "spell",
+      "description": "An ally stakes their guard on the next few blows. For three rounds they gain +2 to hit and damage, and foes gain +2 to hit them.",
+      "effects": [
+        {"kind": "apply", "status": "bloodfrenzy", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "needle_thread": {
+      "name": "Needle Thread", "kind": "spell",
+      "description": "Draw one ally’s thoughts to a point. For two rounds they gain +2 to hit, +2 to spell difficulty and +3 on magic saves.",
+      "effects": [
+        {"kind": "apply", "status": "focus", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "recall_the_watchword": {
+      "name": "Recall the Watchword", "kind": "spell",
+      "description": "Speak the old password. One ally shakes off charm and domination and gains 5 temporary hit points, +2 to hit and +1 on saves for three rounds.",
+      "effects": [
+        {"kind": "remove", "status": "charmed", "target": "ally"},
+        {"kind": "remove", "status": "dominated", "target": "ally"},
+        {"kind": "apply", "status": "inspired", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "the_last_ration": {
+      "name": "The Last Ration", "kind": "spell",
+      "description": "A foe remembers dividing the last crust. A failed Will save costs it two points of Charisma, attacks, damage and saves for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "despair", "duration": 5, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "enchantment", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "stay_for_supper": {
+      "name": "Stay for Supper", "kind": "spell",
+      "description": "Invite every foe to table. Each that fails a Will save sits idle for three rounds or until struck.",
+      "effects": [
+        {"kind": "apply", "status": "calmed", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "enchantment", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "names_on_the_standard": {
+      "name": "Names on the Standard", "kind": "spell",
+      "description": "Call the roll of heroes. For five rounds the company gains +2 to hit and damage, +3 on saves and immunity to fear.",
+      "effects": [
+        {"kind": "apply", "status": "major_courage", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "the_bad_news": {
+      "name": "The Bad News", "kind": "spell",
+      "description": "Whisper a different grief to every foe for 10d6 psychic damage each, halved on a Will save. Each must also save against fear or suffer it for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "10d6"}, "damageType": "psychic", "target": "enemies", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "fear", "duration": 3, "target": "enemies", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "enchantment", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_unbroken_ring": {
+      "name": "The Unbroken Ring", "kind": "spell",
+      "description": "Bind the company by oath. Break charm and domination on everyone. For six rounds all take half psychic damage and resist charm, insanity, fear and sleep outright.",
+      "effects": [
+        {"kind": "remove", "status": "charmed", "target": "party"},
+        {"kind": "remove", "status": "dominated", "target": "party"},
+        {"kind": "apply", "status": "mindproof", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment"},
+      "source": {"kyr": true}
+    },
+    "surrender_the_crown": {
+      "name": "Surrender the Crown", "kind": "spell",
+      "description": "Demand fealty from one foe. Command its actions for nine rounds. A save against charm cuts the hold to a single round.",
+      "effects": [
+        {"kind": "apply", "status": "dominated", "duration": 9, "target": "enemy", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "enchantment", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "glass_chime": {
+      "name": "Glass Chime", "kind": "spell",
+      "description": "Ring a sliver of glass for 1d3 sonic damage on a ranged touch, plus 1d2 against foes that hunt by sound. The note carries and shatters brittle things.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "sonic", "target": "enemy", "triggers": false, "touch": "ranged"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d2"}, "damageType": "sonic", "target": "enemy", "targetTrait": "sound_sighted", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "candle_edge": {
+      "name": "Candle Edge", "kind": "spell",
+      "description": "Draw a wick along an ally’s blade. For five rounds each hit deals an extra 1d3 radiant damage to undead.",
+      "effects": [
+        {"kind": "apply", "status": "luminous_blade", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "evocation"},
+      "source": {"kyr": true}
+    },
+    "bell_of_brass": {
+      "name": "Bell of Brass", "kind": "spell",
+      "description": "Ring a brass cup against your teeth. One foe takes 3d6 sonic damage and risks two rounds of deafness on a failed Fortitude save.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "sonic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "deafened", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "storm_mantle": {
+      "name": "Storm Mantle", "kind": "spell",
+      "description": "For three rounds lightning does half its harm to you and your attackers take 1d6 electric damage plus your level.",
+      "effects": [
+        {"kind": "apply", "status": "stormproof", "duration": 3, "target": "self"},
+        {"kind": "apply", "status": "ion_shield", "duration": 3, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "evocation"},
+      "source": {"kyr": true}
+    },
+    "cold_rivet": {
+      "name": "Cold Rivet", "kind": "spell",
+      "description": "Drive a spike of ice through one foe for 5d6 cold damage. A failed Fortitude save freezes it for two rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "cold", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "frozen", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_furnace_door": {
+      "name": "The Furnace Door", "kind": "spell",
+      "description": "Halve fire damage to the company for three rounds, then wash everyone, friend and foe alike, in 8d6 fire damage. Reflex halves the blast.",
+      "effects": [
+        {"kind": "apply", "status": "fireproof", "duration": 3, "target": "party"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "fire", "target": "all", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "salt_rain": {
+      "name": "Salt Rain", "kind": "spell",
+      "description": "Rain white crystals on every foe for 6d6 acid damage each. A failed Reflex save leaves acid eating away another 1d6 each round for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "6d6"}, "damageType": "acid", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "acid_burn", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_iron_choir": {
+      "name": "The Iron Choir", "kind": "spell",
+      "description": "Three unseen hammers strike up to three different foes at random for 12d6 sonic damage each. Fortitude halves the harm.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "sonic", "target": "random enemies", "triggers": false, "count": {"kind": "literal", "value": 3}, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "white_noon": {
+      "name": "White Noon", "kind": "spell",
+      "description": "Bleach every foe with 10d6 radiant damage. The undead take another 8d6 radiant damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "10d6"}, "damageType": "radiant", "target": "enemies", "triggers": false},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "radiant", "target": "enemies", "triggers": false, "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_fallen_firmament": {
+      "name": "The Fallen Firmament", "kind": "spell",
+      "description": "Bring the sky down on a single foe for 24d6 force damage. The recoil knocks you prone for one round.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "24d6"}, "damageType": "force", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "evocation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "borrowed_jeers": {
+      "name": "Borrowed Jeers", "kind": "spell",
+      "description": "A foe hears its own voice jeering. A failed Will save costs it 1 on attacks, damage and saves for a round.",
+      "effects": [
+        {"kind": "apply", "status": "mocked", "duration": 1, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "crooked_stair": {
+      "name": "Crooked Stair", "kind": "spell",
+      "description": "Slip a false step under one foe. A failed Will save leaves it prone for a round.",
+      "effects": [
+        {"kind": "apply", "status": "prone", "duration": 1, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "empty_coat": {
+      "name": "Empty Coat", "kind": "spell",
+      "description": "Your coat strides out to meet a foe. For two rounds half the blows aimed at you miss. On a failed Will save the foe must aim at you if it can.",
+      "effects": [
+        {"kind": "apply", "status": "displaced", "duration": 2, "target": "self"},
+        {"kind": "apply", "status": "taunted", "duration": 2, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "wax_choir": {
+      "name": "Wax Choir", "kind": "spell",
+      "description": "A chorus of wax mouths steals one foe’s voice for five rounds, preventing spellcasting unless it makes a Will save.",
+      "effects": [
+        {"kind": "apply", "status": "silence", "duration": 5, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "paper_legion": {
+      "name": "Paper Legion", "kind": "spell",
+      "description": "March a rank of paper spears through the company. For three rounds one blow in five aimed at any of you goes astray.",
+      "effects": [
+        {"kind": "apply", "status": "concealed", "duration": 3, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "illusion"},
+      "source": {"kyr": true}
+    },
+    "the_red_rehearsal": {
+      "name": "The Red Rehearsal", "kind": "spell",
+      "description": "Play out a foe’s death before its eyes for 8d6 psychic damage. A Will save halves the harm.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "psychic", "target": "enemy", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "portrait_gallery": {
+      "name": "Portrait Gallery", "kind": "spell",
+      "description": "Each foe sees its face in a thousand staring portraits and must make a Will save or go blind for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "blinded", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "sheltering_fresco": {
+      "name": "Sheltering Fresco", "kind": "spell",
+      "description": "Painted figures step down from the wall to take your places. Half the blows aimed at the company miss for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "displaced", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "illusion"},
+      "source": {"kyr": true}
+    },
+    "the_stolen_minute": {
+      "name": "The Stolen Minute", "kind": "spell",
+      "description": "One foe walks the same stretch of corridor for six rounds, unable to act or be targeted, unless it makes a Will save.",
+      "effects": [
+        {"kind": "apply", "status": "mazed", "duration": 6, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "illusion", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_empty_hall": {
+      "name": "The Empty Hall", "kind": "spell",
+      "description": "Leave an empty hall in the enemy’s sight. The whole company stays invisible for six rounds, even while attacking.",
+      "effects": [
+        {"kind": "apply", "status": "greater_invisible", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "illusion"},
+      "source": {"kyr": true}
+    },
+    "coffin_nail": {
+      "name": "Coffin Nail", "kind": "spell",
+      "description": "Trace a cut on one foe. Unless it makes a Fortitude save, it bleeds for 1d2 damage at the end of each of its next two turns.",
+      "effects": [
+        {"kind": "apply", "status": "bleed", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "borrowed_pulse": {
+      "name": "Borrowed Pulse", "kind": "spell",
+      "description": "Lend an ally a second heartbeat. For three rounds they gain +2 Constitution and 15 temporary hit points.",
+      "effects": [
+        {"kind": "apply", "status": "endurance", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "necromancy"},
+      "source": {"kyr": true}
+    },
+    "winding_sheet": {
+      "name": "Winding Sheet", "kind": "spell",
+      "description": "Wrap an ally in grave linen for three rounds. They take half necrotic damage and resist charm, fear and sleep outright.",
+      "effects": [
+        {"kind": "apply", "status": "darkproof", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "necromancy"},
+      "source": {"kyr": true}
+    },
+    "last_confession": {
+      "name": "Last Confession", "kind": "spell",
+      "description": "Draw a foe’s last breath for 3d6 necrotic damage. Heal the damage dealt. A failed Fortitude save also silences it for two rounds.",
+      "effects": [
+        {"kind": "drain", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "necrotic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "silence", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "wake_feast": {
+      "name": "Wake Feast", "kind": "spell",
+      "description": "Lay a place at the table for two level 6 ghouls. They rise to fight for you.",
+      "effects": [
+        {"kind": "summon", "creature": "ghoul", "level": 6, "amount": {"kind": "literal", "value": 2}, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "necromancy"},
+      "source": {"kyr": true}
+    },
+    "the_pale_procession": {
+      "name": "The Pale Procession", "kind": "spell",
+      "description": "Teach the company the dead man’s step. For four rounds all resist fear, sleep and charm outright and take half necrotic damage. All foes must save against fear or suffer it for two rounds.",
+      "effects": [
+        {"kind": "apply", "status": "darkproof", "duration": 4, "target": "party"},
+        {"kind": "apply", "status": "fear", "duration": 2, "target": "enemies", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_worms_census": {
+      "name": "The Worm’s Census", "kind": "spell",
+      "description": "Count the worms in every foe’s grave. A failed Fortitude save costs a level until restored, or hit points at first level.",
+      "effects": [
+        {"kind": "enervate", "amount": {"kind": "literal", "value": 1}, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "inheritance_of_ash": {
+      "name": "Inheritance of Ash", "kind": "spell",
+      "description": "Scatter a dead king’s ashes. Each foe that fails a Will save loses four from all six attributes for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "doom", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_last_office": {
+      "name": "The Last Office", "kind": "spell",
+      "description": "Sew a fallen ally’s shadow back to their feet. They rise undead with 85% of their maximum hit points.",
+      "effects": [
+        {"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 85, "traits": ["undead"]}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "necromancy"},
+      "source": {"kyr": true}
+    },
+    "grave_tithe": {
+      "name": "Grave Tithe", "kind": "spell",
+      "description": "Ring the burial bell. Every foe suffers 10d6 necrotic damage, halved on a Fortitude save. You heal the damage dealt but lose your voice for two rounds.",
+      "effects": [
+        {"kind": "drain", "amount": {"kind": "deem", "expression": "10d6"}, "damageType": "necrotic", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "silence", "duration": 2, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "necromancy", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "copper_clot": {
+      "name": "Copper Clot", "kind": "spell",
+      "description": "Pinch a copper penny flat to stop an ally’s bleeding.",
+      "effects": [
+        {"kind": "remove", "status": "", "pattern": "bleeding", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 0, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
+    "quicksilver_soles": {
+      "name": "Quicksilver Soles", "kind": "spell",
+      "description": "Turn an ally’s heels to quicksilver. For three rounds they gain +2 Dexterity and +5 evasion.",
+      "effects": [
+        {"kind": "apply", "status": "grace", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 1, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
+    "soft_rivets": {
+      "name": "Soft Rivets", "kind": "spell",
+      "description": "Soften a foe’s armour. A failed Fortitude save makes the foe two easier to hit for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "shred", "duration": 5, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "knotted_shadow": {
+      "name": "Knotted Shadow", "kind": "spell",
+      "description": "Tie a foe’s shadow around its ankles for four rounds of entanglement. A Reflex save slips the knot.",
+      "effects": [
+        {"kind": "apply", "status": "entangled", "duration": 4, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 3, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_bellfounders_hand": {
+      "name": "The Bellfounder’s Hand", "kind": "spell",
+      "description": "Cast an ally’s fists in bronze. For four rounds they gain +6 Strength and deal an extra 1d3 melee damage.",
+      "effects": [
+        {"kind": "apply", "status": "major_strength", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 4, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
+    "glass_marrow": {
+      "name": "Glass Marrow", "kind": "spell",
+      "description": "Turn one foe’s bones to glass for 6d6 piercing damage, halved on a Fortitude save. A second failed Fortitude save leaves it paralyzed for two rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "6d6"}, "damageType": "piercing", "target": "enemy", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "paralyzed", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_long_stride": {
+      "name": "The Long Stride", "kind": "spell",
+      "description": "Unwind the company’s tangled limbs. Everyone shakes off entanglement and gains +4 Dexterity, +10 evasion and +5 initiative for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "entangled", "target": "party"},
+        {"kind": "apply", "status": "agility", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 6, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
+    "mercury_flood": {
+      "name": "Mercury Flood", "kind": "spell",
+      "description": "Melt the floor beneath every foe for 8d6 fire damage, halved on a Reflex save. Each risks three rounds of slowness on a separate Reflex save as the metal sets.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "fire", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "slow", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 7, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_iron_orchard": {
+      "name": "The Iron Orchard", "kind": "spell",
+      "description": "Grow steel bark over the company. For five rounds all are ten harder to hit and take half piercing and slashing damage.",
+      "effects": [
+        {"kind": "apply", "status": "steelskin", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
+    "a_second_pair_of_arms": {
+      "name": "A Second Pair of Arms", "kind": "spell",
+      "description": "Give each ally two more arms for six rounds. Each gains an extra action per turn, +6 Strength, +4 Dexterity and +10 initiative. They are two harder to hit and deal an extra 1d3 melee damage.",
+      "effects": [
+        {"kind": "apply", "status": "haste", "duration": 6, "target": "party"},
+        {"kind": "apply", "status": "major_strength", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 9, "school": "transmutation"},
+      "source": {"kyr": true}
+    },
     "first_light": {
       "name": "First Light", "kind": "spell",
       "description": "Catch sunrise in a silver coin. A foe takes 2d6 radiant damage and the undead take another 3d6.",

@@ -25,6 +25,7 @@ describe('the kinds of harm, each with a kind the worse for it', () => {
   });
   it('reads what each is the worse for as the fight does, electric as lightning', () => {
     expect(ids('radiant')).toEqual(expect.arrayContaining(['banshee', 'mummy', 'zombie']));
+    expect(ids('psychic')).toContain('mind_destroyer');
     expect(ids('fire')).toEqual(expect.arrayContaining(['mummy', 'revenant']));
     expect(harm.map(h => h.type)).toContain('lightning');
     expect(harm.map(h => h.type)).not.toContain('electric');

@@ -6,13 +6,14 @@ import { Lasting } from './lasting';
 // shaken for whoever saves). The lesser hold is laid by AbilityUse.effectOn, never on whoever is proof against it.
 export class SaveOutcome {
   static validate(effect: Effect) {
-    if (effect.onResist && !['damage', 'drain'].includes(effect.kind)
+    const harms = effect.kind === 'damage' || effect.kind === 'drain';
+    if (effect.onResist && !harms
       && !(effect.kind === 'apply' && effect.onResist === 'negate')) {
       throw new Error('Only damage halves on a resisted spell');
     }
     const save = effect.save;
     if (save?.success && (!['negate', 'half'].includes(save.success)
-      || (save.success === 'half' && effect.kind !== 'damage'))) {
+      || (save.success === 'half' && !harms))) {
       throw new Error('Half saves require a damage effect');
     }
     if (save?.lesser !== undefined && (effect.kind !== 'apply' || !Number.isSafeInteger(save.lesser)

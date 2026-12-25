@@ -1291,7 +1291,7 @@
       "tongues": ["common"],
       "type": "aberration",
       "kind": "monster",
-      "description": "An aberration of Orsino's bestiary. It fights with tentacles, armoured in hide armor, and knows Terror, Curse, Sleep, Charm Person, Mind Melt, Command and Confuse.",
+      "description": "It reads your thoughts before you speak. Turn a nightmare against it and you will feel the tentacles recoil.",
       "looks": "A robed figure with a head like an octopus, four feelers about its mouth and white, pupilless eyes.",
       "portrait": "monsters/mind_destroyer",
       "statistics": {
@@ -1324,7 +1324,8 @@
         "confuse"
       ],
       "traits": [
-        "outsider"
+        "outsider",
+        "open_mind"
       ],
       "habitats": [
         "cave"
