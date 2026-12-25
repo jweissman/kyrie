@@ -508,7 +508,7 @@ export class AimContinuity {
     if (!way) {
       const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
       return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said },
-        ...risky ? { stop: { said: risky, held: true } } : {} };
+        stop: { said: risky ?? said, held: !!risky } };
     }
     return this.gilded(at.acts.map(a => AimBesides.plain(a)), way, said);
   }
@@ -534,9 +534,12 @@ export class AimContinuity {
       && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id),
     { able: true });
     // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round. Nor is the
-    // lead's own step, the rest of the site the same from wherever in it the company stands.
-    const only = screen.exits.filter(e => !e.blocked).length === 1;
-    if (first === undefined || (first === recall.came && !only && !led)) { return undefined; }
+    // lead's own step, the rest of the site the same from wherever in it the company stands, but from the room the aim
+    // names, which every other leads back to (a cross on a map at the stones, and the woods about them).
+    const only = screen.exits.filter(e => !e.blocked).length === 1, aim = Undertakings.followed(campaign);
+    const about = aim && Processes.of(campaign, aim).about;
+    const same = led && !about?.has(screen.place.id);
+    if (first === undefined || (first === recall.came && !only && !same)) { return undefined; }
     return eligible.find(c => c.kind === 'way' && !!c.exit && to.get(c.exit)?.destination.id === first
       && !c.marks.some(m => this.grave.includes(m.kind)));
   }

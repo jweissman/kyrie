@@ -66,7 +66,7 @@ describe('the first reference-loop cold round', () => {
       const blow = line.includes('"fight:');
       if (blow && !fighting) { continue; }
       for (let i = 0; i < 40 && fighting && !blow; i++) { await ask(JSON.stringify({ act: RunnerFight.through })); }
-      // Re-pinned 28 December (OR-11102): what was asked of the innkeeper at home is written as what it did, not as his
+      // Re-pinned 24 December (OR-11102): what was asked of the innkeeper at home is written as what it did, not as his
       // talk pressed for whatever it led. The captain, lied to, lets the company by, so the aim past her is taken up
       // again at home, and the talk leads other words. He is told of the first job before it is claimed.
       if (n + 1 === 123) { await ask(JSON.stringify({ act: 'region__s1_job1_earned' })); }
