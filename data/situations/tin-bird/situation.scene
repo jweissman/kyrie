@@ -42,6 +42,8 @@ MAN: the man with the adze, whose house burned (nowhere)
 ---
 SCENE THE ASKING at home
 [as sound] [when it is new] *'There is a man on the road behind us,' says {asker}. 'I sold him a tin bird to hang over his hearth, the mark of a fire-office that had shut. His house burned on Sunday. In three hours he will be here, with an adze. He paid me ten coins. I have four.'*
+---
+SCENE THE ANSWER with asker
 * Add six coins to {asker}'s four [when nobody has answered; 10 minutes]
     *{asker} leaves the ten on a stone by the way, and scratches the shape of a bird round them.*
     (he is paid) (pay 6 gold) ({asker} is obliged to you) (the inns hear of bird paid)

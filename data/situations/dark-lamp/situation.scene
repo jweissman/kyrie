@@ -45,6 +45,8 @@ SCENE THE POST at green
 ---
 SCENE THE ASKING at home
 [as sound] [when it is new] *'My uncle is coming over the hill,' says {asker}. 'He sees nothing after sundown, and the lamp on the green has been out for years. He will be on the quarry path in four hours. I have his wicks. Hold the ladder for me.'*
+---
+SCENE THE ANSWER with asker
 * Go out and hold the ladder for {asker} [when nobody has answered; 30 minutes]
     *{asker} wipes the glass, sets the wick and lights it, and stays up the ladder a while longer than the work needs.*
     (the lamp is lit) ({asker} is obliged to you) (the inns hear of lamp lit)

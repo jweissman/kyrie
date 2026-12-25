@@ -280,7 +280,8 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
    cellar)`, with their people, calling, level, pronouns, temper and lines below; one who begins as someone's captive
    says whose (`held by Morrow`).
-6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`: the page stands while that is so. On a page: `*told lines*`, `[when …]` conditions,
+6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`: the page stands while that is so. `SCENE THE ANSWER with
+   hob`, at no place, stands where Hob is, or wherever he goes with the company. On a page: `*told lines*`, `[when …]` conditions,
    `NAME. speech`, `[teaches fact]`.
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
    `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A link changes nothing a
