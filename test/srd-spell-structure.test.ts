@@ -9,7 +9,7 @@ import type { Ability } from '../src/rules/catalog-schema';
 // at another level or in another
 // school than the SRD's stands at the SRD's level and in its school, where no draw a life begins with moves (both
 // levels the fourth or above, or a prayer's school, which no draw reads) and no creature casts it. What it does is
-// Orsino's still, effect for effect, until its own proof case converts it.
+// Orsino's still, effect for effect, until its own proof case converts it (or a slice of the rules does).
 const orsino = generated.abilities as unknown as Record<string, Ability>;
 const mended = Object.entries(Canon.abilities).filter(([, a]) => a.source?.orsino && a.source.notes?.includes('OR-9874'));
 const cast = new Set(Object.values(Canon.species).flatMap(s => s.abilities ?? []));
@@ -27,8 +27,9 @@ describe('the spells\' structure, as the SRD has it', () => {
   });
   it('leaves what each does Orsino\'s, and none a creature casts at another level', () => {
     for (const [id, a] of mended) {
-      // But Divine Power, whose doing is the SRD's too since OR-10411 (test/small/divine-power).
-      if (id !== 'divine_power') { expect([id, a.effects]).toEqual([id, orsino[id]!.effects]); }
+      // But the two whose doing is the SRD's too: Divine Power since OR-10411 (test/small/divine-power), and Protection
+      // from Fire, an absorption, since OR-11181 (test/small/pools).
+      if (!['divine_power', 'protection_from_fire'].includes(id)) { expect([id, a.effects]).toEqual([id, orsino[id]!.effects]); }
       if (a.spell!.level !== orsino[id]!.spell!.level) { expect([id, cast.has(id)]).toEqual([id, false]); }
     }
   });
