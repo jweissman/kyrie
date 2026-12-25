@@ -1086,6 +1086,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "crushing_bite",
         "call_the_pack",
         "flee"
       ],
@@ -1993,6 +1994,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "call_the_pack",
         "howl",
         "flee"
