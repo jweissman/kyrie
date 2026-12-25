@@ -12,7 +12,7 @@ import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from 
 import { KnownWays } from './known-ways';
 import { AimActing } from './aim-acting';
 import { AimAdvances } from './aim-advances';
-import { Outmatched } from './outmatched';
+import { type Help, Outmatched } from './outmatched';
 import { Guarded } from './guarded';
 import { Shut } from './shut';
 import { Unread } from './unread';
@@ -400,7 +400,7 @@ export class AimContinuity {
   private static early(campaign: CampaignView, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const help = at.world.help;
-    if (help) { return this.helped(campaign, at, help.who); }
+    if (help) { return this.helped(campaign, at, help); }
     if (!at.aside) { return undefined; }
     // What leads for its own sake stays; with nothing but the bare ways on, the way toward the nearest town, where the
     // notice or the next true lead is (the coordinator's call on OR-411: not to and fro outside; see besides).
@@ -409,12 +409,9 @@ export class AimContinuity {
   // The aim's next step is then the help: the way to whoever would go along, or the talk with them, drawn in the aim's
   // gold, and said (the owner's play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the
   // stair drawn plain, and its successor was nowhere; OR-7350).
-  private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
+  private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, help: Help):
     { acts: Promoted[]; continuance: Continuance } {
-    const said = Outmatched.beside(campaign, campaign.world.one('at', campaign.playerActor ?? 'party') ?? '')
-      ? `Before you go in alone, ${Outmatched.asked(campaign, who)}`
-      : `Your aim's fight is beyond ${Outmatched.alone(campaign) ? 'you alone' : 'the company as it is'}: `
-        + Outmatched.asked(campaign, who);
+    const said = Outmatched.need(campaign, help);
     const led = at.acts.find(a => a.why === 'help' || at.cands.some(c => c.choice === a.choice && c.whys.includes('help')));
     const cand = led ? undefined : at.cands.find(c => !c.held && !c.barred && c.whys.includes('help'));
     const step = led ? AimFriend.asking(led) : cand && Promotion.gild(cand);

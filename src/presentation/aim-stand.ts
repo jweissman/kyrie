@@ -1,4 +1,5 @@
 import type { AimLead } from './aim-lead';
+import type { Help } from './outmatched';
 import type { Stand } from './stand';
 import type { Stop } from './led-again';
 
@@ -10,7 +11,7 @@ export interface Standing {
   guard: { room: string; keeper: string; step?: boolean } | undefined; shut: string | undefined;
   far: string | undefined;
   spent: string | undefined; demand: { keepers: string[]; said?: string } | undefined; across: boolean; lies: boolean;
-  help: { who: string; at: string } | undefined;
+  help: Help | undefined;
   // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
   // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
   // braces: whether what is left of the site its step goes to or is in lies only past a fight the one who plays could

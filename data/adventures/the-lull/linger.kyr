@@ -83,7 +83,7 @@ Module lull "The Lull" {
   Passage tail_race "the tail-race" is tunnel between wheel_pit and gap taking 30 minutes.
   Passage gap_way "the Weaver's Gap" is crawl between weir and gap taking 20 minutes hidden until gap_known.
   Passage gap_out "the Gap, outward" is culvert between gap and sx_spring taking 40 minutes hidden until gap_known opening when folded() "The Gap goes in under the hill a little way, and stops at a face of wet rock. Water comes through it, and a draught, and the smell of wool. Whatever the Gap is, today it is not a way.".
-  Discovery gap_known "Under the Swallow, where the Idle goes into the hill, there is a way through: the Weaver's Gap, an old tail-race the river took, which comes out behind the Waiting Woman in Sixways. It goes through on the six days the Lull does not keep, and on its own day it is shut." {
+  Discovery gap_known "Under the Swallow, where the Idle goes into the hill, is the Weaver's Gap: an old tail-race the river took, which comes out behind the Waiting Woman in Sixways. It is open on the six days the Lull does not keep, and shut on its own." {
     Found by searching weir "Where the Idle goes down into the hill under the weir, a ledge goes in beside the water, and above the ledge somebody long ago cut steps.".
   }
   Relation sawValley(group).
@@ -129,7 +129,7 @@ Module lull "The Lull" {
     Says "'Ask the Old Shift,' they say, all at once, and laugh. Then the woman with the beans says: 'The Wroughts had the Mill, and the war wanted cloth, and they ran the looms seven days, and people died at them. And our grandparents stopped. Seven days they sat on the Tump and didn't go in. And on the seventh day they asked for it to be the holy day, and never another day.' 'Asked who?' says a child. 'Her,' says the woman, and nods at the starlings. 'Rhiannon. Her birds lull the living. Ask Tobias Lindsell, he tells it best.' 'He tells it longest,' says the man.".
     On discuss { Assert knows(actor, strike_told). }
   }
-  Discovery strike_told "Fifty-seven years ago in the Lull's count, when the Wroughts' mill ran its looms seven days a week for a war's cloth, the weavers struck. On the seventh day of the strike they climbed the Tump and asked Rhiannon that the valley might keep its holy day and never another, and it was so.".
+  Discovery strike_told "Fifty-seven years ago in the Lull's count, the Wroughts' mill ran its looms seven days a week for a war's cloth, and the weavers struck. On the seventh day they climbed the Tump and asked Rhiannon that the valley might keep its holy day and never another, and it was so.".
   Topic folk_ribbons with folk "Ask the people of Linger about the ribbons on the Tump" when lullOpen() once {
     Says "'One for every child born,' says the woman. 'Tied on the Lullday they come. You can count us on it.' She counts on her fingers. 'Two hundred and thirty-one born in the Lull. That's more than half of Linger, now.' A boy says, 'I'm at the bottom,' and is shushed. 'None of the Lull-born have ever seen a week,' says the man. 'They've only got Lulldays. They don't know any different.' 'Some of them want to,' says the woman, and the man says, 'Hush.'".
     On discuss { Assert knows(actor, club_rumour). }
