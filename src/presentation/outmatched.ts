@@ -19,8 +19,9 @@ import { Processes } from '../process';
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
 // the initial quest-giver could hint 'you need to get some friends'"). Its giver says so as it is given, pointing to
 // someone who could go with the company, where they are.
-// Someone to take along, and where they are; before: they stand by where one alone would go in.
-export interface Help { who: string; at: string; before?: true }
+// Someone to take along, and where they are; before: they stand by where one alone would go in; paid: they come for
+// coin.
+export interface Help { who: string; at: string; before?: true; paid?: true }
 export class Outmatched {
   static readonly beyond = new Set(['grave', 'deadly']);
   // The first band the aim names, or that stands where it names, which the company reckons beyond it; none for a
@@ -147,11 +148,11 @@ export class Outmatched {
   // Nor one whose hire the company cannot pay (OR-2430: a commoner mage outmatched in the barrow had been led to
   // Lambert at the stair, willing at a fee she had not got, and from the stair the help was not led, nothing having
   // changed, and the page led nothing at all).
-  static helper(campaign: CampaignView): { who: string; at: string } | undefined {
+  static helper(campaign: CampaignView): Help | undefined {
     const purse = PlayerView.observe(campaign).resources?.find(r => r.id === 'gold')?.amount ?? 0;
     for (const who of Companions.possible(campaign)) {
-      const at = CompanyRecall.where(campaign, who);
-      if (at && CharacterSheets.hire(campaign, who) <= purse) { return { who, at }; }
+      const at = CompanyRecall.where(campaign, who), hire = at ? CharacterSheets.hire(campaign, who) : 0;
+      if (at && hire <= purse) { return { who, at, ...hire > 0 ? { paid: true as const } : {} }; }
     }
     return undefined;
   }

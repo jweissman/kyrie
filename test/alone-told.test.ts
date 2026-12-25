@@ -24,6 +24,9 @@ describe('one who comes alone', () => {
       const hire = `At the inn at ${town.name}, ${town.traveller}, `;
       expect(ScreenModel.build(s.campaign).knowledge.find(k => k.text.startsWith(hire))?.kind).toBe('known');
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');
+      // Told as who, and where they are to be found, for the page to lead by, never in words alone (OR-11544).
+      expect(s.campaign.world.related('tellsWhere').map(r => r.args)).toEqual([['arrival__hire',
+        `region__${town.id}_traveller`, s.campaign.world.one('at', `region__${town.id}_innkeeper`)!]]);
       // Walked in from where the company begins, its keeper says so, until the one looking for work has been asked.
       const keeper = `region__${town.id}_innkeeper`, traveller = `${town.id}_traveller`;
       await GeneratedWorld.travel(s, s.campaign.world.one('at', keeper)!.replace(/^region__/, ''));

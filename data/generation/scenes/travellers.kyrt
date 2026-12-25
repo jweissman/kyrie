@@ -17,8 +17,10 @@ Module arrival "Why the company came" {
 --- alone
   Entity hire: fact {!hire}.
   Initially Assert established(hire). Initially Assert knows(party, hire).
+// The telling is a fact of who and where, so that the page can send the company to them (OR-11544).
 --- hiring
   Place inn "The inn" is room.
+  Initially Assert tellsWhere(hire, traveller, inn).
   Observe hiring at inn as feature when not willing(traveller, party) and not travelsWith(traveller, party) {!hiring}.
   Rule hire_taken when travelsWith(traveller, party) and not stale(hire) { Assert stale(hire). }
 --- end

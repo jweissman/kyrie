@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, Spatial, type Entity, type WorldDelta, Delta } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, Spatial, type Entity, type WorldDelta, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
@@ -244,7 +244,7 @@ export class CompanyRecall {
   static whereabouts(campaign: CampaignView, screen: Screen, id: string): string | undefined {
     if (EntityIndex.of(campaign.module.entities).byId.get(id)?.space) { return id; }
     if ([...screen.people, ...screen.things].some(t => t.id === id)) { return screen.place.id; }
-    return CompanyRecall.of(campaign).sawAt(id) ?? this.home(campaign, id);
+    return CompanyRecall.of(campaign).sawAt(id) ?? this.toldOf(campaign, id) ?? this.home(campaign, id);
   }
   // Never seen in this life, the company's own family where they keep: a son knows the inn his mother cooks at before
   // he sets out (the kin opening's way home to tell her had been lost with OR-880, test/honest-start; OR-951).
@@ -258,7 +258,15 @@ export class CompanyRecall {
     if (EntityIndex.of(campaign.module.entities).byId.get(id)?.space) { return id; }
     const actor = campaign.playerActor ?? 'party', at = CompanySenses.standing(campaign, [actor, id]);
     const here = [...at].find(([, who]) => who.includes(actor))?.[0];
-    return here && at.get(here)!.includes(id) ? here : CompanyRecall.of(campaign).sawAt(id) ?? this.home(campaign, id);
+    return here && at.get(here)!.includes(id) ? here
+      : CompanyRecall.of(campaign).sawAt(id) ?? this.toldOf(campaign, id) ?? this.home(campaign, id);
+  }
+  // Never seen, where the company was told they are to be found, by a fact it knows and that still holds (tellsWhere;
+  // OR-11544: Thea "at the inn at Streamhold, looking for work", known from the first page, and nothing led to her).
+  private static toldOf({ world: w, playerActor }: CampaignView, id: string): string | undefined {
+    if (!playerActor || !w.relates('tellsWhere')) { return undefined; }
+    return w.relatedTo('tellsWhere', id).find(({ args: [fact] }) =>
+      w.test(ModuleWriter.call('knows', playerActor, fact!)) && !w.test(ModuleWriter.call('stale', fact!)))?.args[2];
   }
   // A trader, or a thing for sale, where the company knows it to be (where), or, never seen, at the shop it keeps in a
   // town the company has been in: a town's shops are known by their signs (the herb-shop a door off the green, as the

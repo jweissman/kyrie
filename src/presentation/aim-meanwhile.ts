@@ -19,6 +19,9 @@ import { WayPast } from './way-past';
 // led toward it: s4's mage, the goblins in the adit beyond her, went forty moves about the woods by whatever was near,
 // the empty carts at Myriil's house held all the while and offered her third or fourth of the four. In turn:
 // - someone here who would come along, whom the company can pay: the hands;
+// - else someone it knows of who would, by having met them or been told of them (CompanyRecall.where), and can pay: the
+//   way to where they are, before any other aim (OR-11544: fourteen led lives of twenty set the undertaking they had
+//   chosen aside for other work with the one who was looking for work at the inn told to them from their first page);
 // - another aim held that has a step to take now (HeldLead.open): the seasoning, taken up in its place, the one that
 //   waits set aside and gone back to after (Pursuit.follow);
 // - a way on from here not yet taken, into no fight beyond the company (a fight it would likely win is the seasoning
@@ -41,6 +44,8 @@ export class AimMeanwhile {
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
     const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
+    const known = this.known(aim);
+    if (known) { return AimGrown.led(told.acts, known.step, `${said} ${known.said}`); }
     const other = HeldLead.instead(campaign, screen);
     if (other) {
       const rest = AimBesides.of(told.acts).filter(a => a.choice !== other.choice);
@@ -68,6 +73,22 @@ export class AimMeanwhile {
     const step = help?.at === screen.place.id ? open.find(c => !c.barred && !c.exit && c.subject === help!.who
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
     return step && { step, name: CompanySenses.label(campaign, help!.who) };
+  }
+  // Someone it knows of elsewhere, by the way to them, who and where said: the walk there, where the page offers it as
+  // one; else home, where they are in the first town; else the first step of the way there.
+  private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
+    const { campaign, screen } = aim, help = Outmatched.helper(campaign), here = screen.place.id;
+    if (!help || help.at === here) { return undefined; }
+    const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
+    const step = open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
+      ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
+      ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
+    const at = EntityIndex.of(campaign.module.entities).byId.get(help.at)?.name ?? help.at;
+    return step && { step, said: `${CompanySenses.label(campaign, help.who)}, at ${at}, ${
+      help.paid ? 'is looking for work' : 'might come along'}.` };
+  }
+  private static toward(aim: AimCase, open: Candidate[], first?: string): Candidate | undefined {
+    return first ? open.find(c => !!c.exit && aim.to(c) === first) : undefined;
   }
   // Out of the charnel passage the ossuary had been left, the way to it no row of the four, and the company led home.
   // None past one here that can be answered otherwise than by a fight, and is not yet: the man with the black candle.

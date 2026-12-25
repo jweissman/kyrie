@@ -27,6 +27,14 @@ const at = async (more = '') => {
   await t.play('To the barrow\'s mouth');
   return t;
 };
+// Someone at the inn looking for work, never met, and the telling of it.
+const told = `Place inn "the inn" is room within town at 0, 1 indoors.
+  Passage inn_door "the inn door" is door between yard and inn.
+  Person nell "Nell" at inn { Role "a soldier". Ancestry human. Calling warrior. Peaceable. }
+  Initially Assert willing(nell, party). Initially Set hire(nell) to 4.
+  Entity work: fact "At the inn, Nell, a soldier, is looking for work.".
+  Initially Assert established(work). Initially Assert knows(party, work). Initially Assert tellsWhere(work, nell, inn).`;
+const ask = 'Objective ask when not heard(party) toward smithy "Ask at {smithy}.".';
 const gold = (t: Tiny) => t.gold.map(a => a.label);
 describe('an aim beyond the company as it stands', () => {
   it('leads home to the town, where hands and work are to be looked for, and nowhere from the town', async () => {
@@ -50,11 +58,27 @@ describe('an aim beyond the company as it stands', () => {
     expect(gold(t)).toEqual(['Enter Holm']);
   }, 30000);
   it('leads to another aim held that has a step to take now, first of the four, and says so', async () => {
-    const t = await at('Objective ask when not heard(party) toward smithy "Ask at {smithy}.".');
+    const t = await at(ask);
     expect(t.glance.acts[0]?.label).toBe('Resolve to ask at the smithy');
     expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
     expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is other work in hand meanwhile.`);
     t.follow('ask');
     expect(gold(t)).toEqual(['Enter Holm']);
+  }, 30000);
+  // Told from the first who is looking for work and where (tellsWhere), the company is led to them before any other
+  // work (OR-11544): fourteen led lives of twenty had set the undertaking they had chosen aside instead.
+  it('leads to someone it was only told would come, before other work, and says who and where', async () => {
+    const t = await at(`${told} ${ask}`);
+    expect(gold(t)).toEqual(['Enter Holm']);
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} Nell, at the inn, is looking for work.`);
+    await t.play('To the yard');
+    expect(gold(t)).toEqual(['To the inn']);
+    await t.play('To the inn');
+    expect(gold(t)).toEqual(['Talk to Nell']);
+    expect(t.campaign.following).toEqual({ id: 't__delve', chosen: true });
+  }, 30000);
+  it('knows nowhere to look for them once what it was told is so no longer', async () => {
+    const t = await at(`${told} Initially Assert stale(work). ${ask}`);
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
   }, 30000);
 });
