@@ -11,7 +11,7 @@ OPEN. The gate-ward's door stands unlocked.
 Change pick "Pick the lock of the gate-ward's door" from locked to open needing lockwork.
 Change unlock "Unlock the gate-ward's door with Gault's key" from locked to open needing gate_key.
 ---
-EVENT door_relocks when hour(clock) == 8 and state(gate_door, open) and not takenDown(wray)
+EVENT door_relocks when hour(clock) == 8 and state(gate_door, open) and not takenDown(wray) and not at(party, gate_leads)
 (gate_door is locked)
 ---
 EVENT key_given when keyLifted(party) and at(gate_key, limbo) and memberOf(?m, party)
@@ -21,7 +21,12 @@ EVENT key_missed when keyLifted(party) and hour(clock) == 8 and not spread(key_m
 *By morning the whole of the Nine Wheels knows that the sergeant lost his key in the Nine Wheels, and has had the lock of the gate-ward's door changed, and is in a filthy temper.*
 (Assert spread(key_missed_fact).) (Retract lends(gault, gate_key, party).)
 ---
-EVENT gault_walks_down when gaultLets(party) and not at(party, gate_leads)
+// He sees them down, and locks up after them; but not where he has turned his back.
+EVENT gault_walks_down when gaultLets(party) and at(party, gate_road) and not riderPeaceBought(riders)
+*Gault walks you down and locks the door behind you.*
+(no longer gaultLets) (gate_door is locked)
+---
+EVENT gault_leave_ends when gaultLets(party) and not at(party, gate_leads) and (riderPeaceBought(riders) or not at(party, gate_road))
 (no longer gaultLets)
 ---
 // With the sergeant at your shoulder, the riders do not take it amiss that you stand at the rail.
@@ -43,10 +48,14 @@ EVENT corbin_buries when deadBody(?b) and at(?b, wades_acre) and not borne(?b) a
 *Dorcas Mudd, who has seen it from her jetty, tells the whole Wharf at the top of her voice: at the end of the day old Corbin found {?b} lying by the church door in his sacking, and stood over him a while with his pipe, and then buried him, properly, without being asked.*
 (Assert buried(?b).) (Assert at(?b, limbo).)
 ---
-// Whoever is left lying anywhere else, the reeve's men find in the morning.
-EVENT dead_found when deadBody(?b) and not buried(?b) and not borne(?b) and not inCart(?b) and state(rail, cut) and not releaseUnderway(wray) and hour(clock) >= 8 and hour(clock) < 20 and at(?b, ?p) and not inLiberty(?p) and not at(?b, limbo) and not at(?b, reeve_yard)
-*A constable's boy tells it in the Market, importantly: the reeve's men found {?b} in the morning where he had been left, and carried him up to the Guildhall yard under a sheet, to wait for the captain.*
-(Assert at(?b, reeve_yard).)
+// Whoever is left lying anywhere else, the reeve's men find by day, once the company is gone from there; but not on the
+// leads while the riders look the other way. However many they find, it is told once (OR-11581).
+EVENT dead_found when deadBody(?b) and not buried(?b) and not borne(?b) and not inCart(?b) and state(rail, cut) and not releaseUnderway(wray) and hour(clock) >= 8 and hour(clock) < 20 and at(?b, ?p) and not at(party, ?p) and not inLiberty(?p) and not at(?b, limbo) and not at(?b, reeve_yard) and not (at(?b, gate_leads) and riderPeaceBought(riders))
+(Assert at(?b, reeve_yard).) (Assert deadFound(wray).)
+---
+EVENT dead_found_told when deadFound(wray)
+*A constable's boy tells it in the Market, importantly: the reeve's men have found the dead where they were left, and carried them up to the Guildhall yard under a sheet, to wait for the captain.*
+(Retract deadFound(wray).)
 ---
 EVENT wat_coat_left when buriedByNight(wray) and homecomer(party) and not coatGiven(maudie)
 (Assert coatGiven(maudie).)
@@ -58,36 +67,36 @@ SITUATION acre-new-graves at wades_acre
 [id acre_new_graves] [when burialDated(wray) and dayN(wray) == buriedOn(wray) and hour(clock) < 12] *By the church door, three new graves, the turf laid back and trodden, with no stones yet.*
 [id acre_graves] [when burialDated(wray) and (dayN(wray) > buriedOn(wray) or hour(clock) >= 12) and not dark()] *By the church door, three new graves, the turf laid back, with no stones yet. Someone has put a tuft of wool on one, and a carter's whip on another, and on the third a pie.*
 ---
-EVENT dawn_reckoning when unlawfulDown() and hour(clock) >= 7 and hour(clock) < 9 and not reckoned(wray)
+EVENT dawn_reckoning when unlawfulDown() and hour(clock) >= 7 and hour(clock) < 9 and watch(clock) >= cutAt(wray) + 12 and not reckoned(wray)
 (Assert reckoned(wray).) (Assert reckoningDue(wray).)
 ---
 // In the Liberty, with the Abbess's word, the reeve cannot reach the one he would take.
-EVENT reckoned_sanctuary when reckoningDue(wray) and seenAtRail(party) and sanctuary(party) and at(party, ?p) and inLiberty(?p)
+EVENT reckoned_sanctuary when reckoningDue(wray) and sentFor() and sanctuary(party) and at(party, ?p) and inLiberty(?p)
 *The reeve's constable comes as far as the post at the foot of the drawbridge with a paper, and stops there, and reads it out to the Liberty at large, and goes back. Within the hour a letter crosses from the reeve to the Abbess. Within two, the Abbess has had it framed.*
 (Retract reckoningDue(wray).) (fledToLiberty)
 ---
-EVENT reckoned_seen when reckoningDue(wray) and seenAtRail(party) and not heldInCellar(party)
+EVENT reckoned_seen when reckoningDue(wray) and sentFor() and not heldInCellar(party)
 *At eight the reeve's constable comes for you, with two of the riders, and they are not rough about it, and they take you to the Guildhall cellar.*
 (Retract reckoningDue(wray).) (arrestedParty) (party to guild_cellar) (heldInCellar)
 ---
-EVENT reckoned_hal when reckoningDue(wray) and not seenAtRail(party) and halKept(hal) and halSat(party) and not halHurt(hal)
-*In the morning Hal Hulme goes to his father's court before it sits, and says in front of the constable and the clerk and the riders' sergeant that he cut the three down himself, in the night, alone. His father looks at him for a long time, and then has him taken to the cellar. Nobody in Wrayford believes it, and nobody says so.*
+EVENT reckoned_hal when reckoningDue(wray) and not sentFor() and halKept(hal) and halSat(party) and not halHurt(hal)
+*In the morning Hal Hulme goes to his father's court before it sits, and says in front of everyone that he cut the three down himself, in the night, alone. His father looks at him for a long time, and then has him taken to the cellar. Nobody in Wrayford believes it, and nobody says so.*
 (Retract reckoningDue(wray).) (Assert halTakesBlame(hal).) (Assert halAway(hal).) (hal to guild_cellar)
 ---
-EVENT reckoned_dorcas when reckoningDue(wray) and not kitTaken(kit) and not seenAtRail(party) and boatCrossed(wray) and not (halKept(hal) and halSat(party))
-*The reeve's men go to the ferry-stage, because everybody knows, and Dorcas Mudd stands on her jetty with her oar and tells them, for the whole Wharf to hear, that whatever was on the Wray between the stairs last night was hers by charter, and is landed now, in the Liberty, and if the reeve wants it he can apply to the Abbess. The constable writes it down. Then he goes and takes Kit Pardoe from the yards instead, because somebody has to be taken.*
+EVENT reckoned_dorcas when reckoningDue(wray) and not kitTaken(kit) and not sentFor() and boatCrossed(wray) and not (halKept(hal) and halSat(party))
+*The reeve's men go to the ferry-stage, because everybody knows, and Dorcas Mudd tells them from her jetty that whatever was on the Wray last night was hers by charter, and is landed now, in the Liberty, and the reeve can apply to the Abbess. The constable writes it down, and goes and takes Kit Pardoe from the yards instead, because somebody has to be taken.*
 (Retract reckoningDue(wray).) (Assert kitBlamed(kit).) (Assert kitTaken(kit).) (kit to guild_cellar)
 ---
 // With Wat's son already in the cellar, the reeve's men need look no further.
-EVENT reckoned_held when reckoningDue(wray) and kitTaken(kit) and not seenAtRail(party) and not (halKept(hal) and halSat(party))
+EVENT reckoned_held when reckoningDue(wray) and kitTaken(kit) and not sentFor() and not (halKept(hal) and halSat(party))
 *In the morning the reeve's men go down to the Guildhall cellar, where they have Kit Pardoe already, and write his name against the cutting-down as well, since it saves going anywhere else.*
 (Retract reckoningDue(wray).) (Assert kitBlamed(kit).)
 ---
-EVENT reckoned_kit when reckoningDue(wray) and not kitTaken(kit) and not seenAtRail(party) and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and not travelsWith(kit, party)
+EVENT reckoned_kit when reckoningDue(wray) and not kitTaken(kit) and not sentFor() and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and not travelsWith(kit, party)
 *In the morning the reeve's men take Kit Pardoe from the yards, because he is Wat's son and the city knows what it would have done in his place, and he does not deny it, which he could have, and goes with them to the cellar with his head up.*
 (Retract reckoningDue(wray).) (Assert kitBlamed(kit).) (Assert kitTaken(kit).) (kit to guild_cellar)
 ---
-EVENT reckoned_none when reckoningDue(wray) and not seenAtRail(party) and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and travelsWith(kit, party)
+EVENT reckoned_none when reckoningDue(wray) and not sentFor() and not boatCrossed(wray) and not (halKept(hal) and halSat(party)) and travelsWith(kit, party)
 *In the morning the reeve's men come to Wain Row looking for Kit Pardoe, and do not find him, and go away again, and the reeve writes in his book that persons unknown took down the dead.*
 (Retract reckoningDue(wray).) (Assert unknownHands(wray).)
 ---

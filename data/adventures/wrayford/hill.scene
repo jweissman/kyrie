@@ -28,7 +28,7 @@ EVENT hulme_home when (hour(clock) >= 17 or hour(clock) < 9) and not at(hulme, h
 ---
 SCENE hulme-why with hulme
 > [id hulme_why] [once] Ask the reeve why the dead must stay on the rail
-*'Because the captain comes at dusk on the third day,' says Simon Hulme, 'and asks one question: is Wrayford in rebellion. If she finds the city quiet and its ringleaders on the rail, she takes the toll money and goes home. If she finds it in rebellion, the lord's law is ten hanged for every rider hurt and the carters' row burned to the stones.' He says it as if he had said it many times, to himself. 'Three men on a rail, or thirty. I have kept this city twenty years.' His hand is flat on the desk. 'I did not hang them. I would have brought them to the lord's court. The riders carried a warrant I was not shown.'*
+*'Because the captain comes at dusk on the third day,' says Simon Hulme, 'and asks one question: is Wrayford in rebellion. If she finds the city quiet and its ringleaders on the rail, she takes the toll money and goes home. If she finds it in rebellion, the lord's law is ten hanged for every rider hurt and the carters' row burned to the stones. Three men on a rail, or thirty. I have kept this city twenty years. I did not hang them. I would have brought them to the lord's court. The riders carried a warrant I was not shown.'*
 (learn hulme_reasons)
 > [id answer_cut] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: cut them down, and let the captain find a city that buries its dead"
 *He shuts his eyes.*
@@ -40,7 +40,7 @@ SIMON (he says) (gently). No. Neither have I.
 *But he does not look away from you.*
 (hulmeAnswered) (Increase hulmeMoved(hulme) by 1.)
 > [id answer_liberty] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: give them to the Liberty, and let the Abbess's charity be the city's cover"
-*That makes him look up properly. 'The Liberty,' he says slowly. 'If the Abbess claimed them. If the Bench gave me leave, which they won't, for nothing. If the crossing were ruled lawful at the chain, so it's not a felon's goods going over the bridge.' He is counting on his fingers like a clerk. 'Then it's not the city releasing rebels. It's the Liberty taking up its dead, as it has the right, and the city standing aside, as it must.' He looks at you. 'Get me those three things, and I'll give them up before the captain's in sight.'*
+*That makes him look up properly. 'The Liberty,' he says slowly. 'If the Abbess claimed them. If the Bench gave me leave, which they won't, for nothing. If the crossing were ruled lawful at the chain, so it's not a felon's goods going over the bridge. Then it's not the city releasing rebels. It's the Liberty taking up its dead, as it has the right, and the city standing aside, as it must.' He looks at you. 'Get me those three things, and I'll give them up before the captain's in sight.'*
 (hulmeAnswered) (learn charity_path)
 > [id answer_hang] [once] [if hulmeAsked] [unless hulmeAnswered] "Tell him: then hang me beside him"
 *He flinches. It is the first thing that has touched him, and he cannot hide it. 'Don't,' he says. 'Don't say that to me.' He gets up and goes to the window and stands with his back to you for a long time. 'Get out,' he says at last, quite gently. 'Go home to your mother.'*
@@ -205,7 +205,7 @@ EVENT kit_sold_taken when kitSold(kit) and not at(kit, guild_cellar)
 ---
 SCENE gidley-flask with gidley
 > [id gidley_flask] [once] [when carries(actor, company_flask) and not audited(gidley)] Show Alderman Gidley the Company's oil flask from the ash of the toll-house
-*Gidley turns the flask over in his soft hands and sees the gold bridge stamped on it, and goes slowly purple. 'Ours,' he says. 'Our oil. In the toll-house.' He stands up. 'Pinch.' He rings a bell. 'If that man has been at the Company's takings,' and his voice shakes, 'then the Company has been robbed. Robbed! By its own servant!' He sends for Pinch's room to be opened. When the clerk comes back he is carrying the toll day-book, and Gidley reads three pages and closes it and puts it on the fire, and watches it burn, and turns to you with tears in his eyes. 'For the Company's good name,' he says. 'Pinch leaves Wrayford at dawn. Not a word of this, I beg of you.'*
+*Gidley sees the gold bridge stamped on the flask, and goes slowly purple. 'Ours,' he says. 'Our oil. In the toll-house.' He stands up. 'Pinch.' He rings a bell. 'If that man has been at the Company's takings,' and his voice shakes, 'then the Company has been robbed. Robbed! By its own servant!' He sends for Pinch's room to be opened. The clerk comes back with the toll day-book. Gidley reads three pages, and puts it on the fire, and turns to you with tears in his eyes. 'For the Company's good name,' he says. 'Pinch leaves Wrayford at dawn. Not a word of this, I beg of you.'*
 (Assert audited(gidley).) (Assert pinchDismissed(pinch).) (learn gidley_burned_book)
 ---
 EVENT daybook_burned when audited(gidley) and not carries(party, daybook)

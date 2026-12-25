@@ -33,7 +33,8 @@ SITUATION acre-scene at wades_acre
 ---
 PERSON corbin: Corbin, at wades_acre
 Role "the sexton of Saint Wade's, old as his spade". Ancestry human. Peaceable. Pronouns he. Manner acerbic.
-*Corbin sits on the Acre wall with a spade across his knees and the look of a man who has dug for this parish for fifty years and been told, this week, to stop.*
+Greets "Corbin sits on the Acre wall in his shirt, with wet clay on his spade. 'Not dead, are you,' he says. 'Mind the edges, then.'" when takenDown(wray) and state(graves, dug).
+*Corbin sits on the Acre wall with a spade across his knees and the look of a man who has dug for this parish for forty years and has, this week, stopped.*
 CORBIN. Not dead, are you. No business of mine, then.
 AGAIN:
 *Corbin has taken the spade off his knees and laid it on the wall beside him, where he can see it.*
@@ -52,7 +53,7 @@ EVENT corbin_wakes when hour(clock) >= 6 and hour(clock) < 22 and asleep(corbin)
 (Retract asleep(corbin).)
 ---
 SCENE corbin-strike-talk with corbin
-> [id corbin_strike_talk] [once] Ask Corbin why he will not dig
+> [id corbin_strike_talk] [once] [when stillHanging() and state(graves, marked)] Ask Corbin why he will not dig
 CORBIN (CONT'D). Forty years I've dug for Wrayford. Every one of them.
 *He points with his pipe at the stones.*
 CORBIN. There's not a soul in this Acre I didn't put there, bar the old ones. Wat Pardoe's father. Dunstan Fenner's mother. Joss Wilder's sister, when she was three.
@@ -61,7 +62,7 @@ CORBIN. I'll not dig a hole in this Acre while there's a Wrayford man hanging on
 *He looks at you.*
 CORBIN. Let them feel it. Let the Hill smell it.
 (learn corbin_strike)
-> [id corbin_terms_talk] [once] [if you know corbin_strike] Ask Corbin what would make him dig
+> [id corbin_terms_talk] [once] [if you know corbin_strike] [when stillHanging()] Ask Corbin what would make him dig
 *'When they're down.' He considers. 'Or,' and his face does something sour, 'or when that woman over the water asks me. Dorcas Mudd.' He takes his pipe out and looks into the bowl. 'She's not asked me for anything in forty years. She'll not start now.'*
 (corbinTerms)
 ---

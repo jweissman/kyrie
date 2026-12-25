@@ -4,7 +4,7 @@ title: The Third Night
 ---
 // ── The Market Cross ──────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION cross-scene at market_cross
-[id cross_scene] [when not dark() and not visitedBefore(market_cross)] *The Market is a sloping square with a stone cross in the middle where the hiring is done, the Guildhall along the top side with its clock and its arcade, and the Bridge Company's counting-house next to it, newly painted blue, with a bridge in gold over the door. The Mercer Steps go up behind to the Hill. Down Shambles Lane you can hear cattle, and smell them. On the Cross itself, on every post of the arcade, and on the counting-house door, the same printed sheet is pasted.*
+[id cross_scene] [when not dark() and not visitedBefore(market_cross)] *The Market is a sloping square with a stone cross in the middle where the hiring is done, the Guildhall along the top side with its clock and its arcade, and the Bridge Company's counting-house next to it, newly painted blue, with a bridge in gold over the door. The Mercer Steps go up behind to the Hill. Down Shambles Lane you can hear cattle, and smell them. On the Cross, and on every post and door, the same printed sheet is pasted.*
 [id cross_again] [when not dark() and visitedBefore(market_cross)] *The Market Cross: the Guildhall clock, the blue counting-house, the sheets on every post.*
 [id cross_night] [when dark()] *The Market at night: the Guildhall clock lit, and a watchman sitting on the steps of the Cross.*
 [id cross_market_day] [when not dark() and hour(clock) < 12 and (secondDay() or fifthDay())] *It is market day: farm carts, egg-women, a man selling eels live out of a barrel, and at the Cross the hiring, labourers standing with a tuft of wool or a whip in their hats for what they do.*
@@ -34,7 +34,7 @@ EVENT lumley_paints when hour(clock) >= 9 and hour(clock) < 18 and not at(lumley
 (lumley to guild_hall)
 ---
 THING portrait: the Company's portrait, at guild_hall
-SKETCHED. On the easel, the present Bench of the Bridge Company, five aldermen in blue gowns round a table with a model of the bridge on it, blocked in and half painted. It is extremely good. Alderman Gidley is in the middle, with one hand on the model bridge as if blessing it and the other, which the painter has not finished, very near the money-box.
+SKETCHED. On the easel, the present Bench of the Bridge Company, five aldermen in blue gowns round a table with a model of the bridge on it, blocked in and half painted. Alderman Gidley is in the middle, with one hand on the model bridge as if blessing it and the other, which the painter has not finished, very near the money-box.
 TRUE-LIKENESS. On the easel, the Bench of the Bridge Company, finished: five aldermen in blue gowns round the model bridge, each exactly himself, the soft hands, the good dinners, the small eyes and the large purses, and Gidley in the middle with one hand blessing the bridge and the other on the money-box, and on all their faces the same expression of men who have just been told something sad about other people.
 FLATTERING. On the easel, the Bench of the Bridge Company, finished: five noble aldermen, rather thinner than life, gazing into the distance over the model bridge with the look of men contemplating Sacrifice. The money-box has been painted out. There is a dove.
 CARRIED-OFF. The easel at the end of the row is empty.

@@ -34,6 +34,7 @@ the company is in the Acre: at(party, wades_acre)
 the graves are dug: state(graves, dug)
 all three have their graves: buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead)
 the dead were buried by night: buriedByNight(wray)
+Kit is held for the rail: kitBlamed(kit) and kitTaken(kit)
 Kit has told his plan: knows(party, kit_plan)
 the carters are out: cartersOut(carters)
 the carters are taken: cartersTaken(carters)
@@ -57,6 +58,7 @@ bear_them_over: You bear the dead of Wrayford to Saint Wade's Acre, over the wat
 set_them_down: Lay the dead by the church door in Saint Wade's Acre.; when the dead want burying and the company is in the Acre and one is borne; toward the wades acre
 graves_for_them: The dead lie in Saint Wade's Acre, and no graves are dug.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and not the graves are dug and nobody bears them; toward the wades acre
 lay_them_down: The graves are dug. Lay the dead in them.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and the graves are dug and not all three have their graves and nobody bears them; toward the wades acre
+free_kit: The reeve holds Kit Pardoe in the Guildhall cellar for the three you cut down. The decree hangs whoever touched them.; when Kit is held for the rail and not the captain has his answer; toward Simon Hulme
 kit_at_midnight: At midnight on the second night Kit Pardoe and the young carters mean to burn the Bridge Company's counting-house.; when Kit has told his plan and not the carters are out and not the carters are taken
 answer_the_captain: The lord's captain comes at dusk on the third day, to ask Wrayford one question: is it in rebellion?; when the captain's question is known and not the captain has his answer; toward the gate leads
 who_wrote_the_letter: Someone in Wrayford wrote to the riders at midnight, naming the road the carters took. The hand has not been matched.; when the letter is read and not the hand is matched; toward the quoin shop

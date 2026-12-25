@@ -29,7 +29,7 @@ Module wrayford "The Third Night" {
     Requires hamDriving(ham) and at(ham, under_arches).
     Time 3.
     On success { Retract at(actor, under_arches). Assert at(actor, tanyards). Assert knows(actor, ford_way). Assert hamGrateful(actor). }
-    Result "The old cow goes in first, and the rest after her, and you go in among them with your hand on a warm wet flank. She knows the way: halfway, where the water goes deep and quiet at Wade's Step and something under it rolls like a log, she turns upstream along the foot of the pier without being asked, and the herd turns after her like one animal. You come out among the tan-pits on the far side in a steam of cattle, and Ham Ostler laughs in the dark. 'Five shillings,' he says. 'Five shillings the Company'll not have. I'll stand you a drink at Michaelmas.'".
+    Result "The old cow goes in first, and the rest after her, and you go in among them with your hand on a warm wet flank. Halfway, where the water goes deep and quiet at Wade's Step and something under it rolls like a log, she turns upstream along the foot of the pier, and the herd turns after her. You come out among the tan-pits on the far side in a steam of cattle, and Ham Ostler laughs in the dark. 'Five shillings,' he says. 'Five shillings the Company'll not have. I'll stand you a drink at Michaelmas.'".
   }
   Discovery ferry_charter "Dorcas Mudd holds that by the ferrymen's charter, which is older than the bridge, whatever is on the Wray between the stairs is the ferry's until it is landed: not the lord's, not the city's, not the Liberty's.".
   Relation dorcasTerms(group). Relation corbinTerms(group).

@@ -96,7 +96,7 @@ Module wrayford "The Third Night" {
     Requires courtHours() and knows(actor, hide_brand).
     Time 2 minutes.
     On success { Assert hideJudged(wray). Assert hideFor(ham). Assert state(hide, awarded). Increase abbessRegard(abbess) by 1. Assert hamGrateful(actor). }
-    Result "You show her the curlew. The Abbess takes her spectacles off and looks at it for a long time, and then at the butcher, who is looking at the floor, and at the tanner, who is looking at the butcher. 'A beast that died in the pens before market,' she says, 'and was skinned, and sent over the bridge in the offal cart, and argued over by two men who both knew whose it was.' She puts her spectacles back on. 'The hide is Ham Ostler's, and the Liberty is obliged to whoever noticed.' She writes. 'That is the first sensible thing anyone has said to me this week.'".
+    Result "You show her the curlew. The Abbess takes her spectacles off and looks at it, and then at the butcher, who is looking at the floor. 'A beast that died in the pens before market,' she says, 'and was skinned, and sent over the bridge in the offal cart, and argued over by two men who both knew whose it was.' She puts her spectacles back on. 'The hide is Ham Ostler's, and the Liberty is obliged to whoever noticed.' She writes. 'That is the first sensible thing anyone has said to me this week.'".
   }
   Relation clouted(group). Relation margeryBought(group). Relation margerySettled(group).
   Discovery margery_fate "The bear, Margery, dances only for Robin Tull. If she will not dance, Sim Clout will sell her to the baiting at Harbury at Michaelmas.".
