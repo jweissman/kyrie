@@ -242,6 +242,14 @@ Feature: Incremental computation
       both ways, 33,132 calls and 7,185 proposals over asks-oracle's walks, none differing) and asks-oracle's 589 lines
       byte for byte
 
+  Scenario: Of a need unmet, only the part that is unmet is read
+    Spec: test/small/fewer-questions.test.ts
+    In: fewer questions, the same answers
+    Test: reads of what is unmet only the part that is, each part that shares nothing asked by itself
+    Sources: OR-11135 (favours-1224, 25 December): a room of the company's own had been asked after the place it stands
+      at, joined to it by nothing, and every move asked again of a company that keeps none. The golden walk's groundings
+      asked again 2,395 -> 2,362, held to the cold computation by test/reads-oracle and test/groundings-incremental
+
   @OR-9101
   Scenario: The lines perceived are found by the places the company stands at, not by asking each line
     Spec: test/small/fewer-questions.test.ts
