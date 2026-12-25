@@ -10,9 +10,12 @@ Module world_devotion "Shrines, offerings and the favour of the gods" {
   Entity faith_love: faith "love". Entity faith_magic: faith "magic". Entity faith_trickery: faith "trickery".
   Entity faith_darkness: faith "darkness". Entity faith_chaos: faith "chaos". Entity faith_poison: faith "poison".
   Goal false.
+  // Whether a shrine is where the company stands, asked first and from the shrines, which are few and stand still: a
+  // move to where there is none is no question to an offering.
+  Query byShrine(c: group) means shrineOf(?s, ?f) and at(?s, ?p) and at(c, ?p).
   Action make_offering(actor: group, altar: shrine, devotion: faith, recipient: member, site: place) "Leave an offering, and ask the god's favour for {recipient}" {
     Description "Once a day at each shrine. A good god's favour heals a little, another's hurts a little; either blesses the one it was asked for in their next ten turns of fighting.".
-    Requires able(actor) and at(actor, site) and at(altar, site) and shrineOf(altar, devotion)
+    Requires able(actor) and byShrine(actor) and at(actor, site) and at(altar, site) and shrineOf(altar, devotion)
       and memberOf(recipient, actor) and awake(recipient) and quantity(actor, gold) >= offering(altar)
       and not honored(actor, altar).
     Time 3.
@@ -24,7 +27,7 @@ Module world_devotion "Shrines, offerings and the favour of the gods" {
   // kin keep it, with no offering.
   Action keep_as_kin(actor: group, altar: shrine, devotion: faith, recipient: member, site: place) "Keep the observance at {altar} as one of its own, for {recipient}" {
     Description "The Hierophant's card: any shrine's observance, with no offering, once a day at each. The god's favour goes with the one it was asked for.".
-    Requires able(actor) and at(actor, site) and at(altar, site) and shrineOf(altar, devotion) and holding(actor, arcanum_hierophant)
+    Requires able(actor) and byShrine(actor) and at(actor, site) and at(altar, site) and shrineOf(altar, devotion) and holding(actor, arcanum_hierophant)
       and memberOf(recipient, actor) and awake(recipient) and not honored(actor, altar).
     Time 3.
     Resolve bless(altar, devotion, recipient).

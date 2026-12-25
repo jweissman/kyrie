@@ -26,9 +26,9 @@ const world = `
   Company party "You" of 1 at yard.
   Goal false.`;
 const call = ModuleWriter.call;
-// A condition without facing(?g), as each rule was asked before.
-const who: Record<string, string> = { faced: 'facing', waylaid: 'waylaying', implored: 'imploring' };
-const binds = (p: Predicate) => p.kind === 'call' && Object.values(who).includes(p.name);
+// A condition without facing(?g), nor whether any of its temper is there (facesOf), as each rule was asked before.
+const who: Record<string, string> = { faced: 'facing', facesOf: 'facing', waylaid: 'waylaying', implored: 'imploring' };
+const binds = (p: Predicate) => p.kind === 'call' && (p.name === 'facesOf' || Object.values(who).includes(p.name));
 const without = (p: Predicate): Predicate => p.kind !== 'and' ? p
   : binds(p.left) ? without(p.right) : binds(p.right) ? without(p.left)
       : { ...p, left: without(p.left), right: without(p.right) };
@@ -41,12 +41,12 @@ describe('a temperament\'s rules asked of whom the company faces (OR-9140)', () 
     const t = await Tiny.start(world, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
     const rules = (t.world.module.rules ?? []).filter(r => conjuncts(r.when).some(p => p.kind === 'call'
-      && who[p.name] !== undefined && !p.args.length));
+      && who[p.name] !== undefined && (!p.args.length || p.name === 'facesOf')));
     expect(rules.length).toBeGreaterThanOrEqual(9);
     for (const rule of rules) {
       const said = conjuncts(rule.when).map(p => p.kind === 'call' ? `${p.name}(${p.args.join(', ')})` : p.kind);
       expect({ rule: rule.id, first: said.slice(0, 2) }).toEqual({ rule: rule.id,
-        first: [said[0]!, `${who[said[0]!.replace('()', '')]}(?g)`] });
+        first: [said[0]!, `${who[said[0]!.replace(/\(.*\)/, '')]}(?g)`] });
     }
     const party = t.world.related('company')[0]!.args[0]!;
     const placed = (w: World, who: string, where: string) => w.apply([{ kind: 'retract', call: call('at', who,

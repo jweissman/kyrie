@@ -192,30 +192,28 @@ Module world_roles "What people are at heart" {
     Result "It is forty trips to the well. After the thirtieth, {townkeeper} holds the door for you.".
   }
   // What one calling notices under a town's roofs and no other does (OR-11385): a table, a thing wrong in whichever house
-  // it is, offered to a company with one of that calling in it at the first such house it comes to. The offer is the
-  // notice: a rule that spoke of it as the company came in took the place of what the keeper had to say, and broke off a
-  // wait. Whoever keeps the house, shown it, thinks the better of the company by as much as it takes to be warm to it,
+  // it is, offered to a company with one of that calling in it at any such house, until one of them has been shown it.
+  // The offer is the notice: a rule that spoke of it as the company came in took the place of what the keeper had to
+  // say, and broke off a wait; and one that only opened the offer was asked again at every move. Whoever keeps the house, shown it, thinks the better of the company by as much as it takes to be warm to it,
   // and gives what the house has to give: a night, better prices, bread.
-  Kind callingeye. Relation eyeOf(callingkind, callingeye, commontalk).
-  Relation eyeOpen(callingeye, group). Relation eyeUsed(callingeye, group).
+  Kind callingeye. Relation eyeOf(callingkind, callingeye, commontalk). Relation eyeUsed(callingeye, group).
   Entity eye_bar: callingeye "Show the rotten door-bar to". Initially Assert eyeOf(calling_warrior, eye_bar, inn_talk).
   Entity eye_lock: callingeye "Show the scratched lock to". Initially Assert eyeOf(calling_thief, eye_lock, inn_talk).
   Entity eye_jar: callingeye "Point out the wrong jar to". Initially Assert eyeOf(calling_mage, eye_jar, shop_talk).
   Entity eye_hides: callingeye "Point out the bad hides to". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
   Entity eye_lamp: callingeye "Trim the smoking lamp with". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
   Entity eye_hip: callingeye "Set right the hip of". Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk).
-  Query keepsHouseBy(c: group) means at(c, ?p) and at(?g, ?p) and hearsTalk(?g, ?t, ?talk).
-  Rule eye_opens when company(?c) and keepsHouseBy(?c) and at(?c, ?p) and at(?g, ?p) and hearsTalk(?g, ?t, ?talk)
-    and alert(?g) and not hostile(?g, ?c) and eyeOf(?k, ?e, ?talk) and memberOf(?m, ?c) and awake(?m)
-    and hasCalling(?m, ?k) and not eyeUsed(?e, ?c) {
-    Assert eyeUsed(?e, ?c). Assert eyeOpen(?e, ?g).
-  }
+  // Whether anybody who keeps such a house is by, asked first and from the keepers: a move to where there is none asks
+  // nothing more.
+  Query byKeeper(c: group) means hearsTalk(?g, ?t, ?talk) and at(?g, ?p) and at(c, ?p).
   Action show_wrong(actor: group, owneye: callingeye, townkeeper: group, site: place) "{owneye} {townkeeper}" {
     Speaker townkeeper.
     Time 10 minutes.
-    Requires able(actor) and company(actor) and at(actor, site) and at(townkeeper, site) and eyeOpen(owneye, townkeeper)
-      and able(townkeeper) and not hostile(townkeeper, actor).
-    On success { Retract eyeOpen(owneye, townkeeper). Assert acquainted(townkeeper, actor).
+    Requires able(actor) and company(actor) and byKeeper(actor) and at(actor, site) and at(townkeeper, site)
+      and alert(townkeeper) and hearsTalk(townkeeper, ?t, ?talk) and eyeOf(?k, owneye, ?talk)
+      and memberOf(?m, actor) and hasCalling(?m, ?k) and awake(?m) and not eyeUsed(owneye, actor)
+      and not hostile(townkeeper, actor).
+    On success { Assert eyeUsed(owneye, actor). Assert acquainted(townkeeper, actor).
       Increase standingWith(townkeeper, actor) by 3. If soured(townkeeper, actor), Assert sweetened(townkeeper, actor).
       If keepsInn(townkeeper), Assert onTheHouse(townkeeper, actor).
       If hearsTalk(townkeeper, ?t, shop_talk), Assert haggledWith(townkeeper, actor).

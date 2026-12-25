@@ -193,6 +193,13 @@ import kept from '../ratchets.json';
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
 // written back by hand). A need that stops settling what it settled is still caught: it is grounded whole again.
+// differ-1225 (OR-11380): what one calling notices in a house is an act and no rule, so the rules that hold are the
+// walk's 595 still, and fourteen rules more (a house cold to a company, an old acquaintance) are asked once each. Paid
+// for by what is asked first: a rule of one temper asks whether any of that temper is where the company stands
+// (facesOf), and not whether anybody of any is, so that a house of tame folk wakes none of the wild's: rules
+// 3,499 -> 3,360. An offering asks from the shrines whether one is by (byShrine), so that no move elsewhere is a
+// question to it: groundings 2,363 -> 2,341, giving nothing 1,906 -> 1,878; and a look down asks whether any way drops
+// from there, before every way of the place is grounded: whole 616 -> 600.
 describe('the rules and groundings asked again over the golden walk', () => {
   it('ask again no more than they did, and the same rules hold', async () => {
     ReadsCensus.install();

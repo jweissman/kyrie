@@ -21,10 +21,13 @@ class Guards {
   static conjuncts(p: Predicate): Predicate[] {
     return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
   }
-  // The guard of a rule: its first part, a query asked of nothing.
-  static guard(rule: WorldRule, queries: Map<string, Query>): Query | undefined {
+  // The guard of a rule: its first part, a query asked of nothing, or of a temper named (facesOf(temper_savage)); its
+  // body asked of that.
+  static guard(rule: WorldRule, queries: Map<string, Query>): Predicate | undefined {
     const first = this.conjuncts(rule.when)[0]!;
-    return first.kind === 'call' && !first.args.length ? queries.get(first.name) : undefined;
+    if (first.kind !== 'call' || (first.args.length && first.name !== 'facesOf')) { return undefined; }
+    const query = queries.get(first.name);
+    return query && this.asked(query, first, 0);
   }
   // The facts a condition is sure to ask, its queries read as their bodies (a query's parameters as what it is asked
   // of, its own variables renamed apart); what is asked under a negation, an or or a comparison is not among them.
@@ -65,7 +68,7 @@ class Guards {
     // A guard asks only facts and queries, joined: what it asks under a negation or an or would not be read so.
     const plain = (p: Predicate): boolean => p.kind === 'call' || (p.kind === 'and' && plain(p.left) && plain(p.right));
     const rest = this.conjuncts(rule.when).slice(1).reduce((a, b) => ({ kind: 'and' as const, left: a, right: b }));
-    return plain(guard.body) && this.within(this.atoms(guard.body, queries), this.atoms(rest, queries));
+    return plain(guard) && this.within(this.atoms(guard, queries), this.atoms(rest, queries));
   }
 }
 
@@ -73,10 +76,10 @@ describe('a rule asked first of a guard', () => {
   const modules = Guards.modules(), queries = new Map(modules.flatMap(m => m.queries).map(q => [q.name, q]));
   const guarded = modules.flatMap(m => m.rules ?? []).filter(r => Guards.guard(r, queries));
   it('asks nothing the rule does not: the guard holds wherever the rule does', () => {
-    // The temperaments' meeting the company (faced), an ambusher next door (waylaid), an owner's things carried
-    // (borrowed) and a company laden (burdened).
-    expect(guarded.map(r => r.id)).toEqual(expect.arrayContaining(['temper_warns', 'temper_bars', 'temper_betrayed',
-      'owner_objects', 'servant_tells', 'laden_felt']));
+    // The temperaments' meeting the company (faced, facesOf), an ambusher next door (waylaid), an owner's things
+    // carried (borrowed) and a company laden (burdened).
+    expect(guarded.map(r => r.id)).toEqual(expect.arrayContaining(['temper_warns', 'temper_bars', 'temper_springs',
+      'temper_betrayed', 'owner_objects', 'servant_tells', 'laden_felt']));
     expect(guarded.filter(r => !Guards.implied(r, queries)).map(r => r.id)).toEqual([]);
   });
   it('is found out where it asks more than the rule', () => {
