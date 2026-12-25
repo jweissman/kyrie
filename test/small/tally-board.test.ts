@@ -29,6 +29,15 @@ describe('the tally-board', () => {
     expect(offers.length).toBe(7);
     for (const o of offers) { expect(o).toMatch(/\d+ coin/); }
   });
+  // On s0 the first job was the bats in the light-box, whose way in is found only by searching (25 December).
+  it('sends nobody after a band whose way in is found only by searching', () => {
+    const [top, ...below] = T.layout.levels, vent = top!.rooms.map((r, i) => i === 1 ? { ...r, role: 'vent' } : r);
+    const beetles = { id: 'oak_beetles', name: 'the beetles', room: top!.rooms[2]!.id, level: 0, rank: 13 };
+    const slain = Array.from({ length: 20 }, (_, i) => TownTally.jobs({ ...T.town(`town${i}`),
+      layout: { ...T.layout, levels: [{ ...top!, rooms: vent }, ...below] }, bands: [...T.bands, beetles] }))
+      .flatMap(jobs => jobs.filter(j => j.kind === 'slay' && j.level === 0)).map(j => j.band!.name);
+    expect(new Set(slain)).toEqual(new Set(['the beetles']));
+  });
   it('recognizes a band already driven off and pays the posted price once', async () => {
     const key = Array.from({ length: 80 }, (_, i) => `s${i}`).find(k => TownTally.jobs(T.town(k))[0]!.kind === 'slay')!;
     const job = TownTally.jobs(T.town(key))[0]!;

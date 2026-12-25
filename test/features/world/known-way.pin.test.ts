@@ -39,6 +39,18 @@ describe('World › Known ground crossed in one act', () => {
     expect(t.where()).toBe('t__foot');
     expect(kyr).toContain('is tunnel between mouth and foot taking 10 minutes');
   });
+  // A delver got up at the stair's foot had shut the way out before the company leading him (25 December).
+  it('is open to a company that leads somebody along it', async () => {
+    const t = await walked();
+    const c = t.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+    const says = (kind: string, name: string, args: string[]) => ({ kind, call: { kind: 'call', name, args } });
+    c.commit(c.world.apply([says('retract', 'at', ['t__rats', 't__lair']), says('assert', 'at', ['t__rats', 't__foot'])]));
+    await t.perform('wait');
+    expect(through(t)).toBeUndefined();
+    c.commit(c.world.apply([says('assert', 'following', ['t__rats', 'party'])]));
+    await t.perform('wait');
+    expect(through(t)).toBeDefined();
+  });
   it('is shut, and says so, once a band that does not let the company be has come onto the way', async () => {
     const t = await walked();
     const c = t.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
