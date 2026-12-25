@@ -118,6 +118,8 @@
   display: none; }
 /* A risk said whole, or in the engine's few words where the row has no room for the whole (RowAside.Fitted). */
 .row-fitted:not([data-brief]) > .brief-said, .row-fitted[data-brief] > .whole { display: none; }
+/* A pixel over and under, so that its box holds the whole of its letters' own (FightFit had read them as cut). */
+.row-fitted { padding-block: 1px; }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > .led-mark { font: var(--t-aside); color: var(--ivory); }
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row > :is(.row-key, .row-opens) { flex: none; margin-left: auto;
   position: static; min-width: 0; padding: 0; border: 0; background: none; font: var(--t-key); color: var(--dim); opacity: .7; }

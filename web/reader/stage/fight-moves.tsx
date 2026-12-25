@@ -6,6 +6,7 @@ import { Words } from '../../../src/presentation/words';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { FightHand, type Hand, type HandPage } from '../../../src/frame/fight-hand';
+import { FightStakes } from '../../../src/presentation/fight-stakes';
 
 // What the one whose turn it is can do, as a few things to do and not every act the rules allow (the owner, 9
 // November: "something like eighteen action buttons"; Attack had opened a list of names). Across the foot: Attack, and
@@ -121,9 +122,9 @@ export class FightMoves {
         style={{ gridTemplateRows: `repeat(${room}, var(--choice-h))` }}>
         {paged.shown.map(([id, t]) => <ChoiceRow.Button key={id} className="move whom-row"
           data={{ action: 'whom', choice: t.id }} act={t.id} onClick={() => app.choose(t)}
-          label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.stake ?? t.note?.split(' · ')[0] ?? '')} />)}
+          label={Typography.curl(Words.upper(FightMoves.whom(t)))} aside={Typography.curl(t.stake ?? (FightMoves.ahead(t) || t.note?.split(' · ')[0] || ''))} />)}
       </div>
-      <div className="hand-detail" aria-live="polite">
+      <div className="hand-detail" aria-live="polite" data-empty={room - paged.shown.length}>
         {/* No question said over the targets (the owner's playtest, 5 December: "who do you strike?" is implicit from
             the structure of the form, and pushed the rows down): Not now alone, in the region kept for it. */}
         <div className="aiming" role="status" aria-label={`${Words.upper(FightMoves.verb(aiming.choice))}: whom?`}>
@@ -155,7 +156,7 @@ export class FightMoves {
           : <ChoiceRow.Button key={c.id} className={`move${c.disabled ? ' unusable' : ''}`}
             data={{ action: 'move', choice: c.id, disabled: c.disabled ? 'true' : undefined }} act={c.disabled ? undefined : c.id}
             onClick={() => take(c)} label={Typography.curl(Words.shown(c.label))} glyph={c.emblem}
-            {...c.disabled ? { aside: Typography.curl(c.disabled) } : {}} events={note(c)} />)}
+            {...c.disabled ? { aside: Typography.curl(c.disabled) } : FightMoves.stake(c)} events={note(c)} />)}
       </div>
       <div className="hand-detail" aria-live="polite">
         <div className="aiming kind-ways">
@@ -189,9 +190,14 @@ export class FightMoves {
   private static attack(c: Choice): string {
     return Words.shown(c.label).replace(/^Strike/, 'Attack') || 'Attack';
   }
+  // What a row says of itself at its right: what it does to a heavy blow gathered; else, aimed at one alone, how likely
+  // it lands and what it then costs them (OR-11182), in few words where there is no room for both.
   private static stake(c: Choice): { aside?: string; brief?: string } {
-    return c.stake ? { aside: Typography.curl(c.stake), ...c.stakeBrief ? { brief: c.stakeBrief } : {} } : {};
+    if (c.stake) { return { aside: Typography.curl(c.stake), ...c.stakeBrief ? { brief: c.stakeBrief } : {} }; }
+    const said = FightMoves.ahead(c);
+    return said ? { aside: Typography.curl(said), ...c.odds && c.harm ? { brief: `for ${c.harm}` } : {} } : {};
   }
+  private static ahead(c: Choice): string { return FightStakes.noted(c).filter(Boolean).join(', '); }
   private static verb(c: Choice): string { return Words.shown(c.label).replace(/^Strike/, 'Attack').toLowerCase(); }
   // Something to do: at once when it is done to nobody or to one alone, the kind it was chosen from put away; else
   // aimed on the field, the kind kept open beneath the aim, for Not now to come back to (OR-1561).

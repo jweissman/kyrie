@@ -223,11 +223,31 @@ export class FightStage {
         aria-current={a.acting || undefined}>
         <FightStage.Face fighter={a} />
         <span className="who"><b>{Typography.curl(Words.short(a.name))}</b>
-          <span className={`of${down ? '' : ' points'}`}>{a.yielded ? 'yields' : down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
-        <span className="hp" aria-hidden="true"><i style={{ width: `${down || !a.maxHp ? 0 : (a.hp / a.maxHp) * 100}%` }} /></span>
+          <span className={`of${down ? '' : ' points'}`}>{a.yielded ? 'yields' : down ? 'down'
+            : `${a.hp}/${a.maxHp}${a.temporary ? ` and ${a.temporary}` : ''}`}</span></span>
+        <FightStage.Bars fighter={a} full={down || !a.maxHp ? 0 : (a.hp / a.maxHp) * 100} />
+        <FightStage.Shield fighter={a} />
         <FightPlay.Cost beat={beat} id={a.id} />
       </li>;
     })}</ul>;
+  }
+  // How much is left of someone, and before it what stands to be spent first, each a bar of its own beside it on the one
+  // scale (Pools, OR-11149; the owner, 24 December: "a very visible shield that absorbs damage … carefully
+  // differentiate temp hp from barrier"): a barrier over the hit points' bar, temporary hit points under it. They
+  // stand in the line's own margins, so that nothing moves as one comes or goes.
+  static Bars({ fighter: f, full }: { fighter: CombatantRow; full: number }) {
+    const wide = (n: number) => ({ width: `${Math.min(100, (n / Math.max(1, f.maxHp)) * 100)}%` });
+    return <span className="hp" aria-hidden="true"><i style={{ width: `${full}%` }} />
+      {!!f.barrier && <span className="pool barrier" style={wide(f.barrier)} />}
+      {!!f.temporary && <span className="pool temporary" style={wide(f.temporary)} />}</span>;
+  }
+  // A barrier as a shield over the foot of whoever's picture it is, what it will still take on it. Met by a blow, or put
+  // up, it starts once (keyed by its number: fight.css), and no colour changes.
+  static Shield({ fighter: f }: { fighter: CombatantRow }) {
+    if (!f.barrier) { return null; }
+    return <span className="shield" key={f.barrier} role="img" aria-label={`a guard for ${f.barrier}`} data-region="barrier">
+      <svg viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1.2 22.4 4.6v9.2c0 6.6-4.4 10.6-10.4 13-6-2.4-10.4-6.4-10.4-13V4.6Z" /></svg>
+      <b>{f.barrier}</b></span>;
   }
   // The telling in the field: how the fight began, the reckoning whole (never a box cut short), what the company's lore
   // tells, then the rounds as one log in the Spectrum's grammar (RoundsTold: each round said where it begins, what
@@ -329,11 +349,13 @@ export class FightStage {
     const last = combat.exchanges.at(-1), ours = new Set(combat.allies.map(a => a.id));
     return last?.struck?.some(x => x.heavy && ours.has(x.id)) ? `shake:${combat.turn}:${last.n}` : undefined;
   }
-  // What a foe means to do this round, at whom first: "→ Ama · strike with the javelin".
-  static Intent({ intent }: { intent: string }) {
+  // What a foe means to do this round: at whom, what it costs them where it lands, then with what: "→ Ama, for 1 to 6 ·
+  // strike with the javelin" (OR-11182).
+  static Intent({ intent, harm }: { intent: string; harm?: string | undefined }) {
     const [what, at] = intent.split(' → ');
     return <p className="intent">{at && <span className="at">→ {Typography.curl(at)}</span>}
-      <span className="what">{at ? ' · ' : ''}{Typography.curl(what!.toLowerCase())}</span></p>;
+      {harm && <span className="harm">{at && ', '}<span className="for">for </span>{harm}</span>}
+      <span className="what">{at || harm ? ' · ' : ''}{Typography.curl(what!.toLowerCase())}</span></p>;
   }
   // A foe by how it looks, never its hit points (the owner, 7 November: what one can see, not what one counts): its
   // hurt in words and a bar of four bands; in the dark only whether it stands.
@@ -362,19 +384,21 @@ export class FightStage {
         {/* How hurt, on the name's own line at its right (OR-1133: read at a glance, before the card is read). */}
         {/* Called by its kind ("The beetle"); told apart ("Beetle 2") only while whom to strike is asked (the owner, 4
             December), as the hand's targets are. */}
-        <p className="n"><b>{Typography.curl(Words.upper(target && f.told ? f.told : f.name))}</b>
-          <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>
+        <p className="n"><span className="named"><b>{Typography.curl(Words.upper(target && f.told ? f.told : f.name))}</b>
           {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed),
-              a word of the name's line: never pinned over the plate or the card's words (OR-7360). */}
-          {target && FightStage.chance(target) && <span className="chance">Hits {FightStage.chance(target)}</span>}</p>
-        <span className="hp" aria-hidden="true"><i style={{ width: `${band}%` }} /></span>
+              a word of the name's line: never pinned over the plate or the card's words (OR-7360). And what it then
+              costs them, before it is chosen (OR-11182): the name gives way to it, never the bar, which had looked
+              hurt as whom to strike was asked. */}
+          {target && <FightStage.Chance target={target} />}</span>
+          <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span></p>
+        <FightStage.Bars fighter={f} full={band} /><FightStage.Shield fighter={f} />
         {!foe && <p className="of">{f.hp} of {f.maxHp}</p>}
         <p className="tags"><span className="parts">{FightStage.parts(f).map(([key, part]) =>
           <span key={key} className="part" data-part={key}>
             <span className="sep" aria-hidden="true"> · </span>{part}</span>)}</span></p>
         {/* A foe's intent keeps its line when it has none (after it has acted, or fallen): the card had shrunk under the
             hand as it struck (CN-06: no reflow). */}
-        {foe && (!f.down && f.intent ? <FightStage.Intent intent={f.intent} />
+        {foe && (!f.down && f.intent ? <FightStage.Intent intent={f.intent} harm={f.harm} />
           : <p className="intent-held" aria-hidden="true">{'\u00a0'}</p>)}
         {/* What a foe shrugs off or fears is said against each blow aimed at it, in the row that chooses it (resists,
             vulnerable), and by the company's lore at the fight's start: not on its card, whose size is the company's
@@ -391,10 +415,13 @@ export class FightStage {
     return <button type="button" className="quiet-word fight-log-toggle" data-action="fight-log" aria-pressed={log}
       onClick={() => show(!log)}>{words}</button>;
   }
-  // A target's chance of being struck, as its note leads with it ("3 in 5", "almost always"), else none.
-  static chance(target: Choice): string | undefined {
-    const first = target.note?.split(' · ')[0] ?? '';
-    return /\bin \d+$|^almost /.test(first) ? Typography.curl(first) : undefined;
+  // A target's chance of being struck and what it then costs them, the engine's words (Choice.odds, Choice.harm): "Hits 3
+  // in 5, for 2 to 9"; of what needs no roll to land, its harm alone. On a narrow card (fight.css) the chance alone,
+  // the harm on the target's row.
+  static Chance({ target: { odds, harm } }: { target: Pick<Choice, 'odds' | 'harm'> }) {
+    if (!odds && !harm) { return null; }
+    return <span className="chance">{odds ? <>Hits {Typography.curl(odds)}{harm && <span className="costs">, for {harm}</span>}</>
+      : `For ${harm!}`}</span>;
   }
   // How full a foe's bar is drawn: by its hurt, not its count.
   static band(f: CombatantRow, dark?: boolean): number {

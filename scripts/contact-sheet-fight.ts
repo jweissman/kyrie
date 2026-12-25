@@ -57,12 +57,32 @@ export class SheetFight {
           + `${faults.length} faults`
           + faults.map(f => `\n  ${f}`).join(''));
       });
-      if (!zx) { await SheetFight.answer(page, d, cam); }
+      if (!zx) { await SheetFight.ahead(page, d, cam, foes); await SheetFight.answer(page, d, cam); }
       // KYRIE_FIGHT_BLOWS=1: the fight fought on by the company's own tactics (T), its first blows told and then its
       // end, the way on under it (OR-8004: on a phone the newest lines and the end had been drawn twice in one view).
       if (process.env.KYRIE_FIGHT_BLOWS && !zx) { await SheetFight.blows(page, d, cam); }
       await page.close();
     }
+  }
+  static async fits(page: Page, what: string): Promise<void> {
+    const faults = await FightFit.faults(page, false);
+    console.log(`FIT ${what}: ${faults.length} faults${faults.map(f => `\n  ${f}`).join('')}`);
+  }
+  // What a blow will cost whom it is aimed at, said before it is chosen (OR-11182); and a guard put up, its shield and
+  // its bar on whoever holds it as the next of the company chooses, or as the round is played (OR-11149).
+  // One foe alone is not asked about: the row says it all already.
+  static async ahead(page: Page, d: MonoDriver, cam: SheetCamera, foes: number): Promise<void> {
+    if (foes > 1) {
+      await cam.step('aim', 'Whom to strike, how likely, and what it will cost them', async () => {
+        await page.locator('.fight .hand-menu [data-action="attack"]').first().click();
+        await page.waitForSelector('.fight .whom-row', { timeout: 3000 }); await SheetFight.fits(page, 'aim');
+      });
+      await d.key('Escape');
+    }
+    await cam.step('guard', 'A guard put up', async () => {
+      await d.act('ability:defend');
+      await page.waitForSelector('.fight .shield', { timeout: 5000 }); await SheetFight.fits(page, 'guard');
+    });
   }
   // The turn a heavy blow is gathered against, what answers it among the hand's rows with its stake (HeavyBlow,
   // OR-3304): come to by the company's own tactics, a turn at a time.
@@ -71,8 +91,7 @@ export class SheetFight {
       const risen = page.locator('.fight .hand-menu > *', { hasText: /turns its .* aside/ });
       for (let i = 0; i < 24 && !await risen.count(); i++) { await d.key('t'); await page.waitForTimeout(300); }
       await risen.first().waitFor({ timeout: 1000 }); await page.waitForTimeout(600);
-      const faults = await FightFit.faults(page, false);
-      console.log(`FIT answer: ${faults.length} faults${faults.map(f => `\n  ${f}`).join('')}`);
+      await SheetFight.fits(page, 'answer');
     });
   }
   // The blows and the end, each shot, and every told line standing in the window more than once said (OR-8004).
@@ -83,8 +102,7 @@ export class SheetFight {
         console.log(`TWICE blow${n}: ${(await SheetFight.twice(page)).join(' | ') || 'none'}`);
         // Measured as the first is (FightFit), with the newest lines told: on a phone a long exchange (the banshees'
         // first round, five lines) had filled the turn's region under the telling's heading, the heading over them.
-        const faults = await FightFit.faults(page, false);
-        console.log(`FIT blow${n}: ${faults.length} faults${faults.map(f => `\n  ${f}`).join('')}`);
+        await SheetFight.fits(page, `blow${n}`);
       });
     }
     await cam.step('end', 'The fight fought to its end, the way on under it', async () => {
