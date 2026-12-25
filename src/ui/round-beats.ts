@@ -5,7 +5,7 @@ import { Words } from '../presentation/words';
 export interface FightSeen { seen: number; hp: Readonly<Record<string, number>> }
 type Exchange = CombatScreen['exchanges'][number];
 // One beat of a round: an exchange, and how everyone stands once it has fallen.
-export interface Beat extends Pick<Exchange, 'n' | 'actor' | 'struck' | 'missed'> {
+export interface Beat extends Pick<Exchange, 'n' | 'actor' | 'struck' | 'missed' | 'stands'> {
   hp: Readonly<Record<string, number>>;
 }
 
@@ -20,14 +20,15 @@ export class RoundBeats {
     const hp: Record<string, number> = Object.fromEntries([...combat.foes, ...combat.allies]
       .map(f => [f.id, since.hp[f.id] ?? f.hp]));
     return combat.exchanges.filter(e => e.n >= since.seen && (e.actor ?? e.struck?.length ?? e.missed?.length))
-      .map(({ n, actor, struck, missed }) => {
+      .map(({ n, actor, struck, missed, stands }) => {
         for (const s of struck ?? []) { hp[s.id] = s.felled ? 0 : Math.max(1, (hp[s.id] ?? 0) - s.amount); }
         return { n, ...actor ? { actor } : {}, ...struck ? { struck } : {}, ...missed ? { missed } : {},
-          hp: { ...hp } };
+          ...stands ? { stands } : {}, hp: { ...hp } };
       });
   }
-  // The fight's screen as it stood at a beat: told so far and no further, each bar where the blow left it, the one who
-  // acted acting; how it ended, what is coming and whose turn follows are not said before their time.
+  // The fight's screen as it stood at a beat: told so far and no further, each bar where the blow left it, what stood
+  // before it then (a guard up, and what is left of it), the one who acted acting; how it ended, what is coming and
+  // whose turn follows are not said before their time.
   static at(combat: CombatScreen, beat: Beat): CombatScreen {
     const row = RoundBeats.row.bind(RoundBeats, beat);
     return { ...RoundBeats.without(combat, ['after', 'cost', 'coming', 'grind', 'halted']), outcome: null,
@@ -36,7 +37,8 @@ export class RoundBeats {
   }
   private static row(beat: Beat, f: CombatantRow): CombatantRow {
     const hp = beat.hp[f.id] ?? f.hp;
-    return { ...RoundBeats.without(f, ['yielded', 'intent']), hp, down: hp <= 0, acting: f.id === beat.actor };
+    return { ...RoundBeats.without(f, ['yielded', 'intent', 'harm', 'barrier', 'temporary']), ...beat.stands?.[f.id],
+      hp, down: hp <= 0, acting: f.id === beat.actor };
   }
   // What is not said yet, left out.
   private static without<T extends object, K extends keyof T>(from: T, names: readonly K[]): Omit<T, K> {

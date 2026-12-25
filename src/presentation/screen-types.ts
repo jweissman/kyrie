@@ -8,6 +8,7 @@ import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
+import type { Stands } from '../rules/pools';
 import type { CastSaid } from './spell-words';
 
 // Renderer-independent game screen contract. Every executable leaf carries a PlayerView command id; the client
@@ -497,30 +498,32 @@ export interface CombatScreen {
   // the start of the fight, with its round and who acted.
   // struck: each fighter its blows hurt, by how much; heavy where it took a quarter of their health or more, or felled
   // them (the engine's: a client's juice reads it, never the words: OR-3052), felled where it put them down; missed:
-  // whom its attacks missed (a client's sound of a miss: SoundCues).
+  // whom its attacks missed (a client's sound of a miss: SoundCues). stands: what stood before anyone's hit points
+  // once it had fallen, by fighter (PoolsSeen).
   log: string[]; exchanges: { n: number; text: string; detail: string; round: number; actor?: string; cause?: string;
     effect?: string; bark?: string; struck?: { id: string; amount: number; heavy?: boolean; felled?: boolean }[];
-    missed?: string[] }[];
+    missed?: string[]; stands?: Record<string, Stands> }[];
   // A fight that has ended: how it ended, and what was gained by it, held on its page until the player goes on.
   after?: string[];
   // And what it cost each of the company, from the fight's own record (FightChange): how they stand, the harm taken
   // and the mending had, every client drawing these words (OR-10181).
   cost?: string[];
 }
-export interface CombatantRow {
+export interface CombatantRow extends Stands {
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;
   // told: how it is told apart from others called alike ("Beetle 2"), said only while a target is chosen
   // (CombatModel.told).
   told?: string; slots?: number[]; maxSlots?: number[];
   // What stands before its hit points, each its own number and none of it counted in hp (Pools): the barrier a guard
-  // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last.
-  barrier?: number; temporary?: number;
+  // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last
+  // (Stands' barrier and temporary).
   // Conditions by name: those that hurt, and those that help (a guard, a blessing).
   statuses: string[]; boons?: string[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).
   yielded?: true;
-  // For a foe: what it means to do this round, and the damage it shrugs off or fears.
-  intent?: string; defenses?: string;
+  // For a foe: what it means to do this round, and what that will cost whom it is meant for where it lands, in words
+  // ("1 to 6": FightStakes.harm); and the damage it shrugs off or fears.
+  intent?: string; harm?: string; defenses?: string;
   // For a member of the company: their portrait, as on their page (see MemberRow).
   face?: Face;
 }
