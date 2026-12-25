@@ -288,7 +288,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    lint names a page a choice may leave shut and the fact it lacks. A link to a page with no `when` opens it. A bracket
    may put someone in harm's way, the player choosing whom: `whoever goes first risks a knock in the dark: 1d4 unless a dexterity save
    against 11`. Acts in parentheses are glossary phrases or Mercy phrases from `data/rules/scene.mercy`: `(Wenna joins
-   you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`.
+   you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`. A choice is named by its label, so other words make it another act:
+   one that something reads (`done(<act>)`) says its own name, `[id slip_out; once; …]`, and is refused until it does.
+   A difficulty has one number, said once or said the same each time.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.
 9. **Talk pages**: `SCENE cavel-rubbing with cavel`, then topics as `> [once] Ask Brother Cavel what the rubbing came
    off`, speech below, and `(learn bell_borrowing)` to teach (`data/goings-on/factors/cavel.scene`). A question that is

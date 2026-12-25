@@ -1,5 +1,6 @@
 import { ModuleWriter } from './module-writer';
 import { SceneActs, type Lowered, type SceneWhere } from './scene-acts';
+import type { SceneActNames } from './scene-act-names';
 import { StatementsInPlace } from './statements-in-place';
 import { SceneConditions } from './scene-conditions';
 import { PersonFields } from './person-fields';
@@ -31,6 +32,8 @@ export interface PageWhere extends SceneWhere {
   order?: string[];
   // Each page's condition, as its head says it, where it does; and the pages a choice may leave shut (SceneLinks).
   heads?: Map<string, string>; shut: ShutPage[];
+  // What its choices are called where the script gives them no name.
+  acts: SceneActNames;
   // The script's counters (front matter `carries: 3 matches`), by the thing counted (match).
   counters?: Map<string, { measure: string; count: number }>;
   counts: { inline: number };

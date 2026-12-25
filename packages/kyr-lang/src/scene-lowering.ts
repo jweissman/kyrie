@@ -9,6 +9,7 @@ import { SceneDeclarations } from './scene-declarations';
 import { sections, type Beat, type Seam, type SceneFile, type ScenePage } from './scene-types';
 import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
+import { SceneActNames } from './scene-act-names';
 import { SceneOptions } from './scene-options';
 import { SceneLinks, type ShutPage } from './scene-links';
 import { SceneGlossary } from './scene-glossary';
@@ -69,7 +70,7 @@ export class SceneLowering {
     : SceneLowered {
     const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file))), names = SceneNames.of(files, kyr);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
-    const shut: ShutPage[] = [];
+    const shut: ShutPage[] = [], acts = new SceneActNames(files);
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
       fences: 0, fenceLines: 0, inline: 0, pages: {} };
@@ -78,7 +79,7 @@ export class SceneLowering {
       const pages = f.pages.filter(p => !sections.includes(p.kind)), glossary = SceneGlossary.of(f);
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
         from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)),
-        heads: SceneLinks.heads(pages), shut,
+        heads: SceneLinks.heads(pages), shut, acts,
         counters: SceneCounters.of(f.front, declared) };
       // `gear: …`: the company's gear taken from it at the start, laid where the opening's manifest holds it, by the
       // opening's own slot ({held}: StockOpenings.write).
@@ -134,7 +135,7 @@ export class SceneLowering {
       SceneMap.keep(lowered.kyr, f.file, lowered.map, texts[i]!.text);
       return lowered;
     });
-    this.linked(files);
+    this.linked(files); acts.read([...texts.map(t => t.text), ...kyr]);
     return { modules, seams, counts, shut, origins };
   }
   // What a front matter says wrongly of its brick or its sockets, said at the line that says it.

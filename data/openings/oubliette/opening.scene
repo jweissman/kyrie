@@ -825,7 +825,7 @@ SCENE THE WHEEL-PIT at wheelpit
     WENNA (through the grating). Go and lie on the straw, till you're whole.
 * when you carry the toll-silver and Wenna is with you and Aled is still alive and not Aled is free and Morrow holds the mill:
     WENNA. Give him it, if it keeps Father off the wheel.
-* Slip out by the wheel-slot to the ford [once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13, or 8 when the wheel turns; 10 minutes; cost: Whoever is still roped hangs at noon.]
+* Slip out by the wheel-slot to the ford [id slip_out_by_the_wheel_slot_to_the_ford; once; when your gear is back and Morrow holds the mill and Morrow has not seen you on the wheel; stealth against the slip 13, or 8 when the wheel turns; 10 minutes; cost: Whoever is still roped hangs at noon.]
     success: *Under the wheel, down the race. Overhead Morrow whistles at his noose.* (you are on the road below the mill) -> back
     failure: *A paddle groans. Morrow looks down.* (you are pitched into the ford) -> back
         MORROW. Rats in my wheel!
@@ -876,7 +876,7 @@ SCENE THE YARD at yard
     ALED. Get off my mill, Morrow.
 // While he is down in the cellar nobody keeps the gate, unless the bell has woken his six: past the barn is still a roll
 // (DR-174: leaving is earned, never walked).
-* Walk out by the ford gate [once; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet; stealth against the sleepers 10; 10 minutes; cost: Whoever is still roped hangs at noon.]
+* Walk out by the ford gate [id walk_out_by_the_ford_gate; once; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet; stealth against the sleepers 10; 10 minutes; cost: Whoever is still roped hangs at noon.]
     success: *You lift the latch. Nobody calls out.* (you go out at the ford gate) -> back
     failure: *A horse whinnies. Someone runs for the gate-bell.* (the bell has rung) -> back
 * Give Morrow the toll-silver [id give_morrow_the_toll_silver; speaker Morrow; when Morrow is in the yard and you carry the toll-silver and Morrow holds the mill and Morrow is unpaid; 5 minutes; cost: The Hales have kept it forty years.]

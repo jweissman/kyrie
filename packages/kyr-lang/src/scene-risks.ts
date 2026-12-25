@@ -51,7 +51,12 @@ export class SceneRisks {
       throw new Error(`${at.file}:${at.line}: [${item}]: ${(error as Error).message}`, { cause: error });
     }
     const name = words.charAt(0).toUpperCase() + words.slice(1);
-    if (!at.declared.has(id)) { at.declared.set(id, this.hazard(id, name, effect)); }
+    const made = this.hazard(id, name, effect);
+    if ((at.declared.get(id) ?? made) !== made) {
+      throw new Error(`${at.file}:${at.line}: [${item}]: ${words} is said elsewhere to do otherwise (two harms are two `
+        + 'names)');
+    }
+    at.declared.set(id, made);
     return id;
   }
   // The hazard, the parser's own field for its line (ModuleGrammar.HazardDecl); its Kyr its twin's words.
