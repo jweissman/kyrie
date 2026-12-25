@@ -49,10 +49,10 @@ Feature: Interlocutors who ask, test and teach
     In: the one who buys what the wild gives
     Test: asks after her when the company comes back up, and says where to look
 
-  Scenario: asks where the bell was, will not take it, and hears it hung (OR-10824)
+  Scenario: says what it is to see the bell for sale, and hears it hung (OR-10824)
     Spec: test/small/dealer-asks.test.ts
     In: the one who buys what the wild gives
-    Test: asks where the bell was, will not take it, and hears it hung
+    Test: hears the bell hung
 
   Scenario: the store lays in what the company says it wanted under the stones, by the next day (OR-10824)
     Spec: test/small/dealer-asks.test.ts
