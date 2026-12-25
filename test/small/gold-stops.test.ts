@@ -104,6 +104,26 @@ describe('an aim that has come to a stop', () => {
     expect([said('travel:house'), said('exit:gate', 'exit:gate'), said('travel:town')])
       .toEqual([held.said, held.said, undefined]);
   });
+  // Where what it wants there is hands, the way to the one the company knows of leads on from every room its way comes
+  // back to the stop from, and not from the stop alone (OR-11544): in the barrow s0's wizard was led out of the
+  // cross-chamber toward the inn as far as the long passage, and there by nothing, and went to and fro.
+  it('leads on to the hands that would do there, from each room on the way', async () => {
+    const nell = `  Person nell "Nell" at store { Role "a soldier". Ancestry human. Calling warrior. Peaceable. }
+  Initially Assert willing(nell, party). Initially Set hire(nell) to 0.
+  Entity work: fact "At the store, Nell, a soldier, is looking for work.".
+  Initially Assert established(work). Initially Assert knows(party, work). Initially Assert tellsWhere(work, nell, store).
+  Company party`;
+    const led = async (hands?: 'asked' | 'more') => {
+      const t = (await Tiny.start(town.replace('  Company party', nell),
+        { horizon: ['inhabitants', 'probing', 'belongings', 'bonds'] })).follow('levy');
+      LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true, ...hands ? { hands } : {} });
+      await t.perform('go(t__forgedoor,t__forge)');
+      return [t.gold.map(a => a.label), t.glance.continuance?.said];
+    };
+    expect(await led()).toEqual([[], 'More hands first.']);
+    expect(await led('asked')).toEqual([['To the store'], 'More hands first.']);
+    expect(await led('more')).toEqual([['To the store'], 'More hands first. Nell, at the store, might come along.']);
+  });
   // Held off by what is beyond the company, however often the page has said so there, it is reckoned again as soon as
   // someone comes along: s7's warrior came to a stop in the barrow alone, got the friend it asked for at the stair,
   // and was told there that nothing more of the barrow was open, and led up into the woods.

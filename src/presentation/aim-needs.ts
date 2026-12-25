@@ -61,7 +61,7 @@ export class AimNeeds {
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
-    const told = { ...AimInstead.said(c, said),
+    const told = { ...AimInstead.said(c, said), stop: { said, held: true, hands: 'asked' as const },
       ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
     // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
     // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.

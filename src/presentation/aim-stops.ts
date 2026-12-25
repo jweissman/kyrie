@@ -1,3 +1,4 @@
+import type { Ended } from './aim-answer';
 import type { AimWays } from './aim-stand';
 import type { Bar } from './led-again';
 import type { Screen } from './screen-types';
@@ -14,7 +15,8 @@ export class AimStops {
   // What stands where a row's way comes to such a place, said from here; none where it comes to none. One held stands
   // on every way through it; one with nothing known to go on by, only while no way the company knows goes on from it
   // to the aim's step.
-  said(row: Pick<Candidate, 'exit' | 'choice'> | undefined): string | undefined {
+  said(row: Pick<Candidate, 'exit' | 'choice'> | undefined): string | undefined { return this.of(row)?.said; }
+  of(row: Pick<Candidate, 'exit' | 'choice'> | undefined): Ended | undefined {
     const to = row && AimStride.to(this.screen, row);
     if (!to) { return undefined; }
     // A journey goes through every place of the way to where it ends, a place or a whole site: from the road, the way
@@ -23,10 +25,10 @@ export class AimStops {
     const on = this.ways.from(this.screen.place.id), from = on.findIndex(p => this.ways.within(p, to));
     for (const place of from < 0 ? [to] : row.choice.startsWith('travel:') ? on : on.slice(from)) {
       const stop = this.ways.stopped(place);
-      if (stop?.held) { return stop.said; }
+      if (stop?.held) { return stop; }
       if (stop && !this.ways.from(place).length) {
-        return stop.bar ? this.still(stop.bar) : `Nothing at ${this.ways.byId.get(place)?.name ?? place} bears on your `
-          + 'aim now: what it waits on is still to be found.';
+        return { said: stop.bar ? this.still(stop.bar) : `Nothing at ${this.ways.byId.get(place)?.name ?? place} bears on `
+          + 'your aim now: what it waits on is still to be found.' };
       }
     }
     return undefined;
@@ -44,5 +46,5 @@ export class AimStops {
       + (works ? 'what opens it is still to be worked out.' : 'nothing has opened it yet.');
   }
   // The same of the first of the rows that act on the lead's step.
-  ended(acting: readonly Candidate[]): string | undefined { return acting.map(c => this.said(c)).find(Boolean); }
+  ended(acting: readonly Candidate[]): Ended | undefined { return acting.map(c => this.of(c)).find(Boolean); }
 }

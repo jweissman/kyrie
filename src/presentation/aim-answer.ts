@@ -15,11 +15,14 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true }
   | { kind: 'frontier'; said: string; need?: true };
 
+// What stands where the aim's way comes to a stop further on, said from here; hands: that more of them would do (Stop).
+export type Ended = Pick<Stop, 'said' | 'hands'>;
+
 // What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
 // out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way
 // comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far).
 export type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
-  risked?: true; ended?: string };
+  risked?: true; ended?: Ended };
 // stop: where the aim goes no further from here, that it does not, and why (AimStops).
 export type Said = { acts: Promoted[]; continuance: Continuance; stop?: Stop };
 export type Aimed = { acts: Promoted[]; continuance?: Continuance; stop?: Stop };
