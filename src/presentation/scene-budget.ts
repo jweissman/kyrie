@@ -118,12 +118,14 @@ export class SceneBudget {
   // Nor what the engine tells of what the act did (a line carrying a consequence: ToldConsequences, never an update of
   // the log's): the last ration eaten on coming into the Delvers' hall had been held behind the hound's warning, and
   // the rations went from one to none with no word (impatient-presser-v3-3, P115; OR-10302).
-  // Nor a question someone puts there and then, which the company's answers are offered under (RuleWords.parted).
+  // Nor a question someone puts there and then, which the company's answers are offered under (RuleWords.parted); nor
+  // the words of what stops it there, to be answered first (a warning's: the king's rising in his barrow had been held
+  // behind the two sentences of what his level was for).
   static arriving(event: Pick<CampaignEvent, 'consequences'>, lines: readonly ExchangeLine[]):
     { text: string; kind: string }[] {
     const kept = (event.consequences ?? []).some(o => o.kind === 'joined' || o.kind === 'parted');
     return lines.filter(l => l.kind !== 'roll' && l.kind !== 'fight')
-      .map(l => l.asks || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
+      .map(l => l.asks || l.halts || kept && l.source?.startsWith('rule:') || (!l.update && !!l.consequences?.length)
         ? { ...l, kind: 'change' } : l);
   }
   // Which lines of what came of coming here the glance tells: the first, any that is not the telling of it (a change,
