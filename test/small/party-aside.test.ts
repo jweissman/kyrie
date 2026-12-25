@@ -56,6 +56,19 @@ describe('the party\'s aside', () => {
     // The light only where it bears on anything: the dark with none.
     expect(PartyAside.of(changed({ dark: true })).facts[0]).toEqual({ id: 'light', label: 'Light', value: 'None', pressing: true });
   });
+  // The owner, 25 December: "Party member rows should show their level/ancestry/class combination" (OR-11376). The lead's
+  // alone had been said, and with no level.
+  it('says of each of the company their level, their people and their calling, the lead and every row alike', () => {
+    const a = PartyAside.of(frame), html = drawn();
+    expect(a.members.map(m => m.line)).toEqual(['Level 1 human mage', 'Level 1 human warrior']);
+    for (const m of a.members) {
+      const his = new RegExp(`data-member="${m.id}".*?</(?:section|div)>`).exec(html)![0];
+      expect(words(his)).toContain(m.line);
+    }
+    expect(PartyAside.of(changed(members((_, i) => ({ level: 3 + i })))).members.map(m => m.line.slice(0, 7)))
+      .toEqual(['Level 3', 'Level 4']);
+    expect(PartyAside.lines(a)).toEqual(expect.arrayContaining([expect.stringMatching(/^Odo, level 1 human warrior: /)]));
+  });
   // Each held an act of play as a row until 28 December: "Your character" beside "Yourself", which read as one.
   it('has no row of play: a face opens the character, and the aim the page the aims are kept on', () => {
     const lead = frame.screen.party[0]!.id, aims = [{ id: 'q', text: 'Find the miller. He is owed.', followed: true }];

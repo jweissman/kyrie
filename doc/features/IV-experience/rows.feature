@@ -1655,5 +1655,9 @@ Feature: Rows, lenses and the frame
   Scenario: A row of the party says the level, ancestry and calling of whoever it is
     Wanted: "Party member rows should show their level/ancestry/class combination" | the owner's play, 25 December
       (asks/2026-12-25-friday-playtest.md; DR-422)
-    Status: open (25 Dec)
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: says of each of the company their level, their people and their calling, the lead and every row alike
+    Status: closed (25 Dec): "Level 3 dwarf warrior" under the lead's name and under every other's (PartyAside.member),
+      on both of the page's dresses and in the terminal's `party`; the lead's alone had been said, with no level
     When: M22-beta, Game
