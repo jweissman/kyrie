@@ -2,11 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { SceneLint } from '../../src/cli/scene-lint';
 import { ScenePlay } from '../../src/cli/scene-play';
 
 // `bin/kyrie scene play <file> [--watch]` (OR-5636, the studio's first tier): a script played at once in the
 // terminal's plain lines from its head (the company put at its place), each step by the label a player sees, what is
 // offered after listed; and played again from its head on every save, a fault said at the script's own line.
+// A brick is played by itself, in a small world made for its sockets; and so is any script that asks for a company
+// (OR-10365).
 const fixture = join(import.meta.dir, '../fixtures/scene/street-debts.scene');
 describe('a scene script played from the terminal', () => {
   it('plays a script from its head by the labels a player sees', async () => {
@@ -19,6 +22,64 @@ describe('a scene script played from the terminal', () => {
     expect(lines).toContain("[It's time to hand them over, Diego.] ‘Fine,’ says Diego. ‘Take them.’ You gain 5 coin. "
       + 'Sonya thinks better of you.');
     expect(lines).toContain('  Sonya, the fixer: You did well, Sonya.');
+  });
+  it('plays a brick by itself in a small world made for its sockets, and says what fills each', async () => {
+    const lines: string[] = [], brick = join(import.meta.dir, '../../data/situations/toll-dish/situation.scene');
+    const failed = await ScenePlay.main([brick, 'Ask Nell Rook why the yard is empty', 'Look over the toll-dish',
+      'Show Nell Rook the second rim', 'To the road'], l => lines.push(l));
+    expect(failed).toBe(0);
+    expect(lines.slice(0, 2)).toEqual(['-- bound: home: the hut; keeper: Nell Rook, in the hut; near: Abel Moss, on the road',
+      '-- at t__hut: The wheel stands still, and grass has come up in the yard.']);
+    expect(lines.find(l => l.startsWith('[Show Nell Rook'))).toEndWith('The wheel turns, and a cart has come into the yard.');
+    expect(lines).toContain('  Abel Moss, a chandler: Tell Abel Moss the second rim is off');
+  });
+  it('gives a script that stands by itself the company it asks for, and says a fault at its own line', async () => {
+    const file = join(mkdtempSync(join(tmpdir(), 'scene-alone-')), 'ferry.scene'), text = `---
+id: ferry
+title: The ferry
+company: You
+cast: carter (the carter)
+flags: paidOff
+facts: ferry shut (The ferry is shut until noon.)
+where: landing
+---
+## Glossary
+you have paid: paidOff(you)
+you have yet to pay: not paidOff(you)
+you know of the ferry: knows(you, ferry_shut)
+---
+## Places
+THE LANDING: The landing
+---
+## Cast
+CARTER: the carter, a carter in a wet coat (at the landing)
+    a human; he; peaceable
+---
+## Stakes
+FERRY: The ferry (at the landing)
+    core paid: the fare; of the carter; resolved when you have paid
+    turn: the fare is told, and nobody else is on the water to ask; when you know of the ferry
+    done when you have paid
+---
+SCENE THE LANDING with carter at landing
+> [once] Ask the carter when it goes
+CARTER. At noon, and it wants two coins.
+(you know of the ferry)
+> [when you know of the ferry and you have yet to pay] Pay the carter
+CARTER. That will do.
+(-2 gold) (you have paid)
+`, played = async (...steps: string[]) => {
+      const lines: string[] = [];
+      return { failed: await ScenePlay.main([file, ...steps], l => lines.push(l)), lines };
+    };
+    writeFileSync(file, text);
+    const { failed, lines } = await played('Ask the carter when it goes', 'Pay the carter');
+    expect(failed).toBe(0);
+    expect(lines.find(l => l.startsWith('[Pay the carter'))).toContain('That will do');
+    // The words of a stake are read as told, never its conditions with them.
+    expect(SceneLint.prose(file, {})).toEqual([]);
+    writeFileSync(file, text.replace('(-2 gold) (you have paid)', '(-2 gold) (you have payed)'));
+    expect((await played()).lines.at(-1)).toContain(`${file}:34:`);
   });
   it('plays it again from its head on a save, and says a fault at the script\'s line', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'scene-play-')), file = join(dir, 'street-debts.scene');

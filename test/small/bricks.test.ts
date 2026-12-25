@@ -6,22 +6,17 @@ import { Bricks } from '../../src/campaign/bricks';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { StagedSituations } from '../../src/campaign/staged-situations';
+import { BrickWorld } from '../../src/cli/brick-world';
 
 // A brick (OR-11110; DR-396): a situation of the library written as a script, whose front matter says its order, its
 // stakes and its sockets. One is staged by name, or by asking for any that fits; a socket for a brick of a lower order
-// is filled from the one table, by the identity of what it stands on. Played on the kernel, in a hut and on a road.
+// is filled from the one table, by the identity of what it stands on. Played on the kernel, in a hut and on a road, the
+// world `scene play` makes for a brick by itself (BrickWorld).
 type Rows = Record<string, { discriminator: string; groups: Record<string, (string | object)[]> }>;
 class Hut {
   static readonly source = NodeBundleSource.shared;
   static start(stage: string, at: { base?: OverlayBundleSource; seed?: string } = {}): Promise<Tiny> {
-    return Tiny.start(`Place hut "the hut" is room at 1, 0 outdoors.
-  Place road "the road" is room at 0, 0 outdoors.
-  Passage road_way "the road" is path between hut and road taking 5 minutes.
-  Person nell "Nell Rook" at hut { Role "a tinker". Peaceable. Pronouns she. }
-  Person abel "Abel Moss" at road { Role "a chandler". Peaceable. Pronouns he. }
-  Company party "You" of 1 at hut.
-  Initially Set quantity(party, gold) to 5.
-  ${stage}`, { horizon: [], seed: at.seed ?? 'brick', ...at.base ? { base: at.base } : {} });
+    return Tiny.start(BrickWorld.of(stage), { horizon: [], seed: at.seed ?? 'brick', ...at.base ? { base: at.base } : {} });
   }
   // The false tokens, named; and any situation about a livelihood.
   static named(): Promise<Tiny> {

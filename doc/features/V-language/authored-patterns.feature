@@ -215,14 +215,27 @@ Feature: Generated stories that play authored patterns with local people, places
     When: M22-beta, r5
 
   @OR-10365 @P2 @requirement
-  Scenario: A scene script declares its company and its relations
+  Scenario: A scene script is played by itself, a brick in a small world made for its sockets
+    Spec: test/small/scene-play.test.ts
+    In: a scene script played from the terminal
+    Test: plays a brick by itself in a small world made for its sockets, and says what fills each
     Wanted: A standalone .scene's `company:` front matter makes no company for `scene play` ("No player view"), and
       a scene declares a relation only through the undocumented `flags:`; the `script clauses` advice fires on
       Stakes lines written in the dialect's own syntax | the authoring guide's walk-through, 28 December
       (doc/dev/authoring.md; gamma's evidence); and a brick with sockets plays alone, on a small world made for them (the
       toll-dish stops there too: asks/2026-12-24-language-review.md, DR-410)
-    Status: open (28 Dec)
+    Status: closed (25 Dec, lang-1224): `bin/kyrie scene play <brick>` stages it in a hut with a road past it and a
+      neighbour at each (BrickWorld, the ground of the bricks' specs too), each socket filled from there and what fills
+      it said first; a script that is no brick but asks for a company (`company: You`) or is bound to somebody is staged
+      the same way, on all the shared rules; a fault is said at the script's own line, wherever its file is. `flags:` is
+      told in doc/dev/authoring.md; the lint reads a stake's and an aim's words without the conditions after them
+      (SceneProse) · before: open (28 Dec)
     When: M22-beta, r5
+
+  Scenario: A script that stands by itself is given the company it asks for, a fault said at its own line
+    Spec: test/small/scene-play.test.ts
+    In: a scene script played from the terminal
+    Test: gives a script that stands by itself the company it asks for, and says a fault at its own line
 
   @OR-10366 @P2 @defect
   Scenario: A speaker named by a common noun is not capitalised as a name
