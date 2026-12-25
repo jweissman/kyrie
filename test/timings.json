@@ -2861,6 +2861,7 @@
     "test/small/alike-foes.test.ts": 1228,
     "test/small/chart-laid.test.ts": 2528,
     "test/small/aim-named.test.ts": 1370,
-    "test/small/talk-settles.test.ts": 479
+    "test/small/talk-settles.test.ts": 479,
+    "test/small/lookbook-colours.test.ts": 921
   }
 }

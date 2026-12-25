@@ -5,6 +5,8 @@ import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SiteBuild } from './site-build';
 import { FrameCensus } from './frame-census';
+import { LookbookColours } from './lookbook-colours';
+import { ColoursPage } from '../../web/lookbook/colours-page';
 import { LookbookPage, type LookbookFacts } from '../../web/lookbook/lookbook-page';
 import { Specimens } from '../../web/lookbook/specimens';
 import type { LookbookRowSet } from '../../web/lookbook/lookbook-app';
@@ -69,6 +71,12 @@ export class LookbookSite {
     return LookbookSite.document(renderToStaticMarkup(createElement(LookbookPage.View, { facts })),
       { title: 'The lookbook', base: '../', script: LookbookSite.sizing });
   }
+  // The sheet of colours (OR-11375), read from the sheets as it is made.
+  static colours(): string {
+    const facts = LookbookColours.facts();
+    return LookbookSite.document(renderToStaticMarkup(createElement(ColoursPage.View, { facts })),
+      { title: 'The colours', base: '../', script: LookbookSite.sizing });
+  }
   // A page of the site's: the game's stylesheets in the game's order, the lookbook's after them, from the site's root.
   static document(body: string, at: { title: string; base: string; script: string }): string {
     const sheets = [...SiteBuild.sheets, 'lookbook/lookbook.css'].map(s => `<link rel="stylesheet" href="${s}">`).join('');
@@ -90,9 +98,10 @@ export class LookbookSite {
     await cp(join(SiteBuild.root, 'web/lookbook/lookbook.css'), join(out, 'lookbook.css'));
     await LookbookSite.bundle(out);
   }
-  // The lookbook's page, and the page each specimen is drawn in.
+  // The lookbook's page, its sheet of colours, and the page each specimen is drawn in.
   static async pages(out: string) {
     await writeFile(join(out, 'index.html'), LookbookSite.page(LookbookSite.facts()));
+    await writeFile(join(out, 'colours.html'), LookbookSite.colours());
     await writeFile(join(out, 'specimen.html'), LookbookSite.document('<div id="specimen"></div>',
       { title: 'A specimen', base: '../', script: '<script src="lookbook/lookbook.js"></script>' }));
   }

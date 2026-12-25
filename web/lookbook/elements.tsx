@@ -1,6 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Frame } from '../../src/creation/protocol';
 import type { Aspect } from '../../src/presentation/glance-types';
+import type { Choice } from '../../src/presentation/choice-list';
+import type { Leaf } from '../../src/presentation/fold';
+import type { PlaceAsked } from '../../src/frame/place-question';
+import { Emphasis } from '../../src/presentation/emphasis';
 import { Act } from '../reader/stage/act';
 import { GlanceStage } from '../reader/stage/glance';
 import { Folded } from '../reader/stage/folded-rail';
@@ -42,19 +46,44 @@ export class Elements {
     return <Elements.Mono><GlanceStage.Resting app={app} draw={Act.draw(app)} acts={frame.leaf.glance?.acts ?? []} />
     </Elements.Mono>;
   }
-  static zxRows(frame: Frame): ReactNode {
-    const app = LookbookApp.of({ frame }, 'spec'), rows = ZxScreen.paged(ZxPlay.scene(app).rows, { per: 4, page: 0 }).rows;
+  static zxRows(frame: Frame, per = 4): ReactNode {
+    const app = LookbookApp.of({ frame }, 'spec'), rows = ZxScreen.paged(ZxPlay.scene(app).rows, { per, page: 0 }).rows;
     return <Elements.Spec><ol className="zx-rows">{rows.map((row, i) => <li key={row.id}>
       <ZxRows.Row row={row} n={i + 1} lit={false} armed={false} onLight={Elements.still} /></li>)}</ol></Elements.Spec>;
   }
   private static still(): void { /* a specimen's row lights by its state, not the hand */ }
-  // The rail the diamond reads, as the engine would say it holding these.
-  static railed(frame: Frame, diamond: Aspect[]): Frame {
-    const g = frame.leaf.glance!;
-    return { ...frame, leaf: { ...frame.leaf, glance: { ...g, rail: { ...g.rail!, diamond, drawn: true } } } };
+  // A leaf of the kept rows, as the engine would say it had it found these of what it stands for.
+  private static bearing(leaf: Leaf, aspects: readonly Aspect[]): Leaf {
+    const reach = Object.fromEntries(aspects.map(a => [a, 'now' as const]));
+    return { ...leaf, witnesses: leaf.witnesses.slice(0, 1).map(w => ({ ...w, aspects, reach })) };
   }
-  static readonly diamonds: Record<string, Aspect[]> = { empty: [], one: ['knowledge'],
-    several: ['knowledge', 'danger', 'payoff'], companion: ['companionship', 'knowledge'] };
+  // The frame with its place's question changed so.
+  private static asked(frame: Frame, change: (place: PlaceAsked) => Partial<PlaceAsked>): Frame {
+    const place = frame.question!.place!;
+    return { ...frame, question: { ...frame.question!, place: { ...place, ...change(place) } } };
+  }
+  // The rail the diamond reads, as the engine would say it had two of the lenses it folds each something behind it: the
+  // first of these on the person lens's rows, the second on Look's, whose rows are then not among the four
+  // (RailMarks.diamond, one tone to a lens).
+  static railed(frame: Frame, [own, seen]: Aspect[]): Frame {
+    const q = frame.question!, looks = Object.entries(q.marks!.lensed.things ?? {}), some = looks[0]![1][0]!;
+    const things = Object.fromEntries(looks.map(([id]) => [id, seen ? [Elements.bearing(some, [seen])] : []]));
+    return Elements.asked({ ...frame, question: { ...q, marks: { ...q.marks!, lensed: { ...q.marks!.lensed, things } } } },
+      p => ({ rows: p.rows.filter(r => !things[r.id]), promoted: p.rows.filter(r => !things[r.id]).length,
+        marks: { ...p.marks, [p.self!.id]: own ? [Elements.bearing(some, [own])] : [] } }));
+  }
+  // A row for each of the Atlas's tones, in its order: the place's own rows on a page after its four, each bearing one of
+  // them. As many as there are tones, to be seen together: a page of play has four at most.
+  static toned(frame: Frame): Frame {
+    const aspects = Emphasis.order.filter(a => Emphasis.tones[a]);
+    return Elements.asked(frame, p => {
+      const rows = [...p.rows, ...p.others ?? []].slice(0, aspects.length) as Choice[], some = p.marks[rows[0]!.id]![0]!;
+      return { rows, page: { ...p.page, at: 1 }, controls: [], groups: [], marks: { ...p.marks,
+        ...Object.fromEntries(rows.map((r, i) => [r.id, [Elements.bearing(some, [aspects[i]!])]])) } };
+    });
+  }
+  static readonly diamonds: Record<string, Aspect[]> = { empty: [], one: ['knowledge'], several: ['danger', 'knowledge'],
+    companion: ['companionship', 'knowledge'] };
   static readonly all: Specimen[] = [
     { id: 'rows', kind: 'element', title: 'A menu row, in each state', variants: RowStates.all, height: 360,
       about: 'One indicator at the left in the tone of what it is (or the neutral line), its words neutral, a quiet line '
@@ -64,6 +93,11 @@ export class Elements {
     { id: 'four', kind: 'element', title: 'The four', height: 360,
       about: 'At most four promoted acts, the engine\'s, and the place\'s other rows a page on: one menu, from one source.',
       draw: { mono: r => Elements.four(r.frames.scene), spec: r => Elements.zxRows(r.frames.scene) } },
+    { id: 'tones', kind: 'element', title: 'A row in each tone', height: 360,
+      about: 'The Atlas\'s tones, one to a row, in their order: the first an act bears is its indicator\'s colour. All of '
+        + 'them together to be told apart; a page of play has four rows at most.',
+      draw: { mono: r => Elements.four(Elements.toned(r.frames.followed)),
+        spec: r => Elements.zxRows(Elements.toned(r.frames.followed), 9) } },
     { id: 'diamond', kind: 'element', title: 'The diamond', height: 220,
       variants: [{ id: 'empty', title: 'Empty' }, { id: 'one', title: 'One tone' }, { id: 'several', title: 'Several' },
         { id: 'companion', title: 'With a companion' }],

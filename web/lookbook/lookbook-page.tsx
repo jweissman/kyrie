@@ -97,7 +97,8 @@ export class LookbookPage {
     const aspects = Object.entries(Emphasis.tones) as [Aspect, string][];
     return <section id="palette"><h2>The palette</h2>
       <p>The engine&apos;s one table of tones (src/presentation/emphasis.ts), each tone the page&apos;s own token
-        (--tone-*), its meaning and its word.</p>
+        (--tone-*), its meaning and its word. Every colour of the page, and the Atlas&apos;s in other hands, are on
+        <a href="lookbook/colours.html"> the sheet of colours</a>.</p>
       <table className="lb-tones"><thead><tr><th>Tone</th><th>Means</th><th>Said</th><th>sRGB</th></tr></thead>
         <tbody>{aspects.map(([aspect, tone]) => <tr key={tone}>
           <td><i className="lb-swatch" style={{ background: `var(--tone-${tone})` }} /> {tone}</td>

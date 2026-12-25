@@ -147,10 +147,28 @@ Feature: Paintings by terrain, subject, season, weather and light
 
   @OR-11375 @P2 @requirement
   Scenario: Every colour of the page is seen on one sheet, and in other hands
+    Spec: test/small/lookbook-colours.test.ts
     Wanted: "a clear lookbook if only for the atlas/foundations/indicator colors … (what do they look like as pastels?
       neons? We could even assign them rough ranking and do metallics like silver and gold)", with the other colours of the
       page beside them, each shown where it is used | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md;
       DR-422)
-    Status: open (25 Dec)
+    Status: closed (25 Dec, toast-1225): the lookbook's sheet of colours (lookbook/colours.html, ColoursPage,
+      LookbookColours, Hands): the Atlas's five as they are and in five other hands (quieter, pastel, neon, metals by
+      kind, metals by worth), each on the game's own rows and diamond, ranked by how surely anybody tells the five apart
+      as a row draws them; every colour of the foundations drawn as most of its uses draw it, with where it is used;
+      those a sheet keeps for itself; and those written out by hand. No value is changed: the owner chooses from it. The
+      lookbook's own diamond, dim in every state since OR-9215, is filled again
     How: a page of the lookbook read from foundations.css and the Atlas's own rows, so that it cannot fall behind them
+    When: M22-beta, Game
+
+  @OR-11402 @P2 @requirement
+  Scenario: The Atlas's five are told apart by whoever sees no green from red
+    Wanted: the blue of something to learn and the violet of the uncanny are all but one colour to whoever sees no green
+      from red (as a row draws them, .7 hundredths of OKLab apart, where under ten are taken for one another; 5.3 to
+      anybody else), and they are as light as each other (.74 and .75), so that nothing in the marks tells one from the
+      other | the sheet of colours (OR-11375), 25 December
+    Status: open (25 Dec): acceptance: as a row draws them, no two of the five nearer than eight, as anybody sees them
+      and as somebody with no green does, and each at 3 to 1 or more on the page's ground
+    How: the owner's choice of a hand on the sheet, with how strongly a row draws its mark (OR-11403); "Quieter" there,
+      each colour of its own lightness, comes nearest (6.6 at today's strength, 9.1 at the .81 where all five are seen)
     When: M22-beta, Game
