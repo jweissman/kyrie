@@ -9,22 +9,100 @@ SITUATION road-scene at road
 ---
 SITUATION green-scene at green
  *A square of cropped turf with a painted pole in the middle of it, forty feet high, and from every foot of the pole hang ribbons, thousands of them, faded to the colour of old tea. The loft is on the north side. The steps down to the harbour are on the south. The turf path to the Launch goes up between two gorse banks and out of sight.*
-[when ribbonsTaken(party)] *The pole is bare on its sunward side, to the height of a child's reach.*
+[when ribbonsGiven(party)] *The pole is bare on its sunward side, to the height of a child's reach.*
+[as sign] [teaches widow_wish] [when eve() and at(merrin, green)] *A paper is tacked to the pole: OTTOLINE PENNOW GOES OUT ON THE WIDOW TOMORROW, AT THE DUSK TURN. THE WIDOW HAS NO TAIL.*
+[as sign] [teaches widow_wish] [when lastDay() and at(merrin, green)] *A paper is tacked to the pole: OTTOLINE PENNOW GOES OUT ON THE WIDOW TODAY, AT THE DUSK TURN.*
+[as feature] [when merrinKnows(party) and at(merrin, green)] *Merrin has stopped mending the spar, and watches the sea over the roofs.*
 ---
 SITUATION loft-scene at loft
- *A long loft under the roof with its shutters hooked open: sailcloth on every beam, spars racked like oars, a floor chalked with curves. Ottoline Pennow's stool is at the end bench with a cup on it. In the middle of the floor, laid out on trestles and held down by sandbags, is a kite the size of a barn door.*
+ *A long loft under the roof with its shutters hooked open: sailcloth on every beam, spars racked like oars, a floor chalked with curves. Ottoline Pennow's stool is at the end bench with a cup on it.*
+[as feature] [teaches nail_seen] [when not silkGiven(party)] *On the wall over the end bench is a rectangle of paler wood where a drawing has hung. The nail is still in it.*
+[as feature] [when patternSold(party) and not tailBent(party)] *On the bench by the purse, a clean sheet of paper has a bridle drawn on it in Ysolt's hand, twenty-six knots, all different lengths.*
+> [id bend_tail] [when tail(widow) >= 3 and not tailBent(party) and not ended()] Bend the tail on the Widow, with whoever will come and sew
+*Merrin comes, and Pim, and Ysolt, who is asked by nobody and is given a needle. It takes the four of you two hours, and Pim ties the first knot. Nobody touches the stool. When it is done, and you look up, a brown kite is standing over the Launch, on a line that comes in from the sea.*
+(2 hours) (tailBent) (widow is tailed) (learn kite_seen)
+> [id carry_widow] [when tailBent(party) and lastDay() and not rigged(party) and not ended()] Carry the Widow up to the Launch and rig her
+*Four of you carry her up the turf path, wing flat, tail coiled in a basket. Pim walks in front, holding the basket's lid. On the Launch Corvin tests the bridle one knot at a time, with his thumb, and nods once at each.*
+(90 minutes) (rigged) (widow is rigged) (widow to launch) (Assert at(actor, launch).)
+---
+EVENT copy_found when tailBent(party) and patternSold(party) and not copyFound(party)
+*Merrin finds Ysolt's drawing of the bridle on the bench. She looks at it, and then at the grey silk in the tail.*
+MERRIN. It hasn't even got Gran's name on it. She's not laying a hand on the Widow till it has.
+(copyFound)
 ---
 SITUATION slip-scene at slip
- *A stone slip with three boats drawn up on it and a fish-house at its head. The harbour is small, and beyond its arm the water goes a different colour, in a long wrinkled stripe. That is the Quern, going out on the ebb.*
-[when not birdBusy()] *Gulls stand on every post. None is on the north post. Nobody has ever said why.*
+ *A stone slip with three boats drawn up on it and a fish-house at its head. The harbour is small, and beyond its arm the water goes a different colour, in a long wrinkled stripe. That is the Quern.*
+[as feature] [when not birdBusy() and not ended()] *Gulls stand on every post. None is on the north post. Nobody has ever said why.*
+[as feature] [when aldithAshore(party) and at(aldith, slip)] *A tarred coracle is drawn up on the slip with its paddle across it. Brune stands by it with his arms folded, looking at an old woman who sits on a bollard with a gaff across her knees.*
 ---
 SITUATION launch-scene at launch
  *Turf, thrift and then nothing: the cliff stops, and the sea is two hundred feet down. A stone reel-post stands at the edge, as thick as a man, with a drum on it wound with line. The line goes out and up over the water in one long curve, and at the end of it a mile and a quarter off, when the haze allows, a stack of dark rock stands up out of the Quern like a thumb. That is the Anvil.*
-[if on day 1] [if from 13 o'clock] *High over the headland, a brown kite with a white eye painted on it hangs in the afternoon wind. A scrap of paper rides the line a yard under it.*
-[when beaconLit(party)] *On the Anvil's flat top, small and orange, a fire.*
+[as feature] [teaches kite_seen] [when seaWind() and not aldithAcross()] *High over the headland, a brown kite with a white eye painted on it hangs in the sea wind. A scrap of paper rides the line a yard under it.*
+[as feature] [when not birdBusy() and not ended()] *A brown skua the size of a goose sits on the cliff post and watches the empty sky above the reel as a man watches a door.*
+[as feature] [when decoyFlying(party) and gathered(party) and not ended()] *Off the south edge Merrin's Gull is up, its line tied to a gorse root, and the skua is stooping at it, again and again.*
+[as feature] [when aldithTold(party) and lastDay() and hour(clock) >= 18] *On the Anvil's flat top, small and orange, a fire.*
+[as feature] [when haleCalls() and not ended()] *Gwen Hale has come up the turf path for the first time in thirty years. She holds up a wet finger, and calls out the wind to the reel-post as it shifts.*
+[as feature] [when aldithAshore(party) and at(aldith, launch) and not ended()] *Aldith Voss stands by the reel-post with her back to the town, looking at the line.*
+[as feature] [when merrinWrites(party) and landWind()] *A small red kite is out over the Quern, with a paper on its line.*
+[as feature] [when patternSold(party) and day(clock) > cameDay(party) + 3] *Down the coast, over Hallen Quay, a grey kite holds a man in a basket on the end of a rope.*
+> [id send_truth] [if you know line_known] [when landWind() and not wordSent(party) and not ended()] Send word up the line that Ottoline is dead
+*The Errand goes up on the land wind, and the ring of paper runs after it. You wrote: Ottoline Pennow died in her sleep. We will send her out on the Widow at the dusk turn. The paper climbs the line like a bead and is lost in the dusk.*
+(Time untilDark(clock).) (Assert wordSent(party).) (aldithTold)
+> [id send_soft] [if you know line_known] [when landWind() and eve() and not wordSent(party)] Send word up the line that Ottoline is poorly, and the kite will come tomorrow
+*You write that Ottoline is poorly, and that the big kite will fly tomorrow at the turn. The paper climbs the line and is lost in the dusk. Nobody says anything. It is the kind of lie that is told for someone else's sake.*
+(Time untilDark(clock).) (Assert wordSent(party).) (lieSent)
+> [id take_answer] [when answerDue(party) and not dark() and not answerRead(party) and not ended()] Take the reply off the line
+*The paper has a thumbprint of tar on it. The hand is square and wastes none of the paper. 'Then you will fly her out. I will not ask anyone to ride. If anyone comes I will have the kettle on. I have a heap of driftwood I have been not burning for thirty years, and I will light it at the turn. Tell Corvin the knots have been right the whole time. It was against the rule to say.'*
+(10 minutes) (answerRead)
+> [id take_quarrel] [when lastDay() and seaWind() and not wordSent(party) and not quarrelRead(party)] Take the paper off the line
+*'Four dusks now and nothing. If it is temper, stop. If it is not temper, send someone with a mouth.' Under it: 'I will not light a fire for a quarrel.'*
+(10 minutes) (quarrelRead)
+> [id lay_bait] [if you hold ll_fish] [when lastDay() and pastFour() and not ended()] Lay the fish-heads on the Spit rocks
+*You lay the heads out on the black rocks below the Launch, where the gulls will see them and the Bonxie will see the gulls.*
+(20 minutes) (-1 ll_fish) (Assert baitLaid(party).)
+> [id fly_empty] [when landWind() and turning() and not aldithAshore(party)] Let the Widow go out empty, with the ashes in her harness
+*Corvin gives line. The Widow climbs off the cliff edge and leans out over the sea.*
+(an hour) (Assert launched(party).) (flownEmpty)
+> [id fly_aldith] [when landWind() and turning() and aldithHeard(party) and at(aldith, launch)] Give Aldith the line, and let the Widow go out empty
+*Aldith takes the line in both hands, and gives it a pull as one tests a rope for the first time.*
+(an hour) (Assert launched(party).) (flownEmpty)
+> [id ride_merrin] [when landWind() and turning() and not aldithAshore(party) and corvinYields(party) and merrinKnows(party) and not decoyFlying(party)] Buckle Merrin into the Widow's harness, and call the lift for her
+*Corvin goes over every knot with his thumb, twice, and does not speak. Merrin does not look down.*
+(an hour) (check wayfinding dc_lift) (Assert launched(party).) (Assert rider(merrin).)
+OTHERWISE:
+*You call it late. The wind takes the Widow's weight and gives it back, and Corvin brings her down again. The turn is shorter by an hour.*
+> [id ride_corvin] [when landWind() and turning() and not aldithAshore(party) and corvinRead(party)] Ask Corvin to ride her himself, and call the lift for him
+*Corvin gives his stick to Merrin, who takes it without a word. Ysolt, who has the reel, nods at him once.*
+(an hour) (check wayfinding dc_lift) (Assert launched(party).) (Assert rider(corvin).)
+OTHERWISE:
+*You call it late. Corvin's bad leg gives under the lift and he comes down on one knee, and it goes by without him. The turn is shorter by an hour.*
+> [id ride_ysolt] [when landWind() and turning() and not aldithAshore(party) and ysoltMay()] Ask Ysolt to take the harness
+*Ysolt takes off her good coat and folds it over the reel-post. She straps in as one puts on a glove. She needs nobody to call the lift.*
+(an hour) (Assert launched(party).) (Assert rider(ysolt).)
+> [id ride_you] [when landWind() and turning() and not aldithAshore(party) and lessonHad(party)] Take the harness yourself
+*You lean in on the lift and breathe out.*
+(an hour) (check wayfinding dc_lift) (Assert launched(party).) (Assert rider(party).)
+OTHERWISE:
+*You fight the lift, and it throws you back on the turf, and nothing is broken but the time. The turn is shorter by an hour.*
+---
+EVENT turned_in when wordSent(party) and eve() and dark() and at(party, launch) and not turnedIn(party)
+*You go in to the reel house, out of the wind.*
+(turnedIn) (Assert at(party, reel_house).)
 ---
 SITUATION reel-scene at reel_house
  *A stone hut with a stove, two stools and a rack of drums. Every drum has a date inked on its flange. There are a great many of them. Some are very old and very small. A pole with a hook on its end leans by the door.*
 ---
+EVENT paper_read when paperRead(party)
+*It is a square, hurried hand that wastes no paper: 'Third dusk and no kite. If this is temper I have counted your stitches and found one wrong. Send word.'*
+---
+EVENT aldith_lands when aldithAshore(party)
+*Word comes up from the harbour: an old woman has crossed the Quern in a coracle, and is sitting on Brune's slip.*
+---
+EVENT fire_seen when launched(party) and aldithTold(party) and not merrinKnows(party)
+MERRIN. Who lit that?
+*Corvin tells her, there at the reel-post, all thirty-one years of it.*
+(merrinKnows)
+---
 SITUATION ledge-scene at ledge
- *A shelf of rock the size of a barn floor, white with birds, and a hut built into the lee of it out of driftwood and tarred sail. A heap of wood, stacked and sealed under a hide, stands at the highest point. Everything on the Anvil is held down with something.*
+ *A shelf of rock the size of a barn floor, white with birds, and a hut built into the lee of it out of driftwood and tarred sail. Everything on the Anvil is held down with something.*
+[when not aldithTold(party)] *A heap of wood, stacked and sealed under a hide, stands at the highest point.*

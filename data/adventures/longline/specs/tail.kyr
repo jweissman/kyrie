@@ -1,0 +1,38 @@
+// The Widow's tail: three rags, each from somebody Ottoline did a kindness, and another way to each where a try fails.
+Module longline_tail "The Long Line, its tail" {
+  Spec rags "a child, a harbour-master and a widow each give a rag, and the tail is bent on" seed longline from arrive {
+    Roll pass.
+    Play rags.
+    Expect tailBent(party) and veilGiven(party) and coneGiven(party).
+    Expect knows(party, kite_seen).
+  }
+
+  Spec refused "a winch that slips still earns its rag, and Dame Hale, who refused, gives hers once she hears that the slip never blamed her" seed
+    longline from arrive {
+    Roll fail.
+    Play rags_refused.
+    Expect coneGiven(party) and veilRefused(party) and not veilGiven(party).
+    Play ">slip", "Ask Brune who spoke last", ">green", "Tell Hale the whole slip heard her".
+    Expect veilGiven(party).
+  }
+
+  Spec pattern "Ysolt's silk is paid for with Ottoline's pattern, and Merrin keeps her off the Widow until she signs whose it is" seed
+    longline from arrive {
+    Roll pass.
+    Play "Ask Merrin about the kite on the trestles", "Ask Pim for ribbons", ">slip", "Put your weight on the winch".
+    Play ysolt, "Ask Ysolt for silk", "Bend the tail".
+    Expect told "hasn't even got Gran's name on it".
+    Play ">green", "Ask Merrin what she thinks of Ysolt", "Tell Merrin that Gran would have chosen".
+    Expect not ysoltMay().
+    Play ">loft", "Ask Ysolt to put Ottoline's name".
+    Expect ysoltMay().
+  }
+
+  Spec first_day "from the rags to the word up the line, the first day has something to do until the wind turns" seed longline from
+    arrive {
+    Roll pass.
+    Play rags, line, girl, ">slip", "Ask Brune for fish-heads".
+    Expect hour(clock) >= 14 and hour(clock) < 18.
+    Expect merrinKnows(party) and corvinYields(party).
+  }
+}

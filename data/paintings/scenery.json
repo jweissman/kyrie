@@ -168,7 +168,11 @@
     "leftoff__doon_stone": ["scene-river-vale", "scene-valley-stones", "scene-valley-stones-rain", "scene-valley-stones-fog"],
     "leftoff__stile": ["scene-meadow-lane", "scene-country-lane-dusk", "scene-woodland-rain", "scene-woodland-fog"],
     "leftoff__crugwen": ["scene-hamlet", "scene-valley-hamlet-night", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
-    "leftoff__bell_barn": "scene-granary-lantern"
+    "leftoff__bell_barn": "scene-granary-lantern",
+    "longline__road": ["scene-sea-cliffs", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
+    "longline__slip": ["scene-coast-hamlet", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
+    "longline__launch": ["scene-seacoast", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"],
+    "longline__ledge": ["scene-coast-cliffs-foot", "scene-seacoast-dusk", "scene-coast-fog", "scene-coast-rain"]
   },
   "kinds": [
     {"kind": "throne", "words": ["throne", "throne-room"], "room": ["scene-cave-throne"]},

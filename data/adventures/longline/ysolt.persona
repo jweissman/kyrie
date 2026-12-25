@@ -10,14 +10,14 @@ manner: jovial
 peaceable: yes
 persona: warmth 3, wit 4
 ---
-*A woman in a good coat stands at the trestles with her hands clasped behind her, bending over the Widow's bridle as if the kite might say something. A purse is on the bench beside her, and a flask beside the purse.*
+*A woman in a good coat stands with her hands clasped behind her, bending over the Widow's bridle as if the kite might say something.*
 YSOLT (not turning). Ash spars. Waxed thread. Twenty-six knots in the bridle, every one a different length, and none of them wrong. Look at that. You can't draw that. You'd have to be born suspicious.
 AGAIN:
 YSOLT. Hello again. I'm still here. I've been told to leave twice. Each time they were very polite.
 FAREWELL:
 YSOLT. Don't touch the bridle on your way out. I'd rather say I never did.
 ---
-SCENE ysolt-pattern
+SCENE ysolt-pattern with ysolt when not ended()
 > [once] Ask Ysolt what she is doing here
 YSOLT. Paying my respects. And offering to buy the pattern.
 *She says it as someone puts down a card face up.*
@@ -35,23 +35,33 @@ YSOLT. Better than anybody on this shore.
 *It is not boasting, and she knows it.*
 YSOLT. I wouldn't ask. The girl's got more right than I have. If she'd say yes, I'd be on the cliff in an hour. If she'd say no, I'll stand at the reel and hold whatever I'm given.
 (learn ysolt_best)
-> [id ysolt_price] [once] [if you know ysolt_offer] [when not silkTaken(party)] Ask Ysolt for silk for the tail, whatever the price
+> [id ysolt_price] [once] [if you know ysolt_offer] [when not silkGiven(party) and not tailBent(party)] Ask Ysolt for silk for the tail, whatever the price
 *She looks at you for a second, and the second tells you she has been waiting for someone to ask.*
 YSOLT. A fathom of Hallen silk. Pale grey. It's the best tail cloth on the coast and I've never put it on anything that wasn't mine. In return, I want the drawing of the bridle copied. One copy. I'll sign what I use it for.
 *She sets the silk in your hand: it hardly weighs.*
-(Increase tail(widow) by 1.) (Assert silkTaken(party).) (Assert patternSold(party).)
+(Increase tail(widow) by 1.) (silkGiven) (patternSold)
+> [id ysolt_signs] [once] [when copyFound(party) and not patternSigned(party)] Ask Ysolt to put Ottoline's name on the copy
+*She writes it across the top: PENNOW'S PATTERN, A TENTH OF EVERY KITE TO THE LOFT. She signs under it.*
+YSOLT. I said I'd sign.
+(patternSigned)
 ---
-SITUATION ysolt-doing with ysolt
-> [id ysolt_lesson] [once] [when not yourLesson(party)] [if you know ysolt_best] Ask Ysolt to teach you to ride the Widow
+SCENE ysolt-wardens
+> [once] [if you know ysolt_offer] Ask Ysolt who is paying the wardens
+YSOLT (less lightly). The Ash is. Forty kites, and every warden I've asked first heard of it from me. If they'd like to see the order at Dun Rì, I've kept it.
+(learn seat_witness)
+---
+SITUATION ysolt-doing with ysolt when not ended()
+> [id ysolt_lesson] [if you know ysolt_best] [when not lessonHad(party)] Ask Ysolt to teach you to ride the Widow
 YSOLT (a real pause). You want to take the harness yourself.
 *She walks you out to the green, and shows you the whole of it in an hour, with her hands: where the weight goes, how to give with the line, how not to fight the lift. She is a very good teacher. She is almost unbearably careful.*
 YSOLT. Lean in on the lift. Don't pull. If you're afraid, breathe out.
-(an hour) (Assert yourLesson(party).) (learn lesson_known)
-> [id ysolt_gift] [once] [if you know ysolt_left] [when not silkTaken(party)] Tell Ysolt that Ottoline never threw her drawing away
-*It is a guess. It is a good one: you saw the board in the loft, with a rectangle of paler wood where a drawing had hung.*
+(an hour) (lessonHad) (learn widow_ride)
+> [id ysolt_gift] [if you know ysolt_left] [if you know nail_seen] [when not silkGiven(party) and not nailTold(party) and not tailBent(party)] Tell Ysolt that Ottoline never threw her drawing away
+*It is a guess. It is a good one: you saw the rectangle of paler wood, and the nail.*
 YSOLT (very still). She left the nail.
 *She takes a strip of silk off her sleeve and, after a while, sets it in your hand.*
 YSOLT. For nothing. Don't tell the girl I said so.
-(check insight hard) (10 minutes) (Increase tail(widow) by 1.) (Assert silkTaken(party).)
+(10 minutes) (check insight fair) (Increase tail(widow) by 1.) (silkGiven)
 OTHERWISE:
 YSOLT (lightly, and a little too lightly). You're very kind. No. She'd have thrown it into the stove.
+(nailTold)

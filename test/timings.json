@@ -1023,7 +1023,7 @@
     "test/pitchpass-placed.test.ts": 20000,
     "test/pitchpass.test.ts": 18742,
     "test/place-names.test.ts": 9852,
-    "test/placed-days.test.ts": 19300,
+    "test/placed-days.test.ts": 21700,
     "test/placed-star.test.ts": 2415,
     "test/placed-told.test.ts": 17250,
     "test/placements-a1.test.ts": 24908,
@@ -2867,6 +2867,6 @@
     "test/small/named-condition-contract.test.ts": 1750,
     "test/small/glance-passes.test.ts": 900,
     "test/small/fought.test.ts": 20,
-    "test/longline.test.ts": 12500
+    "data/adventures/longline/specs": 16400
   }
 }

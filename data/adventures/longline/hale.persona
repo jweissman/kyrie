@@ -10,25 +10,33 @@ manner: stoic
 peaceable: yes
 persona: resolve 5, wit 2
 ---
-*An old woman sits on the bench under the Tail Pole with a covered basket on her knees. She is dressed for a funeral that is not yet held, and has been for some time.*
+*An old woman sits with a covered basket on her knees. She is dressed for a funeral, and has been for some time.*
 HALE (not unkindly). I don't buy kites.
+Greets again "'She was right about the wind,' says Dame Hale. 'So was I.'" when homeAgain(party) and veilGiven(party).
 AGAIN:
 HALE. Still not buying.
 FAREWELL:
 HALE. Mind the pole.
 ---
-SCENE hale-bench
+SCENE hale-bench with hale when not ended() and not veilGiven(party)
 > [once] Ask Hale about the funeral
-HALE. It's tomorrow. I'll sit here. It's as near as I go.
+HALE. I'll sit here for it. It's as near as I go.
 *She does not say whose.*
+(learn hale_sits)
 ---
-SITUATION hale-doing with hale
-> [id hale_veil] [once] [if you know hale_story] [when not veilGiven(party)] Tell Hale that Ottoline was right about the wind, and that being right was never the offence
+SITUATION hale-doing with hale when not tailBent(party) and not ended()
+> [id hale_veil] [if you know hale_story] [when not veilGiven(party) and not veilRefused(party)] Tell Hale that Ottoline was right about the wind, and that being right was never the offence
 *Hale looks at the pole for some time. A ribbon turns on it, once.*
 HALE. She told him on the slip. In front of everyone. She said: it's a three-day blow, Tobias, don't. And he looked at me, and I looked at her, and I said: let him go if he wants to. I said it. Not her.
 *She lifts the cloth from the basket. A white veil, folded small and gone yellow at the creases.*
 HALE. Thirty years I've put it on her. It isn't hers.
-(check persuasion fair) (15 minutes) (Increase tail(widow) by 1.) (Assert veilGiven(party).)
+(15 minutes) (check persuasion fair) (Increase tail(widow) by 1.) (veilGiven)
 OTHERWISE:
-HALE. You've been at Brune. He tells it as if it were weather.
-*She puts the cloth back. You may do better with a different hour, or a different word.*
+HALE. You've been at Brune. He tells it as if it were weather. Ask him who spoke last.
+*She puts the cloth back.*
+(veilRefused)
+> [id hale_told] [if you know slip_words] [when not veilGiven(party)] Tell Hale the whole slip heard her, and never blamed her
+HALE (after a long while). All of them? All this time?
+*She lifts the cloth from the basket. A white veil, folded small and gone yellow at the creases.*
+HALE. Somebody might have said.
+(15 minutes) (Increase tail(widow) by 1.) (veilGiven)

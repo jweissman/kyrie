@@ -10,21 +10,32 @@ manner: acerbic
 peaceable: yes
 persona: resolve 5, wit 4
 ---
-*A small, square woman in a tarred smock stands on the lip of the ledge with a gaff in one hand. She has been looking at the line since before you landed, and she goes on looking at it.*
-ALDITH. Is she dead, then.
+*A small, square woman in a tarred smock stands with a gaff in one hand. She was looking at the line before you came, and she goes on looking at it.*
+ALDITH. You'll be from the town.
+Greets again "'On purpose,' says Aldith, and has to sit down again." when stitchTold(party).
 AGAIN:
 ALDITH. I'm all right. I've had thirty years to practise being all right on a rock.
 FAREWELL:
 ALDITH. Mind the guano.
 ---
 SCENE aldith-ledge
+> [id aldith_told] [once] [when aldithAshore(party) and not aldithHeard(party)] Tell Aldith how it was, at the end
+ALDITH. She's dead, then.
+*She sits down, abruptly. She is quite white.*
+ALDITH. I rowed over. In a coracle. In the Quern. I'd have done it in a bath. I wanted her to be rude about it.
+(aldithHeard)
+> [id aldith_after] [once] [when ended() and not aldithTold(party) and not aldithHeard(party) and not launched(party)] Tell Aldith that Ottoline is dead
+ALDITH. I counted the dusks. I knew by the second. She was never late.
+*She looks at the heap of wood under its hide.*
+ALDITH. Where have you put her?
+(aldithHeard)
 > [once] Ask Aldith how she and Ottoline came to write
-ALDITH. I came out here to be rid of her. That was thirty-one springs ago. She flew a kite out the first dusk with one word on it: no. I flew one back with a better one.
+ALDITH. I went to that rock to be rid of her. That was thirty-one springs ago. She flew a kite out the first dusk with one word on it: no. I flew one back with a better one.
 *She gives a short dry laugh.*
 ALDITH. We were never in a room together after. It would have spoiled it.
 (learn aldith_story)
-> [once] Tell Aldith how it was, at the end
-ALDITH (sitting down on a bollard, abruptly). I rowed over. In a coracle. In the Quern. I'd have done it in a bath.
-*She is quite white.*
-ALDITH. I wanted her to be rude about it.
-(learn aldith_met)
+> [once] [if you know stitch_known] Tell Aldith the wrong stitches were on purpose
+ALDITH. All of them?
+*She has to put the gaff down.*
+ALDITH. I wrote to her about every one. Thirty-one years. She thanked me.
+(stitchTold)

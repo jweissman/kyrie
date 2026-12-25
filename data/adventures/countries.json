@@ -2168,6 +2168,59 @@
     "about": "the pearwood spoons",
     "says": "'Aberdoon spoons,' says {who}. 'A young joiner there carves one a month, and swears he knows no Hettie. They set two cups for everybody and never drink from the second.'"
    }
+  },
+  {
+   "id": "longline",
+   "province": true,
+   "late": true,
+   "bundle": "longline/placed.json",
+   "entry": "road",
+   "marker": "merrin",
+   "side": "north",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Skelling Shore",
+   "topic": "Skelling Head, where a kite goes out over the sea every dusk on a mile of line",
+   "terrain": "hills",
+   "rumour": "'North on the sea cliffs there is Skelling Head,' says {keeper}. 'They fly kites there, and some of them will lift a man. Every dusk one goes out over the water on a mile of line, and the harbour-master looks the other way.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open, and the Ash wants lookouts all down the coast.'",
+   "heard": "North on the sea cliffs lies Skelling Head, where a kite goes out over the water every dusk on a mile of line, and nobody will say who it is for. The Rì's succession is open, and the Ash wants lookouts all down the coast.",
+   "skyline": "a cliff town with a kite-reel on every gable, and one red kite very high over the sea",
+   "far": "a kite goes out over the sea every dusk, and nobody will say who it is for",
+   "after": {
+    "talk": "The carters down from the Skelling Shore say old Ottoline Pennow went out over the water on the last kite she built, and the whole town came up to the cliff to see it.",
+    "told": "{keeper} hears you out about the Widow, and the woman on the rock. 'Thirty-one years of paper,' {keeper} says. 'And the man who tied them on never read one.' {keeper} thinks about it. 'I would have read one.'",
+    "by": {
+     "over": {
+      "talk": "The carters down from the Skelling Shore say somebody rode a kite over the Quern at dusk, a mile and a quarter of white water, and lived.",
+      "told": "{keeper} hears you out about the ride over the Quern. 'On a kite,' {keeper} says. 'With the ashes in the harness.' {keeper} holds a hand out flat over the bar, and tips it, to see how that would be."
+     },
+     "ashore": {
+      "talk": "The carters down from the Skelling Shore say there are two in the Pennow loft again, and that one of them came over the Quern in a coracle.",
+      "told": "{keeper} hears you out about Aldith Voss, who let the line go with her own hand. 'Thirty-one years, and she came over the day after,' {keeper} says. 'Well. That is when people come.'"
+     },
+     "dropped": {
+      "talk": "The carters down from the Skelling Shore say Ottoline Pennow's last kite never left the ground. They buried her under a post.",
+      "told": "{keeper} hears you out about the night the wind dropped. 'And the woman on the rock?' {keeper} asks. You say that a kite goes up there every morning, and nobody flies one back. {keeper} does not ask anything else."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A carter on {heart} has a red sailcloth kite tied to his tail-board. PENNOW, SKELLING HEAD is stamped on its spar, and one stitch in it is crooked.",
+    "ask": "merchant",
+    "about": "the crooked stitch",
+    "says": "'Pennow kites, from Skelling Head,' says {who}. 'Every one has a stitch wrong, on purpose, and nobody there will say why. One goes out over the sea at dusk on a mile of line, and they will not say who that is for either.'"
+   }
   }
  ]
 }

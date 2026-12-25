@@ -30,7 +30,7 @@ export class EncyclopediaEmblems {
     [/summon|call|conjur/i, 'summon'], [/bark|stone|iron|armou?r|guard|deflect|barrier|aegis/i, 'ward'],
     [/rage|fury|battle|valou?r|might|strength|enlarg|endurance|war/i, 'harm'],
     [/augur|foresight|insight|wisdom|know|mind|clever|cunning/i, 'sight'],
-    [/water|wave|flood|tide|drench|aquatic|ocean/i, 'frost'], [/air|wind|gust|storm/i, 'thunder'],
+    [/water|wave|flood|tide|drench|aquatic|ocean|shore/i, 'frost'], [/air|wind|gust|storm/i, 'thunder'],
     [/earth|quake|dust/i, 'craft'], [/bell|bronze|forge|foundry/i, 'craft'],
     [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse'],
     [/blaze/i, 'light'], [/grave/i, 'drain'], [/defending/i, 'ward'], [/overreach|leap/i, 'move'],

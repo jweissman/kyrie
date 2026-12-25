@@ -1,0 +1,15 @@
+---
+id: longline
+title: The Long Line
+---
+EVENT word_old when ended() and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_over_old when landed(party) and not stale(word_over)
+(Assert stale(word_over).)
+---
+EVENT word_ashore_old when launched(party) and aldithAshore(party) and not stale(word_ashore)
+(Assert stale(word_ashore).)
+---
+EVENT word_dropped_old when ended() and not launched(party) and not stale(word_dropped)
+(Assert stale(word_dropped).)

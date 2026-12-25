@@ -2,7 +2,17 @@
   "version": 1,
   "source": [
     "site.kyr",
-    "placed.kyr"
+    "site.scene",
+    "endings.scene",
+    "merrin.persona",
+    "corvin.persona",
+    "ysolt.persona",
+    "brune.persona",
+    "hale.persona",
+    "pim.persona",
+    "aldith.persona",
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -19,11 +29,21 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_over",
+    "word_ashore",
+    "word_dropped"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_over",
+    "word_ashore",
+    "word_dropped"
+  ]
 }

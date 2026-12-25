@@ -1,4 +1,4 @@
-// Anselm Brune, harbour-master: the only boat that can live in the Quern at slack is his, and he has banned flying after dark.
+// Anselm Brune, harbour-master: the only boat that can live in the Quern at slack water is his.
 ---
 person: brune
 name: Anselm Brune
@@ -16,10 +16,11 @@ AGAIN:
 BRUNE. Back. Winch or road, then.
 FAREWELL:
 BRUNE (to the boat). Aye, go on, then.
+Offers lodging "a hammock over the fish-house" for 1 coin.
 ---
-SCENE brune-slip
+SCENE brune-slip with brune when not ended()
 > [once] Ask Brune about the Quern
-BRUNE. It runs six knots on the ebb and four on the flood, and for twenty minutes at the top of each tide it lies down like a dog. Twenty to seven tomorrow. My skiff can live in it, for that twenty minutes, and not a minute over.
+BRUNE. It runs six knots on the ebb and four on the flood, and for twenty minutes at the top of each tide it lies down like a dog. There's a slack at the dusk turn. My skiff can live in it, for that twenty minutes, and not a minute over.
 *He spits.*
 BRUNE. I've lost two friends to the Quern, and I've saved eleven fools. I'll not say which I count worse.
 (learn slack_known)
@@ -33,22 +34,27 @@ BRUNE (shorter). The Banks, thirty years back. Tobias Hale took the *Marigold* o
 *He picks at the winch.*
 BRUNE. Gwen Hale has been waiting thirty years for her to be wrong. It's a wearing thing to wait for.
 (learn hale_story)
-> [once] [if you know fish_known] Ask Brune for fish-heads
-BRUNE. After four tomorrow, they'll be fresh and wanted. I'll have the pail on the north post.
+> [once] [when veilRefused(party) and not veilGiven(party)] Ask Brune who spoke last, on the slip
+BRUNE (lower). She did. Gwen. He looked at her, and she said: let him go if he wants to. The whole slip heard it, and in thirty years not one of us has told her so.
+(learn slip_words)
+> [once] [if you know bonxie_known] [when not birdBusy()] Ask Brune for fish-heads
+BRUNE. Take the pail off the north post. After four on the day, mind. Before that the gulls will have the lot.
 *He nods at the post that no gull stands on.*
-(+1 ll_fish)
+(+1 ll_fish) (fishHad)
 > [id brune_skiff] [once] [if you know slack_known] [when not skiffStanding(party)] Ask Brune to stand off the Anvil in his skiff at slack, in case anyone falls
-BRUNE. Twenty to seven. Not a minute over.
+BRUNE. Slack water. Not a minute over.
 *He thinks it over, as one weighs a debt.*
-BRUNE. If the girl's going up, I'll come. If it's an empty kite, I'll not. A man has his self-respect.
-(Assert skiffStanding(party).)
+BRUNE. If somebody's going up, I'll come. If it's an empty kite, I'll not. A man has his self-respect.
+(skiffStanding)
 ---
-SITUATION brune-doing with brune
-> [id brune_haul] [once] [when not flagGiven(party)] Put your weight on the winch handle for Brune
+SITUATION brune-doing with brune when not ended()
+> [id brune_haul] [when not coneGiven(party) and not tailBent(party)] Put your weight on the winch handle for Brune
 *It takes forty minutes and the skin off both palms. The boat comes up the slip a foot at a time, groaning like a barn, and stops where it was meant to.*
 BRUNE (after a time, grudging). You'll do.
 *He goes into the fish-house and comes out with a faded red storm-cone, cut from a larger one, and holds it out.*
 BRUNE. For her tail. The Harbour owes the Pennow line a flag, and it's no good in a cupboard.
-(check brawn fair) (40 minutes) (Increase tail(widow) by 1.) (Assert flagGiven(party).)
+(40 minutes) (check brawn fair) (Increase tail(widow) by 1.) (coneGiven)
 OTHERWISE:
-*The boat slides back four feet before Brune gets the pawl in. He says nothing, kindly. You try it again in a quarter of an hour, and it comes.*
+*The boat slides back four feet before Brune gets the pawl in. He says nothing, kindly. You try it again, and it comes. He goes into the fish-house and comes out with a faded red storm-cone.*
+BRUNE. For her tail. The Harbour owes the Pennow line a flag.
+(Increase tail(widow) by 1.) (coneGiven)
