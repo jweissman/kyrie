@@ -7,6 +7,12 @@ import { BoardModel } from './board/board-model';
 import { PageFrame } from './page-frame';
 
 type Land = NonNullable<RegionChart['land']>;
+// A board kept in an element of the page (BoardField.useKept): the land it draws, and of it what only a new board can
+// draw (same); what is chosen on it and where the company is bound; what a touch on it, or the pointer over it, tells.
+interface Kept {
+  land: BoardLand; same: string; at: { chosen?: string; bound?: string; courses?: Courses };
+  choose: (id: string, keyed?: boolean) => void; point?: (id?: string) => void;
+}
 
 // The map's board, when the browser can draw it (Mission 18, the owner's addendum): the country as a table of hex
 // tiles in three dimensions. Its script is the page's own (board.js, beside the reader), fetched only when the map is
@@ -97,12 +103,9 @@ export class BoardField {
       || region.areas.some(t => t.id === x && t.kind === 'settlement'));
     return marked ?? (a ? `hex:${a.y * land.width + a.x}` : undefined);
   }
-  // The board, given where the company is bound as the maps know it (see whither), and the way a journey went, that
-  // your mark walk it, and the page be told when it has.
-  static View({ region, chosen, choose, bound, face, walking, learned, walked, point, courses, dress }: {
-    region: RegionChart; chosen?: string; choose: (id: string, keyed?: boolean) => void; bound?: string; face?: string;
-    walking?: number[]; learned?: number[];
-    walked?: () => void; point?: (id?: string) => void; courses?: Courses; dress?: Dress }) {
+  // The board kept in an element of the page, whatever is drawn round it: made of the land once its script is come,
+  // updated in place as the land changes, made again where only a new one can draw it, and put away with the element.
+  static useKept({ land, same, at, choose, point }: Kept) {
     const host = useRef<HTMLDivElement>(null), board = useRef<BoardApi | undefined>(undefined), pick = useRef(choose);
     // The board as it stood before the land changed under it, kept drawn until the new one is (it had gone black for
     // half a second at a journey's end: M19-58), each in a layer of its own.
@@ -112,10 +115,8 @@ export class BoardField {
     // no drawing at all is given up on.
     const [tries, retry] = useState(0), [ready, readied] = useState(false), able = BoardField.able();
     const fail = useCallback(() => { setTimeout(() => retry(n => n + 1), 400); }, []);
-    const dressed = JSON.stringify(dress ?? {});
-    const [land, same] = useMemo(() => BoardField.drawn(region, face, dress), [region, face, dressed]);
-    const now = useRef({ land, chosen, bound, courses });
-    pick.current = choose; now.current = { land, chosen, bound, courses };
+    const now = useRef({ land, ...at });
+    pick.current = choose; now.current = { land, ...at };
     useEffect(() => {
       if (!able) { return; }
       let live = true;
@@ -125,14 +126,14 @@ export class BoardField {
         if (!live || !host.current) { return; }
         if (!m) { fail(); return; }
         try {
-          const still = matchMedia('(prefers-reduced-motion: reduce)').matches, at = now.current;
+          const still = matchMedia('(prefers-reduced-motion: reduce)').matches, as = now.current;
           const el = layer.current = host.current.appendChild(document.createElement('div'));
           el.className = 'board-layer';
-          board.current = m.mount(el, at.land, { choose: (id, keyed) => pick.current(id, keyed),
+          board.current = m.mount(el, as.land, { choose: (id, keyed) => pick.current(id, keyed),
             lost: () => fail(), point: id => over.current?.(id) }, still);
           // A board made again (the land changed under it) shows at once what is chosen and where you are bound,
           // and the one it replaces is let go.
-          board.current.show(at.chosen, at.bound, at.courses); readied(true);
+          board.current.show(as.chosen, as.bound, as.courses); readied(true);
           BoardField.last = { api: board.current, land: () => now.current.land };
           BoardField.release(old.current.splice(0));
         } catch (e) {
@@ -155,8 +156,20 @@ export class BoardField {
     // The land changed in what the board can draw in place: drawn so, else a new board made.
     const whole = JSON.stringify(land);
     useEffect(() => { if (board.current && !board.current.update(land)) { retry(n => n + 1); } }, [whole]);
-    const laid = JSON.stringify(courses ?? {});
-    useEffect(() => { board.current?.show(chosen, bound, courses); }, [chosen, bound, ready, laid]);
+    const laid = JSON.stringify(at.courses ?? {});
+    useEffect(() => { board.current?.show(at.chosen, at.bound, at.courses); }, [at.chosen, at.bound, ready, laid]);
+    return { host, board, ready, able };
+  }
+  // The board, given where the company is bound as the maps know it (see whither), and the way a journey went, that
+  // your mark walk it, and the page be told when it has.
+  static View({ region, chosen, choose, bound, face, walking, learned, walked, point, courses, dress }: {
+    region: RegionChart; chosen?: string; choose: (id: string, keyed?: boolean) => void; bound?: string; face?: string;
+    walking?: number[]; learned?: number[];
+    walked?: () => void; point?: (id?: string) => void; courses?: Courses; dress?: Dress }) {
+    const dressed = JSON.stringify(dress ?? {});
+    const [land, same] = useMemo(() => BoardField.drawn(region, face, dress), [region, face, dressed]);
+    const { host, board, ready, able } = BoardField.useKept({ land, same, choose, point,
+      at: { chosen, bound, courses } });
     const done = useRef(walked); done.current = walked;
     useEffect(() => {
       if (!walking || able && !ready) { return; }
