@@ -2775,7 +2775,7 @@
     "test/small/gear-worn.test.ts": 2730,
     "test/small/gear-carries.test.ts": 1980,
     "test/small/gear-thrown.test.ts": 5930,
-    "test/small/electric-is-lightning.test.ts": 1790,
+    "test/small/electric-is-lightning.test.ts": 2400,
     "test/small/weakness-census.test.ts": 1494,
     "test/small/force-on-mist.test.ts": 2000,
     "test/small/made-of.test.ts": 2250,

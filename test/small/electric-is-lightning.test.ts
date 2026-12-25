@@ -3,6 +3,7 @@ import { Battle } from '../../src/arena';
 import { Content } from '../../src/content';
 import { KindDefenses } from '../../src/kind-defenses';
 import { ChoiceList } from '../../src/presentation/choice-list';
+import { Tactics } from '../../src/tactics';
 import { CombatModel } from '../../src/ui/combat-model';
 import type { EffectContext } from '../../src/effects';
 import type { CombatEvent, Fighter } from '../../src/model';
@@ -57,5 +58,18 @@ describe('electric harm', () => {
       .find(s => s.id === 'spells'));
     expect(row('water_elemental')).toContain('vulnerable');
     expect(row('wolf')).not.toContain('vulnerable');
+  });
+  it('is weighed so by one who chooses for themselves: the grasp goes to the automaton, wherever it stands', () => {
+    // The automatic controller read a foe's defenses by the harm's own name, and saw nothing in an electric spell
+    // for one the worse for lightning: between a clay golem and an automaton it took whichever came first.
+    for (const order of [['golem/clay', 'automaton'], ['automaton', 'golem/clay']]) {
+      const foes = order.map((kind, i) => ({ ...hardy(c.creature(kind, 'ab'[i]!, 'goblins', 1)) }));
+      const b = new Battle({ id: 'weighed', combatants: [mage(), ...foes], abilities: Content.abilities }, 'a', 200);
+      for (let i = 0; i < 40 && b.state.actor !== 'mage'; i++) {
+        b.step(b.legalCommands().find(x => x.ability === 'wait') ?? b.chosen());
+      }
+      expect(Tactics.choose(b.state, b.plain(b.legalCommands())))
+        .toMatchObject({ ability: 'shocking_grasp', target: 'ab'[order.indexOf('automaton')]! });
+    }
   });
 });

@@ -1055,6 +1055,11 @@ Feature: Fights that cost
     In: a round seen blow by blow
     Test: shows the fight as it stood when each had fallen, and says nothing before its time
 
+  Scenario: Electric harm meets a defense as lightning: in the blow, on the row, and in a foe's own choice of target
+    Spec: test/small/electric-is-lightning.test.ts
+    In: electric harm
+    Test: is weighed so by one who chooses for themselves: the grasp goes to the automaton, wherever it stands
+
   @OR-11184 @P2 @requirement
   Scenario: The Spectrum and the fight's sounds keep the same beats
     Wanted: The rest of OR-11158: the Spectrum's field plays a round by the same beats (RoundBeats), where it had shown
