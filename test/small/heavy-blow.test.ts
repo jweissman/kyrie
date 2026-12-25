@@ -77,26 +77,26 @@ describe('a heavy blow', () => {
     const all = seeds.flatMap(seed => landings(play(fight('hollow_stalker', 1, seed, 2), waits).events));
     expect(Math.max(...all.map(l => harm(l.came)))).toBeGreaterThan(5);
   });
-  it('is broken by a blow that takes a quarter of its striker\'s strength, and by nothing less', () => {
-    let broke = 0, held = 0;
-    const strikes: Way = b => {
-      const [foe] = gathered(b), blow = foe && does(b, 'melee', foe.id);
-      if (!foe || !blow) { return does(b, 'wait')!; }
-      return blow;
-    };
+  // By several blows as by one, since 25 December (OR-11142): a quarter by one alone was past any of a first-level
+  // company against a foe of thirty hit points.
+  it('is broken by harm that comes to a quarter of its striker\'s strength, by one blow or by several', () => {
+    let once = 0, several = 0, held = 0;
     for (const seed of seeds) {
-      const b = fight('hollow_stalker', 1, seed, 4);
+      const three = ['w', 'x', 'y'].map(id => new Content(id).character('warrior', id, 'fighters', 'human'));
+      const b = new Battle({ id: 'bout', combatants: [...three, new Content('f0').creature('hollow_stalker', 'f0',
+        'goblins', 4)], abilities: Content.abilities }, `heavy-${seed}`);
       for (let i = 0; i < 80 && !b.state.outcome; i++) {
         const [foe] = gathered(b), ours = b.playerControls(b.state.actor), from = b.events.length;
-        b.step(ours ? strikes(b) : b.chosen());
+        b.step(!ours ? b.chosen() : (foe && does(b, 'melee', foe.id)) ?? does(b, 'wait')!);
         const after = b.state.combatants.find(f => f.id === 'f0')!, took = HeavyBlow.harm(b.events.slice(from), 'f0');
         if (!ours || !foe || !took || !after.hp) { continue; }
-        const breaks = took >= Math.ceil(foe.maxHp / HeavyBlow.share);
+        const before = foe.windup!.taken ?? 0, breaks = before + took >= Math.ceil(foe.maxHp / HeavyBlow.share);
         expect(b.events.slice(from).some(e => e.type === 'interrupt' && e.actor === 'f0')).toBe(breaks);
-        if (breaks) { broke++; } else { held++; }
+        expect(after.windup?.taken).toBe(breaks ? undefined : before + took);
+        if (!breaks) { held++; } else if (before) { several++; } else { once++; }
       }
     }
-    expect([broke > 0, held > 0]).toEqual([true, true]);
+    expect([once > 0, several > 0, held > 0]).toEqual([true, true, true]);
   });
   it('is lost when another goads its striker onto themselves, told so, and the row says the odds of it', () => {
     let lost = 0, said = 0;

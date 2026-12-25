@@ -15,7 +15,9 @@ interface Kit { get(id: string): ArenaAbility | undefined }
 // between to answer it:
 // - whoever it is aimed at guards (a condition that braces), or another who is braced stands in front of them: it is
 //   turned, and leaves the striker open;
-// - an act that takes a quarter of the striker's strength from it, or costs it its turn, breaks it;
+// - harm that comes to a quarter of the striker's strength before it lands, by one act or by several, or an act that
+//   costs it its turn, breaks it (by one act alone, until 25 December: of the robbers' captain, with thirty hit points,
+//   none of a first-level company could do it, so that there was nothing to choose);
 // - someone else goads the striker (a condition that forces its target): it turns on them, and the blow is lost;
 // - left alone, it lands whole.
 // A foe gathers a call the same way (an ability with a windup that summons: OR-11142): nothing is aimed at the company,
@@ -25,10 +27,11 @@ interface Kit { get(id: string): ArenaAbility | undefined }
 // the guard is down or cannot act.
 // Kyr's own rule: the SRD's nearest are total defense and the concentration a blow breaks.
 export class HeavyBlow {
-  // An act takes this share of the striker's whole strength, or all it has left, to break the blow.
+  // The harm that breaks a blow is this share of the striker's whole strength, less what it has taken since it began,
+  // or all it has left.
   static readonly share = 4;
-  static need(foe: Pick<Fighter, 'hp' | 'maxHp'>): number {
-    return Math.min(foe.hp, Math.ceil(foe.maxHp / HeavyBlow.share));
+  static need(foe: Pick<Fighter, 'hp' | 'maxHp' | 'windup'>): number {
+    return Math.min(foe.hp, Math.max(1, Math.ceil(foe.maxHp / HeavyBlow.share) - (foe.windup?.taken ?? 0)));
   }
   static braced(f: Fighter): boolean { return f.statuses.some(s => Effects.status(s.id).braces); }
   // Those of the other side with a blow gathered.
@@ -54,11 +57,14 @@ export class HeavyBlow {
   static harm(events: readonly CombatEvent[], foe: string): number {
     return events.reduce((n, e) => n + (e.type === 'damage' && e.target === foe && e.actor !== foe ? e.amount : 0), 0);
   }
-  // Whose gathered blows the events of one act broke, by the harm it did: what a turn lost breaks is broken as the turn
-  // is lost (Battle.startTurn).
+  // The harm of one act's events told against each blow gathered, and whose it broke: what a turn lost breaks is broken
+  // as the turn is lost (Battle.startTurn).
   static broken(fighters: readonly Fighter[], events: readonly CombatEvent[]): Fighter[] {
-    return fighters.filter(f => f.windup && f.hp > 0
-      && HeavyBlow.harm(events, f.id) >= Math.ceil(f.maxHp / HeavyBlow.share));
+    return fighters.filter(f => {
+      const harm = f.windup && f.hp > 0 ? HeavyBlow.harm(events, f.id) : 0;
+      if (harm) { f.windup!.taken = (f.windup!.taken ?? 0) + harm; }
+      return harm > 0 && f.windup!.taken! >= Math.ceil(f.maxHp / HeavyBlow.share);
+    });
   }
   // Whose gathered blow is aimed at one it can no longer strike, goaded by another; and by whom.
   static goaded(fighters: readonly Fighter[]): { foe: Fighter; by: string }[] {
@@ -91,15 +97,29 @@ export class HeavyBlow {
       : legal.filter(c => !kit.get(c.ability)?.windup || actor.windup?.ability === c.ability);
     return rest.length ? rest : legal;
   }
-  // The chance an act of the actor's breaks the blow a foe has gathered.
-  static breaks(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
-    const spread = ability.effects.reduce<Spread>((s, e) => {
+  // The harm an act of the actor's would do one foe, as its dice fall.
+  private static harms(ability: ArenaAbility, known: Reckoned, foe: Fighter): Spread {
+    return ability.effects.reduce<Spread>((s, e) => {
       if (e.kind === 'attack') { return Spreads.add(s, HeavyBlow.blow(known, foe)); }
       if (e.kind !== 'damage' && e.kind !== 'drain') { return s; }
       const most = known.highest(e.amount), least = Math.max(0, Math.round(2 * known.mean(e.amount) - most));
       return Spreads.add(s, Spreads.even(ability.effects.some(x => x.kind === 'attack') ? known.lands(foe)
         : AbilityUse.touchChance(e, known.actor, foe), least, most));
     }, [1]);
+  }
+  // How much of a blow an act undoes, as its actor may count on: the chance that it breaks it; or, where others of its
+  // side are still to act before it lands, half of that and half of how far it goes toward it on the average.
+  private static undoes(state: BattleState, ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    const { actor } = known, breaks = HeavyBlow.breaks(ability, known, foe), need = HeavyBlow.need(foe);
+    if (!state.combatants.some(f => f.team === actor.team && f !== actor && f.hp > 0 && state.order?.includes(f.id))) {
+      return breaks;
+    }
+    const toward = HeavyBlow.harms(ability, known, foe).reduce((n, p, harm) => n + p * Math.min(1, harm / need), 0);
+    return Math.max(breaks, (breaks + toward) / 2);
+  }
+  // The chance an act of the actor's breaks the blow a foe has gathered.
+  static breaks(ability: ArenaAbility, known: Reckoned, foe: Fighter): number {
+    const spread = HeavyBlow.harms(ability, known, foe);
     const held = ability.effects.reduce((p, e) => e.kind === 'apply' && e.target !== 'self'
       && (Effects.skips(e.status) || (Effects.status(e.status).forceTarget && foe.windup?.target !== known.actor.id))
       ? Math.max(p, Holding.takes(ability, e, known, foe)) : p, 0);
@@ -143,16 +163,14 @@ export class HeavyBlow {
       const { ability: id, target: at } = foe.windup!, heavy = Content.ability(id), by = new Reckoned(foe);
       const target = state.combatants.find(f => f.id === at);
       const met = HeavyBlow.falls(ability, command, foe) && !AbilityUse.guard(ability, actor, foe.id, state.combatants);
-      if (heavy && Summoning.calls(heavy)) {
-        return !met ? n
-          : n + worth * HeavyBlow.another(by, state) * HeavyBlow.breaks(ability, known, foe);
-      }
+      const undone = met ? HeavyBlow.undoes(state, ability, known, foe) : 0;
+      if (heavy && Summoning.calls(heavy)) { return n + worth * HeavyBlow.another(by, state) * undone; }
       if (!heavy || !target || target.team !== actor.team || HeavyBlow.braced(target)) { return n; }
       const whole = HeavyBlow.toll(heavy, by, target);
       if (HeavyBlow.guards(ability) && (target === actor || (command.target === at && HeavyBlow.covers(ability)))) {
         return n + worth * whole;
       }
-      return !met ? n : n + worth * whole * HeavyBlow.breaks(ability, known, foe);
+      return n + worth * whole * undone;
     }, 0));
   }
   static guards(ability: ArenaAbility): boolean {
