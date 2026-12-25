@@ -19,7 +19,7 @@
       "names": ["the porch", "the outer halls"],
       "purpose": "The Stone-Singers let strangers in this far and no further.",
       "landmark": { "at": "doors", "seen": "Every slab in the hall of doors still swings at a push." },
-      "gate": "the pivot-door",
+      "gate": "the pivot-door", "holders": ["the great centipede", "the door-dragon", "the door-beetle"],
       "spine": ["mouth", "doors", "gallery", "stair_head"],
       "branches": [
         { "at": "doors", "roles": ["listening", "?dormitory"] },
@@ -32,7 +32,7 @@
       "names": ["the choir", "the singing halls"],
       "purpose": "From here the Stone-Singers sang the rock into halls, and used no chisel.",
       "landmark": { "at": "choir_hall", "seen": "Their choir would hold a whole town, standing." },
-      "gate": "the singing door",
+      "gate": "the singing door", "holders": ["the first cantor", "the lillend", "the walled-up cantor"],
       "round": { "from": "stair_foot", "to": "tuning", "kind": "crawl", "minutes": 30, "names": ["a narrow passage round behind the choir"] },
       "spine": ["stair_foot", "choir_hall", "tuning", "deep_door"],
       "branches": [
@@ -46,7 +46,7 @@
       "names": ["the still halls", "where the song stopped"],
       "purpose": "The song failed down here, and the singers went into the stone with it.",
       "landmark": { "at": "chorus", "seen": "They stand in the chorus with their mouths open, every one of them stone." },
-      "gate": "the split in the unfinished wall",
+      "gate": "the split in the unfinished wall", "holders": ["the keeper of the chorus"],
       "spine": ["landing", "chorus", "nave", "heart"],
       "branches": [
         { "at": "chorus", "roles": ["echoes"] },
@@ -110,14 +110,17 @@
   ],
   "elites": [
     { "depth": 0, "groups": [
-      { "species": "centipede/great", "count": 1, "label": "the great centipede", "role": "a centipede as long as the gallery bends, that knows every bend", "temperament": "territorial" }
+      { "species": "centipede/great", "count": 1, "label": "the great centipede", "role": "a centipede as long as the gallery bends, that knows every bend", "temperament": "territorial", "heard": "A hundred hard feet run along the wall in {room}, and stop." },
+      { "species": "pseudodragon", "count": 1, "label": "the door-dragon", "role": "a pseudodragon", "temperament": "territorial", "variations": ["springing"] },
+      { "species": "beetle", "count": 1, "label": "the door-beetle", "role": "a beetle", "temperament": "territorial", "variations": ["great"] }
     ] },
     { "depth": 1, "groups": [
-      { "species": "banshee", "count": 1, "label": "the first cantor", "role": "the first cantor of the choir, who still leads the song", "temperament": "territorial" },
-      { "species": "lillend", "count": 1, "label": "the lillend", "role": "a winged singer with a serpent's tail, who keeps the choir for its own", "temperament": "territorial" }
+      { "species": "banshee", "count": 1, "label": "the first cantor", "role": "the first cantor of the choir, who still leads the song", "temperament": "territorial", "heard": "One voice leads a song in {room}, and waits to be answered." },
+      { "species": "lillend", "count": 1, "label": "the lillend", "role": "a winged singer with a serpent's tail, who keeps the choir for its own", "temperament": "territorial", "variations": ["coiling"] },
+      { "species": "mummy", "count": 1, "label": "the walled-up cantor", "role": "a mummy", "temperament": "territorial" }
     ] },
     { "depth": 2, "groups": [
-      { "species": "elemental/earth_element", "count": 1, "label": "the keeper of the chorus", "role": "the stone that keeps the chorus, and will not have them woken", "temperament": "territorial" }
+      { "species": "elemental/earth_element", "count": 1, "label": "the keeper of the chorus", "role": "the stone that keeps the chorus, and will not have them woken", "temperament": "territorial", "heard": "Stone shifts its weight in {room}.", "variations": ["heavy_handed"] }
     ] }
   ],
   "keeper": {

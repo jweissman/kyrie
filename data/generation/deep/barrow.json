@@ -19,7 +19,7 @@
       "names": ["the passage-grave", "under the mound"],
       "purpose": "The Barrow-Kin burned their first dead and walled the ashes in here.",
       "landmark": { "at": "chamber", "seen": "The cross-chamber's roof steps up to one great capstone, black with old smoke." },
-      "gate": "the portal stone",
+      "gate": "the portal stone", "holders": ["the robbers' captain", "the burned man", "the rat-king"],
       "spine": ["mouth", "passage", "chamber", "back_stone"],
       "branches": [
         { "at": "chamber", "roles": ["recess", "recess"] },
@@ -33,7 +33,7 @@
       "names": ["the halls of the dead", "the long halls"],
       "purpose": "The king's people were laid here in rows, to keep him company.",
       "landmark": { "at": "gallery", "seen": "In the long gallery they are painted on the walls, walking to his door." },
-      "gate": "the king's door",
+      "gate": "the king's door", "holders": ["the great hound", "the mourners", "the king's grooms"],
       "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 30, "names": ["a robbers' crawl behind the niches"] },
       "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
       "branches": [
@@ -49,7 +49,7 @@
       "names": ["the king's grave", "under the halls"],
       "purpose": "The first king lies here, shut in with his guard and his treasure.",
       "landmark": { "at": "heart", "seen": "His bier stands in a ring of stones." },
-      "gate": "the crack under the guard-benches",
+      "gate": "the crack under the guard-benches", "holders": ["the king's champions"],
       "spine": ["antechamber", "heart"],
       "branches": [
         { "at": "heart", "roles": ["deep_grave"] },
@@ -110,24 +110,27 @@
   ],
   "elites": [
     { "depth": 0, "groups": [
-      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial", "variations": ["heavy_handed"],
+      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial", "heard": "A crowbar scrapes on stone in {room}, and a man swears at it.", "variations": ["heavy_handed"],
         "parley": {
           "ask": "Ask {band} what is worth having down here",
           "tells": "'Not the king's door,' says {band}. 'There are words cut round it I would not read twice. We went under it. Behind the fallen bones in the ossuary there's a tunnel up into his treasury. Go quiet, and leave me my share.'",
           "way": ["halls", "ossuary"],
           "found": "Behind the fallen bones in the ossuary, a tunnel propped with grave-boards goes down under the king's door. It is the robbers' way to his treasury.",
           "slips": "Taken for one of the gang, you hear its business: nobody breaks the king's door, and a tunnel behind the fallen bones in the ossuary comes up in his treasury.",
-          "quit": "The recess is empty. The captain's fire is kicked out and the bedroll gone. Only a cut strap and the smell of smoke are left.",
+          "quit": "The captain has gone, his fire kicked out and his bedroll with him. Only a cut strap and the smell of smoke are left.",
           "sign": "No smoke comes down the passage now. The robbers' fire is out.",
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
-        } }
+        } },
+      { "species": "zombie", "count": 1, "label": "the burned man", "role": "a zombie", "temperament": "territorial" },
+      { "species": "rat/great", "count": 1, "label": "the rat-king", "role": "a great rat", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
-      { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "variations": ["great"] },
-      { "species": "banshee", "count": 2, "label": "the mourners", "role": "mourners who never stopped mourning, whose keening goes before them down the long halls", "temperament": "territorial" }
+      { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "heard": "Claws click on the stone in {room}, to and fro, with a great weight on them.", "variations": ["great"] },
+      { "species": "banshee", "count": 2, "label": "the mourners", "role": "mourners who never stopped mourning, whose keening goes before them down the long halls", "temperament": "territorial" },
+      { "species": "zombie/mound", "count": 2, "label": "the king's grooms", "role": "zombies", "temperament": "territorial" }
     ] },
     { "depth": 2, "groups": [
-      { "species": "revenant", "count": 2, "label": "the king's champions", "role": "the champions who were laid at the king's door, and stand there still", "temperament": "territorial", "variations": ["elder"] },
+      { "species": "revenant", "count": 2, "label": "the king's champions", "role": "the champions who were laid on the guard-benches, and got up again", "temperament": "territorial", "heard": "Old mail creaks in {room}, as men get to their feet.", "variations": ["elder"] },
       { "species": "lich", "count": 1, "label": "the king's priest", "role": "the priest who laid the king down, and keeps his door still", "temperament": "savage" },
       { "species": "nightmare", "count": 1, "label": "the king's horse", "role": "the black horse they buried with the king, burning where its eyes were", "temperament": "territorial" }
     ] }

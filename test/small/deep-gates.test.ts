@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'bun:test';
+import { DeclaredLines } from 'kyr-lang';
+import { Canon } from '../../src/canon/canon';
+import { CreatureVariants } from '../../src/creature-variants';
+import { DeepBelow } from '../../src/world/deep/deep-below';
+import { DeepGates } from '../../src/world/deep/deep-gates';
+import { DeepLayouts } from '../../src/world/deep/deep-layout';
+import { DeepPlans } from '../../src/world/deep/deep-plan';
+import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
+import { DeepTold } from '../../src/world/deep/deep-told';
+
+// Each makers' level's way down is held by a leader of its own (OR-11176; the owner, 24 December: "these dungeons feel
+// like 2 levels and maybe 10 (very boring) combats"). None of 40 barrows had anyone of the king's at his door: whoever
+// the order of the rooms dealt there stood there, or nobody. Generator functions; no world assembled.
+const makers = DeepPurposes.order.map(art => DeepPurposes.of(art)!);
+const drawn = (written: DeepPurpose) => Array.from({ length: 24 }, (_, n) => {
+  const key = `gates${n}:w8:deep`, purpose = DeepBelow.extend(written, key), layout = DeepLayouts.make(purpose, 'w8', key);
+  return { layout, plan: DeepPlans.of({ purpose, layout, key }, { waves: 2, below: true }) };
+});
+const blows = (g: DeepGroup): string[] => [...g.species ? Canon.creature(g.species)?.abilities ?? [] : [],
+  ...(g.variations ?? []).flatMap(v => CreatureVariants.variations[v]?.abilities ?? [])]
+  .filter(id => Canon.abilities[id]?.windup);
+describe('the gate of a makers\' level', () => {
+  it('has leaders of the level\'s own for it, each of whom gathers a blow in sight, and warns', () => {
+    for (const purpose of makers) {
+      for (const [depth, spec] of purpose.levels.entries()) {
+        const own = purpose.elites!.find(e => e.depth === depth)!.groups;
+        const may = spec.holders!.map(label => own.find(g => g.label === label));
+        // More than one to draw from on the levels every life comes to.
+        expect([spec.gate, may.length >= (depth < 2 ? 2 : 1)]).toEqual([spec.gate, true]);
+        for (const [i, g] of may.entries()) {
+          expect([spec.holders![i], g && blows(g).length > 0]).toEqual([spec.holders![i], true]);
+          expect(['territorial', 'obedient']).toContain(g!.temperament);
+        }
+      }
+    }
+  });
+  it('is held by one of them in every deep, always as itself and at its post, with no fight more on the level', () => {
+    for (const written of makers) {
+      const without = drawn({ ...written, levels: written.levels.map(({ holders: _, ...l }) => l) });
+      for (const [n, { layout, plan }] of drawn(written).entries()) {
+        for (const [depth, spec] of written.levels.entries()) {
+          const level = layout.levels[depth]!, gate = DeepGates.gate(layout, level);
+          const { dwellers } = plan.content.find(c => c.room.id === gate)!;
+          expect(spec.holders).toContain(dwellers!.group.label);
+          expect([dwellers!.aspect, dwellers!.beside]).toEqual([undefined, undefined]);
+          expect(plan.bands.find(b => b.id === dwellers!.id)!.keeps).toBe(true);
+          const held = (p: typeof plan) => p.content.filter(c => c.room.level === depth && c.dwellers);
+          expect(held(plan).filter(c => c.dwellers!.group === dwellers!.group)).toHaveLength(1);
+          // A level's only band stays, so that one has two.
+          expect(held(plan).length).toBeLessThanOrEqual(Math.max(2, held(without[n]!.plan).length));
+        }
+      }
+    }
+  });
+  it('is held by any of them, from world to world, and never by one kind at two gates of a deep', () => {
+    for (const written of makers) {
+      const met = drawn(written).map(({ plan }) => plan.content.filter(c => c.dwellers?.holds)
+        .map(c => c.dwellers!.group));
+      for (const spec of written.levels) {
+        const holders = new Set(met.flat().map(g => g.label).filter(l => spec.holders!.includes(l)));
+        expect([...holders].sort()).toEqual([...spec.holders!].sort());
+      }
+      for (const held of met) {
+        const kinds = held.map(g => g.species ?? g.ancestry);
+        expect(new Set(kinds).size).toBe(kinds.length);
+      }
+    }
+  });
+  it('is named in the Book with who holds it, and with another way down where the level has one', () => {
+    let round = 0;
+    for (const written of makers) {
+      for (const { layout, plan } of drawn(written)) {
+        const lines = DeepTold.lines(plan).map(l => DeclaredLines.text(l));
+        for (const [depth, spec] of written.levels.entries()) {
+          const id = layout.levels[depth]!.id, card = lines.find(l => l.includes(`Discovery ${id}_known `))!;
+          const [, who] = new RegExp(`The way down: ${spec.gate}, and (.+?) holds? it\\.`).exec(card)!;
+          expect(spec.holders).toContain(who!);
+          round += card.includes('Another way down: ') ? 1 : 0;
+        }
+      }
+    }
+    expect(round).toBeGreaterThan(0);
+  });
+});

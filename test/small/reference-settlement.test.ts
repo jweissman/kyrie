@@ -2,6 +2,9 @@ import { describe, expect, it } from 'bun:test';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { RegionWriter } from '../../src/world/region-writer';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
+import { RegionUndertown } from '../../src/world/region-undertown';
+import { DeepSites } from '../../src/world/deep/deep-sites';
+import { WoodsCounsel } from '../../src/world/deep/woods-counsel';
 import { Canon } from '../../src/canon/canon';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
 import { QuantityLadder } from '../../scripts/quantity/ladder';
@@ -99,18 +102,27 @@ describe('the reference game\'s settlement', () => {
     expect(text).not.toMatch(/the old dead under|"the old dead"|(Into|Set out for|at) the old dead\b/);
     expect(deep.match(/under Streamhold|the town was built|smelling of the town|town's cellars/g)).toBeNull();
   });
+  // By who lives there, not by one country's: what turns an edge wants a club, what burns wants fire, and where there
+  // are neither the keeper says neither.
   it('has its shrine-keeper say what each depth below the first wants, once the company has been above it (OR-644)', () => {
-    const { t, text } = written('s0');
-    const from = text.indexOf(`Topic ${t}_ud_counsel_2`), counsel = text.slice(from, text.indexOf(`Topic ${t}_ud_counsel_3`)
-      + 600);
-    // s0's halls of the dead keep bones that walk; under the halls lies the king, a mummy.
-    expect(counsel).toContain('Topic s1_ud_counsel_2 with s1_priest "Ask {s1_priest} what lies past the passage-grave"'
-      + ' when been(party, ?p) and deepLevelOf(?p, s1_ud_barrow)');
-    const second = counsel.slice(0, counsel.indexOf('counsel_3'));
-    expect(second).toContain('a club');
-    expect(counsel).toMatch(/counsel_3[^]*Take fire/);
-    expect(counsel).not.toMatch(/counsel_3[^]*a club/);
-    expect(text).toMatch(new RegExp(`Person ${t}_merchant .*Sells oil_firebomb .*Sells club `));
+    const said = { club: 0, fire: 0 };
+    for (const seed of ['s0', 's1', 's4', 's7']) {
+      const { region, t, text } = written(seed), levels = RegionUndertown.purpose(region)!.levels;
+      for (const n of [2, 3]) {
+        const at = `${t}_ud_${levels[n - 1]!.id}_(?!beyond)`;
+        const there = new RegExp(`Person \\w+ "[^"]*" at ${at}[^}]*?Species ([\\w/]+)\\.`, 'g');
+        const wants = [...text.matchAll(there)].flatMap(m => WoodsCounsel.wanted(DeepSites.defenses(m[1]!)));
+        const when = `been\\(party, \\?p\\) and deepLevelOf\\(\\?p, ${t}_ud_${levels[n - 2]!.id}\\)`;
+        const topic = new RegExp(`Topic ${t}_ud_counsel_${n} with ${t}_priest "Ask [^"]*" when ${when} [^]*?\\n\\s*}`)
+          .exec(text)?.[0] ?? '';
+        const club = wants.includes('blunt'), fire = wants.includes('fire');
+        expect([seed, n, topic.includes('a club'), topic.includes('Take fire')]).toEqual([seed, n, club, fire]);
+        said.club += club ? 1 : 0;
+        said.fire += fire ? 1 : 0;
+      }
+      expect(text).toMatch(new RegExp(`Person ${t}_merchant .*Sells oil_firebomb .*Sells club `));
+    }
+    expect([said.club > 0, said.fire > 0]).toEqual([true, true]);
   });
   it('leaves a first town of another terrain as it was', () => {
     const { t, text } = written('iscoed');

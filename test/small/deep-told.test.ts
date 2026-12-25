@@ -3,6 +3,7 @@ import { DeclaredLines } from 'kyr-lang';
 import { DeepBelow } from '../../src/world/deep/deep-below';
 import { DeepLayouts, type DeepLayout, type DeepRoom, type MeantLevel } from '../../src/world/deep/deep-layout';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
+import { DeepPlans, type DeepPlan } from '../../src/world/deep/deep-plan';
 import { DeepTold } from '../../src/world/deep/deep-told';
 import { ChoiceList } from '../../src/presentation/choice-list';
 import { Tiny } from '../support/tiny';
@@ -13,8 +14,8 @@ import { Tiny } from '../support/tiny';
 // Generator functions; no world assembled.
 const drawn = DeepPurposes.order.flatMap(art => Array.from({ length: 40 }, (_, n) => {
   const key = `told${n}:w8:deep`, purpose = DeepBelow.extend(DeepPurposes.of(art)!, key);
-  const layout = DeepLayouts.make(purpose, 'w8', key);
-  return { purpose, layout, lines: DeepTold.lines(layout, purpose.deeper).map(l => DeclaredLines.text(l)) };
+  const layout = DeepLayouts.make(purpose, 'w8', key), plan = DeepPlans.of({ purpose, layout, key }, { waves: 2, below: true });
+  return { purpose, layout, plan, lines: DeepTold.lines(plan).map(l => DeclaredLines.text(l)) };
 }));
 // The rooms a room's ways lead to on its own level, the first of them the way back toward where it was come to from.
 const walked = (layout: DeepLayout, rooms: DeepRoom[], from: string): Map<string, string[]> => {
@@ -99,6 +100,8 @@ describe('a level come to for the first time', () => {
   links: [['mouth', 'crossing'], ['crossing', 'side'], ['crossing', 'shaft']].map(([a, b]) => ({ id: `${a}_${b}`, a: a!, b: b!,
     kind: 'path', name: 'the gallery', minutes: 2 })).concat([{ id: 'down', a: 'shaft', b: 'foot', kind: 'ladder',
     name: 'the ladder', minutes: 2, between: true } as never]) };
+  const plan = { layout, content: [], bands: [], purpose: { deeper: 'A star cut in the rock points to {to}.' } } as unknown as
+    DeepPlan;
   const kyr = `
     Place hill "the hillside" is room at 0, 0 outdoors.
     Place pit "the Pit" is site at 1, 0.
@@ -107,7 +110,7 @@ describe('a level come to for the first time', () => {
     Observe ${r.id}_scene at ${r.id} when true "Bare rock.".`)).join('\n    ')}
     Passage way_in "the way in" is path between hill and mouth.
     ${layout.links.map(l => `Passage ${l.id} "${l.name}" is ${l.kind} between ${l.a} and ${l.b}.`).join('\n    ')}
-    ${DeepTold.lines(layout, 'A star cut in the rock points to {to}.').map(l => DeclaredLines.text(l)).join('\n    ')}
+    ${DeepTold.lines(plan).map(l => DeclaredLines.text(l)).join('\n    ')}
     Company party "You" of 1 at hill.
     Goal false.`;
   it('shows no sign of the way deeper to a company in the dark', async () => {

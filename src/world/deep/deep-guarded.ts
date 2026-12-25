@@ -23,11 +23,13 @@ export class DeepGuarded {
   // rations and a light several times over, in what a dealer pays for things of worth).
   static readonly cache = 25;
   static readonly said = 'The stones they kept are there for the taking.';
-  // The boss of a level: the band drawn there that is strongest, or none where none is drawn.
+  // The boss of a level: the leader who holds its gate, else the band drawn there that is strongest, or none where none
+  // is drawn.
   static boss(contents: readonly DeepContent[], level: number): DeepContent | undefined {
     const held = contents.filter(c => c.room.level === level && c.dwellers);
-    return held.reduce<DeepContent | undefined>((best, c) => !best || this.rank(c) > this.rank(best) ? c : best,
-      undefined);
+    return held.find(c => c.dwellers!.holds)
+      ?? held.reduce<DeepContent | undefined>((best, c) => !best || this.rank(c) > this.rank(best) ? c : best,
+        undefined);
   }
   // By its level (the stronger of a party's two kinds), a leader before a band of its own level.
   private static rank(c: DeepContent): number {

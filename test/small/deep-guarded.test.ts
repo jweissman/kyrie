@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { DeepCountries } from '../../src/world/deep/deep-country';
+import { DeepGates } from '../../src/world/deep/deep-gates';
 import { DeepGuarded } from '../../src/world/deep/deep-guarded';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
 import { DeepPacing } from '../../src/world/deep/deep-pacing';
@@ -15,7 +16,7 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // of the repertoire, in the woods and under a fen; no world written.
 const keys = Array.from({ length: 12 }, (_, n) => `guarded:${n}`);
 describe('the first dungeon\'s bosses and their caches', () => {
-  it('gives the strongest band of a first or second level short of a cache the stones that make one', () => {
+  it('gives the leader who holds the gate of a first or second level short of a cache the stones that make one', () => {
     let written = 0;
     for (const art of DeepPurposes.order) {
       for (const purpose of [DeepPurposes.of(art)!, DeepCountries.dress(DeepPurposes.of(art)!, 'marsh')]) {
@@ -30,9 +31,8 @@ describe('the first dungeon\'s bosses and their caches', () => {
             const boss = DeepGuarded.boss(plan, level.index), held = plan.filter(c => c.room.level === level.index
               && c.dwellers);
             if (!boss) { expect([art, key, level.index, held.length]).toEqual([art, key, level.index, 0]); continue; }
-            // The strongest of the level: none drawn there at a higher level.
-            expect(held.every(c => c.dwellers!.level <= Math.max(boss.dwellers!.level, boss.dwellers!.beside?.level
-              ?? 0))).toBe(true);
+            // The leader who holds the level's gate (OR-11176).
+            expect([boss.room.id, boss.dwellers!.holds]).toEqual([DeepGates.gate(layout, level)!, true]);
             const id = boss.dwellers!.id, hoard = `${id}_hoard`, own = DeepGuarded.worth(plan, level.index, purpose);
             if (own >= DeepGuarded.cache) { expect(lines).not.toContain(`within ${level.id}.`); continue; }
             expect(lines).toContain(`Place ${hoard} "under the cache" is room within ${level.id}.`);
