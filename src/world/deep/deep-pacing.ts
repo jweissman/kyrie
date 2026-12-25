@@ -1,5 +1,6 @@
 import world from '../../../data/generation/scenes/orsino-world.json';
 import { Draw } from '../land/draw';
+import { Canon } from '../../canon/canon';
 import { CreatureVariants } from '../../creature-variants';
 import { Parties, type Living } from '../parties';
 import { RegionMarvels, type Trap } from '../region-marvels';
@@ -291,8 +292,10 @@ export class DeepPacing {
     // give way to a party of the canon.
     const draw = new Draw(`${key}:${d.id}:party`);
     if (!purpose.dwellerHabitats?.length || d.group.ancestry) { return d; }
-    // A kind the level has had already always gives way, to kinds it has not (OR-11178).
-    if (!draw.chance(0.5) && !met.has(Parties.kind(d.group))) { return d; }
+    // A kind the level has had already always gives way, to kinds it has not (OR-11178); the dead at the foot of the
+    // first way down never, whom the town's blessing is sold against (TownReturn).
+    const stays = !draw.chance(0.5) || (i === 0 && depth === 1 && this.dead(d.group));
+    if (stays && !met.has(Parties.kind(d.group))) { return d; }
     // For a company of two below the first level, as the bands written there are (three ghouls on the second); for one
     // alone at the foot of a way down, two at most, and of a leader's, whose level is two higher already; between, on
     // the first.
@@ -307,6 +310,7 @@ export class DeepPacing {
     return { id: d.id, ...first!, ...aspect ? { aspect } : {}, ...d.elite ? { elite: true } : {},
       ...second ? { beside: { id: `${d.id}_beside`, ...second } } : {}, ...party.overwhelming ? { overwhelming: true } : {} };
   }
+  private static dead(g: DeepGroup): boolean { return !!g.species && Canon.creature(g.species).type === 'undead'; }
   // A level's traps are of as many mechanisms as it can have: not two pressure plates where one room's ways meet.
   private static trap(way: DeepLink, depth: number, draw: Draw, laid: Set<string>): DeepContent['trap'] {
     const floor = depth ? this.caps[depth - 1]! : 0, cap = this.caps[Math.min(depth, this.caps.length - 1)]!;

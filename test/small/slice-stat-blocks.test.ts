@@ -38,7 +38,6 @@ class Slice {
 const owed: Record<string, string> = {
   // The SRD's breeds placed in their stead (rat/midden, beetle/fire, zombie/mound, ghoul/barrow, wolf/grey) moved
   // 44 of CI's world walks on 26 December, and were held back (OR-10327); the rats came first, on 28 December.
-  'beetle': 'OR-10327: the giant fire beetle (beetle/fire)',
   'zombie': 'OR-10327: the SRD zombie (zombie/mound)',
   'ghoul': 'OR-10327: the SRD ghoul (ghoul/barrow)',
   'wolf': 'OR-10327: the SRD wolf (wolf/grey), as in the woods',
@@ -53,6 +52,8 @@ const owed: Record<string, string> = {
   'mephit': 'OR-10321: the SRD mephits, by element',
   'automaton': 'no SRD entry (Orsino\'s automaton)',
   'wraith': 'OR-10321: the SRD wraith',
+  'grey_render': 'OR-10321: the SRD gray render',
+  'spider': 'OR-10321: the SRD Medium monstrous spider, two at the portal stone',
 };
 describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   const kinds = Slice.kinds();

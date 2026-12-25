@@ -83,8 +83,10 @@ export class TownTally {
     if (o.kind === 'lamp') { return { ...base, room: at.ledge }; }
     if (o.kind === 'slay') {
       // Of the level's own dwellers, the lesser half (a first job's band had been the robbers' captain, a fourth-level
-      // warrior): what a company of the tier's rank can be sent against.
-      const bands = at.bands.filter(b => b.level === o.level.index && !b.beyond)
+      // warrior): what a company of the tier's rank can be sent against; never in the light-box or its like, whose way
+      // in is found only by searching, and on s0 the first job was (OR-11175).
+      const unseen = new Set(rooms.filter(r => r.role === 'vent').map(r => r.id));
+      const bands = at.bands.filter(b => b.level === o.level.index && !b.beyond && !unseen.has(b.room))
         .sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : 1));
       const band = bands.length ? o.draw.pick(bands.slice(0, Math.max(1, Math.ceil(bands.length / 2)))) : undefined;
       return band ? { ...base, room: band.room, band } : { ...base, kind: 'mark', room: this.far(rooms).id };

@@ -443,9 +443,10 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // paid as his defeat, OR-11081).
   Query overcome(g: group, c: group) means tolerates(g, c) and not deceived(g, c) and not underWord(g, c)
     and (spokenTo(g, c) or yielded(g, c) or tribute(g) > 0) or quit(g) or captured(c, g) or routed(g) and not refuge(g, ?r).
-  // What changes a deep level's known ground (DeepKnown): a band there that does not let the company be, and a trap set
-  // on a way.
-  Query stirs(p: place, c: group) means at(?g, p) and able(?g) and not tolerates(?g, c) and not company(?g).
+  // What changes a deep level's known ground (DeepKnown): a band there that does not let the company be, never one it
+  // leads, and a trap set on a way.
+  Query stirs(p: place, c: group) means at(?g, p) and able(?g) and not tolerates(?g, c) and not company(?g)
+    and not following(?g, c).
   // Since when a deep band has been where it is (its day), and one that has made a place its own (DeepTime, DeepLoosed).
   Measure deepMoved(group). Relation dugIn(group).
   // The room a band of the deep's newcomers moved into, held by it until it dies or is put to flight (DeepTime).
