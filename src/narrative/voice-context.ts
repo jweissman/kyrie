@@ -57,12 +57,11 @@ export class VoiceContext {
   private static readonly houses: Record<string, string> = { inn_talk: 'inn', shop_talk: 'shop', shrine_talk: 'shrine' };
   private static seen(campaign: CampaignView, actor: string, company: string): Record<string, string> {
     if (this.bond(campaign, actor, company) !== 'stranger') { return {}; }
-    const w = campaign.world, { creatures, partyIds, inhabitants } = campaign.readout;
-    const race = (id?: string) => creatures.find(c => c.id === id)?.raceId;
+    const { creatures, partyIds, inhabitants } = campaign.readout;
+    const race = (id?: string) => creatures.find(c => c.id === id)?.raceId, people = race(inhabitants?.[actor]?.[0]);
     const calling = creatures.find(c => c.id === partyIds[0])?.classId;
-    const station = w.relates('stationOf') ? w.one('stationOf', company)?.replace('station_', '') : undefined;
-    const people = race(inhabitants?.[actor]?.[0]), talk = w.relates('hearsTalk')
-      ? w.related('hearsTalk').find(r => r.args[0] === actor)?.args[2] : undefined, house = talk && this.houses[talk];
+    const station = this.given(campaign, 'stationOf', company)?.replace('station_', '');
+    const house = this.houses[this.given(campaign, 'hearsTalk', actor, 2) ?? ''];
     return { ...calling ? { calling } : {}, ...house ? { house } : {},
       ...station && station !== 'hero' ? { station: station === 'prince' ? 'aristocrat' : station } : {},
       ...people && people !== 'human' && partyIds.some(id => race(id) === people) ? { people: 'own' } : {} };
@@ -120,10 +119,11 @@ export class VoiceContext {
   private static owing(campaign: CampaignView, h: Happening): { owing?: string } {
     return h.actor && ['greet', 'address'].includes(h.kind) && Owed.of(campaign).has(h.actor) ? { owing: 'yes' } : {};
   }
-  // What the world gives of someone (their state, their temper), by its own name, without its installation's mark.
-  private static given(campaign: CampaignView, relation: string, actor: string): string | undefined {
+  // What the world gives of someone (their state, their temper; or the `nth` it says of them, the talk they hear), by
+  // its own name, without its installation's mark.
+  private static given(campaign: CampaignView, relation: string, actor: string, nth = 1): string | undefined {
     const w = campaign.world;
-    return w.relates(relation) ? w.one(relation, actor)?.replace(/^.*__/, '') : undefined;
+    return w.relates(relation) ? w.related(relation, actor)[0]?.args[nth]?.replace(/^.*__/, '') : undefined;
   }
   // The temper a group has of its own (a place's dwellers: wary, territorial), which colours how it takes anything.
   private static temper(campaign: CampaignView, actor: string): { temper?: string } {

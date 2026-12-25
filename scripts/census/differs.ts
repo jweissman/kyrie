@@ -4,7 +4,7 @@ import { EngineHost } from '../../web/engine/engine-host';
 import type { CreationState } from '../../web/engine/engine-creation';
 import type { Member } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
-import { PlayerView } from '../../src/presentation/player-view';
+import { PlayerFrame } from '../../src/presentation/player-frame';
 import { Persona } from '../../src/ports/persona';
 import { Glanced } from '../../test/support/glanced';
 import { GeneratedWorld } from '../../test/support/generated';
@@ -112,7 +112,7 @@ export class Differs {
     };
     page();
     for (const p of this.foes(g).size ? [] : g.screen.people.filter(x => x.kind === 'person')) {
-      const talk = PlayerView.choices(c).find(r => r.choice.id === `talk_to(${p.id})`);
+      const talk = PlayerFrame.of(c).rows.find(r => r.choice.id === `talk_to(${p.id})`);
       if (!talk) { continue; }
       await g.perform(talk.choice.id);
       for (const l of this.sentences((g.leaf.exchange?.lines ?? []).map(x => x.text), name)) { had.greetings.add(l); }
@@ -129,7 +129,7 @@ export class Differs {
   // What the page offers where it stands, and of it what is put to whatever bars the room.
   private static offered(g: Glanced, had: Had, name: string): void {
     const foes = this.foes(g);
-    for (const { choice } of PlayerView.choices(g.campaign)) {
+    for (const { choice } of PlayerFrame.of(g.campaign).rows) {
       if (this.carried.test(choice.id)) { continue; }
       const label = this.plain(choice.name, name), numbers = choice.name.match(/ · .*$/)?.[0] ?? '';
       had.offers.add(label);

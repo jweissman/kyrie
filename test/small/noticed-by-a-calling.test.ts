@@ -22,8 +22,8 @@ const houses = `
   Company party "You" of 1 at lane.
   Goal false.`;
 class Noticed {
-  static start(kyr: string, classId: string, seed = 's0', horizon = ['inhabitants']) {
-    return Tiny.start(kyr, { horizon, seed, party: [{ name: 'Averil', raceId: 'human', classId, level: 2 }] });
+  static start(kyr: string, classId: string, seed = 's0', of = ['inhabitants']) {
+    return Tiny.start(kyr, { horizon: of, seed, party: [{ name: 'Averil', raceId: 'human', classId, level: 2 }] });
   }
   static act(t: Tiny, name: string) { return t.session.campaign.offered().find(o => o.id.startsWith(name)); }
   static told(t: Tiny) { return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '); }

@@ -83,7 +83,7 @@ describe('the mill told true again', () => {
 describe('a voice in the dark (OR-9931)', () => {
   it('greets and lets go unseen, whatever the manner, where the company cannot see', () => {
     const dark = { sight: 'dark', kind: 'person', manner: 'grim', moment: 'first', bond: 'stranger', present: 'here' };
-    expect(Voice.fitting('address', dark).map(l => l.id)).toEqual(['address.dark']);
+    expect(Voice.fitting('address', dark).map(l => l.id)).toEqual(['address.dark', 'address.dark.2']);
     expect(Voice.fitting('farewell', dark).map(l => l.id)).toEqual(['farewell.dark']);
     // And in the light, no one goes "back to work" who has none (a prisoner in the wet pen).
     expect(Voice.table('farewell')!.lines.map(l => l.text).join(' ')).not.toMatch(/back to work/);

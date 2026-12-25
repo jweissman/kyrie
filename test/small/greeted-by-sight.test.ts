@@ -17,7 +17,7 @@ const world = (more = '') => `
 class Greeted {
   // The ids of what each says as they are turned to, in turn.
   static async by(whom: string[], classId: string, more = '', raceId = 'human'): Promise<string[]> {
-    const t = await Tiny.start(world(more), { party: [{ name: 'Oswin', raceId, classId }] }), said: string[] = [];
+    const t = await Tiny.start(world(more), { horizon: ['station', 'dominion', 'bonds'], party: [{ name: 'Oswin', raceId, classId }] }), said: string[] = [];
     for (const who of whom) {
       const e = await Played.leg(t.session, `talk_to(t__${who})`);
       said.push((e.voiced ?? []).find(v => v.kind === 'address')?.id ?? 'nothing');
