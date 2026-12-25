@@ -48,10 +48,12 @@ export class AtlasCensus {
   // (Samwise's letter, the map by Finnan's door, whether Thea would come along), no step of its own.
   // Re-premised 28 December (speak-1228, OR-10824): told the company is bound for the stones, Finnan asks who goes with
   // it, and is answered (Thea cuts in from the fire, and is spoken to next).
+  // Re-premised 25 December (bell-1225, DR-416): the shrine's empty frame seen, Finnan can be asked about its bell, and
+  // is, before what the old folk say; the witness's word, told as told, is held to its grounds with the rest.
   static readonly steps: readonly string[] = ['Talk to Samwise', 'Ask what the matter is',
     'Take your leave', 'Take up this aim', 'To the landing at Streamhold', "To Finnan's house",
     'Talk to Finnan', 'Say you are going up to the old stones', 'Say you know no one here',
-    'Ask what the old folk say', 'Ask what the matter is',
+    "Ask about the shrine's bell", 'Ask what the old folk say', 'Ask what the matter is',
     'Ask about the', 'Take your leave', 'Talk to Thea', 'Ask Thea to join',
     'Take your leave', 'To the landing at Streamhold', "To Levan's store", 'To the landing at Streamhold',
     'Into the old woods above Streamhold',
