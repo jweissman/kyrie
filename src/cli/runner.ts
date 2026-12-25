@@ -158,7 +158,7 @@ export class Runner {
     this.seenJourney = done;
     const to = screen.place.name, travel = { to, arrived: done.arrived, legs: [{ place: to, at: screen.clock }],
       ...done.stopped ? { stopped: done.stopped } : {} };
-    return done.arrived ? leaf : { ...leaf, glance: Glance.came(leaf.glance, travel) };
+    return done.arrived ? leaf : { ...leaf, glance: Glance.came(leaf.glance, travel, leaf) };
   }
   // The turn as it stands: arriving (the first, and after a move), or what came of the last act.
   // Its frame projected, charged to the last command's receipt (PlaySession.spend), its leaf as narrated.

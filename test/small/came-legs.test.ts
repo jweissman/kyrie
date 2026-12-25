@@ -29,4 +29,16 @@ describe('a journey just made', () => {
     expect(g.came).toBe('To the guest-hall of Gatesend: Day 1, 11:48 a.m.');
     expect(renderToStaticMarkup(createElement(GlanceStage.Came, { app: app(one), came: g.came! }))).not.toContain('<details');
   });
+  // The gold follower's journey of 24 December ended in a wood with "You are weary" alone (OR-11211).
+  it('says where it was bound, and why it stopped short of it', () => {
+    const short = { ...travel, arrived: false, stopped: 'You are weary', legs: travel.legs.slice(0, 1) };
+    expect(Glance.came({} as View, short).came).toBe('You stopped short of the guest-hall of Gatesend. You are weary.');
+    // A reason the page tells of the place itself is said once, there (Gatesend's thanks: GR-07).
+    const thanks = { ...short, stopped: 'Doors are open all along the lane' };
+    const leaf = { situation: ['Doors are open all along the lane. A wave is chalked on each.'], changed: [] };
+    expect(Glance.came({} as View, thanks, leaf).came).toBe('You stopped short of the guest-hall of Gatesend.');
+    const lines = [{ kind: 'event' as const, text: leaf.situation[0]! }];
+    expect(Glance.came({} as View, thanks, { situation: [], changed: [], exchange: { lines, notes: [], tone: 'act' } }).came)
+      .toBe('You stopped short of the guest-hall of Gatesend.');
+  });
 });
