@@ -1,0 +1,3 @@
+# The owner, 25 December 2026
+
+Maybe we could explicitly model something "worse" than the deeps -- ie a necromancer tower, or dark tomb. Something that radiates bad energy and which more or less explicitly warns you away unless you're 4-6 10th level adventurers or higher. But we should go ahead and start thinking through what that experience might be. You could take a look through what we have for deeps and woods and think about how to make a proper evil installation -- it could take the *shape* of desert fortress, or tomb in the tundra etc. But it should be a familiar ultradungeon from OSR: puzzles, traps, mysterious devices, ridiculous combat, deeply unfair scenarios (wait is that a *sphere of annihilation* in the statue's mouth?)

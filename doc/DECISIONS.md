@@ -2370,6 +2370,16 @@ each. One Fly app can serve the first games. Reserve Neon for the Hub's shared r
 
 Source: asks/2026-12-25-private-play.md. Capability: VI-platform/saves.feature. Rows: OR-7740, OR-11597.
 
+### DR-442 · A place the dead go to be paid · 2026-12-25 · active
+
+Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
+adventurers of tenth level or higher. The builder's first proposal is [the Mint of the Dead](design/mint-of-the-dead.md).
+Give the players leave to turn back, cheat the garrison or lose everything to a device they could have tested.
+The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
+two extra adventurers serving at stations are reversible. The travelling company still holds four.
+
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11575, OR-11576, OR-11577.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
