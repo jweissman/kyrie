@@ -529,12 +529,14 @@ export class AimContinuity {
       && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id),
     { able: true });
     // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round. Nor is the
-    // lead's own step, the rest of the site the same from wherever in it the company stands, but from the room the aim
-    // names, which every other leads back to (a cross on a map at the stones, and the woods about them).
+    // lead's own step, the rest of the site the same from wherever in it the company stands. But from the room the aim
+    // names every other leads back (a cross on a map at the stones, and the woods about them), a dead end too: out of
+    // the pinfold and into it three times over (gold-rounds, life 0).
     const only = screen.exits.filter(e => !e.blocked).length === 1, aim = Undertakings.followed(campaign);
     const about = aim && Processes.of(campaign, aim).about;
-    const same = led && !about?.has(screen.place.id);
-    if (first === undefined || (first === recall.came && !only && !same)) { return undefined; }
+    if (first === undefined || (first === recall.came && (about?.has(screen.place.id) || !(only || led)))) {
+      return undefined;
+    }
     return eligible.find(c => c.kind === 'way' && !!c.exit && to.get(c.exit)?.destination.id === first
       && !c.marks.some(m => this.grave.includes(m.kind)));
   }

@@ -725,6 +725,11 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads out of the room the aim names toward the rest of the site once, not back to it and out again
 
+  Scenario: The gold leads out of a dead end the aim names, and back into it, no second time
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads out of a dead end the aim names, and back into it, no second time
+
   Scenario: The gold leads to what bars the way to the rest of the site, and to nothing else in its room
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
