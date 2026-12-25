@@ -234,7 +234,7 @@ Feature: Character creation
     Spec: test/small/loadouts.test.ts
     In: a loadout at creation
     Test: is one row of the perk step beside the gifts, on its first page, the same for the same life
-    Sources: DR-415 (the owner, 25 December). One of the nineteen is drawn for the life, by its country and its name;
+    Sources: DR-419 (the owner, 25 December). One of the nineteen is drawn for the life, by its country and its name;
       a mage, a monk or a mystic draws among the six with no armour heavier than cloth and no shield
 
   @OR-10995 @P3 @direction

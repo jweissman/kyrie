@@ -4,7 +4,7 @@ import { Creation } from './rules/creation';
 import { Loadouts } from './rules/loadouts';
 import { Overlays } from './overlays';
 
-// A loadout's things as a life begins with them (Loadouts; DR-415).
+// A loadout's things as a life begins with them (Loadouts; DR-419).
 export class LoadoutGear {
   // ready: those taken up from the start, in hand or worn where the slot is free; packed: the arms and armour the
   // life's calling has no training in, carried and not taken up (a monk's hands stay free).

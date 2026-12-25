@@ -58,7 +58,7 @@ describe('The Patient Star probes', () => {
     expect(minutes() - before).toBe(40);
   }, 60000);
 
-  // From 25 December a cloak is worn about the shoulders and keeps the cold off (the gear lane, DR-413), so a kind
+  // From 25 December a cloak is worn about the shoulders and keeps the cold off (the gear lane, DR-417), so a kind
   // like it is worn as it is: the half of this entry that said a plain one could not be is mended. A kind still
   // cannot say of itself that it is worn.
   it('P2: a kind of the module\'s own cannot say it is worn; like a plain cloak it is worn as a cloak, like a magic one it is magic', async () => {

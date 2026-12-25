@@ -5,7 +5,7 @@ import type { ItemKind } from './catalog-schema';
 // What tells a thing by its kind (the item catalog), as far as a loadout asks.
 interface Things { find(kind: string): Pick<ItemKind, 'armor' | 'slot'> | undefined }
 // The loadouts (the owner, 25 December: "a set of perks around starting equipment … we should name each one … we
-// should also roll on a table; and certain classes should always get simple gear: monks, mages"; DR-415): each a perk
+// should also roll on a table; and certain classes should always get simple gear: monks, mages"; DR-419): each a perk
 // of data/rules/perks.mercy offered at creation by lot, whose effects are the things a life that takes it carries from
 // the start (LoadoutGear). One is drawn for a life, keyed by who it is, among those its calling may draw.
 export class Loadouts {

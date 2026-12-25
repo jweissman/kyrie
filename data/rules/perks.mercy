@@ -203,7 +203,7 @@ Perk guard_?a "?a guard" minor boost for each armourtype ?a offered when level >
   says "Practised in one kind of armour: +1 to armour class in it." { Raise guard in ?a armour by 1. }
 
 // The SRD's feats (data/sources/srd35/feats.json, each with its counterpart in feat-concordance.json; OR-7738,
-// DR-087; DR-414), taken as every perk is, a level's choice. A feat is offered on its prerequisite: a base attack
+// DR-087; DR-418), taken as every perk is, a level's choice. A feat is offered on its prerequisite: a base attack
 // bonus read as a level, a feat it stands on as a perk held, an ability score as it is. One that names two skills
 // raises those the catalog has. The fighter's are a warrior's. Skill Focus is offered for a skill one has.
 Perk improved_initiative "Improved Initiative" minor boost offered when level >= 2
@@ -287,7 +287,7 @@ Perk howdy_sheriff "Howdy, Sheriff" major boost glyph order
 Perk whims "Whims" minor grant offered when level >= 2 and profession oneiromancer or dream_conductor
   says "You can make a small wish in a fight, once a night: a cantrip you never learned, drawn by chance." { Grant whim. }
 
-// The loadouts (the owner, 25 December; DR-415): a life's starting equipment as a perk, each named, one drawn for a
+// The loadouts (the owner, 25 December; DR-419): a life's starting equipment as a perk, each named, one drawn for a
 // life at creation by lot and offered beside the gifts. A calling whose own armour is cloth alone (a mage, a monk)
 // draws among the simple ones, those with no armour heavier than cloth and no shield (Loadouts). Each thing is a kind
 // of the item catalog with what varies it (plate/plus1). The old game's arrows and bolts are not counted: their

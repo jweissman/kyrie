@@ -4,7 +4,7 @@ import type { CreationStep } from './creation-flow';
 import { CreationPerks } from './creation-perks';
 
 type Row = Catalog['perks'][number];
-// A life's loadout at its making (the owner, 25 December; DR-415): of the catalog's loadouts one is drawn for the life,
+// A life's loadout at its making (the owner, 25 December; DR-419): of the catalog's loadouts one is drawn for the life,
 // by its country, its name and each loadout's id, among those its calling may draw (Loadouts.plain: the simple alone
 // for one that wears cloth and nothing else), and asked on the perk's page beside the gifts. It is the life's own: a
 // name or a calling changed draws again, and a lot already taken follows the draw.

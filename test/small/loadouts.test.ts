@@ -12,7 +12,7 @@ import { Loadouts } from '../../src/rules/loadouts';
 import { Traits } from '../../src/ports/traits';
 import { Emblems } from '../../src/presentation/emblems';
 
-// The loadouts (the owner, 25 December; DR-415): a life's starting equipment as a perk, each named, one drawn for a
+// The loadouts (the owner, 25 December; DR-419): a life's starting equipment as a perk, each named, one drawn for a
 // life by lot; a calling that wears cloth alone always draws simple gear.
 const catalog = ItemCatalog.canon, simple = ['conjurers_trunk', 'unseen_guest', 'diviners_ring', 'duellists_bequest',
   'long_stride', 'hedge_walker'];

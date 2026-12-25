@@ -4,7 +4,7 @@ import { Loadouts } from '../../src/rules/loadouts';
 import { Words } from '../../src/presentation/words';
 import type { Catalog } from '../../src/creation/protocol';
 
-// The loadouts as creation's catalog holds them (Loadouts; DR-415): each by its name, its line, and the things it
+// The loadouts as creation's catalog holds them (Loadouts; DR-419): each by its name, its line, and the things it
 // carries, read from the item catalog: all of them where it is considered (buys), the first two and how many more in
 // the few words a row has room for (gives). Its emblem is read from its things as its simplicity is: the shield of
 // a life of arms where it has armour or a shield, a ward where it has neither.

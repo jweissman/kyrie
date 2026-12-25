@@ -13,7 +13,7 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // alone: 116 coin against 214 (s15), 293 against 95 (s4), 586 against 165 (s5), and 102 against none (s0, whose trips
 // part before her price, and so not read here); nobody fell on any. The spec read one life, and changed which as the
 // rules did: s5, then s4, then s15. Now all three. About five minutes: CI's suite and the night's.
-// Read again on 25 December, the catalog thirty things the larger (the loadouts, DR-415), which moves every hoard's
+// Read again on 25 December, the catalog thirty things the larger (the loadouts, DR-419), which moves every hoard's
 // draw: on s4 the purse comes to 297 at the fourth return, and on s5 one trip brings 326, her whole price. Of the
 // twenty-one lives read, four keep every part of one life's property: s1 (29 coin against 10), s14 (172 against
 // 105), s9 (198 against 273) and s15 (123 against 214). These three are read; with s15 among them the lives together

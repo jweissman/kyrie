@@ -362,7 +362,7 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/srd-feats.test.ts
     In: the SRD's feats, taken as perks
     Test: is offered on its prerequisite: a level, a calling, an ability score and the feat it stands on
-    Sources: DR-414; the owner, 25 December ("It would be nice to get all the feats in there for all the levels",
+    Sources: DR-418; the owner, 25 December ("It would be nice to get all the feats in there for all the levels",
       asks/2026-12-25-feats.md); DR-087. The first slice of OR-7738: nineteen more of the SRD's feats have a
       counterpart (data/sources/srd35/feat-concordance.json), twenty-four of its 110. Three forms were written for
       them (harm with a kind of weapon, the throw a blow tells on, armour class), and a perk may ask for a weapon
@@ -373,7 +373,7 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/srd-feats.test.ts
     In: the SRD's feats, taken as perks
     Test: Blind-Fight throws once more for a melee blow lost to concealment, and never for one that is shot
-    Sources: DR-414. The second slice of OR-7738: thirty of the SRD's 110 feats have a counterpart. Blind-Fight is a
+    Sources: DR-418. The second slice of OR-7738: thirty of the SRD's 110 feats have a counterpart. Blind-Fight is a
       rule of the fight's concealment throw (Fighting.attack), Spell Penetration of the throw against spell
       resistance (SpellResistance), Diehard four on the company's save against death; Skill Focus is written for each
       skill a check rests on and offered to one who knows it (a perk's condition `knowing`); Great Cleave is met by
@@ -383,7 +383,7 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/loadouts.test.ts
     In: the loadouts
     Test: are taken up from the start: the armour worn, the shield borne, the first weapon in hand
-    Sources: DR-415 (the owner, 25 December). Nineteen named loadouts (data/rules/perks.mercy, `Carry`), thirty things
+    Sources: DR-419 (the owner, 25 December). Nineteen named loadouts (data/rules/perks.mercy, `Carry`), thirty things
       written for them (a round shield the enchantments are laid over, the displacer cloak, gauntlets of ogre power,
       boots of speed, the staff of striking and the rest); arms and armour a calling has no training in stay in the pack
 
@@ -391,7 +391,7 @@ Feature: Perks that make possible what was impossible
     Spec: test/small/srd-feats.test.ts
     In: the SRD's feats, taken as perks
     Test: Power Attack and Combat Expertise are acts: a stance laid, a blow two harder to land, the stance gone by the next
-    Sources: DR-414. The third slice of OR-7738: thirty-two of the SRD's 110 feats have a counterpart. Each is a
+    Sources: DR-418. The third slice of OR-7738: thirty-two of the SRD's 110 feats have a counterpart. Each is a
       technique its feat grants (data/catalog/abilities.json): a stance laid on the striker until their next turn, two
       off the roll for two on the harm or two on the armour class, where the SRD lets the number be chosen. Cleave
       asks Power Attack; Improved Feint and Whirlwind Attack ask Combat Expertise

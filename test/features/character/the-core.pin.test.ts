@@ -14,7 +14,7 @@ import type { Region } from '../../../src/world/region-writer';
 // OR-153, DR-383). A reference country offers what data/origins/making.json declares: one people, so the ancestry is
 // not asked (a step with one card asks nothing and is not shown); the warrior, the mage, the thief, the monk and the
 // ranger (the mystic one calling with the monk: the owner, 9 December); and every perk offered at creation, asked last,
-// the life's loadout among them (the owner, 25 December; DR-415).
+// the life's loadout among them (the owner, 25 December; DR-419).
 // The touch grammar's how is said at the first step that is asked. A life set out at once is of the same set. Every
 // other drawn country offers the same callings (the owner, 28 November, evening, OR-2250; the ranger and the mystic, 29
 // November), its people and perks whole: an elf, who is no monk nor mystic, is offered four. A setting that offers
@@ -29,7 +29,7 @@ describe('Character › The core\'s making', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
     expect(steps.map(s => s.id).filter(id => id === 'you')).toEqual([]);
     expect(steps.at(-1)!.id).toBe('perk');
-    // Every gift, and the one loadout drawn for this life beside them (DR-415; test/small/loadouts).
+    // Every gift, and the one loadout drawn for this life beside them (DR-419; test/small/loadouts).
     const lots = new Set(Creation.catalog().perks.filter(p => p.lot).map(p => p.id));
     const asked = steps.at(-1)!.cards.map(c => c.id);
     expect(asked.filter(id => !lots.has(id))).toEqual(CreationPerks.offered.map(([id]) => id));
