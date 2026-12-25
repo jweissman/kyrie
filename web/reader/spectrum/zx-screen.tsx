@@ -13,6 +13,7 @@ import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
 import { ZxTold } from './zx-told';
+import { ZxSaid } from './zx-said';
 import type { Backdrop } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
@@ -23,7 +24,7 @@ import type { Backdrop } from '../../../src/creation/opening-pages';
 // keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
 // talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
 // at every size and keeps nothing but which row is lit, which held row is armed, and which page of a long list is up.
-// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved, two lines high. A template
+// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved (ZxSaid). A template
 // that divides the screen (the fight: ZxField) gives its regions in place of the one box, the rows and the lines under
 // them drawn in its actions' region, each region fixed by the grid.
 // sure: a line the company knows for sure, its mark beside it (the Atlas's deep blue: OR-4915); now: a line the last
@@ -48,6 +49,9 @@ export interface ZxParts {
   picture?: ZxPicture;
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
+  // What a grave act chosen once asks before it is done: the newest of what is told, whole, its row saying only that it
+  // is chosen again (Grave.again; the painted page's: SceneTold.asking).
+  asked?: string;
   // What the last act came to, between the words and the rows: whole, on as many lines as it takes, and no row moved by
   // it, since the box stands at the screen's foot and grows upward (ZxGrids.place); never scrolled away with the words.
   toast?: string;
@@ -94,7 +98,7 @@ export class ZxScreen {
     ZxAttention.use(shown.rows, lit, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
-    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
+    const considered = lit >= 0 && shown.rows[lit] ? ZxRows.said(shown.rows[lit]) : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
@@ -203,7 +207,7 @@ export class ZxScreen {
           onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} /></li>)}
       </ol>
       {parts.under}
-      <p className="zx-said" aria-live="polite">{at.said}</p>
+      <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />
       {!grid.phone && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
         .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>}
     </>;

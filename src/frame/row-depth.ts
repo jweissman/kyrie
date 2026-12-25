@@ -24,6 +24,8 @@ import { Presses, type Press } from '../presentation/press';
 export interface Why { aspect: Aspect; means: string; said: string; source: Source; signal: Signal }
 export type More = 'press' | 'beside';
 export interface Depth { intent: string; title: string; says?: string; why?: Why[]; more?: More }
+// What of a depth a second look is said from.
+interface Weighed { title: string; says: string; why: readonly Pick<Why, 'aspect' | 'said'>[] }
 export class RowDepth {
   // How many characters one of the four holds on its first line on a phone: measured on the built page at 390 wide (28
   // November: Source Sans 3 at 15.5 px, the row's words about 270 px; four long titles broke after 28, 34, 34 and 41
@@ -50,13 +52,24 @@ export class RowDepth {
   // What a second look at a row says beyond the words drawn, and never those words again: what its title says beyond
   // its intent, where the intent was drawn, and each colour's why ("To learn: Holgar told you what the matter is"); for
   // the rail's diamond, its why alone (Rail.why). gilded: whether the aim's gold is drawn here, without which its why
-  // is not said either.
-  static look(depth: { title?: string; says?: string; why?: readonly Pick<Why, 'aspect' | 'said'>[] }, drawn?: string,
-    gilded = true): string[] {
+  // is not said either. What a press costs or risks first (weighed).
+  static look(depth: Partial<Weighed>, drawn?: string, gilded = true): string[] {
+    const { costs, rest } = this.weighed(depth, drawn, { gilded });
+    return [...costs, ...rest];
+  }
+  // The same in two parts, for a line with no room for all of it (OR-11206): what a press costs or risks, never cut
+  // (what its title says beyond its intent, a danger's why, and the row's own note of its price, its hours and its
+  // odds, where the client does not say that on the row itself), and the rest, which may be (why it is the aim's, what
+  // is to be learned of it).
+  static weighed(depth: Partial<Weighed>, drawn?: string, { note = '', gilded = true }: { note?: string;
+    gilded?: boolean } = {}): { costs: string[]; rest: string[] } {
+    const why = (depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
+      .map(w => ({ danger: w.aspect === 'danger', said: `${this.upper(Emphasis.word(w.aspect))}: ${w.said}` }))
+      .filter(w => drawn === undefined || !this.repeats(drawn, w.said));
     const beyond = depth.says && drawn !== undefined && drawn !== depth.title ? [depth.says] : [];
-    return [...beyond, ...(depth.why ?? []).filter(w => gilded || w.aspect !== 'undertaking')
-      .map(w => `${this.upper(Emphasis.word(w.aspect))}: ${w.said}`)
-      .filter(w => drawn === undefined || !this.repeats(drawn, w))];
+    const own = [...beyond, ...why.filter(w => w.danger).map(w => w.said)];
+    const noted = note && !own.some(l => l.includes(note)) && !this.repeats([drawn ?? '', ...own].join(' '), note);
+    return { costs: noted ? [note, ...own] : own, rest: why.filter(w => !w.danger).map(w => w.said) };
   }
   // What the title says beyond its intent, where the intent is its head: the phrases cut from it ("for Wenna",
   // "· likely · one try", "Wenna goes first"), and nothing where they would say its words again.

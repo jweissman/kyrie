@@ -54,7 +54,7 @@ export class ZxKeys {
     if (!row || row.shut || now.parts.busy || CommitHold.held) { return true; }
     if (ZxRows.held(row) && now.armed !== row.id) {
       set.light(n); set.arm(row.id); row.read?.();
-      set.say(`${row.say ?? row.label} (ENTER again, or hold, to take it)`);
+      set.say(ZxRows.again(row));
       return true;
     }
     set.arm(undefined); set.light(n);
