@@ -57,7 +57,10 @@ class Holding {
       // A card of the draw is turned over by its first press, and is held from then (CardDraw).
       if (zx && await page.locator('.zx-row').first().getAttribute('data-press') === null) {
         await page.locator('.zx-row').first().click();
-        await page.waitForTimeout(400);
+        // Turned when the engine says so, which may be drawing a country meanwhile: pressed before, the first row
+        // held was the one that sets the cards aside.
+        await page.waitForFunction(() => document.querySelector('.zx-row')?.getAttribute('data-press') === 'hold', null,
+          { timeout: 30000 });
       }
       const was = await step();
       await press();
