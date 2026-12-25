@@ -7,7 +7,6 @@ import { TerminalBooks } from './terminal-books';
 import { TerminalWidth } from './terminal-width';
 import { TerminalSlots } from './terminal-slots';
 import { TravelQuestion, type Asked } from '../presentation/travel-question';
-import { Itineraries } from '../presentation/itinerary';
 import { TerminalMenus, type Journeyed } from './terminal-menus';
 import { TerminalScene } from './terminal-scene';
 import { TerminalColour } from './terminal-colour';
@@ -125,9 +124,9 @@ export class Terminal {
     const began = performance.now();
     const c = session.campaign, screen = ScreenModel.of(session.framed(turn.commanded));
     const scene = turn.scene ??= new TerminalScene();
-    // The terminal lists the map's journeys among its choices, so it asks the map's question (TravelQuestion) of the
-    // screen as the page's frame is (Itineraries.framed: charted where the map is earned).
-    const leaf = TravelQuestion.on(scene.leaf(c, screen, turn.told), Itineraries.framed(c, screen), c);
+    // The terminal lists the map's journeys among its choices, so it asks the map's question of the map's chart, where
+    // the map is earned (TravelQuestion.listed).
+    const leaf = TravelQuestion.listed(scene.leaf(c, screen, turn.told), screen, c);
     // Following an aim or letting it go changes what is led with, not where the company is (attended).
     const turned = whole ? 'look' : turn.attended ? 'act' : !turn.told || turn.told.moved ? 'arrive' : 'act';
     turn.attended = false;

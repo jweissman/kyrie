@@ -57,7 +57,7 @@ import { SheetRows } from './sheet-rows';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
-import { HexHeld } from './hex-held';
+import { ChartHeld } from './chart-held'; import { HexHeld } from './hex-held';
 import type { Stall } from './engine-watchdog';
 import { AuthorLink } from './author-link';
 import { SerialSet, type SerialOn } from './serial-set';
@@ -179,6 +179,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   readonly engine = new EngineClient(this.listen.bind(this));
   readonly keys = new ReaderKeys(this);
   readonly opening = new ReaderOpening(this);
+  readonly charts = new ChartHeld(this);
   // The page's own start (the catalog read, the new game's country asked for), which automation waits on before the
   // engine's own idle (OR-121: the title is up before the country is asked for).
   booted: Promise<void> = Promise.resolve();
@@ -201,7 +202,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     PressGuard.attach(() => {
       const opening = this.state.frame?.question?.focus;
       return opening?.kind === 'opening' ? `opening:${opening.page}${opening.answered ? ':answered' : ''}`
-        : this.state.frame ?? this.state.phase;
+        : ReaderApp.shown(this.state.frame) ?? this.state.phase;
     });
     // The keys' labels shown to a hand that can press them, on every page (OR-1560).
     KeyLabels.attach();
@@ -214,7 +215,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   // choice the keys are on is brought into view with them.
   override componentDidUpdate(_props: unknown, prev: AppState) {
     const frame = this.state.frame;
-    if (frame && prev.frame !== frame) {
+    if (frame && ReaderApp.shown(prev.frame) !== ReaderApp.shown(frame)) {
       performance.mark('page:drawn'); FlightRecorder.presented();
       Timings.painted(frame);
       PressGuard.changed();
@@ -238,6 +239,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       chosen?.scrollIntoView({ block: 'nearest' });
     }
   }
+  // What is drawn anew when a frame comes, and stands while its map's chart is laid on it (ChartHeld).
+  static shown(frame?: Frame): unknown { return frame?.combat ?? frame?.leaf; }
   // The page, and each leaf of it that scrolls, back at its top.
   static top() {
     window.scrollTo({ top: 0 });
@@ -249,7 +252,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // Kept in order: a world going into the vault is waited on before the states after it (see WorldVault).
       this.keeping = this.keeping.then(() => this.keep(message)).catch(() => undefined);
     } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: message.said }); } }
-    else if (message.kind === 'hex') { HexHeld.take(message); }
+    else if (message.kind === 'hex') { HexHeld.take(message); } else if (message.kind === 'chart') { this.charts.take(message.chart); }
     else if (message.kind === 'progress') { this.setState({ stage: message.stage, step: message.step }); }
     else if (message.kind === 'frame' && this.state.frame && FightRefresh.is(this.state.frame, message.frame)) {
       // Only its standing reckoned again: the keyboard's place kept (OR-1351).
@@ -262,9 +265,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
           ...ReaderApp.aimed(message.frame) } : undefined;
       const news = [...this.state.news ?? [], ...News.of(message.frame, this.state.news)];
       this.setState({ frame: message.frame, pending: undefined, cursor: 0, open: [], hovered: undefined, fight, news,
-        charted: undefined, view: combat ? 'here' : this.state.view,
-        outdoors: !!message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map') },
-        () => { LensHeld.told(this); });
+        charted: undefined, view: combat ? 'here' : this.state.view, outdoors: false }, () => {
+        LensHeld.told(this);
+        if (message.frame.screen.region?.land && !combat && Surfaces.has(message.frame.screen, 'the_map')) { this.outdoor(true); }
+      });
       if (this.props.query.has('earned') && message.frame.screen.surfaces?.length !== Earned.surfaces.length) {
         void this.earn();
       }
@@ -368,8 +372,13 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   private async arm(command: string) {
     if (this.arming) { return; }
     this.arming = true;
-    try { this.setState({ frame: await this.engine.request<Frame>(MenuModel.request(command, undefined, this.state.frame?.revision)) }); }
+    try { await this.told(this.engine.request<Frame>(MenuModel.request(command, undefined, this.state.frame?.revision))); }
     catch (error) { this.failed(error); } finally { this.arming = false; }
+  }
+  // The same page told again: with its chart, where the map is up.
+  private async told(asked: Promise<Frame | null>, state: Partial<AppState> = {}) {
+    const next = await asked;
+    if (next) { this.setState({ ...state, frame: this.state.outdoors ? await this.charts.had(next) : next } as AppState); }
   }
   // What the page attends to: whom the engine's focus talks with (Frame.question), else the place.
   get attention(): Attention { return ReaderApp.attending(this.state); }
@@ -439,23 +448,24 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // Whom the company is talking with, and what was said, is the engine's (Frame.question): what is done from the
       // pack or the company page in the middle of a conversation is the session's to put aside (Focusing.after).
       const keeps = ReaderApp.keeps(this.state.exploring, frame, next);
+      // A journey across the land (from one hex to another) is told on the map, and come to a town the company is at
+      // its gate, not yet in it: entering is the player's. Set out on from the scene, the scene is back once the walk
+      // is shown. A walk within a town or a site never raises the map (the
+      // owner, 5 November: the inn to the smithy had gone by way of the whole country's map).
+      // Only a journey stays on the map it was walked on; anything else that crossed comes back as it would have
+      // (inside Tessary an act about the Landgate had left the map up: the scratch full run of 20 November).
+      // Gone on from the opening, play begins where it left the company (WorldStage.begins).
+      const outdoors = frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
+        : Surfaces.has(next.screen, 'the_map') && (walked && going ? !fromScene && !next.combat
+          : going && fromScene ? false : ReaderApp.outdoors(frame, next));
+      const told = outdoors ? await this.charts.had(next) : next;
       performance.mark('page:frame');
-      this.setState({ frame: next, pending: undefined, cursor: 0,
+      this.setState({ frame: told, pending: undefined, cursor: 0,
         open: keeps ? this.state.open : this.kept(next), hovered: keeps ? this.state.hovered : undefined,
         // Set out from the map, the journey is told where it arrives; anything else done from the map or the company
         // leaves it open.
         view: !going && !next.combat && ['map', 'company'].includes(this.state.view) ? this.state.view : 'here', stage: '',
-        // A journey across the land (from one hex to another) is told on the map, and come to a town the company is at
-        // its gate, not yet in it: entering is the player's. Set out on from the scene, the scene is back once the walk
-        // is shown. A walk within a town or a site never raises the map (the
-        // owner, 5 November: the inn to the smithy had gone by way of the whole country's map).
-        // Only a journey stays on the map it was walked on; anything else that crossed comes back as it would have
-        // (inside Tessary an act about the Landgate had left the map up: the scratch full run of 20 November).
-        // Gone on from the opening, play begins where it left the company (WorldStage.begins).
-        outdoors: frame.question?.opening && !next.question?.opening ? WorldStage.begins(next)
-          : Surfaces.has(next.screen, 'the_map') && (walked && going ? !fromScene && !next.combat
-          : going && fromScene ? false : ReaderApp.outdoors(frame, next)),
-        walking: undefined,
+        outdoors, walking: undefined,
         // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
         exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
         // Talk is a lens on one place: gone on to another, it is put away (the contact sheet, 12 November: the rats
@@ -482,9 +492,20 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   static keeps(part: Part | undefined, before: Frame, after: Frame): boolean {
     return (part === 'look' || part === 'wait') && !after.combat && after.screen.place.id === before.screen.place.id;
   }
-  // The map up, or put away (entering where the company stands, or backing out of it to the map).
-  readonly outdoor = (up: boolean) => { this.setState({ outdoors: up, view: 'here', cursor: 0,
-    open: [], hovered: undefined, exploring: undefined }, () => { LensHeld.settle(this); }); };
+  // The map up, or put away (entering where the company stands, or backing out of it to the map). Up, it is drawn from
+  // the frame with its chart laid (ChartHeld), and where that has not come yet, it goes up as soon as it has.
+  // choose: the place on it chosen as it opens, if any.
+  readonly outdoor = (up: boolean, choose?: (screen: Screen) => string | undefined) => {
+    const { frame } = this.state, laid = up && frame ? this.charts.laid(frame) : frame;
+    if (laid || !frame) { this.raise(up, laid, choose); return; }
+    void this.charts.had(frame).then(f => { if (this.state.frame === frame) { this.raise(up, f, choose); } });
+  };
+  private raise(up: boolean, frame?: Frame, choose?: (screen: Screen) => string | undefined) {
+    const id = frame && choose?.(frame.screen);
+    this.setState({ outdoors: up, view: 'here', cursor: 0, open: [], hovered: undefined, exploring: undefined,
+      ...frame ? { frame } : {}, ...id ? { charted: { at: frame.screen.place.id, id } } : {} },
+    () => { LensHeld.settle(this); });
+  }
   // The map up with a place on it chosen, brought into view clear of the card that says it: "A lone tower, on the
   // map", in the Notes, had opened the map on the town, the tower neither chosen nor in sight (the fresh playtest of 7
   // November). A country with no land drawn has its own map, the Map in the books.
@@ -492,14 +513,16 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     const at = this.state.frame?.screen.place.id;
     if (!Surfaces.has(this.state.frame?.screen, 'the_map')) { return; }
     if (!at || !this.state.frame?.screen.region?.land) { this.show('map'); return; }
-    this.outdoor(true); this.setState({ charted: { at, id } });
+    this.outdoor(true, () => id);
   };
   // The map up and your mark walked there, for as long as the board takes to walk it (no time at all where it does
   // not move: no drawing, or reduced motion), and never longer than a board that is slow to come up is waited for.
   private walk(way: number[], known?: number[]): Promise<void> {
     const { promise, resolve } = Promise.withResolvers<void>();
     setTimeout(resolve, ReaderApp.longest);
-    this.setState({ outdoors: true, view: 'here', exploring: undefined, walking: { way, done: resolve, ...known ? { known } : {} } });
+    const { frame } = this.state;
+    this.setState({ ...frame ? { frame: this.charts.laid(frame) ?? frame } : {}, outdoors: true, view: 'here', exploring: undefined,
+      walking: { way, done: resolve, ...known ? { known } : {} } });
     return promise;
   }
   static readonly longest = 6000;
@@ -564,9 +587,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     if (view === 'map' && this.state.frame?.screen.region?.land) {
       // Opened for the aim followed, the map has it chosen, its way and set-out on the card (the owner, 8 November: the
       // map lit for the road the father went out by, and opened on where the company stood).
-      const screen = this.state.frame.screen, here = screen.place.id, aim = MapView.aimed(this, screen);
-      if (aim && this.state.charted?.at !== here) { this.setState({ charted: { at: here, id: aim } }); }
-      this.outdoor(true); return;
+      this.outdoor(true, on => this.state.charted?.at === on.place.id ? undefined : MapView.aimed(this, on)); return;
     }
     const member = who ?? (this.state.member || (this.state.frame?.screen.party[0]?.id ?? ''));
     this.setState({ view: this.state.view === view && who === undefined ? 'here' : view, cursor: 0, open: [],
@@ -578,8 +599,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   }
   // Every surface earned at once (the oracle's; and ?earned, the stage a spec of an earned surface plays on: OR-1245).
   readonly earn = async () => {
-    const frame = await this.engine.request<Frame | null>({ kind: 'earn' });
-    if (frame) { this.setState({ frame, cursor: 0, open: [], hovered: undefined }); }
+    await this.told(this.engine.request<Frame | null>({ kind: 'earn' }), { cursor: 0, open: [], hovered: undefined });
   };
   // What the glance says stands where nothing is led (the aim's frontier), for the inspection a gold walk reads.
   static frontier(glance: { continuance?: { kind: string; said?: string } }): { frontier?: string } {

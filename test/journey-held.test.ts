@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import { SaveCodec } from '../web/engine/save-codec';
 import type { Frame, Message } from '../src/creation/protocol';
+import { Charted } from './support/charted';
 
 // A journey set out on is held until the company comes to the place (the owner's interim report: a destination set out
 // for was forgotten as soon as the journey stopped, and the player went round in circles): every page says where the
@@ -12,7 +13,7 @@ class Held {
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { Held.saves.push(m.save); } });
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
-    // On the earned stage (OR-1245): the places set out for here are the map's (Itineraries.framed, OR-7965).
+    // On the earned stage (OR-1245): the places set out for here are the map's (Charted.frame).
     return { host, first: await host.handle({ kind: 'earn' }) as Frame };
   }
   static inner(host: EngineHost) {
@@ -26,7 +27,8 @@ describe('a journey held', () => {
   afterAll(() => { EngineHost.keeps = false; });
   it('is said on every page until it is come to, kept with the game, and given up at a word', async () => {
     const { host, first } = await Held.begin(), inner = Held.inner(host);
-    const [near, far] = [...first.screen.destinations ?? [], ...first.screen.roads ?? []];
+    const { screen: map } = await Charted.frame(host, first);
+    const [near, far] = [...map.destinations ?? [], ...map.roads ?? []];
     expect(first.bound).toBeUndefined();
     // Bound somewhere and stopped on the way (as a journey stops for someone in the road): the page says where to.
     inner.bound = far!.id;

@@ -3,6 +3,7 @@ import { CommandCarrier } from '../../src/session/command-carrier';
 import type { Frontier } from '../../src/world/frontier';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Screen } from '../../src/presentation/screen-types';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { AttentionReads } from '../../src/presentation/attention-reads';
 import { Narrator } from '../../src/presentation/narrator';
 import { ScreenModel } from '../../src/ui/screen-model';
@@ -61,7 +62,9 @@ export class EngineTakeUp {
   static cast(session: PlaySession): Iterable<void> { return PresentationResources.sittings().ready(session.campaign); }
   run(session: PlaySession): Promise<boolean> {
     if (this.taking) { return this.taking; }
-    const charged = session.charging('background'), { toward, screen } = this.reach();
+    // Its journeys the map's too, where it is had, laid by now or laid here (Itineraries.charted).
+    const charged = session.charging('background'), { toward, screen: shown } = this.reach();
+    const screen = shown && Itineraries.charted(session.campaign, shown);
     const ids = [...toward,
       ...[...screen?.around ?? [], ...screen?.destinations ?? [], ...screen?.roads ?? []].map(d => d.id)];
     this.yielding = false;

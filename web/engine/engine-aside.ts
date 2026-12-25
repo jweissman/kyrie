@@ -1,6 +1,8 @@
-import type { Frame } from '../../src/creation/protocol';
+import type { Frame, Request } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Commanded } from '../../src/session/command-coordinator';
+import type { Hosted } from './engine-between';
+import { EngineChart } from './engine-chart';
 import { EngineHex } from './engine-hex';
 import { FirstPlace } from './first-place';
 import { Focusing } from '../../src/session/focus';
@@ -17,14 +19,30 @@ import type { Question } from '../../src/frame/talk-question';
 export class EngineAside {
   private shown?: Frame;
   readonly first = new FirstPlace();
-  // hex: what the party's aside is sent of the hex after each frame, while it is open.
-  constructor(readonly hex: EngineHex) {}
+  // What the page is sent beside its frames, laid once each has gone: the hex, while the party's aside is open, and the
+  // map's chart, where the map is had.
+  private readonly hex: EngineHex; private readonly chart: EngineChart;
+  constructor(host: () => Omit<Hosted, 'frame'>, post: ConstructorParameters<typeof EngineHex>[1],
+    heard: () => Promise<void>) {
+    this.hex = new EngineHex(host, post, heard);
+    this.chart = new EngineChart(() => ({ ...host(), ...this.shown ? { frame: this.shown } : {} }), post, heard);
+  }
+  // What is asked of those, answered whatever else is under way; undefined where it is anything else.
+  hears(request: Request): Promise<unknown> | null | undefined {
+    if (request.kind === 'hex') { return this.hex.opened(request.open); }
+    return request.kind === 'chart' ? this.chart.now() : undefined;
+  }
+  stop(): void { this.hex.stop(); this.chart.stop(); }
+  private tell(frame: Frame): Frame {
+    this.shown = frame; this.chart.follow();
+    return frame;
+  }
   static focus(command: string): boolean { return Focusing.is(command); }
   // The frame with the question asked of it (its resting scene's menu among it: MenuTree), the views its step draws
   // laid on its screen (QuestionAsked.drawn: a talk's counters), kept as the last told.
   asked(session: PlaySession, frame: Frame): Frame {
     this.hex.follow();
-    return this.shown = QuestionAsked.drawn(session, frame);
+    return this.tell(QuestionAsked.drawn(session, frame));
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.
   // Asked to go on at the place, what is said next is the frame's telling (SpeechOwed); in a talk, it is among the
@@ -44,7 +62,7 @@ export class EngineAside {
       ? { ...shown, leaf: { ...shown.leaf, exchange: undefined } } : shown;
     const was = left && said && session.focus.kind === 'place' ? EngineAside.spoken(left, said) : left;
     if (!was) { return undefined; }
-    return this.shown = { ...QuestionAsked.drawn(session, was), transcript: session.transcript };
+    return this.tell({ ...QuestionAsked.drawn(session, was), transcript: session.transcript });
   }
   // A fight that has ended is held on the frame that ended it alone, until the player goes on: told again with the
   // frame for a command of the focus, the fight's page came back after it was left (the owner's play on the
@@ -61,7 +79,7 @@ export class EngineAside {
     return { ...frame, leaf: { ...frame.leaf, ...g ? { glanced: SceneBudget.held(g) } : {},
       exchange: { lines: [{ kind: 'speech', text }], notes: [], tone: 'act' } } };
   }
-  forget() { this.shown = undefined; this.first.forget(); }
+  forget() { this.stop(); this.shown = undefined; this.first.forget(); }
   // What was done, as the engine words it: a way by the label the screen it last sent gave it, anything else by what
   // the action was (see PlayTranscript.entry). But one question standing for many (NewsFold) is told as the row asked
   // it, "You ask Leif for news.", never by the matter it came to next (OR-8010).

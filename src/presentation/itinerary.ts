@@ -18,6 +18,8 @@ import { KeptParts } from './kept-parts';
 import { LaidOnce } from './laid-once';
 import { KnownWays, type Leg, type Tree, type Way } from './known-ways';
 import { Passages } from './passages';
+import { FrameLeads } from './frame-leads';
+import { TownRooms } from './town-rooms';
 import { KnownCountry } from './known-country';
 import { Descents } from './descents';
 import { Surfaces } from './surfaces';
@@ -31,8 +33,9 @@ export type { Leg } from './known-ways';
 // it is said to lie in (`toward` names it).
 // beyond: a way known to it that leaves the hex the company is in, its legs not laid: all an ordinary turn's scene
 // needs of the aim's journey across the country, which the map lays when it opens (see aimed).
+// about: of one beyond, how long it is by the ways known, near enough to say which of two lies nearer (FrameLeads).
 export interface Itinerary { id: string; to: string; name: string; legs: Leg[]; minutes: number; toward?: string;
-  beyond?: true; site?: true; out?: true }
+  beyond?: true; about?: number; site?: true; out?: true }
 
 type Destination = NonNullable<Screen['destinations']>[number];
 // Which places a list of journeys keeps (only), and how each is laid (lay: a plan, where none is said).
@@ -187,7 +190,7 @@ export class Itineraries {
     const plans = [...new Set(kept.map(id => this.door(byId, { id, ways, entities }) ?? id))]
       .flatMap(id => { const p = lay(id); return p && (p.legs.length > 1 || p.toward || p.beyond) ? [p] : []; });
     const toward = { ...Undertakings.aimed(campaign), told, visited };
-    plans.sort((a, b) => this.rank(byId, toward, a.id) - this.rank(byId, toward, b.id) || a.minutes - b.minutes);
+    plans.sort((a, b) => this.rank(byId, toward, a.id) - this.rank(byId, toward, b.id) || this.nearer(a, b));
     // A door someone told of and the ruin gone into behind it are one place, not two: the ruin, whose way goes by its
     // door, is left out ("Riwustagn" was offered twice, back in town: play 7; a lone tower's foot and the keep gone
     // into from it were "Aurumvigilia" and "The tower": play 8).
@@ -220,8 +223,9 @@ export class Itineraries {
         && (this.outward(id) || byId.get(id)?.space?.kind === 'settlement') && (!on.only || on.only(id))));
     const lay = on.lay ?? this.plan.bind(this, campaign);
     return [...ends].flatMap(id => { const p = lay(id); return p?.legs.length || p?.beyond ? [p!] : []; })
-      .sort((a, b) => a.minutes - b.minutes);
+      .sort((a, b) => this.nearer(a, b));
   }
+  private static nearer(a: Itinerary, b: Itinerary): number { return (a.about ?? a.minutes) - (b.about ?? b.minutes); }
   // A march-stone, where a road goes on into the country beyond, or the way into one of the country's provinces. No
   // fact says so of a place: the ids RegionBorders and Provinces give their rooms (x1y0__edge_east, region__gate_…)
   // are the only handle on them today, as Frontier reads them.
@@ -257,34 +261,38 @@ export class Itineraries {
     return out;
   }
   private static readonly charts = new WeakMap<Screen, Screen>();
-  // The frame's screen, as a client draws it on every turn (the page's host, the terminal): charted where the map is
-  // earned and so can be opened (Surfaces 'the_map'); where it is not (compactification), the leads the menu may
-  // offer and no road nor anything for the map, which no row draws (MenuModel.destinations, DoableJourneys.mapped):
-  // route planning had been 13% of every frame (OR-7965). Travel and a plan are the engine's navigation, which asks
-  // for the one route it is set out on (Travel.go, Itineraries.plan), never for this; a client that opens the map
-  // asks for it whole (charted). Kept apart from the map's chart, never in its place.
+  // The frame's screen, as the page's host draws it on every turn: the leads the menu may offer, planned only within
+  // the hex, and nothing for the map, which no row of the page draws (MenuModel.destinations, DoableJourneys.mapped).
+  // Route planning had been 13% of every frame of a life without the map (OR-7965), and a life with it had paid for its
+  // whole chart on every page, the map open or not (OR-11326). Travel and a plan are the engine's navigation, which
+  // asks for the one route it is set out on (Travel.go, Itineraries.plan), never for this. Kept apart from the map's
+  // chart, never in its place: a client that opens the map asks for it whole (charted), and the page's host lays it
+  // once the frame has gone (EngineChart). Until then nothing is said to be mapped (Screen.mapped), which is how a
+  // client knows it is still to come; without the map there is no road, and nothing mapped for good.
   static framed(campaign: CampaignView, screen: Screen): Screen {
-    if (Surfaces.has(screen, 'the_map')) { return this.charted(campaign, screen); }
     if (screen.mapped) { return screen; }
     // Kept from one world to the next as the map's chart is (see kept), under a key of its own.
-    const lay = LaidOnce.within(this.charting.bind(this, campaign, screen, false));
-    const at = { region: screen.region, key: 'framed', also: (screen.around ?? []).map(d => d.id).join('\u0000') };
-    return { ...screen, ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, lay))) };
+    const map = Surfaces.has(screen, 'the_map'), lay = this.charting.bind(this, campaign, screen, false);
+    const at = { region: screen.region, key: map ? 'framed with the map' : 'framed',
+      also: (screen.around ?? []).map(d => d.id).join('\u0000') };
+    const { mapped, ...lists } = Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, lay)));
+    return { ...screen, ...lists, ...map ? {} : { mapped } };
   }
-  // Charted for the map (whole), or for a frame without it (no road, nothing mapped): every search of the ways made
-  // once for all its journeys (LaidOnce).
+  // Charted for the map (whole), or for a frame (see framed).
   private static charting(campaign: CampaignView, screen: Screen, whole: boolean, names: Map<string, Entity>):
     Pick<Screen, 'destinations' | 'roads' | 'mapped'> {
     const { at, inside } = this.standing(campaign);
     if (!campaign.running || inside) { return { mapped: [] }; }
     // Undrawn, the scene's journeys are all of them already (see showing).
-    // Without the map, a lead whose way leaves the hex is known only to be had, its legs not laid, as the aim's is (see
-    // aimed): no row draws it, and Travel.go plans it for itself if it is set out on (OR-8083). Those within the hex,
-    // which the menu offers, are planned.
-    const leads = whole ? this.destinations(campaign) : this.destinations(campaign, { lay: this.layAimed.bind(this,
-      campaign, at) });
-    const all = this.drawn(screen.region) ? this.lists(campaign, { at, names, leads, region: screen.region,
-      ...whole ? {} : { roads: [] } })
+    // For a frame, a lead whose way leaves the hex is known only to be had, its legs not laid (FrameLeads): no row
+    // draws them, and Travel.go plans it for itself if it is set out on (OR-8083). Those within the hex, which the menu
+    // offers, are planned. The roads' towns so too, where the map is had: the page names them where they are seen from
+    // afar (Panorama), and a row toward one is the map's.
+    const laid = whole ? {} : FrameLeads.laying(campaign, at, { roams: this.roams.bind(this, campaign),
+      plan: this.plan.bind(this, campaign) });
+    const drawn = this.drawn(screen.region), leads = drawn ? this.destinations(campaign, laid) : [];
+    const roads = drawn && (whole || Surfaces.has(screen, 'the_map')) ? this.roads(campaign, leads, laid) : [];
+    const all = drawn ? this.lists(campaign, { at, names, leads, roads, region: screen.region })
       : { destinations: screen.destinations ?? [], roads: screen.roads ?? [] };
     if (!whole) { return { ...all, mapped: [] }; }
     const listed = new Set([...all.destinations, ...all.roads, ...screen.around ?? []].map(d => d.id));
@@ -401,7 +409,7 @@ export class Itineraries {
       ? { id: destination, to: destination, name, legs: [], minutes: 0, beyond: true } : undefined;
   }
   // Where the company stands, and whether inside somewhere enclosed that is no house of a town (see showing).
-  private static standing(campaign: CampaignView): { at: string; inside: boolean } {
+  static standing(campaign: CampaignView): { at: string; inside: boolean } {
     const at = campaign.world.one('at', campaign.playerActor!) ?? '';
     return { at, inside: this.enclosed(campaign, at) && !this.house(campaign, at) };
   }
@@ -482,7 +490,7 @@ export class Itineraries {
     if (!town || byId.get(here)?.space?.shelter === 'underground') {
       return this.indoors(campaign, byId, here);
     }
-    const rooms = this.rooms(campaign, byId, town.id);
+    const rooms = TownRooms.of(campaign, town.id);
     return EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
@@ -490,20 +498,6 @@ export class Itineraries {
       .flatMap(r => { const p = this.route(campaign, r.id, true, false); return p && p.legs.length > 1 ? [p] : []; })
       .sort((a, b) => a.minutes - b.minutes);
   }
-  // A town's rooms, found once for the module's places (again where they grow): every room of the world had been
-  // walked up through its places for every page in a town, to find the town's (OR-863).
-  private static rooms(campaign: CampaignView, byId: Map<string, Entity>, town: string): ReadonlySet<string> {
-    const towns = this.towns.get(byId) ?? new Map<string, ReadonlySet<string>>();
-    this.towns.set(byId, towns);
-    let rooms = towns.get(town);
-    if (!rooms) {
-      const held = EntityIndex.of(campaign.module.entities).held(town);
-      rooms = new Set([...held].filter(id => byId.get(id)!.type === 'place' && byId.get(id)!.space?.kind === 'room'));
-      towns.set(town, rooms);
-    }
-    return rooms;
-  }
-  private static readonly towns = new WeakMap<Map<string, Entity>, Map<string, ReadonlySet<string>>>();
   // Of a site standing in the town (the Hall), only the way into it: its inner rooms are gone to from within it (the
   // old tree on the hill had been listed among the town's walks). But a place out of doors the company has been to
   // (a glade of the wood beside the town, come on by exploring) is walked back to from anywhere in it (OR-8560).

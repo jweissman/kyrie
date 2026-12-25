@@ -254,7 +254,7 @@ export class MenuTree {
   }
   // The journeys whose rows on the map bear the followed aim: of every id the glance attests and every place the map
   // marks (as travel:<place>, and by itself), the journey's own witness and the aim's steps toward where it goes.
-  private static journeys(frame: Pick<Frame, 'leaf' | 'screen'>): Record<string, Leaf[]> {
+  static journeys(frame: Pick<Frame, 'leaf' | 'screen'>): Record<string, Leaf[]> {
     const g = frame.leaf.glance, facets = PlaceFacets.of(frame.screen, g), out: Record<string, Leaf[]> = {};
     const ids = new Set([...g ? Attest.index(g).keys() : [], ...[...facets.keys()].flatMap(p => [`travel:${p}`, p])]);
     for (const id of ids) {

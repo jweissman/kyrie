@@ -30,11 +30,10 @@ import { Prologue } from '../../src/presentation/prologue';
 import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
 import { Obituary } from '../../src/narrative/obituary';
 import { BandNames } from '../../src/narrative/band-names';
-import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQuestion } from '../../src/presentation/travel-question';
+import { Itineraries } from '../../src/presentation/itinerary';
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
-import { EngineHex } from './engine-hex';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
@@ -81,7 +80,7 @@ export class EngineHost {
   // of a shared process and is counted there (OR-8771). live: the hosts asked anything since they were last let go,
   // where a harness keeps them.
   static live?: Set<EngineHost>;
-  async letGo(): Promise<void> { this.aside.hex.stop(); await this.up.letGo(this.danger); await this.idle(); }
+  async letGo(): Promise<void> { this.aside.stop(); await this.up.letGo(this.danger); await this.idle(); }
   // The command under way, if any, which a checkpoint waits for.
   private working: Promise<unknown> = Promise.resolve(); private readonly underway = new EngineUnderway();
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
@@ -100,7 +99,7 @@ export class EngineHost {
     const attended = SessionAttention.hosted(this.session?.attention, request); if (attended) { return attended; }
     // The lens turned on or put away (OR-8539): the session's, kept with the game, nothing of the world changed.
     if (request.kind === 'lens') { if (this.session) { this.session.lens = request.lens; this.saving(); } return null; }
-    if (request.kind === 'hex') { return this.aside.hex.opened(request.open); }
+    const beside = this.aside.hears(request); if (beside !== undefined) { return beside; }
     this.danger.stop();
     switch (request.kind) {
       case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
@@ -478,10 +477,10 @@ export class EngineHost {
     // Or the lines told over the dark while the world was drawn, held as its pages (Prologue.darkly, OR-10160).
     const prologue = opening && this.apart
       ? Prologue.of(campaign, screen, chapter) ?? Prologue.darkly(screen, this.made.told()) : undefined;
-    // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on the
-    // copy its travel question is asked on (TravelQuestion.on).
-    const leaf = this.session!.spend('narrate', () => TravelQuestion.on(Narrator.shown(campaign, screen, this.told,
-      this.aside.first.apart(prologue?.opening)), screen, campaign));
+    // The narrator's leaf is the revision's (read by every client as one: Narrator.leaf); the page's is headed on a
+    // copy. The map's own question (TravelQuestion) is asked of its chart, never of a frame.
+    const leaf: Leaf = { ...this.session!.spend('narrate', () => Narrator.shown(campaign, screen, this.told,
+      this.aside.first.apart(prologue?.opening))) };
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
     if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = FightFates.held(leaf.exchange); }
@@ -499,8 +498,8 @@ export class EngineHost {
   }
   private frame(): Frame {
     const session = this.session!, campaign = session.campaign;
-    // The page draws the map from its frame: charted where the map is earned, and with no road nor anything for the
-    // map where it is not (Itineraries.framed, OR-7965), its leaf asked the map's question (leaf).
+    // With what the page's rows draw of the journeys and no more (Itineraries.framed, OR-7965): the map's chart is laid
+    // once the frame has gone (EngineChart, OR-11326).
     // And the view only the page draws (ScreenViews.paged: the rooms' plan), laid here, never on every turn's screen;
     // those its step draws (a talk's counters) are laid as its question is asked (EngineAside: QuestionAsked.drawn).
     this.screen = ScreenViews.paged(campaign, Itineraries.framed(campaign, this.screen ?? ScreenModel.build(campaign)));
@@ -538,8 +537,8 @@ export class EngineHost {
       ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
-  protected readonly aside = new EngineAside(new EngineHex(() => ({ session: this.session, screen: this.screen,
-    acting: this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard()));
+  protected readonly aside = new EngineAside(() => ({ session: this.session, screen: this.screen,
+    acting: this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard());
   private readonly keeping = this.kept.bind(this);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private kept(done: Commanded) { this.commanded = done; this.saving(); }

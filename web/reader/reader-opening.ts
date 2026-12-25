@@ -291,6 +291,8 @@ export class ReaderOpening {
       apart: this.apart() }), otherwise);
   }
   private async enter(request: Promise<Frame>, otherwise: Otherwise, quick = false) {
+    // The chart held is another game's.
+    this.app.charts.take();
     try {
       const frame = await request;
       await this.approach(frame, quick);
@@ -300,9 +302,10 @@ export class ReaderOpening {
       // ("Telling where you are.": M22's review, OR-24).
       // The painting risen behind setting out is kept for the opening told over it (OR-1123: put away here, the opening
       // had worked out a way in of its own and dissolved to it); a game with no opening lets it go.
-      this.app.setState({ phase: 'play', frame, view: 'here', cursor: 0, open: [], member: '', leaving: false, stage: '',
+      const outdoors = WorldStage.begins(frame);
+      this.app.setState({ phase: 'play', frame: outdoors ? await this.app.charts.had(frame) : frame, view: 'here', cursor: 0, open: [], member: '', leaving: false, stage: '',
         approach: frame.leaf.prologue ? this.app.state.approach : undefined,
-        outdoors: WorldStage.begins(frame),
+        outdoors,
         beat: performance.now() });
       // A spec's earned stage (?earned, OR-1245): every surface earned as play begins.
       if (this.app.props.query.has('earned')) { await this.app.earn(); }

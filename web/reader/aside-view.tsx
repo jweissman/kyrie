@@ -135,7 +135,7 @@ export class AsideView {
   static Aim({ app, aim, draw }: { app: ReaderApp; aim: AsideAim; draw: Draw }) {
     const said = <><span className="aside-aim-of">{aim.label}{aim.opens && <News.Pip app={app} />}</span>
       <span className="aside-aim-text">{AsideView.words(aim.text)}</span></>;
-    const lit = app.state.lit && app.state.lit === app.state.frame ? ' lit' : '';
+    const lit = app.state.lit && app.state.lit.leaf === app.state.frame?.leaf ? ' lit' : '';
     return aim.opens ? <Act.View choice={aim.opens} draw={draw} variant="glyph" className={`aside-aim${lit}`}
       said={`${aim.label}: ${Typography.plain(aim.text)}. ${aim.opens.label}${app.state.news?.length ? ', something new' : ''}`}>{said}</Act.View>
       : <div className={`aside-aim${lit}`}>{said}</div>;

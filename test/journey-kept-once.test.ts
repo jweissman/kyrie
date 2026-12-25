@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Message } from '../src/creation/protocol';
+import { Charted } from './support/charted';
 
 // A journey is kept once it ends, not after every leg (AX-05, computation locality: each keeping writes the whole game
 // out, and a journey of four legs had kept it five times while the page waited on the worker).
@@ -13,7 +14,7 @@ describe('a journey', () => {
     const host = new EngineHost((m: Message) => { if (m.kind === 'saved') { saves++; } });
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'debt',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'ranger' }] });
-    // On the earned stage (OR-1245): the far place set out for is the map's (Itineraries.framed, OR-7965).
+    // On the earned stage (OR-1245): the far place set out for is the map's (Charted.frame).
     const first = await host.handle({ kind: 'earn' }) as Frame;
     // The opening is kept first (its world packed whole), before the journey is counted: waited for until it has come
     // and nothing more comes for half a second (a fixed two seconds had let it land after the count began, on a loaded
@@ -22,7 +23,8 @@ describe('a journey', () => {
     for (let seen = -1, i = 0; seen !== saves && i < 60; i++) {
       seen = saves; await new Promise(r => setTimeout(r, 500));
     }
-    const far = [...first.screen.destinations ?? [], ...first.screen.roads ?? []].at(-1)!;
+    const { screen: map } = await Charted.frame(host, first);
+    const far = [...map.destinations ?? [], ...map.roads ?? []].at(-1)!;
     const before = saves, went = await host.handle({ kind: 'travel', destination: far.id }) as Frame;
     // Kept when it is done, on a loaded runner more than a second after (the full run, 19 Nov): waited for,
     // then a while more for any second keeping.

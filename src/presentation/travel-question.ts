@@ -3,7 +3,9 @@
 import type { Screen } from './screen-types';
 import type { CampaignView } from '../campaign-view';
 import type { Glance } from './glance-types';
+import { Itineraries } from './itinerary';
 import { MapRows } from './map-rows';
+import { Surfaces } from './surfaces';
 
 // Where the company may set out for from here, asked by the engine for every client: its words, and a row a place,
 // each with the command that sets out (travel:<place>, or a way's go(…)), its minutes and the kind of journey it is.
@@ -26,6 +28,13 @@ export class TravelQuestion {
     if (!g) { return { ...leaf }; }
     const of = this.of.bind(this, g, screen);
     return { ...leaf, travel: campaign ? campaign.within(of) : of() };
+  }
+  // For a client that lists the map's journeys among its choices at every turn, having no map to open (the terminal):
+  // asked of the chart where the map is had, else of the journeys a frame has (Itineraries.framed).
+  static listed<L extends { glance?: Glance }>(leaf: L, screen: Screen, campaign: CampaignView):
+    L & { travel?: Asked } {
+    const had = Surfaces.has(screen, 'the_map');
+    return this.on(leaf, had ? Itineraries.charted(campaign, screen) : Itineraries.framed(campaign, screen), campaign);
   }
   static of(glance: Glance, screen: Screen): Asked {
     const led = new Set([...glance.acts.map(a => a.command), glance.next?.command].filter(c => c !== undefined));

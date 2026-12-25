@@ -102,7 +102,8 @@ export class MenuModel {
     { aimed, overland: mapped ? far : new Set() }), screen, glance), destinations: going,
     around: about, ...glance ? { sheets, leads, leading, said: new Map([...glance.acts,
       ...glance.offer?.primary ?? [], ...glance.offer?.rest ?? []].map(a => [a.choice, a.label])) } : {},
-    ...country ? { overland: new Set([...overland, ...journeys].map(c => c.id)) } : {} };
+    // Every way and journey across the hex, laid or only known to be had: each is the map's row (see found).
+    ...country ? { overland: new Set([...far, ...across]) } : {} };
   }
   // The continuation first, ahead of what will not wait (the owner, 18 November: "If a golden option exists, it should
   // be first"; it had been set among the rest by a hash of the place, so that the first button was not always the right
@@ -314,7 +315,8 @@ export class MenuModel {
   static travel(choice: Choice, frame: Frame): Travel | undefined {
     const known = ChoiceIds.journey(choice.command);
     const to = known && [...frame.screen.destinations ?? [], ...frame.screen.roads ?? []].find(d => d.id === known);
-    if (to) {
+    // One known only to be had (Itineraries.framed), its legs the map's to lay, has no way to say yet.
+    if (to && to.legs.length) {
       return { from: frame.screen.place.id, to: to.id, way: to.legs.map(l => l.way).join(', then '), minutes: to.minutes };
     }
     const exit = frame.screen.exits.find(e => ChoiceIds.under(choice.id, e.id));
