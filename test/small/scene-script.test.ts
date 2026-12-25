@@ -57,6 +57,9 @@ AMA. Stand back.
     expect(reads(text)).toBe(true);
     expect(() => kyr('SITUATION berth with ama\n> [if the moon is blue] Ask Ama\nAMA. No.\n'))
       .toThrow(/no condition phrase reads it/);
+    // A condition of the world's put where a phrase goes is told how it is written (The Long Line's friction).
+    expect(() => kyr('SITUATION berth with ama\n> [unless paid(party)] Ask Ama\nAMA. No.\n'))
+      .toThrow('written [when not paid(party)]');
   });
   it('never reads a condition phrase as an act', () => {
     expect(kyr('SITUATION berth with ama\n> Pay Ama: She takes it. (paid)\n')).toContain('Assert paid(actor).');

@@ -84,6 +84,12 @@ describe('a painting against the sky', () => {
     expect(Scenery.authored(scene('howe__lee', 'the camp in the lee', 'fair'))).toBeUndefined();
     expect(Scenery.seen(scene('howe__lee', 'the camp in the lee', 'fair'))).not.toBe('scene-campfire');
   });
+  it('is an adventure\'s own where the adventure is placed in a world, as where it is played alone', () => {
+    const fog = (id: string) => Scenery.authored(scene(id, 'the cliff edge of the Launch', 'foggy'));
+    expect(fog('longline__launch')).toBe('scene-coast-fog');
+    expect(fog('plongline__launch')).toBe('scene-coast-fog');
+    expect(fog('pentrice__nave')).toBe(fog('ppentrice__nave'));
+  });
   it('is not the way in where it is against the sky', () => {
     for (const weather of ['rainy', 'snowy', 'foggy', 'fair']) {
       for (const terrain of ['forest', 'marsh', 'mountain', 'frost']) {

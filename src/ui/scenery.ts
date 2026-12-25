@@ -59,8 +59,12 @@ export class Scenery {
   // and the Arcology's sunlit terraces stood in the rain (BRIEF §3.4); where it does not, the kind's choice, or none.
   // A stock opening's room is the opening's own, by its id within it (region__s1_adit_mouth is adit__mouth); and one
   // place's paintings of its seasons are one family, the season's shown (OR-447: the valley below the adit's mouth).
+  // A province's place is its adventure's own, by its id within the installation (plongline__launch is
+  // longline__launch): every painting an adventure was given had been shown where it is played alone, and in no
+  // generated world (OR-11362).
   static authored(screen: Screen): string | undefined {
-    const id = screen.place.id, own = this.places[id] ?? this.places[id.replace(/^region__s\d+_([a-z]+)_(\w+)$/, '$1__$2')];
+    const id = screen.place.id, own = this.places[id] ?? this.places[id.replace(/^p(?=[a-z]+__)/, '')]
+      ?? this.places[id.replace(/^region__s\d+_([a-z]+)_(\w+)$/, '$1__$2')];
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     return this.seasonal([own ?? []].flat(), season).find(p => Fits.fits(screen, p));
   }

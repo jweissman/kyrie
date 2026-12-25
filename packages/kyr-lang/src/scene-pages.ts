@@ -71,7 +71,8 @@ export class ScenePages {
       const read = SceneActs.condition(c.text, { ...at, who });
       if (!read) {
         throw new Error(`${at.file}:${c.line}: [${c.not ? 'unless' : 'if'} ${c.text}]: no condition phrase reads it `
-          + '(data/rules/scene.mercy: a Phrase with a need and no act)');
+          + (c.text.includes('(') ? `(a condition of the world's is written [when ${c.not ? 'not ' : ''}${c.text}])`
+            : '(data/rules/scene.mercy: a Phrase with a need and no act)'));
       }
       return c.not ? `not (${read})` : read;
     });
