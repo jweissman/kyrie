@@ -232,7 +232,7 @@ export class Battle {
       const legal = this.commandsFor(f);
       const wound = f.windup && legal.find(c => c.ability === f.windup!.ability && c.target === f.windup!.target);
       if (f.windup && !wound) { delete f.windup; }
-      const free = f === begins ? legal : this.ungathered(legal);
+      const free = f === begins ? HeavyBlow.worthwhile(legal, f, this.fighters, this.catalog) : this.ungathered(legal);
       if (legal.length) { this.intents.set(f.id, wound ?? Tactics.choose({ ...this.view, actor: f.id }, free)); }
     }
     const gathers = begins && this.heavy(begins.id) ? begins : undefined;

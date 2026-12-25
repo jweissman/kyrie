@@ -51,7 +51,8 @@ export class Parley {
     if (band.every(f => this.beast(catalog, f))) { return skittish ? 'beasts' : undefined; }
     return band.every(f => this.thinking(catalog, f)) ? 'thinking' : undefined;
   }
-  private static beast(catalog: ItemCatalog, f: Fighter): boolean {
+  // An animal of flesh.
+  static beast(catalog: ItemCatalog, f: Fighter): boolean {
     const kind = Content.race(catalog, f.raceId) as { kind?: string; type?: string } | undefined;
     return kind?.kind === 'animal' && !['undead', 'construct', 'ooze', 'elemental', 'plant'].includes(kind.type ?? '');
   }
