@@ -16,8 +16,11 @@ export class AimStops {
   said(row: Pick<Candidate, 'exit' | 'choice'> | undefined): string | undefined {
     const to = row && AimStride.to(this.screen, row);
     if (!to) { return undefined; }
-    const on = this.ways.from(this.screen.place.id), from = on.indexOf(to);
-    for (const place of from < 0 ? [to] : on.slice(from)) {
+    // A journey goes through every place of the way to where it ends, a place or a whole site: from the road, the way
+    // back to a House whose landing had said that its rest lies past more than the company can take was gold, and out
+    // of it again, round and round (OR-417).
+    const on = this.ways.from(this.screen.place.id), from = on.findIndex(p => this.ways.within(p, to));
+    for (const place of from < 0 ? [to] : row.choice.startsWith('travel:') ? on : on.slice(from)) {
       const stop = this.ways.stopped(place);
       if (stop?.held) { return stop.said; }
       if (stop && !this.ways.from(place).length) {

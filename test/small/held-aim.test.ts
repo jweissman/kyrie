@@ -6,6 +6,7 @@ import { Pursuit } from '../../src/session/pursuit';
 import { HeldActs } from '../../src/presentation/held-acts';
 import { SiteOutsides } from '../../src/presentation/site-outsides';
 import { RegionIds } from '../../src/region-ids';
+import { Tiny } from '../support/tiny';
 import type { Promoted } from '../../src/presentation/glance-types';
 
 // Promise fidelity's held why (the lead's ruling on PF-03): someone another aim names is led for that aim only by what
@@ -67,5 +68,33 @@ describe('an aim of elsewhere, in an adventure', () => {
     const into = (from: string, id: string) => SiteOutsides.entered({ world, byId, from, town: true }, { id });
     expect([into(at, 'pwray__road'), into(at, 'region__s1_wood_edge'), into('region__s1_wood_edge', 'pwray__road')])
       .toEqual(['pwray', undefined, undefined]);
+  });
+});
+
+// One set aside for the aim that waits is not taken up in its place while anything else is led (the spiders' nest and
+// the finding of one's feet had been, by turns, for thirty acts); but with nothing led at all it is offered again. In
+// the Lull, its bridge to be mended on a working day and the village seen out, a monk had stood with no row led, the
+// word to be brought home from the barrow set aside for the bridge.
+describe('an aim set aside for one that waits', () => {
+  it('is offered again only once nothing else is led', async () => {
+    const t = (await Tiny.start(`
+  Place green "the market-place" is room outdoors.
+  Place forge "the forge" is room indoors.
+  Passage forgedoor "the forge door" is doorway between green and forge.
+  Person clerk "the clerk" at green { Role "the levy's clerk". Peaceable. }
+  Entity anvil: thing "the anvil". Initially Assert at(anvil, forge).
+  Relation paid(group). Relation rung(group).
+  Action ring(actor: group, site: place) "Ring the anvil" {
+    Requires able(actor) and at(actor, site) and at(anvil, site). On success { Assert rung(actor). } }
+  Objective levy when not paid(party) toward clerk "The clerk will take his seal for the levy.".
+  Objective high when not rung(party) toward forge "Ring the anvil at the forge.".
+  Company party "You" of 1 at green.
+  Goal paid(party).`, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('high').follow('levy');
+    const led = () => t.glance.acts.map(a => a.choice), pages = [led()];
+    for (const to of ['forge', 'green', 'forge', 'green']) {
+      await t.perform(`go(t__forgedoor,t__${to})`); pages.push(led());
+    }
+    expect(pages.map(p => p.length > 0)).toEqual(pages.map(() => true));
+    expect(pages.map(p => p.includes('follow:t__high'))).toEqual([false, false, false, false, true]);
   });
 });

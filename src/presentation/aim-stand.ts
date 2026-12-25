@@ -24,6 +24,8 @@ export interface AimWays {
   // The places on the known way from one place to the step, the first first (AimLeading.along).
   from(place: string): readonly string[];
   been(place: string): boolean;
+  // Whether a place is another, or lies in it.
+  within(place: string, whole: string): boolean;
   // Whether a band there would fall on the company, met already or not (Guarded.fallOn).
   falls(place: string): boolean;
   // What the page said where the aim came to a stop, nothing but walking done since (LedAgain.stopped).

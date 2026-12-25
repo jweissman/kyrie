@@ -180,7 +180,8 @@ export class AimAside {
   }
   private static ways(campaign: CampaignView, lead: AimLead): AimWays {
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
-    return { byId: EntityIndex.of(campaign.module.entities).byId, been: been.has.bind(been),
+    const { byId } = EntityIndex.of(campaign.module.entities);
+    return { byId, been: been.has.bind(been), within: KnownWays.within.bind(KnownWays, byId),
       from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
       stopped: led.stopped.bind(led) };
   }

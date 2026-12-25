@@ -58,17 +58,23 @@ export class HeldLead {
   // was offered, so that a thief who followed the barrow's crown past his strength was told for two hundred moves that
   // nothing more of it was open to him, the way to the Lull told and held all the while, and then was led nothing
   // (OR-8125). Never while one of the company is down, whose care comes first.
-  private static other(campaign: CampaignView, screen: Screen, at: Waiting): Promoted | undefined {
+  // With nothing else led here at all, one set aside for it too, and whatever step the aim followed may have where the
+  // page last said it goes no further (AimStops): the Lull seen out, its bridge to be mended on a working day, a monk
+  // stood in a parlour with no row led, the word to be brought home from the barrow set aside for the bridge.
+  private static other(campaign: CampaignView, screen: Screen, at: Waiting & { acts: Promoted[] }):
+    Promoted | undefined {
     // Nor where it may be ended here one way or another, which is no waiting (OR-11112).
     const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down
       && at.continuance.said !== AimAside.forked;
-    return !followed || !waits || this.open(campaign, screen, followed.id) ? undefined : this.instead(campaign, screen);
+    const none = !at.acts.length;
+    return !followed || !waits || (!none && this.open(campaign, screen, followed.id)) ? undefined
+      : this.instead(campaign, screen, none);
   }
   // The first of the others held that has a step to take now, as the row that takes it up.
-  static instead(campaign: CampaignView, screen: Screen): Promoted | undefined {
+  static instead(campaign: CampaignView, screen: Screen, any = false): Promoted | undefined {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
-    const aside = new Set(campaign.following?.aside);
+    const aside = new Set(any ? [] : campaign.following?.aside);
     const open = (screen.aims ?? []).find(a => !a.followed && !aside.has(a.id) && this.open(campaign, screen, a.id));
     return open && HeldActs.follow({ ...screen, aims: [open] });
   }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { LedAgain } from '../../src/presentation/led-again';
+import { AimStops } from '../../src/presentation/aim-stops';
+import type { Screen } from '../../src/presentation/screen-types';
 
 // Where the aim followed came to a stop, its gold leads back from nowhere until something but walking has been done
 // (AimStops, LedAgain.stopped; OR-11102): the levy's clerk wanted a torc nobody had, and from every shop of the town
@@ -87,6 +89,19 @@ describe('an aim that has come to a stop', () => {
     for (const go of ['causeway,t__end', 'causeway,t__green', 'storedoor,t__store']) { await t.perform(`go(t__${go})`); }
     expect(t.screen.destinations?.map(d => [d.id, d.stops?.at(-1)])).toEqual([['t__bridge', 't__end']]);
     expect(t.gold.map(a => a.label)).toEqual([]);
+  });
+  // A House across the hex whose landing had said that its rest lies past more than the company can take: from the road
+  // the journey to the House was gold again, and out of it, and in, until the walk was stopped (OR-417).
+  it('is not led back to by a journey that goes through where it stopped, and is by one that does not', () => {
+    const rooms = new Set(['landing', 'lodge']), held = { said: 'More hands first.', held: true };
+    const ways = { from: () => ['gate', 'landing', 'lodge'], been: () => true, falls: () => false, byId: new Map(),
+      within: (p: string, whole: string) => p === whole || (whole === 'house' && rooms.has(p)),
+      stopped: (p: string) => p === 'landing' ? held : undefined };
+    const screen = { place: { id: 'road' }, exits: [{ id: 'exit:gate', destination: { id: 'gate' } }],
+      destinations: [{ id: 'house' }, { id: 'town' }] } as unknown as Screen, stops = new AimStops(screen, ways);
+    const said = (choice: string, exit?: string) => stops.said({ choice, ...exit ? { exit } : {} });
+    expect([said('travel:house'), said('exit:gate', 'exit:gate'), said('travel:town')])
+      .toEqual([held.said, held.said, undefined]);
   });
   // Held off by what is beyond the company, however often the page has said so there, it is reckoned again as soon as
   // someone comes along: s7's warrior came to a stop in the barrow alone, got the friend it asked for at the stair,
