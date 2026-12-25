@@ -143,6 +143,7 @@ export class CanonRuntime {
       ...i.weapon ? { weapon: i.weapon } : {}, ...i.armor ? { armor: i.armor } : {},
       ...i.use ? { use: i.use } : {}, ...i.casterLevel !== undefined ? { casterLevel: i.casterLevel } : {},
       ...i.fuel ? { fuel: i.fuel } : {}, ...i.food ? { food: true } : {},
+      ...i.charts ? { charts: true } : {},
       ...i.charges ? { charges: i.charges } : {}, ...i.tool ? { tool: i.tool } : {},
       ...i.aids ? { aids: i.aids } : {}, ...i.serves ? { serves: i.serves } : {},
       ...i.charm ? { charm: i.charm } : {},

@@ -40,7 +40,7 @@ const fen = `
   Relation looked(entity). Objective mound when not looked(chamber) toward chamber "Look under the long mound.".
   Goal false.`;
 const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, hythe: 1 } };
-const start = () => Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
+const start = (more = '') => Tiny.start(fen + more, { chart, horizon: ['belongings', 'care'] });
 const laid = (t: Tiny) => ScreenViews.drawn(t.campaign, t.screen, ['chart', 'hex']);
 const hex = (t: Tiny): HexDrawn => laid(t).hex!;
 const go = (t: Tiny, way: string, to: string) => t.perform(`go(t__${way},t__${to})`);
@@ -59,6 +59,19 @@ describe('the hex the company is in', () => {
     expect(h.name).toBe('the fen about Hythe');
     expect(h.ways.find(w => w.id === 't__t1_mouth')).toEqual({ id: 't__t1_mouth', from: 't__t1', to: 't__mouth',
       kind: 'path', minutes: 40 });
+  });
+  it('has every place and way of the hex for whoever carries a map of the district, but what has to be found', async () => {
+    const t = await start(`
+      Item chart "a map of the district" is map at green.`);
+    expect(ids(hex(t))).toEqual(['hythe', 't1']);
+    await t.perform('take_item(t__chart,t__member_party_1)');
+    const h = hex(t);
+    expect(ids(h)).toEqual(['barrow', 'edge', 'half', 'hythe', 'mouth', 't1']);
+    expect(h.places.filter(p => p.been).map(p => p.name)).toEqual(['Hythe']);
+    expect(h.ways.map(w => w.id.replace('t__', ''))).toEqual(['green_out', 'mouth_down', 't1_mouth', 'walk_on', 'walk_out']);
+    // It is a thing to read, and opens no way: the page's rows are those of a company without one.
+    const rows = (x: Tiny) => laid(x).exits.map(e => e.acts.map(a => a.command));
+    expect(rows(t)).toEqual(rows(await start()));
   });
   it('keeps each place where it stood as more is found, and draws a deep by its site', async () => {
     const t = await start();

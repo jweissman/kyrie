@@ -17,6 +17,8 @@ export interface RuntimeItem {
   modifiers?: Modifiers; hooks?: Hooks; weapon?: WeaponStats; armorAc?: number; armor?: ItemKind['armor']; fuel?: string;
   // Eaten, not used (bread and cheese): food, by belongings.kyr's eat_item.
   food?: true;
+  // A map of the country about whoever carries it (HexView).
+  charts?: true;
   charges?: number; tool?: string[]; aids?: string[]; serves?: string[]; charm?: ItemKind['charm'];
   // What it is made of (a dagger of ironglass), where its kind says.
   material?: string;

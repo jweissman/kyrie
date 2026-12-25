@@ -26,10 +26,10 @@ export class ItemPipeline {
     after: { aligned: 'usable', useful: 'placed', integrated: 'useful' } };
   // The fields of a record the rules read (ItemTraits, the fight, the body, checks, perks).
   static readonly working = ['slot', 'weapon', 'armor', 'use', 'modifiers', 'charm', 'grants', 'hooks', 'tool', 'aids',
-    'serves', 'fuel', 'carries', 'charges', 'food'];
+    'serves', 'fuel', 'carries', 'charges', 'food', 'charts'];
   // Of those, what a fight, a check or the body reads whatever the story: a worn thing that changes nothing is not.
   static readonly telling = ['weapon', 'armor', 'use', 'modifiers', 'charm', 'grants', 'aids', 'serves', 'tool', 'fuel',
-    'carries', 'food'];
+    'carries', 'food', 'charts'];
   static readonly treasure = ['gems', 'valuables'];
   // The files that name a thing without a life coming by it: the catalog itself (beside those Corpus leaves apart).
   static readonly own = [/^catalog\/items\//];

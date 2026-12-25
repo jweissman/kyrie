@@ -234,6 +234,11 @@ Feature: Wayfinding and bearings
     In: the hex the company is in
     Test: has the town whole and what is known from it, and nothing the company has not heard of
 
+  Scenario: has every place and way of the hex for whoever carries a map of the district, but what has to be found
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: has every place and way of the hex for whoever carries a map of the district, but what has to be found
+
   Scenario: keeps each place where it stood as more is found, and draws a deep by its site
     Spec: test/small/hex-view.test.ts
     In: the hex the company is in
