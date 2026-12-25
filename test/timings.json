@@ -2862,6 +2862,7 @@
     "test/small/chart-laid.test.ts": 2528,
     "test/small/aim-named.test.ts": 1370,
     "test/small/talk-settles.test.ts": 479,
-    "test/small/lookbook-colours.test.ts": 921
+    "test/small/lookbook-colours.test.ts": 921,
+    "test/small/aim-order.test.ts": 1200
   }
 }
