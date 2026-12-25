@@ -103,7 +103,8 @@ describe('a fight\'s rows clear of its cards, its foes in their likenesses', () 
       const states: Record<string, Awaited<ReturnType<typeof seen>>> = {};
       states.first = await seen(page);
       const row = (words: RegExp) => page.locator('.fight [data-slot="menu"] .choice-row', { hasText: words }).first();
-      await row(/^(Abilities|Spells)/).click(); await page.waitForTimeout(400);
+      // What folds the rest of the hand: its own moves stand in it with no kind to open first (OR-11154).
+      await row(/^(Abilities|Spells|More)/).click(); await page.waitForTimeout(400);
       states.kind = await seen(page);
       await row(/^Back/).click(); await page.waitForTimeout(400);
       await page.locator('.fight .hand-menu .choice-row').first().click(); await page.waitForTimeout(600);
