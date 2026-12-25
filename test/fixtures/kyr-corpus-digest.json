@@ -3778,8 +3778,8 @@
    "made": "1x1oxmi0zxgc1"
   },
   "data/goings-on/iscoed-gate/situation.kyr": {
-   "text": "17bun9xbyxi20",
-   "made": "2acsc8hj7yl3r"
+   "text": "2javiwqcc7npe",
+   "made": "9hg7kdgc6bz9"
   },
   "data/goings-on/iscoed-pans/situation.kyr": {
    "text": "2g1ipirtap1uc",
@@ -4154,8 +4154,8 @@
    "made": "1591ivt1cqd6o"
   },
   "data/situations/bound-howe/situation.kyr": {
-   "text": "3o8odgfgevx9c",
-   "made": "q6dqa8801uju"
+   "text": "3kxscpa2x4hq4",
+   "made": "wpg01gd3sgi3"
   },
   "data/situations/bound-howe/town.kyr": {
    "text": "3k01h7mjp7006",
@@ -4452,6 +4452,18 @@
   "data/catalog/abilities.json#/abilities/guard/effect": {
    "text": "wkhb93dsq582",
    "made": "1r4qslhkxtm3d"
+  },
+  "data/catalog/abilities.json#/abilities/call_for_help/effect": {
+   "text": "1x55flmgvtwo6",
+   "made": "1xp8likdxnrkr"
+  },
+  "data/catalog/abilities.json#/abilities/call_the_pack/effect": {
+   "text": "1x55flmgvtwo6",
+   "made": "bcaad9a1699j"
+  },
+  "data/catalog/abilities.json#/abilities/call_the_night/effect": {
+   "text": "3iqijymfgdc36",
+   "made": "2f2hd567xwvk0"
   },
   "data/catalog/abilities.json#/abilities/restoration/effect": {
    "text": "3brmruxm1bqaw",
