@@ -1555,6 +1555,7 @@
     "test/small/fight-draught.test.ts": 993,
     "test/small/fight-draws.test.ts": 1656,
     "test/small/fight-end-typed.test.ts": 478,
+    "test/small/fight-fates.test.ts": 3300,
     "test/small/fight-field.test.ts": 2001,
     "test/small/fight-foe-plates.test.ts": 253,
     "test/small/fight-fresh-once.test.ts": 1473,
