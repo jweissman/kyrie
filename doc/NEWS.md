@@ -36,6 +36,12 @@ unchanged: would a player willingly make a fifth expedition?
   told apart from temporary hit points, and an act says what it will likely cost its foe (OR-11016, OR-11018,
   OR-11181).
 - **Going round:** the page leads round less: a stop is kept for each aim, and a site is led through once (OR-11102).
+- **What a blow costs, before it is struck:** each blow's row says its odds, its harm and what a guard will still take
+  (OR-11149, OR-11182).
+- **Heard:** the first hour's tellings can be followed by somebody who only hears them, and an episode of the TV is one
+  story with its speaker's face in the frame (OR-11198, OR-11197, OR-11199).
+- **An aim's step:** which way an act bears on an aim is read in one place, and an act that undoes it is never led
+  (OR-11256, OR-11125).
 - **Exploring:** Explore draws a place or someone, never a blank (OR-8560); the floors below the makers' works are drawn
   by shape (OR-10951).
 - **A fight's page:** the hand leads with the fighter's own moves and the way out stands below them (OR-11154); a round
