@@ -30,3 +30,18 @@ Feature: Traders with real stock, means, tastes and ways to restock
     Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
     In: World › A deal, to the sale
     Test: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+
+  Scenario: marks Trade as the talk was marked, opens it on selling, and marks the sale first of the list
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: marks Trade as the talk was marked, opens it on selling, and marks the sale first of the list
+
+  Scenario: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+
+  Scenario: asks which side first where neither is marked, each a row, and either opens its own
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: asks which side first where neither is marked, each a row, and either opens its own
