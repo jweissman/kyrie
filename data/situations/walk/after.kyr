@@ -90,35 +90,76 @@ Module walk "The Walk of the Milestones" {
   Rule stock_usurped_d when ending(e_usurped) and not stocked_d(walk) { Set quantity(innkeeper_d, rations) to 2. Assert stocked_d(walk). }
   Rule stock_riot_d when ending(e_riot) and day(clock) > fed_d(walk) { Set fed_d(walk) to day(clock). Set quantity(merchant_d, rations) to 0. Set quantity(innkeeper_d, rations) to 0. }
   Relation stocked_d(group).
-  // How the Walk ended, as the keeper of any of the four inns tells it, each told in the one place.
-  Entity ended_licensed: fact "with a catch of laughter. 'You were not there at the Station? The bailiff walked the first mile. In his boots, it is true. But he walked it, and the clerk read the leave out in the round hand, and the old priest came out and said the response in a voice I have not heard from him since I was a boy. They have kept the Walk every year since, on the first of the thaw. There are forty people in my yard and not one of them has asked for credit.'".
-  Entity ended_suppressed: fact "with no expression at all. 'The Bench and the sergeant's men. Not with swords, much. With the flat, and the horses. A lot of them ran and a lot of them were taken, and you will have seen the green.' A very long wipe of the bar. 'It is quiet. I said I wanted it quiet. Nobody tell me I said it.'".
-  Entity ended_schism: fact "'The ones who want the leave, and went home, and the Brethren, who held the Station and will not give it up. It is the old story. Both of them say they are the Walk.' A sigh. 'There is a chain on the shrine door and a stave at the Station gate. And on every milestone from here to the border there is a wheel and a cross, side by side, and every night someone rubs out the one, and every morning someone puts it back.'".
-  Entity ended_usurped: fact "'and it is the steward. He has kept the Walk. He has put a penny on it. A stone-penny, he says, which is for the road's keeping. It is a great deal for a poor walker and not very much for a rich one, and he says that is what a toll is.' A look. 'I find I have heard that argument before. From a woman with a lead seal.'".
-  Entity ended_riot: fact "'that I do not want to see twice.' The hands on the bar are quite steady. 'Nine dead that anyone will admit to. The stalls burnt. The Bench's men, and the sergeant, and the Brethren, and the lads, and God help us a crowd of people who had never in their lives hit anyone. There is curfew at dusk. I have nothing in the larder; I do not think anyone in the town does.' A pause. 'The Mile-Keeper did not finish the number.'".
-  Entity ended_fades: fact "'There was no Bench and no Brethren and no steward at the end of it. They went home. They said the names and went home, on the road, the way you leave a feast when it is over. It rained on the chalk.' A shrug. 'I miss the singing. I did not think I should.'".
-  Topic inn_after_licensed_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_licensed) once { Says "'Dear God, the bread,' says {innkeeper_a}, {ended_licensed}". }
-  Topic inn_after_licensed_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_licensed) once { Says "'Dear God, the bread,' says {innkeeper_b}, {ended_licensed}". }
-  Topic inn_after_licensed_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_licensed) once { Says "'Dear God, the bread,' says {innkeeper_c}, {ended_licensed}". }
-  Topic inn_after_licensed_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_licensed) once { Says "'Dear God, the bread,' says {innkeeper_d}, {ended_licensed}". }
-  Topic inn_after_suppressed_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_suppressed) once { Says "'They broke it up,' says {innkeeper_a}, {ended_suppressed}". }
-  Topic inn_after_suppressed_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_suppressed) once { Says "'They broke it up,' says {innkeeper_b}, {ended_suppressed}". }
-  Topic inn_after_suppressed_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_suppressed) once { Says "'They broke it up,' says {innkeeper_c}, {ended_suppressed}". }
-  Topic inn_after_suppressed_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_suppressed) once { Says "'They broke it up,' says {innkeeper_d}, {ended_suppressed}". }
-  Topic inn_after_schism_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_schism) once { Says "'There are two of them now,' says {innkeeper_a}. {ended_schism}". }
-  Topic inn_after_schism_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_schism) once { Says "'There are two of them now,' says {innkeeper_b}. {ended_schism}". }
-  Topic inn_after_schism_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_schism) once { Says "'There are two of them now,' says {innkeeper_c}. {ended_schism}". }
-  Topic inn_after_schism_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_schism) once { Says "'There are two of them now,' says {innkeeper_d}. {ended_schism}". }
-  Topic inn_after_usurped_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_usurped) once { Says "'There is a new man in the bailiff's chair,' says {innkeeper_a}, {ended_usurped}". }
-  Topic inn_after_usurped_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_usurped) once { Says "'There is a new man in the bailiff's chair,' says {innkeeper_b}, {ended_usurped}". }
-  Topic inn_after_usurped_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_usurped) once { Says "'There is a new man in the bailiff's chair,' says {innkeeper_c}, {ended_usurped}". }
-  Topic inn_after_usurped_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_usurped) once { Says "'There is a new man in the bailiff's chair,' says {innkeeper_d}, {ended_usurped}". }
-  Topic inn_after_riot_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_riot) once { Says "'It was a day,' says {innkeeper_a}, {ended_riot}". }
-  Topic inn_after_riot_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_riot) once { Says "'It was a day,' says {innkeeper_b}, {ended_riot}". }
-  Topic inn_after_riot_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_riot) once { Says "'It was a day,' says {innkeeper_c}, {ended_riot}". }
-  Topic inn_after_riot_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_riot) once { Says "'It was a day,' says {innkeeper_d}, {ended_riot}". }
-  Topic inn_after_fades_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_fades) once { Says "'It just stopped,' says {innkeeper_a}. {ended_fades}". }
-  Topic inn_after_fades_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_fades) once { Says "'It just stopped,' says {innkeeper_b}. {ended_fades}". }
-  Topic inn_after_fades_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_fades) once { Says "'It just stopped,' says {innkeeper_c}. {ended_fades}". }
-  Topic inn_after_fades_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_fades) once { Says "'It just stopped,' says {innkeeper_d}. {ended_fades}". }
+  Topic inn_after_licensed_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_licensed) once {
+    Says "‘The bailiff walked the first mile,’ says {innkeeper_a}, laughing. ‘Kept his boots on, mind you.’".
+  }
+  Topic inn_after_licensed_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_licensed) once {
+    Says "‘Dear God, the bread,’ says {innkeeper_b}. ‘Forty walkers in my yard the day they got leave, and every one paid.’".
+  }
+  Topic inn_after_licensed_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_licensed) once {
+    Says "‘The clerk read out their leave,’ says {innkeeper_c}. ‘Then the old priest sang the response clear across the green.’".
+  }
+  Topic inn_after_licensed_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_licensed) once {
+    Says "‘Every year at the first thaw now,’ says {innkeeper_d}. ‘I can tell you the day by the price of flour.’".
+  }
+  Topic inn_after_suppressed_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_suppressed) once {
+    Says "‘The Bench sent horses onto the green,’ says {innkeeper_a}. ‘I said I wanted quiet once.’".
+  }
+  Topic inn_after_suppressed_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_suppressed) once {
+    Says "‘The sergeant’s men used the flats of their swords,’ says {innkeeper_b}. ‘You should see the bruise a flat makes.’".
+  }
+  Topic inn_after_suppressed_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_suppressed) once {
+    Says "‘They ran till they lost their breath,’ says {innkeeper_c}. ‘The horses still had plenty.’".
+  }
+  Topic inn_after_suppressed_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_suppressed) once {
+    Says "‘The Bench took them away in pairs,’ says {innkeeper_d}. ‘I keep finding staves in the hedge.’".
+  }
+  Topic inn_after_schism_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_schism) once {
+    Says "‘Half went home to wait for leave,’ says {innkeeper_a}. ‘The Brethren kept the Station and both halves kept the name.’".
+  }
+  Topic inn_after_schism_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_schism) once {
+    Says "‘There’s a chain on the shrine door and a stave at the Station gate,’ says {innkeeper_b}. ‘Take your pick.’".
+  }
+  Topic inn_after_schism_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_schism) once {
+    Says "‘Wheel and cross on every milestone,’ says {innkeeper_c}. ‘Somebody rubs one off every night and it’s back by breakfast.’".
+  }
+  Topic inn_after_schism_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_schism) once {
+    Says "‘Two Walks now,’ says {innkeeper_d}. ‘The ones at the Station won’t break bread with the ones who asked for leave.’".
+  }
+  Topic inn_after_usurped_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_usurped) once {
+    Says "‘The steward sits in the bailiff’s chair now,’ says {innkeeper_a}. ‘He’s put a penny on the Walk.’".
+  }
+  Topic inn_after_usurped_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_usurped) once {
+    Says "‘A stone-penny for the road, the steward calls it,’ says {innkeeper_b}. ‘Heard that before from a woman with a lead seal.’".
+  }
+  Topic inn_after_usurped_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_usurped) once {
+    Says "‘A rich walker won’t miss the steward’s penny,’ says {innkeeper_c}. ‘A poor one will miss a meal.’".
+  }
+  Topic inn_after_usurped_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_usurped) once {
+    Says "‘The steward kept the Walk,’ says {innkeeper_d}. ‘First man I ever saw turn a mile into ready money.’".
+  }
+  Topic inn_after_riot_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_riot) once {
+    Says "‘Nine dead that anyone will admit to,’ says {innkeeper_a}. ‘The Mile-Keeper never finished the number.’".
+  }
+  Topic inn_after_riot_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_riot) once {
+    Says "‘The stalls went up together,’ says {innkeeper_b}. ‘Come back before the dusk curfew if you want a bed.’".
+  }
+  Topic inn_after_riot_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_riot) once {
+    Says "‘The Brethren, the lads, the sergeant’s men, all at it,’ says {innkeeper_c}. ‘I saw a man hit his own brother.’".
+  }
+  Topic inn_after_riot_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_riot) once {
+    Says "‘The larder’s empty,’ says {innkeeper_d}. ‘We fed the wounded till dark, when the curfew came down.’".
+  }
+  Topic inn_after_fades_a with innkeeper_a "Ask {innkeeper_a} how the Walk ended" when ending(e_fades) once {
+    Says "‘They said the names and went home,’ says {innkeeper_a}. ‘Same way you leave a feast.’".
+  }
+  Topic inn_after_fades_b with innkeeper_b "Ask {innkeeper_b} how the Walk ended" when ending(e_fades) once {
+    Says "‘The last of them left in the rain,’ says {innkeeper_b}. ‘The chalk went with them.’".
+  }
+  Topic inn_after_fades_c with innkeeper_c "Ask {innkeeper_c} how the Walk ended" when ending(e_fades) once {
+    Says "‘No Bench, no Brethren, no steward at the end of it,’ says {innkeeper_c}. ‘Just the road.’".
+  }
+  Topic inn_after_fades_d with innkeeper_d "Ask {innkeeper_d} how the Walk ended" when ending(e_fades) once {
+    Says "‘I miss the singing,’ says {innkeeper_d}, drying a glass. ‘I didn’t think I would.’".
+  }
 }

@@ -282,3 +282,179 @@
 --- left
   // What the earlier party left in their pack.
   Item {room}_left{n} {!name} is {kind} in {room}_pack.
+
+// The Mint of the Dead. The same room vocabulary, with an authored choice and a consequence for each room.
+--- mint_town
+  Place mint "the Mint of the Dead" is site within {t} at 4, 4.
+  Place mint_stone "the overturned cart at the fifth mile" is room within mint at 0, 0 outdoors.
+  Passage mint_road "the pay road to the Mint of the Dead" is path between {t}_green and mint_stone taking 80 minutes.
+  Passage mint_enter "the threshold that wakes Orra’s armies" is stair between mint_stone and mint_1 taking 10 minutes.
+  Observe mint_notice at {t}_green as sign when not been(party, mint_stone) "A notice in a child’s hand. ‘Carters wanted. Father keeps walking back to the Mint. Ask at the inn. — Senn’".
+  Topic mint_carrier with {t}_innkeeper "Ask about Senn’s notice and the Mint" when not mint_burial() once {
+    Says "‘Senn’s father died last week and came back last night for his wages. She’s got him tied to a cart on the pay road.’".
+    On discuss { Assert knows(actor, mint_debt). }
+  }
+  Entity mint_debt: fact "Senn needs her father’s portrait coin from the Court of Arrears put into the black mouth beyond the Hall of Six.".
+  Topic mint_advice with {t}_priest "Ask how to bury a man who walks to the Mint" when not mint_burial() once {
+    Says "‘Feed the coin to the black mouth with the cradle. I’ll leave his wife’s wand on the green for you.’".
+    On discuss { Assert at(mint_light, {t}_green). Assert knows(actor, mint_debt). }
+  }
+  Item mint_light "the carter’s wand of First Light" is wand_of_first_light nowhere.
+  Observe mint_gift at {t}_green when at(mint_light, {t}_green) "The shrine-keeper has left the wand on the well curb. Silver catches the light. The dead take the worst of its burn.".
+  Observe mint_warning at mint_stone as fixture when not mint_alarm() "Turn back. Bring four to six adventurers of tenth level or higher. Cross into the Court and Dame Orra will march on the towns. Her first column leaves in six hours.".
+  Observe mint_cart at mint_stone when not mint_freed() "A bell sounds. The dead man gets up, upsetting the cart. Senn sits on his chest. ‘His face is on a coin in the Court. Take it to the king. He eats gold.’" teaches mint_debt.
+  Observe mint_law at mint_stone as sign when not mint_alarm() "A dog with its ribs picked clean follows a gold disk along a rail. At each toll it takes one turn, always towards the face on the coin. The tolls are an hour apart.".
+  Relation mint_alarm(). Measure mint_start(group).
+  Rule mint_awake heard at mint_1 when at(party, mint_1) and not mint_alarm() says "From behind a shutter a woman calls your names. ‘Fresh hands. Send out the pay guard.’ A clerk tips three trays of teeth into the press." { Assert mint_alarm(). Set mint_start(party) to watch(clock). }
+  Relation mint_freed(). Relation mint_burial().
+  Action mint_erase "Feed the carter’s coin to the mouth on the long cradle" at mint_6 {
+    Requires mint_1_solved() and mint_6_solved() and not mint_freed().
+    Time 1.
+    On success { Assert mint_freed(). }
+    Result "The coin comes back with a bite out of it. His face is gone. Out on the road an axle hits the ground.".
+  }
+  Observe mint_still at mint_stone when mint_freed() and not mint_burial() "Senn has untied the ropes. Her father lies where she put him. She has one spade too many.".
+  Action mint_bury "Dig beside Senn" at mint_stone {
+    Requires mint_freed() and not mint_burial().
+    Time 60 minutes.
+    On success { Assert mint_burial(). Assert at(mint_hire, mint_stone). }
+    Result "She takes his boots off first. ‘He used to say they’d last him out.’ She knots the laces together and lays the boots at your feet.".
+  }
+  Item mint_hire "the carter’s boots of swiftness" is boots_of_swiftness nowhere.
+  Observe mint_home at {t}_green when mint_burial() "Senn has turned the notice over. ‘Cart for hire. One driver.’".
+--- mint_wages
+  // The combat roster follows the officers when pay divides the watch.
+  Initially Assert beside(mint_hounds, mint_3_guard).
+  Initially Assert beside(mint_hawks, mint_3_guard).
+  Person mint_hounds "the two hound officers" at mint_3 { Role "two dead officers in dog masks". Species mummy. Numbers 2. Level 10. Temperament savage. }
+  Person mint_hawks "the two hawk officers" at mint_3 { Role "two officers bound in hawk feathers". Species mummy. Numbers 2. Level 10. Temperament savage. }
+  Relation mint_west(). Relation mint_east(). Measure mint_toll(group).
+  Observe mint_posts at mint_2 when true "Six spyholes look down on the hall. A chalk hand warns ‘West before east. Let the dogs through first. The hawk handle shuts their gate.’".
+  Action mint_dogs "Tip the hounds’ wages west" at mint_2 {
+    Requires not mint_west() and not mint_east().
+    Time 1.
+    On success { Assert mint_west(). Set mint_toll(actor) to watch(clock) + 6. }
+    Result "Two dogs’ heads slide down the west chute. The officers below turn their heads. Give them an hour.".
+  }
+  Action mint_birds "Tip the hawks’ wages east and close the west gate" at mint_2 {
+    Requires not mint_east().
+    Time 1.
+    On success { Assert mint_east(). Set mint_toll(actor) to watch(clock) + 6. }
+    Result "The west gate slams shut. Two hawks’ heads ring on the iron chute. The next toll is an hour off.".
+  }
+  Action mint_listen "Wait an hour at the spyholes" at mint_2 {
+    Requires (mint_west() or mint_east()) and watch(clock) < mint_toll(actor).
+    Time 60 minutes.
+    Result "Sand runs out of the glass. Below you the pay bell rings.".
+  }
+  Rule mint_west_go when mint_west() and not mint_east() and watch(clock) >= mint_toll(party) and at(mint_hounds, mint_3) and able(mint_hounds) { Retract at(mint_hounds, mint_3). Assert at(mint_hounds, mint_4). }
+  Rule mint_east_go when mint_east() and watch(clock) >= mint_toll(party) and at(mint_hawks, mint_3) and able(mint_hawks) { Retract at(mint_hawks, mint_3). Assert at(mint_hawks, mint_5). }
+  Observe mint_dogs_gone at mint_2 when at(mint_hounds, mint_4) "Two dog masks nose the bars inside the west vault.".
+  Observe mint_dogs_left at mint_2 when mint_east() and at(mint_hounds, mint_3) and able(mint_hounds) "The hounds beat on the shut gate from the hall.".
+  Observe mint_birds_gone at mint_2 when at(mint_hawks, mint_5) "Both hawks have gone into the east vault.".
+--- mint_command
+  Query mint_orders() means mint_alarm() and able(mint_8_guard) and not routed(mint_8_guard) and not mint_8_solved() and not mint_37_solved().
+  Relation mint_beacons().
+  Action mint_raise "Light the town beacons and send the watch to the pay road" at {t}_green {
+    Requires mint_orders() and not mint_beacons().
+    Time 30 minutes.
+    On success { Assert mint_beacons(). }
+    Result "The first fire takes. Across the fields an answering fire runs up a pole. The road home is watched. Orra can still turn her columns towards {other}.".
+  }
+  Observe mint_orders_seen at mint_1 as sign when mint_orders() "Three brass hands mark the sixth, twelfth and twenty-fourth hours after entry. Orders in a woman’s hand. ‘Take {town} first. Go round the beacons. Once we hold the green turn the next company on {other}.’".
+  Observe mint_counter at mint_2 when mint_orders() "A second order. ‘Protect the die in the assay room. Without that seal I cannot send out a single man.’".
+  Observe mint_stopped at {t}_green when mint_alarm() and not mint_orders() "No more columns come down the pay road. The watch is counting the ones already out.".
+  Observe mint_news at {t}_green when mint_orders() and not mint_beacons() "Senn’s neighbours are piling thorn on the beacon. ‘Help us light it. Orra’s men take the unguarded road.’".
+  Observe mint_counterfeit at mint_9 as sign when mint_orders() and not mint_forged() "A wet thumb has smeared the hour of muster. A note below it reads ‘Seal at the bellows of the saints. The reserve changes its orders only on my seal.’".
+  Relation mint_forged().
+  Action mint_forge "Seal a false order recalling the winter widows to the press" at mint_19 {
+    Requires mint_orders() and mint_9_solved() and mint_19_solved() and at(mint_reserve, mint_37) and able(mint_reserve) and not routed(mint_reserve).
+    Time 2.
+    On success { Assert mint_forged(). Retract at(mint_reserve, mint_37). Assert at(mint_reserve, mint_8). }
+    Result "Hot wax takes the print from the ledger. A bell rings in the assay. Four women file past the grille towards their mistress. The test die stands unguarded.".
+  }
+  Observe mint_ruse at mint_19 when mint_orders() and at(mint_reserve, mint_37) "Orders for the reserve pass through here. With the mark in the tide ledger and the bellows working you could call the widows away from the die.".
+  Observe mint_ruse_seen at mint_27 when mint_forged() "The widows’ footprints go up to the press. None lead back.".
+  Observe mint_authority at mint_37 when mint_orders() "Orra has countersigned the orders herself. ‘Ten gold from each merchant for the war chest. The serving officer answers for it with his hide.’".
+  Topic mint_homecoming with {t}_innkeeper "Give Senn the first die from the well of lives" when mint_41_solved() and mint_burial() once {
+    Says "‘He had my ears.’ Senn melts the die into gold and presses it into your hand.".
+    On discuss { Give 250 gold to actor. Assert mint_paid(). }
+  }
+  Relation mint_paid().
+  Observe mint_last at {t}_green when mint_paid() "A line of children waits for a turn in Senn’s cart. She drives at a terrifying pace.".
+--- mint_column
+  Person {id} "{band}" at mint_{base} { Role "{role}". Species {species}. Numbers {count}. Level {level}. Temperament savage. }
+  Rule {id}_march when mint_orders() and watch(clock) >= mint_start(party) + {delay} and at({id}, mint_{base}) and able({id}) and not routed({id}) and not at(party, mint_{base}) { Retract at({id}, mint_{base}). Assert at({id}, mint_stone). Set mint_left({id}) to watch(clock). }
+  Observe {id}_road at {t}_green when at({id}, mint_stone) and able({id}) "A rider comes in at a gallop. ‘{band} at the fifth mile. They’ll be here in two hours!’".
+  Observe {id}_away at mint_{base} when at({id}, mint_stone) or at({id}, {t}_green) or at({id}, {target}) "Empty pegs mark the place of {band}. Orders for the march lie in the dust.".
+  Query {id}_moving() means at({id}, mint_stone) and able({id}) and not routed({id}) and watch(clock) >= mint_left({id}) + 12 and not at(party, mint_stone).
+  Rule {id}_strike when {id}_moving() and not mint_divert() { Retract at({id}, mint_stone). Assert at({id}, {t}_green). }
+  Rule {id}_flank when {id}_moving() and mint_divert() { Retract at({id}, mint_stone). Assert at({id}, {target}). }
+  Observe {id}_taken at {t}_green when at({id}, {t}_green) and able({id}) and not routed({id}) "The watch has fallen back. Behind the overturned stalls stand {band}.".
+  Observe {id}_turned at {t}_green when at({id}, {target}) and able({id}) and not routed({id}) "A runner brings word from {other}. The streets are in the hands of {band}.".
+  Observe {id}_raiding at {target} when at({id}, {target}) and able({id}) and not routed({id}) "The dead are pulling down the shutters. Above a heap of broken boards fly the colours of {band}.".
+  Relation {id}_levy(group).
+  Rule {id}_loot_home when at({id}, {t}_green) and able({id}) and not routed({id}) and quantity({t}_merchant, gold) >= 10 once { Decrease quantity({t}_merchant, gold) by 10. Assert {id}_levy({t}_merchant). }
+  Rule {id}_loot_away when at({id}, {target}) and able({id}) and not routed({id}) and quantity({dealer}, gold) >= 10 once { Decrease quantity({dealer}, gold) by 10. Assert {id}_levy({dealer}). }
+  Observe {id}_levied at {t}_green when {id}_levy(?m) "A levy of ten gold stands against the name of {band} in the merchants’ book. Break the company to recover the money.".
+  Rule {id}_release when {id}_levy(?m) and (dead({id}) or routed({id})) { Retract {id}_levy(?m). Increase quantity(?m, gold) by 10. Assert grateful(?m, party). }
+--- mint_tactics
+  // A forged order puts the widows in the fight beside Orra. Columns converging on a town join forces.
+  Initially Assert beside(mint_reserve, mint_8_guard).
+  Initially Assert beside(mint_spears, mint_bows).
+  Initially Assert beside(mint_spears, mint_reserve).
+  Initially Assert beside(mint_bows, mint_reserve).
+  Measure mint_left(group).
+  Query mint_divert() means mint_beacons() or (at(mint_spears, {t}_green) and able(mint_spears) and not routed(mint_spears)) or (at(mint_bows, {t}_green) and able(mint_bows) and not routed(mint_bows)).
+--- mint_level
+  Place mint_level{n} "{title}" is level within mint.
+--- mint_room
+  Place {id} "{name}" is room within mint_level{floor} at {x}, {y} underground.
+  Relation {id}_solved().
+  Observe {id}_scene at {id} as fixture when not {id}_solved() "{seen}".
+  Observe {id}_after at {id} when {id}_solved() "{after}".
+  Hazard {id}_trap "the snare in {name}" means "Deal ({dice}) {energy} damage to ally unless dexterity save against (16).".
+--- mint_answer
+  Action {id}_try{n} "{act}" at {id} {
+    Requires not {id}_solved().
+    Time 1.
+    On success { Assert {id}_solved(). }
+    Result "{after}".
+  }
+--- mint_mistake
+  Action {id}_try{n} "{act}" at {id} {
+    Requires not {id}_solved().
+    Time 1.
+    On success { Assert strikes({id}_trap, actor). }
+    Result "{hurt}".
+  }
+--- mint_fight
+  Person {id}_guard "{label}" at {id} { Role "{role}". Species {species}. Numbers {count}. Level {rank}. Temperament savage. Lair {id}. }
+--- mint_way
+  Passage {id}_{to} "{way}" is passage between {id} and {to} taking 10 minutes.
+--- mint_barred
+  Passage {id}_{to} "{way}" is stair between {id} and {to} taking 10 minutes opening when mint_{key}_solved() "{clue}".
+--- mint_clean
+  Rule {id}_find{n} when {id}_solved() once { Assert at({id}_loot{n}, {id}). }
+  Item {id}_loot{n} "{item}" is {kind} nowhere.
+--- mint_coffer
+  Hazard {id}_frost "the coffer’s breath" means "Deal (5d6) cold damage to ally unless constitution save against (16).".
+  Thing {id}_box "a silver coffer" at {id} {
+    Holds.
+    State sealed closed "Hoarfrost coats the seams of a silver coffer. A long copper vent runs down the back.".
+    State open "The coffer stands open, dripping.".
+  }
+  Action {id}_bleed "Bleed the cold off through the copper vent" at {id} {
+    Requires {id}_solved() and state({id}_box, sealed) and (capable(actor, trapwork) or holding(actor, iron_spikes)).
+    Time 3.
+    On success { Assert state({id}_box, open). }
+    Result "A jet of white vapour hisses into the wall. The lid comes up.".
+  }
+  Action {id}_pry "Tear the frosted lid off the coffer" at {id} {
+    Requires {id}_solved() and state({id}_box, sealed).
+    Time 1.
+    On success { Assert state({id}_box, open). Assert strikes({id}_frost, actor). }
+    Result "Ice needles scour your face. Beneath the last crust of white the silver lid gives way.".
+  }
+--- mint_risk
+  Item {id}_loot{n} "{item}" is {kind} in {id}_box.

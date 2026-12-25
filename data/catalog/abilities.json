@@ -1,6 +1,26 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "first_light": {
+      "name": "First Light", "kind": "spell",
+      "description": "Catch sunrise in a silver coin. A foe takes 2d6 radiant damage and the undead take another 3d6.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "radiant", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "radiant", "target": "enemy", "targetTrait": "undead", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "domain": "light", "level": 2, "school": "evocation", "resistance": true},
+      "source": {"kyr": true, "notes": "The carters’ charm against the dead on the pay road."}
+    },
+    "winter_toll": {
+      "name": "Winter Toll", "kind": "spell",
+      "description": "Ring frost into a foe’s joints for 2d6 cold damage and two rounds of slowness.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "cold", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "slow", "duration": 2, "target": "enemy"}
+      ],
+      "cost": 1, "spell": {"tradition": "arcane", "level": 2, "school": "transmutation", "resistance": true},
+      "source": {"kyr": true, "notes": "The Mint’s way of catching a runner."}
+    },
     "shadow_mote": {
       "name": "Shadow Mote",
       "kind": "spell",

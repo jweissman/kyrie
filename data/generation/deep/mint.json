@@ -1,0 +1,1119 @@
+{
+  "levels": [
+    "The counting house",
+    "The drowned barracks",
+    "The foundry of saints",
+    "The royal funeral",
+    "The desert works",
+    "The assay",
+    "The nursery",
+    "The vault of unspent lives"
+  ],
+  "starts": [
+    1,
+    9,
+    17,
+    25,
+    33,
+    37,
+    38,
+    40
+  ],
+  "columns": [
+    {
+      "id": "mint_spears",
+      "base": "16",
+      "band": "the Black Spears",
+      "role": "a square of dead soldiers with coins over their eyes",
+      "species": "pay_guard",
+      "count": "6",
+      "level": "9",
+      "delay": "36"
+    },
+    {
+      "id": "mint_bows",
+      "base": "24",
+      "band": "the Salt Company",
+      "role": "eight drowned men with salt still white in their hair",
+      "species": "zombie",
+      "count": "8",
+      "level": "11",
+      "delay": "72"
+    },
+    {
+      "id": "mint_reserve",
+      "base": "37",
+      "band": "the winter widows",
+      "role": "four women wearing bells on their hems",
+      "species": "toll_widow",
+      "count": "4",
+      "level": "13",
+      "delay": "144"
+    }
+  ],
+  "doors": [
+    {
+      "from": 3,
+      "to": 6,
+      "key": 3,
+      "name": "the lead shutter",
+      "clue": "A cord runs up into the middle drum."
+    },
+    {
+      "from": 2,
+      "to": 9,
+      "key": 2,
+      "name": "the flooded stair",
+      "clue": "The stair runs under water. A drain board rattles in the loft."
+    },
+    {
+      "from": 5,
+      "to": 17,
+      "key": 5,
+      "name": "the foundry grille",
+      "clue": "The catch is on the far side of the grille."
+    },
+    {
+      "from": 15,
+      "to": 26,
+      "key": 15,
+      "name": "the sewer stair",
+      "clue": "Seawater beats against the hatch."
+    },
+    {
+      "from": 37,
+      "to": 27,
+      "key": 27,
+      "name": "the carter’s stair",
+      "clue": "A headstone bars the stair at the orchard end."
+    },
+    {
+      "from": 38,
+      "to": 37,
+      "key": 37,
+      "name": "the chains into the nursery",
+      "clue": "The seal under the test die holds the chains."
+    },
+    {
+      "from": 38,
+      "to": 39,
+      "key": 38,
+      "name": "the nursery turnstile",
+      "clue": "The turnstile spins too fast to pass."
+    },
+    {
+      "from": 40,
+      "to": 39,
+      "key": 39,
+      "name": "the stair of glass",
+      "clue": "Only the boy under the glass can open this door."
+    },
+    {
+      "from": 40,
+      "to": 41,
+      "key": 40,
+      "name": "the cradle bars",
+      "clue": "The cradles swing across the stair."
+    },
+    {
+      "from": 9,
+      "to": 11,
+      "key": 9,
+      "name": "the fish gate",
+      "clue": "A brass fish holds the gate shut until midday."
+    },
+    {
+      "from": 11,
+      "to": 13,
+      "key": 11,
+      "name": "the officers’ door",
+      "clue": "The knives still bar the door."
+    },
+    {
+      "from": 14,
+      "to": 16,
+      "key": 14,
+      "name": "the tangle of nets",
+      "clue": "Hooks sweep the passage."
+    },
+    {
+      "from": 21,
+      "to": 24,
+      "key": 21,
+      "name": "the bridge mould",
+      "clue": "Molten brass runs across the gap."
+    },
+    {
+      "from": 28,
+      "to": 30,
+      "key": 28,
+      "name": "the mourners’ road",
+      "clue": "The endless procession fills the arch."
+    },
+    {
+      "from": 30,
+      "to": 32,
+      "key": 30,
+      "name": "the kennel gate",
+      "clue": "Silver leads bar the road."
+    },
+    {
+      "from": 35,
+      "to": 36,
+      "key": 35,
+      "name": "the well stair",
+      "clue": "The traveller and the shadow wait for water."
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "key": 23,
+      "name": "the hanging walk",
+      "clue": "Two cut ropes swing in the dark."
+    }
+  ],
+  "mouth": "There is no pain at first. A perfect arc of flesh is missing. Blood hits the king’s feet.",
+  "traps": [
+    {
+      "energy": "piercing",
+      "hurt": "A spring drives a sheaf of needles up through the joints in the floor."
+    },
+    {
+      "energy": "cold",
+      "hurt": "The brick splits. A blast of winter knocks the breath out of you."
+    },
+    {
+      "energy": "fire",
+      "hurt": "A spout in the wall spits a ribbon of blue fire."
+    },
+    {
+      "energy": "acid",
+      "hurt": "A glass tube snaps overhead. Vitriol rains down."
+    },
+    {
+      "energy": "lightning",
+      "hurt": "A spark leaps from nail to nail and into your hands."
+    },
+    {
+      "energy": "necrotic",
+      "hurt": "For an instant the blood in your veins runs backwards."
+    },
+    {
+      "energy": "sonic",
+      "hurt": "The pay bell rings inside your skull."
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "name": "Court of arrears",
+      "links": [
+        2,
+        3
+      ],
+      "seen": "The wages lie under little brass hands. One hand grips a frayed length of cart rope. Another wears a signet.",
+      "answers": [
+        "Slip the disk from the rope hand",
+        "Lift the signet"
+      ],
+      "safe": 0,
+      "after": "A gap in the carter’s smile matches Senn’s. You tuck the coin inside your cuff.",
+      "prize": [
+        "pole",
+        "rope",
+        "lantern",
+        "lamp_oil"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Sorting loft",
+      "links": [
+        9
+      ],
+      "seen": "Two drain boards cross the floor. Reed stems poke up through the one painted with waves. Through the other you hear running water.",
+      "answers": [
+        "Lift the board marked with waves",
+        "Lift the board above the running water"
+      ],
+      "safe": 1,
+      "after": "A chain whips down. Water pours out of the stairwell. The stair is clear.",
+      "prize": [
+        "iron_spikes",
+        "healing_potion",
+        "wand_of_winter_toll",
+        "ring_of_cold_resistance"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Hall of six",
+      "links": [
+        4,
+        5,
+        6
+      ],
+      "seen": "The last pair wear hares’ heads. Hare tracks end at a patch of tiles. Three drums stand on the tiles, only the middle one has a skin.",
+      "answers": [
+        "Beat the middle drum",
+        "Cut the middle skin"
+      ],
+      "safe": 1,
+      "after": "The trip cord inside goes slack. A lead shutter lifts before the king.",
+      "fight": {
+        "species": "mummy",
+        "count": 2,
+        "rank": 10,
+        "label": "the two hare officers"
+      },
+      "prize": [
+        "golden_torc"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "West vault",
+      "links": [
+        9
+      ],
+      "seen": "A coffer floats in brine. A wire rises from its lid to the ceiling, tight as a fiddle string.",
+      "answers": [
+        "Pour water into the tank",
+        "Pull the drain plug"
+      ],
+      "safe": 0,
+      "after": "The box rises. The wire hangs loose enough to unhook.",
+      "prize": [
+        "golden_torc",
+        "sapphire"
+      ],
+      "risk": true
+    },
+    {
+      "id": 5,
+      "name": "East vault",
+      "links": [
+        17
+      ],
+      "seen": "No keyhole. Through the grille you can see a brass hook and its shadow. The shadow sways in a draught. The hook is still.",
+      "answers": [
+        "Catch a loop around the shadow",
+        "Fish for the brass hook"
+      ],
+      "safe": 0,
+      "after": "A thread of black silk comes away in your hands. Hot air spills up from the foundry.",
+      "prize": [
+        "jeweled_crown",
+        "diamond_necklace"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "King with the open mouth",
+      "links": [
+        7,
+        8
+      ],
+      "seen": "A king on little wheels opens his mouth wide. A pike ends cleanly at the black circle between his teeth. Wheel tracks curve away from the pike.",
+      "answers": [
+        "Test the black circle with a fingertip",
+        "Roll the king sideways by his train"
+      ],
+      "safe": 1,
+      "after": "The king rolls away. The black ball stays in the air above a long iron cradle. It eats the end of the pike without a sound.",
+      "prize": [
+        "red_diamond"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Thieves’ cut",
+      "links": [
+        8,
+        10
+      ],
+      "seen": "The lift is tied to a dead man’s belt. His feet have worn a groove above the floor.",
+      "answers": [
+        "Undo the dead man’s belt",
+        "Take the strain on the capstan"
+      ],
+      "safe": 1,
+      "after": "The man settles to the ground. The lift comes up loaded.",
+      "fight": {
+        "species": "ghoul",
+        "count": 4,
+        "rank": 9,
+        "label": "the cutpurses"
+      },
+      "prize": [
+        "climbing_harness",
+        "piton"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Last striking",
+      "links": [
+        16,
+        24
+      ],
+      "seen": "Dame Orra’s silver heart swings inside the bell. At the top of each stroke the chain slackens. The floor jumps on the downstroke.",
+      "answers": [
+        "Slip the chain at the top of the stroke",
+        "Stamp on the falling chain"
+      ],
+      "safe": 0,
+      "after": "The heart slides into the return chute. A hammer falls on air. Across the yard the ranks still waiting for orders fall out.",
+      "fight": {
+        "species": "lich",
+        "count": 1,
+        "rank": 14,
+        "label": "Dame Orra, mistress of the Mint"
+      },
+      "prize": [
+        "staff_of_the_necromancer"
+      ],
+      "risk": true
+    },
+    {
+      "id": 9,
+      "name": "Tide ledger",
+      "links": [
+        10,
+        11
+      ],
+      "seen": "A clay bowl fills from below. The hour marks run downwards, the word ‘midday’ is reflected above the rim.",
+      "answers": [
+        "Follow the marks to the floor",
+        "Read the reflection from below"
+      ],
+      "safe": 1,
+      "after": "A silver fish spits up the missing hour.",
+      "prize": [
+        "aquamarine",
+        "oil_flask"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Breathing stair",
+      "links": [
+        12
+      ],
+      "seen": "Two divers share a leather lung. One has both hands at his throat. Bubbles rise from his boot.",
+      "answers": [
+        "Stop the leak at the heel",
+        "Cut away the collar"
+      ],
+      "safe": 0,
+      "after": "The bellows fill. A step comes up for each breath.",
+      "fight": {
+        "species": "ooze",
+        "count": 2,
+        "rank": 10,
+        "label": "two skins of living slime"
+      },
+      "prize": [
+        "potion_of_flying"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Sergeant’s table",
+      "links": [
+        12,
+        13
+      ],
+      "seen": "The sergeant has laid a place for the captain. Every knife points towards an empty chair. Under the table a row of boot prints faces away.",
+      "answers": [
+        "Stand behind the chair facing the door",
+        "Sit down to dinner"
+      ],
+      "safe": 0,
+      "after": "The knives salute. A panel slides back under the table.",
+      "fight": {
+        "species": "revenant",
+        "count": 1,
+        "rank": 13,
+        "label": "the dead sergeant"
+      },
+      "prize": [
+        "ruby"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Ferry of lead",
+      "links": [
+        14
+      ],
+      "seen": "The ferry lists towards a sack of lead. The ferryman holds out an empty sack on the high side. There is a waterline halfway up his chest.",
+      "answers": [
+        "Step aboard beside the lead",
+        "Split the lead between both sacks"
+      ],
+      "safe": 1,
+      "after": "The gunwales come level. The ferryman throws over his key.",
+      "fight": {
+        "species": "locatah",
+        "count": 4,
+        "rank": 11,
+        "label": "the ferryman’s crew"
+      },
+      "prize": [
+        "fire_opal",
+        "iron_torc"
+      ],
+      "risk": true
+    },
+    {
+      "id": 13,
+      "name": "Ward of divers",
+      "links": [
+        14,
+        15
+      ],
+      "seen": "Two divers float face down. One blows bubbles. The other has a copper pipe running out of his back to a bottle of green gas.",
+      "answers": [
+        "Haul up the one blowing bubbles",
+        "Pull the copper pipe"
+      ],
+      "safe": 0,
+      "after": "A wet hand catches yours and presses a leather case into it.",
+      "prize": [
+        "major_healing_potion",
+        "bandages"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Net cathedral",
+      "links": [
+        16
+      ],
+      "seen": "A net crosses the nave. Its near edge rises as its far edge falls. A brass float travels ahead of the knot of hooks.",
+      "answers": [
+        "Go in the wake of the hooks",
+        "Follow the brass float"
+      ],
+      "safe": 0,
+      "after": "The hooks pass over you and snag a bundle high in the rafters.",
+      "fight": {
+        "species": "banshee",
+        "count": 1,
+        "rank": 12,
+        "label": "the knotted singer"
+      },
+      "prize": [
+        "wand_of_sound_lance"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Prison sluice",
+      "links": [
+        16,
+        26
+      ],
+      "seen": "Water backs up behind two wheels. The prison grille is crusted with salt on the outside. The other wheel is marked with an arrow pointing out to sea.",
+      "answers": [
+        "Turn the wheel on the prison side",
+        "Open the seaward sluice"
+      ],
+      "safe": 1,
+      "after": "Water thunders out to sea. The dead march above you on the funeral road.",
+      "fight": {
+        "species": "grey_render",
+        "count": 1,
+        "rank": 13,
+        "label": "the keeper of the sluice"
+      },
+      "prize": [
+        "belt_of_giant_strength"
+      ],
+      "risk": true
+    },
+    {
+      "id": 16,
+      "name": "The drowned roll",
+      "links": [
+        21
+      ],
+      "seen": "Eight names on the roll. Under each, a pair of wet footprints. The clerk has ruled through the first seven in red. His pen is dry.",
+      "answers": [
+        "Use the rust from his chain for ink",
+        "Call the eighth name"
+      ],
+      "safe": 0,
+      "after": "The last line takes. The stand of pikes parts down the middle.",
+      "fight": {
+        "species": "zombie",
+        "count": 8,
+        "rank": 11,
+        "label": "eight drowned pikemen"
+      },
+      "prize": [
+        "staff_of_mercy"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "House of wax",
+      "links": [
+        18,
+        19
+      ],
+      "seen": "A wax saint kneels at the scales. Half a thumbprint shines on the cold pan. The other pan spits when wax drips on it.",
+      "answers": [
+        "Press a thumb to the cold pan",
+        "Press a thumb to the spitting pan"
+      ],
+      "safe": 0,
+      "after": "A second thumb comes up from below, then a whole hand full of jewels.",
+      "fight": {
+        "species": "mephit",
+        "count": 4,
+        "rank": 10,
+        "label": "the wax eaters"
+      },
+      "prize": [
+        "fire_opal",
+        "ring_of_fire_resistance"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Blind furnace",
+      "links": [
+        20
+      ],
+      "seen": "The furnace has no door. It whistles as it draws air and sighs as it blows a tongue of blue flame down the flue.",
+      "answers": [
+        "Reach through on the sigh",
+        "Reach through on the whistle"
+      ],
+      "safe": 1,
+      "after": "The draught holds the flame back long enough to draw out an iron drawer.",
+      "fight": {
+        "species": "ifrit",
+        "count": 1,
+        "rank": 13,
+        "label": "the stoker"
+      },
+      "prize": [
+        "staff_of_cinders"
+      ],
+      "risk": true
+    },
+    {
+      "id": 19,
+      "name": "The saints’ lungs",
+      "links": [
+        20,
+        22
+      ],
+      "seen": "Two sets of leather ribs rise in turn. A third hangs limp. The pedal below it shines only under the left foot.",
+      "answers": [
+        "Work the left pedal between breaths",
+        "Jump on both pedals together"
+      ],
+      "safe": 0,
+      "after": "Three breaths blow the ash off a payroll of silver pennies.",
+      "prize": [
+        "sapphire"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "The giant’s shoulders",
+      "links": [
+        21,
+        23
+      ],
+      "seen": "One shoulder turns with the sun, the other against it. Grease trails away from the joint towards the left hand.",
+      "answers": [
+        "Ride the left arm down",
+        "Step across the grinding joint"
+      ],
+      "safe": 0,
+      "after": "A finger the size of a ship’s mast uncurls over the hammer.",
+      "fight": {
+        "species": "colossus",
+        "count": 1,
+        "rank": 15,
+        "label": "the bronze giant"
+      },
+      "prize": [
+        "hammer_of_the_fallen_star"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "A river of brass",
+      "links": [
+        24
+      ],
+      "seen": "A bridge mould spans a river of hot brass. The feeder is plugged with wax. A second plug of clay holds the river back.",
+      "answers": [
+        "Knock out the clay bung",
+        "Melt the wax with a ladleful"
+      ],
+      "safe": 1,
+      "after": "A thin bronze bridge cools in its own bed of sand.",
+      "fight": {
+        "species": "fiend",
+        "count": 3,
+        "rank": 12,
+        "label": "the river fiends"
+      },
+      "prize": [
+        "bolt_blade"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "The unsung saint",
+      "links": [
+        23,
+        29
+      ],
+      "seen": "Three saints open their mouths to sing. Two give a high note. On the third the long bass pipe is stuffed with wool.",
+      "answers": [
+        "Draw the wool out slowly",
+        "Match the two high notes"
+      ],
+      "safe": 0,
+      "after": "The low note shakes a stone loose. It sings in the palm.",
+      "fight": {
+        "species": "wisp",
+        "count": 2,
+        "rank": 12,
+        "label": "the wandering lights"
+      },
+      "prize": [
+        "singing_stone"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Ropewalk",
+      "links": [
+        24
+      ],
+      "seen": "Two ropes meet above the saws. One turns left, one right. The cut ends on the floor are twisted together like a corkscrew.",
+      "answers": [
+        "Lay the ends against the twist",
+        "Twist both ends the same way"
+      ],
+      "safe": 0,
+      "after": "The splice holds your weight all the way to the loft.",
+      "prize": [
+        "boots_of_levitation"
+      ],
+      "risk": true
+    },
+    {
+      "id": 24,
+      "name": "The brass jury",
+      "links": [
+        30
+      ],
+      "seen": "The jury holds up two deeds. Both carry the royal seal. The younger deed grants the king his own grave, a year after his funeral.",
+      "answers": [
+        "Swear by both seals",
+        "Challenge the younger deed"
+      ],
+      "safe": 1,
+      "after": "The jurors tear the false deed into twelve strips and each pays a fine.",
+      "fight": {
+        "species": "archon",
+        "count": 1,
+        "rank": 14,
+        "label": "the foreman of the jury"
+      },
+      "prize": [
+        "golden_torc"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "The collector’s house",
+      "links": [
+        26,
+        27
+      ],
+      "seen": "Two bills of sale for a single tooth. One is signed by the collector in ink. The other bears his bite. His jaw is bare.",
+      "answers": [
+        "Give the tooth to the collector",
+        "File the tooth against the bite"
+      ],
+      "safe": 1,
+      "after": "A balance tips under the desk. The purchase price spills out twice.",
+      "fight": {
+        "species": "vampire",
+        "count": 1,
+        "rank": 13,
+        "label": "the tooth collector"
+      },
+      "prize": [
+        "golden_torc",
+        "jeweled_zodiac"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "The bier race",
+      "links": [
+        28
+      ],
+      "seen": "A bier on brass rails runs as fast as you do. Beside it, a little wheel turns backwards with each step.",
+      "answers": [
+        "Walk backwards to the finish",
+        "Sprint for the line"
+      ],
+      "safe": 0,
+      "after": "The bier runs back to the start and the bearers throw down their purses.",
+      "fight": {
+        "species": "hollow_stalker",
+        "count": 1,
+        "rank": 13,
+        "label": "the pallbearer"
+      },
+      "prize": [
+        "ruby"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Orchard of graves",
+      "links": [
+        28,
+        29
+      ],
+      "seen": "A row of graves bears the carter’s name. Only one stone has wheel ruts leading up to it. A round hollow fits a portrait penny.",
+      "answers": [
+        "Prise up the largest stone",
+        "Press the stone between the ruts"
+      ],
+      "safe": 1,
+      "after": "The headstone tips back. A narrow stair runs straight to the test die.",
+      "prize": [
+        "grave_rings",
+        "emerald"
+      ],
+      "risk": true
+    },
+    {
+      "id": 28,
+      "name": "Procession without end",
+      "links": [
+        30
+      ],
+      "seen": "Grey mourners circle a drum. At each beat the last steps up to take the first one’s place. The drummer keeps one eye on a mirror.",
+      "answers": [
+        "Turn the mirror to the wall",
+        "Take the last mourner’s place"
+      ],
+      "safe": 0,
+      "after": "The procession comes apart. The drummer sweeps his takings towards you.",
+      "fight": {
+        "species": "spirit",
+        "count": 6,
+        "rank": 12,
+        "label": "six mourners in grey"
+      },
+      "prize": [
+        "sapphire"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Room of the last word",
+      "links": [
+        30,
+        31
+      ],
+      "seen": "The witness has no tongue. A scribe dips a quill in the shadow of its jaw and waits with his paper face down.",
+      "answers": [
+        "Hold the paper under the shadow",
+        "Put the quill in the witness’s mouth"
+      ],
+      "safe": 0,
+      "after": "Black writing crawls across the paper. The scribe pays you for your mark.",
+      "fight": {
+        "species": "mind_destroyer",
+        "count": 1,
+        "rank": 14,
+        "label": "the eater of testimony"
+      },
+      "prize": [
+        "ruby"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Kennels of the moon",
+      "links": [
+        32
+      ],
+      "seen": "Silver leads run from the kennels to a stag made of soap. The hounds sniff the runnel beneath its feet.",
+      "answers": [
+        "Put the stag in your pack",
+        "Wash the stag down the far drain"
+      ],
+      "safe": 1,
+      "after": "The leads pull tight round a corner and the kennel door swings in.",
+      "fight": {
+        "species": "nightmare",
+        "count": 1,
+        "rank": 14,
+        "label": "the black mare"
+      },
+      "prize": [
+        "cloak_of_invisibility"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "The king’s share",
+      "links": [
+        32
+      ],
+      "seen": "A stone king sits on a litter. Each pole has a line scratched at the balance point. A hundred fingers lie under the front end.",
+      "answers": [
+        "Lever both poles at the marks",
+        "Lift the litter by the front"
+      ],
+      "safe": 0,
+      "after": "The king slides off onto a bed of sand. The litter is light enough to lift.",
+      "fight": {
+        "species": "titan",
+        "count": 1,
+        "rank": 16,
+        "label": "the last porter"
+      },
+      "prize": [
+        "titan_statue",
+        "soul_gem"
+      ],
+      "risk": true
+    },
+    {
+      "id": 32,
+      "name": "The royal funeral",
+      "links": [],
+      "seen": "The crown passes from skull to skull. Each in turn cracks beneath it. On the last cushion a circle of clean velvet shows through the dust.",
+      "answers": [
+        "Crown the empty cushion",
+        "Put on the crown"
+      ],
+      "safe": 0,
+      "after": "For the first time in a thousand years the king has no heir. The sword falls flat.",
+      "fight": {
+        "species": "balor",
+        "count": 1,
+        "rank": 16,
+        "label": "the heir to the pit"
+      },
+      "prize": [
+        "sword_of_ages"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Wind scoop",
+      "links": [
+        2,
+        34
+      ],
+      "seen": "An updraught scours the wind scoop. A strip of sailcloth whips above a narrow shelf. The lower face is stiff with sand.",
+      "answers": [
+        "Drop below the shelf",
+        "Spread the sail above the shelf"
+      ],
+      "safe": 1,
+      "after": "A fresh gust sets you gently on the ledge.",
+      "fight": {
+        "species": "mephit",
+        "count": 3,
+        "rank": 10,
+        "label": "the wind thieves"
+      },
+      "prize": [
+        "aquamarine"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "The camel scales",
+      "links": [
+        35
+      ],
+      "seen": "A pair of bronze camels kneel under unequal loads. Each waterskin on the lighter beast leaves a puddle.",
+      "answers": [
+        "Stop the leaks and refill the skins",
+        "Cut a pack from the lighter beast"
+      ],
+      "safe": 0,
+      "after": "Both beasts stand up together. A red stone drops from a bridle.",
+      "fight": {
+        "species": "yuanti",
+        "count": 2,
+        "rank": 11,
+        "label": "the caravan masters"
+      },
+      "prize": [
+        "ruby"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "The borrowed well",
+      "links": [
+        12,
+        36
+      ],
+      "seen": "There is one bucket left in the well. Two bowls wait, one for a traveller and one for a shadow. Each holds half a bucket.",
+      "answers": [
+        "Divide the water between both bowls",
+        "Drink the whole bucket"
+      ],
+      "safe": 0,
+      "after": "The shadow bows and hands you a ring wrapped in a wet rag.",
+      "prize": [
+        "ring_of_major_fire_resistance"
+      ],
+      "risk": true
+    },
+    {
+      "id": 36,
+      "name": "The glass road",
+      "links": [
+        7
+      ],
+      "seen": "Two roads of white glass cross the sand. Through a strip of smoked crystal one goes black. The other still reflects the sun beneath your feet.",
+      "answers": [
+        "Follow the second sun",
+        "Walk the road that goes dark"
+      ],
+      "safe": 1,
+      "after": "Your boots grate on real glass. At the end of it a traveller has left a better pair.",
+      "fight": {
+        "species": "ifrit",
+        "count": 1,
+        "rank": 14,
+        "label": "the lord of the mirage"
+      },
+      "prize": [
+        "fire_opal",
+        "boots_of_swiftness"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "The test die",
+      "links": [
+        8,
+        32,
+        27
+      ],
+      "seen": "A trial strike of every marching order lies under a steel plate. Bright shavings leap up a finger’s breadth before the jaws shut.",
+      "answers": [
+        "Pull the plate with tongs between strikes",
+        "Hold the plate down with both hands"
+      ],
+      "safe": 0,
+      "after": "The seal shears off. Orra can issue no more orders. Two chains drop into the dark below the die.",
+      "prize": [
+        "diamond_necklace"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Nursery of the winds",
+      "links": [
+        37,
+        39
+      ],
+      "seen": "A dozen dead children blow on a copper windmill. Below it a turnstile counts a year off each of their lives at every turn.",
+      "answers": [
+        "Turn the wheel back by hand",
+        "Feather the blades edge on to the wind"
+      ],
+      "safe": 1,
+      "after": "The children breathe in at last. Behind them a stair opens into the years they lost.",
+      "fight": {
+        "species": "toll_widow",
+        "count": 3,
+        "rank": 15,
+        "label": "the three toll widows"
+      },
+      "prize": [
+        "wand_of_first_light"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "The lost years",
+      "links": [],
+      "seen": "Orra has stacked the stolen years in thin glass sheets. At the bottom a boy in a carter’s boots is holding up the whole pile.",
+      "answers": [
+        "Break the lowest sheet",
+        "Brace the stack before drawing out the boy"
+      ],
+      "safe": 1,
+      "after": "He runs out into the light. On the floor lie two small boots and the last of Orra’s gold.",
+      "prize": [
+        "boots_of_swiftness",
+        "red_diamond"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "The iron cradles",
+      "links": [
+        39,
+        41
+      ],
+      "seen": "Thirty iron cradles rock in time. All are empty except the still one. A woman inside it holds two ends of a single thread.",
+      "answers": [
+        "Tie the ends together",
+        "Cut the thread"
+      ],
+      "safe": 0,
+      "after": "The cradles stop. The woman points down through the bars to the well of first lives.",
+      "fight": {
+        "species": "pay_guard",
+        "count": 8,
+        "rank": 15,
+        "label": "the guard of the nursery"
+      },
+      "prize": [
+        "major_healing_potion"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Well of first lives",
+      "links": [],
+      "seen": "A well of coins reflects your faces as children. The inscription reads ‘Every dead child gets a year. Every living hand pays one.’ A scoop of horn lies beside it.",
+      "answers": [
+        "Dip the scoop and pour the coins into the return pipe",
+        "Dip both hands in the well"
+      ],
+      "safe": 0,
+      "after": "One by one the little windows above the well go bright. In the empty basin lies the first die. The boy on it has Senn’s ears. She’ll want to see this at the inn.",
+      "fight": {
+        "species": "lich",
+        "count": 2,
+        "rank": 15,
+        "label": "the twin assayers"
+      },
+      "prize": [
+        "staff_of_mercy",
+        "red_diamond",
+        "soul_gem"
+      ]
+    }
+  ]
+}

@@ -6,8 +6,9 @@ country would be better off without it.
 
 **The [Mint of the Dead](../mint-of-the-dead.md) is the necromancer's Great Work.** Its original eight rooms
 are the first circuit. The full key includes the flooded barracks, foundry, royal funeral, four rooms of the
-country and one chamber that belongs to this maker alone. These are referee plans. They generate no campaign
-rooms and contribute no credit to the live encounter or loot census.
+country and one chamber that belongs to this maker alone. The referee plans stay separate from the live encounter census.
+[The pay road](mint-road.md) describes the campaign adaptation, including the additional levels and
+Orra’s war. [Three more Great Works](enduring-works.md) gives the rules for building a growing site on paper.
 
 ## Take a key to the table
 

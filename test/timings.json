@@ -2919,6 +2919,7 @@
     "test/small/name-beyond-place.test.ts": 580,
     "test/small/warned-in-other-words.test.ts": 1530,
     "test/small/cord-not-given-away.test.ts": 1270,
-    "test/small/a-row-leaves.test.ts": 1350
+    "test/small/a-row-leaves.test.ts": 1350,
+    "test/small/mint.test.ts": 5460
   }
 }

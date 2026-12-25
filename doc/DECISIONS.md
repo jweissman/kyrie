@@ -2390,6 +2390,15 @@ history and the Chandler's Great Work. The first tabletop key and its limits are
 
 Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-442. Capability: II-world/deep-sites.feature. Rows: OR-11578.
 
+### DR-444 · The Mint marches on the towns · 2026-12-25 · active
+
+The first town offers an early road to the Mint. Give the expedition tools, spells and enemies of its own,
+conditional depths and an adversary who can send armies out into the country. Design other enduring seats
+of evil, including a company campus and a civic complex. The builder puts the first alarm at the court so
+that a traveller can hear the warning and go safely home.
+
+Source: asks/2026-12-25-mint-integration.md. Adds to: DR-442, DR-443. Capability: II-world/deep-sites.feature.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.

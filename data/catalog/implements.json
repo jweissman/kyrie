@@ -13,6 +13,8 @@
     "sonic": {"name": "Sonic", "band": "bell metal that gives no sound when struck"}
   },
   "wands": {
+    "first_light": {"name": "First Light", "wood": "A silver halfpenny wedged in a fork of rowan. Hold it edgewise to the sun.", "target": "enemy", "charges": 4, "value": 480},
+    "winter_toll": {"name": "Winter Toll", "wood": "A little iron bell on a wand of blackthorn. Frost seals its lip.", "target": "enemy", "charges": 3, "value": 420},
     "armor": {"name": "Mage Armor", "wood": "A rib of white oak with a coat of mail cut into the bark.", "target": "ally", "charges": 6, "value": 90},
     "true_strike": {"name": "True Strike", "wood": "A straight black thorn with a sight of brass at its tip.", "target": "self", "charges": 6, "value": 90},
     "bless": {"name": "Bless", "wood": "A sprig of olive bound with a strip of altar linen.", "target": "self", "charges": 5, "value": 150},

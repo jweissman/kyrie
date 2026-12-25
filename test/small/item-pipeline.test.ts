@@ -15,7 +15,8 @@ describe('the things of the catalog, defined to integrated', () => {
     for (const stage of ItemPipeline.stages) { expect(counts[stage]).toBeGreaterThanOrEqual(kept[`item-pipeline.${stage}`]!.value); }
   });
   it('counts a room tier as placement without inventing a story or a use', () => {
-    const staff = readings.find(r => r.id === 'staff_of_the_necromancer')!;
+    expect(readings.find(r => r.id === 'staff_of_the_necromancer')!.named).toContain('generation/deep/mint.json');
+    const staff = readings.find(r => r.id === 'staff_of_the_anchor')!;
     expect(staff.named).toEqual([]);
     expect(staff.tiers).toEqual(['legendary']);
     expect(staff.stages).toContain('useful');
