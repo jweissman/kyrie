@@ -6,11 +6,13 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The owner's notes in brackets are pins of their own.
 describe('World › Locations that reward reading', () => {
-  it.todo('unwritten: a second look or search at a place gives something its first look did not');
+  // A second look or search giving what the first did not is held by test/objects, "things hidden until found"
+  // (doc/features/I-play/looking.feature).
   it.todo('unwritten: every layer (world, country, region, hex, building) has its icon, shown where it is named');
 });
 describe('World › Non-linear traversal', () => {
-  it.todo('unwritten: the land is revealed as a journey crosses it, hex by hex, not after it');
+  // The land revealed hex by hex as a journey crosses it is held by test/small/board-lit-along
+  // (doc/features/I-play/journeys.feature).
   it.todo('unwritten: exploring a region is an act of its own, rolled on the region\'s table of finds');
   it.todo('unwritten: crossing into a new hex draws from what that hex may hold');
   it.todo('unwritten: revealing a hex earns experience');
