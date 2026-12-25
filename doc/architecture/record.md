@@ -1086,6 +1086,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-2054 | The instruments are stale where they summarise: STATUS.md still dates itself 23… | closed (30 Nov, status-1130): test/small/status-page | P1 | docs |
 | OR-2060 | The screen, the glance, the narrator's leaf and the menu tree derived… | closed (28 Nov): test/small/player-revision | P1 |  |
 | OR-2070 | A rule that reads through a query is woken by every write… | closed (1 Dec): test/small/rule-solve-held | P2 | layers |
+| OR-2071 | A timer on the watch is solved every watch it waits: hunger,… | closed (29 Nov, perf-1129): test/small/rule-timers | P2 | layers |
 | OR-2080 | A thing at hand that holds one act is listed by its… | closed (30 Nov, gate-1130): test/small/key-acts-reached | P1 | pastimes |
 | OR-2081 | Disclosures left in the telling (OR-71's remainder): How it fell in a… | closed (1 Dec): test/small/talk-roll-said | P1 | narration |
 | OR-2083 | The studio's mark in a browser (OR-37's remainder): the first frame painted… | closed (29 Nov, nightly-1129): test/studio-first-frame-browser | P1 | startup |
