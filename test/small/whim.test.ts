@@ -104,7 +104,7 @@ describe('Whim', () => {
     expect([fighter.abilities.includes('whim'), Spellcasting.affordable(fighter, whim),
       whim.spell!.level <= Fighting.maxSpellLevel(fighter.level)]).toEqual([true, true, true]);
     // Held already, it is not offered again.
-    dreamer.state.advances = { ...dreamer.state.advances, perks: 1 };
+    dreamer.state.advances = { qualities: 0, spells: 0, ...dreamer.state.advances, perks: 1 };
     expect(Advancement.perks(dreamer)).not.toContain('whims');
   });
 });

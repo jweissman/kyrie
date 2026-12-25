@@ -23,6 +23,7 @@ import { ItemCatalog } from '../../src/item-catalog';
 import { KindDefenses, type KindTold } from '../../src/kind-defenses';
 import { Amounts } from '../../src/rules/amounts';
 import { ItemPipeline } from './item-pipeline';
+import { Corpus } from './corpus';
 import type { EffectContext } from '../../src/effects';
 import type { Fighter } from '../../src/model';
 import type { Amount, ArenaAbility } from 'kyr-lang';
@@ -45,7 +46,7 @@ export class WeaknessCensus {
   // The ids the world's data names as a creature to be met (a table's "species", a story's Species), by file.
   static named(): Map<string, Set<string>> {
     const out = new Map<string, Set<string>>();
-    for (const t of ItemPipeline.texts()) {
+    for (const t of Corpus.texts(ItemPipeline.own)) {
       for (const m of t.text.matchAll(/"species": "([a-z_/]+)"|\bSpecies ([a-z_/]+)/g)) {
         const id = m[1] ?? m[2]!;
         if (!Canon.isSpecies(id)) { continue; }

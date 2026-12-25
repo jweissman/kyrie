@@ -74,8 +74,8 @@ describe('a beast that holds its ground in the open', () => {
   });
   // As the template writes it (data/generation/wild/animals.kyrt), with no words of its own: its kind's temper.
   it('warns a company that comes on it, in its temper\'s plain words, and lets go one that goes on', async () => {
-    const beast = ModuleSource.text(KyrTemplates.group(RegionAnimals.template, 'animal', { a: 'beast', tract: 'lea',
-      species: 'rhino', name: 'a rhinoceros', looks: 'a grey beast with a horn on its nose', many: '' }, 'animals'));
+    const beast = ModuleSource.text(KyrTemplates.declaredWhere(RegionAnimals.template, 'animal', { a: 'beast',
+      tract: 'lea', species: 'rhino', name: 'a rhinoceros', looks: 'a grey beast with a horn on its nose' }, 'animals'));
     const t = await Tiny.start(`
       Place stones "the fallen stones" is room at 0, 0 outdoors.
       Place lea "the lea" is room at 1, 0 outdoors.

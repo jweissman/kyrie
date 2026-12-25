@@ -10,5 +10,13 @@
   // The same line for one that holds its ground (a three-horn over its calf, a brooder on its clutch: one whose record
   // gives it a temper that warns, and open ground where nothing gives it a den), in a few stretches two or more from
   // any road or town: it takes its kind's temper, warns whoever comes on it in that temper's plain words, and lets go
-  // whoever goes on. {!many} is the generator's Kyr for a pair of a slight kind (" Numbers 2."), else nothing.
-  Person {a} "{name}" at {tract} { Role "{looks}". Species {species}.{!many} Lair {tract}. }
+  // whoever goes on.
+  Person {a} "{name}" at {tract} {
+    Role "{looks}". Species {species}.
+--- animal if count
+    // Two of a kind too slight to hold its ground alone (a sail-wing), written where the generator finds one: {count}
+    // is how many, {name} and {looks} said of them together ("two sail-wings", "each a flying animal with a skin wing").
+    Numbers {count}.
+--- animal
+    Lair {tract}.
+  }

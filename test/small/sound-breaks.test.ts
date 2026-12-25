@@ -76,20 +76,22 @@ const site = (art: string) => {
   ${lines.join('\n')}
   Goal false.` };
 };
+// A site's brittle thing keeps what is in it until a sonic spell is cast at it, and then gives it up.
+const kept = async (art: string) => {
+  const { b, kyr } = site(art), t = await company('mage', 'thunderclap', kyr);
+  const take = () => t.journey.choices().map(c => c.command).filter(c => /^take_(item|pile)\(/.test(c));
+  expect(Object.keys(DeepPurposes.of(art)!.roles)).toContain(b.role);
+  expect(take()).toEqual([]);
+  await t.perform(cast(t, 'thunderclap')[0]!);
+  expect(t.world.one('state', 't__room_brittle')).toBe('t__broken');
+  expect(take()).toHaveLength(1);
+  await t.perform(take()[0]!);
+  expect(t.world.test({ kind: 'call', name: 'at', args: ['t__room_brittle_kept', 't__room'] })).toBe(false);
+};
 describe('what sound breaks in a deep site', () => {
-  for (const art of ['bone', 'stone']) {
-    it(`keeps what is in it until a sonic spell is cast at it, and then gives it up: ${art}`, async () => {
-      const { b, kyr } = site(art), t = await company('mage', 'thunderclap', kyr);
-      const take = () => t.journey.choices().map(c => c.command).filter(c => /^take_(item|pile)\(/.test(c));
-      expect(Object.keys(DeepPurposes.of(art)!.roles)).toContain(b.role);
-      expect(take()).toEqual([]);
-      await t.perform(cast(t, 'thunderclap')[0]!);
-      expect(t.world.one('state', 't__room_brittle')).toBe('t__broken');
-      expect(take()).toHaveLength(1);
-      await t.perform(take()[0]!);
-      expect(t.world.test({ kind: 'call', name: 'at', args: ['t__room_brittle_kept', 't__room'] })).toBe(false);
-    });
-  }
+  // Each named in full: a met scenario names its test word for word (scripts/haystack.ts).
+  it('keeps what is in it until a sonic spell is cast at it, and then gives it up: bone', () => kept('bone'));
+  it('keeps what is in it until a sonic spell is cast at it, and then gives it up: stone', () => kept('stone'));
   it('is no row to a company that casts no sonic spell: the pane stays in its slab', async () => {
     const t = await company('warrior', undefined, site('bone').kyr);
     expect(t.journey.choices().map(c => c.command).filter(c => /brittle/.test(c))).toEqual([]);

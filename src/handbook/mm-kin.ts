@@ -1,6 +1,6 @@
 import type { Species } from '../rules/catalog-schema';
 import { Abilities } from '../ports/abilities';
-import { Canon } from '../canon/canon';
+import { Traits } from '../ports/traits';
 import { Defenses } from '../rules/defenses';
 import { Bestiary } from '../ports/bestiary';
 import { CreatureVariants, type Variation } from '../creature-variants';
@@ -17,7 +17,8 @@ export class CreatureKin {
   // a page says both in its one line, the traits it links saying only what they are (OR-11411).
   static borne(s: Species): Record<string, number> {
     const out = { ...Defenses.fractions(s.defenses) };
-    for (const r of (s.traits ?? []).map(t => Canon.traits[Canon.resolve('traits', t)]?.modifiers?.resistances ?? {})) {
+    for (const t of s.traits ?? []) {
+      const r = Traits.of(t)?.modifiers?.resistances ?? {};
       for (const [type, by] of Object.entries(r)) { out[type] = (out[type] ?? 0) + by; }
     }
     return Object.fromEntries(Object.entries(out).filter(([, by]) => by));
