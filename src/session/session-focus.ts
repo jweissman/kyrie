@@ -121,15 +121,24 @@ export class SessionFocus {
     const { op, at, elapsed, heard } = act.ahead, moved = at !== Focusing.where(campaign);
     const person = op?.schema === 'talk_to' ? Focusing.whom(op) : undefined;
     const row = this.seen?.question.talk?.rows.find(r => r.command === act.command), said = row?.label;
+    const asking = this.asks(campaign, act);
     const next = Focusing.after({ ...this.now, ...op ? { op } : {}, command: act.command, event: act.event, moved,
       fought: act.fought, campaign, before: elapsed, turned: person ? this.turned(person) : [],
-      ...row ? { asked: row.id } : {}, ...heard ? { heard } : {} });
+      ...row ? { asked: row.id } : {}, ...heard ? { heard } : {}, ...asking ? { asking } : {} });
     const kept = { ...next, focus: SessionFocus.bare(next.focus) }, turn = campaign.history.length - 1;
     // The lines the next frame tells are this command's, the turn in the history that caused them (OR-2501).
     this.now = kept.conversation?.untold
       ? { ...kept, conversation: { ...kept.conversation, untold: { ...kept.conversation.untold, ...said ? { said } : {},
         turn } } } : kept;
     this.fresh = true;
+  }
+  // What is asked in place of the four, where the act answered it at a stake and changed nothing's state: a wrong word
+  // pressed on the speaking door, which asks still. (Sent back to the four, the player was told the whole place again
+  // on the way to each word after the first.)
+  private asks(campaign: CampaignView, act: { command: string; event: CampaignEvent }): string | undefined {
+    const focus = this.now.focus, rows = this.seen?.question.place?.rows ?? [];
+    return focus.kind === 'place' && focus.asking && rows.some(r => r.command === act.command && r.grave)
+      && !campaign.changed(act.event).changes.some(c => c.name === 'state') ? focus.asking : undefined;
   }
   // The lines a frame told the step untold with, added to the conversation.
   told(lines: TalkLine[]): void {

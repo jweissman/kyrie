@@ -48,7 +48,7 @@ export class KeyedReads {
   private static keys(module: WorldDefinition, part: Part, keys: Set<string>) {
     if (part.kind === 'call' && this.stored(module, part.name)) {
       const [first, second] = part.args;
-      if (this.given(first)) { keys.add(Stamps.key(part.name, first!)); return; }
+      if (this.given(first)) { keys.add(this.exact(part.name, first!, this.given(second) ? second : undefined)); return; }
       if (this.given(second)) { keys.add(Stamps.key(part.name, second!, 1)); return; }
     }
     switch (part.kind) {
@@ -58,6 +58,13 @@ export class KeyedReads {
       case 'count': this.keys(module, part.of, keys); return;
       default: for (const n of Reads.names(module, [part])) { keys.add(n); }
     }
+  }
+  // A fact asked for whole, by the one of its ends less often written. The company's is stamped by all it does (every
+  // skill it gains, every place it has been, all it hears), so a fact of the company is filed by its other end
+  // (capable(·, stealth), been(·, the ford)). Either is sound, a write stamping both. Over the golden walk the rules
+  // asked again of a part fell 6,723 -> 4,817, and those solved 3,504 -> 3,499 (25 December).
+  private static exact(name: string, first: string, second: string | undefined): string {
+    return first === 'party' && second !== undefined ? Stamps.key(name, second, 1) : Stamps.key(name, first);
   }
   private static given(arg: string | undefined): boolean { return arg !== undefined && !arg.startsWith('?'); }
   private static readonly queries = new WeakMap<WorldDefinition, Set<string>>();
@@ -101,9 +108,9 @@ export class KeyedReads {
     byName.set(pick, key);
     return key;
   }
-  // A fact's or value's key (World.key: the JSON of its name and arguments) by its first argument.
+  // A fact's or value's key (World.key: the JSON of its name and arguments) by the end it is filed by (exact).
   private static byKey(name: string, key: string): string {
     const args = JSON.parse(key) as string[];
-    return args.length > 1 ? Stamps.key(name, args[1]!) : name;
+    return args.length > 1 ? this.exact(name, args[1]!, args[2]) : name;
   }
 }

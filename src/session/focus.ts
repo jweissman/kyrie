@@ -118,10 +118,11 @@ export class Focusing {
   // The focus after an act of the world, by its kind (Choice.does: the act's schema, never its words): talking to
   // someone opens a conversation with them, or goes on with the one under way with them; taking leave, going anywhere,
   // a fight, the end, or the long silence closes it; an act that is the one talked with's goes on with it (asked); an
-  // act done aside (from the pack, the company's page) returns to the place.
+  // act done aside (from the pack, the company's page) returns to the place. asking: what was asked in place of the
+  // four and asks still (SessionFocus.asks): a wrong word pressed on the speaking door leaves the company at the door.
   static after(at: { focus: Focus; conversation?: Conversation; op?: Operator; command: string; event: CampaignEvent;
     moved: boolean; fought: boolean; campaign: CampaignView; asked?: string; before: number; turned: string[];
-    heard?: string[] }):
+    heard?: string[]; asking?: string }):
     { focus: Focus; conversation?: Conversation } {
     const { focus, conversation: was, op, event, campaign } = at, schema = op?.schema;
     // Whoever is met on the road answered: the opening's page of what came of it (OR-2412), unless it is all over.
@@ -142,6 +143,7 @@ export class Focusing {
       return focus.kind === 'talk' && focus.with === person && was
         ? { ...to, conversation: { ...was, at: event.elapsed, untold: { opening: false, exchange: true } } } : to;
     }
+    if (at.asking) { return { focus: { kind: 'place', asking: at.asking } }; }
     if (focus.kind !== 'talk' || !was || event.elapsed - at.before >= this.night || !this.theirs(op, focus.with)
       || !this.there(campaign, focus.with)) { return { focus: this.place }; }
     const asked = [...was.asked, at.asked ?? at.command];
