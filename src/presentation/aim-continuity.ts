@@ -242,7 +242,8 @@ export class AimContinuity {
     { cands: all, lead }: { cands: Candidate[]; lead: AimLead }, told: T): T | Said {
     const cands = all.filter(c => !c.held), said = told.continuance?.said;
     if (!said || AimActing.of(campaign, screen, lead, cands).some(c => !c.exit && c.kind !== 'travel')) { return told; }
-    if (!CompanyLodging.earned(campaign)) { return AimMeanwhile.led(campaign, screen, cands, told) ?? told; }
+    // The aim stops here whatever is led meanwhile (told's stop), or its own way comes straight back in.
+    if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(campaign, screen, cands, told) }; }
     if (!CompanyLodging.payable(campaign)) { return told; }
     const bed = AimGrown.bed(cands) ?? (WayPast.townly(campaign)(screen.place.id) ? undefined
       : AimCare.bed(campaign, screen, cands, { grave: this.grave, cures: false }).bed);

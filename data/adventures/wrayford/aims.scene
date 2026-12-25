@@ -15,7 +15,9 @@ title: The Third Night
 
 ## Glossary
 the company is a stranger here: stranger(party)
-the three hang yet: stillHanging()
+the three hang yet: state(rail, hanging)
+the company was taken for it: takenForIt(party)
+the reeve has said why: knows(party, hulme_reasons)
 the decree is read: knows(party, decree_known)
 the third night is told: knows(party, third_night_custom)
 the dead want burying: unburied()
@@ -45,7 +47,8 @@ the boy lies in ice: jennetIced(jennet)
 ## Aims
 see_the_rail: Three carters hang off the gatehouse at Wrayford's bridge. Find out why.; when the company is a stranger here and the three hang yet and not the decree is read and not the third night is told; toward the gate road
 ask_the_widow: Wat Pardoe, one of the three on the rail, had a house in Wain Row. Ask his people about him.; when the company is a stranger here and the three hang yet and the decree is read and not the third night is told; toward the pardoe kitchen
-bury_the_dead: Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.; when the third night is told and the three hang yet and not the dead were buried by night; toward the gatehouse
+bury_the_dead: Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.; when the third night is told and the three hang yet and not the dead were buried by night and not the company was taken for it; toward the gatehouse
+ask_the_reeve: Whatever is cut down, the riders hang there again by morning. The reeve, Simon Hulme, gave the order, and could give another.; when the three hang yet and the company was taken for it and not the reeve has said why; toward Simon Hulme
 off_the_leads: The three are down, and lie on the gatehouse leads.; when the dead want burying and they lie on the leads and nobody bears them; toward the gate leads
 out_of_the_yard: The reeve's men have the dead under a sheet in the Guildhall yard.; when the dead want burying and they lie in the yard and not they lie on the leads and nobody bears them; toward the reeve yard
 up_from_the_bank: The dead lie on the bank under the first arch.; when the dead want burying and they lie on the bank and not they lie on the leads and not they lie in the yard and nobody bears them; toward the under arches

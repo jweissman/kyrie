@@ -56,7 +56,7 @@ export class Process implements ProcessView {
     return ProcessActs.schemas(this.at.module, this.waitsOn.wanted, this.waitsOn.coin);
   }
   advancedBy(action: Operator): boolean {
-    return ProcessActs.advance(this.at.world, this.waitsOn.wanted, action);
+    return ProcessActs.advance(this.at, this.waitsOn.wanted, action);
   }
   get mightBy(): ReadonlySet<string> {
     return ProcessActs.might(this.at.module, this.of.id, this.waitsOn.calls, this.waitsOn.coin);

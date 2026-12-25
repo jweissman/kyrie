@@ -171,10 +171,12 @@ export class LedAgain {
   // back up, for the leads are the place the aim names; talirawe's warrior). Fled from a place, or come out of it by a
   // way that was not the aim's, the aim's way back is once allowed, as it was (again).
   private turned(campaign: CampaignView, place: string, c: Candidate): boolean {
+    return c.whys.some(w => LedAgain.aimed.has(w)) && this.back(campaign, place, c.command);
+  }
+  back(campaign: CampaignView, place: string, command: string | undefined): boolean {
     const g = this.r.gold;
-    return !!g && !!c.command && g.to === place && g.mark === this.r.mark && g.aim === this.aim
-      && c.whys.some(w => LedAgain.aimed.has(w))
-      && PlayerFrame.of(campaign).row(c.command)?.action.bindings?.destination === g.from;
+    return !!g && !!command && g.to === place && g.mark === this.r.mark && g.aim === this.aim
+      && PlayerFrame.of(campaign).row(command)?.action.bindings?.destination === g.from;
   }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of

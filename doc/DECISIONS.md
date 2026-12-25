@@ -2210,6 +2210,14 @@ Source: asks/2026-12-25-haystack-98.md. Adds to: DR-011, DR-380. Capability: VI-
 - **Twenty to thirty more pleasures** are pinned (OR-11379), some shapes serving several.
 Source: asks/2026-12-25-friday-playtest.md. Adds to: DR-415, DR-035, DR-409, DR-397. Capability: I-play/distinctions.feature, II-world/pleasures-not-errands.feature, IV-experience/visual-atlas.feature. Rows: OR-11370, OR-11371, OR-11372, OR-11373, OR-11374, OR-11375, OR-11376, OR-11377, OR-11378, OR-11379, OR-11380.
 
+### DR-423 · An aim that must wait gives its gold to what makes the company readier · 2026-12-25 · active
+
+A company told that its aim wants "more hands, or more seasoning, first" was told where neither is to be had, and led nowhere: 242 of sixteen hundred led moves. The lead's call, which can be taken back:
+
+- **The page leads, in this order,** to somebody here who would come along and can be paid; to another aim held that has a step to take, saying "There is other work in hand meanwhile."; and, out of the town with nothing further on, home, saying where hands and work are to be looked for.
+- **The aim followed does not change.** It waits, and the page says that it waits. Trade-off: for a while the gold is of one aim and the aim's line of another; the page says so rather than setting down what the player chose.
+Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-416, DR-420. Capability: I-play/gold-thread.feature. Rows: OR-11106.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

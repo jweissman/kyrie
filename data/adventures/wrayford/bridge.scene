@@ -187,10 +187,14 @@ EVENT seen_bearing when bearingAny(?c) and perceives(riders, ?c) and not seenAtR
 ---
 EVENT taken_at_rail when (captured(riders, party) or captured(gault, party)) and not (fireFought(wray) and at(party, counting_room))
 *You come round in the dark on cold stone, with your hands tied. The Guildhall cellar. Up the stair, through the door, somebody is saying your name to the reeve.*
-(Retract captured(riders, party).) (Retract captured(gault, party).) (party to guild_cellar) (heldInCellar) (Assert peaceable(riders).) (Assert peaceable(gault).)
+(Retract captured(riders, party).) (Retract captured(gault, party).) (party to guild_cellar) (heldInCellar) (takenForIt) (Assert peaceable(riders).) (Assert peaceable(gault).)
 ---
 EVENT cellar_unburdens when heldInCellar(party) and bearing(?m, ?b)
 (Retract bearing(?m, ?b).)
+---
+// Out of the cellar by their own way, they are held no longer; and whoever sees them at the rail again, sees it anew.
+EVENT cellar_left when heldInCellar(party) and not at(party, guild_cellar)
+(no longer heldInCellar) (Retract cutBy(party).) (Retract seenAtRail(party).)
 ---
 EVENT dead_put_back when heldInCellar(party) and state(rail, cut) and not buried(wat_dead)
 (rail is hanging) (wat_dead to limbo) (dunstan_dead to limbo) (joss_dead to limbo)

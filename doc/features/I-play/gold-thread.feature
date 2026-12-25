@@ -706,6 +706,23 @@ Feature: Aims and the gold thread
     In: an aim that waits
     Test: waits a road away too: the page leads home, never back to its door
 
+  Scenario: What the company did for its aim and the world has undone is led to once more
+    Spec: test/small/gold-undone.test.ts
+    In: an act whose own work the world has undone
+    Test: is the aim's step once more, and no third time
+
+  Scenario: With nothing further on and its aim beyond the company, the page leads home to look for hands or seasoning
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads home to the town, where hands and work are to be looked for, and nowhere from the town
+    Sources: OR-11106; DR-423
+
+  Scenario: While its aim is beyond the company, the page leads to another aim it holds that has a step to take
+    Spec: test/small/gold-meanwhile.test.ts
+    In: an aim beyond the company as it stands
+    Test: leads to another aim held that has a step to take now, first of the four, and says so
+    Sources: OR-11106; DR-423
+
   Scenario: The gold leads on to the rest of the site before a way in among what could end the company
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to

@@ -91,9 +91,15 @@ export class AimActing {
     const def = Undertakings.followed(campaign);
     return !!def && Processes.of(campaign, def).repeats(command.split('(')[0]!);
   }
-  // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), or
-  // one the aim counts on doing again.
+  // Whether an act done here for the aim is still its step: tried and not come off (CompanyRecall.missed, OR-241), one
+  // the aim counts on doing again, or one whose own conclusion the world has undone since (CompanyRecall.undone).
   static again(campaign: CampaignView, recall: CompanyRecall, here: string, command: string): boolean {
-    return recall.missed(here, command) || this.repeats(campaign, command);
+    return recall.missed(here, command) || this.repeats(campaign, command)
+      || (recall.undone(here, command) && this.wanted(campaign, command));
+  }
+  // Whether what it concludes is what the aim waits on, and does not hold (Process.advancedBy).
+  private static wanted(campaign: CampaignView, command: string): boolean {
+    const def = Undertakings.followed(campaign), act = PlayerFrame.of(campaign).row(command)?.action;
+    return !!def && !!act && Processes.of(campaign, def).advancedBy(act);
   }
 }

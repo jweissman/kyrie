@@ -18,7 +18,7 @@ export class ProcessEnds {
   // Whether an act, as offered, would bring about one end of a situation the company has come to, that has others.
   static ending(at: ProcessSource, action: Operator): boolean {
     const ends = this.open(at);
-    return ends.length > 0 && !action.movement && ProcessActs.advance(at.world, ends, action);
+    return ends.length > 0 && !action.movement && ProcessActs.advance(at, ends, action);
   }
   // None while a contested opening holds, whose own drama leads.
   private static open(at: ProcessSource): readonly Wanted[] {

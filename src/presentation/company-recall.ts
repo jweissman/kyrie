@@ -38,6 +38,8 @@ interface Read {
   failed: Map<string, Map<string, number>>; grown: number;
   // And how many times, at the company's present strength: a fresh try is one (see missed).
   tries: Map<string, number>;
+  // And how many times each command came off where it was given, by place and command (see undone).
+  cameOff: Map<string, number>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
 }
@@ -63,7 +65,8 @@ export class CompanyRecall {
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
         done: new Map(), spoke: new Map(), saw: new Map(), behind: [], acts: 0, stay: 0, idle: new Map(),
-        failed: new Map(), grown: 0, tries: new Map(), arrived: new Set(), recalled: new Map() };
+        failed: new Map(), grown: 0, tries: new Map(), cameOff: new Map(), arrived: new Set(),
+        recalled: new Map() };
       for (const c of campaign.module.initial) {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
@@ -102,7 +105,11 @@ export class CompanyRecall {
       const tried = CompanyRecall.tried(here, event.action, r.grown);
       if (this.eased(campaign, event)) { r.tries.delete(tried); }
       else { r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1); }
-    } else if (here) { r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action)); }
+    } else if (here) {
+      r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action));
+      const off = `${here} ${event.action}`;
+      r.cameOff.set(off, (r.cameOff.get(off) ?? 0) + 1);
+    }
     if (CompanyRecall.grew(delta)) { r.grown++; }
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
     VisitedPlaces.moves(delta, r.at);
@@ -292,6 +299,15 @@ export class CompanyRecall {
     const now = this.lastly.failed && !this.lastly.eased && this.lastly.from === place
       && [...this.lastly.done].some(d => CompanyRecall.same(command, d)) ? 1 : 0;
     return tried + now < 2;
+  }
+  // Whether it came off here once, and once only, before the last command: what it brought about and the world has
+  // undone since is done again by it (the three cut down from the rail at Wrayford, taken with them, and put back on it
+  // by morning: the act had counted as done, and the page had led off the leads and back to them, round and round).
+  // Once more, not for as long as something undoes it.
+  undone(place: string, command: string): boolean {
+    const at = `${place} `;
+    return [...this.r.cameOff].filter(([k]) => k.startsWith(at) && CompanyRecall.same(command, k.slice(at.length)))
+      .reduce((n, [, t]) => n + t, 0) === 1;
   }
   private static tried(place: string, action: string, grown: number): string { return `${place} ${grown} ${action}`; }
   // Whether a command as the page offers it is one done: the same, or the same act with the page's arguments among the

@@ -8,6 +8,7 @@ import { CompanyBed } from './company-bed';
 import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { HeldLead } from './held-lead';
+import { LedAgain } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -21,7 +22,8 @@ import { WayPast } from './way-past';
 // - another aim held that has a step to take now (HeldLead.open): the seasoning, taken up in its place, the one that
 //   waits set aside and gone back to after (Pursuit.follow);
 // - from out in the country or a site with nothing further on in it, the way to the first town, where either is to be
-//   looked for: never from the town, nor while a way on not yet taken is led here, which is work to do.
+//   looked for: never from the town, nor while a way on not yet taken is led here, which is work to do; nor straight
+//   back by the way the gold has just led in (said, and led from the next place).
 // What was said is said still, and what each is for after it.
 export class AimMeanwhile {
   // The reasons of rows that go on from here to something not yet seen.
@@ -41,7 +43,12 @@ export class AimMeanwhile {
     }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.on.has(a.why))) { return undefined; }
     const home = this.home(campaign, screen, cands);
-    return home && AimGrown.led(told.acts, home.step, `${said} Look for either at ${home.name}.`);
+    if (!home) { return undefined; }
+    const look = `${said} Look for either at ${home.name}.`;
+    // Said, and not led, where the way home is straight back out by the way the gold has just brought the company in.
+    return LedAgain.of(campaign).back(campaign, screen.place.id, home.step.command)
+      ? { acts: told.acts, continuance: { ...told.continuance, said: look } }
+      : AimGrown.led(told.acts, home.step, look);
   }
   // Someone the company stands beside who could go with it, by their talk's row.
   private static hand(campaign: CampaignView, screen: Screen, cands: Candidate[]):

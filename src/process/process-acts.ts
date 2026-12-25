@@ -22,8 +22,8 @@ export class ProcessActs {
     const near = ModuleLine.nearest(module, m => ProcessMemo.had<ReadonlySet<string>>(m, key));
     const added = near && ModuleLine.added(near.from.actions, module.actions);
     return new Set([...near && added ? near.was : [],
-      ...(near && added ? added : module.actions).filter(a => this.could(a, calls) || (coin && (/^sell/.test(a.id)
-        || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
+      ...(near && added ? added : module.actions).filter(a => this.could(module, a, calls)
+        || (coin && (/^sell/.test(a.id) || (a.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity')))).map(a => a.id)]);
   }
   // Those that might by any way at all (ProcessView.mightBy). A search too: what it waits on may be found by searching
   // (the boundary stones' old holes, under the grass of the inn's back garden: left unsearched, the garden had been
@@ -38,10 +38,27 @@ export class ProcessActs {
   }
   // Whether an act of this schema could bring about one of these, as match has it of what it brings: a call of the
   // same relation whose every argument is one of its parameters (bound to anything) or meets.
-  private static could(schema: Operator, calls: readonly Wanted[]): boolean {
+  private static could(module: Module, schema: Operator, calls: readonly Wanted[]): boolean {
     const params = new Set((schema.parameters ?? []).map(p => p.name));
-    return this.brings(schema).some(c => calls.some(x => x.name === c.call.name && Bearing.with(x, c)
-      && ProcessNeeds.meets({ ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) }, x)));
+    return this.brings(schema).some(c => calls.some(x => {
+      const free = { ...c.call, args: c.call.args.map(a => params.has(a) ? '?' : a) };
+      return x.name === c.call.name && ((Bearing.with(x, c) && ProcessNeeds.meets(free, x))
+        || this.displaces(module, { ...c, call: free }, x));
+    }));
+  }
+  // Whether what is made so ends what is wanted ended, the relation holding one value at a time: the rail cut is a rail
+  // that hangs nobody (Wrayford's three, whose cutting down no page had led to, since it never says "no longer
+  // hanging"). Never where somebody stands: a step out of a place is a way's, and led as one.
+  private static displaces(module: Module, c: { kind: string; call: Call }, x: Wanted): boolean {
+    const [as, now] = [c.call.args.slice(0, -1), c.call.args.at(-1)], was = x.args.at(-1);
+    return c.kind === 'assert' && x.way === 'down' && x.name === c.call.name && x.args.length === c.call.args.length
+      && !!now && !!was && ![now, was].some(a => a.startsWith('?')) && now !== was
+      && ProcessNeeds.meets({ ...c.call, args: as }, { ...x, args: x.args.slice(0, -1) })
+      && this.single(module).has(x.name);
+  }
+  private static single(module: Module): ReadonlySet<string> {
+    return ProcessMemo.of(module, 'single', () => new Set(module.relations
+      .filter(r => r.exclusive && r.name !== 'at').map(r => r.name)));
   }
   // Whether an act as offered brings about one of these. Matched call by call, not by a relation's name: knows(party,
   // told) is made so by being told what is out in the country round, not by everything that teaches the company
@@ -51,9 +68,10 @@ export class ProcessActs {
   // brothers' expecting no longer, and the filter on what holds had lost the order's thread at the shrine: the owner,
   // 12 November). And only the way it is wanted (Bearing): what undoes it had passed for a step, a thing the aim wants
   // carried put into a casket as well as taken out of it (OR-11125).
-  static advance(world: World, calls: readonly Wanted[], action: Operator): boolean {
-    return this.brings(action).some(c => calls.some(x => this.match(c, x) && Bearing.with(x, c)
-      && this.held(world, x) === (c.kind === 'retract')));
+  static advance({ module, world }: { module: Module; world: World }, calls: readonly Wanted[], action: Operator):
+    boolean {
+    return this.brings(action).some(c => calls.some(x => this.displaces(module, c, x) ? this.held(world, x)
+      : this.match(c, x) && Bearing.with(x, c) && this.held(world, x) === (c.kind === 'retract')));
   }
   // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
   // (the debt, worth selling or not) was advanced by every flower gathered on a green.

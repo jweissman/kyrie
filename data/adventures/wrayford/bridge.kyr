@@ -61,7 +61,7 @@ Module wrayford "The Third Night" {
   }
   Relation riderPeace(group).
   // Taken: a night in the Guildhall cellar, and the dead back on the rail by morning.
-  Relation heldInCellar(group).
+  Relation heldInCellar(group). Relation takenForIt(group).
   Initially Assert state(hobday_shut, kept_shut).
   Measure jennetTrust(group). Initially Set jennetTrust(jennet) to 0.
   Relation jennetOpen(group). Relation jennetSat(group). Relation jennetIced(group).

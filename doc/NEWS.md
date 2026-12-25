@@ -61,6 +61,24 @@ unchanged: would a player willingly make a fifth expedition?
 - **Before a fight, a bed:** a level earned, a hurt or a night told of leads home first, and the first page after a
   fight says who is down (OR-11141, OR-11200).
 - **What a press will do** is said whole before it, and a held choice is taken by a second press (OR-11206, OR-11208).
+- **Fights worth choosing in:** a turn asks something of the fighter about three times as often. Beasts gather a blow
+  that may be run from, broken or stood in front of, a chief calls for help, a pack closes in, and one of a band guards
+  another (OR-11142, OR-11143, OR-11144).
+- **Dungeons with gates:** no two worlds have the same dungeon, each makers' level's way down is held by a leader of its
+  own, and no level holds one kind twice (OR-11175, OR-11176, OR-11178).
+- **Eating, resting and one's own bed** are among the four where they are wanted, said by what they are for, and the loft
+  over the Company's house is slept in (OR-11311, OR-11312).
+- **The company as people:** those who go along ask favours by an hour, and one is the worse if it is not done
+  (OR-11135); hit points are drawn on the hurt alone, and each row says the level, people and calling (OR-11374,
+  OR-11376).
+- **The hex at a glance** is in the aside, looked at and gone nowhere from (OR-11253); the aim's own words link the
+  people and places in it (OR-11378).
+- **An aim that must wait** gives its gold to what makes the company readier: somebody who would come along, another aim
+  held, or home (OR-11106, DR-423).
+- **A Hill Left Off,** a small adventure of the owner's, west of the first town (OR-11300).
+- **Ten more of the cold plays' faults,** and the first hours say less on a screen (OR-11201 to OR-11211, OR-11321).
+- **For authors:** what an act's Requires finds is written in its changes (OR-11240), a brick is played by itself
+  (OR-10365), and words changed in a script leave its acts who they were (OR-11259).
 - **The books:** every entry is set in one order, its seen line in italics, its figures in one block (DR-413, PR #101).
 - **The register:** every open defect and 380 wanted scenarios read against the tree, and what was already done closed
   on the spec that proves it (PR #100).
@@ -77,25 +95,21 @@ unchanged: would a player willingly make a fifth expedition?
 
 ## Next to land
 
-- **Fights worth choosing in:** a turn asks something of the fighter about three times as often, and tactics tell
-  (OR-11142, OR-11143).
-- **Eating, resting and one's own bed** where they are wanted (OR-11311, OR-11312), and hit points in a quieter tone
-  (OR-11313).
-- **The hill left off,** a small adventure of the owner's; favours asked by those who go along (OR-11135); a dungeon's
-  gates; the hex's map at a glance in the aside (OR-11253).
-- **The first hour as it is heard,** and ten more of the cold plays' faults (OR-11280 and those beside it).
-- **Straight there and straight back:** the presses that only pass through a place, a third of a led life's, taken down.
+- **The Long Line,** the owner's adventure of the kite, and more of its kind made out of tables: a missing bell, a lock
+  on the pound.
+- **Who a character is makes a difference** (OR-11380): greetings by calling and station, a way past a band of one's own,
+  what only some notice.
+- **A line that fades above the portraits,** saying what was learned, and a talk that opens at its first words
+  (OR-11370, OR-11372).
+- **Twenty to thirty small pleasures,** each pinned (OR-11379).
 
 ## After that
 
-1. The search below ground: the lead turns back on itself in a dungeon, which is most of what reads as wandering
-   (OR-11106).
-2. The dungeon as a plan, its levels, their purposes, gates and dwellers, that the town reads before a line of it is
-   written (OR-11186, OR-10896, DR-403).
-3. Where led lives run out of anything to follow (OR-11106), and what is done to a thing carried told on the one screen
-   (OR-11185).
-4. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass
+1. An aim read through a condition its story names, not only one written out (OR-11288), then a walk that takes an
+   intention and keeps it, which says where one is lost (OR-11282, OR-11283).
+2. A dungeon's level left unmade until the company goes down to it (OR-11174), and a start that costs less by it
+   (OR-11295, OR-7850).
+3. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass
    (OR-9867).
-5. On the platform, the two readings that read nothing true mended (OR-8108, OR-11187), then one crossing settled by the
-   engine from its offer to its receipt (OR-8751, DR-398).
-6. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.
+4. One crossing settled by the engine from its offer to its receipt (OR-8751, DR-398).
+5. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.
