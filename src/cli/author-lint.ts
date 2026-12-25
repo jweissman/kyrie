@@ -112,11 +112,13 @@ export class AuthorLint {
   // within): "when at(party, square)" is heard in the square (the author's path's Mary, humming at the well); nor one
   // that waits on the company itself (what it knows, carries or is with: CampaignTick.waitsOnCompany), said to the
   // company that did what it answers. What is left is what a story held back would not say where it is not
-  // (PendingPlacements.unfit, OR-1821), and its census.
+  // (PendingPlacements.unfit, OR-1821), and its census. Nor a chapter's words or an ending's (each a rule named as
+  // its heading or its ending is): they are told of the whole story and have no place to be anchored at (AU-59).
   static everywhere(lint: CampaignLint) {
     const company = lint.session.campaign.playerActor;
-    for (const r of (lint.module.rules ?? []).filter(x => x.id.includes('__') && !this.placed(x.when, company)
-      && CampaignTick.heardAnywhere(lint.module, x))) {
+    const whole = new Set(lint.module.entities.filter(e => e.type === 'heading' || e.type === 'ending').map(e => e.id));
+    for (const r of (lint.module.rules ?? []).filter(x => x.id.includes('__') && !whole.has(x.id)
+      && !this.placed(x.when, company) && CampaignTick.heardAnywhere(lint.module, x))) {
       lint.add('advice', 'everywhere', `${r.id} says "${r.say!.slice(0, 50)}${r.say!.length > 50 ? '…' : ''}" `
         + 'wherever the company is: anchor it (at, near, within) if it is not news for everywhere');
     }
