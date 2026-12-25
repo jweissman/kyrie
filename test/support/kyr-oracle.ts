@@ -177,12 +177,21 @@ export class KyrOracle {
     if (!this.differs) {
       this.differs = this.difference(world, after);
       if (this.differs && hosted) { this.differs = "the host's own act"; this.left = true; }
-      if (this.differs && talked) { this.differs = 'talk the host opens'; this.left = true; }
+      if (this.differs && (talked || this.put(world))) { this.differs = 'talk the host opens'; this.left = true; }
     }
     const verdict = this.left ? 'outside' : this.differs ? 'differ' : 'agree';
     const v: Verdict = { n: this.at.n, spec: this.at.spec, module: this.module.id, verdict, steps: this.steps,
       ...this.differs ? { why: this.differs } : {} };
     appendFileSync(this.at.out, `${JSON.stringify(v)}\n`);
+  }
+  // Whether all that differs is a question put on the host by whoever came with it (Comers), who opens the talk
+  // themselves: the reference has no talk to be opened, whoever opens it.
+  private put(world: World): boolean {
+    const ours = this.own(this.run.world), host = this.own(world, `${this.module.id}__`);
+    const { actions, id } = this.module, asked = actions.filter(a => a.topic && a.speaker
+      && actions.some(b => b.answers === a.id)).map(a => `receipt(${id}:act:${a.id})`);
+    const more = host.filter(x => !ours.includes(x));
+    return !!more.length && ours.every(x => host.includes(x)) && more.every(x => asked.includes(x));
   }
   private difference(world: World, after: string): string | undefined {
     const host = this.own(world, `${this.module.id}__`), ours = this.own(this.run.world);
