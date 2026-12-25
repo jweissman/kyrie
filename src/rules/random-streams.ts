@@ -8,8 +8,12 @@ export class RandomStreams {
   }
   // An installed module's entity ids are re-keyed by its seed, so renaming an installation does not change its draws.
   static identity(installations: readonly Seeded[], id: string): string {
-    const owner = installations.find(m => id.startsWith(`${m.id}__`));
+    const owner = this.owner(installations, id);
     return owner ? `${owner.seed}:${id.slice(owner.id.length + 2)}` : id;
+  }
+  // The installed module an entity is of, or none.
+  static owner(installations: readonly Seeded[], id: string): Seeded | undefined {
+    return installations.find(m => id.startsWith(`${m.id}__`));
   }
   static action(installations: readonly Seeded[], action: Operator): string {
     return JSON.stringify([action.resolve?.name, ...(action.resolve?.args ?? [action.id])

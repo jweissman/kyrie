@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings';
+import { FoundRoles } from '../../src/campaign/found-roles';
 import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 
@@ -75,8 +76,12 @@ describe('a story whose role is found as it comes in', () => {
     const t = await Inn.start(['hob', 'nan'], { when: 'lit(party) and travelsWith(?who, party)' });
     await t.play('Light the lamp');
     expect(Inn.loser(t)).toBeUndefined();
+    const [waiting] = AwaitedStagings.waiting(t.campaign);
     await t.play('Take Hob on');
     expect(Inn.loser(t)).toBe('t__hob');
+    // And of the people of the module that stages it alone: never an adventure's own companion.
+    expect(FoundRoles.begun(t.campaign, waiting!)?.filled).toEqual({ loser: 't__hob' });
+    expect(FoundRoles.begun(t.campaign, { ...waiting!, stagedBy: 'elsewhere' })).toBeUndefined();
   });
   it('is at whichever place its condition finds, and that is where it is seen', async () => {
     const t = await Inn.start(['hob'], { where: '?here', when: 'at(party, ?here) and at(?who, ?here) and careless(?who)' });

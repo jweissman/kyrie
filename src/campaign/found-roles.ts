@@ -10,25 +10,35 @@ import { ModuleInstallations } from './module-installations';
 // that answer, one chosen by the staging's identity and theirs, so that the choice is the same however the world came
 // to list them, and one more who might have been chosen changes it only by being chosen. Each is of its role's type;
 // and no one takes two parts: never the company, nor what another role of the staging is. Nor whoever has joined it,
-// but where the condition itself asks for one who has (travelsWith(?who, party)): a favour they ask (OR-11135).
+// but where the condition itself asks for one who has (travelsWith(?who, party)), and then only one of the people of
+// the module that stages it: a favour they ask (OR-11135), never put in the mouth of an adventure's own companion.
 export class FoundRoles {
   // The request with each found role filled, once what it waits for is so; or nothing, while it is not, or no one fits.
   static begun(campaign: Campaign, request: BundleRequest): BundleRequest | undefined {
     const { found, ...rest } = request, { world } = campaign;
-    const roles = Object.keys(found ?? {}), asked = ModuleWriter.call(request.awaits!, ...roles.map(r => `?${r}`));
+    const roles = Object.keys(found ?? {}), named = this.named(campaign, request, roles);
+    const asked = ModuleWriter.call(request.awaits!, ...named.map(r => `?${r}`));
     if (!found) { return world.test(asked) ? request : undefined; }
-    const taken = this.taken(campaign, request), fits = new Map<string, string[]>();
-    const joined = new Set(Object.keys(campaign.tickState.current.enlisted ?? {}));
-    const along = this.along(campaign, request);
+    const fits = new Map<string, string[]>(), { current, definition: { installations = [] } } = campaign.tickState;
+    const who = { taken: this.taken(campaign, request), along: this.along(campaign, request, roles),
+      others: new Set(Object.keys(current.enlisted ?? {})
+        .filter(id => RandomStreams.owner(installations, id)?.id !== request.stagedBy)),
+      joined: new Set(Object.keys(current.enlisted ?? {})) };
     for (const b of world.solve(asked, {})) {
       const ids = roles.map(role => b[`?${role}`]!);
-      const fit = ids.every((id, i) => !taken.has(id) && (!joined.has(id) || along.has(i)) && ids.indexOf(id) === i
+      const fit = ids.every((id, i) => !this.barred(id, roles[i]!, who) && ids.indexOf(id) === i
         && this.typed(campaign, id, found[roles[i]!]!));
       if (fit) { fits.set(ids.join(' '), ids); }
     }
     const chosen = [...fits.values()].map(ids => ({ ids, drawn: this.drawn(campaign, request, ids) }))
       .sort((a, b) => a.drawn - b.drawn)[0];
     return chosen && { ...rest, filled: Object.fromEntries(roles.map((r, i) => [r, chosen.ids[i]!])) };
+  }
+  // Whether one may have no part in it: another role's already, or gone with the company, where it asks for none such
+  // or they are no one of the module's own.
+  private static barred(id: string, role: string, { taken, joined, others, along }:
+    Record<'taken' | 'joined' | 'others' | 'along', Set<string>>): boolean {
+    return taken.has(id) || others.has(id) || (joined.has(id) && !along.has(role));
   }
   private static typed(campaign: Campaign, id: string, type: string): boolean {
     const entity = ModuleInstallations.entity(campaign.world.module, id);
@@ -39,15 +49,25 @@ export class FoundRoles {
     return new Expressions(RandomStreams.key(seed, 'found', request.randomIdentity ?? request.id,
       ...ids.map(id => RandomStreams.identity(installations, id)))).number('1d1000000000');
   }
-  // Which of the roles, by their order, the condition asks for among those who go with the company.
-  private static along({ world: { module } }: Campaign, request: BundleRequest): Set<number> {
-    const query = module.queries.find(q => q.name === request.awaits), asked = new Set<string>();
-    if (!query) { return new Set(); }
+  // Which role each parameter of its Query is, by the name the staging gave it (Stagings.asked), its place the first of
+  // those left to be found: one drawn from a table has its roles in an order of its own, and none, it may be, for
+  // something its condition finds (the town's favour, whose green had been taken for whoever asks: OR-11135).
+  private static named({ world: { module } }: Campaign, request: BundleRequest, roles: string[]): string[] {
+    return (module.queries.find(q => q.name === request.awaits)?.parameters ?? []).map(p => {
+      const role = p.name.replace(/^found_/, '');
+      return role === 'at' ? roles[0]! : role;
+    });
+  }
+  // Which of the roles the condition asks for among those who go with the company.
+  private static along(campaign: Campaign, request: BundleRequest, roles: string[]): Set<string> {
+    const query = campaign.world.module.queries.find(q => q.name === request.awaits), asked = new Set<string>();
+    if (!query) { return asked; }
     ModuleWriter.conditionCalls(query.body, c => {
       if (c.name === 'travelsWith') { asked.add(c.args[0]!); }
       return c;
     });
-    return new Set(query.parameters.flatMap((p, i) => asked.has(p.name) ? [i] : []));
+    const named = this.named(campaign, request, roles);
+    return new Set(query.parameters.flatMap((p, i) => asked.has(p.name) ? [named[i]!] : []));
   }
   // The company, and what the staging's other roles are bound to, by their exports.
   private static taken(campaign: Campaign, request: BundleRequest): Set<string> {
