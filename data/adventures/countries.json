@@ -2175,7 +2175,8 @@
    "late": true,
    "bundle": "longline/placed.json",
    "entry": "road",
-   "marker": "merrin",
+   "marker": "brune",
+   "eponym": true,
    "side": "north",
    "beside": [
     "hills",

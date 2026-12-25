@@ -36,7 +36,6 @@ Module longline "The Long Line" {
   Query turning() means rigged(party) and lastDay() and hour(clock) >= 18 and not ended().
 
   Query duskWanted() means not ended() and ((lastDay() and rigged(party)) or (knows(party, line_known) and not wordSent(party))).
-  Query baitWanted() means lastDay() and holding(party, ll_fish) and not birdBusy() and not ended().
 
   // The tail, and those who give to it.
   Measure tail(entity).
@@ -45,9 +44,9 @@ Module longline "The Long Line" {
   Relation patternSold(group). Relation copyFound(group). Relation patternSigned(group).
   // The line, and what is sent up it.
   Relation wordSent(group). Relation aldithTold(group). Relation lieSent(group). Relation aldithAshore(group). Relation aldithHeard(group).
-  Relation paperAsked(group). Relation paperRead(group). Relation answerDue(group). Relation answerRead(group). Relation corvinRead(group). Relation merrinWrites(group). Relation stitchTold(group).
+  Relation paperAsked(group). Relation paperRead(group). Relation answerRead(group). Relation corvinRead(group). Relation merrinWrites(group). Relation stitchTold(group).
   // Who may ride, and what may bring them down.
-  Relation merrinKnows(group). Relation flownWith(group). Relation corvinYields(group). Relation showMe(group). Relation merrinLeave(group).
+  Relation merrinKnows(group). Relation flownWith(group). Relation turnFelt(group). Relation corvinYields(group). Relation showMe(group). Relation merrinLeave(group).
   Relation lessonHad(group). Relation rider(group). Relation nailTold(group). Relation quarrelRead(group).
   Relation fishHad(group). Relation turnedIn(group). Relation baitLaid(group). Relation decoyFlying(group). Relation skiffStanding(group).
   Relation gathered(group). Relation launched(group). Relation flownEmpty(group). Relation torn(group). Relation landed(group). Relation homeAgain(group). Relation missedTurn(group).
@@ -102,12 +101,14 @@ Module longline "The Long Line" {
   Action wait_turn "Wait at the reel-post for the wind to turn" at launch {
     Requires not landWind() and duskWanted().
     Time until hour 18.
-    Result "At dusk the sea wind drops. A little after, it begins to blow off the land.".
+    On success { Assert turnFelt(party). }
+    Result "At dusk the sea wind drops, and then it blows off the land. You feel it lift under the cliff edge.".
   }
-  Action wait_four "Wait on the turf till four o'clock" at launch {
-    Requires not pastFour() and baitWanted().
+  Action bait_four "Wait for the tide, and lay the fish-heads on the Spit rocks" at launch {
+    Requires rigged(party) and lastDay() and not pastFour() and holding(party, ll_fish) and not birdBusy() and not ended().
     Time until hour 16.
-    Result "The tide goes down off the Spit rocks.".
+    On success { Spend ll_fish from party. Assert baitLaid(party). }
+    Result "At four the tide is down, and you lay the heads out on the black rocks.".
   }
   // How she goes out is for the player to say, and none of the ways is led before another.
   Situation last_flight "The Widow's last flight" at launch {
@@ -115,9 +116,8 @@ Module longline "The Long Line" {
     Turn "the Widow climbs off the cliff edge" when launched(party).
     Done when ended().
   }
-  Rule lift_learnt when flownWith(party) and toBeat(dc_lift) == 14 { Set toBeat(dc_lift) to 12. }
+  Rule lift_learnt when (flownWith(party) or turnFelt(party)) and toBeat(dc_lift) == 14 { Set toBeat(dc_lift) to 12. }
   Rule lift_called when haleCalls() and toBeat(dc_lift) > 9 { Set toBeat(dc_lift) to 9. }
-  Rule aldith_answers when aldithTold(party) and dark() and not answerDue(party) { Assert answerDue(party). }
   Rule aldith_crosses when lieSent(party) and not eve() and hour(clock) >= 13 and not aldithAshore(party) { Assert aldithAshore(party). Assert at(aldith, slip). }
   Rule gathers when lastDay() and hour(clock) >= 17 and not gathered(party) {
     Assert gathered(party). Assert at(merrin, launch). Assert at(corvin, launch). Assert at(ysolt, launch).
@@ -148,25 +148,25 @@ Module longline "The Long Line" {
   Objective ask_merrin when knows(party, widow_wish) and not knows(party, tail_known) and not ended() toward merrin "Ottoline Pennow's last kite has no tail. Ask her granddaughter Merrin what it wants.".
   Objective rag_pim when begging() and not ribbonsGiven(party) toward green "Beg a rag for the Widow's tail from Pim Dunnock, on the green.".
   Objective rag_brune when begging() and ribbonsGiven(party) and not coneGiven(party) toward slip "Beg a rag for the Widow's tail from Anselm Brune, at the harbour slip.".
-  Objective hale_why when begging() and ribbonsGiven(party) and coneGiven(party) and not knows(party, hale_story) toward slip "Merrin says it is a brave thing to beg a rag from Dame Hale. Ask Brune why.".
+  Objective hale_why when begging() and ribbonsGiven(party) and coneGiven(party) and not knows(party, hale_story) toward slip "Merrin says it is brave to beg a rag from Dame Hale. Ask Brune why.".
   Objective rag_hale when begging() and knows(party, hale_story) and not veilGiven(party) and not veilRefused(party) toward green "Beg a rag for the Widow's tail from Dame Hale, on the green.".
   Objective slip_asked when begging() and veilRefused(party) and not veilGiven(party) and not knows(party, slip_words) toward slip "Dame Hale told you to ask Brune who spoke last on the slip.".
   Objective hale_again when begging() and veilRefused(party) and not veilGiven(party) and knows(party, slip_words) toward green "Nobody has ever told Dame Hale that the slip heard her, and never blamed her.".
   Objective bend_on when tail(widow) >= 3 and not tailBent(party) and not ended() toward loft "There are rags enough. Bend the tail on the Widow in the sail-loft.".
   Objective carry_up when tailBent(party) and not letterWaits() and (not someoneRides() or birdBusy() or fishHad(party) or hour(clock) >= 14) and lastDay() and not rigged(party) and not ended() toward loft "The Widow has her tail. Get her up to the Launch before the dusk turn.".
-  Objective far_end when (knows(party, kite_seen) or knows(party, merrin_unknown)) and not knows(party, line_known) and not ended() toward reel_house "A line runs from the Launch out to sea. Ask Corvin Marrick, in the reel house, who is at the other end.".
+  Objective far_end when (knows(party, kite_seen) or knows(party, merrin_unknown)) and not knows(party, line_known) and not ended() toward reel_house "Ask Corvin Marrick, in the reel house, who is at the other end of the line out to sea.".
   Objective who_rides when knows(party, line_known) and not knows(party, merrin_wants) and eve() and not wordFirst() toward merrin "The Widow has a harness for one. Ask Merrin who is to ride.".
   Objective word_out when knows(party, line_known) and (pastFour() or holding(party, ll_fish) or decoyFlying(party) or quarrelRead(party)) and not wordSent(party) and not ended() toward launch "Nobody has told the woman on the Anvil that Ottoline is dead. The wind goes out to her from dusk.".
-  Objective hear_back when aldithTold(party) and not answerRead(party) and not ended() toward launch "The woman on the Anvil will answer by daylight, when the wind comes off the sea.".
+  Objective hear_back when aldithTold(party) and not answerRead(party) and not ended() toward launch "The woman on the Anvil will answer when the wind comes off the sea.".
   Objective tell_knots when answerRead(party) and not corvinRead(party) and not ended() toward reel_house "The woman on the Anvil sends word to Corvin about his knots.".
-  Objective meet_aldith when aldithAshore(party) and not aldithHeard(party) and not ended() toward slip "Aldith Voss has come over from the Anvil, and nobody has told her that Ottoline is dead.".
-  Objective see_merrin when knows(party, merrin_wants) and not flownWith(party) and eve() and not wordFirst() toward merrin "Merrin Pennow means to ride the Widow, and Corvin Marrick says no. See for yourself how she flies.".
+  Objective meet_aldith when aldithAshore(party) and not aldithHeard(party) and not ended() toward slip "Aldith Voss has come over from the Anvil. Nobody has told her that Ottoline is dead.".
+  Objective see_merrin when knows(party, merrin_wants) and not flownWith(party) and eve() and not wordFirst() toward merrin "Merrin Pennow means to ride the Widow. See for yourself how she flies.".
   Objective tell_corvin when flownWith(party) and not corvinYields(party) and eve() and not wordFirst() toward reel_house "Corvin says no to Merrin riding. Tell him what you saw her do with the Errand.".
-  Objective ask_bird when someoneRides() and not knows(party, bonxie_known) and not wordFirst() and not ended() toward reel_house "If anyone is to ride, ask Corvin what could bring them down.".
+  Objective ask_bird when someoneRides() and not knows(party, bonxie_known) and not wordFirst() and not ended() toward reel_house "Somebody is to ride. Ask Corvin what could bring them down.".
   Objective tell_merrin when corvinYields(party) and knows(party, bonxie_known) and not merrinKnows(party) and not wordFirst() and not ended() toward merrin "Corvin will buckle Merrin in, if somebody tells her who is on the Anvil.".
   Objective fetch_bait when knows(party, bonxie_known) and (merrinKnows(party) or lessonHad(party) or merrinLeave(party)) and not birdBusy() and not fishHad(party) and not wordFirst() and not ended() toward slip "The Old Bonxie has to be kept busy while anyone rides. Brune has fish-heads.".
-  Objective lay_it when holding(party, ll_fish) and not baitLaid(party) and not birdBusy() and rigged(party) and not ended() toward launch "Lay the fish-heads on the Spit rocks after four, before anyone goes up.".
-  Objective see_away when rigged(party) and not launched(party) and (birdBusy() or not holding(party, ll_fish)) and (not aldithAshore(party) or aldithHeard(party)) and not ended() toward launch "The Widow goes out when the wind turns at dusk.".
+  Objective lay_it when holding(party, ll_fish) and not baitLaid(party) and not birdBusy() and rigged(party) and not ended() toward launch "Lay the fish-heads on the Spit rocks before anyone goes up.".
+  Objective see_away when rigged(party) and not launched(party) and (birdBusy() or not holding(party, ll_fish)) and (not aldithAshore(party) or aldithHeard(party)) and not ended() toward launch "The Widow goes out when the wind turns.".
   Milestone ll_ms_line "found out what went out over the water at dusk" worth 40 when knows(party, line_known).
   Milestone ll_ms_flown "got Ottoline's kite out over the Quern" worth 150 when launched(party).
 }

@@ -47,11 +47,11 @@ SITUATION launch-scene at launch
 [as feature] [when patternSold(party) and day(clock) > cameDay(party) + 3] *Down the coast, over Hallen Quay, a grey kite holds a man in a basket on the end of a rope.*
 > [id send_truth] [if you know line_known] [when landWind() and not wordSent(party) and not ended()] Send word up the line that Ottoline is dead
 *The Errand goes up on the land wind, and the ring of paper runs after it. You wrote: Ottoline Pennow died in her sleep. We will send her out on the Widow at the dusk turn. The paper climbs the line like a bead and is lost in the dusk.*
-(Time untilDark(clock).) (Assert wordSent(party).) (aldithTold)
+(3 hours) (Assert wordSent(party).) (aldithTold)
 > [id send_soft] [if you know line_known] [when landWind() and eve() and not wordSent(party)] Send word up the line that Ottoline is poorly, and the kite will come tomorrow
 *You write that Ottoline is poorly, and that the big kite will fly tomorrow at the turn. The paper climbs the line and is lost in the dusk. Nobody says anything. It is the kind of lie that is told for someone else's sake.*
-(Time untilDark(clock).) (Assert wordSent(party).) (lieSent)
-> [id take_answer] [when answerDue(party) and not dark() and not answerRead(party) and not ended()] Take the reply off the line
+(3 hours) (Assert wordSent(party).) (lieSent)
+> [id take_answer] [when aldithTold(party) and not dark() and hour(clock) < 18 and not answerRead(party) and not ended()] Take the reply off the line
 *The paper has a thumbprint of tar on it. The hand is square and wastes none of the paper. 'Then you will fly her out. I will not ask anyone to ride. If anyone comes I will have the kettle on. I have a heap of driftwood I have been not burning for thirty years, and I will light it at the turn. Tell Corvin the knots have been right the whole time. It was against the rule to say.'*
 (10 minutes) (answerRead)
 > [id take_quarrel] [when lastDay() and seaWind() and not wordSent(party) and not quarrelRead(party)] Take the paper off the line
@@ -85,7 +85,7 @@ OTHERWISE:
 OTHERWISE:
 *You fight the lift, and it throws you back on the turf, and nothing is broken but the time. The turn is shorter by an hour.*
 ---
-EVENT turned_in when wordSent(party) and eve() and dark() and at(party, launch) and not turnedIn(party)
+EVENT turned_in when wordSent(party) and eve() and hour(clock) >= 20 and at(party, launch) and not turnedIn(party)
 *You go in to the reel house, out of the wind.*
 (turnedIn) (Assert at(party, reel_house).)
 ---
