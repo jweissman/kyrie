@@ -229,6 +229,10 @@
   Topic {t}_wk_name with {t}_wk_wizard "Ask the Wizard of the Wicks about his name" when knows(actor, {t}_wk_seen) once {
     Says "'Self-given!' says the Wizard of the Wicks. 'I lit a candle forty years ago, and it is still going. That makes a wizard, in my book.'".
   }
+  // Searched for by hand, she is not said to be nowhere: what is in the way is said (OR-11205).
+  Observe {t}_wk_waxed at {t}_wk_shop as feature when searched(party, {t}_wk_shop) and not {t}_wk_scraped(party) "The wax covers the floor. What is under it will not come up cold.".
+  Observe {t}_wk_hundreds at {t}_wk_shop as feature when searched(party, {t}_wk_shop) and {t}_wk_scraped(party) and not {t}_wk_clean(party) "There are hundreds of candles, all growing. Only the Wizard of the Wicks would know the mother of them.".
+  Observe {t}_wk_only at {t}_wk_shop as feature when searched(party, {t}_wk_shop) and {t}_wk_clean(party) "None of the candles has grown.".
   Action {t}_wk_heat(actor: group, site: place) "Stoke the stove under the wax" {
     Requires able(actor) and at(actor, site) and at(actor, {t}_wk_shop) and at({t}_wk_wizard, site) and {t}_wk_asked(actor) and not {t}_wk_hot(actor) and not {t}_wk_scraped(actor).
     Time 30 minutes.

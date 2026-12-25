@@ -92,4 +92,14 @@ describe('the first town\'s encounters, drawn', () => {
     expect(t.world.one('at', 't__town_ck_clock')).toBe('t__town_green');
     expect(t.world.number(call('quantity', 'party', 'gold'))).toBe(8);
   }, 30000);
+  // Searched for by hand, the mother candle had been denied: "Nothing is hidden here" (OR-11205).
+  it('the wax-drowned shop: searched, it says the wax is in the way of whatever is under it', async () => {
+    const t = await start('wicks');
+    await act(t, 'wait(party');
+    await act(t, 'go(party,t__town_wk_door');
+    await t.play('Search here');
+    const found = t.journey.latest;
+    expect(found).toMatch(/The wax covers the floor.*you search /s);
+    expect(found).not.toMatch(/nothing/i);
+  }, 30000);
 });
