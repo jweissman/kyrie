@@ -6,7 +6,7 @@ import type { MonoDriver } from '../test/support/mono-driver';
 import { EngineHost } from '../web/engine/engine-host';
 import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 
-// What two lives of one country meet on s0 for who they are (OR-11380), as two-lives-one-country.pin walks them: a
+// What two lives of one country meet on s0 for who they are (OR-11380), as standing-starts.pin walks them: a
 // thief who was a sailor and a commoner (the old hand of the barges at the inn, the scratched lock, the store that
 // will not serve him and the water carried for it, the mark by the way to the robbers' camp), and a mage who was a
 // scribe and an aristocrat (the store open to her, the wrong jar, the shrine's library). Each is walked headlessly to
@@ -21,15 +21,17 @@ export class SheetDiffers {
     { id: 'thief-inn', caption: 'The thief on the landing', life: this.thief, to: 'green', presses: [
       ['in', 'Into the inn', /^exit:region__s1_taproom$/],
       ['known', 'Thea, who worked the same barges', /^(Talk to Thea|Thea: )/],
-      ['helped', 'Down the well for her ring', /^Go down the well for /],
+      ['helped', 'Her ring fetched', /^Fetch Thea/],
       ['left', 'Thea left', /^Take your leave/],
       ['innkeeper', 'Finnan, of the scratched lock', /^(Talk to Finnan|Finnan: )/],
-      ['answered', 'Finnan answered', /^Say you are going up to the old stones/],
+      ['bound', 'Finnan answered', /^Say you are going up to the old stones/],
+      ['alone', 'Finnan answered again', /^Say you go better alone/],
       ['shown', 'The lock shown', /^Show the scratched lock to/]] },
     { id: 'thief-store', caption: 'The thief on the landing', life: this.thief, to: 'green', presses: [
       ['in', 'Into the store, which will not serve him', /^exit:region__s1_shop$/],
       ['refused', 'Levan, asked', /^(Talk to Levan|Levan: )/],
-      ['trade', 'Trade, and why nothing is sold', /^trade$/],
+      ['trade', 'Trade with her', /^trade$/],
+      ['shut', 'Why nothing is sold', /^Buy…$/],
       ['carried', 'The water carried', /^Carry water for/]] },
     { id: 'mage-store', caption: 'The mage on the landing', life: this.mage, to: 'green', presses: [
       ['in', 'Into the store, open to her', /^exit:region__s1_shop$/],
@@ -37,8 +39,9 @@ export class SheetDiffers {
       ['jar', 'The wrong jar, pointed out', /^Point out the wrong jar to/]] },
     { id: 'mage-shrine', caption: 'The mage on the landing', life: this.mage, to: 'green', presses: [
       ['in', 'Into the shrine', /^exit:region__s1_shrine$/],
-      ['known', 'Samwise, whose library she read in', /^(Talk to Samwise|Samwise: |Give Samwise)/],
-      ['cheese', 'What the cheese came in, read', /^Read what the cheese came in/]] },
+      ['letter', 'Samwise, given the letter', /^(Talk to Samwise|Samwise: |Give Samwise)/],
+      ['known', 'Answered, whose library she read in', /^Tell Samwise how far you have come/],
+      ['cheese', 'What the cheese came in, read', /^Read the wrapping/]] },
     { id: 'thief-deep', caption: 'The thief at the stair under the stones', life: this.thief, to: 'ud', put: true, presses: [
       ['light', 'A candle lit', /^Light a candle$/],
       ['noticed', 'The mark by the way to the robbers', /^exit:region__s1_ud_barrow_mouth$/],
@@ -80,11 +83,13 @@ export class SheetDiffers {
   // the compass, where a way was taken from it, put away, so that the place come into is pictured at rest.
   private static async press(page: Page, d: MonoDriver, row: RegExp, id: string): Promise<void> {
     const back = '[data-action="trade-back"]', trade = '[data-action="trade"]', more = '[data-action="more-talk"]';
-    if (await page.locator(back).count()) { await d.click(back); await d.settle(); }
+    // Put by before anything but its own Buy… and Sell….
+    if (id !== 'shut') { while (await page.locator(back).count()) { await d.click(back); await d.settle(); } }
     if (id === 'trade') {
       for (let n = 0; n < 4 && !await page.locator(trade).count(); n++) { await d.click(more); await d.settle(); }
       return d.click(trade);
     }
+    if (id === 'shut') { return d.click('.trading .choice-row >> nth=0'); }
     await d.pick(c => row.test(c.id) || row.test(c.label), id);
     if (await page.locator('.opens-compass[aria-expanded="true"]').count()) { await d.click('.opens-compass'); }
   }

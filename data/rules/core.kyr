@@ -94,7 +94,7 @@ Module world_core "Bodies, places, time and the shared catalog" {
   Relation forewarned(group, group).
   Rule forewarning_over when forewarned(?c, ?g) and not able(?g) { Retract forewarned(?c, ?g). }
   Relation dark().
-  Relation refusesService(group, group).
+  Relation refusesService(group, group). Relation soured(group, group). Relation sweetened(group, group).
   Relation capable(group, capability). Relation brings(member, capability).
   // A perk held (data/rules/perks.mercy), where a rule reads one itself (OR-11094, DR-394): written by the engine for
   // the player's company alone (CreatureFacts), though anyone may be named. Each perk a rule goes by is named here, as

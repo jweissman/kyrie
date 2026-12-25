@@ -61,8 +61,8 @@ export class ContactSheets {
   // (OR-7190..7192); the encyclopedia by the owner's emblems, its book in both renderings and its pages apart
   // (OR-7170, OR-7171); the character's page with a company of one, three and five, hurt and at act II (OR-7410,
   // OR-7412); the sky instrument opened by lying back, to one who cannot read the stars and one who can (OR-9700);
-  // a lake and the hut by it (OR-10375); the herbs' errand, its asking, its picking and its steeping (OR-11051); what two lives of one country meet for who
-  // they are (OR-11380).
+  // a lake and the hut by it (OR-10375); the herbs' errand, its asking, its picking and its steeping (OR-11051);
+  // what two lives of one country meet for who they are (OR-11380).
   static readonly asked: [string, (run: SheetRun) => Promise<void>][] = [['rail', SheetRail.walk],
     ['home', SheetHome.walk], ['fight', SheetFight.walk], ['undercroft', SheetUndercroft.walk],
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],

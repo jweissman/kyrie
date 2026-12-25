@@ -9,8 +9,8 @@ import { Tiny } from '../support/tiny';
 class Tie {
   static readonly backgrounds = Object.entries(Overlays.catalog).filter(([, o]) => o.contact);
   // A room with its keeper, and the tie of a background: the module's own lines, in the world they are written for.
-  static async of(id: string, seed = 's0', more = ''): Promise<Tiny> {
-    const past = Overlays.catalog[id]!, lines = OldTies.write(past.contact!.text, OldTies.wants[past.kind]!).split('\n');
+  static async of(id: string, seed = 's0', { more = '', turns = 0 } = {}): Promise<Tiny> {
+    const past = Overlays.catalog[id]!, lines = OldTies.write(past.contact!.text, OldTies.wants[past.kind]!, turns).split('\n');
     const own = lines.filter(l => !/^(Module|\}| {2}(Entity|Place|Goal) )/.test(l)).join('\n').replaceAll('keeper', 'finnan');
     const t = await Tiny.start(`
       Place lane "the lane" is room at 0, 0 outdoors.
@@ -42,18 +42,30 @@ describe('somebody who knew you', () => {
     // And each act is told back as done ("You mend Finnan's clock."), never as its row again.
     const acts = Object.values(OldTies.wants).map(w => w.act);
     expect(acts.filter(act => !Words.echo(act).startsWith('You '))).toEqual([]);
+    // Each short enough to stand whole on its row on a phone.
+    expect(acts.filter(act => act.replace('{keeper}', 'Samwise').length > 22)).toEqual([]);
   });
   it('says how they knew whoever has come, and wants one thing, by what was done before', async () => {
     const soldier = await Tie.of('soldier'), scribe = await Tie.of('scribe');
     expect(Tie.told(soldier)).toBe('Finnan served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
     expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
-    expect(JSON.stringify(soldier.leaf)).toMatch(/Stand by when the two men come · [\w ]+ · one try/);
+    expect(JSON.stringify(soldier.leaf)).toMatch(/Stand in the door · [\w ]+ · one try/);
   });
-  // Said before the letter was given, what the letter brought scrolled it off the page (25 December).
-  it('is not said while whoever knew them has something else to have of them first', async () => {
-    const t = await Tie.of('scribe', 's0', 'Initially Assert expects(finnan, party).');
-    expect([Tie.told(t).includes('cheese'), Tie.row(t, 'tie_help(')]).toEqual([false, '']);
+  // Said with what the letter brought, it had pushed the answers off a phone's page; and Finnan had said in one breath
+  // that a soldier was not from here and that he had served beside him (25 December).
+  it('is said a turn after whatever whoever knew them was waiting for', async () => {
+    const t = await Tie.of('scribe', 's0', { turns: 1, more: `Initially Assert expects(finnan, party).
+      Topic give with finnan "Give Finnan the letter" when expects(finnan, actor) once { Says "'So the Prior sent you.'".
+        On discuss { Retract expects(finnan, actor). } }
+      Topic news with finnan "Ask Finnan for news" when not expects(finnan, actor) once { Says "'None,' says Finnan.". }` });
+    const told: boolean[] = [Tie.told(t).includes('cheese')];
+    for (const row of ['give(', 'news(']) {
+      expect(Tie.row(t, 'tie_help(')).toBe('');
+      await t.perform(Tie.row(t, row));
+      told.push(Tie.told(t).includes('cheese'));
+    }
+    expect([told, Tie.row(t, 'tie_help(') !== '']).toEqual([[false, false, true], true]);
   });
   it('remembers what was done for them, and what was not', async () => {
     const ends = new Map<boolean, number>();

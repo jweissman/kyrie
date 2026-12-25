@@ -816,7 +816,7 @@
     { "id": "address.shrine.thief", "when": { "moment": "first", "calling": "thief", "house": "shrine" }, "speech": true, "text": "‘The plate is counted every night,’ [say|says] {actor}, kindly." },
     { "id": "address.first.thief", "when": { "moment": "first", "calling": "thief" }, "text": "{Actor} [put|puts] a hand over {their} purse, and only then [nod|nods]." },
     { "id": "address.again.thief", "when": { "moment": "again", "calling": "thief" }, "speech": true, "text": "‘Nothing went missing last time,’ [say|says] {actor}. ‘I looked.’" },
-    { "id": "address.inn.cleric", "when": { "moment": "first", "calling": "cleric", "house": "inn" }, "speech": true, "text": "‘Say one for the house while you’re here,’ [say|says] {actor}, and [wipe|wipes] you a place to sit." },
+    { "id": "address.inn.cleric", "when": { "moment": "first", "calling": "cleric", "house": "inn" }, "speech": true, "text": "‘Say one for the house,’ [say|says] {actor}, and [wipe|wipes] you a place to sit." },
     { "id": "address.shop.cleric", "when": { "moment": "first", "calling": "cleric", "house": "shop" }, "speech": true, "text": "‘Weighed true, every one,’ [say|says] {actor}, with a hand on the scales." },
     { "id": "address.shrine.cleric", "when": { "moment": "first", "calling": "cleric", "house": "shrine" }, "speech": true, "text": "{Actor} [make|makes] your god’s sign before {their} own. ‘You know the way of it. Come in.’" },
     { "id": "address.first.cleric", "when": { "moment": "first", "calling": "cleric" }, "text": "{Actor} [stand|stands] up straighter, as people do for a priest." },
@@ -842,7 +842,7 @@
     { "id": "address.first.aristocrat", "when": { "moment": "first", "station": "aristocrat" }, "text": "{Actor} [take|takes] {their} hat off to you, and then [look|looks] annoyed about it." },
     { "id": "address.again.aristocrat", "when": { "moment": "again", "station": "aristocrat" }, "speech": true, "text": "‘Your honour,’ [say|says] {actor}, trying how it sounds." },
     { "id": "address.first.own", "when": { "moment": "first", "people": "own", "kind": "person" }, "text": "{Actor} [see|sees] one of {their} own people among you, and [speak|speaks] first in the old tongue." },
-    { "id": "address.dark.2", "when": { "sight": "dark", "kind": "person" }, "speech": true, "text": "‘I hear you,’ [say|says] {actor}, somewhere close." },
+    { "id": "address.dark.2", "when": { "sight": "dark", "kind": "person" }, "speech": true, "text": "‘I hear you,’ [say|says] {actor}, close by." },
     { "id": "address.bound.3", "when": { "held": "bound", "kind": "person" }, "speech": true, "text": "‘Still here,’ [say|says] {actor}, and [show|shows] you why." }
   ]
 }

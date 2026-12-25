@@ -1,6 +1,8 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { PlayTool } from '../../../src/cli/play-tool';
 import { ModuleWriter } from 'kyr-lang';
+import { GeneratedWorld } from '../../support/generated';
+import { MadeLife } from '../../support/made-life';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each standing's start (the owner, 29
 // November, evening: "increasing difficulty levels, starting with more resources but less room to maneuver and more
@@ -43,4 +45,71 @@ describe('Character › Each standing\'s start', () => {
     expect(prince).toEqual({ ...kit, purse: 1_000_000, station: 'station_prince', known: 2,
       aims: ['standing__succession'] });
   }, 90_000);
+});
+
+// Character › Two lives of one country (the owner, 25 December, of what mattered most in play: "not just being able to
+// _create_ a different character but having that difference make a difference in the world"; register OR-11388). Beside
+// the standings' starts, one drawing of the reference country serving both. On it two lives are made by the page's own
+// making, a thief who was a sailor and a mage who was a scribe, and walk the same first hour: the inn, the store, the
+// shrine, and the first of the deep that anything lives in. They are met otherwise, served otherwise, known by other
+// people, see other things wrong, and go past what bars them by another way.
+describe('Character › Two lives of one country', () => {
+  let thief: MadeLife, mage: MadeLife;
+  beforeAll(async () => {
+    thief = await MadeLife.made({ standing: 'commoner', trade: 'sailor', calling: 'thief' });
+    mage = await MadeLife.made({ standing: 'aristocrat', trade: 'scribe', calling: 'mage' });
+  }, 120000);
+  afterAll(() => { thief = mage = undefined as unknown as MadeLife; });
+  it('at the inn: somebody who worked the barges with the one is only glad of the other, and the lock is the thief\'s to see', async () => {
+    for (const life of [thief, mage]) { await life.to('taproom'); }
+    expect(await thief.talks('traveller')).toBe('You and Thea worked the same barges, years back. ‘My ring is down the well.’');
+    expect(await mage.talks('traveller')).toBe('‘A new face,’ says Thea, and is plainly glad of one.');
+    expect([thief.offers('tie_help'), mage.offers('tie_help')])
+      .toEqual([[expect.stringMatching(/^Fetch Thea's ring · .+ · one try$/)], []]);
+    thief.s.campaign.forced = 'pass';
+    await thief.does('tie_help');
+    thief.s.campaign.forced = undefined;
+    expect(thief.holds('grateful', 'region__s1_traveller', 'party')).toBe(true);
+    for (const life of [thief, mage]) { await life.leaves(); }
+    expect([thief.offers('show_wrong('), mage.offers('show_wrong(')]).toEqual([['Show the scratched lock to Finnan'], []]);
+    expect(await thief.does('show_wrong(')).toContain('Tonight’s bed is paid for.');
+    expect(thief.holds('warmTo', 'region__s1_innkeeper', 'party')).toBe(true);
+  }, 120000);
+  it('at the store: shut to the one until he has carried water, and open to the other', async () => {
+    for (const life of [thief, mage]) { await life.to('shop'); }
+    const [shut, open] = [await thief.talks('merchant'), await mage.talks('merchant')];
+    expect(shut).not.toBe(open);
+    for (const life of [thief, mage]) { await life.leaves(); }
+    const refuses = (l: MadeLife) => l.holds('refusesService', 'region__s1_merchant', 'party');
+    expect([refuses(thief), refuses(mage)]).toEqual([true, false]);
+    expect([thief.sold(), mage.sold()]).toEqual([false, true]);
+    await thief.does('carry_water(');
+    expect([refuses(thief), thief.sold()]).toEqual([false, true]);
+    expect(mage.offers('show_wrong(')).toEqual(['Point out the wrong jar to Levan']);
+  }, 120000);
+  it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
+    for (const life of [thief, mage]) { await life.to('shrine'); }
+    const [stranger, known] = [await thief.talks('priest'), await mage.talks('priest')];
+    // Known a turn later, once the letter is given: with whatever is said next, an answer to her question of the one
+    // she thinks well of already, or a question of his own.
+    const next = [await thief.does('_priest_matter'), await mage.does('_answer_true')];
+    expect(next.map(x => x.includes('keeps a library you were once allowed to use'))).toEqual([false, true]);
+    expect([stranger, known].map(x => x.includes('So the Prior sent you'))).toEqual([true, true]);
+  }, 120000);
+  it('in the first of the deep: the robbers\' captain is given the sign by the one, and fears the other', async () => {
+    const band = 'region__s1_ud_barrow_recess_dwellers', room = 'region__s1_ud_barrow_recess', ways: string[] = [];
+    for (const life of [thief, mage]) {
+      const c = life.s.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
+      c.commit(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('granted', 'party', 'light') }]));
+      GeneratedWorld.put(life.s, 's1_ud_barrow_chamber'); life.g.look();
+      await life.does(`,${room})`);
+      ways.push(...life.offers('try_art('));
+      life.s.campaign.forced = 'pass';
+      await life.does('try_art(');
+      life.s.campaign.forced = undefined;
+    }
+    expect(ways.map(w => w.split(' · ')[0]))
+      .toEqual(['Give the thieves\' sign to the robbers\' captain', 'Write a word on the air before the robbers\' captain']);
+    expect([thief, mage].map(l => [l.holds('tolerates', band, 'party'), l.holds('at', band, room)])).toEqual([[true, true], [true, false]]);
+  }, 120000);
 });

@@ -55,7 +55,10 @@ describe('Character › The commoner lives in the engine', () => {
       await act("^To Levan's store");
       // A ration bought for the morrow where the purse runs to it.
       if (n('quantity', 'party', 'rations') < 1 && n('quantity', 'party', 'gold') >= 2) { await act('^Buy › A ration'); }
+      // Levan sells nothing to a coat like hers until she has worked a day for him (OR-11386).
+      expect(holds('refusesService', P('merchant'), 'party')).toBe(days === 1);
       await act('^Hire on');
+      expect(holds('refusesService', P('merchant'), 'party')).toBe(false);
       await act('^To the landing'); await act("^To Finnan's house");
       await act('^Split wood');
       // Spent: nobody takes on a weary body.

@@ -54,11 +54,15 @@ Module acquaintance "Somebody who knew you" {
   Entity party: group "You".
   Entity keeper: group "Someone".
   Place room "Where they are found" is room.
-  Relation tie_met(group). Relation tie_over(group). Measure tie_at(group).
+  Relation tie_met(group). Relation tie_over(group). Measure tie_at(group). Measure tie_wait(group).
   Initially Assert acquainted(keeper, party).
-  Rule tie_meets when addressed(keeper, party) and not expects(keeper, party) once says {!met} said by keeper {
+  // Whoever has questions for a stranger, or waits for a letter, has those first and knows the company {turns} turns later:
+  // an innkeeper had said that they were not from here, and that he had served beside them, in one breath.
+  Initially Set tie_wait(party) to {turns}.
+  Rule tie_meets when addressed(keeper, party) and not expects(keeper, party) and tie_wait(party) <= 0 once says {!met} said by keeper {
     Assert tie_met(party). Set tie_at(party) to watch(clock).
   }
+  Rule tie_waits when addressed(keeper, party) and not expects(keeper, party) and tie_wait(party) > 0 { Decrease tie_wait(party) by 1. }
   Action tie_help(actor: group, site: place) {!act} {
     Speaker keeper.
     Requires able(actor) and at(actor, site) and at(actor, room) and at(keeper, room) and able(keeper) and tie_met(actor)

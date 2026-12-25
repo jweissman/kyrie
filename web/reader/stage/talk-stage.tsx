@@ -272,6 +272,7 @@ export class TalkStage {
     const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
     return <section className="trading" aria-label="Trade">
       <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
+      {q.refused && <p className="buys">{Typography.curl(q.refused)}</p>}
       {buys.length > 0 && <p className="buys">Buys {buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`)
         .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
       <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}

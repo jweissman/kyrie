@@ -197,7 +197,7 @@
 :root .talk .replies li.marked > .choice-row.choice-row > .row-mark { display: block; left: 2px; top: 10px; bottom: 10px; }
 .talk .replies .row-label { font: 400 18px/1.45 var(--told); color: var(--ivory); }
 .talk .replies .choice-row:hover .row-label, .talk .replies .choice-row:focus-visible .row-label { color: var(--accent); }
-.talk .replies .asked .row-label, .talk .leave .row-label { color: var(--dim); }
+.talk .replies .asked .row-label, .talk .replies .choice-row.shut.shut .row-label, .talk .leave .row-label { color: var(--dim); }
 .talk .answering { color: var(--dim); }
 .talk .replies.answers { border-left: 0; padding-left: 0; }
 .mode-talk .corner { opacity: .16; transition: opacity .5s var(--ease); }

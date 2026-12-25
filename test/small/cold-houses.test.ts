@@ -4,6 +4,8 @@ import { ColdHouses } from '../../src/world/cold-houses';
 import { ModuleSource } from '../../src/world/kyr-values';
 import { TownNatures } from '../../src/world/town-natures';
 import { RefusalReading } from '../../src/presentation/refusal-reading';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
 import { Tiny } from '../support/tiny';
 
 // Whoever keeps an inn or a shop and will not deal with a company for what it is (OR-11386): said as it comes in, the
@@ -29,6 +31,14 @@ class Cold {
   }
   static row(t: Tiny, act: string): string | undefined {
     return t.session.campaign.offered().find(o => o.id.startsWith(act))?.id;
+  }
+  // What the trade says over his counter, and whether any of it can be had.
+  static counter(t: Tiny): { refused?: string; had: boolean } {
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
+    const q = MenuTree.question(frame, { kind: 'talk', page: 0, with: 't__finnan', trading: true }, undefined,
+      t.session.campaign).talk!;
+    return { ...q.refused ? { refused: q.refused } : {},
+      had: q.rows.some(r => r.priced && [r, ...r.children ?? []].some(x => x.command)) };
   }
   static served(t: Tiny): boolean { return !!this.row(t, 'take_lodging('); }
   static holds(t: Tiny, name: string): boolean { return t.world.test(ModuleWriter.call(name, 't__finnan', 'party')); }
@@ -56,6 +66,8 @@ describe('a house that is cold to what somebody is', () => {
     expect(refused.length).toBeGreaterThan(0);
     expect(new Set(refused.map(r => RefusalReading.why(thief.session.campaign, r)))).toEqual(new Set([why]));
     expect(Cold.row(mage, 'pay_last(')).toBeUndefined();
+    // Said once over his counter too: its rows had stood shut with their prices, as if for sale (25 December).
+    expect([Cold.counter(thief), Cold.counter(mage)]).toEqual([{ refused: why, had: false }, { had: true }]);
   });
   it('is brought round by coin, by work, or by what the calling notices there, and stays so', async () => {
     for (const act of ['pay_last(', 'carry_water(', 'show_wrong(']) {

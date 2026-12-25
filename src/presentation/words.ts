@@ -48,7 +48,7 @@ export class Words {
     'raise', 'lower', 'unbar', 'fill', 'cover', 'uncover', 'strike', 'cast', 'prepare', 'learn', 'advance', 'say',
     'accuse',
     // And of what one calling does and no other, or an old acquaintance asks (OR-11383, OR-11385, OR-11387).
-    'drive', 'gentle', 'point', 'see', 'throw', 'trim',
+    'drive', 'fetch', 'gentle', 'point', 'see', 'throw', 'trim',
     // And of what is done or said in a talk (OR-8010): "Help him, for a share of the load" had stood there as a label.
     'accept', 'agree', 'answer', 'argue', 'bargain', 'bid', 'bless', 'carry', 'compare', 'face', 'hang', 'haul', 'have',
     'hear', 'help', 'hold', 'join', 'keep', 'kneel', 'knock', 'laugh', 'lay', 'lend', 'let', 'mention', 'move', 'name',

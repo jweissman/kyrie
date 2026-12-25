@@ -9,13 +9,14 @@ import { Attest } from '../presentation/attest';
 import { Emphasis } from '../presentation/emphasis';
 import type { Focus, Conversation } from '../session/focus';
 import { Wares, type Ware } from './wares';
-import { TradeQuestion, type Listed } from './trade-question';
+import { TradeQuestion, type Drawn, type Listed, type Trading } from './trade-question';
 import { Paging } from './paging';
 import { TradeUse } from './trade-use';
 import type { TalkLine } from './talk-lines';
 import type { Menu } from './menu-model';
 import type { CampaignView } from '../campaign-view';
 import { PlayerFrame } from '../presentation/player-frame';
+import { RefusalReading } from '../presentation/refusal-reading';
 import { SpeechOwed } from '../presentation/speech-owed';
 import type { PlaceAsked } from './place-question';
 import type { Depth } from './row-depth';
@@ -81,6 +82,9 @@ export interface TalkAsked {
   // Trading: what they would buy of the company's, the rest of their services, the wares on their counter, what they
   // would buy and cannot pay for, and what they buy.
   sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']>; buys: Counter['buys'];
+  // Why they will not deal with the company, where they will not (RefusalReading.why): said over the counter in place
+  // of what they buy. Each of its rows is shut, and one with its price and how many are left had no room to say why.
+  refused?: string;
   // The command that takes trade up (TradeQuestion.opens): on the side that bears a mark, else the question of which.
   opens: string;
   // Every row of the question as drawn, each with its command: Trade (opens), the next page
@@ -186,7 +190,7 @@ export class TalkQuestion {
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened], answers, shown: paged.shown, trades, ...trade,
-      page: { at: paged.at, of: paged.pages }, buys: counter?.buys ?? [], opens: TradeQuestion.opens(trade, drawn) };
+      page: { at: paged.at, of: paged.pages }, ...this.dealt(who, trade, { counter, campaign, drawn }) };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
       purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
     const rows = this.named(traded?.rows ?? this.talking(out, salient, focused.more), campaign);
@@ -196,6 +200,13 @@ export class TalkQuestion {
       marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  // How the trade opens, and what they buy; or, where they will not deal with the company, why.
+  private static dealt(who: string, trade: Trading, { counter, campaign, drawn }: { counter?: Counter;
+    campaign?: CampaignView; drawn: Drawn }): Pick<TalkAsked, 'opens' | 'buys' | 'refused'> {
+    const no = campaign && RefusalReading.read(campaign).find(r => r.host === who);
+    return { opens: TradeQuestion.opens(trade, drawn), buys: no ? [] : counter?.buys ?? [],
+      ...no ? { refused: RefusalReading.why(campaign, no) } : {} };
   }
   // The answers owed, and the rows left beside them. More of them than there are rows are turned through first of what
   // can be said: the shrine-keeper's three guesses and the carvings to think back to had made five of the page.

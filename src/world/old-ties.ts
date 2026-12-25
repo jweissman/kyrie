@@ -19,6 +19,9 @@ export class OldTies {
   // Who of a town hears what comes by each channel: the traveller at the fire, where it has one, for the road's.
   private static readonly keepers: Record<string, 'innkeeper' | 'merchant' | 'priest' | 'traveller'> = {
     tavern: 'innkeeper', market: 'merchant', temple: 'priest', road: 'traveller' };
+  // How many turns of their talk each has first for whoever comes: an innkeeper's two questions of a stranger, the
+  // letter the shrine's keeper waits for (tie_wait).
+  private static readonly turns: Record<string, number> = { innkeeper: 2, priest: 1 };
   static modules(region: Region, home: Settlement | undefined, at: { member?: CreatureGenerationContext; root: string;
     files: Record<string, string> }): BundleRequest[] {
     const past = at.member?.backgroundId ? Overlays.catalog[at.member.backgroundId] : undefined;
@@ -29,14 +32,15 @@ export class OldTies {
     at.files[`${dir}/module.json`] = JSON.stringify({ version: 1, source: `${this.id}.kyr`, rules: ['world', 'bonds'],
       globals: ['party'], imports: ['party', 'keeper', 'room'],
       roles: { party: { type: 'group' }, keeper: { type: 'group' }, room: { type: 'place' } } });
-    at.files[`${dir}/${this.id}.kyr`] = this.write(past.contact.text, want);
+    at.files[`${dir}/${this.id}.kyr`] = this.write(past.contact.text, want, this.turns[who]);
     return [{ id: this.id, bundle: `${dir}/module.json`, imports: { party: 'region.party',
       keeper: `region.${home.id}_${who}`, room: `region.${SettlementWriter.standing(region, home, who)}` } }];
   }
-  static write(contact: string, want: Want): string {
+  static write(contact: string, want: Want, turns = 0): string {
     const said = JSON.stringify;
-    return KyrTemplates.written(this.template, 'acquaintance', { skill: want.skill, act: said(want.act), well: said(`${want.well} ${table.thanks}`),
-      ill: said(table.ill), met: said(`${this.toYou(contact)} '${want.want}'`) });
+    return KyrTemplates.written(this.template, 'acquaintance', { turns: String(turns), skill: want.skill,
+      act: said(want.act), well: said(`${want.well} ${table.thanks}`), ill: said(table.ill),
+      met: said(`${this.toYou(contact)} '${want.want}'`) });
   }
   // A background's line of its two acquaintances, said to the one of them who has come: of {member}, always the "them"
   // of the line, it is said "you".

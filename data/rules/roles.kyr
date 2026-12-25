@@ -165,9 +165,10 @@ Module world_roles "What people are at heart" {
     Assert toldMatter(?g, ?c).
   }
   // Whoever will not deal with a company for what the one who leads it is (soured: cold_sours in
-  // data/generation/town/settlement.kyrt, OR-11386) is brought round by coin, by an afternoon's work, or by what a
-  // calling notices in the house (show_wrong); a debt or a quarrel is not. Once brought round, they stay so.
-  Relation soured(group, group). Relation sweetened(group, group). Relation turnedAway(group).
+  // data/generation/town/settlement.kyrt, OR-11386) is brought round by coin, by an afternoon's work or a day's hire
+  // (labour.kyr), or by what a calling notices in the house (show_wrong); a debt or a quarrel is not. Once brought
+  // round, they stay so.
+  Relation turnedAway(group).
   Rule turned_away when soured(?g, ?c) and not turnedAway(?c) { Assert turnedAway(?c). }
   Rule brought_round when sweetened(?g, ?c) and soured(?g, ?c) {
     Retract soured(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).
