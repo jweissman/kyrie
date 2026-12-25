@@ -260,3 +260,9 @@ Feature: Creatures with lore
     In: what led lives meet, read every night
     Test: reads the kinds that stand where a life stands, a group by its members, people apart
     Sources: OR-11105
+
+  Scenario: the bestiary census counts what a settlement keeps and what the country gives its deep
+    Spec: test/small/deep-bestiary.test.ts
+    In: the bestiary the world fields
+    Test: what a settlement keeps and what the country gives its deep are placed
+    Sources: OR-11105

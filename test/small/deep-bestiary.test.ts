@@ -12,14 +12,23 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // challenge, and it fielded 49. The old dark below the makers' works is counted since 24 December, and it fields 54,
 // the tide-caller and the slump gone (OR-8656). Placed rose from 101 as kinds with no ground written were given one
 // (OR-11105): the Hesper Fells' three on the heights, 104; the lost country's five small beasts in the woods, on the
-// meadows and by the sea, 109; the three that hold the meadows, 112; the two that hold the shore, 114.
+// meadows and by the sea, 109; the three that hold the meadows, 112; the two that hold the shore, 114. And 117 with
+// what the census had not read: the animals a settlement keeps (every inn's dog, a household's cat, the cowherd's cow)
+// and the kinds the country above gives its deep.
 const fielded = QuantityBestiary.fielded(), placed = QuantityBestiary.placed();
 
 describe('the bestiary the world fields', () => {
-  it('the deep fields at least 54 kinds, and some placement 114, of the catalog', () => {
+  it('the deep fields at least 54 kinds, and some placement 117, of the catalog', () => {
     expect(fielded.size).toBeGreaterThanOrEqual(54);
-    expect(placed.size).toBeGreaterThanOrEqual(114);
+    expect(placed.size).toBeGreaterThanOrEqual(117);
     expect(Canon.catalogued.length).toBeGreaterThanOrEqual(placed.size);
+  });
+  it('what a settlement keeps and what the country gives its deep are placed', () => {
+    expect(QuantityBestiary.kept().sort()).toEqual(['cat', 'cow', 'dog', 'dog']);
+    expect(['cat', 'cow', 'dog', 'ridge_goat'].filter(k => !placed.has(k))).toEqual([]);
+    expect(QuantityBestiary.country()).toContain('ridge_goat');
+    // A people the country's table names (no kind of the bestiary) is not counted.
+    expect([...placed].filter(k => !Canon.catalogued.includes(k))).toEqual([]);
   });
   it('every kind a deep table writes is a kind of the bestiary, measured, and not tame', () => {
     for (const [art, purpose] of Object.entries(DeepPurposes.all)) {
