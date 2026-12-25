@@ -51,6 +51,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('talk, from the resting scene', () =
       await Rail.open(page, 'talk'); await driver.settle();
       await Rail.open(page, 'talk'); await driver.settle();
       expect(await page.locator('.rail-mark.opens-talk').getAttribute('aria-pressed')).toBe('true');
+      // Escape puts the lens away, the party's aside left folded (OR-7131); the lens is there to be taken up again.
+      if (!touch) {
+        await page.keyboard.press('Escape'); await driver.settle();
+        expect(await page.locator('.rail-mark.opens-talk').getAttribute('aria-pressed')).toBe('false');
+        expect(await page.locator('.aside').count()).toBe(0);
+        await Rail.open(page, 'talk'); await driver.settle();
+      }
       const likeness = page.locator(`.surface .portraits ${talkRow}`).first();
       // Clear of the heading's words above it.
       const [face, head] = await Promise.all([likeness.boundingBox(),
