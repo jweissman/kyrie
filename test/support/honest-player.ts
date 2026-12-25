@@ -9,6 +9,10 @@ import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
+import { ActionFeedbackView } from '../../src/presentation/action-feedback';
+import { Narrator, type Leaf } from '../../src/presentation/narrator';
+import type { Screen } from '../../src/presentation/screen-types';
+import type { CampaignEvent } from '../../src/record';
 import { Walked } from './walked';
 import { Played } from './played';
 
@@ -22,6 +26,10 @@ export class HonestPlayer {
   private readonly seen = new Map<string, number>();
   // What has been tried at a look the page opened (a riddle's rows), so that the next try is the next row.
   private readonly tried = new Set<string>();
+  // The page as the last step's journey ended on it, told by its last leg, for a census of what a player reads (reads):
+  // the pause after a journey (see step) tells over it.
+  reads = false;
+  arrived?: { screen: Screen; leaf: Leaf } | undefined;
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
   // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112),
   // or with several answers to one who asks.
@@ -35,8 +43,18 @@ export class HonestPlayer {
     return why === 'ends' || why === 'answer' || why === 'favour' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
   }
   private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
+  // A leg of a journey, with the page as it would be told there: the last of them is the arrival's.
+  private async leg(command: string, act: string): Promise<CampaignEvent> {
+    const c = this.s.campaign, before = PlayerView.observe(c);
+    const event = await Played.leg(this.s, command, this.g.fights, act), screen = ScreenModel.build(c);
+    const feedback = ActionFeedbackView.read(c, event, before);
+    const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
+    this.arrived = { screen, leaf: Narrator.leaf(c, screen, { event, feedback, said: command, moved }) };
+    return event;
+  }
   // Takes the page's lead, once; false when the page leads with nothing new.
   async step(): Promise<boolean> {
+    this.arrived = undefined;
     const g = this.g, lead = this.lead, here = this.s.campaign.world.one('at', 'party') ?? '';
     const opened = lead && !lead.command ? this.opened(lead.choice) : undefined;
     // The same lead at the same place a third time, nothing having happened between (LedAgain's mark): the page has
@@ -89,8 +107,8 @@ export class HonestPlayer {
     } else if (lead.command?.startsWith('travel:')) {
       Walked.drawn(g.screen, lead.command);
       const done = await Travel.go({ campaign: this.s.campaign,
-        perform: (c: string, _said: string, act: string) => Played.leg(this.s, c, this.g.fights, act) },
-        lead.command.slice('travel:'.length));
+        perform: (c: string, _said: string, act: string) => this.reads ? this.leg(c, act)
+          : Played.leg(this.s, c, this.g.fights, act) }, lead.command.slice('travel:'.length));
       this.log.push(`  journey: ${done.arrived ? 'arrived' : done.stopped}`);
       // A moment's pause to be told of where it stopped; none where none is to be had (a fight met on the way), nor
       // where the company is warned off: a pause there spends the patience of whoever warns it, and no page led to one
