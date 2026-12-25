@@ -139,7 +139,7 @@
 
 /* ---- How much a card says, by its height. Under 138 px what a foe means to do and what they are share a place, the
    chance of a blow put there while they are aimed at; under 116, at whom and what it costs them, and no more; under 94,
-   what they are under stands beside their name, with no line of its own. ---- */
+   what they are under stands beside their name, with no line of its own, and what is under the name is one line. ---- */
 @container fighter (max-height: 137.9px) {
   .fight .fighter .about { padding: 5px 10px 6px 14px; grid-template: "name name" auto "line line" auto
     ". ." minmax(0, 1fr) "worn worn" auto "state state" 14px / minmax(0, 1fr) auto; }
@@ -154,7 +154,20 @@
 @container fighter (max-height: 93.9px) {
   .fight .fighter .about { grid-template: "name worn" auto "line line" auto ". ." minmax(0, 1fr) "state state" 14px
     / minmax(0, 1fr) auto; gap: 0 10px; padding-block: 4px; }
+  .fight .fighter .n { line-height: 20px; }
   .fight .fighter .worn { --disc: 18px; height: 18px; gap: 11px; max-width: 38cqw; margin-right: 6px; position: relative; top: 3px; }
+}
+/* One line, and no second for it to break into: the longest of names gives way, never what it costs them. */
+@container fighter (max-height: 93.9px) or ((max-height: 115.9px) and (max-width: 240px)) {
+  .fight .fighter .intent { display: flex; }
+  .fight .fighter .intent > :not(.harm), .fight .fighter .who { min-width: 0; white-space: nowrap; overflow-x: clip;
+    text-overflow: ellipsis; }
+  .fight .fighter .intent .harm { flex: none; }
+  .fight .fighter .intent .at ~ .harm { margin-left: .28em; }
+}
+/* What someone is may take a second line where the card has it. */
+@container fighter (min-height: 76px) and (max-height: 115.9px) {
+  .fight .fighter .who { white-space: normal; }
 }
 /* A phone's: two lines beside the likeness, the bar along the card's foot. The chance of a blow is said in the rows that
    stand in the hand's place, and what they mean to do stays. */
@@ -163,7 +176,7 @@
     gap: 0 8px; align-items: center; }
   .fight .fighter .n { font-size: 14px; line-height: 17px; }
   .fight .fighter .n b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .fight .fighter .intent:has(~ .who > .chance) { display: block; }
+  .fight .fighter .intent:has(~ .who > .chance) { display: flex; }
   .fight .fighter .intent ~ .who { display: none; }
   .fight .fighter .worn { --disc: 18px; margin: 0 4px 0 0; justify-content: flex-end; }
   .fight .fighter .state { display: contents; }
@@ -175,19 +188,25 @@
   .fight .fighter .cost.hard { font-size: 28px; }
   .fight .fighter .face.plate { font-size: 22px; }
 }
-/* Half a phone's width: their name, and one thing under it: what a foe means to do, or how hurt one of the company is.
-   What they are under stands over the foot of the likeness, the same width on either side, clear of a shield. */
-@container fighter (max-height: 59.9px) and (max-width: 240px) {
+/* Low and narrow both (half a phone's width; a short window with the words set larger, OR-11336): fewer words, a little
+   smaller, and more of the card for them. What they are under stands over the foot of the likeness, the same width on
+   either side, clear of a shield. */
+@container fighter (max-height: 115.9px) and (max-width: 240px) {
   .fight .fighter > * { --plate: 31cqw; }
-  .fight .fighter .about { padding-right: 4px; padding-left: 8px;
-    grid-template: "name" minmax(0, 1fr) "line" auto / minmax(0, 1fr); }
+  .fight .fighter .about { padding-right: 4px; padding-left: 8px; column-gap: 0; }
+  .fight .fighter .state { margin-right: 5px; }
   .fight .fighter :is(.intent, .who, .hurt, .points) { font-size: 12px; line-height: 16px; min-height: 16px; }
-  .fight .fighter .who, .fight .fighter .intent .for { display: none; }
-  .fight .fighter .state > :is(.hurt, .points) { grid-area: line; justify-self: start; }
-  .fight .fighter .intent ~ .state > .hurt:not(.down, .yields) { display: none; }
+  .fight .fighter :is(.intent .for, .chance .costs) { display: none; }
   .fight .fighter .worn { --disc: 17px; position: absolute; z-index: 1; left: 3px; bottom: 3px; width: calc(var(--plate) - 5px);
     top: auto; height: var(--disc); gap: 7px; max-width: none; margin: 0; justify-content: flex-start; }
   .fight .fighter:has(.shield) .worn { width: calc(var(--plate) - 17px); }
+}
+/* Half a phone's width: under their name one thing: what a foe means to do, or how hurt one of the company is. */
+@container fighter (max-height: 59.9px) and (max-width: 240px) {
+  .fight .fighter .about { grid-template: "name" minmax(0, 1fr) "line" auto / minmax(0, 1fr); }
+  .fight .fighter .who { display: none; }
+  .fight .fighter .state > :is(.hurt, .points) { grid-area: line; justify-self: start; }
+  .fight .fighter .intent ~ .state > .hurt:not(.down, .yields) { display: none; }
 }
 @container fighter (max-height: 45.9px) {
   .fight .fighter .about { padding-block: 1px 5px; }

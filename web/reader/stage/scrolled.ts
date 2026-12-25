@@ -161,7 +161,9 @@ export class Scrolled {
   // A column whose part must be seen whole (a fight's company, each face with its card): the foot of that part is
   // written on it (--held), for the stage to keep it at least so tall, so that what is under it gives way first and
   // says it goes on. Every act in view had let the hand of acts take what it needed, and the company above it was cut
-  // at the mouth at 1180 by 820 and on a phone.
+  // at the mouth at 1180 by 820 and on a phone. The part is watched itself: where its box alone changed (the words set
+  // larger and back, a window made a phone's), the column had kept the taller, and the hand's last row stood under the
+  // fold by as much.
   static useHeld(at: RefObject<HTMLElement | null>, part: string, key?: unknown) {
     useLayoutEffect(() => {
       const el = at.current, held = el?.querySelector<HTMLElement>(part);
@@ -169,13 +171,14 @@ export class Scrolled {
       const hold = Scrolled.hold.bind(Scrolled, el, held);
       hold();
       const seen = new ResizeObserver(hold);
-      for (const child of el.children) { seen.observe(child); }
+      for (const child of [...el.children, held]) { seen.observe(child); }
       return seen.disconnect.bind(seen);
     }, [at, part, key]);
   }
   private static hold(el: HTMLElement, held: HTMLElement) {
-    const foot = held.getBoundingClientRect().bottom - el.getBoundingClientRect().top + el.scrollTop
-      + parseFloat(getComputedStyle(el).paddingBottom);
+    // In the page's own measure, not the glass's: with its words set larger it is drawn larger than it is written.
+    const drawn = held.getBoundingClientRect().bottom - el.getBoundingClientRect().top;
+    const foot = drawn / (el.currentCSSZoom || 1) + el.scrollTop + parseFloat(getComputedStyle(el).paddingBottom);
     el.style.setProperty('--held', `${Math.ceil(foot)}px`);
   }
   // How tall a part stands, written on what holds it (--name), for the stage to keep what is placed over the painting
