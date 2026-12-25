@@ -294,8 +294,9 @@ export class DeepPacing {
     if (!purpose.dwellerHabitats?.length || d.group.ancestry) { return d; }
     // A kind the level has had already always gives way, to kinds it has not (OR-11178); the dead at the foot of the
     // first way down never, whom the town's blessing is sold against (TownReturn).
-    const stays = !draw.chance(0.5) || (i === 0 && depth === 1 && this.dead(d.group));
-    if (stays && !met.has(Parties.kind(d.group))) { return d; }
+    const foot = i === 0 && depth === 1, own = foot ? this.footed(d) : d;
+    const stays = !draw.chance(0.5) || (foot && this.dead(d.group));
+    if (own && stays && !met.has(Parties.kind(d.group))) { return own; }
     // For a company of two below the first level, as the bands written there are (three ghouls on the second); for one
     // alone at the foot of a way down, two at most, and of a leader's, whose level is two higher already; between, on
     // the first.
@@ -309,6 +310,14 @@ export class DeepPacing {
     const { aspect } = d;
     return { id: d.id, ...first!, ...aspect ? { aspect } : {}, ...d.elite ? { elite: true } : {},
       ...second ? { beside: { id: `${d.id}_beside`, ...second } } : {}, ...party.overwhelming ? { overwhelming: true } : {} };
+  }
+  // Whoever is written for the foot of the first way down is, like a party composed for it, for one alone: two at most,
+  // each of the level its share allows, or none of them (the restless dead of s0's halls, two of the second level,
+  // felled a warrior and her friend come down unhurt; the dust at s1's is five warriors' match).
+  private static footed(d: DeepDwellers): DeepDwellers | undefined {
+    const count = Math.min(2, d.group.count), share = Parties.budget(d.level, 1) / count;
+    const level = Challenge.level(Parties.kind(d.group), share, d.level);
+    return level ? { ...d, level, group: { ...d.group, count } } : undefined;
   }
   private static dead(g: DeepGroup): boolean { return !!g.species && Canon.creature(g.species).type === 'undead'; }
   // A level's traps are of as many mechanisms as it can have: not two pressure plates where one room's ways meet.
