@@ -3,6 +3,7 @@ import type { PlaySession } from '../../src/session/play-session';
 import { AimAdvances } from '../../src/presentation/aim-advances';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { AimContinuity } from '../../src/presentation/aim-continuity';
+import { AimLed } from '../../src/presentation/aim-led';
 import { AimWaits } from '../../src/presentation/aim-waits';
 import { Undertakings } from '../../src/presentation/undertakings';
 import type { Promoted } from '../../src/presentation/glance-types';
@@ -144,7 +145,7 @@ export class Undertaken {
   // the thread is lost, and not why). A sentence that is none of these is a loss until somebody lists it.
   private static readonly waits = [AimWaits.slept, AimWaits.light, /^Your aim waits for /, /^Your aim wants \d+ coin/,
     /^You are (weary|hurt)/, /^You are ready for level/];
-  private static readonly bars = [AimContinuity.dark, AimAside.unmapped, AimAside.forked,
+  private static readonly bars = [AimLed.dark, AimAside.unmapped, AimAside.forked,
     /^Your aim waits: (?!nothing)/, /^Your aim's fight is beyond/, / bars? the way/, /^The way on is held by/,
     /^The way on, to .+ is held by/, /as it stands: /, /beyond (it|them|you), and beyond/,
     /what keeps it is more than the company can/, /your aim's way, at a risk\.$/, /that try did not come off/,
