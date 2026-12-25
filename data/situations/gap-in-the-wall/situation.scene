@@ -21,7 +21,7 @@ you have been away: away(you)
 SCENE THE GAP at home when not dark()
 [as feature] [when the wall is down] *A field wall is down, and an old man is putting it up again. He has laid the stones out on the grass by size. 'Pick one,' he says to you. 'Not that one.'*
 [as feature] [when you set the long stone and you have been away] *The field wall stands straight, with the sheep on the right side of it. You would know your stone in the dark.*
-[as feature] [when you packed the middle and you have been away] *A wren goes into the field wall, and out again a yard further on. She likes the middle of it.*
+[as feature] [when you packed the middle and you have been away] *A wren goes into the middle of the field wall, and out again a yard further on.*
 * Find him a long stone, to tie the two faces together [when the wall is down and not one of you is a dwarf; 30 minutes]
     *You bring him four, and he shakes his head at four. The fifth goes in with a sound like a door shutting. He lets you put in the one above it.*
     (you set the long stone)

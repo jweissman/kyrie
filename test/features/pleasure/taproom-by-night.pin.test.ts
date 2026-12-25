@@ -8,10 +8,10 @@ describe('a taproom after dark', () => {
     expect(p.page).toMatch(/stops, and goes back to the first/);
     expect(await p.does('lost her button')).toMatch(/A child laughs/);
     expect(p.left).toEqual(Pastime.forItself);
-    expect(await p.back()).toMatch(/all the way to the end now. 'And the moon has lost her button.'/);
+    expect(await p.back()).toMatch(/all the way to the moon and her button now/);
     const low = await Pastime.met('wall-song', { night: true });
     expect(await low.does('home by morning')).toMatch(/only breathing/);
-    expect(await low.back()).toMatch(/'And the boats are home by morning.'/);
+    expect(await low.back()).toMatch(/the boats are home by morning/);
     const heard = await Pastime.met('wall-song', { night: true });
     await heard.does('Sit with your back');
     expect(await heard.back()).toMatch(/It is about a goat/);
@@ -41,7 +41,7 @@ describe('a taproom after dark', () => {
   });
   it('has a companion who makes a dog on the wall, and remembers the bird that came to it', async () => {
     const p = await Pastime.met('hand-shadows', { night: true, friend: true });
-    expect(p.page).toMatch(/Tam Reed sets a light on the floor/);
+    expect(p.page).toMatch(/Tam Reed holds both hands up to a light .* a dog on the wall/);
     expect(await p.does('Make a heron')).toMatch(/The dog shuts its mouth/);
     expect(p.left).toEqual(Pastime.forItself);
     await p.tomorrow();

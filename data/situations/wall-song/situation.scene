@@ -19,10 +19,10 @@ you have been away: away(you)
 you have only just sung: not away(you)
 ---
 SCENE THE WALL at home when dark()
-[as sound] [when she wants a line] *Somebody behind the wall is singing a child to sleep. She has four lines of the song. She gets to the end of the fourth, stops, and goes back to the first.*
-[as sound] [when she has the button and you have been away] *Behind the wall the song goes all the way to the end now. 'And the moon has lost her button.' The child laughs in the same place every night.*
-[as sound] [when she has the boats and you have been away] *Behind the wall the song goes all the way to the end now. 'And the boats are home by morning.' After that there is no sound at all.*
-[as sound] [when you listened and you have been away] *Behind the wall the song goes all the way to the end now. She has found a line for it by herself. It is about a goat.*
+[as sound] [when she wants a line] *Somebody behind the wall is singing a child to sleep, and has only four lines of the song. She gets to the end of the fourth, stops, and goes back to the first.*
+[as sound] [when she has the button and you have been away] *Behind the wall the song goes all the way to the moon and her button now. The child laughs in the same place every night.*
+[as sound] [when she has the boats and you have been away] *Behind the wall the song goes all the way to the end now, and the boats are home by morning. After that there is no sound at all.*
+[as sound] [when you listened and you have been away] *Behind the wall the song has a last line now, that she has found for it by herself. It is about a goat.*
 * Sing through the wall: 'And the moon has lost her button' [when she wants a line; 10 minutes]
     *The singing stops. A child laughs out loud. Then she sings all five lines, twice, and knocks on the boards to thank you.*
     (she has the button)

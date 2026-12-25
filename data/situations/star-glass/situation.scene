@@ -19,9 +19,9 @@ it is on the map: morning(you)
 ---
 SCENE THE GLASS at home
 [as feature] [when she is at the glass and dark()] *An old woman has a brass spyglass on three legs in the middle of the green. 'Quick,' she says to you, 'before it goes behind the chimney.'*
-[as feature] [when it has no name and dark()] *The old woman has a map of the sky open on her knees, and a pen ready. 'The big one's taken,' she says. 'The little one has no name.'*
-[as feature] [when it is on the map and it is your mother's] *A bedsheet with the whole sky inked on it hangs in a window over the green. Beside one of the small stars is your mother's name, in square letters.*
-[as feature] [when it is on the map and it is the Pan] *A bedsheet with the whole sky inked on it hangs in a window over the green. All the children can show you the Frying Pan.*
+[as feature] [when it has no name and dark()] *The old woman has a map of the sky on her knees, and no name on it for the small star. 'The big one's taken,' she says, with her pen ready.*
+[as feature] [when it is on the map and it is your mother's] *The whole sky is inked on a bedsheet in a window over the green, with your mother's name beside one small star. The letters are square.*
+[as feature] [when it is on the map and it is the Pan] *The whole sky is inked on a bedsheet in a window over the green, and all the children can show you the Frying Pan.*
 * Look through the old woman's spyglass [when she is at the glass and dark(); 10 minutes]
     *You find the star over the chimney. It is two stars, a yellow one and a small blue one close beside it. They have been two all your life, and you did not know.*
     (looked)

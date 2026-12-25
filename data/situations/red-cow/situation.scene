@@ -16,7 +16,7 @@ she is milked: milked(you)
 you have been away: away(you)
 ---
 SCENE THE GATE at home when not dark()
-[as feature] [when she wants milking] *A red cow stands at a gate and shouts at everybody who goes by. Her bag is as tight as a drum. A boy with his arm in a sling says that there is nobody else at home until dark.*
+[as feature] [when she wants milking] *A red cow with a tight bag is shouting over a gate, beside a boy with his arm in a sling. There is nobody else at home until dark, he says.*
 [as feature] [when she is milked and you have been away] *The red cow puts her head over the gate. She walks along the hedge beside you, as far as the field goes.*
 * Milk the red cow [woodcraft against the cow 12; when she wants milking; 20 minutes]
     success: *You put your head against her side and find the way of it. The pail rings, and then it stops ringing. She sighs. The boy fills the lid for you, warm, with a hair in it.* (she is milked)

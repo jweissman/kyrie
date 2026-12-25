@@ -13,7 +13,7 @@ describe('a taproom by day', () => {
     const cat = await Pastime.met('lap-cat', { ancestry: 'catfolk' });
     expect(cat.rows).not.toContain('Let the cat get into your lap');
     expect(await cat.does('Sit down by the cat')).toMatch(/studies your ears/);
-    expect(await cat.back()).toMatch(/other end is yours/);
+    expect(await cat.back()).toMatch(/has left you the other/);
   });
   it('has an old man who plays one move a day, and goes to bed on it', async () => {
     const p = await Pastime.met('bean-draughts');

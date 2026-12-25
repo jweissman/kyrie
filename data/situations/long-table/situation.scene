@@ -18,10 +18,10 @@ you have eaten: poured(you) or tam(you) or danced(you)
 the tables are gone: cleared(you)
 ---
 SCENE THE FEAST at home
-[as feature] [when there is a place for you and dark()] *Tables stand end to end down the middle of the green, with lamps on them, and the whole town is eating. A man moves up to make room for you. Nobody asks you anything.*
+[as feature] [when there is a place for you and dark()] *The whole town is eating by lamplight at one long table on the green, and a man moves up to make room for you. Nobody asks you anything.*
 [as feature] [when the tables are gone and you took the jug round and not dark()] *A long strip of the green is pressed flat. A woman calls across it that you have still to try her plum one.*
-[as feature] [when the tables are gone and you were Tam and not dark()] *An old woman is at her window over the green. 'Tam!' she calls to you. 'Wipe your feet!'*
-[as feature] [when the tables are gone and you danced and not dark()] *A grandfather is crossing the green with two full buckets. When he sees you he does four steps of the dance, and spills nothing.*
+[as feature] [when the tables are gone and you were Tam and not dark()] *'Tam!' an old woman calls to you from her window over the green. 'Wipe your feet!'*
+[as feature] [when the tables are gone and you danced and not dark()] *A grandfather with two full buckets sees you across the green, and does four steps of the dance. He spills nothing.*
 * Take the jug round the tables [when there is a place for you and dark(); an hour]
     *It takes you an hour to reach the end, because everybody wants you to try theirs. At the last table they take the jug away from you and sit you down.*
     (you took the jug round)

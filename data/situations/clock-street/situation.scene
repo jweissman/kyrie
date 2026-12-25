@@ -21,9 +21,9 @@ a night has gone: night(you)
 the last one is carved: carved(you)
 ---
 SCENE THE CLOCK at home
-[as feature] [when you have not heard it and {keeper} is here] *A clock as tall as a child stands against the back wall. It has a painted street on it, and a row of little doors. It wants a few minutes to the hour.*
-[as feature] [when the last one is carved and it is to be a fox] *The last door in the painted street of the clock stands a little open. A fox is looking out of it at the goose. He is new, and very red.*
-[as feature] [when the last one is carved and it is to be the maker] *The last door in the painted street of the clock stands a little open. A small man in an apron is looking out of it, along the street that he made.*
+[as feature] [when you have not heard it and {keeper} is here] *A clock as tall as a child stands against the back wall, and a street of little doors runs across it. It wants a few minutes to the hour.*
+[as feature] [when the last one is carved and it is to be a fox] *A fox is looking out of the clock's last door at the goose. He is new, and very red.*
+[as feature] [when the last one is carved and it is to be the maker] *A small man in an apron is looking out of the clock's last door, along the street that he made.*
 * Wait for the clock to strike [when you have not heard it and {keeper} is here; 10 minutes]
     *The doors open one after another. Out come a miller and a bride. Out comes a goose, with a man running after it. The last door opens, and nobody is in it. 'My father died before he got to that one,' says {keeper}. 'I never knew who it should be.'*
     (struck)

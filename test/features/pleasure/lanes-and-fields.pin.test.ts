@@ -14,7 +14,7 @@ describe('the lanes and the fields by day', () => {
     expect(await dwarf.does('Put your hand on the right stone')).toMatch(/takes off his hat, and watches/);
     const middle = await Pastime.met('gap-in-the-wall', { outdoors });
     await middle.does('Pack the middle');
-    expect(await middle.back()).toMatch(/A wren goes into the field wall/);
+    expect(await middle.back()).toMatch(/A wren goes into the middle of the field wall/);
   });
   it('has a red cow who wants milking, and she is milked however it goes', async () => {
     const ends = new Set<string>();
@@ -47,7 +47,7 @@ describe('the lanes and the fields by day', () => {
     expect(await p.back()).toMatch(/five eggs under her, and that it was your idea/);
     const boots = await Pastime.met('hay-barn', { outdoors });
     expect(await boots.does('Lie down in the hay')).toMatch(/warm egg in the top of your left boot/);
-    expect(await boots.back()).toMatch(/She looks at your boots/);
+    expect(await boots.back()).toMatch(/looking at your boots/);
   });
   it('has a hedge with something in it in every season', async () => {
     const said: [string, RegExp][] = [['Eat wild garlic', /flat place on the bank/],

@@ -20,7 +20,7 @@ it is another night: morning(you)
 it has been made again: again(you)
 ---
 SCENE THE LIGHT at home when dark()
-[as feature] [when {friend} has made the dog and {friend} is with you] *{friend} sets a light on the floor and holds both hands up in front of it. There is a dog on the wall behind you. It opens its mouth.*
+[as feature] [when {friend} has made the dog and {friend} is with you] *{friend} holds both hands up to a light on the floor, and there is a dog on the wall behind you. It opens its mouth.*
 * Make a heron, and let it look the dog over [when {friend} has made the dog and {friend} is with you; 20 minutes]
     *You need both arms for it. The heron bends down and looks at the dog from very close. The dog shuts its mouth.*
     (you made a heron)

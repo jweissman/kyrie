@@ -19,8 +19,8 @@ you have been away: away(you)
 ---
 SCENE THE STONES at home when not dark()
 [as feature] [when the stones are here] *The bank here is all flat stones, and a small girl is standing on it with her tongue between her teeth. She throws one. 'Two,' she says.*
-[as feature] [when you made seven and you have been away] *The small girl is on the bank. 'Eight,' she says, as soon as she sees you. She has been at it ever since.*
-[as feature] [when you made a splash and you have been away] *The small girl is on the bank beside a rock she can hardly lift. She has been keeping it for you.*
+[as feature] [when you made seven and you have been away] *'Eight,' says the small girl on the bank, as soon as she sees you. She has been at it ever since.*
+[as feature] [when you made a splash and you have been away] *The small girl on the bank has been keeping a rock for you that she can hardly lift.*
 * Skim a flat grey stone [when the stones are here; 10 minutes]
     *It goes out low, and you both count aloud. 'Seven,' says the girl. She picks up the next stone and looks at it very hard.*
     (you made seven)

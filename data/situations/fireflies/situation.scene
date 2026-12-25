@@ -19,8 +19,8 @@ one of you can make a light: memberOf(?m, you) and hasCalling(?m, calling_mage)
 you have been away: away(you)
 ---
 SCENE THE LIGHTS at home when dark() and season(clock) != 4
-[as feature] [when they have not met you] *Fireflies are going on and off close to the ground. There are hundreds of them, green, and there is no sound at all.*
-[as feature] [when you stood still and you have been away] *The fireflies are out again. They do not go dark when you walk in among them.*
+[as feature] [when they have not met you] *Hundreds of fireflies are going on and off close to the ground, green, with no sound at all.*
+[as feature] [when you stood still and you have been away] *The fireflies are out again, and do not go dark when you walk in among them.*
 [as feature] [when you answered them and you have been away] *Every firefly in the place lights at once as you walk in. They all go dark together, and wait.*
 * Stand still among the fireflies [when they have not met you; 20 minutes]
     *One comes down on your sleeve. It lights your cuff and goes out. You stand there until your arm aches, so as not to move it.*

@@ -20,7 +20,7 @@ one of you has the beard to do: memberOf(?m, you) and hasAncestry(?m, ancestry_d
 you have been away: away(you)
 ---
 SCENE THE TUB at home
-[as feature] [when the tub is full and dark()] *A copper tub steams by the kitchen fire. 'The wool-merchant ordered it,' says the pot-boy, 'and he's asleep with his boots on. It's hot now. Somebody should.'*
+[as feature] [when the tub is full and dark()] *A copper tub steams by the kitchen fire, with nobody in it. 'The wool-merchant ordered it,' says the pot-boy, 'and he's asleep with his boots on. It's hot now. Somebody should.'*
 [as feature] [when you have had the bath and you have been away] *The copper tub hangs on its hook with a grey ring round the inside. 'That's you,' says the pot-boy. 'We've tried sand.'*
 [as feature] [when you had your feet in and you have been away] *The copper tub hangs on its hook, clean. The pot-boy looks at your boots and shakes his head.*
 * Get into the hot tub [when the tub is full and dark() and not one of you likes it hot and not one of you has the beard to do; 30 minutes]
