@@ -26,6 +26,7 @@ export class FightHand {
   static readonly kinds: [string, string][] = [['abilities', 'Abilities'], ['spells', 'Spells'], ['carried', 'Items'],
     ['other', 'Other']];
   static kindId(kind: string): string { return `hand:kind:${kind}`; }
+  private static readonly arts = new Set(['abilities', 'spells'].map(k => FightHand.kindId(k)));
   // threshold: whether the fight stands at its threshold (CombatScreen.threshold), asked before the hand's first rows.
   static of(sections: Section[], threshold = false): Hand {
     const hand = this.hand(sections), at = threshold && this.opening(sections);
@@ -51,15 +52,17 @@ export class FightHand {
       const moves = [...this.moves(sections, strike, id), ...id === 'other' && on.length ? turn : []];
       return moves.length ? [{ id, title, moves }] : [];
     });
-    // The hand's first rows: the blow, the fight fought on, the words (a call to yield, the way out of a grave fight),
-    // each kind, else the pace.
-    const words = [...this.choices(sections, 'away'), ...this.choices(sections, 'words')];
+    // The hand's first rows (OR-11154; the owner, 24 December: "Why is 'flee' ever ranked above abilities?"): the blow;
+    // what answers a heavy blow gathered against the one acting (FightStakes), for that turn; the fighter's own moves
+    // that would do most now, by name, one at the least; the way out of a fight that cannot be won so; the fight fought
+    // on; then the rest: the abilities and spells not named already, the way out of a grave fight, and all else.
     const turns = Object.fromEntries(kinds.map(k => [this.kindId(k.id), k.id]));
-    // What answers a heavy blow gathered against the one acting (FightStakes) stands beside the blow for that turn.
-    const answer = this.choices(sections, 'answer');
-    const all = [...strike.slice(0, 1), ...answer, ...answer.length ? [...words, ...on] : [...on, ...words],
-      ...kinds.map(k => ({ id: this.kindId(k.id), label: k.title,
-      tone: 'ability' as const })), ...on.length ? [] : turn];
+    const answer = this.choices(sections, 'answer'), out = this.choices(sections, 'out');
+    const named = this.own(sections).slice(0, Math.max(1, this.room - 2 - answer.length - out.length - on.length));
+    const more = kinds.filter(k => k.moves.some(m => !named.includes(m))).map(k => ({ id: this.kindId(k.id),
+      label: k.title, tone: 'ability' as const })), arts = more.filter(k => this.arts.has(k.id));
+    const all = [...strike.slice(0, 1), ...answer, ...named, ...out, ...on, ...arts, ...this.choices(sections, 'away'),
+      ...more.filter(k => !arts.includes(k)), ...this.choices(sections, 'words'), ...on.length ? [] : turn];
     if (all.length <= this.room) {
       levels[this.top] = [{ title: '', rows: all, to: turns }];
       this.kept(levels, kinds, this.top, all);
@@ -94,6 +97,11 @@ export class FightHand {
   }
   private static within(turns: Record<string, string>, rows: Choice[]): Record<string, string> {
     return Object.fromEntries(rows.flatMap(r => turns[r.id] ? [[r.id, turns[r.id]!]] : []));
+  }
+  // The moves of the fighter's own that can be used now, what would do most first (Choice.rank).
+  private static own(sections: Section[]): Choice[] {
+    return ['abilities', 'spells', 'carried'].flatMap(id => this.moves(sections, [], id)).filter(m => !m.disabled)
+      .sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0));
   }
   private static choices(sections: Section[], id: string): Choice[] {
     return sections.find(s => s.id === id)?.choices ?? [];

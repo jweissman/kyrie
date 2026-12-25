@@ -15,6 +15,8 @@ export type Tone = 'way' | 'person' | 'creature' | 'thing' | 'company' | 'item' 
 // One thing the player can choose. A choice either performs its command when chosen or opens a short list of
 // further choices (who carries the torch, which goods to buy). A disabled choice says why it cannot be done.
 export interface Choice {
+  // How much good a move of a fight would do now, by the company's own tactics (Tactics.score): what its hand leads by.
+  rank?: number;
   // A look promoted as its sole act keeps the look's marks, but the drawn act has its own id.
   drawnAs?: string;
   id: string; label: string; tone: Tone;
@@ -385,13 +387,13 @@ export class ChoiceList {
     if (c.outcome) { return [{ id: 'onward', title: '', tone: 'way', glyph: '→', choices: [this.onward] }]; }
     if (!c.ours) { return []; }
     const risen = FightStakes.risen(c.abilities);
-    const titles: Record<string, string> = { strike: 'Strike', answer: 'Answer it', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
+    const titles: Record<string, string> = { strike: 'Strike', answer: 'Answer it', out: 'Get out', away: 'Get away', abilities: 'Abilities', spells: 'Spells',
       carried: 'What you carry', words: 'Words', other: 'Defend, wait or withdraw' }, dire = ['grave', 'deadly'];
-    // A fight reckoned grave or deadly offers its way out beside the blow, not behind Other (OR-1391: each dangerous
-    // fight wants a truthful witness and at least one response that is no attack); so does one the company's blows
-    // barely bite, by the third round (OR-1858: FightTurn), saying why.
+    // A fight the company's blows barely bite, by the third round, offers its way out on the hand, saying why (out;
+    // OR-1858: FightTurn); one reckoned grave or deadly among its other rows, not behind Other (away; OR-1391), its
+    // threshold having asked first. Neither above a move of the fighter's own (FightHand, OR-11154).
     return Object.entries(titles).map(([id, title]): Section => {
-      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : (c.grind || dire.includes(c.danger ?? '')) && a.id === 'flee' ? 'away'
+      const list = c.abilities.filter(a => (a.id === risen ? 'answer' : a.id === 'flee' && (c.grind || dire.includes(c.danger ?? '')) ? c.grind ? 'out' : 'away'
         : this.kind(a)) === id)
         .sort((a, b) => (a.spell?.level ?? 0) - (b.spell?.level ?? 0)
           || this.last.indexOf(a.id) - this.last.indexOf(b.id));
@@ -432,7 +434,7 @@ export class ChoiceList {
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
     const note = [a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
-    const base = { id: `ability:${a.id}`, ...FightStakes.row(a), label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
+    const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note ? { note } : {}), ...SpellSchools.field([a.id]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const fighters = [...c.foes, ...c.allies];
