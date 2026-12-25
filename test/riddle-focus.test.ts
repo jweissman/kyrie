@@ -156,6 +156,13 @@ describe('the speaking door, focused', () => {
     }
     const open = () => session.campaign.world.test(ModuleWriter.call('state', 'region__w2_riddle', 'region__open'));
     expect(open()).toBe(false);
+    // A wrong word leaves the company at the door: the riddle's other words still the rows, and nothing of the place
+    // told again (the gold walk of a1 had been told all of Redkeep three times over, once a word).
+    const wrong = words(said(runner.said()).offer.primary).find(o => o.id !== right.id)!;
+    const after = said(await runner.ask(JSON.stringify({ act: wrong.id })));
+    expect(session.focus).toEqual({ kind: 'place', asking: door });
+    expect(words(after.offer.primary).length).toBeGreaterThan(0);
+    expect(after.offer.primary.map(o => o.id)).not.toContain(wrong.id);
     said(await runner.ask(JSON.stringify({ act: right.id })));
     expect(open()).toBe(true);
     // Answered, the four come back: the place asked as ever, no riddle.
