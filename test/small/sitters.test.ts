@@ -46,6 +46,19 @@ describe('a sitter for whoever they fit', () => {
     expect(ask('a moonhopper scholar')).toBeUndefined();
     expect(LikenessWords.years({ role: 'the old keeper\'s apprentice' })).toBeUndefined();
   });
+  // Wat, a boy of eight on the green, had been a bald young man (OR-11571).
+  it('is no child\'s, who is painted by an old master as a child while a painting of one hangs for nobody', () => {
+    const taken = new Set<string>(), wat = (at: { taken?: Set<string>; held?: Set<string> } = {}) =>
+      Likeness.of({ role: 'a boy of eight with a stick for a sword', name: 'Wat', sex: 'man', key: 'wat', ...at })!;
+    for (let i = 0; i < 3; i++) {
+      const id = wat({ taken });
+      expect([Likeness.sitter(id)!.sex, Likeness.sitter(id)!.age, taken.has(id)]).toEqual(['man', 'child', false]);
+      taken.add(id);
+    }
+    // None shared with a child a country away; and nobody grown is given one.
+    expect(Likeness.sitter(wat({ held: taken }))!.age).toBe('young');
+    expect(Likeness.sitter(Likeness.of({ role: 'a young smith', sex: 'man', key: 'smith' })!)!.age).toBe('young');
+  });
   it('hangs for one person of a country, and for nobody a country away while the world holds them', () => {
     const taken = new Set<string>();
     for (let i = 0; i < 60; i++) {

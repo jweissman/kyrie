@@ -15,7 +15,7 @@ export class LikenessWords {
     'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
   static readonly grown = 16;
   private static readonly counted = new RegExp(`(?:^|\\b(?:girl|boy|lad|lass|child|youth) of |, )(${
-    this.numbers.join('|')})(?=,|$| who| in\\b)`, 'i');
+    this.numbers.join('|')})(?=,|$| who| (?:in|with)\\b)`, 'i');
   static readonly ages: [RegExp, Years][] = [
     [/\b(?:old|oldest|elderly|aged|white-haired|gr[ea]y-haired|gr[ea]y (?:wo)?man|crone|grandmother|grandfather|gaffer|gammer)\b/i, 'old'],
     [/\b(?:young|youth|lad|lass|boy|girl)\b/i, 'young'], [/\b(?:middle-aged|grown)\b/i, 'adult']];
@@ -57,12 +57,19 @@ export class LikenessWords {
     return role.replace(/\b(?:old |young )?[\w-]+['’]s\b/gi, ' ')
       .split(/\b(?:of|at|in|on|from|by|for|to|with|who|whose|that|come|and)\b/)[0]!;
   }
+  // Their years as a role says them in a number, five to nineteen; and whether it is a small child's, who is painted as
+  // one (a girl of fourteen is not).
+  private static numbered(at: Said): number | undefined {
+    const n = this.numbers.indexOf(this.counted.exec(at.role ?? '')?.[1]?.toLowerCase() ?? '');
+    return n < 0 ? undefined : n + 5;
+  }
+  static small(at: Said): boolean { return (this.numbered(at) ?? 13) < 13; }
   // The years their words give someone, or none. Their name says it too ("Old Ashby"; never "the younger", which tells
   // two of one name apart).
   static years(at: Said): Years | undefined {
     const role = at.role ?? '', name = (at.name ?? '').replace(/\bthe (?:younger|elder)\b/i, '');
-    const n = this.numbers.indexOf(this.counted.exec(role)?.[1]?.toLowerCase() ?? '');
-    if (n >= 0) { return n + 5 < this.grown ? 'child' : 'young'; }
+    const n = this.numbered(at);
+    if (n !== undefined) { return n < this.grown ? 'child' : 'young'; }
     // What is seen of someone says what they are only where it begins with them ("A boy sits among the stolen sheep").
     const met = (at.seen ?? []).map(t => /^(?:An?|The) (?:[\w-]+,? ){0,3}(?:boy|girl|man|woman|lad|lass)\b/.exec(t)?.[0] ?? '');
     const words = [this.own(role), ...role.split(', ').slice(1).map(r => /^an? .*/i.test(r) ? this.own(r) : ''),

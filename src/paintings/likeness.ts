@@ -166,6 +166,11 @@ export class Likeness {
       ...age ? { age } : {}, ...mourning ? { mourning } : {}, ...homely ? { homely } : {},
       ...parent ? { elder: true } : {},
       ...said === 'young' || words.some(w => this.youths.has(w)) ? { youth: true } : {} };
+    // A child is painted as a child where a painting of one is left that nobody has, whatever its station (OR-11571: a
+    // boy of eight had been a bald young man; the sitters of the talk page show none, Sitters.aged).
+    const child = sex && LikenessWords.small(at) && this.best({ sex, years: 'child', stations: [painted] },
+      at.key ?? words.join(' '), { taken: new Set([...at.taken ?? [], ...at.held ?? []]) });
+    if (child) { return child; }
     // Where none of their station is left to them (the country's people hold every grown woman of the working people's
     // paintings), one of the station beside it: a sick child's mother in a middling woman's cap and collar.
     // And of the years said of them before any other, as one of the common folk where their own station shows none.
