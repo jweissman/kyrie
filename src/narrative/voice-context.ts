@@ -32,15 +32,22 @@ export class VoiceContext {
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
       ...this.free(campaign, actor, company),
       shelter,
-      // A greeting is the first only to someone the company has not had to do with before (see Telling.met).
-      moment: pairs.has(`${h.kind}:${actor}`) || (['greet', 'address'].includes(h.kind) && pairs.has(`met:${actor}`))
-        ? 'again' : 'first', ...h.cause ? { cause: h.cause } : {},
+      moment: this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
       // The skill a feat was done by (see Telling.feat).
       ...h.kind === 'feat' && h.object ? { capability: h.object.replace(/^.*__/, ''), by: h.actor ? 'companion' : 'you' }
         : {},
       // A band of many (the elders), for the lines said only of many; one alone, for those of one (a band's "one of
       // {them} says" had been said of a lone grave-robber: round 12, B, T24-19).
       number: (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1 ? 'many' : 'one' };
+  }
+  // Whether it is the first time with them. A greeting is the first only to someone the company has not had to do with
+  // before, and one for a return only where they have talked (see Telling.met): spoken to for the first time, someone
+  // who has put in a word of their own from across the room is neither (heard; "'Back again!' says Thamior": OR-11562).
+  private static moment(h: Happening, pairs: ReadonlySet<string>): 'first' | 'heard' | 'again' {
+    const actor = h.actor ?? '', greeting = ['greet', 'address'].includes(h.kind);
+    if (pairs.has(`${h.kind}:${actor}`) || (greeting && pairs.has(`met:${actor}`))) { return 'again'; }
+    if (!greeting || !pairs.has(`heard:${actor}`)) { return 'first'; }
+    return h.kind === 'address' ? 'heard' : 'again';
   }
   // Whether they go with the company (one of it, or led by it), and whether they are free to move: held by someone
   // (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind the grille, had nodded "and works on until you

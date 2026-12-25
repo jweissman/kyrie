@@ -54,7 +54,7 @@ export class Telling {
       // Three dogs and a cat coming to see who you are is one of them doing it: the rest have greeted too, unsaid.
       .filter((h, i, all) => h.kind !== 'greet' || all.findIndex(x => x.kind === 'greet') === i).slice(0, this.most);
     const greeting = happenings.filter(h => h.kind === 'greet' || h.kind === 'address').map(h => h.actor ?? '');
-    for (const actor of greeting.length ? this.met(campaign, event, company, greeting) : []) { pairs.add(`met:${actor}`); }
+    for (const pair of greeting.length ? this.met(campaign, event, company, greeting) : []) { pairs.add(pair); }
     // A way across country is told as it goes, before anything that happened at its end.
     // And a wait come to first light or dark, by the sky and where it is waited out (see Days).
     // And the night sky, watched for its own sake (see NightSkies).
@@ -133,20 +133,22 @@ export class Telling {
     const lead = campaign.readout.partyIds[0];
     return campaign.module.entities.find(e => e.creatureId === lead)?.id === member ? undefined : member;
   }
-  // Whoever the company has had to do with before: followed by, travelled with, spoken to, greeted, or come to know as
-  // they put in a word of their own (Thea from the fire, who had then said "A new face": OR-10824). Someone met
-  // again is greeted as one met again (Hern, who had walked a day with the company, greeted it as a stranger: A Winter
-  // in Carth's friction 7).
+  // Whoever the company has had to do with before, as the moment of a greeting reads it: met, where it has been
+  // followed by them, travelled with them or spoken to them; heard, where they have only greeted it, or come to be
+  // known as they put in a word of their own (Thea from the fire, who had then said "A new face": OR-10824; and then
+  // "Back again!", at the first word said to them: OR-11562). Someone met again is greeted as one met again (Hern, who
+  // had walked a day with the company, greeted it as a stranger: A Winter in Carth's friction 7).
   private static met(campaign: CampaignView, event: CampaignEvent, company: string, actors: string[]): string[] {
-    const ties = new Set(['following', 'travelsWith', 'addressed', 'greeted', 'acquainted']), whom = new Set(actors);
+    const ties: Record<string, 'met' | 'heard'> = { following: 'met', travelsWith: 'met', addressed: 'met',
+      greeted: 'heard', acquainted: 'heard' }, whom = new Set(actors);
     const before = campaign.history.filter(e => e !== event);
-    const met = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
-      && ties.has(c.name) && c.value === undefined && c.args.length === 2 && c.args[1] === company
-      && whom.has(c.args[0]!) ? [c.args[0]!] : [])));
+    const known = new Set(before.flatMap(e => campaign.changed(e).changes.flatMap(c => c.sign === '+'
+      && ties[c.name] && c.value === undefined && c.args.length === 2 && c.args[1] === company
+      && whom.has(c.args[0]!) ? [`${ties[c.name]!}:${c.args[0]!}`] : [])));
     // Or has already answered something put to them: Gek, who gave her job and her key to a question asked before any
     // greeting, had then said "I don't know you" (cold play 5, CL-36).
     const answered = new Set(before.map(e => e.speaker).filter((x): x is string => !!x));
-    return actors.filter(a => answered.has(a) || met.has(a));
+    return [...known, ...actors.filter(a => answered.has(a)).map(a => `met:${a}`)];
   }
   // Whoever has nobody in them still standing (a sergeant cut down, a band all fallen). Not a group gone into the
   // company: a recruit's own band is done with when they join, and they say so.
@@ -184,7 +186,7 @@ export class Telling {
       && [memory.asking, memory.spoke].some(s => s?.has(actor))) { return undefined; }
     // A farewell of their own is theirs every time; a joining or a parting the first time, and after it, nothing from
     // the tables in another voice (the Grand Tour's 12: a second joining in the tables' words).
-    if (own && (context.moment === 'first' || h.kind === 'farewell')) {
+    if (own && (context.moment !== 'again' || h.kind === 'farewell')) {
       const words = EntityIndex.of(campaign.module.entities).byId.get(own)?.name ?? '';
       return { id: `own:${own}`, kind: h.kind, actor, delivery: 'prose',
         text: Voice.render(this.filled(campaign, words), speaking) };
@@ -196,7 +198,7 @@ export class Telling {
     if (!question && (h.kind === 'greet' || h.kind === 'address')) {
       const again = this.holding(campaign, this.words(campaign, 'regreeting', actor));
       const words = again && campaign.module.entities.find(e => e.id === again)?.name;
-      if (words && context.moment !== 'first') {
+      if (words && context.moment === 'again') {
         return { id: `own:${again}`, kind: h.kind, actor, delivery: 'prose',
         text: Voice.render(this.filled(campaign, words), speaking) };
       }

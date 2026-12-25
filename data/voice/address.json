@@ -1,5 +1,5 @@
 {
-  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
+  "about": "Someone is spoken to: how they take it, by whether they have spoken with the company before (moment first or again; heard, where they have only put in a word or greeted it, and it has yet to speak to them), who the company is to them (bond), their manner, and the hour. Said once, when the company turns its attention to them; what can be put to them follows. Someone whose question the company left unanswered (asking) asks it again, whatever else they are: {question} is the last of it. A greeting asks nothing the company has no way to answer. Someone with a temper of their own (wary, territorial, defensive, as a place's dwellers are) takes it in that temper, whoever they are to the company. Someone fretting, grieving or angry (as what they are doing says: Odile pacing the terrace) takes it as they are, whatever their manner.",
   "kinds": [
     "address"
   ],
@@ -140,6 +140,27 @@
         "manner": "cheerful"
       },
       "speech": true, "text": "‘Back again!’ [say|says] {actor}. ‘I hoped you would be.’"
+    },
+    {
+      "id": "address.heard.1",
+      "when": {
+        "moment": "heard"
+      },
+      "text": "{Actor} [turn|turns] to you."
+    },
+    {
+      "id": "address.heard.2",
+      "when": {
+        "moment": "heard"
+      },
+      "text": "{Actor} [make|makes] room for you."
+    },
+    {
+      "id": "address.heard.3",
+      "when": {
+        "moment": "heard"
+      },
+      "speech": true, "text": "‘Go on,’ [say|says] {actor}."
     },
     {
       "id": "address.dark",
