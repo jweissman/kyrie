@@ -24,21 +24,14 @@ Module dryfleet "The Sea Is Late" {
   Discovery tamsin_gran_known "Tamsin's grandmother, Samphire Gannel, keeps the alehouse in a ship at the Dry Fleet.".
   Objective stain_aim when knows(party, stain_heard) and not knows(party, weep_known) toward slip "Taste the stain at the foot of the slipway.".
   Hazard marl_sink "The marl gives" means { Deal (2d6) physical damage to ally unless dexterity save against (12). }
-  Action ride_out(actor: group, site: place) "Ask Orlo to run you out to the Fleet on the Hare" at shed with orlo {
+  // What the run takes of whoever holds the rope: less, once the marl is known.
+  Relation runTakes(difficulty). Initially Assert runTakes(dc_fair).
+  Rule run_easier when knows(party, marl_known) and runTakes(dc_fair) { Retract runTakes(dc_fair). Assert runTakes(dc_easy). }
+  Action ride_out(actor: group, site: place, how: difficulty) "Ask Orlo to run you out to the Fleet on the Hare" at shed with orlo {
     Description "Forty minutes across the marl, if the wind holds. If it does not, the marl holds nothing.".
-    Requires windUp(party) and not returnOn() and not knows(actor, marl_known).
+    Requires windUp(party) and not returnOn() and runTakes(how).
     Time 4.
-    Resolve check(actor, wayfinding, dc_fair).
-    On success { Assert at(actor, landing). Assert at(orlo, landing). Assert recordRun(actor). }
-    On failure { Assert at(actor, landing). Assert at(orlo, landing). Assert strikes(marl_sink, party). }
-    Result "The Hare goes out of the shed like a thought nobody had. The marl is a grey blur, then a grey line, then nothing; the whole sky goes by on its side. Orlo is singing. You are told to hold the rope and look at a fixed point, and you find the fixed point, a mast on the horizon, and keep it there. When you stop it is because you have arrived. 'Thirty-eight minutes,' says Orlo, to the sky. 'My best.'".
-    Otherwise "You pick the wrong fixed point. Halfway out the Hare yaws, and the marl takes a wheel to the hub with a sound like a boot in porridge. Orlo says something about the mud. The two of you drag her clear with a rope and a great deal of language, and the rest is slow, and sorry, and wet to the knee.".
-  }
-  Action ride_out_taught(actor: group, site: place) "Ask Orlo to run you out to the Fleet on the Hare" at shed with orlo {
-    Description "Forty minutes across the marl, if the wind holds. If it does not, the marl holds nothing.".
-    Requires windUp(party) and not returnOn() and knows(actor, marl_known).
-    Time 4.
-    Resolve check(actor, wayfinding, dc_easy).
+    Resolve check(actor, wayfinding, how).
     On success { Assert at(actor, landing). Assert at(orlo, landing). Assert recordRun(actor). }
     On failure { Assert at(actor, landing). Assert at(orlo, landing). Assert strikes(marl_sink, party). }
     Result "The Hare goes out of the shed like a thought nobody had. The marl is a grey blur, then a grey line, then nothing; the whole sky goes by on its side. Orlo is singing. You are told to hold the rope and look at a fixed point, and you find the fixed point, a mast on the horizon, and keep it there. When you stop it is because you have arrived. 'Thirty-eight minutes,' says Orlo, to the sky. 'My best.'".
