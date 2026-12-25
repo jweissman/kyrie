@@ -25,13 +25,17 @@ describe('World › The house hears the town', () => {
 ${roles}  }
 }`;
   const kits = [
-    { kit: 'toll', roles: '    trader bound to maud.\n', sign: 'shouting', ask: 'Ask Maud about the chain at the crossing',
+    { kit: 'toll', roles: '    trader bound to maud.\n', sign: 'shouting', heard: 'there is a chain across',
+      ask: 'Ask Maud about the chain at the crossing',
       taught: 'toll_known', way: 'To the crossing' },
     { kit: 'trial', roles: '    keeper bound to agnes.\n    house bound to maud.\n', sign: 'cry',
+      heard: 'shut in the lock-up',
       ask: 'Ask Maud about the lock-up', taught: 'charge_known', way: 'To the lock-up' },
     { kit: 'debt-due', roles: '    keeper bound to agnes.\n    house bound to maud.\n', sign: 'come_for',
+      heard: 'a stranger on the green has come for',
       ask: 'Ask Maud about the stranger on the green', taught: 'terms_known' },
-    { kit: 'stranded', roles: '    house bound to maud.\n', sign: 'bellow', ask: 'Ask Maud about the beast in the race',
+    { kit: 'stranded', roles: '    house bound to maud.\n', sign: 'bellow', heard: 'something big has washed down the river',
+      ask: 'Ask Maud about the beast in the race',
       taught: 'fed_known', way: 'To the mill-race' }];
   it.each(kits.map(k => [k.kit, k]))('%s: heard at the house\'s board, asked of the house, and begun from there',
     async (_, k) => {
@@ -40,7 +44,7 @@ ${roles}  }
       await t.play('Wait a while');
       expect(t.where()).toBe('t__taproom');
       expect(knows(k.sign)).toBe(true);
-      expect(JSON.stringify(t.leaf)).toContain('At the board');
+      expect(JSON.stringify(t.leaf)).toContain(k.heard);
       expect(t.gold).toEqual([]);
       await t.play(k.ask);
       expect(knows(k.taught)).toBe(true);

@@ -569,7 +569,8 @@ describe("World › Wenna's knowledge, paced", () => {
 describe('the careful reader\'s third run, replayed', () => {
   it('tells the debt over the dark as the life begins', async () => {
     const debt = (await Creation.origins('talirawe'))?.find(o => o.id === 'debt');
-    expect(debt?.opening?.beats[0]).toMatch(/^You owe Myriil fifty coin, for .+, lost at the ford last spring\./);
+    expect(debt?.opening?.beats[0])
+      .toMatch(/^You owe Myriil, who keeps the store, fifty coin for .+ you lost at the ford last spring\./);
   }, 60000);
   it('says the roll, the silver, Aled, the riders and Garrick\'s wolves, the telling\'s contract held', async () => {
     const j = await ToldWalk.gytha(), c = j.campaign, walk = new ToldWalk(j), played = walk.played.bind(walk);

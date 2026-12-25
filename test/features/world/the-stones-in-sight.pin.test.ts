@@ -34,7 +34,7 @@ describe('World › The stones in sight', () => {
     expect(ways().some(w => w.endsWith(',t__n_wood_stones)'))).toBe(true);
     await t.play('>t__n_wood_stones');
     // Seen, not searched for: the steps between the stones, and the way down them.
-    expect(t.journey.seen()).toMatch(/steps of dressed stone go down into the dark/);
+    expect(t.journey.seen()).toMatch(/cut steps go down into the dark/);
     expect([knows('wood_door'), knows('ud_named')]).toEqual([true, false]);
     expect(ways().some(w => w.endsWith(',t__n_ud)'))).toBe(true);
     expect(t.campaign.history.some(e => e.action.startsWith('search'))).toBe(false);

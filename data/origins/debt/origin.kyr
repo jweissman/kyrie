@@ -27,7 +27,7 @@ Module origin "What is owed" {
   Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, and go straight to {creditor}'s door.".
   Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day.'".
   Topic promise with creditor "Tell {creditor} you will have it by market day" when owed(loan) > 0 and not called(actor) once {
-    Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at {inn}.'".
+    Says "'See that you do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at {inn}.'".
     On discuss { Assert spoke(actor). }
   }
   // What the debt is for, asked of the creditor: a life begun elsewhere first (the oubliette under the mill) had met

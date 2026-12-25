@@ -31,7 +31,7 @@
     "hidden switch": {
       "called": "the carved wall",
       "sign": "The wall here is carved all over, and the carving is thickest where the way is narrowest.",
-      "seen": "One of the carvings is a switch, set into the wall at the narrowest place. A hand leaning there would push it in.",
+      "seen": "There is a switch in the wall at the narrowest place, made to look like carving. A hand leaning there would push it in.",
       "ways": [
         { "id": "spring", "label": "Push the switch in with the pole's end, standing clear", "needing": "pole", "to": "drawn" },
         { "id": "wedge", "label": "Wedge the switch so it cannot go in", "needing": "trapwork", "to": "made_safe" },
@@ -52,7 +52,7 @@
     "magical rune": {
       "called": "the glowing rune",
       "sign": "A rune glows in the floor across the way, slow as breathing.",
-      "seen": "The rune is a trap. Anyone who steps over it sets it off.",
+      "seen": "The rune in the floor is a trap. Anyone who steps over it sets it off.",
       "ways": [
         { "id": "unsay", "label": "Break the rune's lines with the right words", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Lay the pole's end on the rune from as far off as it allows", "needing": "pole", "to": "drawn" },

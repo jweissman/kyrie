@@ -99,7 +99,7 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(holds('travelsWith', 'adit__dai', 'party')).toBe(false);
     const open = performance.now() - t0;
     await step(/^To the landing at Porthalen/);
-    expect(s.scene.lines.join(' ')).toContain('They counted, and they took Bran');
+    expect(s.scene.lines.join(' ')).toContain('They counted the cattle, and they took Bran');
     expect(holds('knows', 'party', 'drove__held')).toBe(true);
     await step(/^Ask Owain how many head came down/);
     expect(holds('knows', 'party', 'drove__boy_count')).toBe(true);
@@ -124,7 +124,7 @@ describe('a new life begun under the fall in the old adit', () => {
     expect(w().test(ModuleWriter.call('travelsWith', 'adit__dai', 'party'))).toBe(false);
     expect(hurt(s)).toBe(true);
     s = await take(r, s, /^To the landing at Porthalen/);
-    expect(s.scene.lines.join(' ')).toContain('They counted, and they took Bran');
+    expect(s.scene.lines.join(' ')).toContain('They counted the cattle, and they took Bran');
   }, 120000);
   // The badger by a light is a fair bout, beaten or beating, and no one dies of it: a mage of four hit points, knocked
   // down, yields and gets up with one. Met in the dark it is a fight to the end, the company striking at sounds.

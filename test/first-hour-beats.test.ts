@@ -30,7 +30,7 @@ describe('the drove road\'s first turn', () => {
     const { r, c } = await Road.start();
     const first = r.said();
     expect(first.scene.lines.length).toBeLessThanOrEqual(6);
-    expect(Road.text(first)).toContain('They counted, and they took Bran.');
+    expect(Road.text(first)).toContain('They counted the cattle, and they took Bran.');
     expect(Road.text(first)).toContain('tally-stick');
     expect(Road.text(first)).not.toMatch(Road.town);
     // Owain's talk is the aim's own row, in its words, and asking him takes the aim up: no row to follow it beside it
