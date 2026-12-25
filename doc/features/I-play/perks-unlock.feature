@@ -385,7 +385,16 @@ Feature: Perks that make possible what was impossible
     Test: are taken up from the start: the armour worn, the shield borne, the first weapon in hand
     Sources: DR-419 (the owner, 25 December). Nineteen named loadouts (data/rules/perks.mercy, `Carry`), thirty things
       written for them (a round shield the enchantments are laid over, the displacer cloak, gauntlets of ogre power,
-      boots of speed, the staff of striking and the rest); arms and armour a calling has no training in stay in the pack
+      boots of speed, the staff of striking and the rest)
+
+  Scenario: What a life begins with it can wear and wield, whatever its calling's training
+    Spec: test/small/loadouts.test.ts
+    In: the loadouts
+    Test: are the life's to use, whatever its calling: each thing carried is worn, in hand, or can be taken up
+    Sources: OR-11500, which this closed. A cold player's cleric drew a harness and a sword on 25 December and could use
+      neither: of nineteen loadouts a cleric had been able to use the whole of two, a bard four, a thief five, a ranger
+      eight. A loadout's own arms and a calling's own are its to use (Creation.canEquip); a monk's hands stay
+      free, and the weapons in their pack
 
   Scenario: Power Attack and Combat Expertise are acts of a fight, and the feats that stand on them ask for them
     Spec: test/small/srd-feats.test.ts
