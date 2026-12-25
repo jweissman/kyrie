@@ -38,8 +38,10 @@ interface Stepped { here: string; step: string; was?: Done; journey: readonly [s
 // The company's last move, where the page led it for the aim: from where, to where, and how the story stood then.
 interface Gold { from: string; to: string; mark: number; aim: string }
 // Where the page said that the aim followed goes no further (AimContinuity's frontier): what it said, and whether what
-// holds the aim there is beyond the company (held), or nothing was known there to go on by.
-export interface Stop { said: string; held: boolean }
+// holds the aim there is beyond the company (held), or nothing was known there to go on by; and what bars its way, if
+// anything does (bar): the thing, where it stands, and whether something could be done to it then (works).
+export interface Bar { thing: string; at: string; works?: true }
+export interface Stop { said: string; held: boolean; bar?: Bar }
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
 // without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
 // many times running it has come to the same stop there.
@@ -137,9 +139,12 @@ export class LedAgain {
   // said again, it stands twice as long each time: what is done elsewhere has been shown to be nothing to it (a wheel
   // that nothing opened held the way up a shaft, and after each thing looked at in the next room the gold went back to
   // it, fourteen times in talirawe's mage's last forty moves).
+  // And where something barred it that nothing could be done to, until something has changed of that thing (take),
+  // whatever is done meanwhile: the gold had gone back to the gap in the Shift Bridge after a tray carried and a ribbon
+  // bought, eleven times in twenty lives (OR-11542).
   stopped(place: string): Stop | undefined {
-    const stop = this.r.stops.get(`${this.aim}|${place}`);
-    return stop && this.r.acted - stop.acted < 2 ** (stop.times - 1) ? stop : undefined;
+    const stop = this.r.stops.get(`${this.aim}|${place}`), shut = !!stop?.bar && !stop.bar.works;
+    return stop && (shut || this.r.acted - stop.acted < 2 ** (stop.times - 1)) ? stop : undefined;
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
@@ -220,6 +225,7 @@ export class LedAgain {
     const here = r.at.get(r.actor), { delta } = at;
     if (this.stronger(delta, at.company)) { r.stops.forEach((stop, k) => { if (stop.held) { r.stops.delete(k); } }); }
     for (const [aim, stop] of here ? at.ends ?? [] : []) { this.stop(r, `${aim}|${here}`, stop); }
+    this.changed(r, delta);
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a
@@ -256,6 +262,13 @@ export class LedAgain {
   private static stronger(delta: WorldDelta, company: Set<string>): boolean {
     return delta.changes.some(c => c.sign === '+' && company.has(c.args[0]!)
       && ['memberOf', 'travelsWith', 'creatureLevel'].includes(c.name));
+  }
+  // What barred the aim's way, something now changed of it (the water run down, the door unlocked): no stop for it
+  // stands, here or on the way to it.
+  private static changed(r: Read, delta: WorldDelta): void {
+    r.stops.forEach(({ bar }, k) => {
+      if (bar && delta.changes.some(c => c.args.includes(bar.thing))) { r.stops.delete(k); }
+    });
   }
   private static stop(r: Read, at: string, stop: Stop): void {
     const was = r.stops.get(at), same = was?.said === stop.said;

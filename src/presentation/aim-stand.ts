@@ -28,8 +28,12 @@ export interface AimWays {
   within(place: string, whole: string): boolean;
   // Whether a band there would fall on the company, met already or not (Guarded.fallOn).
   falls(place: string): boolean;
+  // The same by the ways something bars too, from here, the place itself the first (AimLeading.toward).
+  over(place: string): readonly string[];
   // What the page said where the aim came to a stop, nothing but walking done since (LedAgain.stopped).
   stopped(place: string): Stop | undefined;
+  // How a place in a site is spoken of from here: by its own name within the site, by the site's from outside it.
+  called(place: string): string | undefined;
   readonly byId: ReadonlyMap<string, { name: string }>;
 }
 // The aim followed as the world has it where the company stands (OR-8751; the owner's reframe of 19 December: "make

@@ -46,9 +46,9 @@ export class AimAnswer {
       continuance: { kind: 'gilded', witness: step.choice, ...said ? { said } : {} } };
   }
   // None gold, and why. stop: that the aim goes no further from here, held or not (AimStops).
-  static stands(acts: Promoted[], said: string, on: { need?: true; stop?: { held: boolean } } = { need: true }): Said {
+  static stands(acts: Promoted[], said: string, on: { need?: true; stop?: Omit<Stop, 'said'> } = { need: true }): Said {
     return { acts, continuance: { kind: 'frontier', said, ...on.need ? { need: true } : {} },
-      ...on.stop ? { stop: { said, held: on.stop.held } } : {} };
+      ...on.stop ? { stop: { said, ...on.stop } } : {} };
   }
   // None of them gold, but for one left out.
   static plain(acts: Promoted[], but?: string): Promoted[] {

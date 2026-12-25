@@ -468,7 +468,7 @@ export class AimLeading {
   // Toward a place in a site by the ways known: there, where they go there; else as far as they go into that site, to
   // the nearest room of it the company knows of and has not been in (the well-room beyond the hall, from the porch):
   // the room the aim waits on is said, never the way to it through rooms not yet seen.
-  private static toward(campaign: CampaignView, from: string, to: string): string[] {
+  static toward(campaign: CampaignView, from: string, to: string): string[] {
     const known = this.way(campaign, from, to);
     if (known.length) { return known; }
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.site(byId, to);
