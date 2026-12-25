@@ -685,6 +685,16 @@ Feature: Spellcasting
     Status: open (14 Dec)
     When: M23, Game
 
+  Scenario: The families' map names only playable spells, each at its level and in one family
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: name only playable spells, each at its level and in one family, their empty rungs said
+
+  Scenario: Each playable spell's family is said, or none
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: say each playable spell's family or none, and most stand in none
+
   @OR-9691 @P2 @direction
   Scenario: Spells as traditions: families worked backward from their summits
     Wanted: "Generalize the successful design method of the December 12 light and sonic magic commissions (OR-8334–8338,
