@@ -74,7 +74,7 @@ export class DeepSites {
       ...DeepShortcuts.lines(layout, purpose.mechanisms.shortcuts ?? [])];
     yield [
       // The earlier party's first camp is found first, from the top; those further down are the same party's again.
-      ...content.flatMap(c => DeepRooms.lines(c, { site: site.id, purpose, ...this.fragment(region, purpose),
+      ...content.flatMap(c => DeepRooms.lines(c, { site: site.id, key, purpose, ...this.fragment(region, purpose),
         ...content.find(x => x.special) ? { first: content.find(x => x.special)!.room.id } : {} })),
       ...this.ore(purpose, layout), ...this.rest(purpose, layout, content), ...DeepSounds.listening(layout),
       ...DeepHistory.finds(layout, purpose), ...DeepCache.lines(layout, purpose, { values, key }), ...order];

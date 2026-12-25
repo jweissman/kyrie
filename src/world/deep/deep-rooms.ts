@@ -32,22 +32,24 @@ export class DeepRooms {
   static readonly breath: Record<string, string> = { easy: '1d4', medium: '1d6', hard: '2d6', deadly: '4d6' };
   // What a right word pays: the treasure tier, by difficulty (Orsino's riddle loot).
   static readonly paid: Record<string, string> = { easy: 'minor', medium: 'minor', hard: 'major', deadly: 'grand' };
-  static lines(c: DeepContent, at: { site: string; purpose: DeepPurpose; first?: string; fragment?: Fragment }):
-    string[] {
-    const r = c.room;
+  // key: the site's, the world's own in it, by which each room's draws are made with the room's id (DR-013; OR-11175).
+  static lines(c: DeepContent, at: { site: string; key: string; purpose: DeepPurpose; first?: string;
+    fragment?: Fragment }): string[] {
+    const r = c.room, key = `${at.key}:${r.id}`;
     return [...c.dwellers ? this.dwellers(c.dwellers, r.id) : [],
-      ...c.dwellers ? this.device(r.id, c.dwellers.level, at.purpose) : [],
+      ...c.dwellers ? this.device(r.id, { level: c.dwellers.level, purpose: at.purpose, key }) : [],
       ...c.trap ? RegionMarvels.snare({ id: c.room.id, way: c.trap.way.id, trap: c.trap.trap, under: !c.room.open })
         : [],
-      ...c.riddle ? this.casket(r.id, { difficulty: c.riddle, purpose: at.purpose }) : [],
+      ...c.riddle ? this.casket(r.id, { difficulty: c.riddle, purpose: at.purpose, key }) : [],
       ...c.wonder ? this.wonder(c.wonder, r.id, at.fragment) : [],
       ...(c.treasure?.items ?? []).flatMap((kind, n) => this.section('find', { room: r.id, n: String(n),
         name: this.q(this.called(kind, at.purpose)), kind })),
       ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
         name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
-      ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
+      ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) 
+        ? this.coins(r.id, c.treasure.coin, { key }) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
-      ...c.special ? this.left(r.id) : []];
+      ...c.special ? this.left(r.id, key) : []];
   }
   // A thing by its own name: the makers' own by the name the site gives it, a catalog item by the catalog's.
   static called(id: string, purpose?: DeepPurpose): string {
@@ -76,10 +78,10 @@ export class DeepRooms {
   }
   // A device among the dwellers, as Orsino sets one in a fifth of its encounters, of the kind the place keeps (a tomb's
   // charge, a temple's ward): a thing with its own acts, never someone to fight (OR-10873).
-  private static device(room: string, level: number, purpose: DeepPurpose): string[] {
-    const kinds = purpose.devices ?? [], draw = new Draw(`${room}:device`);
+  private static device(room: string, at: { level: number; purpose: DeepPurpose; key: string }): string[] {
+    const kinds = at.purpose.devices ?? [], draw = new Draw(`${at.key}:device`);
     if (!kinds.length || !draw.chance(0.2)) { return []; }
-    return this.placed(kinds[Math.floor(draw.next() * kinds.length)]!, room, level);
+    return this.placed(kinds[Math.floor(draw.next() * kinds.length)]!, room, at.level);
   }
   // One of them in a room, by its kind's section.
   static placed(d: NonNullable<DeepPurpose['devices']>[number], room: string, level: number): string[] {
@@ -88,9 +90,9 @@ export class DeepRooms {
       called: d.label.replace(/^an? /, 'The '), harm: `${Math.min(6, 1 + Math.floor(level / 2))}d6` });
   }
   // A casket with a riddle on its lid and four words with a hollow beside each; the right one opens it.
-  private static casket(room: string, at: { difficulty: string; purpose: DeepPurpose }): string[] {
+  private static casket(room: string, at: { difficulty: string; purpose: DeepPurpose; key: string }): string[] {
     const difficulty = at.difficulty;
-    const draw = new Draw(`${room}:riddle`), q = this.q, id = `${room}_casket`;
+    const draw = new Draw(`${at.key}:riddle`), q = this.q, id = `${room}_casket`;
     const pool = (this.riddles[difficulty] ?? []).filter(r => (this.answers[r.kind]?.length ?? 0) >= 4);
     if (!pool.length) { return []; }
     const riddle = draw.pick(pool), wrong = draw.shuffle(this.answers[riddle.kind]!
@@ -112,15 +114,15 @@ export class DeepRooms {
   // of one barrow: the play-structure investigation's PT-15): the author's, in data/generation/deep/hoards.json.
   static readonly hoards = table.hoards as [string, string][];
   // Or a band's, with its own ways of lying (DeepCarried), drawn by its own key.
-  static coins(room: string, coin: number, own?: { id: string; key: string; pairs: [string, string][] }): string[] {
+  static coins(room: string, coin: number, own?: { id?: string; key: string; pairs?: [string, string][] }): string[] {
     const [lying, gathered] = new Draw(own ? `${own.key}:coins` : `${room}:coins`).pick(own?.pairs ?? this.hoards);
     return this.section('coins', { id: own?.id ?? `${room}_coins`, room, lying, gathered, coin: String(coin),
       count: String(Counted.words[coin] ?? coin) });
   }
   // What the earlier party left at their camp, of what a company carries against the worst (hoards.json#left).
   static readonly kept = table.left;
-  private static left(room: string): string[] {
-    const draw = new Draw(`${room}:left`), stocks = world.shops as unknown as Record<string, { stock: [string, number][] }>;
+  private static left(room: string, key: string): string[] {
+    const draw = new Draw(`${key}:left`), stocks = world.shops as unknown as Record<string, { stock: [string, number][] }>;
     const kinds = this.kept.flatMap((kind, n) => {
       const pool = stocks[kind]?.stock ?? [];
       return pool.length && (n === 0 || draw.next() < 0.5) ? [draw.pick(pool)[0]] : [];
