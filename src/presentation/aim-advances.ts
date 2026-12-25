@@ -93,8 +93,10 @@ export class AimAdvances {
   }
   // Or an act, no way, that takes the company into a place the aim names from out of it: the sergeant asked to let them
   // up on the leads, where the three they would bury hang. At the foot of his stair, its door locked, the gold had gone
-  // off along the bridge and back (OR-11106).
+  // off along the bridge and back (OR-11106). Never one that may fail or hurt: the drain swum past Kell is the
+  // company's own to choose.
   private static takes(campaign: CampaignView, action: Operator, about: ReadonlySet<string>, actor: string): boolean {
+    if (action.resolve) { return false; }
     const to = action.success.flatMap(c => (c.kind === 'assert' && c.call.name === 'at' && c.call.args[0] === actor
       ? [c.call.args[1]!] : []));
     if (!to.length) { return false; }

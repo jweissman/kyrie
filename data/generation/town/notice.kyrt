@@ -168,7 +168,7 @@
   // flag nobody in the town believes in, and its aim said for fifty moves that the way was not known (OR-11106).
   // Asked before then, the keeper says so, and where there is other work.
   Rule {j}_post when been(party, {ledge}) and not {t}_posted({j}) { Assert {t}_posted({j}). }
-  Topic {t}_sealed_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not been(actor, {ledge}) and not {t}_co_shirked(actor) {
+  Topic {t}_sealed_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not been(actor, {ledge}) and not {t}_co_shirked(actor) once {
     Says "'None. The way down into {site} is lost,' says {{keeper}}. 'There's other work on the well-post.'".
   }
 --- next
