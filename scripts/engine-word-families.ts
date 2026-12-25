@@ -156,6 +156,8 @@ export class EngineWordFamilies {
     ['src/ui/intentions.ts', /includes\(' '\)/, 'shaping'],
     ['src/ui/scene-kinds.ts', /k\.words\.includes/, 'catalog-words'],
     ['src/ui/told-apart.ts', /the\|an\?\|one/, 'articles'],
+    ['src/ui/told-apart.ts', /startsWith\('T'\)/, 'articles'],
+    ['src/ui/told-apart.ts', /startsWith\('of '\)/, 'agreement'],
     ['src/ui/scenery.ts', /words\.indexOf/, 'catalog-words'],
     ['src/campaign/anchoring.ts', /ModuleWriter\.call|KeptPredicates/, 'world-query'],
     ['src/campaign/arriving-beside.ts', /this\.there/, 'world-query'],
