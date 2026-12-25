@@ -778,8 +778,20 @@ Feature: Dungeons and sites
       | split from OR-11186, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403;
       asks/2026-12-24-arch-review-leverage.md)
     Status: open (24 Dec): DeepSites.plan gives the plan alone, and DeepSites.lines takes it. What still wants the
-      rooms' lines is the assembling of the country's files (RegionUndertown.catacombs, RegionWriter.files), which
-      sets them among the town's
+      rooms' lines is the assembling of the country's files (RegionUndertown.catacombs, RegionWriter.files). **Read 25
+      December, s0 with the second level and all below left out:** 296 KB of the deep's 644, 338 of 13,386 entities,
+      168 of 1,185 rules; no start or turn shorter than the readings differ among themselves (half a second of six, the
+      machine busy). It pays once a dungeon has many more levels. What ties the town to them: 124 declarations outside
+      the levels name something on them (a tally rule for each band, OR-11180; the jobs; the overdue hand; the brother
+      of whoever waits at the stair)
     How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
       measures (OR-8490) say whether it is worth its cost
+    When: M22-beta, World
+
+  @OR-11180 @P3 @requirement
+  Scenario: One rule keeps the tally of every band of a dungeon
+    Wanted: The town's tally writes a rule for each band of its dungeon (42 on s0, 60 on s4: notice.kyrt's band), and
+      the hail of the overdue another. Acceptance: what a band is worth is a fact said of it, where it is placed, and
+      one rule reads it; ten seeds pay what they pay now | OR-11174's reading, 25 December
+    Status: open (25 Dec)
     When: M22-beta, World
