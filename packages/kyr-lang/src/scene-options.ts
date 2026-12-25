@@ -302,7 +302,7 @@ export class SceneOptions {
       if (b.kind === 'speech') {
         const by = at.names.person(b.speaker);
         if (!by && at.who === 'party') { throw new Error(`${at.file}:${b.line}: ${b.speaker} is no one the cast names`); }
-        // Who says it as its author wrote it (`FINNAN (says Finnan). …`), where a page would not show whose words they are.
+        // Who says it as its author wrote it (`FINNAN (says Finnan). …`): a page may not show whose words they are.
         const tag = b.parentheticals.find(p => SceneVoice.tagged.test(p)), words = SceneTold.yours(b.words);
         lines.push({ text: tag ? SceneVoice.said(words, SceneTold.yours(tag), []) : `'${words}'`, ...by ? { by } : {} },
           ...b.directions.map(text => ({ text })));

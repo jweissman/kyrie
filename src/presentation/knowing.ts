@@ -166,6 +166,12 @@ export class Knowing {
   // What a telling would move whoever hears it to do, as the company could foresee it (see Telling: CL-31).
   moved(action: Operator): Moved | undefined { return Telling.moved(this.world, action, this); }
   sways(action: Operator): boolean { return !!this.moved(action); }
+  // News an act brings whoever it is said to: something the company knows, that they are told and have not heard.
+  brings(action: Operator): boolean {
+    return this.world.relates('heardOf') && (action.success ?? []).some(c => c.kind === 'assert'
+      && c.call.name === 'heardOf' && c.call.args[0] === action.speaker && this.knows(c.call.args[1]!)
+      && !this.world.test(c.call));
+  }
   // Both, as the screen's grouping reads them (ChoiceGrouping: Choice.teaches, Choice.sways).
   get foresight(): { teaches: (a: Operator) => boolean; sways: (a: Operator) => boolean } {
     return { teaches: this.teaches.bind(this), sways: this.sways.bind(this) };
