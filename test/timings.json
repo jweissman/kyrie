@@ -2882,6 +2882,8 @@
     "test/small/condition-marks.test.ts": 690,
     "test/small/rule-stands.test.ts": 3700,
     "test/small/warned-comes-on.test.ts": 2300,
-    "test/small/four-seats.test.ts": 700
+    "test/small/four-seats.test.ts": 700,
+    "test/small/gone-contract.test.ts": 900,
+    "test/small/gone-off.test.ts": 900
   }
 }

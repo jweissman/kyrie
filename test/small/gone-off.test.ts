@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'bun:test';
+import { ToldConsequences } from '../../src/presentation/told-consequences';
+import { Tiny } from '../support/tiny';
+
+// Someone who goes off while the company waits is told of (GoneOff, OR-11382): the hour's waiting had said only that an
+// hour passed, and the page after it had nobody there.
+describe('whoever goes off while the company stays', () => {
+  const world = (rules: string, more = '') => Tiny.start(`
+    Place yard "The yard" is room.
+    Place barn "the barn" is room.
+    Passage door "the barn door" is door between yard and barn.
+    Company party "You" of 1 at yard.
+    Person kit "Kit" at yard { Role "a groom". Ancestry human. }
+    Person gault "Gault" at yard { Role "a farrier". Ancestry human. }
+    ${more}
+    ${rules}
+    Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+  const off = (who: string) => `Assert at(${who}, barn).`;
+  type World = Awaited<ReturnType<typeof world>>;
+  const told = (t: World) => ToldConsequences.of(t.campaign, t.campaign.history.at(-1)!).map(l => l.text);
+  it('is told in one sentence, however many go, and once', async () => {
+    const t = await world(`Rule leave when watch(clock) >= 1 and at(kit, yard) { ${off('kit')} ${off('gault')} }`);
+    await t.play('Wait a while');
+    expect(told(t)).toEqual([expect.stringMatching(/^(Kit and Gault|Gault and Kit) go off\.$/)]);
+    await t.play('Wait a while');
+    expect(told(t)).toEqual([]);
+  }, 20000);
+  it('is said to go somewhere only where the company knows the place', async () => {
+    const t = await world(`Rule leave when watch(clock) >= 1 and at(kit, yard) { ${off('kit')} }`,
+      'Initially Assert been(party, barn).');
+    await t.play('Wait a while');
+    expect(told(t)).toEqual(['Kit goes off to the barn.']);
+  }, 20000);
+  it('is not told again where the world\'s own words say it', async () => {
+    const t = await world(`Rule leave when watch(clock) >= 1 and at(kit, yard) says "The groom takes the bay out." {
+      ${off('kit')} }`);
+    await t.play('Wait a while');
+    expect(told(t)).toEqual([]);
+    expect(t.campaign.history.at(-1)!.consequences?.map(c => [c.kind, c.handled])).toEqual([['gone-off', 'covered']]);
+  }, 20000);
+});

@@ -51,7 +51,7 @@ export class ReckonedContract {
   // another's forecast (the corpse-lights at the stair's foot, once its own dead were put down).
   private static act(place: string, command: string, band?: string): string {
     const heard = /^(go|draw_out)\((?:.*,)?([^,()]+)\)$/.exec(command);
-    return heard ? `act:${heard[1]}:${band ?? heard[2]}` : `act:${place}:${command}`;
+    return heard ? `act:${heard[1]}:${band ?? heard[2]}` : `act:${place}:${band ?? ''}:${command}`;
   }
   // The banner's "nothing more … is open" against the ways the page offers: none open into a room unvisited.
   static open(c: Campaign, screen: Screen): ToldBreach[] {

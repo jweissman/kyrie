@@ -1,6 +1,7 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { AimsConcluded, type Concluding } from './aims-concluded';
+import { GoneOff } from './gone-off';
 import { LedOut } from './led-out';
 import { PutBy } from './put-by';
 import { RegardConsequences } from './regard-consequences';
@@ -33,6 +34,8 @@ export class ActConsequences {
         ? this.covered(c, words) : c),
       ...this.behind(company, before, after).map(c => said.has(c.who) ? this.covered(c, words) : c),
       ...LedOut.of(company, before, after), ...PutBy.of(changes, members, after),
+      ...(combat.length ? [] : GoneOff.of(delta, company, before, after)).map(c => act.wrote?.includes('at')
+        ? this.covered(c, words) : c),
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
@@ -74,7 +77,7 @@ export class ActConsequences {
     perceptions: P[] | undefined, module: Module): void {
     if (!perceptions) { return; }
     event.perceptions = perceptions;
-    if (!event.consequences?.some(c => c.kind === 'joined' || c.kind === 'parted' || c.kind === 'opened')) { return; }
+    if (!event.consequences?.some(c => ['joined', 'parted', 'opened', 'gone-off'].includes(c.kind))) { return; }
     const heard = new Map(perceptions.map(p => [p.id.split('@')[0]!, p.id]));
     // Whoever a rule's words, heard, brought into the company or sent from it ("Usk stops at his own door"): told by
     // them. The rule that moved that one, not any that moves someone.
@@ -85,8 +88,8 @@ export class ActConsequences {
     const about = new Map((module.observations ?? []).filter(o => heard.has(o.id) && o.about)
       .map(o => [o.about!, heard.get(o.id)!]));
     event.consequences = event.consequences.map(c => {
-      if (c.kind === 'joined' || c.kind === 'parted') {
-        const by = ruled.find(r => r.at === !!c.place && (r.who === c.who
+      if (c.kind === 'joined' || c.kind === 'parted' || c.kind === 'gone-off') {
+        const by = ruled.find(r => r.at === (c.kind === 'gone-off' || !!c.place) && (r.who === c.who
           || (r.who.startsWith('?') && this.bound(r.id).includes(c.who))));
         return by ? this.covered(c, `rule:${by.id}`) : c;
       }

@@ -814,17 +814,11 @@ Feature: Testing instruments
     In: every press the specs make, watched
     Test: counts one fault once, whatever the world calls who it is of
 
-  @OR-11382 @P1 @requirement
   Scenario: Whoever or whatever was on the last page and is gone is accounted for in words
-    Wanted: At every press any spec makes: a person who was with the company or in the room, a thing told as found, an aim
-      followed, on the page before and not on the page after, is told of by the lines between, or is still where the page
-      can say. Of the four runs on the deployed site most failures were this one: Gilbert Thorne never spoken of again, a
-      small book found and then gone, the gold stopped with no word (DR-428)
-    Status: open (25 Dec): the telling's contract is held at every press (test/support/watched.ts) and read by value; it
-      has no check yet of what the page before had
-    How: beside ToldContract's own kinds, by the two pages' people, things and aim; summed first, a row for each kind of
-      loss found, and a gate only when a night's sum is none
-    When: M22-beta, Instruments
+    Spec: test/small/gone-contract.test.ts
+    In: whoever or whatever was on the last page
+    Test: is gone without a word where nothing told says so
+    Sources: OR-11382
 
   @OR-11283 @P2 @requirement
   Scenario: Coming back is told from wandering back

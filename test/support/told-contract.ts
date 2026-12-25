@@ -10,6 +10,7 @@ import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { Act, Screen } from '../../src/presentation/screen-types';
+import type { Glance } from '../../src/presentation/glance-types';
 import { Narrator, type ExchangeLine } from '../../src/presentation/narrator';
 import { Introduced } from '../../src/presentation/introduced';
 import type { CombatEvent } from '../../src/model';
@@ -26,6 +27,8 @@ import { BannerClaims } from './banner-claims';
 import { ToldTimes } from './told-times';
 import { CreatureDelta } from '../../src/record/creature-delta';
 import { LensWay } from './lens-way';
+import { GoldStops } from './gold-stops';
+import { GoneContract } from './gone-contract';
 import { ReckonedContract } from './reckoned-contract';
 import { ToldDrawn } from './told-drawn';
 import { CompanyContract } from './company-contract';
@@ -86,6 +89,8 @@ export class ToldContract {
   private readonly company = new CompanyContract();
   // And whoever held it then (OR-10876).
   private readonly capture = new CaptureContract();
+  // What the page before had (OR-11382).
+  private readonly gone = new GoneContract();
   private rows = new Map<string, Act>();
   // The events told so far, by their identity (ToldIdentity: inert, retold).
   readonly identity = new ToldIdentity();
@@ -97,7 +102,10 @@ export class ToldContract {
   static readonly note: ReadonlySet<string> = new Set(['quantity', 'ownedItem', 'memberOf', 'travelsWith', 'at',
     'fallen', 'dead', 'knows', 'learned']);
   // The rows the page offered before the act, by the grounded act each carries (Act.act) and the command it sends.
-  before(screen: Screen): void { this.rows = ToldContract.acts(screen); }
+  before(screen: Screen): void {
+    this.rows = ToldContract.acts(screen);
+    this.gone.before(screen);
+  }
   // One event of the turn: its telling's lines, the page after it, and the facts come into the journal with it, each
   // told by its note (noted).
   event(c: Campaign, event: CampaignEvent, told: { lines: readonly ExchangeLine[]; screen: Screen;
@@ -108,8 +116,8 @@ export class ToldContract {
       ...ToldIdentity.inert(event), ...this.identity.retold(c, event), ...ToldIdentity.unreached(c, event),
       ...ToldContract.wounds(event, lines), ...BlowContract.breaches(event)];
   }
-  after(c: Campaign, screen: Screen): ToldBreach[] {
-    const now = ToldContract.present(c, screen), was = this.standing;
+  after(c: Campaign, screen: Screen, glance = Narrator.leaf(c, screen).glance): ToldBreach[] {
+    const now = [...ToldContract.present(c, screen), ...GoldStops.breaches(c, screen, glance)], was = this.standing;
     this.standing = new Set(now.map(b => b.change));
     return now.filter(b => !was.has(b.change));
   }
@@ -118,6 +126,7 @@ export class ToldContract {
   // Come somewhere else, as the page tells it (moved): what the arrival's glance holds for a look is not drawn.
   turn(c: Campaign, at: { from: number; snapshot: PlayerSnapshot; screen: Screen }): ToldBreach[] {
     const known = new Set(at.snapshot.knowledge.map(k => k.id)), screen = at.screen;
+    const glance = Narrator.leaf(c, screen).glance;
     const noted = new Set(PlayerView.observe(c).knowledge.filter(k => !known.has(k.id)).map(k => k.id));
     const moved = !!at.snapshot.location && at.snapshot.location.id !== screen.place.id, all: ExchangeLine[] = [];
     return [...c.history.slice(at.from).flatMap((event, i) => {
@@ -133,8 +142,9 @@ export class ToldContract {
         ...BodyContract.breaches(c, event, lines),
         ...ToldContract.unrolled(c, event, { at: at.from + i, screen, feedback, lines })];
     }), ...this.company.turn(c, all, c.history.at(-1)?.action ?? ''),
-    ...this.capture.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen),
-    ...ToldContract.cared(c, screen),
+    ...this.capture.turn(c, all, c.history.at(-1)?.action ?? ''), ...this.after(c, screen, glance),
+    ...this.gone.turn(c, screen, all, c.history.slice(at.from).some(e => e.combat.length > 0)),
+    ...ToldContract.cared(c, glance),
     ...ToldYou.rows(c, screen).map(text => ({ kind: 'named' as const, act: c.history.at(-1)?.action ?? '',
       change: 'the one who plays, by name in a row', telling: [text] })),
     ...LensWay.breaches(c, { screen, snapshot: at.snapshot, now: ToldContract.acts(screen), moved }),
@@ -142,8 +152,8 @@ export class ToldContract {
     ...ReckonedContract.for(this).turn(c, screen), ...ToldDrawn.breaches(c, at)];
   }
   // The banner's care held to the world's (CareClaims, OR-10190): no bed or healer said unknown where one is here.
-  static cared(c: Campaign, screen: Screen): ToldBreach[] {
-    const said = BannerClaims.breaches(c, Narrator.leaf(c, screen).glance);
+  static cared(c: Campaign, glance?: Glance): ToldBreach[] {
+    const said = BannerClaims.breaches(c, glance);
     return said.map(change => ({ kind: 'false' as const, act: 'look', change, telling: [] }));
   }
   // The lines a leaf draws: its exchange's, but those its glance holds for a deliberate look (careful-reader-v3-4,
@@ -179,7 +189,8 @@ export class ToldContract {
       const after = Narrator.leaf(c, at.screen, { event, feedback, moved: false }).exchange?.lines ?? [];
       telling = [...opened, ...after.map(l => l.text)];
     }
-    return rolls.filter(r => !telling.some(t => t.includes(r)))
+    // As the page sets it: "thieves’ tools" is "thieves' tools" with its mark curled.
+    return rolls.filter(r => !telling.some(t => Typography.curl(t).includes(Typography.curl(r))))
       .map(r => ({ kind: 'untold' as const, act: event.action, change: `a roll made, not drawn: ${r}`, telling }));
   }
   // Each fighter's last blow told in this part of the command (after the fights told before it: its prelude's), against
@@ -298,23 +309,12 @@ export class ToldContract {
     const ours = new Set([company, ...this.with(w, company)]);
     for (const p of [...screen.people, ...screen.things]) {
       const at = w.relates('at') ? w.one('at', p.id) : undefined;
-      if (at && at !== here && !ours.has(p.id) && !this.within(w, at, here)) {
+      if (at && at !== here && !ours.has(p.id) && !this.within(w, at, here) && !this.guards(w, p.id, here)) {
         out.push([`${p.id} said here at ${here}; the world has it at ${at}`, p.name]);
       }
       // Dead in the world is no body of theirs standing: drawn dead or down, never standing.
       if (p.kind === 'person' && !p.state && this.dead(w, p.id)) {
         out.push([`${p.id} drawn standing; the world has no body of theirs standing (dead)`, p.name]);
-      }
-    }
-    // An aim that leads elsewhere, where no way out of here is open: the gold stops without a word
-    // (careful-reader-v3-4, P94-P99: dropped back in the pit, the bolt shot, the yard's aims stood with no way there).
-    // Held: every way out shut, none with an act to try it (forced, climbed), and no one there warning the company
-    // off or engaging it (a threat is a frontier the page says, fought or fled).
-    const held = !screen.warned && !screen.engaged && screen.exits.length > 0
-      && screen.exits.every(e => !!e.blocked && !e.acts.length);
-    for (const a of held ? screen.aims ?? [] : []) {
-      if (!a.own && a.places?.length && !a.places.includes(here)) {
-        out.push([`an aim toward ${a.places.join(', ')}, no way out of ${here} open`, a.text]);
       }
     }
     for (const m of screen.party) {
@@ -341,13 +341,24 @@ export class ToldContract {
     return false;
   }
 
+  // Whoever holds a way is met from either end of it, wherever the world has them (Presence.guarding).
+  private static guards(w: World, id: string, here: string): boolean {
+    return w.relates('guards') && w.relates('connects') && w.related('guards', id)
+      .some(g => w.related('connects', g.args[1]!).some(r => r.args[1] === here));
+  }
+
   // What the row taken promised, against what its act did: its thing, its cost, and the fight it began.
   private lies(c: Campaign, event: CampaignEvent, lines: readonly ExchangeLine[]): ToldBreach[] {
     const row = this.rows.get(event.action), out: string[] = [], label = row?.label ?? event.action;
     if (event.result === 'success') {
       out.push(...ToldContract.resolved(c, event).map(change => `${label}: ${change}`));
       const moved = ToldContract.purse(c, event);
-      if (row?.costs && -moved !== row.costs) { out.push(`${label}: said to cost ${row.costs}, the purse moved ${moved}`); }
+      // (A rule of the world that spoke in the same moment may have moved it too: Hobday's ten coins gone at sunset,
+      // the elk's own price. The count told is held to the purse by BodyContract.)
+      const besides = event.perceptions?.some(p => p.kind === 'event');
+      if (row?.costs && -moved !== row.costs && !besides) {
+        out.push(`${label}: said to cost ${row.costs}, the purse moved ${moved}`);
+      }
     }
     if (event.combat.some(e => e.type === 'initiative') && !this.fight) {
       this.fight = { act: event.action, label, ...row?.reckoned ? { reckoned: row.reckoned } : {}, fell: false,

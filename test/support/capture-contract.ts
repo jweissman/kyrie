@@ -9,7 +9,8 @@ import type { ToldBreach } from './told-contract';
 // or a line drawn says what it was left; and a line that says its things were taken is true of them.
 export class CaptureContract {
   private static readonly things = '\\b[^.!?]*\\b(?:gear|purse|arms|everything|all you|boots|bow|blade|coat|silver)\\b';
-  private static readonly taking = new RegExp(`\\b(?:took|takes?|taken|strip\\w*|search\\w*)${this.things}`, 'i');
+  // ("The Weights take you by the arms" takes the company, and nothing of its.)
+  private static readonly taking = new RegExp(`\\b(?:took|takes?|taken|strip\\w*|search\\w*)(?! (?:you|them) by )${this.things}`, 'i');
   private static readonly left = new RegExp(`\\b(?:left|leaves?|missed|keep|let you)${this.things}`, 'i');
   private was?: { held: ReadonlySet<string>; has: number };
   turn(c: Campaign, told: readonly ExchangeLine[], act: string): ToldBreach[] {
