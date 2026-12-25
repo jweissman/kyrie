@@ -3,7 +3,7 @@ Module pellam "The Liberty of the Ice" {
   Discovery quarle_needs "Mr. Quarle needs men to cut and pack ice for his Perpetual Frost Company, and nobody will cut ice in a frost.".
   Discovery harker_shares "Master Harker has taken two hundred shares in Mr. Quarle's Perpetual Frost Company, on credit, against the price of fleece at the thaw.".
   Kind share_kind "a share in the Perpetual Frost Company" is gear worth 0 weighing 0 described "An engraved certificate, very handsome: THE PERPETUAL FROST COMPANY, ONE SHARE, with a picture of the Lisk frozen under a smiling sun, and Ambrose Quarle's signature, which is larger than the sun.".
-  Item share "a share in the Perpetual Frost Company" is share_kind at limbo.
+  Item share is share_kind at limbo.
   Action expose_frost "Explain to the Exchange, before Mr. Quarle, why a tub on the ice is not a river" at exchange_floor before quarle {
     Requires knows(actor, quarle_needs) and not frostCrashed(lisk) and not exposeTried(actor).
     Time 2.

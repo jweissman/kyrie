@@ -29,18 +29,18 @@ Module hollins "Behind the Wainscot" {
   Discovery position_heard "Mrs Pyecroft will pay a ratcatcher two crowns a day and twopence a tail to clear the pantry and the skirtings of Hollins, and more to know where the vermin nest. The Lady hears them in the walls at night, and is afraid it is her mind.".
   Kind trap_kind "a pair of spring-traps" is gear worth 1 weighing 2 described "Two iron spring-traps with toothed jaws, rat-sized, which is to say big enough to break a man's hand. Mrs Pyecroft's, out of a carton from a town ironmonger.".
   Kind arsenic_kind "a tin of arsenic paste" is gear worth 1 weighing 0 described "A flat tin of grey paste that smells of almonds and lard, with a skull scratched on the lid by somebody conscientious.".
-  Item rat_traps "a pair of spring-traps" is trap_kind at nowhere.
-  Item arsenic "a tin of arsenic paste" is arsenic_kind at nowhere.
+  Item rat_traps is trap_kind at nowhere.
+  Item arsenic is arsenic_kind at nowhere.
   Kind tail_kind "a string of rat-tails" is gear worth 1 weighing 0 described "A dozen rat-tails threaded on a string by their roots, like a bunch of grey dried grass.".
   Kind pin_spear_kind "a giant's pin, for a spear" like spear described "A steel dressmaker's pin out of Hollins, filed to a new point and bound with leather at the head end for a grip: eight feet of the best steel in the hills.".
   Discovery tails_trade "Hob Ludd sells old rat-tails by the string, one coin each, to every ratcatcher paid by the tail; some strings have been sold six times.".
   Discovery coal_hole_known "Round the north side of Hollins, in the kitchen garden, the old coal-hole goes down into the cellars: a way in that the Post does not see.".
   Discovery sovereign_wanted "Hob Ludd will give thirty coin for one gold Whitbread sovereign out of the Lady's purse, which he supposes lies on her bedside table.".
   Kind sovereign_kind "a Whitbread sovereign" is treasure worth 30 weighing 6 described "A gold coin a foot across and as thick as a finger, with a bearded giant in profile on one face and on the other a tower on a hill and the words HOLLINS · WHITBREAD. It is the heaviest single thing you have ever picked up that was not a stone.".
-  Item sovereign "a Whitbread sovereign" is sovereign_kind in lady_purse.
+  Item sovereign is sovereign_kind in lady_purse.
   Relation sovereignSold(group).
   Kind sulphur_kind "the sulphur candles" is gear worth 2 weighing 1 described "Three fat candles of yellow sulphur, stamped with a skull, for smoking out a cellar. Lit in a shut house the smoke goes down, not up, and fills whatever is low.".
-  Item sulphur_stock "the sulphur candles" is sulphur_kind at nowhere.
+  Item sulphur_stock is sulphur_kind at nowhere.
   Relation sulphurBought(group). Relation arkleRefuses(group).
   Discovery sulphur_seen "Widow Arkle in Bootscrape keeps three sulphur candles for smoking out cellars: lit in a shut house, they kill everything low.".
   Discovery will_needs "Mr Salcombe says a will must be in the Lady's hand or one she owns, witnessed by two who do not inherit, and lodged with him; and the house's deed should lie with it, or the Hollins Stone Concern will dispute it. He would come into the house to witness it.".

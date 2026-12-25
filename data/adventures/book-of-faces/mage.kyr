@@ -198,7 +198,7 @@ Module ombra "The Book of Faces" {
     On discuss { Give mg_treatise to actor. Assert mg_margin_given(actor). }
   }
   Kind mg_treatise_kind "Thole's marginal treatise" is gear worth 0 weighing 1 granting lore described "A copy of Dr Thole's On the Held Shape in his own hand, with a margin as wide as the text and the margin in a second ink: the corrections of a man who has been wrong for forty years, in detail, and has enjoyed it.".
-  Item mg_treatise "Thole's marginal treatise" is mg_treatise_kind at offstage.
+  Item mg_treatise is mg_treatise_kind at offstage.
   Action mg_study_margin(actor: group, reader: member, site: place) "Have {reader} read Thole's corrections through, and be corrected" {
     Requires able(actor) and memberOf(reader, actor) and awake(reader) and holding(actor, mg_treatise_kind) and not mg_studied(actor) and at(actor, site) and not benighted(actor).
     Time 12.

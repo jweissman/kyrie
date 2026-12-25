@@ -48,16 +48,16 @@ Module seat_news "Word from Dun Rì" {
     described "{crown_headline} The first incursion has been turned back, not the whole war: {ri_succession_united}".
   Kind loss_print "the divided-city issue of the Evening Tattle" is document
     described "{loss_headline} A bulletin from the Guild confirms: {ri_succession_fractured}".
-  Item vacancy_issue "the vacancy issue of the Evening Tattle" is vacancy_print nowhere.
-  Item letters_issue "the letters issue of the Evening Tattle" is letters_print nowhere.
-  Item ashes_issue "the ashes issue of the Evening Tattle" is ashes_print nowhere.
-  Item gathering_issue "the supper issue of the Evening Tattle" is gathering_print nowhere.
-  Item siege_issue "the siege issue of the Evening Tattle" is siege_print nowhere.
-  Item shelter_issue "the open-gate issue of the Evening Tattle" is shelter_print nowhere.
-  Item barred_issue "the closed-gate issue of the Evening Tattle" is barred_print nowhere.
-  Item compact_issue "the temporary-command issue of the Evening Tattle" is compact_print nowhere.
-  Item crown_issue "the coronation issue of the Evening Tattle" is crown_print nowhere.
-  Item loss_issue "the divided-city issue of the Evening Tattle" is loss_print nowhere.
+  Item vacancy_issue is vacancy_print nowhere.
+  Item letters_issue is letters_print nowhere.
+  Item ashes_issue is ashes_print nowhere.
+  Item gathering_issue is gathering_print nowhere.
+  Item siege_issue is siege_print nowhere.
+  Item shelter_issue is shelter_print nowhere.
+  Item barred_issue is barred_print nowhere.
+  Item compact_issue is compact_print nowhere.
+  Item crown_issue is crown_print nowhere.
+  Item loss_issue is loss_print nowhere.
 
   Initially Assert edition(vacancy_issue, ri_succession_open).
   Initially Assert edition(letters_issue, ri_evidence_kept).

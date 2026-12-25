@@ -448,7 +448,7 @@ Module ombra "The Book of Faces" {
     Says "She goes into the back and comes out with something wrapped in a cloth, and puts it in your hand. 'It was a physician's,' she says. 'It is no use to a Saint, and I would rather it were somebody's than nobody's.' It is a pestle, worn thin on one side by a right hand, and under the green a physician's seal. 'I am not giving it. You will say you found it.'".
     On discuss { Give dr_pestle to actor. }
   }
-  Item dr_pestle "the Saint's pestle" is dr_pestle_kind at offstage.
+  Item dr_pestle is dr_pestle_kind at offstage.
   Milestone dr_m_soup "kept the Anonymous Saint's pot full to the Drawing" worth 50 when roundDone(party, r_soup).
   Milestone dr_m_nobody "made Sister Nobody sit down, or laugh, once" worth 25 when dr_nobody_moved(party).
   // ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════

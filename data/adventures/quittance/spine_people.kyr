@@ -11,7 +11,7 @@ Module quittance "Quittance" {
     Says "'There,' says Ottoline, and opens a drawer, and writes. 'Twenty coin on account, a writ you can show to anyone in a blue coat, and my father's undying indifference.' She blots it. 'I should say that it makes you the Phoenix's. People in the Wards will notice. I haven't thought of a way to stop them.'".
     On discuss { Assert employed(actor). Give writ_item to actor. Increase quantity(actor, gold) by 20. Increase regard(phoenix) by 1. Increase ottolineTrust(ottoline) by 1. }
   }
-  Item writ_item "a writ of the Phoenix" is phoenix_writ at nowhere.
+  Item writ_item is phoenix_writ at nowhere.
   Topic ottoline_father with ottoline "Ask Ottoline about her father" when ottolineTrust(ottoline) >= 1 once {
     Says "'He is the most honest man I know,' says Ottoline. 'I mean that as an accusation. He has never in his life told a lie, which is why nobody has ever caught him in anything.' She laughs, and stops. 'My mother died in a fire. Mark Street. Nobody's allowed to say her name at the Phoenix, which I think is a kind of mourning.'".
     On discuss { Increase ottolineTrust(ottoline) by 1. }

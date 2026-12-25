@@ -52,7 +52,7 @@ Module ombra "The Book of Faces" {
   // by being seen (insight: no one has looked at his hands in thirty years), or by freeing the bell (a rope, a ladder,
   // two arms: no charm at all). Each way leaves him thinking something different of the guest.
   Kind mo_cord_kind "a guest-cord of the Bare Brothers" is gear worth 0 weighing 0 described "A length of undyed rope the width of a finger, knotted nine times: one knot for each of the Quiets, tied loose, to be tightened by whoever has kept it. It is warm from a man's hand. It is the only thing the Brothers own that they were willing to give away.".
-  Item mo_cord "a guest-cord of the Bare Brothers" is mo_cord_kind at offstage.
+  Item mo_cord is mo_cord_kind at offstage.
   Topic mo_amery_masked with amery "Speak to Brother Amery" when masked(actor) and publicHours() {
     Says "The Brother turns, and looks at the mask, and then very carefully at the wall behind it. 'The Brothers do not speak to masks,' he says, to the wall, 'and masks do not speak to the Brothers. It is the single article on which the Order and the city have agreed in three hundred years.' He goes back to the broom. 'I should take it as a kindness, if you would take it off before you come again. I do not say it to be answered.'".
   }

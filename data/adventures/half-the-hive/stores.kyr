@@ -21,7 +21,7 @@ Module hume "Half the Hive" {
     Says "'In the Capped Gallery. In the night. He went up to see to old Mother Rook's seal, which was weeping, and he didn't come down, and they found him in the morning by the wall, sitting, with his face,' she says, and stops. 'Slack. Like a child's, asleep. Except his eyes were open.' She turns her mourning band round on her wrist. 'And the cells beside him, the honey cells under the seals, empty. Licked out. The keepers say his heart. Sixty-one, and up and down that stair forty times a day, and his heart.' She reaches into her apron and holds something out on her palm. 'This was by his hand. It isn't his. I don't know what it is.'".
     On discuss { Give agnes_phial to actor. Assert knows(actor, phial_found). }
   }
-  Item agnes_phial "a little phial Agnes found" is found_phial at limbo.
+  Item agnes_phial is found_phial at limbo.
   Discovery phial_found "By Tobit Mellor's body in the Capped Gallery, Agnes found a little empty phial that smells of the Comb, not quite.".
   Topic agnes_watch with agnes "Ask Agnes about the dark watch" when not keptWatch(actor) once {
     Says "'The night before you're capped, someone sits with you. In the Gallery, in the dark, no light, because there's no flame among the Capped: one candle up there and four hundred years of us go up like a hayrick.' She looks at her hands. 'Tomorrow they cap him, or the day after, whenever I've sat. I can't sit alone; it's not done. And nobody'll sit with me.' Her mouth goes thin. 'They say there's something up there since he died. Something in the dark that smells of the Mother. Children's talk.' She looks at you. 'You're not a child.'".
@@ -49,7 +49,7 @@ Module hume "Half the Hive" {
     Says "'Tobit.' Eben puts down his blade. 'I can do Tobit. I've done him on the Stair: fourth turn, with the sealing-iron.' He takes your cake of wax and warms it in his hands. 'Give me an hour.' It is less than an hour. When he gives it to you it is still warm.".
     On discuss { Spend wax_cake from actor. Give tobit_figure to actor. }
   }
-  Item tobit_figure "a wax likeness of Tobit Mellor" is tobit_likeness at limbo.
+  Item tobit_figure is tobit_likeness at limbo.
   // The watch: Agnes goes up at ten on the night agreed, and sits till first light.
   Rule agnes_to_gallery when watchAgreed(agnes) and not keptWatch(party) and (hour(clock) >= 22 or hour(clock) < 5) and not at(agnes, capped_gallery) and not leavingBegun() { Assert at(agnes, capped_gallery). }
   Action sit_watch(actor: group, site: place) "Sit down beside Agnes in the dark, and keep the watch" {
@@ -110,7 +110,7 @@ Module hume "Half the Hive" {
     Result "You unfold the paper by feel, and the smell of bananas comes up sharp in the dark, and you lean toward the sucking sound and reach, slowly, slowly, and your fingers meet fur: thick, soft, warm, the size of a dog's back. You draw the sting down it. For a heartbeat nothing. Then every Sister on every wall of the Gallery goes up at once with a roar like a furnace door opened, and the dark is full of wings, and something squeals and squeals and squeals in the middle of it, and the squealing stops. When the grey comes at the arch there is a wing on the floor, brown as a dead leaf, with a pale eye on it, and nothing else.".
     Otherwise "Your fingers find fur, and it feels them: the sucking stops, there is a dry rattle of wings, and something squeals in your face.".
   }
-  Item moth_wing "a death's-head moth's wing" is deathshead_wing at limbo.
+  Item moth_wing is deathshead_wing at limbo.
   Action keep_still(actor: group, site: place) "Keep still in the dark, and let it pass" {
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, capped_gallery) and at(deathshead, capped_gallery) and peaceable(deathshead) and not mothPassed(actor).
     Time 6.

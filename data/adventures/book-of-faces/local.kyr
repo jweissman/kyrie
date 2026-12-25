@@ -109,7 +109,7 @@ Module ombra "The Book of Faces" {
   Kind lc_founders_kind "a Founders' umbrella" is gear worth 9 weighing 2 described "Double-oiled, ribbed with a clove-hitch whipped three times at the third rib, and sold under a board that says only OSTLER & PENHALLOW. It is the best umbrella in Ombra, and it was made by two people who could not stand one another, which is the best reason for anything.".
   Item lc_umb_o "an umbrella from Ostler's" is lc_umbrella_kind at offstage.
   Item lc_umb_p "an umbrella from Penhallow's" is lc_umbrella_kind at offstage.
-  Item lc_umb_f "a Founders' umbrella" is lc_founders_kind at offstage.
+  Item lc_umb_f is lc_founders_kind at offstage.
   Item lc_umb_w "the wedding umbrella" is lc_founders_kind at offstage.
   // ── Maud Orrell ───────────────────────────────────────────────────────────────────────────────────────────────────
   Person ostler "Maud Orrell" at ostler_shop {
@@ -411,7 +411,7 @@ Module ombra "The Book of Faces" {
   Kind lc_magpie_kind "Sweet's Magpie" is gear worth 0 weighing 1 described "A tallyman's domino of black and white lacquer, worn at the cheek where a thousand sums have been laid against it; the tally-marks are scratched very small inside the brow, where nobody sees them, so that the wearer can find them with a thumb.".
   Kind lc_newmagpie_kind "a new Magpie" is gear worth 8 weighing 1 described "A tallyman's domino, black and white, from the Annex's own stock, signed for three times. It has not been worn. It does not sit like a face yet, and the lacquer smells of a shop.".
   Item lc_magpie_old "Sweet's Magpie" is lc_magpie_kind at offstage owned by lc_gudge.
-  Item lc_magpie_new "a new Magpie" is lc_newmagpie_kind at offstage.
+  Item lc_magpie_new is lc_newmagpie_kind at offstage.
   Person sweet "Barnaby Sweet" at coffee_room {
     Role "a tallyman of the Exchange". Ancestry human. Peaceable. Pronouns he. Manner jovial.
     Known as "a lanky tallyman in the Magpie with one hand always at his cheek" when publicHours() and not knows(party, lc_sweet_face) and not lcSweetBareNow().
@@ -619,7 +619,7 @@ Module ombra "The Book of Faces" {
   Discovery lc_custody_known "A thing a Bare has read under the Warrant is kept for the Hearing of the Unseen, and the Warden may not Inspect it before that: so the Warrant can be asked to hold a book that a Warden has called for.".
   Discovery lc_ledger_nf "In the Book of Hands there is a page headed N. F., in a clerk's careful hand, that sets down, item by item, what the Lock-tax takes; the only client of Lyle's who writes about it, and the one the Warden's man is looking for.".
   Kind lc_hands_kind "the Book of Hands" is gear worth 0 weighing 3 described "A ledger bound in sailcloth gone black at the edges with thumbs, four hundred clients deep, the spine mended with a stitch that is not a clerk's. It is ruled in columns: NAME, DAY, WHAT WAS SAID, WHAT WAS PAID. It is the heaviest thing in the arcade, and the only one that is not for sale.".
-  Item lc_hands "the Book of Hands" is lc_hands_kind at lc_booth owned by lamb.
+  Item lc_hands is lc_hands_kind at lc_booth owned by lamb.
   Person lamb "Hester Lyle" at arcade {
     Role "letter-writer, of the arcade". Ancestry human. Peaceable. Pronouns she. Manner acerbic.
     Known as "a tall woman in the Crow's domino with ink to the wrist" when publicHours() and not knows(party, lc_lamb_face).

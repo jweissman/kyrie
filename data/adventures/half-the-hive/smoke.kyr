@@ -55,7 +55,7 @@ Module hume "Half the Hive" {
     Says "'A fifth.' He does not lower his voice. 'Of the lowland price. Which sounds hard, I grant you, but consider: if I did not buy it, it would sit in the Comb till the stayers took it for nothing. A fifth of something is better than all of nothing.' He taps the boy's slate. 'And the Company has carriage to pay, and the risk, and my wage. I am not a bad man,' he says, as if you had asked. 'I am a price. Somebody has to be.'".
   }
   Relation drewesPaid(group). Relation drewesCheated(group).
-  Item drewe_candles "a bundle of fluted Brow candles" is fine_candles at limbo.
+  Item drewe_candles is fine_candles at limbo.
   Action buy_drewes_cheap(actor: group, site: place) "Buy the Drewes' candles at the Leavers' price, two coin" {
     Speaker drewes.
     Requires at(actor, site) and able(actor) and at(actor, leavers_yard) and at(drewes, leavers_yard) and quantity(actor, gold) >= 2 and not drewesPaid(actor) and not drewesCheated(actor) and not leavingBegun().

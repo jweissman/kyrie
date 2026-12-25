@@ -34,8 +34,8 @@ Module hollins "Behind the Wainscot" {
     On success { Give real_tails to actor. }
     Result "It is not pleasant work, and you do it properly, a dozen tails on a string, the way Mrs Pyecroft will want them.".
   }
-  Item real_tails "a string of rat-tails" is tail_kind at nowhere.
-  Item paid_honey "a pot of Whitbread honey" is hollins_honey_kind at nowhere.
+  Item real_tails is tail_kind at nowhere.
+  Item paid_honey is hollins_honey_kind at nowhere.
   Relation haspFriend(group).
   // Mrs Pyecroft sets her trap on the run into the back pantry at seven on the second morning. Wat goes in before light.
   Relation watDead(group). Relation pyeSuspects(group).

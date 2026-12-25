@@ -15,8 +15,8 @@ Module quittance "Quittance" {
   Discovery fg_forger "The plates are cast by Ma Gedge, in the back-shop in Dyers' Alley, who was die-sinker to the Phoenix itself for thirty-one years.".
   Discovery fg_hunter_known "A man called Dabney is hunting the founder of the false plates, and he is nearer than the founder knows.".
   Kind fg_plate_kind "a plate of Ma Gedge's" is treasure worth 2 weighing 0 described "A gilt bird on an iron backing with a nail-hole at each corner, correct to the last feather. It is not quite round. It looks, you think, very slightly more tired than the real ones.".
-  Item fg_plate "a plate of Ma Gedge's" is fg_plate_kind at nowhere.
-  Item fg_writ "a writ of the Lamprey & River Office, not quite" is forged_writ at nowhere.
+  Item fg_plate is fg_plate_kind at nowhere.
+  Item fg_writ is forged_writ at nowhere.
   Thing fg_dies "the master dies" at gedge_back {
     State fg_dies_out "On the bench, wrapped in a chamois, lie three master dies, bird, fish and hand, each the size of a child's palm. They are the best-made things in Quittance.".
     State fg_dies_hidden "The bench is bare except for a tin of rivets and a half-made door-knocker, in the shape of a hand.".

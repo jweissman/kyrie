@@ -16,7 +16,7 @@ Module hollins "Behind the Wainscot" {
     opening when annetHelps(annet) or eelGone(eel) "The way to the vault is across the cistern: forty yards of black water with something in it, and the steps on the far side going up to an iron door.".
   Relation catmintCarried(group).
   Kind catmint_kind "an armful of catmint" is gear worth 0 weighing 1 described "An armful of grey-green catmint out of the kitchen garden, bruised, smelling sharp and minty; to a cat, irresistible.".
-  Item catmint "an armful of catmint" is catmint_kind at nowhere.
+  Item catmint is catmint_kind at nowhere.
   Action gather_catmint "Gather an armful of catmint" at kitchen_garden {
     Requires not carries(actor, catmint).
     On success { Give catmint to actor. }
@@ -40,7 +40,7 @@ Module hollins "Behind the Wainscot" {
     Otherwise "Twenty yards along, the ledge crumbles under your heel and you go in, into water so cold it stops your breath; and before you can get it back, something white comes up out of the dark below you.".
   }
   Kind deed_kind "the deed of Hollins" is gear worth 0 weighing 4 described "A roll of parchment as thick as a man and as long as two, tied with a ribbon the colour of old blood, sealed with the arms of the Whitbreads: a tower on a hill. Spread out, it would cover a floor. CONVEYANCE OF THE HOUSE AND LANDS OF HOLLINS, in letters you can read from across a room.".
-  Item deed "the deed of Hollins" is deed_kind in strongbox.
+  Item deed is deed_kind in strongbox.
   Kind mama_letter_kind "Lady Agathe's letter" is gear worth 0 weighing 3 described "A giant's letter, folded, never sealed, the paper as brown as a leaf, and on the outside in a fine tall hand: For Ermengarde. Not to be sent. To be found.".
   Item mama_letter "Lady Agathe's letter" is mama_letter_kind in strongbox.
   Relation deedTaken(group).

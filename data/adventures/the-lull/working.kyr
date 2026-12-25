@@ -26,7 +26,7 @@ Module lull "The Lull" {
   Objective obj_working when knows(party, working_day_plan) and not workingOver(lull_country) toward mill_bridge "On the Working Day the Weekday Club will mend the Shift Bridge for wages, from dawn to dusk, to break the Hallowing; at the Watching the town will see what holds.".
   // The wages, from Haskett.
   Kind purse_kind "a purse of Haskett's wages" is gear worth 30 weighing 0 described "A heavy leather purse with M.H. stamped on it: thirty coin, for the wages of the Working Day.".
-  Item wages "a purse of Haskett's wages" is purse_kind at limbo.
+  Item wages is purse_kind at limbo.
   Relation wagesGiven(group). Relation clubPaid(group). Relation corinRefusesWages(group).
   Topic haskett_wages with haskett "Tell Mercer Haskett that Corin Lindsell wants wages for a Working Day in the Lull" when knows(actor, working_day_plan) and not wagesGiven(haskett) once {
     Says "Haskett is quite still. Then he gets up and shuts the loft door. 'A day's wage-work,' he says. 'In the Lull. In public.' He goes to the strongbox under the desk and counts thirty coin into a purse without, you think, entirely meaning to. 'Thirty. Wages for a day for twenty hands, Lull rates, which is to say whatever I like.' He gives it to you, and then five more, separately. 'And that's for carrying it. If it holds, I'll want first refusal on every loom in the valley.' He shakes your hand too hard. 'If it ravels, tell them it was a gift from an admirer. It'll go back to my strongbox at sunset in any case, I suppose.'".

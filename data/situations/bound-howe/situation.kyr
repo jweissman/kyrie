@@ -103,14 +103,14 @@ Module bound_howe "The Bound Howe" {
   Discovery sketch_read "The diggers' sketch: a shaft down from the trench, a robbers' hole up into the harness-store, a low drift beyond the dig-camp with foul air in it, and a sump beyond that, drowned.".
   Discovery tally_read "The warden's tally-stick: three signs for the three flutes in the chamber of flutes, and the ringed one is the king's.".
   Discovery plate_read "The bronze plate's ladder of lines, laid against the howe, gives the depth of a chamber far below the Kin's floor, and a stair that goes up from it.".
-  Item salt_lick "a twist of salt" is howe_salt_kind at fold.
-  Item lesser_a "a torc of the Barrow-Kin" is kin_torc at harness.
-  Item lesser_b "a torc of the Barrow-Kin" is kin_torc at gallery.
+  Item salt_lick is howe_salt_kind at fold.
+  Item lesser_a is kin_torc at harness.
+  Item lesser_b is kin_torc at gallery.
   Item bronze_bits "a bridle of green bronze" is bronze_bearing at harness.
-  Item king_torc_item "the king's torc" is king_torc at throne.
-  Item sketch "a salvager's sketch of the workings" is sketch_kind at dig.
-  Item tally "the warden's tally-stick" is howe_tally_kind nowhere.
-  Item plate "a bronze plate from the survey cairn" is plate_kind nowhere.
+  Item king_torc_item is king_torc at throne.
+  Item sketch is sketch_kind at dig.
+  Item tally is howe_tally_kind nowhere.
+  Item plate is plate_kind nowhere.
   Item crew_rope "a coil of robbers' rope" is rope at shaft_head.
 
   // ---- Persons.

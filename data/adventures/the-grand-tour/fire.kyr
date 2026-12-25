@@ -115,7 +115,7 @@ Module sennet "The Grand Tour" {
   }
   Relation emberHome(place).
   Kind hour_ember_kind "an hour-ember" is gear worth 0 weighing 0 granting light described "A coal no bigger than a hazelnut in a cage of copper wire, warm, that gives a steady small light and does not go out, and brightens when it is spoken to.".
-  Item hour_ember "an hour-ember" is hour_ember_kind at offstage.
+  Item hour_ember is hour_ember_kind at offstage.
   Relation emberThanked(group).
   Rule ember_thanks at hour_court when emberCrowned(fire_land) and at(party, hour_court) and not emberThanked(party)
     says "The coal on the throne gives off a flurry of sparks, and an ifrit beside it, listening, steps down off the dais and holds out to you, with great care, a petal of red glass from the white fire, and a coal no bigger than a hazelnut in a cage of copper wire. 'The Monarch says,' says the ifrit, frowning, because it has never had to say what a Monarch says twice, 'that it is the next hour now. It says, thank you for the hour. It says, take this, for the light, and this, because it is the only thing it has. It says,' the ifrit stops, baffled, 'remember it.'" {

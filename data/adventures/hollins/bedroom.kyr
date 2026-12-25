@@ -15,7 +15,7 @@ Module hollins "Behind the Wainscot" {
   Species bishop_kind "a giant's cat" like behemoth temperament territorial described "A long-haired grey cat of the tall folk's breeding: eighteen feet from nose to tail, with eyes you could row across, whiskers like ropes, and a purr you feel in your teeth. He is not cruel. He is a cat.".
   Relation belled(group). Relation bellTried(group).
   Kind sleigh_bell_kind "the sleigh bell" is gear worth 1 weighing 3 described "A giant child's silver sleigh bell, deep enough to bathe in, on a red silk ribbon as wide as a sash. It rings if you breathe on it, so you carry it with your hand over the clapper.".
-  Item sleigh_bell "the sleigh bell" is sleigh_bell_kind at toy_box.
+  Item sleigh_bell is sleigh_bell_kind at toy_box.
   Action bell_cat "Tie the sleigh bell to the Bishop's collar while he sleeps" at counterpane before bishop {
     Grave "If he wakes, he wakes with you on his neck.".
     Requires asleep(bishop) and carries(actor, sleigh_bell) and not belled(bishop) and not bellTried(party).
@@ -44,7 +44,7 @@ Module hollins "Behind the Wainscot" {
   Event letter_read_told when letterRead(lady) and letterReadOn(lady) == dayN(hollins) and (at(party, bedside) or at(party, counterpane) or at(party, bedroom_floor) or at(party, chart_table) or at(party, sill)) "She finds it. She holds it close to her eye, and sees the seal, and her hand stops. Then she breaks the seal with her thumbnail, slowly, and unfolds it, and reads, with the glass, to the end; puts the glass down, and reads it again without, moving her lips, since she knows it already. 'Corwen,' she says. 'Oh, Corwen. You fool.' And then, sharply, to the room, to nobody: 'Who brought this?'".
   // She writes a reply, and leaves it where the letter came, for whoever brings her letters.
   Kind reply_kind "the Lady's reply" is gear worth 0 weighing 3 described "A sheet of a giant's paper folded small, which is to say the size of a door, sealed with a plain wafer. On the outside, in her big fine slanting hand: To Corwen Ashgrove, at the stone on the moor. And under it, smaller: To whoever brought my letter: I cannot carry this. Would you?".
-  Item reply "the Lady's reply" is reply_kind at nowhere.
+  Item reply is reply_kind at nowhere.
   Relation stoneTurned(group). Measure laidOn(entity).
   Action lay_reply "Lay the Lady's reply in the heather at the foot of the Waiting Stone" once at waiting_stone {
     Requires carries(actor, reply).

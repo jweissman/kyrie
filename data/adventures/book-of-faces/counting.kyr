@@ -217,8 +217,8 @@ Module ombra "The Book of Faces" {
   Kind ct_true_pound_kind "the Hall's Second Pound" is gear worth 0 weighing 1 described "A drum of bronze the colour of strong tea, with a ring on its head and the Hall's stamp on its base: a bare oval. It is the true copy kept in reserve against the day the Standard Pound should need to be looked at without being disturbed. It weighs exactly what the Standard weighs, which is to say, what a pound is.".
   Kind ct_hers_kind "the Assessor's own loaf" is gear worth 0 weighing 1 described "A loaf with a cross cut deep, wrapped in a floured cloth, still faintly warm. Sixteen ounces to the Honest Beam; she weighed it twice.".
   Item ct_market_pound "the market's pound" is ct_pound_kind at offstage.
-  Item ct_second_pound "the Hall's Second Pound" is ct_true_pound_kind at offstage.
-  Item ct_hers_loaf "the Assessor's own loaf" is ct_hers_kind at offstage.
+  Item ct_second_pound is ct_true_pound_kind at offstage.
+  Item ct_hers_loaf is ct_hers_kind at offstage.
   // The Hall of Weights.
   Person assessor "Hanne Orrow" at weights_floor {
     Role "the Assessor of the Pound".

@@ -17,7 +17,7 @@ Module quittance "Quittance" {
   Place sd_roof "the Corbetts' roof" is room within hill at 3, 1 outdoors.
   Kind sd_ladder_k "a surveyor's folding ladder" is gear worth 3 weighing 2 described "Twelve feet of ash, on hinges, with the Guild's stamp on the stile and a card tied to the top: NOT TO BE USED FOR LOVE.".
   Item sd_ladder "the Guild's folding ladder" is sd_ladder_k at nowhere.
-  Item sd_extract "an extract of the Surveyors' Roll" is roll_extract at nowhere.
+  Item sd_extract is roll_extract at nowhere.
   Passage sd_up "the way up to the lantern gallery" is steps between belvedere and sd_lantern opening when state(sd_rungs, set) "The lantern gallery is ten feet over the parapet and nothing reaches it.".
   Passage sd_drill_ladder "the drill ladder against the Corbetts' roof" is steps between hill_street and sd_roof opening when sd_drill() "The Corbetts' roof is a long way up." opening when not sd_stranded(party) "The drill ladder has gone down in the street, and is not going up again.".
   Measure sd_warmth(group). Relation sd_beat1(group). Relation sd_beat2(group). Relation sd_beat3(group). Relation sd_cleared(group).

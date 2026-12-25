@@ -25,7 +25,7 @@ Module lull "The Lull" {
   }
   Relation letticeGave(group). Relation letticeHumbled(group). Relation letticeShamed(group). Relation pryceHouseGiven(group).
   Kind pryce_cloak_kind "a cloak from Lettice Pryce" is gear worth 6 weighing 1 described "A cloak of grey-gold Lull-cloth lined with red, with a silver clasp in the shape of a starling, given to you by Lettice Pryce to show the Gales.".
-  Item pryce_cloak "a cloak from Lettice Pryce" is pryce_cloak_kind at limbo.
+  Item pryce_cloak is pryce_cloak_kind at limbo.
   Initially Assert unmeant(pryce_cloak).
   // At the Watching, in front of everybody, it comes apart; if the company is elsewhere, it comes apart elsewhere.
   Rule cloak_ravels_public at green when lullDusk() and carries(party, pryce_cloak) and at(party, green) and at(lettice, green)

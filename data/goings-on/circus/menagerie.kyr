@@ -12,7 +12,7 @@ Module circus "Wapshott's Peregrine Circus" {
   }
   Kind wonders_list_kind "the Colonel's List of Wonders Wanted" is gear worth 0 weighing 0
     described "A playbill with a list written on the back of it in the Colonel's huge looping hand: WONDERS WANTED. 1. The Basilisk (in hand; in crate; do not open). 2. The Glimmer-Fox, said to walk the water-meadows below the third town by night, burning cold. 3. A Hob, a genuine one, said to haunt the old fulling-mill at the second town, which is to be sold. 4. Some great Beast that is eating the bees in the orchards of the fair town, description various, all large. 5. A Tortoise of Antiquity, at the carrier's yard in the third town, to be had cheap, as nobody can move it. 6. A SERPENT, for Fipps, who will not stop asking. Under it, smaller: Billie says no cages for anything that can talk. Noted.".
-  Item wonders_paper "the Colonel's List of Wonders Wanted" is wonders_list_kind at tober_a hidden until list_given.
+  Item wonders_paper is wonders_list_kind at tober_a hidden until list_given.
   Discovery list_given "The Colonel has given you his List of Wonders Wanted.".
   Action read_list(actor: group, site: place) "Read the Colonel's List of Wonders Wanted" {
     Time 1 minute.

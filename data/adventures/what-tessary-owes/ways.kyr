@@ -24,7 +24,7 @@ Module tessary "What Tessary Owes" {
   // A weight of a kept promise, from Saint Evenhand's.
   Kind votive_weight "a votive weight of a kept promise" is gear worth 0 weighing 1
     described "A small lead weight on a cord, rubbed smooth, from the chapel ceiling: hung forty years ago by a woman whose husband promised to come home from the sea, and did. Brother Ancel says it has been kept a long time, and can be spared.".
-  Item kept_weight "a votive weight of a kept promise" is votive_weight at chapel hidden until weight_given.
+  Item kept_weight is votive_weight at chapel hidden until weight_given.
   Discovery weight_given "Brother Ancel has given you the weight of a kept promise.".
   Topic tolley_hollow with tolley "Ask Brother Ancel what the hollow men in Lowtide want" when true once {
     Says "Ancel does not laugh. 'The forsworn,' he says. 'The old city's oath-breakers, the book calls them. The saint pitied them. He said they hold out their hands because they want to be given back what they broke, and there is no giving it.' He looks up at the weights. 'He used to take a weight down from here, one of the old ones, a promise that had been kept, and go down at the ebb and give it to one. The book says it stood aside for him, and let him go where he was going. I have never tried it. I am a coward, and they are not mine to pity.'".

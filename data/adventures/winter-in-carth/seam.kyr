@@ -7,8 +7,8 @@ Module gaunt "A Winter in Carth" {
   // ── The Last Inch ─────────────────────────────────────────────────────────────────────────────────────────────────
   Discovery last_inch "The candles sold in the Minster to be burned for another's sins are bought back by the chandler's boy at a halfpenny when they are an inch from the end, and sold again whole: the same wax, forty times, so that a grandfather is prayed for with what a stranger was prayed for yesterday. The trade is called the Last Inch.".
   Kind gaunt_chestnuts "a paper of hot chestnuts" is gear worth 0 weighing 0 described "Twelve chestnuts in a twist of printed paper, hot enough to hold in a pocket against the cold.".
-  Item chestnuts "a paper of hot chestnuts" is gaunt_chestnuts at limbo.
+  Item chestnuts is gaunt_chestnuts at limbo.
   Kind gaunt_indulgence "a printed indulgence" is gear worth 0 weighing 0 described "A handbill, thumb-black, in two colours: GOOD FOR ONE PAIN. SEE OVERLEAF. On the back, in smaller type: VALID IN THE SHAMBLES, BETWEEN BOW GATE AND THE BEARER'S STEPS, FOR THE DAY OF PURCHASE. NOT TO BE PRESENTED AT THE CLOSE.".
-  Item indulgence "a printed indulgence" is gaunt_indulgence at limbo.
+  Item indulgence is gaunt_indulgence at limbo.
   Relation hodgeSold(group).
 }

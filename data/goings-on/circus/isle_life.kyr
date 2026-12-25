@@ -187,7 +187,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Item journal_item "Warden Orme's journal" is warden_journal at preserve_hall.
   Kind keepers_map "the Warden's map of the island" is document teaching map_read described "A map on tanned hide in the Warden's hand, with the island's six countries named and the beasts in each drawn in the margins, and a warning, in red, at the plain's north-west corner: THE TYRANT HUNTS AT EVENING.".
   Discovery map_read "The Warden's map names the island's six countries and the beasts in each, and warns of the tyrant at evening.".
-  Item map_item "the Warden's map of the island" is keepers_map at preserve_hall.
+  Item map_item is keepers_map at preserve_hall.
   Observe rule_board at preserve_hall when true "Painted over the hearth: THE RULE OF THE PRESERVE. I. NOTHING IS TO BE KILLED FOR SPORT. II. NOTHING IS TO BE TAKEN THAT CANNOT BE FED. III. THE KEEPER IS ANSWERABLE TO THE BEAST.".
 
   // ── What grows, and what lies about ───────────────────────────────────────────────────────────────────────────
@@ -227,7 +227,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Initially Assert crop(plain_stagger_1, plain_stagger).
 
   Kind sarn_pitch "a lump of island pitch" is treasure worth 6 weighing 2 described "A lump of black pitch cut from the tar-pits, still faintly warm, smelling of struck matches and the sea. It burns well, and an apothecary in a port will pay for it.".
-  Item pitch_a "a lump of island pitch" is sarn_pitch at tar_pits.
+  Item pitch_a is sarn_pitch at tar_pits.
   Item pitch_b "a second lump of island pitch" is sarn_pitch at tar_pits.
   Item tooth_a "a shed tooth the length of a hand" is dragons_tooth at bone_beds.
   Item tooth_b "a second shed tooth, chipped" is dragons_tooth at bone_beds.

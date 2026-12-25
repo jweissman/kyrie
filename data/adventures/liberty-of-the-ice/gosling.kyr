@@ -15,7 +15,7 @@ Module pellam "The Liberty of the Ice" {
   Item gosling_letter "Alderman Gosling's letter to Harker" is gosling_letter_kind at limbo.
   Relation letterGiven(group).
   Kind grigg_register_kind "the register of the last Frost Fair" is gear worth 0 weighing 1 described "A little fat book, water-stained, the register of the Ice Chapel of the last Frost Fair, thirty-one winters ago, kept by Parson Doody's predecessor, Parson Grigg: a hundred and forty marriages in eleven days, many of them on the last night.".
-  Item old_register "the register of the last Frost Fair" is grigg_register_kind at chapel owned by doody.
+  Item old_register is grigg_register_kind at chapel owned by doody.
   Relation registerLent(group).
   Discovery register_known "Parson Doody keeps the register of the Ice Chapel of the last Frost Fair, thirty-one winters ago: fifty marriages on its last night, none of them landed, because the ice went out at midnight.".
   Action read_register(actor: group, reader: member, site: place) "Read the register of the last Frost Fair" {

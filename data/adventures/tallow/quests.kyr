@@ -45,7 +45,7 @@ Module tallow "Tallow Deep" {
   }
   Kind excise_letter "a letter on the Board's paper" is document teaching sib_informer_known described "A single sheet, water-wrinkled but legible, in a Customs clerk's round hand.".
   Discovery sib_informer_known "The Board of Excise at Porthwen writes to 'Sibyl Wray, at the Day-Level': the sum is approved; the landing at Porthwen shall be watched on the night of the next quarter-day; the bearer of this letter is to be given a writ of passage south. Sib Wray has been selling the Tallymen to the Customs for two years.".
-  Item excise_item "a letter on the Board's paper" is excise_letter at settling hidden until drowned_man_found.
+  Item excise_item is excise_letter at settling hidden until drowned_man_found.
   Discovery drowned_man_found "The drowned man in the silt-bank carries a letter.".
   Observe drowned_taught at settling when true "Under the silt the man's coat holds a letter in an oilcloth." teaches drowned_man_found.
   Topic sib_burn with sib "Burn it where she can see" answering sib_letter when holding(actor, excise_letter) {

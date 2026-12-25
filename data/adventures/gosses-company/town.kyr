@@ -248,7 +248,7 @@ Module pentrice "Gosse's Company" {
   Discovery fountain_known "The Fountain of Concord in Guildhall Square is dry because its sluice at the conduit house on Hill Street has been kept shut since it was built, and the water sent to the Lord Mayor's garden instead." { Known by cundy. }
   Kind cundy_key "the conduit house key" is gear worth 0 weighing 0
     described "A big iron key with the Guildhall's arms on its bow, still warm from somebody's waistcoat.".
-  Item conduit_key "the conduit house key" is cundy_key at guildhall_square hidden until key_lent.
+  Item conduit_key is cundy_key at guildhall_square hidden until key_lent.
   Discovery key_lent "Wat Cundy has lifted his master's conduit house key off his watch-chain for you.".
   Initially Assert lends(cundy, conduit_key, party).
   Action ask_key(actor: group, site: place) "Ask Wat Cundy to get you his master's key" with cundy {

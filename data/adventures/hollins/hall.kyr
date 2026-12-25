@@ -22,12 +22,12 @@ Module hollins "Behind the Wainscot" {
   Discovery post_oath "The Post of the Wainscot keeps the Letterdrift, reads it for news, and is sworn to deliver each letter when the person it is for comes home. Nobody ever came home, until the Lady.".
   Discovery letter_kept "In the Letterdrift, under a bell-jar, the Post has kept a letter to Miss Whitbread with a black C on its seal, which came the week she went away, marked TO BE GIVEN HER WHEN SHE COMES HOME. Faith Penny is sworn to deliver it, and cannot make herself go near the Lady.".
   Kind c_letter_kind "the letter with the black seal" is gear worth 0 weighing 3 described "A giant's letter folded to the size of a door, the paper brown with age, sealed with a black wax disc a foot across stamped with a C. The address is in a big slanting hand that leaned on the pen: Miss Ermengarde Whitbread, Hollins. Under it, in another, shakier hand: TO BE GIVEN HER WHEN SHE COMES HOME.".
-  Item c_letter "the letter with the black seal" is c_letter_kind at nowhere.
+  Item c_letter is c_letter_kind at nowhere.
   Relation letterDelivered(group).
   Discovery page_held "The lost last page of the Keys' score is in the Letterdrift: the Guild's founder posted it to himself ninety-one years ago and never paid the postage. Faith Penny will give it up for three coin postage due.".
   Relation pleadedPage(group). Relation pageGot(group).
   Kind page_kind "the Keys' lost page" is gear worth 0 weighing 0 described "One sheet of ordinary paper, folded in four, with a staff of music ruled on it by hand and eleven notes, and under them in an old man's writing: THE LAST OF THE FIRST AIR, AS SHE SANG IT. A. F.".
-  Item score_page "the Keys' lost page" is page_kind at nowhere.
+  Item score_page is page_kind at nowhere.
   Discovery the_day "The Winders teach that the Child stopped the Long Clock with her finger at ten past four, as she was sent away, so that it would be the same day when she came home; they oil it and never wind it.".
   Discovery winders_split "The Winders are split by the Clock's striking: Prior Tobit Hale says the Day is over because the Child is home; Sister Verity Cogg says if the Day is over the Child can never come.".
   Discovery tobit_wants "Prior Tobit Hale wants only that the Lady should know the Winders kept her clock clean for two hundred years.".

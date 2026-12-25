@@ -118,7 +118,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Observe hoard_scene near tom when at(tom, gate_tower) and at(party, gate_tower) "Old Tom sits on the edge of his hoard, which is enormous: buttons, buckles, a spoon, a bishop's ring, a child's whistle, three thimbles, a brass doorknob, a piece of a mirror, and, on top, catching the light, a heavy gold seal-ring with a crowned wheel cut in it.".
   Kind progress_seal_kind "the Steward's seal-ring" is gear worth 20 weighing 0
     described "A heavy gold ring with a flat bezel cut in reverse: a crowned wheel, and round it, HOUSEHOLD OF THE PROGRESSE. It is very old, and much too large for anybody now living.".
-  Item seal_ring "the Steward's seal-ring" is progress_seal_kind at gate_tower hidden until seal_seen.
+  Item seal_ring is progress_seal_kind at gate_tower hidden until seal_seen.
   Discovery seal_seen "On top of Old Tom's hoard on the gatehouse tower lies a gold seal-ring with a crowned wheel." { Known by jabez. }
   Rule seal_noticed when at(party, gate_tower) and sealLost(tobias) and not knows(party, seal_seen) says "On top of the raven's hoard, catching the light, lies a heavy gold seal-ring with a crowned wheel cut in it." teaches seal_seen { }
   Relation sealLost(group). Relation sealBack(group).

@@ -77,5 +77,5 @@ Module muster "The Long Muster's Road" {
   Entity aurel_known: fact "Aurel Merula, who deserted the Sending, crossed the Viaduct by its parapet and saw a village of thirty houses round a trough on the north bank. He has never been able to tell his mother, the Centurion.".
   Kind aurel_letter_kind "a courier's pouch addressed to Lucilla Merula" is document teaching aurel_letter_read described "A leather pouch, sealed with a wheel, addressed in a young man's square hand: TO THE CENTURION LUCILLA MERULA, FIRST CENTURY, FROM HER SON M. It has waited at the Eagle for nine springs.".
   Discovery aurel_letter_read "The pouch is a son's letter to his mother, left on the Eagle's stack nine springs ago: he means to cross the fifth arch to see what is there, and if he lives he will be in the Pass.".
-  Item aurel_letter_item "a courier's pouch addressed to Lucilla Merula" is aurel_letter_kind at eagle.
+  Item aurel_letter_item is aurel_letter_kind at eagle.
 }

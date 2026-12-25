@@ -49,7 +49,7 @@ Module hume "Half the Hive" {
     Says "'Brood comb? Old black stuff?' He jerks his head at a heap of it under the bench, gone dark as liver with a hundred years of being lived in. 'Take what you like. Nobody can carve it.' He watches you pick a slab out. 'What do you want it for?' You tell him. 'The brock-gift,' he says slowly. 'My grandad used to talk about that. They stopped doing it when the Searchers stopped reading the old marks.'".
     On discuss { Give old_slab to actor. }
   }
-  Item old_slab "a slab of old black comb" is old_comb at limbo.
+  Item old_slab is old_comb at limbo.
   Event white_wax_given near eben when keeps(eben, white_slab) "Eben Candlish takes the white comb from you in both hands and holds it up to the light, and the light comes through it as if through a leaf. 'Where,' he says, and then, 'no, don't, I can guess.' He is already reaching for his blades. 'Tonight. It must be tonight; it has to set cool. I'll want a pair of hands to hold the mould while it takes, all night, without moving. Or,' he hesitates, 'a voice. The old Waxwrights sang it in. The hum's key. It sets truer sung.'" then { Assert ebenReady(eben). }
   Relation ebenReady(group).
   Action stair_hold(actor: group, site: place) "Hold the mould for Eben through the night while the last course sets" {

@@ -7,7 +7,7 @@ Module larum "The Quiet in the Sky" {
   Discovery makings_last "On the Field what is done to a body is mended at dusk, but what is made is not: a spoon, a chair, a broken sword. The dead of Halt have started making things, badly, because the things stay.".
   Discovery halvard_fell "Forty-one days ago Halvard Eld, Evenhall's champion, fell in the Daily near the ford and did not get up at the Hour when everyone else did. Hild Varley of Morrow blew the Halt, a horn-call nobody had ever sounded, and the Daily stopped. Halt says death has come back to Ysgard.".
   Event saltash_swaps near saltash when keeps(saltash, ?t) and itemKind(?t, tobacco_kind) "Old Saltash puts the twist to his nose with his eyes shut and breathes it in, the way a man smells a woman's hair. Then he pushes the horn across the blanket at you. 'Blown at the Rout of Anvers, two hundred year back, to call the Morrow foot off the bridge, and they never came, and the man who blew it went on blowing till they killed him. He told me so. He's in Even now, he can't stand the sound of it.'" then { Give horn_found to party. }
-  Item horn_found "a dented war-horn" is horn_find at limbo.
-  Item tobacco_one "a twist of Larum leaf" is tobacco_kind at limbo.
-  Item tobacco_two "a twist of Larum leaf" is tobacco_kind at limbo.
+  Item horn_found is horn_find at limbo.
+  Item tobacco_one is tobacco_kind at limbo.
+  Item tobacco_two is tobacco_kind at limbo.
 }

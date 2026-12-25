@@ -21,7 +21,7 @@ Module calamy "A Parliament of Books" {
     Says "'The Stacks,' says the Catalogue, as a sexton says the sea is not consecrated, 'are not catalogued. Carry nothing written you value. If a binder down there asks where the Author is, tell him I have no entry. He did not believe me.'".
     On discuss { Assert knows(actor, stacks_laws). Assert knows(actor, hask_seen). }
   }
-  Item wellhead_ink "a phial of Wellhead ink" is wellink_kind at wellhead hidden until wellhead_read.
+  Item wellhead_ink is wellink_kind at wellhead hidden until wellhead_read.
   // ── The murder of the Concordance. ──
   Observe concordance_scene at hex_concordance when not concordanceRestored(concordance) "On the floor lies the largest book you have ever seen, splayed open, its columns in a tiny red hand: the Concordance of Every Word, dead as a dead horse. Its spine is slit, its quires gone, the red ink by the gaps run like blood, and over it a green-shaded lamp still burns." teaches concordance_dead.
   Discovery concordance_dead "The Concordance of Every Word lies murdered in the Stacks. Its last entry: AUTHOR, n. Not found.".
@@ -43,7 +43,7 @@ Module calamy "A Parliament of Books" {
   Query caseMade(a: group) means knows(a, clue_thread) and (knows(a, clue_witness) or knows(a, clue_fence)) and (knows(a, clue_cut) or knows(a, clue_author))
     and (knows(a, hask_seen) or knows(a, hask_known) or knows(a, hask_met)).
   // ── Signature XVII, which survived. ──
-  Item quire_item "a red quire of the Concordance" is quire_kind at remainder_market owned by remainderman.
+  Item quire_item is quire_kind at remainder_market owned by remainderman.
   Action buy_quire "Pay the Remainderman an hour of your reading for the quire that will not stop talking" at remainder_market {
     Requires readAloudHere(actor) and not lends(remainderman, quire_item, actor).
     Time 1.

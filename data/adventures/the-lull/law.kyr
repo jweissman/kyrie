@@ -61,7 +61,7 @@ Module lull "The Lull" {
   Initially Assert canMakeFor(wenna). Initially Assert canMakeFor(dorcas). Initially Assert canMakeFor(piran).
   Relation met(group, group).
   Kind keepsake_kind "a little limewood carving you made" is gear worth 0 weighing 0 described "A small thing of pale limewood, whittled at the Gift Hall bench from one of Piran Trewin's offcuts: not very good, and yours.".
-  Item keepsake "a little limewood carving you made" is keepsake_kind at limbo.
+  Item keepsake is keepsake_kind at limbo.
   Action make_keepsake(actor: group, who: group, site: place) "Sit at the Gift Hall bench and carve something for {who}" at gift_hall {
     Description "Whether it lasts the sunset depends on whether you meant it.".
     Requires lullOpen() and hour(clock) < 19 and canMakeFor(who) and met(who, actor) and at(keepsake, limbo) and not benchUsed(actor).

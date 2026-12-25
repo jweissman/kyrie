@@ -38,7 +38,7 @@ Module hhg "The House That Grows" {
   Relation gaveLetter(group). Relation gaveToken(group). Relation gaveRope(group).
   Discovery brother_letter "Sabe Orrel holds a letter in Undal letters from the reeve of Cobble Ring's brother, taken up to the Keel as a child in the famine year: he writes that the house in the barley is not a thing to sell but a thing to answer, and that the city has no one who knows how.".
   Kind hhg_undal_letter "a Lifted child's letter in Undal" is gear worth 1 described "A square of cord-paper folded small, written in the narrow Undal letters the Ballast-Reeve forbids on the nets, in a child's careful hand; the creases are brown with years of a harness.".
-  Item letter "a Lifted child's letter in Undal" is hhg_undal_letter at nowhere owned by sabe.
+  Item letter is hhg_undal_letter at nowhere owned by sabe.
   Topic sabe_tea with sabe "Ask Sabe about the Netters, Captain Isele, and the Knot House" when true once {
     Says "'The Knot House ties the net, and unties whoever ties wrong,' says Sabe. 'Isele's span has the hatch at the foot of Rigging Row, and she'll hear a knot cut from the wrong side before the rope has stopped swinging. Cut it from the right side, with a Netter, and it's a favour. From below, it's theft.' She sips from the can. 'A rope would help you out along the edge. A Netter's token would help you with Isele.'".
     On discuss { Assert knows(actor, knot_custom). }
@@ -49,7 +49,7 @@ Module hhg "The House That Grows" {
     On discuss { Assert gaveToken(sabe). Give sabe_token to actor. }
   }
   Kind hhg_netters_token "a Netters' token" is gear worth 1 described "A loop of tarred cord tied in the knot the Knot House calls a keeper's: it means that the holder is a guest of the span, and that Sabe Orrel has stood for them.".
-  Item sabe_token "a Netters' token" is hhg_netters_token at nowhere owned by sabe.
+  Item sabe_token is hhg_netters_token at nowhere owned by sabe.
   Topic sabe_rope with sabe "Ask Sabe if she has a rope for the wind along the edge" when knows(actor, knot_custom) and not gaveRope(sabe) once {
     Says "She pulls a hank of Netters' rope from under the bucket, ten fathoms, and does not say where she got it. 'For the edge,' she says. 'Tie off on the bunk-room shelf and walk it. The wind's no worse than it was when I was a girl and no kinder.'".
     On discuss { Assert gaveRope(sabe). Give sabe_rope to actor. }

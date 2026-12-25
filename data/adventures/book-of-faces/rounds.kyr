@@ -4,9 +4,9 @@ Module ombra "The Book of Faces" {
   // the Warrant. Each entry names the opening of a small story; the Round is done when that story ends in a way its
   // person can live with (state.kyr counts the Marks). Behind the last page, a sealed letter.
   Kind rounds_kind "the Registrar's Rounds" is gear worth 0 weighing 0 described "A narrow ledger bound in black oilcloth, the corners soft with handling and the spine mended with lamp-wick. Nine pages, each headed with the initials of a person and the name of a street; under each, one line in a small upright hand. On the last page there is no entry, only a flap of wax.".
-  Item rounds_ledger "the Registrar's Rounds" is rounds_kind at offstage.
+  Item rounds_ledger is rounds_kind at offstage.
   Kind marrick_letter_kind "the Registrar's sealed letter" is gear worth 0 weighing 0 described "A single sheet folded in three and sealed with a bare oval in white wax. Across the fold, in the small upright hand of the ledger: NOT BEFORE THE NINTH DAY. ON THE NINTH, AT NOON, OPEN IT IN THE CHAPEL, AND DO NOT HURRY.".
-  Item marrick_letter "the Registrar's sealed letter" is marrick_letter_kind at offstage.
+  Item marrick_letter is marrick_letter_kind at offstage.
   Relation ledgerHeld(group).
   Discovery round_ferry_known "Round 1 in the Registrar's ledger: R. K., the Gull, on the Drip ferry. 'Boat sinking by inches. Will not take a gift. Find the way she will.'".
   Discovery round_lovers_known "Round 2: C. D., the Heron, at the Weights. 'Writes every night to a Lamp. The Lamp writes back. Neither has asked who the other is. Leave it, or end it kindly; I could not decide.'".

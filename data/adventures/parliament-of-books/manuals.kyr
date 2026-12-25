@@ -21,7 +21,7 @@ Module calamy "A Parliament of Books" {
     On discuss { Assert cordayWon(corday). Assert knows(actor, corday_given). }
   }
   Discovery corday_given "Corday's Grammar of the Sword asks to go home with you, to be read sword in hand.".
-  Item corday_book "Corday's Grammar of the Sword" is corday_kind at margin_edge hidden until corday_given.
+  Item corday_book is corday_kind at margin_edge hidden until corday_given.
   Relation studied(entity).
   Action study_corday_strength(actor: group, reader: member, site: place) "Have {reader} study Corday's Grammar for the cut: Strength" {
     Requires able(actor) and memberOf(reader, actor) and awake(reader) and carries(actor, corday_book) and levelOf(reader) >= 4 and not studied(corday_book) and at(actor, site) and not benighted(actor).
@@ -41,7 +41,7 @@ Module calamy "A Parliament of Books" {
   Rule corday_unready when carries(party, corday_book) and memberOf(?m, party) and levelOf(?m) < 4 and not studied(corday_book) once
     says "Corday's Grammar reads you back a moment, and shuts. 'Not yet. Go and be beaten by a few people first.'" { }
   // ── Quillon's Constitution of the Mind: the Parliament's gift to the reader who seals a Colophon. ──
-  Item quillon_book "Quillon's Constitution of the Mind" is quillon_kind at chamber hidden until gift_given.
+  Item quillon_book is quillon_kind at chamber hidden until gift_given.
   Discovery gift_given "The Parliament has given you Quillon's Constitution of the Mind, a book that reads its reader back.".
   Rule parliament_gift at chamber when colophonSealed(chamber) and at(party, chamber) and not knows(party, gift_given)
     says "When the members have signed, the floor says, 'The chair has a gift for the reader.' A drawer by your foot slides out with a small grey book. 'Quillon, the first Archivist, wrote it to make the Lyceum's readers good enough for us. It reads you back. Most who have read it did not mind.'" teaches gift_given { }

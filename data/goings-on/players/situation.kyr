@@ -98,7 +98,7 @@ Module players "The players on the green" {
     described "A tall black hat with a ribbon round it gone green, heavy with coins at the bottom. Somebody has written GOSSE inside the band.".
   // Let go of, the hat is in the company's hands, as Lem's giving it says (round 6: "holds it out to you", and no hat
   // in the pack; it had been left on the ground at the kiln to be picked up).
-  Item hat "the players' hat" is players_hat at kiln hidden until hat_loose.
+  Item hat is players_hat at kiln hidden until hat_loose.
   Discovery hat_loose "Lem Coyle has let go of the players' hat.".
   Topic lem_why with lem "Ask Lem why he took the hat" when not lemSent(lem) and not hatHome(gosse) once {
     Says "'Wages,' says Lem. 'Four months of them. Four coin. He says next town, next town, and at the next town there's a new cloak for the king.' He drinks. 'I took what was mine and then I sat here, because the rest isn't mine and I'm not a thief, I'm just a fool who can't walk back into town.' He looks at the hat. 'There's twelve in it. Take the eight that's theirs if you want. I'm keeping my four.'".

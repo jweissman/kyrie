@@ -61,7 +61,7 @@ Module season "The Patient Star" {
     State empty_hook "The hooks by the vestry door are empty.".
     State keys_hung "The cellarer's keys hang on the hook by the vestry door.".
   }
-  Item strongkey "the strongroom key" is strong_key in key_hooks owned by tam.
+  Item strongkey is strong_key in key_hooks owned by tam.
   Thing strong_lock "the strongroom lock" on strong_door {
     State locked blocking "The strongroom door is iron-bound and locked.".
     State open "The strongroom door stands open.".
@@ -168,7 +168,7 @@ Module season "The Patient Star" {
     State caged "In the centre of the chamber a jewel the size of a hen's egg hangs in the air in a cage of white rods. It is engraved with sigils the eye can follow and the mind will not name.".
   }
   Item ithmar "Ithmar" is ithmar_kind in cage.
-  Item tally "the Virina's Tally" is tally_kind at arbiter_vault owned by remembrancer.
+  Item tally is tally_kind at arbiter_vault owned by remembrancer.
   Observe tally_seen at arbiter_vault when at(tally, arbiter_vault) "Against the wall leans a rod of white metal, marked like a ruler.".
   Person remembrancer "the Remembrancer of the Vault" at arbiter_vault {
     Role "a servant of the Virina, at the door". Peaceable. Pronouns they.

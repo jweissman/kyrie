@@ -55,7 +55,7 @@ Module hume "Half the Hive" {
     Says "Linnet closes her eyes. 'Brenna,' she says. 'Of course.' When she opens them she is a keeper. 'Cage the others, if you've cages. The Mother's choosing should be the Mother's. I'll answer to the Comb.'".
     On discuss { Assert pimConsents(pim). }
   }
-  Item cage_one "a queen-cage of wax rods" is queen_cage at limbo. Item cage_two "a queen-cage of wax rods" is queen_cage at limbo.
+  Item cage_one is queen_cage at limbo. Item cage_two is queen_cage at limbo.
   Action cage_cell(actor: group, cell: entity, site: place) "Close a queen-cage round {cell}" {
     Requires at(actor, site) and able(actor) and company(actor) and at(actor, royal_gallery) and royalCell(cell) and state(cell, sealed) and holding(actor, queen_cage) and pimConsents(pim) and not emerged(cell_breck).
     Time 1.

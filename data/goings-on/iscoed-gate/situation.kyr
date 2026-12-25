@@ -27,7 +27,7 @@ Module gate "The last sea-gate" {
   Passage gate_door "the gatehouse door" is door between bank and gatehouse.
   Passage well_ladder "the iron ladder down the gate-well" is ladder between gatehouse and well.
   Initially Assert unlit(well).
-  Item pawl "the sea-gate's pawl" is pawl_kind at well hidden until pawl_found.
+  Item pawl is pawl_kind at well hidden until pawl_found.
 
   Person reeve "Reeve Annis Talfryn" at green { Role "the reeve of Iscoed, who keeps the march and the sea-gates for the Rì". Pronouns she. Peaceable. Manner grim.
     // Bran let out quietly at the counter, not before her: she has heard, and says so to the one who did it, until told
@@ -225,13 +225,13 @@ Module gate "The last sea-gate" {
   Entity tides: fact "The water stands lowest at the sea-gate before dawn and before dusk: then the lower sluice door has no sea behind it.".
   Entity ledger: fact "The smugglers who use the sluice-cut pay the customs clerk one sack in ten to look the other way.".
   Entity wardens_end: fact "The Water-Wardens wrote in their undercroft that the sea is not kept out but bargained with, a tide at a time, for as long as someone keeps the bargain.".
-  Item tide_table "the wardens' tide-table" is tide_table_kind at tideroom.
-  Item sluice_key "the wardens' sluice-key" is sluice_key_kind at tideroom.
+  Item tide_table is tide_table_kind at tideroom.
+  Item sluice_key is sluice_key_kind at tideroom.
   Kind salt_sack_kind "a sack of untaxed salt" is treasure worth 8 weighing 10 described "A sack of coarse grey sea-salt, tied with tarred cord, and no reeve's brand on it anywhere.".
-  Item salt_sacks "a sack of untaxed salt" is salt_sack_kind at store.
-  Item tally "a smuggler's tally" is ledger_kind at store.
-  Item fitting "a bronze sluice-fitting" is bronze_kind at undercroft.
-  Item ring "a warden's ring" is wardens_ring_kind at undercroft hidden until ring_found.
+  Item salt_sacks is salt_sack_kind at store.
+  Item tally is ledger_kind at store.
+  Item fitting is bronze_kind at undercroft.
+  Item ring is wardens_ring_kind at undercroft hidden until ring_found.
 
   Observe gallery_scene at gallery when true "A long vault of dressed stone, the gate's chain going down its middle into a slot full of loud black water. The water runs the length of the gallery toward a bronze door at the far end, and a low arch opens on your right above the flood.".
   Observe tideroom_scene at tideroom when true "A dry cell above the water, its walls cut with lines and lines of marks: notches, and moons, and against each moon an hour. A slate framed in bronze hangs by the door, and on a peg under it a key.".
@@ -310,7 +310,7 @@ Module gate "The last sea-gate" {
   }
   Rule bell_rung when state(bell, ringing) and not rung(party) says "The note goes out over the mere and does not stop. Across the fen, a mile off, something answers it: the sea-gate's chain, moving in its slot, as if the tide had heard." teaches bell_known { Assert rung(party). }
   Kind bell_coin_kind "a Barrow-Kin's bell-coin" is treasure worth 30 weighing 0 described "A coin of the old bronze with a bell struck on one face and on the other nothing, worn smooth by a dead hand.".
-  Item bell_coins "a Barrow-Kin's bell-coin" is bell_coin_kind at chapel hidden until coins_found.
+  Item bell_coins is bell_coin_kind at chapel hidden until coins_found.
   Discovery coins_found "Among the bones of the chapel floor lies a bell-coin of the Barrow-Kin." {
     Found by searching chapel "Under the water, between two rows of the bone floor, your fingers find a coin, then the hollow where a hand held it.".
   }

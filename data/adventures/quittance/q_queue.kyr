@@ -9,7 +9,7 @@ Module quittance "Quittance" {
   Relation qu_penny(group).
   Discovery qu_claim "The dead of the Burning are queueing in the Exchange cellars to file claims, and a junior clerk is taking them down. A clerk is wanted who is not afraid of being thanked.".
   Discovery qu_descendant "Lettice Gorringe, a widow of the Burning, has a descendant: Mother Mawdsley, of the Mortmain almshouse.".
-  Item qu_ledger "the Ledger of the Unpaid" is tench_ledger at nowhere.
+  Item qu_ledger is tench_ledger at nowhere.
   Observe qu_slate at slip_room when day(clock) <= 6 and not queueOpen(party) "CLAIMS OPEN: Exchange cellars. Persons unknown, in some numbers, standing. A clerk wanted who is not afraid of being thanked. The Exchange regrets that it has no record." teaches qu_claim.
   Objective qu_obj when knows(party, qu_claim) and not queueOpen(party) toward queue_hall "The dead of the Burning are queueing in the Exchange cellars. Nobody goes down past them without answering them.".
   Objective an_obj when knows(party, an_claim) and an_status(party) < 2 toward oakes_room "The Sovereign means to stop Mrs Oakes's annuity on Monday at noon, and seven people in the almshouse live on it.".

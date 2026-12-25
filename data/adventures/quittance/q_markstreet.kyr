@@ -59,7 +59,7 @@ Module quittance "Quittance" {
   Initially Assert state(ms_house, ms_whole). Initially Assert state(ms_plate, ms_bird). Initially Assert state(ms_door, ms_shutdoor).
   Initially Assert state(ms_kdoor, ms_kshut).
   Kind ms_book_kind "the Peascods' policy-book" is treasure worth 0 weighing 0 described "A black oilcloth book, tied round with tape: Lamprey & River Office, Domestic and Household, Policy No. 4,117, the insured premises being No. 9, Mark Street, in the name of Aubrey Peascod, clerk. It smells of smoke and lavender.".
-  Item ms_book "the Peascods' policy-book" is ms_book_kind at nowhere.
+  Item ms_book is ms_book_kind at nowhere.
   Observe ms_front_scene at ms_front when state(ms_house, ms_whole) "A front room kept for company: a good clock, a horsehair sofa, and a bureau with a brass lock and a bird on the lid, which is the Peascods' idea of a joke on the Phoenix.".
   Observe ms_front_burning at ms_front when state(ms_house, ms_alight) "The front room is full of orange air. The sofa is smoking at one end. The bureau stands against the far wall with its brass lock too hot to look at, and the drawer under the lid is a tin-lined drawer, which has so far kept its counsel.".
   Observe ms_front_after at ms_front when ms_over() "What the fire left of the front room is a bureau with a tin-lined drawer, black outside, and a sofa's iron ghost.".

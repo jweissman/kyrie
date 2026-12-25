@@ -82,7 +82,7 @@ Module ombra "The Book of Faces" {
   // The Book is a thing the company may hold (post.kyr hides it in the Dead Letter Office); what it says is read at
   // the Registry (registry.kyr).
   Kind book_of_faces_kind "the Book of Faces" is gear worth 0 weighing 2 described "A ledger bound in white vellum gone grey at the corners, clasped with a brass lock that has been forced, and under the lock the seal of the Registrar, a bare oval with nothing in it. Inside, in ninety years of one hand after another, the names that wore the masks.".
-  Item book_of_faces "the Book of Faces" is book_of_faces_kind at offstage.
+  Item book_of_faces is book_of_faces_kind at offstage.
   Relation bookRead(group). Relation drawingOver(place). Relation drawingHeld(group).
 
   // ── Hands at the Drawing ──────────────────────────────────────────────────────────────────────────────────────────

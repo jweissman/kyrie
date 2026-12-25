@@ -507,7 +507,7 @@ Module ombra "The Book of Faces" {
   // above the boards. Given to the company that made them laugh, once, at a Warden. (The shared catalog's reward
   // spells are too few to teach it as a spell: friction, see the note.)
   Kind bd_likeness_kind "the Moths' likeness-kit" is gear worth 0 weighing 1 granting deception described "A pot of lamp-black, a sheet gone grey with use and a dark-lantern with a tin hood cut to a shape: all that is wanted to stand a man in the air above the boards who is not there. Whoever carries it learns to wear someone else's bearing for as long as a lie requires, and not a moment longer.".
-  Item bd_likeness "the Moths' likeness-kit" is bd_likeness_kind at offstage.
+  Item bd_likeness is bd_likeness_kind at offstage.
   Action bd_echo_lesson(actor: group, site: place) "Ask him for the Moths' likeness-kit, and the trick of it" with bd_crake {
     Time 6.
     Requires bd_farce_great(actor) and not bd_echo_given(actor).
@@ -746,7 +746,7 @@ Module ombra "The Book of Faces" {
   Observe bd_prompt_heard at bd_prompt when bd_ludd_heard(party) "The slit in the canvas, through which you watched a man play a joke to the dark, looks smaller by day, and a good deal more like a thing that was not meant to be looked through.".
   // ── What the Stage gives the company that played it ───────────────────────────────────────────────────────────────
   Kind bd_tongue_kind "the Moth's tongue" is gear worth 0 weighing 0 granting performance described "A thin silver tongue no longer than a finger-joint, pierced for a ribbon: the Moth's tongue, which every player of the Wet Stage is given the night she is first applauded, and which she wears behind the half-mask, against the teeth. It is said to put a word where the next one ought to be. It is certainly very cold.".
-  Item bd_tongue "the Moth's tongue" is bd_tongue_kind at offstage.
+  Item bd_tongue is bd_tongue_kind at offstage.
   Relation bd_tongue_given(group). Relation bd_lesson_taken(group).
   Topic bd_orme_after with orme "Ask her how the house took it" when bd_reacted(actor) and not bd_flopped(actor) and not bd_tongue_given(actor) once {
     Says "'How it took it,' says Madame Orme. She is in the wings still, in the half-mask, with the prompt-book against her chest; she has not taken off the choker. 'They took it as they take rain. They stood in it.' She goes to the shelf over the stove and comes back with a thing in her palm. 'Every Moth has one on the night she is first applauded. I was given mine at nineteen, and pawned it at thirty, and bought it back at forty-three. It is nothing. It is a little cold. Put it behind your teeth and say a line.'".

@@ -30,7 +30,7 @@ Module pellam "The Liberty of the Ice" {
   }
   Entity indenture_bargain: bargain "twenty indentures, against the flock, with Master Harker".
   Kind indentures_kind "twenty indentures" is gear worth 0 weighing 0 described "Twenty indentures of hiring in Kemble's hand, each with its little drawn hand for shaken, made over by Josias Harker to the Squire of Hawsfold against two hundred fell ewes. Tansy Hobb's is on top.".
-  Item indentures "twenty indentures" is indentures_kind at limbo.
+  Item indentures is indentures_kind at limbo.
   Action shake_flock_hands(actor: group, site: place) "Walk down to the Glove Post with Master Harker and shake on the flock, for the twenty indentures" before harker {
     Grave "A hand shaken on the ice binds: shake on the flock, and if it is landed you owe Master Harker two hundred ewes at the shearing, in any court in the country; and the twenty hired are landed to you.".
     Requires indenturesOffered(actor) and squireBelieved(harker) and not flockShook(actor)

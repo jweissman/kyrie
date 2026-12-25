@@ -69,8 +69,8 @@ Module quittance "Quittance" {
   }
   Initially Assert state(cl_rack, sickening).
   Observe cl_rack_sign at demo_hall when state(cl_rack, sickening) and not knows(party, cl_sickening) "Along the front row a lamp gutters, brightens, and goes out. The next one does the same, a little later, as if the dark were being passed down a line." teaches cl_sickening.
-  Item cl_crate "a crate of empty catch-jars" is cl_crate_empty at nowhere.
-  Item cl_full "a crate of catch-jars, each lit from within" is cl_crate_full at nowhere.
+  Item cl_crate is cl_crate_empty at nowhere.
+  Item cl_full is cl_crate_full at nowhere.
   Kind cl_crate_empty "a crate of empty catch-jars" is gear worth 0 weighing 1 described "A wooden crate of stoppered glass jars, each labelled NIGHT and a number in a quick, tired hand.".
   Kind cl_crate_full "a crate of catch-jars, each lit from within" is gear worth 0 weighing 1 described "A wooden crate of stoppered glass jars. In each a spark the colour of a bruise-yellow ember turns on its own axis and puts its face, if it has one, against the side facing you.".
   Item cl_lantern "a salamander-glass lantern" is salamander_lantern at nowhere.

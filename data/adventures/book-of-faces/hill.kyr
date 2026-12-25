@@ -261,7 +261,7 @@ Module ombra "The Book of Faces" {
     On discuss { Give hl_book to actor. Assert knows(actor, hl_ladle_1103). Assert knows(actor, hl_ladle_repealed). }
   }
   Kind hl_book_kind "the Venn Book of Spoons" is gear worth 0 weighing 2 described "A very thick book in a binding of faded green, with a cord for a marker and a hundred and forty years of notes in the margins in four hands. The cord lies at a page for the year 1103, where somebody has drawn in the margin a small and careful ladle.".
-  Item hl_book "the Venn Book of Spoons" is hl_book_kind at offstage.
+  Item hl_book is hl_book_kind at offstage.
   Discovery hl_ladle_1103 "In 1103 the Dowager Venn ended a dinner-feud on the Hill by serving every guest from one ladle: whoever eats of one ladle sits equal, and is served in the order that he came in.".
   Discovery hl_ladle_repealed "The Ladle was struck from the Book of Spoons in 1104, but for one clause: it may be called only by a voice of the House of Venn.".
   // Reading it without his help: the lectern is in the gallery, in the open, and a lorekeeper can read a page.
@@ -278,7 +278,7 @@ Module ombra "The Book of Faces" {
     On discuss { Give hl_orla_key to actor. }
   }
   Kind hl_orla_key_kind "the key to Orla Venn's room" is gear worth 0 weighing 0 described "A small iron key on a grey ribbon, much handled, with three notches cut in the bow: the three keys of the House of Venn, in little.".
-  Item hl_orla_key "the key to Orla Venn's room" is hl_orla_key_kind at offstage.
+  Item hl_orla_key is hl_orla_key_kind at offstage.
   Topic hl_gaspar_curtains with gaspar "Ask Gaspar what the Palazzo wants done for the Novena" when hl_gaspar_trust(actor) >= 1 once {
     Says "'The curtains, sir.' He looks at them. 'The Procession goes by on the ninth day, with all the Houses at their windows, and the Venn window has not been dressed in fourteen years, and one does not like it said that the Venns are not at their window. They want taking down and mending and hanging, three days' work for a good hand, and I have not a hand. I cannot hold a needle.' He holds up two fingers, which shake. 'Nor have I the money to ask the Drip.'".
     On discuss { Assert knows(actor, hl_curtains_wanted). }

@@ -80,7 +80,7 @@ Module skeel "Fair Weather" {
   Hazard gannet_beak "A gannet's beak, and the cliff" means { Deal (1d6) physical damage to ally unless dexterity save against (11). }
   Kind gannet_eggs_kind "a dozen gannet eggs" is gear worth 2 weighing 2
     described "Twelve big eggs the colour of skimmed milk, chalky, with a smell of fish about them. Roasted in the ashes they taste of the sea, and of hunger, and are very good.".
-  Item gannet_eggs "a dozen gannet eggs" is gannet_eggs_kind at limbo.
+  Item gannet_eggs is gannet_eggs_kind at limbo.
   // ── The Gannet Supper ─────────────────────────────────────────────────────────────────────────────────────────────
   // On the second night of every big tide in the season the climbers eat what they have gathered, on the cliff top, and
   // sing; and anybody who has come round by the road or over the sands is fed.

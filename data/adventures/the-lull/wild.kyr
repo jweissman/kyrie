@@ -14,7 +14,7 @@ Module lull "The Lull" {
   }
   Discovery mill_works "Hob Linsey says that in the dark between Lulldays, the six days the Lull does not keep, the Wrought Mill is working; and that whatever works it does not touch those who lie with open hands.".
   Kind comb_kind "a comb of Hob Linsey's honey" is gear worth 2 weighing 0 described "A slab of honeycomb wrapped in a dock leaf, dripping, smelling of thyme.".
-  Item comb "a comb of Hob Linsey's honey" is comb_kind at limbo.
+  Item comb is comb_kind at limbo.
   Topic hob_brock with hob "Ask Hob Linsey about the Old Brock" when lullOpen() and knows(actor, brock_known) once {
     Says "'Poor old devil,' says Hob. 'He's been in the Hangers longer than me. Last Lullday Hobday paid a Sixer trapper to lay him, and the fool did, and took the coin, and at sunset the Brock got up.' He shakes his head. 'Hired harm. It doesn't hold, here. You can only hurt something in the Lull if you mean it. Well, he's been hurt and got up, and now he means it.' He goes into the hut and comes out with something wrapped in a dock leaf. 'He's a honey-badger at heart, like all of them. Leave him that at the sett and he'll be your friend for an hour. Leave him that every Lullday and he'll keep out of the Gardens.' He gives it to you. 'Freely. Don't thank me, it'll go to my head.'".
     On discuss { Retract at(comb, limbo). Give comb to actor. Assert knows(actor, brock_honey). }

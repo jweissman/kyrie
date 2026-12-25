@@ -78,7 +78,7 @@ Module season "The Patient Star" {
   Observe heart_scene at fire_heart when true "At the heart of the fire, in a hollow of stopped flame, lies a fist-sized lump of something that gives off light of its own.".
   Kind splinter_kind "the Splinter" is treasure worth 0 weighing 1
     described "A fist-sized piece of the seed, broken off when it fell. Warm to the hand; it gives off direct light, enough to hold a person at arm's length within a day.".
-  Item splinter "the Splinter" is splinter_kind at fire_heart.
+  Item splinter is splinter_kind at fire_heart.
   // A very small Late Sun: whoever carries it stands in direct light, wherever they are.
   Relation carriesLight(group).
   // The First Course: the shepherd's dog, the first moment the seed took. The Masons treat it as a shrine.
@@ -129,7 +129,7 @@ Module season "The Patient Star" {
   }
   Kind astrolabe_kind "Lirem's astrolabe" is treasure worth 0 weighing 1
     described "A bronze instrument of rings and pointers. Set to the Late Sun's depth it shows where any ray will fall; held in course-light, it reads the name-grammar.".
-  Item astrolabe "Lirem's astrolabe" is astrolabe_kind in lirem_hand.
+  Item astrolabe is astrolabe_kind in lirem_hand.
   Relation gonged(place).
   Observe gong_alarm at granary_noon when gonged(granary_noon) and not gongPassed(party) "The gong's note goes out through the Reach, and everywhere, for a few seconds, the Laid take up their moments: you hear the riot in the next hall roar and stop.".
   Relation gongPassed(group).

@@ -127,10 +127,10 @@ Module tessary "What Tessary Owes" {
   Kind brass_three "a brass weight of three lines" is gear worth 1 weighing 3 described "A flat brass weight with three ruled lines cut across it.".
   Kind brass_four "a brass weight of four lines" is gear worth 1 weighing 4 described "A flat brass weight with four ruled lines cut across it.".
   Kind brass_five "a brass weight of five lines" is gear worth 1 weighing 5 described "A flat brass weight with five ruled lines cut across it.".
-  Item w_two "a brass weight of two lines" is brass_two at gallery.
-  Item w_three "a brass weight of three lines" is brass_three at gallery.
-  Item w_four "a brass weight of four lines" is brass_four at gallery.
-  Item w_five "a brass weight of five lines" is brass_five at gallery.
+  Item w_two is brass_two at gallery.
+  Item w_three is brass_three at gallery.
+  Item w_four is brass_four at gallery.
+  Item w_five is brass_five at gallery.
   Query panBalanced() means (inside(w_four, door_pan) and inside(w_five, door_pan) and not inside(w_two, door_pan) and not inside(w_three, door_pan))
     or (inside(w_two, door_pan) and inside(w_three, door_pan) and inside(w_four, door_pan) and not inside(w_five, door_pan)).
   Rule door_balances at gallery when panBalanced() and state(counter_door, shut)

@@ -103,7 +103,7 @@ Module corrow "Let One Remember" {
   Discovery webb_asked "Corin Webb, the Lusk consul's secretary, has twice asked the hospice to let him read its record of the Short Grey.".
   // The record of the Short Grey, with a syllable in it; and the manual's warning.
   Kind grey_record "the Letting record of the Short Grey" is treasure worth 0 weighing 1.
-  Item short_grey "the Letting record of the Short Grey" is grey_record at hospice_archive owned by rook.
+  Item short_grey is grey_record at hospice_archive owned by rook.
   Discovery short_grey_syllable "In the Letting record of the Short Grey, among things heard in the fog in 2604, one word is written down as heard, a single syllable, and a sister has written beside it: not a word of ours.".
   Discovery anchoring_warning "The hospice's anchoring manual, in a hand of the 2600s: 'Do not say in the chamber what the fog said.'" {
     Source anchoring_manual "the anchoring manual" at hospice_archive readable by party.

@@ -22,5 +22,5 @@ Module sennet "The Grand Tour" {
     says "The Dowager does not move. Then Mercy holds up her hand out of the water, and on her thumb, too big for any finger, is a ring: gold, with a hill on a hand cut in the stone. Lady Imogen Halyard looks at it. The glass goes out of her fingers and breaks on the gravel, and she does not look down at it. She looks at the girl in the butt without blinking, and then, as if every bone in her had been told to, she kneels on the gravel of the Promenade in her black lace, in front of Cloudgate, so that her face is level with the mermaid's, and takes the wet hand with the ring on it in both of hers. 'Thank you,' she says. That is all. Nobody on the Promenade has ever seen her kneel." {
     Assert imogenBelieves(imogen). }
   Kind mother_letter_kind "Perrin's letter to his mother" is gear worth 0 weighing 0 described "A page torn from a drowned book, written over in pencil in a quick, untidy hand: Mother, I am alive, I am sorry about the coffin, it was not Aubrey, I am very happy, please do not come. A girl caught me. Her name is Mercy. Be kind to her if you ever meet her, which you won't. P.".
-  Item mother_letter "Perrin's letter to his mother" is mother_letter_kind at offstage.
+  Item mother_letter is mother_letter_kind at offstage.
 }
