@@ -41,10 +41,11 @@ interface Gold { from: string; to: string; mark: number; aim: string }
 // holds the aim there is beyond the company (held), or nothing was known there to go on by.
 export interface Stop { said: string; held: boolean }
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
-// without the steps that brought only somewhere new, and with each rest, which may put a fight within reach).
+// without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
+// many times running it has come to the same stop there.
 interface Read { actor: string; read: number; last?: CampaignEvent; mark: number; at: Map<string, string>;
   done: Map<string, Map<string, Done>>; seen: Set<string>; came: Map<string, number>; stepped?: Stepped; gold?: Gold;
-  acted: number; stops: Map<string, Stop & { acted: number }> }
+  acted: number; stops: Map<string, Stop & { acted: number; times: number }> }
 // ends: where each aim followed since the last command was shown to stop here (taking up another is no command: the
 // page of the one taken up had stood for both, and s7's commoner was led back in to where the first had stopped).
 interface Shown { acts: Map<string, Set<Why>>; aim: string; ends: Map<string, Stop> }
@@ -132,10 +133,13 @@ export class LedAgain {
   // has no more to do there than it had, from wherever the company now stands (OR-11102: with the levy's clerk to be
   // paid in a torc nobody had, every shop of a town led its gold back to the market-place, which said each time that
   // nothing there bore on the aim, twenty-nine moves of two lives' hundred; and a hall held by what was beyond a
-  // warrior had been led back to from each way out of it).
+  // warrior had been led back to from each way out of it). Come back to when something else has been done, and the same
+  // said again, it stands twice as long each time: what is done elsewhere has been shown to be nothing to it (a wheel
+  // that nothing opened held the way up a shaft, and after each thing looked at in the next room the gold went back to
+  // it, fourteen times in talirawe's mage's last forty moves).
   stopped(place: string): Stop | undefined {
     const stop = this.r.stops.get(`${this.aim}|${place}`);
-    return stop?.acted === this.r.acted ? stop : undefined;
+    return stop && this.r.acted - stop.acted < 2 ** (stop.times - 1) ? stop : undefined;
   }
   // The aim's journey back to a place the company was led away from for nothing of the aim's, nothing having happened
   // since: the aim had nothing to do there then, and would have nothing now (the town's encounters of 6 December: a
@@ -201,7 +205,7 @@ export class LedAgain {
       led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop> }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
-    for (const [aim, stop] of here ? at.ends ?? [] : []) { r.stops.set(`${aim}|${here}`, { ...stop, acted: r.acted }); }
+    for (const [aim, stop] of here ? at.ends ?? [] : []) { this.stop(r, `${aim}|${here}`, stop); }
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
     // about its hours meanwhile (a walker waited after each journey, and the town's comings and goings had hidden a
@@ -231,6 +235,10 @@ export class LedAgain {
     const was = r.done.get(here)?.get(as[0]);
     this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });
     if (journey && as !== journey) { r.stepped = { here, step: as[0], ...was ? { was } : {}, journey, aim: at.aim }; }
+  }
+  private static stop(r: Read, at: string, stop: Stop): void {
+    const was = r.stops.get(at), same = was?.said === stop.said;
+    r.stops.set(at, { ...stop, acted: r.acted, times: !same ? 1 : was.acted === r.acted ? was.times : was.times + 1 });
   }
   // A journey's first leg goes the way a step of the place led beside it goes: taken as that step, until the next
   // command is the journey's second leg (a step with nothing led before it: a journey's legs are taken one after

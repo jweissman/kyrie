@@ -640,6 +640,11 @@ Feature: Aims and the gold thread
     In: an aim that has come to a stop
     Test: is led again once something but walking has been done
 
+  Scenario: An aim that has come to a stop is led back to less soon each time it comes to the same stop there
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is led back to less soon each time it comes to the same stop there
+
   Scenario: An aim that has come to a stop is not led back to after another aim was taken up there
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop
