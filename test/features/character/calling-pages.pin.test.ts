@@ -21,7 +21,7 @@ import making from '../../../data/origins/making.json';
 // definition, which would easily be a page of content. It doesn't need to recap common abilities. We should write
 // sociological commentary for the professions"; OR-2513). Every calling offered has its page, the same in creation's
 // book (read from its figure) and in the encyclopedia's Callings chapter: its statbox from the catalog as the engine
-// plays it (its six, its hit die, the quality it leans on, its saves, armour, weapons, what it carries and its coin),
+// plays it (its six, its hit die, the quality it leans on, its saves, armour, weapons and what it carries),
 // its levels from the first to the fifth (the mystic's three, as far as it is built), its definition, its place among
 // folk under four heads, and its ways where it has them. What every calling has alike is not said on each.
 const names = { human: { she: ['Wenna'], he: ['Odo'], they: ['Wren'] } };
@@ -30,7 +30,7 @@ const core: Setting = { title: 'Marshfen', generated: true, pitch: { heading: ''
   offers: { ancestries: making.ancestries, callings: making.callings, unasked: ['before', 'trade'] } };
 // Its place among folk, one continuous account after its definition, never under heads (OR-8552).
 const account = (id: string) => CallingPage.account(Canon.classes[id]!);
-const lines = ['Hit die', 'Leans on', 'Saves', 'Armour', 'Weapons', 'Carries', 'Coin'];
+const lines = ['Hit die', 'Leans on', 'Saves', 'Armour', 'Weapons', 'Carries'];
 const step = () => { const e = new EngineCreation(); e.begun(core, { campaign: 'generated', seed: 'pages' }); return e; };
 
 describe('Character › Each calling\'s page, a page deep', () => {
