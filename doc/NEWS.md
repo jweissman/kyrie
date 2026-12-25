@@ -28,6 +28,14 @@ unchanged: would a player willingly make a fifth expedition?
   fight's last row stands clear of the page's foot (OR-11106, OR-11132).
 - **Trading:** a deal keeps its colour from the place to the sale itself, Trade opens on the side the deal is on, and
   with no deal in it a trader asks which side first (DR-405).
+- **Dungeons:** each level has a purpose, a landmark and a gate, is told on first coming to it, and says which way goes
+  deeper; the board and the priest read the dungeon's plan before its rooms are written (DR-403).
+- **What somebody can do:** what a person is at heart lets them do something nobody else can (DR-394), and a first-level
+  caster has a spell for what a first hour asks: old letters, a watcher, a hidden catch, a weight, a descent (OR-11120).
+- **Harder and fairer fights:** a foe's blow lands as often as the SRD has it, Toughness is hit points, a barrier is
+  told apart from temporary hit points, and an act says what it will likely cost its foe (OR-11016, OR-11018,
+  OR-11181).
+- **Going round:** the page leads round less: a stop is kept for each aim, and a site is led through once (OR-11102).
 - **Exploring:** Explore draws a place or someone, never a blank (OR-8560); the floors below the makers' works are drawn
   by shape (OR-10951).
 - **For authors:** r5's seven gaps closed: undertakings, stories drawn and begun in play, chains of generated things

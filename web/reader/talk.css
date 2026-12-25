@@ -216,7 +216,6 @@
    words stay the ink of every reply (the owner, 24 November, OR-187: the aim's gold had been the words' colour, and
    blue nowhere). A reply marked for nothing in particular stays bare, as the page's prose. */
 :root .talk .replies .choice-row.choice-row > .row-mark { display: none; }
-:root .talk .replies li.marked > .choice-row.choice-row { padding-left: 18px; }
 :root .talk .replies li.marked > .choice-row.choice-row > .row-mark { display: block; left: 2px; top: 10px; bottom: 10px; }
 .talk .replies .row-label { font: 400 18px/1.45 var(--told); color: var(--ivory); }
 .talk .replies .choice-row:hover .row-label, .talk .replies .choice-row:focus-visible .row-label { color: var(--accent); }
