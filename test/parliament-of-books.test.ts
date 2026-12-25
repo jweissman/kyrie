@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Calamy, C, Steps } from './support/calamy';
 import type { Journey } from '../src/session/journey';
-import { PlaceShelter } from '../src/narrative/place-shelter';
+import { PlaceShelter } from '../src/place-shelter';
 
 // The rest of these tests moved into the adventure's own specs (data/adventures/<id>/specs). Those left here are what
 // the spec dialect cannot yet say: a support's own waits, arguments and claims (OR-5873: 5 tests).

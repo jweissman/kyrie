@@ -169,6 +169,8 @@ export interface TargetRow {
   reckoning?: { danger: Danger; text: string; help?: string; mortal?: boolean; cause?: string };
   // Someone who has joined the company: not here so much as with you, and to be talked to wherever you are.
   companion?: boolean;
+  // Lame (hobbled: a broken leg), which the party's aside says of one who follows the company (PartyAside).
+  lame?: true;
   // Which member of the company they are (MemberRow.id), whose one face they are drawn by (see ScreenModel.joined).
   member?: string;
   // The painting shown beside them: for what they do, not of them (see Likeness), and how it is credited.

@@ -1,7 +1,7 @@
 import { Membership } from '../campaign/membership';
 import { Bestiary } from '../ports/bestiary';
 import { ModuleWriter } from 'kyr-lang';
-import { PlaceShelter } from './place-shelter';
+import { PlaceShelter } from '../place-shelter';
 import { Interruption } from '../campaign/interruption';
 import { Owed } from './owed';
 import type { CampaignView } from '../campaign-view';

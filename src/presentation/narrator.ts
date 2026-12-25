@@ -6,7 +6,7 @@ import { FightSeen } from './fight-seen';
 import { Costs } from '../costs'; import { RuleWords } from '../narrative/rule-words';
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, type CampaignEvent } from '../record';
 import type { Observation, Shelter, WorldDelta } from 'kyr-lang';
-import { PlaceShelter } from '../narrative/place-shelter';
+import { PlaceShelter } from '../place-shelter';
 import type { Screen, TargetRow } from './screen-types';
 import { ActionFeedbackView, type ActionFeedback, type Tally } from './action-feedback';
 import { FictionalTime } from '../time';
