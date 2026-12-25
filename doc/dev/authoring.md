@@ -217,7 +217,9 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
 ```
 
 - A `Rule` fires when its condition holds. `Rule … once says "…" teaches fact { }` tells a line once and teaches.
-  Anchor any telling rule (`at`, `near`, `within`), or it is heard wherever the company is.
+  Anchor any telling rule (`at`, `near`, `within`), or it is heard wherever the company is. What it says is told as its
+  condition comes to hold, and not again while it holds and changes nothing; one that changes something each time is
+  told each time, or in the words it has for `again`.
 - `Observe` is what a place shows while its condition holds; `teaches` makes seeing it knowing it. A sign is told
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). Condition

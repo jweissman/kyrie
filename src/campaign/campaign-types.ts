@@ -20,8 +20,10 @@ export interface CampaignState {
   partyIds: string[]; inhabitants: Record<string, string[]>; elapsed: number; deadline: number;
   // Minutes spent since the last whole watch (less than ten): small actions take minutes, not watches.
   minutes?: number;
-  // What rules with words for again the company has heard once (see CampaignTick.telling).
+  // What rules with words for again the company has heard once (see RuleTelling.of).
   told?: string[];
+  // The rules last told and holding since, each with the watch it last fired in (see RuleTelling.holds).
+  standing?: Record<string, number>;
   // Who has joined the company, and which company: their own group is empty from then on.
   enlisted?: Record<string, string>;
   // Companions laid to rest, who have left the company for good.

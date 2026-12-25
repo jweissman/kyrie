@@ -2283,6 +2283,14 @@ Trade-off: no places and no prose are added to raise a score, for they are its s
 
 The interface of each stays, so that nothing that asks of them changes. Trade-off: more files, each small; and an order that is read in one place can be got wrong in one place, so that a rule's place in it is said with why. Taken one at a time, between landings, each proved to answer as it did before any rule is changed. Source: the owner, 25 December (asks/2026-12-25-hotspots.md). Adds to: DR-387, DR-408. Capability: VI-platform/incremental.feature. Rows: OR-8751, OR-11501, OR-11502, OR-8671.
 
+### DR-430 · What a rule says is news when its condition comes to hold, and silence while it goes on holding · 2026-12-25 · active
+
+A rule fires at every watch its condition holds. One that ends nothing it was said for had been told whole and as new each time: the first reading of every press the specs make found a forged word found "in the morning" 389 times in one afternoon, and a feast's doors opened at every blow of a fight in its hall. The host now says nothing for a firing that changes nothing where the same firing was told the watch before, or has gone on since it was told; let go and come to hold again, it is told again. A firing that changes something is news each time (a tide that takes more of you), and a rule with words for `again` says those.
+
+Weighed and left: a check at authoring time for a rule whose changes touch nothing its condition reads. It flagged 87 of 6,182 speaking rules, and most are ended by a neighbouring rule or hold for one watch only, so that an author would have learned to pass over it. Trade-off: words meant to be repeated at every watch, with no change behind them, are now said once unless the rule says what it says `again`.
+
+Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

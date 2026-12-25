@@ -14,6 +14,13 @@ Feature: Narration
     In: a line told by its sense
     Test: tells the reek and not the mud in the dark, and both by a light
 
+  Scenario: What a rule says is news as its condition comes to hold, and is not said again while it holds and changes nothing
+    Spec: test/small/rule-stands.test.ts
+    In: a rule whose condition goes on holding
+    Test: is told as it comes to hold, and not again while it holds
+    Sources: OR-11504 (25 Dec: the observer found a forged word found "in the morning" 389 times in one afternoon, and a
+      feast's doors opened at every blow of a fight in its hall)
+
   Scenario: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Wanted: the narration of an hour in a1 holds to "you", in the present, by a census of its sentences
     Toward: test/features/prose/voice-and-lore.pin.test.ts (Prose › Second-person, present-tense narration: it.todo)

@@ -18,6 +18,7 @@ import { RulePass, type Wakes, type Asleep } from './rule-pass';
 import { RuleHolds, type Held } from './rule-holds';
 import { RuleTimers, type Timer } from './rule-timers';
 import { BegunRules } from './begun-rules';
+import { RuleTelling } from './rule-telling';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
@@ -40,7 +41,8 @@ export interface TickHost {
   readonly operators: Operators;
   readonly tickState: { definition: CampaignDefinition; creatures: CreatureStore;
     current: { seed: string; elapsed: number; minutes?: number; world: WorldState;
-      pending?: Record<string, PendingAction>; waiting?: Record<string, number>; told?: string[] } };
+      pending?: Record<string, PendingAction>; waiting?: Record<string, number>; told?: string[];
+      standing?: Record<string, number> } };
   applyAction(action: Operator, success?: boolean): void; refreshProjection(): void; recordObservations(): void;
   commitWorld(world: World): void;
 }
@@ -374,24 +376,13 @@ export class CampaignTick {
       // Each binding has its own identity for the trace and for whoever hears the rule.
       const instance = Object.keys(binding).length ? `${rule.id}@${Object.values(binding).join(',')}` : rule.id;
       CampaignTick.witness?.(instance, next.changes(prior));
-      if (rule.say && this.heard(host, rule, [began, prior, next], binding)) {
+      if (!rule.say || RuleTelling.holds(host, rule, instance, { prior, next })) { continue; }
+      if (this.heard(host, rule, [began, prior, next], binding)) {
         // An ending is told with any other that held where it was reached, as it was, for the journeys to warn of.
-        happenings.push(Happenings.heard(instance, this.telling(host, rule, instance), rule,
+        happenings.push(Happenings.heard(instance, RuleTelling.of(host, rule, instance), rule,
           { prior, next, effects, player: host.playerActor, binding, you: Membership.you(host) }));
       }
     }
-  }
-  // What a rule says the first time the company hears it (of each it fires for), and after that its words again, where
-  // it has them: a nightly show is told in full once (Wapshott's Circus friction 26, WPC-26). Which it has heard is
-  // kept with the game, and saved with it.
-  // One with lines in turn after its again (`then`) is kept as heard each time, and says the next (QTC-A35).
-  private static telling(host: TickHost, rule: WorldRule, instance: string): string {
-    if (!rule.again) { return rule.say!; }
-    const current = host.tickState.current, heard = current.told?.filter(t => t === instance).length ?? 0;
-    if (heard && !rule.then) { return rule.again; }
-    (current.told ??= []).push(instance);
-    const turns = [rule.again, ...rule.then ?? []];
-    return heard ? turns[(heard - 1) % turns.length]! : rule.say!;
   }
   // Whether the company hears what a rule says, as a witness would: it can when the rule has done, and it perceived
   // the rule's anchor as the watch began, or just before the rule's effects, or just after them (the test seen applies
