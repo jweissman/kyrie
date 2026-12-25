@@ -964,7 +964,15 @@ Feature: Start-up and loading
   @OR-8501 @P2 @defect
   Scenario: A life begun gives up what the title was making ready
     Wanted: The title rolls a seed and makes ready the start Set out now asks for it (EngineForesight.foreseen, EngineStarts.foresee), and a life begun otherwise meanwhile did not give that up: the start for the title's seed (lemelefa) was assembled after the life's first act, a second of the worker's, and the second act pressed waited 0.4-0.7 s behind it. Seen when a life is begun before the title's work is done (the browser walk began at once: it now waits on kyrieMono.idle, as a player reading the title does); whether a player's own path meets it (a life made with a seed of its own, a game opened as the title draws) is not yet shown. Acceptance: a life begun drops the title's foresight (EngineForesight.drop), and no start is assembled while a game is played | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
-    Status: open (13 Dec)
+    Spec: test/small/begun-drops-foresight.test.ts
+    In: a life begun while the title's country is drawn
+    Test: has no start assembled for the title's seed once that country comes
+    Status: closed (25 Dec, triage-1225): the host's begin gives up the country being drawn ahead
+      (EngineForesight.begun), so that a country come during play makes no start ready behind it. The spec begins a
+      life while the title's seed is drawn and counts the starts assembled after: the life's own and no other, where
+      it counted the title's too before the mend. The starts themselves are not dropped as EngineForesight.drop drops
+      them, since Set out now takes the start the title made ready, which the spec's second case holds. Shown on the
+      engine's own path; no browser walk of a player's path to it is written · before: open (13 Dec)
     How: the host's begin dropping the foresight it did not take, as opening a kept game does (EngineHost: abandon, foresight.drop); a spec that begins a life while the title's seed is drawn and counts the starts assembled after
     When: M22-beta, Instruments
 
