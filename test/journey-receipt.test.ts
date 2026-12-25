@@ -35,7 +35,11 @@ class Both {
     host.wholeLegs = whole;
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
     // On the earned stage (OR-1245): the places set out for are the map's (charted).
-    const frame = await host.handle({ kind: 'earn' }) as Frame;
+    const earned = await host.handle({ kind: 'earn' }) as Frame;
+    // The first journey is to a place its map had before the towns were told of. A frame's chart is laid when it is
+    // asked for, no longer as the frame is made (OR-11326): asked for after them it offered four places more, and
+    // every journey after the first went elsewhere, with neither the pikes nor the night on its roads.
+    const frame = { ...earned, screen: Both.charted(host, earned) };
     // Told of every town, as the milestones tell them: the journeys are the matter here, not how the company hears of
     // where they go (the map draws what the company knows since OR-810, and a fresh wanderer's offered few).
     Heard.towns((host as unknown as { session: PlaySession }).session.campaign);
