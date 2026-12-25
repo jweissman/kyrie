@@ -37,8 +37,6 @@ export class OrsinoWorld {
   static readonly worked = /plate|tripwire|switch/;
   constructor(private readonly entries: RegistryEntry[], private readonly known: { statuses: Set<string>;
     abilities: Set<string>; damage: Set<string>; items: Set<string>;
-    // Those of the conditions that take their holder's turns.
-    holds?: Set<string>;
     // Kyr's items, with the Orsino entry each translates and its worth: what a shop can stock; and the outfit anyone
     // setting out needs, in the order a chandler shelves it (data/generation/tables/trade.json).
     catalog?: Record<string, { source?: { orsino?: string }; value?: number; unsupported?: object }>;
@@ -167,10 +165,10 @@ export class OrsinoWorld {
       case 'buff': case 'debuff': {
         const status = String(e.status);
         if (!this.known.statuses.has(status)) { return `!The condition ${status} is not one Kyr can apply.`; }
-        // What takes someone's turns (a fall, a stun, a sleep) is over in minutes, not in an hour gone about under it:
-        // a turn, which is ten minutes of the world's clock (Items.resolve).
+        // One thrown down is up again in minutes, not lying an hour while they walk on (OR-11580): a turn, which is ten
+        // minutes of the world's clock (Items.resolve). A sleep or a stun is lain out where it was met.
         const hours = Math.max(1, Math.round(Number(e.duration ?? 10) / 10));
-        const lasts = this.known.holds?.has(status) ? '1 turn' : `${hours} hour${hours === 1 ? '' : 's'}`;
+        const lasts = status === 'prone' ? '1 turn' : `${hours} hour${hours === 1 ? '' : 's'}`;
         return `Apply ${status} to ${target} for ${lasts}${e.type === 'debuff' ? save : ''}.`;
       }
       case 'learn': return this.known.abilities.has(String(e.abilityName)) ? `Teach ${String(e.abilityName)} to ${target}.`
