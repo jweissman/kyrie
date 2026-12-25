@@ -501,6 +501,12 @@ Feature: Belongings with a history
     Test: flint and steel strikes the flame a change and a try ask for
     Sources: OR-9862 (the owner, 17 December: "start a fire with flint and steel"); OR-9741 (a need met by any means)
 
+  Scenario: A cloak is worn, and turns a point of the cold that reaches its wearer
+    Spec: test/small/gear-worn.test.ts
+    In: a cloak
+    Test: worn, turns a point of the cold that reaches its wearer; in the pack it turns none
+    Sources: OR-9861 (the owner, 17 December: "Can you wear all the items that are clearly to be worn?"); OR-9862
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
