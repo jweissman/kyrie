@@ -10,6 +10,8 @@ import type { Modifiers } from './modifiers';
 export type PoolKind = 'barrier' | 'absorption' | 'temporary';
 // What each took of one harm.
 export type Kept = Partial<Record<PoolKind, number>>;
+// What stands before anyone's hit points that a client draws beside them; an absorption is the boon that lays it.
+export interface Stands { barrier?: number; temporary?: number }
 type Held = ConditionInstance[];
 type Laid = Pick<ConditionInstance, 'barrier' | 'absorbs' | 'tempHp'>;
 
@@ -22,6 +24,10 @@ export class Pools {
     const absorbs = Object.entries(m.absorbs ?? {}).map(([to, text]) => [to, thrown(text)] as const);
     return { ...barrier > 0 ? { barrier } : {}, ...tempHp > 0 ? { tempHp } : {},
       ...absorbs.length ? { absorbs: Object.fromEntries(absorbs) } : {} };
+  }
+  // What of it is drawn, for the fight's record of its laying.
+  static drawn({ barrier, tempHp }: Laid): Stands | undefined {
+    return barrier || tempHp ? { ...barrier ? { barrier } : {}, ...tempHp ? { temporary: tempHp } : {} } : undefined;
   }
   // What stands of a kind: of two, the better, never the two together (the SRD's rule for temporary hit points).
   static standing(statuses: Held, kind: PoolKind, type?: string): number {

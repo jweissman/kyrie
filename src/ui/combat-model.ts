@@ -14,7 +14,7 @@ import { Reckoned } from '../reckoned';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
-import { Pools } from '../rules/pools';
+import { Pools, type Stands } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
 import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers';
@@ -23,7 +23,7 @@ import { CombatPresenter } from '../presentation/combat-presenter';
 import { CombatTelling } from './combat-telling';
 import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';
-import { DangerSense } from '../presentation/danger-sense';
+import { DangerSense } from '../presentation/danger-sense'; import { FightStakes } from '../presentation/fight-stakes';
 import { FoeLore } from './foe-lore';
 import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
@@ -225,18 +225,18 @@ export class CombatModel {
   }
   // What stands before anyone's hit points that a client draws beside them (Pools), either side's: a guard's barrier,
   // and temporary hit points; an absorption is the boon that lays it.
-  private static stands(f: Fighter): Pick<CombatantRow, 'barrier' | 'temporary'> {
+  private static stands(f: Fighter): Stands {
     const barrier = Pools.standing(f.statuses, 'barrier'), temporary = Pools.standing(f.statuses, 'temporary');
     return { ...barrier ? { barrier } : {}, ...temporary ? { temporary } : {} };
   }
   // What the company can read off a foe: what it means to do this round, and what it shrugs off or fears.
-  private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'defenses'> {
+  private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'harm' | 'defenses'> {
     const intent = this.intent(f, state), defenses = this.defenses(f);
-    return { ...intent ? { intent } : {}, ...defenses ? { defenses } : {} };
+    return { ...intent ?? {}, ...defenses ? { defenses } : {} };
   }
   // The blow a foe declared as the round began, one it starts winding up, or a wound-up blow about to land. A foe
   // that has acted this round shows only a blow it is still winding up.
-  private static intent(f: Fighter, state: BattleState): string | undefined {
+  private static intent(f: Fighter, state: BattleState): { intent: string; harm?: string } | undefined {
     const pending = (state.order ?? []).includes(f.id), shown = pending ? state.intents?.[f.id] : f.windup;
     // Over, no foe means anything more: the losing company's three banshees had each said "wait" under their names on
     // the frame that ended the fight (the contact sheet of 2 December, fight-1202).
@@ -244,9 +244,10 @@ export class CombatModel {
     const ability = Content.abilities.find(a => a.id === shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
     const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : this.name(state, shown.target)}` : '';
-    if (!pending) { return `winding up ${name}${target}`; }
-    if (f.windup) { return `lands ${name}${target}`; }
-    return `${ability?.windup ? 'winds up ' : ''}${name}${target}`;
+    const whom = state.combatants.find(x => x.id === shown.target);
+    const harm = ability && whom && HarmAhead.of(ability, new Reckoned(f), whom);
+    const does = !pending ? 'winding up ' : f.windup ? 'lands ' : ability?.windup ? 'winds up ' : '';
+    return { intent: `${does}${name}${target}`, ...harm ? { harm: FightStakes.harm(harm) } : {} };
   }
   private static defenses(f: Fighter): string {
     const r = Effects.modifiers(f).resistances ?? {}, all = Object.entries(r);

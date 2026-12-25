@@ -21,7 +21,7 @@ import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
 import { SaveOutcome } from './rules/save-outcome';
 import { Lasting } from './rules/lasting'; import { HitDicePool } from './rules/hit-dice-pool';
-import { Images } from './rules/images'; import { Pools, type Kept } from './rules/pools';
+import { Images } from './rules/images'; import { Pools, type Kept, type Stands } from './rules/pools';
 import { ConditionAmount } from './rules/condition-amount';
 import { Effecting } from './rules/effecting';
 import { Dispel } from './rules/dispel';
@@ -154,7 +154,7 @@ export class Effects {
   }
   private static detail(context: EffectContext, target: Fighter, data: {
     type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel'; detail: string; amount?: number;
-    clock?: 'owner-turn' | 'world-time' | 'until-removed';
+    clock?: 'owner-turn' | 'world-time' | 'until-removed'; laid?: Stands;
   }) {
     context.events.push({ ...data, turn: context.turn, actor: Effects.sourceId(context), target: target.id });
   }
@@ -434,8 +434,9 @@ export class Effects {
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
       ...Dispel.metadata(effect, context),
       ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
+    const laid = Pools.drawn(pools);
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,
-      ...effect.clock ? { clock: effect.clock } : {} });
+      ...effect.clock ? { clock: effect.clock } : {}, ...laid ? { laid } : {} });
   }
 }
 
