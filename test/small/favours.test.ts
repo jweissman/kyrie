@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { RegionFellows } from '../../src/world/region-fellows';
 import { KyrTemplates } from '../../src/world/kyr-template';
-import { Promotion } from '../../src/presentation/promotion';
+import { AimAsked } from '../../src/presentation/aim-asked';
+import { Promotion, type Candidate } from '../../src/presentation/promotion';
 import { Tiny } from '../support/tiny';
 
 // A favour (OR-11135; DR-397): somebody who goes with the company asks something of it, wanted by a time, and what is
@@ -106,17 +107,26 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.fallen(left)).toBe(1);
   }, 30_000);
   // Its two answers had stood beside every page's rows after, fourteen running (the repetition census, 25 December).
-  // Asked in a barrow and led on out of it, a company could answer nowhere but in the room it was asked in; and with
-  // two hours left it was led to a rest of six, and whoever had asked died of the bite (s7's warrior).
-  it('is answered wherever whoever asked it is, and leads once a rest would outlast its hour', async () => {
+  it('is answered wherever whoever asked it is, and stands among the four where it was asked alone', async () => {
     const t = await Country.asked('black-hand'), cut = "Hold Hob Ware's arm, and cut out the bite";
+    expect(Country.led(t)).toContain(cut);
     await t.play('To the green');
     expect([Country.led(t).includes(cut), t.journey.offers(cut)]).toEqual([false, true]);
-    await t.play(...Country.hours(3));
-    expect(Country.led(t)[0]).toBe(cut);
     await t.play(cut, ...Country.hours(9));
     expect(Country.fallen(t)).toBe(0);
   }, 20_000);
+  // With two hours left of eight, s7's warrior was led to a rest of six, and whoever had asked died of the bite.
+  it('is led before a step that would run past its hour, and before no other', () => {
+    const cand = (choice: string, minutes?: number) => ({ choice, command: choice, label: choice, kind: 'act', whys: [],
+      order: 0, marks: [], ...minutes ? { minutes } : {} }) as unknown as Candidate;
+    const cands = [cand('rest', 360), cand('on', 5), cand('cut'), cand('leave')];
+    const asks = (left: number) => new Map(['cut', 'leave'].map(c => [c, { here: false, left }]));
+    const led = (choice: string, left: number) => AimAsked.before(asks(left), cands, {
+      acts: [Promotion.gild(cands.find(c => c.choice === choice)!)].map(a => ({ ...a, continues: true as const })) });
+    expect(led('rest', 120).acts.map(a => [a.choice, !!a.continues])).toEqual([['cut', true], ['leave', false]]);
+    expect(led('rest', 400).acts.map(a => a.choice)).toEqual(['rest']);
+    expect(led('on', 120).acts.map(a => a.choice)).toEqual(['on']);
+  });
   // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
   // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
   it('leaves the shared rules their words, whatever its sockets are called', async () => {

@@ -4,7 +4,7 @@ import type { Choice } from './choice-list'; import { TalkFocus } from './talk-f
 import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
 import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations';
-import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
+import type { Asking } from '../process'; import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { WalkRows } from './walk-rows';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import type { ExitRow, Screen } from './screen-types';
@@ -46,7 +46,7 @@ export interface Reading {
   // The marvels in view its author declares (`Marvel.`: marvel(thing)), by id (Knowing.marvels).
   marvels?: ReadonlySet<string>;
   life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
-  asks?: ReadonlyMap<string, 'owed' | 'here' | 'away'>;
+  asks?: ReadonlyMap<string, Asking>;
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
   // Whom the last act, done where the company stands, spoke to (see TalkingWith); its own room, standing in it (Home).

@@ -18,7 +18,7 @@ export class RowSets {
         && ['keepsRoom', 'ownsHome'].includes(c.call?.name ?? ''))),
       // What would each bring a story here to one of the ends it may come to (ProcessEnds).
       ends: this.which(rows, r => Processes.ending(world, r.action)),
-      // Of those, what answers one who goes with the company and has asked it (a favour), by where the answer stands.
+      // Of those, what answers one who goes with the company and has asked it (a favour), and where that stands.
       asks: new Map(rows.flatMap(r => {
         const at = Processes.asked(world, r.action);
         return at ? [[r.choice.id, at] as const] : [];

@@ -13,6 +13,7 @@ export { Spells } from './spells';
 export { WayBars } from './way-bars';
 export { WayFinds } from './way-finds';
 export { Ways } from './ways';
+export type { Asking } from './process-asks';
 export type { Coming } from './comings';
 export type { SpellCast } from './spells';
 export type { WayOpening } from './way-bars';
