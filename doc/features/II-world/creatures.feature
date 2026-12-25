@@ -254,3 +254,9 @@ Feature: Creatures with lore
     In: a beast that holds its ground in the open
     Test: the shore-brooder holds the sea's shore alone, and the sail-wings by the pair
     Sources: OR-11105
+
+  Scenario: what led lives meet reads the kinds that stand where a life stands, a group by its members, people apart
+    Spec: test/small/met-night.test.ts
+    In: what led lives meet, read every night
+    Test: reads the kinds that stand where a life stands, a group by its members, people apart
+    Sources: OR-11105

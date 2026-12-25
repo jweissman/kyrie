@@ -8,6 +8,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
 // of every catalogue what each came upon. The stage after "placed", which says only that a life could (ItemPipeline).
 //   foes      kinds fought;            spells    offered in a fight's hands, offered in a place, and cast in either;
+//   beside    kinds that stood where the company stood, fought or not (an animal seen, a beast that warned);
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
@@ -15,7 +16,7 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
-  foes: string[]; things: string[]; places: number; back: number;
+  foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>;
 }
@@ -25,6 +26,7 @@ export class Met {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
+    const beside = new Set<string>();
     const asked = new Map<string, Set<string>>();
     let stopped: string | undefined, n = 0, back = 0, last = '';
     for (; n < moves && c.running; n++) {
@@ -38,6 +40,7 @@ export class Met {
         for (const x of Met.named(c, id!)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
       }
       for (const i of h.glanced.screen.items) { things.add(i.kind); }
+      for (const kind of Met.beside(c, h.glanced.screen.people.map(p => p.id))) { beside.add(kind); }
       const from = c.history.length;
       try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
       for (const e of c.history.slice(from)) {
@@ -52,7 +55,7 @@ export class Met {
       return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
-      foes: [...foes], things: [...things],
+      foes: [...foes], beside: [...beside], things: [...things],
       places: places.size, back, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
@@ -74,6 +77,13 @@ export class Met {
         if (x && !c.readout.partyIds.includes(x.id)) { foes.add(x.raceId === 'human' ? `human ${x.classId ?? ''}` : x.raceId); }
       }
     }
+  }
+  // The kinds of those the page shows where the company stands: each one's own, or its members', people apart.
+  static beside(c: Pick<CampaignView, 'readout' | 'world' | 'module'>, shown: readonly string[]): string[] {
+    const members = c.world.related('memberOf').filter(r => shown.includes(r.args[1]!)).map(r => r.args[0]!);
+    const ids = new Set(c.module.entities.filter(e => members.includes(e.id) || shown.includes(e.id))
+      .map(e => e.creatureId ?? e.id));
+    return c.readout.creatures.filter(k => ids.has(k.id) && k.raceId !== 'human').map(k => k.raceId);
   }
   static asked(args: readonly string[], of: string): string | undefined {
     return args.find(a => a.startsWith(`--${of}=`))?.slice(of.length + 3);
