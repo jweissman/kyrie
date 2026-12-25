@@ -1,10 +1,9 @@
-import { ToldNames } from './told-names';
 import { RandomStreams } from '../rules/random-streams'; import { Installed, type InstalledDomain } from '../ports/installed';
-import { SharedStrings } from './shared-strings'; import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly'; import { CommandResolutions } from './command-resolution'; import { ActConsequences } from './act-consequences';
-import { Aftermath } from './aftermath'; import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
-import { type Operator, Guards, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
+import { SharedStrings } from './shared-strings'; import { SavedDeclarations } from './saved-declarations'; import { CampaignAssembly } from './campaign-assembly';
+import { FieldUse } from './field-use'; import { PlaneLaws } from './plane-laws';
+import { type Operator, KeptReading, ModuleCompiler, WorldReads, ModuleWriter, Endings, type Module, World,
   type VocabularyContext } from 'kyr-lang'; import { Operators } from './operators'; import { Shelter } from './shelter';
-import { FieldResolver } from './field-resolver'; import { Perceptions } from './perceptions'; import { Costs } from '../costs';
+import { FieldResolver } from './field-resolver'; import { Costs } from '../costs';
 import { HeadDrafts } from './head-drafts'; import type { BundleRequest } from './module-bundle'; import type { BundleSource } from './bundle-source';
 import { ModuleInstallations } from './module-installations'; import { CanonInstall } from './canon-install';
 import { CreatureFacts } from './creature-facts'; import { Progression } from './progression';
@@ -16,13 +15,13 @@ import { CampaignPlan } from './campaign-plan'; import { Battle } from '../arena
 import { LoadCache, type Assembly } from './load-cache'; import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import type { CombatEvent, Fighter } from '../model'; import { CommittedWorld } from './committed-world';
-import { Beside } from './beside'; import { Checks } from '../rules/checks';
+import { Beside } from './beside';
 import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
-import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
+import type { WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
 import { SpellActs } from '../record/spell-act'; import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
-import { ActionTime } from '../time/action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from '../record/event-delta';
+import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandStages } from './command-stages'; import { Fought } from './fought'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from '../record/event-delta';
 
 export type { ModuleStatus, CampaignState, CampaignSave } from './campaign-types'; import type { CampaignState, CampaignSave, Dated, Restored } from './campaign-types'; import type { CampaignEvent } from '../record/command-event';
 import { Crossing, type ExecutionContext } from './crossing'; import { KeptShape } from '../kept/kept-shape';
@@ -222,7 +221,6 @@ export class Campaign implements WatchHost {
   // The result of the command a session has open, until it closes: what comes after the act is held by it, and the
   // session closes it, all of the command in it (CommandResult.close); outside a session, closed as the act ends.
   get result(): CommandResult | undefined { return this.opened; } private opened?: CommandResult;
-  private acted(...a: Parameters<Campaign['complete']>) { return new CommandResult(this.record, this.complete(...a)); }
   private open(r: CommandResult) { if (this.command) { this.opened = r; return r.ended(); } return r.close(); }
   // The world as last committed (see CommittedWorld): its facts are written into the state only when it is read whole.
   private commit(world: World) { this.committed.commit(this.current, world); }
@@ -268,33 +266,29 @@ export class Campaign implements WatchHost {
     return action;
   }
   execute(id: string, play: (battle: Battle) => void = Campaign.autofight, via: ExecutionContext = {}): CampaignEvent {
-    return Installed.within(this.installation, () => {
-      const action = this.action(id, via), checkpoint = this.begun = this.checkpoint();
-      this.executing = true; let battle: Battle | undefined;
-      try {
-        battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
-        if (battle) { play(battle); }
-        const result = this.acted(action, checkpoint, battle); let met = 0;
-        for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          const was = this.creatures.held(); play(battle = Engagement.battle(this, a, result, battle));
-          result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
-        return this.open(result);
-      } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
-  }); }
+    return Installed.within(this.installation, () => Fought.through(this.carried(id, via), play));
+  }
   executeAsync(id: string, play: (battle: Battle) => Promise<void>, via: ExecutionContext = {}) {
-    return Installed.during(this.installation, async () => {
-      const action = this.action(id, via), checkpoint = this.begun = this.checkpoint();
-      this.executing = true; let battle: Battle | undefined;
-      try {
-        battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
-        if (battle) { await play(battle); }
-        const result = this.acted(action, checkpoint, battle); let met = 0;
-        for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
-          const was = this.creatures.held(); await play(battle = Engagement.battle(this, a, result, battle));
-          result.fought(Engagement.after(this, result, this.complete(a, { ...this.checkpoint(), was }, battle), a)); }
-        return this.open(result);
-      } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
-  }); }
+    return Installed.during(this.installation, () => Fought.during(this.carried(id, via), play));
+  }
+  // The one account of a command: its own fight, if it is one, handed out to be fought (Fought); the act carried out
+  // (CommandStages); each fight that falls on the company after it, the same. One that throws, or whose fight does, is
+  // undone whole.
+  private *carried(id: string, via: ExecutionContext): Generator<Battle, CampaignEvent, void> {
+    const action = this.action(id, via), checkpoint = this.begun = this.checkpoint();
+    this.executing = true; let battle: Battle | undefined;
+    try {
+      battle = action.resolve?.name === 'combat' ? this.encounterBattle(id) : undefined;
+      if (battle) { yield battle; }
+      const result = new CommandResult(this.record, CommandStages.carried(this, action, checkpoint, battle));
+      let met = 0;
+      for (let a = Engagement.assault(this, result); a; a = Engagement.next(this, result, battle, ++met)) {
+        const was = this.creatures.held(); yield battle = Engagement.battle(this, a, result, battle);
+        const fight = CommandStages.carried(this, a, { ...this.checkpoint(), was }, battle);
+        result.fought(Engagement.after(this, result, fight, a)); }
+      return this.open(result);
+    } catch (error) { this.rollback(battle, checkpoint); throw error; } finally { this.executing = false; }
+  }
   // Made when first asked for: a campaign forked or restored is made without its fields (see fork).
   // The grounds' mode this campaign's glances are drawn in, where its start asked one (OR-8435); else the process's.
   private crossed?: Crossing; grounds?: 'production' | 'census' | 'strict'; joins = new JoinOrder();
@@ -328,67 +322,14 @@ export class Campaign implements WatchHost {
     this.observations = checkpoint.observations; this.record.back(checkpoint.events);
     this.encounter = checkpoint.encounter; this.commit(checkpoint.world);
   }
-  // checkpoint.was: the creatures as the part began (CreatureDelta), where not as the command began: a fight that falls
-  // on the company after the act is the command's next part, its creatures' changes from before it was drawn.
-  private complete(given: Operator, checkpoint: ReturnType<Campaign['checkpoint']>, battle?: Battle): CampaignEvent {
-    if (battle && !battle.state.outcome) { throw new Error('Encounter must finish before campaign resolution'); }
-    const combat = battle?.events ?? [];
-    // Its guarded changes read once, as its consequence begins, before any of them is made (Guards.settled).
-    this.settle(given, battle, combat); const action = Guards.settled(this.world, given);
-    const held = !battle || Engagement.held(battle);
-    let success = held && Checks.passed(combat) && CommandResolutions.survived(action,
-      this.creatures.live, this.definition && this.live, this.module.entities);
-    const causal = this.module.relations.some(r => r.name === 'witnessedAttack');
-    // An activity that can be interrupted takes effect when it has run its course, a journey when the company
-    // arrives, anything else at once.
-    const before = this.world, leg = success ? Journey.of(before, action, this.playerActor,
-      ActionTime.of(action, before)) : undefined, deferred = Interruption.breaks(action) || !!leg;
-    if (!deferred) { this.apply(action, success); }
-    if (leg) { this.commit(Journey.depart(this.world, leg)); }
-    if (this.definition) { this.refresh(); }
-    this.commit(Aftermath.record(before, this.world, action, combat));
-    this.resolutions(combat, true);
-    // Told where the senses it is perceived by reach the company as it stands after it (dark, nothing seen: OR-4920).
-    const told = ToldNames.act(this, action, success); let response = told.response, said = !!response;
-    const pass = WatchLoop.pass(this, action,
-      { before, combat, ...leg ? { journey: { leg, arrive: Journey.arrive.bind(Journey, this, action, leg) } } : {} });
-    const { npc, happenings } = pass; let { interrupted } = pass;
-    if (deferred && !leg) { success &&= !interrupted; this.apply(action, success); }
-    if (leg) { success &&= Journey.landed(this, action, leg, 'turned' in pass); }
-    // Cut short, an activity's own words are not said; an act done at once was done, and is told before who fell on the
-    // company for it (a warning-off failed had been only "The footpads come at you!": CL-10).
-    // said: whether its own words are among what is told of it, to cover a consequence of it (ActConsequences.done).
-    if (interrupted) { said &&= !deferred; response = said ? `${response} ${interrupted.text}` : Interruption.cutShort(action, interrupted.text); }
-    if (!interrupted && !this.shelter(action, combat, success)) { success = said = false; response = 'Your shelter becomes unsafe before recovery is complete. Time and the shared ration are spent, but health and mana are not restored.'; }
-    const standing = CommandResolutions.survived(action, this.creatures.live, this.definition && this.live,
-      this.module.entities);
-    if (success && !standing) { success = said = false; interrupted &&= { text: interrupted.text }; response = 'The company can no longer act. Injuries and deaths remain; the attempt has failed.'; }
-    this.resolutions(combat, false);
-    // What the command changed, once (OR-9505): its record written from it, and its consequences read from it
-    // (OR-9912) with what the rules did in answer to what was learned.
-    const after = this.world, delta = after.delta(before);
-    if (action.resolve) { this.encounter++; } this.updateOutcome();
-    const done: CampaignEvent = { action: action.id, ...action.identity ? { act: action.identity } : {}, elapsed: this.current.elapsed, result: success ? 'success' : 'failure',
-      ...EventDelta.said(delta), combat: combat.filter(e => e.visibility !== 'private'),
-      ...ToldNames.response(response, told.places, interrupted, deferred),
-      ...(this.definition ? { npc } : {}), ...HostTransitions.spoken(action) };
-    const resolution = causal ? CommandResolutions.receipt(action,
-      { creatures: checkpoint.creatures.live, world: checkpoint.world, elapsed: checkpoint.current.elapsed },
-      { creatures: this.creatures.live, world: this.world, elapsed: this.current.elapsed },
-      { events: combat, success, part: this.record.ledger.next(!checkpoint.was) }) : undefined;
-    const seen = Perceptions.settle(this, { before, after, happenings, first: !this.history.length });
-    // What the rules did in answer to what was learned (CampaignTick.answer): someone sent home, a milestone (OR-8577).
-    const answered = seen.answered ? this.resolutions(combat, false) : []; if (seen.answered) { this.updateOutcome(); }
-    // The act's part, made whole once; the record is written by the command's result (see execute).
-    return CommandResult.act(done, { ...seen, answered, ...resolution ? { resolution } : {},
-      consequences: ActConsequences.done(this, { before, delta, seen, combat, action, success, words: said && told }),
-      creatures: [checkpoint.was ?? checkpoint.creatures, this.creatures], party: this.current.partyIds,
-      lineage: CommandLineage.of(this.module, action, before, this.world) }, this.module);
-  }
+  // What the act's stages (CommandStages) ask of the campaign, from here to its outcome: no reader's (CampaignView).
+  // The act done, its fight counted, and whoever it cost the company gone from it; and its part's number in the ledger.
+  concluded(action: Operator) { if (action.resolve) { this.encounter++; } this.updateOutcome(); }
+  part(first: boolean) { return this.record.ledger.next(first); }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the
   // command resolves (other than a fight or a rest) happens now.
   // A spell cast for the act (SpellActs) is cast before any of it is done, and what it lends is the company's by then.
-  private settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
+  settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
     const cast = SpellActs.casting(action, this.world); if (cast) { this.field(cast, combat); this.refresh(); }
     const won = battle?.state.outcome === 'fighters' || combat.some(e => e.type === 'end' && e.fled?.team === 'goblins');
     const taken = battle?.state.outcome === 'goblins' && Mercy.spare(this.world, this.creatures,
@@ -415,7 +356,7 @@ export class Campaign implements WatchHost {
   // A rest recovers the company at its end, if the shelter is still safe; whether it was.
   // What an activity that can be interrupted brings (a search, its finds) comes, like a rest's recovery, when it has
   // run its course and was not interrupted, not before it is known whether it happened (see settle).
-  private shelter(action: Operator, combat: CombatEvent[], success: boolean): boolean {
+  shelter(action: Operator, combat: CombatEvent[], success: boolean): boolean {
     const safe = Shelter.safe(action, (r, s) => this.world.test(ModuleWriter.call(r, s)));
     const due = safe && (Shelter.rest(action) || (success && Interruption.breaks(action) && Shelter.finds(action)));
     if (due) { this.field(action, combat); this.refresh(); } return safe;
@@ -458,7 +399,7 @@ export class Campaign implements WatchHost {
   }
   // Experience changes what members may train; the facts must agree with the store before anything is saved.
   // What it gave, as an event may tell it.
-  private resolutions(events: CombatEvent[], own: boolean): CombatEvent[] {
+  resolutions(events: CombatEvent[], own: boolean): CombatEvent[] {
     const from = events.length; if (!this.definition) { return []; }
     this.commit(Progression.resolutions(this.world, this.definition, this.observations, { elapsed: this.current.elapsed,
       store: this.creatures, party: this.current.partyIds, events, own }));
@@ -476,7 +417,7 @@ export class Campaign implements WatchHost {
     }
   }
   // Campaigns are open-ended: installed situations report outcomes; the campaign itself does not end.
-  private updateOutcome() {
+  updateOutcome() {
     const { current, module, world, creatures } = this, company = this.playerActor;
     const left = Membership.depart({ current, company, module, world, creatures });
     if (left) { this.commit(left); this.refresh(); } this.current.outcome = 'active'; this.observe();
