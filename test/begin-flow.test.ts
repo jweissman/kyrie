@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { EngineHost } from '../web/engine/engine-host';
 import { FirstChoice, type Way } from '../src/creation/first-choice';
 import type { Request } from '../src/creation/protocol';
+import { ChartHeld } from '../web/reader/chart-held';
 import { ReaderOpening } from '../web/reader/reader-opening';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
 import { TitlePage } from '../web/reader/title-page';
@@ -29,6 +30,7 @@ class Page {
   readonly asked: Request[] = [];
   readonly host = new EngineHost(() => undefined);
   readonly engine = { request: this.request.bind(this) };
+  readonly charts = new ChartHeld(this as unknown as ReaderApp);
   readonly opening = new ReaderOpening(this as unknown as ReaderApp);
   setState(patch: Partial<AppState>) { this.state = { ...this.state, ...patch }; }
   // Nothing kept by this page meanwhile: Continue waits on no keeping under way (ReaderApp.keptAll, OR-8827).

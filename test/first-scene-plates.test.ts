@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, mock, spyOn } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Request } from '../src/creation/protocol';
+import { ChartHeld } from '../web/reader/chart-held';
 import { ReaderOpening } from '../web/reader/reader-opening';
 import type { ReaderApp, AppState } from '../web/reader/reader-app';
 import { Shell } from '../web/reader/shell';
@@ -23,6 +24,7 @@ class Page {
   readonly props = { query: new URLSearchParams('opening&stock=oubliette') };
   readonly host = new EngineHost(() => undefined);
   readonly engine = { request: this.request.bind(this) };
+  readonly charts = new ChartHeld(this as unknown as ReaderApp);
   readonly opening = new ReaderOpening(this as unknown as ReaderApp);
   // Every state the page passes through, as painted and as told.
   readonly seen: { phase: string; plate?: string; told?: string }[] = [];
