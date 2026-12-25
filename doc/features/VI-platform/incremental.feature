@@ -964,26 +964,17 @@ Feature: Incremental computation
     In: the aim's rules, in one order
     Test: gives the first answer, and asks none after it
 
-  @OR-11501 @P2 @direction
   Scenario: The place at a glance is made by named passes, each said by how often it changes the page
-    Wanted: Glance.of a list of passes over one page in the making (what is afforded, what is held back and why, what is
-      picked, the aim's say, the way out, what is folded, the words), in place of some twenty calls threaded through one
-      another, two of them made twice; each named, so that which pass took a row off, put one first or turned it gold is
-      said, and a pass that never changes a page is found and goes. Sixty-two of the month's hundred and seventeen
-      commits to the file touched that one method | asks/2026-12-25-hotspots.md
-    How: the same rows, gold and words at every glance the specs take, old and new side by side, before any pass moves;
-      then OR-2055's answer to "why was it not offered" read from the passes
-    Status: open (25 Dec)
-    When: M22-beta, Instruments
+    Spec: test/small/glance-passes.test.ts
+    In: the page made in passes
+    Test: gives each pass what the one before it left
+    Sources: OR-11501; asks/2026-12-25-hotspots.md; DR-429; old and new alike at every glance the specs take
 
-  @OR-11502 @P2 @direction
-  Scenario: A command is carried out in one place, and settled in stages that hand each other values
-    Wanted: Campaign.execute and executeAsync one account of a command and the fights in it, fought by whoever asks; then
-      complete's stages apart (what is due and when, the watches and what broke in, what was perceived when, what is
-      told), an interrupted rest the first proof, an act done at once and a journey's leg beside it, the undoing of a
-      command that throws the same | asks/2026-12-24-glance-aim-campaign.md, DR-387
-    Status: open (25 Dec)
-    When: M22-beta, Instruments
+  Scenario: A command is carried out in one account, its fights fought by whoever asked, and settled in stages
+    Spec: test/small/fought.test.ts
+    In: a command and the fights in it
+    Test: is one account, its fights fought at once or waited on
+    Sources: OR-11502; asks/2026-12-24-glance-aim-campaign.md; DR-387, DR-429
 
   @OR-9140
   Scenario: A temperament's rules are asked of whom the company faces, not of every temperament in the country

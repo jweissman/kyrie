@@ -1,12 +1,15 @@
 #!/usr/bin/env bun
 // What the specs' own play breached of the telling's contract, summed (test/support/watched.ts wrote it as they ran):
 // the presses watched, the breaches by kind, the commonest by what they say, the specs whose play met them, and
-// how often each rule of the aim's order answered (AimOrder). A measure, not a gate: it exits 0 whatever it finds.
+// how often each rule of the aim's order answered (AimOrder), and each pass over a page changed it (GlanceLeads). A
+// measure, not a gate: it exits 0 whatever it finds.
 //   bun scripts/watched.ts <file> [--each 12]
 //   bun scripts/watched.ts --files 3/8      the specs that play, the third of eight parts (WatchedSpecs)
 import { readFileSync } from 'node:fs';
 import { WatchedSpecs } from './watched-specs';
 import { AimOrder } from '../src/presentation/aim-order';
+import { GlanceLeads } from '../src/presentation/glance-leads';
+import { GlanceRows } from '../src/presentation/glance-rows';
 import type { Watched } from '../test/support/watched';
 
 export class WatchedSum {
@@ -27,14 +30,19 @@ export class WatchedSum {
     return !rows.length ? [] : [`\n${title}`, ...rows.slice(0, each)
       .map(([k, n, s]) => `${String(n).padStart(6)} in ${String(s).padStart(4)} specs  ${k}`)];
   }
-  // How often each rule of the aim's order gave the answer, in that order, the ones that never did named.
+  // How often each rule of the aim's order gave the answer, and each pass over a page changed it, in their order, the
+  // ones that never did named.
   static rules(lines: readonly Watched[]): string[] {
-    const all = lines.flatMap(w => w.rules ? [w.rules] : []);
+    return [...this.times('the aim\'s rules, by how often each answered', lines.flatMap(w => w.rules ? [w.rules] : []),
+      [...AimOrder.rules, ...AimOrder.led].map(r => r.name)),
+    ...this.times('the page\'s passes, by how often each changed it', lines.flatMap(w => w.passes ? [w.passes] : []),
+      [...GlanceRows.held, ...GlanceRows.about, ...GlanceLeads.passes].map(p => p.name))];
+  }
+  private static times(title: string, all: Record<string, number>[], names: string[]): string[] {
     if (!all.length) { return []; }
-    const names = [...AimOrder.rules, ...AimOrder.led].map(r => r.name);
     const times = names.map(n => all.reduce((sum, r) => sum + (r[n] ?? 0), 0));
     const said = names.flatMap((n, i) => times[i] ? [`${n} ${times[i]}`] : []), never = names.filter((_, i) => !times[i]);
-    return ['\nthe aim\'s rules, by how often each answered', `  ${said.join(', ')}`,
+    return [`\n${title}`, `  ${said.join(', ')}`,
       ...never.length ? [`  never: ${never.join(', ')}`] : []];
   }
   static said(lines: readonly Watched[], each = 12): string {
