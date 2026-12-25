@@ -120,8 +120,10 @@ describe('the party\'s aside', () => {
     fighting.show('hero', odo.id);
     expect(set).toHaveLength(had);
   });
-  it('says hit points once, by the ring, its figures for a reader; in words only what ails them, and one down', () => {
+  it('draws hit points on the hurt alone, by the ring, its figures for a reader; in words what ails them, and one down', () => {
     const whole = drawn();
+    // No ring about one who is whole (OR-11374), and what they are still said to a reader.
+    expect(whole).not.toContain('aside-ring');
     expect(words(whole)).not.toMatch(/\d+ of \d+|unhurt/);
     expect(whole).not.toContain('aside-how');
     expect(whole).toMatch(/aria-label="Ilse, \d+ hit points, unhurt: their page"/);
@@ -130,6 +132,7 @@ describe('the party\'s aside', () => {
       { ...odo, hp: 0, fallen: 'Dying: 2 rounds left.' }] }) as Frame });
     expect(words(html)).not.toMatch(/\d+ of \d+/);
     expect(html).toMatch(new RegExp(`role="img" aria-label="2 of ${ilse.maxHp} hit points"`));
+    expect(html.match(/class="aside-ring"/g)).toHaveLength(2);
     for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
   });
   // Someone led out of a deep, who goes with the company and is not one of it, stood nowhere in it (OR-11201).

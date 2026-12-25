@@ -74,7 +74,8 @@ export class AsideView {
     return m.opens ? <Act.View choice={m.opens} draw={draw} variant="glyph" className={at}
       said={`${Typography.plain(m.name)}, ${m.said}: their page`}>{children}</Act.View> : <div className={at}>{children}</div>;
   }
-  // The first of them, large and round, their health the ring about them: what the composition stands on.
+  // The first of them, large and round, and hurt, what is left of their health the ring about them: what the
+  // composition stands on.
   static Lead({ m, draw }: { m: AsideMember; draw: Draw }) {
     return <section className="aside-lead" data-member={m.id}>
       <AsideView.Opens m={m} draw={draw} className="aside-who">
@@ -110,10 +111,12 @@ export class AsideView {
     return m.likeness ? <CharacterPage.Likeness frame={m.likeness} className="aside-likeness" />
       : <span className="aside-likeness initial" aria-hidden="true">{m.name.charAt(0)}</span>;
   }
-  // What they have left of their hit points, as so much of a ring in the one colour of health (--hp), a fine ring under
-  // it for the whole: said by the ring alone, its figures for a reader (the owner, 28 December: "Why would we display
-  // the party members HP _again_").
+  // What one who is hurt has left of their hit points, as so much of a ring in the one colour of a hurt (--hp), a fine
+  // ring under it for the whole: said by the ring alone, its figures for a reader (the owner, 28 December: "Why would
+  // we display the party members HP _again_"). None about one who is whole (the owner, 25 December: "_don't even show_
+  // the meter _unless_ they're injured", OR-11374).
   static Ring({ m }: { m: AsideMember }) {
+    if (!m.hurt) { return null; }
     const left = m.maxHp ? Math.min(100, 100 * m.hp / m.maxHp) : 0;
     return <svg className="aside-ring" viewBox="0 0 100 100" role="img" aria-label={m.said} focusable="false">
       <circle cx="50" cy="50" r="49" pathLength="100" />
