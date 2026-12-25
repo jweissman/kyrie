@@ -183,6 +183,11 @@ describe('the party\'s aside', () => {
     expect(AsideStands.toggled(app({ phase: 'company', frame: undefined, aside: undefined })).aside).toBe('before');
     expect([AsideStands.open(app({})), AsideStands.open(app({ phase: 'options' }))]).toEqual([true, false]);
   });
+  // Continue on a phone came up on the aside, its scene hidden (nightly 51817116452): Save and quit is a row of Options
+  // now, opened from the aside, and nothing had put the aside away.
+  it('is put away where it covers the page as a game is come into, and left as it was beside the scene', () => {
+    expect((['over', 'beside'] as const).map(s => AsideStands.entered(app({}), s).aside)).toEqual([undefined, 'play']);
+  });
   // A size container on the shell left the whole window unpainted as New Game followed the title (Chromium: every
   // element visible, nothing drawn, the picture of the page one flat colour), so a page that is laid out by its own
   // width is its own container (the character's sheet: folio.css).

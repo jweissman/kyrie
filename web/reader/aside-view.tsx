@@ -164,7 +164,7 @@ export class AsideView {
   // hand does is said in the line kept for it, so that nothing moves.
   static Foot({ app, rows, over }: { app: ReaderApp; rows: PageRow[]; over: boolean }) {
     const [lit, consider] = useState<string>(), drawn = BeginMenu.drawn(app, rows);
-    const leaving = new Set(rows.filter(r => ['new', 'quit', 'title'].includes(r.act.kind)).map(r => r.id));
+    const leaving = new Set(rows.filter(r => ['new', 'title'].includes(r.act.kind)).map(r => r.id));
     return <div className="aside-foot" onMouseLeave={() => consider(undefined)}>
       <ul>{drawn.map(r => <li key={r.id}><BeginMenu.Row lit={lit === r.id} consider={consider}
         row={over && leaving.has(r.id) ? { ...r, go: () => { app.aside(); r.go(); } } : r} /></li>)}</ul>

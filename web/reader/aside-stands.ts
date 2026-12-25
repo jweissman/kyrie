@@ -22,6 +22,13 @@ export class AsideStands {
   static at(app: ReaderApp): Pick<ReaderApp['state'], 'aside' | 'lit'> {
     return { aside: 'play', lit: app.state.frame };
   }
+  // As a game is come into, whichever way (taken up again, loaded, begun): left open beside the scene it stands there
+  // still, and where it covers the page it is put away, so that the scene is what is seen. Save and quit had put it
+  // away as a row of its own foot; pressed in Options since (OR-11377), it left it open, and on a phone Continue came
+  // up on the aside, the scene hidden under it.
+  static entered(app: ReaderApp, stands = AsideStands.now()): Pick<ReaderApp['state'], 'aside'> {
+    return { aside: stands === 'over' ? undefined : app.state.aside };
+  }
   static open(app: ReaderApp): boolean { return !!app.state.aside && app.state.aside === AsideStands.of(app); }
   // Whether it covers the page, whose keys are then its own.
   static covers(app: ReaderApp): boolean { return AsideStands.open(app) && AsideStands.now() === 'over'; }

@@ -4,6 +4,7 @@ import { KeptStart } from './kept-start';
 import { FirstKept, type FirstAnswers } from '../engine/first-kept';
 import type { Catalog, CompanyView, Frame, Member, Request, Setting } from '../../src/creation/protocol';
 import type { ReaderApp } from './reader-app';
+import { AsideStands } from './aside-stands';
 import { CreationRules } from '../../src/creation/creation-rules';
 import { CreationDefaults } from '../../src/creation/creation-defaults';
 import { CreationFlow, type CreationChoice, type CreationStep, type CreationStepId } from '../../src/creation/creation-flow';
@@ -305,7 +306,7 @@ export class ReaderOpening {
       const outdoors = WorldStage.begins(frame);
       this.app.setState({ phase: 'play', frame: outdoors ? await this.app.charts.had(frame) : frame, view: 'here', cursor: 0, open: [], member: '', leaving: false, stage: '',
         approach: frame.leaf.prologue ? this.app.state.approach : undefined,
-        outdoors,
+        outdoors, ...AsideStands.entered(this.app),
         beat: performance.now() });
       // A spec's earned stage (?earned, OR-1245): every surface earned as play begins.
       if (this.app.props.query.has('earned')) { await this.app.earn(); }

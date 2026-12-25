@@ -1533,6 +1533,11 @@ Feature: Rows, lenses and the frame
     In: the party's aside
     Test: has no row of play: a face opens the character, and the aim the page the aims are kept on
 
+  Scenario: A game come into is seen: the aside is put away where it covers the page, and left as it was beside the scene
+    Spec: test/small/party-aside.test.ts
+    In: the party's aside
+    Test: is put away where it covers the page as a game is come into, and left as it was beside the scene
+
   Scenario: Over the report of a fight that has ended, the aside answers as it does at rest (OR-11070)
     Spec: test/small/party-aside.test.ts
     In: the party's aside
