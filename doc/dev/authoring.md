@@ -252,10 +252,12 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    before the first page). A long one goes over more lines, each set in below it: after words of its own it goes on;
    after none it is a list, a line to an item, `home: the house, a place` being `home (the house, a place)`
    (packages/kyr-lang/test/front-matter).
-2. **`## Glossary`**: `<words>: <condition>`, the one place a predicate is written. `you` is the company, or whoever
-   acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone, or of a measure said to be so much
-   (`arrivedAt(captain) == watch(clock)`), is also an act: `(Aled is free)`. A phrase is said once: the same words
-   again, whatever their capitals, are refused at the second line.
+2. **`## Glossary`**: `<words>: <condition>`. `you` is the company, or whoever acts. Pages then use the words: `[when
+   the pit is lit]`. A phrase is worth its line where it is said more than once or reads better than its Kyr; a
+   condition used once may be said straight, `[when unlit(pit) and you have a match left]`, one with an `or` in it in
+   brackets. Naming it, or taking its name away, changes nothing. A phrase of facts alone, or of a measure said to be
+   so much (`arrivedAt(captain) == watch(clock)`), is also an act: `(Aled is free)`. A phrase is said once: the same
+   words again, whatever their capitals, are refused at the second line.
 3. **`## Stakes`**: the situation, written in words (see §5). From the oubliette:
 
    ```
@@ -278,11 +280,13 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    (`* Cut the bell-rope [taut to cut; when …; refused: …]`). A cast head is `NAME: Their Name, what they are (in the
    cellar)`, with their people, calling, level, pronouns, temper and lines below; one who begins as someone's captive
    says whose (`held by Morrow`).
-6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`. On a page: `*told lines*`, `[when …]` conditions,
+6. **Pages**: `SCENE THE PIT, LIT at pit when the pit is lit`: the page stands while that is so. On a page: `*told lines*`, `[when …]` conditions,
    `NAME. speech`, `[teaches fact]`.
 7. **Choices**: `* Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way]`, with
-   `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A bracket may put someone
-   in harm's way, the player choosing whom: `whoever goes first risks a knock in the dark: 1d4 unless a dexterity save
+   `success:` / `failure:` and a link (`-> the pit, lit`, `-> back`, `-> next`, `-> again`). A link changes nothing a
+   page asks: that the pit is lit is said by the choice that lights it, `(the pit is lit) -> the pit, lit`, and the
+   lint names a page a choice may leave shut and the fact it lacks. A link to a page with no `when` opens it. A bracket
+   may put someone in harm's way, the player choosing whom: `whoever goes first risks a knock in the dark: 1d4 unless a dexterity save
    against 11`. Acts in parentheses are glossary phrases or Mercy phrases from `data/rules/scene.mercy`: `(Wenna joins
    you)`, `(+30 gold)`, `(pay Widow Arkle 6 gold)`.
 8. **Beats**: `* when <words>:` lines the page plays itself when they come to hold.

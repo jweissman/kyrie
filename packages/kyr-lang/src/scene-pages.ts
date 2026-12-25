@@ -4,6 +4,7 @@ import { StatementsInPlace } from './statements-in-place';
 import { SceneConditions } from './scene-conditions';
 import { PersonFields } from './person-fields';
 import { SceneHeads, type Head } from './scene-heads';
+import { SceneLinks, type ShutPage } from './scene-links';
 import { SceneNames } from './scene-names';
 import { SceneTold } from './scene-told';
 import type { Beat, ScenePage } from './scene-types';
@@ -20,15 +21,16 @@ import type { Change } from './module';
 //   PERSON     a Person: its Kyr parts as written, its first lines its greeting, AGAIN:, FAREWELL: and the rest each
 //              their own words.
 //   ENDING     an Ending (CHAPTER a Chapter): its title after the id, its condition, and what it tells.
-// A `-> id` link opens that page (its `_open` flag); `after <id>` waits on a page played (its `_done` flag).
+// A `-> id` link opens that page (its `_open` flag: SceneLinks); `after <id>` waits on a page played (its `_done`
+// flag).
 export interface PageWhere extends SceneWhere {
   // What is written, and the script's line each declaration came from (a fence's, line by line): SceneMap.
   front: Record<string, string>; out: string[]; from: { line: number; fence?: boolean }[];
   open: ReadonlySet<string>; done: ReadonlySet<string>;
   // The file's pages in order, by their Kyr names: where `-> next` leads (SceneOptions).
   order?: string[];
-  // Each page's condition, in the glossary's words, where its head names one (a link to it makes it true).
-  heads?: Map<string, string>;
+  // Each page's condition, as its head says it, where it does; and the pages a choice may leave shut (SceneLinks).
+  heads?: Map<string, string>; shut: ShutPage[];
   // The script's counters (front matter `carries: 3 matches`), by the thing counted (match).
   counters?: Map<string, { measure: string; count: number }>;
   counts: { inline: number };
@@ -70,12 +72,8 @@ export class ScenePages {
       }
       return c.not ? `not (${read})` : read;
     });
-    return [...head.when.map(w => SceneHeads.glossary ? w.replace(/\byou\b/g, who) : w), ...said, ...head.after.map(a => `${this.flag(a, at.front)}_done(${who})`),
+    return [...head.when.map(w => SceneHeads.glossary ? w.replace(/\byou\b/g, who) : w), ...said, ...head.after.map(a => `${SceneLinks.flag(a, at.front)}_done(${who})`),
       ...at.open.has(at.page) ? [`${at.page}_open(${who})`] : []];
-  }
-  static flag(id: string, front: Record<string, string>): string {
-    const mine = (front.module ?? front.id ?? '').split('.')[0]!;
-    return SceneNames.ident(id.startsWith(`${mine}.`) ? id.slice(mine.length + 1) : id);
   }
   private static quoted(text: string): string { return JSON.stringify(text); }
   // A choice's beats: the line's own (its told words and directions) and those after it, to the next choice.
@@ -104,7 +102,7 @@ export class ScenePages {
     const acts = SceneActs.lower(told.acts, at, told.text), worse = SceneActs.lower(failed.acts, at, failed.text);
     const lowered = acts.statements.length;
     this.transitions(won, at, acts.statements, acts.parts);
-    const opens = [...link ? [`Assert ${this.flag(link, at.front)}_open(${at.who}).`] : [],
+    const opens = [...SceneLinks.writes(link, at, at.who),
       ...at.done.has(at.page) ? [`Assert ${at.page}_done(${at.who}).`] : []];
     at.counts.inline += acts.kyr + worse.kyr;
     const success = [...told.moves, ...acts.statements, ...opens];
@@ -155,6 +153,7 @@ export class ScenePages {
         ...this.conditions(h, actor, 'actor'), ...o.acts.needs, ...head.once ? [`not ${taken}(actor)`] : []];
       // As values where all of it is (OR-8395): what it does, its predicament taken where it is played once.
       const won = o.changes && head.once ? [...o.changes, SceneValues.fact(`Assert ${taken}(actor).`)!] : o.changes;
+      SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: requires, made: won });
       this.emit(at, choice.line, SceneValues.action({ id, label: choice.label, once: false, site: true,
         requires, parts: [...new Set([...o.acts.parts, ...o.worse.parts])],
         success: o.success, failure: o.failure, ...h.with ? { speaker: h.with } : {},
@@ -202,6 +201,7 @@ export class ScenePages {
       const id = h.id ?? `${at.page}_${i + 1}`;
       at.origins[id] = { file: at.file, line: choice.line };
       this.unspent([o.acts], at.file, 'a talk');
+      SceneLinks.shut(choice.link, at, { line: choice.line, who: 'actor', held: when, made: o.changes });
       const resolve = o.acts.parts.filter(p => p.startsWith('Resolve'));
       // As values, where all it does is (OR-8393); a check it puts (Resolve) is the dialect's part, still its Kyr.
       this.emit(at, choice.line, SceneValues.topic({ id, with: withWho, label: choice.label,

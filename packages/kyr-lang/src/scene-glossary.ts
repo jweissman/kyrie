@@ -5,13 +5,14 @@ import type { SceneFile } from './scene-types';
 
 // A script's own words for its conditions (OR-8097;
 // doc/design/proposal-2026-12-09-script-dialect.md (archived: docs-prune-2026-12-28), slice 3): its
-// glossary, a line each, `<words>: <condition>`, the condition the one place a predicate is written, `you` in it the
-// company (or whoever acts, in a choice). Each phrase lowers to its condition, written in place; a page says
-// its conditions in these words, joined by `and`, `or` and `not`, and a predicate written on a page is an error at its
-// line. A phrase whose condition is facts alone (`the pit is lit: not unlit(pit)`) is also an act: said in
-// parentheses, it makes them so (`(the pit is lit)` retracts unlit(pit)), and a link to a page whose head is that
-// phrase makes it true. No phrase is said twice, whatever its capitals and spaces: a second meaning had taken the first
-// one's place, and changed what an act far from it does, with nothing said (OR-11257).
+// glossary, a line each, `<words>: <condition>`, `you` in it the company (or whoever acts, in a choice). Each phrase
+// lowers to its condition, written in place; a page says its conditions in these words, joined by `and`, `or` and
+// `not`. There a phrase is a name and no more: a condition used once may be said straight in Kyr where it stands
+// (`[when unlit(pit) and you have a match left]`), and to name it, or to take its name away, leaves the module as it
+// was (OR-11258). A phrase whose condition is facts alone (`the pit is lit: not unlit(pit)`) is also an act: said in
+// parentheses, it makes them so (`(the pit is lit)` retracts unlit(pit)). No phrase is said twice, whatever its
+// capitals and spaces: a second meaning had taken the first one's place, and changed what an act far from it does, with
+// nothing said (OR-11257).
 interface Phrase { words: string; condition: string; line: number }
 export class SceneGlossary {
   // The marker a condition's company stands at until it is lowered for the company or for whoever acts.
@@ -36,9 +37,7 @@ export class SceneGlossary {
   }
   private add(words: string, condition: string, line: number): void {
     const kyr = condition, named = /^([a-z]\w*)\((\w+)\)$/.exec(words);
-    // A slot the opening fills when it is written for a life (`{held_lying}`: whether its gear lies in a heap) stands
-    // for a condition here, read as one when checked and filled before the module is compiled (StockOpenings.write).
-    if (Grammars.kyr.match(kyr.replace(/\{\w+\}/g, 'true'), 'Predicate').failed()) {
+    if (!SceneGlossary.reads(kyr)) {
       throw new Error(`${this.file}:${line}: ${words}: ${condition} is not a condition: ${Grammars.why(kyr, 'Predicate')}`);
     }
     if (named) {
@@ -52,6 +51,12 @@ export class SceneGlossary {
     if (/[()]/.test(words)) { throw new Error(`${this.file}:${line}: ${words}: a phrase is words, or <name>(you)`); }
     this.once(this.phrases.get(SceneGlossary.key(words)), words, line);
     this.phrases.set(SceneGlossary.key(words), { words, condition: kyr, line });
+  }
+  // Whether words are a condition of Kyr's. A slot the opening fills when it is written for a life (`{held_lying}`:
+  // whether its gear lies in a heap) stands for one here, read as one when checked and filled before the module is
+  // compiled (StockOpenings.write).
+  private static reads(kyr: string): boolean {
+    return Grammars.kyr.match(kyr.replace(/\{\w+\}/g, 'true'), 'Predicate').succeeded();
   }
   // Refuses words the glossary holds already, naming the line that says them first.
   private once(first: Phrase | undefined, words: string, line: number): void {
@@ -77,24 +82,32 @@ export class SceneGlossary {
   }
   private static key(words: string): string { return words.trim().toLowerCase().replace(/\s+/g, ' '); }
   // A condition said in the glossary's words, as Kyr (the company at the marker): each term a phrase, or `not` one,
-  // joined by `and` and `or`. A predicate written in place, or words the glossary does not hold, is said at its line.
+  // joined by `and` and `or`; or a term that is Kyr as it stands, `you` in it the company as in the glossary.
   condition(text: string, line: number): string {
-    if (/[()]/.test(text)) {
-      throw new Error(`${this.file}:${line}: [${text}]: a condition on a page is said in the glossary's words, never `
-        + 'as a predicate (## Glossary: <words>: <condition>)');
+    return SceneGlossary.terms(text).map((part, i) => i % 2 ? part : this.term(part, line)).join(' ');
+  }
+  // Its terms and the `and`s and `or`s between them, those outside every bracket.
+  private static terms(text: string): string[] {
+    const out = [''];
+    let depth = 0;
+    for (const part of text.split(/([()]|\s+(?:and|or)\s+)/)) {
+      if (part === '(') { depth++; } else if (part === ')') { depth--; }
+      if (!depth && /^\s+(and|or)\s+$/.test(part)) { out.push(part.trim(), ''); } else { out[out.length - 1] += part; }
     }
-    return text.split(/\s+(and|or)\s+/).map((part, i) => i % 2 ? part : this.term(part, line)).join(' ');
+    return out;
   }
   private term(text: string, line: number): string {
     const not = /^not\s+/.test(text), words = text.replace(/^not\s+/, '');
     const p = this.phrases.get(SceneGlossary.key(words));
-    if (!p) {
-      throw new Error(`${this.file}:${line}: "${words}" is no phrase of the glossary (${[...this.phrases.values()]
-        .map(x => x.words).join('; ')})`);
+    if (!p && !SceneGlossary.reads(words)) {
+      throw new Error(/[()]/.test(words)
+        ? `${this.file}:${line}: "${words}" is not a condition: ${Grammars.why(words, 'Predicate')}`
+        : `${this.file}:${line}: "${words}" is no phrase of the glossary (${[...this.phrases.values()].map(x => x.words)
+          .join('; ')})`);
     }
     // Written in place, as its definition (the engine's reckonings read a condition's facts, never through a query:
     // the gold's ease of a check had gone blind behind one).
-    return `${not ? 'not ' : ''}(${p.condition})`;
+    return `${not ? 'not ' : ''}(${p?.condition ?? words})`;
   }
   // The phrase that says the opposite of one (`Aled is still bound: not freed(you)` of `Aled is free: freed(you)`),
   // where the glossary holds one: what a page says in place of `not <phrase>`, so that it reads as English.

@@ -137,4 +137,21 @@ describe('a scene script\'s diagnostics', () => {
     expect(found).toContain('street-debts.scene:39:48 advice script senses');
     expect(found.filter(f => f.includes('error'))).toEqual([]);
   });
+  // A link writes nothing of itself (OR-11258): the choice says the page's condition is so, or the lint asks.
+  it('warns at a choice\'s line of a page it may leave shut, and says which fact is missing', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'scene-lint-')), file = join(dir, 'cellar.scene');
+    const cellar = ['---', 'id: cellar', 'company: You', '---', '## Glossary', 'the cellar is dark: unlit(cellar)',
+      'the cellar is lit: not unlit(cellar)', '---', '## Places', 'THE CELLAR: The cellar', '---',
+      'SCENE THE CELLAR, DARK at cellar when the cellar is dark', '* Light the lamp [1 minute]',
+      '    *The wick takes.* -> the cellar, lit', '---', 'SCENE THE CELLAR, LIT at cellar when the cellar is lit',
+      '* Wait [1 minute]', '    *Nothing.* -> back', ''].join('\n');
+    const said = (text: string) => {
+      writeFileSync(file, text);
+      return SceneLint.findings([file]).filter(f => f.level !== 'advice')
+        .map(f => `${f.where.slice(dir.length + 1)} ${f.level}: ${f.message}`);
+    };
+    expect(said(cellar)).toEqual(['cellar.scene:14:1 warning: -> the cellar, lit may leave its page shut: it stands when '
+      + 'the cellar is lit, and nothing here says so of not unlit(cellar). Say the change at the choice, in brackets']);
+    expect(said(cellar.replace('takes.* ->', 'takes.* (the cellar is lit) ->'))).toEqual([]);
+  });
 });

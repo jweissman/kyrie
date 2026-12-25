@@ -10,6 +10,7 @@ import { sections, type Beat, type Seam, type SceneFile, type ScenePage } from '
 import { Wikilinks, type WikiIndex } from './wikilinks';
 import { KeptLowerings } from './kept-lowerings';
 import { SceneOptions } from './scene-options';
+import { SceneLinks, type ShutPage } from './scene-links';
 import { SceneGlossary } from './scene-glossary';
 import { SceneAims } from './scene-aims';
 import { SceneStakes } from './scene-stakes';
@@ -34,7 +35,8 @@ export interface SceneText { file: string; text: string }
 export interface LoweredScene { file: string; kyr: string; map: SceneLine[] }
 export interface SceneCounts { files: number; lines: number; fences: number; fenceLines: number; inline: number;
   pages: Record<string, number> }
-export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: SceneCounts;
+// shut: each page a choice's link may leave shut, with the facts missing (SceneLinks), for the lint to say.
+export interface SceneLowered { modules: LoweredScene[]; seams: Seam[]; counts: SceneCounts; shut: ShutPage[];
   origins: Record<string, { file: string; line: number }> }
 export class SceneLowering {
   // A wikilink in a line (`[[label|Entry]]`) is resolved against the encyclopedia's names (links), before anything is
@@ -67,6 +69,7 @@ export class SceneLowering {
     : SceneLowered {
     const files = this.joined(texts.map(t => SceneScript.read(t.text, t.file))), names = SceneNames.of(files, kyr);
     const { open, done } = this.flags(files), seams: Seam[] = [], declared = new Map<string, string>();
+    const shut: ShutPage[] = [];
     const origins: SceneLowered['origins'] = {};
     const counts: SceneCounts = { files: files.length, lines: texts.reduce((n, t) => n + t.text.trimEnd().split('\n').length, 0),
       fences: 0, fenceLines: 0, inline: 0, pages: {} };
@@ -74,7 +77,8 @@ export class SceneLowering {
       const out: string[] = [], from: PageWhere['from'] = [], before = new Set(declared.keys());
       const pages = f.pages.filter(p => !sections.includes(p.kind)), glossary = SceneGlossary.of(f);
       const at: PageWhere = { file: f.file, names, phrases, seams, declared, who: 'party', page: '', front: f.front, out,
-        from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)), heads: this.heads(pages),
+        from, open, done, counts, origins, order: pages.map(p => SceneNames.ident(p.id)),
+        heads: SceneLinks.heads(pages), shut,
         counters: SceneCounters.of(f.front, declared) };
       // `gear: …`: the company's gear taken from it at the start, laid where the opening's manifest holds it, by the
       // opening's own slot ({held}: StockOpenings.write).
@@ -131,7 +135,7 @@ export class SceneLowering {
       return lowered;
     });
     this.linked(files);
-    return { modules, seams, counts, origins };
+    return { modules, seams, counts, shut, origins };
   }
   // What a front matter says wrongly of its brick or its sockets, said at the line that says it.
   private static sockets(f: SceneFile, text: string): void {
@@ -184,26 +188,19 @@ export class SceneLowering {
       const conditions = [f.front.when ?? '', ...f.pages.flatMap(p => [p.head, ...p.beats.flatMap(b =>
         'guards' in b ? b.guards.map(g => g.replace(/(?:cost|about):[^;]*/g, '')) : [])])];
       for (const c of conditions) {
-        for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(ScenePages.flag(m[1]!, f.front)); }
+        for (const m of c.matchAll(/(?:^|\s)after\s+([\w.-]+)/g)) { done.add(SceneLinks.flag(m[1]!, f.front)); }
       }
-      const pages = f.pages.filter(p => !sections.includes(p.kind)), heads = this.heads(pages);
+      const pages = f.pages.filter(p => !sections.includes(p.kind)), heads = SceneLinks.heads(pages);
       for (const [i, page] of pages.entries()) {
         for (const link of this.links(page)) {
           const to = link === 'next' ? pages[i + 1]?.id : link;
-          const flag = to && link !== 'again' && link !== 'back' ? ScenePages.flag(to, f.front) : undefined;
-          // A page whose head names its condition is opened by making that true, never by a flag of its own.
+          const flag = to && link !== 'again' && link !== 'back' ? SceneLinks.flag(to, f.front) : undefined;
+          // A page whose head says when it stands has no flag of its own: it stands when that is so.
           if (flag && !heads.has(flag)) { open.add(flag); }
         }
       }
     }
     return { open, done };
-  }
-  // Each page's condition as its head says it (`… when the pit is lit`): what a link to it must make true.
-  private static heads(pages: readonly ScenePage[]): Map<string, string> {
-    return new Map(pages.flatMap(p => {
-      const when = /(?:^|\s)when\s+(.*)$/.exec(p.head)?.[1];
-      return when ? [[SceneNames.ident(p.id), when.trim()] as const] : [];
-    }));
   }
   // Where a page's lines lead: a choice's, a bullet's, a branch's and any line's tail.
   static links(page: ScenePage): string[] {
@@ -216,7 +213,7 @@ export class SceneLowering {
       for (const p of f.pages) {
         for (const b of p.beats) {
           const flow = ['next', 'back', 'again'].includes(('link' in b && b.link) || '');
-          if ('link' in b && b.link && !flow && !pages.has(ScenePages.flag(b.link, f.front))) {
+          if ('link' in b && b.link && !flow && !pages.has(SceneLinks.flag(b.link, f.front))) {
             throw new Error(`${f.file}:${b.line}: -> ${b.link}: no page of this module has that id`);
           }
         }
