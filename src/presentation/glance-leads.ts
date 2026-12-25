@@ -1,0 +1,103 @@
+import type { Aimed } from './aim-answer';
+import { AimAsked } from './aim-asked';
+import { AimContinuity } from './aim-continuity';
+import { Charge } from './charge';
+import { DoableJourneys } from './doable-journeys';
+import { EmptyBelow } from './empty-below';
+import type { GlancePage, GlancePass } from './glance-page';
+import { GlanceSituation } from './glance-situation';
+import type { Promoted } from './glance-types';
+import { HeldActs, type Held } from './held-acts';
+import { HeldLead } from './held-lead';
+import { LedWords } from './led-words';
+import { Promotion } from './promotion';
+import { Readied } from './readied';
+import { TalkWeight } from './talk-weight';
+import { Undertakings } from './undertakings';
+import { WayPast } from './way-past';
+
+// What the page leads with, in the making: its acts, the aim's step among them and why (continuance), what stopped the
+// aim (stop), what is said of a way past a danger (past); the aim to take up and what it comes before (pull, before),
+// and the acts it stands in place of (aside).
+export interface Leads extends Held, Omit<Aimed, 'acts'> { past?: string; aside?: Promoted[] }
+type LeadPass = GlancePass<Leads>;
+
+// How what the page leads with is come to, one pass after another, and the one place that order is said (DR-429). It
+// had been one method, a call put in by hand among the others for each fault found; each is its own name now, reads
+// the page and the leads as the ones before left them, and knows none of the others. Which of them ever change
+// anything, and how often: scripts/watched.ts.
+export class GlanceLeads {
+  static readonly passes: readonly LeadPass[] = this.these(
+    // Which acts: the aim's step, before it what is asked and will not wait, then what there is where nothing leads.
+    'aimed', 'asked', 'emptied', 'otherwise', 'past',
+    // For what: the aim or the talk each is for; the aim to take up, folded into its act or beside the rest.
+    'undertaken', 'weighed', 'folded', 'pulled',
+    // How they are said, and which of them once, on this page, in this order.
+    'worded', 'once', 'mapped', 'readied');
+  static of(page: GlancePage): Leads {
+    return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
+  }
+  // The aim followed goes on from here by its own order (AimOrder), over what the place would lead with.
+  static aimed({ acts }: Leads, { campaign, screen, rows, s, aside, out }: GlancePage): Leads {
+    return AimContinuity.of(campaign, screen, { acts, cands: rows.led.filter(c => !c.held), s,
+      ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
+  }
+  // What one who goes with the company has asked, where the step would run past its hour (AimAsked).
+  static asked(leads: Leads, { reading, rows }: GlancePage): Leads {
+    return AimAsked.before(reading.asks, rows.led, leads);
+  }
+  // A site emptied until others come in: a bed, where one is let (EmptyBelow).
+  static emptied(leads: Leads, { reading, rows }: GlancePage): Leads {
+    return { ...leads, acts: EmptyBelow.led(leads.acts, rows.led, !!reading.needs.emptied) };
+  }
+  // Nothing led at all (GlanceSituation.fallback): the way toward the town, a rest, or what the place has.
+  static otherwise(leads: Leads, { campaign, reading, rows, s, out }: GlancePage): Leads {
+    if (leads.acts.length) { return leads; }
+    return { ...leads, acts: GlanceSituation.fallback([rows.near, rows.led],
+      { ...reading.needs, leadable: rows.leadable, s },
+      cands => WayPast.townward(campaign, { acts: leads.acts, cands, ...out ? { out } : {} })) };
+  }
+  // The one way there passes a band the company dreads: said, and what betters the going first (WayPast).
+  static past(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
+    const { acts, continuance, said } = WayPast.led(campaign, screen, { ...s, cands: rows.cands, acts: leads.acts,
+      continuance: leads.continuance });
+    return { acts, ...leads.stop ? { stop: leads.stop } : {}, ...continuance ? { continuance } : {},
+      ...said ? { past: said } : {} };
+  }
+  static undertaken(leads: Leads, { campaign, screen }: GlancePage): Leads {
+    return { ...leads, acts: Undertakings.heldFor(campaign, screen, leads.acts) };
+  }
+  static weighed(leads: Leads, { campaign }: GlancePage): Leads {
+    return { ...leads, acts: TalkWeight.heldFor(campaign, leads.acts) };
+  }
+  // The aim to take up, folded into the act that is its step (HeldLead.fold); and the ways it leads by, which the four
+  // are never filled back in with (HeldActs.aside).
+  static folded(leads: Leads, { campaign, screen, rows, s }: GlancePage): Leads {
+    const { acts, continuance } = leads;
+    const held = HeldLead.fold(campaign, { acts, cands: rows.led, s, continuance }, screen);
+    return { ...leads, ...held, aside: HeldActs.aside(held.acts, held.pull, screen) };
+  }
+  // That aim among the acts, where its weight puts it (HeldActs.with).
+  static pulled(leads: Leads, { screen }: GlancePage): Leads {
+    return { ...leads, acts: HeldActs.with(leads, screen) };
+  }
+  static worded(leads: Leads, page: GlancePage): Leads {
+    return { ...leads, acts: LedWords.with(page, leads.acts) };
+  }
+  // At the opening each thing to do once (Charge.once).
+  static once(leads: Leads, { campaign, screen, arrival }: GlancePage): Leads {
+    return { ...leads, acts: Charge.once(leads.acts,
+      Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)) };
+  }
+  // A row beyond the hex is the map's, led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
+  static mapped(leads: Leads, { screen }: GlancePage): Leads {
+    return { ...leads, acts: DoableJourneys.within(screen, leads.acts, true) };
+  }
+  // Last, what makes the going safe before the going (Readied).
+  static readied(leads: Leads, { rows }: GlancePage): Leads {
+    return { ...leads, acts: Readied.led(leads.acts, rows.led) };
+  }
+  private static these(...names: Exclude<keyof typeof GlanceLeads, 'prototype' | 'passes' | 'of'>[]): LeadPass[] {
+    return names.map(name => ({ name, of: this[name].bind(this) }));
+  }
+}

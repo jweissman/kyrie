@@ -76,8 +76,8 @@ export class Leaves {
     const ends = c.whys.includes('ends') && !c.together ? all.filter(x => x.whys.includes('ends') && !x.together) : [];
     return ends.length > 1 && ends.length < 4 ? { ...c, together: ends.map(x => x.choice) } : c;
   }
-  // The acts here that are an author's own changes (Glance.changes); in a wild beside a town, not on its green, what
-  // grows there is the place's own too.
+  // The acts here that are an author's own changes (GlanceReading.changes); in a wild beside a town, not on its green,
+  // what grows there is the place's own too.
   static authored(rows: readonly { choice: { id: string }; action: { schema?: string } }[], changes: readonly string[],
     screen: Screen): Set<string> {
     const own = new Set([...changes, ...screen.path.some(p => p.kind === 'site') ? ['gather'] : []]);

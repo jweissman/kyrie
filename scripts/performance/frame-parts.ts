@@ -5,7 +5,7 @@ import { Runner } from '../../src/cli/runner';
 import { Agency } from '../../src/campaign/agency';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { FightHelp } from '../../src/presentation/fight-help';
-import { Glance } from '../../src/presentation/glance';
+import { GlanceReading } from '../../src/presentation/glance-reading';
 import { PlayerFrame } from '../../src/presentation/player-frame';
 import { PlayerRevision } from '../../src/presentation/player-revision';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -66,7 +66,7 @@ class FrameParts {
     this.measure(World.prototype, 'agrees', 'worldAgrees');
     this.measure(KeptParts, 'of', 'keptParts');
     this.measure(KeptParts, 'named', 'keptParts');
-    this.measure(Glance, 'reading', 'glanceRouting');
+    this.measure(GlanceReading, 'of', 'glanceRouting');
     this.measure(FightHelp, 'reckoning', 'fightHelp');
     this.measure(DangerSense, 'reckon', 'dangerSense');
     this.measure(DangerSense, 'play', 'dangerSimulation');

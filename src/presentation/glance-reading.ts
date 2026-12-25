@@ -1,0 +1,141 @@
+import { AimActing } from './aim-acting';
+import { Acquainted } from './acquainted';
+import type { Reading } from './affordances';
+import { AimAside } from './aim-aside';
+import { AimLeads } from './aim-leads';
+import { AimMeans } from './aim-means';
+import { AimPlaces } from './aim-places';
+import { Alternatives } from './alternatives';
+import { Companions } from './companions';
+import { CompanyLight } from './company-light';
+import { CompanyLodging } from './company-lodging';
+import { CompanyRecall } from './company-recall';
+import { Deals } from './deals';
+import { EmptyBelow } from './empty-below';
+import { GlanceLines } from './glance-lines';
+import type { GlancePage } from './glance-page';
+import { Guarded } from './guarded';
+import { Home } from './home';
+import { Knowing } from './knowing';
+import { Leaves } from './leaves';
+import { Perception } from './perception';
+import { PlayerFrame } from './player-frame';
+import { PlayerRevision } from './player-revision';
+import { RowSets } from './row-sets';
+import type { Act, Screen } from './screen-types';
+import { TalkingWith } from './talking-with';
+import { Undertakings } from './undertakings';
+import { WayPast } from './way-past';
+import { WaysLed, type Aims } from './ways-led';
+
+type Rows = ReturnType<typeof PlayerFrame.of>['rows'];
+interface Offered { rows: Rows; schema: Map<string, string>; args: Map<string, string[]> }
+// What the rows of a place are read by (Affordances.of): what each does, what the company has done and seen here, what
+// the aims name (AimPlaces) and which ways lead there (WaysLed), and what the company needs. A reading: it holds
+// nothing back and leads with nothing.
+export class GlanceReading {
+  // What an author writes to be done with a thing (Change … from … to …), by the rules' kinds of it.
+  static readonly changes = ['change_thing', 'change_thing_paying', 'change_thing_spending'];
+  static of(page: GlancePage): Reading {
+    const { campaign, screen, here } = page, frame = PlayerFrame.of(campaign), args = frame.bound();
+    const schema = new Map(frame.rows.map(r =>
+      [r.choice.id, r.action.searchPlace ? 'search' : r.action.schema ?? r.action.id]));
+    const light = CompanyLight.of(campaign, screen, to => WayPast.light(campaign, here, to));
+    const aims = this.aims(page, light.sellers);
+    return { ...this.done(page, frame.rows), ...this.offered(page, { rows: frame.rows, schema, args }),
+      ...this.seen(page), ...this.about(page, aims), ...WaysLed.of(page, aims), ...this.back(page), here,
+      needs: { ...this.needs(page, { schema, args }), ...light } };
+  }
+  // What the aims are about: the one followed, those held beside it, and what of the places here has nothing more for
+  // the company.
+  private static aims(page: GlancePage, sellers: Set<string> | null | undefined): Aims {
+    const { campaign, screen, recall } = page;
+    // With an aim followed and the dark ahead, nothing to see by: whoever sells a light is the aim's way.
+    const seller = screen.aims?.some(a => a.followed) ? sellers : null, named = AimPlaces.of(page, seller);
+    const held = AimPlaces.inside(page,
+      new Set([...screen.aimed ?? []].filter(id => !named.has(id) && id !== campaign.playerActor)));
+    const spent = AimLeads.spent(campaign, screen, named), by = [...screen.around ?? [], ...screen.destinations ?? []];
+    const idle = new Set([...by.map(d => d.id), ...screen.exits.map(e => e.destination.id), ...named, ...held]
+      // Never idle while the aim followed is unmet where it names, or on its way: twice in Mik's shop without asking
+      // him, the gold had gone out of the town for good (the laboratory's lost turns); passed twice over Lowmouth's
+      // green, the way out of the general store toward Ironkeep had been nobody's (EX-01's navigational confusion).
+      // What it names and has nothing more for now is spent instead (AimLeads.spent).
+      // Nor where a light is to be had, with the dark ahead and nothing to see by (see CompanyLight).
+      .filter(id => (recall.idle(id) && !named.has(id)
+        && !this.sells(campaign, id, seller ?? undefined)) || spent.has(id)));
+    return { named, held, idle };
+  }
+  private static about(page: GlancePage, aims: Aims) {
+    const { campaign, screen } = page, aim = screen.aims?.find(a => a.followed)?.text;
+    const coin = Undertakings.waits(campaign).coin;
+    return { ...aim ? { aim } : {}, ...coin ? { coin } : {}, ...aims, holding: AimPlaces.holding(page, aims.named),
+      occupied: AimLeads.occupied(campaign, aims.named), ...AimAside.reading(campaign, screen) };
+  }
+  // What each row is and does: its kind, whom it binds, what it touches, what it serves.
+  private static offered({ campaign, screen }: GlancePage, { rows, schema, args }: Offered) {
+    const alternatives = Alternatives.of(rows), touches = new Map(rows.map(r => [r.choice.id,
+      new Set((r.action.success ?? []).flatMap(c => c.call?.args ?? []))]));
+    return { schema, args, touches, ...alternatives.size ? { alternatives } : {},
+      ...AimMeans.kit(campaign, screen, rows, args), authored: Leaves.authored(rows, this.changes, screen),
+      serves: Undertakings.serving(campaign, rows), ...RowSets.of(campaign, rows),
+      deals: Deals.among(Knowing.worn.bind(Knowing, campaign), schema, args),
+      companions: Companions.possible(campaign), ...Home.reading(campaign, screen) };
+  }
+  // What is here to be seen, and what the last telling pointed to.
+  private static seen(page: GlancePage) {
+    const { campaign, screen, told, lines: { lived: life, pointed } } = page;
+    const here = [...screen.people, ...screen.things].map(t => t.id);
+    return { sensed: Perception.notes(campaign, page.sensed), lairs: Guarded.lairs(campaign, screen.exits),
+      opened: Leaves.brought(told, told && campaign.changed(told.event)), pointed, signs: this.signs(page),
+      marvels: Knowing.marvels(campaign, here), ...life ? { life } : {}, ...TalkingWith.of(told),
+      ...Acquainted.of(page) };
+  }
+  // The way back from a danger: out of the site the company is in, toward the nearest place outside it, where there
+  // is one; else the way it came (OR-411: back the way it came had led a son at Windtower down into its dead end).
+  private static back(page: GlancePage) {
+    const came = page.recall.came, back = WaysLed.outOf(page)
+      ?? (came && page.screen.exits.find(e => e.destination.id === came)?.destination.id);
+    return back ? { back } : {};
+  }
+  private static needs({ campaign, screen }: GlancePage, { schema, args }: Pick<Offered, 'schema' | 'args'>) {
+    const { expedition: e, party } = screen, night = e.daylight === 'night', weary = !!e.weary;
+    const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
+    const hurt = AimAside.hurt(campaign, screen);
+    const needed = hurt.size > 0 || emptied === 'bed' || party.some(CompanyLodging.grown);
+    return { hungry: e.hungry, rations: screen.purse.rations, weary, hurt, abed: night || weary || needed,
+      ...emptied ? { emptied } : {}, night, settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
+      open: screen.exits.some(x => !!x.bearing), alone: party.length === 1,
+      ...CompanyLodging.needs(campaign, screen, { schema, args, needed }) };
+  }
+  // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
+  // (OR-241; see CompanyRecall.missed).
+  // Nor one the aim counts on doing again (AimActing.repeats: a day's hire toward the living's twenty wages, OR-8094).
+  private static done({ campaign, screen, recall: r, here }: GlancePage, rows: Rows) {
+    const advances = AimLeads.advances(campaign, rows);
+    return { ...advances.size ? { advances } : {}, done: new Set(this.commands(screen).filter(c => r.did(here, c)
+      && !(advances.has(c) && AimActing.again(campaign, r, here, c)))) };
+  }
+  private static sells(campaign: GlancePage['campaign'], place: string, sellers: Set<string> | undefined): boolean { // OR-881
+    return !!sellers && [...sellers].some(p => CompanyRecall.shop(campaign, p) === place);
+  }
+  // The signs perceived here not seen before, by whom or what each is of ('' for the place's own).
+  private static signs({ campaign, screen, recall }: GlancePage): Map<string, string> {
+    const defs = GlanceLines.defs(campaign.module), out = new Map<string, string>();
+    for (const o of screen.observed) {
+      const def = defs.get(o.id.split('@')[0]!);
+      if (def?.aspect !== 'sign' || recall.saw(o.id)) { continue; }
+      const present = new Set([...screen.people, ...screen.things].map(t => t.id));
+      const whose = GlanceLines.whose(def, o.id, present) ?? '';
+      if (!out.has(whose)) { out.set(whose, o.text); }
+    }
+    return out;
+  }
+  // Every command the place offers, nested ones too.
+  private static commands(screen: Screen): string[] {
+    const all = [...screen.people, ...screen.things, ...screen.exits].flatMap(r => r.acts);
+    return this.leaves([...all, ...screen.camp, ...screen.unplaced]);
+  }
+  private static leaves(acts: Act[]): string[] {
+    return acts.flatMap(a => [...a.command ? [a.command] : [], ...this.leaves(a.children ?? [])]);
+  }
+}

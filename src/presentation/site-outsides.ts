@@ -36,9 +36,14 @@ export class SiteOutsides {
   // aim's places reach out to from a site it names (Undertakings.places).
   private static readonly joined = new WeakMap<readonly Call[],
     { byId: Map<string, Entity>; joins: (readonly [string, string])[]; doors: ReadonlySet<string>;
-      inner: ReadonlyMap<string, string[]> }>();
+      inner: ReadonlyMap<string, string[]>; outside: ReadonlyMap<string, ReadonlySet<string>> }>();
   static joins(world: World, byId: Map<string, Entity>): readonly (readonly [string, string])[] {
     return this.joining(world, byId).joins;
+  }
+  // The places outside any site that a way joins to a room of this one: every one of them, where `of` keeps for each
+  // such place one site alone.
+  static outside(world: World, byId: Map<string, Entity>, site: string): ReadonlySet<string> {
+    return this.joining(world, byId).outside.get(site) ?? new Set();
   }
   // Whether a place of a site is a way into it: some way joins it to a place not in that site. Found once with the
   // joins, not by going through every way of the country for each room of each site in a town, at every page.
@@ -65,12 +70,15 @@ export class SiteOutsides {
     const ways = world.related('connects'), had = this.joined.get(ways);
     if (had?.byId === byId) { return had; }
     const joins: (readonly [string, string])[] = [], inner = new Map<string, string[]>();
+    const outside = new Map<string, Set<string>>();
     for (const [a, b] of ways.flatMap(r => [[r.args[1]!, r.args[2]!], [r.args[2]!, r.args[1]!]] as const)) {
-      const site = this.siteOf(byId, a);
-      if (site && this.siteOf(byId, b) !== site) { joins.push([a, b]); }
-      else if (site) { inner.set(a, [...inner.get(a) ?? [], b]); }
+      const site = this.siteOf(byId, a), to = this.siteOf(byId, b);
+      if (!site) { continue; }
+      if (to === site) { inner.set(a, [...inner.get(a) ?? [], b]); continue; }
+      joins.push([a, b]);
+      if (!to) { outside.set(site, (outside.get(site) ?? new Set()).add(b)); }
     }
-    const now = { byId, joins, inner, doors: new Set(joins.map(([a]) => a)) };
+    const now = { byId, joins, inner, outside, doors: new Set(joins.map(([a]) => a)) };
     this.joined.set(ways, now);
     return now;
   }

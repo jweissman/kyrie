@@ -10,6 +10,9 @@ import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
 import { Glance } from '../../src/presentation/glance';
 import { AimLeads } from '../../src/presentation/aim-leads';
+import { AimPlaces } from '../../src/presentation/aim-places';
+import { GlanceReading } from '../../src/presentation/glance-reading';
+import { WaysLed } from '../../src/presentation/ways-led';
 import { AimRoute } from '../../src/presentation/aim-route';
 import { LeadsOn } from '../../src/presentation/leads-on';
 import { CompanyRecall } from '../../src/presentation/company-recall';
@@ -51,8 +54,10 @@ type Fn = (...a: unknown[]) => unknown;
 export class GlanceParts {
   // Each method timed, charged to itself by its class's name.
   static readonly timed: [object, string, ...string[]][] = [
-    [Glance, 'Glance', 'reading', 'ways', 'toward', 'inward', 'sought', 'leading', 'after', 'aimed', 'signs', 'done',
-      'holding', 'outOf', 'commands', 'need', 'inside', 'whereabouts', 'named', 'addressed', 'saidHere', 'going'],
+    [Glance, 'Glance', 'after', 'need', 'aim'],
+    [GlanceReading, 'GlanceReading', 'of', 'aims', 'about', 'offered', 'seen', 'needs', 'signs', 'done', 'commands'],
+    [AimPlaces, 'AimPlaces', 'of', 'holding', 'inside', 'whereabouts', 'named', 'addressed', 'saidHere'],
+    [WaysLed, 'WaysLed', 'of', 'toward', 'inward', 'sought', 'leading', 'aimed', 'outOf', 'going'],
     [CompanyLight, 'CompanyLight', 'of'], [AimLeading, 'AimLeading', 'of'],
     [DangerSense, 'DangerSense', 'reckon', 'there', 'beyond', 'advance', 'of', 'step', 'near'],
     [Outmatched, 'Outmatched', 'band', 'outmatches', 'ahead', 'reading', 'culmination', 'help', 'helper'],

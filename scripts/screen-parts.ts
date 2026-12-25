@@ -22,7 +22,7 @@ import { TalkWeight } from '../src/presentation/talk-weight';
 import { TownPlan } from '../src/ui/town-plan';
 import { Itineraries } from '../src/presentation/itinerary';
 import { PlayerView } from '../src/presentation/player-view';
-import { Glance } from '../src/presentation/glance';
+import { GlanceReading } from '../src/presentation/glance-reading';
 import { Narrator } from '../src/presentation/narrator';
 import { MenuTree } from '../src/frame/menu-tree';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -46,7 +46,7 @@ export class ScreenParts {
       [ChartModel, 'kept', 'ChartModel.kept'], [ChoiceGrouping, 'group', 'ChoiceGrouping.group'],
       [TalkWeight, 'shown', 'TalkWeight.shown'], [TownPlan, 'of', 'TownPlan.of'],
       [Itineraries, 'shown', 'Itineraries.shown'], [PlayerView, 'observe', 'PlayerView.observe'],
-      [Glance, 'reading', 'Glance.reading'], [Narrator, 'leaf', 'Narrator.leaf'], [MenuTree, 'framed', 'MenuTree.framed']];
+      [GlanceReading, 'of', 'Glance.reading'], [Narrator, 'leaf', 'Narrator.leaf'], [MenuTree, 'framed', 'MenuTree.framed']];
     for (const [owner, name, label] of parts) { this.wrap(owner, name, label); }
     const t = Travel as unknown as Record<string, Fn>, step = t.step!;
     t.step = this.stepped.bind(this, step);
