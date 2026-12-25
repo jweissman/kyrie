@@ -102,7 +102,7 @@ export class Notebook {
       facts: [fact], rows: [this.back] };
   }
   private static readonly how: Record<Screen['knowledge'][number]['kind'], string> = { seen: 'Seen for yourself',
-    confirmed: 'Heard, and since seen', reported: 'Heard, not yet seen', known: 'Known before you came' };
+    confirmed: 'Heard, and since seen', mistaken: 'Heard, and since found wrong', reported: 'Heard, not yet seen', known: 'Known before you came' };
   // What the company has seen through and what it has done that is remembered.
   private static done(screen: Screen): Note[] {
     return [...(screen.deeds ?? []).map(d => ({ id: `deed:${d.id}`, kind: 'done' as const, title: d.title,

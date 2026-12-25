@@ -1,4 +1,5 @@
 import { SceneTold } from './scene-told';
+import { SceneVoice } from './scene-voice';
 import { SceneActNames } from './scene-act-names';
 import { SceneActs } from './scene-acts';
 import { SceneLinks } from './scene-links';
@@ -301,7 +302,10 @@ export class SceneOptions {
       if (b.kind === 'speech') {
         const by = at.names.person(b.speaker);
         if (!by && at.who === 'party') { throw new Error(`${at.file}:${b.line}: ${b.speaker} is no one the cast names`); }
-        lines.push({ text: `'${SceneTold.yours(b.words)}'`, ...by ? { by } : {} }, ...b.directions.map(text => ({ text })));
+        // Who says it as its author wrote it (`FINNAN (says Finnan). …`), where a page would not show whose words they are.
+        const tag = b.parentheticals.find(p => SceneVoice.tagged.test(p)), words = SceneTold.yours(b.words);
+        lines.push({ text: tag ? SceneVoice.said(words, SceneTold.yours(tag), []) : `'${words}'`, ...by ? { by } : {} },
+          ...b.directions.map(text => ({ text })));
         acts.push(...b.acts);
       } else if (b.kind === 'narration') { lines.push({ text: SceneTold.yours(b.text) }); acts.push(...b.acts); }
       else if (b.kind === 'plain') { lines.push({ text: SceneTold.yours(b.text) }); }

@@ -11,9 +11,10 @@ interface Filled { id: string; name: string }
 // The small world a brick is played in by itself (OR-10365): a hut with a road past it, a neighbour at each, and a
 // company of one with five coins. A brick says in its front matter what it needs of where it stands (SceneSockets), and
 // each socket is filled from what is here: the first place is the hut and the next the road; people stand by turns in
-// the hut and on the road; a way is the way between; a thing lies in the hut; a mark is a relation of this world's own.
-// A socket for another brick is drawn from the library's table, as it is wherever a brick stands. One maker for the
-// author's `scene play` and for the specs of the bricks (test/small/bricks), so that both meet a brick on one ground.
+// the hut and on the road; a way is the way between; a thing, or an item to be taken up, lies in the hut; a mark is a
+// relation of this world's own. A socket for another brick is drawn from the library's table, as it is wherever a brick
+// stands. One maker for the author's `scene play` and for the specs of the bricks (test/small/bricks), so that both
+// meet a brick on one ground.
 export class BrickWorld {
   private static readonly places = ['hut', 'road'] as const;
   private static readonly people = [['nell', 'Nell Rook', 'a tinker', 'she'], ['abel', 'Abel Moss', 'a chandler', 'he'],
@@ -33,8 +34,9 @@ export class BrickWorld {
   // The brick a script says it is, staged in the hut with every socket filled; and what each was filled with, by name.
   // One this world has nothing for is left unbound, and the staging says so in its own words.
   static stage(id: string, sockets: readonly Socket[]): { kyr: string; filled: [string, string][] } {
-    const taken = { place: 0, group: 0, passage: 0, thing: 0 }, bound: string[] = [], filled: [string, string][] = [];
-    const own: string[] = [], stands = SceneSockets.place(sockets);
+    const taken = { place: 0, group: 0, passage: 0, thing: 0, item: 0 }, bound: string[] = [];
+    const filled: [string, string][] = [], own: string[] = [];
+    const stands = SceneSockets.place(sockets);
     for (const s of sockets.filter(x => !x.any)) {
       const to = this.fill(s, taken, own);
       if (!to) { continue; }
@@ -55,6 +57,10 @@ export class BrickWorld {
       case 'passage': return n === 1 ? { id: 'road_way', name: 'the way from the hut to the road' } : undefined;
       case 'thing':
         own.push(`Entity ${s.id}_here: thing ${JSON.stringify(s.name)}.`);
+        return { id: `${s.id}_here`, name: s.name };
+      case 'item':
+        own.push(`Kind ${s.id}_kind ${JSON.stringify(s.name)} is gear.`,
+          `Item ${s.id}_here ${JSON.stringify(s.name)} is ${s.id}_kind at hut.`);
         return { id: `${s.id}_here`, name: s.name };
       case 'relation': own.push(`Relation ${s.id}_here(group).`); return { id: `${s.id}_here`, name: 'a mark' };
       default: return undefined;

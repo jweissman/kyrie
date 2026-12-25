@@ -8,7 +8,8 @@ import { Words } from '../../src/presentation/words';
 // what the company knows and how, who is in it and how they are, what they carry, and the country as far as known.
 export class References {
   static readonly kinds: Record<Screen['knowledge'][number]['kind'], string> = {
-    seen: 'Seen for yourself', confirmed: 'Heard, and since borne out', reported: 'Only heard', known: 'Known' };
+    seen: 'Seen for yourself', confirmed: 'Heard, and since borne out', mistaken: 'Heard, and since found wrong',
+    reported: 'Only heard', known: 'Known' };
   static Notes({ screen }: { screen: Screen }) {
     const by = Object.keys(References.kinds).map(k => [k, screen.knowledge.filter(n => n.kind === k)] as const)
       .filter(([, list]) => list.length);
