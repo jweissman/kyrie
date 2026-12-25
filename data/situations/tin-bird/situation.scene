@@ -1,0 +1,72 @@
+---
+id: tin-bird
+title: The tin bird
+order: complication
+stakes: livelihood
+rules: core, bonds, conflict
+bound:
+  home: the road, a place
+  asker: somebody who goes with you
+cast: man (the man with the adze)
+flags: paid, refused, faced, helped, sent, come, sat
+facts:
+  bird paid: The man whose house burned under a tin bird has had his ten coins back.
+---
+// From Quittance's Mark Street, where a house burned under the mark of the wrong fire-office. Here whoever sold the
+// mark goes with the company, and the man whose house it was is three hours behind.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not paid(asker) and not refused(asker) and not faced(asker) and not come(man)
+he is paid: paid(asker)
+he has heard you out: faced(asker)
+it is between the two of them: refused(asker)
+he comes for his coins: paid(asker) and travelsWith(asker, you) and not come(man) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+he comes for whoever sold it: travelsWith(asker, you) and not paid(asker) and not faced(asker) and not come(man) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+he has come: come(man)
+the roof is up: helped(asker) and not sent(asker) and travelsWith(asker, you) and favourDue(asker) and at(you, ?p) and not indoors(?p)
+he has a hand with the roof: helped(asker)
+word has come: sent(asker)
+he is beaten: yielded(man, you) and not sat(man)
+he has sat down: sat(man)
+it is settled: paid(asker) or faced(asker) or refused(asker) or come(man)
+---
+## Stakes
+THE FAVOUR: The man on the road behind (at home)
+    core answer: what {asker} asks; of asker; resolved when he is paid or he has heard you out or it is between the two of them
+    done when it is settled
+---
+## Cast
+MAN: the man with the adze, whose house burned (nowhere)
+    a human warrior of the second level; he; with a handaxe; grim; yields
+    seen when he has sat down: The man with the adze sits by the road with four coins in front of him.
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *'There is a man on the road behind us,' says {asker}. 'I sold him a tin bird to hang over his hearth, the mark of a fire-office that had shut. His house burned on Sunday. In three hours he will be here, with an adze. He paid me ten coins. I have four.'*
+* Add six coins to {asker}'s four [when nobody has answered; 10 minutes]
+    *{asker} leaves the ten on a stone by the way, and scratches the shape of a bird round them.*
+    (he is paid) (pay 6 gold) ({asker} is obliged to you) (the inns hear of bird paid)
+* Walk back with {asker} and face him [persuasion against his temper 12; when nobody has answered; an hour]
+    success: *He looks at {asker}, and lowers the adze. 'I have a roof to cut,' he says. 'You can hold the other end.' {asker} is an hour holding it.* (he has heard you out) (he has a hand with the roof) ({asker} is obliged to you)
+    failure: *He does not let {asker} finish.* (he has heard you out) ({asker} likes you) (fight the man with the adze)
+* Tell {asker} it is no debt of yours [when nobody has answered]
+    *{asker} looks back down the road, and walks nearer the middle of you.*
+    (it is between the two of them) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 3 hours)
+---
+EVENT counted when he comes for his coins
+*The man with the adze comes up with you. He has the ten coins in his fist. He looks at {asker} for some time, puts a tin bird on the ground between them, and goes. {asker} hangs it on {their asker} pack.*
+(he has come)
+---
+EVENT raised when the roof is up
+*A boy on a mule catches you up. 'He says the ridge-piece is on,' he tells {asker}, and hands down a tin bird and two loaves.*
+(word has come) (+2 rations)
+---
+EVENT struck when he comes for whoever sold it
+*The man with the adze comes up the road. He does not look at you. 'You,' he says to {asker}.*
+(he has come) (fight the man with the adze)
+---
+EVENT beaten when he is beaten
+*The man with the adze sits down in the road. {asker} counts four coins into his hand, and he lets them lie there.*
+(he has sat down)

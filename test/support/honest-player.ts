@@ -24,14 +24,16 @@ export class HonestPlayer {
   // What has been tried at a look the page opened (a riddle's rows), so that the next try is the next row.
   private readonly tried = new Set<string>();
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
-  // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112).
+  // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112),
+  // or with several answers to one who asks.
   constructor(readonly s: PlaySession, private readonly passes?: RegExp, private readonly nth = 0) {
     this.g = Glanced.of(s);
   }
   get glanced(): Glanced { return this.g; }
   private get lead() {
     const acts = this.g.glance.acts.filter(a => !this.passes?.test(a.choice));
-    return acts[0]?.why === 'ends' ? this.taken(acts.filter(a => a.why === 'ends')) : acts[0];
+    const why = acts[0]?.why;
+    return why === 'ends' || why === 'answer' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
   }
   private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
   // Takes the page's lead, once; false when the page leads with nothing new.

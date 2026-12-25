@@ -1,0 +1,52 @@
+---
+id: black-hand
+title: The hand in the glove
+order: complication
+stakes: safety
+rules: core, bonds, belongings, care
+bound:
+  home: the place, a place
+  asker: somebody who goes with you
+flags: cut, maimed, refused, over
+---
+// Somebody with nobody else to ask, who was bitten before the company met them and has said nothing.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not cut(asker) and not refused(asker) and not over(asker)
+the bite is out: cut(asker)
+the fingers are gone: maimed(asker)
+the glove stays on: refused(asker)
+it is over: over(asker)
+it has healed: cut(asker) and not maimed(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it has healed short: cut(asker) and maimed(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is at the shoulder: not cut(asker) and not over(asker) and travelsWith(asker, you) and favourDue(asker)
+it is settled: cut(asker) or refused(asker) or over(asker)
+---
+## Stakes
+THE FAVOUR: The hand in the glove (at home)
+    core answer: what {asker} asks; of asker; resolved when the bite is out or the glove stays on
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} pulls off a glove. The hand is black to the wrist. 'Something bit me in the dark, before I met you,' {they asker} says. 'I thought it would stop. In eight hours it will be at the shoulder. It has to be cut out, and somebody has to hold the arm.'*
+* Hold {asker}'s arm, and cut out the bite [mending against the rot 12; when nobody has answered; 20 minutes]
+    success: *Under the skin is a tooth as long as a nail. What runs after it is black, and then it is red.* (the bite is out) ({asker} is obliged to you)
+    failure: *Two fingers go with it before the blood runs red. {asker} makes no sound until it is done.* (the bite is out) (the fingers are gone) ({asker} is obliged to you)
+* Tell {asker} to keep the glove on [when nobody has answered]
+    *{asker} puts the glove back on, with {their asker} teeth.*
+    (the glove stays on) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} wants it within 8 hours)
+---
+EVENT healed when it has healed
+*{asker} opens the hand, and shuts it, and shows you. {They asker} has set the tooth in a stick of ash for a handle, and gives it to you.*
+(it is over) (+1 dagger)
+---
+EVENT short when it has healed short
+*{asker} has learned to hold a cup in three fingers. {They asker} has set the tooth in a stick of ash for a handle, and gives it to you.*
+(it is over) (+1 dagger)
+---
+EVENT shoulder when it is at the shoulder
+*{asker} sits down, and does not get up. The glove is still on.*
+(it is over) ({asker} dies)

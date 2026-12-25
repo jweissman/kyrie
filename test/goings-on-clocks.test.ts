@@ -5,12 +5,12 @@ import { BundleManifests } from '../src/campaign/bundle-manifests';
 
 // Every going-on and situation a country draws keeps a clock, or says why it keeps none (the play-structure
 // investigation's PT-29: not every going-on kept a clock, so whether a country went on depended on drawing one that
-// did). A clock is the hour or the deadline asked of in its Kyr (watch(clock), untilLight(clock), a deadline); a
-// manifest's `unclocked` says why not: the den grows no worse for being left. A brick's manifest is its script's front
-// matter.
+// did). A clock is the hour or the deadline asked of in its Kyr (watch(clock), untilLight(clock), a deadline), or the
+// time a favour is wanted by (favourDue, data/rules/bonds.kyr); a manifest's `unclocked` says why not: the den grows
+// no worse for being left. A brick's manifest is its script's front matter.
 class Clocks {
   static readonly roots = ['goings-on', 'situations'].map(d => join(import.meta.dir, '..', 'data', d));
-  static readonly clock = /\((clock)\)|\bdeadline\b/;
+  static readonly clock = /\((clock)\)|\bdeadline\b|\bfavourDue\b/;
   // The Kyr of a module and of the modules within it (the drover's oxen).
   static kyr(dir: string): string {
     return readdirSync(dir).map(f => join(dir, f)).map(p => statSync(p).isDirectory() ? this.kyr(p)

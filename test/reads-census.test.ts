@@ -161,6 +161,10 @@ import kept from '../ratchets.json';
 // bricks-1228 (OR-11113): a trouble is brought up to the walk as it crosses the green, once: held 582 -> 584, the
 // calling over (brings_up) and the turf-cutter's own words for it, one each. Whether anybody with a trouble is near is
 // asked first, of no variable (troubleNear), or the rule was solved again at every move: rules 3,659 -> 3,619.
+// favours-1228 (OR-11135): whoever goes with the walk asks a favour of it where the boat is poled back, a line of the
+// walk more answers it, and what comes of it is met on the way home: held 584 -> 585. It is the walk's first story to
+// come in on the way, and a module joined has every act grounded once again (not filed: 306 of what follows, with the
+// one turn more): groundings 2,457 -> 2,792, nothing 2,012 -> 2,314, whole 769 -> 823; rules 3,619 -> 3,646.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
