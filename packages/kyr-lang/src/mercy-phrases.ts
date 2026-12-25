@@ -107,7 +107,8 @@ export class MercyPhrases {
         by.set(MercyPhrases.figure(i), Number(v));
       }
       else if (/^"/.test(v)) { by.set(MercyPhrases.word(i), JSON.parse(v) as string); }
-      else if (/^[A-Za-z_]\w*$/.test(v)) { by.set(MercyPhrases.name(i), v); }
+      // A name, or what the act's own condition finds (`?here`, where a scene is with somebody: ActFinds).
+      else if (/^\??[A-Za-z_]\w*$/.test(v)) { by.set(MercyPhrases.name(i), v); }
       else { return undefined; }
     }
     return MercyPhrases.filled(shaped, by) as Change[];
