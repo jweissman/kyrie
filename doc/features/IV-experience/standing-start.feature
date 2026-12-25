@@ -67,7 +67,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
       companies, an envoy's acts), a Dark Lord (an advanced start or a transformation), each a combination of holdings,
       reach, obligations and clocks in data and Kyr, never an engine of its own | the owner, 19 and 29 November
       Archaeology (21 Dec, F12): greater standing grants reach, not the simulation's private truth: a king or a vizier
-      decides on incomplete reports | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F12).
+      decides on incomplete reports | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, F12).
     Status: open (29 Nov)
     How: one more entry in data/standing/standings.json and a module of its own each; first the two-faction spike (§5) that
       the king's and the vizier's orders need
@@ -188,7 +188,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
   @OR-10061 @P3 @direction
   Scenario: The aristocrat's stake in standing and favour
     Wanted: The aristocrat's stake is the house's name: standing and favour with the liege-lord and the town, which
-      deeds and debts move (beside OR-10060) | the owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+      deeds and debts move (beside OR-10060) | the owner, 25 December (asks/2026-12-17-letter-of-credit.md)
     Status: deferred (25 Dec): with OR-10060
     When: M22-beta, Game
 
@@ -196,7 +196,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
   Scenario: Money is a sense of its own, never in the place's head
     Wanted: Money is a distinct concept on the resting scene: a widget, a money sense, active when the life holds
       money, never shown just anywhere nor mixed into the title or headline of the place (beside OR-9748) | the owner,
-      25 December (asks/2026-12-25-letter-of-credit.md)
+      25 December (asks/2026-12-17-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
 
@@ -204,7 +204,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
   Scenario: A weather sense, shown when it changes outside
     Wanted: A weather sense: a tiny rounded square with a soft depiction of the weather's state, an optional widget
       active when the company goes outside and when the weather changes | the owner, 25 December
-      (asks/2026-12-25-letter-of-credit.md)
+      (asks/2026-12-17-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
 
@@ -212,7 +212,7 @@ Feature: A standing chosen at the start: commoner, hero, aristocrat, prince
   Scenario: Only meaningful changes are surfaced
     Wanted: Every surface (the head, the senses, the telling) shows what has changed and matters, never repeats the
       current state of things: the money, the weather, a place's facts said when they change, not on every page | the
-      owner, 25 December (asks/2026-12-25-letter-of-credit.md)
+      owner, 25 December (asks/2026-12-17-letter-of-credit.md)
     Status: open (25 Dec)
     When: M22-beta, Game
 

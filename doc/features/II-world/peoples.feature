@@ -86,7 +86,7 @@ Feature: Peoples and ancestries
   Scenario: An ancestry's page has more to say
     Wanted: An ancestry's page has more to say: a few more sections (homeland, society, bearing, relations, names),
       each read from the people's records, so that the page is the design view of the people | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/features/character/peoples-told.pin.test.ts
     In: Character › Each people told by where it lives, how it lives, and a life begun as one
     Test: tells every people as one account, where it lives and how many among it, never under heads
@@ -113,7 +113,7 @@ Feature: Peoples and ancestries
   Scenario: The xill are listed as an intelligent people, not only as a creature
     Wanted: The xill, an intelligent people with extraplanar traits, are listed among the peoples of the encyclopedia,
       not purely as monsters; the same for every intelligent kind filed only as a creature. No start as one: every
-      start is human for now | The owner, 24 December (asks/2026-12-24-encyclopedia-notes.md)
+      start is human for now | The owner, 24 December (asks/2026-12-17-encyclopedia-notes.md)
     Status: open (24 Dec)
 
   Scenario: The xill are an intelligent people a life can set out as
@@ -121,7 +121,7 @@ Feature: Peoples and ancestries
       monster; and so is any other intelligent kind filed only as a monster. Not a people a life sets out as (the
       owner's correction the same day: "I didn't mean you should be able to start as the Xill, just that they
       shouldn't be listed purely as monsters but as intelligent species") | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/small/encyclopedia-kinds.test.ts
     In: the encyclopedia files each thing by its kind
     Test: files the bestiary's peoples with the peoples, never the beasts (OR-7784)

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { PlaySession } from '../../src/session/play-session';
 
 // Commanded is the one public lifecycle of an act (OR-9503; the owner's architecture review of 24 December,
-// asks/2026-12-24-arch-review.md §1): a client gives the session one value (Given) and has back one Commanded, its
+// asks/2026-12-17-arch-review.md §1): a client gives the session one value (Given) and has back one Commanded, its
 // receipt, its step, its sealed projection and its telling, and nothing else. The session's older ways in (perform,
 // leg and enact) are gone from its public surface, and no client calls them; nor does any client rebuild what came of
 // an act from the campaign (the before and after perception, the feedback, the story's entry): the Commanded's telling

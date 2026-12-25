@@ -1,7 +1,7 @@
 # Kyrie's architecture, synthesised (28 December)
 
 **The owner, 28 December:** "Please keep analyzing a little bit. Maybe try to synthesize all the architecture
-documents" ([asks/2026-12-28-gamma-ground.md](asks/2026-12-28-gamma-ground.md)).
+documents" ([asks/2026-12-21-gamma-ground.md](asks/2026-12-21-gamma-ground.md)).
 
 **Read for it:**
 - every document in doc/architecture (the registers and generated files aside) and its reviews;

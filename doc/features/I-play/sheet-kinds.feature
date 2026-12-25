@@ -82,7 +82,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     In: somebody told by their graded words
     Test: turns on a but or a though only where one word is well said and the other ill
     Wanted: The sheet's graded words told as a little story in place of four lists, each word judged well or ill so that
-      the sentences can turn on it | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      the sentences can turn on it | the owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Status: closed (28 Dec): PersonaStory, from personaFeeling beside the words; every word said once, the pronouns the
       world's; "manner" said where the owner's example says "form", since a transparent form is see-through
     When: M22-beta, Game
@@ -177,7 +177,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
   Scenario: The character page as a game's hero screen, not an administrative sheet
     Wanted: A huge image of the hero intruding from beyond the viewport, their name as the huge title, quick vitals; clear sections for each kind of thing that belongs there (perks, gear, bonds, knowledge…), compact, never scrolled; a lookbook entry of several heroes at different levels to judge it by. Acceptance: the lookbook entry looked at; a cold aesthetic evaluation | the owner's playtest, 12 December, night (asks/2026-12-12-playtest-night.md (archived: docs-decisions-2026-12-28))
     Status: open (12 Dec): the external design review of 24 December asks the same of the pack and the sheet:
-      firmer sections and larger type, so the rows do not blur (asks/2026-12-24-design-review.md)
+      firmer sections and larger type, so the rows do not blur (asks/2026-12-17-design-review.md)
     When: M22-beta, Game
 
   @OR-8540 @P1 @direction
@@ -243,7 +243,7 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
       actual values and meaningful changes." Acceptance: one presentation of the six, drawn from one derivation, in
       creation, the sheet and a company of three side by side, compared in the lookbook at 1280 and 390; the repeated
       numbers it replaces counted and removed; a change of a value (a level, a drain) seen on it | the owner, 23
-      December (asks/2026-12-23-design-threads.md)
+      December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec); advanced 28 Dec (DR-377): one histogram from one derivation (Heroes) on the last page of
       creation and on Your character, its six lights its own, a score changed now marked against what it was born at.
       Left: the sheet's own numbers replaced by it, three of a company side by side, and the lookbook's comparison

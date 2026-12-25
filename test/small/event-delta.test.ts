@@ -8,7 +8,7 @@ import { EventDelta } from '../../src/record/event-delta';
 import { Tiny } from '../support/tiny';
 
 // A command carries what it changed in the world as values (OR-9505; the owner's architecture review of 24 December,
-// asks/2026-12-24-arch-review.md §2): Commanded.delta, the one its result's durable text was written from. Within the
+// asks/2026-12-17-arch-review.md §2): Commanded.delta, the one its result's durable text was written from. Within the
 // engine and the player no one reads the text back: only a history restored (a game taken up again, a checkpoint put
 // back) is read from its words, once (EventDelta.of, WorldChange.delta), and the diagnostics read their reports' words.
 const world = `

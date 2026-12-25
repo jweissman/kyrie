@@ -10,7 +10,7 @@ Feature: Tracks, spoor, sounds and droppings to read
       rub on the oak at shoulder height. Followed, they lead to the wallow where it lies up at noon. The company can
       watch it feed on the beech-mast, come back at dusk when it is gone, bait it to the trap, tame its farrow, or
       leave it alone; a creature has a territory, habits and a life that can be acted upon without a fight | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, G07)
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, G07)
     How: creatures with territories, routines and signs the world places (III habitats, food-chains); the authoring
       exercise of 18 December's runs and wallow
       (doc/architecture/mission-22/beta/authoring-exercise-2026-12-18.md (archived: docs-prune-2026-12-28))

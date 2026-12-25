@@ -11,7 +11,7 @@ Feature: Production by labour, skill, tools, time, place and inputs
       loft, coin in the reeve's box. When the company buys the last of the salt for its expedition, the catch spoils
       the next week, the netmaker has no buyer and the price of fish in the first town rises. The simulation becomes
       interesting before it becomes an encyclopedia | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, E08 (and the owner's first practical step))
+      (asks/2026-12-16-archaeology.md, E08 (and the owner's first practical step))
     How: goods as quantities with stocks and flows through processes and households (III quantities,
       processing-stages, supply-breaks); one village, one trade route, one workshop and three interdependent
       occupations first, a gamma creative commission (the fishing cooperative)

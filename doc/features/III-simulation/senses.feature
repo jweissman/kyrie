@@ -27,7 +27,7 @@ Feature: Senses with their reach, keenness and limits
       oubliette's pit for others, Wenna answering a witchlight and Morrow hearing a light below, where none is shed.
       Wanted: a capability of sight in the dark beside light, benighted reading either, and what others see (a light
       shown, a fire smoked out) reading light alone; the oubliette played through with each, as a pin | The owner, 24
-      December (asks/2026-12-24-encyclopedia-notes.md)
+      December (asks/2026-12-17-encyclopedia-notes.md)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -36,7 +36,7 @@ Feature: Senses with their reach, keenness and limits
     Wanted: Coin on the resting page is a sense of the economy, drawn only where the life holds currency: no purse, no
       figure; those born to more and better currency (the aristocrats) read it more finely, with richer instruments of
       it. The owner: "I'm tempted to avoid this but it seems important sometimes" | The owner's playtest, 24 December
-      (asks/2026-12-24-playtest.md)
+      (asks/2026-12-17-playtest.md)
     Status: open (24 Dec)
     When: M22-beta, Game
 

@@ -15,7 +15,7 @@ import type { Entry, Section } from '../../../src/handbook/model';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The bestiary read as a design instrument (the
-// owner, 24 December; asks/2026-12-24-encyclopedia-notes.md). A creature's common spells are links to their entries in
+// owner, 24 December; asks/2026-12-17-encyclopedia-notes.md). A creature's common spells are links to their entries in
 // Magic with how often it casts them, never defined again on its page (OR-9724); its traits stand under "Feats", each
 // still a link (OR-9725); and the entrances (a subject's head, a book's page) gather what they hold from the book's own
 // entries, in the book apart and in the frame alike (OR-9723).

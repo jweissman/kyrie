@@ -10,7 +10,7 @@ Feature: Work scheduled and delegated, not watched every moment
       buy rope and lamp-oil, ask after the Hesk reeves, be back in six days. He travels, buys, hears that the reeves'
       last son is dying and stays a day to see him, and comes back on the seventh with the rope, the news and less oil
       than asked. He might have been robbed, or refused to go; he improvised, and he reports what happened | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F09)
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, F09)
     How: delegation as a standing commitment of a companion (OR-8648) with orders, provisions and a report, its
       outcome advanced on the world's clock (VI incremental's advance, OR-8473)
     Status: open (21 Dec): recorded, not activated; in no slice or queue

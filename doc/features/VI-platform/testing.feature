@@ -662,7 +662,7 @@ Feature: Testing instruments
       of them carries, the gear it found and bought, the house it lodges with, the places it knows and the enemies it
       made, all coherent with the world it stands in. From there it plays on, and whether the tenth level is a good
       game is tested without anyone grinding to it. The same at the fifth, fifteenth and twentieth | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, D11)
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, D11)
     How: a fixture generator that plays a life forward headless (OR-8473's advance) or composes a plausible history
       under the world's invariants, levels 5, 10, 15 and 20; a census of what high-level play offers
     Status: open (21 Dec): recorded, not activated; in no slice or queue
@@ -675,7 +675,7 @@ Feature: Testing instruments
       flight recorder (OR-9661) keeps its record on the device; a one-endpoint report sink becomes worth it when copying
       by hand is the bottleneck; the play server, a tiny Neon database and a play API belong with Gamma's platform work.
       Acceptance: a production smoke walk played through the play API against the deployed build | the owner, 23
-      December (asks/2026-12-23-design-threads.md), the first message
+      December (asks/2026-12-17-design-threads.md), the first message
     Status: open (23 Dec)
     How: M25 at the earliest; the runner's protocol the play API's first shape
     When: M25, Instruments
@@ -707,7 +707,7 @@ Feature: Testing instruments
       failed run: no score, each failure filed P0 or P1 and patched at once by the cheapest rung, the same run (world,
       kind, size) run again on the patched main; a run that passes is scored with no caps (doc/cold-play/rubric.md,
       the reference loop's version 3). The health page reads failed runs and scored runs apart | the owner, 24
-      December (asks/2026-12-24-cold-play.md)
+      December (asks/2026-12-17-cold-play.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
@@ -716,7 +716,7 @@ Feature: Testing instruments
     Wanted: Cold runs on the reference loop's version 3, one kind at a time on today's main (careful-reader,
       impatient-presser, gold-ignorer, a phone's size among them), each failed run mended and run again, until three
       runs in a row pass: the clean data the owner asked for. The owner: "We need clean data here, I can't be the only
-      one playtesting" | the owner, 24 December (asks/2026-12-24-cold-play.md)
+      one playtesting" | the owner, 24 December (asks/2026-12-17-cold-play.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
@@ -738,7 +738,7 @@ Feature: Testing instruments
       pipeline's bottlenecks are seen: where content waits between defined, usable, aligned, placed, useful and
       integrated (scripts/census/item-pipeline.ts and its kin for spells, creatures, paintings, backgrounds), so that
       a hold on content is a choice read off the pipeline, never an accident | the owner, 24 December
-      (asks/2026-12-24-encyclopedia-design.md)
+      (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
 
@@ -751,7 +751,7 @@ Feature: Testing instruments
       probes by ripeness, the maturity properties and the extraction gate's counts (word reads, the player's imports of
       the runtime), and each track's open rows; read by hand until then, on the sprint's page | the owner, 28 December:
       "please make sure we're tracking the language/expressivity/maturity tracks"
-      (asks/2026-12-28-land-the-rules-and-pace.md; DR-356)
+      (asks/2026-12-22-land-the-rules-and-pace.md; DR-356)
     Status: closed (28 Dec, tracks-1228): scripts/health/tracks.ts, written into the health page by the nightly, with what
       moved since its last reading. gates.json declares the six properties, the extraction gate's six conditions and the
       20 probes, each by the rows it waits on or the spec that proves it; a probe is ripe when its rows are done and it
@@ -763,6 +763,6 @@ Feature: Testing instruments
     Wanted: Lives played without a person go on in many worlds and stations: any can be taken up as it stands,
       and a page shows them side by side as they are at that moment. The long lives are played already, and kept
       by no page | the owner, 29 November: "a row of squares with their screens projected at that moment"; found
-      in the transcripts and never filed (asks/2026-12-28-found-in-transcripts.md)
+      in the transcripts and never filed (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game

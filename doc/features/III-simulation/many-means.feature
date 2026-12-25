@@ -22,7 +22,7 @@ Feature: Intervention by body, word, wealth, wit or magic
       against another for intelligence; a genuine persuasion for charisma. Acceptance: a census of the checks a world
       offers, by attribute and by kind of challenge (environmental, social, intellectual, endurance, combat), the thin
       cells named and filled first; two lives of opposite attributes playing the reference loop differently | the owner,
-      23 December (asks/2026-12-23-design-threads.md)
+      23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the negative space OR-8651 names (dexterity and constitution); the encounter-pressure tables (OR-9695) its
       combat half; situations' dimensions (OR-9689) give the occasions

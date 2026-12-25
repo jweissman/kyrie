@@ -699,7 +699,7 @@ Feature: Spellcasting
       map over the catalogue (each spell's family or none, said); oneiromancy written as the lights were
       (doc/design/lights-2026-12-12.md (archived: docs-prune-2026-12-28)), its ladder from cantrip to Wish | the owner,
       23 December
-      (asks/2026-12-23-design-threads.md)
+      (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the light and sonic families' method: a design document, a first slice, a start perk, a secret school, a
       prestige conjunction; families a dimension beside the school (OR-9692)
@@ -711,7 +711,7 @@ Feature: Spellcasting
       bound it: its change in log-odds of winning, by level and calling, and by rounds it lasts. A spell's rating the sum
       of its effects', read against the whole spell's own; where the two part, the effects feed each other and the spell
       is said to. Spells of a level ranked, and those past a band of their level's median listed: an instrument that
-      reports, never a gate | the owner, 28 December (asks/2026-12-28-balance-and-sprints.md)
+      reports, never a gate | the owner, 28 December (asks/2026-12-21-balance-and-sprints.md)
     How: a first trial, 80 fights a case, first-level twins with no abilities, so small differences are noise. Cleric:
       strength +0.35, heroism +0.35, endurance +1.18, insight +1.23, sum 3.1, together 2.9. Warrior: sum 1.1, together
       2.2, not additive or too few fights. scripts/srd-value-sim.ts (the SRD branch) is the harness to turn to it
@@ -745,7 +745,7 @@ Feature: Spellcasting
       reading of old letters cast at places written before them; some twenty-five of the SRD's spells for use outside a
       fight (spider climb, jump, levitate, feather fall, mage hand, detect secret doors, find traps, water breathing,
       speak with animals and the like) defined by it; over led lives with a caster, a spell cast outside a fight in most
-      | the owner, 28 December (asks/2026-12-28-content-push.md)
+      | the owner, 28 December (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     How: capable(actor, x) answered by a spell ready to cast, as a perk or a tool answers it now; OR-9741's other half
     When: M22-beta, Game

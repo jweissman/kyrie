@@ -299,7 +299,7 @@ Feature: Openings
       the world; openings drawn across a range, constrained to expansive | the owner, 6 December
       (doc/design/direction-2026-12-06-contested.md (archived: docs-prune-2026-12-28), contest-1206)
     Note: asked again, 28 December: "start varying the opening (or just dropping oubliette entirely for now, but ideally
-      it's part of a broader situation)" | the owner (asks/2026-12-28-first-hex.md). Done in part the same day (OR-10895): a new life begins at its
+      it's part of a broader situation)" | the owner (asks/2026-12-23-first-hex.md). Done in part the same day (OR-10895): a new life begins at its
       origin, the oubliette only the condemned's; what is still asked is the oubliette one place in a wider trouble. After m22: §11.4 asks for a character who can begin, not for several ways
     Status: open (7 Dec, register-1207)
     How: the oubliette first (contest-1206, pit-1206), played cold; then further openings
@@ -380,7 +380,7 @@ Feature: Openings
     Wanted: "Morrow isn't a _character_, just a gate at the end; the situation isn't complex, doesn't involve any knots,
       doesn't introduce the atlas colors really, doesn't have any puzzles or traps or anything really contesting your
       movement, not even a complex topology to worm your way out of" | the owner, 28 December
-      (asks/2026-12-28-perfect-the-oubliette.md). Acceptance: Morrow met within the first acts, on the talk page, with
+      (asks/2026-12-24-perfect-the-oubliette.md). Acceptance: Morrow met within the first acts, on the talk page, with
       his portrait and something he wants of the player, and what was said to him said back later; the mill with a loop,
       a drop, a way the player opens and someone about in it to be kept clear of; one puzzle whose parts are seen before
       they are understood and one alarm, each shown before it bites; two troubles taken in either order, each with more
@@ -528,7 +528,7 @@ Feature: Openings
       clapper muffled, Aled's word to the riders) | the owner, 6 December (open-1210)
       Archaeology (21 Dec, G05): the second ways composed, not branched: one obstacle answered by force, machinery,
       knowledge, money, magic or others' help through shared rules, without six bespoke branches repeating the
-      scenario | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, G05).
+      scenario | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, G05).
     Status: open (6 Dec, open-1210). The yard has two more ways now (14 Dec, mill-1214, OR-8022): the toll-silver given
       Morrow, the wheel-slot slipped through; and Wenna a third, by the life's own reason (own_why). The bell-rope's
       second way remains
@@ -542,7 +542,7 @@ Feature: Openings
       above them | the oubliette's gap analysis (pit-1206)
       Archaeology (21 Dec, A05): each knot untied changes the culmination: who takes part, whether reinforcements
       come, whether flight is possible, what the company carries into it and which settlement it can reach after | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, A05).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, A05).
     Status: open (7 Dec, register-1207). The toll-silver found and used (14 Dec, mill-1214, OR-8022): dug from the
       wheel-pit floor once the charter is known, given Morrow (the mill caused › gives Morrow the toll-silver…); the
       knots' connection, violet and the fight's lines remain
@@ -868,7 +868,7 @@ Feature: Openings
       Archaeology (21 Dec, A04): the table names the strategic adversary apart from the tactical one: the captain is
       fought, but the institution that imprisons, its interest in the prisoner and its hold on the country go on, so
       defeating Morrow does not by itself free the company (OR-9160 is the oubliette's defect of it) | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, A04).
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, A04).
     Status: open (12 Dec)
     When: M22-beta, World
 

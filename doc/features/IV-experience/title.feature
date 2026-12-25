@@ -554,7 +554,7 @@ Feature: The title and Play
       beside the standing cut (OR-4852, closed 30 November) as an experiment, compared on contact sheets and in motion;
       the ruling amended only when the owner chooses. Acceptance: the embers drawn on the first frame the page can draw,
       before the engine has answered; a row pressable as soon as the engine is ready, whatever the reveal is doing; the
-      reduced-motion composition looked at | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      reduced-motion composition looked at | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the embers' field (OR-8372, OR-8654) drawn by the page shell before the worker boots; the reveal an engine
       hint, so every client times it alike; no light behind the title
@@ -565,7 +565,7 @@ Feature: The title and Play
     Wanted: The game's name drawn as an identity, a royal stamp or the masthead of a pulp serial ("Vol 1 | Iss 1"
       somewhere on it), and "A History of Emprise" set down its left side (vertical-rl) in place of under it; tried as
       several compositions side by side at 1280 and 390, one kept | the owner, 28 December
-      (asks/2026-12-28-title-as-an-edition.md, DR-399)
+      (asks/2026-12-24-title-as-an-edition.md, DR-399)
     Spec: test/title-restraint-browser.test.ts
     In: the title, heroic and composed
     Test: keeps its plate, its name and its rack one column at ${w}×${h}, its line down the side
@@ -577,7 +577,7 @@ Feature: The title and Play
   @OR-11139 @P2 @direction
   Scenario: The studio's stab made again
     Wanted: The stab before the title made new ("the studio stabs too which seem a bit tired to me now"), of a piece with
-      the title it goes out into | the owner, 28 December (asks/2026-12-28-title-as-an-edition.md, DR-399)
+      the title it goes out into | the owner, 28 December (asks/2026-12-24-title-as-an-edition.md, DR-399)
     Spec: test/features/interface/identity-stabs.pin.test.ts
     In: Interface › The studio's stab, the wizard and his ring
     Test: strikes the ring once he has come up, and leaves him alone where the title's plate has him

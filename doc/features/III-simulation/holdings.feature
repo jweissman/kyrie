@@ -13,7 +13,7 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
       Archaeology (21 Dec, A09, E11): the safe-house becomes what the company does in it (a guildhall, barracks,
       laboratory, workshop, church, academy or estate), each a productive institution that transforms resources and
       opens processes, never a cosmetic upgrade; owning it carries upkeep and risk, not a daily gold award | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, A09, E11).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, A09, E11).
     Status: open (15 Dec)
     When: M22-beta, Game
 
@@ -34,7 +34,7 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
       Archaeology (21 Dec, F01, C08): one common process: an undertaking belongs to an actor or an institution,
       advances on the world's clock under a policy, and can be observed or interrupted; a vow, a patrol, a research
       programme and a military expedition share it, and so does an adversary's plan | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, F01, C08).
+      December (asks/2026-12-16-archaeology.md, F01, C08).
     Status: open (15 Dec)
     When: after M22-beta
 
@@ -43,6 +43,6 @@ Feature: Land, workshops, houses, ships and other holdings got and kept
     Wanted: A person can invest in a temple or a shrine as in a house: coin given to a purpose, and what it does
       seen there afterwards. Today an offering's coin only lies at the shrine (OR-2523) | the owner, 29
       November, of Orym: "I wish I could invest in her temple"; found in the transcripts and never filed
-      (asks/2026-12-28-found-in-transcripts.md)
+      (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game

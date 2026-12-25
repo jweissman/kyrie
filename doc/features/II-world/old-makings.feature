@@ -11,7 +11,7 @@ Feature: Old craft and engineered life whose traces become legible
       the trades to make those tools, and the schools to teach them. The company that finds the stone can find, in
       time, traces of that industry: a mould, a mason's mark, a quarry worked to a tolerance no one now keeps. A thing
       that exists in the world has a causal account of how it was made | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, E13)
+      (asks/2026-12-16-archaeology.md, E13)
     How: an artifact generated with its making (a process, its tools and its makers' civilisation) as facts, legible
       by study (III specimens, history-evidence, V causal-generation); the canon's ruling that the Mathematical Age
       made and the Aeneans found (doc/imbar/14-bible.md §14.3)

@@ -10,7 +10,7 @@ Feature: Participants who pursue their aims whether the company acts or not
       learnt from a drover that he was seen, moves his camp from the barrow's mouth to the old quarry, takes the
       quarryman's mule and posts a boy on the road. Nobody offered his plan as a quest; it went on by the same
       machinery that keeps the company's own undertakings, and the company finds its consequences when it comes back |
-      the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, F02)
+      the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, F02)
     How: an adversary's undertaking a standing commitment (OR-8648) advancing on the world's clock while the company
       is away, its traces left in the world
     Status: open (21 Dec): recorded, not activated; in no slice or queue

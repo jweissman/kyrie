@@ -3,7 +3,7 @@ import { PersonaStory, type Told } from '../../src/presentation/persona-story';
 import { Persona } from '../../src/ports/persona';
 import { Content } from '../../src/content';
 
-// The owner's own example (28 December, asks/2026-12-28-sheet-encyclopedia-loops.md), word for word but for "form",
+// The owner's own example (28 December, asks/2026-12-22-sheet-encyclopedia-loops.md), word for word but for "form",
 // said "manner" here so that a transparent one is not see-through.
 const tilda: Told = { name: 'Tilda', pronouns: 'she', words: { vigor: 'flourishing', cunning: 'crafty',
   guile: 'beguiling', wealth: 'well-off', sophistication: 'savvy', worldliness: 'well-informed', sway: 'marginal',

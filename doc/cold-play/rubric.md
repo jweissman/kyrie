@@ -127,7 +127,7 @@ Rounds on version 1 stand as they were. The spin-down rule (three reports in a r
 
 **Accepted · id `reference-loop` · version `3`** (the owner, 24 December: "I'd say 'no caps' and I'd rather count any
 test that fails the basic elements or hits p0s/gamebreakers as a 'failed run' and immediately patch any issues from it
-and run it again. We need clean data here"; asks/2026-12-24-cold-play.md). Version 2's caps mixed two questions, whether
+and run it again. We need clean data here"; asks/2026-12-17-cold-play.md). Version 2's caps mixed two questions, whether
 the game works and whether it is good, into one number that a single defect pinned. Version 3 asks them in turn.
 
 **1. Passed or failed.** The judge first reads the run for the basic elements. A run **fails** if it meets even once:

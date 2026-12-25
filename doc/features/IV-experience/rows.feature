@@ -479,7 +479,7 @@ Feature: Rows, lenses and the frame
       rail-1128)
       Archaeology (21 Dec, C09): letters, calendars, maps, contracts, archives and books are sources of agency, and an
       illiterate life is barred from real activities by it, not only from a decorative widget | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, C09).
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, C09).
     Status: open (28 Nov)
     How: acceptance: a calling, people or background that cannot read is said so in the data, and the engine's rail
       leaves the book out of its tools for them (Surfaces.tools, the one place it is decided), the company's page
@@ -1435,7 +1435,7 @@ Feature: Rows, lenses and the frame
       drawn beside the scene, never a modal: the character large in a round portrait, a reactive run-down worth
       leaving open in play, and the existing Options and retirement | the owner's play, 16 December
       (asks/2026-12-16-playtest-rows-aside-focus.md (archived: docs-decisions-2026-12-28)); asked a third time, 28
-      December (asks/2026-12-28-playtest-you-and-aside.md, DR-382)
+      December (asks/2026-12-23-playtest-you-and-aside.md, DR-382)
     Spec: test/small/party-aside.test.ts
     In: the party's aside
     Test: is unfolded and put away with nothing else changed: play is neither left nor paused
@@ -1500,13 +1500,13 @@ Feature: Rows, lenses and the frame
   Scenario: Body copy readable at a glance on every page
     Wanted: Body copy on creation's pages, the pack, the character page and the fight is small and grey on near black: a larger base size and line height, warm ivory rather than mid-grey, every body line at 4.5:1 or more on the contact sheets (scripts/contact-sheet-contrast.ts the measure, its ratchet only falling) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December finds the pack and character page dim
-      (asks/2026-12-24-design-review.md); at 1920x1440 every line on them measures AA, so the size and warmth are what remain
+      (asks/2026-12-17-design-review.md); at 1920x1440 every line on them measures AA, so the size and warmth are what remain
     When: M22-beta, Game
 
   @OR-8682 @P2 @requirement
   Scenario: One plate for words over a painting
     Wanted: The plates of words over a painting (the opening, a talk, the town, the rest, the ways within the hex, the climb, the lenses) differ in width, padding and opacity: one plate, the frame's, with one measure, padding, hairline edge and scrim, held by the contact sheets; with OR-8669 and OR-8670's one template | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
-    Status: open (17 Dec): the external design review of 24 December asks it again (asks/2026-12-24-design-review.md); the plates measured
+    Status: open (17 Dec): the external design review of 24 December asks it again (asks/2026-12-17-design-review.md); the plates measured
       on its sheets at 1920x1440 hold AA over the brightest paintings (0 lines below), so what is left is the one plate
     When: M22-beta, Game
 
@@ -1514,14 +1514,14 @@ Feature: Rows, lenses and the frame
   Scenario: A row's states unmistakable everywhere
     Wanted: Hover, the keys' focus, chosen, shut and taken told apart at a glance on every page that offers rows, creation's decks (sign, calling, specialty, learn, perk, card) and both fights among them; read by OR-8667's census over the rendered pages | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December asks the rows' hover and focus plainer
-      against the told plate (asks/2026-12-24-design-review.md)
+      against the told plate (asks/2026-12-17-design-review.md)
     When: M22-beta, Game
 
   @OR-8684 @P2 @requirement
   Scenario: A fight ends in its own telling, and the page after it sums it up
     Wanted: The end of a fight and the page after it are too sparse: won or lost, the wounds, what was taken and what was gained, and on, told from the fight's typed consequences (OR-8131), its last act said (OR-6306) | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): the external design review of 24 December finds the page after a fight empty
-      (asks/2026-12-24-design-review.md)
+      (asks/2026-12-17-design-review.md)
     When: M22-beta, Game
 
   @OR-8685 @P2 @requirement
@@ -1534,7 +1534,7 @@ Feature: Rows, lenses and the frame
   Scenario: The fight's acting one and target unmistakable, at every aspect
     Wanted: Who acts and whom they aim at drawn plainly, the order of turns shown, the life bars in the page's warm palette, and the larger company's stack holding at 16:9 and 16:10 (a Steam Deck) without overflow | the outside UI review the owner passed on, 17 December (asks/2026-12-17-ui-review.md (archived: docs-decisions-2026-12-28))
     Status: open (17 Dec): asked again by the external design review of 24 December: whose turn it is hard to
-      read on the company's stack, its only sign a thin tick at the bar's end (asks/2026-12-24-design-review.md)
+      read on the company's stack, its only sign a thin tick at the bar's end (asks/2026-12-17-design-review.md)
     When: M22-beta, Game
 
   @OR-9680 @P2 @requirement
@@ -1544,7 +1544,7 @@ Feature: Rows, lenses and the frame
       narration or a short line of speech scrolls or is laid out above them, and never moves the first row's top.
       Acceptance: a walk of the reference loop at 1280 and 390 reading the first row's position on every frame, held
       within a few pixels across talk, narration, a fight's telling and a store; the contact sheet looked at | the
-      owner, 23 December (asks/2026-12-23-design-threads.md)
+      owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec): Beta-adjacent, outside the exit's scope
     How: the frame's slots (PageFrame, OR-2540): the menu slot a fixed region of the frame, the told column scrolling
       within its own; the Spectrum's menu already never moves (OR-2550), the reference
@@ -1557,7 +1557,7 @@ Feature: Rows, lenses and the frame
       shown in one place every page keeps (as the Spectrum's status line shows the purse), quiet and neutral, changing
       as a receipt changes it. Acceptance: the coin read on the resting scene, a talk, a store and a fight at 1280 and
       390, the same number as the world's quantity(party, gold), and the same on every client | the owner, 23 December
-      (asks/2026-12-23-design-threads.md)
+      (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec): Beta-adjacent, outside the exit's scope
     How: an engine hint in the frame (the place the Spectrum's status line already gives it), never a page's own count;
       the five-resource economy kept a hypothesis (topic-economy), not begun here
@@ -1568,7 +1568,7 @@ Feature: Rows, lenses and the frame
     Wanted: Everything a player does to a thing, on the ground, in the hand or in the pack, is a row of the scene and is
       told on it; the pages that stand apart are a talk, a fight, a book read and the character's own | the owner's play,
       28 December ("Still encountering 'forbidden' screens that aren't the resting screen for 'interacting' with
-      items/things deeply. Again it should all just be options on the one screen"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+      items/things deeply. Again it should all just be options on the one screen"; asks/2026-12-24-playtest-footpads-more-combat.md, DR-397)
     Status: open (28 Dec): a thing's own page went with DR-389's slices; what is left is not counted yet
     How: a census of the page's phases and titles over the led walks (each page that is not the scene, by what opened it),
       then each folded into rows or struck out, and the count held at the four named

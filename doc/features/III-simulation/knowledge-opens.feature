@@ -13,7 +13,7 @@ Feature: Knowledge that opens what could not be done before
       works lets it be worked, knowing the cult's sign lets one pass as a member, knowing the grievance makes a parley
       possible. The aim is not this adventure but making such an adventure easy to write: it asks all seven of
       knowledge-provenance, knowledge-opens, revised-understanding, topics-from-awareness, telling-and-writing,
-      learning-kinds and true-clues | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, C06 (and
+      learning-kinds and true-clues | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, C06 (and
       the owner's mystery commission))
     How: knowledge as typed facts with provenance that gate actions and topics (OR-424, OR-7205, the authoring
       exercise of 18 December's knowledge-gated way); written by a gamma author in Kyr with no native change, its cost

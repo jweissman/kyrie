@@ -29,7 +29,7 @@ Feature: Identity, cause, knowledge, change, authority and intent shared across 
       rules deleted | the owner, 10 December (asks/2026-12-10-passive-patterns.md (archived: docs-decisions-2026-12-28): "register the rule repetitions")
       Archaeology (21 Dec, C01): a claim kept as a record: who asserted it, when, to whom, on what grounds, with what
       confidence and how it bears on other claims; testimony never collapsed at once into established fact | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, C01).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, C01).
     Status: open (10 Dec)
 
 

@@ -14,7 +14,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, P18): and later, generated variation editable: an author chooses among several
       realisations, inspects their origins, alters particular features and keeps the result without making it
-      incompatible with later generation | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P18).
+      incompatible with later generation | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, P18).
     Status: open (9 Dec)
 
   @OR-8697 @P3 @direction
@@ -33,7 +33,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       for him to say. Studio asks the person watching: what would he say here? Their answer is kept as a line with its
       provenance, its conditions (Morrow, accused, his sister present) and its author, editable and reused whenever
       the same situation arises, and never confused with what the engine generated | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, K08, P17)
+      December (asks/2026-12-16-archaeology.md, K08, P17)
     How: human contributions as authored responses with conditions and provenance, beyond OR-8136's minimal
       edit-and-replay (V editable-generation)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
@@ -45,7 +45,7 @@ Feature: Player, author and procedural agent meeting one authoritative fiction
       chooser constrained by its authority (what it may order) and its knowledge (what it can see), none reading the
       simulation's private truth. A companion is never a puppet because it sees what Wenna sees; a king's advisor
       chooses among the same kinds of act as the player, at another order of intervention | the owner's archaeology,
-      21 December (asks/2026-12-21-archaeology.md, P05)
+      21 December (asks/2026-12-16-archaeology.md, P05)
     How: recorded, not activated
       (doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28), P05): the
       existing

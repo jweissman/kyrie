@@ -120,7 +120,7 @@ Feature: Companions and hirelings
       Archaeology (21 Dec, A01): the proof is a life, not a feature: the ranger and her animal companion played from
       creation to a fifth expedition; beside the Befriender, the impoverished scholar and the wandering smith wanted
       as vignettes of their own (the knight with a free company is the Commander, PV-04) | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, A01).
+      December (asks/2026-12-16-archaeology.md, A01).
     Status: open · progress (15 Nov)
     How: pinned, test/small/befriender (an animal as an escort, led, left and found again; the bond outlasts
       separation); open: an animal as a member of the company
@@ -313,7 +313,7 @@ Feature: Companions and hirelings
       sickens, is fed and can die, and does something crunchy for the company (carries thirty more, a pace on the road
       it sets or slows, a care it asks); bought from a drover, never from a shelf. The owner: "why is 'pack mule'
       listed as gear, perhaps it's something a bit more abstract like a member of your extended retinue. Certainly it
-      should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-24-gear.md)
+      should be modelled as a living thing in the simulation" | the owner, 24 December (asks/2026-12-17-gear.md)
     Status: open (24 Dec)
     When: M22-beta, World
 
@@ -323,7 +323,7 @@ Feature: Companions and hirelings
       stands, in their own words and for their own reason, taken or refused in one press, and what comes of it changes how
       they are with whoever did it; a life that holds no aim is asked first | the owner's play, 28 December ("I don't
       have an aim but really feel like I should have been offered one (it seems like party members should at least have a
-      favor you could do them if not full paragon intimacy quest lines etc)"; asks/2026-12-28-playtest-footpads-more-combat.md, DR-397)
+      favor you could do them if not full paragon intimacy quest lines etc)"; asks/2026-12-24-playtest-footpads-more-combat.md, DR-397)
     Status: open (28 Dec): the delver and the mourner of the first town each have one (OR-11099); nobody else has
     How: a table of small wants by who someone is (their trade, their people, their persona's strongest word), each bound to
       a thing, a place or a person the country already holds; the first use of a complication as a brick (DR-396)

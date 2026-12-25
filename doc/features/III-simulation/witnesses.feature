@@ -10,7 +10,7 @@ Feature: Witnesses who remember faces, names and what happened, imperfectly
       one crossed the ridge that night: he was up there with a girl he should not have been with. Both are telling the
       truth as they know it, and one of them is wrong about the hour. The company can find the discrepancy, tell a
       mistake from a lie, and put the right piece of evidence in front of the right witness | the owner's archaeology,
-      21 December (asks/2026-12-21-archaeology.md, C02)
+      21 December (asks/2026-12-16-archaeology.md, C02)
     How: witnessed accounts as claims with a time, a vantage and a teller's reasons (OR-8158, OR-8160); a
       confrontation an act that reads them
     Status: open (21 Dec): recorded, not activated; in no slice or queue

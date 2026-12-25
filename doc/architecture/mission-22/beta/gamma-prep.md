@@ -1,6 +1,6 @@
 # Gamma's preparatory pass, done in beta (OR-9509)
 
-The owner, 21 December (asks/2026-12-21-gamma-prep.md): nightlies green, the full housecleaning and reorganization,
+The owner, 21 December (asks/2026-12-16-gamma-prep.md): nightlies green, the full housecleaning and reorganization,
 `data` as `setting` and `scenario`, the authoring surface restored, a massive pruning and decomposition of the prose,
 and performance serving the inner loop first, then headroom. This page is the lead's reading and order.
 

@@ -131,7 +131,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
       OR-1206
       Archaeology (21 Dec, C14): a unit of the blue resource may pay for an exchange or stand for informational
       capital, but never stands in for the specific proposition the character has learned | the owner's archaeology,
-      21 December (asks/2026-12-21-archaeology.md, C14).
+      21 December (asks/2026-12-16-archaeology.md, C14).
     Status: open (7 Dec, register-1207)
     How: a design note mapping it to the engine first, then stages; held for the next sprint
     When: M23, Game
@@ -223,7 +223,7 @@ Feature: Preparation, light, supplies, wounds and retreat in how exploring goes
     Wanted: DR-381's reading before its numbers: over a few seeds and callings, a week each, what was gained of meat,
       coin, herbs, rumours and ancient coins, on what it was spent, whether it was gone out for again, and where it
       only piled up. Said, and never a gate; on no page
-      | the lead, 28 December (asks/2026-12-28-long-horizon.md), under DR-381
+      | the lead, 28 December (asks/2026-12-23-long-horizon.md), under DR-381
     Spec: test/small/woods-go-on.test.ts
     In: the old woods
     Test: are gone back to for a draught, and again once it is gone

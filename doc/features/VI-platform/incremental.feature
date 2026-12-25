@@ -731,10 +731,10 @@ Feature: Incremental computation
     Wanted: An advance command (a span of the world's time with no act) and a party's undertaking advanced headless (OR-8443's benchmark its first use); then speculative execution: a branch of the authoritative state advanced, compared, discarded or committed (doc/architecture/runtime-boundary-2026-12-13.md (archived: docs-archive-2026-12-28)) | the owner, 13 December, evening (asks/2026-12-13-runtime-isolation.md)
       Archaeology (21 Dec, P20): measured at the scale of the strategic fantasy: many actors and institutions advanced
       over substantial world time, the unit of computation chosen so that the world aspired to is economically
-      feasible | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P20).
+      feasible | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, P20).
       Archaeology (21 Dec, P04): speculation cannot leak: a hypothetical act, conversation, route or fight explored on
       a branch never mutates the actual world, advances its real clock, consumes its randomness or reveals privileged
-      knowledge to the wrong observer | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, P04).
+      knowledge to the wrong observer | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, P04).
     Status: open (13 Dec)
     When: M22-beta, Instruments
 
@@ -975,7 +975,7 @@ Feature: Incremental computation
       presenter's expensive stable queries one at a time, by the timing profile: cast seating, known ways and journey
       planning, aim leads and continuity, legal-action grouping, then broader frame components; invalidated by
       connecting WorldReads to the structured command delta (OR-9505), never by another invalidation framework; never
-      a wholesale conversion | the owner's architecture review, 24 December (asks/2026-12-24-arch-review.md)
+      a wholesale conversion | the owner's architecture review, 24 December (asks/2026-12-17-arch-review.md)
     Status: open (24 Dec)
     How: profiled on no-lead-round's a1 walk (scripts/performance/lead-steps, LEDGER=1) and the golden walk
       (frame-parts, glance-parts, kept-recomputes). Cast seating (PlayerView.present) was under 1 ms a step: not
@@ -1073,7 +1073,7 @@ Feature: Incremental computation
       the per-creature versions, OR-10214) intersects are worked out again, a cold full recomputation kept as the
       oracle and the incremental frame proved equal to the cold one. First the legal actions, then the scene's rows,
       the gold and the place's presentation; the decision, the still turn and the journey leg measured after each
-      family | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md, §3)
+      family | the owner's architecture review of 26 December (asks/2026-12-18-arch-review.md, §3)
     Status: closed (26 Dec, incr-1226): the first family, the legal actions, measured and found incremental already:
       each schema's grounding kept with what it read (KeptGroundings, OR-91, OR-183, OR-1700, OR-5412), filed by the
       keys the world's writes stamp (LineReads, KeyedReads: the command's delta as the world keeps it) and passed over

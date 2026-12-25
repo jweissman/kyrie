@@ -551,7 +551,7 @@ mission-22/beta/cold (doc/architecture/mission-22/beta/cold/README.md (archived:
 - **Results.** Results go in `results/<date>-<kind>-<n>/`: log.md, report.md, turns.txt, about.txt, judge.md. Each
   failure is triaged into the register (checked against main, deduplicated, given a priority and a verification),
   never straight from a report. A failed run is patched, and the same run is played again on the patched main.
-- **Families** ([asks/2026-12-26-structure.md](../architecture/mission-22/beta/asks/2026-12-26-structure.md)). A
+- **Families** ([asks/2026-12-18-structure.md](../architecture/mission-22/beta/asks/2026-12-18-structure.md)). A
   cold-run failure is classed into a family, and each family is one missing invariant of the engine. There are four:
   1. the telling is written apart from the change (OR-10210);
   2. one fact has several reckonings (OR-10211);

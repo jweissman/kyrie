@@ -15,7 +15,7 @@ Feature: Settlements by terrain and scale
       owner's direction, 24 Nov (doc/design/direction-2026-11-24-civilization.md)
     Status: deferred (24 Nov)
     How: M22-gamma (doc/architecture/mission-22/gamma/COMMISSION.md); beta prepares only its proving cases
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): preserved, not replaced by a parallel plan;
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md): preserved, not replaced by a parallel plan;
       "Prefer a small set of intelligible scenario grammars realized through these material and cultural differences to
       dozens of cosmetically renamed fetchquests" (the grammars OR-9689); a character begins embedded in it (OR-9688)
     When: M22-gamma, World

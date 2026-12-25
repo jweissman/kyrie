@@ -10,7 +10,7 @@ Feature: Fire, smoke, water, light and sound reaching what is near them
       hole in the wall is seen, warms the frozen hinge so the door gives, sets the sacks burning so the rats flee, and
       threatens the loft above where the miller's daughter sleeps. What fire does depends on what it reaches, and a
       spell, a tool or a creature that makes fire works on the same properties of the same things | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, G01)
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, G01)
     How: materials with properties (burning, heat, light) that elements spread to by adjacency (III materials,
       elements-spread), one rule for fire whatever its source
     Status: open (21 Dec): recorded, not activated; in no slice or queue

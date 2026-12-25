@@ -257,7 +257,7 @@ Feature: The Atlas: marks and their witnesses
       constitution, a colour of their own only if extraordinary ones earn it. Each colour later its own lifestyle and
       day-flow | the owner, 15 December (asks/2026-12-15-atlas-attributes.md (archived: docs-decisions-2026-12-28))
     Status: open (15 Dec)
-    Note: 23 December, the owner (asks/2026-12-23-design-threads.md): "Extend OR-8651's design direction thoughtfully.
+    Note: 23 December, the owner (asks/2026-12-17-design-threads.md): "Extend OR-8651's design direction thoughtfully.
       Distinguish the Atlas's indication of stakes and opportunities from the attribute or skill genuinely tested by an
       action. Experiment with related palettes before changing established operational meanings"; the attributes' own
       presentation is OR-9686, the repertoire of challenges that makes them felt OR-9687; M22-gamma
@@ -299,7 +299,7 @@ Feature: The Atlas: marks and their witnesses
       own typed consequences (ActConsequence), and every judge of a kept promise reads that: the regular expressions
       of src/cli/runner-fidelity.ts go. Coin spent keeps no gain; a wonder is kept by its own thing's answer, not by
       any thing's change; a new kind needs a declaration and no TypeScript table | the owner, 28 December
-      (asks/2026-12-28-atlas-ontology.md), DR-369
+      (asks/2026-12-23-atlas-ontology.md), DR-369
     Status: closed (28 Dec, atlas-1228): test/small/atlas-keeps. data/rules/atlas.mercy declares what keeps each
       aspect (Keeps), in the kinds src/campaign/act-answers.ts names: the engine's typed consequences, and what the
       thing acted on answers with, read by relation from the act's own change. RunnerFidelity reads that and holds no
@@ -325,7 +325,7 @@ Feature: The Atlas: marks and their witnesses
       draws a mark (rows, openers, lenses, the closed diamond, places, ways) and reports by reach how many are
       witnessed and how many are kept as that reach promises: an opener by a row in it, a way by what it leads to. No
       other type is added beside Claim, Witness, Leaf and Attested; one may go | the owner, 28 December
-      (asks/2026-12-28-atlas-ontology.md), DR-369
+      (asks/2026-12-23-atlas-ontology.md), DR-369
     Status: closed (28 Dec, atlas-1228): test/small/atlas-reach. A witness names the reach of each aspect it bears
       (Attest: now, inside, toward) and, toward, how many legs off, in place of direct and directional; Fold.reach
       reads a row's of its leaves. RunnerFidelity judges by it (toward, by coming nearer), and scripts/atlas-
@@ -345,7 +345,7 @@ Feature: The Atlas: marks and their witnesses
     Test: is a way toward somewhere not yet been, or on from one been to the unseen, whatever it is led for
     Wanted: A row bears it only where following it brings the company somewhere it has not been, or nearer to it. What
       is led for a look, a sign, a hold on another aim or the way back out is led as before and bears nothing. Closes
-      OR-8305 with it | the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
+      OR-8305 with it | the owner, 28 December (asks/2026-12-23-atlas-ontology.md), DR-369
     Status: closed (28 Dec, atlas-1228): Aspects.of draws it only for an act that goes somewhere not yet been, or on
       from one been to the unseen (leads). Why a row is led still orders it (Promoted.weighs, Aspects.weighs): over
       194 turns of golden, cold-5 and cold-8 every page, lens, offer and map listed the same rows in the same order
@@ -356,7 +356,7 @@ Feature: The Atlas: marks and their witnesses
   Scenario: Why a row is led does not decide what it promises
     Wanted: Aspects.by reads a kind from the reason a row was promoted. The kind comes instead of what the act would
       do, as teaching already does (Choice.teaches), gain and company next; the reasons go on ranking and no more |
-      the owner, 28 December (asks/2026-12-28-atlas-ontology.md), DR-369
+      the owner, 28 December (asks/2026-12-23-atlas-ontology.md), DR-369
     Status: open (28 Dec)
     How: the seam is cut (atlas-1228): Aspects.weighs already orders a row without saying anything of it, so a reason
       leaves Aspects.by once the act says the same. Gain is to be read from the act's typed effects as Keeps reads
@@ -371,7 +371,7 @@ Feature: The Atlas: marks and their witnesses
     Test: names a ground that refuses nothing the Atlas's courtesy, and one the company holds never
     Wanted: Four grounds never refuse (anything uncanny; whoever may pay, tell or come along). Each is named a
       courtesy, told apart in the census from what the company knows, and its count read | the owner, 28 December
-      (asks/2026-12-28-atlas-ontology.md), DR-369
+      (asks/2026-12-23-atlas-ontology.md), DR-369
     Status: closed (28 Dec, atlas-1228): GroundRules.courtesy makes the four (Ground.courtesy), and the honesty census
       (scripts/atlas-honesty.ts) tells every surface's marks by what the company knows or by courtesy alone: of the
       marks drawn over the first turns of golden and cold-3, 96 of 125 of company, 65 of 138 of knowledge and all

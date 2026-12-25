@@ -8,7 +8,7 @@ import type { Creature } from '../../src/creature';
 
 // Who beats whom, one against one, and the loops in it (the owner, 28 December: "do we have a loop like cleric beats
 // thief beats fighter beats cleric? ... can we have longer, ideally 5-node graphs of rps-like loops",
-// asks/2026-12-28-sheet-encyclopedia-loops.md). Every pair of contenders fights the same seeds, each side of the field
+// asks/2026-12-22-sheet-encyclopedia-loops.md). Every pair of contenders fights the same seeds, each side of the field
 // half the time, both by the game's own tactics; a draw is half a win. A loop is contenders each of whom beats the next
 // more often than not, the last the first; its strength is its weakest link.
 //   bun scripts/balance/duels.ts [--of=callings] [--as=warrior] [--only=a,b] [--level=3] [--fights=24]

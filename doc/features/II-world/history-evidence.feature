@@ -11,7 +11,7 @@ Feature: History that leaves evidence in places, things, writings, customs and p
       down from a description, and the description was true: the wall is long, and it was built before the people who
       named it. Oakwood has oaks, or had them; Porthalen was Port Aline. A place's name has a reason the world can
       show, and the world can be read from its names | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, C11, H08, L02)
+      (asks/2026-12-16-archaeology.md, C11, H08, L02)
     How: names generated through the world's languages and worn by history (src/world/history/wearing.ts), each
       keeping its etymon and reason as a fact a learned character or a book can tell; generation reading names'
       meanings back into geography and history (V-language causal-generation)

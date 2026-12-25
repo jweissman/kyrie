@@ -234,7 +234,7 @@ authors need the faults said.
 **Steps 1 to 5b are r5's gaps** (DR-360; [r5.md](r5.md)), with words read for meaning (OR-9547); 6 and 7 are gamma's.
 
 **The world as a substrate** (DR-363, after the review of 28 December,
-[the ask](asks/2026-12-28-world-substrate.md)) is OR-10482's, step by step, beside 6: the planner's requirements joint
+[the ask](asks/2026-12-22-world-substrate.md)) is OR-10482's, step by step, beside 6: the planner's requirements joint
 (OR-10485), the world of a narrow definition, a delta that may introduce an entity, one real chain grown by the planner,
 then something made in play that lasts. Whether it is a package is asked once two consumers stand on it.
 

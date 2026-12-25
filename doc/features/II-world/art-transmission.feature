@@ -9,7 +9,7 @@ Feature: Songs, poems, signs and stories remembered, performed, copied and chang
     Wanted: A season after the escape, a singer in Porthalen sings a song about the oubliette. Morrow is a giant in
       it, Wenna is a man, and the bell-rope is a golden chain. The company hears its own deed come back as a song with
       a maker, an occasion and a history of its own, and the people who sing it understand it differently: the
-      toll-men's children sing a darker verse | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md,
+      toll-men's children sing a darker verse | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md,
       I03, I04)
     How: a deed becoming a story and a song as a thing with maker, occasion and subject, carried and changed by its
       tellers (II art-memory, III telling-and-writing)

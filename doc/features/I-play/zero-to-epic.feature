@@ -10,7 +10,7 @@ Feature: A life from level zero, little trained, to an exceptional figure
       She learns letters from the scrivener, carries for the company that lodges there, is taken on as a hand,
       qualifies as a ranger after a winter in the woods, founds a company of her own, and is named years on in the
       Annals for what she did at the Long Man, all one life, never a new character | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, D01)
+      December (asks/2026-12-16-archaeology.md, D01)
     How: a commoner's start at level zero (OR-3989's standings), callings qualified for by deeds and training, not
       chosen only at creation; held as a long headless walk of one life by its milestones
     Status: open (21 Dec): recorded, not activated; in no slice or queue
@@ -26,7 +26,7 @@ Feature: A life from level zero, little trained, to an exceptional figure
       advancement menu. Apply the same method to martial disciplines and other forms of specialization." Acceptance: a
       register of supported builds, each with its four stages said and the perk that starts it; one magical and one
       martial build each walked from creation through its first expedition using its signature | the owner, 23 December
-      (asks/2026-12-23-design-threads.md)
+      (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: perks as fast-tracks to build starts (the owner, 11 December); the Illuminationist and the Resonant (OR-8334,
       OR-8348) the first; the Hologram Mage (OR-8573) the lodestar

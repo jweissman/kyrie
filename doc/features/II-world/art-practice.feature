@@ -10,7 +10,7 @@ Feature: Arts with learners, practitioners, occasions, institutions and audience
       them, a rival on the far side of the square, and, if a company member asks, a pupil: a tune a week, practised on
       the road, played badly at first to the company and then well enough for coin. Art is an activity carried on by
       people in the world, with makers, learners, occasions and listeners | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, I02)
+      (asks/2026-12-16-archaeology.md, I02)
     How: arts as practices with practitioners, techniques taught, occasions and audiences (II arts-practised,
       art-recognition); OR-3986's write a song
     Status: open (21 Dec): recorded, not activated; in no slice or queue

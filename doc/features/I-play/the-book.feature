@@ -114,7 +114,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   Scenario: The encyclopedia's entrance pages invite
     Wanted: The encyclopedia's entrance pages (the bestiary's, and every page that opens a part) are largely empty:
       each gathers what its part holds and invites a reader in, an opportunity for content | The owner, 24 December
-      (asks/2026-12-24-encyclopedia-notes.md)
+      (asks/2026-12-17-encyclopedia-notes.md)
     Spec: test/features/world/bestiary-pages.pin.test.ts
     In: World › The bestiary read as a design instrument
     Test: gathers what an entrance holds and invites a reader in, from the book's own entries (OR-9723)
@@ -153,7 +153,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   Scenario: Everything that can be a wikilink is one
     Wanted: Almost anything that can be a wikilink is one (a tongue named under a people, Quenya under the Elves,
       links to Tongues), found by a census of the books' words that name an entry and are not linked, held by a
-      ratchet that only falls | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md)
+      ratchet that only falls | the owner, 24 December (asks/2026-12-17-encyclopedia-design.md)
     Spec: test/small/book-links.test.ts
     In: the books' links
     Test: links a people's tongue to its entry, its gifts to theirs and its callings to theirs
@@ -169,7 +169,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   Scenario: The two columns keep things together without gaping white space
     Wanted: The books' two-column layout keeps an entry's parts together without the little cells that leave huge
       gaping white space; looked at on the contact sheets at 1280 and 390 | the owner, 24 December
-      (asks/2026-12-24-encyclopedia-design.md)
+      (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Game
 
@@ -178,14 +178,14 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Wanted: The parchment becomes a theme of the player of its own, a fourth experience beside Westernesse's Mono,
       Tethys's Spectrum and Cosmoplite's untheme; and the encyclopedia is projected from the present simulation's
       data, so that each world has its own (Tethys's drawn with its own components) | the owner, 24 December
-      (asks/2026-12-24-encyclopedia-design.md)
+      (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-gamma, Game
 
   @OR-9996 @P2 @requirement
   Scenario: Paintings the game gives no role shown in the encyclopedia
     Wanted: A painting the game gives no role is shown in the encyclopedia, treated as the library's plates are (the
-      monochrome ink), so that the corpus is used | the owner, 24 December (asks/2026-12-24-encyclopedia-design.md)
+      monochrome ink), so that the corpus is used | the owner, 24 December (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Game
 
@@ -193,14 +193,14 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   Scenario: The tarot in the DMG, and the cartomancer's deck
     Wanted: The tarot is listed in the DMG; the cartomancer is built out and joined to the tarot and the Deck of
       Multiplicity, and the books show how a deck is made once twelve cards are held | the owner, 24 December
-      (asks/2026-12-24-encyclopedia-design.md)
+      (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Game
 
   @OR-9998 @P2 @requirement
   Scenario: Every section says what it holds
     Wanted: Every section of the books says, at its head, what it describes and what it includes | the owner, 24
-      December (asks/2026-12-24-encyclopedia-design.md)
+      December (asks/2026-12-17-encyclopedia-design.md)
     Spec: test/small/book-heads.test.ts
     In: the books' heads
     Test: says at every section's head what it holds, its entries by name and its groups
@@ -213,7 +213,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   @OR-9870 @P2 @requirement
   Scenario: The books link a condition, never define it again
     Wanted: "we don't need to explain every condition every time in every spell; conditions can just be a wikilink" |
-      the owner, 24 December (asks/2026-12-24-spells.md)
+      the owner, 24 December (asks/2026-12-17-spells.md)
     Spec: test/small/book-repetition.test.ts
     In: the books' repetition
     Test: tells a condition by its link, never its definition again (OR-9870)
@@ -226,7 +226,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   @OR-9871 @P2 @requirement
   Scenario: What every entry of a chapter shares is said once
     Wanted: "make a close pass over all encyclopedia pages looking for similar cases where we're bloating our prose for
-      no reason (I'd prefer slim/honest than repetitious)" | the owner, 24 December (asks/2026-12-24-spells.md)
+      no reason (I'd prefer slim/honest than repetitious)" | the owner, 24 December (asks/2026-12-17-spells.md)
     Spec: test/handbook.test.ts
     In: the handbooks
     Test: say on a creature's page its kinds, their breath and its variants
@@ -298,7 +298,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
   @OR-10496 @P2 @defect
   Scenario: The book says what a thing does, story first and then its effects, and a relic is on its own shelf too
     Wanted: The books' small cards show the effect, and the narrative before it, everywhere; the Staff of Power is found
-      under the things of power | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      under the things of power | the owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Spec: test/small/book-effects.test.ts
     In: what the encyclopedia says a thing does
     Test: says what every thing of power does as a fight is fought, and what bearing it gives
@@ -314,7 +314,7 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Wanted: A bunch of new powerful staves that give the Staff of Power a run for its money, so that it is not plainly
       the best; drawn from what the tournament finds strongest among items, as inspiration for more of the kind. Accepted
       where, borne by casters of three callings at three levels, no staff is best in more than half the readings
-      | the owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md)
+      | the owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Spec: test/small/duel-loops.test.ts
     In: great staves
     Test: are each the best for somebody: the Long Hour for a mage, the Closed Circle for a cleric, Power for a mystic

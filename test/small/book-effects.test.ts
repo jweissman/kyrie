@@ -6,7 +6,7 @@ import { BookPeek } from '../../src/presentation/book-peek';
 import type { BookEntry, BookSection } from '../../src/presentation/books';
 import type { ItemKind } from '../../src/rules/catalog-schema';
 
-// The owner, 28 December (asks/2026-12-28-sheet-encyclopedia-loops.md): "lead with the narrative description and _then_
+// The owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md): "lead with the narrative description and _then_
 // the literal engine effects ... we always need to show the effect", and "I couldn't find _staff of power_ under magic
 // items". What a thing does as a fight is fought (its hooks) had been said nowhere: of eighteen, the Staff of Power's
 // 3d6 of force and all the Sword of Ages does.

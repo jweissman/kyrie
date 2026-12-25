@@ -11,7 +11,7 @@ Feature: A story done becoming the stuff of later stories, callings, institution
       has (meal, a mule, a name in Merrow). Had he been left, his widow might come instead, wanting the man who left
       him; had he been freed and slighted, he might be the one who sells the company's road to the riders. One
       finished adventure supplies the circumstances, people and stakes of the next | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, A07)
+      December (asks/2026-12-16-archaeology.md, A07)
     How: the freed, the helped and the wronged kept as people with a bond to the company (III lasting-bonds,
       feelings-grow); a story's end read by the hooks of later situations (OR-8127's chains), never a flag one module
       sets for another

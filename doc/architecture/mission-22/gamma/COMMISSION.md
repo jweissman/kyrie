@@ -128,7 +128,7 @@ Beta's six proving cases (the direction's §11), each in the sprint it belongs t
 
 ## 6. The owner's design threads (23 December)
 
-Saved verbatim in [asks/2026-12-23-design-threads.md](../beta/asks/2026-12-23-design-threads.md) and filed as rows the
+Saved verbatim in [asks/2026-12-17-design-threads.md](../beta/asks/2026-12-17-design-threads.md) and filed as rows the
 same day, in the owner's order. Three are Beta-adjacent (M22-beta, Game) and outside the exit's scope; the rest are
 gamma's. Beta's critical path is not lengthened by any of them: "The broader directions are to be championed and
 prepared coherently for Gamma, not used to postpone beta closure through another expansion of its scope."

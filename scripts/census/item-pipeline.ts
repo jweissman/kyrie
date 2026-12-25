@@ -1,5 +1,5 @@
 // The things of the catalog through their pipeline (the owner, 24 December: "a content pipeline … (a) defined, (b)
-// usable, (c) aligned, (d) placed, (e) useful, (f) closely-integrated"; asks/2026-12-24-gear.md, OR-9860): each kind
+// usable, (c) aligned, (d) placed, (e) useful, (f) closely-integrated"; asks/2026-12-17-gear.md, OR-9860): each kind
 // of thing in data/catalog/items read, without a world, for how far along it is.
 //   defined    in the catalog;
 //   usable     the rules can do something with it: a field they read (worn, a weapon, armour, used up, a light's fuel,
