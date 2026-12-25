@@ -7,6 +7,7 @@ import { AimGrown } from './aim-grown';
 import { CompanyBed } from './company-bed';
 import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
+import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
 import { LedAgain, type Stop } from './led-again';
 import { Outmatched } from './outmatched';
@@ -21,15 +22,19 @@ import { WayPast } from './way-past';
 // - someone here who would come along, whom the company can pay: the hands;
 // - another aim held that has a step to take now (HeldLead.open): the seasoning, taken up in its place, the one that
 //   waits set aside and gone back to after (Pursuit.follow);
+// - a way on from here not yet taken, into no fight the page would ask about but one it knows another answer to: work
+//   to do, and plain, being no step of the aim's, after what else is here and before the way back;
 // - from out in the country or a site with nothing further on in it, the way to the first town, where either is to be
-//   looked for: never from the town, nor while a way on not yet taken is led here, which is work to do; nor straight
-//   back by the way the gold has just led in (said, and led from the next place).
+//   looked for: never from the town, nor straight back by the way the gold has just led in (said, and led from the next
+//   place).
 // What was said is said still, and what each is for after it.
 // Only where that was said: as a need, or as what stops the aim here (AimContinuity.grown's callers); a way past the
 // keeper, at a risk, is a step, and stands.
 export class AimMeanwhile {
-  // The reasons of rows that go on from here to something not yet seen.
-  private static readonly on = new Set<Why>(['deeper', 'onward', 'leads', 'opened']);
+  // The reasons of rows that go on from here to something not yet seen: the charnel passage out of an undercroft too, a
+  // way like any other never taken, with the vault behind the company spent (the first quarter hour).
+  private static readonly on = new Set<Why>(['deeper', 'onward', 'leads', 'opened', 'unvisited']);
+  private static readonly back = new Set<Why>(['retreat', 'out', 'way']);
   static led(campaign: CampaignView, screen: Screen, cands: Candidate[],
     told: { acts: Promoted[]; continuance?: Continuance; stop?: Stop }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
@@ -45,6 +50,11 @@ export class AimMeanwhile {
           said: `${said} There is other work in hand meanwhile.` } };
     }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.on.has(a.why))) { return undefined; }
+    const untaken = this.untaken(campaign, screen, cands);
+    if (untaken) {
+      const here = told.acts.filter(a => !this.back.has(a.why)), back = told.acts.filter(a => this.back.has(a.why));
+      return { acts: [...here, untaken, ...back].slice(0, Promotion.all), continuance: told.continuance };
+    }
     const home = this.home(campaign, screen, cands);
     if (!home) { return undefined; }
     const look = `${said} Look for either at ${home.name}.`;
@@ -61,6 +71,17 @@ export class AimMeanwhile {
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
     return step && { step, name: CompanySenses.label(campaign, help!.who) };
   }
+  // Out of the charnel passage the ossuary had been left, the way to it no row of the four, and the company led home.
+  // None past one here that can be answered otherwise than by a fight, and is not yet: the man with the black candle.
+  private static untaken(campaign: CampaignView, screen: Screen, cands: Candidate[]): Promoted | undefined {
+    if (Guarded.parleys(campaign, screen.place.id)) { return undefined; }
+    const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
+    const way = cands.find(c => !!c.exit && !c.barred && !!this.why(c)
+      && !Guarded.unanswered(campaign, to.get(c.exit) ?? '')
+      && !c.marks.some(m => !!m.ask || AimContinuity.grave.includes(m.kind)));
+    return way && Promotion.ledFor(way, this.why(way)!);
+  }
+  private static why(c: Candidate): Why | undefined { return c.whys.find(w => this.on.has(w)); }
   private static home(campaign: CampaignView, screen: Screen, cands: Candidate[]):
     { step: Candidate; name: string } | undefined {
     if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }

@@ -36,6 +36,19 @@ describe('an aim beyond the company as it stands', () => {
     await t.play('To the yard');
     expect(gold(t)).toEqual([]);
   }, 30000);
+  it('leads home from nowhere that has a way not yet taken led from it', async () => {
+    const t = await at('Place side "the robing-room" is room within barrow at 3, 0 indoors. '
+      + 'Passage arch "the low arch" is door between mouth and side.');
+    // The dead met in their hall and left there: the aim waits, and the side room is still to be gone to.
+    await t.play('To the hall of bones');
+    await t.play('To the barrow\'s mouth');
+    expect(t.glance.continuance?.said).toEndWith(AimGrown.more);
+    expect(t.glance.acts.map(a => a.label)).toContain('To the robing-room');
+    expect(gold(t)).toEqual([]);
+    await t.play('To the robing-room');
+    await t.play('To the barrow\'s mouth');
+    expect(gold(t)).toEqual(['Enter Holm']);
+  }, 30000);
   it('leads to another aim held that has a step to take now, first of the four, and says so', async () => {
     const t = await at('Objective ask when not heard(party) toward smithy "Ask at {smithy}.".');
     expect(t.glance.acts[0]?.label).toBe('Resolve to ask at the smithy');
