@@ -355,11 +355,11 @@ export class ScreenModel {
     const use = p.type === 'item' && !dark ? Treasure.use(at.campaign.catalog, w, p.id) : undefined;
     const plate = p.type === 'item' ? PresentationResources.itemPlates().of(w, p.id, at.campaign.catalog) : undefined,
       entry = p.type === 'item' && !dark ? EncyclopediaEntry.thing(at.campaign.catalog, kind) : undefined;
-    // A treasure lying here, not for sale: what a delve is for, and led with (see Affordances).
+    // A treasure or a wonder lying here, not for sale: what a delve is for, and led with (see Affordances).
     return { id: p.id, kind: ['mechanism', 'door'].includes(p.type) ? 'feature' : 'thing', name: p.name,
       ...p.within ? { within: p.within, ...p.on ? { on: p.on } : {} } : {}, ...(note ? { note } : {}),
       ...(look ? { look } : {}), ...use ? { use } : {}, ...plate ? { portrait: plate } : {}, ...entry ? { entry } : {},
-      ...(p.type === 'item' && !forSale && !owner && Treasure.valuable(w, p.id) ? { valuable: true } : {}), acts };
+      ...(p.type === 'item' && !forSale && !owner && Treasure.find(w, p.id) ? { valuable: true } : {}), acts };
   }
   // A thing is described in its kind's own words, unless those words are only its name.
   private static described(catalog: ItemCatalog, kind: string | undefined, p: { id: string; name: string }) {

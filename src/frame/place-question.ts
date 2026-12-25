@@ -235,7 +235,9 @@ export class PlaceQuestion {
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
     // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
-    const rest = [...bumped, ...kept.filter(c => !this.apart(c))];
+    // Nor the way the company came again, put off the four: it is the fourth row already.
+    const late = bumped.filter(c => c.command !== came?.command);
+    const rest = [...late, ...kept.filter(c => !this.apart(c) && c.command !== came?.command)];
     const [time, mine] = (['time', 'yours'] as const).map(k => this.flat(frame, menu, kept.filter(c => this.kind(c) === k)));
     // All of it on one page where it fits there. Where it does not, what is done at the place is seated last, so that
     // it puts no way or person off a page (OR-10650).
@@ -243,8 +245,8 @@ export class PlaceQuestion {
     const others = rest.filter(c => !here.includes(c)), acts = this.flat(frame, menu, here).rows;
     const runs = [danger.on, QuestionPages.counted(on, 'Ways from here')];
     const whole = !runs.flat().length && four.length + others.length <= room;
-    const base = whole ? [{ rows: [...four, ...others.filter(c => c.command !== came?.command)], label: '' }]
-      : this.turned(frame, menu, { four, rest: others, bumped });
+    const base = whole ? [{ rows: [...four, ...others], label: '' }]
+      : this.turned(frame, menu, { four, rest: others, bumped: late });
     const rested = QuestionPages.onward(QuestionPages.onward(base, acts, 'Things here'), time!.rows, 'Time');
     const { pages, counted } = DangerRows.paged(frame, rested, runs, came);
     const yours = QuestionPages.counted(mine!.rows, 'Yourself');
@@ -342,8 +344,8 @@ export class PlaceQuestion {
     const to = n ? `focus:page:${n === from ? 0 : n - 1}` : out;
     const back: Choice | undefined = to ? { id: this.back, label: 'Back', tone: 'way', command: to }
       : came;
-    const turn: Choice | undefined = next <= last ? { id: this.more, label: pages[next]!.label
-      ? `${pages[next]!.label} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
+    const named = n ? pages[next]?.label : QuestionPages.ahead(pages.slice(next, last + 1));
+    const turn: Choice | undefined = next <= last ? { id: this.more, label: named ? `${named} ›` : 'Next page', tone: 'way' as const, command: `focus:page:${next}` } : undefined;
     const on = own ? undefined : turn, controls = on && n < end ? [on] : [], lens = controls.length ? undefined : on;
     const self: PersonLens | undefined = pages.length > chain ? { id: this.person, label: 'Yourself', tone: 'company',
       command: `focus:page:${mine ? 0 : chain}`, on: mine } : undefined;
@@ -400,8 +402,9 @@ export class PlaceQuestion {
   }
   // Each row's standing on the page after the four, first first: its tier (a way an aim names or the act just done
   // told of by name, Glance.pointed: the hill-path after Look up at the hill, OR-8006; a row whose mark bears
-  // an opportunity, or one led for a look or as the place's own act; a way to somewhere not yet been; the rest), and
-  // within a tier above the rest the order the glance's offer ranks it in.
+  // an opportunity, or one led for a look or as the place's own act; a way to somewhere not yet been; the rest; and
+  // last, a row for each thing carried that could be put into a box here, OR-11202), and within a tier above the rest
+  // the order the glance's offer ranks it in.
   private static worth(frame: Pick<Frame, 'screen' | 'leaf'>, menu: MenuNode, rest: Choice[]): Worth {
     const g = frame.leaf.glance;
     return { marked: this.marks(menu, rest), aimed: new Set([...g?.aimed ?? [], ...g?.pointed ?? []]),
@@ -412,7 +415,7 @@ export class PlaceQuestion {
     // A way's own acts (a padlock on the corn-store's door) by the way the aim names (exit:<place>/0:…).
     const tier = w.aimed.has(c.id.split('/')[0]!) || (!!c.command && w.aimed.has(c.command)) ? 0
       : (w.marked[c.id] ?? []).some(l => l.witnesses.some(x => x.aspects.length > 0 || x.weighs)) ? 1
-        : w.unseen.has(c.id) ? 2 : 3;
+        : w.unseen.has(c.id) ? 2 : c.does === 'put_in' ? 4 : 3;
     return [tier, tier < 3 ? this.at(w.ranked, c) : Number.MAX_SAFE_INTEGER];
   }
   private static at(ranked: Map<string, number>, c: Choice): number {
