@@ -139,7 +139,9 @@ export class AimContinuity {
       return this.of(campaign, screen, { ...at, acts: acts.map(a => a === gold ? AimBesides.plain(a) : a),
         ...end ? { ended: end } : {} });
     }
-    return this.reached(campaign, screen, at, { lead, world, stops, able, eligible });
+    const met = this.reached(campaign, screen, at, { lead, world, stops, able, eligible });
+    return AimHurt.rested(campaign.playerActor, screen, { acts: met.acts, cands, world, chosen: true },
+      () => AimCare.bed(campaign, screen, cands.filter(c => !c.held), { grave: this.grave }).bed) ?? met;
   }
   // Nothing the glance read is the aim's step: the lead decides, and what stands is said.
   private static reached(campaign: CampaignView, screen: Screen, at: Led, on: { lead: AimLead; world: AimStand;
@@ -367,10 +369,11 @@ export class AimContinuity {
   // toward a town, where the next aim is (OR-11106: the drover's oxen avenged, a cleric of kite went from a fell to a
   // den and back till every way had been taken, and the page led nowhere).
   private static unaimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
-    const care = at.s.down ? this.care(campaign, screen, at) : undefined;
-    if (care) { return care; }
-    const home = AimHurt.homeward(campaign.playerActor, screen, at.acts,
-      () => AimCare.bed(campaign, screen, at.cands.filter(c => !c.held), { grave: this.grave }).bed);
+    const cands = at.cands.filter(c => !c.held);
+    const bed = AimCare.bed.bind(AimCare, campaign, screen, cands, { grave: this.grave });
+    const care = at.s.down ? AimCare.of(campaign, screen, { cands, ...bed() }) : undefined;
+    if (care?.step) { return this.interim(at.acts, care); }
+    const home = AimHurt.homeward(campaign.playerActor, screen, at.acts, () => bed().bed);
     const on = SnareRound.led(home, this.round(campaign, screen, at.cands)), recall = CompanyRecall.of(campaign);
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const walked = on.length > 0 && on.every(a => a.why === 'way' && recall.been(to.get(a.exit ?? '') ?? ''));
@@ -381,13 +384,6 @@ export class AimContinuity {
     return SnareRound.past(screen, cands, this.grave, Guarded.hostile.bind(Guarded, campaign));
   }
   static readonly unfollowed = 'No aim is followed. One you hold is yours to take up.';
-  private static care(campaign: CampaignView, screen: Screen, at: Led):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
-    const cands = at.cands.filter(c => !c.held);
-    const bed = AimCare.bed(campaign, screen, cands, { grave: this.grave });
-    const care = AimCare.of(campaign, screen, { cands, ...bed });
-    return care?.step ? this.interim(at.acts, care) : undefined;
-  }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it).
   private static demand(campaign: CampaignView, screen: Screen, at: Led & { lead: AimLead; world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
+import { AimLeading } from '../../src/presentation/aim-lead';
 import { AimHurt } from '../../src/presentation/aim-hurt';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CreatureStore } from '../../src/creature-store';
@@ -71,6 +73,65 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
     expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
+  }, 30000);
+});
+
+// What is left of a site past a fight the one who plays could fall in, and she not whole: a rest first, room by room
+// out of it, and not back in from the next (s0's monk at six of nine, led on down to the foot of the stair, where she
+// fell: the first hour, 24 December). Whole, the way at a risk is said, and hers to take.
+const den = town.replace('  Company party', `
+  Place isle "the isle" is room at 9, 9 outdoors.
+  Place dig "the old workings" is site at 3, 0.
+  Place mouth "the mouth of the workings" is room within dig at 0, 0 underground.
+  Place hall "the long hall" is room within dig at 1, 0 underground.
+  Place pit "the pit" is room within dig at 2, 0 underground.
+  Passage adit "the adit" is path between mound and mouth.
+  Passage drift "the drift" is path between mouth and hall.
+  Passage gap "the gap" is path between hall and pit.
+  Person goblins "the goblins" at pit { Role "a band". Species goblin. Numbers 2. Level 1. Temperament territorial. Lair pit. }
+  Initially Assert drawable(goblins).
+  ${DeepSounds.beside({ id: 'goblins', room: 'pit', temperament: 'territorial' }, ['hall']).join('\n')}
+  Company party`).replace('toward mound "Go down into the barrow."', 'toward dig "Find what is in the old workings."');
+describe('the gold hurt, what is left of a site past a fight that could fell the one who plays', () => {
+  const walked = async (hp: (most: number) => number) => {
+    const t = (await Tiny.start(den.replace('of 1 at yard', 'of 2 at yard'), { horizon: ['services', 'inhabitants', 'probing'],
+      party: [{ name: 'Sib', raceId: 'human', classId: 'mage' }, { name: 'Car', raceId: 'human', classId: 'warrior' }] }))
+      .follow('delve');
+    for (const to of ['track,t__mound', 'adit,t__mouth', 'drift,t__hall']) { await t.perform(`go(t__${to})`); }
+    return Hurt.to(t, hp);
+  };
+  it('leads to a rest first under three quarters, out of the site and not back in, and says why', async () => {
+    const t = await walked(most => Math.ceil(most * 3 / 4) - 1), led: string[] = [];
+    const whole = () => t.screen.party[0]!.hp === t.screen.party[0]!.maxHp;
+    for (let n = 0; n < 6 && !whole(); n++) {
+      expect(t.glance.need).toContain(AimHurt.braced);
+      expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+      led.push(t.gold[0]!.label);
+      await t.perform(t.gold[0]!.command!);
+    }
+    expect(led).toEqual(['To the mouth of the workings', "Out to the barrow's mouth", 'Make camp and sleep']);
+    expect(t.gold.map(a => a.label)).toEqual(['Into the old workings']);
+  }, 30000);
+  // By day, at the inn: her host's bed was no need of hers above half, so the page led her out to the workings again.
+  it('leads to the bed where she stands, and once whole on again', async () => {
+    const t = await walked(most => Math.ceil(most * 3 / 4) - 1);
+    for (const to of ['drift,t__mouth', 'adit,t__mound', 'track,t__yard', 'inn_door,t__inn']) { await t.perform(`go(t__${to})`); }
+    expect(t.glance.need).toContain(AimHurt.braced);
+    expect(t.gold[0]?.choice).toBe('t__keeper#talk');
+    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    await t.perform(t.gold[0]!.for!);
+    expect(t.glance.need ?? []).not.toContain(AimHurt.braced);
+  }, 30000);
+  it('says the way at a risk whole, and leads out of the site for no hurt', async () => {
+    const t = await walked(most => most);
+    expect(t.gold).toEqual([]);
+    expect(t.glance.continuance?.said).toMatch(/your aim's way, at a risk\.$/);
+    // Read the same from where no known way joins the site: the monk, led to the shrine in the town, had been led
+    // straight back in, unhealed.
+    for (const from of ['t__hall', 't__yard', 't__isle']) {
+      expect(AimLeading.restAtRisk(t.campaign, from, 't__dig')).toBe(true);
+    }
   }, 30000);
 });
 

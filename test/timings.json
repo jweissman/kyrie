@@ -2542,7 +2542,7 @@
     "test/small/arrival-keeps-consequences.test.ts": 2400,
     "test/small/declared-words-drawn.test.ts": 400,
     "test/small/destroyed-grave.test.ts": 397,
-    "test/small/gold-rests-hurt.test.ts": 1450,
+    "test/small/gold-rests-hurt.test.ts": 4050,
     "test/small/idle-after-wait.test.ts": 745,
     "test/gold-rounds-c.test.ts": 454640,
     "test/small/ledger-merge.test.ts": 1500,

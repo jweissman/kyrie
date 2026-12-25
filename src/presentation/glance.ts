@@ -230,11 +230,12 @@ export class Glance {
     // is one; else the way it came (OR-411: back the way it came had led a son at Windtower down into its dead end).
     const back = this.outOf(campaign, screen)
       ?? (recall.came && screen.exits.find(e => e.destination.id === recall.came)?.destination.id);
-    const commands = this.commands(screen);
+    const commands = this.commands(screen), hurt = AimAside.hurt(campaign, screen);
     const authored = Leaves.authored(rows, this.changes, screen);
     const aim = screen.aims?.find(a => a.followed)?.text, advances = AimLeads.advances(campaign, rows);
     const alternatives = Alternatives.of(rows), seen = [...screen.people, ...screen.things].map(t => t.id);
     const emptied = EmptyBelow.until(PlayerRevision.of(campaign), screen, schema);
+    const needed = hurt.size > 0 || emptied === 'bed' || screen.party.some(CompanyLodging.grown);
     const coin = Undertakings.waits(campaign).coin, holding = this.holding(campaign, screen, named);
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
@@ -249,13 +250,12 @@ export class Glance {
       done: this.done(campaign, commands, { recall, here, advances }), ...TalkingWith.of(at.told),
       ...Acquainted.of(campaign, screen, recall), idle,
       needs: { hungry: screen.expedition.hungry, rations: screen.purse.rations, weary: !!screen.expedition.weary,
-        hurt: new Set(screen.party.filter(m => m.hp < m.maxHp / 2).map(m => m.id)),
-        abed: screen.expedition.daylight === 'night' || !!screen.expedition.weary
-          || screen.party.some(CompanyLodging.wants) || emptied === 'bed', ...emptied ? { emptied } : {},
+        hurt, abed: screen.expedition.daylight === 'night' || !!screen.expedition.weary || needed,
+        ...emptied ? { emptied } : {},
         night: screen.expedition.daylight === 'night',
         settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
         open: screen.exits.some(e => !!e.bearing), alone: screen.party.length === 1,
-        ...CompanyLodging.bed(campaign, screen, schema, emptied === 'bed'), ...light } };
+        ...CompanyLodging.bed(campaign, screen, schema, needed), ...light } };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

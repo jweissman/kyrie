@@ -16,13 +16,13 @@ export interface Earned { who: string; you: boolean; level: number }
 export class CompanyLodging {
   // Where a bed is to be had from here, in a settlement at night, weary or hurt, when no one here offers one: whoever
   // offers lodging, where they are, through a door or across the town (RL1, T176: OR-7534).
-  // Or by day with nothing else on, a site emptied until first light (emptied: EmptyBelow, OR-10570).
+  // Or by day, hurt (AimAside.hurt), with a level earned to be taken by it (grown, OR-11141), or with nothing else on,
+  // a site emptied until first light (EmptyBelow, OR-10570): needed.
   // The company's own room first, whoever lets a bed where it stands (OR-8543: a loft bought, and at night the
   // innkeeper's pallet led to).
-  // And with a level earned to be taken by it (wants, OR-11141).
-  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, emptied = false): { bed?: string } {
+  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, needed = false): { bed?: string } {
     const w = campaign.world, { daylight, weary } = screen.expedition;
-    if (!(daylight === 'night' || weary || emptied || screen.party.some(CompanyLodging.wants))) { return {}; }
+    if (!(daylight === 'night' || weary || needed)) { return {}; }
     const near = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []];
     const own = this.own(campaign), kept = near.find(d => own.has(d.id));
     if (own.has(screen.place.id)) { return {}; }
@@ -66,10 +66,8 @@ export class CompanyLodging {
       .find(e => e.space?.kind === 'settlement' || e.space?.kind === 'site')?.id);
     return { to, out: to !== here && (there === undefined || there !== stood) };
   }
-  // One of the company whom a bed would do good at any hour: hurt, or with a level earned and not yet taken.
-  static wants(this: void, m: Screen['party'][number]): boolean {
-    return m.hp < m.maxHp / 2 || (m.hp > 0 && !!m.toward?.ready);
-  }
+  // One of the company whom a bed would do good at any hour: with a level earned and not yet taken.
+  static grown(this: void, m: Screen['party'][number]): boolean { return m.hp > 0 && !!m.toward?.ready; }
   // The rooms the company keeps (the rules' keepsRoom: a room let by the week, a loft bought outright).
   private static own(campaign: CampaignView): Set<string> {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
