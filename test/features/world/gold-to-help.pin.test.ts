@@ -164,9 +164,11 @@ describe('World › One thread of gold to the help', () => {
     // measured again on the SRD's bodies (OR-10654), the bear at the winze's foot). In the adit, the goblins there met
     // unfought, the way on to the crossing behind its hidden switch had been nothing gold (the aim set aside for the
     // keeper of the room the company stood in): the switch's safe handling is the step, never the risk.
+    // Until the page says that what is left of the way is past more than the two can take.
     const deep: string[] = [], job = f.screen.aims!.find(a => a.followed)!.places![0]!;
+    const waits = () => { const at = f.leaf.glance?.continuance; return at && 'said' in at && at.need ? at.said : undefined; };
     expect(job).toMatch(/^region__s1_ud_haulage_/);
-    for (let acts = 0; acts < 30 && f.screen.place.id !== job; acts++) {
+    for (let acts = 0; acts < 30 && f.screen.place.id !== job && !/more than the company can take/.test(waits() ?? ''); acts++) {
       const rows = GoldFollower.rows(f), gilt = rows.filter(x => x.tone === 'gold');
       const gold = gilt.find(x => x.row.command && !x.row.command.startsWith('focus:page'))?.row
         ?? gilt.flatMap(x => x.row.children ?? []).find(k => k.command);
@@ -181,11 +183,11 @@ describe('World › One thread of gold to the help', () => {
     expect(deep).toEqual(expect.arrayContaining([
       expect.stringMatching(/^change_thing\(region__s1_ud_adit_crossing_snare/),
       'go(region__s1_ud_adit_adit__s1_ud_adit_crossing,region__s1_ud_adit_crossing)']));
-    // To the job's door: a band drawn for the hall before it (the haulers, more than the two can take; OR-11175) warns
-    // them off there, and the page says so and leads no further. (Until 25 December nobody stood in that hall.)
-    const stop = f.leaf.glance!.continuance;
-    expect(f.screen.exits.map(e => e.destination.id)).toContain(job);
-    expect(stop?.kind === 'frontier' ? stop.said : stop).toMatch(/ warn you off here, but do not bar the way out\.$/);
+    // To the shaft bottom, whose one way on to the job is the hall the haulers hold (more than the two can take;
+    // OR-11175): said there, before the hall is gone into, and led home for more hands (OR-11106). (Until 25 December
+    // nobody stood in that hall; then the gold led in to them, and they warned the two off.)
+    expect(f.screen.place.id).toBe('region__s1_ud_haulage_shaft_bottom');
+    expect(waits()).toMatch(/ lies past more than the company can take as it stands: .* Look for either at \w+\.$/);
   }, 120000);
 });
 

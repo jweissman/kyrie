@@ -16,7 +16,7 @@ export class GroundWords {
     'with', 'from', 'there', 'here', 'where', 'how', 'who', 'why', 'matter', 'news', 'old', 'folk', 'people', 'place',
     'way', 'know', 'knows', 'they', 'them', 'their', 'she', 'her', 'him', 'his', 'you', 'your', 'say', 'says', 'tell',
     'going', 'been', 'has', 'have', 'into', 'out', 'this', 'that', 'any', 'anything', 'home', 'road', 'join', 'company',
-    'hereabouts', 'town', 'work']);
+    'hereabouts', 'town', 'work', 'meant']);
   static over(at: GroundsAt, scene: Scene): Unjustified[] {
     // Whoever and whatever the scene shows, by name and by what they are (a soldier, a woodwright) too.
     const met = new Set([...this.met(at), ...scene.subjects.flatMap(x => this.words(`${x.name} ${x.note ?? ''}`))

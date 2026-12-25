@@ -23,11 +23,13 @@ describe('the hole, opened in the reference country', () => {
     for (const a of ['danger', 'payoff', 'knowledge', 'wonder'] as const) { expect(b.beats[a]?.acts).toBe(1); }
     expect(b.beats.undertaking?.acts).toBe(2);
     expect(b.beats.companion?.acts).toBeLessThanOrEqual(3);
-    // Six since the knot (OR-7913): Hob on the horse, or the dog in the creep's mouth, stands before the farm.
-    expect(b.beats.release?.acts).toBeLessThanOrEqual(6);
+    // Six since the knot (OR-7913): Hob on the horse, or the dog in the creep's mouth, stands before the farm. Eight
+    // since the gold leads to what an aim asks done (OR-11106): the hurdle tried and Hob talked to, which the aim had
+    // named and the walk had passed by, before the search.
+    expect(b.beats.release?.acts).toBeLessThanOrEqual(8);
     expect(b.beats.release?.said).toBe('region__s1_hole_farm');
     expect(b.beats.chain?.said).toBe('wayfinding');
-    expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
+    expect(b.beats.chain!.acts).toBeLessThanOrEqual(14);
   }, 120000);
   it('is begun by name, never drawn', () => {
     // No opening is drawn for a new life (DR-376); asked by name, the hole is begun anywhere, its knot kept.

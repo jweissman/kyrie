@@ -144,19 +144,21 @@ describe('World › The reference loop', () => {
     for (let i = 0; i < 3 && await maybe('^Attack the'); i++) { await lit(); }
     expect(rows(s).some(x => /^Attack the/.test(x.label))).toBe(false);
     // Retreat: out, the whole way, as one act; then the shrine, to rest.
-    await act(`^Out to ${c.module.entities.find(e => e.id === P('green'))!.name}`); expect(at()).toBe(P('green'));
+    // (Whatever walks the level may meet them on the way, as the beetles have since the bands were set by their level:
+    // OR-11175. The walk stops for it, it is fought, and they go on out.)
+    const heart = c.module.entities.find(e => e.id === P('green'))!.name; await act(`^Out to ${heart}`);
+    for (let i = 0; i < 3 && await maybe('^Attack the'); i++) { await lit(); }
+    if (at() !== P('green')) { await act(`^Out to ${heart}`); } expect(at()).toBe(P('green'));
     // Nothing left to eat (each descent eats a ration: OR-5442): the keep worked for, a night on the house.
     await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     expect(ScreenModel.build(c).party.every(m => m.hp === m.maxHp)).toBe(true);
     // What the woods gave is sold where the woods' things are bought: the bunch picked on the ride is healing herbs,
     // one kind however often it is picked (OR-11051), no more a stand of its own by the plant's name.
-    const before = coin();
-    await to('green'); await to('taproom'); await talk(dealer); await act('^Sell healing herbs');
+    const before = coin(); await to('green'); await to('taproom'); await talk(dealer); await act('^Sell healing herbs');
     expect(coin()).toBeGreaterThan(before);
     // The second trip prepared for: the shrine-keeper, asked what lies past the first level, says what the second
     // wants (bones turn a blade: WoodsCounsel, from what lives there), and the store sells it.
     const priest = c.module.entities.find(e => e.id === P('priest'))!.name.split(', ')[0]!;
-    const heart = c.module.entities.find(e => e.id === P('green'))!.name;
     await to('green'); await to('shrine'); await talk(priest); await act('what lies past the passage-grave');
     // (Whatever else is laid there is counselled too: the wrapped dead's fire, where the world has drawn any.)
     expect(s.scene.lines.join(' ')).toContain('a club');
@@ -258,7 +260,8 @@ describe('World › The reference loop', () => {
     if (!await maybe('^Down to')) { await act('Break the seal-stone'); await lit(); await maybe('^Down to'); }
     expect(at()).toMatch(new RegExp(`^${P('ud_grave')}_`));
     // And a rope left in the king's chimney: the next trip goes down to the third level in one act, its legs walked.
-    await lit(); await maybe('^Attack '); await lit();
+    // (Whoever fell in the fight for the room is bound up, and the rope taken from them, if they had it.)
+    await lit(); await maybe('^Attack '); await lit(); await maybe('^Tend .*: bind'); await maybe('^Take a coil of rope');
     await act("^Climb the king's chimney and leave a rope");
     // Seen hanging by a light (a torch gone out as the rope went up had left it unknown).
     await lit();

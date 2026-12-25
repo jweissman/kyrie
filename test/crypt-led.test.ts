@@ -57,6 +57,7 @@ describe('the dead under the churchyard, followed', () => {
     expect(Crypt.aims(g)).toEqual([]);
     expect(g.glance.need?.join(' ')).toMatch(/beyond it, and beyond the company as it is/);
     expect(g.glance.acts.map(a => a.label).join(' | ')).not.toMatch(/Search here/);
-    expect(g.glance.acts.filter(a => a.continues)).toEqual([]);
+    // Its only gold another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile).
+    expect(g.glance.acts.filter(a => a.continues).map(a => a.why)).toEqual(['held']);
   }, 120000);
 });

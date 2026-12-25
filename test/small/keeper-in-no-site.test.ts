@@ -62,14 +62,16 @@ const beside = gate('conger', 'well').replace('  Relation found(group).', `  Rel
   Objective deep when not found(party) and not net(party) toward well "Bring up the drowned bell out of the gate-well.".`);
 const taken = (t: Tiny) => t.glance.acts.filter(a => a.command?.startsWith('follow:')).map(a => a.command);
 describe('an aim that waits on what is beyond the company', () => {
-  it('has another held that has a step now offered beside it, in no gold, and is gone back to for none', async () => {
+  it('has another held that has a step now led to meanwhile, in gold, and is gone back to for none', async () => {
     const t = await Tiny.start(beside, { horizon: ['inhabitants'], party });
     t.follow('pawl');
-    // Why it waits is said still; the other is taken up by a decision, first, and the gold is then that one's.
-    expect(t.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/^Your aim waits/) });
+    // Why it waits is said still; the other is taken up by a decision, first, and the gold is on that (OR-11106: it had
+    // stood there in no gold, and a led life went by it for forty moves), then on that one's own way.
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', witness: 'follow:t__nets',
+      said: expect.stringMatching(/^Your aim waits.*other work in hand meanwhile\.$/) });
     expect(t.glance.acts[0]).toMatchObject({ command: 'follow:t__nets',
       label: 'Resolve to go and see to the nets on the eel-weir' });
-    expect([taken(t), t.gold]).toEqual([['follow:t__nets'], []]);
+    expect([taken(t), t.gold.map(a => a.command)]).toEqual([['follow:t__nets'], ['follow:t__nets']]);
     t.follow('nets');
     expect([taken(t), t.gold.map(a => a.command)]).toEqual([[], ['go(t__weirpath,t__weir)']]);
     // Done, the one set aside is held still and still beyond the company: not followed again, nor offered.

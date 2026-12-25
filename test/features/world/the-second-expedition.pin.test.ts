@@ -32,6 +32,11 @@ describe('World › The second expedition', () => {
       // The dead at the stair's foot worn down first: on the SRD's blows (OR-11018) they put down a company that comes
       // straight back with Thea at four of fifteen, and this is of the trip they are met on, not of that fight's odds.
       Wounded.at(w.campaign, P('ud_halls_stair_foot_dwellers'), 3);
+      // Nor of who else goes about the two levels: the savage of a level come on the company by its own draw
+      // (sites.kyrt's wanders; the beetles at the back-stone, wraiths on the dead), so those are laid low before it.
+      const others = Object.keys(w.campaign.readout.inhabitants).filter(g => w.holds('able', g)
+        && /_ud_(barrow|halls)_.*_dwellers$/.test(g) && g !== P('ud_halls_stair_foot_dwellers'));
+      for (const band of others) { Wounded.at(w.campaign, band, 0); }
       // The second descent: the way walked chalked on the board, gone down in one act; far fewer routine presses.
       await w.second(choice);
       expect(w.count('two')).toBeLessThan(w.count('one') / 2);

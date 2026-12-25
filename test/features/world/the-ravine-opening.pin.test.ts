@@ -22,11 +22,12 @@ describe('the ravine, opened in the reference country', () => {
     expect(b.beats.undertaking?.acts).toBe(2);
     expect(b.beats.companion?.acts).toBeLessThanOrEqual(3);
     // Six since the knot (OR-8801): Teague at the lip, or the spider on the ladder's foot, stands before the gallery,
-    // as the hole's Hob and dog do.
-    expect(b.beats.release?.acts).toBeLessThanOrEqual(6);
+    // as the hole's Hob and dog do. Eight since the gold leads to what an aim asks done (OR-11106): the climb tried and
+    // Teague talked to, before the search.
+    expect(b.beats.release?.acts).toBeLessThanOrEqual(8);
     expect(b.beats.release?.said).toBe('region__s1_ravine_gallery');
     expect(b.beats.chain?.said).toBe('mathematics');
-    expect(b.beats.chain!.acts).toBeLessThanOrEqual(12);
+    expect(b.beats.chain!.acts).toBeLessThanOrEqual(14);
   }, 120000);
   it('is begun only when asked: the country keeps its own start', () => {
     expect(StockOpenings.chosen('iscoed')).toBe('adit');

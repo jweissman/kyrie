@@ -108,12 +108,6 @@ export class Guarded {
     return Keepers.bands(campaign, place).find(g => !Knowing.tolerates(campaign, g)
       && DangerSense.asks(campaign, g));
   }
-  // As dreading, where no act the company knows of answers them: the man with the black candle in the ossuary can be
-  // talked round, and the way up to him is a way on like another (AimMeanwhile).
-  static unanswered(campaign: CampaignView, place: string): boolean {
-    return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
-      && DangerSense.asks(campaign, g) && !Keepers.answered(campaign, g));
-  }
   // Whether one that warned the company off a place stands there against it still, that an act it knows of answers.
   static parleys(campaign: CampaignView, place: string): boolean {
     return Keepers.at(campaign, place).some(g => !Knowing.tolerates(campaign, g) && Keepers.answered(campaign, g));

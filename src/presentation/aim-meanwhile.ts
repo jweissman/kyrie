@@ -22,8 +22,9 @@ import { WayPast } from './way-past';
 // - someone here who would come along, whom the company can pay: the hands;
 // - another aim held that has a step to take now (HeldLead.open): the seasoning, taken up in its place, the one that
 //   waits set aside and gone back to after (Pursuit.follow);
-// - a way on from here not yet taken, into no fight the page would ask about but one it knows another answer to: work
-//   to do, and plain, being no step of the aim's, after what else is here and before the way back;
+// - a way on from here not yet taken, into no fight beyond the company (a fight it would likely win is the seasoning
+//   itself: the beetles in a barrow's cross-chamber, past a glyph to be looked at): plain, being no step of the aim's,
+//   after what else is here and before the way back;
 // - from out in the country or a site with nothing further on in it, the way to the first town, where either is to be
 //   looked for: never from the town, nor straight back by the way the gold has just led in (said, and led from the next
 //   place).
@@ -77,7 +78,7 @@ export class AimMeanwhile {
     if (Guarded.parleys(campaign, screen.place.id)) { return undefined; }
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const way = cands.find(c => !!c.exit && !c.barred && !!this.why(c)
-      && !Guarded.unanswered(campaign, to.get(c.exit) ?? '')
+      && !Guarded.over(campaign, to.get(c.exit) ?? '')
       && !c.marks.some(m => !!m.ask || AimContinuity.grave.includes(m.kind)));
     return way && Promotion.ledFor(way, this.why(way)!);
   }

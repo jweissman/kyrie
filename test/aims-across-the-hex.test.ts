@@ -86,7 +86,8 @@ describe('an aim across the hex', () => {
     for (const o of kept) {
       const said = await r.ask(JSON.stringify({ follow: o.id })) as Said;
       expect([o.id, said.going?.said]).toEqual([o.id, expect.stringMatching(beyond)]);
-      expect([o.id, said.going?.act]).toEqual([o.id, undefined]);
+      // Nothing of its own: at most another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile).
+      expect([o.id, said.going?.act ?? 'follow:']).toEqual([o.id, expect.stringMatching(/^follow:/)]);
     }
     const at = { world: c.world, byId: EntityIndex.of(c.module.entities).byId };
     const one = kept.find(o => SiteOutsides.open(at, o.end!, room => room === o.end || !Guarded.over(c, room)))!;
