@@ -20,7 +20,26 @@ Feature: Lodging and rest
     Spec: test/small/gold-rests-grown.test.ts
     In: a level earned and not yet taken
     Test: is what the company is told it wants before what is beyond it, in place of more seasoning
-    Sources: OR-11141
+    Sources: OR-11141; OR-11106 (24 December: kite's thief, told in the barrow that a night under a roof came first, was led
+      down the stair, back and round the chamber till Olive fell. From that page on the gold goes home to the bed)
+
+  Scenario: The gold goes home to a bed only once no step of the aim is left in the room
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: leaves a step of the aim in the room first, and is led home once it is done
+    Sources: OR-11106
+
+  Scenario: The gold never goes home to a bed among a band that could end the company
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is never led home in among a band that could end the company
+    Sources: OR-11106
+
+  Scenario: The gold goes to no night the company has no coin for
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is not led to a night it has no coin for
+    Sources: OR-11106
 
   Scenario: is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
     Spec: test/features/world/a-room-of-ones-own.pin.test.ts

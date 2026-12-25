@@ -7,6 +7,7 @@ import { Knowing } from './knowing';
 import { EntityIndex } from 'kyr-lang';
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
+import { CompanyBed } from './company-bed';
 import type { Candidate } from './promotion';
 
 // The aim's step while one of the company lies senseless and not dead (OR-6020; the lead's ruling, 2 December). On s0
@@ -29,7 +30,7 @@ export class AimCare {
   static dying(campaign: CampaignView, screen: Pick<Screen, 'party'>): boolean {
     return this.down(campaign, screen).some(d => !d.bound);
   }
-  // bed: the way toward a bed from here (AimContinuity.bed), if one is known.
+  // bed: the way toward a bed from here (bed), if one is known.
   static of(campaign: CampaignView, screen: Screen, at: { cands: Candidate[]; bed?: Candidate; past?: string }):
     Care | undefined {
     const down = this.down(campaign, screen);
@@ -53,6 +54,25 @@ export class AimCare {
       return { step: at.bed, said: `${who} ${is} down, and nothing here mends them: carried to a healer, first.` };
     }
     return { said: `${who} ${is} down, and no way to a bed or a healer is known from here.` };
+  }
+  // The way toward a healer or a bed, for one of the company down (of; see CompanyBed.way), else the first way toward
+  // the town (as townward).
+  // Never one past a band that would fall on the company in a fight it could lose (past, OR-10022): another way toward
+  // the town, else what stands.
+  // Never by a way at a risk (a trap risked, a way with no coming back: the grave marks), which the gold never carries:
+  // the way round it, else what stands said (impatient-presser-v3-3, P73: Wenna down and Tam at four, the way to a
+  // healer had been gold on "Risk the humming thing … it could kill").
+  // grave: the marks never led in gold; cures: whether a healer will do, or a bed alone (a level is taken by a night,
+  // AimGrown).
+  static bed(campaign: CampaignView, screen: Screen, cands: Candidate[],
+    { grave, cures = true }: { grave: readonly string[]; cures?: boolean }): { bed?: Candidate; past?: string } {
+    const healer = CompanyBed.way(campaign, screen, cands, cures), bed = healer ?? WayPast.homeward(campaign, cands);
+    const town = WayPast.townly(campaign), risky = this.risky(bed, screen, grave);
+    const past = risky ?? (bed ? this.past(campaign, screen, bed, healer ? undefined : town)
+      : this.held(campaign, town));
+    const avoid = this.risks(cands, screen, grave);
+    const around = past && (!healer || risky) ? this.around(campaign, cands, town, avoid) : undefined;
+    return around ? { bed: around } : past ? { past } : bed ? { bed } : {};
   }
   // The first room on a way to a bed, from its first on toward the town, where a band would fall on the company in a
   // fight it could lose (Guarded.dreading: the page leads into none), and who ("the mill yard, past Captain Morrow").

@@ -31,10 +31,7 @@ export class CompanyLodging {
       || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
     // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
     // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
-    const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
-    const hosts = w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
-      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse);
-    const rooms = new Set(hosts.map(r => w.one('at', r.args[0]!)).filter(Boolean));
+    const rooms = new Set(this.hosts(campaign).map(id => w.one('at', id)).filter(Boolean));
     const bed = near.find(d => rooms.has(d.id))?.id;
     return bed ? { bed } : {};
   }
@@ -48,6 +45,15 @@ export class CompanyLodging {
       }
     }
     return undefined;
+  }
+  // Whether the company has a night to go to at all: a room it keeps, or a host whose fee it has.
+  static payable(campaign: CampaignView): boolean { return !!this.own(campaign).size || !!this.hosts(campaign).length; }
+  private static hosts(campaign: CampaignView): string[] {
+    const w = campaign.world;
+    if (!w.relates('offers') || !w.relates('serviceOf')) { return []; }
+    const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
+    return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
+      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse).map(r => r.args[0]!);
   }
   // The first place an aim's step goes to, or where whoever or whatever it goes to is known to be; and whether that
   // lies out of the settlement or site the company stands in (in open country, every other place does), so that a
