@@ -35,14 +35,15 @@ export class HarmAhead {
     const [first, ...rest] = new HarmAhead(ability, known, target).struck();
     if (!first) { return undefined; }
     const all = [first, ...rest].flatMap(s => s.parts);
-    return [Math.min(...[first, ...rest.filter(s => s.own)].map(s => HarmAhead.alone(s.parts))),
-      all.reduce((n, p) => n + p.harm[1], 0)];
+    const alone = [first, ...rest.filter(s => s.own)].map(s => HarmAhead.alone(s.parts));
+    return [HarmAhead.fewest(alone), all.reduce((n, p) => n + p.harm[1], 0)];
   }
   // The least of one blow landed: what surely follows from it, or where all of it hangs on a save, the least of that.
   private static alone(parts: readonly Part[]): number {
     const sure = parts.filter(p => p.sure);
-    return sure.length ? sure.reduce((n, p) => n + p.harm[0], 0) : Math.min(...parts.map(p => p.harm[0]));
+    return sure.length ? sure.reduce((n, p) => n + p.harm[0], 0) : this.fewest(parts.map(p => p.harm[0]));
   }
+  private static fewest(all: readonly number[]): number { return all.reduce((a, b) => Math.min(a, b), Infinity); }
   private readonly actor: Fighter;
   private constructor(private readonly ability: ArenaAbility, private readonly known: Reckoned,
     private readonly target: Fighter) { this.actor = known.actor; }
@@ -52,11 +53,13 @@ export class HarmAhead {
       if (!HarmAhead.aimed.has(e.target) || (e.when && !known.holds(e.when))) { continue; }
       if (e.kind === 'attack') {
         // A kind's routine is each of its weapons, a roll each (AttackRoutine).
-        out.push(...AttackRoutine.armed(this.actor, ability.id).map((armed, i) => ({ parts: this.blow(e, armed),
-          own: i > 0 || !!e.with })).filter(s => s.parts.length));
+        for (const [i, armed] of AttackRoutine.armed(this.actor, ability.id).entries()) {
+          const parts = this.blow(e, armed);
+          if (parts.length) { out.push({ parts, own: i > 0 || !!e.with }); }
+        }
       } else if (HarmAhead.deals(e)) {
-        const last = out.at(-1);
-        if (last) { last.parts.push(...this.dealt(e)); } else { out.push({ parts: this.dealt(e), own: false }); }
+        const last = out.at(-1), dealt = this.dealt(e);
+        if (last) { last.parts = [...last.parts, ...dealt]; } else { out.push({ parts: dealt, own: false }); }
       }
     }
     return out;

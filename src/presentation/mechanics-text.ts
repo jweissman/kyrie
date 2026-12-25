@@ -292,7 +292,8 @@ export class MechanicsText {
       out.push(this.harms[kind] ? `${signed(n)} against ${this.harms[kind]}` : `${signed(n)} to ${kind} saves`);
     }
     for (const [a, n] of Object.entries(m.attributes ?? {})) { out.push(`${this.capitalize(a)} ${signed(n)}`); }
-    out.push(...PoolsTold.laid(m, text => this.amount({ kind: 'deem', expression: text }, actor), !!actor));
+    const pools = PoolsTold.laid(m, text => this.amount({ kind: 'deem', expression: text }, actor), !!actor);
+    for (const line of pools) { out.push(line); }
     // How many is the spell's to say (its description: 1d4 and one each three levels); its formula reads badly.
     if (m.images) { out.push('images of them, each as likely as they to take a blow or a touch, one struck gone'); }
     for (const line of this.seen(m)) { out.push(line); }

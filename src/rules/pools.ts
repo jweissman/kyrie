@@ -25,7 +25,7 @@ export class Pools {
   }
   // What stands of a kind: of two, the better, never the two together (the SRD's rule for temporary hit points).
   static standing(statuses: Held, kind: PoolKind, type?: string): number {
-    return Math.max(0, ...statuses.map(s => this.of(s, kind, type)));
+    return statuses.reduce((n, s) => Math.max(n, this.of(s, kind, type)), 0);
   }
   // A harm of a kind meets them in order, and what each took of it. All of a kind run down together, so that the
   // lesser, where it lasts longer, is what is left of it when the better has gone.

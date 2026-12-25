@@ -32,7 +32,9 @@ describe('Mind Thrust, every mystic\'s power', () => {
       const after = b.events.slice(from), save = after.find(e => e.type === 'save');
       expect(of(b, 'm').mana).toBe(points - 1);
       expect(save).toMatchObject({ target: 'r', stat: 'intelligence', difficulty: 11 + Fighting.statMod(of(b, 'm').intelligence) });
-      const harm = hp - of(b, 'r').hp;
+      // What it costs is the foe's hit points and what its guard took of it (a cutpurse on guard: Pools, OR-11181).
+      const told = after.find(e => e.type === 'damage' && e.target === 'r');
+      const harm = hp - of(b, 'r').hp + (told?.type === 'damage' ? told.modifiers?.kept?.barrier ?? 0 : 0);
       if (save?.type === 'save' && save.success) { turned = true; expect(harm).toBe(0); }
       else { landed = true; expect(harm).toBeGreaterThanOrEqual(1); expect(harm).toBeLessThanOrEqual(10); }
       expect(of(b, 'r').statuses.map(s => s.id)).toEqual([]);
