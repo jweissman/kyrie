@@ -6,6 +6,8 @@ import { TradeUse } from '../../src/frame/trade-use';
 import { Runner } from '../../src/cli/runner';
 import { Obligations, type Weighed } from '../../src/presentation/obligations';
 import type { Candidate } from '../../src/presentation/promotion';
+import type { Choice } from '../../src/presentation/choice-list';
+import { Conditions } from '../../src/ports/conditions';
 import type { Why } from '../../src/presentation/glance-types';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -52,6 +54,15 @@ const had = (t: Tiny, who: RegExp) => MenuTree.question(frame(t), { kind: 'talk'
   with: t.screen.people.find(p => who.test(p.id))!.id, trading: false }).talk!.rows[0]!;
 const needs = /food|a bed|camp/;
 
+describe('what is had of someone who can heal', () => {
+  // OR-11493: a page lists the conditions by their names, and the dead had been looked for by the id.
+  const healing = { id: 'h', label: 'Take a dressing', command: 'h', does: 'take_healing' } as Choice;
+  const care = (hp: number, conditions: string[]) => TradeUse.care({ party: [{ hp, maxHp: 10, conditions }],
+    expedition: {} } as unknown as Parameters<typeof TradeUse.care>[0], [healing], { wanted: [] }).length;
+  it('is healing for the hurt and the down, and none for the dead', () => {
+    expect([care(2, []), care(0, ['Unconscious']), care(0, [Conditions.name('slain')]), care(9, [])]).toEqual([1, 1, 0, 0]);
+  });
+});
 describe('a need, answered on the page', () => {
   it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
     const t = await hungry();

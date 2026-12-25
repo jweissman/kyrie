@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
+import { Conditions } from '../ports/conditions';
 import { Attending } from '../presentation/attending';
 import { ChoiceWords } from '../presentation/choice-words';
 import { Deals } from '../presentation/deals';
@@ -52,7 +53,7 @@ export class TradeUse {
     { led, wanted }: { led?: string | undefined; wanted: readonly Choice[] }): Choice[] {
     const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary, hungry } = screen.expedition;
     const food = hungry ? wanted.find(c => c.binds?.goods === 'rations') : undefined;
-    const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !m.conditions.includes('slain'));
+    const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !Conditions.dead(m.conditions));
     const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
       bed ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) ?? open.find(c => c.does === 'work_keep') : undefined,
