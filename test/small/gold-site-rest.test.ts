@@ -42,10 +42,11 @@ describe('gold on through a site\'s rooms been to', () => {
     expect(t.glance.continuance?.kind).toBe('gilded');
     expect(golden(t)).toEqual([expect.stringMatching(/passage/)]);
   });
-  it('leads out of a dead end by the one way there is', async () => {
+  // In one walk, through the hall it has been in to the room with a way on not yet taken (OR-11318).
+  it('leads out of a dead end by the one way there is, as far as the rest of the site begins', async () => {
     const t = await Tiny.start(hold(), { horizon: ['probing'] });
     await t.follow('jar').play('To the hall', 'To the passage', 'To the hall', 'To a spy-crack');
-    expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
+    expect(golden(t)).toEqual(['To the passage']);
   });
   // A mage of four hit points and her friend had been led on down to the bone hounds with two rooms of the barrow over
   // them unseen, and s4's warrior down the ore pass feet first to his death, the shaft beside it not yet looked at

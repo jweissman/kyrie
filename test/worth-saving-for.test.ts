@@ -9,14 +9,14 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // The property, of each life: the trips are the same until the purse first holds her price, and she is taken on at the
 // next, which then spends more than a third of what it brought home. And over the lives together she is worth it: with
 // her the trips after bring home more, and the company falls on no more of them.
-// Together, not each: what two or three trips bring home is one life's dice. Read on 24 December, with her against
-// alone: 116 coin against 214 (s15), 293 against 95 (s4), 586 against 165 (s5), and 102 against none (s0, whose trips
-// part before her price, and so not read here); nobody fell on any. The spec read one life, and changed which as the
-// rules did: s5, then s4, then s15; then all three. (25 December, by the clock: s4 out and s9 in. With the
-// content flow's wares its newcomers carry another find, sold for 12 coin and not 50, and its purse comes to 297.)
-// About five minutes: CI's suite and the night's.
+// Together, not each: what two or three trips bring home is one life's dice. The lives read are the first three of the
+// seeds in order whose purse holds her price within four returns, and whose trips are the same until then with her and
+// without: s1, s5 and s9. (Read on 25 December, the content flow's things and loadouts in the hoards: s4's purse comes
+// to 297. Of twenty-one lives five hold to that, with her against alone: s1 29 coin against 10, s9 198 against 273, s14
+// 172 against 105, s15 123 against 214, and s5, whose third trip brings 326. Over the eight that buy her at all it is
+// 1,591 against 1,016.) About five minutes: CI's suite and the night's.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
-const price = 300, seeds = ['s15', 's9', 's5'];
+const price = 300, seeds = ['s1', 's5', 's9'];
 type Trips = Awaited<ReturnType<typeof EconomyLoop.trips>>;
 const played = new Map<string, Promise<[Trips, Trips]>>();
 const play = async (seed: string): Promise<[Trips, Trips]> => {

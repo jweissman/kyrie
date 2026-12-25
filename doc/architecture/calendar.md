@@ -70,6 +70,6 @@ So "28 December" in these documents means some day from 21 to 24 December; "19 D
   drift stands for up to four real days, so none can be turned into a true one by rule; each needs the commit that
   wrote it. The tags of branches and archives (`p1-1228`, `docs-decisions-2026-12-28`) are names, and stay.
 - **Not moved:** the sprint "of 28 December – 4 January" was opened on the 23rd and gives itself a week. By the clock
-  its close is the 30th; its page still says 4 January.
+  its close is the 30th, and its page says so since the 25th.
 - **Read with care:** whatever reckons pace from a row's stamped day (`HealthPace.closedOn`) has read days that had
   not come.

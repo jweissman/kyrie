@@ -1,8 +1,8 @@
-# Sprint of 28 December – 4 January: beta closed out
+# Sprint of 23 – 30 December: beta closed out
 
-Opened 28 December by the lead, on the owner's word ("fill up a sprint, get several workstreams going, do our best to
-close out beta cleanly"; DR-374). It closes on **4 January** whatever its state, with its close-out below.
-`scripts/support status` counts its rows.
+Opened 23 December by the clock (dated the 28th as it was written: [calendar.md](../../calendar.md)) by the lead, on
+the owner's word ("fill up a sprint, get several workstreams going, do our best to close out beta cleanly"; DR-374). It
+closes on **30 December** whatever its state, with its close-out below. `scripts/support status` counts its rows.
 
 ## What closes beta
 
@@ -17,7 +17,7 @@ the other four, and nothing else:
 | 7. Independent acceptance | the last ten blind runs all failed; none played since 26 December |
 
 **Beta closes** when 1 and 3 are met or say honestly what is unmet and why, and three blind runs in a row pass and score
-above 60 (OR-9867; `scripts/health/exit.ts`). If the 4th comes and they have not, the close-out says so, and beta is not
+above 60 (OR-9867; `scripts/health/exit.ts`). If the 30th comes and they have not, the close-out says so, and beta is not
 called closed.
 
 ## The rules
@@ -83,4 +83,4 @@ in the window the median 39, none above 60 (exit.md).
 
 ## The close-out
 
-Written on 4 January: each condition met or not, on what evidence; what did not land and why; and gamma's scope.
+Written on 30 December: each condition met or not, on what evidence; what did not land and why; and gamma's scope.

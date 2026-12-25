@@ -8,7 +8,7 @@ SITUATION march-scene at march_road
 *The march road comes over the last rise and down into a hamlet of one street: flint walls, low thatch, a pump, and more carts than so few houses need. At every door there hangs a curtain of the same grey-gold cloth, and every one of them looks new. Beyond the roofs the road climbs on to a standing stone on a bare green rise, and stops.*
 ---
 SITUATION street-scene at sx_street
-[id street_scene] [when not dark()] *Sixways street: the pump, the inn, a carter's yard, a herbwife's door with bunches hung in the porch, and the lane to a row of three cottages that stand a little apart. Everybody here seems to know what day it is in a way that people elsewhere do not. The road up the rise to the Fold-stone is where the Lull opens, when it opens; the Waiting Woman has a window on it.*
+[id street_scene] [when not dark()] *Sixways street: the pump, the inn, a carter's yard, a herbwife's door with bunches hung in the porch, and the lane to a row of three cottages that stand a little apart. The road up the rise to the Fold-stone is where the Lull opens, when it opens; the Waiting Woman has a window on it.*
 [id street_night] [when dark()] *Sixways street at night: the pump, the inn's lit window, and up on the rise the Fold-stone against the sky.*
 [id street_count] [when lullCycle(clock) < 6 and not weekReturned(lull_country) and not dark()] *The board by the pump says, in chalk: LULL IN {lullDaysAway(clock)}.*
 [id street_lullday] [when lullday() and not weekReturned(lull_country) and not dark()] *The board by the pump says, in chalk, LULLDAY, and underneath, in another hand, BACK BY MIDNIGHT.*
@@ -20,16 +20,16 @@ SITUATION yard-scene at rooke_yard
 *A carter's yard: two carts, a heap of harness, a grey mare in a stall with her head over the door, and against the wall, under a sack, something with four legs that somebody has been making and unmaking.*
 ---
 SITUATION coll-scene at coll_kitchen
-*Ruth Coll's kitchen smells of rue and boiled linen. Bunches hang from every beam, the jars on the dresser are labelled in a sharp hand, and a pestle stands in a mortar on the table, mid-sentence.*
+*Ruth Coll's kitchen smells of rue and boiled linen. Bunches hang from every beam, and a pestle stands in its mortar on the table.*
 ---
 SITUATION haskett-loft-scene at haskett_loft
-*A long loft over the yard, smelling of wool. On racks along the walls hang bolts of the grey-gold cloth, some of them, by their tickets, older than the inn, and every one of them unworn and unfaded. A desk at the end has samples pinned along its edge like butterflies.*
+*A long loft over the yard, smelling of wool. On racks along the walls hang bolts of the grey-gold cloth, some of them, by their tickets, older than the inn, and every one of them unworn and unfaded.*
 ---
 SITUATION exiles-scene at exiles_row
 *Three cottages in a row on the slope behind the street, set a little apart from Sixways, with their windows facing up the rise to the stone. The people of Sixways call them the Outlived: Lull-born who came out, and stayed out, and got old.*
 ---
 SITUATION simeon-room-scene at simeon_room
-*A room full of paper. Sheets pinned to the walls, stacked on the chair, weighted on the table with stones; every sheet headed GLOSS and a number, in a fine old hand, and some of the numbers in the thousands.*
+*A room full of paper: pinned to the walls, stacked on the chair, weighted on the table with stones. Every sheet is headed GLOSS and a number, some of them in the thousands.*
 ---
 SITUATION spring-scene at sx_spring
 *Behind the inn a spring comes out of the hillside under a lip of rock, cold and very clear, with a draught breathing out of the dark above the water. It smells of wet stone, and, faintly, of wool.*
@@ -79,7 +79,7 @@ HASKETT (delighted). Ah! Back from the Lull, or going?
 // ── Abel Rooke, carter ────────────────────────────────────────────────────────────────────────────────────────────
 PERSON abel: Abel Rooke, at rooke_yard
 Role "carter of Sixways". Ancestry human. Peaceable. Pronouns he. Manner cheerful. Likeness "farmer".
-*A big young man with sawdust in his hair is standing in front of something under a sack, looking at it as if it owed him money.*
+*A big young man with sawdust in his hair is glaring at something under a sack.*
 ABEL (he says). Don't look. It's a chair. Well, it's a chair till sunset.
 *He wipes his hands down his front and holds one out.*
 ABEL. Abel Rooke. Carts. If you want a load taken, I'm your man; if you want a chair made, I'm not.
@@ -100,7 +100,7 @@ Peaceable. Pronouns he. Manner acerbic. Likeness "scholar".
 *An old man in a white apron with no pockets looks up from his writing as though you had interrupted a sentence of some length.*
 SIMEON (he says). Gloss two thousand and ninety. Whether a visitor who knocks meaning to be let in is welcome, if he does not mean to stay. Held: he is.
 *He puts down the pen.*
-SIMEON. Simeon Eddowes. I used to be a Glosser. I'm told I still am, by the apron, which I haven't taken off in twenty years. Sit, if you can find a chair under the law.
+SIMEON. Simeon Eddowes. I used to be a Glosser. I still have the apron. Sit, if you can find a chair.
 AGAIN:
 *Simeon Eddowes looks up.*
 SIMEON (CONT'D). Ah. The visitor. Held: welcome.

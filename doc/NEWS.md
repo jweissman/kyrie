@@ -9,7 +9,7 @@ from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ru
 
 ## The mission: M22 beta, being closed out
 
-The sprint ends on 4 January whatever its state
+The sprint ends on 30 December whatever its state
 ([its page](architecture/mission-22/beta/sprint-2026-12-28-beta.md)). What closes beta is three blind runs in a row
 that pass above 60 of 100, and the first fifteen minutes clear of what breaks trust or play. The governing question is
 unchanged: would a player willingly make a fifth expedition?
@@ -39,6 +39,12 @@ unchanged: would a player willingly make a fifth expedition?
 - **More of everything, each of use:** a pipeline read for spells and creatures as for things names what is stuck;
   gear does its job (a rope makes a way of a shaft), every kind of harm meets something weak to it, thirty-two more of
   the SRD's feats may be chosen, and a new life takes one of nineteen loadouts (DR-417, DR-418, DR-419).
+- **Less walking about:** in a dungeon the gold goes back through rooms already seen, and out of it, in one walk, where
+  each had been a press (OR-11318); an aim that somebody else carries on waits for them, and says so (OR-11317).
+- **People described:** each person by what stands out in them and a thing they do, no two of a life alike; two people of
+  a world share an eighth of their words, where it had been nearly half (OR-11310, DR-415).
+- **The map of the land** comes at the fourth level. Before it the first town's hex can be walked to its edge, some days
+  out and back, and not crossed (OR-11254, DR-409).
 - **What a blow costs, before it is struck:** each blow's row says its odds, its harm and what a guard will still take
   (OR-11149, OR-11182).
 - **Heard:** the first hour's tellings can be followed by somebody who only hears them, and an episode of the TV is one
@@ -71,15 +77,14 @@ unchanged: would a player willingly make a fifth expedition?
 
 ## Next to land
 
-- **The fight page:** a guard and what is lent drawn apart from hit points, at whom a foe's blow is aimed and for how
-  much, and what a blow will do said before it is chosen (OR-11149, OR-11182).
-- **People described by what stands out in them,** in more than one shape (OR-11310, DR-415).
+- **Fights worth choosing in:** a turn asks something of the fighter about three times as often, and tactics tell
+  (OR-11142, OR-11143).
 - **Eating, resting and one's own bed** where they are wanted (OR-11311, OR-11312), and hit points in a quieter tone
   (OR-11313).
-- **The hill left off,** a small adventure of the owner's; favours asked by those who go along
-  (OR-11135); a dungeon's gates; the hex's map at a glance (OR-11253).
-- **The first hour as it is heard,** and nine more of the cold plays' faults.
-- **What an act does to an aim, said in one place,** so that the gold leads by it (OR-11125, OR-11256, OR-11280, DR-416).
+- **The hill left off,** a small adventure of the owner's; favours asked by those who go along (OR-11135); a dungeon's
+  gates; the hex's map at a glance in the aside (OR-11253).
+- **The first hour as it is heard,** and ten more of the cold plays' faults (OR-11280 and those beside it).
+- **Straight there and straight back:** the presses that only pass through a place, a third of a led life's, taken down.
 
 ## After that
 
