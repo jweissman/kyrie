@@ -181,3 +181,8 @@ Feature: Creatures with lore
       December (asks/2026-12-24-content-push.md)
     Status: open (28 Dec)
     When: M22-beta, World
+
+  Scenario: Every kind of harm is read for the placed kinds the worse for it, and each spell for its critical use
+    Spec: test/small/weakness-census.test.ts
+    In: the kinds of harm, each with a kind the worse for it
+    Test: holds each count at what is kept or below

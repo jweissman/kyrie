@@ -37,6 +37,7 @@ import { ItemPipeline } from './census/item-pipeline';
 import { SpellPipeline } from './census/spell-pipeline';
 import { CreaturePipeline } from './census/creature-pipeline';
 import { ScriptKyr } from './census/script-kyr';
+import { WeaknessCensus } from './census/weakness';
 
 if (import.meta.main) {
   const [command, ...args] = process.argv.slice(2);
@@ -80,6 +81,7 @@ if (import.meta.main) {
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),
+      ...Ratchets.falling('weakness', WeaknessCensus.count()),
       ...ItemPipeline.rising(), ...SpellPipeline.rising(), ...CreaturePipeline.rising(),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       ...Ratchets.falling('engine-word-reads', EngineWordReads.limits()),
