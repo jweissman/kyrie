@@ -1,0 +1,30 @@
+// Aldith Voss, egger of the Anvil, seventy, who has counted Ottoline Pennow's stitches for thirty-one years.
+---
+person: aldith
+name: Aldith Voss
+at: ledge
+role: egger of the Anvil
+people: human
+pronouns: she
+manner: acerbic
+peaceable: yes
+persona: resolve 5, wit 4
+---
+*A small, square woman in a tarred smock stands on the lip of the ledge with a gaff in one hand. She has been looking at the line since before you landed, and she goes on looking at it.*
+ALDITH. Is she dead, then.
+AGAIN:
+ALDITH. I'm all right. I've had thirty years to practise being all right on a rock.
+FAREWELL:
+ALDITH. Mind the guano.
+---
+SCENE aldith-ledge
+> [once] Ask Aldith how she and Ottoline came to write
+ALDITH. I came out here to be rid of her. That was thirty-one springs ago. She flew a kite out the first dusk with one word on it: no. I flew one back with a better one.
+*She gives a short dry laugh.*
+ALDITH. We were never in a room together after. It would have spoiled it.
+(learn aldith_story)
+> [once] Tell Aldith how it was, at the end
+ALDITH (sitting down on a bollard, abruptly). I rowed over. In a coracle. In the Quern. I'd have done it in a bath.
+*She is quite white.*
+ALDITH. I wanted her to be rude about it.
+(learn aldith_met)

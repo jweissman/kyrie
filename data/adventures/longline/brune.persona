@@ -1,0 +1,54 @@
+// Anselm Brune, harbour-master: the only boat that can live in the Quern at slack is his, and he has banned flying after dark.
+---
+person: brune
+name: Anselm Brune
+at: slip
+role: harbour-master
+people: human
+pronouns: he
+manner: grim
+peaceable: yes
+persona: resolve 4, valor 3
+---
+*A square old man in a sou'wester stands at the head of the slip with a winch handle in one fist, looking at a boat that has not yet been hauled out, as at a dog that has not yet been told.*
+BRUNE. Give us a hand with her, or stand out of the road.
+AGAIN:
+BRUNE. Back. Winch or road, then.
+FAREWELL:
+BRUNE (to the boat). Aye, go on, then.
+---
+SCENE brune-slip
+> [once] Ask Brune about the Quern
+BRUNE. It runs six knots on the ebb and four on the flood, and for twenty minutes at the top of each tide it lies down like a dog. Twenty to seven tomorrow. My skiff can live in it, for that twenty minutes, and not a minute over.
+*He spits.*
+BRUNE. I've lost two friends to the Quern, and I've saved eleven fools. I'll not say which I count worse.
+(learn slack_known)
+> [once] Ask Brune about the ban on flying after dark
+BRUNE. A kite took the lamp off the harbour arm in my first year as master. Went for the lantern like a moth, and brought down the lamp-iron on the Dunnocks' boat. Nobody hurt. Everyone upset.
+*He folds his arms.*
+BRUNE. Ottoline Pennow flew out every dusk anyway, over my head, and every dusk I said nothing, and that is the whole of the ban.
+(learn lamp_ban)
+> [once] Ask Brune about Dame Hale
+BRUNE (shorter). The Banks, thirty years back. Tobias Hale took the *Marigold* out against her word, and the word was Ottoline's. She'd read the wind off the line and told him it was a three-day blow. He went. She was right.
+*He picks at the winch.*
+BRUNE. Gwen Hale has been waiting thirty years for her to be wrong. It's a wearing thing to wait for.
+(learn hale_story)
+> [once] [if you know fish_known] Ask Brune for fish-heads
+BRUNE. After four tomorrow, they'll be fresh and wanted. I'll have the pail on the north post.
+*He nods at the post that no gull stands on.*
+(+1 ll_fish)
+> [id brune_skiff] [once] [if you know slack_known] [when not skiffStanding(party)] Ask Brune to stand off the Anvil in his skiff at slack, in case anyone falls
+BRUNE. Twenty to seven. Not a minute over.
+*He thinks it over, as one weighs a debt.*
+BRUNE. If the girl's going up, I'll come. If it's an empty kite, I'll not. A man has his self-respect.
+(Assert skiffStanding(party).)
+---
+SITUATION brune-doing with brune
+> [id brune_haul] [once] [when not flagGiven(party)] Put your weight on the winch handle for Brune
+*It takes forty minutes and the skin off both palms. The boat comes up the slip a foot at a time, groaning like a barn, and stops where it was meant to.*
+BRUNE (after a time, grudging). You'll do.
+*He goes into the fish-house and comes out with a faded red storm-cone, cut from a larger one, and holds it out.*
+BRUNE. For her tail. The Harbour owes the Pennow line a flag, and it's no good in a cupboard.
+(check brawn fair) (40 minutes) (Increase tail(widow) by 1.) (Assert flagGiven(party).)
+OTHERWISE:
+*The boat slides back four feet before Brune gets the pawl in. He says nothing, kindly. You try it again in a quarter of an hour, and it comes.*

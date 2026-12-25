@@ -1,0 +1,57 @@
+// Ysolt Kestrow, kitemaker of Hallen Quay: Ottoline's apprentice, who left with a drawing twenty years ago and has come back with a purse.
+---
+person: ysolt
+name: Ysolt Kestrow
+at: loft
+role: kitemaker of Hallen Quay
+people: human
+pronouns: she
+manner: jovial
+peaceable: yes
+persona: warmth 3, wit 4
+---
+*A woman in a good coat stands at the trestles with her hands clasped behind her, bending over the Widow's bridle as if the kite might say something. A purse is on the bench beside her, and a flask beside the purse.*
+YSOLT (not turning). Ash spars. Waxed thread. Twenty-six knots in the bridle, every one a different length, and none of them wrong. Look at that. You can't draw that. You'd have to be born suspicious.
+AGAIN:
+YSOLT. Hello again. I'm still here. I've been told to leave twice. Each time they were very polite.
+FAREWELL:
+YSOLT. Don't touch the bridle on your way out. I'd rather say I never did.
+---
+SCENE ysolt-pattern
+> [once] Ask Ysolt what she is doing here
+YSOLT. Paying my respects. And offering to buy the pattern.
+*She says it as someone puts down a card face up.*
+YSOLT. The wardens along the coast want lookouts who go up on a rope: forty fathoms, a basket, an hour. I've got a purse that says so, and nobody at Hallen Quay can build a kite that lifts a person without it dropping them, and the one person who could is under a sheet in the next room.
+*She smiles.*
+YSOLT. I know how it looks.
+(learn ysolt_offer)
+> [once] Ask Ysolt about the day she left
+YSOLT (quite lightly). I was twenty-three. I'd drawn her a better bridle. It was better. She said so, in front of the shop, and then she said it was hers, since I'd drawn it with her string. And I took the drawing off the board and walked out, which was childish, and the drawing was in my pocket, which was theft.
+*She picks up the flask and puts it down.*
+YSOLT. I've been the best kitemaker in Hallen Quay for nineteen years, and I've never once flown a kite I'd have shown her.
+(learn ysolt_left)
+> [once] [if you know ysolt_left] Ask Ysolt whether she could fly the Widow
+YSOLT. Better than anybody on this shore.
+*It is not boasting, and she knows it.*
+YSOLT. I wouldn't ask. The girl's got more right than I have. If she'd say yes, I'd be on the cliff in an hour. If she'd say no, I'll stand at the reel and hold whatever I'm given.
+(learn ysolt_best)
+> [id ysolt_price] [once] [if you know ysolt_offer] [when not silkTaken(party)] Ask Ysolt for silk for the tail, whatever the price
+*She looks at you for a second, and the second tells you she has been waiting for someone to ask.*
+YSOLT. A fathom of Hallen silk. Pale grey. It's the best tail cloth on the coast and I've never put it on anything that wasn't mine. In return, I want the drawing of the bridle copied. One copy. I'll sign what I use it for.
+*She sets the silk in your hand: it hardly weighs.*
+(Increase tail(widow) by 1.) (Assert silkTaken(party).) (Assert patternSold(party).)
+---
+SITUATION ysolt-doing with ysolt
+> [id ysolt_lesson] [once] [when not yourLesson(party)] [if you know ysolt_best] Ask Ysolt to teach you to ride the Widow
+YSOLT (a real pause). You want to take the harness yourself.
+*She walks you out to the green, and shows you the whole of it in an hour, with her hands: where the weight goes, how to give with the line, how not to fight the lift. She is a very good teacher. She is almost unbearably careful.*
+YSOLT. Lean in on the lift. Don't pull. If you're afraid, breathe out.
+(an hour) (Assert yourLesson(party).) (learn lesson_known)
+> [id ysolt_gift] [once] [if you know ysolt_left] [when not silkTaken(party)] Tell Ysolt that Ottoline never threw her drawing away
+*It is a guess. It is a good one: you saw the board in the loft, with a rectangle of paler wood where a drawing had hung.*
+YSOLT (very still). She left the nail.
+*She takes a strip of silk off her sleeve and, after a while, sets it in your hand.*
+YSOLT. For nothing. Don't tell the girl I said so.
+(check insight hard) (10 minutes) (Increase tail(widow) by 1.) (Assert silkTaken(party).)
+OTHERWISE:
+YSOLT (lightly, and a little too lightly). You're very kind. No. She'd have thrown it into the stove.

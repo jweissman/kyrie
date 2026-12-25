@@ -2866,6 +2866,7 @@
     "test/small/aim-order.test.ts": 1200,
     "test/small/named-condition-contract.test.ts": 1750,
     "test/small/glance-passes.test.ts": 900,
-    "test/small/fought.test.ts": 20
+    "test/small/fought.test.ts": 20,
+    "test/longline.test.ts": 12500
   }
 }

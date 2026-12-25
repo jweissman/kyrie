@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "source": [
+    "site.kyr",
+    "site.scene","endings.scene","merrin.persona","corvin.persona","ysolt.persona","brune.persona","hale.persona","pim.persona","aldith.persona",
+    "company.kyr"
+  ],
+  "rules": ["world"
+  ],
+  "globals": [
+    "party"
+  ],
+  "canon": [
+    "imbar"
+  ],
+  "exports": {
+    "party": "party",
+    "region": "country",
+    "road": "road"
+  }
+}
