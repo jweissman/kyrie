@@ -35,7 +35,12 @@ SITUATION move-charity
 (time 1) (Assert moved(motion_audit).) (Assert clauseAudit(wray).) (Assert pinchExposed(wray).) (Increase temper(wray) by 1.)
 ---
 // At two, the Bench rises; if nobody moved anything of use, the clerk's clause is read in.
-EVENT bench_rises when secondDay() and hour(clock) >= 14 and not benchRose(wray)
+// Said to a company sitting there still, where the clerk's clause, which has words of its own, is not read in.
+EVENT bench_rises when secondDay() and hour(clock) >= 14 and not benchRose(wray) and not (benchLeave() and at(party, guild_hall))
+(Assert benchRose(wray).)
+---
+EVENT bench_goes when secondDay() and hour(clock) >= 14 and not benchRose(wray) and benchLeave() and at(party, guild_hall)
+*At two the Bench rises, and the five of them go out to their dinners.*
 (Assert benchRose(wray).)
 ---
 EVENT worse_clause when benchRose(wray) and stillHanging() and not clauseCharity(wray) and not clauseRelease(wray) and not clauseWorse(wray) and inWrayford()

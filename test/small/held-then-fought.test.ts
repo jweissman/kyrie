@@ -12,8 +12,8 @@ import { Tiny } from '../support/tiny';
 // four times told "You cannot act" and never why. A snare's fall is over in ten minutes; a fight met before then costs
 // the first turn and no more, and the page says to what.
 const pit = (lasting: string) => `
-  Place mouth "the mouth" is room at 0, 0 indoors.
-  Place shaft "the air shaft" is room at 0, 1 indoors.
+  Place mouth "the mouth" is room indoors.
+  Place shaft "the air shaft" is room indoors.
   Passage way_in "the way in" is path between mouth and shaft.
   Hazard drop "The ground gives way" means "Apply prone to ally for ${lasting}.".
   Thing boards "the boards" on way_in is scenery {

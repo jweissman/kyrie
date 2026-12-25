@@ -76,7 +76,7 @@ describe('a device a site sets in a room', () => {
       { horizon: ['conflict', 'probing', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], pages: true });
     const pack = () => t.campaign.readout.creatures.slice(1).reduce((n, c) => n + c.state.hp, 0), was = pack();
     const own = hp(t);
-    await new ToldWalk(t.journey).played('Set the blasting charge off from outside the room');
+    await new ToldWalk(t.journey).played('Pelt the blasting charge from afar');
     expect(t.journey.page).toMatch(/It goes off beside them\. The wolf (?:fails to )?resists? /);
     expect([state(t, 'gone_off'), pack() < was, hp(t)]).toEqual([true, true, own]);
   });
