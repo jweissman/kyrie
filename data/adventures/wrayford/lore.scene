@@ -17,7 +17,7 @@ CORBIN. Mine is lit by nobody. I have been very proud of that.
 ---
 SCENE lore-pell-coast-ask with pell
 > [id lore_pell_coast_ask] [once] Ask Pell what the carters from the coast are saying
-*'Salt,' says Pell. 'It is always salt with the coast carters, and this year it is raiders in it. Boats taken off the Orsett shore and the crews sent home in their shirts.' She draws a pint. 'And a packet out of Tolleth, the Dorothea, that is late with the factors' money, and a captain who is a woman and a temper. They say she has not missed a tide in her life. They say the notice board on the quay at Tolleth has her sailings in chalk, and that they are always right and always an hour earlier than anybody expects.' She puts the pint down. 'If you are going that way, take your own bread.'*
+*'Salt,' says Pell. 'It is always salt with the coast carters, and this year it is raiders in it. Boats taken off the Orsett shore and the crews sent home in their shirts.' She draws a pint. 'And a packet out of Tolleth, the Dorothea, that is late with the factors' money, and a captain who is a woman and a temper. They say the board on the quay at Tolleth has her sailings in chalk, always right, and always an hour earlier than anybody expects.' She puts the pint down. 'If you are going that way, take your own bread.'*
 (learn lore_pell_coast)
 > [id lore_pell_cattermole] [once] Ask Pell whether a pedlar has crossed the bridge lately
 PELL. The almanack woman. Cattermole. She paid the penny twice at the bridge, once for herself and once for her satchel, which she says has a right to cross. The Bench noted it and said nothing. They did not know what to enter.

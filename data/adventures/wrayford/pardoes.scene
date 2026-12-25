@@ -181,6 +181,11 @@ SITUATION feed-bramble
 *You put it down by his nose. He does nothing. The drovers step over the pair of you. Then, without getting up, as if it were a thing he were doing for you, he eats it.*
 (2 minutes) (Decrease quantity(actor, rations) by 1.) (Assert brambleAte(bramble).)
 ---
+// He knows whose boots they are.
+EVENT bramble_follows_wat when bearing(?m, wat_dead) and at(party, gate_road) and at(bramble, gate_road) and not brambleCame(bramble)
+*Bramble gets up from under the wall and walks out after Wat Pardoe's boots.*
+(Assert brambleCame(bramble).) (Assert following(bramble, party).)
+---
 EVENT bramble_home when following(bramble, party) and at(bramble, pardoe_yard) and not brambleHome(bramble)
 (Retract following(bramble, party).) (Assert brambleHome(bramble).) (maudieWelcomes)
 ---

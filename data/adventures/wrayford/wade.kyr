@@ -51,7 +51,7 @@ Module wrayford "The Third Night" {
       and quantity(actor, rations) >= 2 and hour(clock) >= 17 and hour(clock) < 22 and not breadSent(actor) and at(riders, gate_leads).
     Time 3 minutes.
     On success { Decrease quantity(actor, rations) by 2. Assert breadSent(actor). Assert riderPeaceBought(riders). Assert riderPeace(riders). }
-    Result "You put two loaves in the basket that hangs on its rope by the gate-ward's door, and pull the bell, and the basket goes up into the dusk. For a while nothing. Then a rider's face over the parapet, and another. 'Whose?' says Gault's voice. You tell him: Pardoe's widow's. There is a long silence on the leads. Then the basket comes down again, empty, and Gault leans over and looks at you, and at the rail, and says, quite loud, to nobody: 'My lads are tired. They'll sleep sound tonight, all of them. So will I.'".
+    Result "You put two loaves in the basket that hangs on its rope by the gate-ward's door, and pull the bell, and the basket goes up into the dusk. Then a rider's face over the parapet, and another. 'Whose?' says Gault's voice. You tell him: Pardoe's widow's. Then the basket comes down again, empty, and Gault leans over and looks at you, and at the rail, and says, quite loud, to nobody: 'My lads are tired. They'll sleep sound tonight, all of them. So will I.'".
   }
   // To Jennet: refused, or held.
   Action give_jennet_bread "Give Jennet Hobday a loaf of Maudie Pardoe's bread" at hobday_room before jennet {

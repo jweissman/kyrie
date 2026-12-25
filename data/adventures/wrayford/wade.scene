@@ -20,7 +20,7 @@ CORBIN (CONT'D). Folk think it's vengeance. It's not vengeance.
 *He looks across the water at the gatehouse.*
 CORBIN. They go looking for a back. Someone to carry them over, the way Wade did. That's all the dead ever want of you, a back and a hole.
 *He puts the pipe back.*
-CORBIN. I've the hole. I'll not dig it while they're up there for show. Somebody else can find the back.
+CORBIN. I've the hole. Somebody else can find the back.
 (learn wade_legend)
 ---
 // The badges on Bridge Street, and the two Wades.
@@ -49,7 +49,7 @@ CORBIN (CONT'D). I dug them.
 *He does not look round at the north wall.*
 CORBIN. I was thirty, and digging for my father ten years, and he was sexton still, and he couldn't, after the third. So I did the other seven. In the rain, it was, it rained all that week.
 *He knocks his pipe out on the wall.*
-CORBIN. And then forty years of ordinary dead, which is the best work there is. Old women and drowned boys and babies.
+CORBIN. And then thirty years of ordinary dead, which is the best work there is. Old women and drowned boys and babies.
 *He looks at you.*
 CORBIN. That's why I'll not dig for show. I've dug for a captain once.
 ---
@@ -74,7 +74,7 @@ SCENE captain-water-lane with sefton
 (Increase captainView(sefton) by 1.)
 ---
 EVENT dawn_second when secondDay() and hour(clock) >= 6 and inWrayford() and not spread(chapter_two)
-*THE SECOND DAY. The heat comes up off the river before the sun is over the fells, and by seven the Market smells of dung and hot stone and, when the wind is from the bridge, of something sweeter underneath that nobody mentions. The crows have found the rail. Somewhere upstream Dunch's mill-wheels are turning; the whole city can hear them when the bell stops.*
+*THE SECOND DAY. The heat comes up off the river before the sun is over the fells, and by seven the Market smells of dung and hot stone and, when the wind is from the bridge, of something sweeter underneath that nobody mentions. Somewhere upstream Dunch's mill-wheels are turning; the whole city can hear them when the bell stops.*
 (Assert spread(chapter_two).)
 ---
 EVENT dawn_third when thirdDay() and hour(clock) >= 6 and inWrayford() and not spread(chapter_three)
@@ -164,7 +164,7 @@ EVENT bread_peace_ends when hour(clock) == 6 and riderPeaceBought(riders)
 ---
 // ── What can be seen before it is understood ──────────────────────────────────────────────────────────────────────
 SITUATION pinch-tally at gate_road
-[if pinch is at gate_road] [unless you know daybook_read] [when not dark() and not pinchGone(pinch)] *Pinch's tally lies open on the ledge of the booth: a column of entries in ink, very neat, and beside every few lines, so faint you would not see it unless the sun were on the page, a small mark in pencil, like a tick against a sum he is keeping somewhere else.*
+[if pinch is at gate_road] [unless you know daybook_read] [when not dark() and not pinchGone(pinch)] *Pinch's tally lies open on the ledge of the booth: a neat column of entries in ink, and beside every few lines a small faint mark in pencil, like a tick against a sum he is keeping somewhere else.*
 ---
 SITUATION kit-hands at carters_yards
 [if kit is at carters_yards] [unless you know kit_driving] [when not dark()] *Kit's hands on the grease-brush are scrubbed raw, but there is black in the creases of the knuckles that will not come out. Grease, or something else.*

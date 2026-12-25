@@ -22,7 +22,8 @@ SITUATION gate-scene at gate_road
 [id gate_scene] [when not dark() and not visitedBefore(gate_road)] *The road comes out of the Market into the shadow of the gatehouse, a square tower of red stone over the bridge's first arch, with the lord's arms over the arch and the lord's chain across it, new, the links still bright. Beside the arch, where a house stood, a heap of black timbers. In front of the chain, a booth of planks with a board nailed up beside it, very freshly painted. And up on the tower's river side, along the parapet of the leads, three shapes in sacking hang against the sky on short ropes, and turn a little when the wind comes up the river, and turn back.*
 [id gate_scene_again] [when not dark() and visitedBefore(gate_road) and stillHanging()] *The Bridge End, under the gatehouse: the bright chain, the booth and its board, the black heap of the toll-house, and up on the leads the three in their sacking.*
 [id gate_scene_down] [when not dark() and not stillHanging()] *The Bridge End, under the gatehouse: the chain, the booth and its board, the black heap of the toll-house. There is nothing on the rail now. People still look up as they pass, out of habit.*
-[id gate_night] [when dark()] *The Bridge End at night. A lantern hangs under the gatehouse arch. Up on the leads the riders' brazier makes a red smudge, and against it, the three.*
+[id gate_night] [when dark() and stillHanging()] *The Bridge End at night. A lantern hangs under the gatehouse arch. Up on the leads the riders' brazier makes a red smudge, and against it, the three.*
+[id gate_night_down] [when dark() and not stillHanging()] *The Bridge End at night. A lantern hangs under the arch.*
 [id crowd_small] [when not dark() and stillHanging() and crowd(wray) <= 2] *A few people stand about at the Bridge End looking up, the way people stop to look at a fire, and then go on.*
 [id crowd_large] [when not dark() and stillHanging() and crowd(wray) >= 3 and temper(wray) < 2] *There is a crowd at the Bridge End now, fifty or sixty people, more at noon: drovers in for the market, apprentices, a man selling ballads, children on their fathers' shoulders. Someone has thrown a cabbage at the sacking. Someone else has said that's enough of that, and there was nearly a fight.*
 [id crowd_quiet] [when not dark() and stillHanging() and crowd(wray) >= 3 and temper(wray) >= 2] *There is a crowd at the Bridge End, a big one, and it is quiet. Nobody is selling anything. People come and stand and look up, and take their hats off, and go.*
@@ -38,6 +39,12 @@ AMOS (before you have put your hand to a purse). A farthing, foot-passengers. Si
 AGAIN:
 *Amos Pinch has already got the farthing out of his own pocket, to save you the trouble of producing yours.*
 AMOS. Lower on the way back. No, it is not. But I always say so.
+---
+// The dead go over by day under his eyes: it goes into his day-book, and the reeve reads it in the morning (OR-11582).
+// He sleeps from ten.
+EVENT toll_dead when at(party, bridge_street) and at(pinch, gate_road) and not asleep(pinch) and bearingAny(party) and unlawfulDown() and not inDaybook(party)
+*Amos Pinch looks at what you carry, and then all the way down his board, and lets down the chain. 'It is not on the board,' he says. He writes it in his day-book instead.*
+(inDaybook) (Set tollDay(party) to dayN(wray).)
 ---
 EVENT toll_taken when at(party, bridge_street) and at(pinch, gate_road) and not asleep(pinch) and tollDay(party) < dayN(wray) and not carries(party, bridge_token) and quantity(party, gold) >= 1
 *At the chain Amos Pinch takes your farthing. There being no farthings left in Wrayford since the riot, he takes a penny, and writes you a tally-stick for the three farthings he owes you, which he says the Company will honour at Michaelmas.*
@@ -62,7 +69,7 @@ EVENT pinch_wakes when hour(clock) >= 6 and hour(clock) < 22 and asleep(pinch)
 ---
 SCENE pinch-dead with pinch
 > [id pinch_dead] [once] [when not pinchFlustered(pinch)] Ask Pinch what it costs to carry a dead man over the bridge
-*Pinch's pen stops. 'A dead man,' he says. 'A dead man is not on the board.' He looks at the board as if it might have changed while his back was turned. 'The board is complete. The Company drew it up with great care. Everything that crosses is on the board, and a dead man is not, and therefore,' and he stops, because he does not know what therefore. 'Read the board,' he says. 'What it is depends on what it is.'*
+*Pinch's pen stops. 'A dead man,' he says. 'A dead man is not on the board.' He looks at the board as if it might have changed while his back was turned. 'The board is complete. Everything that crosses is on the board, and a dead man is not, and therefore,' and he stops, because he does not know what therefore. 'Read the board,' he says. 'What it is depends on what it is.'*
 > [id pinch_felon] [once] [if you know toll_schedule] [when not pinchFlustered(pinch)] Put it to Pinch that the dead are goods of a felon
 PINCH (with relief, as if you had handed him something he had dropped). Goods of a felon. Forfeit to the lord. Not to pass. Yes.
 *He writes it down.*
@@ -71,7 +78,7 @@ AMOS. That is very clear. Thank you.
 AMOS. Was that what you wanted?
 (Assert ruling(ruled_felon).) (learn ruled_felon) (Increase temper(wray) by 1.)
 > [id pinch_carcass] [once] [if you know toll_schedule] [when not pinchFlustered(pinch) and not ruling(ruled_carcass) and not ruling(ruled_felon)] Put it to Pinch that a dead man is a carcass, by the hundredweight
-*Pinch considers this with his whole face. 'A carcass,' he says. 'Three pence the hundredweight. A carcass is a dead beast. A man is not a beast. But the board does not say beast, it says carcass, and a dead man,' and he closes his eyes, and opens them, 'is a carcass. Wat Pardoe was a big man. Call it twelve stone, with the rope. One hundredweight and a half: four pence ha'penny. Dunstan Fenner, ten stone. Joss Wilder, a boy, nine.' He writes it all down in a small exact hand. 'One and a penny farthing for the three. In coin, at the chain.' The crowd has gone very quiet. Annis Pye, at her pitch, puts down the pie she was holding.*
+*Pinch considers this with his whole face. 'A carcass,' he says. 'Three pence the hundredweight. A carcass is a dead beast. A man is not a beast. But the board does not say beast, it says carcass, and a dead man,' and he closes his eyes, and opens them, 'is a carcass. Wat Pardoe was a big man. Call it twelve stone, with the rope. One hundredweight and a half: four pence ha'penny. Dunstan Fenner, ten stone. Joss Wilder, a boy, nine. One and a penny farthing for the three. In coin, at the chain.' The crowd has gone very quiet. Annis Pye, at her pitch, puts down the pie she was holding.*
 (Assert ruling(ruled_carcass).) (learn ruled_carcass)
 > [id pinch_pilgrim] [once] [if you know toll_schedule] [when not pinchFlustered(pinch)] Put it to Pinch that Wat Pardoe is a pilgrim to Saint Wade's
 *'On his own feet,' says Pinch at once. 'It says on his own feet. A pilgrim to Saint Wade's on his own feet: free. Wat Pardoe is not,' he looks up at the rail, and down again quickly, 'on his own feet. In the relevant sense.' Somebody in the crowd laughs, and then somebody else, and it is not a kind laugh, and it is not at the dead. Pinch goes red to the ears.*
@@ -97,16 +104,26 @@ CUT. The iron hooks in the coping are empty. Three cut ends of rope hang from th
 ---
 THING wat_dead: Wat Pardoe, at limbo is scenery
 LYING. Wat Pardoe lies wrapped in his sacking, a big man, his boots showing.
+CARRIED.
 ---
 THING dunstan_dead: Dunstan Fenner, at limbo is scenery
 LYING. Dunstan Fenner lies wrapped in his sacking, his mended boots showing.
+CARRIED.
 ---
 THING joss_dead: Joss Wilder, at limbo is scenery
 LYING. Joss Wilder lies wrapped in his sacking. He was not very old.
+CARRIED.
 ---
 // Who bears a body takes it wherever they go, and goes at half pace.
 EVENT body_carried when bearing(?m, ?b) and memberOf(?m, ?c) and at(?c, ?p) and not at(?b, ?p)
 (Assert at(?b, ?p).)
+---
+// Carried, a body is not told as lying wherever the company goes by (OR-11584).
+EVENT body_taken_up when bearing(?m, ?b) and state(?b, lying)
+(Assert state(?b, carried).)
+---
+EVENT body_laid_down when state(?b, carried) and not borne(?b)
+(Assert state(?b, lying).)
 ---
 EVENT bearer_slowed when bearing(?m, ?b) and speed(?m) != 50
 (Set speed(?m) to 50.)
@@ -118,6 +135,7 @@ EVENT bearer_eased when speed(?m) == 50 and not bearing(?m, ?b) and memberOf(?m,
 PERSON gault: Sergeant Gault, at gate_leads
 Role "the riders' sergeant, a square man with a broken nose". Ancestry human. Calling warrior. Level 4.
 Peaceable. Pronouns he. Manner stoic.
+Greets "Sergeant Gault is oiling a stirrup-leather, with his back to three cut ends of rope. 'River damp,' he tells the leather. 'Rots anything. That is what I'll say to her.'" when state(rail, cut) and not releaseUnderway(wray).
 *Sergeant Gault is oiling a stirrup-leather six feet from the rail, and goes on oiling it. 'They stay where they are till the captain says,' he tells the leather. 'If it is the dead you have business with, it is her you wait for. If it is the living, mind the chain.'*
 AGAIN:
 *Sergeant Gault has moved his stool two feet to put the rail out of the corner of his eye, and sits there as if it were somebody else's idea.*
@@ -126,6 +144,7 @@ SERGEANT. Captain's not in. Nor tonight. Ask again tomorrow, and I will say the 
 PERSON riders: the lord's riders on the gate, at gate_leads
 Role "four of the lord's riders, in buff coats, with the lord's badge". Ancestry human. Calling warrior.
 Level 2. Numbers 4. Peaceable. Pronouns they.
+Greets "Four buff coats are at cards on a drum-head. None of them looks at the rail." when state(rail, cut).
 *Four buff coats have dealt a hand of cards on a drum-head under the rail. One lays down a knave and says something low, and the others laugh a little too long. None of them looks up at what hangs over the cards, and none of them would sit with his back to it.*
 AGAIN:
 *The cards are on the drum-head still, the same hand, the pot a little bigger.*
@@ -151,7 +170,8 @@ EVENT gault_back when (hour(clock) >= 22 or hour(clock) < 19) and not at(gault, 
 SITUATION leads-asleep at gate_leads
 [id leads_asleep] [if riders is at gate_leads] [when asleep(riders)] *The riders are asleep round the brazier, rolled in their cloaks with their boots to the coals, and one of them is snoring. Sergeant Gault sits against the parapet with his chin on his chest and his hand on his sword-hilt, asleep or near it.*
 [id leads_turned] [if riders is at gate_leads] [when dark() and not asleep(riders) and riderPeaceBought(riders)] *The riders sit round the brazier with their backs to the river parapet, all of them, very deliberately, eating bread and dicing, and none of them looks round.*
-[id leads_awake] [if riders is at gate_leads] [when dark() and not asleep(riders) and not riderPeaceBought(riders)] *The riders are awake round the brazier, dicing for farthings on a cloak, and every so often one of them looks along the parapet at the three.*
+[id leads_turned_day] [if riders is at gate_leads] [when not dark() and gaultTurned(gault) and riderPeaceBought(riders)] *The riders and their sergeant stand at the far parapet with their backs to the river, looking at the north road.*
+[id leads_awake] [if riders is at gate_leads] [when dark() and stillHanging() and not asleep(riders) and not riderPeaceBought(riders)] *The riders are awake round the brazier, dicing for farthings on a cloak, and every so often one of them looks along the parapet at the three.*
 ---
 EVENT gault_sleeps when smallHours() and hour(clock) >= 1 and hour(clock) < 4 and not captainCome() and at(gault, gate_leads) and not asleep(gault)
 (Assert asleep(gault).)
@@ -166,7 +186,7 @@ SERGEANT (CONT'D). Warrant.
 SERGEANT. Lord's warrant for the ringleaders of any rising against the lord's toll, to be taken and hanged where taken. We took them on the fell road with a dead lad in the back of the cart. Rising, a dead lad. That's the warrant.
 *He shrugs.*
 SERGEANT. The big one said he'd been driving. Said it twice. I don't hang a man twice.
-*He looks at the sacking, without anything in his face.*
+*He looks at the rail, without anything in his face.*
 SERGEANT. Your reeve wanted them brought in for the court. I said: warrant. He went white. Clerks do.
 > [id gault_road] [once] Ask Gault how he knew which road they'd take
 SERGEANT (CONT'D). Word came.
@@ -177,11 +197,11 @@ SERGEANT. Somebody in this town wanted it done quiet. They all want it done quie
 (learn word_came)
 ---
 // Whoever is seen at it by an awake rider is seized. The riders take prisoners.
-EVENT seen_at_rail when cutBy(?c) and perceives(riders, ?c) and not seenAtRail(?c) and not riderPeace(riders)
+EVENT seen_at_rail when cutBy(?c) and perceives(riders, ?c) and not seenAtRail(?c) and not riderPeace(riders) and not gaultTurned(gault)
 *A rider is on his feet by the brazier. 'Sergeant! Sergeant, they're at the rail!' Then they are all up, and coming.*
 (Assert seenAtRail(?c).) (Retract peaceable(riders).) (Retract peaceable(gault).) (Assert assails(riders, ?c).) (Assert ridersRoused(riders).)
 ---
-EVENT seen_bearing when bearingAny(?c) and perceives(riders, ?c) and not seenAtRail(?c) and not riderPeace(riders)
+EVENT seen_bearing when bearingAny(?c) and perceives(riders, ?c) and not seenAtRail(?c) and not riderPeace(riders) and not gaultTurned(gault)
 *Someone on the leads shouts. A rider is looking straight at you, and at what you carry.*
 (Assert seenAtRail(?c).) (Retract peaceable(riders).) (Retract peaceable(gault).) (Assert assails(riders, ?c).) (Assert ridersRoused(riders).)
 ---
@@ -201,7 +221,7 @@ EVENT dead_put_back when heldInCellar(party) and state(rail, cut) and not buried
 ---
 // ── Bridge Street ─────────────────────────────────────────────────────────────────────────────────────────────────
 SITUATION street-scene at bridge_street
-[id street_scene] [when not dark() and not visitedBefore(bridge_street)] *Bridge Street runs out over the river on the arches, three storeys of shops leaning toward each other across a lane so narrow the upper floors nearly meet: a glover, a cook-shop, a seller of spectacles, a seller of Saint Wade's badges, a tooth-drawer. Between the houses you see the river below through gaps, going by brown and fast. Halfway along, a chapel is built into the middle pier, and beyond it the drawbridge, and beyond that Overbridge and its church.*
+[id street_scene] [when not dark() and not visitedBefore(bridge_street)] *Bridge Street runs out over the river on the arches, three storeys of shops leaning toward each other across a lane so narrow the upper floors nearly meet: a glover, a cook-shop, a seller of spectacles, a tooth-drawer. Between the houses the river goes by below, brown and fast. Halfway along, a chapel is built into the middle pier, and beyond it the drawbridge, and beyond that Overbridge and its church.*
 [id street_again] [when not dark() and visitedBefore(bridge_street)] *Bridge Street on the arches: the leaning shops, the gaps with the river in them, the chapel on the middle pier.*
 [id street_night] [when dark()] *Bridge Street at night: shutters, a cat, the sound of the river much louder than by day.*
 [id hobday_outside] [when not jennetOpen(jennet) and not visitedBefore(bridge_street)] *The first house past the gatehouse is the toll-keeper's, narrow, with a shut door. Its shutters are closed in the middle of the day.*

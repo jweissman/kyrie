@@ -2886,6 +2886,8 @@
     "test/small/gone-contract.test.ts": 900,
     "test/small/gone-off.test.ts": 900,
     "test/small/plan-layout.test.ts": 1000,
-    "test/small/coordinates-out.test.ts": 1400
+    "test/small/coordinates-out.test.ts": 1400,
+    "test/small/held-then-fought.test.ts": 2300,
+    "test/small/dead-at-the-rail.test.ts": 8200
   }
 }

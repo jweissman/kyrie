@@ -70,7 +70,7 @@ Module wrayford "The Third Night" {
     Time 2 minutes.
     Resolve drop(roll, carrier).
     On success { Assert toolsHome(win). Assert winHelped(actor). Assert winClaims(win). }
-    Result "She does not touch the roll of leather at first; she wipes her hand dry on her apron, and then does. Then she unrolls it on the table among the children and counts the chisels with one finger, all six, and rolls it up again, and puts it on the high shelf where Kester cannot reach. She does not thank you. She says, 'When they bring him down. Dunstan. I want him in the Acre by the church door, where his mother is,' as if it were a thing you had already agreed between you.".
+    Result "She does not touch the roll of leather at first; she wipes her hand dry on her apron, and then does. Then she unrolls it on the table among the children and counts the chisels with one finger, all six, and rolls it up again. She does not thank you. She says, 'When they bring him down. Dunstan. I want him in the Acre by the church door, where his mother is,' as if it were a thing you had already agreed between you.".
   }
   // A widow's claim, said aloud: Northgate hears it, and is the angrier and the quieter for it.
   Relation winClaimTold(group).

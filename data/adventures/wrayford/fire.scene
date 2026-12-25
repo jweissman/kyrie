@@ -48,7 +48,7 @@ EVENT board_sinks when fireHour() and kitTurned(kit) and not boardSunk(wray) and
 (Assert boardSunk(wray).) (Increase temper(wray) by 2.)
 ---
 EVENT board_told when boardSunk(wray) and inWrayford() and hour(clock) >= 6 and not spread(board_fact)
-*All Wrayford is laughing by breakfast. In the night somebody unbolted the Company's new toll-board from beside the booth, all eight feet of it, freshly painted, and carried it down Bridge End and threw it in the Wray, for the second time in a week, and the sergeant and two riders sat in the dark of the counting-house all night waiting for a fire that never came. Amos Pinch stood at the booth this morning and ruled from memory, and got the price of a beast wrong, and the drovers cheered him.*
+*All Wrayford is laughing by breakfast. In the night somebody unbolted the Company's new toll-board from beside the booth, and carried it down Bridge End and threw it in the Wray, for the second time in a week, and the sergeant and two riders sat in the dark of the counting-house all night waiting for a fire that never came. Amos Pinch stood at the booth this morning and ruled from memory, and got the price of a beast wrong, and the drovers cheered him.*
 (Assert spread(board_fact).)
 ---
 EVENT ambush_stands_down when dayN(wray) >= 3 and ambushLaid(wray) and not fireTried(wray) and not fireFought(wray)

@@ -21,7 +21,7 @@ Module wrayford "The Third Night" {
       and (carries(actor, daybook) or pinchExposed(wray)) and not captainPinch(actor).
     Time 1.
     On success { Assert captainPinch(actor). Increase captainView(sefton) by 2. Assert pinchExposed(wray). }
-    Result "You tell her about the flask in the ash, and the shirt, and the day-book, and what is in it, and when you have finished she turns, slowly, to look down the table at Alderman Gidley, who has gone the colour of the swan. 'So the carters broke a chain,' she says, 'and threw your board in the river, and your collector burned your toll-house to hide that he was robbing you.' She puts her bread down. 'That is not a rising, Alderman. That is a riot, and a thief.' Nobody at the table says anything at all.".
+    Result "You tell her about the flask in the ash, and the shirt, and the day-book, and when you have finished she turns, slowly, to look down the table at Alderman Gidley, who has gone the colour of the swan. 'So the carters broke a chain,' she says, 'and threw your board in the river, and your collector burned your toll-house to hide that he was robbing you.' She puts her bread down. 'That is not a rising, Alderman. That is a riot, and a thief.'".
   }
   Action tell_captain_funeral "Tell the captain that Wrayford will bury its dead, not burn" at guild_hall before sefton {
     Requires not captainFuneral(actor)
