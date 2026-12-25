@@ -19,6 +19,13 @@ class Source {
   static module(body: string) {
     return ModuleParser.parse(`Module t "Test" {${this.vocabulary}\n${body}\n  Goal false.\n}`);
   }
+  // What is said of a Place written with these words after its kind, or that it is read. (The word at is written @, so
+  // that scripts/coordinates-out.ts leaves the refused form here as it is.)
+  static said(where: string): string {
+    const words = where.replace('@', 'at');
+    try { ModuleParser.parse(`Module t "T" {\n  Place hall "the hall" is room ${words}.\n  Goal false.\n}`); return 'read'; }
+    catch (error) { return (error as Error).message; }
+  }
   static facts(body: string) {
     const m = this.module(body);
     return new World(m).apply(m.initial).describe();
@@ -69,7 +76,7 @@ describe('first-class world declarations, scenery, round trips and events', () =
   });
   it('survives the bundle write-and-reparse round trip with the same facts, rules and claims', () => {
     const m = Source.module(`
-  Place a "A" is room at 1, 2. Place b "B" is room. Passage door "the door" between a and b.
+  Place a "A" is room outdoors 1 down. Place b "B" is room. Passage door "the door" between a and b running east.
   Thing gate "the gate" on door { State shut blocking "Shut.". State open "Open.". Change lift "Lift {self}" from shut to open. }
   Entity wat: group "Wat".
   Event noise beside door when state(gate, open) "The gate creaks.", "Run!" said by wat then { Assert at(gate, b). }
@@ -79,7 +86,16 @@ describe('first-class world declarations, scenery, round trips and events', () =
     expect(again.rules).toEqual(m.rules);
     expect(again.observations).toEqual(m.observations);
     expect(again.objectives).toEqual(m.objectives);
-    expect(again.entities.find(e => e.id === 'a')?.space?.grid).toEqual([1, 2]);
+    expect(again.entities.find(e => e.id === 'a')?.space).toEqual({ kind: 'room', shelter: 'outdoors', depth: 1 });
+    expect(again.entities.find(e => e.id === 'door')?.runs).toBe('east');
+  });
+  // The owner, on the bible's example (DR-426; OR-9202): "I thought we got rid of those and it was all topology."
+  it('refuses a Place that says where on the map it is, where it says it, and says what to write instead', () => {
+    expect(Source.said('@ 2, 1 indoors')).toBe('Line 2, col 33: Place hall says where it is on the map (at 2, 1): leave that '
+      + 'out. Say what it is within, which ways join it to the places about it and how deep it lies; the map is worked '
+      + 'out from those');
+    expect(Source.said('@ -1, 0')).toStartWith('Line 2, col 33: ');
+    expect(Source.said('indoors')).toBe('read');
   });
   it('an event fires once, when its condition first holds', () => {
     const m = Source.module(`

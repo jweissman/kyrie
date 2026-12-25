@@ -118,10 +118,8 @@ function situationEdges(module: Module): { from: string; to: string; by: string[
 }
 
 describe('Gamma dramaturgy and semantic reconstruction', () => {
-  it('coordinates three independent trials into one causal road without local coordinates', async () => {
+  it('coordinates three independent trials into one causal road', async () => {
     const t = await start(epic);
-    expect(t.campaign.module.entities.filter(entity => entity.type === 'place' && entity.id.startsWith('t__'))
-      .every(entity => entity.space?.grid === undefined)).toBe(true);
     const records = t.campaign.module.semantic!.filter(record => record.kind === 'situation');
     expect(records.map(record => record.name).sort()).toEqual(['archive_trial', 'campaign', 'release_trial', 'storm']);
     expect(Situations.lint(t.campaign.module)).toEqual([]);

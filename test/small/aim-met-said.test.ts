@@ -59,7 +59,7 @@ describe('an aim met', () => {
   it('is followed on into no other in the town, where its word to an adventure is held', async () => {
     const led = (within: string) => `Module region "the country" {
       Place streamhold "Streamhold" is settlement at 2, 0.
-      ${shaft.replace('is room at 0, 0 outdoors', `is room${within} at 0, 0 outdoors`)}
+      ${shaft.replace('the shaft" is room', `the shaft" is room${within}`)}
       Objective gate_lull_lead_asking when true toward lane "Ask on {lane} about the Lull.".
     }`;
     const after = async (within: string) => {

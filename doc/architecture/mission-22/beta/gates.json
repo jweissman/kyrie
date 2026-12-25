@@ -144,7 +144,7 @@
    "test": "models a sky ferry as real participation, stakes, narrow moves and withdrawal",
    "waits": ["OR-173"] },
   { "name": "Three independent trials lead through one road", "spec": "test/small/gamma-dramaturgy.test.ts",
-   "test": "coordinates three independent trials into one causal road without local coordinates",
+   "test": "coordinates three independent trials into one causal road",
    "waits": ["OR-2220"] },
   { "name": "A Situation masquerades as a campaign", "spec": "test/small/gamma-dramaturgy.test.ts",
    "test": "retains situation predicates but not a cross-situation causal declaration",

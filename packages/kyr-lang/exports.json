@@ -1,5 +1,5 @@
 {
- "version": "0.13.4",
+ "version": "0.14.0",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -220,7 +220,7 @@
   "PhraseFilled": "interface { needs?, parts, statements }",
   "PhraseHole": "interface { name, type }",
   "PhraseMatch": "interface { phrase, words }",
-  "PlaceDefinition": "interface { depth?, grid?, kind, parent?, shelter? }",
+  "PlaceDefinition": "interface { depth?, kind, parent?, shelter? }",
   "PlaceKind": "type 'plane' | 'region' | 'settlement' | 'wilderness' | 'site' | 'building' | 'level' | 'room'",
   "PlainCopy": "class { static of }",
   "Plan": "interface { binding, changes, events, means?, phases }",

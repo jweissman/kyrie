@@ -29,9 +29,18 @@ export class CoordinatesOut {
     }
     return { text: out.join('') + text.slice(from), gone };
   }
+  // A piece of a Place a spec finds and writes again ('is room at 0, 0 outdoors', 'at 1, 0 indoors').
+  private static readonly piece = new RegExp('(\\b(?:region|settlement|site|level|building|room|wilderness)'
+    + '(?: within (?:\\w+|\\$\\{[^}]*\\})|\\$\\{\\w+\\})?) at -?\\d+, -?\\d+(?! and )'
+    + '|\\bat -?\\d+, -?\\d+ (?=(?:out|in)doors|underground|elsewhere)', 'g');
+  static pieces(text: string): { text: string; gone: number } {
+    let gone = 0;
+    return { text: text.replace(this.piece, (_all, kept: string | undefined) => { gone++; return kept ?? ''; }), gone };
+  }
   // Places that still say one, in words this cannot read (pieces of a string joined with a plus).
   static left(text: string): string[] {
-    const said = /\bPlace\s[^\n]*?\bis\s[^\n.]*?\bat\s+(?:-?\d+|\{\w+\}|\$\{[^}]*\})\s*,\s*(?:-?\d+|\{|\$\{)[^\n]*/g;
+    const cell = '(?:-?\\d+|\\{\\w+\\}|\\$\\{[^}]*\\})';
+    const said = new RegExp(`\\bPlace\\s+\\S+\\s+["\\\\{$][^\\n]*?\\bis\\s[^\\n.]*?\\bat\\s+${cell}\\s*,\\s*${cell}[^\\n]*`, 'g');
     return [...text.matchAll(said)].map(m => m[0]);
   }
   // From the space before `at` to after its second number, in the Place whose words begin here.
@@ -48,6 +57,8 @@ export class CoordinatesOut {
     const said = this.word(text, this.past(text, at), 'at');
     const x = said === undefined ? said : this.word(text, this.past(text, said), 'number');
     const comma = x === undefined ? x : this.word(text, this.past(text, x), ',');
+    // (One hole or one value may hold the whole of it: nothing else of a Place is said to be `at` something.)
+    if (comma === undefined && x !== undefined && /[{$]/.test(text[this.past(text, said!)]!)) { return [at, x]; }
     const y = comma === undefined ? comma : this.word(text, this.past(text, comma), 'number');
     return y === undefined ? undefined : [at, y];
   }
@@ -93,11 +104,15 @@ export class CoordinatesOut {
         && !/(^|\/)(node_modules|out)\//.test(f)).map(f => join(path, f)).filter(f => f !== import.meta.path);
     });
   }
+  private static read(file: string, was: string): { text: string; gone: number } {
+    const whole = this.of(was), pieces = /\.tsx?$/.test(file) ? this.pieces(whole.text) : { text: whole.text, gone: 0 };
+    return { text: pieces.text, gone: whole.gone + pieces.gone };
+  }
   static main(args: readonly string[]): number {
     const write = args.includes('--write'), paths = args.filter(a => !a.startsWith('--'));
     let gone = 0, files = 0, left = 0;
     for (const file of this.files(paths.length ? paths : this.where)) {
-      const was = readFileSync(file, 'utf8'), now = this.of(was), odd = this.left(now.text), name = relative(this.root, file);
+      const was = readFileSync(file, 'utf8'), now = this.read(file, was), odd = this.left(now.text), name = relative(this.root, file);
       if (now.gone) {
         gone += now.gone; files++;
         if (write) { writeFileSync(file, now.text); } else { console.log(`${String(now.gone).padStart(5)}  ${name}`); }

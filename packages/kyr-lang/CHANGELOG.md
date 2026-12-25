@@ -3,6 +3,7 @@
 One line for each version of the package's public surface (exports.json, held by test/public-exports), newest first. A
 minor version took something away or changed it; a patch only added.
 
+- 0.14.0: a Place says nowhere where on a map it is: `at x, y` is refused, at its line, saying what to write instead (what the place is within, its ways, its depth), and `PlaceDefinition.grid` and the `grid` of `ModuleSource.place` are gone; `scripts/coordinates-out.ts` takes them out of what was written with them.
 - 0.13.4: a way may say which side its far end lies on, for the drawing of a map alone (`Passage … between the_clear and field_north running north`, an `Entity …: passage` the same; `Entity.runs`, `PassageSpec.runs`): one of the eight sides, and nothing of play reads it.
 - 0.13.3: whether a part of a condition asks anything of one thing given, at its first place, is read of the condition itself, however the part is filed (`KeyedReads.asks`).
 - 0.13.2: an act's changes are written by the `?variables` its `Requires` finds, as a rule's are by its `when` (`Requires at(nan, ?p).` and `Retract at(nan, ?p).`, which had told the act's words and changed nothing); an act whose `Requires` finds more than one answer to one it writes by is not offered, and says which (`ActFinds`, `Unclear`, `Operator.found`, `TransitionTrace.unclear`).

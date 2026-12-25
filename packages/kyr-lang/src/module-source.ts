@@ -137,14 +137,13 @@ export class ModuleSource {
     return ModuleSource.field({ field: 'entity', value: { id, type, name } },
       `  Entity ${id}: ${type} ${JSON.stringify(name)}.`, provenance);
   }
-  // `Place <id> "<name>" is <kind>[ within <parent>][ at <x>, <y>].`, made as the field its line is (a town's rooms,
+  // `Place <id> "<name>" is <kind>[ within <parent>].`, made as the field its line is (a town's rooms,
   // a country's own place: OR-8067).
-  static place(provenance: Provenance, p: { id: string; name: string; kind: string; parent?: string;
-    grid?: readonly number[] }): string {
-    const space = { kind: p.kind, ...p.parent ? { parent: p.parent } : {}, ...p.grid ? { grid: [...p.grid] } : {} };
+  static place(provenance: Provenance, p: { id: string; name: string; kind: string; parent?: string }): string {
+    const space = { kind: p.kind, ...p.parent ? { parent: p.parent } : {} };
     return ModuleSource.field({ field: 'place', value: { id: p.id, name: p.name, type: 'place', space } as Entity },
-      `  Place ${p.id} ${JSON.stringify(p.name)} is ${p.kind}${p.parent ? ` within ${p.parent}` : ''}`
-      + `${p.grid ? ` at ${p.grid.join(', ')}` : ''}.`, provenance);
+      `  Place ${p.id} ${JSON.stringify(p.name)} is ${p.kind}${p.parent ? ` within ${p.parent}` : ''}.`,
+    provenance);
   }
   // `Passage <id> "<name>" is <kind> between <a> and <b>.`, made as the parser's field for its line (a door).
   static door(provenance: Provenance, d: { id: string; name: string; kind: string; sides: [string, string] }): string {

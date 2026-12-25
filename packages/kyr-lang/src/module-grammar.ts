@@ -97,9 +97,9 @@ export class ModuleGrammar {
   }
   static Place(_p: Node, id: Node, name: Node, _is: Node, kind: Node, parent: Node, grid: Node, shelter: Node,
     depth: Node, alias: Node, _dot: Node): Field {
+    if (grid.children.length) { ModuleGrammar.located(grid.children[0]!, () => ModuleGrammar.placed(id, grid)); }
     const space = { kind: kind.sourceString,
       ...(parent.children.length ? { parent: ModuleGrammar.ast(parent.children[0]!) } : {}),
-      ...(grid.children.length ? { grid: ModuleGrammar.ast(grid.children[0]!) } : {}),
       ...(shelter.children.length ? { shelter: ModuleGrammar.ast(shelter.children[0]!) } : {}),
       ...(depth.children.length ? { depth: ModuleGrammar.ast(depth.children[0]!) } : {}) };
     return { field: 'place', value: { id: id.sourceString, name: ModuleGrammar.ast(name), type: 'place', space,
@@ -111,7 +111,11 @@ export class ModuleGrammar {
   }
   static PlaceParent(_within: Node, parent: Node): string { return parent.sourceString; }
   static PlaceDepth(n: Node, _down: Node): number { return Number(n.sourceString); }
-  static PlaceGrid(_at: Node, x: Node, _c: Node, y: Node): number[] { return [x, y].map(n => Number(n.sourceString)); }
+  // Where a place is on the map is worked out, and never written (DR-426).
+  private static placed(id: Node, grid: Node): never {
+    throw new Error(`Place ${id.sourceString} says where it is on the map (${grid.sourceString}): leave that out. Say what it `
+      + 'is within, which ways join it to the places about it and how deep it lies; the map is worked out from those');
+  }
   static Passage(_p: Node, id: Node, name: Node, kind: Node, _between: Node, a: Node, _and: Node, b: Node, parts: Node,
     _dot: Node): Field {
     const spec: PassageSpec = { id: id.sourceString, name: ModuleGrammar.ast(name) as string,

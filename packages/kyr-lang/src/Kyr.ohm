@@ -9,7 +9,8 @@ Kyr <: KyrEffect {
   PlaceShelter = "outdoors" | "indoors" | "underground" | "elsewhere"
   PlaceDepth = integer "down"
   PlaceParent = "within" ident
-  PlaceGrid = "at" integer "," integer
+  // No Place says where on a map it is: read so as to be refused, saying what to write instead (ModuleGrammar.Place).
+  PlaceGrid = "at" "-"? integer "," "-"? integer
   PlaceAlias = "seen" "as" string "until" ident
   Company = "Company" ident string "of" integer CompanyMost? "at" ident "."
   // Of as many as are chosen for it, from the first to the second (LUL-09).

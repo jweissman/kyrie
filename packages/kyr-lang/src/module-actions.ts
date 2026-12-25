@@ -21,7 +21,7 @@ export class ModuleActions {
   }
   private static first(M: typeof ModuleGrammar): ohm.ActionDict<unknown> {
     return {
-      Place: M.Place, PlaceParent: M.PlaceParent, PlaceGrid: M.PlaceGrid,
+      Place: M.Place, PlaceParent: M.PlaceParent,
       PlaceAlias: M.PlaceAlias, PlaceShelter: M.text, PlaceDepth: M.PlaceDepth,
       ObservationAspect: M.Second, ItemPlace_at: ObjectParser.At, WonderPart: ObjectParser.WonderPart,
       ObservationBy: M.Third, ObservationInstead: M.Third, TopicAnswering: M.Second,

@@ -2885,6 +2885,7 @@
     "test/small/four-seats.test.ts": 700,
     "test/small/gone-contract.test.ts": 900,
     "test/small/gone-off.test.ts": 900,
-    "test/small/plan-layout.test.ts": 1000
+    "test/small/plan-layout.test.ts": 1000,
+    "test/small/coordinates-out.test.ts": 1400
   }
 }
