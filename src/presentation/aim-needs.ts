@@ -1,3 +1,4 @@
+import { AimAgain } from './aim-again';
 import { AimAnswer, type Answer } from './aim-answer';
 import { AimCare } from './aim-care';
 import type { AimCase } from './aim-case';
@@ -43,6 +44,8 @@ export class AimNeeds {
     return AimGrown.rested(CompanyLodging.earned(c.campaign), c.screen,
       () => CompanyLodging.setting(c.campaign, c.here, c.lead.next), c.at);
   }
+  // An aim set aside while it waited, and waiting no longer, taken up again first (AimAgain).
+  static again(c: AimCase): Answer | undefined { return AimAgain.led(c); }
   // Help at hand leads first, as the world has it (AimAside.help, the lead's ruling on OR-8741: Outmatched, or a
   // keeper met with someone to go along, a way from here or at a known journey's end). The aim's next step is then the
   // help: the way to whoever would go along, or the talk with them, drawn in the aim's gold, and said (the owner's

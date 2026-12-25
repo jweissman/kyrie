@@ -247,6 +247,18 @@ export class Knowing {
     const routed = !!owner && w.relates('routed') && w.test(ModuleWriter.call('routed', owner));
     return owner && !routed ? ObservationText.label(w, owner) : undefined;
   }
+  // Where the company was told somebody is to be found, by a fact it knows and that still holds (tellsWhere): Thea "at
+  // the inn at Streamhold, looking for work", known from a life's first page, and nothing had led to her (OR-11544).
+  static toldAt(campaign: CampaignView, who: string): string | undefined {
+    return this.tellings.of(campaign.world, campaign.playerActor ?? 'party').get(who);
+  }
+  private static readonly tellings = new PresenterNode<string, Map<string, string>>('told where',
+    { read: Knowing.tellsWhere });
+  private static tellsWhere(this: void, w: World, actor: string): Map<string, string> {
+    return new Map(DeclaredReads.optional(w, 'tellsWhere').filter(({ args: [fact] }) =>
+      w.test(ModuleWriter.call('knows', actor, fact!)) && !w.test(ModuleWriter.call('stale', fact!)))
+      .map(r => [r.args[1]!, r.args[2]!]));
+  }
   static postedLeads(campaign: CampaignView): readonly string[] {
     return this.posts.of(campaign.world, campaign.playerActor ?? 'party');
   }

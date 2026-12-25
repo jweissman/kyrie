@@ -18,7 +18,8 @@ export class AimOrder {
   static readonly rules: readonly AimRule[] = [
     // What the company needs first: a threat here, one of it down, a rest, help, light, a toll. Or all there is to do
     // here is to end it, one way or another.
-    ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'grown', 'help', 'aside', 'light', 'met', 'waits'),
+    // The company sound, an aim set aside that waits on it no longer, before the needs of the one taken up meanwhile.
+    ...this.of(AimNeeds, 'threat', 'down', 'weary', 'hurt', 'grown', 'again', 'help', 'aside', 'light', 'met', 'waits'),
     ...this.of(AimLed, 'forked'),
     // What stands in its way.
     ...this.of(AimBarred, 'guard', 'shut', 'spent', 'far'), ...this.of(AimNeeds, 'unmet'),
