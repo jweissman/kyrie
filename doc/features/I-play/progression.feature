@@ -34,9 +34,9 @@ Feature: Levels and growth
     Sources: OR-8123
 
   Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
-    Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
-    Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:
-      it.todo)
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked
 
   @OR-1246 @P2 @requirement
   Scenario: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…

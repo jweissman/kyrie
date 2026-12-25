@@ -10,8 +10,9 @@ Feature: Looking, searching and reading a place
     Test: says it found nothing where nothing is put away, and tells what it finds where something is
 
   Scenario: a second look or search at a place gives something its first look did not
-    Wanted: a second look or search at a place gives something its first look did not
-    Toward: test/features/world/exploration.pin.test.ts (World › Locations that reward reading: it.todo)
+    Spec: test/objects.test.ts
+    In: things hidden until found
+    Test: keeps the alcove and what is in it out of reach until the study is searched
 
   Scenario: every layer (world, country, region, hex, building) has its icon, shown where it is named
     Wanted: every layer (world, country, region, hex, building) has its icon, shown where it is named
