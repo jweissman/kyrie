@@ -19,7 +19,8 @@ import { SpellResolution } from './srd-spell-resolution';
 // concordance names; unassessed until one does).
 export type Verdict = 'exact' | 'converted' | 'differs' | 'n/a';
 export interface SrdSpell {
-  name: string; school: string; descriptors: string[]; levels: Record<string, number>; range: string; targets: string;
+  name: string; school: string; subschool?: string;
+  descriptors: string[]; levels: Record<string, number>; range: string; targets: string;
   duration: string; save: string; sr: string; attack?: string;
   damage?: { dice: string; per?: string; max?: string; type: string; plus?: string };
   heal?: { dice: string; plus?: string; max?: string };

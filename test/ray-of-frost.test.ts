@@ -22,7 +22,7 @@ const battle = (seed: string) => {
 const cold = (events: CombatEvent[]) => events.flatMap(e => e.type === 'damage' && e.damageType === 'cold' ? [e] : []);
 describe('Ray of Frost, by the SRD\'s numbers', () => {
   it('is an evocation cantrip every evoker knows, which spell resistance answers', () => {
-    expect(ray.spell).toEqual({ tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
+    expect(ray.spell).toEqual({ subschool: 'frost', tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
     expect(Creation.spellbook('arcane', 0, 'evocation')).toContain('ray_of_frost');
   });
   it('is a ranged touch for 1d3 cold, spending nothing, and freezes no one', () => {
@@ -45,7 +45,7 @@ describe('Ray of Frost, by the SRD\'s numbers', () => {
 describe('Polar Ray', () => {
   it('strikes by ranged touch for one cold die per caster level up to twenty-five, without a save', () => {
     const spell = Content.abilities.find(a => a.id === 'polar_ray')!;
-    expect(spell.spell).toEqual({ tradition: 'arcane', level: 8, school: 'evocation', resistance: true });
+    expect(spell.spell).toEqual({ subschool: 'frost', tradition: 'arcane', level: 8, school: 'evocation', resistance: true });
     expect(spell.effects[0]).toMatchObject({ amount: { expression: 'roll(cappedLevel(25), 6)' }, triggers: false });
     for (const level of [15, 25, 30]) {
       const mage = { ...hardy(c.character('mage', 'mage', 'fighters')), level, abilities: [spell.id],

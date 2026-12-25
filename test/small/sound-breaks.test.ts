@@ -36,8 +36,8 @@ const company = async (classId: string, spell?: string, kyr = vault) => {
   // A while waited: the world's rules have read what the company can cast.
   return t.perform('wait');
 };
-const sonic = ['bell_of_brass', 'break_the_looking_glass', 'glass_chime', 'judgment_of_the_peaks', 'shatter',
-  'sound_burst', 'sound_lance', 'the_iron_choir', 'thunderclap', 'thunderstorm', 'whistle_down_the_king'];
+const sonic = ['bell_of_brass', 'break_the_looking_glass', 'glass_chime', 'greater_shout', 'judgment_of_the_peaks',
+  'shatter', 'shout', 'sound_burst', 'sound_lance', 'the_iron_choir', 'thunderclap', 'thunderstorm', 'whistle_down_the_king'];
 describe('sound breaks what is brittle', () => {
   it('offers every sonic spell of the catalog at a thing that suits the try, by one rule', async () => {
     const t = await company('warrior');
@@ -107,7 +107,7 @@ describe('Shatter', () => {
     const t = await company('mage', 'shatter', site('bone').kyr);
     const shatter = Content.abilities.find(a => a.id === 'shatter')!;
     expect([shatter.spell, shatter.effects.map(e => e.kind)]).toEqual([
-      { tradition: 'arcane', level: 2, school: 'evocation' }, ['try']]);
+      { subschool: 'sound', tradition: 'arcane', level: 2, school: 'evocation' }, ['try']]);
     expect(cast(t, 'shatter')).toEqual(['loose_at(t__member_party_1,shatter,t__room_brittle)']);
     await t.perform(cast(t, 'shatter')[0]!);
     expect(t.world.one('state', 't__room_brittle')).toBe('t__broken');

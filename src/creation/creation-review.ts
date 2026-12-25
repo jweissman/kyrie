@@ -23,7 +23,7 @@ export interface Reviewed { step: CreationStepId; head: string; name: string; fi
 export class CreationReview {
   // Each consequential step, and the words of the row that takes what is read there.
   static readonly takes: Partial<Record<CreationStepId, string>> = { you: 'Be born of this people',
-    sign: 'Be born under these stars', standing: 'Be born to this', calling: 'Take up this calling', specialty: 'Follow this way',
+    sign: 'Be born under these stars', standing: 'Be born to this', calling: 'Take up this calling', specialty: 'Follow this way', minor: 'Study this art',
     before: 'Have lived this life', trade: 'Have followed this trade', perk: 'Take this to heart', card: 'Keep this card',
     instead: 'Learn this instead', name: 'Be called this' };
   static press(id: CreationStepId): Press | undefined {
@@ -46,7 +46,7 @@ export class CreationReview {
   // What each step is called in the review.
   static readonly heads: Record<CreationStepId, string> = { you: 'Ancestry', presenting: 'Presents', sign: 'Born under',
     standing: 'Standing',
-    calling: 'Calling', specialty: 'Way', learn: 'First spells',
+    calling: 'Calling', specialty: 'Way', minor: 'Way', learn: 'First spells',
     instead: 'First spells', before: 'Before this', trade: 'Trade',
     perk: 'Perk', card: 'Carries', name: 'Name' };
   static review(steps: CreationStep[], name?: string): Reviewed[] {

@@ -43,6 +43,41 @@ export class SheetClasses {
     if (!await SheetClasses.calling(page)) { cam.broken = true; return; }
     await SheetClasses.attend(cam, page, render);
   }
+  // The two school pages need their own views, including the reading beside the chosen course.
+  static async schools(run: SheetRun): Promise<void> {
+    const { page, driver } = await MonoBrowser.page(run.browser, run.size, { site: run.site,
+      query: '?world=s0&render=painted', reduced: run.reduced });
+    const cam = SheetWalks.camera(run, page, 'schools', driver);
+    try {
+      await cam.step('major', 'The mage’s schools', async () => {
+        await page.locator('[data-option]').first().waitFor();
+        for (let n = 0; n < 6 && !await SheetClasses.calling(page); n++) {
+          if (await SheetClasses.row(page, 'hero').isVisible()) {
+            await MonoDriver.enter(page, '[data-option="hero"]');
+            await page.waitForTimeout(950);
+          } else { await SheetClasses.on(page); }
+        }
+        await SheetClasses.find(page, 'mage');
+        await MonoDriver.enter(page, '[data-option="mage"]');
+        await SheetClasses.find(page, 'minor_schools');
+        await SheetClasses.row(page, 'minor_schools').click();
+        await page.waitForTimeout(550);
+      });
+      await cam.step('minor', 'A first course in light', async () => {
+        await MonoDriver.enter(page, '[data-option="minor_schools"]');
+        await SheetClasses.find(page, 'illuminationist');
+        await SheetClasses.row(page, 'illuminationist').click();
+        await page.waitForTimeout(550);
+      });
+    } finally { await page.close(); }
+  }
+  private static async find(page: Page, id: string) {
+    await page.waitForTimeout(850);
+    for (let i = 0; i < 5 && !await SheetClasses.row(page, id).isVisible(); i++) {
+      await page.locator('[data-option="more"], [data-action="more"]').first().click({ timeout: 2500 });
+      await page.waitForTimeout(450);
+    }
+  }
   private static calling(page: Page): Promise<boolean> {
     return page.evaluate(() => !!document.querySelector('[data-option="warrior"], [data-row="warrior"]'));
   }

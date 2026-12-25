@@ -481,7 +481,11 @@
   "summon_monster_ix_divine": "summon-monster-ix",
   "hold_monster_law": "hold-monster",
   "resistance_divine": "resistance",
-  "light_divine": "light"
+  "light_divine": "light",
+  "dimension_door": "dimension-door",
+  "daylight_arcane": "daylight",
+  "shout": "shout",
+  "greater_shout": "shout-greater"
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
@@ -576,6 +580,10 @@
   "hold_person_mass": "test/spell-studies.test.ts",
   "phantasmal_killer": "test/spell-studies.test.ts",
   "shapechange": "test/spell-studies.test.ts",
+  "daylight_arcane": "test/spell-studies.test.ts",
+  "dimension_door": "test/spell-studies.test.ts",
+  "greater_shout": "test/spell-studies.test.ts",
+  "shout": "test/spell-studies.test.ts",
   "spellturning": "test/spell-studies.test.ts",
   "summon_monster": "test/spell-studies.test.ts",
   "summon_monster_divine": "test/spell-studies.test.ts",

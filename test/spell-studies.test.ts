@@ -30,13 +30,46 @@ const trial = (mage: Fighter, enemies: Fighter[], seed = 'hall') => {
   return { cast, context };
 };
 
+describe('the lessons of the minor schools', () => {
+  it('takes a single step out of a snare, lights an ally and opens a way out for the company', () => {
+    const mage = adept(['short_step', 'daylight_arcane', 'dimension_door']), friend = { ...adept([]), id: 'friend' };
+    const { context, cast } = trial(mage, [friend, foe()]);
+    Effects.apply({ kind: 'apply', target: 'self', status: 'entangled', duration: 3 }, mage, 0, context);
+    expect(mage.statuses.some(s => s.id === 'entangled')).toBe(true);
+    cast('short_step');
+    expect(mage.statuses.some(s => s.id === 'entangled')).toBe(false);
+    expect(mage.statuses.find(s => s.id === 'displaced')?.remaining).toBe(1);
+    expect(context.retreat).toBe(false);
+    cast('daylight_arcane', 'friend');
+    expect(friend.statuses.find(s => s.id === 'lit')?.remaining).toBe(17);
+    cast('dimension_door');
+    expect(context.retreat).toBe(true);
+  });
+  it('saves against a shout once for damage, deafness and stun', () => {
+    const hear = (id: string, constitution: number) => {
+      const listener = foe('foe', 1, constitution);
+      trial(adept([id]), [listener]).cast(id, 'foe');
+      return { harm: 300 - listener.hp, deaf: listener.statuses.find(s => s.id === 'deafened')?.remaining ?? 0,
+        stunned: listener.statuses.some(s => s.id === 'stun') };
+    };
+    for (const spell of ['shout', 'greater_shout']) {
+      const full = hear(spell, 1), saved = hear(spell, 100), greater = spell === 'greater_shout';
+      expect(full.harm).toBeGreaterThan(0);
+      expect(full.deaf).toBeGreaterThan(0);
+      expect(full.stunned).toBe(greater);
+      expect(saved).toEqual({ harm: Math.floor(full.harm / 2), deaf: greater ? Math.floor(full.deaf / 2) : 0,
+        stunned: false });
+    }
+  });
+});
+
 describe('specialist studies', () => {
   it('teaches three playable source spells per rank in every school and domain', () => {
     const seen = new Set<string>();
     for (const calling of ['mage', 'cleric']) {
       for (const way of Canon.classes[calling]!.specializations!) {
         const access = Canon.traits[way]!.spellAccess!, key = access.school ?? access.domain!;
-        if (key === 'all') { continue; }
+        if (access.subschool || key === 'all') { continue; }
         const tiers = studies[key as keyof typeof studies];
         expect(tiers, way).toHaveLength(10);
         seen.add(key);

@@ -23,7 +23,7 @@ const fire = (amount: number, statuses: string[]) => Defenses.mitigate({ amount,
   ModifierSet.sum(statuses.map(s => Canon.conditions[s]!.modifiers ?? {}))).amount;
 describe('Resist Energy against fire, by the SRD\'s resolution', () => {
   it('is a second-level abjuration of Life, on the caster or one ally, for ten minutes a level', () => {
-    expect(resist.spell).toEqual({ tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
+    expect(resist.spell).toEqual({ subschool: 'warding', tradition: 'divine', level: 2, domain: 'life', school: 'abjuration' });
     expect(resist.effects).toEqual([{ kind: 'apply', status: 'fire_resistant',
       duration: { kind: 'deem', expression: '100 * #castingLevel' }, target: 'ally' }]);
   });

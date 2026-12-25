@@ -1,3 +1,4 @@
+import { SpellSelection } from './spell-selection';
 import { RuleConstants, type AdvancementTable } from '../ports/rule-constants';
 import type { ItemCatalog } from '../item-catalog';
 import { Traits } from '../ports/traits';
@@ -139,7 +140,8 @@ export class Advancement {
     // Put the three studies of each rank first. A specialist can spend a lesson on a borrowed cantrip.
     return Array.from({ length: reach + 1 }, (_, level) => {
       const list = Creation.spellbook(tradition, level);
-      const studies = Abilities.study(school ?? domain, level).filter(id => list.includes(id));
+      const studies = spec.spellAccess!.subschool ? SpellSelection.focused(spec.spellAccess!, level, list)
+        : Abilities.study(school ?? domain, level).filter(id => list.includes(id));
       return [...studies, ...(level ? list.filter(id => !studies.includes(id)) : [])];
     }).flat().filter(id => !known.has(id));
   }

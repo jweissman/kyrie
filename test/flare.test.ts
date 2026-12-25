@@ -25,7 +25,7 @@ describe('Conflict › Fights that cost', () => {
   it('casts the SRD Flare cantrip to dazzle for a minute, one less sure to hit, then end', () => {
     expect(Canon.conditions.dazzled).toMatchObject({ modifiers: { toHit: -1 }, lifetime: 'encounter' });
     expect(SpellSelection.plan(Canon.traits.evoker!).cantrips).toContain('flare');
-    expect(flare.spell).toEqual({ tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
+    expect(flare.spell).toEqual({ subschool: 'light', tradition: 'arcane', level: 0, school: 'evocation', resistance: true });
     const effect = flare.effects[0];
     expect(effect).toMatchObject({ kind: 'apply', status: 'dazzled', duration: 10, target: 'enemy',
       save: { kind: 'fortitude' } });

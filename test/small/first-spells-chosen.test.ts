@@ -43,7 +43,7 @@ describe('a caster\'s first spells', () => {
       const strikes = first.some(id => FirstHand.serves(id).includes('attack')), arts = first.some(id => school.includes(id));
       return strikes && arts && has.size === FirstHand.uses.length ? [] : [`${way}: ${first.join(', ')}`];
     });
-    expect([ways.length, lacking]).toEqual([26, []]);
+    expect([ways.length, lacking]).toEqual([32, []]);
   });
 
   it('are no step of the making: a mage and a cleric go from their way to setting out', () => {

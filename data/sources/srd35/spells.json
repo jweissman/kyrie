@@ -9,6 +9,7 @@
   "acid-arrow": {
    "name": "Acid Arrow",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "acid"
    ],
@@ -29,6 +30,7 @@
   "acid-fog": {
    "name": "Acid Fog",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "acid"
    ],
@@ -50,6 +52,7 @@
   "acid-splash": {
    "name": "Acid Splash",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "acid"
    ],
@@ -70,6 +73,7 @@
   "aid": {
    "name": "Aid",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -188,6 +192,7 @@
   "animal-messenger": {
    "name": "Animal Messenger",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -221,6 +226,7 @@
   "animal-trance": {
    "name": "Animal Trance",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting",
     "sonic"
@@ -336,6 +342,7 @@
   "antipathy": {
    "name": "Antipathy",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -367,6 +374,7 @@
   "arcane-eye": {
    "name": "Arcane Eye",
    "school": "divination",
+   "subschool": "scrying",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 4
@@ -511,6 +519,7 @@
   "bane": {
    "name": "Bane",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "fear",
     "mind-affecting"
@@ -607,6 +616,7 @@
   "binding": {
    "name": "Binding",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -623,6 +633,7 @@
   "black-tentacles": {
    "name": "Black Tentacles",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 4
@@ -683,6 +694,7 @@
   "bless": {
    "name": "Bless",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -787,6 +799,7 @@
   "blur": {
    "name": "Blur",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -917,6 +930,7 @@
   "calm-animals": {
    "name": "Calm Animals",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -935,6 +949,7 @@
   "calm-emotions": {
    "name": "Calm Emotions",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1065,6 +1080,7 @@
   "charm-animal": {
    "name": "Charm Animal",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1082,6 +1098,7 @@
   "charm-monster": {
    "name": "Charm Monster",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1099,6 +1116,7 @@
   "charm-monster-mass": {
    "name": "Charm Monster, Mass",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1116,6 +1134,7 @@
   "charm-person": {
    "name": "Charm Person",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1183,6 +1202,7 @@
   "clairaudience-clairvoyance": {
    "name": "Clairaudience/Clairvoyance",
    "school": "divination",
+   "subschool": "scrying",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -1251,6 +1271,7 @@
   "cloudkill": {
    "name": "Cloudkill",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 5
@@ -1265,6 +1286,7 @@
   "color-spray": {
    "name": "Color Spray",
    "school": "illusion",
+   "subschool": "pattern",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1281,6 +1303,7 @@
   "command": {
    "name": "Command",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -1298,6 +1321,7 @@
   "command-greater": {
    "name": "Command, Greater",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -1414,6 +1438,7 @@
   "confusion": {
    "name": "Confusion",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1432,6 +1457,7 @@
   "confusion-lesser": {
    "name": "Confusion, Lesser",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1610,6 +1636,7 @@
   "create-food-and-water": {
    "name": "Create Food and Water",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Clr": 3
@@ -1661,6 +1688,7 @@
   "create-water": {
    "name": "Create Water",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "water"
    ],
@@ -1679,6 +1707,7 @@
   "creeping-doom": {
    "name": "Creeping Doom",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Drd": 7
@@ -1693,6 +1722,7 @@
   "crushing-despair": {
    "name": "Crushing Despair",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -1731,6 +1761,7 @@
   "cure-critical-wounds": {
    "name": "Cure Critical Wounds",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -1752,6 +1783,7 @@
   "cure-critical-wounds-mass": {
    "name": "Cure Critical Wounds, Mass",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 8,
@@ -1772,6 +1804,7 @@
   "cure-light-wounds": {
    "name": "Cure Light Wounds",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -1795,6 +1828,7 @@
   "cure-light-wounds-mass": {
    "name": "Cure Light Wounds, Mass",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -1816,6 +1850,7 @@
   "cure-minor-wounds": {
    "name": "Cure Minor Wounds",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 0,
@@ -1831,6 +1866,7 @@
   "cure-moderate-wounds": {
    "name": "Cure Moderate Wounds",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -1854,6 +1890,7 @@
   "cure-moderate-wounds-mass": {
    "name": "Cure Moderate Wounds, Mass",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -1874,6 +1911,7 @@
   "cure-serious-wounds": {
    "name": "Cure Serious Wounds",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -1897,6 +1935,7 @@
   "cure-serious-wounds-mass": {
    "name": "Cure Serious Wounds, Mass",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 7,
@@ -2002,6 +2041,7 @@
   "daze": {
    "name": "Daze",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2019,6 +2059,7 @@
   "daze-monster": {
    "name": "Daze Monster",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2087,6 +2128,7 @@
   "deep-slumber": {
    "name": "Deep Slumber",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2120,6 +2162,7 @@
   "delay-poison": {
    "name": "Delay Poison",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -2160,6 +2203,7 @@
   "demand": {
    "name": "Demand",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2418,6 +2462,7 @@
   "dimension-door": {
    "name": "Dimension Door",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -2514,6 +2559,7 @@
   "disguise-self": {
    "name": "Disguise Self",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -2671,6 +2717,7 @@
   "displacement": {
    "name": "Displacement",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -2763,6 +2810,7 @@
   "dominate-animal": {
    "name": "Dominate Animal",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2780,6 +2828,7 @@
   "dominate-monster": {
    "name": "Dominate Monster",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2796,6 +2845,7 @@
   "dominate-person": {
    "name": "Dominate Person",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2830,6 +2880,7 @@
   "dream": {
    "name": "Dream",
    "school": "illusion",
+   "subschool": "phantasm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -2903,6 +2954,7 @@
   "elemental-swarm": {
    "name": "Elemental Swarm",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -3016,6 +3068,7 @@
   "enthrall": {
    "name": "Enthrall",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "language dependent",
     "mind-affecting",
@@ -3195,6 +3248,7 @@
   "false-vision": {
    "name": "False Vision",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -3244,6 +3298,7 @@
   "feeblemind": {
    "name": "Feeblemind",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -3314,6 +3369,7 @@
   "fire-seeds": {
    "name": "Fire Seeds",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "fire"
    ],
@@ -3576,6 +3632,7 @@
   "fog-cloud": {
    "name": "Fog Cloud",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Drd": 2,
@@ -3773,6 +3830,7 @@
   "geas-quest": {
    "name": "Geas/Quest",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -3796,6 +3854,7 @@
   "geas-lesser": {
    "name": "Geas, Lesser",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -3829,6 +3888,7 @@
   "ghost-sound": {
    "name": "Ghost Sound",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 0,
@@ -3887,6 +3947,7 @@
   "glitterdust": {
    "name": "Glitterdust",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -3976,6 +4037,7 @@
   "good-hope": {
    "name": "Good Hope",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4009,6 +4071,7 @@
   "grease": {
    "name": "Grease",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -4091,6 +4154,7 @@
   "hallucinatory-terrain": {
    "name": "Hallucinatory Terrain",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -4150,6 +4214,7 @@
   "heal": {
    "name": "Heal",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 6,
@@ -4166,6 +4231,7 @@
   "heal-mass": {
    "name": "Heal, Mass",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 9,
@@ -4181,6 +4247,7 @@
   "heal-mount": {
    "name": "Heal Mount",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Pal": 3
@@ -4243,6 +4310,7 @@
   "heroism": {
    "name": "Heroism",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4260,6 +4328,7 @@
   "heroism-greater": {
    "name": "Heroism, Greater",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4306,6 +4375,7 @@
   "hideous-laughter": {
    "name": "Hideous Laughter",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4323,6 +4393,7 @@
   "hold-animal": {
    "name": "Hold Animal",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4341,6 +4412,7 @@
   "hold-monster": {
    "name": "Hold Monster",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4359,6 +4431,7 @@
   "hold-monster-mass": {
    "name": "Hold Monster, Mass",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4375,6 +4448,7 @@
   "hold-person": {
    "name": "Hold Person",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4393,6 +4467,7 @@
   "hold-person-mass": {
    "name": "Hold Person, Mass",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4521,6 +4596,7 @@
   "hypnotic-pattern": {
    "name": "Hypnotic Pattern",
    "school": "illusion",
+   "subschool": "pattern",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4538,6 +4614,7 @@
   "hypnotism": {
    "name": "Hypnotism",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4593,6 +4670,7 @@
   "illusory-script": {
    "name": "Illusory Script",
    "school": "illusion",
+   "subschool": "phantasm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4610,6 +4688,7 @@
   "illusory-wall": {
    "name": "Illusory Wall",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 4
@@ -4668,6 +4747,7 @@
   "incendiary-cloud": {
    "name": "Incendiary Cloud",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "fire"
    ],
@@ -4862,6 +4942,7 @@
   "insanity": {
    "name": "Insanity",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -4878,6 +4959,7 @@
   "insect-plague": {
    "name": "Insect Plague",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Clr": 5,
@@ -4893,6 +4975,7 @@
   "instant-summons": {
    "name": "Instant Summons",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -4923,6 +5006,7 @@
   "invisibility": {
    "name": "Invisibility",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -4939,6 +5023,7 @@
   "invisibility-greater": {
    "name": "Invisibility, Greater",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -4954,6 +5039,7 @@
   "invisibility-mass": {
    "name": "Invisibility, Mass",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -4982,6 +5068,7 @@
   "invisibility-sphere": {
    "name": "Invisibility Sphere",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -5026,6 +5113,7 @@
   "irresistible-dance": {
    "name": "Irresistible Dance",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -5249,6 +5337,7 @@
   "lullaby": {
    "name": "Lullaby",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -5265,6 +5354,7 @@
   "mage-armor": {
    "name": "Mage Armor",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "force"
    ],
@@ -5311,6 +5401,7 @@
   "mages-faithful-hound": {
    "name": "Mage’s Faithful Hound",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 5
@@ -5343,6 +5434,7 @@
   "mages-magnificent-mansion": {
    "name": "Mage’s Magnificent Mansion",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -5391,6 +5483,7 @@
   "magic-aura": {
    "name": "Magic Aura",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -5545,6 +5638,7 @@
   "magic-mouth": {
    "name": "Magic Mouth",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -5629,6 +5723,7 @@
   "major-creation": {
    "name": "Major Creation",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 5
@@ -5643,6 +5738,7 @@
   "major-image": {
    "name": "Major Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -5687,6 +5783,7 @@
   "maze": {
    "name": "Maze",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 8
@@ -5791,6 +5888,7 @@
   "mind-fog": {
    "name": "Mind Fog",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -5808,6 +5906,7 @@
   "minor-creation": {
    "name": "Minor Creation",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 4
@@ -5822,6 +5921,7 @@
   "minor-image": {
    "name": "Minor Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -5852,6 +5952,7 @@
   "mirage-arcana": {
    "name": "Mirage Arcana",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -5867,6 +5968,7 @@
   "mirror-image": {
    "name": "Mirror Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -5882,6 +5984,7 @@
   "misdirection": {
    "name": "Misdirection",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -5928,6 +6031,7 @@
   "modify-memory": {
    "name": "Modify Memory",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -5959,6 +6063,7 @@
   "mount": {
    "name": "Mount",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 1
@@ -5990,6 +6095,7 @@
   "neutralize-poison": {
    "name": "Neutralize Poison",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -6008,6 +6114,7 @@
   "nightmare": {
    "name": "Nightmare",
    "school": "illusion",
+   "subschool": "phantasm",
    "descriptors": [
     "mind-affecting",
     "evil"
@@ -6062,6 +6169,7 @@
   "obscuring-mist": {
    "name": "Obscuring Mist",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Air": 1,
@@ -6208,6 +6316,7 @@
   "permanent-image": {
    "name": "Permanent Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -6223,6 +6332,7 @@
   "persistent-image": {
    "name": "Persistent Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -6238,6 +6348,7 @@
   "phantasmal-killer": {
    "name": "Phantasmal Killer",
    "school": "illusion",
+   "subschool": "phantasm",
    "descriptors": [
     "fear",
     "mind-affecting"
@@ -6259,6 +6370,7 @@
   "phantom-steed": {
    "name": "Phantom Steed",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -6274,6 +6386,7 @@
   "phantom-trap": {
    "name": "Phantom Trap",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 2
@@ -6288,6 +6401,7 @@
   "phase-door": {
    "name": "Phase Door",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7,
@@ -6303,6 +6417,7 @@
   "planar-ally": {
    "name": "Planar Ally",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text for lesser planar ally"
    ],
@@ -6319,6 +6434,7 @@
   "planar-ally-greater": {
    "name": "Planar Ally, Greater",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text for lesser planar ally"
    ],
@@ -6335,6 +6451,7 @@
   "planar-ally-lesser": {
    "name": "Planar Ally, Lesser",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text"
    ],
@@ -6351,6 +6468,7 @@
   "planar-binding": {
    "name": "Planar Binding",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text for lesser planar binding"
    ],
@@ -6367,6 +6485,7 @@
   "planar-binding-greater": {
    "name": "Planar Binding, Greater",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text for lesser planar binding"
    ],
@@ -6383,6 +6502,7 @@
   "planar-binding-lesser": {
    "name": "Planar Binding, Lesser",
    "school": "conjuration",
+   "subschool": "calling",
    "descriptors": [
     "see text"
    ],
@@ -6399,6 +6519,7 @@
   "plane-shift": {
    "name": "Plane Shift",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Clr": 5,
@@ -6496,6 +6617,7 @@
   "power-word-blind": {
    "name": "Power Word Blind",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -6513,6 +6635,7 @@
   "power-word-kill": {
    "name": "Power Word Kill",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "death",
     "mind-affecting"
@@ -6531,6 +6654,7 @@
   "power-word-stun": {
    "name": "Power Word Stun",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -6548,6 +6672,7 @@
   "prayer": {
    "name": "Prayer",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -6641,6 +6766,7 @@
   "programmed-image": {
    "name": "Programmed Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -6656,6 +6782,7 @@
   "project-image": {
    "name": "Project Image",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -6870,6 +6997,7 @@
   "rage": {
    "name": "Rage",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -6887,6 +7015,7 @@
   "rainbow-pattern": {
    "name": "Rainbow Pattern",
    "school": "illusion",
+   "subschool": "pattern",
    "descriptors": [
     "mind-affecting"
    ],
@@ -6904,6 +7033,7 @@
   "raise-dead": {
    "name": "Raise Dead",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 5
@@ -7028,6 +7158,7 @@
   "refuge": {
    "name": "Refuge",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Clr": 7,
@@ -7043,6 +7174,7 @@
   "regenerate": {
    "name": "Regenerate",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 7,
@@ -7077,6 +7209,7 @@
   "remove-blindness-deafness": {
    "name": "Remove Blindness/Deafness",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 3,
@@ -7109,6 +7242,7 @@
   "remove-disease": {
    "name": "Remove Disease",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 3,
@@ -7140,6 +7274,7 @@
   "remove-paralysis": {
    "name": "Remove Paralysis",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 2,
@@ -7276,6 +7411,7 @@
   "restoration": {
    "name": "Restoration",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 4,
@@ -7291,6 +7427,7 @@
   "restoration-greater": {
    "name": "Restoration, Greater",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 7
@@ -7305,6 +7442,7 @@
   "restoration-lesser": {
    "name": "Restoration, Lesser",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 2,
@@ -7321,6 +7459,7 @@
   "resurrection": {
    "name": "Resurrection",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 7
@@ -7430,6 +7569,7 @@
   "scintillating-pattern": {
    "name": "Scintillating Pattern",
    "school": "illusion",
+   "subschool": "pattern",
    "descriptors": [
     "mind-affecting"
    ],
@@ -7466,6 +7606,7 @@
   "screen": {
    "name": "Screen",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 8,
@@ -7481,6 +7622,7 @@
   "scrying": {
    "name": "Scrying",
    "school": "divination",
+   "subschool": "scrying",
    "descriptors": [],
    "levels": {
     "Brd": 3,
@@ -7498,6 +7640,7 @@
   "scrying-greater": {
    "name": "Scrying, Greater",
    "school": "divination",
+   "subschool": "scrying",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -7550,6 +7693,7 @@
   "secret-chest": {
    "name": "Secret Chest",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 5
@@ -7579,6 +7723,7 @@
   "secure-shelter": {
    "name": "Secure Shelter",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -7609,6 +7754,7 @@
   "seeming": {
    "name": "Seeming",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -7639,6 +7785,7 @@
   "sepia-snake-sigil": {
    "name": "Sepia Snake Sigil",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "force"
    ],
@@ -7670,6 +7817,7 @@
   "shades": {
    "name": "Shades",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 9
@@ -7684,6 +7832,7 @@
   "shadow-conjuration": {
    "name": "Shadow Conjuration",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Brd": 4,
@@ -7699,6 +7848,7 @@
   "shadow-conjuration-greater": {
    "name": "Shadow Conjuration, Greater",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -7713,6 +7863,7 @@
   "shadow-evocation": {
    "name": "Shadow Evocation",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -7728,6 +7879,7 @@
   "shadow-evocation-greater": {
    "name": "Shadow Evocation, Greater",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 8
@@ -7742,6 +7894,7 @@
   "shadow-walk": {
    "name": "Shadow Walk",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Brd": 5,
@@ -7757,6 +7910,7 @@
   "shambler": {
    "name": "Shambler",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Drd": 9,
@@ -7973,6 +8127,7 @@
   "silence": {
    "name": "Silence",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -7988,6 +8143,7 @@
   "silent-image": {
    "name": "Silent Image",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -8003,6 +8159,7 @@
   "simulacrum": {
    "name": "Simulacrum",
    "school": "illusion",
+   "subschool": "shadow",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -8038,6 +8195,7 @@
   "sleep": {
    "name": "Sleep",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -8055,6 +8213,7 @@
   "sleet-storm": {
    "name": "Sleet Storm",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "cold"
    ],
@@ -8123,6 +8282,7 @@
   "solid-fog": {
    "name": "Solid Fog",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 4
@@ -8137,6 +8297,7 @@
   "song-of-discord": {
    "name": "Song of Discord",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting",
     "sonic"
@@ -8432,6 +8593,7 @@
   "stinking-cloud": {
    "name": "Stinking Cloud",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 3
@@ -8510,6 +8672,7 @@
   "storm-of-vengeance": {
    "name": "Storm of Vengeance",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Drd": 9,
@@ -8529,6 +8692,7 @@
   "suggestion": {
    "name": "Suggestion",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -8547,6 +8711,7 @@
   "suggestion-mass": {
    "name": "Suggestion, Mass",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "language-dependent",
     "mind-affecting"
@@ -8565,6 +8730,7 @@
   "summon-instrument": {
    "name": "Summon Instrument",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Brd": 0
@@ -8579,6 +8745,7 @@
   "summon-monster-i": {
    "name": "Summon Monster I",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8597,6 +8764,7 @@
   "summon-monster-ii": {
    "name": "Summon Monster II",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8615,6 +8783,7 @@
   "summon-monster-iii": {
    "name": "Summon Monster III",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8633,6 +8802,7 @@
   "summon-monster-iv": {
    "name": "Summon Monster IV",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8651,6 +8821,7 @@
   "summon-monster-v": {
    "name": "Summon Monster V",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8669,6 +8840,7 @@
   "summon-monster-vi": {
    "name": "Summon Monster VI",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8687,6 +8859,7 @@
   "summon-monster-vii": {
    "name": "Summon Monster VII",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8704,6 +8877,7 @@
   "summon-monster-viii": {
    "name": "Summon Monster VIII",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8721,6 +8895,7 @@
   "summon-monster-ix": {
    "name": "Summon Monster IX",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text for summon monster i"
    ],
@@ -8742,6 +8917,7 @@
   "summon-natures-ally-i": {
    "name": "Summon Nature’s Ally I",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Drd": 1,
@@ -8757,6 +8933,7 @@
   "summon-natures-ally-ii": {
    "name": "Summon Nature’s Ally II",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Drd": 2,
@@ -8772,6 +8949,7 @@
   "summon-natures-ally-iii": {
    "name": "Summon Nature’s Ally III",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8789,6 +8967,7 @@
   "summon-natures-ally-iv": {
    "name": "Summon Nature’s Ally IV",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8807,6 +8986,7 @@
   "summon-natures-ally-v": {
    "name": "Summon Nature’s Ally V",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8823,6 +9003,7 @@
   "summon-natures-ally-vi": {
    "name": "Summon Nature’s Ally VI",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8839,6 +9020,7 @@
   "summon-natures-ally-vii": {
    "name": "Summon Nature’s Ally VII",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8855,6 +9037,7 @@
   "summon-natures-ally-viii": {
    "name": "Summon Nature’s Ally VIII",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8872,6 +9055,7 @@
   "summon-natures-ally-ix": {
    "name": "Summon Nature’s Ally IX",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [
     "see text"
    ],
@@ -8888,6 +9072,7 @@
   "summon-swarm": {
    "name": "Summon Swarm",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Brd": 2,
@@ -8982,6 +9167,7 @@
   "symbol-of-insanity": {
    "name": "Symbol of Insanity",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9016,6 +9202,7 @@
   "symbol-of-persuasion": {
    "name": "Symbol of Persuasion",
    "school": "enchantment",
+   "subschool": "charm",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9033,6 +9220,7 @@
   "symbol-of-sleep": {
    "name": "Symbol of Sleep",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9050,6 +9238,7 @@
   "symbol-of-stunning": {
    "name": "Symbol of Stunning",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9102,6 +9291,7 @@
   "sympathy": {
    "name": "Sympathy",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9167,6 +9357,7 @@
   "teleport": {
    "name": "Teleport",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 5,
@@ -9182,6 +9373,7 @@
   "teleport-object": {
    "name": "Teleport Object",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7
@@ -9196,6 +9388,7 @@
   "teleport-greater": {
    "name": "Teleport, Greater",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 7,
@@ -9211,6 +9404,7 @@
   "teleportation-circle": {
    "name": "Teleportation Circle",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 9
@@ -9301,6 +9495,7 @@
   "touch-of-idiocy": {
    "name": "Touch of Idiocy",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],
@@ -9383,6 +9578,7 @@
   "transport-via-plants": {
    "name": "Transport via Plants",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Drd": 6
@@ -9397,6 +9593,7 @@
   "trap-the-soul": {
    "name": "Trap the Soul",
    "school": "conjuration",
+   "subschool": "summoning",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 8
@@ -9426,6 +9623,7 @@
   "tree-stride": {
    "name": "Tree Stride",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Drd": 5,
@@ -9441,6 +9639,7 @@
   "true-resurrection": {
    "name": "True Resurrection",
    "school": "conjuration",
+   "subschool": "healing",
    "descriptors": [],
    "levels": {
     "Clr": 9
@@ -9573,6 +9772,7 @@
   "unseen-servant": {
    "name": "Unseen Servant",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -9608,6 +9808,7 @@
   "veil": {
    "name": "Veil",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 6,
@@ -9623,6 +9824,7 @@
   "ventriloquism": {
    "name": "Ventriloquism",
    "school": "illusion",
+   "subschool": "figment",
    "descriptors": [],
    "levels": {
     "Brd": 1,
@@ -9744,6 +9946,7 @@
   "wall-of-iron": {
    "name": "Wall of Iron",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 6
@@ -9762,6 +9965,7 @@
   "wall-of-stone": {
    "name": "Wall of Stone",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [
     "earth"
    ],
@@ -9781,6 +9985,7 @@
   "wall-of-thorns": {
    "name": "Wall of Thorns",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Drd": 5,
@@ -9872,6 +10077,7 @@
   "web": {
    "name": "Web",
    "school": "conjuration",
+   "subschool": "creation",
    "descriptors": [],
    "levels": {
     "Sor/Wiz": 2
@@ -9890,6 +10096,7 @@
   "weird": {
    "name": "Weird",
    "school": "illusion",
+   "subschool": "phantasm",
    "descriptors": [
     "fear",
     "mind-affecting"
@@ -10032,6 +10239,7 @@
   "word-of-recall": {
    "name": "Word of Recall",
    "school": "conjuration",
+   "subschool": "teleportation",
    "descriptors": [],
    "levels": {
     "Clr": 6,
@@ -10047,6 +10255,7 @@
   "zone-of-silence": {
    "name": "Zone of Silence",
    "school": "illusion",
+   "subschool": "glamer",
    "descriptors": [],
    "levels": {
     "Brd": 4
@@ -10061,6 +10270,7 @@
   "zone-of-truth": {
    "name": "Zone of Truth",
    "school": "enchantment",
+   "subschool": "compulsion",
    "descriptors": [
     "mind-affecting"
    ],

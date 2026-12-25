@@ -4,7 +4,22 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
-  Scenario: Every specialist can learn three source spells at each rank
+  Scenario: A mage can study one subject across schools from the first day
+    Spec: test/minor-schools.test.ts
+    In: minor schools
+    Test: gives each specialist a title, a first lesson and a playable path to ninth level
+
+  Scenario: Every spell carries its subschool
+    Spec: test/minor-schools.test.ts
+    In: minor schools
+    Test: classifies every spell, keeping every named SRD subschool and crossing the major schools
+
+  Scenario: A stronger shout can leave even a hardy listener deaf
+    Spec: test/spell-studies.test.ts
+    In: the lessons of the minor schools
+    Test: saves against a shout once for damage, deafness and stun
+
+  Scenario: Every major school and domain can teach three source spells at each rank
     Spec: test/spell-studies.test.ts
     In: specialist studies
     Test: teaches three playable source spells per rank in every school and domain

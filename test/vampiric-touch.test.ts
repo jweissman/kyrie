@@ -24,7 +24,7 @@ const battle = (seed: string) => {
 const drained = (events: CombatEvent[]) => events.flatMap(e => e.type === 'damage' && e.target === 'g1' ? [e] : []);
 describe('Vampiric Touch, by the SRD\'s numbers', () => {
   it('is a third-level necromancy, 1d6 every two casting levels to ten, at a melee touch, with no save', () => {
-    expect(touch.spell).toEqual({ tradition: 'divine', level: 3, domain: 'death', school: 'necromancy',
+    expect(touch.spell).toEqual({ subschool: 'drain', tradition: 'divine', level: 3, domain: 'death', school: 'necromancy',
       resistance: true });
     const e = touch.effects[0]!, expression = e.kind === 'drain' && e.amount.kind === 'deem' ? e.amount.expression : '';
     expect([1, 2, 6, 20, 30].map(castingLevel => Amounts.mean(expression, { castingLevel })))

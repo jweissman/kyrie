@@ -1,6 +1,69 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "short_step": {
+      "name": "Short Step",
+      "kind": "spell",
+      "description": "Step free of entanglement. For one round, attacks can miss you as if you were displaced.",
+      "effects": [
+        {"kind": "apply", "target": "self", "status": "displaced", "duration": 1},
+        {"kind": "remove", "target": "self", "status": "entangled"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 1, "school": "conjuration"},
+      "source": {"kyr": true}
+    },
+    "dimension_door": {
+      "name": "Dimension Door",
+      "kind": "spell",
+      "description": "Take the company out of the fight in a single step. No flight roll is needed.",
+      "effects": [
+        {"kind": "flee", "target": "self", "certain": true}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "conjuration"},
+      "source": {"kyr": true, "srd35": "spell:dimension-door", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A tactical withdrawal carries the company to safety. Combat has no map for choosing an arrival square."}
+    },
+    "daylight_arcane": {
+      "name": "Daylight",
+      "kind": "spell",
+      "description": "Shed daylight around an ally for ten minutes per caster level.",
+      "effects": [
+        {"kind": "apply", "target": "ally", "status": "lit", "clock": "world-time", "duration": {"kind": "deem", "expression": "#castingLevel"}}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 3, "school": "evocation"},
+      "source": {"kyr": true, "srd35": "spell:daylight", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A companion carries the light. The field has no radius or darkness contests."}
+    },
+    "shout": {
+      "name": "Shout",
+      "kind": "spell",
+      "description": "A cone of sound deals 5d6 damage and deafens for 2d6 rounds. Fortitude halves the damage and prevents deafness.",
+      "effects": [
+        {"kind": "damage", "target": "enemies", "damageType": "sonic", "amount": {"kind": "deem", "expression": "5d6"}, "onResist": "half", "triggers": false},
+        {"kind": "apply", "target": "enemies", "status": "deafened", "duration": {"kind": "deem", "expression": "2d6"}, "onResist": "negate"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 4, "school": "evocation"},
+      "source": {"kyr": true, "srd35": "spell:shout", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A single Fortitude save per creature. Objects and brittle materials are omitted."},
+      "area": "cone",
+      "resist": {"kind": "fortitude", "difficulty": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}
+    },
+    "greater_shout": {
+      "name": "Greater Shout",
+      "kind": "spell",
+      "description": "A cone of sound deals 10d6 damage and deafens for 4d6 rounds. It stuns for one round. Fortitude halves damage and deafness and prevents the stun.",
+      "effects": [
+        {"kind": "damage", "target": "enemies", "damageType": "sonic", "amount": {"kind": "deem", "expression": "10d6"}, "onResist": "half", "triggers": false},
+        {"kind": "apply", "target": "enemies", "status": "deafened", "duration": {"kind": "deem", "expression": "4d6"}, "onResist": "half"},
+        {"kind": "apply", "target": "enemies", "status": "stun", "duration": 1, "onResist": "negate"}
+      ],
+      "cost": 1,
+      "spell": {"tradition": "arcane", "level": 8, "school": "evocation"},
+      "source": {"kyr": true, "srd35": "spell:shout-greater", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "A single Fortitude save per creature. Objects and brittle materials are omitted."},
+      "area": "cone",
+      "resist": {"kind": "fortitude", "difficulty": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}
+    },
     "animate_dead": {
       "name": "Animate Dead",
       "kind": "spell",

@@ -12,16 +12,25 @@ export interface SpellPlan {
 // lie within the school or domain or be its first study. Only playable spells are offered. With no executable
 // spell at a level, the restricted pick opens to the whole tradition (a Kyr fallback, reported in the coverage notes).
 export class SpellSelection {
+  // A minor school follows its subject across the main schools. A named lesson bridges a gap
+  // in the subject at that level. It never changes the spell's tradition or its own classification.
+  static focused(access: NonNullable<Trait['spellAccess']>, level: number, open: string[]): string[] {
+    const lesson = access.lessons?.[level];
+    return [...lesson && open.includes(lesson) ? [lesson] : [],
+      ...open.filter(id => id !== lesson && Abilities.of(id)?.spell?.subschool === access.subschool)];
+  }
   static plan(spec: Trait): SpellPlan {
     const access = spec.spellAccess!;
     // Orsino's generalist has the school "all": every spell of the tradition is within it.
     const restriction = access.school === 'all' ? undefined : access.school ?? access.domain;
-    return { cantrips: Creation.spellbook(access.tradition, 0, restriction, true),
+    const cantrips = Creation.spellbook(access.tradition, 0, restriction, true);
+    return { cantrips: access.subschool ? this.focused(access, 0, cantrips) : cantrips,
       levels: Object.entries(Creation.picks).map(([level, count]) => {
         const l = Number(level), open = Creation.spellbook(access.tradition, l);
         // A school can teach a signature spell from another school (Mage Armor for abjurers).
         // Keep the other two for later study. A new life still starts with its own cantrips.
-        const restricted = Creation.spellbook(access.tradition, l, restriction, true);
+        const restricted = access.subschool ? this.focused(access, l, open)
+          : Creation.spellbook(access.tradition, l, restriction, true);
         const first = Abilities.study(restriction, l)[0];
         if (first && open.includes(first) && !restricted.includes(first)) { restricted.push(first); }
         return { level: l, count: Math.min(count, open.length), open,
@@ -69,7 +78,8 @@ export class SpellSelection {
       const tradition = spec.spellAccess!.tradition;
       const options = Array.from({ length: reach }, (_, i) => Creation.spellbook(tradition, i + 1)).flat()
         .filter(id => !known.includes(id) && !out.includes(id));
-      if (options.length) { out.push(pick(options)); }
+      const lesson = spec.spellAccess!.lessons?.[reach];
+      if (options.length) { out.push(lesson && options.includes(lesson) ? lesson : pick(options)); }
     }
     return out;
   }
@@ -79,7 +89,10 @@ export class SpellSelection {
     const access = spec.spellAccess!;
     const restriction = access.school === 'all' ? undefined : access.school ?? access.domain;
     const top = Math.ceil(level / 2);
-    const pool = Array.from({ length: top }, (_, i) => Creation.spellbook(access.tradition, i + 1, restriction)).flat();
+    const pool = Array.from({ length: top }, (_, i) => {
+      const open = Creation.spellbook(access.tradition, i + 1, restriction);
+      return access.subschool ? this.focused(access, i + 1, open) : open;
+    }).flat();
     const out = Creation.spellbook(access.tradition, 0);
     for (let n = Math.min(6, 2 + top); n > 0; n--) {
       const options = pool.filter(id => !out.includes(id));

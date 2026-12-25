@@ -1,4 +1,5 @@
 import type { CreationEdge, StepPage } from './creation-pages';
+import { SchoolPages } from './school-pages';
 import { Rolls } from '../rules/rolls';
 import { CreationDefaults } from './creation-defaults';
 import { BackgroundCatalog } from '../rules/background-catalog';
@@ -57,7 +58,7 @@ export interface CreationEntry {
 // or as a draw: the cards dealt, drawn large side by side (one at a time on a phone), each face down until a press
 // turns it over, its face and its two plain lines then as large as its name (CardDraw; the owner, 1 December).
 export type CreationPresent = 'cards' | 'rows' | 'list' | 'sky' | 'figures' | 'draw';
-export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialty' | 'before' | 'trade' | 'perk'
+export type CreationStepId = 'you' | 'sign' | 'standing' | 'calling' | 'specialty' | 'minor' | 'before' | 'trade' | 'perk'
   | 'card' | 'presenting' | 'name' | SpellStepId;
 // What may be chosen besides a step's card, behind Details (the page's own rules once: workflow-parity's first rows):
 // a trade by name within the kind of life; the weapon in hand; two qualities' rolls changed over ("a:b"); the rolls
@@ -210,7 +211,7 @@ export class CreationFlow {
   // had shown the hand drawn before (a woman's names) and then swapped in the new (OR-119: the names page flickering).
   // And the standing one is born to: a commoner is asked no calling (OR-8850), and the callings had stood there until
   // the engine answered, for a press meant for the step before to fall on.
-  static readonly leading: CreationStepId[] = ['standing', 'calling', 'specialty', 'before', 'presenting'];
+  static readonly leading: CreationStepId[] = ['standing', 'calling', 'specialty', 'minor', 'before', 'presenting'];
   // What every page of the making is drawn over, setting out's too (the owner, 27 November: "We shouldn't have the
   // background, and especially it shouldn't pan/zoom, if it's going to be so low res; especially during creation, I'd
   // prefer black curtain and embers"): the black curtain with the title's embers before it, never a painting (OR-1800).
@@ -308,7 +309,7 @@ export class CreationFlow {
           .map(x => ({ id: x.id, name: x.name, line: x.line, text: x.text, emblem: x.id,
           ...x.figure ? { figure: x.figure } : {}, ...x.art ? { art: x.art } : {}, ...CreationFlow.said(x),
           ...CreationFlow.has(CreationEntries.calling(x)) })) }),
-      ...this.specialty(),
+      ...SchoolPages.of(c, m, this.calling(), { at: this.at, picked: this.mine('specialty', m.traits?.[0]) }),
       // Every kind of life at once, each said by what it is and beside it the reference's entry (the owner, 18
       // November, OR-88: "it's reasonable to show all of them rather than force multiple pages… some indication from
       // the encyclopedia of what the choice means"); then the trade within it, asked in its own words (OR-90).
@@ -356,20 +357,6 @@ export class CreationFlow {
     return CardDraw.dealt(this.catalog, this.member, this.key, this.setting.offers?.unasked ?? []);
   }
   static readonly without = CardDraw.aside;
-  // A caster's school or god's domain, asked as the life knows it (the owner, 18 November, OR-90: "I do feel like
-  // we've lost something not putting casters through school/domain selection"): a mage's art, a cleric's god's keeping;
-  // a warrior's or a monk's way stays the calling's first until chosen in play. A way the people may not take is shown
-  // shut.
-  private specialty(): CreationStep[] {
-    const c = this.catalog, m = this.member, calling = c.callings.find(x => x.id === m.classId);
-    const ask = CreationFlow.asks[m.classId ?? ''], forbids = c.ancestries.find(a => a.id === m.raceId)?.forbids ?? [];
-    if (!calling || !ask || !calling.specializations.some(t => t.of)) { return []; }
-    return [{ id: 'specialty', ask, present: 'list', all: true, emblems: true, ...this.mine('specialty', m.traits?.[0]), cards: calling.specializations
-      .map(t => ({ id: t.id, name: t.name, emblem: t.id, ...t.line ? { line: t.line } : {},
-        ...t.text ? { say: t.text } : {}, ...forbids.includes(t.id) ? { shut: 'Not for your people' } : {},
-        ...CreationFlow.has(CardDraw.marked(c, { ...CreationEntries.way(t), ...CreationSpells.shown(t,
-          calling.name.toLowerCase(), m) }, t.difficult)) })) }];
-  }
   // The first spells changed, where whoever plays has asked to at setting out (CreationSpells): the page asked, none
   // while the making stands anywhere else.
   spells(): CreationStep[] {
@@ -379,8 +366,6 @@ export class CreationFlow {
   // The row at setting out that opens it.
   learn(): { label: string } | undefined { return CreationSpells.row(this.member, this.calling()); }
   private calling() { return this.catalog.callings.find(x => x.id === this.member.classId); }
-  static readonly asks: Record<string, string> = { mage: 'Which art did you learn?', cleric: 'What does your god keep?',
-    mystic: 'Where does your mind reach?' };
   // The trade within the kind of life chosen (once it is chosen), asked in the kind's own words ("What did you do on
   // the water?"), a hand of them at a time, the one best suited to the calling first (the calling's own, where it has
   // one of the kind).
@@ -437,6 +422,11 @@ export class CreationFlow {
       this.revising = here === 'go' && value !== 'learn'; this.instead = undefined; this.at = value as CreationStepId;
       return;
     }
+    if (step === 'specialty' && value === SchoolPages.door) {
+      if (here === step && this.calling()?.specializations.some(t => t.minor)) { this.at = 'minor'; }
+      return;
+    }
+    if (step === 'minor' && (here !== step || !this.calling()?.specializations.some(t => t.minor && t.id === value))) { return; }
     if (step === 'roll') { if (here === 'trade') { this.dealt++; } else { this.rolls++; } return; }
     if (step === 'face') { this.turned.add(value); return; }
     // A card shut is not taken (a way the people may not take, a spell that would leave none of the art).
@@ -465,6 +455,7 @@ export class CreationFlow {
   }
   private settle(step: CreationChoice, value: string) {
     const m = this.member, was = m.classId, people = m.raceId;
+    if (step === 'minor') { step = 'specialty'; }
     this.owned.add(step === 'drawn' ? 'name' : step);
     if (step === 'origin') { this.origin = value; this.asked = true; return; }
     if (step === 'weapon') { m.weapon = value; return; }

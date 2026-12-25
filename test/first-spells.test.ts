@@ -20,7 +20,7 @@ describe('the spells shown at creation', () => {
   const ways = catalog.callings.flatMap(c => c.specializations.filter(t => t.spells)
     .map(t => [c.id, t.id, t] as const));
   it('are shown for every school and every god, and nothing for a warrior\'s or a monk\'s way', () => {
-    expect(ways.map(([c]) => c).sort()).toEqual([...Array<string>(18).fill('cleric'), ...Array<string>(8).fill('mage')]);
+    expect(ways.map(([c]) => c).sort()).toEqual([...Array<string>(18).fill('cleric'), ...Array<string>(14).fill('mage')]);
     for (const c of catalog.callings.filter(k => k.id === 'warrior' || k.id === 'monk')) {
       expect(c.specializations.every(t => !t.spells && !t.picks)).toBe(true);
     }

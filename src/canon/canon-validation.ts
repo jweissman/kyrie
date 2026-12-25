@@ -16,9 +16,11 @@ import { Amounts } from '../rules/amounts';
 import { StatExpressions } from '../rules/stat-expressions';
 import { StatBlockCheck } from './stat-block-check';
 import { CatalogFields } from './catalog-fields';
+import { Subschools } from './subschools';
 import { CanonRuntime } from './canon-runtime';
 import { ModifierSet } from '../rules/modifiers';
-import variationsData from '../../data/catalog/variations.json'; import type { Variation } from '../creature-variants';
+import variationsData from '../../data/catalog/variations.json';
+import type { Variation } from '../creature-variants';
 import { CreatureConcepts } from './creature-concepts';
 
 // Category and reference checks over the canonical catalogs. A creature species cannot be a class, a natural attack
@@ -254,12 +256,8 @@ export class CanonValidation {
         this.fail(where, `requires unknown ancestry ${t.requires.ancestry}`);
       }
       if (t.category === 'specialization') {
-        const s = t.spellAccess;
-        if (!s) { this.fail(where, 'a specialization must grant spell access'); }
-        else if (s.tradition === 'arcane' ? s.school !== 'all' && !CanonValidation.schools.includes(s.school ?? '')
-          : !spellDomains.has(s.domain ?? '')) {
-          this.fail(where, `opens an unknown ${s.tradition === 'arcane' ? 'school' : 'domain'}`);
-        }
+        const problem = Subschools.problem(t.spellAccess, Canon.abilities, CanonValidation.schools, spellDomains);
+        if (problem) { this.fail(where, problem); }
       }
       (t.grants?.abilities ?? []).forEach(a => this.ability(where, a, ['technique', 'spell', 'natural']));
       this.granted(where, t.grants?.abilities ?? []);

@@ -123,7 +123,7 @@ export class MechanicsText {
         case 'drain': return `drain ${amount} health from ${to}`;
         case 'enervate': return `take ${amount === '1' ? 'a level' : `${amount} levels`} from ${to}, until a restoration`;
         case 'defend': return 'guard until your next turn';
-        case 'flee': return `try to get away from the fight (${MechanicsText.flight()})`;
+        case 'flee': return e.certain ? 'take the company out of the fight' : `try to get away from the fight (${MechanicsText.flight()})`;
         case 'apply': return `${this.holds(e.target === 'self' && typeof again !== 'string' ? 'you' : to, e.status)} `
           + `${this.named(e.status, told)}${amount ? ` by ${amount}` : ''}${told?.elsewhere?.lasting ? ''
             : ` ${this.duration(e.duration, e.clock).replace(/^(\d)/, 'for $1').replace(/^a /, 'for a ')}`}`;

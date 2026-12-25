@@ -28,7 +28,8 @@ describe('every catalog ability as an effect sentence', () => {
     // 805 with ten prayers for each domain.
     // 809 with the four mass inflictions.
     // 866 including 21 new list entries and 36 overrides of Orsino spells.
-    expect(census.total).toBe(866);
+    // Four SRD entries and the lesser step of a Gatekeeper.
+    expect(census.total).toBe(871);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

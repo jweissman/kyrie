@@ -1,9 +1,8 @@
 import type { Effect } from 'kyr-lang';
 import { Lasting } from './lasting';
 
-// What a success at a save does to what an effect would do: negates it (the default); halves it, for harm only; or,
-// marked `lesser`, leaves what it lays for so many rounds, fewer than its own (the SRD's partial: Cause Fear's round
-// shaken for whoever saves). The lesser hold is laid by AbilityUse.effectOn, never on whoever is proof against it.
+// A save can negate an effect, halve damage or leave a shorter hold (Cause Fear).
+// A shared save can also halve a rolled duration, as for Greater Shout's deafness.
 export class SaveOutcome {
   static validate(effect: Effect) {
     for (const amount of [...('amount' in effect ? [effect.amount] : []),
@@ -16,8 +15,8 @@ export class SaveOutcome {
     }
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     if (effect.onResist && !harms
-      && !((effect.kind === 'apply' || effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
-      throw new Error('Only damage halves on a resisted spell');
+      && effect.kind !== 'apply' && !((effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
+      throw new Error('Only damage or duration halves on a resisted spell');
     }
     const save = effect.save;
     if (save?.success && (!['negate', 'half'].includes(save.success)

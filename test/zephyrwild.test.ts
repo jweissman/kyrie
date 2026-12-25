@@ -34,7 +34,7 @@ describe('Zephyrwild, brought over from Orsino', () => {
   });
   it('is an eighth-level prayer of the Ocean, open to its clerics and played', () => {
     const z = Content.abilities.find(a => a.id === 'zephyrwild')!;
-    expect([z.spell, z.effects.map(e => [e.kind, e.target])]).toEqual([{ tradition: 'divine', level: 8, domain: 'ocean' },
+    expect([z.spell, z.effects.map(e => [e.kind, e.target])]).toEqual([{ subschool: 'motion', tradition: 'divine', level: 8, domain: 'ocean' },
       [['apply', 'party'], ['apply', 'party'], ['apply', 'party']]]);
     expect(Creation.spellbook('divine', 8, 'ocean')).toContain('zephyrwild');
   });

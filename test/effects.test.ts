@@ -97,7 +97,7 @@ describe('controlled English effect resolution', () => {
     Effects.apply({ kind: 'remove', status: '', pattern: '.*', target: 'creature', dispel: true }, target, 0,
       { ...context, actor: target, castingLevel: 1, expressions: new Expressions('failed-dispel') });
     expect(target.statuses.map(s => s.id)).toEqual(['poisoned', 'blessed']);
-    expect(Content.abilities.find(a => a.id === 'dispel_magic')?.spell).toEqual({
+    expect(Content.abilities.find(a => a.id === 'dispel_magic')?.spell).toEqual({ subschool: 'dispelling',
       tradition: 'arcane', level: 3, school: 'abjuration'
     });
   });

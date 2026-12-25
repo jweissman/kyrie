@@ -35,7 +35,7 @@ describe('a duration by the caster', () => {
 });
 describe('Acid Arrow, by the SRD\'s numbers', () => {
   it('is a second-level conjuration shot as a ranged touch, which spell resistance does not answer', () => {
-    expect(arrow.spell).toEqual({ tradition: 'arcane', level: 2, school: 'conjuration' });
+    expect(arrow.spell).toEqual({ subschool: 'creation', tradition: 'arcane', level: 2, school: 'conjuration' });
     expect(arrow.effects[0]).toMatchObject({ kind: 'damage', damageType: 'acid', touch: 'ranged', triggers: false });
   });
   it('clings a round every three casting levels where the shot lands, and not where it misses', () => {

@@ -175,7 +175,13 @@
         "evoker",
         "illusionist",
         "necromancer",
-        "transmuter"
+        "transmuter",
+        "illuminationist",
+        "acoustician",
+        "gatekeeper",
+        "summoner",
+        "chronomancer",
+        "oneiromancer"
       ],
       "weapons": [
         "staff",
