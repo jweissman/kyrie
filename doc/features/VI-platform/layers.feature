@@ -365,7 +365,14 @@ Feature: Architecture and layers
       ringleader, a victim, a witness) filled by whoever the world has, as Deem's placements would fill them (the
       owner's abstraction tower, 25 November) | The lead, from the owner's question of 27 November (what keeps Kyr
       from describing more abilities)
-    Status: open (27 Nov)
+    Spec: test/small/found-roles.test.ts
+    In: a story whose role is found as it comes in
+    Test: is about whoever its condition finds, named on the page and in its acts
+    Status: closed (25 Dec, triage-1225): a situation of the library takes roles, declared in its manifest and bound
+      where it is staged (`Stage … of <situation> at <place> when … { loser bound to ?who. }`): to a name, to a
+      condition, or to whoever the condition finds as it comes in, chosen among them by the world's seed and kept in a
+      save (OR-10640; test/small/found-roles). A role bound to a name, a condition or the situation's own default is
+      held by test/small/staged-roles (OR-10450) · before: open (27 Nov)
     When: M22-beta, Instruments
 
   @OR-1336 @P2 @direction
