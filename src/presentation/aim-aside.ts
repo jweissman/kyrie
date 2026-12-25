@@ -119,10 +119,12 @@ export class AimAside {
   // gate-well under Gatesend's gatehouse beyond Ilse at 4 hp, and the sea-gate's aim had led back to the gatehouse from
   // the weir, the gate-yard and the sea-bank, round four times). Never a keeper the aim is itself about, whose fight is
   // the aim's own (the old buck rat of the nest the rats' job sends the company to clear: Outmatched, Threshold).
+  // Nor of the room the company stands in, come among them unfought, as in a site (met): on s8's old stones, before
+  // the one a sealed letter was for, the page had said that the letter waited on a band beside him (OR-11541).
   private static room(campaign: CampaignView, { rooms, here }: { rooms: Set<string>; here: string },
     names: ReadonlySet<string>): { said: string; room: string } | undefined {
     for (const room of rooms) {
-      const keeper = Guarded.keeper(campaign, room);
+      const keeper = room === here ? undefined : Guarded.keeper(campaign, room);
       if (keeper && !names.has(keeper)) {
         return { said: `Your aim waits: ${Guarded.at(campaign, { room, here }, Guarded.named(campaign, keeper))}`, room };
       }

@@ -54,6 +54,29 @@ describe('an aim whose room in no site a keeper met bars', () => {
   });
 });
 
+// Nor on one that stands where the company does (OR-11541). A warrior of s8 stood before Levan, to whom she had carried
+// a sealed letter for eleven days, and was told that the way to him was held; the letter was on no row led.
+const letter = `
+  Place hamlet "Marshland" is settlement at 0, 0.
+  Place stones "the old stones" is room within hamlet at 0, 0 outdoors.
+  Place road "the road" is room within hamlet at 1, 0 outdoors.
+  Passage lane "the lane" is path between road and stones.
+  Person levan "Levan" at stones { Role "a merchant". Ancestry human. Peaceable. }
+  Person watch "the reeve's men" at stones { Role "the reeve's men". Ancestry human. Calling warrior. Numbers 6. Level 5. }
+  Relation delivered(group).
+  Topic letter_give with levan "Give {levan} the sealed letter" when not delivered(actor) once {
+    Says "'At last,' says {levan}.". On discuss { Assert delivered(actor). } }
+  Objective carry when not delivered(party) toward levan by hamlet "Carry the sealed letter to Levan at Marshland.".
+  Company party "You" of 1 at road. Goal delivered(party).`;
+describe('an aim done in the room the company stands in', () => {
+  it('waits on no band beside it there', async () => {
+    const t = (await Tiny.start(letter, { horizon: ['bonds', 'conflict', 'inhabitants', 'care'], party })).follow('carry');
+    await t.play('To the old stones');
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Levan']);
+    expect(t.glance.continuance?.said ?? '').not.toMatch(/waits/);
+  });
+});
+
 // Another aim beside one that waits (OR-8125, HeldLead.other): on s0 a thief followed the barrow's crown past his
 // strength and was told for two hundred moves that nothing more of it was open to him, the town's word of the Lull
 // asked and held all the while, and then was led nothing. The conger's aim waits, as above; the weir's is to be done.
