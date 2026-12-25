@@ -1,6 +1,6 @@
 import {
   BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Float32BufferAttribute, type Material, Mesh,
-  MeshStandardMaterial, type Scene, type ShaderMaterial, Vector3,
+  MeshStandardMaterial, type Scene, type ShaderMaterial, Vector2, Vector3,
 } from 'three';
 import { BoardGround } from './board-ground';
 import type { HexGrid } from './hex-grid';
@@ -21,6 +21,8 @@ export class BoardPaths {
   private static readonly earth = new Color('#a08a63');
   readonly rivers: CatmullRomCurve3[];
   readonly roads: CatmullRomCurve3[];
+  // The ways between the places of a hex seen near, each a track narrower than a road.
+  readonly trails: CatmullRomCurve3[];
   // How near a point of the land is to a river or a road: a bed and its banks, a verge worn, nothing growing on either.
   readonly reach: { rivers: PathReach; roads: PathReach };
   // The hexes a river's bed is cut into, whose tops are made the finer for it; and those a road crosses, where a
@@ -32,10 +34,13 @@ export class BoardPaths {
   private crossed: number[] = [];
   private drawn = '';
   constructor(private readonly grid: HexGrid, land: BoardLand, towns: Set<number>) {
-    this.rivers = land.rivers.filter(r => r.length > 1).map((r, i) => this.meander(r, [0.2, 11 + i], towns));
-    this.roads = Object.values(land.roads).filter(r => r.length > 1).map((r, i) => this.meander(r, [0.08, 31 + i],
-      towns));
-    this.reach = { rivers: BoardPaths.along(this.rivers, 0.02), roads: BoardPaths.along(this.roads, 0.05) };
+    // Each wanders by its own place in the country's list, whichever of them are in sight.
+    this.rivers = this.seen(land.rivers, [0.2, 11], towns);
+    this.roads = this.seen(Object.values(land.roads), [0.08, 31], towns);
+    this.trails = (land.near?.ways ?? []).map((w, i) =>
+      BoardPaths.trail(w.map(at => grid.of({ cell: land.near!.cell, at })), i));
+    this.reach = { rivers: BoardPaths.along(this.rivers, 0.02),
+      roads: BoardPaths.along([...this.roads, ...this.trails], 0.05) };
     for (const c of this.roads) {
       for (const p of c.getSpacedPoints(Math.round(c.getLength() / 0.04))) {
         const cell = grid.cellAt(p.x, p.z);
@@ -50,6 +55,11 @@ export class BoardPaths {
         }
       }
     }
+  }
+  private seen(runs: number[][], [wander, seed]: [number, number], towns: Set<number>): CatmullRomCurve3[] {
+    const drawn = new Set(this.grid.drawn);
+    return runs.filter(r => r.length > 1).flatMap((r, i) => r.some(c => drawn.has(c))
+      ? [this.meander(r, [wander, seed + i], towns)] : []);
   }
   private static along(curves: CatmullRomCurve3[], step: number): PathReach {
     return new PathReach(curves.flatMap(c => c.getSpacedPoints(Math.max(8, Math.round(c.getLength() / step)))));
@@ -71,6 +81,12 @@ export class BoardPaths {
       points.push(p.add(new Vector3(-d.z, 0, d.x).multiplyScalar(w)));
     }
     return new CatmullRomCurve3(points, false, 'centripetal');
+  }
+  // A way from one point of a hex to another, bowed a little aside, so that no two between the same two run as one.
+  private static trail([a, b]: Vector2[], i: number): CatmullRomCurve3 {
+    const mid = a!.clone().lerp(b!, 0.5), off = (Noise.hash(i, 71) - 0.5) * 0.22,
+      bent = new Vector2(mid.x - (b!.y - a!.y) * off, mid.y + (b!.x - a!.x) * off);
+    return new CatmullRomCurve3([a!, bent, b!].map(p => new Vector3(p.x, 0, p.y)), false, 'centripetal');
   }
   // A line's corners cut: each length's quarter and three-quarter points in place of its corners, but for the
   // corners to be kept.
@@ -98,19 +114,21 @@ export class BoardPaths {
       polygonOffset: true, polygonOffsetFactor: -2 });
     water.side = 2;
     const ribbons = [...this.rivers.map(c => this.ribbon(c, 'river', ground, water)),
-      ...this.roads.map(c => this.ribbon(c, 'road', ground, track))];
+      ...this.roads.map(c => this.ribbon(c, 'road', ground, track)),
+      ...this.trails.map(c => this.ribbon(c, 'trail', ground, track))];
     for (const r of ribbons) { r.mesh.receiveShadow = true; scene.add(r.mesh); }
     this.crossed = [...new Set(ribbons.flatMap(r => r.cells))].filter((c): c is number => c !== undefined);
     return ribbons;
   }
   // A river level from bank to bank, a little below the land about it, in its bed; a road's track over the land as
   // it lies, its earth showing most along its middle and fading out at its edges, wider and narrower as it goes.
-  private ribbon(curve: CatmullRomCurve3, kind: 'river' | 'road', ground: Ground, kit: Material): Ribbon {
+  private ribbon(curve: CatmullRomCurve3, kind: 'river' | 'road' | 'trail', ground: Ground, kit: Material): Ribbon {
     const river = kind === 'river', n = Math.max(8, Math.round(curve.getLength() / 0.025)),
       pts = curve.getSpacedPoints(n), across = river ? [-1, 1] : [-1, 0, 1], verts: number[] = [], col: number[] = [];
     pts.forEach((p, i) => {
       const t = curve.getTangentAt(Math.min(1, i / n)), s = new Vector3(-t.z, 0, t.x).normalize(),
-        half = river ? 0.066 * Math.min(1, 0.3 + 2.8 * i / n) : 0.046 * (0.85 + Math.sin(i * 0.31) * 0.15),
+        half = river ? 0.066 * Math.min(1, 0.3 + 2.8 * i / n)
+          : (kind === 'road' ? 0.046 : 0.034) * this.grid.stature ** 0.5 * (0.85 + Math.sin(i * 0.31) * 0.15),
         level = ground(p.x, p.z) + BoardGround.BED - 0.016;
       for (const k of across) {
         const q = p.clone().addScaledVector(s, k * half);

@@ -465,12 +465,55 @@ Feature: Rows, lenses and the frame
     Wanted: "The compass and the world map should go to the aside ... they should not be construed or considered or
       constructed as lenses ... Unless they're literally lenses in the Rail they shouldn't alter the top four" | the
       owner, 24 December (asks/2026-12-24-resting-scene.md; DR-409)
-    Status: open (24 Dec)
+    Status: open (24 Dec). 25 Dec: the aside has its half (OR-11261): the hex at a glance, always there, and the world
+      map opened from it once it is had. Left: the rail's compass and its map's mark, which stand there still
     How: the rail's marks lenses alone; the ways not among the four a lens folded in the diamond, so that every open way
-      is reached with no more presses than by the compass; the aside's page (PartyAside) holding where the company is,
-      the hex's own map (HexView, OR-10939) and, where it is had, the world map; opening one changes no row of the
-      place's question; the same in the Spectrum and the terminal
+      is reached with no more presses than by the compass, before the compass's mark goes: the mark opens the places
+      lens in each of the three clients (RailMarks, the terminal's keys, the Spectrum's), and is read by twenty files,
+      thirteen of them specs, the map's by twenty-two; the compass in the aside an instrument that points (OR-1884);
+      the same in the Spectrum and the terminal
     When: M22-beta, Game
+
+  @OR-11261 @P1 @requirement
+  Scenario: The hex at a glance stands in the aside: the world map zoomed in on it, and no lens
+    Wanted: "the hex view map (one hex zoomed in) should 'just' be the zoomed-in view of the current world map" | the
+      owner, 21 December (asks/2026-12-16-hex-zoom.md, DR-313), and in the aside, always there, altering none of the four
+      (asks/2026-12-24-resting-scene.md, DR-409; OR-11253's first half)
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: is the world map's land framed on the one hex, each of its places at its own point of it
+    Status: closed (25 Dec, hexglance-1225): the board that draws the world map draws the one hex (BoardLand.near), its
+      frame held and its marks HexView's: the places and ways known, the company's portrait over where it is with that
+      place's name, the aim's pennant. Looked at and gone nowhere from: a touch says a name. Its own name under it, and
+      once the map of the land is had, what opens it. The Spectrum and the terminal are told it in the engine's line, as
+      the Spectrum's world map is a page of words. Drawn only when something changes, never drifting; the aside, longer
+      by it than a window 800 px high, fades where more of it lies. Looked at, at 1280 and 390, by day and in the dark
+    When: M22-beta, Game
+
+  Scenario: The hex at a glance is drawn on in place as the company moves about in it and finds more, and made anew for another hex
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: is drawn on in place as the company moves about in it and finds more, and made anew for another hex
+
+  Scenario: The hex at a glance has the whole hex in view in the aside's own shape, and is not moved about in
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: has the whole hex in view in the aside's own shape, and is not moved about in
+
+  Scenario: The hex at a glance opens the map of the land from its name once it is had
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: opens the map of the land from its name once it is had, and before then and in the dark is only looked at
+
+  Scenario: The hex at a glance is told in the engine's words where it is not drawn, its name first
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: is told in the engine's words where it is not drawn, its name first
+
+  Scenario: The hex at a glance has its plates as wide as its signs are held by
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: has its plates as wide as its signs are held by
 
   @OR-1884 @P2 @requirement
   Scenario: The compass as an instrument of its own

@@ -11,7 +11,8 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 // The party's aside (DR-382), in both dresses: a place with the mark alone, and with the aside unfolded over it or
 // beside it, for companies of one, three (hurt and held by conditions) and five; beside it, what the page is while it
 // is left open (their display page, the character's sheet, the map); a fight at its threshold and engaged with it
-// open; and the game's rows before play, as a life is made.
+// open; and the game's rows before play, as a life is made. The hex at a glance (HexGlance) is waited for wherever it
+// is drawn, and seen before the map of the land is had and after.
 //   bun scripts/contact-sheets.ts --walks aside --sizes 1280x800,390x844
 export class SheetAside {
   static async walk(run: SheetRun): Promise<void> {
@@ -40,17 +41,27 @@ export class SheetAside {
   private static async place(cam: SheetCamera, page: Page, d: MonoDriver,
     { said, all }: { said: string; all: boolean }) {
     await cam.step('mark', `${said}: the mark alone`, () => d.settle());
-    await cam.step('open', `${said}: the aside`, async () => { await Rail.aside(page, true); await d.settle(); });
+    await cam.step('open', `${said}: the aside`, async () => { await SheetAside.unfold(page); await d.settle(); });
     await cam.step('foot', `${said}: the aside's foot`, async () => {
       await page.evaluate(() => document.querySelector('.aside-foot')?.scrollIntoView({ block: 'end' }));
       await page.locator('.aside [data-action="options"]').hover();
     });
     if (!all) { return; }
     await SheetAside.beside(cam, page, d, said);
+    await cam.step('map-had', `${said}: the aside, the map of the land had`, async () => {
+      await Rail.earn(page); await SheetAside.unfold(page); await d.settle();
+      await page.evaluate(() => document.querySelector('.aside-hex')?.scrollIntoView({ block: 'end' }));
+    });
     await cam.step('hero', `${said}: their page, by their likeness`, async () => {
       await Rail.aside(page, true);
       await page.locator('.aside-lead button.aside-who').click(); await d.settle(); await page.waitForTimeout(700);
     });
+  }
+  // The aside unfolded, and the hex in it drawn, where it is.
+  private static async unfold(page: Page): Promise<void> {
+    await Rail.aside(page, true);
+    await page.waitForFunction(() => !document.querySelector('.aside-hex [data-board="loading"]'));
+    await page.waitForTimeout(700);
   }
   // On a wide window, the pages the aside is left open beside.
   private static async beside(cam: SheetCamera, page: Page, d: MonoDriver, said: string) {
@@ -73,7 +84,7 @@ export class SheetAside {
       await page.waitForSelector('.fight, .zx-fight', { timeout: 30000 }); await d.settle();
     });
     await cam.step('fight-open', 'A fight, the aside unfolded', async () => {
-      await Rail.aside(page, true); await page.waitForTimeout(700);
+      await SheetAside.unfold(page);
     });
     await cam.step('fight-engaged', 'A fight engaged, the aside open or put away', async () => {
       if (await page.locator('[data-aside="over"]').count()) { await Rail.aside(page, false); }
@@ -93,7 +104,7 @@ export class SheetAside {
     await cam.step('set-out', 'Set out into a town, the aside unfolded', async () => {
       await page.locator('[data-action="start"], .zx :is([data-row], .zx-mark)', { hasText: /set out/i }).first().click();
       await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"], .zx[data-template="scene"]');
-      await d.settle(); await Rail.aside(page, true); await page.waitForTimeout(1000);
+      await d.settle(); await SheetAside.unfold(page);
     });
     const talk = page.locator('[data-choice$="#talk"]:visible, .zx [data-row$="#talk"]').first();
     if (await page.locator('[data-aside="beside"]').count() && await talk.count()) {

@@ -34,9 +34,12 @@ export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value
 // client marks what is unread: the notes, once the company has a journal; until then the character's sheet, which has
 // them (SheetMenu.character).
 export interface AsideAim { label: string; text: string; opens?: Choice }
+// The hex they are in: drawn, as the world map near (HexView); its name; all of it in a line, for a client that prints
+// or cannot draw it, and for a reader of the page; and what opens the map of the land, once they have it.
+export interface AsideHex { drawn: HexDrawn; name: string; said: string; opens?: Choice }
 export interface AsideShown {
   id: 'aside'; name: string; when?: { hour: string; day: string };
-  members: AsideMember[]; facts: AsideFact[]; aim?: AsideAim; hex?: HexDrawn; foot: PageRow[];
+  members: AsideMember[]; facts: AsideFact[]; aim?: AsideAim; hex?: AsideHex; foot: PageRow[];
 }
 // What the aside is made of: a frame of play, and its fight where there is one.
 export type Asided = Framed & { combat?: CombatScreen; ending?: unknown };
@@ -51,7 +54,13 @@ export class PartyAside {
     const shut = !!fight || (!frame.combat && (!!frame.ending || !screen.running)), aim = this.aim(screen, shut);
     return { id: 'aside', name: this.named, when: this.when(screen),
       members: screen.party.map(m => this.member(m, shut, fight)), facts: this.facts(screen),
-      ...aim ? { aim } : {}, ...screen.hex ? { hex: screen.hex } : {}, foot };
+      ...aim ? { aim } : {}, ...screen.hex ? { hex: this.hex(screen, screen.hex, shut) } : {}, foot };
+  }
+  // The map of the land is opened from the hex it holds, and opening it changes no row of the page (DR-409).
+  private static hex(screen: Screen, drawn: HexDrawn, shut: boolean): AsideHex {
+    const map = !shut && !screen.dark && !!screen.region?.land && Surfaces.has(screen, 'the_map');
+    return { drawn, name: Words.upper(drawn.name), said: this.known(drawn),
+      ...map ? { opens: { id: 'aside:map', label: 'The map of the land', tone: 'company', command: 'view:map' } } : {} };
   }
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {
     const aim = AimSaid.roomy(screen), who = screen.party[0], notes = Surfaces.has(screen, 'the_journal');
@@ -98,16 +107,17 @@ export class PartyAside {
       ...a.members.map(m => `${m.name}, ${m.line}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
         + `${m.down ? `. ${m.down}` : ''}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
-      ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex ? this.known(a.hex) : []];
+      ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex?.said ? [a.hex.said] : []];
   }
   // The hex in a line: the places known in it, the nearest the middle first, and of each whether the company is there
-  // and whether the aim goes there.
-  private static known(hex: HexDrawn): string[] {
-    const said = hex.places.toSorted((a, b) => this.out(a) - this.out(b)).map(p => {
+  // and whether the aim goes there (its open country, which has the hex's own name, only where one of them holds).
+  private static known(hex: HexDrawn): string {
+    const named = hex.places.filter(p => p.name !== hex.name || p.here || p.aim);
+    const said = named.toSorted((a, b) => this.out(a) - this.out(b)).map(p => {
       const marks = [...p.here ? ['you are here'] : [], ...p.aim ? ['your aim'] : []];
       return `${p.name}${marks.length ? ` (${marks.join(', ')})` : ''}`;
     });
-    return said.length ? [`Known hereabouts: ${said.join('; ')}`] : [];
+    return said.length ? `Known hereabouts: ${said.join('; ')}` : '';
   }
   private static out(p: HexDrawn['places'][number]): number { return Math.hypot(p.x - 0.5, p.y - 0.5); }
 }

@@ -24,7 +24,7 @@ export class BoardFringe {
     for (let row = -3; row < grid.height + 3; row++) {
       for (let col = -3; col < grid.width + 3; col++) {
         const inside = col >= 0 && row >= 0 && col < grid.width && row < grid.height;
-        if (inside && will(row * grid.width + col)) { continue; }
+        if (!grid.sees(col, row) || inside && will(row * grid.width + col)) { continue; }
         const p = HexGrid.at(col, row), near = BoardFringe.nearest(p, known);
         if (near.d < BoardFringe.REACH && !(near.c !== undefined && ground.wet(grid.cellAt(near.c.x, near.c.y)!))) {
           spots.push([p, near.d]);
