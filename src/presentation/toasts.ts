@@ -1,4 +1,6 @@
+import { EntityIndex } from 'kyr-lang';
 import { DungeonCrossed } from './dungeon-crossed';
+import { NarratorWords } from './narrator-words';
 import { ToldBodies } from './told-bodies';
 import { ToldConsequences } from './told-consequences';
 import { ToldRegard } from './told-regard';
@@ -13,6 +15,8 @@ export type ToastKind = 'ground' | 'coin' | 'goods' | 'thing' | 'growth' | 'body
 // tells, for the telling's contract to read it as their witness (test/support/told-contract).
 export interface Toast { id: string; kind: ToastKind; text: string; of: Come[] }
 type Unit = { event: Event; of: Come[] };
+// A count over the act: what it came to, how much of it was got, and what is left.
+interface Sum { name: string; n: number; got: number; left: number; of: Come[] }
 // What an act came to, reported apart from the story (DR-320, OR-9681; the owner, 23 December: "separate fictional
 // speech and narration from mechanical reporting"): coin and goods got or paid, things, experience, conditions, who
 // came or went, who thinks better or less of the company, what was noted and what was rolled, from the command's
@@ -32,9 +36,9 @@ export class Toasts {
       of: ToldConsequences.all(e).filter(c => !drawn.has(JSON.stringify(c)) && !Toasts.fought(e, c)) }));
     const of = units.flatMap(u => u.of);
     const out = [...DungeonCrossed.of(campaign.module, units.map(u => u.event), e => campaign.changed(e)),
-      ...this.held(of),
-      ...this.things(of, drawn), ...this.grown(of, party), ...this.bodies(of, party), ...this.people(of),
-      ...this.regard(of), ...this.noted(units), ...this.rolled(units)];
+      ...this.held(of, this.things(of, drawn)), ...this.grown(of, party, this.why(units)), ...this.bodies(of, party),
+      ...this.people(of), ...this.regard(of), ...this.noted(of, party, leaf.exchange),
+      ...this.rolled(campaign, units, leaf.exchange?.said)];
     return out.sort((a, b) => this.order.indexOf(a.kind) - this.order.indexOf(b.kind));
   }
   // As the leaf carries them: none, where there is nothing to say.
@@ -55,21 +59,37 @@ export class Toasts {
       && event.combat.some(e => e.type === 'initiative');
   }
   private static signed(n: number): string { return `${n < 0 ? '−' : '+'}${Math.abs(n)}`; }
-  // Got and paid alike in one act comes to nothing, and is still said: it changed hands, and no line drawn has it.
-  private static held(of: readonly Come[]): Toast[] {
-    const by = new Map<string, { name: string; n: number; got: number; of: Come[] }>();
+  // Coin and goods, each a sum with what is left of it now; and coin given for something, or had for it, in the same
+  // act said for that, the two one toast ("−3 coin for a lantern"). Got and paid alike in one act comes to nothing, and
+  // is still said: it changed hands, and no line drawn has it.
+  private static held(of: readonly Come[], things: readonly Toast[]): Toast[] {
+    const by = new Map<string, Sum>();
     for (const c of of) {
       if (!('of' in c)) { continue; }
-      const was = by.get(c.of) ?? { name: c.name, n: 0, got: 0, of: [] };
+      const was = by.get(c.of) ?? { name: c.name, n: 0, got: 0, left: c.left, of: [] };
       const got = c.kind === 'acquired' ? c.quantity : 0;
-      by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, of: [...was.of, c] });
+      by.set(c.of, { ...was, n: was.n + (got || -c.quantity), got: was.got + got, left: c.left, of: [...was.of, c] });
     }
-    return [...by].map(([id, x]) => {
-      const coin = /(^|__)gold$/.test(id), many = Math.abs(x.n) || x.got;
-      const name = coin || many === 1 ? x.name : Words.plural(x.name);
-      return { id: coin ? 'coin' : `goods:${id}`, kind: coin ? 'coin' : 'goods', of: x.of,
-        text: x.n ? `${this.signed(x.n)} ${name}` : `${many} ${name} got and ${coin ? 'paid' : 'spent'}` };
-    });
+    const purse = [...by].find(([id]) => /(^|__)gold$/.test(id))?.[1];
+    const goods = [...by.values()].filter(x => x !== purse), swapped = purse ? this.swapped(purse, goods, things) : [];
+    const coin = purse && { id: 'coin', kind: 'coin' as const, of: [...purse.of, ...swapped.flatMap(x => x.of)],
+      text: swapped.length ? `${this.signed(purse.n)} ${purse.name} for ${Words.listed(swapped.map(x => x.said))}`
+        : this.sum(purse, purse.name, 'paid') };
+    return [...coin ? [coin] : [], ...[...by].filter(([, x]) => x !== purse && !swapped.some(y => y.of === x.of))
+      .map(([id, x]) => ({ id: `goods:${id}`, kind: 'goods' as const, of: x.of,
+        text: this.sum(x, (Math.abs(x.n) || x.got) === 1 ? x.name : Words.plural(x.name), 'spent') })),
+    ...things.filter(t => !swapped.some(x => x.of === t.of))];
+  }
+  private static sum(x: Sum, name: string, away: 'paid' | 'spent'): string {
+    return x.n ? `${this.signed(x.n)} ${name} (${x.left} now)` : `${x.got} ${name} got and ${away}`;
+  }
+  // What coin was given for or had for: the goods and the things that went the other way.
+  private static swapped(purse: Sum, goods: readonly Sum[], things: readonly Toast[]): { said: string; of: Come[] }[] {
+    if (!purse.n) { return []; }
+    const kind = purse.n < 0 ? 'thing:acquired' : 'thing:spent';
+    return [...goods.filter(x => x.n && x.n < 0 !== purse.n < 0).map(x => ({ of: x.of,
+      said: Words.many(Math.abs(x.n), x.name) })),
+    ...things.filter(t => t.id === kind).map(t => ({ of: t.of, said: t.text.replace(/^(Got|Gave up) /, '') }))];
   }
   private static things(of: readonly Come[], drawn: ReadonlySet<string>): Toast[] {
     return (['acquired', 'spent'] as const).flatMap(kind => {
@@ -81,8 +101,17 @@ export class Toasts {
         text: `${kind === 'acquired' ? 'Got' : 'Gave up'} ${Words.listed(said)}`, of: mine }] : [];
     });
   }
-  // Experience and mana, each by whom it came to, said once where all of the company had the same; and a level.
-  private static grown(of: readonly Come[], party: readonly string[]): Toast[] {
+  // What experience was had for, as its gain has it (Progression, FieldResolver: "experience: found Ironkeep"), each
+  // once, a story seen through by its name; a fight's says no more, since the fight has just told itself.
+  private static why(units: readonly Unit[]): string {
+    const had = units.flatMap(u => u.event.combat).flatMap(e => e.type === 'gain'
+      ? /^experience: (.+)$/.exec(e.detail ?? '')?.[1] ?? [] : []);
+    const said = had.map(x => x.replace(/^(.+), seen through$/, (_, story: string) => `'${Words.upper(story)}' seen through`));
+    return said.length ? `: ${Words.listed([...new Set(said)])}` : '';
+  }
+  // Experience and mana, each by whom it came to, said once where all of the company had the same, and what the
+  // experience was for; and a level.
+  private static grown(of: readonly Come[], party: readonly string[], why: string): Toast[] {
     const measured = (['experience', 'mana'] as const).flatMap((kind): Toast[] => {
       const mine = of.flatMap(c => c.kind === kind ? [c] : []), by = new Map<string, { name: string; n: number }>();
       for (const c of mine) { by.set(c.who, { name: this.whom(party, c), n: (by.get(c.who)?.n ?? 0) + c.amount }); }
@@ -94,7 +123,7 @@ export class Toasts {
       const alike = all.length === party.length && all.every(x => x.n === first.n);
       const text = alike ? `${this.signed(first.n)} ${kind}${all.length > 1 ? ' each' : ''}`
         : `${all.map(x => `${x.name} ${this.signed(x.n)}`).join(', ')} ${kind}`;
-      return [{ id: kind, kind: 'growth', text, of: mine }];
+      return [{ id: kind, kind: 'growth', text: `${text}${kind === 'experience' ? why : ''}`, of: mine }];
     });
     return [...measured, ...of.flatMap((c): Toast[] => c.kind === 'level' || c.kind === 'level-ready'
       ? [{ id: `${c.kind}:${c.who}`, kind: 'growth', of: [c],
@@ -113,39 +142,79 @@ export class Toasts {
   }
   private static bodies(of: readonly Come[], party: readonly string[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'health' ? [{ id: `health:${c.who}`, kind: 'body', of: [c],
-      text: `${this.whom(party, c)} ${this.signed(c.amount)} hit point${Math.abs(c.amount) === 1 ? '' : 's'}, ${c.left} of ${c.most}` }]
+      text: `${this.whom(party, c)} ${c.amount < 0 ? 'lost' : 'recovered'} ${Math.abs(c.amount)} hit point${
+        Math.abs(c.amount) === 1 ? '' : 's'} (${c.left} of ${c.most} now)` }]
       : c.kind === 'condition' ? [{ id: `condition:${c.who}:${c.condition}`, kind: 'body', of: [c],
         text: this.condition(c, party) }] : []);
   }
   // In the condition's own words (ToldBodies); the company's weariness and hunger, that it is so or no longer.
   private static condition(c: Parameters<typeof ToldBodies.condition>[0], party: readonly string[]): string {
-    return ToldBodies.condition(c, party) ?? `${party.length === 1 ? 'You are' : 'The company is'} ${c.gained ? '' : 'no longer '}${c.condition}`;
+    return ToldBodies.condition(c, party)
+      ?? `${party.length === 1 ? 'You are' : 'The company is'} ${c.gained ? '' : 'no longer '}${c.condition}`;
   }
   private static people(of: readonly Come[]): Toast[] {
     return of.flatMap((c): Toast[] => c.kind === 'joined' || c.kind === 'parted' ? [{ id: `${c.kind}:${c.who}`,
-      kind: 'person', of: [c], text: `${c.name} ${c.kind === 'joined' ? 'joined' : c.place ? 'left behind' : 'left'}` }] : []);
+      kind: 'person', of: [c], text: c.kind === 'joined' ? `${c.name} joined the company`
+        : c.place ? `${c.name} left behind at ${c.place}` : `${c.name} left the company` }] : []);
   }
-  // Whose regard for the company moved, and which way (ToldRegard): those moved alike said together, once each.
+  // Whose regard for the company moved, and which way (ToldRegard): those moved alike said together, once each. One
+  // risen and fallen alike is as it was, and is the log's alone.
   private static regard(of: readonly Come[]): Toast[] {
-    return ToldRegard.of(of).map(r => ({ id: `regard:${r.way}`, kind: 'person', text: r.text, of: r.of }));
+    return ToldRegard.of(of).filter(r => r.way !== 'even')
+      .map(r => ({ id: `regard:${r.way}`, kind: 'person', text: r.text, of: r.of }));
   }
-  // What the Book has of it: that it was noted, the note itself the Book's (News); and a spell or art learned.
-  private static noted(units: readonly Unit[]): Toast[] {
-    const known = new Set(units.flatMap(u => (u.event.perceptions ?? []).filter(p => p.kind === 'discovery' && p.text)
-      .map(p => p.id)));
-    const of = units.flatMap(u => u.of).flatMap(c => c.kind === 'learned' ? [c] : []);
-    const notes = of.filter(c => c.handled === 'covered' && c.witness.startsWith('note:') && known.has(c.what));
-    const arts = of.filter(c => !(c.handled === 'covered' && c.witness.startsWith('note:')));
-    return [...arts.map((c): Toast => ({ id: `learned:${c.who}:${c.what}`, kind: 'knowledge', of: [c],
-      text: `Learned ${c.name ?? c.what.replaceAll('_', ' ')}` })), ...notes.length ? [{ id: 'noted', of: notes,
-      kind: 'knowledge' as const, text: notes.length === 1 ? 'Noted in the Book' : `${notes.length} notes in the Book` }] : []];
+  // What was learned, in its own words, where nothing else said it: the act's own note of it (Exchange.noted, which has
+  // none that a line or a new aim has just said), the first short enough to be read before it fades and no deed of the
+  // company's own; none where someone has just spoken, who said it, and a talk sets it down itself (TalkLines). The
+  // others are the Book's, by whose mark something new is there (News). Never that
+  // something was noted (the owner, 25 December, OR-11371: "Either say what we learned or omit the message"). And a
+  // spell or art learned, by whoever has it.
+  private static noted(of: readonly Come[], party: readonly string[], exchange?: Exchange): Toast[] {
+    const learned = of.flatMap(c => c.kind === 'learned' ? [c] : []), [note] = learned.filter(c => this.note(c));
+    const spoken = exchange?.lines.some(l => l.kind === 'speech');
+    const text = spoken ? undefined
+      : (exchange?.noted ?? []).find(n => n.kind === 'learned' && this.telling(n.text))?.text;
+    return [...learned.filter(c => !this.note(c)).map((c): Toast => ({ id: `learned:${c.who}:${c.what}`,
+      kind: 'knowledge', of: [c], text: `${c.owner && party.length > 1 && c.who !== party[0] ? `${c.owner} learned`
+        : 'Learned'} ${c.name ?? c.what.replaceAll('_', ' ')}` })),
+    ...note && text ? [{ id: 'noted', of: [note], kind: 'knowledge' as const, text: this.learnt(text) }] : []];
   }
-  // Each check rolled outside a fight, whose own page tells what brought it on (FightBegun).
-  private static rolled(units: readonly Unit[]): Toast[] {
-    return units.filter(u => !u.event.combat.some(e => e.type === 'initiative')).flatMap((u, n) => u.event.combat
-      .flatMap((e, i): Toast[] => e.type === 'check' && e.die !== undefined ? [{ id: `check:${n}:${i}:${e.skill}`,
-        kind: 'check', of: [], text: `${Words.upper(e.skill.replaceAll('_', ' '))} ${e.rolled} against ${e.difficulty}, ${
-          e.success ? 'made' : 'missed'}` }] : []));
+  // The most words a note is said in: more would be fading before it was read.
+  static readonly most = 20;
+  private static telling(note: string): boolean {
+    return NarratorWords.words(note) <= this.most && !/…$|\byou\b/i.test(note);
+  }
+  // "Learned of Secretgate, a timbered adit in Greatmountain", of a place by its name; "Learned the way into Sennet",
+  // of a way; else the fact itself.
+  private static learnt(note: string): string {
+    const [name, what, ...more] = note.replace(/\.$/, '').split(': ');
+    return /^The way (in)?to /.test(name!) ? `Learned ${name!.replace('The', 'the')}`
+      : what && !more.length && /^an? /.test(what) ? `Learned of ${name}, ${what}` : `Learned: ${note}`;
+  }
+  private static note(c: Come): boolean { return c.handled === 'covered' && c.witness.startsWith('note:'); }
+  // Each check rolled outside a fight (whose own page tells what brought it on: FightBegun), said for what was tried,
+  // by the act's own words without its odds, and by whom where it was not the one who plays: "Coax the goat down off
+  // the wall: missed, woodcraft 7 against 13". A roll with no act to name is not said (OR-11371: "missed against
+  // _what contested situation_?").
+  private static rolled(campaign: Parameters<typeof Toasts.of>[0], units: readonly Unit[], asked?: string): Toast[] {
+    const you = campaign.readout.partyIds[0];
+    return units.filter(u => !u.event.combat.some(e => e.type === 'initiative')).flatMap((u, n) =>
+      u.event.combat.flatMap((e, i): Toast[] => {
+        const act = e.type === 'check' && e.die !== undefined
+          && this.act(campaign, u.event, n === units.length - 1 ? asked : undefined);
+        return act ? [{ id: `check:${n}:${i}:${e.skill}`, kind: 'check', of: [], text: `${act}: ${
+          e.success ? 'made' : 'missed'}, ${this.maker(campaign, e.actor, you)}${e.skill.replaceAll('_', ' ')} ${
+          e.rolled} against ${e.difficulty}` }] : [];
+      }));
+  }
+  // What was tried, by its row's words, else the act's own name where it has one in words.
+  private static act(campaign: Parameters<typeof Toasts.of>[0], event: Event, asked?: string): string | undefined {
+    const named = [asked, campaign.operator(event.action)?.name].find(x => x && !x.includes('__'));
+    return named && Words.upper(named.split(' · ')[0]!.replace(/[.!?]$/, ''));
+  }
+  private static maker(campaign: Parameters<typeof Toasts.of>[0], who: string, you: string | undefined): string {
+    const name = who === you ? undefined : EntityIndex.of(campaign.module.entities).bodied(who)?.name.split(', ')[0];
+    return name ? `${name}'s ` : '';
   }
   // The line a client says them in, where there are any.
   static line(leaf: Pick<Leaf, 'toasts'>): string {

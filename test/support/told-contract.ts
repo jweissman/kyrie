@@ -5,6 +5,7 @@ import type { ActConsequence } from '../../src/record/act-consequence';
 import type { Toast } from '../../src/presentation/toasts';
 import { ToldWitness } from '../../src/record/told-witness';
 import { ToldConsequences } from '../../src/presentation/told-consequences';
+import { ToldRegard } from '../../src/presentation/told-regard';
 import { ConsequencePolicy } from '../../src/campaign/consequence-policy';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
@@ -261,8 +262,10 @@ export class ToldContract {
     const items = new Set(lines.flatMap(l => this.item(l))), owed = new Set(ToldConsequences.owed(event));
     const page = new Set(event.combat.slice(0, event.combat.findLastIndex(e => e.type === 'end') + 1)
       .flatMap(e => ToldWitness.fight(e)));
+    // Regard risen and fallen alike is as it was: the log's alone (Toasts.regard).
+    const even = new Set(ToldRegard.of(all).filter(r => r.way === 'even').flatMap(r => r.of));
     return all.flatMap(o => {
-      const said = carried.has(JSON.stringify(o)) || ('item' in o && items.has(o.item));
+      const said = carried.has(JSON.stringify(o)) || ('item' in o && items.has(o.item)) || even.has(o as never);
       if (o.handled === 'told') { return said ? [] : [`${this.named(o)}: the engine's to tell, no line drawn telling it`]; }
       if (!ToldWitness.holds(event, o.witness)) { return [`${this.named(o)}: covered by ${o.witness}, not in the result`]; }
       const other = o.kind === 'experience' || o.kind === 'mana' ? false
