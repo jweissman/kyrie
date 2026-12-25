@@ -2291,6 +2291,20 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
+### DR-431 · Rehearsal, exercise, roles, the ensemble and a company's own practices are gamma's, grown from the machinery there is · 2026-12-25 · held
+
+"The longer-term ambition is to make individuals, companies and institutions develop increasingly distinctive capacities and policies through their activities in the world. Do not establish parallel engines for these systems." And: "Preserve the present stabilization priorities." Beta's order is as it was, which is the same as the five put first here: the first dungeon found, clear confrontations, plain combat with simple autoplay, rewards and recovery that can be read, and an expedition that can be made again.
+
+- **Rehearsal is backstage and touches nothing; exercise is in the world and costs what it gives.** The two are never one: a rehearsal gives no experience and no knowledge (OR-11600, OR-11601), and asking a master to try your arms is exercise (OR-6305, OR-11603).
+- **One policy contract** for autoplay, companions, foes, rehearsals and parties by themselves; a role is a policy, given by a calling and not fixed by it (OR-11604). The four policies already asked for one by one are built on it (OR-7948, OR-9244, OR-9243, OR-10930).
+- **Experience earned and advancement realized are two things,** joined by time spent in training, begun by one choice (OR-11602).
+- **What someone is to the company says how far they may be ordered** (OR-11605), and the company is a thing of its own that keeps what it has learned when its people change (OR-11608).
+- **An engagement has terms, and not every fight is to the death** (OR-11609); how many are drawn never alters what happens (OR-11610); other kinds of conflict are found by way of these and not built ahead of them (OR-7955).
+
+Most of the ground is there, and was asked for before in pieces. The lead's order, which can be taken back: the rehearsal first, headless, for it is nearest (Yard.read fights a company up a ladder on the ordinary engine from copies) and measures every one after it; then the policy, which the rehearsal shows to matter or not; then a companion's training, on standing commitments (OR-8648); then the company's own practice. The ensemble's page is made last, of parts that work (OR-11606). Trade-off: until the policy lands, a rehearsal reads the gear and not the plan.
+
+Source: asks/2026-12-25-rehearsal-and-ensemble.md. Adds to: DR-113, DR-130, DR-151, DR-288, DR-223. Capability: I-play/fights.feature, I-play/companions.feature, I-play/engagements.feature, III-simulation/party-tactics.feature, III-simulation/shared-practice.feature, III-simulation/training-trade.feature, III-simulation/contracts.feature, III-simulation/leadership-scale.feature, III-simulation/containers.feature. Rows: OR-11600 to OR-11610, OR-7955.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

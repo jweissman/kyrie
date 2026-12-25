@@ -1,0 +1,180 @@
+> look
+> shot
+> press Westernesse
+> shot
+> shot
+> press The encyclopedia
+> shot
+> look
+> shot
+> press The Player's Handbook
+> key Escape
+> shot
+> press New Game
+> shot
+> press Create a character
+> shot
+> press A woman
+> press The Waking Bear
+> shot
+> press More
+> press The Lantern
+> hold The Lantern
+> press Hero
+> hold Hero
+> press More
+> hold Cleric
+> shot
+> press Light
+> hold Life
+> shot
+> hold Nest
+> press Flamebearer
+> hold Flamebearer
+> press More
+> shot
+> press More
+> press More
+> press Choose other prayers
+> key q
+> press Keep these
+> press Set out
+> shot
+> press Go on
+> shot
+> press Go on
+> shot
+> press Tend his leg
+> shot
+> press Go on
+> shot
+> key d
+> shot
+> press Yourself
+> shot
+> press Your character
+> shot
+> press What Nest carries
+> shot
+> press More
+> press +1 plate mail
+> shot
+> press Back
+> key p
+> key a
+> key a
+> key a
+> press More
+> press +1 longsword
+> key Escape
+> key Escape
+> press Something else
+> shot
+> press What Nest can do now
+> shot
+> press The party and your aim
+> shot
+> press See your aims
+> shot
+> press Something else
+> press What you mean to do
+> press Follow Your sister
+> shot
+> press The party and your aim
+> key Escape
+> key Escape
+> shot
+> press Back
+> shot
+> press To the market-place
+> shot
+> press Ways, people
+> shot
+> press Next page
+> press Talk to Wat
+> shot
+> press Ask about the wolf
+> press Take your leave
+> press To Arannis
+> shot
+> press Ask about your sister
+> shot
+> press Say you are going up
+> press Ask whose boots
+> press Ask who drew the map
+> press Ask what the old folk
+> press Ask Arannis to go on
+> press Say you know no one
+> press Take your leave
+> press Ask whether he would come
+> press Ask Thamior to join
+> shot
+> press Take your leave
+> press Ways, people
+> press To the lodger
+> shot
+> press Force the lodger
+> shot
+> press People, things
+> press Search here
+> press #8
+> shot
+> press Back to Arannis
+> press Watch Garrick
+> shot
+> press Go out and hold
+> press Garrick Thorne: his hand
+> shot
+> press Ask why he will not go
+> press Take your leave
+> press Sit down across
+> shot
+> press Watch her hands
+> shot
+> press Play the trick straight
+> press Play the trick straight
+> shot
+> press To the market-place
+> press Ways, people
+> press Next page
+> press To the shrine
+> shot
+> press Talk to Dayereth
+> press Offer your help
+> press Tell what you mean
+> press Take your leave
+> press To the old air shaft
+> shot
+> press Search here
+> shot
+> press Collect your sister
+> shot
+> press Into the old workings
+> shot
+> press Light a candle
+> shot
+> press People, things
+> press Things
+> shot
+> press Gather up
+> press People, things
+> press Things
+> press Put an ear
+> shot
+> key q
+> key q
+> key q
+> press Attack the rats
+> shot
+> press Strike with the dagger
+> press Midden rat 1
+> press More
+> press Fight on
+> shot
+> press More
+> press Fight on
+> press Go on
+> shot
+> key a
+> key a
+> key a

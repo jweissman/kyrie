@@ -1,0 +1,164 @@
+> look
+> shot
+> press #1
+> press New Game
+> shot
+> press A new life, at once
+> press Go on
+> press Go on
+> shot
+> press Lead the horse
+> press Go on
+> press Take up this aim
+> shot
+> press Hear the wagoner
+> press Take your leave
+> press To the market-place
+> press Into the old woods
+> press To the old ride
+> press To the fallen stones
+> shot
+> press Down to the stair
+> press Light a torch
+> press Collect the bell
+> press Talk to Laucian
+> press Ask whether
+> press Ask Laucian to join
+> press Ask about the old ore
+> press Take your leave
+> press Into the old workings
+> press Collect a string
+> press To the adit
+> shot
+> press Attack the old wolf
+> press Strike with the battleaxe
+> press Go on
+> press Risk the carved wall
+> press Risk the carved wall
+> press light a torch
+> press To the air shaft
+> press Set the blasting charge off
+> press Prod the stone casket
+> press Put an ear
+> press Press the word
+> press Take an obsidian
+> press Gather up the coins
+> press Attack the rats
+> press Attack the rats
+> press Strike with the battleaxe
+> press Midden rat 1
+> shot
+> press Strike with the battleaxe
+> press Midden rat 1
+> press More
+> press Fight on
+> press Go on
+> press Hold Laucian
+> press Hold Laucian
+> press To the market-place
+> press To Arannis's house
+> press Put the bell on the counter
+> press Claim from Arannis
+> press Ask about the empty carts
+> press Take your leave
+> press Resolve to go out
+> press To the shrine
+> press Talk to Dayereth
+> press Take a pallet
+> press Set out for the mill
+> press Ask why the yard
+> press Ask about the mill
+> press Take your leave
+> press Look over the toll-dish
+> press Talk to Thia
+> press Show the second rim
+> press Take your leave
+> press Resolve to take the south track
+> press Back to the edge
+> press To the way to the vale
+> press To the drove road
+> press To Northgate
+> shot
+> press To the Market Cross
+> press To the Bridge End
+> press Read the reeve's decree
+> press Back to the Market Cross
+> press To Northgate
+> press To Wain Row
+> press Into the Pardoe house
+> press Ask about her husband
+> press Ask Maudie about the third night
+> press Ask Maudie Pardoe to go on
+> press Ask Maudie Pardoe to go on
+> press Ask Maudie Pardoe to go on
+> press Take your leave
+> press To the Market Cross
+> press To the Bridge End
+> press Ask Sergeant
+> press Cut the three down
+> press Cut the three down
+> press Talk to Sergeant Gault
+> press Take your leave
+> press Pick the lock
+> press To the Market Cross
+> press To the Guildhall yard
+> press Take up Wat Pardoe
+> press Have Laucian Siannodel take up Dunstan
+> press To the Market Cross
+> press To the Bridge End
+> press To Bridge Street
+> press To Overbridge Street
+> press Into Saint Wade's
+> press Out to Wade's Acre
+> press Set Wat Pardoe down
+> press Have Laucian Siannodel set Dunstan
+> press Lay Wat Pardoe in the earth
+> press Lay Dunstan Fenner
+> press Set out for Wrayford
+> press To the Guildhall yard
+> press Take up Joss Wilder
+> press Set out for Overbridge
+> press To Wade's Acre
+> press Set Joss Wilder down
+> press Lay Joss Wilder
+> shot
+> press Ask why he will not dig
+> press Take your leave
+> press Ways, people and time
+> press #4
+> press Resolve to bring the heart
+> press Set out for Grovewatch
+> press To the shrine
+> press Talk to Dayereth
+> press Take a pallet
+> press Take Bearing
+> press Have Laucian Siannodel take Dodge
+> look
+> press Yourself
+> press Your character
+> press Spend a development
+> press Raise Strength
+> press What you mean to do
+> press Follow Find Gilbert Thorne
+> press Back
+> press Back to the scene
+> press To the fallen stones
+> press Down to the stair
+> press Into the old workings
+> press To the adit
+> press Light a candle
+> press People, things and time
+> press Collect a huge
+> press To the crossing
+> press To the head of the winze
+> press Down to the foot
+> press To the haulage way
+> press More
+> press Let Laucian
+> press Strike with the battleaxe
+> press the hollow-stalker
+> press More
+> press Fight on
+> press Go on
+> press To the shaft bottom
+> press Ask Gilbert

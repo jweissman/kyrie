@@ -15,7 +15,7 @@ const round = (date: string, session: string): ColdRound => ({
 describe('cold-play evidence', () => {
   it('counts attempts and numbered findings, withholding scores when basic elements failed', () => {
     const inputs = '> look\n> press Wait\n> key T\n> shot\n> hold Set out';
-    const judgment = '# FAILED RUN\n1. P1\n2. P2–3\n## Lesser faults\n1. P3';
+    const judgment = '# FAILED RUN\n1. P1\n**2. P2–3: said in bold**\n## Lesser faults\n1. P3';
     const review = { depth: 'town', families: [2, 3], clarity: 7, continuation: 8, passed: true };
     const run = Played.run('abc', inputs, judgment, review)!;
     expect(run.inputs).toBe(3);

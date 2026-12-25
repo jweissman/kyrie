@@ -1,0 +1,7 @@
+revision: 43fc24ae
+address: https://jweissman.github.io/kyrie/ (deployed; built 2026-12-25T19:27:41.428Z)
+world: the page's own draw
+render: the page's own default
+viewport: 1280x800
+begun: 2026-12-25T19:30:54.863Z
+on the reference loop's version 3

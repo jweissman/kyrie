@@ -688,6 +688,10 @@ Feature: Fights that cost
   Scenario: The combat engine's other conflicts
     Wanted: The combat engine used for other conflicts: social combat (corporate, interpersonal), ship-to-ship,
       regiment-scale, duels and brawls | the owner, 7 December
+      Again, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §8): argument and debate, espionage, trade, ships, regiments and powers share who
+      takes part, what they intend, opposition, commitments, costs, progress and an end, and not hit points, harm or
+      rounds. A small common lifecycle with rules of each domain's own, found by way of practice without killing
+      (OR-11609) and a company's fights (OR-11610), and not built ahead of them.
     Status: open (7 Dec)
     When: M22-beta, Game
 
@@ -1248,3 +1252,17 @@ Feature: Fights that cost
     Status: closed (25 Dec: the owner's play, "we could experiment with the opposite flow (normal resting scene menu on the
       left, and combat's on the rhs)", asks/2026-12-25-fight-cards.md, DR-425); the trial is lookbook/sides.html, both
       dresses of both pages at a desk's width, and the game is as it was until the owner has chosen from it
+
+  @OR-11600 @P2 @requirement
+  Scenario: A rehearsal: the same fights fought by the company as it is set up, and nothing of the campaign touched
+    Wanted: Rehearsal is backstage and exclusively automatic: opponents chosen from every creature there is, wherever they are, the company's gear, abilities and roles set beforehand, one fight or many run by the ordinary rules, and no command given in it, not even to the one who plays. It takes no hour, spends nothing, gives no experience, moves no draw of the campaign's, and nothing seen in it is known to the character. Acceptance: one member's gear or role changed, the same set of fights fought again, the difference in how the company did shown, and the campaign's state the same before and after, byte for byte. It serves headless balancing first | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
+    How: extend what is there: Yard.read fights a company up a ladder of foes on the ordinary engine from copies, three seeded trials a rung (src/autoplay/yard.ts), and the forecasts play fights out ahead (DangerSense). Wanted of it: the foes and the count chosen, one member changed between two readings, and the campaign held unchanged by a spec. An early user of OR-8473 (a branch of the state, DR-151); in the world, asking a master to try your arms is OR-6305 and is exercise
+    Status: open (25 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11601 @P3 @direction
+  Scenario: A rehearsal is asked for and read on the character's sheet and the company's
+    Wanted: From the sheet: the fight watched as it goes or its sum read, by standard sets of opponents, so that two readings compare. More than harm done: how often it wins and who lives, harm given and kept off, healing and what was spent, foes' acts broken up, which acts were used and which never, how it does against each kind of foe, each member and the company as a whole | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §1)
+    How: after OR-11600; the measures are read from the fight's own record (CombatEvent), as Yard's tally is, and none is reckoned apart
+    Status: open (25 Dec)
+    When: M22-gamma, Game

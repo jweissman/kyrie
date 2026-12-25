@@ -14,3 +14,10 @@ Feature: A party that plans manoeuvres and preparations together
     How: a party plan as a set of policies and a retreat threshold set before an engagement and read by every member's
       automation (OR-8489, OR-1203)
     Status: open (21 Dec): recorded, not activated; in no slice or queue
+
+  @OR-11604 @P2 @requirement
+  Scenario: A role is a policy, and two companies set up differently fight differently
+    Wanted: Vanguard, tank, skirmisher, striker, controller, healer and support: a calling gives one to begin with and does not fix it. A role is what someone means to do, whom they choose, what they save, when they change their mind and what they answer. One contract for the player's autoplay, companions, foes, a rehearsal and parties that act by themselves; a few policies that matter, their words grown by use, and no language for the player to program in. Acceptance: two companies of the same people with different roles meet the same foes and fight by plainly different means, and plain blows repeated do not settle every fight | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §3)
+    How: Tactics scores every legal act for whoever acts, by one set of weights and with no policy given to it (src/tactics.ts): the policy is what it is handed. DR-113's build as role (OR-7948), the healer's kept spell (OR-9244), a companion's standing order (OR-9243) and the company leaned by one order (OR-10930) are the same contract, and are built on it or not at all
+    Status: open (25 Dec)
+    When: M22-gamma, Game

@@ -14,3 +14,10 @@ Feature: Things holding things, with limits of room, weight and reach
     Sources: the owner (as cited); re-heard by the asks audit of 29 Nov from the bankrupt batch, where it was OPR-07
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
+
+  @OR-11607 @P3 @direction
+  Scenario: What the company has is in something: a bag, a basket, a chest, a saddlebag, or a store left at home
+    Wanted: Things are in real containers, each a run of even slots, with no packing by shape; whose a thing is and where it lies go on mattering (what is in the saddlebag is where the mule is) | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §4)
+    How: ownership and place are facts already, and the company's stores and the mule stand (OR-8727's row, the pack mule); this takes back OPR-07's "the pack has no physical model" (OR-4022) as far as a container and its slots, and no further
+    Status: open (25 Dec)
+    When: M22-gamma, Game

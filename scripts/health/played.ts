@@ -34,7 +34,7 @@ export class Played {
   // (OR-11281: impatient-presser-v3-4's twelve failures and three recommendations had read as fifteen).
   private static failures(judge: string): number {
     const [first, ...parts] = judge.split(/^## /m), own = parts.find(p => /^Failures\b/.test(p)) ?? first!;
-    return own.match(/^\d+\. /gm)?.length ?? 0;
+    return own.match(/^(?:\*\*)?\d+\. /gm)?.length ?? 0;
   }
   static rate(runs: Run[], n = runs.reduce((s, r) => s + r.failures, 0)): string {
     return (100 * n / runs.reduce((s, r) => s + r.inputs, 0)).toFixed(1);

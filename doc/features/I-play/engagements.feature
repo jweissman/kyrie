@@ -166,3 +166,10 @@ Feature: Engagements and warnings
     Spec: test/features/conflict/heard-below.pin.test.ts
     In: Conflict › A band heard below, reckoned on the way down
     Test: draws no one out down a drop the company stands under and could not go up by (OR-10951)
+
+  @OR-11609 @P2 @requirement
+  Scenario: The same two meet at practice, in a duel and in earnest, and each ends by its own terms
+    Wanted: A fight says who is in it and on which side, what each side wants, on what terms, what may be done, how it is won, lost, left or yielded, and what follows. Beaten is not dead, and a death that is real stays so: nothing speculative or authored after it takes it back. Acceptance: the same people at a practice without killing, a formal duel and a fight for their lives, each brought to its fitting end by one lifecycle | the owner, 25 December (asks/2026-12-25-rehearsal-and-ensemble.md, §6)
+    How: Terms has part of it (yields, breaks, morale, skittish: src/model.ts): a duel's rules, each side's object and what follows are to be terms too, beside OR-2335 (surrender as an agreement) and OR-7753 (a yield kept)
+    Status: open (25 Dec)
+    When: M22-gamma, Game
