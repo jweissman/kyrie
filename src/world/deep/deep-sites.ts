@@ -56,7 +56,7 @@ export class DeepSites {
   static *written(region: Region, site: Site,
     at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean;
       plan?: DeepPlan }): Generator<string[], void> {
-    const { purpose, layout, key, content } = at.plan ?? this.plan(region, site, at), values = at.values;
+    const plan = at.plan ?? this.plan(region, site, at), { purpose, layout, key, content } = plan, values = at.values;
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     // What the kingdom after the makers did with it, and what its fall left there.
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
@@ -84,7 +84,7 @@ export class DeepSites {
       ...DeepLoosed.lines(layout, content, purpose.mechanisms.seal),
       ...DeepHistory.lines(layout, after, values),
       ...this.keeper(purpose, layout), ...at.wooded ? DeepBelow.lines(purpose, layout, key) : [],
-      ...DeepForks.lines(layout, content), ...DeepTold.lines(layout, purpose.deeper),
+      ...DeepForks.lines(layout, content), ...DeepTold.lines(plan),
       // The first dungeon's two levels of serious resistance, each boss keeping a cache (OR-8900).
       ...at.wooded || at.buried ? DeepGuarded.lines(layout, content, { purpose, key }) : [],
       ...this.bane(purpose, layout), ...this.raised(purpose, layout, values),
@@ -208,6 +208,7 @@ export class DeepSites {
     return content.filter(c => c.dwellers).flatMap(c => DeepSounds.lines(layout, { id: c.dwellers!.id, room: c.room.id,
       temperament: c.dwellers!.group.temperament, ...c.dwellers!.elite ? { elite: true } : {},
       ...c.dwellers!.group.ancestry ? { person: true } : {},
+      ...c.dwellers!.holds ? { heard: c.dwellers!.group.heard } : {},
       ...c.dwellers!.group.species ? { kind: Canon.creature(c.dwellers!.group.species).type } : {} }));
   }
   // What the site was worked for, where it was left: lumps of ore in the stopes and the tubs.

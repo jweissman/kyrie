@@ -19,7 +19,7 @@
       "names": ["the gatehouse", "the upper works"],
       "purpose": "From here the Water-Wardens opened and shut every spring for miles.",
       "landmark": { "at": "still_room", "seen": "They sat round a basin in the reading-room and read the future in it." },
-      "gate": "the bronze gate",
+      "gate": "the bronze gate", "holders": ["the great snake", "the snake-keeper", "the king frog"],
       "spine": ["mouth", "gate_hall", "still_room", "stair_head"],
       "branches": [
         { "at": "gate_hall", "roles": ["race_head", "?store"] },
@@ -32,7 +32,7 @@
       "names": ["the cistern galleries", "the galleries of the springs"],
       "purpose": "The valley's water was stored here, black and deep, between rows of pillars.",
       "landmark": { "at": "pump", "seen": "The great wheel that pumped it is as tall as two houses." },
-      "gate": "the sealed gate",
+      "gate": "the sealed gate", "holders": ["the warden of the wheel", "the pipe-spider", "the thing in the pipes"],
       "round": { "from": "stair_foot", "to": "pipe_gallery", "kind": "culvert", "minutes": 30, "names": ["a dry conduit behind the walkway"] },
       "spine": ["stair_foot", "colonnade", "pipe_gallery", "deep_gate"],
       "branches": [
@@ -48,7 +48,7 @@
       "names": ["the deep cistern", "the drowned cistern"],
       "purpose": "The Wardens sealed their deepest cistern and let it drown.",
       "landmark": { "at": "drowned_hall", "seen": "Its pillars stand furred in white lime, like a wood in frost." },
-      "gate": "the steps in the cistern wall",
+      "gate": "the steps in the cistern wall", "holders": ["the cold"],
       "flooded": true,
       "spine": ["landing", "drowned_hall", "archive"],
       "branches": [
@@ -61,7 +61,7 @@
       "names": ["the still water", "under the cisterns"],
       "purpose": "The Wardens kept one pool down here that they were afraid to drain.",
       "landmark": { "at": "heart", "seen": "Your light lies on top of it and does not go in." },
-      "gate": "the fall at the causeway's end",
+      "gate": "the fall at the causeway's end", "holders": ["the wardens' warder"],
       "spine": ["shore", "heart"],
       "branches": [
         { "at": "heart", "roles": ["source"] },
@@ -128,18 +128,22 @@
   ],
   "elites": [
     { "depth": 0, "groups": [
-      { "species": "snake/great", "count": 1, "label": "the great snake", "role": "a snake as long as the gate-hall, that has lived on the springs' fish for a hundred years", "temperament": "territorial" }
+      { "species": "snake/great", "count": 1, "label": "the great snake", "role": "a snake as long as the gate-hall, that has lived on the springs' fish for a hundred years", "temperament": "territorial", "heard": "Scales drag on stone in {room}, and go on dragging.", "variations": ["coiling"] },
+      { "species": "yuanti", "count": 1, "label": "the snake-keeper", "role": "a yuan-ti", "temperament": "territorial", "variations": ["coiling"] },
+      { "species": "frog", "count": 1, "label": "the king frog", "role": "a frog", "temperament": "territorial", "variations": ["great", "springing"] }
     ] },
     { "depth": 1, "groups": [
-      { "species": "revenant", "count": 1, "label": "the warden of the wheel", "role": "the warden of the great wheel, who never left it", "temperament": "territorial" }
+      { "species": "revenant", "count": 1, "label": "the warden of the wheel", "role": "the warden of the great wheel, who shut the gate below it and never went home", "temperament": "territorial", "heard": "An iron key turns in {room}, and turns back again." },
+      { "species": "spider", "count": 1, "label": "the pipe-spider", "role": "a spider", "temperament": "territorial", "variations": ["springing"] },
+      { "species": "xill", "count": 1, "label": "the thing in the pipes", "role": "a xill", "temperament": "territorial" }
     ] },
     { "depth": 2, "groups": [
-      { "species": "elemental/ice_element", "count": 1, "label": "the cold", "role": "the cold at the bottom of the cistern, given a shape", "temperament": "territorial" },
+      { "species": "elemental/ice_element", "count": 1, "label": "the cold", "role": "the cold at the bottom of the cistern, given a shape", "temperament": "territorial", "heard": "Ice cracks in {room}, where the water was not frozen.", "variations": ["heavy_handed"] },
       { "species": "crocodile", "count": 1, "label": "the old crocodile", "role": "a crocodile grown huge in the warm water of the cistern", "temperament": "ambush" }
     ] },
     { "depth": 3, "groups": [
       { "species": "elemental/salt_element", "count": 1, "label": "the salt-warden", "role": "the salt the still water left, standing guard", "temperament": "territorial" },
-      { "species": "clockwork_soldier", "count": 1, "label": "the wardens' warder", "role": "a brass warder the Water-Wardens set at the still water, and never stood down", "temperament": "obedient" }
+      { "species": "clockwork_soldier", "count": 1, "label": "the wardens' warder", "role": "a brass warder the Water-Wardens set at the still water, and never stood down", "temperament": "obedient", "heard": "Brass heels come together in {room}.", "variations": ["heavy_handed"] }
     ] }
   ],
   "keeper": {

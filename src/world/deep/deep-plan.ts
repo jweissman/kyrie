@@ -7,7 +7,8 @@ import { DeepTime } from './deep-time';
 
 // Who lives in a deep site, as the plan has them: by name, the room they are in and its level, their own level and how
 // many they are, and what kind of creature, where they are one the canon knows. beyond: waiting in the workings beyond
-// their level, to come in where another is gone (DeepTime). keeps: the keeper of the heart, or a level's warden.
+// their level, to come in where another is gone (DeepTime). keeps: the keeper of the heart, or a level's warden; or the
+// leader who holds a level's gate (DeepGates).
 export interface DeepBand { id: string; name: string; room: string; level: number; rank: number; count: number;
   species?: string; beyond?: true; keeps?: true }
 // A deep site before a line of it is written (DR-403, OR-11186): its levels, each with what it was for, its landmark
@@ -40,7 +41,7 @@ export class DeepPlans {
   }
   private static dwelling(c: DeepContent): DeepBand[] {
     const d = c.dwellers, at = { room: c.room.id, level: c.room.level };
-    return d ? [{ ...at, id: d.id, name: DeepRooms.label(d), ...this.reckoned(d) },
+    return d ? [{ ...at, id: d.id, name: DeepRooms.label(d), ...this.reckoned(d), ...d.holds ? { keeps: true } : {} },
       ...d.beside ? [{ ...at, id: d.beside.id, name: d.beside.group.label, ...this.reckoned(d.beside) }] : []] : [];
   }
   private static reckoned(d: Pick<DeepDwellers, 'group' | 'level'>): Pick<DeepBand, 'rank' | 'count' | 'species'> {
