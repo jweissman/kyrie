@@ -4,13 +4,15 @@ import { Effects } from './effects';
 import type { Fighter } from './model';
 import { Expressions } from './rules/expressions';
 
-// What a fighter's harm and mending come to, its dice at their mean or at their most, as it stands: for one choice of
-// the tactics', which weighs dozens of commands by the same few amounts and asked each of them again for every one
-// (OR-10492). Made for a choice and let go with it, since what a fighter is moves with every act.
+// What a fighter's harm and mending come to, its dice at their mean, their least or their most, as it stands: for one
+// choice of the tactics', which weighs dozens of commands by the same few amounts and asked each of them again for
+// every one (OR-10492). Made for a choice and let go with it, since what a fighter is moves with every act.
 export class Reckoned {
+  private static minimumRoll(count: number): number { return count; }
   private static maximumRoll(count: number, sides: number): number { return count * sides; }
   private static averageRoll(count: number, sides: number): number { return count * (sides + 1) / 2; }
   private static readonly maximum = new Expressions('tactics-maximum', { roll: Reckoned.maximumRoll });
+  private static readonly minimum = new Expressions('tactics-minimum', { roll: Reckoned.minimumRoll });
   private static readonly average = new Expressions('tactics-average', { roll: Reckoned.averageRoll });
   private static weighed(key: string): number { return 2 * Caches.text(key) + 64; }
   // An expression with its dice written out at their mean, or at their most, by which and the expression.
@@ -18,6 +20,7 @@ export class Reckoned {
     layer: 'runtime', scope: 'process', weigh: Reckoned.weighed, most: 1000 });
   private readonly meant = new Map<string, number>();
   private readonly most = new Map<string, number>();
+  private readonly fewest = new Map<string, number>();
   private readonly blows = new Map<string, { lands: number; harm: number }>();
   private read?: Record<string, number>;
   constructor(readonly actor: Fighter) {}
@@ -33,6 +36,13 @@ export class Reckoned {
     return this.once(this.most, amount, () => Reckoned.maximum.harm(Reckoned.written('most', amount,
       (n, d) => n * d, text => text), this.context));
   }
+  // And the least: its dice at their lowest (3d6 is three).
+  least(amount: Amount): number {
+    return this.once(this.fewest, amount, () => Reckoned.minimum.harm(Reckoned.written('least', amount,
+      n => n, text => text), this.context));
+  }
+  // Whether what an effect waits on holds of the actor (Effect's when).
+  holds(condition: string): boolean { return Reckoned.average.condition(condition, this.context); }
   // How much of what one has left the actor's own blow takes on the average, by the chance that it lands.
   blow(target: Fighter): number {
     const { lands, harm } = this.odds(target);
@@ -54,7 +64,7 @@ export class Reckoned {
     if (value === undefined) { kept.set(key, value = reckon()); }
     return value;
   }
-  private static written(as: 'mean' | 'most', amount: Amount, die: (n: number, d: number) => number,
+  private static written(as: 'mean' | 'most' | 'least', amount: Amount, die: (n: number, d: number) => number,
     whole: (text: string) => string): Amount {
     if (amount.kind === 'literal') { return amount; }
     const key = `${as}:${amount.expression}`;
