@@ -19,8 +19,9 @@ describe('World › The second expedition', () => {
       const w = await TwoExpeditions.start({ follow: true, census: true });
       await w.first();
       await w.back(choice);
-      // Someone in town remembers the first expedition, by name and by deed, read from the world (the beetles dead).
-      expect(w.told.hail).toMatch(/[‘']Wenna, who put down the vicious beetles in the back-stone,[’'] says Finnan\./);
+      // Someone in town remembers the first expedition, by name and by deed, read from the world (whoever held the
+      // first level's gate, dead).
+      expect(w.told.hail).toContain(`Wenna, who put down ${w.name('ud_barrow_back_stone_dwellers')} in the back-stone,`);
       expect(w.told.hail).toMatch(/Your way down to the back-stone is chalked on it/);
       expect(w.told.hail).toMatch(/party went down the stair behind the portal stone three days ago, and is not up/);
       // Two preparations, one stood: the other closed.
@@ -33,9 +34,10 @@ describe('World › The second expedition', () => {
       // The second descent: the way walked chalked on the board, gone down in one act; far fewer routine presses.
       await w.second(choice);
       expect(w.count('two')).toBeLessThan(w.count('one') / 2);
-      // A different problem, changed by the choice: a fight with the dead for the hand, none for the blessed.
+      // A different problem, changed by the choice: a fight for the hand with whoever is at the stair's foot (they come at
+      // the company, or let it by and are fought for the delver), none for the blessed.
       expect(w.steps.filter(x => x.trip === 'two' && x.kind === 'fight').length).toBe(choice === 'hand' ? 1 : 0);
-      expect(w.told.foot).toMatch(choice === 'bless' ? /turn from the ash on your brow/ : /come at you/);
+      expect(w.told.foot).toMatch(choice === 'bless' ? /turn from the ash on your brow/ : /come at you|are here/);
       // Back with something durable: the delver up, the deed recorded, and owing the company his life.
       expect(w.holds(P('saved'), 'party')).toBe(true);
       expect(w.n('standingWith', P('overdue'), 'party')).toBe(6);
