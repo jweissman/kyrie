@@ -1421,14 +1421,41 @@ Feature: Authoring forms and their lint
 
   @OR-11259 @P2 @requirement
   Scenario: Words changed in a script leave its acts who they were
+    Spec: test/small/harmless-edits.test.ts
+    In: an edit of a script that says nothing new of its play
+    Test: leaves every act, id and change as it was: a label changed, a page moved, a phrase added
     Wanted: A choice's id is made of its label, so "Look over the toll-dish" said "Examine the toll-dish" is another act: a
       receipt, a kept trace or a once that names it is lost. A label changed, a page moved, a phrase added and unused:
       each leaves every id and every change of the module as it was, or is refused with the id to write | a review the
       owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
-    Status: open (24 Dec)
-    How: a spec that makes each of those edits to every installed script in memory and compares the modules, the words
-      apart; then an id kept where something reads it
+    Status: closed (25 Dec, lang-1224): the three edits made in memory to every script the game holds, 699 files, and the
+      modules compared (test/support/harmless-edits). None changes an id or a change that something reads: a choice that
+      `done(<act>)` reads must say its own name, and is refused at its line until it does, the name to write given
+      (SceneActNames); two choices of the oubliette do now, under the names they had. An act nothing reads is still named
+      by its label. A label said on two pages names each act by its page, where the two had changed places with their
+      pages. What a page moved can still change is who a line is said by, in seven lines (OR-11275) · before: open (24
+      Dec)
     When: M22-beta, Instruments
+
+  Scenario: An act read by the name its words gave it is refused, and the name to write said
+    Spec: test/small/harmless-edits.test.ts
+    In: an edit of a script that says nothing new of its play
+    Test: refuses an act read by the name its words gave it, and says the name to write
+
+  Scenario: An act said on two pages is named by its page as well
+    Spec: test/small/harmless-edits.test.ts
+    In: an edit of a script that says nothing new of its play
+    Test: names an act said on two pages by its page as well, whichever comes first
+
+  Scenario: The adventures' scripts keep their acts under the same edits
+    Spec: test/harmless-edits-corpus.test.ts
+    In: an edit of an adventure's script that says nothing new of its play
+    Test: leaves every act, id and change as it was: a label changed, a page moved, a phrase added
+
+  Scenario: A difficulty, an easing or a harm is said one way in a script (OR-11274)
+    Spec: test/small/harmless-edits.test.ts
+    In: an edit of a script that says nothing new of its play
+    Test: refuses one difficulty, one easing or one harm said two ways
 
   @OR-11271 @P2 @requirement
   Scenario: A change has a name of its own, used by an act, a script's choice and a process

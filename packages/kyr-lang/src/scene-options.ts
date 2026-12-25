@@ -1,4 +1,5 @@
 import { SceneTold } from './scene-told';
+import { SceneActNames } from './scene-act-names';
 import { SceneActs } from './scene-acts';
 import { SceneLinks } from './scene-links';
 import { SceneValues } from './scene-values';
@@ -102,9 +103,8 @@ export class SceneOptions {
       else if (time) { out.time = `Time ${time[1]} ${time[2]!.replace(/s$/, '')}${time[1] === '1' ? '' : 's'}.`; }
       else if (item === 'an hour') { out.time = 'Time 1 hour.'; }
       else if (check) {
-        const dc = SceneOptions.difficulty(check[2]!);
-        out.resolve = this.check(check[1]!, dc, check[3], at);
-        if (check[4]) { this.eased(dc.id, Number(check[4]), check[5]!, { at, line: option.line }); }
+        out.resolve = this.check(check, { page: at, line: option.line });
+        if (check[4]) { this.eased(check, { page: at, line: option.line }); }
       }
       else if (spent) {
         out.spent = at.counters?.get(spent[1]!);
@@ -143,20 +143,32 @@ export class SceneOptions {
       + 'once, watchful, when <condition>, if/unless …, cost: …, press long|hold, speaker <who>, teaches <fact>, id <name>, '
       + 'whoever <does what> risks <hazard>: <dice> unless a <ability> save against <n>';
   }
-  // A check against a difficulty of the module's (dc_<name>), declared where its number is first written.
-  private static check(skill: string, dc: { id: string; name: string }, n: string | undefined, at: PageWhere): string {
-    if (n !== undefined && !at.declared.has(dc.id)) {
-      at.declared.set(dc.id, [SceneValues.entity(dc.id, 'difficulty', dc.name),
-        SceneValues.initially(SceneValues.set('toBeat', [dc.id], Number(n)))].join('\n'));
+  // A check against a difficulty of the module's (dc_<name>), declared where its number is written.
+  private static check(check: RegExpExecArray, at: { page: PageWhere; line: number }): string {
+    const [item, skill, words, n] = check, dc = SceneOptions.difficulty(words!);
+    if (n !== undefined) {
+      this.once(dc.id, [SceneValues.entity(dc.id, 'difficulty', dc.name),
+        SceneValues.initially(SceneValues.set('toBeat', [dc.id], Number(n)))].join('\n'), { ...at, item });
     }
-    return SceneValues.resolved('check', 'actor', skill, dc.id);
+    return SceneValues.resolved('check', 'actor', skill!, dc.id);
+  }
+  // Declares what a bracket says of the whole module, a difficulty's number or its easing: said again, it says the
+  // same. The first of two had stood and the other gone unread, and which was first turned on the order of the pages
+  // (OR-11274).
+  private static once(id: string, kyr: string, by: { page: PageWhere; line: number; item: string }): void {
+    if ((by.page.declared.get(id) ?? kyr) !== kyr) {
+      throw new Error(`${by.page.file}:${by.line}: [${by.item}]: said otherwise in another choice: a difficulty has one `
+        + 'number, and eases one way (two of them are two difficulties, each its own name)');
+    }
+    by.page.declared.set(id, kyr);
   }
   // A difficulty eased where a condition holds (`brawn against the grate 15, or 10 when Wenna is with you`): set to the
   // lower number while the condition holds and it stands above it.
-  private static eased(dc: string, n: number, when: string, by: { at: PageWhere; line: number }): void {
-    const condition = SceneHeads.said(when, by.at.file, by.line).replace(/\byou\b/g, 'party');
-    by.at.declared.set(`${dc}_eased`, SceneValues.rule(`${dc}_eased`, SceneValues.both(SceneValues.condition(condition),
-      SceneValues.above('toBeat', [dc], n)), [SceneValues.set('toBeat', [dc], n)]));
+  private static eased(check: RegExpExecArray, by: { page: PageWhere; line: number }): void {
+    const { id: dc } = SceneOptions.difficulty(check[2]!), n = Number(check[4]);
+    const condition = SceneHeads.said(check[5]!, by.page.file, by.line).replace(/\byou\b/g, 'party');
+    this.once(`${dc}_eased`, SceneValues.rule(`${dc}_eased`, SceneValues.both(SceneValues.condition(condition),
+      SceneValues.above('toBeat', [dc], n)), [SceneValues.set('toBeat', [dc], n)]), { ...by, item: check[0] });
   }
   // The lines under a bullet: those before its first branch (told, and done, whatever comes), and each branch's.
   private static parts(beats: readonly Beat[]): { before: Beat[]; success?: { branch: Branch; beats: Beat[] };
@@ -189,24 +201,23 @@ export class SceneOptions {
   }
   private static choice(option: Option, beats: readonly Beat[], by: { head: Head; at: PageWhere; n: number }): void {
     const r = this.read(option, by.at);
-    if (!r.spent) { this.act(option, beats, { ...by, r, label: option.label }); return; }
+    if (!r.spent) { this.act(option, beats, { ...by, r }); return; }
     // A counter spent either way: a row for each count left, the last its own press.
     const { measure, count } = r.spent;
     for (let k = count; k >= 1; k--) {
-      this.act(option, beats, { ...by, label: `${option.label}, ${SceneCounters.words[k] ?? k} left`,
+      this.act(option, beats, { ...by, row: `, ${SceneCounters.words[k] ?? k} left`,
         r: { ...r, when: [...r.when, `${measure}(actor) == ${k}`], ...k === 1 && r.last ? { press: r.last } : {} },
         spends: `Decrease ${measure}(actor) by 1.` });
     }
   }
-  // A Kyr name the module has not used: the label's words (Strike a match, two left is strike_a_match_two_left).
-  private static named(label: string, at: PageWhere): string {
-    const base = SceneNames.ident(label.replace(/·/g, ' ')) || at.page;
-    let id = base;
-    for (let n = 2; at.origins[id]; n++) { id = `${base}_${n}`; }
-    return id;
+  // Its name where its bracket gives none (SceneActNames): a beat's with nothing told, its page's and its condition's.
+  private static named(option: Option, beats: readonly Beat[], at: PageWhere, row?: string): string {
+    const said = SceneActNames.words(option, beats)
+      || `${at.page} ${option.label.replace(/^when\s+|:$/g, '')}`.split(/\s+/).slice(0, 8).join(' ');
+    return at.acts.name(said, { file: at.file, line: option.line, page: at.page, used: at.origins }, row);
   }
   private static act(option: Option, beats: readonly Beat[], by: { head: Head; at: PageWhere; n: number; r: Read;
-    label: string; spends?: string }): void {
+    row?: string; spends?: string }): void {
     const { head, at, r } = by, actor: PageWhere = { ...at, who: 'actor' };
     const p = this.parts(beats);
     // What is written before the branches is told and done whatever comes of the check; with no check, it is the act.
@@ -226,7 +237,7 @@ export class SceneOptions {
       ...r.said ?? []] };
     const requires = ['able(actor)', `at(actor, ${head.at})`, ...ScenePages.conditions(h, actor, 'actor'),
       ...acts.needs, ...r.risk ? SceneRisks.requires(r.risk) : []];
-    const id = r.id ?? this.named(by.label, at);
+    const id = r.id ?? this.named(option, beats, at, by.row), label = `${option.label}${by.row ?? ''}`;
     const parts = [...new Set([...acts.parts, ...worse.parts, ...r.watch ? [SceneValues.watchful] : []])];
     const resolve = r.resolve ?? (r.risk && SceneRisks.resolve(r.risk));
     at.origins[id] = { file: at.file, line: option.line };
@@ -238,7 +249,7 @@ export class SceneOptions {
     SceneLinks.shut(to.link, at, { ...known, line: to.line, made: won_ });
     if (or) { SceneLinks.shut(or.link, at, { ...known, line: or.line, made: lost_ }); }
     ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once,
-      label: r.risk ? SceneRisks.label(by.label, r.risk) : by.label, ...r.risk ? { member: r.risk.member } : {},
+      label: r.risk ? SceneRisks.label(label, r.risk) : label, ...r.risk ? { member: r.risk.member } : {},
       requires, parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {},
       ...r.about ? { about: r.about } : {},
       ...r.press ? { press: r.press } : {}, ...r.time ? { time: r.time } : {},
@@ -266,8 +277,7 @@ export class SceneOptions {
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
     const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs];
     // Named by its first words, as a choice is by its label (Light in the hole, Captain! is light_in_the_hole_captain).
-    const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' ')
-      || `${at.page} ${condition}`.split(/\s+/).slice(0, 8).join(' '), at);
+    const id = r.id ?? this.named(option, beats, at);
     at.origins[id] = { file: at.file, line: option.line };
     const leads = SceneLinks.writes(link, at, 'party'), then = [...acts.statements, ...leads].join(' ');
     // Words told, an Event (said by whoever speaks); none, a Rule of the world's (Morrow's side broken: he is beaten).
