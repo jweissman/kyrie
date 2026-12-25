@@ -22,6 +22,7 @@
     "charts": {"tier": "host-only", "by": ["src/campaign/crossing.ts", "src/campaign/module-drafts.ts"]},
     "catalog": {"tier": "host-only", "by": ["src/campaign/module-assembly.ts", "src/campaign/compiled-modules.ts"]},
     "seen": {"tier": "reference", "by": ["packages/kyr-lang/src/kyr-observations.ts", "src/campaign/module-assembly.ts"]},
+    "reckoned": {"tier": "reference", "by": ["packages/kyr-lang/src/world.ts", "src/world/compose/ledger.ts"], "note": "a measure nobody set, answered when it is asked for by whoever made the world (OR-11294); no module writes it"},
     "semantic": {"tier": "tooling", "by": ["packages/kyr-lang/src/semantic-record.ts"]},
     "settles": {"tier": "lowered", "by": ["packages/kyr-lang/src/module-made.ts"], "note": "Rules settle: marked on each of the module's rules (WorldRule.settles), then dropped"},
     "stagings": {"tier": "host-only", "by": ["src/campaign/staged-situations.ts", "src/campaign/module-bundle.ts"]},
