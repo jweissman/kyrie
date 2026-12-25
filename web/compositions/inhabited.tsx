@@ -104,7 +104,7 @@ export class Inhabited {
       <section key={title as string} className="side"><p className="kind">{title as string}</p>
         {(rows as CombatScreen['foes']).map(r => <div key={r.id} className={`fighter${r.down ? ' down' : ''}${r.acting
           ? ' acting' : ''}`}>
-          <p className="who">{Typography.curl(Words.upper(r.name))} <span className="line-of">{r.line}</span></p>
+          <p className="who">{Typography.curl(Words.upper(r.told ?? r.name))} <span className="line-of">{r.line}</span></p>
           <div className="bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * r.hp / r.maxHp)}%` }}
             className={r.hp <= r.maxHp / 3 ? 'low' : ''} /></div>
           <p className={`hp${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'Down' : `${r.hp} of ${r.maxHp}`}

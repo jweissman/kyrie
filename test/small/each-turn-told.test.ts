@@ -19,15 +19,15 @@ const swing = (...then: CombatEvent[][]): CombatEvent[] => [
 describe('a swing that strikes several of one name', () => {
   it('tells each of them apart, and each one\'s fall', () => {
     const [t] = CombatTelling.exchanges(swing(harm('b', 10), harm('c', 9), harm('d', 8)), bats), bark = t!.bark ? ` ${t!.bark}` : '';
-    expect(t!.text).toBe('Tam uses Cleave on the bat, and it lands, for 11. The bat falls. A second bat takes 10 slashing '
-      + 'damage. The second bat falls. A third bat takes 9 slashing damage. The third bat falls. A fourth bat takes 8 '
-      + `slashing damage. The fourth bat falls.${bark}`);
-    expect(t!.parted!.told).toBe(`Tam uses Cleave on the bat, and it lands, for 11. The bat falls. A second bat falls. A third bat falls. A fourth bat falls.${bark}`);
+    expect(t!.text).toBe('Tam uses Cleave on the bat, and it lands, for 11. The bat falls. Another bat takes 10 slashing '
+      + 'damage. That bat falls. Another bat takes 9 slashing damage. That bat falls. Another bat takes 8 '
+      + `slashing damage. That bat falls.${bark}`);
+    expect(t!.parted!.told).toBe(`Tam uses Cleave on the bat, and it lands, for 11. The bat falls. Another bat falls. Another bat falls. Another bat falls.${bark}`);
   });
   it('and one of them alone is only the bat, in every exchange of the fight', () => {
     const told = CombatTelling.exchanges([...swing(harm('b', 3, 4)), ...swing()], bats).map(t => t.text);
-    expect(told[0]).toContain('A second bat takes 3 slashing damage.');
-    expect(told[1]).not.toMatch(/second/);
+    expect(told[0]).toContain('Another bat takes 3 slashing damage.');
+    expect(told[1]).not.toMatch(/another/i);
   });
 });
 const cellar = `

@@ -5,6 +5,8 @@
 export class Counted {
   static readonly words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
     'twelve'];
+  // One of a band by its place in it ("The second of the king's men": Cast).
+  static readonly ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
   static many(n: number, noun: string): string { return `${this.words[n] ?? n} ${n === 1 ? noun : this.plural(noun)}`; }
   // More than one of a thing: "sacks of bell-teeth", "torches", "thieves" ("what thiefs carry": play 11).
   static plural(noun: string): string {

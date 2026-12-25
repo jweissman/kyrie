@@ -10,11 +10,11 @@ import { Told } from '../../web/reader/stage/told';
 // had to ask about is told by its end, a sentence of who fell, what it cost and the way on, with no hand, no cards and
 // no round (BP-01); and an act's outcome is told in prose, its dice the engine's log's (BP-03), never a fold or a
 // toggle of the page's own (OR-2081); a fight's dice are its log's, blow by blow.
-const rat = (n: string, hp: number) => ({ id: n, name: `The ${n} rat`, line: 'rat', hp, maxHp: 3, mana: 0, maxMana: 0 });
+const rat = (n: string, hp: number, name = `The ${n} rat`) => ({ id: n, name, line: 'rat', hp, maxHp: 3, mana: 0, maxMana: 0 });
 const onward: Choice = { id: 'onward', label: 'Go on', tone: 'way', command: 'onward' };
-const fight = (first: boolean) => {
+const fight = (first: boolean, foes = [rat('first', 0), rat('second', 0)]) => {
   const combat = { turn: 3, actor: 'wat', actorName: 'Wat', ours: false, outcome: 'won', round: 2, order: [],
-    foes: [rat('first', 0), rat('second', 0)], allies: [{ id: 'wat', name: 'Wat', line: 'human warrior', hp: 14,
+    foes, allies: [{ id: 'wat', name: 'Wat', line: 'human warrior', hp: 14,
       maxHp: 14, mana: 0, maxMana: 0 }], abilities: [], log: [], exchanges: [{ n: 0, text: 'Wat strikes the first rat.',
       detail: 'd20 15 against 11', round: 1 }], after: ['The rat-runs are quiet.'] };
   const app = { state: { frame: { combat, screen: { place: { name: 'the rat-runs' }, objectives: [], aims: [] },
@@ -33,6 +33,10 @@ describe('a foregone fight on the page', () => {
     expect(html).not.toMatch(/class="hand|class="sides|Round 2/);
     // The blows and their dice are behind a look.
     expect(html).not.toContain('d20 15');
+  });
+  it('says several of a kind once, in the plural', () => {
+    expect(fight(true, ['a', 'b', 'c'].map(id => rat(id, 0, 'the rat')))).toContain('>The rats are down.<');
+    expect(fight(true, [rat('a', 0, 'the rat'), rat('b', 3, 'the rat')])).toContain('>The rat is down.<');
   });
   it('is a fight page where the player has chosen in it', () => {
     expect(fight(false)).not.toContain('data-region="fight-told"');

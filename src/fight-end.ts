@@ -37,13 +37,17 @@ export class FightEnd {
     return `The fight is won${end.unhurt ? ' without a wound' : ''}: ${who.replace(/^an? /i, 'the ')} ${several ? 'have' : 'has'} fallen.`;
   }
   // The other side by its one kind ("Rat 1", "Rat 2": the rats), or the strongest named first of several kinds (the
-  // fight's end lists them strongest first) and the rest.
+  // fight's end lists them strongest first) and the rest. A band's members by the band, never by their place in it
+  // ("won over the second of the king's men and the rest": OR-11490).
   private static over(names: readonly string[]): string | undefined {
-    const kinds = [...new Set(names.map(n => n.replace(/\s+\d+$/, '')))];
+    const kinds = [...new Set(names.map(n => FightEnd.placed.exec(n)?.[1] ?? n.replace(/\s+\d+$/, '')))];
     if (!kinds[0]) { return undefined; }
     const kind = kinds[0], bare = kind.replace(/^(the|a|an) /i, ''), several = names.length > 1;
-    if (kinds.length > 1) { return `${bare !== kind ? `the ${bare}` : kind} and the rest`; }
+    const said = bare !== kind ? `the ${bare}` : kind;
+    if (kinds.length > 1) { return `${said} and the rest`; }
+    if (several && Counted.several(kind)) { return said; }
     if (several || /\s\d+$/.test(names[0]!)) { return `the ${Counted.plural(bare.toLowerCase())}`; }
-    return bare !== kind ? `the ${bare}` : kind;
+    return said;
   }
+  private static readonly placed = new RegExp(`^the (?:${Counted.ordinals.join('|')}) of (.+)$`, 'i');
 }

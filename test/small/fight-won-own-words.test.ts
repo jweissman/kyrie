@@ -15,6 +15,11 @@ describe('a fight won', () => {
     expect(FightEnd.won({ beaten: ['a wolf'] })).toBe('The fight is won over the wolf.');
     expect(FightEnd.won({ beaten: ['the grave-warden', 'Rat 1'] })).toBe('The fight is won over the grave-warden and the rest.');
     expect(FightEnd.won({ beaten: ['Morrow'] })).toBe('The fight is won over Morrow.');
+    // A band's members by the band, never by their place in it (OR-11490).
+    expect(FightEnd.won({ beaten: ["The second of the king's men", "The first of the king's men"] }))
+      .toBe("The fight is won over the king's men.");
+    expect(FightEnd.won({ beaten: ["The third of Skell's sons", 'Rat 1'] }))
+      .toBe("The fight is won over Skell's sons and the rest.");
   });
   // A wound healed before the end is a wound still (impatient-presser-v3-1, P42, OR-10181): Tam bitten for 5 by the
   // wolves, healed whole by his second wind, had been told "won … without a wound".

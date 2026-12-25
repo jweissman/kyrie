@@ -134,7 +134,7 @@ export class Literary {
   }
   static Side({ title, rows }: { title: string; rows: CombatScreen['allies'] }) {
     return <section className="side"><h3>{title}</h3>{rows.map(r => <p key={r.id} className={r.down ? 'down' : ''}>
-      <span className="who">{Typography.curl(Words.upper(r.name))}</span> <span className="line-of">{r.line}</span>
+      <span className="who">{Typography.curl(Words.upper(r.told ?? r.name))}</span> <span className="line-of">{r.line}</span>
       <span className={`hp${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'down'
         : `${r.hp} of ${r.maxHp}`}{r.statuses.length > 0 && `, ${r.statuses.join(', ').toLowerCase()}`}</span></p>)}
     </section>;
