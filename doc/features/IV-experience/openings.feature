@@ -88,7 +88,13 @@ Feature: Openings
   @OPR-06 @P2 @requirement
   Scenario: Names of the opening from mixed tongues
     Wanted: Names of the opening from mixed tongues
-    Status: open, a decision for the owner
+    Spec: test/place-names.test.ts
+    In: the first country and its first town are named in Common
+    Test: over a pool of worlds, of every folk
+    Status: closed (25 Dec, triage-1225): the rule decided with T24-20 is built. A maker's work is called first by its
+      name in Common, its old name told only at the place it is learned (src/world/old-places.ts; test/old-names, over
+      ten countries, a case for each seed), and a human country's own name is Common (T24-26, closed on
+      test/place-names) · before: open, a decision for the owner, decided by the lead on 14 Nov
     How: finding, not changed**: towns are Common (dwarvish in a dwarf country: right); countries are Old English
       (Merscfaenn, Faennmeós, Muntecg) over Common towns; the makers' works are pseudo-Latin compounds (Dolorechies,
       Umidusspira, Tenebraetumulo, Nocscustod) and reach the first fifteen minutes as places to set out for
