@@ -30,6 +30,12 @@ describe('cold-play evidence', () => {
     expect(said).toContain('7/8, 7/8');
     expect(said).toContain('through jkl');
   });
+  it('counts the judge\'s own list of failures, and none of what the judge would do about them (OR-11281)', () => {
+    const judged = (text: string) => Played.run('abc', '> press Wait', text, {})?.failures;
+    expect(judged('# FAILED RUN\n## The score\n1. a mark\n## Failures of the basic elements\n1. P1\n2. P2\n'
+      + '## Would have scored\n1. a mark\n## What would most raise this run\n1. More gold\n2. Fewer words')).toBe(2);
+    expect(judged('# FAILED RUN\n# Judge: run 1\n1. P1\n2. P2\n3. P3\n## What would raise it\n1. More gold')).toBe(3);
+  });
   it('scores all recent judged rounds on the latest rubric across both records (OR-9222)', () => {
     const root = mkdtempSync(join(tmpdir(), 'kyrie-judged-')), today = '2026-11-27';
     try {

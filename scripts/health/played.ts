@@ -15,9 +15,9 @@ export class Played {
   static run(revision: string, turns: string, judge: string, note: Annotation): Run | undefined {
     const inputs = turns.match(/^> (?:press|hold|key) .+/gm)?.length ?? 0;
     const failed = /^# FAILED RUN\s*$/m.test(judge);
-    const findings = judge.split(/^## (?:Lesser faults|Weighed|What the rerun)/m)[0]!.match(/^\d+\. /gm) ?? [];
-    if (!judge.trim() || !inputs || (failed ? !findings.length : !note.passed)) { return undefined; }
-    const failures = failed ? findings.length : 0;
+    const found = this.failures(judge);
+    if (!judge.trim() || !inputs || (failed ? !found : !note.passed)) { return undefined; }
+    const failures = failed ? found : 0;
     const tags = note.families ?? [];
     const families = tags.length === failures && tags.every(f =>
       Number.isInteger(f) && f >= 1 && f <= this.names.length)
@@ -28,6 +28,13 @@ export class Played {
       run.scores = [note.clarity, note.continuation];
     }
     return run;
+  }
+  // The numbered lines of the judge's own list of failures alone: under its heading of them, or, where it has none,
+  // before the first heading of anything else. What the judge would do about them is numbered too, further down
+  // (OR-11281: impatient-presser-v3-4's twelve failures and three recommendations had read as fifteen).
+  private static failures(judge: string): number {
+    const [first, ...parts] = judge.split(/^## /m), own = parts.find(p => /^Failures\b/.test(p)) ?? first!;
+    return own.match(/^\d+\. /gm)?.length ?? 0;
   }
   static rate(runs: Run[], n = runs.reduce((s, r) => s + r.failures, 0)): string {
     return (100 * n / runs.reduce((s, r) => s + r.inputs, 0)).toFixed(1);
