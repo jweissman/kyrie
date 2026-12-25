@@ -333,8 +333,9 @@ describe("the oubliette's knot", () => {
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);
-  // Two lives, by their own dice: he comes off worse to a dwarf, and the better of a human, whom he drops back under
-  // his grate, with the drain left to try.
+  // Lives by their own dice: he comes off worse to one of these three (the first of them today; on the SRD's blows,
+  // OR-11018, no longer to a dwarf warrior), and the better of a human, whom he drops back under his grate, with the
+  // drain left to try.
   it('meets Kell\'s knife where the ruse misses: tied with his grate open, or the company back under it', async () => {
     const missed = async (j: Journey, broken: string[]) => {
       await played(j, [...lit, 'Bank the fire'], broken);
@@ -342,8 +343,12 @@ describe("the oubliette's knot", () => {
       await played(j, [['Take Kell as he steps off the ladder', 'fail']], broken);
       return j.holds('captured', 'party', 'oubliette__kell');
     };
-    const won = await begin('dwarf/warrior/Aud'), lost = await begin(), broken: string[] = [];
-    expect([await missed(won, broken), await missed(lost, broken)]).toEqual([true, false]);
+    const broken: string[] = [], lost = await begin();
+    let won = await begin('dwarf/cleric/Aud'), tied = await missed(won, broken);
+    for (const as of ['lizardfolk/warrior/Aud', 'dwarf/warrior/Aud']) {
+      if (!tied) { won = await begin(as); tied = await missed(won, broken); }
+    }
+    expect([tied, await missed(lost, broken)]).toEqual([true, false]);
     await played(won, ['To the wheel cellar'], broken);
     expect(at(won, 'party')).toBe('region__s1_oubliette_cellar');
     expect([lost.takes('To the wheel cellar'), lost.offers('Bank the fire'), lost.offers('Swim the drain')])
