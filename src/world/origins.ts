@@ -24,7 +24,7 @@ import { AtlasOrigins } from './origin-atlas';
 import { RegionKey } from './region-key';
 import { DebtShapes } from './debt-shapes';
 import { OriginOpenings, type OriginOpening } from './origin-opening';
-import { OpeningAfter } from './opening-after';
+import { OpeningAfter, type OpeningRooms } from './opening-after';
 import { StockOpenings, type StockOpening } from './stock-openings';
 import { ReferenceSettlement } from './reference-settlement';
 import { ReferenceOrigins } from './reference-origins';
@@ -180,11 +180,11 @@ export class Origins {
   // first, as its lines.
   // opened: the opening the life begins in, where its reason is told once it has come out (OpeningAfter).
   private static declared(o: Loaded, values: Record<string, string>, at: { bound: Bound; prologue?: { lines: string[] };
-    mapped: string[]; opened: { after: string; rooms: string[] } | undefined }): string[] {
+    mapped: string[]; opened: OpeningRooms & { after: string } | undefined }): string[] {
     const filled = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, this.fill(v, values, 1)]));
     const whole = o.source.replace(/^\{(\w+)\}$/gm, (word, key: string) => filled[key] ?? word);
     const { text, lines: more } = at.opened
-      ? OpeningAfter.written(at.opened.after, { origin: o.manifest.id, rooms: at.opened.rooms, values: filled }, whole)
+      ? OpeningAfter.written(at.opened.after, { ...at.opened, origin: o.manifest.id, values: filled }, whole)
       : { text: whole, lines: [] };
     const lines = text.replace(/\n?\}\s*$/, '').split('\n'), head = lines[0]!;
     // (A template's words are named in small letters alone: any other is put in here, as it is.)

@@ -2,7 +2,7 @@ import { DeclaredLines, SceneModules, SceneNames, type Operator } from 'kyr-lang
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
-import { OpeningAfter } from './opening-after';
+import { OpeningAfter, type OpeningRooms } from './opening-after';
 import { StrategicAtlas } from './strategic-atlas';
 import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
@@ -216,9 +216,10 @@ export class StockOpenings {
   // The opening's rooms by their names in it, and each by its id in the region, for the origin's module, which tells
   // its reason once the life stands outside them (OpeningAfter).
   static outside(o: StockOpening, region: Region, start: Start):
-    { rooms: string[]; imports: Record<string, [string, string]> } {
+    OpeningRooms & { imports: Record<string, [string, string]> } {
     const rooms = o.manifest.rooms.map(r => r.id), s = this.settlement(region, start);
-    return { rooms, imports: OpeningAfter.imports(rooms, r => this.own(s, o.manifest, r)) };
+    return { rooms, contested: o.manifest.contested,
+      imports: OpeningAfter.imports(rooms, r => this.own(s, o.manifest, r)) };
   }
   // Where the company is first: the opening's first room, where there is one; else where its origin begins.
   static place(start: Start): string { return start.opening?.start ?? start.place; }
