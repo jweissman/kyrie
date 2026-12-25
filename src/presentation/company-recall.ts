@@ -48,8 +48,7 @@ interface Read {
 // again for every one.
 interface Made { module: Module; last?: CampaignEvent; is: CompanyRecall }
 export class CompanyRecall {
-  private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
-  private static readonly now = new WeakMap<Read, Made>();
+  private static readonly logs = new WeakMap<readonly CampaignEvent[], { r: Read; now?: Made }>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
     from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
     eased?: boolean; went: Map<string, string | undefined> }) {}
@@ -66,7 +65,7 @@ export class CompanyRecall {
   }
   static of(campaign: CampaignView): CompanyRecall {
     const actor = campaign.playerActor ?? 'party', log = campaign.history;
-    let r = this.logs.get(log);
+    let kept = this.logs.get(log), r = kept?.r;
     if (!r || r.actor !== actor || log.length - 1 < r.read || (r.read > 0 && log[r.read - 1] !== r.last)) {
       r = { actor, read: 0, at: new Map(), visited: new Set(), seen: new Set(), texts: new Set(), talked: new Set(),
         done: new Map(), spoke: new Map(), saw: new Map(), behind: [], acts: 0, stay: 0, idle: new Map(),
@@ -76,15 +75,15 @@ export class CompanyRecall {
         if (c.kind === 'assert' && c.call.name === 'at') { r.at.set(c.call.args[0]!, c.call.args[1]!); }
       }
       if (r.at.has(actor)) { r.visited.add(r.at.get(actor)!); this.met(r, r.at.get(actor)!); }
-      this.logs.set(log, r);
+      this.logs.set(log, kept = { r });
     }
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
     r.last = log[r.read - 1];
-    const last = log.at(-1), { module } = campaign, now = this.now.get(r);
-    if (now?.module === module && now.last === last) { return now.is; }
-    const is = this.made(campaign, r, last);
-    this.now.set(r, { module, ...last ? { last } : {}, is });
-    return is;
+    const last = log.at(-1), { module } = campaign;
+    if (kept!.now?.module !== module || kept!.now.last !== last) {
+      kept!.now = { module, ...last ? { last } : {}, is: this.made(campaign, r, last) };
+    }
+    return kept!.now.is;
   }
   private static made(campaign: CampaignView, r: Read, last: CampaignEvent | undefined): CompanyRecall {
     const { actor } = r, talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);
