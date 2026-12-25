@@ -1,0 +1,102 @@
+{
+  "about": "The cycles' map (the owner, 25 December: \"we already have a cycle of staves but we could have a cycle of cycles there, they seem important\"). A cycle is one kind of thing with a member for each value of an axis. Each cycle here names its axis, its member at each value (several where the catalog has several), and for each value without one a hole: a gap (to be filled, with what it waits on) or an exclusion (never, with why). `by` is how the catalog itself puts a member on the axis (held: the school of the spell a thing holds; breath: the energy a creature's own power deals; affinity: its affinity trait; level: a spell's level; face: its number among the major arcana; worth: each grade worth more than the last), and scripts/census/cycles.ts refuses a member the catalog puts elsewhere. `beside` names things of the kind that stand outside the cycle, with why. `grid` is the cycle of cycles, kind by axis, read from the catalog alone (the script's grid()); its holes say of each empty cell, or of a whole row (kind/axis), whether it is a gap or an exclusion. Nothing is written to fill a cell (DR-325, DR-142): a member is added here when the catalog has it. This file places nothing: a table that draws from a cycle names the cycle.",
+  "axes": {
+    "school": ["abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation"],
+    "energy": ["fire", "cold", "lightning", "acid", "sonic", "poison", "necrotic", "radiant", "force", "psychic"],
+    "grade": ["lesser", "plain", "greater"],
+    "classical": ["air", "earth", "fire", "water"],
+    "level": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    "face": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21"]
+  },
+  "cycles": {
+    "great_staves": {
+      "name": "The great staves", "kind": "staff", "axis": "school", "of": "item", "by": "held",
+      "about": "The SRD's eight staves are one for each school of magic, each holding spells of its school. Kyr's great staves (OR-10498) stand on the same axis, each by the spell it holds (grants.ability): whoever bears it can cast that spell as one of their own, from their own slots (Kyr has no charges for a thing worn: OR-8364). The Closed Circle holds Dispel Magic, Mercy a cure (the SRD's healing is conjuration), Cinders Fireball, the Necromancer Vampiric Touch, the Long Hour Haste.",
+      "members": {
+        "abjuration": "staff_of_the_closed_circle", "conjuration": "staff_of_mercy", "divination": null,
+        "enchantment": null, "evocation": "staff_of_cinders", "illusion": null,
+        "necromancy": "staff_of_the_necromancer", "transmutation": "staff_of_the_long_hour"
+      },
+      "holes": {
+        "divination": {"gap": "waits on the school: three divinations run (True Strike, Comprehend Languages, True Seeing), too few for a staff to hold"},
+        "enchantment": {"gap": "the school has spells worth holding (Hold Person, Deep Slumber, Dominate Person); no staff is written, and one must be best at something of its own in the duels (OR-11450)"},
+        "illusion": {"gap": "the school has Displacement and Mirror Image; a staff of them must do more than the Closed Circle and the Anchor already do for one struck at (OR-11450)"}
+      },
+      "beside": {
+        "staff_of_power": "the SRD's Staff of Power stands outside its eight, a staff of many schools; of them it holds evocation's Lightning Bolt",
+        "staff_of_the_green_flood": "the woodlands' staff, as the SRD's staff of the woodlands is: a domain's, not a school's; it holds Barkskin",
+        "staff_of_the_anchor": "a staff of weight, of no school; it holds Gravity Well, and evocation's place is the staff of Cinders'",
+        "arcane_conduit": "Orsino's plain staff: it sharpens every spell and holds none",
+        "darkwood_staff": "Orsino's plain staff, the least: it sharpens every spell and holds none"
+      }
+    },
+    "protection_rings": {
+      "name": "The rings of protection", "kind": "ring", "axis": "grade", "of": "item", "by": "worth",
+      "about": "Orsino's three: one, two and three harder to hit.",
+      "members": {"lesser": "ring_of_minor_protection", "plain": "ring_of_protection", "greater": "ring_of_major_protection"}
+    },
+    "strength_rings": {
+      "name": "The rings of strength", "kind": "ring", "axis": "grade", "of": "item", "by": "worth",
+      "about": "Orsino's two: one and two of Strength.",
+      "members": {"lesser": "ring_of_minor_strength", "plain": "ring_of_strength", "greater": null},
+      "holes": {"greater": {"excluded": "the greater gift of Strength is the belt of giant strength, worn at the waist"}}
+    },
+    "dragon_lineages": {
+      "name": "The dragons' lineages", "kind": "creature", "axis": "energy", "of": "variation", "by": "breath",
+      "about": "Orsino's ten lineages, each by the energy of its breath.",
+      "members": {
+        "fire": "red_lineage", "cold": "white_lineage", "lightning": "blue_lineage", "acid": "black_lineage",
+        "sonic": "bronze_lineage", "poison": "green_lineage", "necrotic": null,
+        "radiant": ["gold_lineage", "copper_lineage"], "force": "brass_lineage", "psychic": "silver_lineage"
+      },
+      "holes": {"necrotic": {"gap": "none of the ten breathes blight; a lineage of it would be Kyr's own, and needs a dragon a life can meet"}}
+    },
+    "elementals": {
+      "name": "The elementals", "kind": "creature", "axis": "classical", "of": "variation", "by": "affinity",
+      "about": "Orsino's elementals, each made of one stuff and kin to one of the four elements, weak to another.",
+      "members": {
+        "air": ["air_element", "ash_element", "smoke_element", "storm_element"],
+        "earth": ["dust_element", "earth_element", "mud_element", "sand_element", "wood_element"],
+        "fire": ["fire_element", "lava_element", "salt_element", "steam_element"],
+        "water": ["crystal_element", "ice_element", "jewel_element", "water_element"]
+      }
+    },
+    "light_ladder": {
+      "name": "The Light domain's ladder", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "The spells a cleric of Light has by the domain alone, one rung a spell level.",
+      "members": {"0": null, "1": null, "2": null, "3": null, "4": "daylight", "5": "sunburst", "6": null, "7": null, "8": null, "9": null},
+      "holes": {"*": {"gap": "the domain has two spells of its own; its rungs are the light lane's to write"}}
+    },
+    "major_arcana": {
+      "name": "The major arcana", "kind": "card", "axis": "face", "of": "item", "by": "face",
+      "about": "The twenty-two, each a card of the catalog (data/arcana/faces.json; data/rules/arcana.kyr). All stand; those whose gift or drawback is not built say so on the card (charm.arcanum.unbuilt), and are not dealt.",
+      "members": {
+        "0": "the_fool", "1": "arcanum_magician", "2": "arcanum_priestess", "3": "arcanum_empress", "4": "arcanum_emperor",
+        "5": "arcanum_hierophant", "6": "arcanum_lovers", "7": "arcanum_chariot", "8": "arcanum_strength", "9": "arcanum_hermit",
+        "10": "arcanum_wheel", "11": "arcanum_justice", "12": "arcanum_hanged", "13": "arcanum_death", "14": "arcanum_temperance",
+        "15": "arcanum_devil", "16": "arcanum_tower", "17": "arcanum_star", "18": "arcanum_moon", "19": "arcanum_sun",
+        "20": "arcanum_judgment", "21": "arcanum_world"
+      }
+    }
+  },
+  "grid": {
+    "kinds": ["staff", "ring", "blade", "wand", "creature", "spell"],
+    "axes": ["school", "energy"],
+    "holes": {
+      "staff/school": {"gap": "no staff of the school is written: one must hold a spell of it that runs and be best at something of its own (OR-11450)"},
+      "staff/energy": {"excluded": "a staff is its school's; the energy of its blow follows from that, and none is added for the axis"},
+      "ring/school": {"gap": "no ring holds a spell; the SRD's do (invisibility, the ram), and one waits on a use a staff's held spell has not"},
+      "ring/energy": {"excluded": "the SRD's rings of energy resistance stand on its five energies alone: fire, cold, electricity, acid, sonic"},
+      "ring/energy/acid": {"gap": "the Firmament holds off fire, frost and lightning at once; no ring holds off acid (OR-11451)"},
+      "ring/energy/sonic": {"gap": "no ring holds off thunder (OR-11451)"},
+      "blade/school": {"excluded": "a blade strikes; what it carries is an energy, not a school's spell"},
+      "blade/energy": {"excluded": "the SRD's energy blades are flaming, frost, shock and thundering; blight, radiance and dread are unholy and holy arms' business"},
+      "blade/energy/cold": {"gap": "the SRD's frost blade: an axis of the arms' overlay, which cannot yet add a blow's energy (OR-11452)"},
+      "blade/energy/sonic": {"gap": "the SRD's thundering blade (OR-11452)"},
+      "wand/school": {"gap": "three wands stand; a wand of each school's low spell is a table's work (OR-11453)"},
+      "wand/energy": {"gap": "a wand's energy is its spell's; wands of the rays and the touches are the same table's work (OR-11453)"},
+      "creature/school": {"excluded": "a creature has no school: its powers are its kind's"},
+      "spell/energy/psychic": {"gap": "no spell deals dread; a mystic's powers do, and are not spells"}
+    }
+  }
+}

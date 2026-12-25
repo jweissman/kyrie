@@ -7,6 +7,7 @@ import { Lasting, type Duration } from '../rules/lasting';
 import { Conditions } from '../ports/conditions';
 import { Spellcasting } from '../rules/spellcasting';
 import { Content } from '../content';
+import { DreamText } from './dream-text';
 import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
@@ -59,10 +60,9 @@ export class MechanicsText {
     const elsewhere = told?.elsewhere ?? {};
     const level = ability.spell?.level ?? 0;
     const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
-      : ability.spell ? `${/^[aeiou]/.test(ability.spell.tradition) ? 'An' : 'A'} ${ability.spell.tradition} cantrip, cast at will.`
-        : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
+      : ability.spell ? DreamText.cantrip(ability) : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
     this.waits(ability) && !elsewhere.again ? `${this.capitalize(this.waits(ability))}.` : '',
-    ability.uses && !this.rested(ability) ? `${this.capitalize(this.times(ability.uses))} a day, until a night's rest.` : '']
+    ability.uses && !this.rested(ability) ? `${this.capitalize(this.times(ability.uses))} ${DreamText.span(ability)}.` : '']
       .filter(Boolean);
     const details = [...new Set(ability.effects.flatMap(e => e.kind === 'apply' ? [e.status]
       : this.triggered(e).map(([id]) => id)))].filter(id => !told?.link(id)).map(id => this.condition(id, actor))
@@ -127,7 +127,7 @@ export class MechanicsText {
         case 'heal': return `heal ${to} for ${amount}`;
         case 'revive': return `raise ${to} with ${e.percent ? `${e.percent}% of their health` : `${amount} health`}`
           + `${e.traits?.length ? `, ${e.traits.map(t => Traits.table()[t]?.name.toLowerCase() ?? t).join(' and ')} now` : ''}`;
-        case 'random': return `on ${to}, one of these, drawn at random: ${MechanicsText.inner(e.effects, actor, told)}`;
+        case 'random': return `on ${to}, one of these${DreamText.drawn(e.effects, () => this.inner(e.effects, actor, told))}`;
         case 'cycle': return `on ${to}, each the next of these in turn: ${MechanicsText.inner(e.effects, actor, told)}`;
         case 'cast': return `${Abilities.of(e.ability)?.name ?? e.ability}, at no cost`;
         case 'drain': return `drain ${amount} health from ${to}`;
@@ -285,6 +285,8 @@ export class MechanicsText {
     if (m.allRolls) { out.push(`${signed(m.allRolls)} to every roll`); }
     if (m.saveVersusAll) { out.push(`${signed(m.saveVersusAll)} to every save`); }
     if (m.rerollNaturalOnes) { out.push('throws a natural 1 again'); }
+    if (m.rerollConcealment) { out.push('throws again for a blow lost to concealment in a melee'); }
+    if (m.spellPenetration) { out.push(`+${m.spellPenetration} against spell resistance`); }
     if (m.xpMultiplier && m.xpMultiplier !== 1) {
       out.push(`learns ${Math.round(Math.abs(m.xpMultiplier - 1) * 100)}% ${m.xpMultiplier > 1 ? 'faster' : 'slower'}`);
     }

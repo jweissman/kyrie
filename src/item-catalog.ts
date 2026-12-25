@@ -111,7 +111,7 @@ export class CatalogContext {
       ...item.grants?.skill ? { capability: item.grants.skill } : {},
       ...item.grants?.ability ? { ability: item.grants.ability } : {},
       ...item.tool ? { tool: item.tool } : {}, ...item.aids ? { aids: item.aids } : {},
-      ...item.charm ? { charm: item.charm } : {} } as ItemDefinition;
+      ...item.serves ? { serves: item.serves } : {}, ...item.charm ? { charm: item.charm } : {} } as ItemDefinition;
   }
   private readonly own: Frozen;
   private readonly species: Readonly<Record<string, Species>>;
@@ -329,7 +329,7 @@ export class CatalogContext {
     const tags = [...w.tags ?? [], ...CatalogContext.wonder(id) && !w.tags?.includes('magic') ? ['magic'] : [],
       ...passes && !w.tags?.includes(passes) ? [passes] : []];
     return { id, name: name ?? this.get(id).name, damage: w.damage, type: w.type,
-      ...w.weight ? { weight: w.weight } : {},
+      ...w.weight ? { weight: w.weight } : {}, ...w.kind ? { kind: w.kind } : {},
       ...w.missile ? { missile: true } : {}, ...w.intercept ? { intercept: true } : {},
       ...w.natural ? { natural: true } : {}, ...w.triggers === false ? { triggers: false as const } : {},
       ...tags.length ? { tags } : {} };
@@ -341,7 +341,9 @@ export class CatalogContext {
     const species = this.isBody(creature.raceId) ? this.creature(creature.raceId) : undefined;
     const natural = species?.statistics;
     const wielded = equipped.find(i => this.get(i.definition).weapon);
-    const worn = equipped.find(i => this.get(i.definition).armor);
+    // Of two armours worn (a coat, and bracers that guard as one), the better: they do not add (the SRD's armor bonus).
+    const worn = equipped.filter(i => this.get(i.definition).armor)
+      .sort((a, b) => this.get(b.definition).armor!.ac - this.get(a.definition).armor!.ac)[0];
     const routine = !wielded && natural?.attacks?.length ? natural.attacks.map((id, i) => ({
       ...this.body(id, natural), ...id !== natural.weapon ? { lesser: true } : {}, ...natural.strikes?.[i],
     })) : undefined;

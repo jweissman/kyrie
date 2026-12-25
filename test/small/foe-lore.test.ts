@@ -24,7 +24,8 @@ describe('what a skill tells of the foe', () => {
       ['Your rites of the dead: revenants shrug off half of every blow and are the worse for radiant or fire.']);
     expect(known(fight('cleric', 'hound/skeletal'))).toEqual(['Your rites of the dead: skeletal hounds take no harm '
       + 'from cold, shrug off five of every blow but bludgeoning and are the worse for radiant.']);
-    expect(known(fight('mage', 'automaton'))).toEqual(['Your lore: automatons shrug off half of every blow.']);
+    expect(known(fight('mage', 'automaton')))
+      .toEqual(['Your lore: automatons shrug off half of every blow and are the worse for lightning.']);
   });
   it('is said by the one who knows it, in a company', () => {
     expect(known(fight('warrior', 'revenant', ['cleric']))[0]).toMatch(/^[A-Z][\w ]*'s rites of the dead: revenants /);

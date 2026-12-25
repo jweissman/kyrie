@@ -3,6 +3,7 @@ import { Creation } from '../../../web/engine/creation';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { CreationReview } from '../../../src/creation/creation-review';
 import { CreationPerks } from '../../../src/creation/creation-perks';
+import { Loadouts } from '../../../src/rules/loadouts';
 import type { Setting } from '../../../src/creation/protocol';
 import making from '../../../data/origins/making.json';
 import { ReferenceSettlement } from '../../../src/world/reference-settlement';
@@ -28,7 +29,9 @@ describe('Character › The core\'s making', () => {
     const flow = new CreationFlow(core, Creation.catalog()), steps = flow.steps();
     expect(steps.map(s => s.id).filter(id => id === 'you')).toEqual([]);
     expect(steps.at(-1)!.id).toBe('perk');
-    expect(steps.at(-1)!.cards.map(c => c.id)).toEqual(CreationPerks.offered.map(([id]) => id));
+    // Every gift, and the one loadout drawn for this life among them (DR-419).
+    const asked = steps.at(-1)!.cards.map(c => c.id), lots = asked.filter(id => Loadouts.all().includes(id));
+    expect([asked.filter(id => !lots.includes(id)), lots.length]).toEqual([CreationPerks.offered.map(([id]) => id), 1]);
     expect(steps.find(s => s.id === 'calling')!.cards.map(c => c.id)).toEqual(['warrior', 'mage', 'thief', 'cleric',
       'ranger', 'monk']);
     // How a choice is taken, said where each way is first asked: a press at the first, a hold at the stars (OR-2228).

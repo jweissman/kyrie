@@ -6,7 +6,7 @@ import { CreationRules } from './creation-rules';
 import { Words } from '../presentation/words';
 import type { Catalog, CatalogEntry, Figure, Member, Setting } from './protocol';
 import type { PageHints } from './opening-pages';
-import { CreationPerks } from './creation-perks';
+import { CreationLots } from './creation-lots';
 import { CreationSpells, type SpellStepId } from './creation-spells';
 import { CreationEntries } from './creation-entries';
 import { CreationReview, type Reviewed } from './creation-review';
@@ -164,8 +164,7 @@ export class CreationFlow {
     const signs = catalog.signs, drawn = [...`${setting.title}${member.name ?? ''}`].reduce((n, ch) => n + ch.charCodeAt(0), 0);
     if (signs.length && !this.member.sign) { this.member.sign = signs[drawn % signs.length]!.id; }
     // Never one that begins the life somewhere of its own: that is chosen, not dealt (OR-10895).
-    const perks = this.catalog.perks.filter(p => !p.begins).map(p => p.id);
-    if (perks.length && !this.member.perk) { this.member.perk = CreationPerks.drawn(`${setting.title}${member.name ?? ''}`, perks); }
+    if (!this.member.perk) { CreationLots.gift(this.catalog, this.member, `${setting.title}${member.name ?? ''}`); }
     this.drawnSign = this.member.sign;
     this.key = `${setting.title}|${member.name ?? ''}`;
   }
@@ -328,7 +327,7 @@ export class CreationFlow {
         roll: 'other names of your people', again: 'Roll again', cards: CreationDefaults.table(m, this.setting, this.rolls)
           .map(name => ({ id: name, name, say: '' })), names: CreationDefaults.names(m, this.setting) },
       // A perk, the last thing chosen before the life made is shown (OR-153, DR-383).
-      ...c.perks?.length ? [{ ...CreationPerks.step(c.perks), ...this.mine('perk', m.perk) }] : [],
+      ...c.perks?.length ? [{ ...CreationLots.step(c, m, this.setting.title), ...this.mine('perk', m.perk) }] : [],
     ];
   }
   // The lot the life begins in, where the setting offers standings (the owner, 29 November, evening: "a phase of
@@ -456,9 +455,11 @@ export class CreationFlow {
     this.instead = out || value === CreationSpells.kept ? undefined : value;
     this.at = this.instead ? 'instead' : value === CreationSpells.kept ? 'go' : 'learn';
   }
-  // And a card held that the life is no longer dealt (a calling changed from a mage's) is let go.
+  // And a card held that the life is no longer dealt (a calling changed from a mage's) is let go; a loadout held
+  // follows the life's draw (CreationLots).
   private settled(step: CreationChoice, value: string) {
     this.settle(step, value);
+    if (step !== 'perk') { CreationLots.kept(this.catalog, this.member, this.setting.title); }
     if (step === 'card') { this.turned.add(value); }
     if (!this.drawnCards().cards.some(x => x.id === this.member.charm)) { delete this.member.charm; }
   }

@@ -25,6 +25,7 @@ import { Tactics } from '../tactics';
 import { Positions } from '../rules/positions';
 import { DangerSense } from '../presentation/danger-sense'; import { FightStakes } from '../presentation/fight-stakes';
 import { FoeLore } from './foe-lore';
+import { KindDefenses } from '../kind-defenses';
 import { RoundsTold } from './rounds-told';
 import { ItemCatalog } from '../item-catalog';
 import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
@@ -265,7 +266,8 @@ export class CombatModel {
     const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
     const defender = target && Effects.modifiers(target), physical = RuleConstants.physicalDamage;
-    const strongest = (defender ? types.map(t => Fighting.mitigate(0, t, { bonus: 0, defender, physical }).resistance)
+    const strongest = (defender ? types.map(t => Fighting.mitigate(0, KindDefenses.met(t), { bonus: 0, defender,
+      physical }).resistance)
       : []).sort((a, b) => Math.abs(b) - Math.abs(a))[0] ?? 0;
     const against = strongest >= 1 ? 'immune' : strongest > 0 ? 'resists' : strongest < 0 ? 'vulnerable' : '';
     const blow = target && ability.effects.find(e => e.kind === 'attack');

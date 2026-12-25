@@ -58,11 +58,12 @@ describe('The Patient Star probes', () => {
     expect(minutes() - before).toBe(40);
   }, 60000);
 
-  it('P2: a kind of the module\'s own cannot say it is worn; like a plain cloak it cannot be, like a magic one it is magic', async () => {
+  // A plain cloak is worn since it turns a point of cold (DR-417), so a kind like one is too.
+  it('P2: a kind of the module\'s own is worn as what it is like is, a plain cloak or a magic one', async () => {
     const s = await Probe.start('worn');
     await Probe.act(s, 'plain felt cloak: Take'); await Probe.act(s, 'like the magic one: Take');
     const labels = Probe.choices(s).map(c => c.label);
-    expect(labels.some(l => /plain felt cloak › Equip/i.test(l))).toBe(false);
+    expect(labels.some(l => /plain felt cloak › Equip/i.test(l))).toBe(true);
     expect(labels.some(l => /like the magic one › Equip/i.test(l))).toBe(true);
   }, 60000);
 

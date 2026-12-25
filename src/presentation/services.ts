@@ -15,11 +15,16 @@ export class Services {
   // goods sold by the measure; light, what lights or feeds a light; remedies, what is used up in the using; gear,
   // the rest of what the catalog calls gear, tools and equipment.
   static readonly needs = ['Food', 'Light', 'Gear', 'Remedies'] as const;
+  // An effect's targets that are foes (kyr-lang's Target).
+  static readonly foes: readonly string[] = ['enemy', 'enemies', 'random enemy', 'random enemies'];
   static need(world: World, catalog: ItemCatalog, s: Counter['sells'][number]): (typeof Services.needs)[number] | undefined {
     if (s.good) { return 'Food'; }
     if (this.is(world, 'lightsUp', s.kind) || this.is(world, 'fuel', s.kind)) { return 'Light'; }
+    const gear = ['gear', 'tool', 'equipment'].includes(catalog.find(s.kind)?.category ?? '');
+    // A tool spent against a foe (a bag of caltrops, a net) is gear, never a remedy to be led to.
+    if (gear && catalog.use(s.kind)?.effects.every(e => Services.foes.includes(e.target))) { return 'Gear'; }
     if (this.is(world, 'consumable', s.kind)) { return 'Remedies'; }
-    return ['gear', 'tool', 'equipment'].includes(catalog.find(s.kind)?.category ?? '') ? 'Gear' : undefined;
+    return gear ? 'Gear' : undefined;
   }
   private static is(world: World, relation: string, kind: string): boolean {
     return world.relates(relation) && world.related(relation, kind).length > 0;

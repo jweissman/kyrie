@@ -16,6 +16,7 @@ import { CreatureSchema, type Attribute, type Creature } from './creature';
 import { CombatProjection } from './combat-projection';
 import { Overlays } from './overlays';
 import { Creation } from './rules/creation';
+import { LoadoutGear } from './loadout-gear';
 import { Perks } from './rules/perks';
 import { RandomStreams } from './rules/random-streams';
 import { Fighting } from './rules/fighting';
@@ -282,12 +283,13 @@ export class Content {
   ) {
     const { context, randomIdentity, classId, raceId, species } = options;
     creature.base.speed = Math.max(0, Fighting.statMod(creature.base.dexterity));
+    // A loadout's things (the life's perk: Loadouts) stand before the calling's own draw, as an author's gear does.
+    const lot = LoadoutGear.given(catalog, context.perk, classId), gear = [...lot.ready, ...context.gear ?? []];
     if (!species && context.outfit !== 'own') {
-      this.equip(catalog, creature, chassis, { context, randomIdentity });
+      this.equip(catalog, creature, chassis, { context: { ...context, gear }, randomIdentity });
     }
-    Overlays.carry(catalog, creature, [
-      ...context.gear ?? [], ...Overlays.classGear(catalog, { ...context, classId }),
-    ]);
+    Overlays.carry(catalog, creature, [...gear, ...Overlays.classGear(catalog, { ...context, classId })]);
+    LoadoutGear.pack(creature, lot.packed);
     CreatureSchema.validate(
       CreatureVariants.vary(catalog, creature, Content.implied(catalog, raceId, context)), catalog,
     );

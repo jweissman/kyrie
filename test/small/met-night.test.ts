@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Met, type Life } from '../../scripts/census/met';
 import { MetNight } from '../../scripts/census/met-night';
+import { Tiny } from '../support/tiny';
 
 // What led lives meet, read every night (OR-11102): the reading of lives already walked; the walk itself is the
 // nightly's own job, minutes long.
@@ -50,5 +51,17 @@ describe('what led lives meet, read every night', () => {
     const { things } = MetNight.unmet(Lives.three);
     expect(things.length).toBeGreaterThan(100);
     expect(things).not.toContain('torch');
+  });
+  // What a life stood beside and did not fight (OR-11105): an animal seen in the open, a beast that warned it off.
+  it('reads the kinds that stand where a life stands, a group by its members, people apart', async () => {
+    const t = await Tiny.start(`
+      Place stones "the fallen stones" is room at 0, 0 outdoors.
+      Company party "You" of 1 at stones.
+      Person beast "a rhinoceros" at stones { Role "a grey beast". Species rhino. Lair stones. }
+      Person hinds "two hinds" at stones { Role "two hinds". Species deer. Numbers 2. Lair stones. }
+      Person smith "Hob" at stones { Role "a smith". }
+      Goal false.`, { horizon: ['inhabitants'] });
+    expect(Met.beside(t.campaign, t.screen.people.map(p => p.id)).sort()).toEqual(['deer', 'deer', 'rhino']);
+    expect(Met.beside(t.campaign, [])).toEqual([]);
   });
 });

@@ -33,7 +33,9 @@ export class EncyclopediaEmblems {
     [/earth|quake|dust/i, 'craft'], [/bell|bronze|forge|foundry/i, 'craft'],
     [/chaos|madness|discord/i, 'charm'], [/shadow|dark|gloom|night/i, 'curse'],
     [/blaze/i, 'light'], [/grave/i, 'drain'], [/defending/i, 'ward'], [/overreach|leap/i, 'move'],
-    [/maul|swing|blow|stab|coils|crushing/i, 'harm']];
+    [/maul|swing|blow|stab|coils|crushing/i, 'harm'],
+    // What a body is, said of its kind (a creature's traits): its covering a ward, its stuff a made thing's.
+    [/shell|scale|hide|plated/i, 'ward'], [/metal|wood|brittle|clay|bone/i, 'craft']];
   // The drawn emblem of what a thing of no category of its own is a kind of, by its section.
   private static readonly kinds: [RegExp, string][] = [[/^devices$/, 'orders:construct'],
     [/^tongues-all$/, 'mundane:scroll'], [/^(?:makers|successors|traditions)$/, 'ontology:god'],
@@ -65,7 +67,8 @@ export class EncyclopediaEmblems {
       const land = EncyclopediaEmblems.comes.find(([re]) => re.test(`${e.title} ${e.id}`))?.[1];
       if (land) { return land; }
     }
-    if (chapter === 'conditions' || chapter === 'magic' || chapter === 'planes' || section === 'natural-abilities') {
+    if (chapter === 'conditions' || chapter === 'magic' || chapter === 'planes' || section === 'natural-abilities'
+      || section === 'creature-traits') {
       const said = EncyclopediaEmblems.comes.find(([re]) => re.test(`${e.title} ${e.id}`))?.[1];
       if (said) { return said; }
     }

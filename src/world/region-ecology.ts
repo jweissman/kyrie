@@ -90,6 +90,20 @@ export class RegionEcology {
       && Canon.creature(id).kind === 'animal'
       && !this.keeps(id) && Canon.temperament(id) !== 'tame' && s.habitats?.some(h => habitats.has(h)));
   }
+  // The animals that hold their ground and warn before they fight for it (a three-horn over its calf, a brooder on its
+  // clutch), with how common each is, that live on open ground among these habitats: ground that is no site's and no
+  // country's own (a meadow, a heath, the heights, a shore), where nothing gives a beast a den. Met in the open there,
+  // away from the roads (RegionAnimals). One that lies in wait is not among them: a danger of the open country warns
+  // first (data/generation/wild/meetings.kyrt).
+  static holding(habitats: Set<string>): [string, Species][] {
+    return Canon.catalogued.map(id => [id, Canon.species[id]!] as [string, Species]).filter(([id, s]) => s.abundance
+      && Canon.creature(id).kind === 'animal' && ['territorial', 'defensive'].includes(Canon.temperament(id) ?? '')
+      && s.habitats?.some(h => habitats.has(h) && this.open(h)));
+  }
+  static open(habitat: string): boolean {
+    const h = Canon.habitats[habitat];
+    return !!h && !h.sites && !h.terrains;
+  }
   // What makes the beasts of one den other than their kind: in a barrow or a ruin, sometimes the dead of it (skeletal
   // wolves, which the rites will lay down); else the variations its country gives it (data/catalog/variations.json:
   // frost wolves where the winters are long, starving ones on the fells), and sometimes an Orsino aspect drawn by

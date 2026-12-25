@@ -21,8 +21,10 @@ const all = (ss: readonly BookSection[]): BookEntry[] => ss.flatMap(s => [...s.e
   ...all(s.sections ?? [])]);
 const entries = data.chapters.flatMap(c => all(c.sections).map(e => ({ e, chapter: c.id })));
 // Stood on their part's emblem alone, at most (10 December: 1,384 had none at all, then 0; 584 on the part's;
-// 578 with the bodies' own blows by theirs, 28 December).
-const kept = 578;
+// 578 with the bodies' own blows by theirs, 28 December; 554 with a creature's traits by what they say of its body,
+// six new ones among them, 25 December; 547 with a potion by the bottle it is in, the loadouts' rope, bag, dust and
+// javelins among them, 25 December).
+const kept = 547;
 describe('the emblem census', () => {
   it('gives every entry of the book its emblem from the one language, never a blank', () => {
     expect(entries.length).toBeGreaterThan(2000);

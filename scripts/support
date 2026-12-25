@@ -15,6 +15,7 @@
 #   scripts/support stats [--fetch] | metrics               every instrument's last reading and the project's counts
 #   scripts/support status                                  where the work stands (doc/NEWS.md) and what is left to burn down
 #   scripts/support today                                   the day to write, by the clock (scripts/calendar.ts)
+#   scripts/support content [things] [spells] [creatures] [--tables]  the content pipelines: each stage's count, and the kinds stuck before it
 D=$(cd "$(dirname "$0")" && pwd)
 cmd=${1:-help}; shift
 case "$cmd" in
@@ -35,7 +36,8 @@ case "$cmd" in
   stats|metrics) exec bun "$D/stats/stats.ts" "$@" ;;
   status) exec bun --config=/dev/null "$D/health/status.ts" ;;
   today) exec bun --config=/dev/null "$D/calendar.ts" today ;;
+  content) cd "$D/.." && exec bun scripts/census/content-flow.ts "$@" ;;
   red) c=$(gh run list --workflow ci.yml --branch main --event push --limit 1 --json conclusion -q '.[0].conclusion')
     echo "main: ${c:-pending}"; [ "$c" = failure ] ;;
-  help|*) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
+  help|*) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; [ "$cmd" = help ] ;;
 esac

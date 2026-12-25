@@ -19,8 +19,9 @@ describe('every catalog ability as an effect sentence', () => {
     // Orsino's techniques and cantrips adapted by hand (OR-10499);
     // 528 with the eight heavy blows and the guard that turns one (OR-3304); 529 with Long Breath, a
     // perk's own (OR-11094); 530 with Stand Between, a protector's at heart (OR-11095); 535 with the five spells a
-    // first hour asks for (OR-11120).
-    expect(census.total).toBe(535);
+    // first hour asks for (OR-11120); 537 with Whim, oneiromancy's (OR-9691), and the SRD's Shatter (OR-8348);
+    // 539 with two of the SRD's feats that are acts: Power Attack and Combat Expertise (OR-7738).
+    expect(census.total).toBe(539);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {
@@ -54,8 +55,10 @@ describe('abilities and the world', () => {
   });
   it('counts those that enable, or write a fact of the world its authors answer', () => {
     // 2 on 26 November; 13 once fire puts what it reaches to the flame (tried(thing, burning): OR-1100); Knock among
-    // them as a verb (tried(door, opening): OR-1103).
-    expect(AbilityCensus.changing().length).toBeGreaterThanOrEqual(13);
-    expect(AbilityCensus.changing()).toEqual(expect.arrayContaining(['firebolt', 'fireball', 'knock']));
+    // them as a verb (tried(door, opening): OR-1103); 22 once thunder breaks what is brittle (tried(pane, shattering):
+    // OR-8348).
+    expect(AbilityCensus.changing().length).toBeGreaterThanOrEqual(22);
+    expect(AbilityCensus.changing()).toEqual(expect.arrayContaining(['firebolt', 'fireball', 'knock', 'thunderclap',
+      'sound_burst']));
   });
 });

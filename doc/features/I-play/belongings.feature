@@ -483,6 +483,42 @@ Feature: Belongings with a history
     Test: holds each stage at its count or above
     Sources: OR-9860 (the owner, 24 December: defined, usable, aligned, placed, useful, integrated)
 
+  Scenario: A rope or a ladder carried makes a way of a shaft, and a rope tied off leaves one behind it
+    Spec: test/small/rope-way.test.ts
+    In: a shaft rigged with a rope
+    Test: stays a way, down and back, after the rope that made it is set down
+    Sources: OR-9862 (the owner, 17 December: "deploy and use a ladder to change the topology of a space")
+
+  Scenario: A shaft with no way down says what would open it
+    Spec: test/small/rope-way.test.ts
+    In: a shaft that wants climbing or a rope
+    Test: is no way for a company with neither, and says what would open it
+    Sources: OR-9862
+
+  Scenario: A kind of thing does the work of what is asked: flint for a flame, a harness for a rope, a piton for a spike
+    Spec: test/small/gear-serves.test.ts
+    In: a thing that does the work of what is asked
+    Test: flint and steel strikes the flame a change and a try ask for
+    Sources: OR-9862 (the owner, 17 December: "start a fire with flint and steel"); OR-9741 (a need met by any means)
+
+  Scenario: A cloak is worn, and turns a point of the cold that reaches its wearer
+    Spec: test/small/gear-worn.test.ts
+    In: a cloak
+    Test: worn, turns a point of the cold that reaches its wearer; in the pack it turns none
+    Sources: OR-9861 (the owner, 17 December: "Can you wear all the items that are clearly to be worn?"); OR-9862
+
+  Scenario: A pack lets its bearer carry more, and eases a company its load had slowed
+    Spec: test/small/gear-carries.test.ts
+    In: a pack
+    Test: taken up, eases a company its load had slowed
+    Sources: OR-9862 (the owner, 17 December: "all items should use usable and useful")
+
+  Scenario: Caltrops scattered under a foe slow it, and a net cast over one entangles it
+    Spec: test/small/gear-thrown.test.ts
+    In: gear used against a foe
+    Test: caltrops slow a foe that does not keep its feet, and the bag is spent either way
+    Sources: OR-9862 (the owner, 17 December: "Can you deploy caltrops")
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
@@ -492,7 +528,15 @@ Feature: Belongings with a history
       that changes a place's topology; a hand mirror to see one's own face; a musical instrument played; manacles to
       walk a prisoner to gaol. Each as a capability or need (OR-9741), never one flag; held by item-pipeline.usable
       and useful rising | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec)
+    Status: open (24 Dec); 25 Dec, content-1225: 43 of gear's 75 kinds are useful, 37 before. Proved: a rope or a
+      ladder makes a way of a shaft and a rope tied off leaves one (test/small/rope-way); flint and steel strikes the
+      flame a change or a try asks for, a climber's harness has its rope (the catalog's `serves`:
+      test/small/gear-serves); a cloak is worn against cold (test/small/gear-worn); a backpack and a pouch carry
+      (test/small/gear-carries); caltrops and a fishing net are used on a foe (test/small/gear-thrown). 32 kinds
+      remain, each wanting something the rules do not have: a camp kept by a tent or a bedroll (a rest between the
+      rough night and the roof's, and firewood for it); thirst, for the waterskin and the flask; a prisoner taken and
+      a gaol that receives one, for manacles; the garments of OR-9861; fish to catch, a blade to whet, a lock to
+      fit, a whistle heard; and the story's own things (the cell key, the dead man's map, the sandbag, the alms bowl)
     When: M22-beta, World
 
   @OR-9864 @P2 @requirement
@@ -505,11 +549,46 @@ Feature: Belongings with a history
     Status: open (24 Dec)
     When: M22-beta, World
 
+  Scenario: the spells' stages are each held at their count or above
+    Spec: test/small/spell-pipeline.test.ts
+    In: the spells of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Sources: OR-9865 (the owner, 24 December); scripts/census/spell-pipeline.ts
+
+  Scenario: a spell is read by an ability's place in the data, never by a word
+    Spec: test/small/spell-pipeline.test.ts
+    In: the spells of the catalog, defined to integrated
+    Test: reads a spell where an ability stands, never where its name is a common word
+    Sources: OR-9865; scripts/census/spell-ways.ts
+
+  Scenario: the creatures' stages are each held at their count or above
+    Spec: test/small/creature-pipeline.test.ts
+    In: the kinds of creature of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Sources: OR-9865 (the owner, 24 December); scripts/census/creature-pipeline.ts, over the likeness census (OR-9726)
+
+  Scenario: a kind of creature is placed by a story or a table that fields it as a species
+    Spec: test/small/creature-pipeline.test.ts
+    In: the kinds of creature of the catalog, defined to integrated
+    Test: reads a kind as placed where a story or a table fields it as a species
+    Sources: OR-9865; scripts/census/creature-pipeline.ts
+
+  Scenario: the kinds stuck before each stage are listed, each with its reason
+    Spec: test/small/content-flow.test.ts
+    In: the content flow's negative space
+    Test: says each stage's count and the first kinds stuck before it, each with its reason
+    Sources: OR-9865; the owner, 25 December ("bootstrap a content creation flow. But part of this has to be
+      pipeline"); `scripts/support content`, doc/dev/content-flow.md
+
   @OR-9865 @P2 @direction
   Scenario: Spells, creatures and abilities read through the same pipeline
     Wanted: Spells, creatures and abilities read through the same pipeline as things (defined, usable, aligned,
       placed, useful, integrated), each stage a ratchet that only rises: a spell castable and cast somewhere it
       matters, a creature placed and met, an ability that changes a fight or a check; the encyclopedia's likeness
       census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec)
+    Status: open (25 Dec, content-1225): spells and creatures are read, each stage a ratchet (the five scenarios
+      above; scripts/census/spell-pipeline.ts, creature-pipeline.ts, `scripts/support content`). Left: abilities
+      that are no spell (techniques, feats, traits) are read by no pipeline; "cast" and "met" are counted over the
+      night's led lives as totals (scripts/census/met-night.ts) and joined to no spell's or kind's row; a spell
+      with no SRD entry named (169 of 337) is not read for aligned · before: open (24 Dec)
     When: M22-beta, Instruments

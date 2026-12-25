@@ -24,6 +24,8 @@ export class CreationPerks {
       return glyph ? [[id, glyph]] : [];
     }));
   }
+  // A loadout's emblem, by what it is: simple gear, or arms.
+  private static readonly kit = { simple: 'craft', any: 'life_arms' } as const;
   // What a perk is said to be where it is considered: what it is, in its first words, then what it buys in play
   // (OR-1684): "Knows what things are worth and how to talk a price down. Persuasion +2, for talking people round."
   static said(perk: { line: string; buys?: string }): string {
@@ -35,7 +37,7 @@ export class CreationPerks {
   static step(perks: Catalog['perks']): CreationStep {
     return { id: 'perk', ask: 'Choose your perk', present: 'rows', emblems: true,
       cards: perks.map(x => ({ id: x.id, name: x.name, line: x.line, say: this.said(x),
-        emblem: this.emblems[x.id] ?? x.id, ...x.gives ? { aside: x.gives } : {} })) };
+        emblem: this.emblems[x.id] ?? (x.lot ? this.kit[x.lot] : x.id), ...x.gives ? { aside: x.gives } : {} })) };
   }
   // The one a life begun at once is given, by its name, so the same life is given the same.
   // Among those offered (all five, unless the setting narrows them: CreationOffers).

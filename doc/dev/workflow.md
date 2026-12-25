@@ -194,7 +194,8 @@ each calling's longest life), [contact-sheets.yml](../../.github/workflows/conta
 ### Led lives
 
 Three readings play lives by the page's own leads, with no knowledge of the world. Content they never meet, a player
-does not meet either.
+does not meet either. The stages before a life can meet it are read without a world by `scripts/support content`
+([content-flow.md](content-flow.md)).
 
 | Reading | What it plays | Held by |
 |---|---|---|

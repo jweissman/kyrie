@@ -19,10 +19,10 @@ const fields = {
     'compel', 'forceTarget', 'guard', 'braces', 'drains', 'stacking', 'omits', 'unsupported', 'source', 'grants',
     'begins', 'ends', 'unheld', 'perAmount'],
   trait: ['name', 'category', 'description', 'modifiers', 'requires', 'perks', 'excludes', 'spellAccess', 'grants',
-    'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'discipline', 'checks', 'reach',
+    'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'carries', 'discipline', 'checks', 'reach',
     'tongue', 'perk'],
   item: ['name', 'category', 'description', 'value', 'slot', 'use', 'casterLevel', 'modifiers', 'weapon', 'armor',
-    'hooks', 'fuel', 'food', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'omits', 'rank', 'portrait',
+    'hooks', 'fuel', 'food', 'charges', 'grants', 'unsupported', 'source', 'tool', 'aids', 'serves', 'omits', 'rank', 'portrait',
     'points', 'tier', 'drops', 'charm',
     'mass', 'carries'],
   weapon: ['damage', 'type', 'kind', 'weight', 'missile', 'intercept', 'natural', 'tags', 'triggers'],
@@ -66,7 +66,9 @@ export class CatalogFields {
       .flatMap(([id, r]) => CatalogFields.of(`${family} ${id}`, family, r as Record_))),
     ...Object.entries(Canon.traits).flatMap(([id, t]) => (t.automaticChecks ?? [])
       .filter(s => !Canon.skills[s] || !t.skills?.includes(s))
-      .map(s => `trait ${id}: automatic check ${s} must name a granted skill`))];
+      .map(s => `trait ${id}: automatic check ${s} must name a granted skill`)),
+    ...Object.entries(Canon.traits).flatMap(([id, t]) => (t.carries ?? []).filter(kind => !Canon.item(kind))
+      .map(kind => `trait ${id}: carries unknown item ${kind}`))];
   }
   private static of(where: string, family: keyof typeof fields, r: Record_): string[] {
     const nested = { species: ['statistics'], item: ['weapon', 'armor'] } as Record<string, (keyof typeof fields)[]>;

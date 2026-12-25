@@ -4,6 +4,7 @@ import { Bodies } from './ports/bodies';
 import { Content } from './content';
 import { Effects } from './effects';
 import { ItemCatalog } from './item-catalog';
+import { KindDefenses } from './kind-defenses';
 import type { BattleState, CombatEvent, Command, Fighter } from './model';
 import { FightTurn } from './fight-turn';
 import { HeavyBlow } from './heavy-blow';
@@ -19,8 +20,9 @@ import { FightOptions } from './fight-options';
 // catalog order: first by the position of the ability in the actor's own ability list (its weapon attack last), then by
 // the target's identifier.
 export class Tactics {
-  private static resistance(target: Fighter, type: string): number {
-    const r = Effects.modifiers(target).resistances ?? {};
+  // A kind of harm is weighed as the defense meets it (KindDefenses.met: electric is lightning, OR-11410).
+  private static resistance(target: Fighter, harm: string): number {
+    const r = Effects.modifiers(target).resistances ?? {}, type = KindDefenses.met(harm);
     return (r.all ?? 0) + (r[type] ?? (RuleConstants.physicalDamage.includes(type) ? r.physical ?? 0 : 0));
   }
   // A foe that turns all of a kind of harm is not worth striking with it; one that turns some of it still falls to it,

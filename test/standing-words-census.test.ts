@@ -9,7 +9,7 @@ describe('the standing words of the openings and the generated country', () => {
   it('say nothing is so that an act or a rule there can change unknown to them, beyond the count kept', () => {
     const written = StandingWords.held();
     expect(new Set(written.map(w => w.file)).size).toBeGreaterThan(70);
-    expect(new Set(written.flatMap(w => w.unread.map(u => `${w.file} ${u}`))).size).toBeLessThanOrEqual(42);
+    expect(new Set(written.flatMap(w => w.unread.map(u => `${w.file} ${u}`))).size).toBeLessThanOrEqual(32);
     const found = StandingWords.census(written);
     const said = [...found].flatMap(([file, fs]) => fs.map(f => `${file} ${f.shape} ${f.id}: ${f.text}`));
     const kept = Ratchets.group('standing-words');

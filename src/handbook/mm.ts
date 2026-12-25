@@ -1,5 +1,4 @@
 import { Amounts } from '../rules/amounts';
-import { Defenses } from '../rules/defenses';
 import type { Species } from '../rules/catalog-schema';
 import { Canon } from '../canon/canon';
 import { CanonValidation } from '../canon/canon-validation';
@@ -77,8 +76,8 @@ export class MonsterManual {
         ['Qualities', st.attributes === 'rolled' ? 'rolled (3d6 each)' : MonsterManual.scores(st.attributes)] as [string, string],
         ['Attack', this.attacks(st.attacks?.length ? st.attacks : [st.weapon])] as [string, string],
         ...saves] : [],
-      ...Object.keys(Defenses.fractions(s.defenses)).length ? [['Resists',
-        MonsterManual.resistances(Defenses.fractions(s.defenses))] as [string, string]] : [],
+      ...Object.keys(CreatureKin.borne(s)).length ? [['Resists',
+        MonsterManual.resistances(CreatureKin.borne(s))] as [string, string]] : [],
       ...MonsterManual.defenses(s.defenses).length ? [['Defenses', MonsterManual.defenses(s.defenses)] as
         [string, string]] : [],
       ...(s.abilities ?? []).some(a => Canon.abilities[a]?.spell) ? [['Spells a day', MonsterManual.castings()] as

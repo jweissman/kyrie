@@ -4,6 +4,7 @@ import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
 import { FighterBody } from './rules/fighter-body';
 import { Bestiary } from './ports/bestiary'; import { Conditions } from './ports/conditions';
+import { EffectShadows } from './ports/effects';
 import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
@@ -64,23 +65,28 @@ export class KindDefenses {
   }
   // Its kind's defenses beside those fractions: immunity, flat resistance, reduction, regeneration.
   static of(fighter: Fighter): Defense[] { return FighterBody.defenses(fighter); }
+  // A kind of harm as a defense names it: the element it is, where the vocabulary calls the two differently (electric
+  // is lightning, thunder sonic), so that a Lightning Bolt meets what is proof against lightning or the worse for it.
+  static met(type: string): string { return EffectShadows.element(type) ?? type; }
   // A blow, after the attacker's bonus, through the defender's defenses: it carries its damage type, the weapon's
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: Hit & { bonus: number },
     context: EffectContext): Mitigated {
-    const expressions = context.expressions;
+    const expressions = context.expressions, type = KindDefenses.met(hit.type);
     const mitigated = KindDefenses.through(target, hit, !!context.spell, expressions?.number.bind(expressions));
-    if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), hit.type, RuleConstants.physicalDamage)) {
-      target.unmended = hit.type;
+    if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), type, RuleConstants.physicalDamage)) {
+      target.unmended = type;
     }
     return mitigated;
   }
   // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
   static through(target: Fighter, hit: Hit & { bonus: number }, spell: boolean,
     evaluate?: (amount: string) => number): Mitigated {
-    return Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
+    // Met as the kind every defense names it by (electric as lightning: KindDefenses.met), struck or only reckoned.
+    const type = KindDefenses.met(hit.type);
+    return Fighting.mitigate(hit.amount, type, { bonus: hit.bonus, defender: Effects.modifiers(target),
       physical: RuleConstants.physicalDamage, defenses: KindDefenses.of(target),
-      tags: [hit.type, ...hit.tags ?? [], ...spell ? ['spell', 'magic'] : []],
+      tags: [type, ...hit.tags ?? [], ...spell ? ['spell', 'magic'] : []],
       ...hit.least ? { least: true } : {}, ...evaluate ? { evaluate } : {} });
   }
   // It mends at the end of its turn, unless harm of a kind it cannot mend struck it since the last, which is said

@@ -32,5 +32,18 @@ Module world_elements "Fire, frost and other elements let loose in a place" {
     Resolve invoke(technique, caster, target).
     Result "{caster} casts {technique} at {target}.".
   }
+  // Sound breaks what is brittle (OR-8348, OR-9692): thunder's try, as burning is fire's. A great sound let loose at a
+  // thing that suits the try (a sonic spell cast at it from its own row, or one cast in a fight beside it) has tried
+  // it, and its author answers the try (`Event … when tried(pane, shattering)`), never the spell.
+  Entity shattering: verb "rung".
+  Initially Assert elementVerb(sonic, shattering).
+  // Sound is heard beyond its place (OR-8348: the build that cannot sneak). A great sound rings and is gone: loud
+  // where it was let loose (exposedTo(place, sonic), the engine's, whatever made it), it brings whoever of the next
+  // rooms comes to a noise (inhabitants.kyr's drawable: those a noise at the way in draws out) by a way both can go,
+  // and then it is over, to be heard afresh the next time.
+  Rule sound_carries heard at ?p when exposedTo(?p, sonic) and connects(?w, ?q, ?p) and connects(?w, ?p, ?q)
+    and at(?g, ?q) and drawable(?g) and able(?g) and not routed(?g) and passable(?w, ?g) says "The sound carries." {
+    Assert at(?g, ?p). }
+  Rule sound_dies when exposedTo(?p, sonic) { Retract exposedTo(?p, sonic). }
   Goal false.
 }

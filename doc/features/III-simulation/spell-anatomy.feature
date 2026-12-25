@@ -29,6 +29,9 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Status: open (23 Dec)
     How: the figments' senses (data/rules/figments.kyr, OR-8585) the first shared law; light's level and sound's
       carrying next (OR-8334, OR-8348)
+    Note: 25 December (content-1225): the acceptance's last clause is met for sound. Every spell whose harm is sonic is
+      heard in the next rooms and breaks what is brittle, by two rules of data/rules/elements.kyr and no spell's own
+      (test/small/sound-carries.test.ts, test/small/sound-breaks.test.ts). Open: the dimensions and their reports
     When: M22-gamma, Game
 
   @OR-9873 @P2 @requirement

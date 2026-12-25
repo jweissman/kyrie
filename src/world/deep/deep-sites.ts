@@ -68,7 +68,9 @@ export class DeepSites {
       ...this.places(layout, purpose, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
       ...this.ways(layout, handled), ...DeepKnown.lines(layout),
       ...DeepMechanisms.lines(layout, { fate: values.fate!, oldup: values.oldup!,
-        ...purpose.bane ? { bane: purpose.bane.cut, taught: `${site.id}_bane` } : {} }, purpose.mechanisms),
+        ...purpose.bane ? { bane: purpose.bane.cut, taught: `${site.id}_bane` } : {},
+        ...purpose.mechanisms.brittle ? { kept: DeepRooms.called(purpose.mechanisms.brittle.keeps, purpose) } : {} },
+      purpose.mechanisms),
       ...DeepShortcuts.lines(layout, purpose.mechanisms.shortcuts ?? [])];
     yield [
       // The earlier party's first camp is found first, from the top; those further down are the same party's again.

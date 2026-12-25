@@ -302,6 +302,9 @@ export class CanonValidation {
       for (const s of [...i.tool ?? [], ...i.aids ?? []].filter(s => !Canon.skills[s])) {
         this.fail(where, `is a tool of unknown skill ${s}`);
       }
+      // It serves for what can be asked: a kind of thing, a skill, or what a condition brings while it lasts (flame).
+      for (const s of (i.serves ?? []).filter(s => s === id || !(Canon.items[s] || Canon.skills[s]
+        || Object.values(Canon.conditions).some(c => c.grants?.includes(s))))) { this.fail(where, `serves for unknown ${s}`); }
       // A use Kyr cannot run yet is said (unsupported.use: a wand of wonder's random effect), never left out.
       if (i.category === 'consumable' && !i.use && !i.unsupported?.use) { this.fail(where, 'a consumable needs a use'); }
       if (i.casterLevel !== undefined && (!Number.isSafeInteger(i.casterLevel) || i.casterLevel < 1)) {

@@ -14,12 +14,13 @@ export class Perks {
       .filter(p => !(p.environment || p.weapon || p.armor) || Perks.holds(p, at));
   }
   // Whether a conditional perk holds: its environment is where the holder is; its weapon is the kind wielded (Orsino
-  // declares a melee condition but checks only weight; Kyr checks both).
+  // declares a melee condition but checks only weight; Kyr checks both), or one shot or thrown where it asks for one.
   static holds(perk: Perk, at: PerkContext): boolean {
     if (perk.environment && perk.environment !== at.environment) { return false; }
     if (perk.weapon?.weight && perk.weapon.weight !== at.weapon?.weight) { return false; }
     if (perk.weapon?.kind && perk.weapon.kind !== at.weapon?.kind) { return false; }
     if (perk.armor?.type && perk.armor.type !== at.armor?.type) { return false; }
+    if (perk.weapon?.type === 'ranged' && !at.weapon?.missile) { return false; }
     return !(perk.weapon?.type === 'melee' && at.weapon?.missile);
   }
   // A bonus summed over the perks that hold; a multiplier is the largest one (one source of more gold, not several).

@@ -62,7 +62,9 @@ export class SheetCensus {
       maxHp: `${f.maxHp}`, level: `${f.level}`, hitDie: `${Canon.classes[c.classId ?? '']?.hitDie ?? 6}`,
       initiative: `${Fighting.statMod(scores.dexterity) + (m.initiative ?? 0)}`,
       search: `${Searching.score(c)}`, capacity: `${Burden.capacity(catalog, c)}`, load: `${Burden.load(catalog, c)}`,
-      abilities: JSON.stringify([...f.abilities].sort()) };
+      abilities: JSON.stringify([...f.abilities].sort()),
+      // The type of the armour worn, which a guard perk holds by (Perks.holds: metal, leather, cloth).
+      worn: f.equipment.armor?.type ?? '' };
     for (const kind of kinds) {
       out[`save:${kind}`] = `${(q[kind] ? Fighting.statMod(scores[q[kind]]) : 0) + Effects.saveModifier(f, kind)}`;
     }
@@ -120,14 +122,15 @@ export class SheetCensus {
     return this.bearings[id ?? ''] ?? /^$/;
   }
   private static readonly bearings: Record<string, RegExp> = {
-    'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage)$/, 'To land a blow': /^(toHit|level)$/, Armour: /^ac$/,
+    'Strikes with': /^(weapon|score:strength|score:dexterity|mod:bonusDamage|mod:bonusMeleeDamage)$/, 'To land a blow': /^(toHit|level)$/, Armour: /^(ac|worn)$/,
     'To be struck': /^ac$/, 'Hit points': /^(hp|maxHp)$/, Drained: /^level$/,
     'Each level adds': /^(hitDie|score:constitution)$/, 'To act first': /^initiative$/,
     'Hurt less by': /^mod:resistances$/, 'Hurt more by': /^mod:resistances$/, 'Not hurt by': /^mod:immune$/,
     'Spell damage': /^mod:bonusSpellDamage$/, Healing: /^mod:bonusHealing$/, 'To evade': /^mod:evasion$/,
     'Turns aside': /^mod:resist$/, 'Off each blow': /^mod:reduces$/,
     'Their spells': /^mod:bonusSpellDC$/, 'Can carry': /^(capacity|load)$/,
-    'To find what is hidden': /^(search|score:wisdom)$/, 'Rolls again': /^mod:rerollNaturalOnes$/, 'Out of reach': /^mod:untargetable$/ };
+    'To find what is hidden': /^(search|score:wisdom)$/, 'Rolls again': /^mod:rerollNaturalOnes$/, 'Fighting blind': /^mod:rerollConcealment$/,
+    'Against spell resistance': /^mod:spellPenetration$/, 'A telling blow': /^mod:criticalRangeIncrease$/, 'Hard to place': /^mod:concealment$/, 'Out of reach': /^mod:untargetable$/ };
   private static plus(c: Creature, more: Partial<Creature>): Creature { return { ...c, ...more }; }
   // A thing worn or wielded in place of what was in its slot.
   private static wear(c: Creature, id: string): Creature {

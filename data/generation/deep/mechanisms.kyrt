@@ -11,6 +11,16 @@
     Tries burning.
   }
   Event {id}_catches at {room} when tried({id}, burning) and state({id}, whole) "{catches}"{!teaches} then { Assert state({id}, burnt). Retract unlit({room}). }
+--- brittle
+  // What sound breaks (OR-8348): answered by the try (tried(…, shattering)), whatever let the sound loose, never by
+  // what did. What it keeps lies in the room once it is broken, and nowhere until then.
+  Thing {id} {!thing} at {room} {
+    State sealed {!sealed}.
+    State broken {!broken}.
+    Tries shattering.
+  }
+  Item {id}_kept {!name} is {kind} nowhere.
+  Event {id}_breaks at {room} when tried({id}, shattering) and state({id}, sealed) {!breaks} then { Assert state({id}, broken). Assert at({id}_kept, {room}). }
 --- winch
   Thing {gear} "{thing}" at {a} {
     State seized "{seized}".

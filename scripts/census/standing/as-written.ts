@@ -46,10 +46,9 @@ export class AsWritten {
   }
   private static alone(text: string): Read | null | undefined {
     if (/^(?:Kind|Hazard|Species|People|Calling|Spec|Opening)\b/.test(text)) { return null; }
-    const item = /^Item (\w+) ("(?:[^"\\]|\\.)*") is \S+/.exec(text);
-    if (item) {
-      return this.parsed(`Entity ${item[1]}: item ${item[2]}.`);
-    }
+    // A thing by the name written, or by one drawn ("Item {id} {!name} is {kind} at {room}.").
+    const item = /^Item (\w+) ("(?:[^"\\]|\\.)*"|\S+) is \S+/.exec(text);
+    if (item) { return this.parsed(`Entity ${item[1]}: item ${item[2]!.startsWith('"') ? item[2] : '"@"'}.`); }
     for (const put of text.includes(this.hole) ? this.tries : ['']) {
       const kyr = text.replace(new RegExp(this.hole, 'g'), (_, at: number) => this.asks(text.slice(0, at)) ?? put);
       try { return this.parsed(kyr); } catch { continue; }

@@ -19,8 +19,10 @@ export class PerkNames {
       ...(Array.isArray(p.offered) ? p.offered : []).filter(c => c.kind === 'quality')
         .flatMap(c => c.values).filter(v => !qualities.includes(v) && !this.words.includes(v))
         .map(v => `${file}:${p.line}: perk ${p.id} is offered on ${v}, which is no quality and no word of the persona`),
-      ...p.effects.filter(e => ['teach', 'prove', 'checks'].includes(e.verb) && !taught.includes(e.target!))
-        .map(e => `${file}:${p.line}: perk ${p.id} goes by the skill ${e.target}, which is none of data/catalog/skills.json`),
+      ...[...p.effects.filter(e => ['teach', 'prove', 'checks'].includes(e.verb)).map(e => e.target!),
+        ...(Array.isArray(p.offered) ? p.offered : []).filter(c => c.kind === 'knowing').flatMap(c => c.values)]
+        .filter(skill => !taught.includes(skill) && skill !== p.each?.variable)
+        .map(skill => `${file}:${p.line}: perk ${p.id} goes by the skill ${skill}, which is none of data/catalog/skills.json`),
       ...p.effects.filter(e => e.verb === 'grant' && !(e.target! in granted))
         .map(e => `${file}:${p.line}: perk ${p.id} grants ${e.target}, which is no ability of the catalog`),
       // One of an ability's own id had been told as the ability is (GroupingContext.tell), its word unsaid.

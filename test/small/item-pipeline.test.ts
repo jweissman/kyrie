@@ -13,13 +13,19 @@ describe('the things of the catalog, defined to integrated', () => {
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
-    for (const id of ['manacles', 'flint_and_steel', 'waterskin', 'boots', 'gloves', 'cloak']) {
+    for (const id of ['manacles', 'waterskin', 'boots', 'gloves']) {
       expect(of(id)).toEqual(['defined', 'placed']);
     }
+    // A cloak is worn, and turns a point of cold (test/small/gear-worn).
+    expect(of('cloak')).toContain('useful');
+    // Flint and steel strikes the flame a change asks for (its `serves`: test/small/gear-serves).
+    expect(of('flint_and_steel')).toContain('useful');
     // A ladder aids a climb and is asked for; an instrument is played: integrated.
     expect(of('ladder')).toContain('integrated');
     expect(of('musical_instrument')).toContain('integrated');
-    // A story's flag named like the thing is not the thing (sallowfield's caltrops(party)).
-    expect(of('caltrops')).not.toContain('usable');
+    // Caltrops are scattered under a foe in a fight (test/small/gear-thrown): useful by their use. A story's flag
+    // named like the thing is still not the thing (sallowfield's caltrops(party)): nothing is read as asking for them.
+    expect(of('caltrops')).toContain('useful');
+    expect(readings.find(r => r.id === 'caltrops')!.asked).toEqual([]);
   });
 });

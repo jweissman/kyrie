@@ -113,7 +113,10 @@ export interface Trait {
   // A perk's place among perks, where it is one declared in Mercy (data/rules/perks.mercy, OR-6090): its tier, its
   // kind, its glyph, its Atlas colour read from what its effects touch, and when it is offered (at creation, or at a
   // level gained when each condition holds: Advancement.perks).
-  perk?: { tier: PerkTier; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | PerkCondition[] };
+  perk?: { tier: PerkTier; kind: PerkKind; glyph?: string; tone?: string; offered?: 'creation' | 'lot' | PerkCondition[] };
+  // The things a life that begins with it carries from the start (a loadout: data/rules/perks.mercy), each a kind of
+  // the item catalog with what varies it (plate/plus1).
+  carries?: string[];
 }
 export type AbilityKind = 'technique' | 'spell' | 'natural';
 export interface Ability {
@@ -125,8 +128,10 @@ export interface Ability {
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
   // like: the spell this one is but another naming of (Protection from Law, of Protection from Evil): a first hand is
   // offered the one (FirstSpells.plan).
+  // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
+  // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; like?: string };
+    resistance?: boolean; like?: string; secret?: true };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.
@@ -356,6 +361,10 @@ export interface ItemKind {
   // gives the old script's letters): whoever carries it meets a way's or a change's need of the skill, and does a
   // little better at its checks; it is no training in it.
   aids?: string[];
+  // What it does the work of, where a way or a change asks for that (a climbing harness has its rope; flint and steel
+  // strikes the flame a change wants): a kind of thing or a capability, met by whoever carries this (passages.kyr's
+  // servesAs, in meets). It is not that thing held ready: a tinderbox is no torch held up to a pack (capable).
+  serves?: string[];
   // What of the source a generated item leaves out, and why (a container's capacity: Kyr does not count it).
   omits?: Omissions;
   // A stone's rank (data/catalog/items/gems.json): what one of it is worth, before its cut, size and clarity; and

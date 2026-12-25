@@ -202,6 +202,74 @@ Perk greater_focus_?w "?w greater focus" micro boost for each weaponkind ?w
 Perk guard_?a "?a guard" minor boost for each armourtype ?a offered when level >= 2
   says "Practised in one kind of armour: +1 to armour class in it." { Raise guard in ?a armour by 1. }
 
+// The SRD's feats (data/sources/srd35/feats.json, each with its counterpart in feat-concordance.json; OR-7738,
+// DR-087; DR-418), taken as every perk is, a level's choice. A feat is offered on its prerequisite: a base attack
+// bonus read as a level, a feat it stands on as a perk held, an ability score as it is. One that names two skills
+// raises those the catalog has. The fighter's are a warrior's. Skill Focus is offered for a skill one has.
+Perk improved_initiative "Improved Initiative" minor boost offered when level >= 2
+  says "First to move: +4 initiative." { Raise initiative by 4. }
+Perk sidestep "Dodge" minor boost offered when level >= 2 and dexterity >= 13
+  says "Seldom where the blow lands: +1 to armour class." { Raise armour class by 1. }
+Perk point_blank_shot "Point Blank Shot" minor boost offered when level >= 2
+  says "Shoots or throws at what is close: +1 to hit and 1 more harm with a bow, a sling or anything thrown." {
+  Raise hits with missiles by 1. Raise harm with missiles by 1.
+}
+Perk hard_hitter "Power Attack" minor grant offered when level >= 2 and strength >= 13
+  says "Trades aim for weight: a blow two harder to land that does 2 more harm." { Grant power_attack. }
+Perk wary_fighter "Combat Expertise" minor grant offered when level >= 2 and intelligence >= 13
+  says "Trades aim for guard: a blow two harder to land, and its striker 2 harder to hit until their next turn." {
+  Grant combat_expertise.
+}
+Perk cleaving "Cleave" minor grant offered when level >= 2 and strength >= 13 and holding hard_hitter
+  says "A blow that fells one foe goes on into the next." { Grant cleave. }
+Perk feinting "Improved Feint" minor grant offered when level >= 2 and intelligence >= 13 and holding wary_fighter
+  says "Shows a foe one blow and lands another." { Grant feint. }
+Perk whirlwind_attack "Whirlwind Attack" minor grant
+  offered when level >= 4 and dexterity >= 13 and intelligence >= 13 and holding sidestep and holding wary_fighter
+  says "One turn of the blade strikes at every foe in reach." { Grant whirlwind. }
+Perk specialization_?w "?w specialization" minor boost for each weaponkind ?w
+  offered when level >= 4 and calling warrior and holding focus_?w
+  says "A warrior's long study of the ?w: every ?w blow does 2 more harm." { Raise harm with ?w by 2. }
+Perk improved_critical_?w "?w improved critical" minor boost for each weaponkind ?w
+  offered when level >= 8 and holding focus_?w
+  says "Every ?w blow looks for the gap and tells on a 19 as on a 20." { Raise threat with ?w by 1. }
+Perk greater_specialization_?w "?w greater specialization" minor boost for each weaponkind ?w
+  offered when level >= 12 and calling warrior and holding greater_focus_?w and holding specialization_?w
+  says "The ?w mastered: every ?w blow does 2 more harm again." { Raise harm with ?w by 2. }
+Perk blind_fight "Blind-Fight" minor rule offered when level >= 2
+  says "Fights what it cannot see: a blow lost to concealment in a melee is thrown for once more." { Reroll concealment. }
+Perk diehard "Diehard" minor boost offered when level >= 2
+  says "Hard to kill: +4 to the save against death." { Raise death saves by 4. }
+Perk spell_penetration "Spell Penetration" minor boost offered when level >= 2 and calling mage or cleric or mystic
+  says "Spells that get through: +2 on the throw against spell resistance." { Raise spell penetration by 2. }
+Perk greater_spell_penetration "Greater Spell Penetration" minor boost
+  offered when level >= 2 and holding spell_penetration
+  says "Few resist such casting: +2 more against spell resistance." { Raise spell penetration by 2. }
+Perk skill_focus_?s "?s focus" micro boost for each skill ?s offered when level >= 2 and knowing ?s
+  says "Long practice at ?s: +3 to its checks." { Raise ?s checks by 3. }
+Perk negotiator "Negotiator" micro boost offered when level >= 2
+  says "Hears what the other side wants: +2 to persuade them and +2 to read them." {
+  Raise persuasion checks by 2. Raise insight checks by 2.
+}
+Perk persuasive "Persuasive" micro boost offered when level >= 2
+  says "Believed, or feared: Deception +2, Intimidation +2." {
+  Raise deception checks by 2. Raise intimidation checks by 2.
+}
+Perk nimble_fingers "Nimble Fingers" micro boost offered when level >= 2
+  says "Small works give way: Trapwork +2, Lockwork +2." {
+  Raise trapwork checks by 2. Raise lockwork checks by 2.
+}
+Perk self_sufficient "Self-Sufficient" micro boost offered when level >= 2
+  says "Needs no town: Mending +2, Woodcraft +2." { Raise mending checks by 2. Raise woodcraft checks by 2. }
+Perk athletic "Athletic" micro boost offered when level >= 2
+  says "Goes up what others go round: Climbing +2." { Raise climbing checks by 2. }
+Perk acrobatic "Acrobatic" micro boost offered when level >= 2
+  says "Falls well and lands standing: Tumbling +2." { Raise tumbling checks by 2. }
+Perk soft_footed "Stealthy" micro boost offered when level >= 2
+  says "Unseen and unheard: Stealth +2." { Raise stealth checks by 2. }
+Perk track "Track" minor grant offered when level >= 2
+  says "Follows what went this way, and knows what it was: Woodcraft." { Teach woodcraft. }
+
 // A conjunction, on the second list (the owner, 1 December: "Howdy, Sheriff", desert and blue: a cowboy-investigator):
 // only for a life of the law that began in the desert (the design's law professions, those the portraits and the
 // backgrounds have). Its rule change (a desert town's people asked about strangers) waits on OR-6097.
@@ -211,4 +279,97 @@ Perk howdy_sheriff "Howdy, Sheriff" major boost glyph order
       or quaestor or tax_collector or jailer or gatekeeper or game_warden or warden or bounty_hunter or executioner
   says "The law where there is little of it, and an eye for who broke it: Lore +2, +2 to searching, Intimidation +1." {
   Raise lore checks by 2. Raise search by 2. Raise intimidation checks by 1.
+}
+
+// Oneiromancy's own (OR-9691; doc/design/oneiromancy-2026-12-25.md): for a life whose trade is dreams (the portraits'
+// oneiromancer and dream conductor), the family's first rung. Its spell is secret, in no spellbook (Creation.spellbook),
+// so a life comes by it through this grant, whatever its calling.
+Perk whims "Whims" minor grant offered when level >= 2 and profession oneiromancer or dream_conductor
+  says "You can make a small wish in a fight, once a night: a cantrip you never learned, drawn by chance." { Grant whim. }
+
+// The loadouts (the owner, 25 December; DR-419): a life's starting equipment as a perk, each named, one drawn for a
+// life at creation by lot and offered beside the gifts. A calling whose own armour is cloth alone (a mage, a monk)
+// draws among the simple ones, those with no armour heavier than cloth and no shield (Loadouts). Each thing is a kind
+// of the item catalog with what varies it (plate/plus1). The old game's arrows and bolts are not counted: their
+// enchantment is the bow's.
+Perk conjurers_trunk "Conjurer's Trunk" minor grant offered at creation by lot
+  says "A dead conjurer's trunk, left to you with the key in the lock." {
+  Carry cloak_of_displacement. Carry ring_of_minor_protection. Carry dagger/plus2. Carry wand_of_magic_missile.
+}
+Perk bishops_panoply "Bishop's Panoply" minor grant offered at creation by lot
+  says "Arms a bishop rode to war in, and was buried without." {
+  Carry plate/plus3. Carry round_shield/plus3. Carry heavy_mace/plus3.
+}
+Perk flamebearers_harness "Flamebearer's Harness" minor grant offered at creation by lot
+  says "The harness of an order that fought fire with fire, its sword still burning." {
+  Carry plate/plus1. Carry round_shield/plus2. Carry longsword_of_flames/plus1. Carry ring_of_fire_resistance.
+}
+Perk marcher_captains_arms "Marcher Captain's Arms" minor grant offered at creation by lot
+  says "A border captain's arms, kept oiled through twenty winters of watch." {
+  Carry splint/plus2. Carry round_shield/plus2. Carry longbow/plus1. Carry longsword/plus1.
+}
+Perk scroll_thiefs_haul "Scroll-Thief's Haul" minor grant offered at creation by lot
+  says "Mail, a short sword, and four scrolls lifted from a wizard's desk on the way out." {
+  Carry chainmail/plus1. Carry round_shield/plus3. Carry shortsword/plus2. Carry scroll_of_burning_hands.
+  Carry scroll_of_levitate. Carry scroll_of_disintegrate. Carry scroll_of_dispel_magic.
+}
+Perk ogres_grip "Ogre's Grip" minor grant offered at creation by lot
+  says "Gauntlets that close like an ogre's hands, and a hammer worth closing them on." {
+  Carry ring/plus1. Carry round_shield/plus3. Carry gauntlets_of_ogre_power. Carry light_warhammer/plus2.
+}
+Perk quick_hand "Quick Hand" minor grant offered at creation by lot
+  says "Soft leather, a dagger, and boots that are already somewhere else." {
+  Carry leather/plus1. Carry ring_of_minor_protection. Carry dagger/plus1. Carry boots_of_speed.
+}
+Perk unseen_guest "Unseen Guest" minor grant offered at creation by lot
+  says "A ring to leave by, and a bag that holds the house's silver." {
+  Carry cloak_of_major_protection. Carry ring_of_invisibility. Carry shortsword/plus1. Carry dagger/plus1.
+  Carry bag_of_holding.
+}
+Perk last_rites "Last Rites" minor grant offered at creation by lot
+  says "A chaplain's plate and staff, and two prayers written out against the worst day." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry staff_of_striking. Carry scroll_of_cure_critical_wounds.
+  Carry scroll_of_raise_dead.
+}
+Perk storm_walker "Storm Walker" minor grant offered at creation by lot
+  says "Boots that stand on air, and a wand that answers with thunder." {
+  Carry chainmail/plus2. Carry round_shield/plus1. Carry boots_of_levitation. Carry light_mace/plus1.
+  Carry bracers_of_defense. Carry wand_of_lightning. Carry dagger/plus2.
+}
+Perk diviners_ring "Diviner's Ring" minor grant offered at creation by lot
+  says "No coat and no blade: a ring that turns blows, a wand that knows a charm, a rope that climbs." {
+  Carry ring_of_sovereign_protection. Carry wand_of_magic_detection. Carry rope_of_climbing.
+}
+Perk changelings_spear "Changeling's Spear" minor grant offered at creation by lot
+  says "A spear with a long memory, and a flask that makes a beast of a foe." {
+  Carry splint/plus1. Carry round_shield/plus1. Carry spear/plus3. Carry potion_of_polymorph.
+}
+Perk witchfinders_staff "Witchfinder's Staff" minor grant offered at creation by lot
+  says "Plate, a staff that strikes twice, and dust for whatever hides." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry staff_of_striking. Carry dust_of_appearance.
+}
+Perk duellists_bequest "Duellist's Bequest" minor grant offered at creation by lot
+  says "A sword that won thirty meetings, willed to you by the loser of the last." {
+  Carry cloak_of_protection. Carry longsword/plus3. Carry dagger/plus1. Carry healing_potion.
+}
+Perk elf_friend "Elf-Friend" minor grant offered at creation by lot
+  says "A cloak and boots given at parting by people who do not give things twice." {
+  Carry scale/plus1. Carry round_shield/plus1. Carry cloak_of_elvenkind. Carry boots_of_elvenkind. Carry light_mace/plus1.
+}
+Perk sharpshooters_case "Sharpshooter's Case" minor grant offered at creation by lot
+  says "A crossbow in a fitted case, with a draught packed beside it." {
+  Carry chainmail/plus1. Carry ring_of_minor_protection. Carry light_crossbow/plus2. Carry healing_potion.
+}
+Perk long_stride "Long Stride" minor grant offered at creation by lot
+  says "Bracers in place of a coat, and boots that take a ditch at a step." {
+  Carry bracers_of_greater_defense. Carry boots_of_striding_and_springing. Carry battleaxe/plus1. Carry dagger/plus1.
+}
+Perk thunder_thrower "Thunder-Thrower" minor grant offered at creation by lot
+  says "Two javelins that are lightning once thrown, and a draught to throw them from above." {
+  Carry plate/plus1. Carry round_shield/plus1. Carry javelin_of_lightning. Carry light_warhammer/plus1.
+  Carry potion_of_flying.
+}
+Perk hedge_walker "Hedge Walker" minor grant offered at creation by lot
+  says "A robe nobody looks at twice, and a sling that does its own looking." {
+  Carry robe_of_blending. Carry ring_of_minor_protection. Carry sling/plus2. Carry shortsword/plus1.
 }

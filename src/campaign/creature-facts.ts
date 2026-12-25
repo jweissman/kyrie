@@ -360,8 +360,11 @@ export class CreatureFacts {
     return found;
   }
   // What a kind of thing does used up on one of the company, where it is for them and not for a foe.
+  // A thing that casts does what the spell does (a scroll of healing helps the hurt, and nobody else).
   static relief(catalog: ItemCatalog, kind: string): ArenaAbility | undefined {
-    const a = catalog.use(kind); return a && !a.effects.every(e => /enem/.test(e.target)) ? a : undefined; }
+    const a = catalog.use(kind), casts = a?.effects.flatMap(e => (e.kind === 'cast' ? [e.ability] : []));
+    if (!a || a.effects.every(e => /enem/.test(e.target))) { return undefined; }
+    return Content.abilities.find(b => b.id === casts![0]) ?? a; }
   // One that relieves only those it would help (see helps), not whoever takes it.
   static remedy(a: ArenaAbility): boolean { return a.effects.some(e => ['heal', 'remove', 'apply'].includes(e.kind)); }
   // The relations the projection writes from a member to many things: item first for what a member owns or wears,

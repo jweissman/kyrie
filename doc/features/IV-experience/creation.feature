@@ -225,10 +225,17 @@ Feature: Character creation
     In: a perk chosen at creation
     Test: is asked in the reference game, four rows to a page, each saying what it changes, and is told on the page
 
-  Scenario: The perk is asked of every life last of all, one of each of the five families
+  Scenario: The perk is asked of every life last of all, one of each of the five families, and the life's loadout beside them
     Spec: test/small/creation-perk.test.ts
     In: a perk chosen at creation
-    Test: is asked of every life last of all, one of each of the five families
+    Test: is asked of every life last of all, one of each of the five families, and the life's loadout beside them
+
+  Scenario: A life's loadout is drawn by lot and asked beside the gifts, simple gear for a calling in cloth
+    Spec: test/small/loadouts.test.ts
+    In: a loadout at creation
+    Test: is one row of the perk step beside the gifts, on its first page, the same for the same life
+    Sources: DR-419 (the owner, 25 December). One of the nineteen is drawn for the life, by its country and its name;
+      a mage, a monk or a mystic draws among the six with no armour heavier than cloth and no shield
 
   @OR-10995 @P3 @direction
   Scenario: The perks a life is offered follow from who it has been made

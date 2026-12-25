@@ -179,5 +179,142 @@ Feature: Creatures with lore
       does, how it is seen, turned or used) drawn by the deep's own tables. Acceptance: no kind unplaced; the median led
       life meets five kinds; forty traps drawn, each seen, passed and sprung in a spec over the table | the owner, 28
       December (asks/2026-12-24-content-push.md)
-    Status: open (28 Dec)
+    Status: open (28 Dec). 25 December (content/place): thirteen kinds given ground by their records. Seen in the open:
+      the pass-marmot, the ridge-goat and the bone-kite on the heights; the fern-runner, the glide-lizard, the
+      stilt-runner, the dawn-piper and the mud-skimmer in the woods, on the meadows and by the sea
+      (test/small/open-country-kinds). Holding open ground, which no den could give them (test/small/holding-ground):
+      the three-horn, the plate-back and the lantern-neck on the meadows, the shore-brooder and the sail-wings on the
+      shore. The census had not read what a settlement keeps or what the country gives its deep (the dog, the cat, the
+      cow), and reads them. Unplaced 33 to 17 of 134. What remains of the creatures: the hen, the horse, the pig, the
+      sheep and the salt-ox (OR-11420); the bone-scuttler (OR-11421); the tyrant, the unicorn and the pegasus
+      (OR-11422); and eight powers (the angel, the archon, the deva, the solar, the balor, the marilith, the colossus,
+      the titan), which the summoning spells of the fifth circle and above call (two adventures show a deva and a
+      titan), and which this pass left in no ground's table. And the meeting: a led life's line now says which kinds stood beside it
+      (scripts/census/met.ts, `beside`), and the acceptance's five kinds is not yet read over lives. The traps are
+      untouched.
     When: M22-beta, World
+
+  Scenario: Every kind of harm is read for the placed kinds the worse for it, and each spell for its critical use
+    Spec: test/small/weakness-census.test.ts
+    In: the kinds of harm, each with a kind the worse for it
+    Test: holds each count at what is kept or below
+
+  Scenario: The dead of mist are the worse for force, and a Magic Missile out-damages a staff on them
+    Spec: test/small/force-on-mist.test.ts
+    In: the dead of mist, and force
+    Test: a first-level mage's Magic Missile out-damages their staff and their fist on the barrow's spirits
+
+  Scenario: What a thing is made of says what breaks it: metal and lightning, glass and sound, wood and fire, living wood and blight
+    Spec: test/small/made-of.test.ts
+    In: what a thing is made of, and the harm that breaks it
+    Test: metal takes half again of lightning; clay and stone take it as it comes
+
+  Scenario: A beast's body says what it is the worse for: the cold-blooded, the shelled, the sound-sighted, the rat
+    Spec: test/small/by-its-body.test.ts
+    In: a beast's body, and the harm it is the worse for
+    Test: a first-level caster's least spell of the kind does more than their weapon or fist to the kind it answers
+
+  Scenario: What a placed kind is the worse for is told in the first frame, on the spell's row and on its page
+    Spec: test/small/weakness-told.test.ts
+    In: what a foe is the worse for, told
+    Test: is said on its page in the book: its own and its nature's in one line, its material's among its kinds
+
+  @OR-11420 @P2 @requirement
+  Scenario: The animals people keep stand where people keep them
+    Wanted: The hen, the horse, the pig, the sheep and the salt-ox are placed nowhere. The dog, the cat and the cow are,
+      by a settlement's own line (Communities.animals: every inn's dog, a household's cat, the animal an occupation
+      names in data/generation/scenes/occupations.json), and the same line can field the rest: a carter's horse and a
+      farmer's pig (their names are in folk.json already), a farm's hens, a shepherd's sheep beside the dog (an
+      occupation keeps one animal today), a salter's ox. It changes the first town of every life, so it lands with a
+      green full-lane run and the first hour's specs brought to the new truth. Acceptance: none of the five unplaced;
+      a led life stands beside two kept animals in its first town (scripts/census/met.ts, `beside`) | a builder's
+      reading for OR-11105, 25 December (content/place)
+    Status: open (25 Dec)
+    When: M23, World
+
+  @OR-11421 @P3 @requirement
+  Scenario: A kind added to a ground of the deep moves no other room
+    Wanted: The deep composes a room's party by one weighted draw over every kind of its grounds (Parties.compose,
+      src/world/parties.ts), so a kind given a habitat the deep reads (cave, barrow, ruin, fen, fells, heath, snow,
+      desert, lake, river) draws again the rooms below the first level of every such deep: the ridge-goat written for
+      the fells moved 100 of 1,161 sampled rooms under mountain countries, and was kept to the heights for it. Each
+      kind by a key of its own (Draw.race, as the open country's animals are), so that one added takes the rooms it wins
+      and moves no other. The bone-scuttler, a carrion-eater of the desert's bone-beds, waits on it. Acceptance: a
+      kind added to a ground of the deep changes only the rooms it takes, in a spec over a sample; the one drawing
+      again that the change costs lands with its world's pins; the bone-scuttler placed | a builder's reading for
+      OR-11105, 25 December (content/place)
+    Status: open (25 Dec)
+    When: M23, World
+
+  @OR-11422 @P3 @requirement
+  Scenario: The tyrant, the unicorn and the pegasus are given the numbers and the temper their records speak of
+    Wanted: Three kinds no ground can take as they are written. The tyrant, "a bulk-headed killer as long as a barn",
+      falls alone to a first-level warrior 11 times in 12 in under three rounds, where a pair of wolves falls 9 in 12:
+      it wants the SRD tyrannosaurus's numbers, and it lies in wait, so it is a keeper's or a den's and never the open
+      country's (a danger there warns first). The unicorn is the SRD's and measures 18 with no temper written: with
+      "defensive" and a grove it dens as a danger to go round, alone and rare (RegionEcology.recorded). The pegasus
+      measures a third of a warrior with no temper written, and is a monster, so it is not among the animals seen:
+      with "wary" and the heights it would be, were the open country's sightings to take a wary kind that is no animal
+      | a builder's reading for OR-11105, 25 December (content/place)
+    Status: open (25 Dec)
+    When: M23, World
+
+  Scenario: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
+    Sources: OR-11105
+
+  Scenario: an animal added to the records is seen where it wins a stretch, and moves no other sighting
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: an animal added to the records is seen where it wins a stretch, and moves no other sighting
+    Sources: OR-11105
+
+  Scenario: the small beasts of the lost country are seen in the woods, on the meadows and by the sea
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: the small beasts of the lost country are seen in the woods, on the meadows and by the sea
+    Sources: OR-11105
+
+  Scenario: a beast that holds its ground is one that warns first, on ground that is no site's and no country's own
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: is one that warns first, on ground that is no site's and no country's own
+    Sources: OR-11105
+
+  Scenario: a beast that holds its ground stands in a few stretches of its ground, away from every road and town, and moves no sighting
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: stands in a few stretches of its ground, away from every road and town, and moves no sighting
+    Sources: OR-11105
+
+  Scenario: a beast that holds its ground warns a company that comes on it, in its temper's plain words, and lets go one that goes on
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: warns a company that comes on it, in its temper's plain words, and lets go one that goes on
+    Sources: OR-11105
+
+  Scenario: the three-horn, the plate-back and the lantern-neck hold the meadows, each alone
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: the three-horn, the plate-back and the lantern-neck hold the meadows, each alone
+    Sources: OR-11105
+
+  Scenario: the shore-brooder holds the sea's shore alone, and the sail-wings by the pair
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: the shore-brooder holds the sea's shore alone, and the sail-wings by the pair
+    Sources: OR-11105
+
+  Scenario: what led lives meet reads the kinds that stand where a life stands, a group by its members, people apart
+    Spec: test/small/met-night.test.ts
+    In: what led lives meet, read every night
+    Test: reads the kinds that stand where a life stands, a group by its members, people apart
+    Sources: OR-11105
+
+  Scenario: the bestiary census counts what a settlement keeps and what the country gives its deep
+    Spec: test/small/deep-bestiary.test.ts
+    In: the bestiary the world fields
+    Test: what a settlement keeps and what the country gives its deep are placed
+    Sources: OR-11105

@@ -637,6 +637,32 @@
         "notes": "The SRD's Deep Slumber: Sleep at third level, holding ten Hit Dice in a burst for a minute per caster level. The sleep save uses the SRD difficulty plus half the casting level. As with Sleep, nearest-first ties and helpless sleepers are not represented."
       }
     },
+    "whim": {
+      "name": "Whim",
+      "kind": "spell",
+      "description": "A small wish, answered by chance: you cast on one foe one of six cantrips you need not have learned, a ray of frost, a flare, a gust, a whip of thorns, a curse or a drain of life. One a night: it comes back with a night's sleep and with no shorter rest.",
+      "effects": [
+        {
+          "kind": "random",
+          "target": "enemy",
+          "effects": [
+            { "kind": "cast", "ability": "ray_of_frost", "target": "enemy" },
+            { "kind": "cast", "ability": "flare", "target": "enemy" },
+            { "kind": "cast", "ability": "gust", "target": "enemy" },
+            { "kind": "cast", "ability": "thorn_whip", "target": "enemy" },
+            { "kind": "cast", "ability": "curse", "target": "enemy" },
+            { "kind": "cast", "ability": "minor_life_drain", "target": "enemy" }
+          ]
+        }
+      ],
+      "uses": 1,
+      "recharges": "night",
+      "spell": { "tradition": "arcane", "level": 0, "school": "illusion", "secret": true },
+      "source": {
+        "kyr": true,
+        "notes": "Oneiromancy's first wish (the owner, 25 December: \"'whims' -- tiny limited wishes -- as early capabilities\"; OR-9691; doc/design/oneiromancy-2026-12-25.md). The SRD's Wish duplicates a spell of the eighth level or lower and Limited Wish one of the sixth; a whim is the same reach at the bottom of the ladder, a cantrip the caster need not know, of either tradition (two arcane, four divine), cast at no cost by the rules' own cast. It is drawn (random), not chosen: nothing in a fight's rows chooses among spells not known, and the choosing is the summit's. Of the illusion school, as the SRD's Dream is, and its shadow spells that copy the spells of other schools (the SRD's Wish is universal, a school the catalog has not). One use, given back by a night and by no shorter rest (recharges: night). Secret: in no spellbook, so no draw, creation pick, level's choice or foe's preparation takes it; a grant gives it (the Whims perk, data/rules/perks.mercy)."
+      }
+    },
     "chain_lightning": {
       "name": "Chain Lightning",
       "kind": "spell",
@@ -1568,6 +1594,20 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."
+      }
+    },
+    "shatter": {
+      "name": "Shatter",
+      "kind": "spell",
+      "description": "One hard note where the caster points breaks glass, crystal and whatever else there is brittle, and is heard in the next rooms.",
+      "effect": "Try shattering on it.",
+      "spell": { "tradition": "arcane", "level": 2, "school": "evocation" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:shatter",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Shatter (Sor/Wiz 2, evocation, sonic) as it breaks things: a verb tried on what it is cast at (data/rules/elements.kyr's shattering, thunder's try), answered by the thing's author, and thunder let loose where it is cast, so it is heard as every sonic spell is. Kept: its level, school and descriptor. Converted: the five-foot burst and the one object are whatever within reach suits the try. Omitted: the object's Will save and spell resistance, the ten pounds a level of a solid thing of any stuff, and the 1d6 a level to a crystalline creature, which waits on creatures knowing what they are made of (OR-11461). The Bard, Cleric, Chaos and Destruction lists are not distinct."
       }
     },
     "daze": {
@@ -2584,6 +2624,8 @@
     "sunburst": {"name": "Sunburst", "kind": "spell", "description": "A brilliant burst of solar energy injures your foes.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "radiant", "target": "enemies", "onResist": "half"}], "cost": 1, "spell": {"tradition": "divine", "level": 5, "school": "evocation", "domain": "light"}, "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"}, "source": {"orsino": "divineSpell:sunburst", "srd35": "spell:sunburst", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Sunburst by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's fifth still (the SRD's is no Clr spell: OR-9876), its school evocation beside Light. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "dominate_person": {"name": "Dominate Person", "kind": "spell", "description": "Control the actions of a humanoid enemy.", "effects": [{"kind": "apply", "status": "dominated", "duration": 10, "target": "enemy", "targetTrait": "humanoid"}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:dominate_person", "srd35": "spell:dominate-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Dominate Person by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school enchantment (Orsino's necromancy). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fifth level, after every draw a life begins with."}},
     "symbol_of_insanity": {"name": "Symbol of Insanity", "kind": "spell", "description": "Insanity-inducing symbol that affects all enemies within range.", "effects": [{"kind": "apply", "status": "insane", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:symbol_of_insanity", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Symbol of Insanity by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school enchantment (Orsino's illusion). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the eighth level, after every draw a life begins with."}},
-    "glyph_of_warding": {"name": "Glyph of Warding", "kind": "spell", "description": "Create a magical glyph that triggers a terrifying illusion when activated.", "effects": [{"kind": "apply", "status": "warding_glyph", "duration": 3, "target": "self"}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "abjuration"}, "source": {"orsino": "arcaneSpell:glyph_of_warding", "srd35": "spell:glyph-of-warding", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Glyph of Warding by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's fifth still (the SRD's is no Sor/Wiz spell: OR-9876), its school abjuration (Orsino's illusion). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fifth level, after every draw a life begins with."}}
+    "glyph_of_warding": {"name": "Glyph of Warding", "kind": "spell", "description": "Create a magical glyph that triggers a terrifying illusion when activated.", "effects": [{"kind": "apply", "status": "warding_glyph", "duration": 3, "target": "self"}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "abjuration"}, "source": {"orsino": "arcaneSpell:glyph_of_warding", "srd35": "spell:glyph-of-warding", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Glyph of Warding by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's fifth still (the SRD's is no Sor/Wiz spell: OR-9876), its school abjuration (Orsino's illusion). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fifth level, after every draw a life begins with."}},
+    "power_attack": {"name": "Power Attack", "kind": "technique", "description": "Put the whole body behind the blow: two harder to land, and two more harm where it lands.", "effects": [{"kind": "apply", "status": "swinging_hard", "duration": 1, "target": "self"}, {"kind": "attack", "target": "enemy"}], "source": {"kyr": true, "srd35": "feat:power-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD 3.5's Power Attack: a number taken from the attack roll and added to the harm of melee blows until one's next turn. Here the number is two, where the SRD lets it be chosen up to the base attack bonus, and a weapon held in both hands does not double it. Had by the feat alone (data/rules/perks.mercy)."}},
+    "combat_expertise": {"name": "Combat Expertise", "kind": "technique", "description": "Strike with the guard kept up: two harder to land, and two harder to hit until your next turn.", "effects": [{"kind": "apply", "status": "fighting_warily", "duration": 1, "target": "self"}, {"kind": "attack", "target": "enemy"}], "source": {"kyr": true, "srd35": "feat:combat-expertise", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD 3.5's Combat Expertise: a number taken from the attack roll and added to Armor Class until one's next turn. Here the number is two, where the SRD lets it be chosen up to five. Had by the feat alone (data/rules/perks.mercy)."}}
   }
 }

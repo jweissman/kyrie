@@ -485,6 +485,26 @@ Feature: Spellcasting
     Note: researched 14 December (doc/design/research-2026-12-14-light-sound.md (archived: docs-prune-2026-12-28)): its
       first spells color spray and glitterdust beside dancing lights and flare
       (in), on blinded mended to the SRD and fascinated added (OR-8345, OR-8346); after figments by sense (OR-8585)
+    Note: 25 December (content-1225): not built. Found: a light is a level in the kernel already (data/rules/core.kyr's
+      benighted: any light shows in an unlit place, sunlight alone in a lightless one), and no spell reaches its top;
+      Dancing Lights is Orsino's generated entry and lays no light; no Illuminationist perk is written
+      (data/rules/perks.mercy). The first step is filed with its parts (OR-11462)
+    When: M23, Game
+
+  @OR-11462 @P2 @requirement
+  Scenario: Daylight is carried into a place where Light dies, and the barrow's dead shy from it
+    Wanted: The kernel's light has two levels (a torch or Light in an unlit place; sunlight alone in a lightless one)
+      and the jar of noonlight is the one thing at the higher. Daylight, today Orsino's 1d4 of radiant harm in a fight
+      and nothing outside one, becomes the SRD's: laid on a companion for an hour, a condition that grants sunlight and
+      light, so the company sees in a place where Light dies and what fears the sun goes back to its refuge, as from
+      the jar. Its parts: the condition; Daylight's effect one a field takes (src/rules/outside-fight.ts takes a spell
+      only when every effect of it is safe, so the fight's harm goes, a balance call); the page's light line naming it
+      (src/ui/screen-model.ts's burning names lit alone, and would say "Nothing lit" under it), with its contact sheet;
+      and a place where light dies on a life's road, which no generated place is (the seventhdark adventure's four
+      alone), nor does any darkness spell make one. Acceptance: in a fragment, a lightless vault benights a company
+      under Light and not one under Daylight; a band that fears sunlight goes to its refuge at it; the page names the
+      light carried | content-1225, 25 December, from the lights' first slice (OR-8334)
+    Status: open (25 Dec)
     When: M23, Game
 
   @OR-8335 @P3 @direction
@@ -621,7 +641,63 @@ Feature: Spellcasting
       catalog holds only silence and command of sound; its first spells sound
       burst and shatter, on deafened mended to the SRD and objects as targets (shatter's broken things); ghost sound is a
       figment (OR-8585)
+    Note: 25 December (content-1225): the family's two laws are met, each by one rule for every sonic spell (the
+      scenarios below; data/rules/elements.kyr): sound breaks what is brittle, and a sonic spell cast in the cellar is
+      heard in the yard, the row's own acceptance; and Shatter is cast at things. Open still: ghost sound, the tones,
+      shout, the Resonant start, silence ending the family, Shatter at creatures and weapons (OR-11461), and a spell's
+      row saying beforehand that it will be heard (OR-11460)
     When: M23, Game
+
+  Scenario: A sonic spell cast in the cellar is heard in the yard, and whoever there comes to a noise comes down
+    Spec: test/small/sound-carries.test.ts
+    In: sound is heard beyond its place
+    Test: brings the yard's dogs down to a sonic spell cast in the cellar, and no one from a room further off
+
+  Scenario: A sonic spell used in a fight is heard alike, and breaks what is brittle beside it
+    Spec: test/small/sound-carries.test.ts
+    In: sound is heard beyond its place
+    Test: is heard alike from a sonic spell used in a fight there, which breaks what is brittle beside it
+
+  Scenario: Shatter, the SRD's, breaks the pane it is cast at and is heard as every sonic spell is
+    Spec: test/small/sound-breaks.test.ts
+    In: Shatter
+    Test: is a second-level evocation that harms no one, and breaks the pane it is cast at
+
+  @OR-11461 @P3 @requirement
+  Scenario: Shatter harms a creature of crystal and breaks a thing in a foe's hand
+    Wanted: The SRD's Shatter has three uses and one is built (a brittle thing where the caster stands). The others:
+      1d6 a caster level (ten dice at most, Fortitude half) to a crystalline creature, and one solid thing of any
+      stuff, ten pounds a level, a weapon in a foe's hand among them (Will negates). Blocked by what a creature and a
+      carried thing are made of, which a fight cannot ask (src/rules/targeting.ts's bears reads traits and kinds, no
+      stuff), and by a fight's having no broken or dropped weapon. Acceptance: in a fragment's fight, Shatter harms a
+      creature its catalog says is of glass or crystal and not one of flesh | content-1225, 25 December, from Shatter
+    Status: open (25 Dec)
+    When: M24, Game
+
+  @OR-11460 @P2 @requirement
+  Scenario: A sonic spell's row says beforehand that it will be heard
+    Wanted: A sonic spell brings whoever of the next rooms comes to a noise (data/rules/elements.kyr's sound_carries),
+      and is told only after ("The sound carries."). Its row, in a fight and at a thing, says so before it is chosen,
+      where someone within hearing would come: the forecast reads the rule as it reads a fight. Acceptance: in a
+      fragment, Thunderclap's row with a band in the next room carries the mark of a fight to come, and without one
+      does not | content-1225, 25 December, from the sound family's second law
+    Status: open (25 Dec)
+    When: M23, Game
+
+  Scenario: Sound breaks what is brittle: a sonic spell cast at a sealed glass thing breaks it, and fire does not
+    Spec: test/small/sound-breaks.test.ts
+    In: sound breaks what is brittle
+    Test: breaks a sealed glass case by Thunderclap cast at it, from its own row
+
+  Scenario: Every sonic spell of the catalog is offered at what suits the try, by one rule
+    Spec: test/small/sound-breaks.test.ts
+    In: sound breaks what is brittle
+    Test: offers every sonic spell of the catalog at a thing that suits the try, by one rule
+
+  Scenario: The king-barrow keeps a gold pin behind a pane of old glass, and the singing halls a note in a niche sung shut
+    Spec: test/small/sound-breaks.test.ts
+    In: what sound breaks in a deep site
+    Test: keeps what is in it until a sonic spell is cast at it, and then gives it up: bone
 
   @OR-8349 @P3 @direction
   Scenario: The Bellwright: bells that ring by turns, the Chandler's counterpart
@@ -683,7 +759,46 @@ Feature: Spellcasting
       fools every sense. The engine's part: a spell's effect making a thing in the world, which today's effects
       (apply, remove, gain, learn) cannot | split from OR-8585 (14 Dec)
     Status: open (14 Dec)
+    Note: 25 December (content-1225): not built; the engine's part is not small. An effect can try a verb on a thing
+      that is there (Knock, Shatter: `Try shattering on it.`), and ghost sound's hearers are there (whoever comes to a
+      noise comes to a sonic spell: data/rules/elements.kyr's sound_carries). Still no effect's: making the figment, an
+      entity at a place the caster names that is gone after its duration, and a row that takes a place for its target
     When: M23, Game
+
+  Scenario: The families' map names only playable spells, each at its level and in one family
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: name only playable spells, each at its level and in one family, their empty rungs said
+
+  Scenario: Each playable spell's family is said, or none
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: say each playable spell's family or none, and most stand in none
+
+  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Wish
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Wish
+
+  Scenario: Whim casts on a foe a cantrip its caster never learned, drawn by the cast
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: casts on the foe it is aimed at a cantrip its caster never learned, drawn by the cast
+
+  Scenario: Whim is one a night: six hours' rest does not give it back, and a night does
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: is one a night: spent, it is refused; six hours' rest does not give it back, and a night does
+
+  Scenario: A secret spell is in no spellbook: no draw, pick or foe's preparation takes it
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: is in no spellbook, so no draw, pick or foe's preparation takes it; without the word it would be in each
+
+  Scenario: A life whose trade is dreams is offered Whims at its second level, and holds Whim for taking it
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: comes by Whims, a perk for a life whose trade is dreams, first among those its second level offers
 
   @OR-9691 @P2 @direction
   Scenario: Spells as traditions: families worked backward from their summits

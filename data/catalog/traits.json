@@ -124,6 +124,111 @@
         "kyr": true
       }
     },
+    "incorporeal": {
+      "name": "Ethereal Form",
+      "category": "nature",
+      "description": "A body of mist: half of every blow passes through it, and few blows find it. Force takes hold of it as of anything solid, and hurts it more.",
+      "modifiers": {
+        "evasion": 5,
+        "resistances": {
+          "bludgeoning": 0.5,
+          "piercing": 0.5,
+          "slashing": 0.5,
+          "force": -0.5
+        }
+      },
+      "source": {
+        "orsino": "trait:incorporeal",
+        "fidelity": "adapted",
+        "notes": "Orsino's Ethereal Form as it was (five harder to hit, half of every blow), with Kyr's own weakness laid on it: half again of force, the SRD's vulnerability. The SRD has force strike the incorporeal as it strikes the solid; here it is the worse for it, so that a Magic Missile is the answer to what a blade half passes through."
+      }
+    },
+    "metal_bodied": {
+      "name": "Metal-bodied",
+      "category": "nature",
+      "description": "Plate and rivet all through, with nothing in it that is not metal. Lightning runs the whole of it.",
+      "modifiers": {
+        "resistances": {
+          "lightning": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for whatever is made of metal throughout (the automaton, the clockwork soldier, a golem of iron, bronze, silver, gold or platinum): half again of lightning, the SRD's vulnerability. The SRD's iron golem is slowed by electricity, never hurt; here the harm is the plainer picture."
+      }
+    },
+    "brittle": {
+      "name": "Brittle",
+      "category": "nature",
+      "description": "Hard, and with no give in it. A sound loud enough cracks it through.",
+      "modifiers": {
+        "resistances": {
+          "sonic": -1
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for what is glass or crystal (a golem of either, an elemental of crystal or jewel): twice of sonic harm, as the SRD's Shatter falls hardest on a crystalline creature."
+      }
+    },
+    "wooden": {
+      "name": "Wooden",
+      "category": "nature",
+      "description": "Wood through and through. It burns.",
+      "modifiers": {
+        "resistances": {
+          "fire": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for a body of wood (a golem of it, an elemental of it, the dryad in her bark): half again of fire, the SRD's vulnerability."
+      }
+    },
+    "cold_blooded": {
+      "name": "Cold-blooded",
+      "category": "nature",
+      "description": "It has no heat of its own and takes the sun's. Cold hurts it more.",
+      "modifiers": {
+        "resistances": {
+          "cold": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for the snake, the lizard, the crocodile, the frog and the turtle: half again of cold, the SRD's vulnerability. The SRD gives its reptiles none."
+      }
+    },
+    "shelled": {
+      "name": "Shelled",
+      "category": "nature",
+      "description": "A hard shell all round it. Acid eats through what a blade skids off.",
+      "modifiers": {
+        "resistances": {
+          "acid": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for what goes in a shell (the beetle, the turtle, the bone scuttler, the mud skimmer): half again of acid, the SRD's vulnerability. The shell turns no blow here; only the weakness is laid."
+      }
+    },
+    "sound_sighted": {
+      "name": "Sound-sighted",
+      "category": "nature",
+      "description": "It finds its way by ear, and the ear is made for the faintest sound. A loud one hurts it.",
+      "modifiers": {
+        "resistances": {
+          "sonic": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "srd35": "monster:yrthak",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD yrthak's vulnerability to sonic (half again), given to whatever hunts by sound: the yrthak, the bat, the hollow stalker. Its blindsight and its sonic lance are not this trait's."
+      }
+    },
     "weapon_master": {
       "name": "Weapon master",
       "category": "calling",

@@ -2,6 +2,7 @@ import { Canon } from '../canon/canon';
 import { parseAbility } from 'kyr-lang';
 import { EffectShadows } from '../ports/effects';
 import { Content } from '../content';
+import { ItemCatalog } from '../item-catalog';
 import { MechanicsText, type Told } from '../presentation/mechanics-text';
 import { PerkText } from '../presentation/perk-text';
 import type { Proficiencies } from '../rules/catalog-schema';
@@ -44,8 +45,11 @@ export class HandbookText {
     const perks = (t.perks ?? []).filter(p => p.environment || p.weapon || p.triggers || p.bonuses)
       .map(p => PerkText.of(p));
     const skills = (t.skills ?? []).map(s => Canon.skills[s]?.name.toLowerCase() ?? s);
+    // A loadout's things, each by its name as the item catalog has it.
+    const carried = (t.carries ?? []).map(kind => ItemCatalog.canon.find(kind)?.name ?? kind);
     return [...modifiers.length ? [`${this.capital(modifiers.join(', '))}.`] : [], ...perks,
-      ...skills.length ? [`Skilled in ${skills.join(' and ')}.`] : []];
+      ...skills.length ? [`Skilled in ${skills.join(' and ')}.`] : [],
+      ...carried.length ? [`Begins with: ${carried.join(', ')}.`] : []];
   }
   // What using an item does, said from the effect it is written as ("Heal (1d4 + 1) health to ally.").
   static use(effect: string): string {

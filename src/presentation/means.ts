@@ -39,7 +39,8 @@ export class Means {
       return [seller, { seller, kind, ...at ? { at } : {} }];
     })).values()];
   }
-  // The kinds that meet these needs: the needs, and every kind of the catalog that gives one of them or aids it. Found
+  // The kinds that meet these needs: the needs, and every kind of the catalog that gives one of them, aids it or serves
+  // for it. Found
   // once for the catalog's kinds as they are and the needs (every kind of the catalog had been gone through for each
   // frame with a barred way on).
   private static kinds(catalog: ItemCatalog, needs: string[]): ReadonlySet<string> {
@@ -50,7 +51,7 @@ export class Means {
     if (had) { return had; }
     const kinds = new Set([...needs, ...ids.filter(k => {
       const item = catalog.find(k);
-      return !!item && needs.some(n => item.capability === n || item.aids?.includes(n));
+      return !!item && needs.some(n => item.capability === n || item.aids?.includes(n) || item.serves?.includes(n));
     })]);
     kept.set(key, kinds);
     return kinds;

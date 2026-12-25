@@ -1,0 +1,172 @@
+{
+  "about": "The families' map (the owner, 23 December, OR-9691: spells as traditions worked back from their summits): a family is a tradition of practice that crosses schools, domains and callings. Each names its summit, the law its spells share in the simulation (law) and the part of that law the rules run today (holds), its rungs by spell level (the catalog's spell at each, or null with its reason: a gap is a rung not yet written, an exclusion one left out on purpose; srd35 names the SRD's spell that would stand there), and its other things (a perk, a profession, a condition, a thing). A spell stands in one family or in none; none is the usual case and is said by scripts/census/families.ts, which reads this file with the catalog and no world. Nothing in play reads it. test/small/families holds it to the catalog.",
+  "families": {
+    "lights": {
+      "name": "The lights",
+      "summit": "sunsphere",
+      "law": "light is shed where it is cast and works on sight: it shows the things the dark hid and dazzles or blinds the eye that meets it",
+      "holds": "A conjured light lets the company see in an unlit place (lit grants light); Flare dazzles, Solar Flare blinds, Daylight strips the hidden. From the first level up most rungs are radiant harm that reads no light level, and no light contests a darkness by spell level.",
+      "rungs": [
+        { "level": 0, "spell": "dancing_lights" },
+        { "level": 0, "spell": "flare" },
+        { "level": 0, "spell": "sunmark" },
+        { "level": 1, "spell": "conjure_light" },
+        { "level": 1, "spell": "pure_beam" },
+        { "level": 2, "spell": "protection_from_darkness" },
+        { "level": 3, "spell": "turn_undead" },
+        { "level": 4, "spell": "daylight" },
+        { "level": 5, "spell": "sunburst" },
+        { "level": 6, "spell": "solar_flare" },
+        { "level": 7, "spell": "radiant_beam" },
+        { "level": 8, "spell": "enlightenment" },
+        { "level": 9, "spell": "sunsphere" }
+      ],
+      "also": [
+        { "kind": "condition", "id": "lit" },
+        { "kind": "condition", "id": "dazzled" },
+        { "kind": "item", "id": "lantern" }
+      ]
+    },
+    "sound": {
+      "name": "Sound",
+      "summit": "wail_of_the_banshee",
+      "law": "sound is heard: the deaf are spared it and the silenced cannot make it",
+      "holds": "Sonic harm is halved on the deafened, Sound Burst's stun passes them by, and silence stops a caster's spells. The wail kills the deaf as it kills the hearing, and no sound rouses whoever is near.",
+      "rungs": [
+        { "level": 0, "spell": null, "gap": "No cantrip makes a sound: the SRD's Ghost Sound waits on figments (OR-8585).", "srd35": "spell:ghost-sound" },
+        { "level": 1, "spell": "thunderclap" },
+        { "level": 2, "spell": "sound_burst" },
+        { "level": 3, "spell": "sound_lance" },
+        { "level": 3, "spell": "silence" },
+        { "level": 4, "spell": null, "gap": "The SRD's Shout, a cone that deafens.", "srd35": "spell:shout" },
+        { "level": 5, "spell": null, "gap": "Nothing of sound at the fifth level in the catalog or the SRD's arcane list." },
+        { "level": 6, "spell": "quieten" },
+        { "level": 7, "spell": null, "gap": "Nothing of sound at the seventh level in the catalog or the SRD's arcane list." },
+        { "level": 8, "spell": null, "gap": "The SRD's Greater Shout.", "srd35": "spell:shout-greater" },
+        { "level": 9, "spell": "wail_of_the_banshee" }
+      ],
+      "also": [
+        { "kind": "condition", "id": "deafened" },
+        { "kind": "condition", "id": "silence" }
+      ]
+    },
+    "oneiromancy": {
+      "name": "Oneiromancy",
+      "summit": null,
+      "law": "the night's sleep is its clock: a dream laid on one awake comes in their next night's sleep, and a power spent comes back with a night slept and with no shorter rest",
+      "holds": "Sleep and Deep Slumber lay a band asleep in a fight or outside one, and a blow wakes a sleeper. A rest is six hours asleep, and a power that recharges by the night comes back at an inn's bed or a camp and at no shorter rest. A whim, the smallest wish, casts a cantrip its caster never learned, drawn by chance, once a night. No spell yet lays a dream that waits for its bearer's sleep.",
+      "rungs": [
+        { "level": 0, "spell": "daze", "step": "attention" },
+        { "level": 0, "spell": "whim", "step": "whims" },
+        { "level": 0, "spell": null, "step": "dream-divination", "gap": "A dream that tells its sleeper something: not written." },
+        { "level": 1, "spell": "sleep", "step": "sleep" },
+        { "level": 2, "spell": null, "step": "attention", "gap": "The SRD's Daze Monster: the cantrip on any living mind of six Hit Dice or fewer.", "srd35": "spell:daze-monster" },
+        { "level": 3, "spell": "deep_slumber", "step": "sleep" },
+        { "level": 4, "spell": "nightmare", "step": "shared dreams" },
+        { "level": 5, "spell": null, "step": "shared dreams", "gap": "The SRD's Dream, a message carried to a sleeper anywhere: nothing carries a word to one who is not in the room.", "srd35": "spell:dream" },
+        { "level": 6, "spell": null, "step": "dreamwalking", "gap": "Going bodily to a place the dreamer has slept in: a spell can carry the company (Plane Shift), but no rule keeps the places it has slept in." },
+        { "level": 7, "spell": null, "step": "whims", "gap": "The SRD's Limited Wish, any spell of the sixth level or lower unlearned: a drawn one runs today, a chosen one has no row to choose it on.", "srd35": "spell:limited-wish" },
+        { "level": 8, "spell": null, "step": "dream voyages", "gap": "The company carried asleep to another plane and back by morning: the planes are places, and nothing moves a company in its sleep." },
+        { "level": 9, "spell": null, "step": "the navigation of possibility", "gap": "The SRD's Wish, any spell of the eighth level or lower, chosen: no row chooses among spells not known.", "srd35": "spell:wish" }
+      ],
+      "also": [
+        { "kind": "profession", "id": "oneiromancer" },
+        { "kind": "profession", "id": "dream_conductor" },
+        { "kind": "perk", "id": "whims" },
+        { "kind": "condition", "id": "asleep" }
+      ]
+    },
+    "fire": {
+      "name": "Fire",
+      "summit": "meteor_swarm",
+      "law": "fire burns the thing it lands on, in the world as in a fight",
+      "holds": "A spell whose harm is fire may be cast at a thing between fights, where the world gives fire an effect on it (the webs under the woods): one rule for every rung. In a fight it spreads to nothing and leaves nothing alight.",
+      "rungs": [
+        { "level": 0, "spell": "scald" },
+        { "level": 1, "spell": "firebolt" },
+        { "level": 1, "spell": "burning_hands" },
+        { "level": 2, "spell": "scorching_ray" },
+        { "level": 3, "spell": "fireball" },
+        { "level": 4, "spell": null, "gap": "The SRD's Wall of Fire: no effect stands in a place.", "srd35": "spell:wall-of-fire" },
+        { "level": 5, "spell": null, "gap": "Nothing of fire at the fifth level in the catalog or the SRD's arcane list." },
+        { "level": 6, "spell": "fire_storm" },
+        { "level": 7, "spell": "delayed_blast_fireball" },
+        { "level": 8, "spell": null, "gap": "The SRD's Incendiary Cloud.", "srd35": "spell:incendiary-cloud" },
+        { "level": 9, "spell": "meteor_swarm" }
+      ],
+      "also": [
+        { "kind": "item", "id": "oil_firebomb" },
+        { "kind": "item", "id": "torch" }
+      ]
+    },
+    "foresight": {
+      "name": "Foresight",
+      "summit": "foresight",
+      "law": "a thing foreseen is met readier: the foretelling is laid before the roll and tells on it",
+      "holds": "One pair of conditions graded up the ladder (focus and insight, then their greater forms) on rolls in a fight. Nothing foretells a thing of the world: a way, a band ahead, a check outside a fight.",
+      "rungs": [
+        { "level": 0, "spell": "minor_foretelling" },
+        { "level": 1, "spell": "true_strike" },
+        { "level": 1, "spell": "second_sight" },
+        { "level": 2, "spell": "augury" },
+        { "level": 3, "spell": null, "gap": "Nothing foretells at the third level: Mind Reading stands there and Kyr cannot run it." },
+        { "level": 4, "spell": "foretelling" },
+        { "level": 5, "spell": null, "excluded": "Revelation and True Sight, at the fifth and sixth levels, uncover the hidden as it is now; they foretell nothing." },
+        { "level": 6, "spell": null, "gap": "The SRD's Legend Lore, the tales told of a person, place or thing.", "srd35": "spell:legend-lore" },
+        { "level": 7, "spell": "greater_augury" },
+        { "level": 8, "spell": null, "gap": "The SRD's Moment of Prescience.", "srd35": "spell:moment-of-prescience" },
+        { "level": 9, "spell": "foresight" }
+      ],
+      "also": [
+        { "kind": "condition", "id": "focus" },
+        { "kind": "condition", "id": "major_focus" },
+        { "kind": "condition", "id": "forewarned" }
+      ]
+    },
+    "cures": {
+      "name": "The cures",
+      "summit": "mass_heal",
+      "law": "a cure mends by dice that rise with the rung and a point a caster level, one companion and then all of them, in a fight or between fights",
+      "holds": "Every rung: a die a level to the fourth on one companion, then the same dice again from the fifth on the whole company, and each is cast between fights as in one. A cure does the undead no harm.",
+      "rungs": [
+        { "level": 0, "spell": "cure_minor" },
+        { "level": 1, "spell": "cure" },
+        { "level": 2, "spell": "cure_moderate" },
+        { "level": 3, "spell": "cure_serious" },
+        { "level": 4, "spell": "cure_critical" },
+        { "level": 5, "spell": "cure_light_mass" },
+        { "level": 6, "spell": "cure_moderate_mass" },
+        { "level": 7, "spell": "cure_serious_mass" },
+        { "level": 8, "spell": "cure_critical_mass" },
+        { "level": 9, "spell": "mass_heal" }
+      ],
+      "also": [
+        { "kind": "condition", "id": "tended" },
+        { "kind": "item", "id": "bandages" }
+      ]
+    },
+    "dominion": {
+      "name": "Dominion",
+      "summit": "mass_domination",
+      "law": "a mind taken does its taker's will until the hold lapses: first as a friend, then as a servant",
+      "holds": "Charmed and dominated, on one mind and then on many, in a fight. Outside a fight nobody is charmed: a talk reads no spell.",
+      "rungs": [
+        { "level": 0, "spell": null, "excluded": "Daze takes a turn and gives no order: it is oneiromancy's." },
+        { "level": 1, "spell": "charm" },
+        { "level": 1, "spell": "command" },
+        { "level": 2, "spell": null, "gap": "The SRD's Enthrall.", "srd35": "spell:enthrall" },
+        { "level": 3, "spell": "charming_glance" },
+        { "level": 4, "spell": null, "gap": "The SRD's Charm Monster: Charm takes humanoids alone.", "srd35": "spell:charm-monster" },
+        { "level": 5, "spell": "dominate_person" },
+        { "level": 6, "spell": null, "gap": "The SRD's Mass Suggestion.", "srd35": "spell:suggestion-mass" },
+        { "level": 7, "spell": "domination" },
+        { "level": 8, "spell": "mass_charm" },
+        { "level": 9, "spell": "mass_domination" }
+      ],
+      "also": [
+        { "kind": "condition", "id": "charmed" },
+        { "kind": "condition", "id": "dominated" }
+      ]
+    }
+  }
+}

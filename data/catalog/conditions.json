@@ -1290,6 +1290,8 @@
       "begins": "{target}'s thoughts grow quiet and clear.",
       "ends": "The borrowed wisdom leaves {target}.",
       "source": { "kyr": true, "notes": "An enhancement to Wisdom carried by Owl's Wisdom; its amount is four (ConditionAmount). Typed enhancement stacking is not modelled." }
-    }
+    },
+    "swinging_hard": {"name": "Swinging hard", "description": "The whole body behind each blow: harder to land, and heavier where it lands.", "lifetime": "encounter", "modifiers": {"toHit": -2, "bonusMeleeDamage": "2"}, "begins": "{target} puts the whole body behind the blow.", "ends": "{target} stands balanced again.", "source": {"kyr": true, "srd35": "feat:power-attack", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "What Power Attack lays on its striker until their next turn: two off the attack roll, two on the harm of melee blows."}},
+    "fighting_warily": {"name": "Fighting warily", "description": "The guard kept up through the blow: harder to land, and its striker harder to hit.", "lifetime": "encounter", "modifiers": {"toHit": -2, "ac": -2}, "begins": "{target} strikes with the guard kept up.", "ends": "{target} lets the guard down.", "source": {"kyr": true, "srd35": "feat:combat-expertise", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "What Combat Expertise lays on its striker until their next turn: two off the attack roll, two on the Armor Class (lower is better here)."}}
   }
 }

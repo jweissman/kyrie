@@ -53,25 +53,31 @@ export interface Modifiers {
   // d20 thrown again, once, the second standing (the SRD's halfling luck); experience gained multiplied (1.1: a tenth
   // more).
   rerollNaturalOnes?: boolean; xpMultiplier?: number;
+  // The SRD's Blind-Fight: in a melee, a blow lost to concealment is thrown for once more (Fighting.attack). And its
+  // Spell Penetration: that much on the caster's throw against a creature's spell resistance (SpellResistance).
+  rerollConcealment?: boolean; spellPenetration?: number;
   // Orsino's untargetable (invulnerable, mazed, time-walking): no one but its holder aims anything at it, nor catches
   // it in what falls on many (see Targeting.candidates).
   untargetable?: boolean;
 }
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
-  | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent';
+  | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent'
+  | 'spellPenetration';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
-  | 'flee' | 'invisible' | 'seeInvisible' | 'ignoreConcealment' | 'rerollNaturalOnes' | 'untargetable';
+  | 'flee' | 'invisible' | 'seeInvisible' | 'ignoreConcealment' | 'rerollNaturalOnes' | 'untargetable'
+  | 'rerollConcealment';
 
 export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
     'initiative', 'allRolls', 'saveVersusAll', 'bonusSpellDC', 'bonusSpellDamage', 'extraAttacksPerTurn',
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
-    'reflectDamagePercent'];
+    'reflectDamagePercent', 'spellPenetration'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing'];
   static readonly broadSaves = ['fortitude', 'reflex', 'will'];
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
-    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable'];
+    'controlledActions', 'flee', 'invisible', 'seeInvisible', 'ignoreConcealment', 'rerollNaturalOnes', 'untargetable',
+    'rerollConcealment'];
   static readonly keys = [...ModifierSet.numeric, ...ModifierSet.dice, ...ModifierSet.flags, 'saves', 'attributes',
     'resistances', 'immune', 'barrier', 'absorbs', 'tempHp', 'reduces', 'onTurnEnd', 'force', 'resist', 'images',
     'concealment', 'rangedConcealment',

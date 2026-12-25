@@ -241,7 +241,12 @@
       "told": "Read aloud, the old words say plainly enough who is behind the door, and what will still them." },
     "vent": { "found": "Where the long note comes from: the sounding-shaft, a smooth flue a body could climb, up to the hillside.",
       "sign": "Under the hum of the gallery there is another sound, a long clean note from somewhere above, like wind across the mouth of a jar.",
-      "crawl": "the bend into the sounding-shaft", "rungs": "the climb up the sounding-shaft" }
+      "crawl": "the bend into the sounding-shaft", "rungs": "the climb up the sounding-shaft" },
+    "brittle": { "role": "vault", "thing": "the niche sung shut",
+      "sealed": "One niche has no mouth. The stone was sung shut over it, thin enough that your light shows a shape inside.",
+      "broken": "The shut niche is open, its thin stone in flakes on the floor.",
+      "breaks": "The thin stone over the niche hums, cracks across and drops away in flakes.",
+      "keeps": "rose_quartz_note" }
   },
   "after": {
     "warlords": [
