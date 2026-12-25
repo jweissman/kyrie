@@ -7,7 +7,7 @@
 --- drove
   // Bran taken at the march-stone while you were under the hill: Owain tells it on the green, and so it is known.
   Relation toldBran(group).
-  Event owain_tells at green when at(party, green) and not toldBran(party) "'Where were you?' Owain says, at your elbow before you are off the road. 'The customs-men were waiting at the march-stone with their staves. They counted, and they took Bran.' He points at the cobbles. 'He threw his tally-stick down for you.' Behind the customs-house the drove is bawling in the pens." then { Assert toldBran(party). }
+  Event owain_tells at green when at(party, green) and not toldBran(party) "'Where were you?' Owain says, at your elbow before you are off the road. 'The customs-men were waiting at the march-stone with their staves. They counted the cattle, and they took Bran.' He points at the cobbles. 'He threw his tally-stick down for you.' Behind the customs-house the drove is bawling in the pens." then { Assert toldBran(party). }
   Observe bran_held at green when toldBran(party) and not knows(party, held) "Bran ap Ifor is held in the customs-house." teaches held.
 --- pans
   // The pans gone cold in the night while you were under the hill: the salter tells it at the salt-house door, and

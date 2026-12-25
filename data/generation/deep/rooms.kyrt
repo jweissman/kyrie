@@ -30,7 +30,7 @@
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
     Time 1.
     On success { Retract state({id}, sealed). Assert state({id}, open). }
-    Result "The word sinks under your finger, and the lid swings up on its pivot.".
+    Result "The {unit} sinks under your finger, and the lid swings up on its pivot.".
   }
 --- wrong
   // A wrong one: it breathes.
@@ -38,7 +38,7 @@
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
     Time 1.
     On success { Assert strikes({id}_cold, actor). }
-    Result "The word sinks and comes back up. The casket breathes out, once, cold as a well in winter, and stays shut.".
+    Result "The {unit} sinks and comes back up. The casket breathes out, once, cold as a well in winter, and stays shut.".
   }
 --- coins
   // Coin left lying: {lying} and {gathered} from hoards.json; {count} in words. One press (OR-8133, OR-2080).

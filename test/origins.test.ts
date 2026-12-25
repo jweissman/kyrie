@@ -145,7 +145,7 @@ describe('an origin', () => {
     expect(family).not.toBe('');
     expect(screen.party.map(m => m.name)).toEqual([`Wenna ${family}`]);
     expect(screen.place.name).toMatch(/^the causeway into /);
-    expect(Narrator.leaf(s.campaign, screen).situation.join(' ')).toContain('Your father went out on the road with the cart');
+    expect(Narrator.leaf(s.campaign, screen).situation.join(' ')).toContain('Your father went out on the road with his cart');
   }, 60000);
   it('makes the drover\'s family the protagonist\'s own', async () => {
     const s = await Opening.start('kin');
