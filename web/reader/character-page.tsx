@@ -120,8 +120,8 @@ export class CharacterPage {
       </li>
     );
   }
-  // How hurt they are and how well armoured, beside each other: the health as a bar the column's width, 8 px, the one
-  // colour in the column, its figures above it at the right; the power points under it, for a mystic; what is changing
+  // How hurt they are and how well armoured, beside each other: the health in figures, and on one who is hurt a
+  // bar under them the column's width, 8 px, the one colour in the column (OR-11374); the power points under it, for a mystic; what is changing
   // them on one line beneath; the armour class large beside it, the armour's name under it (BattleLine.worn).
   static Body({ member: m }: { member: MemberRow }) {
     const b = m.sheet?.battle;
@@ -129,8 +129,8 @@ export class CharacterPage {
       <div className="body-of">
         <div className="gauges">
           <p className="gauge health"><span className="label">Hit points</span><span className="of"><b>{m.hp}</b> of {m.maxHp}
-          </span><span className="bar" aria-hidden="true"><i
-            style={{ width: `${m.maxHp ? (m.hp / m.maxHp) * 100 : 0}%` }} /></span></p>
+          </span>{m.hp < m.maxHp && <span className="bar" aria-hidden="true"><i
+            style={{ width: `${Math.max(0, m.hp / m.maxHp) * 100}%` }} /></span>}</p>
           {m.maxMana > 0 && <p className="gauge power"><span className="label">Power points</span><span className="of">
             <b>{m.mana}</b> of {m.maxMana}</span><span className="bar" aria-hidden="true"><i className="mana"
               style={{ width: `${(m.mana / m.maxMana) * 100}%` }} /></span></p>}

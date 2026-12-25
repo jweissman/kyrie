@@ -20,8 +20,11 @@ import { OpeningPages, type PageRow } from './opening-pages';
 export interface AsideMember {
   id: string; name: string; line: string; likeness?: LikenessFrame;
   hp: number; maxHp: number;
-  // How they are in a word or two: their hit points, drawn as so much of a ring and written out where none is; or that
-  // they are down, and why, whole (Standing).
+  // Whether they are hurt: their hit points are drawn on the hurt alone (DR-422), and one who is whole is known by the
+  // want of a mark.
+  hurt?: true;
+  // How they are in a word or two: their hit points, drawn on the hurt as so much of a ring and written out where none
+  // is; or that they are down, and why, whole (Standing).
   said: string; down?: string;
   // What ails them, by name, each once.
   ails: string[];
@@ -95,7 +98,7 @@ export class PartyAside {
     const down = now ? now.down || hp <= 0 : !!m.fallen || hp <= 0;
     const ails = [...new Set((now ? now.statuses : m.conditions).map(c => c.toLowerCase()))];
     return { id: m.id, name: m.name, line: Words.upper(m.line), ...m.likeness ? { likeness: m.likeness } : {},
-      hp, maxHp, said: down ? 'Down' : hp < maxHp ? `${hp} of ${maxHp} hit points`
+      hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : hp < maxHp ? `${hp} of ${maxHp} hit points`
         : `${hp} hit points, unhurt`,
       ...down ? { down: m.fallen ?? 'Down, and out of the fight.' } : {}, ails,
       ...shut || !m.sheet ? {} : { opens: { id: `aside:member:${m.id}`, label: m.name, tone: 'company',

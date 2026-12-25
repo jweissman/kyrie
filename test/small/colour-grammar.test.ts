@@ -49,12 +49,12 @@ describe('the colour grammar', () => {
       .filter(r => /(?:^|;)\s*(?!--)[\w-]+\s*:[^;]*var\(--light\b/.test(r.body)).map(r => `${f}: ${r.selector}`));
     expect(lit).toEqual(['hero.css: .hero-bar i']);
   });
-  // One colour of health (the owner, 28 December, DR-389: "a specific lime that is visually distinct from atlas
-  // payoff/green indicator … XP could 'always' be white"): drawn by the two measures of hit points and by nothing
-  // else, seen on the dark glass, and as far from each of the Atlas's colours as two of those are from each other. The
-  // fight's bars are the fight's own still (OR-11072). And no brighter than the page it stands on (the owner, 25
-  // December: "the lime green for the hp indicator feels out of place", OR-11313).
-  it('draws hit points in a green of their own, never an opportunity\'s nor a glaring one, and experience in white', () => {
+  // One colour of a hurt (the owner, 25 December, DR-422: "it's red (because they're hurt) but oxblood and not
+  // confusable with the red atlas indicator"; and 28 December, DR-389: "XP could 'always' be white"): drawn by the two
+  // measures of hit points and by nothing else, seen on the dark glass, and as far from each of the Atlas's colours as
+  // two of those are from each other; from danger's ember, twice as far. The fight's bars are the fight's own still
+  // (OR-11072). And no brighter than the page it stands on (the owner, 25 December, OR-11313).
+  it('draws hit points in an oxblood, never danger\'s ember nor a glaring one, and experience in white', () => {
     const drawn = ColourCensus.files().flatMap(f => [...ColourCensus.rules(css(f))]
       .filter(r => /var\(--hp\)/.test(r.body)).map(r => `${f}: ${r.selector}`));
     expect(drawn).toEqual(['aside.css: .aside-ring .left', 'reader.css: .character .gauge.health .bar i']);
@@ -64,10 +64,12 @@ describe('the colour grammar', () => {
     const least = Math.min(...tones.flatMap((a, i) => tones.slice(i + 1)
       .map(b => Oklab.apart(Oklab.token(a), Oklab.token(b)))));
     expect(tones.filter(t => of(t) < Math.max(least, 0.12))).toEqual([]);
-    // The green above all, which the fight's health had stood close by.
-    expect(of('verdigris')).toBeGreaterThan(2 * Oklab.apart(Oklab.token('life'), Oklab.token('verdigris')));
-    for (const ground of ['#101116', '#0B0C10', '#0D1014']) { expect(Oklab.contrast(hp, ground)).toBeGreaterThan(7); }
-    // The colour in it, against the gold's: the lime's had been half as much again.
+    // Danger's ember above all, the other red of the page: darker than it, and twice as far as the nearest two.
+    expect(of('ember')).toBeGreaterThan(2 * least);
+    expect(Oklab.contrast(hp, '#000000')).toBeLessThan(Oklab.contrast(Oklab.token('ember'), '#000000') / 2);
+    // Seen on the glass, as a mark that is no word has to be (WCAG 1.4.11).
+    for (const ground of ['#101116', '#0B0C10', '#0D1014']) { expect(Oklab.contrast(hp, ground)).toBeGreaterThanOrEqual(3); }
+    // The colour in it, against the ember's own and the gold's: the lime's had been half as much again.
     expect(Oklab.chroma(hp)).toBeLessThan(Oklab.chroma(Oklab.token('gold')));
   });
   it('flashes no colour', () => { expect(ColourCensus.flashes()).toEqual([]); });
