@@ -1650,3 +1650,10 @@ Feature: Rows, lenses and the frame
       then each folded into rows or struck out, and the count held at the four named
     Status: open (24 Dec): not counted yet
     When: M22-beta, Game
+
+  @OR-11376 @P2 @requirement
+  Scenario: A row of the party says the level, ancestry and calling of whoever it is
+    Wanted: "Party member rows should show their level/ancestry/class combination" | the owner's play, 25 December
+      (asks/2026-12-25-friday-playtest.md; DR-422)
+    Status: open (25 Dec)
+    When: M22-beta, Game

@@ -144,3 +144,13 @@ Feature: Paintings by terrain, subject, season, weather and light
       Spectrum has no lens to keep · before: open (13 Dec)
     How: the chosen lens held by the session (as attention is: SessionAttention), never by the page alone
     When: M22-beta, Game
+
+  @OR-11375 @P2 @requirement
+  Scenario: Every colour of the page is seen on one sheet, and in other hands
+    Wanted: "a clear lookbook if only for the atlas/foundations/indicator colors … (what do they look like as pastels?
+      neons? We could even assign them rough ranking and do metallics like silver and gold)", with the other colours of the
+      page beside them, each shown where it is used | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md;
+      DR-422)
+    Status: open (25 Dec)
+    How: a page of the lookbook read from foundations.css and the Atlas's own rows, so that it cannot fall behind them
+    When: M22-beta, Game
