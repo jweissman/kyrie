@@ -1,4 +1,5 @@
 import data from '../../../data/generation/deep/mint.json';
+import { MintHunts } from './mint-hunts';
 import { DeepRooms } from './deep-rooms';
 import type { Region } from '../region-writer';
 
@@ -17,7 +18,7 @@ export class MintSite {
       .sort((a, b) => a.cells.length - b.cells.length)[0];
     return region.settlements[road ? road.start || road.end : 1];
   }
-  static lines(home: Town, other?: Town): string[] {
+  static lines(home: Town, other?: Town, seed = home.name): string[] {
     const town = { t: home.id, town: home.name, other: other?.name ?? 'the inn',
       dealer: other ? `${other.id}_merchant` : `${home.id}_innkeeper`,
       target: other ? `${other.id}_green` : `${home.id}_taproom` };
@@ -25,7 +26,8 @@ export class MintSite {
       ...['town', 'wages', 'command', 'tactics'].flatMap(k => this.section(k, town)),
       ...data.columns.flatMap(c => this.section('column', { ...town, ...c })),
       ...data.levels.flatMap((title, i) => this.section('level', { n: String(i), title })),
-      ...data.rooms.flatMap(r => this.room(r))
+      ...data.rooms.flatMap(r => this.room(r)),
+      ...MintHunts.lines(seed)
     ];
   }
   private static room(r: Room) {

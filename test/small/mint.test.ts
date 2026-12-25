@@ -1,38 +1,9 @@
 import { describe, expect, it } from 'bun:test';
-import { ModuleSource, ModuleWriter } from 'kyr-lang';
-import { MintSite } from '../../src/world/deep/mint';
+import { ModuleWriter } from 'kyr-lang';
 import { GreatWorks } from '../../scripts/great-works';
-import { Tiny } from '../support/tiny';
-import { Beside } from '../../src/campaign/beside';
+import { at, body, foes, offered, play, start } from '../support/mint';
 import key from '../../data/generation/deep/mint.json';
 
-const home = { id: 'town', name: 'Larch' }, other = { id: 'ford', name: 'Ford' };
-const body = ModuleSource.text(MintSite.lines(home, other)).join('\n');
-const start = (at = 'town_green', extra = '', site = body) => Tiny.start(`
-  Place town "Larch" is settlement at 0, 0.
-  Place town_green "the green" is room within town at 1, 0 outdoors.
-  Place ford_green "Ford" is room at 2, 0 outdoors.
-  Person town_innkeeper "Jan" at town_green { Role "the innkeeper". }
-  Person town_priest "Ed" at town_green { Role "a priest". }
-  Person town_merchant "Kat" at town_green { Role "a seller". }
-  Person ford_merchant "Ned" at ford_green { Role "a seller". }
-  Initially Set quantity(town_merchant, gold) to 30. Initially Set quantity(ford_merchant, gold) to 20.
-  Company party "You" of 1 at ${at}.
-  ${site}
-  ${extra}
-  Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'canon'],
-  party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
-const at = (t: Tiny, id: string) => t.world.one('at', `t__mint_${id}`);
-const foes = (t: Tiny, band = '3_guard') => Beside.foes(t.world, t.campaign.readout, `t__mint_${band}`);
-const offered = (t: Tiny, name: string) => t.journey.choices().find(c => c.command?.startsWith(name))?.command;
-const play = async (t: Tiny, ...ids: string[]) => {
-  for (const id of ids) {
-    const name = id.startsWith('go(') || id.startsWith('take_') ? id : `t__mint_${id}`;
-    const command = offered(t, name);
-    expect(command, name).toBeDefined();
-    await t.perform(command!);
-  }
-};
 const wait = `Action mint_six "Study the order of march" at mint_1 { Time 360 minutes. }
   Action mint_two "Wait two hours" at mint_1 { Time 120 minutes. }
   Action mint_relieve "Break the siege" at mint_1 { On success { Assert routed(mint_spears). } }`;

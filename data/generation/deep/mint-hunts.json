@@ -1,0 +1,101 @@
+{
+  "pens": [
+    {
+      "id": "reed",
+      "name": "the flooded pit",
+      "prize": "ring_of_major_cold_resistance"
+    },
+    {
+      "id": "brass",
+      "name": "the brass aviary",
+      "prize": "boots_of_levitation"
+    },
+    {
+      "id": "thorn",
+      "name": "the thorn brake",
+      "prize": "potion_of_flying"
+    }
+  ],
+  "watches": [
+    {
+      "id": "ivory",
+      "type": "aberration",
+      "room": 6,
+      "flank": 7,
+      "balcony": "the ivory rail",
+      "den": "the pit of teeth",
+      "marvel": "the ivory theatre",
+      "sight": "An ivory audience sits watching your funeral. In the front row a little figure of you is trying to attract your attention.",
+      "study": "Watch until they open the coffin",
+      "vision": "The little figure lifts the lid. A ruby lies under your tongue.",
+      "prize": "ruby",
+      "signal": "The dead clap once. A second set of prints leads into the thieves’ cut.",
+      "seal": "A carved hand holds two cords. The red runs to a dinner gong. The white passes through the teeth of a ratchet.",
+      "fasten": "Pull the white cord",
+      "release": "Pull the red cord",
+      "trap": "A gong deafens you. The rail falls away.",
+      "harm": "sonic",
+      "left": true
+    },
+    {
+      "id": "pearl",
+      "type": "elemental",
+      "room": 9,
+      "flank": 10,
+      "balcony": "the tide balcony",
+      "den": "the drowned globe",
+      "marvel": "the pearl diver",
+      "sight": "A pearl the size of a head hangs in a globe of water. A little man with a net swims slowly down towards it.",
+      "study": "Wait for the diver to surface",
+      "vision": "The diver makes shore in your palm and spits out a blue stone.",
+      "prize": "aquamarine",
+      "signal": "Bubbles mark the breathing stair. A wet hand has wiped the banister dry.",
+      "seal": "A stopcock feeds two cisterns. One bears a feather. Beneath the other a chain runs up to a heavy door marked OPEN.",
+      "fasten": "Flood the feather cistern",
+      "release": "Flood the chained cistern",
+      "trap": "The door rises. Freezing water bursts through the glass.",
+      "harm": "cold",
+      "left": false
+    },
+    {
+      "id": "glass",
+      "type": "construct",
+      "room": 19,
+      "flank": 22,
+      "balcony": "the bell founder’s stool",
+      "den": "the crucible",
+      "marvel": "the glass boy",
+      "sight": "Across the aisle a glass boy blows a bubble of red gold. With every breath it swells a little further.",
+      "study": "Hold a ladle under the bubble until it bursts",
+      "vision": "The bubble bursts. The gold in the ladle cools into a twisted collar.",
+      "prize": "golden_torc",
+      "signal": "A file of nail marks ends at the unsung saint. Its shadow has grown a second head.",
+      "seal": "A pair of iron hands cups a hot bell. A wax plug under its tongue holds a spring shut.",
+      "fasten": "Quench the bell in the trough",
+      "release": "Melt the wax out of the bell",
+      "trap": "The clapper spits hot wax. A spring throws the hatch back.",
+      "harm": "fire",
+      "left": false
+    },
+    {
+      "id": "thorn",
+      "type": "dragon",
+      "room": 27,
+      "flank": 28,
+      "balcony": "the widow’s walk",
+      "den": "the wyrm’s nursery",
+      "marvel": "the tree of rings",
+      "sight": "A tree at the foot of a grave is growing rings of gold. A name appears inside each one as it ripens.",
+      "study": "Wait for the ring with your name",
+      "vision": "It drops at your feet, your name inside it and a date still to come.",
+      "prize": "ring_of_protection",
+      "signal": "The mourners step wide of a fresh furrow. A torn scale turns slowly in the dust.",
+      "seal": "A carved jaw grips the door chain. Its teeth are hollow. Green drops eat pits in the links.",
+      "fasten": "Sling the chain over the upper tusk",
+      "release": "Pull the chain through the teeth",
+      "trap": "The chain parts in a spray of green venom.",
+      "harm": "acid",
+      "left": true
+    }
+  ]
+}

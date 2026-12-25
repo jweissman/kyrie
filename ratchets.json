@@ -112,7 +112,7 @@
   "heard.unmoored": {"direction":"min","value":0},
   "item-pipeline.aligned": {"direction":"max","value":476},
   "item-pipeline.defined": {"direction":"max","value":513},
-  "item-pipeline.integrated": {"direction":"max","value":209},
+  "item-pipeline.integrated": {"direction":"max","value":210},
   "item-pipeline.placed": {"direction":"max","value":513},
   "item-pipeline.usable": {"direction":"max","value":477},
   "item-pipeline.useful": {"direction":"max","value":470},

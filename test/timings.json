@@ -2894,6 +2894,7 @@
     "test/small/noticed-by-a-calling.test.ts": 2500,
     "test/small/cold-houses.test.ts": 5000,
     "test/small/old-ties.test.ts": 2600,
-    "test/small/mint.test.ts": 5460
+    "test/small/mint.test.ts": 5460,
+    "test/small/mint-hunts.test.ts": 8020
   }
 }

@@ -2326,6 +2326,14 @@ that a traveller can hear the warning and go safely home.
 
 Source: asks/2026-12-25-mint-integration.md. Adds to: DR-421, DR-422. Capability: II-world/deep-sites.feature.
 
+### DR-424 · The Mint hunts the curious · 2026-12-25 · active
+
+Give the company clear warning to keep out. Let the enemy take up an ambush while a marvel, trick,
+puzzle or trap occupies the company. Unusual monsters belong here. The builder puts Explore in the
+undercroft, a draw from all beasts in the menagerie and a hunting pack behind each of four marvels.
+
+Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-423, DR-381. Capability: II-world/deep-sites.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
