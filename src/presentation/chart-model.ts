@@ -167,11 +167,9 @@ export class ChartModel {
   // in, walked or not: the road into a town, or a shop in it, is joined to the country about it by the town (from the
   // road in, every hex had said "You know no way on": the navigation review).
   private out(model: Ways, tracts: Set<string>): WayInfo[] {
-    const w = this.world, overland = new Set(w.related('passageKind').filter(r => r.args[1] === 'way_overland')
-      .map(r => r.args[0]!));
-    const out = w.related('connects').filter(c => overland.has(c.args[0]!) && tracts.has(c.args[2]!) && !tracts.has(c.args[1]!));
-    const passages = new Set(out.map(c => c.args[0]!));
-    return [...new Set(out.map(c => c.args[1]!))].flatMap(from => model.ways(from)
+    const out = Ways.overland(this.world).filter(c => tracts.has(c.to) && !tracts.has(c.from));
+    const passages = new Set(out.map(c => c.passage));
+    return [...new Set(out.map(c => c.from))].flatMap(from => model.ways(from)
       .filter(x => passages.has(x.passage) && tracts.has(x.to)));
   }
   // The ways into a place from outside it.

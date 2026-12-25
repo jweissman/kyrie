@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { afterAll, beforeAll, describe, expect, it } from 'bun:test';
 import { EngineHost } from '../web/engine/engine-host';
+import { EngineTakeUp } from '../web/engine/engine-take-up';
 import type { Frame, Message } from '../src/creation/protocol';
 import type { PlaySession } from '../src/session/play-session';
 import { Digest } from '../src/session/digest';
@@ -48,8 +49,7 @@ class Both {
     return JSON.stringify((host as unknown as { log: unknown[] }).log);
   }
   static campaign(host: EngineHost) { return (host as unknown as { session: PlaySession }).session.campaign; }
-  // The map's chart, read at once and not asked of the host: asked of one of the two, it was given a turn the other was
-  // not, and took up what its world held back a journey sooner (EngineTakeUp).
+  // The map's chart, read at once and asked of neither host.
   static charted(host: EngineHost, frame: Frame) { return Itineraries.charted(this.campaign(host), frame.screen); }
   // The frame as the page is given it, but for how long its parts took to build.
   static shown(frame: Frame): string { return JSON.stringify({ ...frame, timing: undefined }); }
@@ -71,6 +71,11 @@ class Both {
 }
 
 describe('a journey told leg by leg from its receipts', () => {
+  // What a world held back is taken up by the journeys alone, never by a timer while the other of the two hosts is at
+  // its own (EngineTakeUp.at): which of them had the time to had turned on how long the other's journey took.
+  const grace = EngineTakeUp.grace;
+  beforeAll(() => { EngineTakeUp.grace = 1e9; });
+  afterAll(() => { EngineTakeUp.grace = grace; });
   it('comes to the frames and the game the journey built leg by leg came to, with fewer screens', async () => {
     const whole = await Both.begin(true), told = await Both.begin(false);
     expect(Both.shown(told.frame)).toBe(Both.shown(whole.frame));

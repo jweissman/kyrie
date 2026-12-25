@@ -48,6 +48,14 @@ interface SearchAt { key: string; token: string; actor: string; from: string; ov
 // one that goes onto no road (the owner, 19 November: routes "double back to touch a road then leave it", which is
 // not a real speedup), then the one of fewer legs (OR-35). Never through a place the company does not know: a way
 // leads only from somewhere it has been or has been told of.
+// What the ways known come to from where the company stands, read for its leads (FrameLeads): the module's places by
+// id, every place's nearest way, every way, the clear ones a step off, the quickest first, and the ways that are the
+// open country itself; of a place, its name, whether going there leaves the hex, and whether it stands on the land.
+export interface Reached {
+  at: string; byId: Map<string, Entity>; tree: Tree; ways: readonly WayInfo[]; steps: Leg[];
+  overland: () => ReturnType<typeof Ways.overland>;
+  name: (id: string) => string; leaves: (to: string[]) => boolean; placed: (id: string) => boolean;
+}
 export class KnownWays {
   // Read once a world (and what they read noted wherever they are asked again: see WorldMemo).
   private static readonly read = new WorldMemo<WayInfo[]>();
@@ -58,6 +66,15 @@ export class KnownWays {
   // Every way the company knows, one barred among them, and one off into the open country, which no journey is laid
   // over (edges): for a map of them (HexView).
   static every(campaign: CampaignView): readonly WayInfo[] { return this.known(campaign, false); }
+  static reached(campaign: CampaignView, at: string): Reached {
+    const { module, world } = campaign, ways = this.every(campaign);
+    const steps = ways.filter(w => w.from === at && w.status === 'open')
+      .map(w => ({ passage: w.passage, way: w.name, from: at, to: w.to, minutes: Overland.minutes(campaign, w) }))
+      .sort((a, b) => a.minutes - b.minutes);
+    return { at, byId: EntityIndex.of(module.entities).byId, tree: this.tree(campaign, at), ways, steps,
+      overland: Ways.overland.bind(Ways, world), name: ObservationText.label.bind(ObservationText, world),
+      leaves: Passages.leaves.bind(Passages, module, at), placed: Overland.placed.bind(Overland, campaign) };
+  }
   // A map of what the company knows, worded by the names it has for things, kept while nothing read of the world is
   // written and `from` is as it was (KeptParts); whole, drawn afresh.
   static mapped<T>({ world }: CampaignView, at: { key: string; from: string; whole: boolean },

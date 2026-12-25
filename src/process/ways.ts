@@ -38,6 +38,12 @@ export class Ways {
     return w.relates('connects') && w.test(ModuleWriter.call('connects', passage, from, to))
       && !w.test(ModuleWriter.call('connects', passage, to, from));
   }
+  // Every way that is the open country itself, from one end to the other (way_overland: RegionTracts).
+  static overland(w: World): readonly { passage: string; from: string; to: string }[] {
+    const kind = new Set(w.related('passageKind').filter(r => r.args[1] === 'way_overland').map(r => r.args[0]!));
+    return w.related('connects').filter(c => kind.has(c.args[0]!))
+      .map(({ args: [passage, from, to] }) => ({ passage: passage!, from: from!, to: to! }));
+  }
   // Whether a sign where the company stands shows a way to lead deeper (leadsDeeper: DeepTold's), with light to see it.
   static deeper(w: World, actor: string, here: string, there: string): boolean {
     return w.relates('leadsDeeper') && w.related('leadsDeeper', here).some(r => r.args[1] === there)
