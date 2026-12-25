@@ -22,6 +22,9 @@ class Grounds {
         const words = (n.textContent ?? '').trim(), of = document.createRange();
         of.selectNodeContents(n);
         const b = of.getBoundingClientRect();
+        // What an act came to is plain words by the owner's word (25 December, OR-11370: "plain text that faded away,
+        // no scrim"), read by the dark edge of its own letters (test/small/toasts).
+        if (n.parentElement?.closest('.toast-line')) { continue; }
         if (!words || b.width < 2 || b.height < 2 || b.bottom < 0 || b.top > innerHeight) { continue; }
         let seen = 1, ground = 0;
         for (let e = n.parentElement; e && e !== document.body; e = e.parentElement) {

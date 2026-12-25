@@ -8,12 +8,13 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 // A toast never moves the rows (OR-9681; DR-320, DR-319), full, empty or longer than its line, at a desk and a phone:
-// on the painted page at the top of the window, over nothing said, in a place and in a talk alike (DR-409); on the
-// Spectrum over the rows, in a box that stands on the screen's foot.
+// on the painted page in the painting's empty corner, above the company's likenesses, and on a phone at the screen's
+// foot, over no other words in a place and in a talk alike (OR-11370, DR-422); on the Spectrum over the rows, in a box
+// that stands on the screen's foot.
 // KYRIE_TOAST_SHOTS: a directory for a picture of each with the long line in it, for looking at.
 class Lines {
   static readonly short = '+14 coin · +22 experience each';
-  static readonly long = 'Gave up a flask of lamp oil and two bone combs · +22 experience each · 3 notes in the Book';
+  static readonly long = 'Gave up a flask of lamp oil and two bone combs · Learned of Secretgate, a timbered adit in Greatmountain';
   static boxes(page: Page, of: string): Promise<number[][]> {
     return page.evaluate(q => [...document.querySelectorAll(q)].map(e => {
       const r = e.getBoundingClientRect();
@@ -26,8 +27,35 @@ class Lines {
       : Math.max(...a.flatMap((box, i) => box.map((n, k) => Math.abs(n - b[i]![k]!))));
   }
   static async say(page: Page, text: string): Promise<void> {
-    await page.evaluate(t => { document.querySelector('[data-id="toasts"]')!.textContent = t; }, text);
+    await page.evaluate(t => {
+      const span = document.createElement('span');
+      span.textContent = t;
+      span.style.animation = 'none';
+      document.querySelector('[data-id="toasts"]')!.replaceChildren(...t ? [span] : []);
+    }, text);
     await page.waitForTimeout(300);
+  }
+  // The words the line stands over, each read where it is in view: cut to whatever it scrolls in.
+  static under(page: Page): Promise<string[]> {
+    return page.evaluate(() => {
+      const line = document.querySelector('[data-id="toasts"]')!, at = line.getBoundingClientRect(), under: string[] = [];
+      const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = words.nextNode(); n; n = words.nextNode()) {
+        const of = document.createRange();
+        of.selectNodeContents(n);
+        let { left, top, right, bottom } = of.getBoundingClientRect();
+        for (let e = n.parentElement; e; e = e.parentElement) {
+          const r = e.getBoundingClientRect(), { overflowX, overflowY, visibility, opacity } = getComputedStyle(e);
+          if (e === line || visibility === 'hidden' || opacity === '0') { right = left; }
+          if (overflowX !== 'visible') { [left, right] = [Math.max(left, r.left), Math.min(right, r.right)]; }
+          if (overflowY !== 'visible') { [top, bottom] = [Math.max(top, r.top), Math.min(bottom, r.bottom)]; }
+        }
+        const over = Math.min(right, at.right) - Math.max(left, at.left) > 1
+          && Math.min(bottom, at.bottom) - Math.max(top, at.top) > 1;
+        if (n.textContent!.trim() && over) { under.push(n.textContent!.trim()); }
+      }
+      return under;
+    });
   }
   // The rows with nothing said, with a line and with a long one; and where the long one stands in the window, whole.
   static async still(page: Page, rows: string, name: string): Promise<void> {
@@ -43,6 +71,7 @@ class Lines {
       const e = document.querySelector<HTMLElement>('[data-id="toasts"]')!, r = e.getBoundingClientRect();
       return { seen: r.top >= 0 && r.bottom <= innerHeight, cut: e.scrollWidth > e.clientWidth + 1 };
     })).toEqual({ seen: true, cut: false });
+    expect(await Lines.under(page)).toEqual([]);
   }
 }
 describe.skipIf(!process.env.KYRIE_BROWSER)('a toast on the page', () => {

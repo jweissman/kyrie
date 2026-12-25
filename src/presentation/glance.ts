@@ -23,7 +23,7 @@ import { Alternatives } from './alternatives'; import { CompanyRecall } from './
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
 import { Charge } from './charge'; import { Surfaces } from './surfaces'; import { DoableJourneys } from './doable-journeys'; import { Grounds } from './grounds';
 import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded'; import { SiteOutsides } from './site-outsides';
-import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves'; import { AimWords } from './aim-words';
+import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves'; import { AimWords } from './aim-words'; import { Words } from './words';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Leaf, Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
@@ -161,9 +161,9 @@ export class Glance {
       : stopped ? `You stopped short of ${to}.${told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
-  // The company's state, said only when something is wrong: who is low or down, and what holds anyone (asleep,
-  // stunned), which had been said nowhere while lying as you are was all there was to do (the owner's trap, 11
-  // November).
+  // The company's state, said only when something is wrong: who is low or down, in words and never as a count (the
+  // aside's ring shows how much is left: OR-11400), and what holds anyone (asleep, stunned), which had been said
+  // nowhere while lying as you are was all there was to do (the owner's trap, 11 November).
   // Dark with a light to hand is said as it is, not as a want: "No light" beside "Haze: light a candle" had the player
   // arbitrate between the two (the blind playtest, 13 November).
   // So with the dark ahead, nothing to see it by: why the way down is not led with (see CompanyLight). And dark with a
@@ -172,7 +172,7 @@ export class Glance {
     return [...e.hungry ? ['Hungry'] : [], ...e.weary ? ['Weary'] : [],
       ...dark ? [lightable ? 'Dark, a light to hand' : 'No light'] : ahead ? ['No light'] : [],
       ...party.filter(m => m.hp < m.maxHp / 2 || m.conditions.length).map(m => `${m.name}: ${[
-        ...m.hp <= 0 ? ['down'] : m.hp < m.maxHp / 2 ? [`${m.hp} of ${m.maxHp}`] : [],
+        ...m.hp < m.maxHp / 2 ? [Words.hurt(m.hp, m.maxHp)] : [],
         ...m.conditions.map(c => c.toLowerCase())].join(', ')}`)];
   }
   // Every choice that goes where the aims name: the ways, the walks about the town, the journeys known; those of the

@@ -106,4 +106,14 @@ describe('the hex at a glance', () => {
     const css = readFileSync(join(import.meta.dir, '../../web/reader/aside.css'), 'utf8');
     expect(css).toMatch(/\.aside-hex \.board-labels \.board-sign i \{ width: 20px; height: 20px; margin: 0; \}/);
   });
+  // A name is laid by its transform from the frame's corner. The aim's town, given a place in the flow for the mark
+  // beside it, stood at the frame's edge, its first letter cut, far from the company (OR-11401).
+  it('has every name of the board laid by its place alone, whatever marks it', () => {
+    const css = ['book.css', 'aside.css', 'spectrum.css'].map(f =>
+      readFileSync(join(import.meta.dir, '../../web/reader', f), 'utf8').replace(/\/\*[^]*?\*\//g, '')).join('\n');
+    const own = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, at, rule]) => /position:/.test(rule!)
+      && at!.split(',').some(a => /\.board-(town|sign|you)[\w.:()-]*$/.test(a.trim()) && !a.includes('::')));
+    expect(own.map(([, at, rule]) => [at!.trim(), /position: (\w+)/.exec(rule!)![1]])
+      .filter(([, how]) => how !== 'absolute')).toEqual([]);
+  });
 });

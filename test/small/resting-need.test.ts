@@ -7,6 +7,7 @@ import { MenuTree } from '../../src/frame/menu-tree';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import type { ReaderApp } from '../../web/reader/reader-app';
 import type { ToldPart } from '../../src/frame/scene-told';
+import type { CreatureStore } from '../../src/creature-store';
 import { Act } from '../../web/reader/stage/act';
 import { GlanceStage } from '../../web/reader/stage/glance';
 
@@ -51,5 +52,24 @@ describe('what bars the way on', () => {
     expect(line([{ kind: 'dark', text: 'It is dark here.' }])).toBe(`<p class="need" data-id="need">Hungry. ${door}.</p>`);
     expect(line([{ kind: 'place', lines: ['A door of stone stands closed.'] }], [door])).toBe('');
     expect(line([{ kind: 'place', lines: ['You fall asleep.'] }], ['Hild: asleep'])).toContain('Hild: asleep');
+  });
+});
+// The hurt had been told as a count, "Nell: 2 of 8, poisoned" (OR-11400), beside a ring in the aside that shows it.
+describe('who is hurt', () => {
+  const told = async (part: number): Promise<string | undefined> => {
+    const party = [{ name: 'Nell', raceId: 'human', classId: 'warrior' }] as never;
+    const t = await Tiny.start(hall, { horizon: [], party });
+    const { creatures } = t.campaign as unknown as { creatures: CreatureStore };
+    const lease = creatures.acquire([t.campaign.readout.partyIds[0]!]);
+    try {
+      lease.creatures[0]!.state.hp = Math.floor(t.screen.party[0]!.maxHp * part);
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    t.campaign.refreshProjection();
+    t.look(true);
+    return t.glance.need?.find(n => n.startsWith('Nell'));
+  };
+  it('is said in words, how badly, and never as a count', async () => {
+    expect(await Promise.all([0.2, 0.45, 0.8].map(told))).toEqual(['Nell: near death', 'Nell: badly hurt', undefined]);
   });
 });

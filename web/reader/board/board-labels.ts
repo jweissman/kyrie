@@ -170,7 +170,8 @@ export class BoardLabels {
   place(camera: Camera, size: [number, number], [chosen, pointed, bound]: (string | number | undefined)[]): void {
     const taken: DOMRect[] = [...document.querySelectorAll(BoardCamera.covers)].map(e => e.getBoundingClientRect());
     const box = this.layer.getBoundingClientRect(), focused = document.activeElement, half = this.half;
-    const safe = this.on.near ? box : BoardLabels.zone();
+    // Near, a little inside its frame, so that no name's first letter is cut by it (OR-11401).
+    const safe = this.on.near ? new DOMRect(box.x + 8, box.y + 4, box.width - 16, box.height - 8) : BoardLabels.zone();
     const foot = this.placeYou(camera, size, box, taken), mine = this.on.near && foot ? this.you?.place : undefined;
     const named: [Label, DOMRect, boolean][] = [], held = new Set(this.labels.filter(l => l.id === chosen
       || l.id === bound || l.el === focused));
