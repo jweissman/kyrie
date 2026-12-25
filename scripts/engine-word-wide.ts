@@ -115,7 +115,6 @@ export class EngineWordWide {
     ['src/ui/choice-grouping.ts', /\\w\+__/, 'kind-by-name'],
     ['src/ui/choice-grouping.ts', /coin\$|'\{'/, 'shaping'],
     ['src/ui/combat-telling.ts', / it |ing\)?\$|\(\?<!s\)s\$/, 'agreement'],
-    ['src/ui/told-apart.ts', /\^the eigh/, 'articles'],
     ['src/ui/commissioned.ts', /scene-/, 'catalog-words'],
     ['src/ui/item-stow.ts', /aeiou/, 'articles'],
     ['src/ui/painted-sky.ts', /./, 'catalog-words'],
