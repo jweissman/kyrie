@@ -341,8 +341,12 @@ Stage call "a caller at the house" of caller at hall {
 - **A brick** (DR-396) is a situation of the library in one file, `data/situations/<id>/situation.scene`, with no
   `module.json`: its front matter says its `order:` (a complication, a situation or a frame), its `stakes:`, and its
   sockets under `bound:`, a line each: `keeper: the keeper` a person, `home: the house, a place`, `…, a way`, `…, a
-  thing`, `…, an item` one that can be carried, `…, a mark` a relation it makes so, `near: somebody in the town, or nobody` one that may be left empty, and
-  `snag: a complication of belonging` a lesser brick. `data/situations/false-tokens` holds `own-kin`; read the two.
+  thing`, `…, an item` one that can be carried, `…, a mark` a relation it makes so, `near: somebody in the town, or
+  nobody` one that may be left empty, and `snag: a complication of belonging` a lesser brick.
+  `data/situations/false-tokens` holds `own-kin`; read the two.
+- **A beat is heard where the company is:** say so in its scene (`SCENE THE GATE at home when you are at the gate`), or
+  it is told to nobody. Its line may name who speaks (`KEEPER (says {keeper}). Shut it.`), and at an arrival put what
+  matters in its first paragraph: `data/situations/missing-bell` and `data/situations/open-lock`.
 - **Any that fits:** `Stage trouble "a trouble" of any situation about livelihood on river at hut { keeper bound to nell.
   }` draws one from `data/situations/bricks.json`, whose rows are ids by order and by stake (or `{ "brick": id, "on":
   ["lake"] }`), of those whose every role it can fill, keyed by the staging: a row added moves only the draws it wins.
