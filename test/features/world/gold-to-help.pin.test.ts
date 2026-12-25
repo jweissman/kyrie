@@ -159,7 +159,7 @@ describe('World › One thread of gold to the help', () => {
       await go(pick.command);
     }
     expect(walked[0]).toBe('the edge of the old woods: To Arannis\'s house');
-    // Re-pinned 28 December (OR-11102): the woods had been walked before, so the way back to the stones is one walk
+    // Re-pinned 24 December (OR-11102): the woods had been walked before, so the way back to the stones is one walk
     // from the inn, where each path of it had been led a step at a time (the edge of the old woods: To the old ride).
     expect(walked).toEqual(expect.arrayContaining([
       expect.stringMatching(/: Ask Thamior to join the company$/), 'Arannis\'s house: To the fallen stones under the beeches',
