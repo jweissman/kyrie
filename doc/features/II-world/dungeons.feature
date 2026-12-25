@@ -701,3 +701,19 @@ Feature: Dungeons and sites
     How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World
+
+  @OR-11186 @P2 @requirement
+  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written
+    Wanted: The notice board, the priest, the merchants and the rival parties read a dungeon's plan: its levels in
+      order, each with its purpose, its landmark, its gate and who lives there, by name, kind, number, rank and room,
+      the wardens, newcomers and later comers among them. Today the board and the priest match patterns in the Kyr
+      lines already written (TownTally.bands, WoodsCounsel.depths), so the town cannot be written before the whole
+      dungeon is, and a line worded otherwise loses a band without a word. Acceptance: no reader of a dungeon outside
+      it takes its written lines; on ten seeds the board's jobs and the priest's counsel come out word for word as
+      they do now; and the town of a country is written with the dungeon's rooms still unwritten | the review the
+      owner passed on, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403)
+    Status: open (24 Dec)
+    How: DeepLayout and DeepPacing.plan are the start; what the later writers add (DeepBelow, DeepTime, DeepGuarded)
+      goes into the plan before it is written out; the levels' purposes, landmarks and gates of OR-10896 are fields
+      of the same plan; today's text is the oracle until the readers have moved
+    When: M22-beta, World

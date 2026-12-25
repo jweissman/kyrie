@@ -14,8 +14,8 @@ import { Played } from '../../support/played';
 // why, the runner led with the fight's pace alone, and pressing on never stopped for it). The hall of the bones and its
 // banshees as the reference dungeon lays them, on the inhabitants' horizon: each of the company's turns as the page's
 // host frames it (CombatModel, ChoiceList.combat: the frame every client draws), fought by the company's own tactics as
-// that key does. By the third round the fight says the blows barely bite and offers Flee among the ways out, saying why;
-// pressed on, it stops there once, as it stops for a fall, and pressed on again it goes on.
+// that key does. By the third round the fight says the blows barely bite and offers Flee among the ways out, saying
+// why; pressed on, it stops there once, as it stops for a fall, and pressed on again it goes on.
 const hall = `
   Place mound "the barrow under the beeches" is site at 0, 0.
   Place halls "the halls of the dead" is level within mound.
