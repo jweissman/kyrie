@@ -145,7 +145,7 @@ export class EngineHost {
     return state;
   }
   private async begin(r: Starting): Promise<Frame> {
-    const game = this.abandon();
+    const game = this.abandon(); this.foresight.begun();
     // Made ready while the player read the page: only what is left of it is waited for, and said as it goes.
     const session = await this.starts.take(r);
     this.starts.said('Telling where you are');
