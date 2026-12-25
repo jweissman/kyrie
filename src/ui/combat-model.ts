@@ -13,6 +13,7 @@ import { HarmAhead } from '../harm-ahead';
 import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
+import { Targeting } from '../rules/targeting';
 import { Images } from '../rules/images';
 import { Pools, type Stands } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
@@ -288,7 +289,9 @@ export class CombatModel {
     const { actor } = known, aimed = state.combatants.find(f => f.id === id);
     // Whoever stands in front of them is whom it finds, and is reckoned on (OR-11143).
     const guard = AbilityUse.guard(ability, actor, id, state.combatants), target = guard ?? aimed;
-    const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
+    const effects = target && Targeting.wounds(ability.effects)
+      ? ability.effects.filter(e => Targeting.eligible(e, target)) : ability.effects;
+    const types = effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
     const defender = target && Effects.modifiers(target), physical = RuleConstants.physicalDamage;
     const strongest = (defender ? types.map(t => Fighting.mitigate(0, KindDefenses.met(t), { bonus: 0, defender,
@@ -298,7 +301,7 @@ export class CombatModel {
     const blow = target && ability.effects.find(e => e.kind === 'attack');
     const met = blow && AbilityUse.meeting(actor, target, blow);
     const struck = met?.attacker ? Fighting.chance(met.attacker, met.defender)
-      : target && Touch.chance(ability.effects, actor, target);
+      : target && Touch.chance(effects, actor, target);
     // An attack falls on its target, not an image of it, one time in as many as there are and it (see Images).
     const odds = struck === undefined || !target ? struck : struck * Images.share(target);
     // An area is aimed at a place, and says whom it would catch there, friend or foe.

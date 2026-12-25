@@ -208,12 +208,14 @@ describe('SRD fidelity rows', () => {
     const rows = [...SpellFidelity.rows(), ...CreatureFidelity.rows()];
     // Proved only where the concordance names a focused test: the SRD rat's, the long centipede's and the midden rat's
     // (cases 63, 64), and the spells moved by cases 7, 9, 12, 14 to 24, 31 to 33, 35, 36, 38 to 40, 42, 44, 45, 48 to
-    // 50, 52, 55 and 58.
+    // 50, 52, 55 and 58, and the Inflict Wounds family.
     expect(rows.filter(r => r.grades.identity === 'proved').map(r => r.id).sort()).toEqual(['acid_arrow', 'acid_splash', 'armor', 'barkskin', 'bless', 'blur',
       'burning_hands',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'comprehend_languages_divine', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'detect_secret_doors', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
       'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
-      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'horrid_wilting_ocean', 'inflict_critical_wounds', 'inflict_critical_wounds_mass', 'inflict_light_wounds',
+      'inflict_light_wounds_mass', 'inflict_minor_wounds', 'inflict_moderate_wounds', 'inflict_moderate_wounds_mass',
+      'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',

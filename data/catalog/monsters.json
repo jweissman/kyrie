@@ -823,7 +823,7 @@
       "tongues": ["common"],
       "type": "fey",
       "kind": "monster",
-      "description": "A fey of Orsino's bestiary. It fights with dagger, armoured in leather armor, and knows Charm Person, Sleep, Hide and Call Animal Companion.",
+      "description": "A dryad guards a single oak. An ordinary blade often glances off her bark. Cold iron cuts her, and a touch of blight can wither her.",
       "looks": "A woman whose skin is bark and whose hair is leaves, half stepping out of an oak.",
       "portrait": "monsters/dryad",
       "statistics": {
@@ -854,6 +854,7 @@
       ],
       "traits": ["wooden"],
       "resistances": {"necrotic": -0.5},
+      "defenses": [{"kind": "reduction", "amount": 5, "unless": ["cold_iron"]}],
       "habitats": [
         "grove"
       ],
@@ -868,8 +869,9 @@
       },
       "source": {
         "orsino": "monsterType:Dryad",
+        "srd35": "monster:dryad", "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "Composed by OrsinoMonsters (fey class, Dryad type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template. Kyr's own besides: she is living wood, and takes half again of necrotic harm (blight) and, by her Wooden trait, of fire."
+        "notes": "Composed by OrsinoMonsters (fey class, Dryad type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template. The SRD dryad turns five points of a blow unless the weapon is cold iron. In Kyr she is living wood, and takes half again of necrotic harm (blight) and, by her Wooden trait, of fire."
       }
     },
     "elemental": {

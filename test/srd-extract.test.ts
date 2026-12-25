@@ -49,3 +49,23 @@ describe('SRD feat extraction', () => {
       benefit: 'You gain a +1 bonus with it.', normal: '', special: 'You can gain this feat multiple times.' }]]);
   });
 });
+
+describe('SRD spell extraction', () => {
+  it('inherits harmful touch and energy while keeping an explicit save and fixed damage', () => {
+    const rows = SrdPages.spells('test', '<h2 id="touch">Touch of Pain</h2><p>Necromancy</p><p>Level: Clr 1</p>'
+      + '<p>Range: Touch</p><p>Target: Creature touched</p><p>Saving Throw: Will half</p>'
+      + '<p>Negative energy that deals 1d8 points of damage.</p>'
+      + '<h2 id="minor">Minor Pain</h2><p>Necromancy</p><p>Level: Clr 0</p><p>Saving Throw: Will negates</p>'
+      + '<p>This functions like touch of pain, except you deal 1 point of damage.</p>');
+    expect(new Map(SrdPages.inherit(rows)).get('minor')).toMatchObject({ range: 'Touch', attack: 'melee touch',
+      save: 'Will negates', damage: { dice: '1', type: 'negative' } });
+  });
+  it('finds a mass spell by its prose name without replacing the new dice', () => {
+    const rows = SrdPages.spells('test', '<h2 id="base">Cure, Mass</h2><p>Conjuration</p><p>Level: Clr 5</p>'
+      + '<p>Targets: One creature/level</p><p>Duration: Instantaneous</p><p>Saving Throw: Will half (harmless)</p>'
+      + '<h2 id="more">Greater Cure, Mass</h2><p>Conjuration</p><p>Level: Clr 6</p>'
+      + '<p>This functions like mass cure, except it cures 2d8 points of damage.</p>');
+    expect(new Map(SrdPages.inherit(rows)).get('more')).toMatchObject({ targets: 'One creature/level',
+      duration: 'Instantaneous', save: 'Will half (harmless)', attack: 'none', heal: { dice: '2d8' } });
+  });
+});

@@ -109,6 +109,7 @@ export class SpellFidelity {
     } catch { return text; }
   }
   static srdMean(d: { dice: string; per?: string; max?: string; plus?: string }, level: number): string {
+    if (/^\d+$/.test(d.dice)) { return d.dice; }
     const [count, sides] = d.dice.split(/[d+]/).map(Number) as [number, number];
     const flat = Number(d.dice.split('+')[1] ?? 0), die = (sides + 1) / 2;
     const most = d.max ? Number(d.max.split('d')[0]) : Infinity;

@@ -3345,78 +3345,120 @@
       }
     },
     "inflict_minor_wounds": {
-      "name": "Inflict Minor Wounds",
-      "kind": "spell",
-      "description": "Deal a point of harm with a touch.",
-      "effect": "Deal (1) physical damage to enemy.",
-      "cost": 1,
-      "spell": { "tradition": "divine", "level": 0, "domain": "death", "school": "necromancy" },
+      "name": "Inflict Minor Wounds", "kind": "spell",
+      "description": "Touch a living foe for 1 necrotic damage unless it makes a Will save, or restore 1 hit point to an undead ally.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "literal", "value": 1}, "damageType": "necrotic", "target": "enemy", "targetTrait": "living", "triggers": false, "touch": "melee", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}},
+        {"kind": "heal", "amount": {"kind": "literal", "value": 1}, "target": "ally", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {
-        "kyr": true,
-        "srd35": "spell:inflict-minor-wounds",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Inflict Minor Wounds: a necromancy cantrip touching one creature for 1 point of damage. Adapted as ordinary physical damage; the SRD's healing effects on undead and touch save are not represented."
+        "kyr": true, "srd35": "spell:inflict-minor-wounds", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. An attack roll is needed only against a living enemy."
       }
     },
     "inflict_light_wounds": {
-      "name": "Inflict Light Wounds",
-      "kind": "spell",
-      "description": "Deal 1d8 harm, and a point for every level you have, to five.",
-      "effect": "Deal (1d8 + cappedLevel(5)) physical damage to enemy.",
-      "cost": 1,
-      "spell": { "tradition": "divine", "level": 1, "domain": "death", "school": "necromancy" },
+      "name": "Inflict Light Wounds", "kind": "spell",
+      "description": "Touch a living foe for 1d8 necrotic damage plus one per caster level (up to +5), or heal an undead ally for the same amount. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(5)"}, "damageType": "necrotic", "target": "enemy", "targetTrait": "living", "triggers": false, "touch": "melee", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "11 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(5)"}, "target": "ally", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {
-        "kyr": true,
-        "srd35": "spell:inflict-light-wounds",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Inflict Light Wounds: 1d8 plus one point per caster level, to five, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+        "kyr": true, "srd35": "spell:inflict-light-wounds", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. An attack roll is needed only against a living enemy."
       }
     },
     "inflict_moderate_wounds": {
-      "name": "Inflict Moderate Wounds",
-      "kind": "spell",
-      "description": "Deal 2d8 harm, and a point for every level you have, to ten.",
-      "effect": "Deal (2d8 + cappedLevel(10)) physical damage to enemy.",
-      "cost": 1,
-      "spell": { "tradition": "divine", "level": 2, "domain": "death", "school": "necromancy" },
+      "name": "Inflict Moderate Wounds", "kind": "spell",
+      "description": "Touch a living foe for 2d8 necrotic damage plus one per caster level (up to +10), or heal an undead ally for the same amount. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(10)"}, "damageType": "necrotic", "target": "enemy", "targetTrait": "living", "triggers": false, "touch": "melee", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(10)"}, "target": "ally", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {
-        "kyr": true,
-        "srd35": "spell:inflict-moderate-wounds",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Inflict Moderate Wounds: 2d8 plus one point per caster level, to ten, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+        "kyr": true, "srd35": "spell:inflict-moderate-wounds", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. An attack roll is needed only against a living enemy."
       }
     },
     "inflict_serious_wounds": {
-      "name": "Inflict Serious Wounds",
-      "kind": "spell",
-      "description": "Deal 3d8 harm, and a point for every level you have, to fifteen.",
-      "effect": "Deal (3d8 + cappedLevel(15)) physical damage to enemy.",
-      "cost": 1,
-      "spell": { "tradition": "divine", "level": 3, "domain": "death", "school": "necromancy" },
+      "name": "Inflict Serious Wounds", "kind": "spell",
+      "description": "Touch a living foe for 3d8 necrotic damage plus one per caster level (up to +15), or heal an undead ally for the same amount. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(15)"}, "damageType": "necrotic", "target": "enemy", "targetTrait": "living", "triggers": false, "touch": "melee", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(15)"}, "target": "ally", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {
-        "kyr": true,
-        "srd35": "spell:inflict-serious-wounds",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Inflict Serious Wounds: 3d8 plus one point per caster level, to fifteen, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+        "kyr": true, "srd35": "spell:inflict-serious-wounds", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. An attack roll is needed only against a living enemy."
       }
     },
     "inflict_critical_wounds": {
-      "name": "Inflict Critical Wounds",
-      "kind": "spell",
-      "description": "Deal 4d8 harm, and a point for every level you have, to twenty.",
-      "effect": "Deal (4d8 + cappedLevel(20)) physical damage to enemy.",
-      "cost": 1,
-      "spell": { "tradition": "divine", "level": 4, "domain": "death", "school": "necromancy" },
+      "name": "Inflict Critical Wounds", "kind": "spell",
+      "description": "Touch a living foe for 4d8 necrotic damage plus one per caster level (up to +20), or heal an undead ally for the same amount. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(20)"}, "damageType": "necrotic", "target": "enemy", "targetTrait": "living", "triggers": false, "touch": "melee", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(20)"}, "target": "ally", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "death", "school": "necromancy", "resistance": true},
       "source": {
-        "kyr": true,
-        "srd35": "spell:inflict-critical-wounds",
-        "conversion": "srd35-westernesse-v1",
-        "fidelity": "adapted",
-        "notes": "The SRD's Inflict Critical Wounds: 4d8 plus one point per caster level, to twenty, on a touched creature. Adapted as typed physical damage; undead healing and touch save behavior are not represented."
+        "kyr": true, "srd35": "spell:inflict-critical-wounds", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. An attack roll is needed only against a living enemy."
+      }
+    },
+    "inflict_light_wounds_mass": {
+      "name": "Mass Inflict Light Wounds", "kind": "spell",
+      "description": "Deal 1d8 necrotic damage plus one per caster level (up to +25) to living foes and heal undead allies for as much, up to one creature per caster level. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(25)"}, "damageType": "necrotic", "target": "enemies", "targetTrait": "living", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "1d8 + cappedLevel(25)"}, "target": "allies", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "death", "school": "necromancy", "resistance": true},
+      "source": {
+        "kyr": true, "srd35": "spell:inflict-light-wounds-mass", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. The caster reaches living enemies and undead allies in the encounter."
+      }
+    },
+    "inflict_moderate_wounds_mass": {
+      "name": "Mass Inflict Moderate Wounds", "kind": "spell",
+      "description": "Deal 2d8 necrotic damage plus one per caster level (up to +30) to living foes and heal undead allies for as much, up to one creature per caster level. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(30)"}, "damageType": "necrotic", "target": "enemies", "targetTrait": "living", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d8 + cappedLevel(30)"}, "target": "allies", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "death", "school": "necromancy", "resistance": true},
+      "source": {
+        "kyr": true, "srd35": "spell:inflict-moderate-wounds-mass", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. The caster reaches living enemies and undead allies in the encounter."
+      }
+    },
+    "inflict_serious_wounds_mass": {
+      "name": "Mass Inflict Serious Wounds", "kind": "spell",
+      "description": "Deal 3d8 necrotic damage plus one per caster level (up to +35) to living foes and heal undead allies for as much, up to one creature per caster level. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(35)"}, "damageType": "necrotic", "target": "enemies", "targetTrait": "living", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d8 + cappedLevel(35)"}, "target": "allies", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "death", "school": "necromancy", "resistance": true},
+      "source": {
+        "kyr": true, "srd35": "spell:inflict-serious-wounds-mass", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. The caster reaches living enemies and undead allies in the encounter."
+      }
+    },
+    "inflict_critical_wounds_mass": {
+      "name": "Mass Inflict Critical Wounds", "kind": "spell",
+      "description": "Deal 4d8 necrotic damage plus one per caster level (up to +40) to living foes and heal undead allies for as much, up to one creature per caster level. Will halves damage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(40)"}, "damageType": "necrotic", "target": "enemies", "targetTrait": "living", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d8 + cappedLevel(40)"}, "target": "allies", "targetTrait": "undead"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "death", "school": "necromancy", "resistance": true},
+      "source": {
+        "kyr": true, "srd35": "spell:inflict-critical-wounds-mass", "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted", "notes": "Negative energy uses necrotic damage. The caster reaches living enemies and undead allies in the encounter."
       }
     },
     "cure_critical": {

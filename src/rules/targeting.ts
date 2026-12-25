@@ -34,6 +34,15 @@ export class Targeting {
       return enemy ? !friend && f.id !== actor.id : friend || f.id === actor.id;
     });
   }
+  // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
+  static wounds(effects: readonly Effect[]): boolean {
+    const [harm, cure] = effects;
+    return effects.length === 2 && harm?.kind === 'damage' && harm.damageType === 'necrotic'
+      && cure?.kind === 'heal'
+      && harm.targetTrait === 'living' && cure.targetTrait === 'undead'
+      && ((harm.target === 'enemy' && cure.target === 'ally')
+        || (harm.target === 'enemies' && cure.target === 'allies'));
+  }
   // Whom each of an ability's effects can be aimed at, of the kind it needs when the whole ability needs one (charm on
   // people, turn undead on the dead), by id; none if any reaches no one, when the ability is not offered at all.
   // Reckoned once an ability: it had been reckoned again for every fighter weighed as a target, most of the time a
@@ -42,6 +51,7 @@ export class Targeting {
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
     known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
     const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait);
+    const either = Targeting.wounds(effects);
     const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
       let whom = known.get(effect.target);
@@ -51,8 +61,14 @@ export class Targeting {
       }
       const ids = !kind ? whom.ids
         : new Set(whom.all.filter(f => Targeting.matches(effect, f)).map(f => f.id));
-      if (!ids.size) { return undefined; }
+      if (!ids.size && !either) { return undefined; }
       reach.set(effect, ids);
+    }
+    if (either) {
+      const ids = new Set([...reach.values()].flatMap(set => [...set]));
+      if (!ids.size) { return undefined; }
+      // Aimed spells ask for one id shared by all their effects. Only the matching effect lands.
+      for (const effect of effects) { reach.set(effect, ids); }
     }
     return reach;
   }
@@ -63,7 +79,9 @@ export class Targeting {
     const alignment = FighterBody.alignment(f);
     if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
-    if (trait === 'living') { return !body || !['undead', 'construct'].includes(body.type ?? ''); }
+    if (trait === 'living') {
+      return !f.traits?.includes('undead') && !['undead', 'construct'].includes(body?.type ?? '');
+    }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
   }
@@ -74,6 +92,8 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    // A mass infliction reserves its limited places for creatures it can help or hurt.
+    if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }
