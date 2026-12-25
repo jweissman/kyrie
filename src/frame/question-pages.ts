@@ -1,4 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
+import { Words } from '../presentation/words';
 
 // A heading on the page after the four: its words, and the row it stands before.
 export interface Group { label: string; at: number }
@@ -25,9 +26,17 @@ export class QuestionPages {
     return this.headed([...this.chunk(rows.slice(0, before), this.acts - 1),
       ...before < rows.length ? [rows.slice(before)] : []], label);
   }
+  // The turn from the four to the pages after them, by every kind they hold, in their order ("People and things ›"): it
+  // had been called by the first of them alone, and a find among the things was not looked for behind "People ›"
+  // (OR-11202).
+  static ahead(pages: readonly Page[]): string {
+    const kinds = [...new Set(pages.flatMap(p => (p.groups ?? []).map(g => this.short(g.label))))];
+    return kinds.length ? Words.upper(Words.listed(kinds.map(k => k.toLowerCase()))) : pages[0]?.label ?? '';
+  }
+  // A kind as the control that turns to it names it: "People".
+  private static short(label: string): string { return label.replace(/ (from here|here)$/, ''); }
   private static headed(cut: Choice[][], label: string): Page[] {
-    // A kind's page as the control that turns to it names it: "People ›".
-    return cut.map((r, i) => ({ rows: r, label: i ? '' : label.replace(/ (from here|here)$/, ''),
+    return cut.map((r, i) => ({ rows: r, label: i ? '' : this.short(label),
       groups: [{ label, at: 0 }] }));
   }
   // The run of pages one of them is of, turned through by itself: from its first, whose Back is the first page of all,
