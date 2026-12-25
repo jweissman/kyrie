@@ -48,12 +48,11 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
     Sources: split from OR-7965 (map-1214, 8 December), the lead
     When: M22-beta, Instruments
 
-  @OR-11326 @P2 @requirement
   Scenario: A page of a life that has the map plans the followed aim's journey and the leads its menu may offer, and no other
     Spec: test/small/chart-laid.test.ts
     In: the map's chart, sent apart from its frame
     Test: is no part of the frame, which plans the aim's journey and the leads within the hex, and no other
-    Status: closed (25 Dec, chart-1225): Itineraries.framed lays for every life what a frame's rows draw, the leads
+    Status: closed (25 Dec, chart-1225; OR-11326, bugs.md): Itineraries.framed lays for every life what a frame's rows draw, the leads
       within the hex planned and the rest known to be had (FrameLeads); with the map had, nothing is said to be mapped
       until its chart is laid (Screen.mapped), which the page's host does after the frame has gone (EngineChart), and
       at once where the map is opened first

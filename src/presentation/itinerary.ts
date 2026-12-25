@@ -288,8 +288,8 @@ export class Itineraries {
     // draws them, and Travel.go plans it for itself if it is set out on (OR-8083). Those within the hex, which the menu
     // offers, are planned. The roads' towns so too, where the map is had: the page names them where they are seen from
     // afar (Panorama), and a row toward one is the map's.
-    const laid = whole ? {} : FrameLeads.laying(campaign, at, { roams: this.roams.bind(this, campaign),
-      plan: this.plan.bind(this, campaign) });
+    const laid = whole ? {} : FrameLeads.laying(KnownWays.reached(campaign, at), {
+      roams: this.roams.bind(this, campaign), plan: this.plan.bind(this, campaign) });
     const drawn = this.drawn(screen.region), leads = drawn ? this.destinations(campaign, laid) : [];
     const roads = drawn && (whole || Surfaces.has(screen, 'the_map')) ? this.roads(campaign, leads, laid) : [];
     const all = drawn ? this.lists(campaign, { at, names, leads, roads, region: screen.region })
@@ -490,7 +490,7 @@ export class Itineraries {
     if (!town || byId.get(here)?.space?.shelter === 'underground') {
       return this.indoors(campaign, byId, here);
     }
-    const rooms = TownRooms.of(campaign, town.id);
+    const rooms = TownRooms.of(campaign.module, town.id);
     return EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
       // By the town's own ways, the open country not searched for them: a walk about a town had searched every way of
