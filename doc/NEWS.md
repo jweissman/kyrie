@@ -36,6 +36,9 @@ unchanged: would a player willingly make a fifth expedition?
   told apart from temporary hit points, and an act says what it will likely cost its foe (OR-11016, OR-11018,
   OR-11181).
 - **Going round:** the page leads round less: a stop is kept for each aim, and a site is led through once (OR-11102).
+- **More of everything, each of use:** a pipeline read for spells and creatures as for things names what is stuck;
+  gear does its job (a rope makes a way of a shaft), every kind of harm meets something weak to it, thirty-two more of
+  the SRD's feats may be chosen, and a new life takes one of nineteen loadouts (DR-417, DR-418, DR-419).
 - **What a blow costs, before it is struck:** each blow's row says its odds, its harm and what a guard will still take
   (OR-11149, OR-11182).
 - **Heard:** the first hour's tellings can be followed by somebody who only hears them, and an episode of the TV is one
