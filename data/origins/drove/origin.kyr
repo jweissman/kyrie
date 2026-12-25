@@ -6,7 +6,7 @@ Module origin "Down the drove road" {
   // What the drove's own count says, in the hand of the one who kept it: a thing to show, not a thing to say.
   Entity tally: fact "Bran's tally-stick has thirty-six notches for the drove, and four more cut through at the Black Rhyne.".
   Kind tally_kind "Bran's tally-stick" is document teaching tally worth 0 weighing 1 described "A hazel stick as long as your forearm, notched along one edge by Bran's knife at every count since Hafod. Forty notches; the last four are cut through, and beside them is scratched a wavy line, which is how Bran writes water.".
-  Item stick "Bran's tally-stick" is tally_kind at green.
+  Item stick is tally_kind at green.
   Initially Assert knows(party, held). Initially Assert kin(party, owain).
   Entity called_cousin: fact "your cousin". Initially Assert kinship(owain, called_cousin).
   // Told first, as why the company came (see Prologue: the origin's feature, then its arrival); what Owain answers at

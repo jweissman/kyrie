@@ -37,7 +37,7 @@ Module ombra "The Book of Faces" {
     On discuss { Give rv_chit to actor. Assert rv_chit_given(actor). }
   }
   Kind rv_chit_kind "the Bursar's chit of assay" is gear worth 0 weighing 0 described "A slip of grey card with the Collegium's scale stamped in blue and a signature in a small, hard hand: BEARER MAY GO DOWN. It is not a key. It is a statement that somebody who has the right to refuse has chosen not to.".
-  Item rv_chit "the Bursar's chit of assay" is rv_chit_kind at offstage.
+  Item rv_chit is rv_chit_kind at offstage.
   Action rv_b_fee(actor: group, site: place) "Pay the Bursar the three-coin fee for a chit of assay" with rv_bursar {
     Requires rv_met(actor) and not rv_chit_given(actor) and quantity(actor, gold) >= 3.
     Time 5.
@@ -90,7 +90,7 @@ Module ombra "The Book of Faces" {
   // The Pound's mould stands in its case with one plain lock, which is open, and nothing in the case but the mould.
   // The leaf is under the pan of the case's floor, behind a lock that has no keyhole on the face and is felt from below.
   Kind rv_page_kind "the first leaf of the Pound's book" is gear worth 0 weighing 0 granting lore described "A single leaf of rag paper, folded in four and dry as bone, in the hand of the first Assayer: a list of seven weights and a drawing of a drum, and under it, in a larger hand: THIS IS NOT A WEIGHT. IT IS KEPT. WHOEVER HOLDS IT KEEPS IT FOR THE REST, AND IS NOT ITS OWNER. The Collegium has never copied it; it would have had to say who was keeping.".
-  Item rv_page "the first leaf of the Pound's book" is rv_page_kind at offstage.
+  Item rv_page is rv_page_kind at offstage.
   Relation rv_page_taken(group). Relation rv_page_returned(group). Relation rv_page_kept(group). Relation rv_quarrelled(group).
   Discovery rv_case_plain "The Pound's case is plain on every visible face; its honest lock and unmarked plinth leave a warrior no honest grip but the table's black lip.".
   Discovery rv_first_page "The first page of the Pound's book says: THIS IS NOT A WEIGHT. IT IS KEPT. WHOEVER HOLDS IT KEEPS IT FOR THE REST, AND IS NOT ITS OWNER.".

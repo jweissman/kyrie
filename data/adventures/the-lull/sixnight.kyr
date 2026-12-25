@@ -47,7 +47,7 @@ Module lull "The Lull" {
   Species hands_kind "a shape of grey lint, working" like spirit temperament seizing described "The shape of a weaver, made of the Ravel: grey lint packed close into a body, with hands that are very exact and no face at all.".
   // Set to work: the company is kept at the loom, and can only work until the Lull's morning, or lie down open-handed.
   Relation atLoom(group).
-  Item shift_bolt "a bolt of the Long Shift's cloth" is long_shift_cloth at limbo.
+  Item shift_bolt is long_shift_cloth at limbo.
   Action work_loom "Work the loom, as they want, until the Lull's morning" at loom_floor {
     Description "Six days, less what has gone. There is nothing else.".
     Requires atLoom(actor) and inSixnight().
@@ -69,7 +69,7 @@ Module lull "The Lull" {
   Relation overseerBroken(group).
   Initially Assert state(pay_chest, locked).
   Kind shilling_kind "one shilling, notched" is gear worth 1 weighing 0 described "A single old silver shilling, worn, with a notch filed in its edge by somebody who meant to know it again.".
-  Item shillings "a bag of the Wroughts' shillings" is wrought_shillings_kind in pay_chest.
+  Item shillings is wrought_shillings_kind in pay_chest.
   Item notched_shilling "one shilling, notched" is shilling_kind in pay_chest.
   Observe chest_looked near pay_chest when tried(pay_chest, looking) "The lid is painted with the Wroughts' hammer and fleece. Chalked inside the lid, very faint: SEVENTH DAY. 1 TAKER.".
 }

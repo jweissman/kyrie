@@ -100,7 +100,7 @@ Module ombra "The Book of Faces" {
     Result "You hold the ladder and pass up the wicks, and by the fourth lamp he has stopped explaining what he is doing and started explaining why. At the end of the hour he takes a pan out of the lamp-cupboard, with a tin lid on it, and puts it in your hands without a word. Oak curls, pale and sweet, and with them a smell that is not the Chapel's at all: brine, and a fire made of shavings. 'And the Treen boy, that trims for the Owls,' he says, to the ladder. 'He's not been in since the night. His mother says he's gone down with the lamp-boys. I should not like to be the one to say it was for something he saw.'".
   }
   Kind ch_curls_kind "a pan of oak shavings" is gear worth 0 weighing 1 described "Curls of white oak, an inch across and as fine as lace, with a smell of brine and charred wood. Someone has been shaving staves, and has done it for years: each curl is cut to the same bevel.".
-  Item ch_curls "a pan of oak shavings" is ch_curls_kind at offstage.
+  Item ch_curls is ch_curls_kind at offstage.
   // ── The Lamp-Room ─────────────────────────────────────────────────────────────────────────────────────────────────
   // Where Ysolde Marrick died, at her lamp-table, between one office and the next. Father Ansel has had it left as it
   // was. The evening is in the room: three visitors, each of whom lit a taper at her candle, as the Chapel's courtesy

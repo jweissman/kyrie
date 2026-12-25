@@ -8,7 +8,7 @@ Module wetdrusilla "Wet Drusilla" {
   Kind ds_wax "a lump of stopping-wax" is gear worth 0 weighing 0 described "A greasy lump of yellow wax, pared thin in places where bits have been pinched off.".
   Kind ds_cask "Drusilla's cask" is treasure worth 1 weighing 3 described "A small oak cask no longer than a forearm, tarred at the seams and sealed with a plug of red wax. Burned into the end are the letters D.S. and a drop of water. It sloshes.".
   Kind ds_gourd "Jessamy Teak's water-gourd" is treasure worth 1 weighing 1 described "A gourd the size of two fists, stoppered with a corncob, on a thong gone black from handling. It is cool to the touch even in the sun.".
-  Item drusilla_cask "Drusilla's cask" is ds_cask at bilge hidden until cask_known.
+  Item drusilla_cask is ds_cask at bilge hidden until cask_known.
   Topic pomfret_work with pomfret "Ask Captain Pomfret about the passage" when true once {
     Says "'We sail at two. Not a minute after, and not a minute before, because the Steady hasn't got up.' She pulls the rope tight. 'Two days out to the Silver, a night under the Magnanimous, a night in the Chorus, burial at dawn on the third. The Sarsby woman's daughter's paying. You work the sheets and keep watch, and if the Singing gets you I am not coming to find you.'".
     On discuss { Assert knows(actor, sails_at_two). }

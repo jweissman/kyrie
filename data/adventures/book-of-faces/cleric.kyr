@@ -242,7 +242,7 @@ Module ombra "The Book of Faces" {
   }
   Discovery cl_pell_said "The clerk told you, under the seal, that what he took is in the sorting-hall of the Dead Letter Office on the third rack, in a bundle addressed to Nobody, and that it burns at noon on the ninth day; he has the chit, and has walked past the Office eleven times without being able to go in. It is not to be used against him.".
   Kind cl_chit_kind "Pell's Registry chit" is gear worth 0 weighing 0 described "A slip of buff paper with the Registry's bare-oval stamp, tied round with a black clerk's tape: RETURN TO NOBODY, THIRD RACK, ONE PARCEL, TIED. The clerk's initials are in the corner, in a hand that has pressed hard.".
-  Item cl_chit "Pell's Registry chit" is cl_chit_kind at offstage.
+  Item cl_chit is cl_chit_kind at offstage.
   Action cl_clerk_absolve(actor: group, site: place) "Absolve him, as the form asks" with cl_clerk {
     Requires cl_open(cl_clerk) and cl_stage(cl_clerk) == 2 and hearer(actor).
     Time 1 minute.
@@ -269,7 +269,7 @@ Module ombra "The Book of Faces" {
     On discuss { Assert knows(actor, cl_hearing_kept). Give cl_stole to actor. Assert arcDone(actor, hand_blessing). }
   }
   Kind cl_stole_kind "the Hearer's grey stole" is gear worth 0 weighing 1 granting insight described "A narrow band of grey wool, worn shiny at the neck by forty years of one man's collar and two nights of yours. It smells faintly of bay and candle-smoke. Wearing it at a grille you find you listen for the thing under the thing.".
-  Item cl_stole "the Hearer's grey stole" is cl_stole_kind at offstage.
+  Item cl_stole is cl_stole_kind at offstage.
   Relation cl_heard_self(group).
   Action cl_be_heard(actor: group, reader: member, site: place) "Kneel at the grille and let Father Ansel hear {reader}" with chaplain {
     Requires at(actor, vestry) and memberOf(reader, actor) and knows(actor, cl_hearing_kept) and privateHours() and not cl_heard_self(actor).

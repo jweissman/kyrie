@@ -54,7 +54,7 @@ Module muster "The Long Muster's Road" {
   Observe letters_read at archive when state(generals_letters, broken) "The letters are in three hands: the General's, in a hurry; a secretary's fair copy; and under the last a postscript in the General's own, shaky and plain: SEND FOR THEM. IF I FORGET, SOMEONE SEND FOR THEM. It is dated the eleventh day of the march." teaches general_read.
   Kind dispatch "the Prefect's dispatch" is document teaching dispatch_read described "A letter on vellum, sealed with the wheel, addressed to the Emperor.".
   Discovery dispatch_read "The Prefect asks the Emperor whether the Cohort may be relieved, and whether the northern road is still held.".
-  Item dispatch_item "the Prefect's dispatch" is dispatch at nowhere.
+  Item dispatch_item is dispatch at nowhere.
   Topic merula_ans_all with merula "Ask nothing for it, and tell her everything about the men in the Pass" answering merula_letter when true {
     Says "She listens to the end with her cane across her knees. 'Then I owe you the pardon,' she says. 'I will ask it in the Prefect's name.'".
     On discuss { Assert merulaFull(party). Assert knows(actor, aurel_known). }
@@ -65,7 +65,7 @@ Module muster "The Long Muster's Road" {
   Entity forgery_known: fact "In the year after the plague of the cattle, the Archivist wrote in the Annals that a reply from the Emperor had been received, to keep the valley from despair. There was none.".
   Kind itinerarium_kind "a copy of the Itinerarium" is document teaching itinerarium_read described "A red-bound book in the legion's square hand: every mile of the road, every mansio, every halt.".
   Discovery itinerarium_read "The Itinerarium of the Long Muster lists every halt on the road and, in a later hand, the engineers' note that the fifth arch of the Viaduct can be bridged by a rope-way from the north pier.".
-  Item itinerarium_copy "a copy of the Itinerarium" is itinerarium_kind at nowhere.
+  Item itinerarium_copy is itinerarium_kind at nowhere.
   Action press_brand "Press the Aquilifer on why he polishes one wing every night" at shrine before brand {
     Requires admitted(actor) and not brandTold(actor) and not brandShut(actor) and not goldReturned(actor).
     Time 1.

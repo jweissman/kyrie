@@ -6,7 +6,7 @@ Module larum "The Quiet in the Sky" {
     On discuss { Assert knows(actor, brindle_known). }
   }
   Discovery brindle_known "Brindle, Morrowhall's ox, died hauling a siege-ram six hundred years ago and came in under arms; the hall eats him every night, and every morning he is in the yard again, chewing.".
-  Item brindle_slab "a slab of roast Brindle" is brindle_kind at limbo.
+  Item brindle_slab is brindle_kind at limbo.
   Relation fedAtTrench(group).
   Action beg_brindle "Eat at the fire-trench with Morrow" at morrow_hall {
     Description "Morrow eats Brindle every night; a breather is welcome to a share, and to a slab for the road.".

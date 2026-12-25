@@ -243,9 +243,9 @@ Module ombra "The Book of Faces" {
   Initially Assert mk_dov_holds(dov).
   Entity mk_face_drowned: face "the Drowned Face, a made face that fits nobody".
   Kind mk_drowned_mask_kind "the mask that fits nobody" is gear worth 0 weighing 1 described "A half-mask of grey-white plaster-board, so lightly made that it gives to the thumb, with the broad, lined, patient face of a man of forty: a nose that was set badly once, a mouth that has just stopped saying something, and eyes shut on a long thought. It is the best mask in Maskers' Lane. It is also the only one that has been refused by every face in the city.".
-  Item mk_drowned_mask "the mask that fits nobody" is mk_drowned_mask_kind at offstage.
+  Item mk_drowned_mask is mk_drowned_mask_kind at offstage.
   Kind mk_fitters_picks_kind "the Fitter's picks" is gear worth 6 weighing 1 granting lockwork described "A ring of seven steel picks no longer than a finger, worn bright at the shank by thirty-nine years of one hand. Each has a bit of different shape, and a hair of plaster in the cleft of it. The Fitter's own, for the cellar lock she cannot lose the key of.".
-  Item mk_fitters_picks "the Fitter's picks" is mk_fitters_picks_kind at offstage.
+  Item mk_fitters_picks is mk_fitters_picks_kind at offstage.
   Topic mk_dov_day with dov "Ask the apprentice about the plaster" when masked(actor) and publicHours() and not mk_dov_dismissed(actor) {
     Says "'Mistress says an apprentice is a pair of hands,' says the boy, in the flat voice of a catechism, 'and hands have nothing to say by day.' His eyes, under the half-mask, go for an instant to the ceiling, and the roof that is over it, and come down again.".
   }

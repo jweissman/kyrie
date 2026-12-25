@@ -49,7 +49,7 @@ Module arcology "The Numbered House" {
     State safe_home "The salvager is home, and has been given a bowl of broth, and is explaining.".
   }
   Kind chain_kind "the shrine's lamp-chain" is treasure worth 12 weighing 2 described "A chain of bronze links as long as a man's arm, with a hook at one end and a ring at the other, black with age and soot where a lamp has hung from it for generations. A tag of lead on the ring has the shrine's mark.".
-  Item chain "the shrine's lamp-chain" is chain_kind at cage hidden until chain_seen.
+  Item chain is chain_kind at cage hidden until chain_seen.
   Entity chain_seen: fact "The salvager has the shrine's bronze lamp-chain in his pack.".
   Topic sal_who with salvager "Ask {salvager} how he came to be in the cage" when state(salvager, trapped) once {
     Says "'Stripped brass,' he says, 'for the founder in the town, who does not ask. I went up the stair on the monks' order and it let go under me; I got in the lift and the lift let go under me.' He lets his head fall back on the lattice. 'That was nine days ago. I have been counting.'".

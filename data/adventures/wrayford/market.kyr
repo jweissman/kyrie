@@ -38,7 +38,7 @@ Module wrayford "The Third Night" {
   Discovery daybook_found "Under Pinch's mattress, wrapped in a clean shirt: the toll day-book from the burned toll-house, its covers scorched and its pages whole." { Found by searching pinch_room. }
   Kind daybook_kind "the toll day-book" is gear worth 0 weighing 1
     described "A day-book bound in calf, scorched on the outside, every page within ruled and filled in a small exact hand: four months of the bridge toll, cart by cart, beast by beast, and a second column, very faint, in pencil.".
-  Item daybook "the toll day-book" is daybook_kind at pinch_room hidden until daybook_found.
+  Item daybook is daybook_kind at pinch_room hidden until daybook_found.
   Action read_daybook(actor: group, reader: member, site: place) "Read the toll day-book" {
     Requires able(actor) and at(actor, site) and memberOf(reader, actor) and ownedItem(daybook, reader) and not benighted(actor) and not knows(actor, daybook_read).
     Time 1.

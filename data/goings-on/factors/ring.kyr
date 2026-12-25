@@ -32,7 +32,7 @@ Module factors "The factor who buys old bronze" {
     Pleads "'All right,' says the big one, on his knees among the barrel-staves, 'all right. It's the factor's book, upstairs. It's all in the book.'" said by cell.
   }
   Observe cellar_scene at cellar when true "The cellar runs back under the whole yard: barrels on their sides, sacks stencilled NORTH, a bell with its clapper wrapped in felt, a trestle with a scale and a stamp. Every sack has a key and a ring pressed into its lead seal.".
-  Item waybill "a cellar waybill" is ring_waybill at gone.
+  Item waybill is ring_waybill at gone.
   Kind ring_waybill "a cellar waybill" is document teaching waybill_read described "A greasy waybill in a clerk's round hand, stamped with a key and a ring.".
   Action pay_cell(actor: group, site: place) "Pay the cellar-men six coin to have not seen you" before cell {
     Description "The cheapest way into any cellar.".
@@ -73,7 +73,7 @@ Module factors "The factor who buys old bronze" {
   Observe counting_scene at counting_room when true "A low room under the slates with a table, a high stool, a lamp, a cold grate, and a strongbox bolted to the floor. A key and a ring are cut in the table's edge, as another man would cut his initials.".
   Kind ring_key "the strongbox key" is gear worth 0 weighing 0 described "A flat iron key on a loop of string.".
   Kind ring_leaf "a leaf of the Exchange's day-book" is document teaching ledger_read described "One leaf of a day-book, ruled in red: every lot, its weight, its consignee 'R., Tolleth', and a second hand in the margin, correcting the sums downward.".
-  Item box_key "the strongbox key" is ring_key at gone.
+  Item box_key is ring_key at gone.
   Thing strongbox "the factor's strongbox" at counting_room {
     Holds.
     State locked closed "An iron strongbox is bolted to the floor, locked.".
@@ -81,7 +81,7 @@ Module factors "The factor who buys old bronze" {
     Change pick "Pick the strongbox's lock" from locked to open needing lockwork.
     Change unlock "Open the strongbox with its key" from locked to open needing ring_key.
   }
-  Item leaf "a leaf of the Exchange's day-book" is ring_leaf in strongbox.
+  Item leaf is ring_leaf in strongbox.
   Topic factor_answers with factor "Ask {factor} whom the Exchange answers to" when not pressed(factor) once {
     Says "'To its weights,' says {factor}, and there is not a flicker. 'A founder pays for old bronze. A carter carries it. A man on the coast who sells it on is a customer, and I don't ask my customers their business.' She looks at the stair behind her chair, and then, deliberately, at nothing at all.".
   }

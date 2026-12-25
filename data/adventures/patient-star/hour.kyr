@@ -114,15 +114,15 @@ Module season "The Patient Star" {
     Holds.
     State standing "A stand of stillglass plates stands beside the chair: the Long Hour, and on top, a single palm-sized plate.".
   }
-  Item seal "Amaru's seal" is amaru_seal in seal_stand owned by amaru.
-  Item long_hour "the Long Hour" is long_hour_plates in seal_stand owned by amaru.
+  Item seal is amaru_seal in seal_stand owned by amaru.
+  Item long_hour is long_hour_plates in seal_stand owned by amaru.
   Thing niche "a sealed niche behind the chair" at last_hour {
     Holds.
     State sealed closed "A niche is sealed into the wall behind the chair with red clay, and stamped.".
     State opened "The sealed niche behind the chair stands open.".
     Change break_niche "Break the clay seal on the niche" from sealed to opened needing digging.
   }
-  Item seed_jar "a jar of royal seed barley" is royal_seed in niche owned by amaru.
+  Item seed_jar is royal_seed in niche owned by amaru.
   Discovery long_hour_read "The Long Hour, read: about five thousand syllables of the Voice, in order. Laid as the citadel was built, one course to a syllable, they are a plan of the Undersun's Seridane Reach.".
   Thing reading_stand "the Long Hour on its stand" at last_hour is scenery {
     State shelved "The plates of the Long Hour are racked in order, and a stylus hangs on a cord beside them.".

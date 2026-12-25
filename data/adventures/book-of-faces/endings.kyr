@@ -1,9 +1,9 @@
 Module ombra "The Book of Faces" {
   // The Concord's offer: the last act. A face, or the road home with the Concord's thanks.
   Kind white_domino_kind "the Warrant's white domino" is gear worth 0 weighing 0 granting insight described "A plain white half-mask of the kind a Registrar wears, with the bare oval of the Concord stamped on the inside of the brow, and no name on it anywhere. A Fitter has cut it to your face from a cast you never sat for, and it fits like a thing you were born holding. By day in Ombra it is answered as a person. It gives away nothing at all, which is its whole use.".
-  Item white_domino "the Warrant's white domino" is white_domino_kind at offstage.
+  Item white_domino is white_domino_kind at offstage.
   Kind countersigned_warrant_kind "the Stranger's Warrant, countersigned" is gear worth 0 weighing 0 granting persuasion described "The grey slip you were given on the first morning, with a second oval stamped over the first in the Chaplain's violet and a line in a small round hand: THE CONCORD THANKS THE BARE, AND DOES NOT ASK THEM TO STAY. Anywhere the Concord's name is known, it is a passport; and anywhere it is not, a very well-bred piece of paper.".
-  Item countersigned_warrant "the Stranger's Warrant, countersigned" is countersigned_warrant_kind at offstage.
+  Item countersigned_warrant is countersigned_warrant_kind at offstage.
   Action accept_face(actor: group, who: member, site: place) "Accept the face the Concord offers, and let {who} wear it" at urn_hall {
     Requires drawingHeld(actor) and warrantHeld(actor) and not faceTaken(actor) and not faceDeclined(actor) and awake(who) and memberOf(who, actor).
     Time 5.

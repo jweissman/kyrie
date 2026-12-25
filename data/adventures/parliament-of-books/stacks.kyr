@@ -102,7 +102,7 @@ Module calamy "A Parliament of Books" {
   Observe cyclopaedia_scene at hex_cyclopaedia when true "Every shelf holds THE CYCLOPAEDIA OF YS in blue cloth, volume after volume, round the walls and up the shaft. The forty-sixth lies open on the reading-shelf.".
   Discovery ys_read "The Cyclopaedia of Ys describes a country that does not exist and means the world to agree with it. Things of Ys turn up in the Stacks.".
   Observe cyclopaedia_read at hex_cyclopaedia of cyclopaedia as reading when tried(cyclopaedia, looking) "YS, PHILOSOPHY OF (cont.). The schools of Ys hold the past to be written after the present, as a commentary after its text; and an Ysian compass points to the last place its owner lied, so that mariners of Ys navigate by confession. Its encyclopedists mean the world to resemble them, and report encouraging progress. In the fold, in brown ink: Not the Author. A lesser hand. T.H." teaches ys_read.
-  Item ys_compass "an Ysian compass" is compass_kind at hex_cyclopaedia hidden until ys_read.
+  Item ys_compass is compass_kind at hex_cyclopaedia hidden until ys_read.
   Observe compass_found at hex_cyclopaedia when knows(party, ys_read) and at(ys_compass, hex_cyclopaedia) "Beside the open volume, where the shelf was bare, lies a brass compass in black wood. Its needle swings, slowly, toward you.".
   // ── The Hexagon of Chronologies: the true histories of the Library. ──
   Observe chronicles_scene at hex_chronicles when true "Every book here is a history of the Library, and no two agree; the shelves are labelled by the year each says it began, one only with a question mark. Three lie open on the reading-shelf, mid-comparison.".

@@ -53,7 +53,7 @@ Module pellam "The Liberty of the Ice" {
   Initially Assert state(river_bar, barred).
   Discovery beam_read "On a beam of the bondhouse loft, cut deep with a nail, among years of names: D. COBB SWALE HEAD. And under it, newer, cut by the same hand, deeper: GALLOWMOOR LEAD. THEY DONT COME BACK. I DID." { Found by searching bond_loft. }
   Kind bondbook_kind "Kemble's bond book" is gear worth 0 weighing 1 described "A thin book in Kemble's hand: this Fair's hirings, name, age and token, each with a little drawn hand beside it for shaken, and on the last page in pencil, not in Kemble's hand but in Harker's: All to Ossett's agent at the thaw. Gallowmoor.".
-  Item bondbook "Kemble's bond book" is bondbook_kind at bond_floor owned by harker.
+  Item bondbook is bondbook_kind at bond_floor owned by harker.
   Action read_bondbook(actor: group, reader: member, site: place) "Read Kemble's bond book" {
     Requires able(actor) and at(actor, site) and memberOf(reader, actor) and (ownedItem(bondbook, reader) or reaches(actor, bondbook)) and not benighted(actor) and not knows(actor, bondbook_read).
     Time 1.

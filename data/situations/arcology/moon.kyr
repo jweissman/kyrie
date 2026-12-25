@@ -30,7 +30,7 @@ Module arcology "The Numbered House" {
   }
 
   Kind copper_contact_kind "the copper contact" is gear worth 0 weighing 0 described "A short strip of copper with three spring-fingers, scraped bright at the tips. Its proportions look deliberate.".
-  Item copper_contact "the copper contact" is copper_contact_kind at landing.
+  Item copper_contact is copper_contact_kind at landing.
   Observe contact_marker at landing when true "A short copper strip lies in the grass under a fallen survey marker, its three spring-fingers worn but unbroken.".
 
   Topic hopper_contact with hopper "Give Neri the copper contact" when state(hopper, revealed) and holding(party, copper_contact_kind) and state(ship, waiting) once {

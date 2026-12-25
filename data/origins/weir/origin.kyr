@@ -11,7 +11,7 @@ Module origin "Your aunt's weir" {
   Entity lease: fact "The weir at {hamlet} is yours on the reeve's lease. Five coin is owed to the reeve of {town} at the quarter-day, a month off.".
   Kind lease_kind "Tegwen's lease" is document teaching lease worth 0 weighing 1 described "A strip of parchment, much folded, in the reeve's clerk's hand: the eel-weir at the second bend below the sea-gate, with its stakes, wattles and traps, to Tegwen and her heirs, at five coin the quarter. Under it, in your aunt's careful capitals: TO GO TO MY SISTER'S CHILD.".
   Kind eel_kind "a creel of eels" is treasure worth 3 weighing 4 described "A wicker creel, wet and heavy and moving.".
-  Item lease_scroll "Tegwen's lease" is lease_kind at hamletgreen.
+  Item lease_scroll is lease_kind at hamletgreen.
   Place weir "Tegwen's eel-weir" is room within hamlet at 2, 1.
   Passage weir_path "the path down to the weir" is passage between hamletgreen and weir.
   Person nest "Nest" at hamletgreen { Role "the eel-wife of {hamlet}, who was your aunt's neighbour". Pronouns she. Peaceable. Manner acerbic.
@@ -25,7 +25,7 @@ Module origin "Your aunt's weir" {
   Observe weir_scene at weir when not done(lift_trap) "A fence of stakes and wattle runs out across the channel in a long V, with a wicker trap at its point. The water through it is running the wrong way: in from the sea, not out.".
   Observe weir_lifted at weir when done(lift_trap) "The weir's trap is lifted and set again. The water through the wattles still runs the wrong way.".
   Initially Assert handed(lease_scroll, party).
-  Item creel "a creel of eels" is eel_kind at weir hidden until lifted_once.
+  Item creel is eel_kind at weir hidden until lifted_once.
   Entity lifted_once: fact "The weir's trap held a creel of eels this morning.".
   Action lift_trap "Lift the weir's trap" once at weir {
     Time 1 hours.

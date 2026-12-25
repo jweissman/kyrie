@@ -97,7 +97,7 @@ Module ombra "The Book of Faces" {
   }
   // Fifth: a thing carried, which asks neither wit nor skill: an errand the Hands cannot send their own on.
   Kind th_parcel_kind "Slee's parcel" is gear worth 0 weighing 1 described "A parcel in greasy sacking the size of two fists, tied with a bit of ribbon that has been tied and untied a great many times. It is heavy for its size, and it ticks, very faintly, as a clock does that has not been told it is not wanted.".
-  Item th_parcel "Slee's parcel" is th_parcel_kind at offstage.
+  Item th_parcel is th_parcel_kind at offstage.
   Topic th_slee_parcel with th_slee "Ask what the Hands would have you carry, in place of coin" when not masked(actor) and privateHours() and knows(actor, th_slee_terms) and not th_parcel_done(actor) and not carries(actor, th_parcel) and not th_slee_paid(actor) once {
     Says "'Carry.' He looks, for the first time, quite pleased. 'There is a parcel. It goes to the end of the Row quay, where a boy with one boot will take it. You do not open it and you do not ask. If the Watch stops you, it is an eel. I should hold it a little away from you.' He puts it on the crate between you. 'Four off the fee. And my good opinion, which is not for sale, so you may as well have it for nothing.'".
     On discuss { Give th_parcel to actor. }
@@ -305,8 +305,8 @@ Module ombra "The Book of Faces" {
   Kind th_proof_kind "the Menders' row and the Registrar's cast" is gear worth 0 weighing 8 described "A sailcloth sack, heavy as a child, full of faces: nineteen casts of the Menders' shelf with their year-chalks, and, wrapped in black wool, a girl's face with a lamp-trimmer's jaw. Together they say what the city has not been told for thirty-one years.".
   Kind th_keys_kind "the Offices' casts" is gear worth 0 weighing 6 described "A crate of four plaster faces on straw, each with a brass tag still tied to its brow: KEY. POUND. SERENE. WHITE. They are the faces the Offices are cut to this year, and the faces of the people who wear them; a Fitter with one of these and a week could cut a mask to fit anyone's, or anyone to fit a mask.".
   Kind th_owed_kind "Absalom Peck's cast, turned to the wall" is gear worth 0 weighing 2 described "A plaster face of a boy of sixteen with a broad forehead and a mouth ready to laugh, the plate under it reading A. PECK, and under that, in a heavy chalk, SERENE, and under that a line in a harder hand: NAMED.".
-  Item th_proof "the Menders' row and the Registrar's cast" is th_proof_kind at offstage.
-  Item th_keys "the Offices' casts" is th_keys_kind at offstage.
+  Item th_proof is th_proof_kind at offstage.
+  Item th_keys is th_keys_kind at offstage.
   Item th_owed_cast "Absalom Peck's cast" is th_owed_kind at offstage.
   Relation th_took_proof(group). Relation th_took_keys(group). Relation th_took_owed(group). Relation th_took_own(group). Relation th_took_any(group).
   Relation th_blanks(group). Measure th_taken_day(group).

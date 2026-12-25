@@ -5,7 +5,7 @@ Module pentrice "Gosse's Company" {
   Relation bookCome(place).
   Kind parcel_kind "a parcel in oilcloth" is gear worth 0 weighing 1
     described "A flat heavy parcel done up in oilcloth and good paper and tied with tape, addressed in a small upright hand: FOR THE FOOL OF THE WHEEL, THE NIGHT OF THE RIOT. TO BE CALLED FOR.".
-  Item parcel "a parcel in oilcloth" is parcel_kind at moon_yard hidden until parcel_freed.
+  Item parcel is parcel_kind at moon_yard hidden until parcel_freed.
   Discovery parcel_freed "Dick Merriman has let the parcel go.".
   Initially Assert lends(merriman, parcel, party).
   Topic merriman_parcel with merriman "Ask Merriman whether anything has been left for Gosse's Company" when not bookCome(pentrice) and not knows(actor, parcel_freed) once {

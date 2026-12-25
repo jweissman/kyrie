@@ -68,7 +68,7 @@ Module season "The Patient Star" {
   Observe tombs_learn at lower_niches when not benighted(party) and not knows(party, tombs_read) "The names run in birth order along the cliff, and each has its month's syllable cut beside it." teaches tombs_read.
   Kind angle_books_kind "Lirem's angle-books" is treasure worth 500 weighing 6
     described "Twelve slate tablets of light geometry: the depth of the Late Sun against the angle of the light at every lamp-chamber, channel and point of the plateau. Also a manual for bridging.".
-  Item angle_books "Lirem's angle-books" is angle_books_kind at niche_211.
+  Item angle_books is angle_books_kind at niche_211.
   Entity fourth_dane: scenery "the fourth Dane's reign".
   Relation reanchored(entity).
   Discovery dane_name "The fourth Dane's name, taken by touch from his own keystone in the Quarried Gallery.".

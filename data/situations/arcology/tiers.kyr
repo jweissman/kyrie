@@ -19,7 +19,7 @@ Module arcology "The Numbered House" {
   Observe dwelling_slate at dwelling as sign when true "The slate under the table's leg is written over: a column of figures, the sums done twice and the difference between the two struck out. Someone was checking the count of something, and the answer they were checking against is cut into the sill: it is the same sum.".
   Item dwelling_oil "a jar of lamp-oil" is lamp_oil at dwelling hidden until dwelling_cupboard.
   Discovery dwelling_cupboard "A cupboard by the hearth has an oil-jar in it, sealed with wax." { Found by searching dwelling "Behind the shutter of the cupboard by the hearth, a jar of lamp-oil, sealed with wax, still full.". }
-  Item dwelling_board "a child's counting-board" is counting_board at dwelling.
+  Item dwelling_board is counting_board at dwelling.
   Kind counting_board "a child's counting-board" is treasure worth 6 weighing 1 described "A wooden frame strung with beads on wires, three rows to a side. The beads are worn smooth where thumbs went, and a row of notches along the frame counts up in sevens, which is no count the Empire used.".
 
   // --- the Hanging Garden --------------------------------------------------------------------------------------

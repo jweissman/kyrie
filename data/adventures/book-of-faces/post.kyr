@@ -622,9 +622,9 @@ Module ombra "The Book of Faces" {
   Kind ps_roke_kind "a letter to Aveline Roke" is gear worth 0 weighing 0 described "A letter in a sailor's square hand, sealed with a ferryman's thumb, directed to the third door on the Post-lodgings stair and gone through the Office with only 'the Wet Post' on it.".
   Kind ps_wick_kind "a letter to Teodor Wick" is gear worth 0 weighing 0 described "A chandler's letter on tallow-stained paper, in a hand that shook, directed to a baker of the Wet Post and never delivered, because the baker had asked the post to take nothing from that shop.".
   Kind ps_brandt_kind "a letter to Lucia Brandt" is gear worth 0 weighing 0 described "A letter on good paper, heavily blotted, in a hand pressed so hard that it has come through on the back. It is directed to the first door on the Post-lodgings stair.".
-  Item ps_letter_roke "a letter to Aveline Roke" is ps_roke_kind at offstage.
-  Item ps_letter_wick "a letter to Teodor Wick" is ps_wick_kind at offstage.
-  Item ps_letter_brandt "a letter to Lucia Brandt" is ps_brandt_kind at offstage.
+  Item ps_letter_roke is ps_roke_kind at offstage.
+  Item ps_letter_wick is ps_wick_kind at offstage.
+  Item ps_letter_brandt is ps_brandt_kind at offstage.
   Relation ps_mabel_confided(group). Relation ps_mabel_shown(group). Relation ps_mabel_stopped(group). Relation ps_mabel_kept(group). Relation ps_mabel_redeems(group).
   Relation ps_mabel_warranted(group). Relation ps_told_dunnage(group). Relation ps_dunnage_favour(group).
   Relation ps_roke_delivered(group). Relation ps_wick_delivered(group). Relation ps_brandt_delivered(group). Relation ps_brandt_withheld(group). Relation ps_hal_named(group).
@@ -773,7 +773,7 @@ Module ombra "The Book of Faces" {
   // the trade has been worked beside), guessed, or Named; handed the parcel by day in the street, or by night on her
   // own stair; and the parcel is burnt with the Nobodies at noon on the ninth if nobody takes it.
   Kind ps_parcel_kind "a brown-paper parcel" is gear worth 0 weighing 1 described "A parcel in brown paper tied with kitchen string, soft in the middle, smelling of cedar. The direction is in block capitals: TO WHOEVER WORE THE COCKLE AT THE FIFTH BELL ON MICHAELMAS EVE, AT THE BAKEHOUSE ON THE WET POST. It has been dusted.".
-  Item ps_parcel "a brown-paper parcel" is ps_parcel_kind at offstage.
+  Item ps_parcel is ps_parcel_kind at offstage.
   Discovery ps_note_text "The parcel holds a wedding-dress of cream wool, cut short in the hem to keep out of the flour, and a note: from a sailor, who met a Cockle at the bakehouse at the fifth bell on Michaelmas Eve, bought bread, was promised she would wait, and has not been able to come back; he says to burn it if she has married, and to find him at the ferry-stairs at Valmere if she has not.".
   Discovery ps_clue_left "The Cockle at the bakehouse counter on Michaelmas Eve gave the sailor his change with her left hand.".
   Discovery ps_clue_blue "The Cockle's mask-string had broken, and was mended with a blue thread.".
@@ -872,7 +872,7 @@ Module ombra "The Book of Faces" {
   // In "Nobody's own" are the letters of the poor of the Drip, addressed To Nobody at the Kitchen, which the Rule has never
   // let be delivered because Nobody is not a person. The company may carry them to the one place they were meant for.
   Kind ps_thanks_kind "a bundle of thanks" is gear worth 0 weighing 1 described "A hundred and some letters tied in tens with string, in the careful hands of the poor of the Drip, each directed To Nobody, at the Kitchen. They say thank you for soup, for boots, for a night's bed, for a name not asked. They smell of eel and woodsmoke.".
-  Item ps_thanks "a bundle of thanks" is ps_thanks_kind at offstage.
+  Item ps_thanks is ps_thanks_kind at offstage.
   Relation ps_thanks_taken(group). Relation ps_thanks_delivered(group).
   // ── Milestones ────────────────────────────────────────────────────────────────────────────────────────────────────
   Milestone ps_m_rhyme "learned the Office's rhyme" worth 25 when knows(party, ps_filing).

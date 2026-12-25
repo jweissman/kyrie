@@ -4,7 +4,7 @@ Module ombra "The Book of Faces" {
   // Bare to see what no mask may see. Sergeant Vail of the Masked Watch has it in her glove. She meets the Bare in
   // Strangers' Square on the first morning, and from the first sentence she will not say her own name.
   Kind warrant_kind "the Stranger's Warrant" is gear worth 0 weighing 0 described "A strip of grey paper with a bare oval stamped on it in white wax, and under the oval, in a clerk's round hand, the seventy-first article of the Concord: THE CONCORD MAY HIRE A STRANGER TO LOOK. It does not say what the stranger is to say.".
-  Item warrant_paper "the Stranger's Warrant" is warrant_kind at offstage.
+  Item warrant_paper is warrant_kind at offstage.
   Discovery warrant_terms "The Stranger's Warrant lets a Bare look at what no mask may: a masked body, a sealed room, a face under a mask. It does not make anyone speak, and it is suspended when the Watch's patience (three marks of heat) runs out.".
   Discovery vail_name "The sergeant of the Masked Watch who hired you is Ottoline Vail.".
   Relation warrantRefused(group).

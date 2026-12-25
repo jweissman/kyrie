@@ -186,9 +186,9 @@ Module silent_lord "The silent lord" {
   Kind remission_kind "a remission in the lord's hand" is document described "A paper, sealed with the keep's tower and star, in the lord's own writing: the lord remits the levy of men to the towns of his march this year, 'on account of the winter', and asks the king's indulgence.".
   Kind order_kind "a pay-order in the lord's hand" is document described "A paper, sealed with the keep's tower and star, in the lord's own writing: the steward is to pay the garrison its arrears from the strongbox, forthwith.".
   Kind keep_writ_kind "a writ against the bailiff" is document described "A paper in the castellan's name, sealed with the keep's tower and star: no dues are asked of any hearth in the march for the keeping of any road, and any who collect them in the keep's name do so against its law.".
-  Item will_item "the lord's will" is will_kind in muniment_press.
-  Item spring_item "the court's letter of spring" is spring_kind in muniment_press.
-  Item vault_die "a bronze die" is die_kind at vault.
+  Item will_item is will_kind in muniment_press.
+  Item spring_item is spring_kind in muniment_press.
+  Item vault_die is die_kind at vault.
   Thing muniment_press "the muniment press" at chancery {
     Holds.
     State locked closed "A press of black oak bound in iron stands against the wall, its double doors shut with a lock the size of a book.".

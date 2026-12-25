@@ -57,7 +57,7 @@ Module bound_howe "The Bound Howe" {
   }
   Kind howe_letter_kind "the patron's letter" is document teaching reeve_double described "A single sheet in a clerk's hand, closed with a seal. It binds the Lantern Company to bring the king's torc to the patron by midwinter, on pain of the forfeit of the company's bond, and it is sealed with the shire-reeve's own mark.".
   Discovery reeve_double "The shire-reeve has hired two companies for one howe, and told his clerk of one.".
-  Item patron_letter "the patron's letter" is howe_letter_kind nowhere.
+  Item patron_letter is howe_letter_kind nowhere.
   Action rob_strongbox(actor: group, site: place) "Pick the lock of the captain's strongbox" {
     Requires able(actor) and at(actor, site) and at(actor, rival_camp) and state(rival_chest, locked) and capable(actor, lockwork).
     Resolve check(actor, lockwork, dc_fair).

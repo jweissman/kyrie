@@ -11,13 +11,13 @@ Module pellam "The Liberty of the Ice" {
   Relation invited(group).
   // ── The props ─────────────────────────────────────────────────────────────────────────────────────────────────────
   Kind hawsfold_tally_kind "a printed tally of the Hawsfold flock" is gear worth 0 weighing 0 described "A tally of two hundred fell ewes at Hawsfold under Swale Fell, by age and mark, printed on the ice by Noll Brisket in a border of very small sheep.".
-  Item tally "a printed tally of the Hawsfold flock" is hawsfold_tally_kind at limbo.
+  Item tally is hawsfold_tally_kind at limbo.
   Relation tallyOrdered(group). Relation tallyGood(place).
   Relation ruleTried(group).
   Kind wool_kind "a tuft of fell wool" is gear worth 0 weighing 0 described "A greasy grey tuft of fell wool, coarse and springy, smelling of sheep and peat-smoke.".
-  Item fell_wool "a tuft of fell wool" is wool_kind at limbo.
+  Item fell_wool is wool_kind at limbo.
   // There is also wool in the bondhouse, Harker's own; it would do as well.
-  Item bond_wool "a tuft of fell wool" is wool_kind at bond_floor.
+  Item bond_wool is wool_kind at bond_floor.
   Relation abelInOnIt(group). Relation abelDiverted(group). Relation abelMetHarker(group). Relation flockReal(group).
   Relation abelSold(group). Relation abelWool(group).
   Initially Assert tattles(abel).

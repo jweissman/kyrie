@@ -59,8 +59,8 @@ Module hume "Half the Hive" {
     Says "Her whole face changes when you say you've stood under it, as if you had brought her news of someone she loved. 'The handprints,' she says. 'Are they still there? My gran told me about the handprints.' She gives you two cakes of wax instead of one, and then looks at the second as if she does not know how it got into your hand, and lets you keep it.".
     On discuss { Assert reported(actor, far_brow). Give cake_far to actor. Give cake_far2 to actor. }
   }
-  Item cake_gallow "a cake of Brow wax" is wax_cake at limbo. Item cake_dell "a cake of Brow wax" is wax_cake at limbo. Item cake_lark "a cake of Brow wax" is wax_cake at limbo.
-  Item cake_far "a cake of Brow wax" is wax_cake at limbo. Item cake_far2 "a cake of Brow wax" is wax_cake at limbo.
+  Item cake_gallow is wax_cake at limbo. Item cake_dell is wax_cake at limbo. Item cake_lark is wax_cake at limbo.
+  Item cake_far is wax_cake at limbo. Item cake_far2 is wax_cake at limbo.
   Discovery merrit_aunt "Hannet Coke's aunt, Merrit Coke, went with the seventh Leaving to the Gallowtree eighty-one years ago.".
   // The company's dance.
   Relation partyDances(place).

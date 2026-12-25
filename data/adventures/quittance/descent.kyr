@@ -11,7 +11,7 @@ Module quittance "Quittance" {
   // ── What the company carries out of it ──────────────────────────────────────────────────────────────────
   Item ds_key "the Exchange cellar key" is cellar_key at nowhere.
   Kind ds_cuffs "an auditor's cuffs of heat-glass" is treasure worth 3 weighing 0 described "Two cuffs of smoky glass, still warm, such as the glass clerks wear against their own heat. Worn, they keep the worst of a gallery off the wrist and the blood.".
-  Item ds_cuffs_item "an auditor's cuffs of heat-glass" is ds_cuffs at nowhere.
+  Item ds_cuffs_item is ds_cuffs at nowhere.
   // ── The Slate ───────────────────────────────────────────────────────────────────────────────────────────
   Discovery ds_claim "The Slate carries an old claim, in no one's hand and with no date, on the cellars of the Old Exchange: an account unpaid, claimant 'the occupier'.".
   Observe ds_slate_claim at slip_room when true "At the bottom of CLAIMS OPEN, below a rust-coloured stain that has been wiped many times, a line has been chalked so long that the chalk has become part of the slate: EXCHANGE CELLARS. AN ACCOUNT, UNPAID. CLAIMANT: THE OCCUPIER. REWARD: TO BE AGREED." teaches ds_claim.

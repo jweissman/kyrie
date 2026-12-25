@@ -39,7 +39,7 @@ Module wrayford "The Third Night" {
   Discovery abbess_terms "The Abbess holds that whatever of Wrayford's dead reaches the Liberty is the Liberty's to bury. She will not fetch the three across the city's bridge herself, since to do so would admit the bridge is the city's; but she will claim them, in writing, for someone she has cause to trust, so that they cross as the Liberty's tithe.".
   Kind claim_kind "the Abbess's letter" is gear worth 0 weighing 0
     described "A folded sheet sealed in green wax with the Liberty's seal: THE LIBERTY OF SAINT WADE CLAIMS ITS DEAD, WAT PARDOE, DUNSTAN FENNER AND JOSS WILDER, TO BE BURIED IN WADE'S ACRE AS IT HAS ALWAYS BURIED WRAYFORD, AND THEY ARE TO CROSS AS THE LIBERTY'S TITHE. I. CRANE, ABBESS.".
-  Item claim_letter "the Abbess's letter" is claim_kind at limbo.
+  Item claim_letter is claim_kind at limbo.
   Action ask_claim(actor: group, recipient: member, site: place) "Ask the Abbess to put her claim to the dead in writing" at abbess_court before abbess {
     Requires knows(actor, abbess_terms) and abbessRegard(abbess) >= 1 and not abbessClaims(abbess) and memberOf(recipient, actor).
     Time 1.

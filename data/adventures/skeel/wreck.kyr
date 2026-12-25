@@ -84,7 +84,7 @@ Module skeel "Fair Weather" {
   // The mailbag: the drowned's letters, which nobody in Skeel will pay a farthing for.
   Kind mailbag_kind "the Constancy's mailbag" is gear worth 0 weighing 4
     described "A canvas bag with a brass lock, sodden and salt-white, stencilled FERRAR'S PACKET: MAILS. Inside, letters going north and south, some swollen to pulp and some still legible.".
-  Item mailbag "the Constancy's mailbag" is mailbag_kind at wreck_house owned by hender.
+  Item mailbag is mailbag_kind at wreck_house owned by hender.
   Topic ask_mailbag with hender "Ask Hender Brask for the Constancy's mailbag, for the families of the drowned" when true once only {
     Says "He looks at the bag on its hook. 'The mails are not wreck,' he says, almost to himself. 'The charter does not reach to letters. They are nobody's.' He gets up and takes it down and holds it a moment. 'I read them, you know. Everybody's letters, all my life, for those who can't. I have not opened this one.' He holds it out. 'Take it. Do what is right with them. I find I cannot.'".
     On discuss { Assert lends(hender, mailbag, actor). Give mailbag to actor. Assert mailbagGiven(hender). }
@@ -133,7 +133,7 @@ Module skeel "Fair Weather" {
   }
   Relation chestBought(group).
   Relation jagoHasCrate(group). Relation cawseHasChest(group).
-  Item wine_cask "a cask of southern wine" is wine_cask_kind at limbo.
+  Item wine_cask is wine_cask_kind at limbo.
   Kind specs_kind "a pair of spectacles in a tin case" is gear worth 1 weighing 0
     described "Steel-rimmed spectacles with round lenses, ground in the south, in a tin case lined with green baize. A label inside the lid in a careful hand: FOR THE OLD. NO. 6, STRONG.".
   Item spectacles "a pair of spectacles" is specs_kind at limbo.

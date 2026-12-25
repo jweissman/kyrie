@@ -213,7 +213,7 @@ Module ombra "The Book of Faces" {
   }
   // ── 5. The Yielding: Aldous Wend ──────────────────────────────────────────────────────────────────────────────────
   Kind wr_wend_blade_kind "the Wend sword" is gear worth 30 weighing 3 granting brawn described "A long plain sword in a greased scabbard, in the Guild's iron, with a hand-grip worn to the shape of a hand no longer quite strong enough for it. On the pommel, scratched in with a nail, nine small marks in a row, and a tenth begun.".
-  Item wr_wend_blade "the Wend sword" is wr_wend_blade_kind at offstage.
+  Item wr_wend_blade is wr_wend_blade_kind at offstage.
   Person wr_wend "Aldous Wend" at wr_l5 {
     Role "who was champion of the Stair for twenty-two years, on the bench of the fifth landing". Ancestry human. Calling warrior. Level 1. Peaceable. Pronouns he. Manner stoic.
     State holding blocking "An old man on the bench of the fifth landing has laid a long thing in a cloth across his knees, and has not made any move to stand, and neither, by the look of it, will the flight.".
@@ -436,7 +436,7 @@ Module ombra "The Book of Faces" {
   Rule wr_reeve_lets_blood when wr_blooded(party) and wr_height(party) >= 8 and at(party, wr_l9) and not reeve_lets(party) { Assert reeve_lets(party). }
   Rule wr_reeve_lets_plain when wr_asked(party) and not wr_sworn(party) and not reeve_lets(party) { Assert reeve_lets(party). }
   Kind wr_seconds_blade_kind "a Second's blade" is gear worth 40 weighing 3 granting brawn described "A plain grey sword with a ring for a pommel, and the Guild's mark cut into the ricasso: a hand, open, held up. It has no name, which is the point. A Second signs his blows; the blade does not have to.".
-  Item wr_seconds_blade "a Second's blade" is wr_seconds_blade_kind at offstage.
+  Item wr_seconds_blade is wr_seconds_blade_kind at offstage.
   // What the oath leaves with a company: the Guild's own creed, said at the head of the Stair, the standing invitation
   // into the Guild's yard (its infirmary, its practice ring) and, once, an hour's drill with the Captain.
   Relation wr_drilled(group).

@@ -6,9 +6,9 @@ Module calamy "A Parliament of Books" {
   Observe ridge_close at reed_heart of ridge when tried(ridge, looking) and not capable(party, lore) "The letters are cut deep and still sharp after nine hundred years under the mud, square and flat-topped, nothing like Calamy's. You cannot read a word." teaches drowned_ridge.
   Observe ridge_lore at reed_heart of ridge when tried(ridge, looking) and capable(party, lore) "The square flat-topped letters are the old courier script of the road that came to the Hithe from an empire whose name Calamy has forgotten. You make out the house of the posts, and a word that is ford, or crossing, or the place where one thing becomes another." teaches drowned_ridge.
   // At dead low water the heart of the reeds can be cut, and the calamus dug.
-  Item reed_cut "an armful of reed-heart" is reed_heart_kind at reed_heart hidden until reed_known.
+  Item reed_cut is reed_heart_kind at reed_heart hidden until reed_known.
   Discovery reed_known "Reed-heart for Calam-ink is the white pith of the big reeds in the heart of the Calamies, cut at dead low water.".
-  Item calamus_dug "a calamus root" is calamus_kind at reed_heart hidden until calamus_known.
+  Item calamus_dug is calamus_kind at reed_heart hidden until calamus_known.
   Discovery calamus_known "Calamus, the reed the city is named for, grows in the heart of the Calamies.".
   Observe reed_learned at reed_heart when deadLow() "The tide is at the very bottom. The channel has drained, and the reeds stand out of dry black mud, white hearts showing." teaches reed_known.
   Observe calamus_learned at reed_heart when true "At the mud's edge the sword-leaved plants show knobbed brown roots: calamus, sweet rush, whose woodcut opens every herbal in Calamy." teaches calamus_known.

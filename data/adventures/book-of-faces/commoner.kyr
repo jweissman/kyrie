@@ -29,9 +29,9 @@ Module ombra "The Book of Faces" {
   Kind cm_hook_kind "the Gull's boat-hook" is gear worth 6 weighing 3 granting wayfinding described "A boat-hook of ash with a brass sleeve, its pole polished by a hundred hands, a gull's eye cut into the butt-end: the sign that the Ferrymen's Guild has said of a person that they know the Cuff.".
   Kind cm_snuffer_kind "the Owl's snuffer-pole" is gear worth 6 weighing 3 granting climbing described "A long pole of ash with a brass cup and a brass hook at one end, and a round-eyed owl burned into the butt. The Owls give it to those they have decided to trust with the lamps of a street.".
   Kind cm_scale_kind "Crumb's brass scale" is gear worth 8 weighing 2 granting insight described "A small brass balance with a pan of each, worn smooth with use. It has been used to weigh tallow and thread and ship's rope for forty years, and gives you, when you pick it up, a feeling of knowing about how much things weigh, and what people will tell you they weigh.".
-  Item cm_hook "the Gull's boat-hook" is cm_hook_kind at offstage.
-  Item cm_snuffer "the Owl's snuffer-pole" is cm_snuffer_kind at offstage.
-  Item cm_scale "Crumb's brass scale" is cm_scale_kind at offstage.
+  Item cm_hook is cm_hook_kind at offstage.
+  Item cm_snuffer is cm_snuffer_kind at offstage.
+  Item cm_scale is cm_scale_kind at offstage.
   Relation cm_counted(cm_trade).
   Topic cm_crumb_cold with cm_crumb "Speak to the chandler" when not masked(actor) and publicHours() {
     Says "'Bare,' says Mistress Crumb, to the candle she is holding, and weighs it in her palm. 'Candles are three the pound. Not to the dry. The dry may look at the candle and think of it.'".

@@ -22,7 +22,7 @@ Module quittance "Quittance" {
   Observe an_terrace_grave at an_terrace when true "A pressed bunch of rosemary lies on the stone with no plate. It is not the season for rosemary. Somebody keeps it here, and somebody changes it." teaches an_cray_mother.
   // ── Things that pass ────────────────────────────────────────────────────────────────────────────────────
   Kind an_policy_k "the Oakes policy" is treasure worth 0 weighing 0 described "A sheet gone the colour of weak tea, in a round clerk's hand that wastes no word and grudges none. The Sovereign's sun is at the head. The sum is to be paid 'to Jessamy Oakes, widow, and to no other, so long as Jessamy Oakes shall be living in her name; and the Mutual shall not ask of her what the poor are not asked, which is proof'.".
-  Item an_policy "the Oakes policy" is an_policy_k at nowhere.
+  Item an_policy is an_policy_k at nowhere.
   Kind an_register_k "the sexton's register of the unclaimed" is treasure worth 0 weighing 0 described "A narrow book of ruled paper, ninety-four years of Wragg's predecessors and Wragg, the names of the dead below the catacomb stair who were never called for. Each has a year, and a line left blank for the day somebody comes.".
   Item an_register "the sexton's register" is an_register_k at nowhere.
   Kind an_key_k "the Oakes vault key" like cell_key described "A small brass key on a black ribbon, worn smooth by women's thumbs. It is for the Oakes vault, and the vault is under the catacomb stair.".

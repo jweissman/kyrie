@@ -37,7 +37,7 @@ Module larum "The Quiet in the Sky" {
   }
   Discovery bell_heard "Larum chapel rings the Mending Bell at dusk, when the noise from the Pass stops for the day; nobody remembers why. Since the quiet the parson rings it anyway.".
   // The ballad of Halvard Eld.
-  Item ballad "the Ballad of Halvard Eld" is halvard_ballad_kind at limbo.
+  Item ballad is halvard_ballad_kind at limbo.
   Action read_ballad(actor: group, site: place) "Read the Ballad of Halvard Eld" {
     Requires able(actor) and company(actor) and at(actor, site) and holding(actor, halvard_ballad_kind) and not knows(actor, ballad_read).
     Time 1.
@@ -60,7 +60,7 @@ Module larum "The Quiet in the Sky" {
     On discuss { Give mother_crock to actor. Assert crockGiven(nance). Assert knows(actor, mother_alive). }
   }
   Relation crockGiven(group).
-  Item mother_crock "a little crock of Nance's Mother" is mother_kind at limbo.
+  Item mother_crock is mother_kind at limbo.
   // Carried against the skin, it lives through the White; carried in a pack, it dies.
   Relation nursed(group). Relation motherDied(place).
   Action nurse_mother(actor: group, site: place) "Put the crock of the Mother inside your shirt, against your skin" {

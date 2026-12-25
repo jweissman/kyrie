@@ -14,8 +14,8 @@ Module hume "Half the Hive" {
     Otherwise "Thirty feet up a peg turns under your foot, old and rotten, and the trunk goes past you, and the ground comes up.".
   }
   Measure combsCut(place). Relation combHanded(entity).
-  Item wild_a "a slab of wild comb" is wild_comb at limbo. Item wild_b "a slab of wild comb" is wild_comb at limbo. Item wild_c "a slab of wild comb" is wild_comb at limbo.
-  Item wild_d "a slab of wild comb" is wild_comb at limbo. Item wild_e "a slab of wild comb" is wild_comb at limbo. Item wild_f "a slab of wild comb" is wild_comb at limbo.
+  Item wild_a is wild_comb at limbo. Item wild_b is wild_comb at limbo. Item wild_c is wild_comb at limbo.
+  Item wild_d is wild_comb at limbo. Item wild_e is wild_comb at limbo. Item wild_f is wild_comb at limbo.
   Rule comb_a when combsCut(honey_oak) >= 1 and not combHanded(wild_a) { Assert combHanded(wild_a). Give wild_a to party. }
   Rule comb_b when combsCut(honey_oak) >= 2 and not combHanded(wild_b) { Assert combHanded(wild_b). Give wild_b to party. }
   Rule comb_c when combsCut(honey_oak) >= 3 and not combHanded(wild_c) { Assert combHanded(wild_c). Give wild_c to party. }

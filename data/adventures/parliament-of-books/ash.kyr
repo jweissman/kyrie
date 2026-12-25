@@ -135,7 +135,7 @@ Module calamy "A Parliament of Books" {
   }
   // ── The Lamp's flame. ──
   Discovery taper_given "Canon Abery has lit you a taper from the Lamp, the one fire the books consented to. The burned will not come near it.".
-  Item lamp_taper "a taper lit at the Lamp" is taper_kind at vestry hidden until taper_given.
+  Item lamp_taper is taper_kind at vestry hidden until taper_given.
   Topic canon_taper with abery "Ask Canon Abery for a light from the Lamp, to carry where the burned are" when (knows(actor, ash_rumour) or knows(actor, ash_known) or knows(actor, ash_lines) or knows(actor, pepper_verse) or burningSeen(actor)) once {
     Says "The Canon hears you out, an uneaten apple in her hand. 'The Lamp is the one fire every book agreed to.' She brings a taper from the nave in a tin guard and gives it as the sacrament. 'It won't go out in a wind. Bring it back lit; I account for every one.'".
     On discuss { Assert knows(actor, taper_given). }

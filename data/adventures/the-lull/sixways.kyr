@@ -64,8 +64,8 @@ Module lull "The Lull" {
   // ── Ruth Coll, herbwife ───────────────────────────────────────────────────────────────────────────────────────────
   Kind poppy_kind "a twist of poppy" is gear worth 3 weighing 0 described "Dried poppy-heads and a little wild lettuce in a twist of brown paper, with RUTH COLL — FOR PAIN — STEEP, DON'T BOIL written on it in a sharp hand.".
   Kind nightshade_kind "a phial of nightshade" is gear worth 4 weighing 0 described "A small corked phial of something dark, with a black thread tied round its neck, which is how Ruth Coll marks what she does not want mistaken for anything else.".
-  Item poppy "a twist of poppy" is poppy_kind at limbo.
-  Item nightshade "a phial of nightshade" is nightshade_kind at limbo.
+  Item poppy is poppy_kind at limbo.
+  Item nightshade is nightshade_kind at limbo.
   Topic ruth_lull with ruth "Ask Ruth Coll about physic in the Lull" when true once {
     Says "Ruth puts the pestle down, which is a sign of something. 'Physic I make out here and carry in, holds; it's made here, and I mean it. What they mix in there for sale, if anybody did, which they don't, would be weeds again by supper.' She wipes her hands. 'They don't buy physic. That's their custom, not their law; their law doesn't care. The old ones won't have anything bought across the Tump. Pride.' She picks the pestle back up. 'Tobias Lindsell came out to me once, years ago their time, for his wife. Stood just where you're standing, with the money in his fist. Went away without buying. Pride, or something worse.'".
     On discuss { Assert knows(actor, tobias_came_out). }

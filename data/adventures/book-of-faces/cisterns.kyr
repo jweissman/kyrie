@@ -112,7 +112,7 @@ Module ombra "The Book of Faces" {
   Relation ci_eel_fed(group).
   Rule ci_eel_gone when (dead(ci_eel) or routed(ci_eel)) and not ci_eel_fed(party) { Assert ci_eel_fed(party). }
   Kind ci_heads_kind "a bucket of fish-heads" is gear worth 0 weighing 1 described "A bucket of eel-pond heads, gone high, kept by the lamp-boys for the Warden's toll. It is the best thing in the cisterns to be carrying and the worst to be carrying near anyone.".
-  Item ci_heads "a bucket of fish-heads" is ci_heads_kind at lamp_boys_den hidden until ci_eel_toll.
+  Item ci_heads is ci_heads_kind at lamp_boys_den hidden until ci_eel_toll.
   Action ci_feed_eel "Throw the Warden her toll" at ci_eelrun {
     Description "Fish-heads from the lamp-boys' shelf, or a ration, thrown to the far side of the run.".
     Requires at(ci_eel, site) and able(ci_eel) and not tolerates(ci_eel, actor)

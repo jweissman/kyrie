@@ -2,10 +2,10 @@ Module larum "The Quiet in the Sky" {
   Query fordCleared() means not runnersStrike(cuddy) and testingNamed(field_country) and day(clock) >= testDay(clock).
   // ── Picking ───────────────────────────────────────────────────────────────────────────────────────────────────────
   // Heaven-iron for Master Ambler: what a day's picking turns up on the battle-line, and, under the Clear, the bronze.
-  Item crossbow_one "a crossbow of the last century" is crossbow_find at limbo.
-  Item mail_one "a shirt of rusted mail" is mail_find at limbo.
-  Item banner_one "a frozen banner" is banner_find at limbo.
-  Item bronze_one "a bronze blade from the bottom of the Clear" is bronze_find at limbo.
+  Item crossbow_one is crossbow_find at limbo.
+  Item mail_one is mail_find at limbo.
+  Item banner_one is banner_find at limbo.
+  Item bronze_one is bronze_find at limbo.
   Relation pickedSouth(group). Relation pickedFord(group). Relation pickedEast(group).
   Action pick_south "Pick over the southern Field for heaven-iron" at field_south {
     Requires not pickedSouth(actor) and at(crossbow_one, limbo).

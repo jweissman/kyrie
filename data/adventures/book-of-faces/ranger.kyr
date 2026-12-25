@@ -83,7 +83,7 @@ Module ombra "The Book of Faces" {
   // Heronry to carry. It may be taken, which is a theft from a bird that is not a person; or left, which costs the
   // company the charm, and which Mistress Withy notices.
   Kind rg_feather_kind "the old heron's feather" is gear worth 8 weighing 0 granting stealth described "A scapular feather of a white heron, as long as a forearm, quite perfect, with a spine like a bird's own bone. You are better at being still while you carry it, and a good deal more at being nobody.".
-  Item rg_feather "the old heron's feather" is rg_feather_kind at heron_pool hidden until rg_feather_seen.
+  Item rg_feather is rg_feather_kind at heron_pool hidden until rg_feather_seen.
   Discovery rg_feather_seen "When the old heron has stood in the pool, a long white feather lies on the water at the pool's rim.".
   Observe rg_feather_scene at heron_pool when state(heron, hr_standing) and not rg_feather_gone(party) "At the pool's rim, where the old heron has trodden the mud flat, one long white feather lies on the water, quite perfect, turning a little in the rain." teaches rg_feather_seen.
   Relation rg_feather_taken(group). Relation rg_feather_gone(group). Relation rg_feather_given(group).
@@ -92,7 +92,7 @@ Module ombra "The Book of Faces" {
     On discuss { Give rg_gift_feather to actor. Assert rg_feather_given(actor). }
   }
   Kind rg_gift_kind "a heron's feather, given" is gear worth 12 weighing 0 granting woodcraft described "A heron's scapular, cream at the barb with twenty-two years in Mistress Withy's tin, wrapped in oiled paper. It was given. It makes you better at reading what is not there to be read, and at waiting for it.".
-  Item rg_gift_feather "a heron's feather, given" is rg_gift_kind at offstage.
+  Item rg_gift_feather is rg_gift_kind at offstage.
   Topic rg_reed_taken with withy "Tell Mistress Withy about the feather you took" when rg_feather_taken(actor) and hr_decided(actor) once only {
     Says "Mistress Withy does not look at the feather. 'He'll not come to you, now,' she says, without anger. 'Not for a long while. He'd have given it you, if you'd waited. That's all.' She turns the bucket over. 'It's not a thing I'd say to a person twice.'".
   }

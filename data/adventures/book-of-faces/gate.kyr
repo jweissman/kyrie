@@ -7,9 +7,9 @@ Module ombra "The Book of Faces" {
   // read it. A bed needs a sheet, a sheet needs the Three Questions, and the Questions are procedure followed to its
   // end: the Hospice is the first place the company learns the city's manners by having them done to it.
   Kind gt_almanack_kind "the Almanack of Usages" is gear worth 0 weighing 0 described "One sheet, folded in eight, printed both sides in a type that has printed it for ninety years and is now mostly ink. FIRST USAGE: Between the Third Bell and the Ninth the city is masked, and answers the mask. A bare face is not impolite; it is not there. SECOND USAGE: A masked person who names another aloud is Named, and cried in every square by sundown with every debt he escaped. A Bare may name whom he likes. The Watch counts. THIRD USAGE: After the Ninth Bell the city is at home and bare, and knocks are received bare. A masked knock is a burglar. The Hospice keeps nine beds. It has never been known to keep eleven strangers, and it has never been known to be wrong. A Bare who outstays nine days is a Resident, and the Hospice has no beds for Residents.".
-  Item gt_almanack "the Almanack of Usages" is gt_almanack_kind at offstage.
+  Item gt_almanack is gt_almanack_kind at offstage.
   Kind gt_sheet_kind "a Hospice sheet" is gear worth 0 weighing 1 described "A grey linen sheet, stamped in blue with a number, and under the number the Hospice's single word. The number on yours is the cot under the window that has never been dry. It is, in the Hospice's view, a bed.".
-  Item gt_sheet_item "a Hospice sheet" is gt_sheet_kind at offstage.
+  Item gt_sheet_item is gt_sheet_kind at offstage.
   Relation gt_almanack_given(group). Relation gt_sheet(group). Relation gt_asked(group). Measure gt_tibb_retry(group). Relation gt_reason(group).
   Relation gt_q2_done(group). Relation gt_q3_done(group). Relation gt_kin_named(group). Relation gt_kin_none(group). Relation gt_summoned(group).
   Discovery gt_usages "The Hospice's Almanack of Usages: by day the city is masked and answers the mask; to name a masked person aloud is to be cried in every square; after the Ninth Bell the city is at home and bare, and a masked knock is a burglar.".
@@ -313,7 +313,7 @@ Module ombra "The Book of Faces" {
     Says "She is sitting up, in her hat, with her letter in her lap. 'At the Drawing, they tell me, the Chapel's door stands open, and one may stand on the steps.' She says it as a child says a place at table. 'I shall stand there. If you are there, and you see it, will you tell me what it was? I shall not be able to see for the heads.' She lies down again, carefully, with the hat on. 'Even if it is only the rain,' she says. 'I should like to know what it was.'".
   }
   Kind gt_lens_kind "a Lens of the Honest Eye" is gear worth 1 weighing 0 described "A disc of window-glass in a tin ring, on a loop of string. Through it everything is slightly larger and the rain is slightly closer. A label on the ring says, in an educated hand, GUARANTEED. Nothing in it says what.".
-  Item gt_lens "a Lens of the Honest Eye" is gt_lens_kind at offstage.
+  Item gt_lens is gt_lens_kind at offstage.
   Relation gt_lens_bought(group).
   Action gt_buy_lens(actor: group, site: place) "Buy a Lens of the Honest Eye from Mr Lorimer, two coin" with gt_quill {
     Requires not masked(actor) and not gt_lens_bought(actor) and quantity(actor, gold) >= 2.

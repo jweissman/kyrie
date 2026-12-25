@@ -32,7 +32,7 @@ Module ombry "When the Moths Are Late" {
   Observe lintel_turn near lintel when tried(lintel, looking) "Under each notch are two drawings. Above is the line the moths sang: a stroke that climbs, falls, or lies flat. Below is the line the Caller sang back, turned over like a cup. Climbs are answered by falls, and falls by climbs. Only the flat stroke has a flat answer, a little lower." teaches turn_known.
   Observe lintel_held near lintel when tried(lintel, looking) "The flat stroke is the one drawing not turned. Beside it, in a small hand: a hand held out, not shaken." teaches held_known.
   Kind harp_kind "the Caller's glass harp" is gear worth 0 weighing 3 described "A shallow bowl of thin green glass on a spindle, a groove worn round its rim by a wet finger. It is cracked from the edge to the middle.".
-  Item harp "the Caller's glass harp" is harp_kind at cottage_room {
+  Item harp is harp_kind at cottage_room {
     State cracked "The glass harp is cracked from rim to spindle. It gives a note, but not the right one.".
     State mended "The glass harp is mended with a seam of clear glass, and rings clean.".
   }

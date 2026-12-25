@@ -3,7 +3,7 @@ Module muster "The Long Muster's Road" {
   Relation yeastGiven(group). Relation yeastTaken(group). Relation edeVouched(group). Relation edePushed(group).
   // Octa Draycott: the bread. She sells you rations at a coin; she will not give you the yeast unless you will feed it.
   Kind yeast_pot "a pot of the Muster's yeast" is gear worth 0 weighing 1 described "A glazed pot with a cloth tied over it, warm to the hand. Twice a day it wants flour and water, and a place by a fire.".
-  Item yeast_item "a pot of the Muster's yeast" is yeast_pot at nowhere.
+  Item yeast_item is yeast_pot at nowhere.
   Topic octa_pot_yes with octa "Say that you will feed it, twice a day, by a fire" answering octa_pot when true {
     Says "'Then you'll build the fire at noon and dusk,' says Octa, 'even if there's a wolf.' She ties the cloth and puts the pot in your hands. 'If it dies, I'll know.'".
     On discuss { Give yeast_item to actor. Assert yeastTaken(party). }

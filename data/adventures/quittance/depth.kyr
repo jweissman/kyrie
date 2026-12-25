@@ -17,7 +17,7 @@ Module quittance "Quittance" {
   // A comic scene in a grave book. Mrs Pudsey has founded, at her own bar, an Office of her own: the Wayward Hen Mutual,
   // which insures anything the brigades will not. Its largest outstanding claim is a pigeon.
   Kind qv_salt_kind "a twist of guest-salt" is treasure worth 0 weighing 0 described "A screw of coarse paper holding a pinch of white salt, from a saucer on a sill on Policy Row. Whoever keeps it is told, by the paper, that it is not for eating.".
-  Item qv_salt "a twist of guest-salt" is qv_salt_kind at nowhere.
+  Item qv_salt is qv_salt_kind at nowhere.
   Relation qv_pigeonHeard(group). Relation qv_pigeonSettled(group).
   // ── The Fire answers what the company has seen ──────────────────────────────────────────────────────────
   // Wants company; fears being forgotten; tells itself it does not complain, it counts; and pays, when it is asked the

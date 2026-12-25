@@ -34,7 +34,7 @@ Module hume "Half the Hive" {
     Result "The lock is good lowland work and takes you longer than it should, in the dark, with the house creaking; and then it gives.".
     Otherwise "The lock is good lowland work. It does not give, and somewhere in the house a floorboard does.".
   }
-  Item corve_flask "the squire's flask" is queen_flask in flask_case owned by corve.
+  Item corve_flask is queen_flask in flask_case owned by corve.
   Rule corve_sleeps when (hour(clock) >= 21 or hour(clock) < 7) and at(corve, corve_study) { Assert at(corve, limbo). }
   Rule corve_wakes when hour(clock) >= 7 and hour(clock) < 21 and at(corve, limbo) and not flaskGone(corve) { Assert at(corve, corve_study). }
   Rule halse_sleeps when (hour(clock) >= 22 or hour(clock) < 6) and at(halse, chantry_yard) { Assert at(halse, limbo). }

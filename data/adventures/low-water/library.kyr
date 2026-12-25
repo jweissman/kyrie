@@ -60,7 +60,7 @@ Module lowwater "Low Water" {
   }
   // The Ear's bell: the Lector's own, tuned to the Fourth.
   Kind ear_bell_kind "the Ear's bell" is treasure worth 30 weighing 1 described "A bell of green bronze no bigger than a fist, with a clapper of bone. It gives one note, high, and as it dies a second, deep, under it: the Fourth Remainder in one stroke.".
-  Item ear_bell "the Ear's bell" is ear_bell_kind at low_archive.
+  Item ear_bell is ear_bell_kind at low_archive.
   Action ring_at_reflected(actor: group, site: place) "Ring the Ear's bell at the Reflected" before reflected {
     Description "High, then deep: the Fourth, in one stroke.".
     Requires dark() and carries(actor, ear_bell) and approach(bowl) >= 1 and not reflectedStilled(bowl).

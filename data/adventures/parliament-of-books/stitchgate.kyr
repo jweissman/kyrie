@@ -41,7 +41,7 @@ Module calamy "A Parliament of Books" {
   Observe gallon_scene at gallon_shop when true "A shop all jars, oak-galls and lampblack, and little bottles labelled LAWYERS' BLACK (WILL NOT FADE) and LOVERS' BROWN (WILL). A woman with blue-black hands stirs a pot that smells like a wet forest, and through the attic hatch a young man sighs, loudly, on purpose.".
   Observe gallon_nail at gallon_shop when true "A penny almanack curls in the steam on a nail by the hearth.".
   Discovery calam_ink "Calam-ink is oak-gall and the ash of reed-heart cut at dead low water. Widow Gallon is the last who makes it.".
-  Item calam_bottle "a bottle of Calam-ink" is calam_ink_kind at gallon_shop hidden until ink_ready.
+  Item calam_bottle is calam_ink_kind at gallon_shop hidden until ink_ready.
   Discovery ink_ready "Widow Gallon has made you a bottle of Calam-ink, the old receipt, from the reed-heart you brought her.".
   Event ink_made near gallon when keeps(gallon, ?r) and itemKind(?r, reed_heart_kind) and not knows(party, ink_ready) "Widow Gallon smells the reed-heart. 'Dead low. Good.' The best part of an hour later she corks a little bottle into your hand. 'Calam, old receipt. If you're writing in the Catalogue, God help you, write small.'" teaches ink_ready then { Decrease quantity(party, gold) by 3. }
   // Absalom Gallon, poet; and his poems, which have read themselves.

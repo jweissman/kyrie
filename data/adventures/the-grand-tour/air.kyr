@@ -80,8 +80,8 @@ Module sennet "The Grand Tour" {
   Relation airHome(place).
   // A breath of him, for Prue's furnace; given if asked, or caught in a jar.
   Kind feather_kind "a feather of the North Wind" is gear worth 0 weighing -1 granting climbing described "A long white feather, cold to the touch, that lifts a little toward the sky when you open your hand. Whoever carries it does not fall: they come down, wherever they come down, like a leaf.".
-  Item north_feather "a feather of the North Wind" is feather_kind at offstage.
-  Item north_jar "a jar of the North Wind" is north_wind_kind at offstage.
+  Item north_feather is feather_kind at offstage.
+  Item north_jar is north_wind_kind at offstage.
   Topic tramontane_jar with tramontane "Ask the North Wind for a breath of himself in a jar, for a glass-blower in Lamp Street" when tramontaneHeard(tramontane) and holding(actor, wind_jar_kind) and at(north_jar, offstage) once {
     Says "'For a glass-blower.' Something that might once have been a smile goes over the North Wind's face. 'To make another petal. To set in her hill in place of mine, so that mine can come home and her house stay up.' He considers the idea as if he had never met one before. 'That is the first new thing anybody has said to me since the jar.' He breathes into the jar. Frost grows inside the glass in ferns. He stops it himself, with one cold finger.".
     On discuss { Spend wind_jar_kind from actor. Give north_jar to actor. }

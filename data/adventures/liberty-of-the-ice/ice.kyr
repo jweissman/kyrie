@@ -1,13 +1,13 @@
 Module pellam "The Liberty of the Ice" {
   Kind honey_kind "a crock of honey" is gear worth 2 weighing 1 described "A brown crock of fell honey with a cloth tied over it, gone hard as candle-wax with the cold.".
-  Item honey "a crock of honey" is honey_kind at limbo.
+  Item honey is honey_kind at limbo.
   Relation honeyBought(group).
   Discovery bel_wed "Bel Ashby was married at the last Frost Fair, thirty-one winters ago, to a boy who is now an alderman of Pellam; the ice went out the same night." {
     Known by bel, doody.
   }
   Kind ice_card "a card printed on the ice" is gear worth 0 weighing 0 described "A card in a border of little skates and hearts: PRINTED ON THE ICE AT PELLAM, IN THE GREAT FROST, and a name, a little crooked. The ink smells of lamp-black and gin.".
   Kind both_card "a card printed on the ice, with two names" is gear worth 0 weighing 0 described "A card in a border of little skates and hearts: PRINTED ON THE ICE AT PELLAM, IN THE GREAT FROST, and under it two names together, a little crooked, with an ampersand Noll is proud of.".
-  Item name_card "a card printed on the ice" is ice_card at limbo.
+  Item name_card is ice_card at limbo.
   Item pair_card "a card with two names on it" is both_card at limbo.
   Relation cardPrinted(group). Relation pairPrinted(group).
   Discovery gazette_night "The Frost Gazette is written by someone who calls themself Mr. Icicle, who leaves the copy at Noll's press at night. Noll says he has never seen them, and goes red saying it." {
