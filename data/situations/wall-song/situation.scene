@@ -4,6 +4,7 @@ title: The song through the wall
 order: complication
 stakes: belonging
 rules: core
+unclocked: the child wants a song every night
 bound:
   home: the room, a place
 flags: listened, funny, soft, away

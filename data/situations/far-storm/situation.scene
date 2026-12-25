@@ -4,6 +4,7 @@ title: A storm a long way off
 order: complication
 stakes: discovery
 rules: core
+unclocked: the storm has gone by dark, whoever watched it
 bound:
   home: the height, a place
 flags: sat, passed, away

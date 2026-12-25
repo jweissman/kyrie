@@ -4,6 +4,7 @@ title: The garden behind the shrine
 order: complication
 stakes: preservation
 rules: core
+unclocked: a bean comes up by the nights it has had
 bound:
   home: the shrine, a place
   keeper: whoever keeps it

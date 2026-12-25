@@ -4,6 +4,7 @@ title: Nine ducklings
 order: complication
 stakes: passage
 rules: core
+unclocked: the duck waits for nobody, and is over when the company has gone by
 bound:
   home: the way, a place
 flags: stopped, carried, passed, away

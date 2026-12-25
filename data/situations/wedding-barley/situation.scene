@@ -4,6 +4,7 @@ title: The wedding on the green
 order: complication
 stakes: belonging
 rules: core
+unclocked: the wedding goes by once, on the day it is met
 bound:
   home: the green, a place
 flags: threw, held, passed, night, morning
