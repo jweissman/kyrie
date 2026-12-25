@@ -19,7 +19,7 @@
       "names": ["the gatehouse", "the upper works"],
       "purpose": "From here the Water-Wardens opened and shut every spring for miles.",
       "landmark": { "at": "still_room", "seen": "They sat round a basin in the reading-room and read the future in it." },
-      "gate": "the bronze gate", "holders": ["the great snake", "the snake-keeper", "the king frogs"],
+      "gate": "the bronze gate", "holders": ["the great snake", "the snake-keeper", "the gate-fishers"],
       "spine": ["mouth", "gate_hall", "still_room", "stair_head"],
       "branches": [
         { "at": "gate_hall", "roles": ["race_head", "?store"] },
@@ -130,7 +130,7 @@
     { "depth": 0, "groups": [
       { "species": "snake/great", "count": 1, "label": "the great snake", "role": "a snake as long as the gate-hall, that has lived on the springs' fish for a hundred years", "temperament": "territorial", "heard": "Scales drag on stone in {room}, and go on dragging.", "variations": ["coiling"] },
       { "species": "yuanti", "count": 1, "label": "the snake-keeper", "role": "a yuan-ti", "temperament": "territorial", "variations": ["coiling"] },
-      { "species": "frog", "count": 3, "label": "the king frogs", "role": "three frogs", "temperament": "territorial", "variations": ["great", "springing"] }
+      { "species": "locatah", "count": 2, "label": "the gate-fishers", "role": "two locatah", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "revenant", "count": 1, "label": "the warden of the wheel", "role": "the warden of the great wheel, who shut the gate below it and never went home", "temperament": "territorial", "heard": "An iron key turns in {room}, and turns back again." },

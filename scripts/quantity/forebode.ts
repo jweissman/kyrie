@@ -1,5 +1,6 @@
 import type { Campaign } from '../../src/campaign/campaign';
 import type { Dungeon } from './dungeon';
+import { DeepKnown } from '../../src/world/deep/deep-known';
 import { QuantityPlaces } from './places';
 
 // Truthful foreboding in the first dungeon (OR-1854; the owner, 27 November: an unwarned fight is only very
@@ -14,7 +15,9 @@ export class QuantityForebode {
     const w = c.world, site = QuantityPlaces.place(c, dungeon.entry), observations = c.module.observations ?? [];
     const drawable = w.relates('drawable') ? w.related('drawable').map(r => r.args[0]!) : [];
     const bands = drawable.filter(b => { const at = w.one('at', b); return !!at && QuantityPlaces.place(c, at) === site; });
-    const ways = w.related('connects');
+    // A level's way through is no way to a band unwarned of: it is had only by a company that has stood in the room it
+    // goes to, and is shut while anyone there stirs (DeepKnown).
+    const ways = w.related('connects').filter(r => !DeepKnown.crosses(r.args[0]!));
     const unsigned = bands.filter(band => {
       const room = w.one('at', band)!;
       const next = ways.flatMap(r => r.args[1] === room ? [r.args[2]!] : r.args[2] === room ? [r.args[1]!] : []);

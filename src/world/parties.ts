@@ -61,6 +61,10 @@ export class Parties {
     const [base, ...of] = g.species.split('/'), made = CreatureVariants.structuralsFor(Canon.creature(base!));
     return [base!, ...[...of, ...g.variations ?? []].filter(v => made.includes(v))].join('/');
   }
+  // Three beasts or more of a kind: small things, met quickly over (the world gate's swift).
+  static swarm(g: { species?: string; count: number }): boolean {
+    return g.count > 2 && !!g.species && Canon.creature(g.species).kind === 'animal';
+  }
   // Orsino's budget was twice the room's challenge for a party of four; a company here is often one, a lone life and a
   // fellow or two, and the budget is that share of it (company, 4 if unsaid).
   // without: the kinds a place has already, whatever breed (Parties.kind). fair: none beyond the budget, and
@@ -76,7 +80,10 @@ export class Parties {
       return { members: [this.member(draw.weighted(beyond), 1, 1)], overwhelming: true };
     }
     if (!within.length) { return undefined; }
-    const first = draw.weighted(within);
+    // The first of a kind of which five can come to half of it, each as its share allows, where there is one: three
+    // bats had led a level's worst.
+    const worth = within.filter(([id]) => Challenge.of(id, Math.max(1, Math.ceil(budget / 5))) * 5 >= budget / 2);
+    const first = draw.weighted(worth.length ? worth : within);
     const others = within.filter(([id]) => id !== first && Challenge.of(id) <= budget / 3);
     // A second kind only beside a first that fits its two thirds (a glass golem takes the whole of a small budget).
     if (others.length && Challenge.of(first) <= budget * 2 / 3 && draw.chance(this.beside)) {
@@ -87,20 +94,21 @@ export class Parties {
   }
   // So many of a kind within a budget: Orsino's two to five (one of a kind met alone), fewer where each would be beyond
   // its share, each at the highest level its share allows.
-  static group(kind: string, budget: number, at: { draw: Draw; most?: number }): Member {
+  static group(kind: string, budget: number, at: { draw: Draw; most?: number; company?: number }): Member {
     let n = Canon.creature(kind).alone ? 1 : Math.min(at.most ?? 5, 2 + at.draw.int(4));
     while (n > 1 && Challenge.of(kind) > budget / n) { n--; }
     // Each no higher than its share of the budget, as Orsino gave its members levels (a pair of bats is not of the
-    // eighteenth level for being slight).
-    const share = budget / n;
-    return this.member(kind, n, Challenge.level(kind, share, Math.max(1, Math.ceil(share))) ?? 1);
+    // eighteenth level for being slight); one alone before a company up to two higher, having no other beside it.
+    const share = budget / n, most = Math.max(1, Math.ceil(share)) + (n === 1 && (at.company ?? 4) > 1 ? 2 : 0);
+    return this.member(kind, n, Challenge.level(kind, share, most) ?? 1);
   }
   // One of a party: a composed kind (golem/glass) is its base with its variations, as an author would write it.
   static member(kind: string, count: number, level: number): Member {
     const [species, ...variations] = kind.split('/'), made = Canon.creature(kind), name = made.name.toLowerCase();
     const role = `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
     return { species: species!, count, level, label: `the ${count > 1 ? Counted.plural(name) : name}`, role,
-      // One with no temper of its own (a snake, a beetle) defends where it lives, and does not go looking for anyone.
-      temperament: Canon.temperament(kind) ?? 'defensive', ...variations.length ? { variations } : {} };
+      // One with no temper of its own defends where it lives; three beasts or more lose heart at the first to fall.
+      temperament: Canon.temperament(kind) ?? (this.swarm({ species: species!, count }) ? 'wary' : 'defensive'),
+      ...variations.length ? { variations } : {} };
   }
 }
