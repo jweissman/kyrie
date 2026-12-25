@@ -75,6 +75,10 @@ describe('where someone is, as an author moves them', () => {
     await t.play('Send Nan home, wherever she is');
     expect(Yard.places(t, 't__nan')).toEqual([]);
     expect(Yard.here(t)).toEqual([]);
+    // The same operator while the same is found, so that what is kept by it holds.
+    const again = await Yard.start(), { operators } = again.campaign, home = operators.found(again.world, 't__home(party)');
+    expect(home!.found).toEqual({ '?p': 't__yard' });
+    expect(operators.found(again.world, 't__home(party)')).toBe(home!);
     const asked = await Yard.start();
     await asked.play('Send Nan to the barn', 'Slip into the barn', 'Ask Hob to walk Nan home');
     expect(Yard.places(asked, 't__nan')).toEqual([]);

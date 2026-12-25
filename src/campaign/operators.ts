@@ -125,17 +125,27 @@ export class Operators {
     const t = HostTransitions.of(schema);
     if (t) {
       return this.bindings(world, schema, binding).some(b => HostTransitions.offered(world, t, b, () => op))
-        ? ActFinds.of(world, op, schema) : undefined;
+        ? this.done(world, op) : undefined;
     }
     return this.bindings(world, schema, binding).some(b => world.test(schema.requires, b))
-      ? this.admitted(world, schema, op) : undefined;
+      ? this.admitted(world, op) : undefined;
   }
-  // An act whose Requires holds, as this world has it done (what its changes are written by found: ActFinds), where the
-  // world admits what it does; none where what it finds is unclear (OR-11240).
-  private admitted(world: World, schema: Operator, op = schema): Operator | undefined {
-    const own = ActFinds.of(world, op, schema);
+  // An act whose Requires holds, as this world has it done, where the world admits what it does; none where what it
+  // writes by is unclear (OR-11240).
+  private admitted(world: World, op: Operator): Operator | undefined {
+    const own = this.done(world, op);
     return own && world.admits(own.success) ? own : undefined;
   }
+  // An act as this world has it done: what its changes are written by found (ActFinds), as the same operator while the
+  // same is found, so that what is kept by it holds (KeptGroundings).
+  private done(world: World, op: Operator): Operator | undefined {
+    const own = ActFinds.of(world, op), was = own !== op && this.finds.get(op);
+    if (!own || own === op) { return own; }
+    if (was && Object.entries(own.found!).every(([k, v]) => was.found![k] === v)) { return was; }
+    this.finds.set(op, own);
+    return own;
+  }
+  private readonly finds = new WeakMap<Operator, Operator>();
   // An act that takes its time, as its Requires found it when it was begun (Agency.begun).
   begun({ action, found }: { action: string; found?: Binding }): Operator | undefined {
     const op = this.get(action);
@@ -144,7 +154,7 @@ export class Operators {
   // The act of this id as this world has it done, whoever asked for it (a townsman's, planned by its id).
   found(world: World, id: string): Operator | undefined {
     const op = this.get(id);
-    return op && ActFinds.of(world, op, this.schema(op));
+    return op && this.done(world, op);
   }
   // The schema an operator was grounded from (its own, where it has no parameters).
   schema(op: Operator): Operator | undefined { return this.schemas.get(op.schema ?? op.id); }
@@ -203,14 +213,14 @@ export class Operators {
     if (t) {
       return this.bindings(world, schema, actor !== undefined ? { actor } : {})
         .filter(b => HostTransitions.offered(world, t, b, () => this.make(schema, b)))
-        .flatMap(b => ActFinds.of(world, this.make(schema, b), schema) ?? []);
+        .flatMap(b => this.done(world, this.make(schema, b)) ?? []);
     }
     // Each candidate asked what its joins have not proved of it (see PreconditionRest).
     const proved = new Set<Call>(), rows = this.bindings(world, schema, actor !== undefined ? { actor } : {}, proved);
     const rests = this.rests.get(schema.id) ?? new Map<string, Predicate>();
     this.rests.set(schema.id, rests);
     const rest = PreconditionRest.of(schema.requires, proved, rests);
-    return rows.filter(b => world.test(rest, b)).flatMap(b => this.admitted(world, schema, this.make(schema, b)) ?? []);
+    return rows.filter(b => world.test(rest, b)).flatMap(b => this.admitted(world, this.make(schema, b)) ?? []);
   }
   // KYRIE_CHECK_GATES=1: every action the gate passes over is grounded anyway, and its being possible is an error. Read
   // from the configuration booted (Config), never as the module loads.

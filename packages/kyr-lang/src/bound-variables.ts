@@ -21,9 +21,14 @@ export class BoundVariables {
     }
   }
   // Every ?variable changes are written by, as often as each is named.
-  static written(changes: unknown): string[] {
-    return (JSON.stringify(changes, BoundVariables.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
-      .map(v => v.slice(1, -1));
+  static written(changes: readonly Change[]): string[] {
+    const open = changes.filter(c => !this.closed(c));
+    return open.length ? (JSON.stringify(open, BoundVariables.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
+      .map(v => v.slice(1, -1)) : [];
+  }
+  // Seen at a glance to name none, as nearly every change is.
+  private static closed(c: Change): boolean {
+    return !c.makes && !c.call.args.some(a => a.startsWith('?')) && (!('value' in c) || c.value.kind === 'number');
   }
   // What a count names is its own to find (count(…)), and not written: read past, as JSON is written; so too a
   // change's guard (Change.when), which is read, not written.

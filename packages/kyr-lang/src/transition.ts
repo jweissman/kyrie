@@ -283,7 +283,8 @@ export class Transitions {
     if (!world.test(t.requires, binding)) { return Transitions.refused.require; }
     const resolved = this.resolve(world, t.steps, binding, context);
     if (!resolved) { return Transitions.refused.resolve; }
-    const names = ActFinds.written(t, t.steps), { by, unclear } = ActFinds.found(world, t.requires, names, binding);
+    const names = ActFinds.written(this.all(t.steps));
+    const { by, unclear } = ActFinds.found(world, t.requires, names, binding);
     if (!by) { return unclear ? { ...Transitions.refused.plan, unclear } : Transitions.refused.plan; }
     const own = names.length ? { ...binding, ...by } : binding;
     const changes: Change[] = [], events: CapabilityResult['events'] = [];
@@ -328,6 +329,11 @@ export class Transitions {
       means = taken.label; out.push(...inner.steps);
     }
     return { steps: out, ...means ? { means } : {} };
+  }
+  // Every change a plan's steps may write, by whichever means.
+  private static all(steps: readonly Step[]): Change[] {
+    return steps.flatMap(s => s.kind === 'write' ? [s.change] : s.kind === 'choice'
+      ? s.means.flatMap(m => this.all(m.steps)) : []);
   }
   // A plan's steps as the changes they write, where they are writes alone.
   private static changes(steps: readonly Step[]): Change[] | undefined {
