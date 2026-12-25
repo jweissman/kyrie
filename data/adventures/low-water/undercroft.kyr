@@ -5,6 +5,7 @@ Module lowwater "Low Water" {
   Place count_gallery "the counting gallery" is room within undercroft at 1, 2 underground.
   Place column_room "the listening column" is room within undercroft at 0, 2 underground.
   Place governor_room "the governor" is room within undercroft at 2, 2 underground.
+  Place wheels_level "the wheel-rooms" is level within undercroft.
   Place depths_level "the depths of the Undercroft" is level within undercroft.
   Place last_door_room "the last door" is room within depths_level at 0, 0 underground.
   Initially Assert unlit(vestibule). Initially Assert unlit(breach_gallery). Initially Assert unlit(equal_hall).

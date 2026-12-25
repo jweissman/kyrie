@@ -39,4 +39,41 @@ describe('the ground the company stands on', () => {
     expect(await at('stair', 'green')).toEqual([undefined, 'Out of the dungeon']);
     expect(Emblems.has('place_dungeon')).toBe(true);
   });
+  // OR-11155: with a climb in from the hillside, every level below the first had read one too few on all sixteen deep
+  // sites of eight worlds, and the first descent said nothing. A level is numbered by its place in its site.
+  it('numbers a dungeon\'s levels from the top, whatever way leads in, and tells the first descent', async () => {
+    const t = await Tiny.start(`
+      Place hill "the hillside" is room at 0, 0 outdoors.
+      Place tower "the tower" is site at 1, 0.
+      Place floor "the ground floor" is level within tower. Place top "the crypt" is level within tower.
+      Place middle "the halls" is level within tower. Place last "the old dark" is level within tower.
+      Place porch "the porch" is room within floor at 0, 0.
+      Place vent "the light-box" is room within top at 0, 0 underground.
+      Place hall "the long hall" is room within middle at 0, 0 underground.
+      Place dark "the shore" is room within last at 0, 0 underground.
+      Place cave "the dry cave" is room at 3, 0 underground. Place sump "the wet cave" is room at 4, 0 underground.
+      Passage door "the door" is path between hill and porch.
+      Passage stair "the stair" is stair between porch and vent.
+      Passage climb "the climb" is climb between hill and vent.
+      Passage steps "the steps" is steps between vent and hall.
+      Passage drop "the crawl" is crawl between hall and dark.
+      Passage mouth "the cave's mouth" is path between hill and cave.
+      Passage shaft "the shaft" is shaft between cave and sump.
+      Company party "You" of 1 at hill.
+      Goal false.`, { horizon: ['probing', 'belongings'] });
+    const at = async (way: string, place: string) => {
+      await t.perform(`go(t__${way},t__${place})`);
+      return [Depth.where(t.screen.place), Toasts.line(t.leaf)];
+    };
+    expect(await at('climb', 'vent')).toEqual(['Dungeon, level 1', 'Into the dungeon, level 1']);
+    expect(await at('steps', 'hall')).toEqual(['Dungeon, level 2', 'Down to level 2']);
+    expect(await at('drop', 'dark')).toEqual(['Dungeon, level 3', 'Down to level 3']);
+    expect(t.screen.place.depth).toBe(3);
+    await at('drop', 'hall');
+    await at('steps', 'vent');
+    expect(await at('climb', 'hill')).toEqual([undefined, 'Out of the dungeon']);
+    // A cave walked into is one down, and the cave under it two.
+    expect(await at('mouth', 'cave')).toEqual(['1 level down', '']);
+    expect(await at('shaft', 'sump')).toEqual(['2 levels down', '']);
+  });
 });

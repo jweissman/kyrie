@@ -33,11 +33,11 @@ export class Passages {
   private relations(name: string) { return this.world.related(name); }
   place(id: string): PlaceRef {
     const e = this.entities.get(id);
-    const depth = Depth.of(this.entities, this.world.module, id);
+    const depth = Depth.of(this.entities, this.world.module, id), dungeon = Depth.level(this.world.module, id);
     return { id, name: e?.name ?? id, kind: e?.space?.kind ?? 'place',
       ...e?.space?.shelter === 'underground' ? { underground: true } : {},
       ...e?.space?.shelter === 'outdoors' ? { open: true } : {}, ...e?.space?.shelter === 'indoors' ? { indoors: true } : {},
-      ...depth ? { depth } : {}, ...depth && Depth.dungeon(this.entities, id) ? { dungeon: true } : {} };
+      ...depth ? { depth } : {}, ...dungeon ? { dungeon } : {} };
   }
   path(id: string): PlaceRef[] {
     return Spatial.ancestry(this.entities, id).reverse().map(e => ({ id: e.id, name: e.name, kind: e.space!.kind }));
