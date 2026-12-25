@@ -144,11 +144,27 @@ export class TwoExpeditions {
   private async answered(): Promise<void> {
     for (let i = 0; i < 4 && await this.maybe('^Say you (have come for|do not know|would rather not)'); i++) { /* */ }
   }
-  // The first level, the way the first trip walks it: the rune sprung with the pole, the back-stone.
+  // The first level, the way the first trip walks it to its gate: whatever is set on the way sprung or passed, whoever
+  // stands in it fought (the job's band among them), and the band that holds the gate last. Which snare and which bands
+  // is the world's own draw (OR-11175).
   private async down(): Promise<void> {
     await this.to('ud_barrow_mouth'); await this.to('ud_barrow_passage'); await this.lit();
-    await this.maybe('^Look closely at the glowing rune'); await this.maybe('pole'); await this.lit();
-    await this.to('ud_barrow_chamber'); await this.lit(); await this.to('ud_barrow_back_stone'); await this.lit();
+    for (const place of ['ud_barrow_chamber', 'ud_barrow_back_stone']) {
+      await this.past(place); await this.lit(); await this.maybe('^Attack the'); await this.lit();
+    }
+  }
+  // Into a room by the way the page has to it, past what is set across it: looked at closely, then worked by whichever
+  // act the snare offers, the pole's before another, and gone by at a risk where none clears it.
+  private async past(place: string): Promise<void> {
+    const way = `exit:${TwoExpeditions.P(place)}`, on = (re: RegExp) => this.rows().find(o => o.id.startsWith(way)
+      && re.test(o.id.slice(way.length)));
+    for (const re of [/Look closely$/, /[Pp]ole/, /[Pp]ole/]) {
+      const o = on(/^(\/0:Go)?$/) ? undefined : on(re);
+      if (o) { await this.say(o.id, o.label); }
+    }
+    const go = on(/^(\/0:Go)?$/) ?? on(/Risk/);
+    if (!go) { throw new Error(`no way to ${place}: ${this.rows().map(x => x.label).join(' | ')}`); }
+    await this.say(go.id, `To ${place}`);
   }
   // The opening and the first expedition: a light, Thea, the first job, the woods, the stones, the barrow, the fight
   // it names, and out.
@@ -165,7 +181,7 @@ export class TwoExpeditions {
     await this.act('^Search here'); await this.maybe('^Pick the woundwort'); await this.to('wood_stones');
     await this.act('^Wait an hour'); await this.maybe('^Light a torch'); await this.to('ud'); await this.lit();
     await this.maybe('^Search here'); await this.maybe('^Collect a hooded lantern');
-    await this.down(); await this.maybe('^Attack the'); await this.lit();
+    await this.down();
     await this.maybe('^Hide in the cleft|^Wait until first light');
     await this.act(`^Out to ${this.name('green')}`);
   }
