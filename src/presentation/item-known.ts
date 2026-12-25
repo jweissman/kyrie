@@ -17,6 +17,10 @@ export class ItemKnown {
     if (item.fuel) { return `a light; it burns ${catalog.get(item.fuel).name.replace(/^flask of /i, '').toLowerCase()}`; }
     if (item.tool?.length) { return `a tool of ${item.tool.join(' and ')}`; }
     if (item.aids?.length) { return `for ${item.aids.join(' and ')}`; }
+    // What it does the work of (flint and steel: "serves for flame"), by that thing's name where it is one.
+    if (item.serves?.length) {
+      return `serves for ${item.serves.map(s => catalog.find(s)?.name.toLowerCase() ?? s).join(' and ')}`;
+    }
     const used = this.used(catalog, kind);
     if (used) { return used; }
     if (item.slot && (item.modifiers || item.hooks || item.capability || item.ability || item.charm)) {

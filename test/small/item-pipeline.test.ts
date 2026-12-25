@@ -13,9 +13,11 @@ describe('the things of the catalog, defined to integrated', () => {
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
-    for (const id of ['manacles', 'flint_and_steel', 'waterskin', 'boots', 'gloves', 'cloak']) {
+    for (const id of ['manacles', 'waterskin', 'boots', 'gloves', 'cloak']) {
       expect(of(id)).toEqual(['defined', 'placed']);
     }
+    // Flint and steel strikes the flame a change asks for (its `serves`: test/small/gear-serves).
+    expect(of('flint_and_steel')).toContain('useful');
     // A ladder aids a climb and is asked for; an instrument is played: integrated.
     expect(of('ladder')).toContain('integrated');
     expect(of('musical_instrument')).toContain('integrated');

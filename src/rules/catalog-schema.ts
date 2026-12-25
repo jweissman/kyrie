@@ -352,6 +352,10 @@ export interface ItemKind {
   // gives the old script's letters): whoever carries it meets a way's or a change's need of the skill, and does a
   // little better at its checks; it is no training in it.
   aids?: string[];
+  // What it does the work of, where a way or a change asks for that (a climbing harness has its rope; flint and steel
+  // strikes the flame a change wants): a kind of thing or a capability, met by whoever carries this (passages.kyr's
+  // servesAs, in meets). It is not that thing held ready: a tinderbox is no torch held up to a pack (capable).
+  serves?: string[];
   // What of the source a generated item leaves out, and why (a container's capacity: Kyr does not count it).
   omits?: Omissions;
   // A stone's rank (data/catalog/items/gems.json): what one of it is worth, before its cut, size and clarity; and

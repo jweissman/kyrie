@@ -109,7 +109,7 @@ export class CatalogContext {
       ...item.grants?.skill ? { capability: item.grants.skill } : {},
       ...item.grants?.ability ? { ability: item.grants.ability } : {},
       ...item.tool ? { tool: item.tool } : {}, ...item.aids ? { aids: item.aids } : {},
-      ...item.charm ? { charm: item.charm } : {} } as ItemDefinition;
+      ...item.serves ? { serves: item.serves } : {}, ...item.charm ? { charm: item.charm } : {} } as ItemDefinition;
   }
   private readonly own: Frozen;
   private readonly species: Readonly<Record<string, Species>>;

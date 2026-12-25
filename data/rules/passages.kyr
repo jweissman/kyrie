@@ -63,8 +63,12 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // A kind of thing any of the company carries (a crowbar): what a change was done with, told so (OR-10195).
   Query carriesKind(a: group, k: entity) means memberOf(?m, a) and ownedItem(?i, ?m) and itemKind(?i, k).
   // What a way or a change needs: a skill, a kind of thing, or one particular thing.
+  // A kind of thing that does the work of what is asked, where it is asked (the catalog's `serves`: ItemTraits): a
+  // climbing harness has its rope, flint and steel strikes the flame a change wants. Never the means held ready
+  // (capable): a tinderbox is no torch held up to a pack.
+  Relation servesAs(itemkind, entity).
   Query meets(a: group, n: entity) means capable(a, n) or holding(a, n) or carries(a, n)
-    or (following(a, ?l) and holding(?l, n)).
+    or (following(a, ?l) and holding(?l, n)) or (servesAs(?k, n) and holding(a, ?k)).
   Query equippedFor(a: group, x: entity) means not needs(x, ?n) or (needs(x, ?n) and meets(a, ?n)).
   // What a way needs going to one of its ends only (Passage … needing breath going to whelm): GTR-X08.
   Relation needsInto(passage, place, entity).

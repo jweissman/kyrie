@@ -217,6 +217,7 @@ export class CompanyChapters {
       rules: [...i.grants?.skill ? [`Brings ${Canon.skills[i.grants.skill]?.name ?? i.grants.skill} to whoever carries it equipped.`] : [],
         ...i.tool ? [`A tool of ${CompanyChapters.named(i.tool)}: one trained in it does better at its checks (+${Checks.toolBonus}); it lends one who is not nothing.`] : [],
         ...i.aids ? [`Used for ${CompanyChapters.named(i.aids)}: whoever carries it can do what needs it, and does a little better at its checks (+${Checks.toolBonus}), trained or not.`] : [],
+        ...i.serves ? [`Serves for ${i.serves.map(s => s.replaceAll('_', ' ')).join(' and ')}, where a way or a change asks for it.`] : [],
         ...i.grants?.ability ? [`Lets its bearer use ${HandbookText.ability(i.grants.ability)}.`] : [],
         ...i.use ? [`Used: ${HandbookText.use(i.use)}.`] : [], ...[...MechanicsText.modifiers(i.modifiers ?? {}),
           // A condition its harm may set off is named, its save told by the condition's own entry (OR-9872).

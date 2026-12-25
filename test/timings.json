@@ -2770,6 +2770,7 @@
     "test/small/bricks.test.ts": 3100,
     "test/small/trouble-brought-up.test.ts": 2600,
     "test/small/story-ends.test.ts": 6100,
-    "test/small/rope-way.test.ts": 1730
+    "test/small/rope-way.test.ts": 1730,
+    "test/small/gear-serves.test.ts": 3430
   }
 }

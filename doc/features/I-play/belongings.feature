@@ -495,6 +495,12 @@ Feature: Belongings with a history
     Test: is no way for a company with neither, and says what would open it
     Sources: OR-9862
 
+  Scenario: A kind of thing does the work of what is asked: flint for a flame, a harness for a rope, a piton for a spike
+    Spec: test/small/gear-serves.test.ts
+    In: a thing that does the work of what is asked
+    Test: flint and steel strikes the flame a change and a try ask for
+    Sources: OR-9862 (the owner, 17 December: "start a fire with flint and steel"); OR-9741 (a need met by any means)
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
