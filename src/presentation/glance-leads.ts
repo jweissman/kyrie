@@ -1,7 +1,6 @@
 import type { Aimed } from './aim-answer';
 import { AimAsked } from './aim-asked';
 import { AimContinuity } from './aim-continuity';
-import { Charge } from './charge';
 import { DoableJourneys } from './doable-journeys';
 import { EmptyBelow } from './empty-below';
 import type { GlancePage, GlancePass } from './glance-page';
@@ -32,8 +31,8 @@ export class GlanceLeads {
     'aimed', 'asked', 'emptied', 'otherwise', 'past',
     // For what: the aim or the talk each is for; the aim to take up, folded into its act or beside the rest.
     'undertaken', 'weighed', 'folded', 'pulled',
-    // How they are said, and which of them once, on this page, in this order.
-    'worded', 'once', 'mapped', 'readied');
+    // How they are said, and which of them on this page, in this order.
+    'worded', 'mapped', 'readied');
   static of(page: GlancePage): Leads {
     return page.through(this.passes, { acts: Promotion.pick(page.rows.leadable, page.s) });
   }
@@ -83,11 +82,6 @@ export class GlanceLeads {
   }
   static worded(leads: Leads, page: GlancePage): Leads {
     return { ...leads, acts: LedWords.with(page, leads.acts) };
-  }
-  // At the opening each thing to do once (Charge.once).
-  static once(leads: Leads, { campaign, screen, arrival }: GlancePage): Leads {
-    return { ...leads, acts: Charge.once(leads.acts,
-      Charge.stands(arrival, campaign) && !!Charge.at(campaign, screen)) };
   }
   // A row beyond the hex is the map's, led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840).
   static mapped(leads: Leads, { screen }: GlancePage): Leads {

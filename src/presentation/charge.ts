@@ -103,15 +103,6 @@ export class Charge {
     return { budget: SceneBudget.compose(said, 0),
       later: [...paragraphs(kept).map(p => p.text), ...presence.filter(p => !near.includes(p))] };
   }
-  // Each thing to do once among the four at the opening: the aim's follow and the talk it leads to had both said "Ask
-  // Owain how many head came down". The follow, which carries the aim, is kept.
-  static once<A extends { choice: string; label: string; for?: string; words?: Record<string, string> }>(acts: A[],
-    opening: boolean): A[] {
-    if (!opening) { return acts; }
-    const followed = new Set(acts.filter(a => a.choice.startsWith('follow:')).map(a => a.label));
-    return acts.filter(a => a.choice.startsWith('follow:')
-      || !followed.has(a.for && a.words?.[a.for] ? a.words[a.for]! : a.label));
-  }
   private rank(id: string): number {
     return id === Charge.arrival ? 1 : Charge.lineOf(this.campaign, id) === Charge.origin ? 0 : 2;
   }

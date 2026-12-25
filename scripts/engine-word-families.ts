@@ -73,7 +73,6 @@ export class EngineWordFamilies {
     ['src/presentation/aim-said.ts', /exec\(title\)/, 'shaping'],
     ['src/presentation/aim-words.ts', /indexOf\(`\{\$\{id\}\}`\)|o\.text\.slice/, 'shaping'],
     ['src/presentation/book-peek.ts', /exec\(p\.trim\(\)\)/, 'shaping'],
-    ['src/presentation/charge.ts', /follow:/, 'requests'],
     ['src/presentation/choice-ids.ts', /this\.fold/, 'requests'],
     ['src/presentation/choice-list.ts', /\(the\|a\|an\|your\)/, 'articles'],
     ['src/presentation/choice-list.ts', /whereabouts\.test|Go by |Make camp/, 'shaping'],
