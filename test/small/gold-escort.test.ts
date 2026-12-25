@@ -6,6 +6,7 @@ import { Glanced } from '../support/glanced';
 // Someone to be taken home is first led to be asked along, and then their home is the aim's way (OR-11106,
 // ProcessNaming.escorted): kite's warrior untied the shepherd's boy in the hobs' pit, asked him what he knew, climbed
 // out without him, was led back down to him, and there the page led nowhere.
+// Out of the cave is one walk, over rooms the company came in by (OR-11318), and then home by the road.
 const pens = `
   Place town "Grassland" is settlement at 0, 0.
   Place green "the green" is room within town at 0, 0 outdoors.
@@ -40,7 +41,7 @@ describe('someone to be taken home', () => {
       if (!act) { break; }
       await t.perform(act);
     }
-    expect(led).toEqual(['lead(t__boy)', 'go(t__rope,t__mouth)', 'go(t__hole,t__hill)', 'go(t__road,t__green)']);
+    expect(led).toEqual(['lead(t__boy)', 'travel:t__hill', 'go(t__road,t__green)']);
   });
   // His home is nowhere the company has been: once he comes along it is where he lives that the aim is for, on the page
   // open all the while (OR-11106: twenty acts with him at their side, and "the way toward Grassland is known, but
@@ -51,7 +52,7 @@ describe('someone to be taken home', () => {
     const t = await Tiny.start(taken, { horizon: ['inhabitants'] });
     for (const go of ['hole,t__mouth', 'rope,t__pit']) { await t.perform(`go(t__${go})`); }
     t.follow('take');
-    for (const act of ['lead(t__boy)', 'go(t__rope,t__mouth)', 'go(t__hole,t__hill)', 'go(t__road,t__green)']) {
+    for (const act of ['lead(t__boy)', 'travel:t__hill', 'go(t__road,t__green)']) {
       expect(t.gold[0]?.for ?? t.gold[0]?.command).toBe(act);
       const kept = Glanced.of(t.session).glance, reopened = Glanced.of(t.session.copy()).glance;
       expect([kept.following, kept.acts, kept.continuance])

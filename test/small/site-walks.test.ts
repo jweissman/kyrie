@@ -45,6 +45,15 @@ describe('the walks inside a site', () => {
     await t.perform(t.gold[0]!.command!);
     expect([t.where(), t.gold.map(a => a.exit)]).toEqual(['t__hall', ['exit:t__nook']]);
   });
+  // A journey to a place is over as soon as the company stands anywhere within it: a walk out to the hill that holds
+  // the workings had been led, taken, and gone nowhere (test/small/way-led-once).
+  it('have no walk out to a hill that holds the site, which no journey could make', async () => {
+    const hill = works.replace('Place yard "the yard" is room at 0, 0 outdoors.', 'Place yard "the hill" is wilderness at 0, 0.')
+      .replace('is site at 1, 0', 'is site within yard at 1, 0');
+    const t = await Tiny.start(hill, { horizon: ['inhabitants', 'probing', 'belongings'] });
+    for (const s of down) { await t.perform(`go(t__${s})`); }
+    expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the hall']);
+  });
   it('are none a step from here, and never before a way on from here not yet taken', async () => {
     const t = await led(down.slice(0, 3));
     expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the yard']);

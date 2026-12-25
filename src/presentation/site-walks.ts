@@ -22,7 +22,13 @@ export class SiteWalks {
       return id !== here && way.legs.length > 1 && this.site(id) === site && way.legs.every(l => been.has(l.to))
         && (this.at.on.get(id) ?? []).some(w => !been.has(w.to) || this.at.falls(w.to)) ? [{ id, way }] : [];
     });
-    return [...rooms, ...out && out.legs.length > 1 ? [{ id: out.legs.at(-1)!.to, way: out, out: true as const }] : []];
+    const to = out && out.legs.length > 1 ? out.legs.at(-1)!.to : undefined;
+    return [...rooms, ...out && to && !this.holds(to, here) ? [{ id: to, way: out, out: true as const }] : []];
+  }
+  // Whether a place holds another: a hill with the barrow in it. A journey to it is over before it begins, from
+  // anywhere within it (Travel.at), so that a walk out to it would go nowhere; it is gone to a step at a time.
+  private holds(place: string, here: string): boolean {
+    return Spatial.ancestry(this.at.byId, here).some(e => e.id === place && e.id !== here);
   }
   // The outermost site or building a place is a room of; none for a room of a town, nor the open country.
   private site(id: string): string | undefined {
