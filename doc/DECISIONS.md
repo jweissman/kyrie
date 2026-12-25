@@ -2291,7 +2291,7 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
-### DR-430 · A place the dead go to be paid · 2026-12-25 · active
+### DR-431 · A place the dead go to be paid · 2026-12-25 · active
 
 Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
 adventurers of tenth level or higher. The builder's first proposal is [the Mint of the Dead](design/mint-of-the-dead.md).
@@ -2299,9 +2299,9 @@ Give the players leave to turn back, cheat the garrison or lose everything to a 
 The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
 two extra adventurers serving at stations are reversible. The travelling company still holds four.
 
-Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11560, OR-11561, OR-11562.
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11575, OR-11576, OR-11577.
 
-### DR-431 · A Great Work for each school and domain · 2026-12-25 · active
+### DR-432 · A Great Work for each school and domain · 2026-12-25 · active
 
 Each wizard school and cleric domain gets a Great Work. The maker sets the law of the place and the country
 changes its shape. Each has at least thirty rooms with distinct challenges, abundant fights, traps and loot,
@@ -2309,95 +2309,95 @@ and a mix of safe and dangerous caches. The builder's first plans reuse the roya
 the caches are clean. The counts and choice of precincts can change under play. Keep the earlier makers'
 history and the Chandler's Great Work. The first tabletop key and its limits are in [Great Works](design/great-works/README.md).
 
-Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-430. Capability: II-world/deep-sites.feature. Rows: OR-11563.
+Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-431. Capability: II-world/deep-sites.feature. Rows: OR-11578.
 
-### DR-432 · The Mint marches on the towns · 2026-12-25 · active
+### DR-433 · The Mint marches on the towns · 2026-12-25 · active
 
 The first town offers an early road to the Mint. Give the expedition tools, spells and enemies of its own,
 conditional depths and an adversary who can send armies out into the country. Design other enduring seats
 of evil, including a company campus and a civic complex. The builder puts the first alarm at the court so
 that a traveller can hear the warning and go safely home.
 
-Source: asks/2026-12-25-mint-integration.md. Adds to: DR-430, DR-431. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-integration.md. Adds to: DR-431, DR-432. Capability: II-world/deep-sites.feature.
 
-### DR-433 · The Mint hunts the curious · 2026-12-25 · active
+### DR-434 · The Mint hunts the curious · 2026-12-25 · active
 
 Give the company clear warning to keep out. Let the enemy take up an ambush while a marvel, trick,
 puzzle or trap occupies the company. Unusual monsters belong here. The builder puts Explore in the
 undercroft, a draw from all beasts in the menagerie and a hunting pack behind each of four marvels.
 
-Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-432, DR-381. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-433, DR-381. Capability: II-world/deep-sites.feature.
 
-### DR-434 · A great work in each hex, bound to a person · 2026-12-25 · active
+### DR-435 · A great work in each hex, bound to a person · 2026-12-25 · active
 
 The owner asks for several works in one world, ideally one hidden in each hex. Give the antagonist a tie to a
 person of that world and let the tie shape the work. Two works of the same sort should still play differently.
 
-Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-432, DR-433. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-433, DR-434. Capability: II-world/deep-sites.feature.
 
-### DR-435 · A spell of each level in each arcane school · 2026-12-25 · active
+### DR-436 · A spell of each level in each arcane school · 2026-12-25 · active
 
 "Let's focus on arcane spells" and "a spell of each level". Each school has a cycle from cantrip to ninth level.
 These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
 judgments. Each spell must be available to its school and castable from a legal command with the right cost.
 Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
 
-### DR-436 · A prayer of each level for every domain · 2026-12-25 · active
+### DR-437 · A prayer of each level for every domain · 2026-12-25 · active
 
 Give each faith in the catalog a cleric’s way and a cycle of prayers from cantrip to ninth level. A faith may
 already name its prayers by another word, as Order calls its prayers Law. Keep those names. Opening the remaining
 ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
 The new prayers are Kyr’s own, with the inherited spells judged separately.
-Source: asks/2026-12-25-divine-domains.md. Adds to: DR-435, DR-022. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-divine-domains.md. Adds to: DR-436, DR-022. Capability: I-play/spellcasting.feature.
 
-### DR-437 · An item cycle meets its test in play · 2026-12-25 · active
+### DR-438 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
 
 Source: asks/2026-12-25-content-cycles.md.
 
-### DR-438 · Compare Kyr spells with the SRD at the first slot · 2026-12-25 · active
+### DR-439 · Compare Kyr spells with the SRD at the first slot · 2026-12-25 · active
 
 Name a spell for its effect or the thing it calls. Keep the image in the account. For the schools and domains,
 compare the cost of each effect with a spell a caster of that level can already cast. One save can halve a blow and
 prevent its other effect, even the loss of a ward. Keep the spell's id. A Kyr spell stays Kyr's in the concordance.
 The trade-off is a shorter name on the page and less certainty for a caster, especially against a group.
 See [the comparison](architecture/mission-22/beta/spell-levels.md).
-Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-435, DR-436. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-436, DR-437. Capability: I-play/spellcasting.feature.
 
-### DR-439 · Migrate spell families before inventing more · 2026-12-25 · active
+### DR-440 · Migrate spell families before inventing more · 2026-12-25 · active
 
 While SRD alignment remains open, start with the concordance. Prefer completing a family, correcting an inherited
 spell or clearing a rule that blocks several spells. Pair new invention with progress on migration. Count the spells
 that resolve by the SRD and those proved in play separately. A new name earns neither.
-Source: asks/2026-12-25-spell-migration.md. Adds to: DR-022, DR-168, DR-438. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-spell-migration.md. Adds to: DR-022, DR-168, DR-439. Capability: I-play/spellcasting.feature.
 
-### DR-440 · Three studies at each spell level · 2026-12-25 · active
+### DR-441 · Three studies at each spell level · 2026-12-25 · active
 
 Give each school and domain three playable studies per level from Orsino or the SRD. Schools may teach a spell
 together. Keep its own school and list visible. Measure exact levels against the caster’s list and report spells
 borrowed from other lists separately. Use the same rule for the lesser and greater spell, limiting the lesser by
 time, targets or the strength of spell it can meet.
-Source: asks/2026-12-25-spell-studies.md. Adds to: DR-438, DR-439. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-spell-studies.md. Adds to: DR-439, DR-440. Capability: I-play/spellcasting.feature.
 
-### DR-441 · Minor schools · 2026-12-25 · active
+### DR-442 · Minor schools · 2026-12-25 · active
 
 Offer minor schools from the mage's page of arts at first level. Choosing a focus gives the mage a title.
 Keep a subschool on each spell, using the SRD heading where given. A subject can run across the major schools.
 Build each course out from a signature spell, with a playable lesson from cantrip to ninth level.
-Source: asks/2026-12-25-minor-schools.md. Adds to: DR-440. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-minor-schools.md. Adds to: DR-441. Capability: I-play/spellcasting.feature.
 
-### DR-442 · Shared spell lists · 2026-12-25 · active
+### DR-443 · Shared spell lists · 2026-12-25 · active
 
 Fill the thinner lists first from Orsino and the SRD. Share a spell's effects across lists and keep the
 level of each list. Record the borrowed list and leave differences in resolution visible until play proves them.
-Source: asks/2026-12-25-spell-migrations.md. Adds to: DR-441. Capability: I-play/spellcasting.feature.
+Source: asks/2026-12-25-spell-migrations.md. Adds to: DR-442. Capability: I-play/spellcasting.feature.
 
-### DR-443 · The false pay office · 2026-12-25 · active
+### DR-444 · The false pay office · 2026-12-25 · active
 
 Let a company exploit the Mint’s law of wages once. Recalling a column relieves a town and adds the same
 soldiers to a vault. Let equipment, a spell or a fight decide the price of using the press.
-Source: asks/2026-12-25-false-pay.md. Adds to: DR-434. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-false-pay.md. Adds to: DR-435. Capability: II-world/deep-sites.feature.
 
 ## Done
 

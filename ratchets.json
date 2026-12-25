@@ -83,7 +83,7 @@
   "canon-reads.tools species": {"direction":"min","value":2},
   "canon-reads.tools temperament": {"direction":"min","value":1},
   "canon-reads.tools traits": {"direction":"min","value":1},
-  "clause-load.heavy": {"direction":"min","value":811},
+  "clause-load.heavy": {"direction":"min","value":809},
   "clause-load.pages": {"direction":"min","value":71},
   "contrast.1280x800,390x844": {"direction":"min","value":0},
   "contrast.1280x800,820x1180,390x844": {"direction":"min","value":1},

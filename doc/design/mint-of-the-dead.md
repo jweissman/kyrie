@@ -7,7 +7,7 @@ The necromancer's [Great Work](great-works/README.md). This key covers the openi
 
 *A high-level site for Westernesse. Design and tabletop key, 25 December 2026.*
 
-[The request](../architecture/mission-22/beta/asks/2026-12-25-ultradungeon.md) · [DR-430](../DECISIONS.md) · [Wanted play](../features/II-world/deep-sites.feature)
+[The request](../architecture/mission-22/beta/asks/2026-12-25-ultradungeon.md) · [DR-431](../DECISIONS.md) · [Wanted play](../features/II-world/deep-sites.feature)
 
 > At the last milestone a woman has tied her father's ankles together. She has run the rope through the spokes of a cart.
 >
