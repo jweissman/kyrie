@@ -19,6 +19,33 @@ const hall = `
   Observe mark at hall when established(scratched) "A mark is scratched into one of the small stones.".
   Goal false.`;
 const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
+// And a room first seen by a light lit in it is told as one come to is: the place, what is to be learnt there and what
+// harms, in three sentences, and what else lies there by name. The ledge under the fallen stones had told all a candle
+// showed, nineteen clauses, the heaviest page of four first hours.
+const vault = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place vault "the vault" is room at 1, 0 indoors.
+  Passage door "the vault door" is door between yard and vault.
+  Initially Assert unlit(vault).
+  Company party "You" of 1 at yard.
+  Entity sign_seen: fact "the roots over the vault are dead".
+  Item door_bell "a small green bell" is bell at vault.
+  Observe vault_scene at vault when true "The steps come out over a hall. Its pillars go down past your light. Far down, water lies still.".
+  Observe vault_door at vault as feature when true "A stone door stands at the far end. Its makers cut their name in it.".
+  Observe roots at vault as sign when true "The roots over the door are dead and grey." teaches sign_seen.
+  Observe bell_hangs near door_bell when true "A small green bell hangs from a new nail.".
+  Goal false.`;
+describe('a room first seen by a light lit in it', () => {
+  it('is told as one come to is, and whole on a look', async () => {
+    const t = await Tiny.start(vault, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    await t.perform('go(t__door,t__vault)');
+    await t.perform('light_item(t__party_1__torch)');
+    expect(told(t)).toEqual(['You light a torch.', 'The steps come out over a hall. Its pillars go down past your light.',
+      'The roots over the door are dead and grey.', 'You see a small green bell.']);
+    const whole = t.look().leaf.situation.join(' ');
+    for (const held of ['Far down, water lies still.', 'Its makers cut their name in it.']) { expect(whole).toContain(held); }
+  });
+});
 describe('a room seen again by a light lit again', () => {
   it('is recalled by its first sentence, what is new told whole, and the room whole on a look', async () => {
     const t = await Tiny.start(hall, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });

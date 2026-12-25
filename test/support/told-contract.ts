@@ -10,6 +10,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { Act, Screen } from '../../src/presentation/screen-types';
 import { Narrator, type ExchangeLine } from '../../src/presentation/narrator';
+import { Introduced } from '../../src/presentation/introduced';
 import type { CombatEvent } from '../../src/model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { PlayerView, type PlayerSnapshot } from '../../src/presentation/player-view';
@@ -145,10 +146,12 @@ export class ToldContract {
     return said.map(change => ({ kind: 'false' as const, act: 'look', change, telling: [] }));
   }
   // The lines a leaf draws: its exchange's, but those its glance holds for a deliberate look (careful-reader-v3-4,
-  // P105: Wenna's parting, held behind the store come to, had been counted told).
+  // P105: Wenna's parting, held behind the store come to, had been counted told). A wanderer's coming, unsaid where
+  // the glance names it here, is told by the glance.
   static glanced(leaf: ReturnType<typeof Narrator.leaf>): ExchangeLine[] {
     const unsaid = new Set((leaf.glanced?.unsaid ?? []).map(t => Typography.curl(t))), all = leaf.exchange?.lines ?? [];
-    return all.filter(l => !unsaid.has(Typography.curl(l.text)));
+    const here = leaf.glance?.life?.danger ? leaf.glance.life.subject : undefined;
+    return all.filter(l => !unsaid.has(Typography.curl(l.text)) || (!!here && Introduced.coming(l, here)));
   }
   // A rest broken off says so (Interruption.unrested), for what it did not mend (careful-reader-v3-4, P104: broken by
   // the hanging, a rest had left one hit point, and no word why).

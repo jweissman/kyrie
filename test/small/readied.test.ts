@@ -26,7 +26,7 @@ describe('a hard fight ahead', () => {
     expect(led(stair, dagger, captain, back)).toEqual([stair, dagger, captain, back].map(a => a.label));
   });
   it('comes after a ward the page would have raised, and so does the aim\'s own way on (OR-11120)', () => {
-    const ward = row('Raise Mage Armor', 'ward'), gold = { ...hall, continues: true as const };
+    const ward = row('Cast Mage Armor', 'ward'), gold = { ...hall, continues: true as const };
     expect(led(gold, dagger, ward)).toEqual([ward, gold, dagger].map(a => a.label));
     expect(led(dagger, gold, ward)).toEqual([dagger, gold, ward].map(a => a.label));
   });
