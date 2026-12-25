@@ -112,13 +112,16 @@ export class CommunityWriter {
     const kin = r.kin ? `, ${c.residents.find(x => x.id === r.kin!.to)?.name}'s ${r.kin.as}` : '';
     const their = VoiceWords.pronouns[r.pronoun]!.their, place = c.workplaces.find(w => w.id === r.workplace);
     const tavern = r.evening === 'inn' && c.inn, evening = tavern ? `${s.id}_taproom` : `${s.id}_houses`;
+    // Seen before they are spoken to, they are said by their work beside their name ("Hild the carter is backing a
+    // cart"): a name alone was nobody the ear had met (OR-11198).
+    const seen = { ...r, name: `${r.name} the ${r.work.name}` };
     const at = { t: s.id, r: r.id, name: r.name, work, evening, role: `the ${r.work.name}${kin}`,
       ancestry: r.ancestry, background: r.work.background,
       profession: Overlays.has(r.work.background, 'profession') ? 'yes' : '',
       calling: this.calling(r.work.background), likeness: this.likeness(region, r),
       sells: (r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join(''),
-      pronoun: r.pronoun, manner: r.manner, seen: this.said(r.seen, r, s.name),
-      tavern: tavern ? this.said(r.tavern, r, s.name) : '',
+      pronoun: r.pronoun, manner: r.manner, seen: this.said(r.seen, seen, s.name),
+      tavern: tavern ? this.said(r.tavern, seen, s.name) : '',
       about: place && !place.common ? place.name : `${their} work`, talk: this.said(r.talk, r, s.name) };
     return [...this.placedWhere('resident', at), ...this.knowing(region, c, r), ...this.telling(region, c, r),
       ...this.recognising(r), ...this.placedWhere('round', at)];

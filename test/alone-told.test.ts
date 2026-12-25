@@ -28,7 +28,7 @@ describe('one who comes alone', () => {
       const keeper = `region__${town.id}_innkeeper`, traveller = `${town.id}_traveller`;
       await GeneratedWorld.travel(s, s.campaign.world.one('at', keeper)!.replace(/^region__/, ''));
       const told = () => Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).situation.join(' ');
-      expect(told()).toContain(`${town.traveller} there is looking for work`);
+      expect(told()).toMatch(new RegExp(`points out ${town.traveller}\\. .That one is looking for work`));
       const ask = PlayerView.choices(s.campaign).find(c => c.choice.id.includes(`${traveller}_brings`))!;
       await Played.leg(s, ask.choice.id);
       expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('looking for work');

@@ -82,7 +82,9 @@ export class ReferenceOrigins {
     // The wager's bell hangs at the foot of that stair, the door to it known to all the town.
     const lost = why === 'lost', work = why === 'map' ? 'the fallen stones' : RegionUndertown.called(region, s);
     const vent = lost ? RegionUndertown.vent(region, s) : undefined;
-    return { values: { ...by.approach(region, s), work, where: this.where(region, s), then: this.then(region, why) },
+    // Her own place is named with the country it is under ("the old halls under the fen"), which is not said again.
+    const where = lost ? `the country above ${s.name}` : this.where(region, s);
+    return { values: { ...by.approach(region, s), work, where, then: this.then(region, why) },
       start, imports: { approach, ...why === 'wager' ? this.down(s, 'stair', true)
         : this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
         ...why !== 'map' ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
@@ -129,7 +131,7 @@ export class ReferenceOrigins {
     const incident = KyrTemplates.written(this.template, 'wanderer', this.wild(region)).replace(/\n$/, '');
     // The town has no inn: where work is heard of is said as the aim says it, the house the woods' trade comes in at,
     // by its name (OR-1688: the opening had said the inn, and the aim Finnan's house).
-    const hear = ` ${s.name} has no inn. Work is heard of at {inn}, where what ${this.wild(region).wilds} ${ReferenceSettlement.archetype(region).id === 'woods' ? 'give is' : 'gives is'} bought.`;
+    const hear = ` The first town is ${s.name}. It has no inn. Ask at {inn}: {keeper} buys what people bring back from ${this.wild(region).wilds}, and knows what work there is.`;
     return { values: { ...by.approach(region, s), incident, hear }, start,
       imports: { approach, inn: [`region.${s.id}_taproom`, 'place'], keeper: [`region.${keeper}`, 'group'],
         indoor: [`region.${s.id}_inn_door`, 'passage'],

@@ -35,7 +35,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Greets again "Zéphyrine inclines her head, exactly as far as a sylph should.".
   }
   Entity zephyrine_named: fact "The Sylph of the Wire at Wapshott's is Mademoiselle Zéphyrine.".
-  Rule zephyrine_known when addressed(zephyrine, party) and not knows(party, zephyrine_named) says "She is Mademoiselle Zéphyrine, the Sylph of the Wire." teaches zephyrine_named { }
+  Rule zephyrine_known when addressed(zephyrine, party) and not knows(party, zephyrine_named) says "The woman in the silver wrap is Mademoiselle Zéphyrine, the Sylph of the Wire." teaches zephyrine_named { }
   Person hal "Hal Quincey" at tober_a {
     Role "a tumbler, one of the Brothers Quincey". Ancestry human. Peaceable. Pronouns he. Manner proud.
     Greets "A square young man in tights and a striped jersey is doing handsprings across the sawdust, one after another, very fast, as if to get away from something. He lands in front of you. 'Hal Quincey,' he says. 'The elder. By eleven minutes. The better, by more than that. If you're looking for my brother, he's the one over there pretending he can't see me.'".
@@ -326,7 +326,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Rule overheard_hench near hench when at(party, ?r) and at(hench, ?r) and at(hal, ?r) once
     says "'Your knee's out again,' Hench says to Hal Quincey, without looking up from his needle. 'Not your knee, your costume. Though now I look, your knee as well.'" { }
   Rule overheard_cook near honoria when at(party, ?r) and at(honoria, ?r) and at(mumchance, ?r) once
-    says "'You've not eaten,' Honoria says to Mumchance. 'I've eaten,' says Mumchance. 'You've not eaten properly,' says Honoria, and gives him a bowl, and he eats it, and neither of them says anything else, and it is the most married thing you have ever seen." { }
+    says "'You've not eaten,' says Honoria, the circus's cook, to the old clown. 'I've eaten,' says the clown. 'You've not eaten properly,' says Honoria, and gives him a bowl. He eats it, and neither of them says anything else. It is the most married thing you have ever seen." { }
   Rule overheard_ada near ada when at(party, ?r) and at(ada, ?r) and at(wapshott, ?r) once
     says "'Ada,' says the Colonel, 'I have had an idea.' 'No,' says Ada. 'You haven't heard it.' 'I don't need to hear it, I can see its shadow.'" { }
 }

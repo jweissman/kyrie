@@ -11,8 +11,8 @@ Module origin "Down the drove road" {
   Entity called_cousin: fact "your cousin". Initially Assert kinship(owain, called_cousin).
   // Told first, as why the company came (see Prologue: the origin's feature, then its arrival); what Owain answers at
   // the Black Rhyne is his to tell.
-  Observe charge at green as feature when watch(clock) < 2 "Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last mile, in the dark, was the worst.".
-  Observe arrival at green as fixture when watch(clock) < 1 "{town} came at first light, all salt-houses and masts. The customs-men were waiting at the march-stone with their staves. They counted, and they took Bran. He went without a word, only throwing his tally-stick down at your feet. The drove is in the pens behind the customs-house. Owain is at your elbow, your cousin, fourteen and frightened.".
+  Observe charge at green as feature when watch(clock) < 2 "For eleven days you have helped Bran ap Ifor walk his cattle down from the fells to sell. The last mile, in the dark, was the worst.".
+  Observe arrival at green as fixture when watch(clock) < 1 "{town} came at first light, all salt-houses and masts. The customs-men were waiting at the march-stone with their staves. They counted the cattle, and they took Bran. He went without a word, only throwing his tally-stick down at your feet. The cattle are in the pens behind the customs-house. Your cousin Owain is at your elbow, fourteen and frightened.".
   Observe stick_lies near stick of stick when at(stick, green) "Bran's tally-stick lies on the cobbles at your feet, where he threw it to you.".
   Goal false.
 }

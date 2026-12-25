@@ -88,7 +88,7 @@ const opened = async (world: string): Promise<void> => {
   await j.play(...refused);
   expect(j.holds('knows', 'party', 'oubliette__plan')).toBe(false);
   await j.play('Ask Wenna how to get out');
-  expect(j.latest).not.toMatch(/Not on your own|Find someone to go with you/);
+  expect(j.latest).not.toMatch(/on your own|Find someone to go with you/);
   expect(j.holds('knows', 'party', 'oubliette__plan')).toBe(true);
   expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(false);
   await j.play('Bank the fire');

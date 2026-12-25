@@ -40,10 +40,10 @@ describe('a job beyond a company alone', () => {
     for (const told of [mage, warrior]) { expect(told).toContain('You take the key to the quarry gate.'); }
     // Said across the taproom from Cyril, who is pointed to and not placed (speak-1228: Finnan, in her own house, had
     // said "Thea at Finnan's house is looking for work").
-    expect(mage).toContain('‘Not on your own,’ says Eamon. ‘Cyril there is looking for work.’');
+    expect(mage).toContain('‘Don’t go there on your own,’ says Eamon. ‘Cyril there is looking for work.’');
     // And to a lone warrior too, since the reckoning's fights fell her (OR-412: what could end the one who plays is
     // beyond one alone; it had been said only of what she would likely lose).
-    expect(warrior).toContain('Not on your own');
+    expect(warrior).toContain('Don’t go there on your own');
   }, 180000);
   it('is led with by the help, while the aim followed leads into that fight, for one alone', async () => {
     const mage = await Quarry.led('mage'), warrior = await Quarry.led('warrior');

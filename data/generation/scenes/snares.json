@@ -8,8 +8,8 @@
   "mechanisms": {
     "pressure plate": {
       "called": "the uneven flag",
-      "sign": "One flag of the floor across the way is not quite level with the others, and there is no dust in the crack round it.",
-      "seen": "One flag of the floor sits a finger's breadth proud of the rest, with no dust in the crack round it. A foot's weight on it would set off whatever it is joined to; so would any weight.",
+      "sign": "One flagstone across the way is not quite level with the others, and there is no dust in the crack round it.",
+      "seen": "One flagstone stands a finger's breadth higher than the rest, with no dust in the crack round it. It is a trap: any weight on the stone would set it off.",
       "ways": [
         { "id": "spring", "label": "Lean on the plate with the pole, standing well back", "needing": "pole", "to": "drawn" },
         { "id": "wedge", "label": "Wedge the plate so it cannot sink", "needing": "trapwork", "to": "made_safe" },
@@ -52,7 +52,7 @@
     "magical rune": {
       "called": "the glowing rune",
       "sign": "A rune glows in the floor across the way, slow as breathing.",
-      "seen": "The rune waits for a foot to cross it.",
+      "seen": "The rune is a trap. Anyone who steps over it sets it off.",
       "ways": [
         { "id": "unsay", "label": "Break the rune's lines with the right words", "needing": "lore", "to": "made_safe" },
         { "id": "spring", "label": "Lay the pole's end on the rune from as far off as it allows", "needing": "pole", "to": "drawn" },
@@ -63,7 +63,7 @@
       "called": "the humming thing",
       "_literary": "An enchanted thing is told as what it seems, an ordinary thing that hums, until it is understood: its \"something\" and \"whatever\" are what the company does not yet know.",
       "sign": "Something stands in the way that has no business there: an ordinary-looking thing that hums when you come near it.",
-      "seen": "The thing is set exactly where anyone going through must knock against it. Whatever is in it is waiting to be knocked over; a pole would do it as well as a passing hip.",
+      "seen": "It is a trap. It stands exactly where anyone going through must knock against it, and a knock sets it off. A pole would do it as well as a passing hip.",
       "ways": [
         { "id": "spring", "label": "Knock it over with the pole, from well back", "needing": "pole", "to": "drawn" },
         { "id": "unsay", "label": "Say the quieting words over it", "needing": "lore", "to": "made_safe" },

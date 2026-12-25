@@ -26,7 +26,7 @@ describe('the weir life\'s hire at Gatesend', () => {
     const door = 'go(region__s4_inn_door,region__s4_taproom)';
     expect(ids(start)).toContain(door);
     const hall = said(await r.ask(JSON.stringify({ act: door })));
-    expect(text(hall)).toContain('Gesk there is looking for work');
+    expect(text(hall)).toMatch(/points out Gesk\. .That one is looking for work/);
     expect(ids(hall)).toContain('region__s4_traveller_brings');
     const asked = said(await r.ask(JSON.stringify({ act: 'region__s4_traveller_brings' })));
     const price = Number(/asking (\d+) coin/.exec(text(asked))?.[1]);

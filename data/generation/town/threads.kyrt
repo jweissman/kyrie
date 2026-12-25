@@ -47,7 +47,7 @@
   }
   Entity {t}_th_preacher_fact: fact "A preacher in {town} belongs to the Keepers of the Road, who say the Empire's road was a gift to be kept clear for its givers' return, and tell the folk to pay the numbered posts. The local priest says it is old custom with a new coat of paint.".
   Topic {t}_th_preacher_ask with {t}_th_preacher "Ask Thessaly Brandt what the Keepers of the Road believe" when not knows(actor, {t}_th_preacher_fact) once {
-    Says "'That a road is a promise: whoever lays one says somebody will come,' says {{t}_th_preacher}. 'So keep it clear, pay the numbered stone and leave the lamp lit. A fashion that keeps a road clear two hundred years is hard to argue with.'".
+    Says "'That a road is a promise,' says {{t}_th_preacher}. 'Whoever lays one says that people will come. So keep it clear, pay the numbered stone and leave the lamp lit. A fashion that keeps a road clear two hundred years is hard to argue with.'".
     On discuss { Assert knows(actor, {t}_th_preacher_fact). Increase heard_threads(party) by 1. }
   }
 --- thread plaque 1

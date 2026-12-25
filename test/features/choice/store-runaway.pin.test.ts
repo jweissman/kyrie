@@ -33,7 +33,7 @@ describe('Choice & Consequence › A trouble with more than one cause', () => {
   it('finds a child at the corn-store\'s grain: her prints first, then bread, not a blow, and where she is sent', async () => {
     const { journey: j, r } = await Store.start();
     let s = await Store.walk(r, r.said() as Said, /^(To|Out to) the market/, /^Read the notice/);
-    expect(said(s)).toContain('Something at the grain in the old corn-store, nights, and the bread off the sill.');
+    expect(said(s)).toContain('Something is eating the grain in the old corn-store at night.');
     s = await Store.walk(r, s, /herb-shop/, /^Falkor: what is at the grain$/);
     // What she asks, and by when: two days, or poison under the grain (the axe of 29 November cut it to one turn).
     expect(said(s)).toMatch(/Rid me of it in two days, or I lay poison/);

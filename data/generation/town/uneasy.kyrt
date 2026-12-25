@@ -90,7 +90,7 @@
   // doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)); what is left is his own telling (owned).
   Relation {t}_th_owned(group).
   Entity {t}_th_hero: claim "Garrick Thorne kills wolves".
-  Entity {t}_th_legend: fact "The children of {town} play at Garrick Thorne killing the Blackwater wolf. He is the town's hero.".
+  Entity {t}_th_legend: fact "Garrick Thorne killed the Blackwater wolf. He is the hero of {town}, and its children play at being him.".
   Entity {t}_th_shakes: fact "Garrick Thorne's sword hand shakes. He cannot fight any more, and hides it.".
   Entity {t}_th_pelts: fact "Two wolf pelts hang on Garrick Thorne's door.".
   Entity {t}_th_kill: fact "The children found Garrick Thorne over two dead wolves in the hollow, his sword bloody.".
@@ -207,7 +207,7 @@
 // the one card of his own: the Wick (data/catalog/items/arcana.json; its rules are data/rules/arcana.kyr's).
 --- door wicks
   Relation {t}_wk_asked(group). Relation {t}_wk_hot(group). Relation {t}_wk_scraped(group). Relation {t}_wk_clean(group).
-  Entity {t}_wk_seen: fact "Wax runs out under a narrow door off the green, white and warm.".
+  Entity {t}_wk_seen: fact "Warm wax is running out under a narrow door off the green.".
   Observe {t}_wk_trickle at {t}_green as sign when not {t}_wk_clean(party) "Under a narrow door across the way a white tongue of wax has run out over the step and set." teaches {t}_wk_seen.
   Place {t}_wk_shop "the Wizard of the Wicks' shop" is room within {t} at 2, 0 indoors.
   Passage {t}_wk_door "the narrow door with wax under it" is door between {t}_green and {t}_wk_shop hidden until {t}_wk_seen.
@@ -326,7 +326,7 @@
 // are worked out with her, and the clock goes up over the shrine's door, where the town keeps it.
 --- door clock
   Relation {t}_ck_asked(group).
-  Entity {t}_ck_heard: fact "A shuttered shop across the way ticks, though it has been shut since the winter.".
+  Entity {t}_ck_heard: fact "A shop off the green has been shut since the winter, but it is ticking.".
   Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the way a shuttered shop is ticking." teaches {t}_ck_heard.
   Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} at 0, 0 indoors.
   Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.

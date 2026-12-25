@@ -17,15 +17,15 @@ Module origin "What is owed" {
   // had stopped the first timed act at its first tick (a thing learned breaks off a wait or a search).
   Entity owing: fact "Fifty coin owed to {creditor}.".
   Initially Assert established(owing). Initially Assert knows(party, owing).
-  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {merchant} fifty coin, for {lost}, lost at the ford last spring. By market day, ten days from now.".
+  Observe owed at shop as feature when owed(loan) > 0 and watch(clock) < 2 "You owe {merchant}, who keeps the store, fifty coin for {lost} you lost at the ford last spring. It is due on market day, ten days from now.".
   // Come to the shop only after the first watches (a life begun in the oubliette under the mill, let out late), the debt
   // is told on coming in, once (careful-reader-v3-4, P105: it had come as an aim alone, OR-10154).
   Relation dunned(group).
   Rule dunned_early when at(party, shop) and watch(clock) < 2 { Assert dunned(party). }
-  Event dunned_late at shop when at(party, shop) and owed(loan) > 0 and watch(clock) >= 2 and not dunned(party) "You owe {merchant} fifty coin by market day, for {lost} lost at the ford." then { Assert dunned(party). }
+  Event dunned_late at shop when at(party, shop) and owed(loan) > 0 and watch(clock) >= 2 and not dunned(party) "You owe {merchant} fifty coin by market day, for {lost} you lost at the ford." then { Assert dunned(party). }
   // Come in off the road, the town named: the opening had told what was owed and never where (its critique).
   Observe arrival at shop as feature when watch(clock) < 1 "{homename} has not changed. You come in with your head down, and go straight to {creditor}'s door.".
-  Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day. You'll have heard I said so.'".
+  Observe sees near creditor when owed(loan) > 0 and watch(clock) < 2 and not spoke(party) "'{protagonist},' says {creditor}, and does not get up. 'Fifty coin, by market day.'".
   Topic promise with creditor "Tell {creditor} you will have it by market day" when owed(loan) > 0 and not called(actor) once {
     Says "'See that I do,' says {creditor}, going back to the tally. 'There's no shortage of work for someone with nothing to lose. Ask at {inn}.'".
     On discuss { Assert spoke(actor). }

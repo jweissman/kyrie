@@ -28,7 +28,7 @@ Module drover "The drover who did not come home" {
   Rule dog_goes_in when told(wife) and at(dog, green) { Assert at(dog, taproom). }
   Entity dog_mud: fact "The grey dog came home caked in black ditch-mud, the off forefoot cut as if on iron.".
   Observe dog_tells near dog as sign when petted(dog, party) and not knows(party, dog_mud) "Under your hand her coat is stiff with dried black mud to the belly: ditch-mud, not road dust, as if she had lain a long time somewhere low and wet. The pad of the off forefoot is cut clean across, the way iron cuts." teaches dog_mud.
-  Observe dog_muddy near dog of dog as sign when knows(party, dog_mud) and not knows(party, found_cart) "Her coat is stiff with black ditch-mud to the belly.".
+  Observe dog_muddy near dog of dog as sign when knows(party, dog_mud) and not knows(party, found_cart) "The dog's coat is stiff with black ditch-mud to the belly.".
   // The ruts the road speaks of are a thing to follow, not only to search for: the cart was found only by the
   // generic "Search here" (the play-structure investigation's PT-08).
   Thing ruts "the fresh ruts" at road {
@@ -49,7 +49,7 @@ Module drover "The drover who did not come home" {
   Observe father_seen at road as event when kin(party, wife) and knows(party, found_cart) and not knows(party, father_known) "It is your father. You know the coat first, and the hands, before you will let yourself know the face." teaches father_known.
   Item knife "a drover's knife with a horn handle" is dagger at road hidden until found_cart.
   // Said while it is so: taken, the knife is no longer in his belt (the follow-up review took it and it stayed).
-  Observe knife_belt at road when knows(party, found_cart) and at(knife, road) and not buried(party) and not fetched(party) "His knife is still in his belt.".
+  Observe knife_belt at road when knows(party, found_cart) and at(knife, road) and not buried(party) and not fetched(party) "The drover's knife is still in his belt.".
 
   // What becomes of him is the company's to choose, and the family's to hear: covered where he lies, for the village
   // to fetch home in the morning, or buried by the road with the words said; and either way somewhere to stand a
@@ -82,7 +82,7 @@ Module drover "The drover who did not come home" {
   }
   Observe drover_covered at road when covered(party) and not fetched(party) "The cart's sheet lies over him, weighted with stones, and his whip stands up in the bank.".
   Observe drover_cairn at road when buried(party) "Above the ditch a cairn of ditch-stones stands new by the road, facing it.".
-  Observe knife_cairn at road when buried(party) and at(knife, road) "His knife lies on the cairn: nobody could bring themselves to bury it, or to take it.".
+  Observe knife_cairn at road when buried(party) and at(knife, road) "The drover's knife lies on the cairn. Nobody could bring themselves to bury it, or to take it.".
   // Told, the wife says what will be done: fetched home in the morning, or let lie where he is.
   Event wife_will_fetch near wife when told(wife) and covered(party) "'You covered him,' she says. 'Then we will go for him in the morning, with the reed-cutters' cart, and bring him home.'".
   Event wife_hears_cairn near wife when told(wife) and buried(party) and not rited(party) "'You buried him,' she says. 'By the road?' She is quiet a while. 'He would like that. He could never stand to be under a roof.'".

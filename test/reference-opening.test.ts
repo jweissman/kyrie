@@ -25,7 +25,7 @@ describe('the reference opening, over the hills', () => {
     expect(glance.contents).toBeUndefined();
     // Why the house: the town has no inn; the opening names the house the aim names.
     const house = c.module.entities.find(e => e.id === 'region__s1_taproom')!.name;
-    expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`has no inn. Work is heard of at ${house}`);
+    expect(opening.told.beats[0]!.replace(/’/g, "'")).toContain(`It has no inn. Ask at ${house}: `);
     expect(screen.objectives[0]).toContain(`Ask at ${house} after the work`);
     // Followed from the road, the gold is the way to the house.
     Pursuit.follow(c, 'origin__work');

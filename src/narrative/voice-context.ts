@@ -139,6 +139,12 @@ export class VoiceContext {
     if (many) { return 'they'; }
     return kind === 'person' ? 'they' : 'it';
   }
+  // An animal by its name and its kind the first time it is met (Bess the dog): "Bess gets up, stretches, and comes
+  // over" was a person to the ear, which has heard of no Bess (OR-11198).
+  static introduced(campaign: CampaignView, actor: string, name: string, moment?: string): string {
+    const species = moment === 'first' ? this.species(campaign, actor) : undefined;
+    return species && /^[A-Z][a-z]+$/.test(name) ? `${name} the ${Bestiary.creature(this.base(species)).name.toLowerCase()}` : name;
+  }
   // The species a group is of, when it is a species rather than people with an ancestry and calling.
   static species(campaign: CampaignView, actor: string): string | undefined {
     const readout = campaign.readout, member = readout.inhabitants?.[actor]?.[0];

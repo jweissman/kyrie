@@ -123,7 +123,7 @@ export class SettlementWriter {
   // difference census's third proposal): whose is its oldest house, by the family of its first-drawn household.
   private static oldest(region: Region, s: Settlement): string {
     const family = Communities.plan(region, s).residents[0]?.family;
-    return family ? `The oldest house in ${s.name} is the ${family}s'.` : '';
+    return family ? `The ${family}s are the oldest family in ${s.name}.` : '';
   }
   // The house where travellers sleep, and its door onto the heart.
   private static keeping(s: Settlement, f: Founding): string[] {
