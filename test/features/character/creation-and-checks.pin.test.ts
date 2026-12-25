@@ -54,9 +54,9 @@ describe('Character › Stat checks woven into narrative moments', () => {
   });
 });
 
-describe('Character › Skill and attribute progression', () => {
-  it.todo('unwritten: a level gained opens a way to talk, climb, decipher or slip past that was shut before');
-});
+// "Character › Skill and attribute progression" held one unwritten pin, a level gained opening a way that was shut: it
+// is the perk's pin now (test/features/character/a-perk-at-rest.pin, "is theirs once taken";
+// doc/features/I-play/progression.feature).
 
 describe('Character › Inventory with textual presence', () => {
   it.todo('unwritten: an item has its history and maker, said when it is looked at, and a use beyond its numbers');
