@@ -921,3 +921,15 @@ Feature: Narration
     Spec: test/small/arrival-keeps-consequences.test.ts
     In: a warning on arriving
     Test: tells the warning that stops the company on arriving, whatever else was told first
+
+  @OR-11514 @P2 @requirement
+  Scenario: A scene whose row is among a page's four is introduced there
+    Wanted: A place's glance is three sentences (SceneBudget), and a scene staged there is a feature of the place, told
+      by its first sentence if room is left and not at all if none is. On Riverkeep's green on s0 "Throw your barley at
+      the bride and groom" is one of the four, and no word of the wedding is on the page: it is held for a look, behind
+      a new boat's keel. The words of a scene whose row is drawn should be told before a feature that offers nothing |
+      pleasure-1225, 25 December (OR-11379), seen in the drawn page
+    Status: open (25 Dec): the small pleasures' own openings are written so that the first sentence is enough; the
+      other scenes of the library have still to be read for it
+    How: SceneBudget.compose takes the features in the place's order; the ones a drawn row belongs to would go first
+    When: M22-beta, Game
