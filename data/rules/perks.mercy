@@ -187,3 +187,9 @@ Perk howdy_sheriff "Howdy, Sheriff" major boost glyph order
   says "The law where there is little of it, and an eye for who broke it: Lore +2, +2 to searching, Intimidation +1." {
   Raise lore checks by 2. Raise search by 2. Raise intimidation checks by 1.
 }
+
+// Oneiromancy's own (OR-9691; doc/design/oneiromancy-2026-12-25.md): for a life whose trade is dreams (the portraits'
+// oneiromancer and dream conductor), the family's first rung. Its spell is secret, in no spellbook (Creation.spellbook),
+// so a life comes by it through this grant, whatever its calling.
+Perk whims "Whims" minor grant offered when level >= 2 and profession oneiromancer or dream_conductor
+  says "You can make a small wish in a fight, once a night: a cantrip you never learned, drawn by chance." { Grant whim. }

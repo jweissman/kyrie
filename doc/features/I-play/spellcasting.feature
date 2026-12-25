@@ -715,6 +715,11 @@ Feature: Spellcasting
     In: Whim
     Test: is in no spellbook, so no draw, pick or foe's preparation takes it; without the word it would be in each
 
+  Scenario: A life whose trade is dreams is offered Whims at its second level, and holds Whim for taking it
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: comes by Whims, a perk for a life whose trade is dreams, first among those its second level offers
+
   @OR-9691 @P2 @direction
   Scenario: Spells as traditions: families worked backward from their summits
     Wanted: "Generalize the successful design method of the December 12 light and sonic magic commissions (OR-8334–8338,

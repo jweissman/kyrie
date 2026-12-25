@@ -72,6 +72,7 @@
       "also": [
         { "kind": "profession", "id": "oneiromancer" },
         { "kind": "profession", "id": "dream_conductor" },
+        { "kind": "perk", "id": "whims" },
         { "kind": "condition", "id": "asleep" }
       ]
     },

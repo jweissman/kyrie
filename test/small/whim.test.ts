@@ -9,6 +9,13 @@ import { MechanicsText } from '../../src/presentation/mechanics-text';
 import { Creation } from '../../src/rules/creation';
 import { Expressions } from '../../src/rules/expressions';
 import { SpellSelection } from '../../src/rules/spell-selection';
+import { Advancement } from '../../src/rules/advancement';
+import { CombatProjection } from '../../src/combat-projection';
+import { Fighting } from '../../src/rules/fighting';
+import { Spellcasting } from '../../src/rules/spellcasting';
+import { TraitPerks } from '../../src/rules/trait-perks';
+import { Traits } from '../../src/ports/traits';
+import type { Creature } from '../../src/creature';
 import type { EffectContext } from '../../src/effect-context';
 import type { Trait } from '../../src/rules/catalog-schema';
 
@@ -31,6 +38,14 @@ class Whims {
     return { who, foe, drawn, context, expressions };
   }
 }
+// A warrior come to the second level, with a perk to take.
+const second = (more: Partial<Creature>): Creature => {
+  const c = { ...new Content('whims').createCreature(ItemCatalog.canon, 'dreamer', { raceId: 'human', classId: 'warrior' }),
+    ...more };
+  c.state.experience = Advancement.threshold(2);
+  Advancement.train(c, 'whims');
+  return c;
+};
 describe('Whim', () => {
   it('casts on the foe it is aimed at a cantrip its caster never learned, drawn by the cast', () => {
     const casts = Array.from({ length: 48 }, (_, i) => Whims.cast(`whim:${i}`));
@@ -75,5 +90,21 @@ describe('Whim', () => {
     const spell = Canon.abilities.whim!.spell!;
     delete spell.secret;
     try { expect(taken()).toEqual([true, true, true]); } finally { spell.secret = true; }
+  });
+  it('comes by Whims, a perk for a life whose trade is dreams, first among those its second level offers', () => {
+    const dreamer = second({ backgroundId: 'oneiromancer' });
+    expect(Advancement.perks(dreamer).filter(id => !TraitPerks.of(Traits.of(id)))[0]).toBe('whims');
+    expect(Advancement.perks(second({ professionId: 'dream_conductor' }))).toContain('whims');
+    expect(Advancement.perks(second({ backgroundId: 'farmer' }))).not.toContain('whims');
+    expect(Advancement.perks(second({}))).not.toContain('whims');
+    Advancement.perk(dreamer, 'whims');
+    expect(dreamer.base.abilities).toContain('whim');
+    // And a warrior who holds it can cast it in a fight: no slot asked, within its level's reach, its one use ready.
+    const fighter = CombatProjection.fighter(ItemCatalog.canon, dreamer, 'fighters');
+    expect([fighter.abilities.includes('whim'), Spellcasting.affordable(fighter, whim),
+      whim.spell!.level <= Fighting.maxSpellLevel(fighter.level)]).toEqual([true, true, true]);
+    // Held already, it is not offered again.
+    dreamer.state.advances = { ...dreamer.state.advances, perks: 1 };
+    expect(Advancement.perks(dreamer)).not.toContain('whims');
   });
 });
