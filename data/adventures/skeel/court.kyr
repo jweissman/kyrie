@@ -121,19 +121,13 @@ Module skeel "Fair Weather" {
   }
   Rule winter_pilots_lost at net_loft when heard(winter) and notWreck(reach) and pilotsPossible() and not carries(party, rutter) and not decided(winter) and not pilotsAgreed(reach) says "Kerensa Brask half rises from her bench, and looks round the loft for something, and does not find it, and sits down again." { }
   Relation graceGrain(place).
-  Action ask_constance_grain(actor: group, site: place) "Ask Constance Ferrar to leave Skeel something of the grain" {
+  // What it takes to have it of her: less, once she has been moved.
+  Relation grainTakes(difficulty). Initially Assert grainTakes(dc_hard).
+  Rule grain_easier when constanceMoved(constance) and grainTakes(dc_hard) { Retract grainTakes(dc_hard). Assert grainTakes(dc_fair). }
+  Action ask_constance_grain(actor: group, site: place, how: difficulty) "Ask Constance Ferrar to leave Skeel something of the grain" {
     Speaker constance.
-    Requires able(actor) and at(actor, site) and at(actor, net_loft) and matterOpen(winter) and notWreck(reach) and not pilotsAgreed(reach) and at(constance, net_loft) and not graceGrain(reach) and not asked(constance, actor) and constanceMoved(constance).
-    Resolve check(actor, persuasion, dc_fair).
-    On success { Assert graceGrain(reach). Assert decided(winter). Assert asked(constance, actor). }
-    On failure { Assert asked(constance, actor). Assert decided(winter). }
-    Result "She looks at you a long time, and then at the benches, and then down at her ledger, and opens it, and does a sum in the margin with a pencil, slowly, and crosses it out, and does it again. 'One part in eight,' she says. 'Left in the Wreck-House. Not as wreck. As a debt Ferrar's owes the Strangers' Acre, for the graves that were dug ready.' She closes the ledger. 'Father will think I have gone mad. Tell him I had help.'".
-    Otherwise "She does not look up from the ledger. 'They dug eleven graves before they knew whether there was anything to put in them,' she says. 'No.'".
-  }
-  Action ask_constance_grain_cold(actor: group, site: place) "Ask Constance Ferrar to leave Skeel something of the grain" {
-    Speaker constance.
-    Requires able(actor) and at(actor, site) and at(actor, net_loft) and matterOpen(winter) and notWreck(reach) and not pilotsAgreed(reach) and at(constance, net_loft) and not graceGrain(reach) and not asked(constance, actor) and not constanceMoved(constance).
-    Resolve check(actor, persuasion, dc_hard).
+    Requires able(actor) and at(actor, site) and at(actor, net_loft) and matterOpen(winter) and notWreck(reach) and not pilotsAgreed(reach) and at(constance, net_loft) and not graceGrain(reach) and not asked(constance, actor) and grainTakes(how).
+    Resolve check(actor, persuasion, how).
     On success { Assert graceGrain(reach). Assert decided(winter). Assert asked(constance, actor). }
     On failure { Assert asked(constance, actor). Assert decided(winter). }
     Result "She looks at you a long time, and then at the benches, and then down at her ledger, and opens it, and does a sum in the margin with a pencil, slowly, and crosses it out, and does it again. 'One part in eight,' she says. 'Left in the Wreck-House. Not as wreck. As a debt Ferrar's owes the Strangers' Acre, for the graves that were dug ready.' She closes the ledger. 'Father will think I have gone mad. Tell him I had help.'".

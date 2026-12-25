@@ -33,13 +33,7 @@ Module lowwater "Low Water" {
     Result "Twenty-two ells, gauged at the head, the middle and the bend, twice. The Councillor for the First Lock writes it down. Quill nods along graciously, as if you were reading his own speech.".
   }
   Action lay_report(actor: group, site: place) "Lay before the Council the Corran engineers' report, countersigned by Quill" {
-    Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and carries(actor, report_copy) and not laid(ex_report).
-    Time 1.
-    On success { Assert laid(ex_report). Increase credence(council) by 2. }
-    Result "You read the last page aloud: THE CHANNEL AS CUT CANNOT ACCOUNT FOR ONE PART IN THREE OF THE FALL. Countersigned, H. Quill, Master. The paper goes along the Council's table hand to hand. Quill does not look at it. He looks, for a long moment, at the back of the hall, where Sella Quenby is standing, and then he looks at the ceiling.".
-  }
-  Action lay_report_original(actor: group, site: place) "Lay before the Council the Corran engineers' report, countersigned by Quill" {
-    Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and carries(actor, report) and not carries(actor, report_copy) and not laid(ex_report).
+    Requires able(actor) and at(actor, site) and at(actor, moot_hall) and giving(actor) and (carries(actor, report_copy) or carries(actor, report)) and not laid(ex_report).
     Time 1.
     On success { Assert laid(ex_report). Increase credence(council) by 2. }
     Result "You read the last page aloud: THE CHANNEL AS CUT CANNOT ACCOUNT FOR ONE PART IN THREE OF THE FALL. Countersigned, H. Quill, Master. The paper goes along the Council's table hand to hand. Quill does not look at it. He looks, for a long moment, at the back of the hall, where Sella Quenby is standing, and then he looks at the ceiling.".
