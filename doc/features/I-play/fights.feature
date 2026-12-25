@@ -401,7 +401,11 @@ Feature: Fights that cost
       and one of its own (the vampire's, a wolf) comes as the next does, once in a fight; it is broken as a heavy blow
       is, and no guard answers it. Any other time it gathers a blow, as crocodiles, eels and the great cats do: one
       alone that called was struck, as it would have been anyway | DR-401: what a fight asks; scripts/fight-asks.ts
-      reads it
+      reads it | how hard the wild is, as read then (wolves, then cats, won by plain blows / by the game's tactics): a
+      leap does its bite and 2d6 + 5 besides (1d6 + 2 before), 54/94 and 58/93. Two ways to make good play lose more
+      were read and not made, since a guard turns the whole blow (DR-386, kept by the lead): a guard that takes half,
+      54/90 and 58/90; a smaller opening left by the striker a guard met (4 easier to hit, and no weaker to harm),
+      55/88 and 58/93
 
   @OR-11143 @P2 @requirement
   Scenario: One of a band stands in front of another that gathers a blow

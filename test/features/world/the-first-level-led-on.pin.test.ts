@@ -32,8 +32,11 @@ const led = (h: Hour) => {
   expect(after.some(p => halls(p) || town(p) || !!AdventureCensus.inside(p))).toBe(true);
 };
 describe('World › The first level led on', () => {
+  // Ninety-five moves, not eighty, since 25 December: the beetles of the back-stone are beaten without her falling
+  // under them (harm adds up against their gathered bite: OR-11144), so that she goes home, comes back with Thea for
+  // the robbers' camp, and has the level whole at her 77th move.
   it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('mage', 80));
+    led(await FirstHour.walk('mage', 95));
   }, 120000);
   // The monk's walk the longer: since the first level pays (OR-7354), the debt is met from it, and the walk goes
   // home to pay it before it has seen the level whole (its back-stone at the 91st move, not the 79th), then led on.

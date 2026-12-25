@@ -132,7 +132,7 @@ describe('Pleasure › The antler tavern (a Fun Friday)', () => {
   }, 180000);
 });
 describe('World › The fading folk hero', () => {
-  it('is found by asking, and the secret kept once the wolves are down pays and shows on the green', async () => {
+  it('is found by asking, and the secret kept once the wolf is down pays and shows on the green', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Aud']));
     const r = new Runner(journey.session), c = journey.session.campaign;
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
@@ -145,12 +145,12 @@ describe('World › The fading folk hero', () => {
     expect(text(s)).toContain('Twelve coin, and not a word to the children.');
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('able', 'region__s1_th_wolves') }]));
     const before = coin();
-    s = await RunnerFind.act(r, said(r), /^Give Garrick Thorne the pelts/);
+    s = await RunnerFind.act(r, said(r), /^Give Garrick Thorne the pelt/);
     expect(coin()).toBe(before + 12);
     // And Time, a card of the lesser arcana (OR-8179), laid on the coins.
     expect(c.world.test(ModuleWriter.call('holding', 'party', 'lesser_time'))).toBe(true);
     s = await RunnerFind.act(r, s, /^To the landing/);
-    expect(text(r.said('look') as Said)).toContain("Two wolf pelts hang on Garrick Thorne's door");
+    expect(text(r.said('look') as Said)).toContain("A wolf's pelt hangs on Garrick Thorne's door");
   }, 180000);
   // Told, the legend is shaken by belief's own law, not a flag of the encounter's: the children heard that his hand
   // shakes (the corpus thread, doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)),

@@ -2074,11 +2074,11 @@
       "description": "Leap at one enemy's throat and bear them down.",
       "effects": [
         { "kind": "attack", "target": "enemy", "toHit": 4 },
-        { "kind": "damage", "amount": { "kind": "deem", "expression": "1d6 + 2" }, "damageType": "physical", "triggers": false, "target": "enemy" }
+        { "kind": "damage", "amount": { "kind": "deem", "expression": "2d6 + 5" }, "damageType": "physical", "triggers": false, "target": "enemy" }
       ],
       "windup": "sinks low, its haunches bunched under it",
       "recharge": 1,
-      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for hounds." }
+      "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for hounds, wolves and the great cats: its bite, and this besides, enough to fell one of the first level who does not guard, as its bite alone is not (25 December)." }
     },
     "falling_blow": {
       "name": "Falling Blow",

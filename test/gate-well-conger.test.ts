@@ -35,11 +35,12 @@ const keepers = (campaign: Campaign) => {
   } };
 };
 class Odds {
-  static won(c: Campaign, ours: string[]): number {
+  // plain: struck at with plain blows alone, its gathered bite never answered.
+  static won(c: Campaign, ours: string[], plain = false): number {
     const read = c.readout, foes = Beside.members(c.world, read.inhabitants, conger)
       .map(id => read.creatures.find(x => x.id === id)!), us = ours.map(id => read.creatures.find(x => x.id === id)!);
-    return Array.from({ length: trials }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, foes, `conger-${i}`)))
-      .filter(f => f.won).length / trials;
+    return Array.from({ length: trials }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, foes, `conger-${i}`),
+      plain)).filter(f => f.won).length / trials;
   }
 }
 describe('the conger in the gate-well, on the warrior\'s route', () => {
@@ -94,17 +95,21 @@ describe('the conger in the gate-well, on the warrior\'s route', () => {
     expect(text(up)).toContain('a windlass of black oak');
   }, 60000);
   // Fair for the company the route has, and a real risk alone: one conger, as the undertown sets one of each for a
-  // company of one. Level 5 (an eel's hit die is a d4): Wenna alone wins 180 of 200 (90 %), with Carlin all 200;
-  // at level 2 alone had won 195, no risk to speak of.
-  it('is won by Wenna alone most times, and by Wenna and Carlin nearly always', async () => {
+  // company of one. Level 5 (an eel's hit die is a d4): Wenna alone won 180 of 200 (90 %), with Carlin all 200;
+  // at level 2 alone had won 195, no risk to speak of. Level 10 since 25 December: harm adds up against a gathered
+  // blow (OR-11144), and played well she turns each of its bites and wins nearly always at any level under twelve
+  // (198 of 200 at ten), so that the risk is in how she plays: by plain blows alone she wins 98 (at five, 168).
+  it('is won by Wenna alone if she answers its bite, half the time if she does not, and by both nearly always', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const fresh = journey.session.campaign, ids = fresh.readout.partyIds;
     const there = { kind: 'call' as const, name: 'at', args: [conger, 'gate__well'] };
     fresh.commitWorld(fresh.world.apply([{ kind: 'assert', call: there }]));
     expect(Beside.members(fresh.world, fresh.readout.inhabitants, conger)).toHaveLength(1);
     const alone = Odds.won(fresh, ids.slice(0, 1)), both = Odds.won(c, c.readout.partyIds);
+    const plain = Odds.won(fresh, ids.slice(0, 1), true);
     expect(alone).toBeGreaterThanOrEqual(0.8);
-    expect(alone).toBeLessThanOrEqual(0.96);
+    expect(plain).toBeGreaterThanOrEqual(0.4);
+    expect(plain).toBeLessThanOrEqual(0.6);
     expect(both).toBeGreaterThanOrEqual(0.9);
   }, 60000);
   it('is down in the sluice by day: the weir\'s mage goes down at a quarter to nine and meets nothing', async () => {
