@@ -8,6 +8,7 @@ import { StockOpenings } from './stock-openings';
 import { Career } from './career';
 import { FirstAims } from './first-aims';
 import { RegionRecruits } from './region-recruits';
+import { OldTies } from './old-ties';
 import { Standings } from './standings';
 import { ReferenceSettlement } from './reference-settlement';
 import { OpeningHeld } from './opening-held';
@@ -53,7 +54,8 @@ export class WorldStart {
     const standing = told && at.party.length === 1 ? Standings.modules(at.region, home, { base, member: at.party[0] })
       : [];
     at.modules.push(...opened ? [opened.request] : [], ...told?.request ? [told.request] : [], ...career,
-      ...aims ? [aims] : [], ...standing);
+      ...aims ? [aims] : [], ...standing, ...told && at.party.length === 1 ? OldTies.modules(at.region, home,
+        { member: at.party[0], root: at.root, files: at.files }) : []);
     if (!written || at.party.length === 1) { this.arrival(at.region, { size: at.party.length, contacts: at.contacts,
       start: told?.start.place }, at); }
     return told;

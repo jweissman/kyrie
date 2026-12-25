@@ -15,6 +15,8 @@ export interface Overlay {
   attributes: Partial<Record<Attribute, number>>; gold: number; requiredClass?: string;
   skills?: string[]; gear?: string[]; offers?: { kind: string; text: string; fee: number }[]; routine?: string;
   contact?: { channel: 'tavern' | 'temple' | 'market' | 'road'; text: string };
+  // The kind of life a background is one of (data/catalog/backgrounds.json).
+  kind: string;
 }
 // A compiled module with the creatures it makes, whose gear is declared in it (a campaign's instance is one).
 export interface Geared extends Instance {
@@ -35,7 +37,7 @@ export class Overlays {
   private static made?: { from: Readonly<Record<string, CompiledBackground>>; catalog: Record<string, Overlay> };
   private static overlays(backgrounds: Readonly<Record<string, CompiledBackground>>): Record<string, Overlay> {
     return Object.fromEntries(Object.entries(backgrounds)
-      .map(([id, b]) => [id, { role: b.use, name: b.name, attributes: b.attributes, gold: b.gold,
+      .map(([id, b]) => [id, { role: b.use, kind: b.kind, name: b.name, attributes: b.attributes, gold: b.gold,
         ...b.requiredClass ? { requiredClass: b.requiredClass } : {}, ...b.skills ? { skills: b.skills } : {},
         ...b.gear ? { gear: b.gear } : {}, ...b.offers ? { offers: b.offers } : {},
         ...b.routine ? { routine: b.routine } : {}, ...b.contact ? { contact: b.contact } : {} }]));

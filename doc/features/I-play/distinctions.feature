@@ -53,3 +53,8 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/small/cold-houses.test.ts
     In: a house that is cold to what somebody is
     Test: serves nobody of that calling, with why, and everybody else
+
+  Scenario: Somebody in the first town knew whoever has come, by what they did before, and wants one thing of them (OR-11387)
+    Spec: test/small/old-ties.test.ts
+    In: somebody who knew you
+    Test: is warm from the first, says how, and wants one thing, by what was done before

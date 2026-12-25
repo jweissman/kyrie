@@ -2892,6 +2892,7 @@
     "test/small/greeted-by-sight.test.ts": 3700,
     "test/small/a-callings-way-past.test.ts": 5500,
     "test/small/noticed-by-a-calling.test.ts": 2500,
-    "test/small/cold-houses.test.ts": 5000
+    "test/small/cold-houses.test.ts": 5000,
+    "test/small/old-ties.test.ts": 2600
   }
 }
