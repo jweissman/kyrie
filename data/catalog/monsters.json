@@ -2303,6 +2303,7 @@
         "bearing_leap",
         "flee"
       ],
+      "traits": ["sound_sighted"],
       "habitats": [
         "cave"
       ],
@@ -2546,7 +2547,7 @@
         "armor": "scale"
       },
       "abilities": [],
-      "traits": [],
+      "traits": ["sound_sighted"],
       "worth": {
         "base": 150,
         "perLevel": 50

@@ -185,6 +185,50 @@
         "notes": "Kyr's own, for a body of wood (a golem of it, an elemental of it, the dryad in her bark): half again of fire, the SRD's vulnerability."
       }
     },
+    "cold_blooded": {
+      "name": "Cold-blooded",
+      "category": "nature",
+      "description": "It has no heat of its own and takes the sun's. Cold hurts it more.",
+      "modifiers": {
+        "resistances": {
+          "cold": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for the snake, the lizard, the crocodile, the frog and the turtle: half again of cold, the SRD's vulnerability. The SRD gives its reptiles none."
+      }
+    },
+    "shelled": {
+      "name": "Shelled",
+      "category": "nature",
+      "description": "A hard shell all round it. Acid eats through what a blade skids off.",
+      "modifiers": {
+        "resistances": {
+          "acid": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for what goes in a shell (the beetle, the turtle, the bone scuttler, the mud skimmer): half again of acid, the SRD's vulnerability. The shell turns no blow here; only the weakness is laid."
+      }
+    },
+    "sound_sighted": {
+      "name": "Sound-sighted",
+      "category": "nature",
+      "description": "It finds its way by ear, and the ear is made for the faintest sound. A loud one hurts it.",
+      "modifiers": {
+        "resistances": {
+          "sonic": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "srd35": "monster:yrthak",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD yrthak's vulnerability to sonic (half again), given to whatever hunts by sound: the yrthak, the bat, the hollow stalker. Its blindsight and its sonic lance are not this trait's."
+      }
+    },
     "weapon_master": {
       "name": "Weapon master",
       "category": "calling",

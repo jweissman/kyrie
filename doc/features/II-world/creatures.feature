@@ -196,3 +196,8 @@ Feature: Creatures with lore
     Spec: test/small/made-of.test.ts
     In: what a thing is made of, and the harm that breaks it
     Test: metal takes half again of lightning; clay and stone take it as it comes
+
+  Scenario: A beast's body says what it is the worse for: the cold-blooded, the shelled, the sound-sighted, the rat
+    Spec: test/small/by-its-body.test.ts
+    In: a beast's body, and the harm it is the worse for
+    Test: a first-level caster's least spell of the kind does more than their weapon or fist to the kind it answers

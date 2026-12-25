@@ -2778,6 +2778,7 @@
     "test/small/electric-is-lightning.test.ts": 1790,
     "test/small/weakness-census.test.ts": 1494,
     "test/small/force-on-mist.test.ts": 2000,
-    "test/small/made-of.test.ts": 2250
+    "test/small/made-of.test.ts": 2250,
+    "test/small/by-its-body.test.ts": 3010
   }
 }
