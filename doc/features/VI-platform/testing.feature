@@ -828,3 +828,50 @@ Feature: Testing instruments
     Status: open (24 Dec)
     How: plain conjunctions first, the written order the oracle
     When: M22-gamma, Instruments
+
+  @OR-11289 @P1 @requirement
+  Scenario: A check on this machine has a budget, however many specs there are
+    Spec: test/small/small-lane.test.ts
+    In: the small suite within a budget
+    Test: runs the cheapest until the budget is spent, and says which are left
+    Sources: a review the owner passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)
+    Status: closed (25 Dec, loop-1225): scripts/small-lane.ts spends 150 s of warm time over three processes, always on
+      what was changed; CI runs every one in two parts and keeps their times
+    When: M22-beta, Instruments
+
+  @OR-11290 @P2 @requirement
+  Scenario: Every small spec runs in two minutes on a quiet machine
+    Wanted: 1,282 files are 1,612 s of warm time over three processes, some nine minutes, against 2 min 21 s on 18 December.
+      The whole is brought under two minutes by its dearest made cheaper (a hundred files are half of it: the yard of the
+      forecasts, the mill, the bar, the duels, the deep country), and never by a spec's claim dropped | a review the owner
+      passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)
+    Status: open (25 Dec): held from growing by a ratchet (small.whole)
+    How: OR-11291 and OR-11292 first, then the dearest families by the ledger (test/small-warm.json)
+    When: M22-beta, Instruments
+
+  @OR-11291 @P1 @requirement
+  Scenario: A small world makes no page that its spec does not read, and none twice
+    Wanted: Read over an eighth of the suite, 25 December: 594 pages built, 287 of them replaced unread, 17.6 s of 167; a
+      quarter of the starts are of a fragment already started in that process, at 60 ms where a copy takes 1; and over a
+      quarter of the suite 21 s of 68 of play were a walk already walked there. A page is built when it is read, an
+      equal start is a copy, and a family's common walk is walked once, each copy as independent as a fresh one | a review
+      the owner passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412; asks/2026-12-25-world-determined.md, DR-414)
+    Status: open (25 Dec): the page made lazy after a step was tried on 18 December and five specs leaned on its being
+      drawn (doc/architecture/perf/inner-loop-2026-12-18.md); those five say so for themselves
+    When: M22-beta, Instruments
+
+  @OR-11292 @P2 @requirement
+  Scenario: A decision of the page is proved from its rows, without the walk to them
+    Wanted: A spec of which row leads, what is folded or how a line is said plays a whole opening to come to the rows it
+      asks about. Such a decision takes its rows as given; one walk of each kind keeps the wiring proved | a review the
+      owner passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)
+    Status: open (25 Dec)
+    When: M22-beta, Instruments
+
+  @OR-11293 @P3 @requirement
+  Scenario: A landing does not run again what CI has run of the same tree
+    Wanted: A branch is run whole by CI, then gated here, then run again as main's. Where the tree gated is the one CI ran
+      green, byte for byte, the gate reads that run and runs nothing | a review the owner passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)
+    Status: open (25 Dec): the gate's own rebase and its measured ratchets make the tree another one most times, so the
+      gain waits on their being made before CI's run
+    When: M22-beta, Instruments

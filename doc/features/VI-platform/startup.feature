@@ -1057,3 +1057,46 @@ Feature: Start-up and loading
       themselves in any rebase (test/small/ledger-merge), and `bun run test:for` runs the specs nearest a change
       (test/small/test-for))
     When: M22-beta, Instruments
+
+  @OR-11294 @P1 @requirement
+  Scenario: The hours between two places are reckoned when a story asks for them
+    Wanted: To place its stories the assembly reckons the hours between every two places a country exports, 74,256 of them
+      by 382 searches, some half a second on a busy machine, and is asked 395, to eight places (one start of s0,
+      25 December). Reckoned as they are asked, a search from each place asked about, with every placement, refusal,
+      reason and answer the same over ten seeds | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec): one pair asked for had no hours in the table; its meaning is settled first
+    When: M22-beta, Instruments
+
+  @OR-11295 @P2 @requirement
+  Scenario: What is not made yet is never taken for what is not there
+    Wanted: An inn charges more and a store is not restocked while a road into the town is tolled, and whoever keeps the
+      toll may be held back until neared: with them unmade, the inn must charge as if they stood there. For this one
+      relation: whether it holds, whether none does and how many do each give the answer the country made whole gives,
+      before and after they are made | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    How: a question put to what is unmade is answered by what is settled of it, or makes it, and never by its absence
+    When: M22-beta, Instruments
+
+  @OR-11296 @P3 @direction
+  Scenario: A country's stories are placed before its texts are written
+    Wanted: A country is written whole, read back, its stories placed, and its rumours written again. Its commitments
+      (RegionLedger) give the stories what they read of the written country, so that the placing needs no writing | a
+      review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    How: the two ledgers held side by side over ten seeds, every difference named, before either is trusted alone
+    When: M22-gamma, Instruments
+
+  @OR-11297 @P3 @direction
+  Scenario: Somebody far off is known by name, trade and kin before their body is made
+    Wanted: A person three towns away has a name, a trade, a house and a sister, and no saving throws, until something asks
+      for them; the body then made agrees with everything said before | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11298 @P3 @direction
+  Scenario: A behaviour every town has is written once
+    Wanted: That a town whose road is tolled charges more is written out for each town, its roads listed in the condition.
+      One rule over the towns there are, found through its relations, with the same effects and fewer declarations
+      installed | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    When: M22-gamma, Instruments

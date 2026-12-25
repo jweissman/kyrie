@@ -72,10 +72,11 @@ directory or no systemd (CI, a cloud builder), it simply runs the command, and a
 | Command | What it runs | About |
 |---|---|---|
 | `bun run check:fast` | all at once, under heavy.sh: `bun scripts/haystack.ts verify` (section 6), `tsgo` over `.` and over `web`, `lint:fast` (eslint over the files changed against origin/main), and the ultrafast specs | 16 s warm |
-| `scripts/machine/heavy.sh bun run test:small` | every spec in `test/small/` and `packages/*/test/`, minus the quarantine, in three `--no-isolate` shards ([test-small.sh](../../scripts/test-small.sh)) | 5 min, beside another suite |
+| `scripts/machine/heavy.sh bun run test:small` | a budget's worth of `test/small/` and `packages/*/test/`: the cheapest by their warm times ([small-warm.json](../../test/small-warm.json)) until 150 s of them are spent, with every one changed since main or not yet timed, in three `--no-isolate` processes ([small-lane.ts](../../scripts/small-lane.ts), DR-412); its last line counts what it left to CI | 1 to 2 min |
+| `scripts/machine/heavy.sh bun run test:small:all` | every one, minus the quarantine, as CI runs them in two parts; here only to chase a red | 9 min |
 | `bun test test/small/gold-contract.test.ts` | one spec | seconds |
 | `bun run test:lang` | the language alone: `packages/kyr-lang` typechecked and its specs run from its own folder, nothing of Kyrie loaded ([its README](../../packages/kyr-lang/README.md)) | seconds |
-| `bun run test:for [component or file]` | the specs nearest what differs from origin/main, or a component's ([test-for.ts](../../scripts/test-for.ts)): 90 s of kept time, nearest first; it replaces nothing in the gate | about a minute |
+| `bun run test:for [component or file]` | the specs nearest what differs from origin/main, or a component's ([test-for.ts](../../scripts/test-for.ts)): 45 s of kept time, nearest first (`--budget=90` for more); between edits, and it replaces nothing in the gate | under half a minute |
 | `bun run test:combat` | the rules and the fights alone: compiled with only what they import, and their specs that need no campaign ([combat-alone.ts](../../scripts/combat-alone.ts)) | seconds |
 | `bun run test:changed` | the quick specs whose imports reach what you changed since HEAD, plus the world canary when the change can move every world ([test-changed.ts](../../scripts/test-changed.ts); `--list` prints them and runs none) | varies |
 | `bun run lint` | the full type-aware eslint, as CI's check job and land.sh run it | about 2 minutes cold |
@@ -151,7 +152,7 @@ It runs on a push to main (except a push touching `assets/bg/**` alone), on a pu
 | Job | On a push to main | On a dispatch or a pull request |
 |---|---|---|
 | lint and types (`bun run lint`, `bun run typecheck`) | yes | yes |
-| player contracts (`test:intent`, `test:honest`), and the small worlds in two parts (`test:small`) | yes | yes |
+| player contracts (`test:intent`, `test:honest`), and the small worlds in two parts, every one (`test:small:all`), their times kept as `junit-small-*` | yes | yes |
 | the language (`test:lang`, then `test:lang:corpus`: the corpus's digest and `bin/kyrie lint`) | yes | yes |
 | the images (full checkout, `KYRIE_IMAGES=1`) | yes | yes |
 | the page boots (Chromium, `frame-browser` at 820 × 1180) | yes | **no** (push or pull request only) |
