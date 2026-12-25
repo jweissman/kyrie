@@ -14,8 +14,6 @@ describe('the corpus lowered with its values and as their Kyr, part 4 of 4', () 
     // Every module of its part read, or not read by the canon's vocabulary alone (its own kinds of item, a cast's
     // trade) whichever way it is lowered.
     expect(d.same + d.unread).toBeGreaterThan(60);
-    // Twelve of the corpus are so, dealt to its four parts by their order: three folders more (the favours, OR-11135)
-    // have five of them fall here, twelve still in all.
-    expect(d.unread).toBeLessThan(6);
+    expect(d.unread).toBeLessThanOrEqual(0);
   }, 120000);
 });
