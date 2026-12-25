@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { GreatWorks } from '../../scripts/great-works';
+import { WorkBook } from '../../scripts/census/great-works';
 import { ContentCycles, type CyclesFile } from '../../scripts/census/cycles';
 
 import { GenerationImplements } from '../../scripts/generation-implements';
@@ -58,5 +60,63 @@ describe('the cycles\' map', () => {
       .toContain('grid blade/energy/cold: empty, and not said');
     expect(changed(f => { f.grid.holes['blade/energy/fire'] = { gap: 'none' }; }))
       .toEqual(['grid blade/energy/fire: said to be empty, and holds longsword_of_flames, phoenix_talon']);
+  });
+});
+
+describe('the Great Works on paper', () => {
+  it('gives every school and domain its own maker, law, diversion, sanctum and consequence', () => {
+    const arts = Object.entries(GreatWorks.makers);
+    for (const [calling, keys] of [['mage', GreatWorks.schools], ['cleric', GreatWorks.domains]] as const) {
+      expect(arts.filter(([, m]) => m.calling === calling).map(([k]) => k).sort()).toEqual([...keys].sort());
+    }
+    for (const part of ['title', 'name', 'law', 'diversion', 'end'] as const) {
+      expect(new Set(arts.map(([, m]) => m[part].trim())).size, part).toBe(arts.length);
+    }
+    expect(new Set(arts.map(([, m]) => m.sanctum.challenge)).size).toBe(arts.length);
+    expect(Object.keys(GreatWorks.countries).sort()).toEqual(['desert', 'forest', 'frost', 'marsh', 'mountain']);
+  });
+  it('holds every plan to a connected map, different trials, heavy opposition and a majority of clean caches', () => {
+    for (const art of Object.keys(GreatWorks.makers)) {
+      for (const where of Object.keys(GreatWorks.countries)) {
+        const plan = GreatWorks.plan(art, where), n = GreatWorks.counts(plan);
+        const passage = plan.rooms.find(r => r.id === plan.maker.secret.from)!;
+        expect(passage.links).toContain(37);
+        expect(passage.play).toContain(plan.maker.secret.clue);
+        expect(plan.rooms.find(r => r.id === 37)!.links).toContain(passage.id);
+        expect(GreatWorks.problems(plan), `${art} in ${where}`).toEqual([]);
+        expect(n.rooms).toBeGreaterThanOrEqual(30);
+        expect(n.fights).toBeGreaterThanOrEqual(24);
+        expect(n.traps).toBeGreaterThanOrEqual(40);
+        expect(n.safe + n.risky).toBeGreaterThanOrEqual(24);
+        expect(n.risky).toBeGreaterThan(0);
+        expect(n.safe).toBeGreaterThan(n.risky);
+        expect(GreatWorks.reachable(plan, 1, [3, 4, 5, 6]).has(8)).toBe(true);
+      }
+    }
+  });
+  it('keeps the maker by key while the country changes the way in and a way back', () => {
+    const a = GreatWorks.draw('west', 'desert', 'cleric'), b = GreatWorks.draw('west', 'frost', 'cleric');
+    expect(a.art).toBe(b.art);
+    expect(a.maker.calling).toBe('cleric');
+    expect(a.rooms.find(r => r.id === 33)!.links).toContain(2);
+    expect(b.rooms.find(r => r.id === 33)!.links).toContain(1);
+    expect(GreatWorks.draw('west', 'desert', 'cleric')).toEqual(a);
+    const mint = GreatWorks.plan('necromancy', 'desert'), key = WorkBook.key(mint);
+    expect(key).toContain('6 × mummy, level 10');
+    expect(key).toContain('Staff of the Necromancer');
+    expect(key).toContain('The test die');
+    expect(key).toContain(GreatWorks.warning);
+    expect(WorkBook.key(b)).not.toContain('Dame Orra');
+  });
+  it('refuses a repeated puzzle with a fresh title, missing loot, and a broken route', () => {
+    const plan = GreatWorks.plan('necromancy', 'desert');
+    plan.rooms[1]!.play = plan.rooms[0]!.play;
+    plan.rooms[0]!.cache!.items.push('absent_treasure');
+    plan.rooms[0]!.links = [];
+    const issues = GreatWorks.problems(plan);
+    expect(issues).toContain('empty or repeated challenge or trap in 2');
+    expect(issues).toContain('unknown treasure absent_treasure in 1');
+    expect(issues).toContain('unreachable room 2');
+    expect(GreatWorks.problems(GreatWorks.plan('necromancy', 'desert'))).toEqual([]);
   });
 });

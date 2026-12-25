@@ -1,0 +1,682 @@
+[
+  {
+    "id": 1,
+    "name": "Court of arrears",
+    "links": [
+      2,
+      3
+    ],
+    "challenge": "Experiment",
+    "play": "Try the law on a harmless subject before putting a person in its reach. The model beside the chain works at full scale beyond the gate.",
+    "traps": [],
+    "cache": {
+      "items": [
+        "pole",
+        "rope"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "Sorting loft",
+    "links": [
+      9
+    ],
+    "challenge": "Timing",
+    "play": "Count the six through the grille. The left and right handles admit a pair to 4 or 5. Setting a second drops the first gate. Brace it, or wait a beat between pulls. The crank from 7 fits the third socket. A thief hangs trapped under the gearing.",
+    "traps": [
+      "Copper shavings betray the live handle. Use a dry stave or lose the use of a hand for this fight.",
+      "Fresh blood inside the hatch marks the return stroke. Pin the gears to free the trapped thief before pulling."
+    ],
+    "cache": {
+      "items": [
+        "iron_spikes",
+        "healing_potion"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "Hall of six",
+    "links": [
+      4,
+      5,
+      6
+    ],
+    "challenge": "Divide the watch",
+    "play": "Three pairs wear the hound, hawk and hare. Draw them off in pairs or cross the brass line into every one still here. A voice inside a seventh suit knows the way to 7.",
+    "traps": [
+      "The brass strip sags in the middle. Weight drops a grille behind the vanguard. Pack the gap with stone before crossing."
+    ],
+    "fight": {
+      "species": "guard",
+      "count": 6,
+      "level": 10,
+      "tactics": "Cross the line and every officer still present attacks. Move the actual officers to the vaults when diverted."
+    }
+  },
+  {
+    "id": 4,
+    "name": "West vault",
+    "links": [
+      9
+    ],
+    "challenge": "Buoyancy",
+    "play": "The smallest floating chest is nailed down. Sling it below a raft before drawing the nails or the current takes it to 12. A land charter in the lid buys passage past the collector in 25.",
+    "traps": [
+      "A tide mark above the nails gives away the plugs. Pulling one floods 7 in thirty minutes. Stop it with wax and drain at 9.",
+      "White salt on the ladder marks rungs eaten hollow. Lower a rope or fall into the brine."
+    ],
+    "cache": {
+      "items": [
+        "golden_torc",
+        "sapphire"
+      ],
+      "risk": "Green wax seals a second compartment of quicklime. Dry and scrape it before opening or lose the contents and burn both hands."
+    }
+  },
+  {
+    "id": 5,
+    "name": "East vault",
+    "links": [
+      17
+    ],
+    "challenge": "Reach around a lock",
+    "play": "Six heaps behind six grilles. Polished brass reflects the latches on their backs. Work them with a hooked pole through the pay window. A rival crew reaches it on the second beat.",
+    "traps": [
+      "An exposed linkage on the lintel releases the east guards when the first grille opens. Pin it or fight them."
+    ],
+    "cache": {
+      "items": [
+        "jeweled_crown",
+        "diamond_necklace"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "name": "King with the open mouth",
+    "links": [
+      7,
+      8
+    ],
+    "challenge": "Parallax",
+    "play": "A torch behind his teeth casts no light through the mouth. Shift the statue from 7. The sphere stays still. The cradle feeds objects to it from safety. Both ordinary doors pass clear.",
+    "traps": [
+      "A pike ends in a polished cup. Matter deliberately put in the mouth is erased without a save, including a whole adventurer who climbs in.",
+      "Twin grooves show the sweep of the returning king. Chock his wheel or be crushed under the seat."
+    ],
+    "cache": {
+      "items": [
+        "red_diamond"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "Thieves’ cut",
+    "links": [
+      8,
+      10
+    ],
+    "challenge": "Rig a lift",
+    "play": "Unbar the shaft from below. The crank lifts either a casualty or a load of bullion. A rope leaves a climb even after the crank goes to 2. A sketch shows two kings around one black circle.",
+    "traps": [
+      "A split pawl slips under a second load. Belay the cage separately or drop it on the winch crew."
+    ],
+    "fight": {
+      "species": "ghoul",
+      "count": 4,
+      "level": 9,
+      "tactics": "They gnaw the lower end of the rope while the first climber is on it. Drop carrion down the dry chute to draw them off."
+    },
+    "cache": {
+      "items": [
+        "climbing_harness",
+        "piton"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "Last striking",
+    "links": [
+      16,
+      24
+    ],
+    "challenge": "Interrupt a ritual",
+    "play": "The maker can force an extra beat on the first free act. Cut the short cord to prevent it. The clock train is separate. Steal the instrument, confront its keeper or enter the sanctum from 32.",
+    "traps": [
+      "A nicked hammer rises as the cord tightens. Striking the die forces an immediate beat. Wedge the hammer to delay it.",
+      "Black arcs mark the grounding rail. Touching the crown and rail together drains the strongest prepared spell. Break contact with wood."
+    ],
+    "fight": {
+      "species": "master",
+      "count": 1,
+      "level": 14,
+      "tactics": "The maker holds the cord and fights in this form. Cutting it before entering prevents an extra stroke. Orra can return while her heart endures."
+    },
+    "cache": {
+      "items": [
+        "prize"
+      ],
+      "risk": "A second seal under the prize bears the maker’s eye. Lift the lining with it or reveal the bearer’s position to the keeper each beat."
+    }
+  },
+  {
+    "id": 9,
+    "name": "Tide ledger",
+    "links": [
+      10,
+      11
+    ],
+    "challenge": "Read a water clock",
+    "play": "Three gauges run at different speeds. Float a chip in each pipe to identify the return. Open it for half an hour to empty 7 or reverse it to strand the boat in 12.",
+    "traps": [
+      "A glass tube frosts before the pressure jet. Vent it at the low tap or be hurled down the shaft.",
+      "Rust on one side of the wheel gives away a ratchet. Lean on it and it locks until the tide turns."
+    ],
+    "cache": {
+      "items": [
+        "aquamarine",
+        "oil_flask"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "name": "Breathing stair",
+    "links": [
+      12
+    ],
+    "challenge": "Share air",
+    "play": "Air stays under inverted bronze cups. Pass a cup down the flooded stair, or carry one bell of air under the upturned boat. Armour pulls the rear rank under.",
+    "traps": [
+      "A stream of bubbles marks a suction grate. Cover it with sailcloth before swimming or be held against it."
+    ],
+    "fight": {
+      "species": "ooze",
+      "count": 2,
+      "level": 10,
+      "tactics": "Each ooze seals a breathing cup. Give it an empty bell instead."
+    },
+    "cache": {
+      "items": [
+        "potion_of_flying"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "name": "Sergeant’s table",
+    "links": [
+      12,
+      13
+    ],
+    "challenge": "Impersonate an officer",
+    "play": "The drowned sergeant challenges each visitor by rank. Set the empty place for the highest rank first and salute the empty chair. The company may pass as servants instead.",
+    "traps": [],
+    "fight": {
+      "species": "revenant",
+      "count": 1,
+      "level": 13,
+      "tactics": "The sergeant calls single combat for a botched salute. Anyone else drawing steel makes it a general melee."
+    }
+  },
+  {
+    "id": 12,
+    "name": "Ferry of lead",
+    "links": [
+      14
+    ],
+    "challenge": "Trim a boat",
+    "play": "The ferryman takes no fare. A plumb bob must stay inside a ring. Shift ingots to counter the heaviest passenger or make two crossings under fire.",
+    "traps": [
+      "A green line on the hull marks the scuppers. Sink it below that line and the boat fills. Throw cargo overboard to recover."
+    ],
+    "fight": {
+      "species": "locatah",
+      "count": 4,
+      "level": 11,
+      "tactics": "They spear the lowest side of the boat. Unload on their bank and they will take the ingots as toll."
+    },
+    "cache": {
+      "items": [
+        "fire_opal",
+        "iron_torc"
+      ],
+      "risk": "The lead coffer hisses underwater. It spews choking gas in air. Open it submerged with the hook."
+    }
+  },
+  {
+    "id": 13,
+    "name": "Ward of divers",
+    "links": [
+      14,
+      15
+    ],
+    "challenge": "Triage",
+    "play": "Three divers share one breathing hose. The cold one is a decoy. Warm the other two or cut a length for the crossing. A survivor marks the true grave in 27.",
+    "traps": [
+      "A hose pulses against the current. Cut it unpinched and it coils around the cutter’s throat.",
+      "A patch of dry floor is a false skin over a well. Probe the seam or plunge two rooms down to 15."
+    ],
+    "cache": {
+      "items": [
+        "major_healing_potion",
+        "bandages"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "name": "Net cathedral",
+    "links": [
+      16
+    ],
+    "challenge": "Control a moving front",
+    "play": "The choir walks along the undersides of nets. Cut a load line to roll one flank into the water or climb the lead weights and fight upside down for the high door.",
+    "traps": [
+      "The floats stop rattling before the net draws tight. Slip outside the red cord or be trussed and dragged to 11."
+    ],
+    "fight": {
+      "species": "banshee",
+      "count": 1,
+      "level": 12,
+      "tactics": "She screams at the hand cutting the nets. A muffling sail or a promise to free the divers buys a crossing."
+    },
+    "cache": {
+      "items": [
+        "wand_of_sound_lance"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "name": "Prison sluice",
+    "links": [
+      16,
+      26
+    ],
+    "challenge": "Choose a flood route",
+    "play": "Two cells open into one drain. One holds the mason who can rebuild 23. The other holds a chained brute. Use the inspection pipe to hear each. Break both locks to save both.",
+    "traps": [
+      "Filed links part at the first rush of water. Tie the chain above the break or the captive charges the nearest door.",
+      "An air lock bangs three times. Opening early jams the gate with a victim beneath it."
+    ],
+    "fight": {
+      "species": "grey_render",
+      "count": 1,
+      "level": 13,
+      "tactics": "The brute charges the first light. Throw a torch through the empty cell door to pen it there."
+    },
+    "cache": {
+      "items": [
+        "belt_of_giant_strength"
+      ],
+      "risk": "The belt is a brake on the rack. A taut leather tail gives it away. Substitute rope or release the prisoner at once."
+    }
+  },
+  {
+    "id": 16,
+    "name": "The drowned roll",
+    "links": [
+      21
+    ],
+    "challenge": "Break formation",
+    "play": "Ranks of the drowned stand shoulder deep at attention. Their feet are mortised into the floor. Drain the hall to reach the low door or wade the line and steal their standard. Plant it in 28 to command a halt.",
+    "traps": [
+      "A ring of dry stone outlines each socket. Losing the water lets the feet turn free. Drop the portcullis before draining or the regiment marches upstairs."
+    ],
+    "fight": {
+      "species": "zombie",
+      "count": 8,
+      "level": 11,
+      "tactics": "The front rank pins the door while the rear moves for 9. Give the halt with the stolen standard."
+    },
+    "cache": {
+      "items": [
+        "staff_of_mercy"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "name": "House of wax",
+    "links": [
+      18,
+      19
+    ],
+    "challenge": "Make an impression",
+    "play": "A missing saint leaves a hollow in the procession. Cast a wax substitute from the negative on the wall or substitute a living volunteer to lead the parade in 28.",
+    "traps": [],
+    "fight": {
+      "species": "mephit",
+      "count": 4,
+      "level": 10,
+      "tactics": "The wax tenders dive into the nearest open flame and rush the mould. Douse the burners to strand them aloft."
+    },
+    "cache": {
+      "items": [
+        "fire_opal",
+        "ring_of_fire_resistance"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "name": "Blind furnace",
+    "links": [
+      20
+    ],
+    "challenge": "Judge heat by sound",
+    "play": "The fire burns without light. Toss filings from three coloured bins. The one that whistles shows the cold lip of the crucible. Work there to anneal the cracked pawl from 7.",
+    "traps": [
+      "Dry soot blows out before a backdraft. Open the flue first or everyone on the platform burns."
+    ],
+    "fight": {
+      "species": "ifrit",
+      "count": 1,
+      "level": 13,
+      "tactics": "The keeper can stand in the fire indefinitely. Offer it the flue or reverse the draught."
+    },
+    "cache": {
+      "items": [
+        "staff_of_cinders"
+      ],
+      "risk": "The staff closes a flue with its ferrule. Loosen the rattling vent before removing it or fill 17 with smoke."
+    }
+  },
+  {
+    "id": 19,
+    "name": "The saints’ lungs",
+    "links": [
+      20,
+      22
+    ],
+    "challenge": "Keep a rhythm",
+    "play": "Two bellows feed four giant lungs. A chalk score repeats long, short, silence. Match it on opposite pedals to raise the bronze chest and enter through the ribs.",
+    "traps": [
+      "The small bellows inhales during the silence. Stand clear of its throat or lose a loose weapon to the furnace."
+    ]
+  },
+  {
+    "id": 20,
+    "name": "The giant’s shoulders",
+    "links": [
+      21,
+      23
+    ],
+    "challenge": "Fight on a turning surface",
+    "play": "The giant turns to face the loudest noise. Ring a bell across the pit to bring its shoulder to the far balcony. Rivals try to push intruders off between turns.",
+    "traps": [
+      "Handprints end at the collar. A full turn shears the gap shut. Lash on above the neck.",
+      "A dark smear below the ear marks the vent for scalding steam. Plug it with clay or duck on the inhale."
+    ],
+    "fight": {
+      "species": "colossus",
+      "count": 1,
+      "level": 15,
+      "tactics": "The giant tears the riders off its shoulders once the neck locks. Set bells ringing on opposite ledges to split its attention."
+    },
+    "cache": {
+      "items": [
+        "hammer_of_the_fallen_star"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "name": "A river of brass",
+    "links": [
+      24
+    ],
+    "challenge": "Cast a bridge",
+    "play": "Turn the spout over the empty mould for a bridge to 24 or along the gutter to bury the east grilles at 5. There is metal for one pour. Cold water sets it early.",
+    "traps": [
+      "A damp mould spits droplets before it explodes. Bake it first or scatter hot metal into both exits."
+    ],
+    "fight": {
+      "species": "fiend",
+      "count": 3,
+      "level": 12,
+      "tactics": "Each fiend defends a different outlet. Opening one draws its defender under the pour."
+    },
+    "cache": {
+      "items": [
+        "bolt_blade"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "name": "The unsung saint",
+    "links": [
+      23,
+      29
+    ],
+    "challenge": "Match a missing voice",
+    "play": "Six bronze mouths sound five notes. Stop each with cloth to find the two sharing a note. Carry the silent twin to 29 to answer the mourner who has no tongue.",
+    "traps": [
+      "A split lip vibrates hard enough to shatter glass on the high note. Bind it or lose exposed flasks.",
+      "A draught tugs at the cloth before the mouths bite. Use tongs instead of fingers."
+    ],
+    "fight": {
+      "species": "wisp",
+      "count": 2,
+      "level": 12,
+      "tactics": "They light the false notes in the score. A stopped mouth makes its wisp visible even in darkness."
+    },
+    "cache": {
+      "items": [
+        "singing_stone"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "name": "Ropewalk",
+    "links": [
+      24
+    ],
+    "challenge": "Splice a route",
+    "play": "A severed cable hung the bridge from 20. Follow the lay of the strands to splice it, ask the freed mason to anchor it or surf the loose end down to 31.",
+    "traps": [
+      "Straw tied to one strand shows it travelling. Grasp it and it hauls the climber into the winding teeth. Brake the drum with a spike."
+    ],
+    "cache": {
+      "items": [
+        "boots_of_levitation"
+      ],
+      "risk": "The boots carry iron lasts. A dent in the ceiling betrays their lift. Lash the pair down before pulling either last."
+    }
+  },
+  {
+    "id": 24,
+    "name": "The brass jury",
+    "links": [
+      30
+    ],
+    "challenge": "Argue ownership",
+    "play": "Nine cast judges hold out empty palms. Offer proof of making, inheritance or conquest. A mould, a charter and a severed standard each establish a different claimant to the hoard in 31.",
+    "traps": [
+      "A tenth palm is polished by kneeling. Swear on it and the claimant loses their voice until they surrender their claim. Stand to speak."
+    ],
+    "fight": {
+      "species": "archon",
+      "count": 1,
+      "level": 14,
+      "tactics": "The judge seizes disputed goods. Demand trial by combat or produce the charter and name a different claimant."
+    }
+  },
+  {
+    "id": 25,
+    "name": "The collector’s house",
+    "links": [
+      26,
+      27
+    ],
+    "challenge": "Audit a double sale",
+    "play": "Two families hold title to the same inn. Compare boundary rubbings with the charter from 4. Expose the collector and he reveals the date of the cellar opening at 32 to win clemency.",
+    "traps": [],
+    "fight": {
+      "species": "vampire",
+      "count": 1,
+      "level": 13,
+      "tactics": "The collector can cross either threshold he owns. Strike out a title while he is outside to bar his return."
+    },
+    "cache": {
+      "items": [
+        "golden_torc",
+        "jeweled_zodiac"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "name": "The bier race",
+    "links": [
+      28
+    ],
+    "challenge": "Win a pursuit",
+    "play": "A runaway bier heads for the procession. Sprint by the inside stair to reach its switch first or ride it past the toll guard. The rider can rescue the driver but misses the luggage.",
+    "traps": [
+      "White chips on the arch mark the height of a scythe. Lie flat on the bier.",
+      "The switch handle is tied to a coffin lid. Changing tracks releases its occupant unless the lid is lashed shut."
+    ],
+    "fight": {
+      "species": "hollow_stalker",
+      "count": 1,
+      "level": 13,
+      "tactics": "The pursuer leaps from bier to bier. Release a coupling behind the driver to leave it riding alone."
+    }
+  },
+  {
+    "id": 27,
+    "name": "Orchard of graves",
+    "links": [
+      28,
+      29
+    ],
+    "challenge": "Identify a grave",
+    "play": "The roots have turned every stone. Match the dead woman’s brass hip to the stain on the oldest root or ask the divers. Her heir needs the signet intact.",
+    "traps": [
+      "Black flies leave the soil above a gas pocket. Dig from the side or fall asleep while the roots close."
+    ],
+    "cache": {
+      "items": [
+        "grave_rings",
+        "emerald"
+      ],
+      "risk": "A second signet has a thorn inside the band. A wax impression exposes it. Wear it untested and the roots follow the wearer."
+    }
+  },
+  {
+    "id": 28,
+    "name": "Procession without end",
+    "links": [
+      30
+    ],
+    "challenge": "Reverse a procession",
+    "play": "The march returns through the same door after a circuit. Walk against it under the raised standard or join the last rank and turn the funeral masks backwards at the corner.",
+    "traps": [
+      "Every third cobble wears a heel mark in reverse. Step on it facing forward and the floor pitches the party into the front rank."
+    ],
+    "fight": {
+      "species": "spirit",
+      "count": 6,
+      "level": 12,
+      "tactics": "The masked ranks close around stragglers. Show the standard or take a fallen mask to break the ring."
+    }
+  },
+  {
+    "id": 29,
+    "name": "Room of the last word",
+    "links": [
+      30,
+      31
+    ],
+    "challenge": "Take testimony",
+    "play": "The blind judge needs the thief’s name. Ask each witness for one word. The porter says ‘Vale’, the scribe ‘Reed’, the child ‘Vale’. The scribe sold the stolen key. His seal is visible in its wax. The bronze mouth from 22 lets the tongueless mourner name the buyer.",
+    "traps": [
+      "A black thread sews the fourth witness’s lips. Cut it and a scream brings the hunt from 30. The thread can instead bind a false witness."
+    ],
+    "fight": {
+      "species": "mind_destroyer",
+      "count": 1,
+      "level": 14,
+      "tactics": "The fourth witness is hungry for a new voice. Keeping its lips bound buys time to question the others."
+    }
+  },
+  {
+    "id": 30,
+    "name": "Kennels of the moon",
+    "links": [
+      32
+    ],
+    "challenge": "Lay a false scent",
+    "play": "The hunt follows warm blood through closed doors. Drag the bloody harness toward the foundry, chill it in the sluice or bargain with the keeper for an hour’s head start.",
+    "traps": [
+      "Fine silver hairs stand upright before the chain snaps across the aisle. Crawl below the brass studs.",
+      "The pale trough shows no reflection. A drink gives the hounds the drinker’s scent for a day. Check it with a mirror."
+    ],
+    "fight": {
+      "species": "nightmare",
+      "count": 1,
+      "level": 14,
+      "tactics": "The keeper rides through the sickle chain unhurt. Reverse the scent to bring it down on the iron teeth."
+    },
+    "cache": {
+      "items": [
+        "cloak_of_invisibility"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "name": "The king’s share",
+    "links": [
+      32
+    ],
+    "challenge": "Extract a bulky prize",
+    "play": "The statue will not fit through either door. Split it along the casting seams, hoist it up the ropewalk with a crew or sell its location to the claimant named at 24. Each buyer wants a different proof.",
+    "traps": [
+      "A plumb line leans toward the loaded wall. Move the statue without shoring the ceiling and the way to 29 collapses."
+    ],
+    "fight": {
+      "species": "titan",
+      "count": 1,
+      "level": 16,
+      "tactics": "The titan wants his own likeness back. Put a rival’s name on the award to send him after the rival."
+    },
+    "cache": {
+      "items": [
+        "titan_statue",
+        "soul_gem"
+      ],
+      "risk": "A second shadow under the gem follows a hand. Cover the gem before lifting or leave the bearer’s shadow here as a sentry."
+    }
+  },
+  {
+    "id": 32,
+    "name": "The royal funeral",
+    "links": [],
+    "challenge": "Settle a succession",
+    "play": "The king’s procession enters the inn cellar on his death day. His seal is in the innkeeper’s sword pommel. The procession blocks the second door into 37 until a claimant is seated. Return it to seat a new ruler, steal the bier on the anniversary, or go back through 30 year round.",
+    "traps": [
+      "The threshold is worn on the outward face alone. Taking the empty bier inside seals the cellar for a year. Unhitch it outside.",
+      "One royal mask has fresh breath on the inside. Wear it and the procession carries its new king to burial. Break the strap first."
+    ],
+    "fight": {
+      "species": "balor",
+      "count": 1,
+      "level": 16,
+      "tactics": "The usurper demands a coronation. Seat a wax double on the throne to draw the first blow and expose the cellar stair."
+    },
+    "cache": {
+      "items": [
+        "sword_of_ages"
+      ]
+    }
+  }
+]

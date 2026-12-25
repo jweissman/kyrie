@@ -1,0 +1,782 @@
+{
+  "abjuration": {
+    "calling": "mage",
+    "title": "The Refuge of Nails",
+    "name": "Ithe the Wallwright",
+    "guard": "clockwork_soldier",
+    "keeper": "archon",
+    "prize": "staff_of_the_closed_circle",
+    "omen": "Rain stops at a line across the road. Beyond it a fox runs the length of an invisible cage.",
+    "law": "Each toll seals the last threshold crossed by a living thing until the next toll. Send a beetle through a model door to see the nail turn.",
+    "diversion": "Run mice through the paired kennel doors after the patrol crosses. The shutters pin the guards in the vaults. Save a mouse for the return.",
+    "end": "Pull the foundation nail during the stroke and the refugees can leave. So can the plague kept behind the infirmary door.",
+    "sanctum": {
+      "id": 37,
+      "name": "The last free inch",
+      "links": [
+        8,
+        32,
+        15
+      ],
+      "challenge": "Thread a gap",
+      "play": "A hairline gap travels around the foundation as the nails cool. Slip a silk loop through to draw the nail. A hammer only makes the wall thicker.",
+      "traps": [
+        "The tightening silk whistles before the seam closes. Let the line go or lose the fingers in the loop."
+      ]
+    },
+    "secret": {
+      "from": 15,
+      "clue": "Nails stand on end in the mason’s cell. Give him a crowbar and he pulls the one holding this arch shut, opening both cells."
+    }
+  },
+  "conjuration": {
+    "calling": "mage",
+    "title": "The House of Unclaimed Guests",
+    "name": "Doss of the Nine Keys",
+    "guard": "fiend",
+    "keeper": "marilith",
+    "prize": "staff_of_the_anchor",
+    "omen": "An empty chair arrives at the inn with a stranger’s wet coat folded over it.",
+    "law": "At each toll an empty seat draws the last creature to sit there. Two matching stools and a nesting hen demonstrate the exchange.",
+    "diversion": "Send the sentries’ camp stools down the freight slides. A guard called to a chair already occupied arrives on its occupant’s lap.",
+    "end": "Burn the guest book to close the roads home or seat the conjurer on the last free stool and send it out. Stranded guests seek beds in town.",
+    "sanctum": {
+      "id": 37,
+      "name": "The cloakroom",
+      "links": [
+        8,
+        32,
+        26
+      ],
+      "challenge": "Return a guest",
+      "play": "A coat ticket for every guest but one. Match damp hems to the flooded threshold to find the conjurer’s own coat. Sew its ticket to the stool to send both home.",
+      "traps": [
+        "A numbered sleeve reaches for a wrist. Turn the coat inside out or trade places with its owner."
+      ]
+    },
+    "secret": {
+      "from": 26,
+      "clue": "A cloakroom ticket protrudes from the coffin. Put it on the empty seat of the bier and ride the next summons, leaving the driver behind."
+    }
+  },
+  "divination": {
+    "calling": "mage",
+    "title": "The Observatory of Last Things",
+    "name": "Iria Three Days Hence",
+    "guard": "discerner",
+    "keeper": "mind_destroyer",
+    "prize": "helm_of_the_stars",
+    "omen": "A man on the road is digging a grave for a stranger whose boots he recognises on you.",
+    "law": "At the toll the watch sees the next crossing of every arch and goes there early. A marble rolled at the model brings its brass eye round before it lands.",
+    "diversion": "Rig the timed release of marked stones into the side arches. The visions are true. Cross a moment after the stones.",
+    "end": "Blind the last lens with silver smoke and the grave digger is free. Preserve it instead and read the date of the king’s death at 32. The watch still sees.",
+    "sanctum": {
+      "id": 37,
+      "name": "The unfinished almanac",
+      "links": [
+        8,
+        32,
+        29
+      ],
+      "challenge": "Falsify a prediction",
+      "play": "Each page shows the hand about to turn it. Use the page as a mirror to read the date behind your head, or burn tomorrow unread to blind the lens.",
+      "traps": [
+        "The black margin expands around each fingertip it predicts. Use a quill or be fixed in the pictured pose until dawn."
+      ]
+    },
+    "secret": {
+      "from": 29,
+      "clue": "The fourth witness remembers tomorrow. Show him a blank leaf and he draws the hidden stair. His brush uses the interrogator’s blood."
+    }
+  },
+  "enchantment": {
+    "calling": "mage",
+    "title": "The School of Perfect Obedience",
+    "name": "Mistress Calve",
+    "guard": "revenant",
+    "keeper": "vampire",
+    "prize": "mantle_of_charisma",
+    "omen": "Travellers stand waist deep in a ford repeating the last order of a drowned ferryman.",
+    "law": "At a toll each listener obeys the last imperative sung in their own voice for ten minutes. A caged starling orders itself to bow.",
+    "diversion": "Catch the challenges of each pair on the loft cylinders. Play back their own orders to fall in behind the grilles. Plug your ears.",
+    "end": "Return the master cylinder to the pupils. They can free their voices or command their former teacher. The ferryman’s order lapses.",
+    "sanctum": {
+      "id": 37,
+      "name": "The detention room",
+      "links": [
+        8,
+        32,
+        19
+      ],
+      "challenge": "Countermand a chorus",
+      "play": "Each desk whispers a different half of an order. Put two desks face to face to make them order one another silent. The cylinder stops turning.",
+      "traps": [
+        "A breath swells the speaking tube. Cork it before answering or give the choir your voice for a day."
+      ]
+    },
+    "secret": {
+      "from": 19,
+      "clue": "A school hymn is scratched on a pedal. Play it backwards to dismiss the class. The pupils stampede out through the desk tunnel."
+    }
+  },
+  "evocation": {
+    "calling": "mage",
+    "title": "The Kiln of Winter Suns",
+    "name": "Garn of the Little Fires",
+    "guard": "ifrit",
+    "keeper": "balor",
+    "prize": "staff_of_cinders",
+    "omen": "Snow falls from a clear sky onto a road warm enough to bake bread.",
+    "law": "On the bell the coldest hearth steals the heat of every warmer fire. A cup of snow draws a candle flame sideways.",
+    "diversion": "Pack the vault braziers with ice in sequence. The fire keepers run to the new suns. A frozen flask in the pack makes a very bad hearth.",
+    "end": "Vent both suns up the chimney to thaw the pass. The meltwater reaches the low farm by dusk unless the sluices are open.",
+    "sanctum": {
+      "id": 37,
+      "name": "The white flue",
+      "links": [
+        8,
+        32,
+        18
+      ],
+      "challenge": "Route a thermal shock",
+      "play": "The suns shatter cold stone. Heat the eastern flue gradually with coals, or cool the western one to break a way through to the pass.",
+      "traps": [
+        "Fine snow rises from the flagstones before the floor flashes to steam. Stand on the iron grate."
+      ]
+    },
+    "secret": {
+      "from": 18,
+      "clue": "Two flues cast a single shadow. Smother both hearths at once and crawl up the cold return before the next bell."
+    }
+  },
+  "illusion": {
+    "calling": "mage",
+    "title": "The Theatre of Borrowed Faces",
+    "name": "Vell Behind the Curtain",
+    "guard": "hollow_stalker",
+    "keeper": "nightmare",
+    "prize": "cloak_of_displacement",
+    "omen": "Your reflection at the ford raises a finger for silence before you do.",
+    "law": "On the stroke each reflection steps out to finish the gesture begun in the glass. A waving glove leaves a hand waving in the air.",
+    "diversion": "Angle the shutters so each patrol sees itself beckoning from a vault. Cover the mirrors before drawing a blade or face an armed double.",
+    "end": "Turn the house lights on the audience. The stolen faces go back to their owners and the court recognises the impostor on the throne.",
+    "sanctum": {
+      "id": 37,
+      "name": "The empty stalls",
+      "links": [
+        8,
+        32,
+        27
+      ],
+      "challenge": "Catch a double",
+      "play": "Only occupied seats have numbered shadows. Give a double your ticket and sit on its shadow to make it take your place in the spotlight.",
+      "traps": [
+        "A second hand appears in the programme. Tear the page across the wrists or the double takes your gear."
+      ]
+    },
+    "secret": {
+      "from": 27,
+      "clue": "The seventh trunk reflects the eighth. Dig under the reflection to open the orchestra pit. A double follows the last person through."
+    }
+  },
+  "necromancy": {
+    "calling": "mage",
+    "title": "The Mint of the Dead",
+    "name": "Dame Orra",
+    "guard": "mummy",
+    "keeper": "lich",
+    "prize": "staff_of_the_necromancer",
+    "omen": "At the milestone Senn ties her father to a cart. The bell sounds. He stands up and the cart overturns.",
+    "law": "Each death inside the stones strikes a portrait coin. At each hourly bell the dead move one open road towards their own faces. Slide the dead dog’s coin along the rail to turn its head.",
+    "diversion": "Tip the hounds’ wages west, wait for a toll, then tip the hawks’ east. Pull both before the first toll and the hounds hit a shut gate. A stolen coin draws its bearer after the thief.",
+    "end": "The die makes new coins. The bell moves their bearers. The silver heart grows Orra a body at midnight. Feed the heart to the sphere to end her returns. Erase the carter’s coin for his burial.",
+    "sanctum": {
+      "id": 37,
+      "name": "The test die",
+      "links": [
+        8,
+        32,
+        27
+      ],
+      "challenge": "Trace a debt",
+      "play": "The practice plates show a soldier young, old and dead. Only the middle one bears the nick on the innkeeper’s sword. Take its wax squeeze to prove the king bought the inn. Or use the squeeze to prise the royal portrait out of the sword pommel and call the king away from the inn.",
+      "traps": [
+        "A gold shaving leaps towards the throat of the press before it bites. Draw the plate with tongs or leave a handprint in gold."
+      ]
+    },
+    "secret": {
+      "from": 27,
+      "clue": "A trial impression of Senn’s father lies under his headstone. Put the true coin in its place and the stone lifts. He walks this way too."
+    }
+  },
+  "transmutation": {
+    "calling": "mage",
+    "title": "The Orchard of Borrowed Flesh",
+    "name": "Elm the Gilder",
+    "guard": "automaton",
+    "keeper": "colossus",
+    "prize": "belt_of_giant_strength",
+    "omen": "A stag with copper legs cannot bend to drink. A nearby statue chews grass.",
+    "law": "At the toll two things hanging from the same balance exchange their substance. Try clay and a spoon. Their shapes stay put.",
+    "diversion": "Hang wax opposite each bronze sentry’s counterweight. Send the soft guards towards the vault fires or harden them in the cold.",
+    "end": "Balance the maker against the last statue to restore the stag and the miners. The bronze mine becomes flesh and closes for good.",
+    "sanctum": {
+      "id": 37,
+      "name": "The gilt quarry",
+      "links": [
+        8,
+        32,
+        20
+      ],
+      "challenge": "Assay a body",
+      "play": "A beam accepts exactly one stag’s weight. Shave copper off the false antlers until the live hoofprint on the opposite pan fills with blood.",
+      "traps": [
+        "The gilding creeps up the file. Drop the tool on the marked slab before it reaches the wrist or become the counterweight."
+      ]
+    },
+    "secret": {
+      "from": 20,
+      "clue": "One shoulder rings hollow. Balance the giant against cork at the bell and lift its arm to expose the quarry shaft."
+    }
+  },
+  "chaos": {
+    "calling": "cleric",
+    "title": "The House of Lots",
+    "name": "Brother Nine",
+    "guard": "xill",
+    "keeper": "marilith",
+    "prize": "aeon_stone",
+    "omen": "A pilgrim enters the same gate three times and emerges on three different hills.",
+    "law": "The bell advances each numbered exit by the number of pips uppermost on the altar die. Test the cat flap with a feather.",
+    "diversion": "Jam the die on one, step the barrack exits round to the vaults and chalk the next return before the following throw.",
+    "end": "File the die flat. All roads settle in their present places. Settle the hospice on the town side first or strand the sick.",
+    "sanctum": {
+      "id": 37,
+      "name": "The crooked die",
+      "links": [
+        8,
+        32,
+        28
+      ],
+      "challenge": "Fix a throw",
+      "play": "The faces of a brass cube unscrew. Exchange two faces so that a balanced throw lands on two blank halves. The court has no rule for a blank.",
+      "traps": [
+        "The pips start spinning before the cube rolls down the aisle. Stand in the socket of a missing face to avoid being flattened."
+      ]
+    },
+    "secret": {
+      "from": 28,
+      "clue": "A marcher bears a seventh pip. Fall in behind him and skip the seventh step. The next arch opens onto the die itself."
+    }
+  },
+  "darkness": {
+    "calling": "cleric",
+    "title": "The Abbey of the Long Shadow",
+    "name": "Mother Vane",
+    "guard": "wraith",
+    "keeper": "vampire",
+    "prize": "ring_of_invisibility",
+    "omen": "Every shadow points to the same distant steeple, even at night.",
+    "law": "At the toll every shadow hardens into a wall for ten minutes. A candle and a comb make a tiny portcullis.",
+    "diversion": "Use the slats and a low lantern to cut the patrol into pairs. Carry the lantern too high and the walls shrink to nothing.",
+    "end": "Open the eastern shutter at dawn to imprison the abbess in her own shadow. The town gains back its mornings.",
+    "sanctum": {
+      "id": 37,
+      "name": "The eastern eye",
+      "links": [
+        8,
+        32,
+        22
+      ],
+      "challenge": "Make an eclipse",
+      "play": "A pinhole projects dawn on the wrong wall. Hang a disc between lens and shutter to cast the abbess’s shadow over her own feet.",
+      "traps": [
+        "The outline bites into the floor. Draw the disc on a cord or cast your own shadow into the jaws."
+      ]
+    },
+    "secret": {
+      "from": 22,
+      "clue": "The mouths cast a staircase on the wall. Block the highest note and climb the hardened shadow while the bell still sounds."
+    }
+  },
+  "death": {
+    "calling": "cleric",
+    "title": "The Hospice of Last Breaths",
+    "name": "Sister Oren",
+    "guard": "banshee",
+    "keeper": "revenant",
+    "prize": "opalescent_skull",
+    "omen": "The graveyard breathes out warm air. A dying soldier has been saying the first half of a word for a year.",
+    "law": "Every bell transfers the last breath in a stoppered jar to the nearest empty lung. Squeeze the test bladder beside a dead finch.",
+    "diversion": "Pipe the breaths in pairs to the vaults. The choir must follow its voices and leaves its bodies helpless in the hall.",
+    "end": "Break the jars or return them by name. The soldier finishes his sentence and dies. His testimony can acquit the prisoner at 15.",
+    "sanctum": {
+      "id": 37,
+      "name": "The glass choir",
+      "links": [
+        8,
+        32,
+        13
+      ],
+      "challenge": "Restore a last word",
+      "play": "The pitch of each jar is the last vowel of a name. Strike the tuning forks under the beds and carry the matching breath to the soldier.",
+      "traps": [
+        "The lowest note crazes the glass. Wrap the jars first or breathe the last illness of the ward."
+      ]
+    },
+    "secret": {
+      "from": 13,
+      "clue": "Bubbles rise through a crack in the divers’ cell. Give the empty bladder one breath and follow it up the pipe. Carry no glass."
+    }
+  },
+  "knowledge": {
+    "calling": "cleric",
+    "title": "The Library of Closed Eyes",
+    "name": "Canon Iven",
+    "guard": "discerner",
+    "keeper": "mind_destroyer",
+    "prize": "helm_of_intellect",
+    "omen": "The road signs list the names of the people who have read them.",
+    "law": "At each stroke readers are summoned to the last shelf they consulted. Read the index with a hand mirror and the letters mark the glass instead.",
+    "diversion": "Put wanted notices before the watch, then slide the indexed shelves into the vaults. Carry an unread page out for the prisoners.",
+    "end": "Publish the forbidden catalogue and the prisoners recover their names. The crown also learns the names of everyone who helped them.",
+    "sanctum": {
+      "id": 37,
+      "name": "The forbidden index",
+      "links": [
+        8,
+        32,
+        25
+      ],
+      "challenge": "Catalogue the censor",
+      "play": "Every erased entry survives as pressure on the leaf beneath. Rub charcoal over the next page and file the censor under his own name.",
+      "traps": [
+        "A black thumbprint crawls up the page. Use a glove to avoid surrendering the memory of the road home."
+      ]
+    },
+    "secret": {
+      "from": 25,
+      "clue": "The collector has indexed his own crimes. Read his confession on the toll to arrive beside the original entry. Your name appears below."
+    }
+  },
+  "life": {
+    "calling": "cleric",
+    "title": "The Hospital of Endless Mending",
+    "name": "Dame Hyssop",
+    "guard": "dryad",
+    "keeper": "deva",
+    "prize": "staff_of_mercy",
+    "omen": "A felled tree grows round its axe. The scar on the woodcutter’s cheek blossoms.",
+    "law": "At the stroke each severed part takes root and grows its missing half. Try a clipped leaf. Severing a foe can double it.",
+    "diversion": "Put clippings of the wardens’ sacred hedge in the vault seams. A bell grows doors of thorn around the two patrols. Use blunt weapons.",
+    "end": "Graft the continually growing heart into the bare hillside. The hospital can finally let patients leave. The hillside needs a keeper every winter.",
+    "sanctum": {
+      "id": 37,
+      "name": "The spare heart",
+      "links": [
+        8,
+        32,
+        17
+      ],
+      "challenge": "Choose a rootstock",
+      "play": "Three arteries feed separate hills in a relief map. Pinch one and watch the corresponding tree wilt. Graft the heart onto the bare spur before cutting its stem.",
+      "traps": [
+        "New teeth sprout on cut surfaces. Cauterise the stem or the second heart eats the graft."
+      ]
+    },
+    "secret": {
+      "from": 17,
+      "clue": "There is a pulse under the wax. Warm it until it beats to reveal a vein wide enough to crawl along. A heartbeat later it contracts."
+    }
+  },
+  "light": {
+    "calling": "cleric",
+    "title": "The Chapel of Perpetual Noon",
+    "name": "The White Chandler",
+    "guard": "archon",
+    "keeper": "solar",
+    "prize": "noonlight",
+    "omen": "Behind closed lids travellers see a second sun rising under their feet.",
+    "law": "At a stroke the brightest exposed flame becomes a little sun. A pinhole through a shutter blisters the far wall.",
+    "diversion": "Send candles down the dark tubes and extinguish the hall lamps. The procession follows the new dawns. Shield the eyes with smoked glass.",
+    "end": "Steal the unfinished wick and night returns to the fields. Leave it burning and the dead cannot cross the boundary, but the grain withers.",
+    "sanctum": {
+      "id": 37,
+      "name": "The wick room",
+      "links": [
+        8,
+        32,
+        21
+      ],
+      "challenge": "Carry darkness",
+      "play": "The wick cannot be plucked in daylight. Wrap it in the shadow cast by a closed fist and pass that shadow between two shields to the door.",
+      "traps": [
+        "Tiny burns outline the route of the sunspot. Cross under wet hide or the shields fuse to the bearers."
+      ]
+    },
+    "secret": {
+      "from": 21,
+      "clue": "The spout points at a patch of noon on the wall. Pour brass around its shadow and pull out the cast of a door. This spends the only pour."
+    }
+  },
+  "love": {
+    "calling": "cleric",
+    "title": "The Convent of Paired Hearts",
+    "name": "Prior Leth",
+    "guard": "spirit",
+    "keeper": "lillend",
+    "prize": "amulet_of_vitality",
+    "omen": "A bandaged soldier flinches each time a woman on the opposite bank takes a step.",
+    "law": "On the bell a pair wearing matching knots shares every wound until the next toll. Two thorn branches bleed the same sap.",
+    "diversion": "Tie opposite knots to the practice dummies in the vaults. The sworn defenders leave their posts to protect their other halves.",
+    "end": "Cut the first knot with both wearers’ consent and the village wakes free. Cut it by force and every wound held in trust falls on the prior.",
+    "sanctum": {
+      "id": 37,
+      "name": "The marriage bed",
+      "links": [
+        8,
+        32,
+        13
+      ],
+      "challenge": "Untie a vow",
+      "play": "Each sleeper can loosen the other’s knot only by turning away. Show them the other hand in the mirror or bring a witness each trusts.",
+      "traps": [
+        "Fresh bruises circle the bedposts. Pull a knot tight and the matching throat closes. Cut the canopy down to slacken the cords."
+      ]
+    },
+    "secret": {
+      "from": 13,
+      "clue": "Two divers wear the same wedding knot. Bring both up breathing and they untie the tapestry stair together."
+    }
+  },
+  "magic": {
+    "calling": "cleric",
+    "title": "The Reliquary of Spent Spells",
+    "name": "Abbot Quill",
+    "guard": "mephit",
+    "keeper": "lich",
+    "prize": "staff_of_power",
+    "omen": "A hedge spark cast yesterday keeps leaping out of the same milestone.",
+    "law": "At the stroke each tiled floor repeats the last spell cast on it. The first tile still lights a wick. Lay a rug to interrupt its pattern.",
+    "diversion": "Prime the vault tiles with a summons or a ward, then trade their positions with the hall tiles. The collectors hurry to reclaim the charged tiles.",
+    "end": "Erase the first inscription to free every stored spell at once, or overwrite it with a harmless light. Empty tiles lose their magic.",
+    "sanctum": {
+      "id": 37,
+      "name": "The worn mosaic",
+      "links": [
+        8,
+        32,
+        22
+      ],
+      "challenge": "Overwrite a spell",
+      "play": "The first rune lies beneath the last tile to light up. Trace the sequence with flour and turn that tile over with a harmless cantrip ready.",
+      "traps": [
+        "A silver edge starts sparking as a tile lifts. Earth it with chain before the stored spell hits the lifter."
+      ]
+    },
+    "secret": {
+      "from": 22,
+      "clue": "One floor tile answers the high note with a knock. Repeat the note on the bell and the last spell opens the mosaic from beneath."
+    }
+  },
+  "nature": {
+    "calling": "cleric",
+    "title": "The Garden of Red Teeth",
+    "name": "The Root Bride",
+    "guard": "dryad",
+    "keeper": "grey_render",
+    "prize": "staff_of_the_green_flood",
+    "omen": "A procession of rabbits carries bones to an apple tree.",
+    "law": "At each toll the youngest shoot in a bed inherits the size and appetite of the oldest plant. A seedling in a cracked pot bends towards meat.",
+    "diversion": "Plant a cutting on either side of the vault doors. Feed it from outside so the gardeners go in after it. Pull the roots before the next toll.",
+    "end": "Transplant the first tree to a fenced plot or kill it. The forest gives up its captives. Without a root holding the bank the road washes out.",
+    "sanctum": {
+      "id": 37,
+      "name": "The first tree",
+      "links": [
+        8,
+        32,
+        27
+      ],
+      "challenge": "Move a watershed",
+      "play": "The tree drinks from two valleys. Divert one stream at a time into a trough and lift the roots onto skids. Move both at once and a village loses its well.",
+      "traps": [
+        "A blossom follows the sound of a heartbeat. Hang a ticking watch in the fork or the bloom closes on a chest."
+      ]
+    },
+    "secret": {
+      "from": 27,
+      "clue": "The oldest root is a tunnel. Feed it a fresh grave offering to open the bark. After the next toll it grows teeth inside."
+    }
+  },
+  "oceans": {
+    "calling": "cleric",
+    "title": "The Cathedral of High Water",
+    "name": "Bishop Shoal",
+    "guard": "locatah",
+    "keeper": "behemoth",
+    "prize": "sapphire",
+    "omen": "Boats lie moored to the tops of dry hills. A sailor is drowning in clear air.",
+    "law": "Each bell sets the waterline in every room to the height of its salt stain. A wet finger draws a tiny rising tide inside a cup.",
+    "diversion": "Wash the hall clean and paint high lines inside the vaults. The sea guard retreats into deep water. Keep a dry strip above the door.",
+    "end": "Break the tide staff on the ebb to drain the fields. Break it at high water and the fleet can sail to the inn.",
+    "sanctum": {
+      "id": 37,
+      "name": "The dry dock",
+      "links": [
+        8,
+        32,
+        12
+      ],
+      "challenge": "Launch a fleet",
+      "play": "Ships in bottles sit above matching salt marks. Draw one tide line across all the shelves or uncork a single ship over the empty basin.",
+      "traps": [
+        "A bow wave pushes the cork out. Stand astern or the ship breaks its bottle across the nearest face."
+      ]
+    },
+    "secret": {
+      "from": 12,
+      "clue": "The ferry bears a salt line on the inside of the hull. Wet it and the boat sinks straight into the dry dock, losing any loose cargo."
+    }
+  },
+  "order": {
+    "calling": "cleric",
+    "title": "The Court of the Final Edict",
+    "name": "Magistrate Ansel",
+    "guard": "clockwork_soldier",
+    "keeper": "archon",
+    "prize": "ring_of_sovereign_protection",
+    "omen": "A queue of skeletons waits at a toll booth. Each still holds a numbered ticket.",
+    "law": "At the stroke everyone must stand on the paving stone bearing their number. A dropped ticket drags its boot after it.",
+    "diversion": "Exchange the tiles under the guard posts for those in the vaults. Keep the unnumbered strip clear to escape inspection.",
+    "end": "Move the judge’s tile outside the bounds and the court adjourns. The prisoners go free along with the collector’s debtors.",
+    "sanctum": {
+      "id": 37,
+      "name": "The missing docket",
+      "links": [
+        8,
+        32,
+        24
+      ],
+      "challenge": "Appeal a sentence",
+      "play": "An empty place lies between two consecutive numbers. Submit the judge’s own tile as evidence of the missing fraction to force him outside for a recount.",
+      "traps": [
+        "A stamping foot rises over the petition slot. Slide the paper on a board or be branded a convict."
+      ]
+    },
+    "secret": {
+      "from": 24,
+      "clue": "The tenth palm has a docket number. Put the judge’s summons in it and the bench turns to face the appeal court."
+    }
+  },
+  "poison": {
+    "calling": "cleric",
+    "title": "The Pharmacy of Sweet Air",
+    "name": "Sister Rue",
+    "guard": "yuanti",
+    "keeper": "banshee",
+    "prize": "ring_of_regeneration",
+    "omen": "Bees fall in a perfect circle around a field of uncut flowers.",
+    "law": "At the stroke each poison seeks its own antidote through the air. Green vapour traces the route between two stoppered sample bottles when opened.",
+    "diversion": "Put antidote bowls behind the vault doors. The venomous guard follows the draught to keep breathing. The company must approach upwind.",
+    "end": "Distil the mother liquor into a finite supply of cures. Pour it down the drain and the fields recover but the divers lose their medicine.",
+    "sanctum": {
+      "id": 37,
+      "name": "The still room",
+      "links": [
+        8,
+        32,
+        18
+      ],
+      "challenge": "Distil an antidote",
+      "play": "Condensation runs up the poison coil and down the cure. Reverse the cold jacket to collect the cure in the clean flask before opening the drain.",
+      "traps": [
+        "A sweet smell comes before numbness. Work through the bellows hose or lose the use of both hands."
+      ]
+    },
+    "secret": {
+      "from": 18,
+      "clue": "A green vapour enters a low vent. Set an antidote in the opposite flue and crawl against the reversed draught before it fades."
+    }
+  },
+  "storms": {
+    "calling": "cleric",
+    "title": "The Belfry of Split Oaks",
+    "name": "The Copper Dean",
+    "guard": "wisp",
+    "keeper": "titan",
+    "prize": "bolt_blade",
+    "omen": "A lightning scar runs uphill from a rain barrel towards a clear sky.",
+    "law": "Each stroke leaps along the longest unbroken chain of metal. Link two pennies with wire and the charge leaves a blue bead.",
+    "diversion": "Lead both chains into the vaults. The storm catchers follow the charge. Break the chain behind them with the wooden switch.",
+    "end": "Ground the spire in the old bed of the river. The mill turns again and the lowest stair floods at every rain.",
+    "sanctum": {
+      "id": 37,
+      "name": "The storm cradle",
+      "links": [
+        8,
+        32,
+        23
+      ],
+      "challenge": "Earth a thunderhead",
+      "play": "Three rods sink to different depths. The only one that sounds hollow reaches the dry riverbed. Bridge it to the spire during the lull.",
+      "traps": [
+        "Blue hair lifts along the bridge before the stroke. Complete the circuit with a thrown chain or take the charge."
+      ]
+    },
+    "secret": {
+      "from": 23,
+      "clue": "The spare cable gives off blue sparks. Earth it to the drum and ride the empty carrier uphill. Loose steel calls down a stroke."
+    }
+  },
+  "trickery": {
+    "calling": "cleric",
+    "title": "The Shrine of Honest Thieves",
+    "name": "Saint Nobody",
+    "guard": "pixie",
+    "keeper": "hollow_stalker",
+    "prize": "cloak_of_invisibility",
+    "omen": "A beggar offers two identical rings. Paying for one leaves you with the other.",
+    "law": "At each stroke a purchased object and its last stolen counterpart trade places. Two marked cups and a penny demonstrate the trick.",
+    "diversion": "Buy the spare watch badges, steal the originals and leave the spares in the vaults. The bonded sentries go with their badges.",
+    "end": "Give the shrine away in public. Its title cannot be stolen back and the last rightful owners recover their missing goods.",
+    "sanctum": {
+      "id": 37,
+      "name": "The deed office",
+      "links": [
+        8,
+        32,
+        31
+      ],
+      "challenge": "Give away a shrine",
+      "play": "The deed steals back every signature except a witness’s. Put the intended owner on the witness line and hand the deed to a stranger.",
+      "traps": [
+        "Letters lift off the vellum as the ink dries. Blot with sand or sign away the name on your purse instead."
+      ]
+    },
+    "secret": {
+      "from": 31,
+      "clue": "The back of the statue bears a receipt. Sell it to one claimant and steal it back. At the next exchange the plinth leads to the deed office."
+    }
+  },
+  "war": {
+    "calling": "cleric",
+    "title": "The Fort of the Unfinished Siege",
+    "name": "Marshal Voss",
+    "guard": "revenant",
+    "keeper": "balor",
+    "prize": "wardens_blade",
+    "omen": "The road is pitted with fresh arrows every morning. The two armies died centuries ago.",
+    "law": "At the stroke the nearest unclaimed banner recruits every armed person within its sight. An empty gauntlet salutes a rag on a stick.",
+    "diversion": "Unfurl the captured colours inside the vaults and lower the hall standard. Cover weapons on the way past or join the garrison.",
+    "end": "Sew both standards into a single shroud. The siege ends. The road opens to the real army waiting beyond the pass.",
+    "sanctum": {
+      "id": 37,
+      "name": "The field hospital",
+      "links": [
+        8,
+        32,
+        16
+      ],
+      "challenge": "Negotiate a truce",
+      "play": "Each side will lower its banner only after the other does. Hook both halyards to a shared axle and lower them with a single pull.",
+      "traps": [
+        "The pennants turn into the wind just before the volley. Pull from behind the surgeons’ stone table."
+      ]
+    },
+    "secret": {
+      "from": 16,
+      "clue": "The standard casts two shadows. Order a retreat from between them and the ranks part at the field hospital door. Leave the standard behind."
+    }
+  },
+  "travel": {
+    "calling": "cleric",
+    "title": "The Inn at Every Mile",
+    "name": "Canon Way",
+    "guard": "nightmare",
+    "keeper": "discerner",
+    "prize": "boots_of_speed",
+    "omen": "The same one-eyed horse waits at each posting house along a day’s ride.",
+    "law": "Each stroke exchanges the destinations of two doors with matching chalk marks. The model has two labelled flaps and a mouse.",
+    "diversion": "Copy the guardroom marks onto the vaults, then sound the relief whistle. Erase one half before the return patrol.",
+    "end": "Lead the last guest through an unmarked door. The inn settles here permanently and the distant ferries must sail again.",
+    "sanctum": {
+      "id": 37,
+      "name": "The last platform",
+      "links": [
+        8,
+        32,
+        26
+      ],
+      "challenge": "Choose a terminus",
+      "play": "The timetable lists arrivals in the ink of the destination. Match a smear to the mud on the guest’s boots and wipe every other mark off the door.",
+      "traps": [
+        "The floor begins to hum as the platform departs. Leave one foot on the fixed stone and the two roads tear you apart. Board completely."
+      ]
+    },
+    "secret": {
+      "from": 26,
+      "clue": "The rear axle is chalked like a posting gate. Copy its mark onto the coffin lid before the bell. The next switch sends the bier to the platform."
+    }
+  },
+  "hospitality": {
+    "calling": "cleric",
+    "title": "The Table of Unending Welcome",
+    "name": "Dame Salt",
+    "guard": "spirit",
+    "keeper": "vampire",
+    "prize": "golden_torc",
+    "omen": "A traveller at the inn is eating his four hundredth supper. The host brings another plate.",
+    "law": "At each stroke anyone who has eaten must return to their place until the host clears it. A dog returns to a bowl carried across the yard.",
+    "diversion": "Move the sentries’ trenchers to the vaults. Leave food untouched or arrange for a hungry accomplice to clear your place.",
+    "end": "Serve the host at her own table and clear her plate last. The guests can leave. All the years of unpaid lodging fall due.",
+    "sanctum": {
+      "id": 37,
+      "name": "The clearing house",
+      "links": [
+        8,
+        32,
+        11
+      ],
+      "challenge": "Serve the host",
+      "play": "An empty place follows the host round the table. Serve her in the reflection of the silver platter, then invert it before she can refill any cup.",
+      "traps": [
+        "The napkin knots itself as a course ends. Slip it over the chair back or be tied to the next sitting."
+      ]
+    },
+    "secret": {
+      "from": 11,
+      "clue": "The host’s chair has no legs. Serve it the first course and sit down. A dumbwaiter takes guest and plate to the clearing house."
+    }
+  },
+  "remembrance": {
+    "calling": "cleric",
+    "title": "The Archive of Absent Kings",
+    "name": "The Last Witness",
+    "guard": "wraith",
+    "keeper": "lich",
+    "prize": "crown_of_insight",
+    "omen": "Every gravestone carries the same date. The sexton knows your childhood nickname.",
+    "law": "At the stroke the watch relives the scene depicted on the nearest painted panel. A miniature drummer repeats a battle from a snuffbox lid.",
+    "diversion": "Slide the old relief scenes into the vaults. Both patrols return to the posts in the paintings. Leave one honest picture of the way home.",
+    "end": "Restore the scraped face on the first panel. The town remembers its deposed queen and forgets the man who replaced her.",
+    "sanctum": {
+      "id": 37,
+      "name": "The painted crypt",
+      "links": [
+        8,
+        32,
+        29
+      ],
+      "challenge": "Recover a likeness",
+      "play": "The queen appears only in the pupils of the painted courtiers. Arrange three magnifying lenses to cast her face back on the blank panel.",
+      "traps": [
+        "A wet brush moves against its own hairs. Wash the old pigment away first or the replacement face vanishes from every living memory."
+      ]
+    },
+    "secret": {
+      "from": 29,
+      "clue": "The mourner carries a miniature of the queen. Restore the picture with a drop of blood and walk behind the witness into the painted crypt."
+    }
+  }
+}
