@@ -1367,7 +1367,7 @@
     "test/small/chart-equals-cold.test.ts": 1313,
     "test/small/chart-kept-here.test.ts": 1256,
     "test/small/charted-journey.test.ts": 26,
-    "test/small/charted-on-demand.test.ts": 1213,
+    "test/small/charted-on-demand.test.ts": 2046,
     "test/small/check-alike.test.ts": 453,
     "test/small/check-evidence.test.ts": 2008,
     "test/small/check-measured.test.ts": 1032,
@@ -2857,6 +2857,7 @@
     "test/small/site-rest-led.test.ts": 1000,
     "test/small/foe-calls.test.ts": 1700,
     "test/small/foe-guards.test.ts": 1450,
-    "test/small/alike-foes.test.ts": 1228
+    "test/small/alike-foes.test.ts": 1228,
+    "test/small/chart-laid.test.ts": 2528
   }
 }
