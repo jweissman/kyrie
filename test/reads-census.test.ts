@@ -173,14 +173,19 @@ import kept from '../ratchets.json';
 // asked and gives nothing, 2,391 -> 2,392 and 1,944 -> 1,945, against main's 2,457 and 2,012, and one more is grounded
 // whole, 700 -> 701, against main's 769; the rest the same.
 // favours-1224 (OR-11135): whoever goes with the walk asks a favour of it where the boat is poled back, a line of the
-// walk more answers it, and what comes of it is met on the way home, a turn later in the day. It is the walk's first
-// story to come in on the way, and every act had been grounded once more over the module joined, none of its groundings
-// kept: groundings 2,392 -> 2,741. What a schema grounded to is carried now to a module joined from its own
-// (KeptGroundings, OR-11167), and no act reads there what it had read: 2,741 -> 2,443, nothing 1,984, whole 721, each
-// under main's 2,457, 2,012 and 769. The rules solved are 3,675 and those that hold 595, over main's 3,645 and 584: the
-// walk has changed, not what the engine asks of it. The same walk with the favour withheld (its stagings, its rule
-// goes_along and the line that answers it) solves 3,622 and holds 584, its groundings 2,392 (25 December; the lead's
-// ruling, the favour kept in the walk).
+// walk more answers it, and what comes of it is met on the way home. It is the walk's first story to come in on the
+// way, and every act had been grounded once more over the module joined, none of its groundings kept: 2,392 -> 2,741.
+// What a schema grounded to is carried now to a module joined from its own (KeptGroundings, OR-11167): 2,442, of which
+// the favour's three acts are 6 and a camp made where a wayfarer now stands 41, her eighteen questions among them.
+// Paid for by what need not be asked (25 December): an act shut to the company (nobody it needs is there) is passed
+// over when a few acts alone are asked for, as it is when all are; the parts of a need that share nothing are asked
+// each by itself, so that what is unmet is all that is read (SchemaAsks.made: a room of the company's own had been
+// asked after the place it stands at, at every move); a thing reached is tried first by the changes it has; and a
+// purse supposed full is the same purse after every coin. Groundings 2,442 -> 2,362, giving nothing 1,983 -> 1,905,
+// whole 721 -> 616. Whether the company stands by a landmark is asked of no variable by those who remark on it
+// (fellows.kyrt): rules solved 3,674 -> 3,525. Each under what it was before the favour (2,391, 1,944, 701, 3,645).
+// The rules that hold are the walk's own, 584 -> 595: `lingers` 10 more, `goes_along` 2, the favour's 3, the pump's 3
+// and the evening's 2, and the howe's weather 9 fewer, the hour a turn later.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each

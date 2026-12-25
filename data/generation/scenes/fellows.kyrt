@@ -12,10 +12,14 @@
 // green ({green} their own), `prays` at each shrine ({town}'s). All of it only while they travel with the company and
 // are awake.
 --- places
+  // Whether the company stands by such a place (by_{kind} for a landmark's) is asked of no variable, so that a move
+  // elsewhere asks none of them their words.
   Relation work_door(place). Relation town_green(place).
+  Query by_work_door() means at(party, ?p) and work_door(?p).
   Relation town_room(place, place).
 --- mark
   Relation mark_{kind}(place).
+  Query by_{kind}() means at(party, ?p) and mark_{kind}(?p).
 --- marked
   Initially Assert mark_{kind}({at}).
 --- door
@@ -63,9 +67,9 @@
     Says {!says}.
   }
 --- remark
-  Event {f}_{kind} near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and mark_{kind}(?p) {!says}.
+  Event {f}_{kind} near {f} when travelsWith({f}, party) and awake({member}) and by_{kind}() {!says}.
 --- ruin
-  Event {f}_ruin near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and work_door(?p) {!says}.
+  Event {f}_ruin near {f} when travelsWith({f}, party) and awake({member}) and by_work_door() {!says}.
 --- market
   Event {f}_market near {f} when travelsWith({f}, party) and awake({member}) and at(party, ?p) and town_green(?p) and not at(party, {green}) {!says}.
 --- prays
