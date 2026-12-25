@@ -1,7 +1,7 @@
 import type { Battle } from '../src/battle';
 import type { Campaign } from '../src/campaign/campaign';
 import type { Creature } from '../src/creature';
-import type { Command } from '../src/model';
+import type { Command, Fighter } from '../src/model';
 import { PlayTool } from '../src/cli/play-tool';
 import { Environment } from '../src/campaign/environment';
 import { Content } from '../src/content';
@@ -26,11 +26,16 @@ import { NoviceMeeting } from './novice-meeting';
 //   counted as a choice;
 // - a blow's, where the plain blow is so much better than any other act;
 // - and idle otherwise: whatever is pressed, it comes out the same.
-// Of a company of several one act weighs little, so whole fights are read too (--whole): each band fought by the plain
-// blow alone and by the game's tactics, and what the difference comes to: fights won, and strength lost.
+// Of a company of several one act weighs little, and a choice worth less than a tenth is not seen a turn at a time; so
+// whole fights are read too (--whole): each band fought by the plain blow alone and by the game's tactics. What the
+// difference comes to (fights won, and strength lost) is what choosing well is worth. Of the fights played well, how
+// many turns the company had is said too, and on what share of them what a foe had declared (whom it means to strike,
+// a blow or a call it gathers, whom it stands in front of) changed what there was to do: the act the tactics choose is
+// not the one they would, had nothing been declared (DR-401: what a fight asks).
 //   bun scripts/fight-asks.ts [--seed s0] [--trials 2] [--dice 8] [--callings warrior,mage] [--four] [--whole]
 //     [--at region__s1_ud] [--bands captain,chief] [--json]
-interface End { won: boolean; lost: number }
+// turns: the company's; changed: those on which what a foe had declared changed what there was to do.
+interface End { won: boolean; lost: number; turns: number; changed: number }
 export interface Turn {
   who: string; band: string; said: string; round: number; gathered: string; acts: number;
   alive: boolean; better?: string; blow: boolean;
@@ -63,7 +68,7 @@ export class FightAsks {
   static async whole(seed: string, callings: string[], how: How): Promise<Whole[]> {
     return (await this.tables(seed, callings, how)).map(({ who, band, said, setup }) => {
       const [plain, tactics] = [true, false].map(careless => Array.from({ length: how.trials }, (_, t) =>
-        this.end(NoviceFights.battle(setup, `${setup.seed}:whole:${t}`), setup, careless)));
+        this.end(NoviceFights.battle(setup, `${setup.seed}:whole:${t}`), setup, careless, !careless)));
       return { who, band, said, plain: plain!, tactics: tactics! };
     });
   }
@@ -135,10 +140,24 @@ export class FightAsks {
   private static struck(battle: Battle, blows: Command[]): Act[] {
     const at = blows.map(command => ({ command, foe: battle.view.combatants.find(f => f.id === command.target)! }))
       .toSorted((a, b) => a.foe.hp - b.foe.hp);
-    const alike = Map.groupBy(at,
-      ({ foe }) => `${foe.name}:${foe.hp}:${!!foe.windup}:${foe.statuses.map(s => s.id).join()}`);
+    const alike = Map.groupBy(at, ({ foe }) => this.kind(foe));
     return [...alike.values()].slice(0, this.most).map(([one], i) => ({ command: one!.command,
       said: i ? `blow at ${one!.foe.windup ? 'the one gathering' : 'another'}` : 'blow' }));
+  }
+  private static kind(foe: Pick<Fighter, 'name' | 'hp' | 'windup' | 'statuses'>): string {
+    return `${foe.name}:${foe.hp}:${!!foe.windup}:${foe.statuses.map(s => s.id).join()}`;
+  }
+  // Whether what the foes have declared changes what the tactics would do.
+  private static changed(battle: Battle): boolean {
+    const legal = battle.plain(battle.legalCommands()), { view } = battle, unsaid = { ...view, intents: {},
+      combatants: view.combatants.map(f => f.team === 'fighters' ? f
+        : { ...f, windup: undefined, statuses: f.statuses.filter(s => s.id !== 'guarded') }) };
+    return !this.alike(battle, Tactics.choose(view, legal), Tactics.choose(unsaid, legal));
+  }
+  // Whether two acts are the same one, at the same foe or one just like it.
+  private static alike(battle: Battle, a: Command, b: Command): boolean {
+    const [at, on] = [a, b].map(c => battle.view.combatants.find(f => f.id === c.target));
+    return a.ability === b.ability && (a.target === b.target || (!!at && !!on && this.kind(at) === this.kind(on)));
   }
   // The fight from the same moment, on other dice from there, the act done and the rest left to the tactics.
   private static on(table: Table, line: Command[], act: Command, dice: number): End {
@@ -150,15 +169,18 @@ export class FightAsks {
   }
   // The rest of a fight, the company's turns by the tactics or, careless, by the plain blow at whoever is nearest
   // falling.
-  private static end(battle: Battle, setup: Setup, careless = false): End {
+  private static end(battle: Battle, setup: Setup, careless = false, counted = false): End {
+    let turns = 0, changed = 0;
     while (!battle.state.outcome) {
-      const plain = careless && battle.playerControls(battle.view.actor) ? this.offered(battle)[0] : undefined;
+      const ours = battle.playerControls(battle.view.actor);
+      const plain = careless && ours ? this.offered(battle)[0] : undefined;
+      if (counted && ours) { turns++; changed += Number(this.changed(battle)); }
       battle.step(plain?.said === 'blow' ? plain.command : battle.chosen());
     }
     const end = battle.events.findLast(e => e.type === 'end'), outcome = battle.state.outcome;
     const whole = setup.company.reduce((n, c) => n + c.state.hp, 0), ours = new Set(setup.company.map(c => c.id));
     const left = battle.view.combatants.reduce((n, f) => n + (ours.has(f.id) ? f.hp : 0), 0);
-    return { lost: 1 - left / whole, won: outcome === 'fighters'
+    return { turns, changed, lost: 1 - left / whole, won: outcome === 'fighters'
       || (outcome === 'escaped' && end?.type === 'end' && end.fled?.team !== 'fighters') };
   }
   private static apart(a: End, b: End): boolean { return a.won !== b.won || Math.abs(a.lost - b.lost) >= 0.2; }
@@ -179,7 +201,11 @@ export class FightAsks {
       better: [...better].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${k} ${n}`).join(', ') };
   }
   private static worked({ who, band, said, plain, tactics }: Whole): string {
-    return `${who} ${said} ${band.split(',')[0]!}: plain ${this.came(plain)}; tactics ${this.came(tactics)}`;
+    const [turns, changed] = (['turns', 'changed'] as const).map(k => tactics.reduce((n, e) => n + e[k], 0)) as
+      [number, number];
+    return `${who} ${said} ${band.split(',')[0]!}: plain ${this.came(plain)}; tactics ${this.came(tactics)}; `
+      + `turns ${(turns / tactics.length).toFixed(1)}, changed by what is declared `
+      + `${Math.round(100 * changed / (turns || 1))}%`;
   }
   private static came(all: End[]): string {
     const won = all.filter(e => e.won).length, lost = all.reduce((n, e) => n + e.lost, 0);
