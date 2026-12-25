@@ -213,11 +213,12 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    // Ten golds end in the adit, its mouth's wolves fought (re-pinned 28 December, OR-10497: the first level's fights
-    // go otherwise, their techniques come to later; at its mouth before). And past it, at the winze's foot, since her
-    // pin's own aim is followed from the air shaft straight into the workings (OR-10865).
-    // The aim's place known, its line says so, never that what it waits on is still to be found (OR-10378).
-    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_haulage_winze_foot', back: [ImpatientWalk.known, []],
+    // Fifteen golds end at the winze's foot, since her pin's own aim is followed from the air shaft straight into the
+    // workings (OR-10865). Re-pinned 24 December, OR-11141: ten did, before both slept at the shrine for the level they
+    // had earned; and at the second level the way back into the workings is led from there, where at the first it was
+    // only said to be known (that line: test/small/aim-reasons).
+    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_haulage_winze_foot',
+      back: ['travel:region__s1_ud_site', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);
 });
