@@ -5,7 +5,8 @@
 // what is left is said, and is the landing gate's and CI's, which this replaces nothing of.
 //   bun run test:for                       the specs for what differs from origin/main, here and uncommitted
 //   bun run test:for combat                a component's (scripts/components.ts), or a file's
-//   … --budget=60                          seconds of kept time to spend (default 90; a spec changed always runs)
+//   … --budget=90                          seconds of kept time to spend (default 45, in three processes: a wait of
+//                                          under twenty seconds, DR-412; a spec changed always runs)
 //   … --list                               which, and why, running none
 //   … --times                              the times of the specs that had none kept written to test/timings.json
 import { Glob } from 'bun';
@@ -32,6 +33,13 @@ export class TestFor {
       .filter(spec => !held.includes(spec)).sort();
   }
   static timings(): Timings { return JSON.parse(readFileSync('test/timings.json', 'utf8')) as Timings; }
+  // A small spec's time in a process already warm, as it is run here and by test:small (scripts/small-lane.ts --keep).
+  // Kept apart from the suite's, which are cold: the two rank the small specs differently (0.79, 25 December).
+  static readonly ledger = 'test/small-warm.json';
+  static warm(): Record<string, number> {
+    if (!existsSync(this.ledger)) { return {}; }
+    return (JSON.parse(readFileSync(this.ledger, 'utf8')) as { files: Record<string, number> }).files;
+  }
   static changed(since: string): string[] {
     const [fork] = this.git('merge-base', since, 'HEAD');
     return [...new Set([...this.git('diff', '--name-only', fork!), ...this.git('ls-files', '--others', '--exclude-standard')])];
@@ -107,7 +115,8 @@ export class TestFor {
     const files = named.length ? named.flatMap(name => parts.includes(name) ? Components.files(name) : [name])
       : this.changed(this.flag(args, 'since') ?? 'origin/main');
     const near = this.near(files, this.specs());
-    const chosen = this.choose(near, this.timings().files, Number(this.flag(args, 'budget') ?? 90) * 1000);
+    const kept = { ...this.timings().files, ...this.warm() };
+    const chosen = this.choose(near, kept, Number(this.flag(args, 'budget') ?? 45) * 1000);
     if (args.includes('--list')) {
       for (const { spec, near: at, ms } of chosen) { console.log(`${at}\t${(ms / 1000).toFixed(1)} s\t${spec}`); }
     }

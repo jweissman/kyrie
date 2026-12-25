@@ -118,8 +118,17 @@ jobs:
       - if: matrix.part == 'contracts'
         run: bun run test:honest
       # The rules on small worlds (test/small, Mission 21's fast loop): seconds, and the first to say a rule broke.
+      # Every one of them, where test:small runs the budget's worth (scripts/small-lane.ts; DR-412). Their times are kept
+      # as an artifact, from which the ledger that budget is spent by is kept: gh run download <run> -p 'junit-small-*'
+      # -D <dir>, then bun scripts/small-lane.ts --keep=<dir>.
       - if: matrix.part != 'contracts'
-        run: KYRIE_SMALL_PART=${{ matrix.part }}/2 bun run test:small
+        run: bun run test:small:all --part=${{ matrix.part }}/2 --junit=junit-small
+      - if: ${{ !cancelled() && matrix.part != 'contracts' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-small-${{ matrix.part }}
+          path: kyrie/junit-small
+          retention-days: 14
   # The specs that read the images themselves (the images lane, *-images.test.ts: the paintings in assets/bg against
   # data/paintings/sources.json, the company's sheets in assets/pcs against their cuts), on the one checkout that has
   # assets/. Every other job, and a builder's worktree (scripts/machine/worktree.sh), is without it (the owner, 25 November).
