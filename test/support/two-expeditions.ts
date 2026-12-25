@@ -168,9 +168,10 @@ export class TwoExpeditions {
   // The band the first job names, put down where it lives off the way down, and the way come back to.
   private async job(): Promise<void> {
     const aim = (this.s.aims ?? []).find(a => /job1_aim$/.test(a.id))?.text ?? '', here = this.at();
-    const [, room] = / in the ([^,]+),/.exec(aim) ?? [];
+    const [, band, room] = /^Put down (.+?) in the ([^,]+),/.exec(aim) ?? [];
     if (!room || /chamber|stone$/.test(room) || !await this.maybe(`^(To|Up to|Into) the ${room}$`)) { return; }
-    await this.lit(); await this.maybe('^Attack the'); await this.lit(); await this.say(`exit:${here}`, 'Back');
+    // careful: another band may be in the room with it, so the one named is fallen on, not the first on the page.
+    await this.lit(); await this.maybe(`^Attack ${band}`); await this.lit(); await this.say(`exit:${here}`, 'Back');
   }
   // Into a room by the way the page has to it, past what is set across it: looked at closely, then worked by whichever
   // act the snare offers, the pole's before another, and gone by at a risk where none clears it.

@@ -144,7 +144,7 @@ export class TalkQuestion {
     // Asking them to go on stands over the page, as the leave does, and takes a row of its four.
     const on = focus.owed?.with === who ? SpeechOwed.row(focus.owed) : undefined;
     // Three rows beside the leave, everything counted (doc/design/menu-items.md rule 2: owed speech takes a slot).
-    const room = 3 - focused.answers.length - (on ? 1 : 0);
+    const { owed, first, room } = this.answered(focused.answers, on ? 2 : 3);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
     // Trade leads only where there is something worth trading, or where what is had of them bears a colour (a
     // valuable they would buy: thread-1130); else what the company lacks and needs stands in its place, and the counter
@@ -161,7 +161,7 @@ export class TalkQuestion {
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
     const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
-    const salient = [...care, ...own, ...wanted, ...news];
+    const salient = [...first, ...care, ...own, ...wanted, ...news];
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
@@ -177,12 +177,12 @@ export class TalkQuestion {
       c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
-    const waits = focused.answers.length > 0 && room === 1 && later.length > 1;
+    const waits = owed.length > 0 && room === 1 && later.length > 1;
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
     const promised = waits ? [...spread.filter(c => hues(c).length), ...care].slice(0, 1) : [];
     const paged = spent ? this.rested(later, room, focus.page) : waits ? this.waiting(later, promised, focus.page)
-      : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : focused.answers;
+      : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : owed;
     const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
       opened: [...focused.opened], answers: focused.answers, shown: paged.shown, trades, ...trade,
@@ -196,6 +196,12 @@ export class TalkQuestion {
       marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  // The answers owed, and the rows left beside them. More of them than there are rows are turned through first of what
+  // can be said: the shrine-keeper's three guesses and the carvings to think back to had made five of the page.
+  private static answered(answers: Choice[], rows: number): { owed: Choice[]; first: Choice[]; room: number } {
+    return answers.length > rows ? { owed: [], first: answers, room: rows }
+      : { owed: answers, first: [], room: rows - answers.length };
   }
   private static hued(replies: Record<string, Leaf[]>, counted: Choice[], c: Choice | 'trade'): string[] {
     return this.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
