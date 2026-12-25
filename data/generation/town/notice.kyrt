@@ -294,7 +294,7 @@
   }
   // Brought up: the Company pays, records the deed, and {lostname} owes the company his life.
   Rule {t}_saved_home when following({lost}, party) and at(party, {house}) and not {t}_saved(party) says "'{lostname}!' says {{keeper}}, and counts twenty coin out of the Company's box." said by {keeper} {
-    Assert {t}_saved(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
+    Assert {t}_saved(party). Assert {t}_hail(party). Retract following({lost}, party). Retract acceptsEscort({lost}, party).
     Increase quantity(party, gold) by 20. Increase deedsFor(party, {t}_co) by 2. Increase standingWith({keeper}, party) by 2.
     Set standingWith({lost}, party) to 6. Set {t}_saved_at(party) to watch(clock). }
   Rule {t}_mended when {t}_saved(party) and hobbled({lost}) and watch(clock) >= {t}_saved_at(party) + 144 { Retract hobbled({lost}). Assert willing({lost}, party). }
@@ -328,7 +328,7 @@
 --- returndeed
   Rule {t}_hail_{b} heard at {house} when {t}_due(party) and (dead({b}) or routed({b})) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, who put down {bandname} in {roomname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returnreached
-  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'{?you}, back up from {firstname},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
+  Rule {t}_hail_reached heard at {house} when {t}_due(party) and not following({lost}, party) and not {t}_hail(party) and memberOf(?you, party) and not joinedAs(?you, ?g) says "'You are back, {?you},' says {{keeper}}. '{lostname}'s party went down {stair} three days ago, and is not up.'" said by {keeper} { Assert {t}_hail(party). }
 --- returndead
   Initially Assert {t}_dead({b}).
 --- returnfoot

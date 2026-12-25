@@ -97,7 +97,7 @@
       { "species": "pseudodragon", "count": 2, "label": "the little dragons", "role": "little dragons that roost over the doors and sing back", "temperament": "territorial" }
     ] },
     { "depth": 1, "groups": [
-      { "species": "elemental/dust_element", "count": 1, "label": "the dust", "role": "the dust of sung stone that has cracked, which moves", "temperament": "territorial" },
+      { "species": "elemental/dust_element", "count": 1, "label": "the walking dust", "role": "the dust of sung stone that has cracked, which moves", "temperament": "territorial" },
       { "species": "banshee", "count": 2, "label": "the voices", "role": "voices in the stone that sing back, and will not stop, and rise as you near", "temperament": "territorial" },
       { "species": "spirit", "count": 3, "label": "the cantors", "role": "cantors who would not leave their choir", "temperament": "territorial" },
       { "species": "yrthak", "count": 1, "label": "the yrthak", "role": "a blind winged thing that hunts by the sound of the choir", "temperament": "territorial" }
@@ -186,7 +186,7 @@
       "A notebook with one line in it: 'it is singing them'."
     ]
   },
-  "outside": "A cave opens in the hillside, its mouth as round as a sung O and as smooth as the inside of a shell, without a mark of chisel anywhere. Over it its makers cut their own name, in the old script: {oldup}.",
+  "outside": "A cave opens in the hillside, its mouth as round as a sung O. It is as smooth as the inside of a shell, and no chisel made it. Over it its makers cut their own name, in the old script: {oldup}.",
   "wooded": "The stair ends at a round mouth in the rock, older than the woods above it. It is as smooth as the inside of a shell, and no chisel made it. Over it its makers cut their own name, in the old script: {oldup}.",
   "under": "The stair ends at a round mouth in the rock, as smooth as the inside of a shell. No chisel made it. Over it its makers cut their own name, in the old script: {oldup}.",
   "finds": {

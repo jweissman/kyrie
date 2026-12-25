@@ -99,7 +99,7 @@ describe('the golden route, after the fourth cold play', () => {
     const owain = /Thirty-six,. says Owain/;
     expect(told[0]!.scene.lines.some(l => owain.test(l))).toBe(true);
     expect(told[1]!.scene.lines.some(l => owain.test(l) || l.startsWith('Patch barks'))).toBe(false);
-    expect(told.filter(s => text(s).includes('does not look pleased')).length).toBeLessThanOrEqual(1);
+    expect(told.filter(s => text(s).includes('breathing hard, and says nothing')).length).toBeLessThanOrEqual(1);
   });
   // CL-45: asking Owain on the landing had made aims of the salt-pans and the sea-gate from signs never said; CL-49:
   // the reeve's own topics had stood in the rest while she was spoken to (the 14th line greets her, the 15th tells her

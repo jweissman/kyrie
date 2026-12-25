@@ -130,7 +130,7 @@ describe('a fever on the green', () => {
     const mother = ObservationText.label(s.campaign.world, 'fever__mother');
     expect(mother).not.toContain('fever');
     expect(Town.said(await Town.act(s, new RegExp(`^Give some willow bark to ${mother}$`))))
-      .toContain('A cup every hour till it breaks');
+      .toContain('A cup every hour until the fever breaks');
     // The bark is not the end of it: someone must keep the cups through the worst (M17-21). The company sits up.
     expect(s.campaign.world.test(ModuleWriter.call('fever__mended', 'fever__mother'))).toBe(false);
     expect(Town.said(await Town.act(s, /^Sit with the child/))).toContain('her hand goes cool in yours');

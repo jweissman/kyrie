@@ -162,7 +162,7 @@
     State read "I HAVE TOLD FENN IT IS A FORGERY. IT IS NOT. IF THE FAMILY READS IT THEY WILL LOSE THE WOOD AND I MY PLACE. I AM AN OLD MAN. HE WILL FORGIVE ME OR HE WILL NOT, AND THE OAK WILL GROW.".
     Change read "Read the note pinned in the lid" from sealed to read.
   }
-  Observe {t}_manor_ledger_learned at {t}_manor_muniments of {t}_manor_ledger as reading when state({t}_manor_ledger, read) "The reeve's father was not put out for his manners." teaches {t}_fenn_dismissed.
+  Observe {t}_manor_ledger_learned at {t}_manor_muniments of {t}_manor_ledger as reading when state({t}_manor_ledger, read) "Fenn's father was not put out for his manners." teaches {t}_fenn_dismissed.
   Observe {t}_manor_draft_learned at {t}_manor_muniments of {t}_manor_draft as reading when state({t}_manor_draft, read) "Fenn's father had the grant, and meant well." teaches {t}_fenn_wrote.
   Observe {t}_manor_memo_learned at {t}_manor_muniments of {t}_manor_memo as reading when state({t}_manor_memo, read) "The old steward knew the grant was genuine, and said it was not." teaches {t}_fenn_lied_to.
   Entity {t}_fenn_dismissed: fact "Aldous Fenn's father was dismissed from the Hall after he read an old paper the family had in its press.".

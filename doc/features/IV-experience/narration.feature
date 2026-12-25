@@ -448,6 +448,11 @@ Feature: Narration
     In: the serial on the set
     Test: is put on by the act that watches it in Tethys, and by no other
 
+  Scenario: Nobody is spoken of before it has been said who they are
+    Spec: test/small/heard-lint.test.ts
+    In: what the ear cannot follow
+    Test: is in no opening, whichever way a life begins
+
   @OR-11197 @P1 @requirement
   Scenario: An episode of the TV is one story, and can be followed by listening
     Wanted: An episode opens on its trouble and ends when that is settled. What the player asks and does is said, so that

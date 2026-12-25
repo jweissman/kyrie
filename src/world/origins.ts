@@ -404,7 +404,7 @@ export class Origins {
     // Whoever stops them, by name (the fever's {mother}: heard of as "the child's mother" before any child was spoken
     // of, and met on the green as a stranger with a name: OR-11198).
     const who = Object.entries(met.a.who ?? {});
-    const whose = who.map(([id]) => ` Entity ${id}: group "Who stops you".`).join('');
+    const whose = who.map(([id]) => this.incident('whose', { id })).join('');
     return { values: { ...values, incident: this.incident('arrival', { said, whose }) },
       start, imports: { approach, trouble: [this.fact(met.a.fact, met.p!), 'fact'],
         ...Object.fromEntries(who.map(([id, own]) => [id, [`${met.p!.instance}.${own}`, 'group'] as [string, string]])) } };

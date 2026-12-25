@@ -16,7 +16,7 @@
 // The wager won, whoever held the money says what is at the bottom, which nobody has laid money on.
 --- wager
   Entity story: fact "{story}".
-  Rule wager_story when wagerPaid(party) and not knows(party, story) says "‘The bell is only the door,’ says {keeper}. ‘At the bottom of it is {short}.’" said by keeper teaches story { }
+  Rule wager_story when wagerPaid(party) and not knows(party, story) says "‘That was only the door,’ says {keeper}. ‘At the bottom of the stair is {short}.’" said by keeper teaches story { }
 // The brothers' copies shown, the shrine-keeper reads in them what the makers feared below (OR-1505): the jar of day,
 // under a barrow.
 // The way told with the letter is the way to the stones, up the old ride and the slope under the beeches: told only of
@@ -83,4 +83,4 @@
   // Their own town's stair is no secret to them: it is in plain sight by {heart}, and nothing is filed as known
   // (the Notes carry what is learnt; the stair, seen, needs no note).
   Passage {loft}_stair "the outside stair up to {name}'s loft" is stair between {green} and {loft}.
-  Observe {loft}_told at surveystart as feature when watch(clock) < 1 "You will want a map of the country. {name} draws and sells them, up the outside stair by {heart}.".
+  Observe {loft}_told at surveystart of {loft} as feature when watch(clock) < 1 "You will want a map of the country. {name} sells them, up the outside stair by {heart}.".
