@@ -9,8 +9,7 @@ import { Knowing } from './knowing'; import { Attending } from './attending'; im
 import { GlanceSituation } from './glance-situation';
 import { Itineraries } from './itinerary'; import { Headings } from './headings';
 import { KnownWays } from './known-ways'; import { LandModel } from './land-model';
-import { Readied } from './readied';
-import { Promotion } from './promotion';
+import { Readied } from './readied'; import { Promotion } from './promotion';
 import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene } from './scene';
 import type { Act, Screen } from './screen-types';
@@ -27,7 +26,7 @@ import { GlanceLines } from './glance-lines'; import { Guarded } from './guarded
 import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; import { Leaves } from './leaves'; import { AimWords } from './aim-words';
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
-import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
+import type { Leaf, Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
 import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets'; import { Deals } from './deals';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
@@ -147,15 +146,18 @@ export class Glance {
     const ways = all.filter(a => (a.exit || a.choice.startsWith('travel:')) && a.why !== 'retreat');
     return Promotion.continued(all.filter(a => !ways.slice(2).includes(a)).slice(0, Promotion.cap));
   }
-  // A journey just made, in one line: by where, and when it came there, or why it stopped (its legs are the journey's
-  // own part of the telling: OR-2081).
+  // A journey just made, in one line: by where, and when it came there, or where it was bound and why it stopped short
+  // of it (its legs are the journey's own part of the telling: OR-2081; "You are weary" alone had not said that the
+  // place pressed for was not come to: OR-11211).
+  // Why it stopped is not said again over a page that tells it (Gatesend's thanks, told at its green itself).
   static came(glance: View, travel: { to: string; arrived: boolean; stopped?: string;
-    legs: { place: string; at: string }[] }): View {
-    const last = travel.legs.at(-1); if (!last) { return glance; }
+    legs: { place: string; at: string }[] }, leaf?: Pick<Leaf, 'situation' | 'changed' | 'exchange'>): View {
+    const last = travel.legs.at(-1), { to, stopped } = travel; if (!last) { return glance; }
+    const told = [...leaf?.situation ?? [], ...leaf?.changed ?? [], ...leaf?.exchange?.lines.map(l => l.text) ?? []].join(' ');
     const via = [...new Set(travel.legs.slice(0, -1).map(l => l.place))].slice(-2);
     // The hour ends with its own stop ("1:32 p.m."), and is not given a second ("1:32 p.m..").
-    const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${travel.to}: ${at}.`
-      : travel.stopped ?? `On the way to ${travel.to}: ${at}.`;
+    const at = last.at.replace(/\.$/, ''), came = travel.arrived ? `${via.length ? `By ${via.join(' and ')}, to` : 'To'} ${to}: ${at}.`
+      : stopped ? `You stopped short of ${to}.${told.includes(stopped) ? '' : ` ${stopped}.`}` : `On the way to ${to}: ${at}.`;
     return { ...glance, came };
   }
   // The company's state, said only when something is wrong: who is low or down, and what holds anyone (asleep,

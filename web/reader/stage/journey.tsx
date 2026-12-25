@@ -14,7 +14,8 @@ export class Journey {
         <ol>{travel.legs.map((l, i) => <li key={i}><p className="leg"><span className="at">{l.at.replace(/^Day \d+, /, '')}</span>
           {' '}{Typography.curl(Words.upper(l.place))}</p>
           {[...l.journey, ...i < last ? l.lines : []].map((t, j) => <p key={j}>{Typography.curl(t)}</p>)}</li>)}</ol>
-        {!travel.arrived && <p className="stopped">{Typography.curl(travel.stopped ?? 'The journey stops here')}.</p>}
+        {!travel.arrived && <p className="stopped">{Typography.curl(
+          `You stopped short of ${travel.to}. ${travel.stopped ?? 'The journey stops here'}`)}.</p>}
       </section>
     );
   }
