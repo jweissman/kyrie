@@ -90,7 +90,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} caught this perch out on the {water}, and lives there alone,' says {?who}. 'A green lamp used to hang over that door. It is gone now.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the green lamp.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {hut}, ?k) toward {hut} "Go out to {name} about the green lamp.".
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.
   Stage {e}_bell "the cat's bell" of cats-bell at {hut} when been(party, {lakeside}) {
@@ -102,7 +102,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({priest}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'I am praying for {name}'s brother,' says {?who}. 'The {water} took him. {name} blames the cat.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the cat.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {hut}, ?k) toward {hut} "Go out to {name} about the cat.".
 --- fisherman_story lines
   // Two boats' lines laid over each other, and the mark that kept them apart gone.
   Stage {e}_lines "the crossed lines" of crossed-lines at {hut} when been(party, {lakeside}) {
@@ -114,7 +114,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'No fish today,' says {?who}. 'Two boats on the {water}, and each says the fish are its own. Ask {name}. I only sell them.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the two boats.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {hut}, ?k) toward {hut} "Go out to {name} about the two boats.".
 --- fisherman_story tokens
   // From Quittance's Mark-Forger: lead cast for net weights, and for market tokens. What may turn the market's man is
   // drawn for the staging, from the table of bricks (OR-11110).
@@ -126,7 +126,7 @@
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'Nobody is minding the market,' says {?who}. 'Its man is out at {name}'s on the {water}, with his glass.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the market's man.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {hut}, ?k) toward {hut} "Go out to {name} about the market's man.".
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
 --- mill
@@ -153,7 +153,7 @@
   Initially Assert leadsTo({e}_told, {mill}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'None of this flour is {name}'s,' says {?who}. 'The mill on the {water} keeps too much back. The farms cart their corn a day further.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {mill}) toward {mill} "Go out to {name}'s mill about the toll.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {mill}, ?k) toward {mill} "Go out to {name}'s mill about the toll.".
 //
 // A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
 --- turfhut
@@ -180,7 +180,7 @@
   Initially Assert leadsTo({e}_told, {turfhut}).
   Initially Assert bringsUp({priest}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'There is a place by the wall for {name}'s father,' says {?who}. 'He went out on {fen} with a spade when {name} was six.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {turfhut}) toward {turfhut} "Go out to {name} about the lost father.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {turfhut}, ?k) toward {turfhut} "Go out to {name} about the lost father.".
 //
 // A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
 --- pinfold
@@ -206,4 +206,4 @@
   Initially Assert leadsTo({e}_told, {pinfold}).
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} has penned a girl's heifer on {heath}, and wants a fine for it,' says {?who}. 'The girl sits there on the wall, and will not go home.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
-  Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "Go out to {name} about the girl's heifer.".
+  Objective {e}_go when knows(party, {e}_told) and not noised(?f, {pinfold}, ?k) toward {pinfold} "Go out to {name} about the girl's heifer.".

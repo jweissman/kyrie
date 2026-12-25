@@ -2,14 +2,15 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Processes } from '../../src/process';
 import { HonestPlayer } from '../support/honest-player';
+import chains from '../../data/generation/wild/chains.kyrt' with { type: 'text' };
 
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.
 class Picayune {
   // What a story gives that is not food or coin is of the belongings' rules (the oil of the lamp in the peat's hut).
   static readonly horizon: Record<string, string[]> = { 'peat-man': ['belongings'] };
-  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune'):
-    Promise<Tiny> {
+  static start(situation: string, roles = 'keeper bound to fisher. water bound to shore.', seed = 'picayune',
+    also = ''): Promise<Tiny> {
     return Tiny.start(`Place shore "the lakeside" is room at 1, 0 outdoors.
   Place hut "the hut" is room at 2, 0 outdoors.
   Passage shore_way "the shore path" is path between shore and hut taking 5 minutes.
@@ -19,10 +20,35 @@ class Picayune {
   Person seller "Nell" at road { Role "a fishwife". Peaceable. }
   Passage shore_road "the road" is path between shore and road taking 5 minutes.
   Company party "You" of 1 at hut.
-  Initially Set quantity(party, gold) to 5.`, { horizon: this.horizon[situation] ?? [], seed });
+  Initially Set quantity(party, gold) to 5.
+  ${also}`, { horizon: this.horizon[situation] ?? [], seed });
   }
+  // The aim a chain gives of its story ("Go out to Thia's mill about the toll"), as its author writes it.
+  static readonly errands = chains.split('\n').filter(l => /Objective \{e\}_go /.test(l)).map(l => l.trim());
+  static errand(situation: string, about: string): Promise<Tiny> {
+    const aim = this.errands.find(l => l.includes(about))!.replaceAll('{e}', 'e').replaceAll('{name}', 'Abel');
+    return this.start(situation, 'keeper bound to fisher.', 'picayune', `Entity e_told: fact "Something is wrong there.".
+  Initially Assert established(e_told). Initially Assert knows(party, e_told).
+  ${aim.replace(/\{(mill|hut|turfhut|pinfold)\}/g, 'hut')}`);
+  }
+  static sent(t: Tiny) { return (t.journey.screen().aims ?? []).some(a => /^Go out to Abel/.test(a.text)); }
 }
 
+// Such an aim was met by coming there, the toll untouched (impatient-presser-v3-6, P60: OR-11590; the world gate's
+// "seen through by arriving alone"). It is met by the matter settled, whichever way: each of these stories, settled,
+// is talked of from the place it was in.
+describe('an errand to somebody with a story', () => {
+  it('is not met by coming there, but by the matter settled', async () => {
+    expect(Picayune.errands.length).toBeGreaterThan(5);
+    for (const l of Picayune.errands) { expect(l).not.toMatch(/been\(/); }
+    const t = await Picayune.errand('toll-dish', 'about the toll');
+    expect([t.world.related('been').length > 0, Picayune.sent(t)]).toEqual([true, true]);
+    await t.play('Talk to Abel', 'Ask Abel why the yard is empty', 'Look over the toll-dish');
+    expect(Picayune.sent(t)).toBe(true);
+    await t.play('Show Abel the second rim');
+    expect(Picayune.sent(t)).toBe(false);
+  });
+});
 describe('a picayune', () => {
   it('has a lamp dived for and hung, and lit from then on', async () => {
     const t = await Picayune.start('lent-lamp');
