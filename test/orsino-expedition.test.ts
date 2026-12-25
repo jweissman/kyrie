@@ -9,12 +9,11 @@ import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
 
 // Orsino's things through one expedition (the owner, 6 November: several Orsino-derived objects discovered, taken
-// home, appraised, sold, equipped or used): h8's Delvers' mine holds a stone of Orsino's gemstone (a huge
-// cushion-cut carnelian by the sealed stair, its worth by its cut, size and clarity) and, in the drowned furnace,
-// Orsino's ring of
-// strength and amulet of health. The company takes them up, wears the ring and the amulet, walks home to the town at
-// s1, and sells the stone to the jeweller as a valuable and the amulet as one of the rare things a jeweller buys back
-// (sell_ware), each at half its worth.
+// home, appraised, sold, equipped or used): h8's Delvers' mine holds a stone of Orsino's gemstone in the stores (its
+// worth by its cut, size and clarity), a jeweled torc of his in the drowned furnace and a wonder of his to wear in the
+// breach below (which they are is the world's own draw, OR-11175: each named by where it lies). The company takes them
+// up, wears the wonder, walks home to the town at s1, sells the stone to the jeweller at half its worth, and has the
+// torc appraised.
 class Expedition {
   static async start() {
     const w = await WorldAssembler.assemble('h8', NodeBundleSource.shared, { origin: 'wanderer',
@@ -44,31 +43,34 @@ class Expedition {
 }
 
 describe('an expedition among Orsino\'s things', () => {
-  it('finds a stone and two wonders below, wears them, and sells what is worth selling at home', async () => {
+  it('finds a stone, a torc and a wonder below, wears the wonder, and sells what is worth selling at home', async () => {
     const s = await Expedition.start();
-    const stone = s.campaign.catalog.definition(Expedition.kind(s, 'w9_haulage_seal_gem0'))!;
-    expect(stone).toMatchObject({ name: 'a huge cushion-cut carnelian', rank: 'common', value: 30,
-      portrait: 'gems/carnelian' });
-    expect(stone.description).toBe('A common gemstone, cushion-cut, clear.');
-    expect(s.campaign.catalog.definition(Expedition.kind(s, 'w9_drowned_furnace_find1'))!.source.orsino)
-      .toBe('equipment:amulet_of_health');
-    await Expedition.take(s, 'w9_haulage_seal', [/^Collect a huge cushion-cut carnelian/]);
-    await Expedition.take(s, 'w9_drowned_furnace', [/^Collect a ring of strength/, /^Collect an amulet of health/]);
-    await Expedition.choose(s, /^Equip a ring of strength$/);
-    await Expedition.choose(s, /^Equip an amulet of health$/);
+    type Made = NonNullable<ReturnType<typeof made>>;
+    const named = (item: string) => s.campaign.module.entities.find(e => e.id === `region__${item}`)!.name;
+    const made = (item: string) => s.campaign.catalog.definition(Expedition.kind(s, item))!;
+    const [gem, torc, helm] = ['w9_haulage_stores_gem0', 'w9_drowned_furnace_find1', 'w9_breach_hollow_find0'];
+    const [stone, jewel, wonder] = [gem, torc, helm].map(made) as [Made, Made, Made];
+    expect([stone.name, stone.portrait]).toEqual([named(gem), expect.stringMatching(/^gems\//)]);
+    expect(stone.description).toMatch(/^An? [\w ]+ gemstone, [\w-]+-cut, [\w ]+\.$/);
+    expect([jewel, wonder].map(w => w.source.orsino)).toEqual(
+      [expect.stringMatching(/^junk:/), expect.stringMatching(/^equipment:/)]);
+    for (const item of [gem, torc, helm]) {
+      await Expedition.take(s, item.replace(/_(gem|find)\d$/, ''), [new RegExp(`^Collect ${named(item)}`)]);
+    }
+    await Expedition.choose(s, new RegExp(`^Equip ${named(helm)}$`));
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     expect(store.get(s.campaign.state.partyIds[0]!).state.inventory?.filter(i => i.equipped).map(i => i.definition))
-      .toEqual(expect.arrayContaining(['ring_of_strength', 'amulet_of_health']));
+      .toContain(Expedition.kind(s, helm));
     // Home by the ways the world joins them, from the mine's mouth to the jeweller's.
     GeneratedWorld.put(s, 'w9_adit_adit');
     await Played.leg(s, 'wait');
     await GeneratedWorld.travel(s, 's1_jewelry');
     expect(s.campaign.world.one('at', 'party')).toBe('region__s1_jewelry');
-    let gold = Expedition.gold(s);
-    await Expedition.choose(s, /^Sell a huge cushion-cut carnelian to /);
-    expect(Expedition.gold(s)).toBe(gold + 15);
-    gold = Expedition.gold(s);
-    await Expedition.choose(s, /^Sell an amulet of health to /);
-    expect(Expedition.gold(s)).toBe(gold + Math.floor(s.campaign.catalog.definition('amulet_of_health')!.value! / 2));
+    const gold = Expedition.gold(s);
+    await Expedition.choose(s, new RegExp(`^Sell ${named(gem)} to `));
+    expect(Expedition.gold(s)).toBe(gold + Math.floor(stone.value! / 2));
+    // The torc is worth more than the jeweller has by him: he says how much, and the company keeps it.
+    const told = await Expedition.choose(s, new RegExp(`^Show ${named(torc)} to `));
+    expect(told.response).toContain(`Worth ${jewel.value} coin, that`);
   }, 240000);
 });

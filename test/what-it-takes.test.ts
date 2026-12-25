@@ -58,6 +58,8 @@ class Barrow {
 describe('what it takes, as the page tells it', () => {
   it('says everything that would free a thing, and what bars every way to a place', async () => {
     const s = await Barrow.start();
+    // Whoever holds the way down (OR-11176) taken from it: what bars it besides is the subject.
+    Barrow.clear(s, 'w8_barrow_back_stone_dwellers');
     Barrow.put(s, 'w8_barrow_back_stone');
     expect(Barrow.wanting(s)).toContain(
       'Lever the jammed counterweight free: Needs brawn or a crowbar, and the company has neither.');
@@ -71,19 +73,21 @@ describe('what it takes, as the page tells it', () => {
   }, 60000);
   it('says where a trap\'s way goes, and once the trap is understood, what it would do to whoever goes first', async () => {
     const s = await Barrow.start();
-    // Called by what is seen of it until it is understood (CB-19's UNT-109), then by what it is.
-    // a1's carved wall stands on the way from the long gallery to the embalmers' room (as the deep's draws are keyed
-    // by room since OR-1234), and the gallery's zombies are taken out of it, so that looking is not a fight.
-    const blind = /^Risk the carved wall on the way to the embalmers' room/;
-    const risk = /^Risk the hidden switch on the way to the embalmers' room/;
-    Barrow.clear(s, 'w8_halls_gallery_dwellers', 'w8_halls_gallery_dwellers_beside');
-    Barrow.put(s, 'w8_halls_gallery');
-    expect(Barrow.names(s).find(n => blind.test(n))).toBe(
-      'Risk the carved wall on the way to the embalmers\' room');
-    await Barrow.take(s, /^Look closely at the carved wall$/);
-    expect(Barrow.names(s).find(n => risk.test(n))).toMatch(/embalmers. room · it would hurt badly$/);
-    expect(Barrow.wanting(s)).toContain(
-      'Push the switch in with the pole\'s end, standing clear: Needs a ten-foot pole, and the company has none.');
+    // Called by what is seen of it until it is understood (CB-19's UNT-109), then by what it is. Which snare, and on
+    // which way of the halls, is the world's own draw (OR-11175): the first there is.
+    const rooms = ['stair_foot', 'gallery', 'mourners', 'ossuary', 'embalmers', 'bone_hall'].map(r => `w8_halls_${r}`);
+    const risky = () => Barrow.names(s).find(n => /^Risk the .+ on the way to /.test(n)) ?? '';
+    for (const room of rooms) {
+      Barrow.clear(s, `${room}_dwellers`, `${room}_dwellers_beside`);
+      Barrow.put(s, room);
+      if (risky()) { break; }
+    }
+    const [, seen, way] = /^Risk (the .+) on the way to (the [^·]+)$/.exec(risky())!;
+    await Barrow.take(s, new RegExp(`^Look closely at ${seen}$`));
+    const understood = Barrow.names(s).find(n => n.startsWith('Risk ') && n.includes(` on the way to ${way}`));
+    expect(understood).toMatch(/ · it (would hurt|could kill)/);
+    expect(understood).not.toContain(seen);
+    expect(Barrow.wanting(s).filter(w => w.endsWith(': Needs a ten-foot pole, and the company has none.'))).not.toEqual([]);
   }, 60000);
   it('says the bats are here, as it says the goblins are', async () => {
     const s = await Barrow.start();
@@ -95,17 +99,20 @@ describe('what it takes, as the page tells it', () => {
   }, 60000);
   it('tells a sale as a sale, not as setting the thing down', async () => {
     const s = await Barrow.start();
-    Barrow.put(s, 'w8_barrow_mouth');
-    await Barrow.take(s, /^Collect a simple ring$/);
+    // The first thing found below that is taken up at a touch, whoever lives by it gone.
+    Barrow.clear(s, 'w8_barrow_chamber_dwellers');
+    Barrow.put(s, 'w8_barrow_chamber');
+    const thing = Barrow.names(s).flatMap(n => /^Collect (.+)$/.exec(n)?.[1] ?? [])[0]!;
+    await Barrow.take(s, new RegExp(`^Collect ${thing}$`));
     Barrow.put(s, 's1_shop');
     // What it fetches is said before it is sold (the follow-up review sold a lamp and learned the price after).
     const offered = Barrow.every(SceneModel.build(ScreenModel.build(s.campaign)).subjects.flatMap(x => x.choices))
-      .find(c => c.label === 'Sell a simple ring');
+      .find(c => c.label === `Sell ${thing}`);
     const coin = () => s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold')), before = coin();
-    const told = await Barrow.take(s, /^Sell a simple ring to Mik$/);
+    const told = await Barrow.take(s, new RegExp(`^Sell ${thing} to Mik$`));
     expect(offered?.note).toStartWith(`${coin() - before} coin`);
     // And says what it paid (cold play 2, CL-06).
-    expect(told).toContain(`Mik looks a simple ring over and pays you ${coin() - before} coin for it.`);
+    expect(told).toContain(`Mik looks ${thing} over and pays you ${coin() - before} coin for it.`);
     expect(told).not.toContain('set down');
   }, 60000);
   it('lets what waits in the next room be heard before the company is in it', async () => {
@@ -113,24 +120,22 @@ describe('what it takes, as the page tells it', () => {
     Barrow.put(s, 'w8_halls_bone_hall');
     const heard = () => PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ');
     expect(heard()).toContain('From the ossuary comes the sound of a large body moving');
-    expect(heard()).toContain('Cold air comes out of the mourners\' hall');
-    // What falls on whoever comes in is heard as what it is: the ghouls of the long gallery are no breathing beast
+    // What falls on whoever comes in is heard as what it is: the dead of the mourners' hall are no breathing beast
     // (the follow-up review met a banshee with breathing for its warning).
-    expect(heard()).toContain('Cold air comes out of the long gallery');
+    expect(heard()).toContain('Cold air comes out of the mourners\' hall');
     expect(heard()).not.toContain('breathing, or something like it');
   }, 60000);
   // The follow-up review met a banshee as a fight the moment its room was entered, with no say in how.
   it('lets what falls on whoever comes in be drawn out, and met where the company waits for it, ready', async () => {
     const s = await Barrow.start();
-    Barrow.put(s, 'w8_halls_bone_hall');
+    Barrow.clear(s, 'w8_halls_gallery_dwellers', 'w8_halls_gallery_dwellers_beside');
+    Barrow.put(s, 'w8_halls_gallery');
+    // The ossuary's holder falls on whoever comes in; whoever warns first, wherever they are, is not drawn.
     const draws = Barrow.names(s).filter(n => n.startsWith('Draw out'));
-    // The ghouls of the long gallery fall on whoever comes in, and the ossuary holds one of the worst; what moves
-    // about in the mourners' hall warns first, and is not drawn.
-    expect(draws).toEqual(['Draw out what is in the long gallery, and wait for it here',
-      'Draw out what is in the ossuary, and wait for it here']);
-    const draw = PlayerView.choices(s.campaign).find(x => /^Draw out what is in the long gallery/.test(x.choice.name))!;
+    expect(draws).toContain('Draw out what is in the ossuary, and wait for it here');
+    const draw = PlayerView.choices(s.campaign).find(x => /^Draw out what is in the ossuary/.test(x.choice.name))!;
     const e = await Played.leg(s, draw.choice.id);
-    expect(s.campaign.world.one('at', 'region__w8_halls_gallery_dwellers')).toBe('region__w8_halls_bone_hall');
+    expect(s.campaign.world.one('at', 'region__w8_halls_ossuary_dwellers')).toBe('region__w8_halls_gallery');
     const first = e.combat.find(x => x.type === 'initiative');
     expect(first?.type === 'initiative' && first.order[0]!.id).toBe('region__party_1');
   }, 60000);

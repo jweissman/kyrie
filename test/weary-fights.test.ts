@@ -63,7 +63,7 @@ describe('a weary company\'s fights', () => {
     const s = await Weary.start();
     for (const wait of ['wait_for_dark', 'wait_watch']) { await Played.leg(s, wait); }
     expect(s.campaign.world.test(ModuleWriter.call('weary', 'party'))).toBe(true);
-    await GeneratedWorld.travel(s, 'w9_adit_mouth');
+    await GeneratedWorld.travel(s, 'w9_adit_adit');
     await Played.leg(s, Weary.attack(s));
     expect(Weary.party(s).filter(id => id === 'weary')).toEqual([]);
     await Played.leg(s, 'light_item(region__party_1__torch)');

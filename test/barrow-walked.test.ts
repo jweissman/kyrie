@@ -3,16 +3,16 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { ModuleWriter } from 'kyr-lang';
-import type { CreatureStore } from '../src/creature-store';
 
 // The forewarning, played (Sprint 3, S3-R3; the audit of 19 November found S2-4's pin carried the company past the
 // halls, and its unwarned company passed the king with the jar too, so what the forewarning changed was never
 // measured). Two companies of the drove life, Wenna and Carlin hired at the Stone Horn, each told of the king-barrow by
 // Holgar (the crown's story, and the way to Holyking); one asks Kynes about it too, and hears her grandmother's
-// saying. Each walks the barrow from its forecourt through the passage-grave and the halls of the dead, fighting what
-// meets it there, to the king's hall. Every act is taken by its verb and target. What the saying changes: in the long
-// gallery the warned company is led into the embalmers' room, past its mourners, to the jar; the unwarned is led
-// nowhere and walks on to the king's door. In the king's hall the jar sends the king back and the crown is had with no
+// saying. Each walks the barrow from its forecourt through the passage-grave and the halls of the dead to the king's
+// hall, its bands and snares taken out of the way down (which they are, and who holds each stair, is the world's own
+// draw: OR-11175, OR-11176). Every act is taken by its verb and target. What the saying changes: in the long gallery
+// the warned company is led into the embalmers' room, to the jar; the unwarned is led nowhere and walks on to the
+// king's door. In the king's hall the jar sends the king back and the crown is had with no
 // fight; without it the king rises when his crown is lifted and the company goes down.
 const halls = 'region__w8_halls', grave = 'region__w8_grave';
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
@@ -33,15 +33,15 @@ class Walk {
       'go(region__s1_q_market_path,region__s1_green)',
       'travel:region__w8']) { await w.act(id); }
     said(await w.r.ask(JSON.stringify({ follow: warned ? 'region__w8_bane_aim' : 'region__w8_bring' })));
-    // The embalmers' room's elite (the mourners when this was written, another of the barrow's elites in iscoed's
-    // draw since OR-1230) taken out of it, for the company led there: what the forewarning changes is the subject,
-    // not that fight.
-    if (warned) {
-      const c = w.r.session.campaign as unknown as
-        { world: { apply(c: unknown[]): unknown }; commit(x: unknown): void };
-      c.commit(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('at', `${halls}_embalmers_dwellers`,
-        `${halls}_embalmers`) }]));
-    }
+    // Every band but the king, and every snare, out of the barrow: what the forewarning changes is the subject. The
+    // embalmers' room's own stays for the company not warned, who has no reason to go to it.
+    const c = w.r.session.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(x: unknown): void };
+    const { world, module } = w.r.session.campaign, gone = (rel: string, args: readonly string[]) =>
+      ({ kind: 'retract', call: ModuleWriter.call(rel, ...args) });
+    const bands = new Set(module.entities.filter(e => e.type === 'group' && e.id !== 'region__w8_keeper').map(e => e.id));
+    c.commit(c.world.apply([...world.related('at').filter(r => bands.has(r.args[0]!) && r.args[1]!.startsWith('region__w8_')
+      && (warned || r.args[1] !== `${halls}_embalmers`))
+      .map(r => gone('at', r.args)), ...world.related('on').filter(r => r.args[0]!.endsWith('_snare')).map(r => gone('on', r.args))]));
     return w;
   }
   get at(): string | undefined { return this.r.said().at; }
@@ -64,30 +64,18 @@ class Walk {
     if (!way) { throw new Error(`no way from ${this.at} to ${room}`); }
     return this.act(way);
   }
-  // From the mound's forecourt to the long gallery: the rune on the way to the cross-chamber risked, the portal stone's
-  // counterweight levered free, the stair down, the hall of the bones and whatever keeps it.
+  // From the mound's forecourt to the long gallery: the portal stone's counterweight levered free, and the stair down.
   async down(): Promise<Said> {
     await this.act('light_item(region__party_1__torch)');
-    for (const room of ['region__w8_barrow_mouth', 'region__w8_barrow_passage']) { await this.to(room); }
-    await this.act('risk(region__w8_barrow_chamber_snare,region__member_party_1)');
-    await this.to('region__w8_barrow_back_stone');
+    for (const room of ['mouth', 'passage', 'chamber', 'back_stone']) { await this.to(`region__w8_barrow_${room}`); }
     await this.act('change_thing(region__w8_barrow_back_stone__w8_halls_stair_foot_wheel_free)');
     for (const room of ['stair_foot', 'bone_hall', 'gallery']) { await this.to(`${halls}_${room}`); }
     return this.r.said();
   }
   // From the gallery through the king's door, its seal-stone broken, to the king's hall.
   async on(): Promise<Said> {
-    // Whole at the king's door: what the forewarning changes is the subject, not the fights on the way, which on the
-    // old stream left Wenna at 3 hit points and Carlin at 1 after it, and on the dice keyed by who draws them
-    // (OR-6302) left both down there.
-    const store = (this.r.session.campaign as unknown as { creatures: CreatureStore }).creatures;
-    const lease = store.acquire([...this.party]);
-    try {
-      lease.creatures.forEach(c => { c.state.hp = c.base.maxHp; }); lease.commit(lease.creatures);
-    } finally { lease.release(); }
     await this.to(`${halls}_kings_door`);
-    // The torch burns out on the longer way down (the gallery's fight as well as the hall's, since OR-1234): what else
-    // the company carries is lit.
+    // Where the torch has burned out on the way down, what else the company carries is lit.
     const light = offered(this.r.said()).map(o => RunnerOffer.act(o)).find(id => id.startsWith('light_item('));
     if (light) { await this.act(light); }
     await this.act(`change_thing(${halls}_kings_door__w8_grave_antechamber_wall_break)`);
@@ -99,58 +87,44 @@ class Walk {
     && c.state.hp > 0).length; }
   private get party(): readonly string[] { return this.r.session.campaign.readout.partyIds; }
 }
-// What the company fights on the way down: the hall of the bones' keeper and the long gallery's last (most rooms of
-// a deep site hold someone since OR-1234), never the long passage, the way in, secure since OR-7113 (its dead had been
-// fought there; they keep the recess off the way, and what else is fought before the halls is the dice's).
-const down = [`${halls}_bone_hall`, `${halls}_gallery`];
-const wentDown = (fought: string[]) => {
-  expect(fought).not.toContain('region__w8_barrow_passage');
-  expect(fought.slice(-down.length)).toEqual(down);
-  return [...fought];
-};
-// The fights that are this spec's: whoever keeps the king's door is the draw's, and may let the company by (snakes that
-// did, 28 December, the challenges measured again on the SRD's bodies: OR-10654), so a fight there is not counted.
-const told = (fought: string[]) => fought.filter(p => p !== `${halls}_kings_door`);
 const toEmbalmers = (id: string) => id.endsWith(`,${halls}_embalmers)`);
 describe('the king-barrow, walked through its halls', () => {
-  it('warned, is led to the jar past the mourners, and the king gives the crown up without a fight', async () => {
+  it('warned, is led to the jar, and the king gives the crown up without a fight', async () => {
     const w = await Walk.begin(true);
     await w.down();
     expect(w.at).toBe(`${halls}_gallery`);
-    const before = wentDown(w.fought);
     expect(w.led.some(toEmbalmers)).toBe(true);
     await w.act(w.led.find(toEmbalmers)!);
     expect(w.at).toBe(`${halls}_embalmers`);
     await w.act('take_item(region__w8_bane_item,region__member_party_1)');
     await w.to(`${halls}_gallery`);
     const hall = await w.on();
-    expect(told(w.fought)).toEqual(before);
+    expect(w.fought).toEqual([]);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     const back = await w.act('equip_item(region__w8_bane_item,region__member_party_1)');
     expect(back.scene.lines.join(' ')).toContain('goes back from it, step by step, into the deep grave');
     const crown = await w.act('take_item(region__w8_heart,region__member_party_1)');
     expect(crown.moment).toBe('outcome');
-    expect(told(w.fought)).toEqual(before);
+    expect(w.fought).toEqual([]);
     expect(w.holds('ownedItem', 'region__w8_heart', 'region__member_party_1')).toBe(true);
     expect(w.standing).toBe(2);
   }, 120000);
   it('unwarned, is led nowhere near the jar, walks on to the king, and goes down when it lifts his crown', async () => {
     const w = await Walk.begin(false);
     const gallery = await w.down();
-    const before = wentDown(w.fought);
     expect(w.led.some(toEmbalmers)).toBe(false);
     // Nothing within known to hold the crown, the way on into a room not yet been to is gold, the frontier said beside
     // it (OR-7351, the owner's play of 3 December, over PL-23's exploration alone), never the embalmers' room.
     expect(gallery.going).toMatchObject({ kind: 'gilded', said: expect.stringMatching(/still to be explored/) });
     expect(gallery.going?.act ?? '').not.toMatch(/embalmers/);
     const hall = await w.on();
-    expect(told(w.fought)).toEqual(before);
+    expect(w.fought).toEqual([]);
     expect(w.been).not.toContain(`${halls}_embalmers`);
     expect(hall.scene.lines.join(' ')).toContain('The king sits up on his bier');
     expect(hall.scene.lines.join(' ')).not.toContain('goes back from it');
     expect(offered(hall).some(o => o.id.startsWith('equip_item(region__w8_bane_item'))).toBe(false);
     await w.act('take_item(region__w8_heart,region__member_party_1)');
-    expect(told(w.fought)).toEqual([...before, `${grave}_heart`]);
+    expect(w.fought).toEqual([`${grave}_heart`]);
     expect(w.standing).toBe(0);
   }, 120000);
 });

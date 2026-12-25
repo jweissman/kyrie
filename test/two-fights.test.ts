@@ -13,15 +13,15 @@ import { Played } from './support/played';
 // A fight the company chose, then one that came at it straight after, told as one: found in cov2's mine, where the
 // company attacked the mud in the haulage way and the Delvers' bone hounds, who had stood their ground, came at it
 // when the mud was down. The page told the hounds falling, and not the mud, nor the thief who fell to it. Here the
-// first level's rats, come into the hounds' haulage way, are attacked there, by a warrior seasoned enough to see both
+// first level's rats, come into the hounds' shaft bottom, are attacked there, by a warrior seasoned enough to see both
 // fights through (a thief of the third level falls to the rats alone since they are the SRD's dire rats; a warrior of
 // the third falls to the hollow-stalker after them, since toughness is hit points and no armour: OR-11016).
 describe('two fights in one', () => {
   it('tells the fight the company chose, and the one that came at it after', async () => {
     const w = await WorldAssembler.assemble('cov2', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 5 }] });
-    const s = await PlaySession.start(w.path, 'cov2', w.source), way = 'region__w8_haulage_haulage';
-    const hounds = 'region__w8_haulage_haulage_dwellers';
+    const s = await PlaySession.start(w.path, 'cov2', w.source), way = 'region__w8_haulage_shaft_bottom';
+    const hounds = `${way}_dwellers`;
     // A pack of rats of the first level, wherever the pacing put them (the smithy's, when this was written; a level's
     // elite keeps to a branch's end now, and the rats are elsewhere on it: SI-01).
     const rats = s.campaign.module.entities.find(e => /^region__w8_adit_\w+_dwellers$/.test(e.id) && e.name === 'the rats')!.id;
@@ -39,7 +39,7 @@ describe('two fights in one', () => {
       moved: false };
     const leaf = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign), told);
     const lines = (leaf.exchange?.lines ?? []).map(l => l.text);
-    // Whatever keeps the haulage way (the bone hounds when this was written; a party drawn from the bestiary now).
+    // Whatever keeps the shaft bottom (the world's own draw, OR-11175).
     const keeper = s.campaign.module.entities.find(e => e.id === hounds)!.name.replace(/^the /, '').split(' ').at(-1)!;
     expect(lines.some(l => l.toLowerCase().includes(keeper.replace(/s$/, '').toLowerCase()))).toBe(true);
     // Each fight's end told once, the rats' and then the keepers' (OR-8701: the second's had been dropped as said).
@@ -49,7 +49,7 @@ describe('two fights in one', () => {
     expect(lines.filter(l => /^The fight is won/.test(l)).slice(0, 2)).toEqual([
       expect.stringMatching(
         /^The fight is won( without a wound)?: [a-z ]*rats? (has|have) fallen\.$/) as unknown as string,
-      'The fight is won over the nimble hollow-stalker and the rest.']);
+      expect.stringMatching(new RegExp(`^The fight is won.*${keeper.replace(/s$/, '')}`)) as unknown as string]);
   }, 60000);
   // The account after a fight tells how it turned out: who fell and how it ended, never the blows, which its own page
   // showed (OR-8564: the blow that felled each who fell had been kept, so that two wisps came back as seven lines).
