@@ -349,6 +349,8 @@ export interface ItemKind {
   fuel?: string;
   // Eaten, not used (bread and cheese carried from home): the company's meal, by belongings.kyr's eat_item (food).
   food?: true;
+  // A map of the country it was drawn in: whoever carries it knows the places and ways about them (HexView).
+  charts?: true;
   // How many times it can be used before it is spent (a wand of magic missile's twenty); once, unless it says.
   charges?: number;
   // What it brings whoever carries it equipped as if they were trained in it: magic only (a feather that keeps its

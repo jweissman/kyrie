@@ -18,6 +18,8 @@ export class Carriers {
     return new Set(this.company(campaign)
       .flatMap(c => (c.state.inventory ?? []).filter(i => i.equipped).map(i => i.id)));
   }
+  // The kinds of thing the company carries, whoever carries them.
+  static kinds(campaign: CampaignView): Set<string> { return ItemUses.carried(this.company(campaign)); }
   // Who of the company holds a thing, by its id (a weapon in hand, weighed against one for sale: PurchaseCompare).
   static holder(campaign: CampaignView, item: string): Creature | undefined {
     return this.company(campaign).find(c => (c.state.inventory ?? []).some(i => i.id === item));

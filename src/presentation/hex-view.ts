@@ -7,6 +7,7 @@ import { HexLayout, type Point } from '../topology/hex-layout';
 import { ModuleGraph } from '../topology/module-graph';
 import type { GraphWay, PlaceGraph } from '../topology/place-graph';
 import { AimLeading } from './aim-lead';
+import { Carriers } from './carriers';
 import { KnownWays } from './known-ways';
 import { LandModel } from './land-model';
 import type { HexDrawn, HexPlace, HexWay } from './screen-types';
@@ -14,21 +15,26 @@ import { Undertakings } from './undertakings';
 import { VisitedPlaces } from './visited-places';
 
 // A hex as its module has it, all of it, known or not: each room by the place it is drawn as (of), where each such
-// place stands (at), the ways between two of them, and the places that go down under the ground.
-interface Laid { of: Map<string, string>; at: Map<string, Point>; ways: Map<string, GraphWay>; deep: Set<string> }
+// place stands (at), the ways between two of them, the places that go down under the ground, and what a map of it shows
+// (charted): the places come to from its town by ways nobody has to find or make, and those ways.
+interface Laid { of: Map<string, string>; at: Map<string, Point>; ways: Map<string, GraphWay>; deep: Set<string>;
+  charted: { places: Set<string>; ways: GraphWay[] } }
 
 // The hex the company is in, as the company knows it (OR-10939, OR-9205; DR-313, DR-380, DR-409): the module's own
 // places and ways (src/topology), and of them those the company has been to or knows a way to; never one it has not
-// heard of, nor how many are left. Where each stands is worked out from the whole hex once, so that nothing moves as
-// more is found. Read only: it offers no act, and changes no row of the page. None where the company stands on no
-// drawn land.
+// heard of, nor how many are left; but a company that carries a map of the district (an item that charts) knows by it
+// every place and way of the hex that is there to be drawn, though never one that has to be found. Where each stands
+// is worked out from the whole hex once, so that nothing moves as more is found. Read only: it offers no act, and
+// changes no row of the page. None where the company stands on no drawn land.
 export class HexView {
   // Kept from one world to the next while nothing it read is written, and the company stands where it did, has been
-  // where it had and follows the aim it did (KeptParts); whole, read afresh (the view's oracle: ScreenViews).
+  // where it had, follows the aim it did and carries a map of it or none (KeptParts); whole, read afresh (the view's
+  // oracle: ScreenViews).
   static of(campaign: CampaignView, here: string, whole = false): HexDrawn | undefined {
     const actor = campaign.playerActor;
     if (!actor) { return undefined; }
-    const from = `${here}|${VisitedPlaces.of(campaign, actor).size}|${Undertakings.followed(campaign)?.id ?? ''}`;
+    const from = `${here}|${VisitedPlaces.of(campaign, actor).size}|${Undertakings.followed(campaign)?.id ?? ''}`
+      + `|${this.charts(campaign)}`;
     return KnownWays.mapped(campaign, { key: `hex:${actor}`, from, whole }, names => this.read(campaign, here, names));
   }
   private static read(campaign: CampaignView, here: string, names: ReadonlyMap<string, Entity>): HexDrawn | undefined {
@@ -37,8 +43,10 @@ export class HexView {
     const cell = hex ? HexBoundary.cell(m, stands!) : undefined;
     if (!actor || !hex || !laid || cell === undefined) { return undefined; }
     const been = new Set([...VisitedPlaces.of(campaign, actor)].flatMap(p => laid.of.get(p) ?? []));
-    const ways = this.ways(campaign, laid), mine = laid.of.get(stands), aim = this.aim(campaign, here, laid);
-    const known = new Set([...been, ...ways.flatMap(w => [w.from, w.to]), ...mine ? [mine] : []]);
+    const chart = this.charts(campaign) ? laid.charted : undefined;
+    const ways = this.ways(campaign, laid, chart?.ways), mine = laid.of.get(stands);
+    const aim = this.aim(campaign, here, laid), known = new Set([...been, ...chart?.places ?? [],
+      ...ways.flatMap(w => [w.from, w.to]), ...mine ? [mine] : []]);
     const land = m.charts?.[hex.slice(0, hex.indexOf(':'))];
     return { id: hex, name: this.named(m, laid, names), cell, ways,
       places: [...known].filter(id => laid.at.has(id)).sort().map(id => {
@@ -47,6 +55,10 @@ export class HexView {
           ...id === mine ? { here: true as const } : {}, ...been.has(id) ? { been: true as const } : {},
           ...id === aim ? { aim: true as const } : {} };
       }) };
+  }
+  // Whether anyone of the company carries a map of the district.
+  private static charts(campaign: CampaignView): boolean {
+    return [...Carriers.kinds(campaign)].some(kind => !!campaign.catalog.find(kind)?.charts);
   }
   // Where the company stands on the open land: its own place, or, gone into an adventure by its way in within the hex,
   // that way in.
@@ -72,8 +84,8 @@ export class HexView {
       : RegionIds.wayIn(id) ? 'way' : laid.deep.has(id) ? 'deep' : kind === 'site' ? 'site' : 'open';
   }
   // The ways it knows between two of the places drawn, the quickest of any two alike, one open before one barred: a
-  // town's streets and a site's rooms are the town's and the site's own.
-  private static ways(campaign: CampaignView, laid: Laid): HexWay[] {
+  // town's streets and a site's rooms are the town's and the site's own. charted: those a map of it shows besides.
+  private static ways(campaign: CampaignView, laid: Laid, charted: readonly GraphWay[] = []): HexWay[] {
     const out = new Map<string, HexWay>();
     for (const w of KnownWays.every(campaign)) {
       const from = laid.of.get(w.from), to = laid.of.get(w.to), way = laid.ways.get(w.passage);
@@ -83,6 +95,10 @@ export class HexView {
       if (was && (!!was.barred === barred ? !quicker : barred)) { continue; }
       out.set(key, { id: w.passage, from, to, kind: way.kind, minutes: way.minutes,
         ...barred ? { barred: true } : {} });
+    }
+    for (const w of charted) {
+      const key = [w.a, w.b].sort().join(' ');
+      if (!out.has(key)) { out.set(key, { id: w.id, from: w.a, to: w.b, kind: w.kind, minutes: w.minutes }); }
     }
     return [...out.values()].sort((a, b) => a.id < b.id ? -1 : 1);
   }
@@ -108,7 +124,15 @@ export class HexView {
     const graph: PlaceGraph = { entry, places: places.map(id => ({ id, depth: 0 })), ways };
     const sides = new Map(HexBounds.of(m).flatMap(s => s.walk.map(l => [l.to, s.turn] as const)));
     return { of, at: HexLayout.lay(graph, new Map([...sides].filter(([id]) => of.has(id)))), deep,
-      ways: new Map(ways.map(w => [w.id, w])) };
+      ways: new Map(ways.map(w => [w.id, w])), charted: this.charted(entry, ways) };
+  }
+  private static charted(entry: string, all: readonly GraphWay[]): Laid['charted'] {
+    const drawn = all.filter(w => !w.opens).sort((a, b) => a.minutes - b.minutes), places = new Set([entry]);
+    // Each place reached adds those one way on from it (a set gone through as it grows).
+    for (const p of places) {
+      for (const w of drawn) { if (w.a === p) { places.add(w.b); } else if (w.b === p) { places.add(w.a); } }
+    }
+    return { places, ways: drawn.filter(w => places.has(w.a)) };
   }
   // The place a room is drawn as: an open place of a site, itself; any other of a site's, the site; a town's, the town.
   private static as(byId: Map<string, Entity>, id: string): string {
