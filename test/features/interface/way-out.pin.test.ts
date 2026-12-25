@@ -13,24 +13,25 @@ import type { ReaderApp } from '../../../web/reader/reader-app';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. The way out of play (the owner, 29 November, night,
 // OR-4480: "I got pretty frustrated not being able to find the options page or 'start a new life' for a character;
 // resorted to hard-refresh which we really don't want to train people to do"): the game's own few rows are the engine's
-// (OpeningPages.foot: Options, A new life, the crystal ball, Save and quit), at the foot of the party's aside since 28
-// December (DR-382: its page, "THE GAME", is gone, and with it Continue, for play is never left), A new life held where
-// a life in play would be let go and asked nowhere again; the mark that unfolds the aside is the engine's row
-// (OpeningPages.mark), drawn in a corner of play by both clients with no word on it and never one of the four; Escape
-// unfolds it where nothing nearer is open, in both clients (test/small/party-aside). The walk in the browser is
-// test/way-out-browser (two presses from any page of play, a new life with no reload, the mark inside the window at
-// Options' Larger).
+// (OpeningPages.foot: Options and A new life), at the foot of the party's aside since 28 December (DR-382: its page,
+// "THE GAME", is gone, and with it Continue, for play is never left), Save and quit in Options, which holds it and the
+// crystal ball (OR-11377), A new life held where a life in play would be let go and asked nowhere again; the mark that
+// unfolds the aside is the engine's row (OpeningPages.mark), drawn in a corner of play by both clients with no word on
+// it and never one of the four; Escape unfolds it where nothing nearer is open, in both clients
+// (test/small/party-aside). The walk in the browser is test/way-out-browser (two presses from any page of play, a new
+// life with no reload, the mark inside the window at Options' Larger).
 const sent: unknown[] = [];
 const app = (phase: string, frame?: object) => ({ state: { phase, frame, options: { size: 'usual', rolls: 'shown' } },
   props: { query: new URLSearchParams() }, setState: (s: object) => { sent.push(s); },
   opening: { anew: (seed?: string, released?: boolean) => { sent.push({ anew: released }); }, kept: () => undefined,
     where: () => ({}) } }) as unknown as ReaderApp;
 describe('Interface › The way out of play', () => {
-  it('is the engine\'s rows: Options, A new life held over a life in play, Save and quit', () => {
+  it('is the engine\'s rows: Options, with Save and quit in it, and A new life held over a life in play', () => {
     const alive = OpeningPages.foot(true), ended = OpeningPages.foot(false);
-    // The crystal ball among them since 30 November (OR-1151, the owner: "enable a crystal ball on every platform").
-    expect(alive.map(r => r.label)).toEqual(['Options', 'A new life', 'The crystal ball', 'Save and quit']);
-    expect(alive.map(r => r.act.kind)).toEqual(['options', 'new', 'ball', 'quit']);
+    expect(alive.map(r => r.label)).toEqual(['Options', 'A new life']);
+    expect(alive.map(r => r.act.kind)).toEqual(['options', 'new']);
+    const options = OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true });
+    expect(options.rows.map(r => r.act.kind)).toEqual(['options', 'ball', 'quit', 'play']);
     // A life in play is let go only by a hold; a life ended loses nothing, and is begun again at a press.
     const anew = (rows: typeof alive) => rows.find(r => r.id === 'anew')!;
     expect(Presses.held(anew(alive).press)).toBe(true);

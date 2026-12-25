@@ -46,10 +46,10 @@ describe('Interface › Ways in', () => {
     expect(FirstChoice.step().cards.map(c => c.id)).toEqual(['build', 'set-out-now', 'back']);
     expect(FirstChoice.step({ kept: 'bakelo' }).cards.map(c => c.id)).toEqual(['build', 'set-out-now', 'back']);
   });
-  it('pauses a game with two ways: back to it, from Options too, or Save and quit to the title', () => {
-    const paused = OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }).rows.at(-1)!;
-    expect([paused.label, paused.act.kind]).toEqual(['Back to the game', 'play']);
-    expect(OpeningPages.foot(true).filter(r => r.act.kind === 'quit').map(r => r.label)).toEqual(['Save and quit']);
+  it('pauses a game with two ways, both of Options: back to it, or Save and quit to the title', () => {
+    const paused = OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }).rows;
+    expect([paused.at(-1)!.label, paused.at(-1)!.act.kind]).toEqual(['Back to the game', 'play']);
+    expect(paused.filter(r => r.act.kind === 'quit').map(r => r.label)).toEqual(['Save and quit']);
   });
   it('knows the terminal\'s kept game, and refuses one it cannot open', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'kyrie-play-pin-'));

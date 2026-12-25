@@ -35,7 +35,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
         await page.waitForTimeout(3000);
         const before = (await driver.inspect()).place?.id;
         // Options from the party's aside (DR-382), its last row back to the game and the aside as it was left; and the
-        // title from the aside's foot, by Save and quit (OR-8546).
+        // title from Options too, by Save and quit (OR-11377).
         await Rail.aside(page, true);
         await page.click('.aside [data-action="options"]');
         await page.waitForSelector('[data-mode="options"]', { timeout: 5000 });
@@ -43,7 +43,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the ways in, and back to the title 
           .toBe('Back to the game');
         await page.click('.options-page [data-action="back"]');
         await Rail.aside(page, true);
-        await page.click('.aside [data-action="quit"]');
+        await page.click('.aside [data-action="options"]');
+        await page.click('.options-page [data-action="quit"]');
         await page.click('[data-action="title"]');
         await page.waitForSelector('[data-action="continue"]', { timeout: 10000 });
         expect(await ways(page)).toEqual(['begin', 'continue', ...apart]);

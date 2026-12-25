@@ -61,8 +61,7 @@ export class SheetWalks {
       await page.waitForSelector('[data-mode="options"]');
     });
     await cam.step('title-kept', 'The title, a life kept', async () => {
-      await page.click('.options-page [data-action="back"]'); await Rail.aside(page, true);
-      await page.click('.aside [data-action="quit"]'); await page.click('[data-action="title"]');
+      await page.click('.options-page [data-action="quit"]'); await page.click('[data-action="title"]');
       await page.waitForSelector('[data-action="continue"]');
     });
     await cam.step('new-game-kept', 'New Game, a game kept', async () => {

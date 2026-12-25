@@ -16,7 +16,7 @@ interface Where { host: string; dev: boolean; automated: boolean }
 // nothing of it is pressed in play.
 export class OracleMark {
   // On every build (the owner, 30 November, night: "enable a crystal ball on every platform … tucked away in a
-  // corner"), its whole page reached from the party's aside too (OpeningPages.ball); never under automation unless
+  // corner"), its whole page reached from Options too (OpeningPages.ball); never under automation unless
   // asked, which sees the page as a player's first sight of it; ?oracle anywhere.
   static shown(query: URLSearchParams, at: Where = OracleMark.here()): boolean {
     return query.has('oracle') || !at.automated;

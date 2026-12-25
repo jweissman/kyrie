@@ -100,8 +100,10 @@ export interface AppState {
   authoring?: Authoring;
   // The part of Options turned to (OpeningPages.options, OR-8546): its first page where none is said.
   optionsAt?: OptionsAt;
+  // The page before play Options was opened over, where that is not the title: its Back's (PageActs.options).
+  over?: Phase;
   // The crystal ball's report, as the engine read it (CrystalBall), and what was last done with it.
-  ball?: { report: string[]; done?: 'copy' | 'record'; over?: Phase };
+  ball?: { report: string[]; done?: 'copy' | 'record' };
   // The episode on the set, while the serial is the page (SerialSet, DR-393).
   serial?: SerialOn;
   // The party's aside unfolded: play's, or the one before play, each put away or left open apart (AsideStands).

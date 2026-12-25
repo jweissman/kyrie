@@ -56,8 +56,8 @@ describe('the party\'s aside', () => {
     // The light only where it bears on anything: the dark with none.
     expect(PartyAside.of(changed({ dark: true })).facts[0]).toEqual({ id: 'light', label: 'Light', value: 'None', pressing: true });
   });
-  // The owner, 25 December: "Party member rows should show their level/ancestry/class combination" (OR-11376). The lead's
-  // alone had been said, and with no level.
+  // The owner, 25 December: "Party member rows should show their level/ancestry/class combination" (OR-11376). The
+  // lead's alone had been said, and with no level.
   it('says of each of the company their level, their people and their calling, the lead and every row alike', () => {
     const a = PartyAside.of(frame), html = drawn();
     expect(a.members.map(m => m.line)).toEqual(['Level 1 human mage', 'Level 1 human warrior']);
@@ -67,7 +67,7 @@ describe('the party\'s aside', () => {
     }
     expect(PartyAside.of(changed(members((_, i) => ({ level: 3 + i })))).members.map(m => m.line.slice(0, 7)))
       .toEqual(['Level 3', 'Level 4']);
-    expect(PartyAside.lines(a)).toEqual(expect.arrayContaining([expect.stringMatching(/^Odo, level 1 human warrior: /)]));
+    expect(PartyAside.lines(a).some(l => l.startsWith('Odo, level 1 human warrior: '))).toBe(true);
   });
   // Each held an act of play as a row until 28 December: "Your character" beside "Yourself", which read as one.
   it('has no row of play: a face opens the character, and the aim the page the aims are kept on', () => {
@@ -101,7 +101,7 @@ describe('the party\'s aside', () => {
     const a = PartyAside.of(changed({}, { combat }));
     expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp} hit points`, ['prone'], undefined],
       ['Down', [], undefined]]);
-    expect(a.foot.map(r => r.id)).toEqual(['options', 'anew', 'ball', 'quit']);
+    expect(a.foot.map(r => r.id)).toEqual(['options', 'anew']);
   });
   // OR-11070 (the owner, 28 December: "the aside seems broken when you're in the after-action battle report (I couldn't
   // click or use anything?)"): the report still holds its fight, so no face was a button, the aim and the book were
@@ -160,14 +160,14 @@ describe('the party\'s aside', () => {
   it('is its foot alone before play', () => {
     const a = PartyAside.of();
     expect([a.members, a.facts, a.when, a.aim]).toEqual([[], [], undefined, undefined]);
-    expect(a.foot.map(r => r.id)).toEqual(['options', 'ball', 'title']);
+    expect(a.foot.map(r => r.id)).toEqual(['options', 'title']);
   });
   it('is drawn beside play, the first of them large, with the mark that puts it away and no word "game" on that mark', () => {
     const html = drawn();
     expect(html).toMatch(/^<aside class="aside" data-region="aside" aria-label="The party">/);
     expect(html.match(/class="aside-lead"/g)).toHaveLength(1);
     expect(html.match(/class="aside-other"/g)).toHaveLength(1);
-    for (const said of ['Ilse', 'Odo', 'Food', 'Your aim', 'Options', 'Save and quit']) {
+    for (const said of ['Ilse', 'Odo', 'Food', 'Your aim', 'Options', 'A new life']) {
       expect(words(html)).toContain(said);
     }
     expect(html).toMatch(/<button[^>]*class="game-mark"[^>]*aria-expanded="true"/);

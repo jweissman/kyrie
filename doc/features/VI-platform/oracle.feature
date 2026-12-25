@@ -16,10 +16,10 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The oracle
     Test: is offered by the page on every build, and to automation only under ?oracle
 
-  Scenario: is within two presses of play and of a life's making, and three of the title, in the page's two clients
+  Scenario: is within three presses of play and of a life's making, and two of the title, in the page's two clients
     Spec: test/features/interface/crystal-ball.pin.test.ts
     In: Interface › The crystal ball
-    Test: is within two presses of play and of a life's making, and three of the title, in the page's two clients
+    Test: is within three presses of play and of a life's making, and two of the title, in the page's two clients
 
   Scenario: names the seed, the life, the place and the last acts, saves a record that replays to the same digests, in the page's host and the terminal
     Spec: test/features/interface/crystal-ball.pin.test.ts
@@ -32,15 +32,15 @@ Feature: The oracle: what is seen, for a developer
     In: Interface › The crystal ball
     Test: Back returns to the page it came from: walks the hammer, a part of Options and Back, each Back landing on the page before, never one unseen
 
-  Scenario: from the aside's foot, the ball goes back to play as it stood
+  Scenario: from Options, the ball goes back to Options, over a game or before one
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
-    Test: from the aside's foot, the ball goes back to play as it stood
+    Test: from Options, the ball goes back to Options, over a game or before one
 
-  Scenario: in the browser, the ball keeps the page the aside stood by and its Back goes there
+  Scenario: in the browser, the ball's Back is to Options, and Options' to the page it was opened over
     Spec: test/features/interface/crystal-ball-back.pin.test.ts
     In: Interface › The crystal ball
-    Test: in the browser, the ball keeps the page the aside stood by and its Back goes there
+    Test: in the browser, the ball's Back is to Options, and Options' to the page it was opened over
 
   @OR-8154 @P2 @requirement
   Scenario: A bounded model checker over a fragment's reachable worlds

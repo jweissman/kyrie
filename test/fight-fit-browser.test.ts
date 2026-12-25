@@ -114,7 +114,7 @@ describe('a fight that fits its window', () => {
     // The game's own rows: Options opened from the foot, and left.
     await Rail.aside(page, true);
     await page.locator('.aside-foot [data-action="options"]').click();
-    await page.waitForSelector('[data-action="options:page"], .zx [data-row="options:page"]');
+    await page.waitForSelector('[data-action="options:settings"], .zx [data-row="options:settings"]');
     await page.keyboard.press('Escape');
     await Rail.aside(page, false);
     // The report still says how it ended, and its one row goes on.
