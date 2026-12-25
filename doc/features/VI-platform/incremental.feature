@@ -925,7 +925,10 @@ Feature: Incremental computation
       the words of a site still to be explored (deeper) read by AimStand from the world, AimContinuity's own readings
       of them deleted; the gold the same over the same walks (399 glances) and the barrow's and the site's specs. Left:
       the light, the way on through rooms been to (onward), what a way seeks (sought), which AimContinuity still reads
-      from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
+      from the screen; AimAside's own topology; and the Stand read by the session and every client alike). The help at
+      hand is named with who and where alone (AimStand.help), and each reader works out the way to them again, which is
+      how s22 was told of Dharash with no row that goes there: the help is to carry its next act or journey, or what
+      bars it (asks/2026-12-24-arch-critique-marginal-cost.md)
     When: M22-beta, Instruments
 
   @OR-9140
@@ -1376,6 +1379,22 @@ Feature: Incremental computation
     How: what joins the world checked for what it adds alone; a country's composing done ahead of the
       crossing, a turn at a time, as its drawing is (OR-8500)
     When: M22-beta, after r5
+
+  @OR-11194 @P2 @requirement
+  Scenario: What a command did to the stories installed is read from the stories it touched
+    Wanted: After each act every installed situation's conditions and phases are tried in the world before and after it
+      (CommandLineage.of), so the cost of an act grows with the stories installed and not with what it did. The
+      review's trial with parts the engine has already (KeyedReads, LineReads) tried 5 conditions for 4,001 at a
+      thousand situations, the lineage the same. Acceptance: the lineage of every act of the golden walk and of four
+      led lives is the same, byte for byte, as the whole reading's; the conditions tried an act do not rise with
+      situations the act does not touch; what is kept for it is measured | the review of 24 December
+      (asks/2026-12-24-arch-critique-marginal-cost.md)
+    Status: open (24 Dec)
+    How: what the final world's changes touch, what the act serves by name, and what is newly installed or cannot be
+      keyed, in the order declared; the whole reading kept beside it as the oracle. With it the reads that ask a whole
+      relation a question about one row: ProcessActs.held, WayBars.opening, Troubles.broughtUp, each only as far as
+      the reads census shows it asked
+    When: M22-beta, Instruments
 
   @OR-10802 @P2 @requirement
   Scenario: A journey's leg takes five milliseconds at the median

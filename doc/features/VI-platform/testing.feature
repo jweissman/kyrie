@@ -758,6 +758,20 @@ Feature: Testing instruments
       lacks nothing that no row names. What nothing measures is said not measured. A report, never a gate
     When: M22-beta r5, Instruments
 
+  @OR-11195 @P2 @requirement
+  Scenario: What more of the game costs is read as the world grows
+    Wanted: A small set of readings, each with one thing held and one grown: the conditions tried an act against the
+      situations installed; the schemas grounded where the company stands against the people far off; the approaches
+      weighed at one obstacle against the spells known; what is made before the first press against the country's far
+      towns; and the lines of the engine changed to bring in a new spell, brick or obstacle. Counts of work beside
+      times, the small forms run in test/small and the world's own in CI. Acceptance: each reads the same twice, each
+      has a kept slope that only falls, and a planted regression of each kind is caught | the review of 24 December
+      (asks/2026-12-24-arch-critique-marginal-cost.md): "the marginal cost of expanding the game"
+    Status: open (24 Dec)
+    How: the first form with OR-11194, whose acceptance it is; OR-8108 and OR-11187 already part the press at once from
+      what is made after it
+    When: M22-beta, Instruments
+
   @OR-10795 @P3 @direction
   Scenario: A wall of lives being played
     Wanted: Lives played without a person go on in many worlds and stations: any can be taken up as it stands,

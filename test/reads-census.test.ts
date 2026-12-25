@@ -169,6 +169,8 @@ import kept from '../ratchets.json';
 // that a move elsewhere wakes nothing: the dens' rites, the winding-key and the tower's sigils, each asked once a turn
 // of a world where a skill is supposed, no longer: groundings 2,475 -> 2,391 and nothing 2,028 -> 1,944, the rouse's
 // fifteen and a keeper healer's three among them, and settled unmet with them; the rest the same.
+// next-1224 (24 December): with the spells, the rounds, the levels and the fights beside it, one grounding more is
+// asked and gives nothing, 2,391 -> 2,392 and 1,944 -> 1,945, against main's 2,457 and 2,012; the rest the same.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
