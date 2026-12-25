@@ -94,12 +94,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the way out of play', () => {
         expect((await page.innerText(Rail.mark)).trim()).toBe('');
         await Rail.aside(page, true);
         await page.locator('[data-action="options"], .zx [data-row="options"]').first().click();
-        await page.locator('[data-action="options:page"], .zx [data-row="options:page"]').first().click();
+        for (const at of ['options:settings', 'options:page']) {
+          await page.locator(`[data-action="${at}"], .zx [data-row="${at}"]`).first().click();
+        }
         await page.locator('[data-key="size"][data-id="larger"], .zx [data-row="option:size:larger"]').first().click();
         await page.keyboard.press('Escape');
-        // From the part to Options, and back in play, the aside as it was left.
-        await page.waitForSelector('[data-action="options:page"], .zx [data-row="options:page"]');
-        await page.keyboard.press('Escape');
+        // From the part to the settings, to Options, and back in play, the aside as it was left.
+        for (const at of ['options:page', 'options:settings']) {
+          await page.waitForSelector(`[data-action="${at}"], .zx [data-row="${at}"]`);
+          await page.keyboard.press('Escape');
+        }
         await page.waitForSelector('.aside');
         await Rail.aside(page, false);
         expect(await WayOut.inside(page)).toBe(true);

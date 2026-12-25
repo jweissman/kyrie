@@ -63,13 +63,14 @@ export class SheetWayOut {
       await page.keyboard.press('Escape'); await page.waitForSelector(row('anew'));
     });
     await cam.step('options', `${name}: Options, from the aside, Larger`, async () => {
-      await page.click(row('options'));
-      await page.click(row('options:page'));
+      for (const at of ['options', 'options:settings', 'options:page']) { await page.click(row(at)); }
       await page.click(zx ? '.zx [data-row="option:size:larger"]' : '[data-key="size"][data-id="larger"]');
       await page.waitForTimeout(900);
     });
     await cam.step('place-larger', `${name}: the place at Larger, the aside's mark`, async () => {
-      await page.keyboard.press('Escape'); await page.waitForSelector(row('options:page'));
+      for (const at of ['options:page', 'options:settings']) {
+        await page.keyboard.press('Escape'); await page.waitForSelector(row(at));
+      }
       await page.keyboard.press('Escape'); await Rail.aside(page, false);
       await page.waitForTimeout(800);
     });

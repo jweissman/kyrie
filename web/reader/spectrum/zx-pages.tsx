@@ -72,7 +72,7 @@ export class ZxPages {
     const page = BeginMenu.page(app);
     const rows: ZxRow[] = BeginMenu.rows(app).map(r => ({ id: r.id, label: r.label, go: r.go,
       ...r.press ? { press: r.press } : {}, ...r.say ? { say: ZxPages.plain(r.say) } : {} }));
-    // Back from the crystal ball is to where it was opened from; from the others, to the title.
+    // Back from the crystal ball is to Options, which it was opened from; from the others, to the title.
     const back = page.id === 'ball' ? () => PageActs.send(app, OpeningPages.away)
       : app.opening.title;
     // The crystal ball's drawn whole, never paged.
@@ -82,12 +82,11 @@ export class ZxPages {
       lines: [...(page.report ?? []).map(t => ({ text: ZxPages.plain(t), kind: 'told' })),
         ...page.line ? [{ text: page.line }] : []] };
   }
-  // Options: the engine's four rows, each saying what it is now, under the page's name and nothing else (OR-8548; the
+  // Options: the engine's rows, four at most, under the page's name and nothing else, its Back the last of them (OR-8548; the
   // owner, 13 December: a header of two rows, "one is enough, none better"): the build is the crystal ball's to say.
   static options(app: ReaderApp): ZxParts {
     const page = OptionsPage.page(app), rows = page.rows.map(row => ZxPages.option(app, row));
-    const from = page.rows.find(r => r.id === page.back);
-    const back = from ? PageActs.take(app, from) : app.state.frame ? () => app.setState({ phase: 'play' }) : () => app.setState({ phase: 'title' });
+    const back = PageActs.take(app, page.rows.at(-1)!);
     return { kind: 'page', id: `options${app.state.optionsAt ? `:${app.state.optionsAt}` : ''}`, title: page.ask, rows,
       lit: 0, back, lines: [],
       under: <input type="file" id="load" accept="application/json" hidden onChange={e => ZxPages.load(app, e)} /> };

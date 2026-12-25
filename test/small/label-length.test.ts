@@ -13,7 +13,8 @@ import { OpeningPages } from '../../src/creation/opening-pages';
 describe('an action label', () => {
   it('is short on the way in: every row of the title, of a paused game and of how a life begins', () => {
     const cards = [...FirstChoice.title({ seed: 'bakelo', where: 'The lane' }).cards, ...FirstChoice.step().cards,
-      ...OpeningPages.options({ size: 'usual', rolls: 'shown' }, { paused: true }).rows.map(r => ({ name: r.label }))];
+      ...([undefined, 'settings'] as const).flatMap(at => OpeningPages.options({ size: 'usual', rolls: 'shown' },
+        { paused: true, ...at ? { at } : {} }).rows.map(r => ({ name: r.label })))];
     expect(cards.filter(c => c.name.length > 24).map(c => c.name)).toEqual([]);
     expect(FirstChoice.step().cards.find(c => c.id === 'set-out-now')?.name).toBe('A new life, at once');
   });

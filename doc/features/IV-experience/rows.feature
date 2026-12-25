@@ -1361,10 +1361,11 @@ Feature: Rows, lenses and the frame
     Wanted: The Options page is miserable on mono, worse on the Spectrum: it does not work and is deeply unpleasant. Acceptance: an engine page with no more than four promoted rows, its settings said plainly, seen on mono at 1280 and 390 and on the Spectrum, the owner's verdict asked | the owner, 13 December, night (asks/2026-12-13-coins-rest-combat-options.md (archived: docs-decisions-2026-12-28))
     Spec: test/small/options-rows.test.ts
     In: the options page
-    Test: is four rows at most on every page of it, in both dresses, each setting said as it is now on the first
+    Test: is four rows at most on every page of it, in both dresses, each setting said as it is now on the settings' own
     Status: closed (28 Dec, defects-1228): test/small/options-rows. Options is a page of the engine's, four rows at
       most on each of its pages, Back the last of them; its first page says each setting as it is now, and the page,
-      the dice and saves are a page each, opened from the party's aside, which holds the crystal ball (DR-382). Looked at on contact sheets at 1280 and 390 on mono and on the
+      the dice and saves are a page each, opened from the party's aside (DR-382; since 25 December the settings are a page of
+      their own, and the first page has the crystal ball and Save and quit: OR-11377). Looked at on contact sheets at 1280 and 390 on mono and on the
       Spectrum; the owner's verdict is asked in the hand-over, and no row waits on it (AGENTS.md: no gate waits on a
       human) · before: open (13 Dec)
     How: a design pass with contact sheets before and after; Options as an engine page (Every screen is an engine page)

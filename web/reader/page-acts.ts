@@ -1,7 +1,7 @@
 import { BookContent } from './book-content';
 import type { ReaderApp } from './reader-app';
 import { ReaderOptions, type Options } from './reader-options';
-import { OpeningPages, type PageAct, type PageRow } from '../../src/creation/opening-pages';
+import { OpeningPages, type OptionsAt, type PageAct, type PageRow } from '../../src/creation/opening-pages';
 import { PageBall } from './page-ball';
 import { SerialSet } from './serial-set';
 
@@ -20,11 +20,11 @@ export class PageActs {
       case 'begin': opening.beginAs(act.how); return;
       case 'world': void opening.pick(act.campaign); return;
       case 'again': opening.again(); return;
-      case 'options': app.setState({ phase: 'options', optionsAt: act.at }); return;
+      case 'options': PageActs.options(app, act.at); return;
       case 'quit': opening.quit(); return;
       case 'title': opening.title(); return;
-      // Back into play as it stood; or, before play, to the page the crystal ball was opened over.
-      case 'play': app.setState({ phase: app.state.frame ? 'play' : app.state.ball?.over ?? 'title' }); return;
+      // Back into play as it stood; or, before play, to the page Options was opened over.
+      case 'play': app.setState({ phase: app.state.frame ? 'play' : app.state.over ?? 'title' }); return;
       case 'set': PageActs.set(app, act); return;
       // The file is chosen through the page's own hidden field (#load), as a label had opened it.
       case 'file': document.getElementById('load')?.click(); return;
@@ -43,6 +43,13 @@ export class PageActs {
       case 'export': app.download(); return;
       case 'serial': SerialSet.take(app, act); return;
     }
+  }
+  // Options, or a part of it: opened from a page before play that is not the title (a life being made), that page is
+  // kept, and Back is to it as it stood (OpeningPages.options, over).
+  private static options(app: ReaderApp, at?: OptionsAt) {
+    const from = app.state.phase, own = from === 'options' || from === 'ball';
+    app.setState({ phase: 'options', optionsAt: at,
+      ...own ? {} : { over: from === 'title' || from === 'play' ? undefined : from } });
   }
   private static set(app: ReaderApp, act: Extract<PageAct, { kind: 'set' }>) {
     const options = OpeningPages.set(app.state.options, { id: '', label: '', act }) as Options | undefined;

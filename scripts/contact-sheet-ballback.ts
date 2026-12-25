@@ -6,8 +6,8 @@ import { SheetWalks, type SheetRun } from './contact-sheet-walks';
 import type { SheetCamera } from './contact-sheet-camera';
 
 // Back returns to the page it came from (the owner's play, 5 December, OR-7620): the title, its hammer (Options), a
-// part of it and Back to the title; New Game, the aside by its mark, the crystal ball at its foot (DR-382), and Back to
-// New Game, in both clients; never a page not seen here.
+// part of it and Back to the title; New Game, Options from the aside, the crystal ball in it (OR-11377), and Back to
+// Options and New Game, in both clients; never a page not seen here.
 //   bun scripts/contact-sheets.ts --walks ballback --sizes 1280x800,390x844
 export class SheetBallBack {
   static async walk(run: SheetRun): Promise<void> {
@@ -30,23 +30,26 @@ export class SheetBallBack {
     await cam.step('options', `${name}: the hammer, Options`, async () => {
       await page.locator(zx ? '.zx [data-mark="options"], .zx button[aria-label^="Options"]'
         : '[data-control="title-mark"][data-action="options"]').first().click();
-      await page.getByText(/dice/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
+      await page.getByText(/settings/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     });
     await cam.step('options-page', `${name}: Options, its page`, async () => {
-      await SheetBallBack.press(page, zx, /^\W*Page/); await page.waitForTimeout(800);
+      await SheetBallBack.press(page, zx, /^\W*Settings/); await SheetBallBack.press(page, zx, /^\W*Page/);
+      await page.waitForTimeout(800);
     });
-    await cam.step('back-title', `${name}: Back (Escape), to Options, and to the title`, async () => {
-      await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    await cam.step('back-title', `${name}: Back (Escape), to the settings, Options, and the title`, async () => {
+      for (let i = 0; i < 2; i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
       await page.keyboard.press('Escape'); await page.waitForTimeout(1500);
     });
-    await cam.step('ball', `${name}: the crystal ball, from the aside over New Game`, async () => {
+    await cam.step('ball', `${name}: the crystal ball, in Options, over New Game`, async () => {
       await page.locator(zx ? '.zx [data-row="begin"]' : '[data-action="begin"]').first().click();
       await Rail.aside(page, true);
-      await page.locator('.aside [data-action="ball"], .aside [data-row="ball"]').first().click();
+      await page.locator('.aside [data-action="options"], .aside [data-row="options"]').first().click();
+      await page.locator('[data-action="ball"], .zx [data-row="ball"]').first().click();
       await page.getByText(/copy the report/i).first().waitFor({ timeout: 20000 }); await page.waitForTimeout(800);
     });
-    await cam.step('back-begin', `${name}: Back, to New Game, which it was opened over`, async () => {
-      await SheetBallBack.press(page, zx, /^\W*Back\W*$/); await page.waitForTimeout(800);
+    await cam.step('back-begin', `${name}: Back, to Options, and to New Game, which it was opened over`, async () => {
+      for (let i = 0; i < 2; i++) { await SheetBallBack.press(page, zx, /^\W*Back\W*$/); }
+      await page.waitForTimeout(500);
     });
   }
 }

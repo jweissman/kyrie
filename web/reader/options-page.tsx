@@ -17,8 +17,8 @@ import { PageActs } from './page-acts';
 // November: "Too many similar items; no icons on grouping… Why is the handbook here at all? It seems chaotic"); four
 // rows at most since 28 December (OR-8546, the owner: "miserable on mono"), each part of it a page.
 // Opened from a game (the Book's Options, OR-300: "a pause menu that says options and then back to title screen"), the
-// same settings, and at its foot the way back to the game; the title is the game's own page's (Save and quit). All of
-// them the engine's (OpeningPages.options).
+// same rows with Save and quit among them (OR-11377), and at its foot the way back to the game. All of them the engine's
+// (OpeningPages.options).
 // A page of the backstage (OR-1073): the frame lays it on the folio as the engine's theme hint says, the Book's own
 // parchment on the dark table, the game's name a quiet line on the table over it; the encyclopedia is its row (the
 // title's until OR-1072), and the build it is said in its colophon (the title's corner until then).
@@ -28,7 +28,7 @@ export class OptionsPage {
   static page(app: ReaderApp): EnginePage {
     const frame = app.state.frame, at = app.state.optionsAt;
     return OpeningPages.options(app.state.options, { ...at ? { at } : {}, paused: !!frame,
-      read: !!frame && Surfaces.has(frame.screen, 'the_encyclopedia'), local: !!app.state.authoring });
+      over: !!app.state.over, read: !!frame && Surfaces.has(frame.screen, 'the_encyclopedia'), local: !!app.state.authoring });
   }
   // Its rows in one list, four at most; the page draws them and keeps nothing of its own but the hidden field a save
   // file is read through.

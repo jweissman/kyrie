@@ -18,7 +18,7 @@ const pages: [string, EnginePage | { rows: EnginePage['rows'] }][] = [
   ['title', OpeningPages.title()], ['title, kept', OpeningPages.title(kept)], ['begin', OpeningPages.begin()],
   ['begin, kept', OpeningPages.begin({ kept: 's0' })], ['closed', OpeningPages.closed(true)],
   ['waiting', OpeningPages.waiting()], ['options', OpeningPages.options({ size: 'usual', rolls: 'shown' })],
-  ...(['page', 'dice', 'saves', 'more'] as const).map(at => [`options, paused, ${at}`, OpeningPages.options(
+  ...(['settings', 'page', 'dice', 'saves', 'more'] as const).map(at => [`options, paused, ${at}`, OpeningPages.options(
     { size: 'usual', rolls: 'shown' }, { paused: true, read: true, local: true, at })] as [string, EnginePage]),
   ['ending', EndingPage.of(ending(true))]];
 // A page as each client is handed it, the opening's calls recorded as the acts they do.
@@ -44,8 +44,9 @@ describe('a row before play', () => {
     // Options' rows turn to its parts, each part's set or open, and Back goes to where it was turned to from (OR-8546).
     const options = (at?: OptionsAt) => acts(OpeningPages.options({ size: 'usual', rolls: 'shown' },
       { paused: true, read: true, ...at ? { at } : {} }));
-    expect(options()).toEqual([{ kind: 'options', at: 'page' }, { kind: 'options', at: 'dice' },
-      { kind: 'options', at: 'saves' }, { kind: 'play' }]);
+    expect(options()).toEqual([{ kind: 'options', at: 'settings' }, { kind: 'ball' }, { kind: 'quit' }, { kind: 'play' }]);
+    expect(options('settings')).toEqual([{ kind: 'options', at: 'page' }, { kind: 'options', at: 'dice' },
+      { kind: 'options', at: 'saves' }, { kind: 'options' }]);
     expect(options('page').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
     expect(options('dice').map(a => a.kind)).toEqual(['set', 'set', 'set', 'options']);
     expect(options('saves').map(a => a.kind)).toEqual(['file', 'export', 'read', 'options']);
