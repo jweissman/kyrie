@@ -229,10 +229,10 @@ export class AimLeading {
     }
     // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
     // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
-    // life's ninety presses).
+    // life's ninety presses). Before it, it is what bars the way, and is said.
     const past = [...shut.values()].find(way => !way.some((to, i) => {
-      const from = i ? way[i - 1]! : here;
-      return been.has(from) && this.sealed(campaign, { from, to });
+      const from = way[i - 1];
+      return !!from && been.has(from) && this.sealed(campaign, { from, to });
     }));
     return { way: [...risky.values()][0] ?? past, shunned: shunned.size, risk: risky.size > 0 };
   }
