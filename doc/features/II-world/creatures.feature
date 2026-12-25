@@ -218,3 +218,9 @@ Feature: Creatures with lore
     In: kinds placed in the open country by their records
     Test: an animal added to the records is seen where it wins a stretch, and moves no other sighting
     Sources: OR-11105
+
+  Scenario: the small beasts of the lost country are seen in the woods, on the meadows and by the sea
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: the small beasts of the lost country are seen in the woods, on the meadows and by the sea
+    Sources: OR-11105

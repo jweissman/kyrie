@@ -56,4 +56,17 @@ describe('kinds placed in the open country by their records', () => {
       expect([kind, found.length > 0, found.every(g => g.join() === 'heights')]).toEqual([kind, true, true]);
     }
   });
+  // The Isle of Sarn's small kinds (the fern-runner, the glide-lizard, the stilt-runner, the dawn-piper, the
+  // mud-skimmer), each on the ground its record's own words give it: the undergrowth, the crowns, the plain, the delta.
+  it('the small beasts of the lost country are seen in the woods, on the meadows and by the sea', () => {
+    const wood = ['fern_runner', 'glide_lizard'], meadow = ['stilt_runner', 'dawn_piper'];
+    expect(seen('wood').filter(id => [...wood, ...meadow, 'mud_skimmer'].includes(id))).toEqual(wood);
+    expect(seen('meadow').filter(id => [...wood, ...meadow, 'mud_skimmer'].includes(id))).toEqual(meadow);
+    expect(seen('sea')).toContain('mud_skimmer');
+    for (const [kind, seeds] of [['fern_runner', ['k2', 'k8']], ['glide_lizard', ['k3', 'k10']],
+      ['stilt_runner', ['k9', 'k13']], ['dawn_piper', ['k5', 'k17']], ['mud_skimmer', ['k5', 'k16']]] as const) {
+      const found = stands(kind, seeds);
+      expect([kind, found.length > 1, found.every(g => g.length > 0)]).toEqual([kind, true, true]);
+    }
+  });
 });

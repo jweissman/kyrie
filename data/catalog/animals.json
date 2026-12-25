@@ -2467,9 +2467,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "wood"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "The smallest of the island's animals: a feathered little runner the size of a cat, curious, social, clever with latches. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/fern_runner)."
+        "notes": "The smallest of the island's animals: a feathered little runner the size of a cat, curious, social, clever with latches. Seen in the woods of any country, by its record (RegionAnimals); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "hook_claw": {
@@ -2525,9 +2529,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "meadow"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A herd animal of the open fern plain, wary and quick; it kicks only when it cannot run. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/stilt_runner)."
+        "notes": "A herd animal of the open fern plain, wary and quick; it kicks only when it cannot run. Seen on the meadows of any country, by its record (RegionAnimals); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "plesiosaur": {
@@ -2837,9 +2845,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "meadow"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A tell-tale: its crest is a sounding-box, and the flock's piping at first grey is how the island's other animals, and wise visitors, know the lantern-necks are coming. No habitats are written, so no generated country draws it into a den: it lives on the Isle of Sarn alone (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait unset; data/paintings/animals.json would take animals/dawn_piper)."
+        "notes": "A tell-tale: its crest is a sounding-box, and the flock's piping at first grey is how the island's other animals, and wise visitors, know the lantern-necks are coming. Seen on the meadows of any country, by its record (RegionAnimals); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "plate_back": {
@@ -2893,9 +2905,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "sea"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "Its mounds of dug shell mark the safe sand of the delta; a bank of skimmers out of the water means something large is in it. No habitats are written, so no generated country draws it into a den: it lives on the Isle of Sarn alone (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait unset; data/paintings/animals.json would take animals/mud_skimmer)."
+        "notes": "Its mounds of dug shell mark the safe sand of the delta; a bank of skimmers out of the water means something large is in it. Seen on the sea's shore in any country, by its record (RegionAnimals); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "glide_lizard": {
@@ -2921,9 +2937,14 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "wood",
+        "grove"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A guide, if followed: at dusk the gliders cross the forest to their nesting-hollow, which is the sheltered hollow where nothing else goes. No habitats are written, so no generated country draws it into a den: it lives on the Isle of Sarn alone (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait unset; data/paintings/animals.json would take animals/glide_lizard)."
+        "notes": "A guide, if followed: at dusk the gliders cross the forest to their nesting-hollow, which is the sheltered hollow where nothing else goes. Seen in the woods of any country, by its record (RegionAnimals); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "bone_scuttler": {
