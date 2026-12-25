@@ -1,3 +1,5 @@
+import { Sentences } from './sentences';
+
 // Westernesse, the serial (DR-392, DR-393): a played life staged a moment at a time, the engine's to say and every
 // client's to draw. Its cues are the script (scripts/teleplay.ts writes them, from a run); a moment is what stands on
 // the stage as one of them is heard: the place, whoever stands in it and who of them is speaking, and the words.
@@ -34,6 +36,23 @@ export class SerialStage {
   }
   // How long a reader is left with so many words.
   static reading(text: string): number { return 900 + text.split(/\s+/).length * 330; }
+  // What is heard at once: two sentences at most (DR-407), the next two after them, each moment the stage as it stood.
+  // A speech told among them that the cut falls in is closed there and opened again.
+  static readonly most = 2;
+  static heardAt(text: string): string[] {
+    const all = Sentences.split(text), out: string[] = [];
+    for (let i = 0, open = false; i < all.length; i += this.most) {
+      const part = `${open ? '‘' : ''}${all.slice(i, i + this.most).join(' ')}`;
+      open = this.quoting(part);
+      out.push(open ? `${part}’` : part);
+    }
+    return out;
+  }
+  // Whether a speech is still open at its end: more marks opened than closed (a mark after a letter and before one, the
+  // carter’s, closes nothing).
+  private static quoting(text: string): boolean {
+    return (text.match(/‘/g) ?? []).length > (text.match(/[.,?!…—;:]’/g) ?? []).length;
+  }
   // What one cue comes to: a scene or a place's name sets the stage for the moment after it and is none of its own.
   private heard(cue: Cue): Moment[] {
     const text = cue.text ?? '';
@@ -64,7 +83,8 @@ export class SerialStage {
     return side;
   }
   private words(words: NonNullable<Moment['words']>, side?: Side): Moment[] {
-    return [this.moment({ words, ms: SerialStage.reading(words.text), ...side ? { side } : {} }, side)];
+    return SerialStage.heardAt(words.text).map(text =>
+      this.moment({ words: { ...words, text }, ms: SerialStage.reading(text), ...side ? { side } : {} }, side));
   }
   private moment(of: Moment, speaking?: Side): Moment {
     return { ...this.painting ? { painting: this.painting } : {}, ...this.where ? { where: this.where } : {}, ...of,

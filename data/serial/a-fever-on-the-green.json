@@ -17,7 +17,7 @@
   },
   {
    "kind": "narration",
-   "text": "You have come over the hills into Acornwood with your trade and little else. The place to hear of it is the inn."
+   "text": "You have come over the hills into Acornwood, looking for work and short of coin. The inn is the place to ask."
   },
   {
    "kind": "narration",
@@ -25,113 +25,19 @@
   },
   {
    "kind": "narration",
-   "text": "A cart has slid off the road, and one wheel is in the ditch up to the hub. The wagoner stands in the ditch with his shoulder to it, and the horse strains in the shafts. He looks up as you come, but he does not ask for help."
-  },
-  {
-   "kind": "narration",
-   "text": "At the end of the way in, the door of a shuttered house opens as you pass. The child’s mother calls out to you before you are near: has anyone on the road herbs? The child has had a fever three days, and the herb-wife has nothing left."
-  },
-  {
-   "kind": "narration",
-   "text": "Ulf Bywater still draws the maps of the country, up the outside stair by the market-place of Glenwatch. The way you have to go lies across the country, and a map of the land would find it."
-  },
-  {
-   "kind": "narration",
-   "text": "A dog at the first house barks at you."
-  },
-  {
-   "kind": "narration",
-   "text": "Sacks of meal are roped on the cart. One has split, and meal is spilling into the ditch."
-  },
-  {
-   "kind": "line",
-   "speaker": "THE WAGONER",
-   "text": "If you’re stopping, take the horse’s head. If not, go on.",
-   "face": "paintings/large/apothecary.webp",
-   "at": [
-    50,
-    25
-   ]
-  },
-  {
-   "kind": "aside",
-   "text": "The wagoner looks up from the wheel."
-  },
-  {
-   "kind": "choice",
-   "text": "Help him, for a share of the load."
-  },
-  {
-   "kind": "line",
-   "speaker": "THE WAGONER",
-   "text": "A share?",
-   "face": "paintings/large/apothecary.webp",
-   "at": [
-    50,
-    25
-   ]
-  },
-  {
-   "kind": "line",
-   "speaker": "THE WAGONER",
-   "text": "A sack of meal and a coin, then. Be quick.",
-   "face": "paintings/large/apothecary.webp",
-   "at": [
-    50,
-    25
-   ]
-  },
-  {
-   "kind": "narration",
-   "text": "You push the wheel with him while the horse pulls, and the cart comes up out of the ditch. He gives you the sack and the coin, and says nothing more."
-  },
-  {
-   "kind": "narration",
-   "text": "The cart is back on the road, and the horse stands quiet."
-  },
-  {
-   "kind": "narration",
-   "text": "The wagoner has turned away before you have turned round."
+   "text": "A woman comes out of the first house and stops you. ‘Have you any herbs?’ she says. ‘My child has had a fever for three days, and I cannot leave her to look for any.’ She is Dionis Wade."
   },
   {
    "kind": "card",
    "text": "the market-place of Glenwatch"
   },
   {
+   "kind": "choice",
+   "text": "You go to the market-place of Glenwatch."
+  },
+  {
    "kind": "narration",
    "text": "A stone market cross stands in the middle of the square at Glenwatch, its steps worn into dips. Shutters bang open along the houses, and carts grind over the cobbles."
-  },
-  {
-   "kind": "narration",
-   "text": "Hild is backing a cart into a yard, one hand on the horse’s bridle."
-  },
-  {
-   "kind": "narration",
-   "text": "You see the old dog by the wall, the boy’s kite and the boy’s conker."
-  },
-  {
-   "kind": "narration",
-   "text": "Bess gets up, stretches, and comes over to push her nose into your hand."
-  },
-  {
-   "kind": "narration",
-   "text": "The lock clicks open."
-  },
-  {
-   "kind": "line",
-   "speaker": "AMICE GODSELL",
-   "text": "He’ll be back at harvest, with the lockwrights’ ledger on his cart. One coin.",
-   "cut": "paintings/cut/sitting-homilist.webp"
-  },
-  {
-   "kind": "line",
-   "speaker": "THE SURVEYOR'S SON",
-   "text": "To have what was my father’s. It is under a stone at Palelake, in Birchwood, and a merchant here will say it is theirs.",
-   "cut": "paintings/cut/sitting-reader.webp"
-  },
-  {
-   "kind": "aside",
-   "text": "He smiles with all of his teeth."
   },
   {
    "kind": "scene",
@@ -142,22 +48,20 @@
    "text": "Falkor's herb-shop"
   },
   {
+   "kind": "choice",
+   "text": "You go to Falkor's herb-shop."
+  },
+  {
    "kind": "narration",
    "text": "Bunches of herbs hang drying from every beam, and the jars along the wall are labelled in a cramped brown hand. A pot of wormwood simmers at the back."
   },
   {
-   "kind": "narration",
-   "text": "Falkor is paid, and you take healing herbs."
+   "kind": "choice",
+   "text": "You buy healing herbs."
   },
   {
-   "kind": "line",
-   "speaker": "FALKOR",
-   "text": "Winebridge, on the water in Birchwood. The princes’ toll went into a strongroom there that nobody I ever heard of got open.",
-   "face": "paintings/large/cup-bearer.webp",
-   "at": [
-    50,
-    20
-   ]
+   "kind": "narration",
+   "text": "Falkor is paid, and you take healing herbs."
   },
   {
    "kind": "scene",
@@ -168,80 +72,78 @@
    "text": "the market-place of Glenwatch"
   },
   {
+   "kind": "choice",
+   "text": "You go to the market-place of Glenwatch."
+  },
+  {
    "kind": "narration",
    "text": "You give healing herbs to Dionis Wade."
   },
   {
+   "kind": "narration",
+   "text": "Dionis Wade takes the herbs into her house and puts the kettle on."
+  },
+  {
    "kind": "line",
    "speaker": "DIONIS WADE",
-   "text": "A cup every hour till it breaks. That is how the herb-wife always had it. And it gets worse before it breaks.",
+   "text": "A cup every hour until the fever breaks. It gets worse before it breaks, and I have not slept for three days.",
    "face": "paintings/large/encyclopedist.webp",
    "at": [
     50,
-    25
+    36
    ]
   },
   {
-   "kind": "aside",
-   "text": "Dionis Wade takes the herbs inside and puts the kettle on."
+   "kind": "narration",
+   "text": "Through the door you can see Dionis Wade by the child’s bed, counting the hours aloud to keep awake."
   },
   {
    "kind": "narration",
-   "text": "The shutters are still drawn. Inside, Dionis Wade is counting the hours aloud so as not to fall asleep in her chair."
+   "text": "You sit by the bed with the cup and a candle, and Dionis Wade sleeps in her chair for the first time in three days. The worst of it comes, as she said it would. The child cries out at nothing and burns to the touch, and will not drink, and then drinks. A long while after, her hand goes cool in yours, and she sleeps properly."
   },
   {
    "kind": "narration",
-   "text": "You sit by the bed with the cup and a candle, and Dionis Wade sleeps in her chair for the first time in three days. The worst of it comes as the herb-wife said it would: the child cries out at nothing and burns to the touch, and will not drink, and then drinks. A long while after, her hand goes cool in yours, and she sleeps properly."
+   "text": "The shutters of the sick child’s house are open, and you can hear the child inside, complaining."
+  },
+  {
+   "kind": "choice",
+   "text": "You talk to Olive Wade."
   },
   {
    "kind": "narration",
-   "text": "Here is the parade. First comes a drum, then a cornet, then a serpent, which is a black wooden horn that goes three times round a fat man; then Bucephalus, a grey horse of great age wearing a plume, who looks at the town as if he were thinking of buying it and had seen the drains; then the Colonel on foot in a crimson coat, shouting. Behind him a clown in white walks very slowly with a goose under each arm and does not say a word, and every child in the place follows him."
+   "text": "Olive Wade is the child’s elder sister."
   },
   {
    "kind": "line",
-   "speaker": "HONORIA BULSTRODE",
-   "text": "You’ve not eaten.",
-   "face": "paintings/large/historian.webp",
+   "speaker": "OLIVE WADE",
+   "text": "She is eating. You fetched the herbs when nobody else would. Ask me along, and I will come.",
+   "face": "paintings/large/reminiscence.webp",
    "at": [
     50,
-    22
+    29
    ]
+  },
+  {
+   "kind": "choice",
+   "text": "You ask Olive Wade to join the company."
+  },
+  {
+   "kind": "narration",
+   "text": "Olive Wade laughs."
   },
   {
    "kind": "line",
-   "speaker": "MUMCHANCE",
-   "text": "I’ve eaten.",
-   "face": "paintings/large/jester.webp",
+   "speaker": "OLIVE WADE",
+   "text": "I wondered how long you’d take to ask.",
+   "face": "paintings/large/reminiscence.webp",
    "at": [
     50,
-    25
-   ]
-  },
-  {
-   "kind": "line",
-   "speaker": "HONORIA BULSTRODE",
-   "text": "You’ve not eaten properly.",
-   "face": "paintings/large/historian.webp",
-   "at": [
-    50,
-    22
+    29
    ]
   },
   {
    "kind": "narration",
-   "text": "Honoria gives him a bowl, and he eats it, and neither of them says anything else, and it is the most married thing you have ever seen."
-  },
-  {
-   "kind": "narration",
-   "text": "Bucephalus looks at you down the length of his nose, decides you have no apples, and looks at the horizon instead."
-  },
-  {
-   "kind": "narration",
-   "text": "The bailiff’s men have been through again. Five crowns a hearth now."
-  },
-  {
-   "kind": "narration",
-   "text": "The shutters of the sick child’s house are open, and a child’s voice comes out of it, complaining."
+   "text": "Olive Wade joins you."
   }
  ]
 }

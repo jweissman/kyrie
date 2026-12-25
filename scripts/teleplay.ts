@@ -3,11 +3,11 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import type { Journey } from '../src/session/journey';
 import type { Portrait } from '../src/ports/presentation-resources';
-import type { Said } from '../src/session/said-record';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Scenery } from '../src/ui/scenery';
 import { SpokenWords } from './tv/spoken-words';
 import { TvEpisode } from './tv-episode';
+import { TvStory, type Told } from './tv/story';
 
 // A played run as a radio script (the owner, 6 December: "backwards from the teleplay"; "Westernesse Radio"): one run
 // replayed headlessly, written three ways. Who speaks is the engine's (each line's `by` in the session's SaidRecord,
@@ -15,18 +15,20 @@ import { TvEpisode } from './tv-episode';
 // thing ended (the place changed, a talk opened or closed, a fight began, a day turned). Nothing is invented: what the
 // dramatic version adds of its own is marked [EDITOR: …].
 //   bun scripts/teleplay.ts <steps> --world <seed> --as <race/calling/Name> [--opening id] [--out dir/name]
+//   bun scripts/teleplay.ts --story <instance> <moves> --world … : one story of a life (fever), played to its end
 // <steps>: a cold run's lines.txt (the runner's JSON acts), or plain labels, one a line, as `kyrie play` takes them.
 // Without --out the three are printed one after another.
 // painting: the scene's painting as the page draws it (Scenery.seen); faces: the portraits of those present, by their
 // name in capitals as a speaker is tagged (Kyrie TV, OR-8137: the serial's pictures, read from the screen, none made);
 // people: those of them who go by a name of their own (scripts/heard-lint.ts asks whether it was said who they are).
+// act: the command as the history has it; led: chosen for the aim followed (TvStory).
 export interface Beat {
-  turn: number; chose: string; said: Said; place: string; day: number; talk?: string; fight: boolean;
-  painting?: string; faces?: Record<string, Portrait>; people?: string[]; title?: string;
+  turn: number; chose: string; act?: string; led?: true; said: Told[]; place: string; day: number; talk?: string;
+  fight: boolean; painting?: string; faces?: Record<string, Portrait>; people?: string[]; title?: string;
 }
 // What the runner answers, as far as a script reads it: where the page stands, and what it tells of the place.
 type Answer = { moment?: string; led?: string[]; offer?: { primary?: Row[]; rest?: Row[] };
-  scene?: { lines?: string[]; prose?: string[] }; aims?: { story?: string }[] };
+  scene?: { lines?: string[]; prose?: string[] }; aims?: { id: string; story?: string; followed?: true }[] };
 type Row = { id: string; label: string; does?: string };
 export class Teleplay {
   private readonly runner: Runner;
@@ -49,7 +51,7 @@ export class Teleplay {
       }
       if (!act) { continue; }
       const id = JSON.parse(act) as { act?: string; follow?: string };
-      said = await played.act(act, this.label(offer, id.act ?? `follow:${id.follow ?? ''}`), !line.startsWith('{'));
+      said = await played.act(act, this.label(offer, id.act ?? `follow:${id.follow ?? ''}`), { through: !line.startsWith('{') });
     }
     return played.beats;
   }
@@ -65,9 +67,27 @@ export class Teleplay {
       const offer = this.offered(said), id = curious && this.toAsk(offer, asked) || (said.led?.[0] ?? offer[0]?.id);
       if (!id) { break; }
       asked.push(id);
-      said = await played.act(JSON.stringify({ act: id }), this.label(offer, id), true);
+      said = await played.act(JSON.stringify({ act: id }), this.label(offer, id), { through: true, led: true });
     }
     return played.beats;
+  }
+  // One story of a life, by its module's instance (OR-11197): its aim followed by the engine's lead, step by step, and
+  // then whoever is in it spoken with once more, each thing of its own done once; ended when nothing more of it is
+  // offered. Only its own beats are an episode's (TvStory.of).
+  static async story(id: string, moves: number, args: string[]): Promise<Beat[]> {
+    const played = await this.begun(args), done = new Set<string>(), story = new TvStory(id);
+    let said = await played.opened();
+    for (let n = 0; n < moves && played.j.session.campaign.running; n++) {
+      const aim = said.aims?.find(a => story.own(a.id));
+      if (aim?.story) { played.beats[0]!.title = aim.story; }
+      if (aim && !aim.followed) { said = await played.runner.ask(JSON.stringify({ follow: aim.id })) as Answer; }
+      const offer = this.offered(said), own = offer.find(o => story.acts(o) && !done.has(o.does!));
+      const next = (aim && said.led?.[0]) ?? own?.id;
+      if (!next) { break; }
+      if (own && next === own.id) { done.add(own.does!); }
+      said = await played.act(JSON.stringify({ act: next }), this.label(offer, next), { through: true, led: true });
+    }
+    return story.of(played.beats);
   }
   // The first page, as the player reads it: its title, what it tells of how they came there, and the place about them.
   private async opened(): Promise<Answer> {
@@ -80,11 +100,11 @@ export class Teleplay {
   }
   // One act, and what was told of it; coming to a place, what the page tells there too. A fight begun by a label is
   // fought through, as a player who leaves it to the company does (fight-reading).
-  private async act(act: string, chose: string, through: boolean): Promise<Answer> {
+  private async act(act: string, chose: string, { through, led }: { through?: boolean; led?: true }): Promise<Answer> {
     const from = this.j.session.campaign.history.length;
     let said = await this.runner.ask(act) as Answer;
     while (through && said.moment === 'fight') { said = await this.runner.ask('{"act":"fight:through"}') as Answer; }
-    const made = this.since(from, chose), last = made.at(-1);
+    const made = this.since(from, chose, led), last = made.at(-1);
     const known = new Set(made.flatMap(b => b.said.map(l => l.text)));
     if (last && said.moment === 'arrive') {
       last.said = [...this.fresh((said.scene?.prose ?? []).filter(l => !known.has(l))), ...last.said];
@@ -92,9 +112,9 @@ export class Teleplay {
     this.beats.push(...made);
     return said;
   }
-  private fresh(lines: string[]): Said {
-    return lines.filter(l => !/^\[.*\]$/.test(l) && ![...this.told].some(t => t.startsWith(l)) && !!this.told.add(l))
-      .map(text => ({ kind: 'place', text }));
+  private fresh(lines: string[]): Told[] {
+    return TvStory.sources(this.j.session.campaign, lines.filter(l => !/^\[.*\]$/.test(l)
+      && ![...this.told].some(t => t.startsWith(l)) && !!this.told.add(l)).map(text => ({ kind: 'place', text })));
   }
   // The next thing a curious player asks: a question not yet put to whoever they are speaking with, three at most; else
   // someone here not yet spoken with, two at a place. Nothing bought, and no one asked twice.
@@ -128,12 +148,13 @@ export class Teleplay {
       faces: Object.fromEntries(there), ...painting ? { painting } : {},
       people: screen.people.map(p => p.name.split(', ')[0]!).filter(n => /^(?!The )[A-Z]/.test(n)) };
   }
-  private since(from: number, chose: string): Beat[] {
+  private since(from: number, chose: string, led?: true): Beat[] {
     const { j } = this, stage = this.stage();
     return j.session.campaign.history.slice(from).map((e, i) => {
       const talk = Teleplay.named(j, e.speaker);
-      return { ...stage, turn: from + i, chose: i ? '' : chose, said: j.session.said(from + i) ?? [],
-        fight: e.combat.some(x => x.type === 'initiative'), ...talk ? { talk } : {} };
+      return { ...stage, turn: from + i, chose: i ? '' : chose, act: e.action, ...led ? { led } : {},
+        said: TvStory.sources(j.session.campaign, j.session.said(from + i) ?? [], e), fight: e.combat.some(x => x.type === 'initiative'),
+        ...talk ? { talk } : {} };
     });
   }
   private static named(j: Journey, id?: string): string | undefined {
@@ -144,9 +165,8 @@ export class Teleplay {
     return beats.map(b => [...b.chose ? [`> ${b.chose}`] : [], ...b.said.map(l => l.text)].join('\n')).join('\n\n');
   }
   private static readonly observable = new Set(['event', 'change', 'arrival', 'combat', 'sound', 'roll', 'telling', 'revelation']);
-  private static spoken(b: Beat, l: Said[number], indications: boolean): string[] {
-    // Speech, or a line revealed that someone said (Morrow's threat, OR-7919: by its speaker).
-    if (l.kind === 'speech' || (l.by && /^‘/.test(l.text))) {
+  private static spoken(b: Beat, l: Told, indications: boolean): string[] {
+    if (this.speaks(l)) {
       const { words, around } = SpokenWords.lifted(l.text), who = (l.by ?? b.talk ?? 'VOICE').toUpperCase();
       return [`${who}. ${words}`, ...indications && around ? [`[${around}]`] : []];
     }
@@ -186,25 +206,28 @@ export class Teleplay {
     for (const [k, v] of Object.entries(three)) { writeFileSync(`${out}.${k}.txt`, `${v}\n`); }
     TvEpisode.write(beats, out);
   }
-  // The dramatic version's lines with the beat each came from, for the serial (TvEpisode).
-  static staged(beats: Beat[]): { beat: Beat; cut?: string; line?: string }[] {
+  // What was told with the beat each line came from, its speaker, and where a scene is cut, for the serial (TvEpisode).
+  static staged(beats: Beat[]): { beat: Beat; cut?: string; chose?: string; said?: Told; who?: string }[] {
     return beats.flatMap((b, i) => {
-      const cut = this.cut(beats[i - 1], b), said = b.said.flatMap(l => this.spoken(b, l, l.kind === 'speech'));
-      return [...cut ? [{ beat: b, cut }] : [], ...b.chose ? [{ beat: b, line: `[chooses: ${b.chose}]` }] : [],
-        ...said.map(line => ({ beat: b, line }))];
+      const cut = this.cut(beats[i - 1], b);
+      return [...cut ? [{ beat: b, cut }] : [], ...b.chose ? [{ beat: b, chose: b.chose }] : [], ...b.said.map(said =>
+        ({ beat: b, said, ...this.speaks(said) ? { who: said.by ?? b.talk ?? 'a voice' } : {} }))];
     });
   }
+  // Speech, or a line revealed that someone said (Morrow's threat, OR-7919: by its speaker).
+  private static speaks(l: Told): boolean { return l.kind === 'speech' || (!!l.by && /^‘/.test(l.text)); }
 }
 
 if (import.meta.main) {
   const [file, ...rest] = process.argv.slice(2);
   // `--gold <moves>` in place of the steps: the life followed by the engine's lead (Teleplay.follow); `--curious
-  // <moves>`, the same by someone who stops to ask.
-  const followed = file === '--gold' || file === '--curious' ? Number(rest.shift()) : undefined;
+  // <moves>`, the same by someone who stops to ask; `--story <instance> <moves>`, one story of it (Teleplay.story).
+  const story = file === '--story' ? rest.shift() : undefined;
+  const followed = story || file === '--gold' || file === '--curious' ? Number(rest.shift()) : undefined;
   const at = rest.indexOf('--out'), out = at >= 0 ? rest[at + 1] : undefined;
   const args = at >= 0 ? [...rest.slice(0, at), ...rest.slice(at + 2)] : rest;
   const lines = followed === undefined
     ? readFileSync(file!, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')) : [];
   Teleplay.write(followed === undefined ? await Teleplay.play(lines, args)
-    : await Teleplay.follow(followed, args, file === '--curious'), out);
+    : story ? await Teleplay.story(story, followed, args) : await Teleplay.follow(followed, args, file === '--curious'), out);
 }

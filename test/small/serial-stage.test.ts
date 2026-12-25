@@ -38,6 +38,14 @@ describe('the serial on the set', () => {
       [{ who: 'A', src: 'A.webp', at: [55, 12], silent: true }, { who: 'B', src: 'b.webp', at: [40, 20], whole: true }],
       [{ who: 'A', src: 'A.webp', at: [55, 12], silent: true }, undefined]]);
   });
+  it('is heard two sentences at a time, whoever speaks standing for all of them, and no speech left open', () => {
+    const { moments } = SerialStage.of({ id: 'x', title: 'The cart', cues: [{ kind: 'narration', text: 'One. Two. Three.' },
+      line('A', 'Help. The horse is down. Quick.'), { kind: 'narration',
+        text: 'She stops you. ‘Have you any herbs?’ she says. ‘My child is ill. It is the fever. Nobody has any.’' }] });
+    expect(moments.slice(1, -1).map(m => [m.side, m.words?.text])).toEqual([[undefined, 'One. Two.'], [undefined, 'Three.'],
+      ['left', 'Help. The horse is down.'], ['left', 'Quick.'], [undefined, 'She stops you. ‘Have you any herbs?’ she says.'],
+      [undefined, '‘My child is ill. It is the fever.’'], [undefined, '‘Nobody has any.’']]);
+  });
   it('is the title\'s own mark, and a page of marks while it plays and two rows at its end', () => {
     expect(OpeningPages.rail[0]).toBe(SerialPage.mark);
     const playing = SerialPage.of({ playing: true }), ended = SerialPage.of({ ended: true, from: 'play' });
