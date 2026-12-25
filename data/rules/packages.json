@@ -54,7 +54,9 @@
     },
     "elements": {
       "care": "ability, canCast: a spell that looses an element",
-      "probing": "burning: fire's try"
+      "probing": "burning: fire's try",
+      "inhabitants": "drawable: who comes to a great sound",
+      "conflict": "routed: one put to flight does not come"
     },
     "devotion": {},
     "venturing": {

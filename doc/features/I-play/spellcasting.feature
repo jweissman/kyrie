@@ -621,9 +621,30 @@ Feature: Spellcasting
       catalog holds only silence and command of sound; its first spells sound
       burst and shatter, on deafened mended to the SRD and objects as targets (shatter's broken things); ghost sound is a
       figment (OR-8585)
-    Note: 25 December (content-1225): the family's first law is met, sound breaks what is brittle (the two scenarios
-      below; data/rules/elements.kyr's shattering). Open still: ghost sound, the tones, shout, the Resonant start, and
-      silence ending the family
+    Note: 25 December (content-1225): the family's two laws are met, each by one rule for every sonic spell (the
+      scenarios below; data/rules/elements.kyr): sound breaks what is brittle, and a sonic spell cast in the cellar is
+      heard in the yard, the row's own acceptance. Open still: ghost sound, the tones, shout, the Resonant start,
+      silence ending the family, and a spell's row saying beforehand that it will be heard (OR-11460)
+    When: M23, Game
+
+  Scenario: A sonic spell cast in the cellar is heard in the yard, and whoever there comes to a noise comes down
+    Spec: test/small/sound-carries.test.ts
+    In: sound is heard beyond its place
+    Test: brings the yard's dogs down to a sonic spell cast in the cellar, and no one from a room further off
+
+  Scenario: A sonic spell used in a fight is heard alike, and breaks what is brittle beside it
+    Spec: test/small/sound-carries.test.ts
+    In: sound is heard beyond its place
+    Test: is heard alike from a sonic spell used in a fight there, which breaks what is brittle beside it
+
+  @OR-11460 @P2 @requirement
+  Scenario: A sonic spell's row says beforehand that it will be heard
+    Wanted: A sonic spell brings whoever of the next rooms comes to a noise (data/rules/elements.kyr's sound_carries),
+      and is told only after ("The sound carries."). Its row, in a fight and at a thing, says so before it is chosen,
+      where someone within hearing would come: the forecast reads the rule as it reads a fight. Acceptance: in a
+      fragment, Thunderclap's row with a band in the next room carries the mark of a fight to come, and without one
+      does not | content-1225, 25 December, from the sound family's second law
+    Status: open (25 Dec)
     When: M23, Game
 
   Scenario: Sound breaks what is brittle: a sonic spell cast at a sealed glass thing breaks it, and fire does not
