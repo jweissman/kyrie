@@ -37,6 +37,24 @@ export class HexView {
       + `|${this.charts(campaign)}`;
     return KnownWays.mapped(campaign, { key: `hex:${actor}`, from, whole }, names => this.read(campaign, here, names));
   }
+  // What the hex is worked out from, read a step at a time before it is asked for (EngineHex: a press is heard between
+  // two of them): the ways of the module, the hex each of its places is in, and this one laid out. Nothing, where the
+  // hex is laid out already.
+  static *ready(campaign: CampaignView, here: string): Generator<void> {
+    const m = campaign.module;
+    HexBoundary.ready(m);
+    yield;
+    const stands = this.standing(m, here), hex = stands && HexBoundary.hex(m, stands);
+    if (!hex || HexBoundary.holds(m, `laid:${hex}`)) { return; }
+    const all = ModuleGraph.of(m, '');
+    yield;
+    for (const [i, p] of all.places.entries()) {
+      HexBoundary.hex(m, p.id);
+      if (i % this.step === 0) { yield; }
+    }
+    this.laid(m, hex, all);
+  }
+  private static readonly step = 100;
   private static read(campaign: CampaignView, here: string, names: ReadonlyMap<string, Entity>): HexDrawn | undefined {
     const m = campaign.module, actor = campaign.playerActor, stands = this.standing(m, here);
     const hex = stands && HexBoundary.hex(m, stands), laid = hex ? this.laid(m, hex) : undefined;
@@ -103,11 +121,12 @@ export class HexView {
     return [...out.values()].sort((a, b) => a.id < b.id ? -1 : 1);
   }
   // The whole hex of a module, laid out once for it, and again once the module holds more (an adventure joined).
-  private static laid(m: Module, hex: string): Laid | undefined {
-    return HexBoundary.kept(m, `laid:${hex}`, () => this.lay(m, hex));
+  // all: the places of the module and the ways between them, where they are read already (ready).
+  private static laid(m: Module, hex: string, all?: PlaceGraph): Laid | undefined {
+    return HexBoundary.kept(m, `laid:${hex}`, () => this.lay(m, hex, all ?? ModuleGraph.of(m, '')));
   }
-  private static lay(m: Module, hex: string): Laid | undefined {
-    const byId = EntityIndex.of(m.entities).byId, all = ModuleGraph.of(m, ''), of = new Map<string, string>();
+  private static lay(m: Module, hex: string, all: PlaceGraph): Laid | undefined {
+    const byId = EntityIndex.of(m.entities).byId, of = new Map<string, string>();
     const deep = new Set<string>();
     for (const p of all.places.filter(x => HexBoundary.hex(m, x.id) === hex)) {
       const as = this.as(byId, p.id);

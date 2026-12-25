@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { AsideHex } from '../../src/creation/party-aside';
+import type { RegionChart } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { BoardField } from './board-field';
 import { BoardModel } from './board/board-model';
@@ -16,13 +17,19 @@ import { Act } from './stage/act';
 // board, have the engine's line in its place.
 export class HexGlance {
   // words: how the page's dress draws words; told: whether the hex is told in them alone.
-  static View({ app, hex, words, told }: { app: ReaderApp; hex: AsideHex; words: (s: string) => string; told: boolean }) {
-    const screen = app.state.frame!.screen, region = screen.region, face = screen.party[0]?.face?.medium;
+  // region: the land it is framed on.
+  static View({ app, hex, region, words, told }: { app: ReaderApp; hex: AsideHex; region?: RegionChart;
+    words: (s: string) => string; told: boolean }) {
+    const face = app.state.frame!.screen.party[0]?.face?.medium;
     if (told || !region?.land) {
       return <figure className="aside-hex told" data-hex={hex.drawn.id}><HexGlance.Name app={app} hex={hex} words={words} />
         <p className="aside-hex-said">{words(hex.said)}</p></figure>;
     }
     return <HexGlance.Land key={hex.drawn.id} app={app} hex={hex} region={region} face={face} />;
+  }
+  // Its room kept as the aside opens, until the engine has laid it (HexHeld), so that nothing under it moves.
+  static Awaited({ told }: { told: boolean }) {
+    return <figure className={`aside-hex awaited${told ? ' told' : ''}`} aria-hidden="true" />;
   }
   private static Name({ app, hex, words }: { app: ReaderApp; hex: AsideHex; words: (s: string) => string }) {
     const name = <span className="aside-hex-name">{words(hex.name)}</span>;
@@ -30,8 +37,7 @@ export class HexGlance {
       said={`${Typography.plain(hex.name)}. ${hex.opens.label}`}>{name}
       <span className="aside-map-of">{words(hex.opens.label)}</span></Act.View> : name}</figcaption>;
   }
-  static Land({ app, hex, region, face }: { app: ReaderApp; hex: AsideHex; face?: string;
-    region: Parameters<typeof BoardField.near>[0] }) {
+  static Land({ app, hex, region, face }: { app: ReaderApp; hex: AsideHex; region: RegionChart; face?: string }) {
     const [chosen, choose] = useState<string>(), drawn = JSON.stringify(hex.drawn);
     const land = useMemo(() => BoardField.near(region, hex.drawn, face), [region, drawn, face]);
     const same = BoardModel.of(land).shape, aim = hex.drawn.places.find(p => p.aim)?.id;

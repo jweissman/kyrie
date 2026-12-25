@@ -510,6 +510,16 @@ Feature: Rows, lenses and the frame
     In: the hex at a glance
     Test: is told in the engine's words where it is not drawn, its name first
 
+  Scenario: The hex at a glance is laid for the page only while its aside is open, after the frame, and never in it or in the press that opens it
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: is sent the page only while its aside is open, after the frame, and never in it or in the press that opens it
+
+  Scenario: The hex at a glance has its room kept in the aside until the engine sends it, and goes with the frame of the place it was laid at
+    Spec: test/small/hex-glance.test.ts
+    In: the hex at a glance
+    Test: keeps its room in the aside until the engine sends it, and goes with the frame of the place it was laid at
+
   Scenario: The hex at a glance has its plates as wide as its signs are held by
     Spec: test/small/hex-glance.test.ts
     In: the hex at a glance

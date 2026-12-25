@@ -44,9 +44,10 @@ export class ScreenViews {
     trade: { lay: ScreenViews.trade.bind(ScreenViews, false), whole: ScreenViews.trade.bind(ScreenViews, true) },
     services: { lay: ScreenViews.services, whole: ScreenViews.services } };
   static readonly names = Object.keys(this.views) as ViewName[];
-  // The screen with the views the page draws on every frame it is given laid on it (the page's host:
-  // EngineHost.frame), whatever its step: the rooms' plan, and the hex in the party's aside.
-  static paged(campaign: CampaignView, screen: Screen): Screen { return this.drawn(campaign, screen, ['chart', 'hex']); }
+  // The screen with the view the page draws on every frame it is given laid on it (the page's host:
+  // EngineHost.frame), whatever its step: the rooms' plan. The hex is the party's aside's alone, laid while that is
+  // open and after the frame has gone (EngineHex).
+  static paged(campaign: CampaignView, screen: Screen): Screen { return this.drawn(campaign, screen, ['chart']); }
   // The views the step asked draws, for every client (the engine's, never a client's own): a talk, the counters
   // where it is held (the wares bought and sold in it); the place's page, none.
   static drawing(focus: Focus): ViewName[] { return focus.kind === 'talk' ? ['trade'] : []; }

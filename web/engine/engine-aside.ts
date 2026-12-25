@@ -1,6 +1,7 @@
 import type { Frame } from '../../src/creation/protocol';
 import type { PlaySession } from '../../src/session/play-session';
 import type { Commanded } from '../../src/session/command-coordinator';
+import { EngineHex } from './engine-hex';
 import { FirstPlace } from './first-place';
 import { Focusing } from '../../src/session/focus';
 import { QuestionAsked } from '../../src/frame/question-asked';
@@ -16,10 +17,13 @@ import type { Question } from '../../src/frame/talk-question';
 export class EngineAside {
   private shown?: Frame;
   readonly first = new FirstPlace();
+  // hex: what the party's aside is sent of the hex after each frame, while it is open.
+  constructor(readonly hex: EngineHex) {}
   static focus(command: string): boolean { return Focusing.is(command); }
   // The frame with the question asked of it (its resting scene's menu among it: MenuTree), the views its step draws
   // laid on its screen (QuestionAsked.drawn: a talk's counters), kept as the last told.
   asked(session: PlaySession, frame: Frame): Frame {
+    this.hex.follow();
     return this.shown = QuestionAsked.drawn(session, frame);
   }
   // The focus command done (and the game kept), and the frame last told told again; undefined where none has been.

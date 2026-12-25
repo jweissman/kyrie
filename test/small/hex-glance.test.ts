@@ -9,7 +9,9 @@ import { BoardField } from '../../web/reader/board-field';
 import { BoardModel } from '../../web/reader/board/board-model';
 import { BoardNearView } from '../../web/reader/board/board-near';
 import { HexGrid } from '../../web/reader/board/hex-grid';
+import { AsideView } from '../../web/reader/aside-view';
 import { HexGlance } from '../../web/reader/hex-glance';
+import { HexHeld } from '../../web/reader/hex-held';
 import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The hex at a glance in the party's aside (OR-11253, OR-9204; DR-313: "the hex view map (one hex zoomed in) should
@@ -35,7 +37,7 @@ const aside = (more: object = {}) => PartyAside.of({ screen: { ...screen, ...mor
 const app = { state: { frame: { screen }, options: {} }, menu: { choices: [] },
   props: { query: new URLSearchParams() } } as unknown as ReaderApp;
 const drawn = (told: boolean, more?: object) => renderToStaticMarkup(createElement(HexGlance.View,
-  { app, hex: aside(more).hex!, told, words: s => s }));
+  { app, hex: aside(more).hex!, region, told, words: s => s }));
 describe('the hex at a glance', () => {
   it('is the world map\'s land framed on the one hex, each of its places at its own point of it', () => {
     const land = near(), whole = BoardField.land(region);
@@ -84,6 +86,21 @@ describe('the hex at a glance', () => {
     expect(zx.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).toBe(`The fen about Hythe ${line}`);
     expect(zx).not.toContain('<button');
     expect(drawn(true, { surfaces: ['the_map'] })).toMatch(/<button[^>]*view:map|<button[^>]*aside-map/);
+  });
+  it('keeps its room in the aside until the engine sends it, and goes with the frame of the place it was laid at', () => {
+    const frame = { screen: { ...screen, hex: undefined, place: { id: 'hythe' } }, leaf: {} };
+    const page = { ...app, state: { phase: 'play', aside: 'play', frame, options: {}, open: [] },
+      opening: { kept: () => undefined, where: () => ({}) } } as unknown as ReaderApp;
+    const shown = (sent?: Parameters<typeof HexHeld.take>[0]) => {
+      HexHeld.take(sent);
+      const html = renderToStaticMarkup(createElement(AsideView.View, { app: page }));
+      return /class="(aside-hex[^"]*)"/.exec(html)?.[1];
+    };
+    expect(shown()).toBe('aside-hex awaited');
+    expect(shown({ kind: 'hex', at: 'barrow', hex })).toBe('aside-hex awaited');
+    expect(shown({ kind: 'hex', at: 'hythe', hex })).toBe('aside-hex');
+    expect(shown({ kind: 'hex', at: 'hythe' })).toBeUndefined();
+    HexHeld.take();
   });
   it('has its plates as wide as its signs are held by', () => {
     const css = readFileSync(join(import.meta.dir, '../../web/reader/aside.css'), 'utf8');
