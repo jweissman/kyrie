@@ -238,6 +238,11 @@ export class RegionUndertown {
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
       ...this.tally(region, s, { site, plan, wooded })];
   }
+  // Where the town's tally-board hangs, and its Company meets: its keeper's own room; none where nothing lies under it.
+  static board(region: Region, s: Settlement): string | undefined {
+    if (!this.purpose(region) || !region.history) { return undefined; }
+    return ReferenceSettlement.is(region, s) ? `${s.id}_taproom` : SettlementWriter.standing(region, s, 'innkeeper');
+  }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).
   private static tally(region: Region, s: Settlement,
     at: { site: Site; plan: DeepPlan; wooded: boolean }): string[] {
@@ -248,7 +253,7 @@ export class RegionUndertown {
     const folk = 'human';
     return TownTally.lines({ t, town: s.name, key, site: at.site.name, wooded: at.wooded,
       ...at.wooded ? { witness: ReferenceSettlement.archetype(region).words.witness } : {}, keeper: `${t}_innkeeper`,
-      keeperName: s.innkeeper, house: at.wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper'),
+      keeperName: s.innkeeper, house: this.board(region, s)!,
       priest: `${t}_priest`, priestName: s.priest, merchant: `${t}_merchant`, merchantName: s.merchant,
       ledge: at.site.id, layout, bands: TownTally.bands(at.plan),
       lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe],

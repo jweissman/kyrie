@@ -2,6 +2,8 @@ import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from './tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { TownReturn } from '../../src/world/town-return';
+import { RegionRoom } from '../../src/world/region-room';
+import type { Settlement } from '../../src/world/region-writer';
 import { TownTally, type TallyTown as Town } from '../../src/world/town-tally';
 import type { DeepLayout } from '../../src/world/deep/deep-layout';
 
@@ -13,7 +15,8 @@ import type { DeepLayout } from '../../src/world/deep/deep-layout';
 const room = (id: string, level: number, x: number, name: string) => ({ id, level, role: id, x, y: 1, name, scene: '',
   lit: false });
 export class TallyTown {
-  static readonly horizon = ['conflict', 'bonds', 'station', 'services', 'belongings', 'needs', 'care', 'probing'];
+  static readonly horizon = ['conflict', 'bonds', 'station', 'services', 'belongings', 'needs', 'care', 'probing',
+    'houses'];
   static readonly layout: DeepLayout = { site: 'oak_ud', links: [], levels: [
     { id: 'oak_ud_one', index: 0, name: 'the first level', flooded: false, rooms: [room('oak_ud_a', 0, 0, 'the mouth'),
       room('oak_ud_b', 0, 1, 'the passage'), room('oak_ud_c', 0, 2, 'the far room')] },
@@ -26,7 +29,7 @@ export class TallyTown {
     { id: 'oak_wyrm', name: 'the wyrm', room: 'oak_ud_f', level: 2, rank: 81 }];
   // The fragment's places by their names, for a way's row.
   static readonly names: Record<string, string> = { oak_green: 'the green', oak_taproom: 'Finnan\'s house',
-    oak_shrine: 'the shrine',
+    oak_shrine: 'the shrine', oak_room: 'the loft over Finnan\'s house',
     oak_ud: 'the stair under the fallen stones', ...Object.fromEntries(TallyTown.layout.levels.flatMap(l =>
       l.rooms.map(r => [r.id, r.name]))) };
   // Who comes in on the first level while the company is up (DeepTime's first newcomers), in the second expedition's
@@ -68,6 +71,7 @@ export class TallyTown {
       'Place oak_shrine "the shrine" is room within oak at 0, 1 indoors.',
       'Passage oak_shrine_door "the shrine\'s doorway" is doorway between oak_shrine and oak_green.',
       'Place oak_ud "the stair under the fallen stones" is room within oak at 1, 2 underground.',
+      'Place oak_wood "the old woods" is site within oak at 0, 4.',
       'Initially Assert unlit(oak_ud).',
       'Passage oak_down "the steps down" is steps between oak_green and oak_ud.',
       ...this.layout.levels.map(l => `Place ${l.id} "${l.name}" is level within oak.`),
@@ -90,6 +94,8 @@ export class TallyTown {
       ...second ? ['Place oak_ud_one_beyond "the workings beyond" is room within oak_ud_one.',
         `Person oak_ud_one_newcomers "the gnolls" at ${second === 'comers' ? 'oak_ud_c' : 'oak_ud_one_beyond'} { Role "a pack`
         + ' of gnolls". Species rat. Numbers 2. Level 1. }'] : [],
+      // The loft the keeper lets, which the Company's own have for theirs (RegionRoom).
+      ...RegionRoom.reference({ id: 'oak', name: 'Oakhythe', innkeeper: 'Finnan' } as Settlement, 'oak_taproom'),
       ...TownTally.lines(this.town(key, !!second, second === 'veteran')),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
