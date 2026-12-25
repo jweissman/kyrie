@@ -737,11 +737,11 @@
           "temperament": "territorial"
         },
         {
-          "species": "tide_caller",
-          "count": 1,
-          "label": "the tide-caller",
-          "role": "a thing of the water that calls its kind up out of it",
-          "temperament": "savage"
+          "species": "snake/great",
+          "count": 2,
+          "label": "the water-snakes",
+          "role": "snakes as thick as a mast, that swim with their heads up",
+          "temperament": "ambush"
         }
       ],
       "elites": [
@@ -751,6 +751,13 @@
           "label": "the mouther",
           "role": "a heap of flesh and mouths at the water's edge",
           "temperament": "savage"
+        },
+        {
+          "species": "plesiosaur",
+          "count": 1,
+          "label": "the plesiosaur",
+          "role": "a long-necked beast of the black water, as big as a barge",
+          "temperament": "ambush"
         }
       ],
       "wardens": [

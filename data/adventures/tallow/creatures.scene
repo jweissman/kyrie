@@ -78,20 +78,20 @@ EVENT spiders_range when dead(rats) and dead(settling_rats) and at(spiders, spid
 SITUATION spiders-down at settling
 [when scattered(spiders)] *The silt-bank is webbed over, in sheets, in tiers. The rats are gone and something else has taken their place.*
 ---
-// The Cistern Hall: the slump under the black water.
-PERSON slump: the slump in the Cistern Hall, at cistern_hall
-Role "clay that water has worked loose and set moving". Species slump. Level 3. Numbers 1.
+// The Cistern Hall: the mud elemental under the black water.
+PERSON mud: the mud elemental in the Cistern Hall, at cistern_hall
+Role "clay that water has worked loose and set moving". Species mud_elemental. Level 3. Numbers 1.
 Temperament territorial. Lair cistern_hall. Refuge the_cap.
 WARNS:
 *The black water at the foot of a column swells, smooth as a belly, and slides toward you, and the column is clean to the waterline as no stone in the hall is clean.*
 COMES:
 *The black water rises in a wave that is not a wave, and the wave has a front.*
 ---
-SITUATION slump-fed at cistern_hall
-[when tolerates(slump, party) and able(slump)] *The black water lies flat along the causeway, and the columns on either side of it are clean to the waterline.*
+SITUATION mud-fed at cistern_hall
+[when tolerates(mud, party) and able(mud)] *The black water lies flat along the causeway, and the columns on either side of it are clean to the waterline.*
 ---
-SITUATION slump-sign at north_walk
-[when not dead(slump)] [as sign] *The black water along the north shore is scoured clean of scum and droppings. A slow ripple moves against the current, and a rat's skull sits on the lip of the stone, picked white.*
+SITUATION mud-sign at north_walk
+[when not dead(mud)] [as sign] *The black water along the north shore is scoured clean of scum and droppings. A slow ripple moves against the current, and a rat's skull sits on the lip of the stone, picked white.*
 ---
 // The Ossuary: the dead of the Breakthrough, and what feeds on them.
 PERSON ghouls: the ghouls of the Ossuary, at ossuary

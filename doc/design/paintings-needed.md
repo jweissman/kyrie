@@ -74,6 +74,8 @@ by proof slices, one path whole before many.
 
 - **Creatures:** 54 species have their plate. The groups that reached no plate (the cellar's rats, the crypt's bats) are
   a binding (below). Painted kinds a variant does not yet reach are the bestiary's to bind (bestiary-1129).
+  **Wanted, 24 December:** a plesiosaur in black water, its neck clear of it and a lamp's light on its hide (it leads the
+  sunk halls of the first deep, and has no picture).
 - **Wonders:** the owner's sheet of nine singular wonders (assets/emblems/wonders.png): one per world, each its
   illustration (the emblems builder's).
 - **Item kinds:** the owner's emblems for 18 item kinds, 9 weapons and 9 mundane kinds (assets/emblems/), each the

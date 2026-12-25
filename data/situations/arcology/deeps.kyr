@@ -95,9 +95,9 @@ Module arcology "The Numbered House" {
   Observe pool_scene at pool when true "A round pool, twenty paces across, lit from within, white as milk, and the light that comes out of it lays the shadow of everything that grows upward on the walls. Crystals as thick as a thigh stand round its rim, glowing faintly. The surface is perfectly still, and there is a sweetness in the air that has nothing to do with the bell-lilies.".
   Item shard "a shard of living crystal" is shard_kind at pool.
   Kind shard_kind "a shard of living crystal" like lantern described "A shaft of clear crystal the length of a hand, that gives a soft steady light without flame or oil, and is cool to the touch. In the dark it casts a shadow upward.".
-  Person slump "the slump" at pool {
-    Role "a pale mass, drifting in the pool's shallows". Species slump. Level 4. Temperament territorial.
+  Person mud "the mud elemental" at pool {
+    Role "a pale mass, drifting in the pool's shallows". Species mud_elemental. Level 4. Temperament territorial.
     Warns "Something in the shallows of the pool shifts. It is the colour of the pool and almost its shape, and it draws itself up out of the water in a slow glistening column, and leans toward you.".
-    Comes "The slump comes out of the pool at you, in a rush like a wave.".
+    Comes "The mud elemental comes out of the pool at you, in a rush like a wave.".
   }
 }
