@@ -6,6 +6,7 @@ import { Abilities } from '../ports/abilities';
 import type { Attribute, CharacterClass, Proficiencies } from './catalog-schema';
 import { Fighting } from './fighting';
 import { Amounts } from './amounts';
+import { Loadouts } from './loadouts';
 import type { ItemCatalog } from '../item-catalog';
 
 export interface Chassis {
@@ -15,6 +16,8 @@ export interface Chassis {
   // A fixed stat block's Hit Dice (see Statistics.hitDice): its hit points, whatever level it is met at.
   hitDice?: string;
 }
+// Who would use a thing: their calling, and the perks they hold.
+export interface Trained { classId?: string | undefined; traits?: readonly string[] | undefined }
 // Orsino's character creation (CharacterRecord and the pc template) and its NPC hit points, as rules over the canon.
 export class Creation {
   static readonly picks: Record<number, number> = { 1: 3, 2: 2, 3: 1 };
@@ -94,9 +97,14 @@ export class Creation {
     return !(p.weights && !p.weights.includes(item.weight ?? ''));
   }
   // Inventory.isProficient for weapons and armour. A creature without a class (a species) is proficient by nature.
-  static canEquip(catalog: ItemCatalog, classId: string | undefined, itemKind: string): boolean {
-    const c = this.classOf(classId), item = catalog.find(itemKind);
-    if (!c || !item) { return true; }
+  // And whoever begins with a thing knows its use: what the calling itself starts with, enchanted or plain (a cleric's
+  // splint mail, once taken off, could not be put on again), and what the life's loadout carries (Loadouts). Of
+  // nineteen loadouts a cleric could use two whole, and one dealt a harness and a sword of flames went into her first
+  // fight in neither, told nothing of why (the careful reader's cold run of 25 December; OR-11500).
+  static canEquip(catalog: ItemCatalog, who: Trained, itemKind: string): boolean {
+    const c = this.classOf(who.classId), item = catalog.find(itemKind);
+    if (!c || !item || [...c.weapons, ...c.armor].includes(itemKind.split('/')[0]!)
+      || who.traits?.some(perk => Loadouts.of(perk).includes(itemKind))) { return true; }
     if (item.weapon && item.slot === 'weapon') { return this.proficient(c.proficiencies.weapons, item.weapon, 'kind'); }
     if (item.armor) { return this.proficient(c.proficiencies.armor, item.armor, 'type'); }
     return true;

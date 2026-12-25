@@ -9,6 +9,7 @@ import { CreationFlow } from '../../src/creation/creation-flow';
 import { CreationLots } from '../../src/creation/creation-lots';
 import type { Setting } from '../../src/creation/protocol';
 import { Loadouts } from '../../src/rules/loadouts';
+import { Creation as Rules } from '../../src/rules/creation';
 import { Traits } from '../../src/ports/traits';
 
 // The loadouts (the owner, 25 December; DR-419): a life's starting equipment as a perk, each named, one drawn for a
@@ -53,12 +54,32 @@ describe('the loadouts', () => {
     expect(kit('mage', 'conjurers_trunk')).toMatchObject({ modifiers: { evasion: 20, ac: -1, toHit: 2 },
       packed: expect.arrayContaining(['wand_of_magic_missile']) as string[] });
   });
-  it('leave in the pack the arms and armour a calling has no training in: a monk keeps their hands free', () => {
+  // Of nineteen a cleric could use two whole, and a thief five; one dealt a harness and a sword of flames went into her
+  // first fight in neither, told nothing of why (OR-11500).
+  it('are the life\'s to use, whatever its calling: each thing carried is worn, in hand, or can be taken up', () => {
+    const callings = Creation.catalog().callings.map(c => c.id), refused: string[] = [];
+    for (const calling of callings) {
+      for (const perk of Loadouts.table(catalog, calling)) {
+        const { c } = kit(calling, perk);
+        refused.push(...Loadouts.of(perk).filter(k => catalog.has(k) && !Rules.canEquip(catalog, c, k))
+          .map(k => `${calling}, ${perk}: ${k}`));
+      }
+    }
+    expect(callings.length).toBeGreaterThan(8);
+    expect(refused).toEqual([]);
+    expect(Rules.canEquip(catalog, { classId: 'cleric' }, 'plate/plus1')).toBe(false);
+  });
+  it('are put on again once taken off, as what a calling starts with is, enchanted or plain', () => {
+    const cleric = { classId: 'cleric' };
+    expect(['splint', 'chainmail', 'light_warhammer', 'splint/plus2'].map(k => Rules.canEquip(catalog, cleric, k)))
+      .toEqual([true, true, true, true]);
+  });
+  it('leave in the pack the weapons of one who fights with bare hands: a monk keeps their hands free', () => {
     const monk = kit('monk', 'long_stride'), thief = kit('thief', 'flamebearers_harness');
     expect(monk.packed).toEqual(expect.arrayContaining(['battleaxe/plus1', 'dagger/plus1']));
     expect([monk.armorAc, monk.weapon.damage, monk.modifiers.initiative]).toEqual([7, kit('monk').weapon.damage, 2]);
-    expect(thief.packed).toEqual(expect.arrayContaining(['plate/plus1']));
-    expect(thief.worn).toEqual(expect.arrayContaining(['round_shield/plus2', 'ring_of_fire_resistance']));
+    expect(thief.worn).toEqual(expect.arrayContaining(['plate/plus1', 'longsword_of_flames/plus1', 'round_shield/plus2',
+      'ring_of_fire_resistance']));
     expect(thief.modifiers.resistances).toEqual({ fire: 0.5 });
   });
 });

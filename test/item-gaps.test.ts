@@ -47,8 +47,8 @@ describe('what the item audit found the runtime left undone', () => {
     expect(ItemCatalog.canon.get('staff_of_mercy').modifiers?.bonusHealing).toBe('1d6');
     expect(ItemCatalog.canon.get('staff_of_cinders').modifiers?.bonusSpellDamage).toBe(4);
     expect(ItemCatalog.canon.get('staff_of_the_anchor').modifiers?.ac).toBe(-3);
-    expect(kinds.slice(0, 3).every(id => Creation.canEquip(ItemCatalog.canon, 'mage', id))).toBe(true);
-    expect(Creation.canEquip(ItemCatalog.canon, 'cleric', 'staff_of_mercy')).toBe(true);
+    expect(kinds.slice(0, 3).every(id => Creation.canEquip(ItemCatalog.canon, { classId: 'mage' }, id))).toBe(true);
+    expect(Creation.canEquip(ItemCatalog.canon, { classId: 'cleric' }, 'staff_of_mercy')).toBe(true);
   });
   it('executes each new weapon hook when a real attack hits', () => {
     const kinds = ['staff_of_the_anchor', 'staff_of_cinders', 'staff_of_mercy',

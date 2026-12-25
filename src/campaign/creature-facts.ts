@@ -278,7 +278,7 @@ export class CreatureFacts {
     // §6); said of every kind, a recruit's facts named the kinds of placements held back far off (OR-9360).
     if (has.has('proficient')) {
       changes.push(...this.set(scope, 'proficient', reference, company ? kinds.filter(k => mine.some(i => i.definition
-        === k.id) && Creation.canEquip(scope.catalog, c.classId, k.id)).map(k => k.id) : []));
+        === k.id) && Creation.canEquip(scope.catalog, c, k.id)).map(k => k.id) : []));
     }
     const learned = [...c.base.abilities, ...c.state.learnedAbilities];
     if (has.has('canTrain')) {
