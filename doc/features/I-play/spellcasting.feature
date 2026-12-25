@@ -695,6 +695,11 @@ Feature: Spellcasting
     In: the families of spells
     Test: say each playable spell's family or none, and most stand in none
 
+  Scenario: Oneiromancy's written ladder is the map's, a row a rung from its cantrip to Wish
+    Spec: test/small/families.test.ts
+    In: the families of spells
+    Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Wish
+
   @OR-9691 @P2 @direction
   Scenario: Spells as traditions: families worked backward from their summits
     Wanted: "Generalize the successful design method of the December 12 light and sonic magic commissions (OR-8334–8338,

@@ -58,8 +58,8 @@
       "rungs": [
         { "level": 0, "spell": "daze", "step": "attention" },
         { "level": 0, "spell": null, "step": "whims", "gap": "A whim, the smallest wish: not written." },
+        { "level": 0, "spell": null, "step": "dream-divination", "gap": "A dream that tells its sleeper something: not written." },
         { "level": 1, "spell": "sleep", "step": "sleep" },
-        { "level": 1, "spell": null, "step": "dream-divination", "gap": "A dream that tells its sleeper something: not written." },
         { "level": 2, "spell": null, "step": "attention", "gap": "The SRD's Daze Monster: the cantrip on any living mind of six Hit Dice or fewer.", "srd35": "spell:daze-monster" },
         { "level": 3, "spell": "deep_slumber", "step": "sleep" },
         { "level": 4, "spell": "nightmare", "step": "shared dreams" },
