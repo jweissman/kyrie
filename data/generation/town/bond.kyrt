@@ -173,13 +173,13 @@
     Says "'You went down,' says {{dealer}}. 'Did you see anything of my mother?'".
   }
   Topic {t}_saw_no_one with {dealer} "Say you found no one" answering {t}_saw when true {
-    Says "'Search {{t}_ud}, if you go again,' says {{dealer}}. 'She had a bad hip, and the shrine's bell to carry.'".
+    Says "'Search {{t}_ud}, if you go again,' says {{dealer}}. 'She had a bad hip. The bell went the same night.'".
     On discuss { Assert knows(actor, {t}_bell_lost). Assert {t}_bell_sent(actor). }
   }
   // Where to look is an aim, by the place's own name: a room of the deep below may be called the foot of the stair, and
   // a company told that went there twice and found nothing of her (OR-11210).
   Relation {t}_bell_sent(group).
-  Objective {t}_bell_find when {t}_bell_sent(party) and not {t}_shrine_bell_hung() and not {t}_bell_sold() and not carries(party, {t}_shrine_bell) toward {t}_shrine_bell "Search {{t}_ud} for the shrine's bell.".
+  Objective {t}_bell_find when {t}_bell_sent(party) and not {t}_shrine_bell_hung() and not {t}_bell_sold() and not carries(party, {t}_shrine_bell) toward {t}_shrine_bell "Search {{t}_ud} for {{dealer}}'s mother.".
   Objective {t}_bell_give when {t}_bell_sent(party) and carries(party, {t}_shrine_bell) toward {t}_priest "Take the shrine's bell to {{t}_priest}.".
   Topic {t}_saw_not with {dealer} "Say you did not look" answering {t}_saw when true {
     Says "'No,' says {{dealer}}. 'Nor did we.'".
