@@ -297,15 +297,15 @@
   Person brother "the woodcutter's brother" at {approach} {
     Role "a young man lying on a door under two coats". Ancestry {folk}. Peaceable. Pronouns he. Manner jovial.
     State hurt "His leg is tied up in a shirt, and the shirt is red.". State bandaged "His leg is properly bandaged.".
-    Greets "'It was a very good bet,' says the woodcutter's brother, and shuts his eyes.".
+    Greets "'It was a very good bet,' he says, and shuts his eyes.".
   }
   Initially Assert suits(brother, treating).
   Rule brother_bound when at(brother, {inn}) and state(brother, hurt) { Assert state(brother, bandaged). Retract suits(brother, treating). }
   Observe meeting near woodcutter when not answered(party) "A woodcutter is pulling a door along the road by a rope. Her brother lies on it under two coats, a shirt tied round his leg. 'He went down underground for a bet,' she says. 'Something down there had hold of him.'".
   Entity brother_carried: fact "On the way into {home} you took one end of a door, and helped a woodcutter carry her brother in.".
   Entity brother_tended: fact "On the way into {home} you saw to the wound of a woodcutter's brother.".
-  Entity brother_hired: fact "On the way into {home} you had a coin of a woodcutter for helping to carry her brother.".
-  Entity brother_left: fact "On the way into {home} you left a woodcutter to pull her brother home by herself.".
+  Entity brother_hired: fact "On the way into {home} you had a coin of a woodcutter for helping carry her brother.".
+  Entity brother_left: fact "On the way into {home} you left a woodcutter to pull her brother home alone.".
   Action woodcutter_carry(actor: group, site: place) "Take an end of the door" {
     Speaker woodcutter.
     Requires able(actor) and company(actor) and at(actor, site) and at(woodcutter, site) and not answered(actor).
