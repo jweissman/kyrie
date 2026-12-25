@@ -2121,7 +2121,7 @@
       "kind": "natural",
       "description": "Shout for another of your own, who joins the fight as the next round opens.",
       "effect": "Summon kin for self.",
-      "windup": "fills its chest to shout for help",
+      "windup": "draws breath to shout for help",
       "recharge": 3,
       "source": { "kyr": true, "notes": "A call gathered as a heavy blow is, and broken as one (Summoning.calls, 25 December, OR-11142), for a band's chief. A band is answered once in a fight." }
     },
