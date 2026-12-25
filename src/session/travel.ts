@@ -214,7 +214,9 @@ export class Travel {
   }
   // Danger is someone here who could be fought and does not tolerate the company: hobs parleyed with stopped every
   // journey past them (the play-structure investigation's PT-16). Not a beast at home with no temper to meet a company
-  // with, or one only to slip away from it (temper_wary, temper_tame): the country's animals "let the company be"
+  // with, or one only to slip away from it (temper_wary, temper_tame), or one of the wild that comes on only where the
+  // company stays (temper_defensive: "will let you pass, but no nearer", which had stopped the journey it let by, a
+  // lantern-neck in open fields): the country's animals "let the company be"
   // (data/generation/wild/animals.kyrt), and a monkey, a fox, a hedgehog, a curlew and an otter had each stopped a
   // journey as "There is danger here", nothing to be done but go on (the owner's trust contracts, G).
   // Those who could be fought here: the attack rows alone, not the whole frame.
@@ -227,9 +229,10 @@ export class Travel {
     const world = campaign.world, tolerates = world.relates('tolerates');
     return !(tolerates && world.test(ModuleWriter.call('tolerates', g, campaign.playerActor!))) && !this.lets(world, g);
   }
+  private static readonly passing: ReadonlySet<string> = new Set(['temper_wary', 'temper_tame', 'temper_defensive']);
   private static lets(world: Campaign['world'], group: string): boolean {
     return world.relates('lair') && world.related('lair', group).length > 0 && world.relates('temperament')
-      && world.related('temperament', group).every(r => ['temper_wary', 'temper_tame'].includes(r.args[1]!));
+      && world.related('temperament', group).every(r => this.passing.has(r.args[1]!));
   }
   // Whether the company saw something here it had not seen before: a drover's cattle at a ford stopped one journey four
   // times, the last after the cattle had gone.

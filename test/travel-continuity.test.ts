@@ -89,11 +89,10 @@ describe('a journey travelled', () => {
     const s = await Walked.start(), c = s.campaign;
     const stone = c.module.entities.find(e => e.space && /Cloudreach/.test(e.name))!;
     const done = await Travel.go({ campaign: c, perform: (command: string) => Played.perform(s, command) }, stone.id);
-    // Whatever else the way holds (on 25 December a danger, three legs on), she does not stop it: legs come after hers.
-    const met = done.legs.findIndex(l => /pedlar/.test(l.passed ?? ''));
-    expect(met).toBeGreaterThanOrEqual(0);
-    expect(done.legs.length).toBeGreaterThan(met + 1);
-    expect(done.stopped ?? '').not.toMatch(/pedlar/);
+    const met = done.legs.find(l => /pedlar/.test(l.passed ?? ''));
+    expect(met).toBeDefined();
+    expect(done.arrived).toBe(true);
+    expect(done.stopped).toBeUndefined();
   }, 60000);
   // Open (TC row): a road is one place, and coming onto it anywhere has the map know the whole of it and the land
   // beside it: on a1 the second leg, onto the road between Lowmouth and Mistshaw at its junction, made known hexes
