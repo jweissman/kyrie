@@ -103,9 +103,8 @@ export class Battle {
           .filter(([id, who]) => who?.includes(p.creatureId) && Conditions.exact(id)).map(([id]) => Battle.holding(id));
         // Each once: one carrying it already (a fighter set upon after a fight of its own) does not carry it twice.
         // Where the place has a height, everyone in the fight may take it (the SRD's higher ground: OR-2630).
-        const fresh = [...laws, ...held].filter(l => !f.statuses.some(s => s.id === l.id));
-        const borne = p.team === 'fighters' ? ShakingOff.roused(f.statuses) : f.statuses;
-        return { ...f, statuses: [...borne, ...fresh], abilities: CombatProjection.at(f.abilities, options.ground),
+        const on = ShakingOff.borne(f, p.team), fresh = [...laws, ...held].filter(l => !on.some(s => s.id === l.id));
+        return { ...f, statuses: [...on, ...fresh], abilities: CombatProjection.at(f.abilities, options.ground),
           ...options.environment ? { environment: options.environment } : {} };
       });
       return new Battle({ id: 'encounter', combatants, abilities: options.abilities ?? Content.abilities,
@@ -442,9 +441,7 @@ export class Battle {
       }
       // A creature that loses its turn loses the blow it was winding up.
       if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
-      const lost = ShakingOff.lost(actor);
-      ShakingOff.tick(actor, this.context(actor));
-      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...lost });
+      this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...ShakingOff.tick(actor, this.context(actor)) });
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       do {
         this.cursor++;

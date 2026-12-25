@@ -194,6 +194,7 @@
         "light",
         "flame"
       ],
+      "unheld": true,
       "begins": "{target} fills a lantern and lights it.",
       "ends": "{target}'s lantern burns dry and goes out.",
       "source": {
@@ -210,6 +211,7 @@
         "light",
         "flame"
       ],
+      "unheld": true,
       "begins": "{target} lights a candle.",
       "ends": "{target}'s candle burns down to nothing.",
       "source": {
@@ -226,6 +228,7 @@
         "light",
         "flame"
       ],
+      "unheld": true,
       "begins": "{target} lights a torch.",
       "ends": "{target}'s torch gutters out.",
       "source": {
