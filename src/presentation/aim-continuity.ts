@@ -9,7 +9,7 @@ import { EntityIndex } from 'kyr-lang';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
 import { CompanyLight } from './company-light';
-import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted } from './glance-types';
+import { AimLeading, type AimLead } from './aim-lead'; import { AimAside } from './aim-aside'; import type { Promoted, Why } from './glance-types';
 import { KnownWays } from './known-ways';
 import { AimActing } from './aim-acting';
 import { AimAdvances } from './aim-advances';
@@ -205,12 +205,23 @@ export class AimContinuity {
   // leads besides the aim; said by the way into it where that is the gold, else by its place.
   private static kept(campaign: CampaignView, at: Led & { screen: Screen; guard: { room: string; keeper: string };
     gold?: Promoted; back?: Screen['exits'][number] }): { acts: Promoted[]; continuance: Continuance } {
-    const { screen, guard, gold, back } = at;
+    const { screen, guard, gold, back } = at, out = this.outPast(campaign, at);
+    if (out) { return AimAside.led([], out); }
     const acts = gold && back ? this.guarded(campaign, at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
     return { acts, continuance: { kind: 'frontier',
       said: back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.many(campaign, guard.keeper))
         : Guarded.at(campaign, { room: guard.room, here: screen.place.id }, guard.keeper), need: true } };
+  }
+  // The way toward the town by a band met there that a company would likely beat, though one of them could fall in it,
+  // before any way further in (DR-397): in the old workings of s4, the goblins seen in the drift, a mage and her
+  // friends had been led from the crossing back to the stope three times over (OR-8125). Not for one alone.
+  private static outPast(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands'>): Promoted | undefined {
+    const further = new Set<Why>(['leads', 'onward', 'deeper', 'unvisited']);
+    if (!this.nearer(at.acts).every(a => further.has(a.why))) { return undefined; }
+    const home = this.homeward(campaign, at.cands), here = home && Knowing.here(campaign);
+    const to = here && WayPast.first(campaign, here, WayPast.townly(campaign));
+    return to && Guarded.beyond(campaign, to) && !Guarded.dreaded(campaign, to) ? Promotion.wayOut(home) : undefined;
   }
   // Where the aim's place is shut to the company from here (Shut): not where the bar itself is the step, or the means.
   // The four without the way into a keeper beyond the company; where that leaves nothing, the way home, plain, out
