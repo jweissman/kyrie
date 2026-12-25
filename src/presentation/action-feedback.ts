@@ -17,7 +17,7 @@ import { FictionalTime } from '../time';
 import { type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { LitPlace } from './lit-place';
+import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { LitPlace } from './lit-place'; import { ToldConsequences } from './told-consequences';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
@@ -476,7 +476,8 @@ export class ActionFeedbackView {
         after.choices.filter(c => !old.has(c.id)).map(c => c.name) : [],
       unavailable: before.location?.id === after.location?.id ?
         before.choices.filter(c => !now.has(c.id)).map(c => c.name) : [],
-      ...this.opened(before, after, old), ...this.closed(before, after), ...AimMet.of(before, after, event),
+      ...this.opened(before, after, old), ...this.closed(before, after),
+      ...AimMet.of(before, after, () => ToldConsequences.units(campaign, event)),
       shown: before.observations.map(o => o.text), ...LitPlace.lit(before, after) };
   }
   private static closed(before: PlayerSnapshot, after: PlayerSnapshot): { closed?: string } {

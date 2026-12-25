@@ -19,6 +19,7 @@ import type { Witness } from './told-witness';
 //   own words naming it say it already;
 // - moved: the company come somewhere (at);
 // - fight-ended: a fight over, and how (its end event);
+// - aim: an aim the act met, with the place, the milestone or the module it was met by (AimsConcluded, OR-11280);
 // - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
 //   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
 //   OR-10210), by its creature;
@@ -45,6 +46,7 @@ export type ActConsequence = (
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }
   | { kind: 'moved'; to: string }
   | { kind: 'fight-ended'; outcome: string }
+  | { kind: 'aim'; aim: string; by: string }
   | { kind: 'experience' | 'mana'; who: string; name: string; amount: number; left: number }
   | { kind: 'health'; who: string; name: string; amount: number; left: number; most: number }
   | { kind: 'level-ready' | 'level'; who: string; name: string; level: number }
