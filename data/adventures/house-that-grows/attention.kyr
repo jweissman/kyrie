@@ -30,18 +30,13 @@ Module hhg "The House That Grows" {
     or (overlooks(?v, ?r) and keepsWatch(?v) and post(?v, o) and at(?v, o) and annexMouth(o)).
   Relation annexMouth(place).
   // ---- Dream-doors: they open only behind your back ----
+  // Into a room the house has in both its bodies, the door opens on whichever copy is less watched: the near one, or the
+  // far one, where the light is wrong.
   Action back_through(actor: group, way: passage, origin: place, there: place) "Close your eyes and back through {way}" {
     Description "Turn your back on the door, shut your eyes, and step back through when you hear it give. You will not see where it opens until you are there.".
     Requires able(actor) and company(actor) and at(actor, origin) and dreamDoor(way) and connects(way, origin, there) and visibleTo(way, actor)
-      and not eyesOn(origin) and not sitting(actor) and not held(there) and not copyOf(there, ?any) and mobile(actor).
-    On success { Assert at(actor, there). }
-    Result "Behind you the glass sighs. You step back through it with your eyes shut, and open them.".
-  }
-  // Into a room the house has in both its bodies: the door opens on whichever copy is less watched.
-  Action back_through_near(actor: group, way: passage, origin: place, there: place, far: place) "Close your eyes and back through {way}" {
-    Description "Turn your back on the door, shut your eyes, and step back through when you hear it give. You will not see where it opens until you are there.".
-    Requires able(actor) and company(actor) and at(actor, origin) and dreamDoor(way) and connects(way, origin, there) and visibleTo(way, actor)
-      and not eyesOn(origin) and not sitting(actor) and copyOf(there, far) and nearLess(there, far) and mobile(actor).
+      and not eyesOn(origin) and not sitting(actor) and mobile(actor)
+      and ((not held(there) and not copyOf(there, ?any)) or (copyOf(there, ?far) and nearLess(there, ?far))).
     On success { Assert at(actor, there). }
     Result "Behind you the glass sighs. You step back through it with your eyes shut, and open them.".
   }
@@ -82,10 +77,7 @@ Module hhg "The House That Grows" {
   }
   Relation seventhDreg(item).
   Discovery lamps_watch "A lit Ithren lamp, set down in a room of the house, holds that room as a watcher would, for about an hour.".
-  // An observation needs an anchor: a phenomenon that goes where a lamp goes is written once for each lamp.
-  Observe lamp_a_watching near lamp_a as revelation when lit(lamp_a) and at(lamp_a, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
-  Observe lamp_b_watching near lamp_b as revelation when lit(lamp_b) and at(lamp_b, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
-  Observe lamp_c_watching near lamp_c as revelation when lit(lamp_c) and at(lamp_c, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
+  Observe lamp_watching near ?l of ?l as revelation when lit(?l) and at(?l, ?p) "The lit lamp stands where it was set and does not waver. The room around it is very still, as a room is when someone is watching it." teaches lamps_watch.
   // ---- Sleep ----
   // A long rest cannot be seen by rules while it is going on, so sleeping here is two things: lying down, which the
   // house can see, and the night going by. Whoever lies down is not watching. Sleeping where nobody watches: on
