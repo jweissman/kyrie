@@ -983,7 +983,14 @@ Feature: Incremental computation
       planning, aim leads and continuity, legal-action grouping, then broader frame components; invalidated by
       connecting WorldReads to the structured command delta (OR-9505), never by another invalidation framework; never
       a wholesale conversion | the owner's architecture review, 24 December (asks/2026-12-17-arch-review.md)
-    Status: open (24 Dec)
+    Spec: test/small/graph-moves.test.ts
+    In: the presenter's queries on the presenter graph
+    Test: holds a search of the known ways where an act writes nothing it read, and checks it once a world
+    Status: closed (25 Dec, triage-1225): the two queries the profile chose are on the graph, each a met scenario of
+      its own on this spec (OR-9971, a thing barring a way; OR-9972, the searches of the known ways). The remainder
+      is filed, each a row of this file and open: OR-9973 (fight forecasts), OR-9974 (the aim's lead), OR-9975
+      (legal-action grouping), OR-9976 (searches somewhere new), OR-9977 (validation by the command's delta) ·
+      before: open (24 Dec)
     How: profiled on no-lead-round's a1 walk (scripts/performance/lead-steps, LEDGER=1) and the golden walk
       (frame-parts, glance-parts, kept-recomputes). Cast seating (PlayerView.present) was under 1 ms a step: not
       moved. Moved: a thing barring a way (OR-9971, aim leads and continuity), the searches of the known ways
