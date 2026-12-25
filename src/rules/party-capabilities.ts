@@ -77,7 +77,7 @@ export class PartyCapabilities {
     const up = this.up(c), skills = new Set<string>(), aids = new Set<string>(), unheld = new Set<string>();
     for (const s of c.state.conditions) {
       const condition = Conditions.of(s.id);
-      for (const id of condition?.grants ?? []) { skills.add(id); if (condition!.unheld) { unheld.add(id); } }
+      for (const id of condition?.grants ?? []) { skills.add(id); if (this.burns(condition, c)) { unheld.add(id); } }
     }
     if (!up) { return { up, skills: new Set(), aids, unheld }; }
     for (const id of [...this.taught(c), ...c.state.skills ?? [], ...Callings.of(c.classId ?? '')?.skills ?? []]) {
@@ -141,11 +141,15 @@ export class PartyCapabilities {
   private static gifts(c: Pick<Creature, 'traits'>): string[] {
     return (c.traits ?? []).flatMap(t => Traits.of(Identities.given.resolve('traits', t))?.skills ?? []);
   }
-  // A condition that brings what it grants though its holder has fallen (a conjured light).
+  // A condition that brings what it grants though its holder cannot act.
   private static unheld(id: string, c: Creature): boolean {
     return c.state.conditions.some(s => {
       const condition = Conditions.of(s.id);
-      return !!condition?.unheld && !!condition.grants?.includes(id);
+      return this.burns(condition, c) && !!condition?.grants?.includes(id);
     });
+  }
+  // A conjured light, over whoever has fallen; a torch, in the hand of one who is down and alive.
+  private static burns(condition: ReturnType<typeof Conditions.of>, c: Creature): boolean {
+    return condition?.unheld === true || condition?.unheld === 'alive' && c.state.hp > 0;
   }
 }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import world from '../../data/generation/scenes/orsino-world.json';
 import type { Battle } from '../../src/battle';
+import { ItemCatalog } from '../../src/item-catalog';
+import { PartyCapabilities } from '../../src/rules/party-capabilities';
 import { PlaySession } from '../../src/session/play-session';
 import { CombatTelling } from '../../src/ui/combat-telling';
 import { Tiny } from '../support/tiny';
@@ -58,5 +60,8 @@ describe('one the world threw down, and then a fight', () => {
     expect(alma!.statuses.map(s => s.id).sort()).toEqual(['prone', 'torchlit']);
     expect(t.world.test({ kind: 'call', name: 'capable', args: ['party', 'light'] })).toBe(true);
     expect(t.journey.latest).not.toMatch(/pitch dark/);
+    // Fallen, their torch falls with them (test/mage-play holds the conjured light's half).
+    const [one] = t.campaign.readout.creatures, fallen = { ...one!, state: { ...one!.state, hp: 0 } };
+    expect([one!, fallen].map(c => PartyCapabilities.has(ItemCatalog.canon, 'light', [c]))).toEqual([true, false]);
   });
 });
