@@ -9,7 +9,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     In: the reference game's settlement
     Test: says of the deep place under the woods only what is so there: no town over it (OR-643)
 
-  @OR-11490 @P2 @direction
+  @OR-11550 @P2 @direction
   Scenario: A place worse than the deeps warns a company away
     Wanted: On a road out of the first town, a necromancer's stronghold makes itself felt on the road. Advise four to six
       adventurers of tenth level or higher before either entrance. An unready company can turn aside safely,
@@ -19,7 +19,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Status: open (25 Dec)
     When: M22-gamma, World
 
-  @OR-11491 @P2 @requirement
+  @OR-11551 @P2 @requirement
   Scenario: Rob the king by moving his guards' pay
     Wanted: Six officers in a hall can overwhelm a seasoned company. Tip two pairs of wages into side vaults on
       successive bells and return to face two. Pull too soon and four remain. A stolen portrait draws the same
@@ -29,7 +29,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Status: open (25 Dec)
     When: M22-gamma, World
 
-  @OR-11492 @P2 @requirement
+  @OR-11552 @P2 @requirement
   Scenario: The black mouth can cost a pole, a life or the lich's silver heart
     Wanted: Dust and a broken pike give warning. A test consumes only the material put at risk. The sphere stays
       still when the company rolls the king away. Feed it the heart to end the lich's returns. Climb inside and
@@ -43,15 +43,15 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Spec: test/small/content-cycles.test.ts
     In: the Great Works on paper
     Test: gives every school and domain its own maker, law, diversion, sanctum and consequence
-    Sources: DR-422, asks/2026-12-25-great-works.md
+    Sources: DR-442, asks/2026-12-25-great-works.md
 
   Scenario: Each country gives a Great Work a full expedition on paper
     Spec: test/small/content-cycles.test.ts
     In: the Great Works on paper
     Test: holds every plan to a connected map, different trials, heavy opposition and a majority of clean caches
-    Sources: DR-422, asks/2026-12-25-great-works.md
+    Sources: DR-442, asks/2026-12-25-great-works.md
 
-  @OR-11493 @P2 @direction
+  @OR-11553 @P2 @direction
   Scenario: A wizard or cleric leaves a Great Work in the country
     Wanted: Reach a Great Work on foot, learn its maker's law, beat a garrison by it, use the country against
       the keeper and get home with a clean prize. Find the changed site on a second expedition. Thirty or more
@@ -66,27 +66,27 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Spec: test/small/mint.test.ts
     In: the Mint of the Dead
     Test: warns a novice before the alarm and lets the company draw two pairs out on successive bells
-    Sources: DR-423, asks/2026-12-25-mint-integration.md
+    Sources: DR-443, asks/2026-12-25-mint-integration.md
 
   Scenario: The Mint takes a town and sends the second company round it
     Spec: test/small/mint.test.ts
     In: the Mint of the Dead
     Test: marches by the milestone and outflanks a town already taken
-    Sources: DR-423, asks/2026-12-25-mint-integration.md
+    Sources: DR-443, asks/2026-12-25-mint-integration.md
 
   Scenario: A forged order exposes the seal but troops on the road keep marching
     Spec: test/small/mint.test.ts
     In: the Mint of the Dead
     Test: diverts the vanguard at the beacons and leaves it in the field after the seal breaks
-    Sources: DR-423, asks/2026-12-25-mint-integration.md
+    Sources: DR-443, asks/2026-12-25-mint-integration.md
 
   Scenario: Two levels lie behind the die
     Spec: test/small/mint.test.ts
     In: the Mint of the Dead
     Test: opens the nursery and then the vault by breaking the die and freeing the boy
-    Sources: DR-423, asks/2026-12-25-mint-integration.md
+    Sources: DR-443, asks/2026-12-25-mint-integration.md
 
-  @OR-11494 @P2 @direction
+  @OR-11554 @P2 @direction
   Scenario: A Great Work grows while the commander can still feed it
     Wanted: An expedition returns to its own map, emptied caches and opened doors. A shipment from a raided
       town has paid for another department and a new road into the cleared works. Stop the shipments or kill
@@ -100,46 +100,46 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Spec: test/small/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: puts the hunters beside the guard on the second turn and marks the ambush
-    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+    Sources: DR-444, asks/2026-12-25-mint-hunts.md
 
   Scenario: A broken guard changes the hunters’ tactics
     Spec: test/small/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: cuts off the retreat instead after the guard has broken
-    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+    Sources: DR-444, asks/2026-12-25-mint-hunts.md
 
   Scenario: The undercroft can be explored one pit at a time
     Spec: test/small/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: spends an hour per stair and keeps each find and its way back
-    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+    Sources: DR-444, asks/2026-12-25-mint-hunts.md
 
   Scenario: The menagerie can keep any beast
     Spec: test/small/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: deals three different pens by seed from the whole bestiary of beasts
-    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+    Sources: DR-444, asks/2026-12-25-mint-hunts.md
 
   Scenario: Greed opens every occupied pen
     Spec: test/small/mint-hunts.test.ts
     In: the Mint hunting pits
     Test: unleashes every occupied pen in one fight when the gold comes down
-    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+    Sources: DR-444, asks/2026-12-25-mint-hunts.md
 
   Scenario: A single bond can support many different houses
     Spec: test/small/mint-hexes.test.ts
     In: buried Mints
     Test: changes routes, posts, prizes and marching order even for the same creditor
-    Sources: DR-425, asks/2026-12-25-mint-hexes.md
+    Sources: DR-445, asks/2026-12-25-mint-hexes.md
 
   Scenario: A person named on the road can prevent a sortie
     Spec: test/small/mint-hexes.test.ts
     In: buried Mints
     Test: lets a named townsfolk contact bind one column before it can march
-    Sources: DR-425, asks/2026-12-25-mint-hexes.md
+    Sources: DR-445, asks/2026-12-25-mint-hexes.md
 
   Scenario: Excavating another hex leaves the first house awake
     Spec: test/small/mint-hexes.test.ts
     In: buried Mints
     Test: keeps two excavations on their own hexes with separate armies and treasure
-    Sources: DR-425, asks/2026-12-25-mint-hexes.md
+    Sources: DR-445, asks/2026-12-25-mint-hexes.md

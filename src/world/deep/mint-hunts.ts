@@ -22,8 +22,8 @@ export class MintHunts {
       - Draw.race(`${watch}:walk:${b.id}`));
     return [
       ...DeepRooms.section('mint_below', {}),
-      ...key.pens.flatMap(({ id, name, prize }, i) => DeepRooms.section('mint_pen', {
-        id: `mint_cage_${id}`, name, x: String(i), prize, item: DeepRooms.called(prize),
+      ...key.pens.flatMap(({ id, name, prize }) => DeepRooms.section('mint_pen', {
+        id: `mint_cage_${id}`, name, prize, item: DeepRooms.called(prize),
         ...this.pack(cages.get(id)!)
       })),
       ...order.flatMap((h, i) => this.hunt(h, watch, i + 1))

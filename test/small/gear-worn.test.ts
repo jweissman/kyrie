@@ -52,9 +52,9 @@ describe('a ring against the dragon', () => {
     const lines = DeepBelow.lines(p, layout, key).filter(s => s.includes(`${k.id}_ward`));
     const { sign, item } = k.warden.precaution!;
     const t = await Tiny.start(`
-      Place ${entry} "the fissure" is room at 0, 0 outdoors.
-      Place ${pool} "the pool" is room at 1, 0 outdoors.
-      Place den "the den" is room at 2, 0 outdoors.
+      Place ${entry} "the fissure" is room outdoors.
+      Place ${pool} "the pool" is room outdoors.
+      Place den "the den" is room outdoors.
       Passage path "a wet crawl" is passage between ${entry} and ${pool}.
       Company party "You" of 1 at ${entry}.
       Person ${k.id} "the wyrm" at den { Role "a wyrm". Species dragon. Lair den. }

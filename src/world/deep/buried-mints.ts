@@ -29,8 +29,7 @@ export class BuriedMints {
     const filled = { country: land, tract: here, party: 'party', town_green: `${home}_green`,
       town_merchant: `${home}_merchant`, town_priest: `${home}_priest`, town_innkeeper: `${home}_innkeeper`,
       refuge, seller: other ? `${other}_merchant` : `${home}_traveller` };
-    const lines = ModuleSource.written(() => MintSite.buried(plan, Terrain.x(chart, cell), Terrain.y(chart, cell),
-      names.get(other ?? refuge)!.name));
+    const lines = ModuleSource.written(() => MintSite.buried(plan, names.get(other ?? refuge)!.name));
     const files = RegionWriter.site(id, plan.house, Object.keys(filled), lines);
     await campaign.install({ id, bundle: `${id}/module.json`, filled, anchor: { land, place: `${id}__mint`, cell } },
       new OverlayBundleSource(base, files));

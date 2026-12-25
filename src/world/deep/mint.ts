@@ -29,9 +29,9 @@ export class MintSite {
       target: other ? `${other.id}_green` : `${home.id}_taproom` };
     return this.write(MintPlans.draw(seed, home, false), town);
   }
-  static buried(plan: MintPlan, x: number, y: number, other: string) {
+  static buried(plan: MintPlan, other: string) {
     return [...this.section('imports', {}), ...this.write(plan, {
-      t: 'town', x: String(x), y: String(y), other, dealer: 'seller', target: 'refuge' })];
+      t: 'town', other, dealer: 'seller', target: 'refuge' })];
   }
   private static write(plan: MintPlan, place: Record<string, string>): string[] {
     const { buried, early, bond, words, seed } = plan;
@@ -51,12 +51,11 @@ export class MintSite {
   private static room(r: Room, plan: MintPlan) {
     const id = `mint_${r.id}`, { name, seen, after, fight } = r;
     const floor = data.starts.filter(n => r.id >= n).length - 1;
-    const pos = r.id - data.starts[floor]!;
     const trap = data.traps[Draw.index(`${plan.seed}:trap:${id}`, data.traps.length)]!;
     const dice = r.id === 6 ? '20d6' : r.id < 3 ? '1d6' : floor === 0 ? '4d6' : '6d6';
     return [
       ...this.section('room', { id, name, seen, after, dice, energy: trap.energy,
-        floor: String(floor), x: String(pos % 4), y: String(Math.floor(pos / 4)) }),
+        floor: String(floor) }),
       ...r.answers.flatMap((act, i) => this.section(i === r.safe ? 'answer' : 'mistake',
         { id, n: String(i), act, after, hurt: r.id === 6 ? data.mouth : trap.hurt })),
       ...fight ? this.section('fight', { id, label: fight.label, role: fight.label,

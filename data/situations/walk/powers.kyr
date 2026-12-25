@@ -134,46 +134,46 @@ Module walk "The Walk of the Milestones" {
   Rule interdict_c heard at green_c when flashpoint(f_c) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted(walk_c) and not interdict(walk_c) and not decided(walk) says "{shrine_barred}" { Assert interdict(walk_c). Assert state(shrine_door_c, chained). }
   Rule interdict_d heard at green_d when flashpoint(f_d) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted(walk_d) and not interdict(walk_d) and not decided(walk) says "{shrine_barred}" { Assert interdict(walk_d). Assert state(shrine_door_d, chained). }
   // What the Walk has done for trade, as those who keep a shop or an inn say it: six answers for the four towns' eight.
-  Entity trade_bread: fact "'My friend, I have never sold so much bread in a week. I laid in six sacks on the strength of a rumour and the rumour was kind. If the Walk walks to the Last Day I shall be a rich man and I shall be very sorry for the world.' A look of pure delight. 'You will have a loaf? On the house? No. Four crowns. But a warm one.'".
-  Entity trade_pilgrims: fact "in the voice of a man to whom a thing has been done. 'Forty. On the straw. No beer, they say. No beer! And my regulars have gone to the ale-house in the next street, who have never forgiven me, and I do not suppose they will. There is a great deal of singing.' He wipes the bar. 'They are very clean. I will say that. It is the only thing I will say.'".
-  Entity trade_miracle: fact "without irony, and counts coins into a jar. 'I do not say it is a holy one. I say that for the first time in my life the whole street comes in to buy rope.' He lowers his voice. 'I should like to know who is paying for the bread, because I think I should like to thank him. Or send him a bill.'".
-  Entity trade_chalk: fact "'for those who sell chalk.' The bar gets a long wipe. 'They eat at my table and say a prayer to the road and leave a penny in the jar and it is the wrong sort of penny. I had a quiet house. I had a very quiet house, and I liked it.' He looks at the door. 'Do not let it get about that I said it.'".
-  Entity trade_cheese: fact "'I have been selling the same cheese since the spring thaw. Yesterday a woman bought the cheese because it had been near the Walk.' A pause. 'I have raised the price of cheese. I am not proud. I am only very, very fed.'".
-  Entity trade_grateful: fact "'The priest has said so, and the bailiff. Everyone has a view and nobody has a loaf. I have sold out of everything I stock and the carter cannot get through for staves.' A dry laugh. 'If the Walk wants a miracle, I should be glad of a cart.'".
-  Topic merchant_walk_a_p with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "'Bread?' says {merchant_a}. {trade_bread}". }
-  Topic merchant_walk_a_r with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "'Pilgrims in the yard,' says {merchant_a}, {trade_pilgrims}". }
-  Topic inn_walk_a_p with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "'It is a miracle,' says {innkeeper_a}, {trade_miracle}". }
-  Topic inn_walk_a_r with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "'It is all very well,' says {innkeeper_a}, {trade_chalk}". }
+  Entity trade_bread: fact "‘I bought six sacks on a rumour and sold the lot. A warm loaf, then? Four crowns.’".
+  Entity trade_pilgrims: fact "‘Forty pilgrims on my straw, none drinking, all singing. They’ve sung my regulars clean out of here.’".
+  Entity trade_miracle: fact "‘It’s a miracle. The whole street’s buying rope. Tell me who pays for the bread so I can thank him or send a bill.’".
+  Entity trade_chalk: fact "‘Fine for the chalk sellers. They eat, pray to the road and leave the wrong sort of penny. I liked it quiet.’".
+  Entity trade_cheese: fact "‘That cheese sat here since thaw. A woman bought it yesterday for being near the Walk. I’ve raised my prices.’".
+  Entity trade_grateful: fact "‘Sold out, and the carter can’t get through for staves. A cart would do me for a miracle.’".
+  Topic merchant_walk_a_p with merchant_a "Ask {merchant_a} about pilgrim trade" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "{trade_bread}". }
+  Topic merchant_walk_a_r with merchant_a "Ask {merchant_a} about pilgrim trade" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "{trade_pilgrims}". }
+  Topic inn_walk_a_p with innkeeper_a "Ask {innkeeper_a} about pilgrim custom" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "{trade_miracle}". }
+  Topic inn_walk_a_r with innkeeper_a "Ask {innkeeper_a} about pilgrim custom" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "{trade_chalk}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_a(group).
   Rule laid_in_a_m when host(walk_a) >= 2 and stance(walk_a, s_profit) and laid_a(walk) == 0 { Set laid_a(walk) to 1. Increase quantity(merchant_a, rations) by 6. }
   Rule laid_in_a_i when host(walk_a) >= 2 and stance(walk_a, s_resent) and laid_a(walk) == 0 { Set laid_a(walk) to 1. Increase quantity(innkeeper_a, rations) by 6. }
   Rule eaten_a_m when host(walk_a) >= 3 and stance(walk_a, s_resent) and day(clock) > fed_a(walk) and not decided(walk) { Set fed_a(walk) to day(clock). Set quantity(merchant_a, rations) to 0. }
   Rule eaten_a_i when host(walk_a) >= 3 and stance(walk_a, s_profit) and day(clock) > fed_a(walk) and not decided(walk) { Set fed_a(walk) to day(clock). Set quantity(innkeeper_a, rations) to 0. }
-  Topic merchant_walk_b_p with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "'It is a miracle,' says {merchant_b}, {trade_miracle}". }
-  Topic merchant_walk_b_r with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "'It is all very well,' says {merchant_b}, {trade_chalk}". }
-  Topic inn_walk_b_p with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "'Trade?' says {innkeeper_b}. {trade_cheese}". }
-  Topic inn_walk_b_r with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "'I am to be grateful,' says {innkeeper_b}. {trade_grateful}". }
+  Topic merchant_walk_b_p with merchant_b "Ask {merchant_b} about pilgrim trade" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "{trade_miracle}". }
+  Topic merchant_walk_b_r with merchant_b "Ask {merchant_b} about pilgrim trade" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "{trade_chalk}". }
+  Topic inn_walk_b_p with innkeeper_b "Ask {innkeeper_b} about pilgrim custom" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "{trade_cheese}". }
+  Topic inn_walk_b_r with innkeeper_b "Ask {innkeeper_b} about pilgrim custom" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "{trade_grateful}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_b(group).
   Rule laid_in_b_m when host(walk_b) >= 2 and stance(walk_b, s_profit) and laid_b(walk) == 0 { Set laid_b(walk) to 1. Increase quantity(merchant_b, rations) by 6. }
   Rule laid_in_b_i when host(walk_b) >= 2 and stance(walk_b, s_resent) and laid_b(walk) == 0 { Set laid_b(walk) to 1. Increase quantity(innkeeper_b, rations) by 6. }
   Rule eaten_b_m when host(walk_b) >= 3 and stance(walk_b, s_resent) and day(clock) > fed_b(walk) and not decided(walk) { Set fed_b(walk) to day(clock). Set quantity(merchant_b, rations) to 0. }
   Rule eaten_b_i when host(walk_b) >= 3 and stance(walk_b, s_profit) and day(clock) > fed_b(walk) and not decided(walk) { Set fed_b(walk) to day(clock). Set quantity(innkeeper_b, rations) to 0. }
-  Topic merchant_walk_c_p with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "'Trade?' says {merchant_c}. {trade_cheese}". }
-  Topic merchant_walk_c_r with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "'I am to be grateful,' says {merchant_c}. {trade_grateful}". }
-  Topic inn_walk_c_p with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "'Bread?' says {innkeeper_c}. {trade_bread}". }
-  Topic inn_walk_c_r with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "'Pilgrims in the yard,' says {innkeeper_c}, {trade_pilgrims}". }
+  Topic merchant_walk_c_p with merchant_c "Ask {merchant_c} about pilgrim trade" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "{trade_cheese}". }
+  Topic merchant_walk_c_r with merchant_c "Ask {merchant_c} about pilgrim trade" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "{trade_grateful}". }
+  Topic inn_walk_c_p with innkeeper_c "Ask {innkeeper_c} about pilgrim custom" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "{trade_bread}". }
+  Topic inn_walk_c_r with innkeeper_c "Ask {innkeeper_c} about pilgrim custom" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "{trade_pilgrims}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_c(group).
   Rule laid_in_c_m when host(walk_c) >= 2 and stance(walk_c, s_profit) and laid_c(walk) == 0 { Set laid_c(walk) to 1. Increase quantity(merchant_c, rations) by 6. }
   Rule laid_in_c_i when host(walk_c) >= 2 and stance(walk_c, s_resent) and laid_c(walk) == 0 { Set laid_c(walk) to 1. Increase quantity(innkeeper_c, rations) by 6. }
   Rule eaten_c_m when host(walk_c) >= 3 and stance(walk_c, s_resent) and day(clock) > fed_c(walk) and not decided(walk) { Set fed_c(walk) to day(clock). Set quantity(merchant_c, rations) to 0. }
   Rule eaten_c_i when host(walk_c) >= 3 and stance(walk_c, s_profit) and day(clock) > fed_c(walk) and not decided(walk) { Set fed_c(walk) to day(clock). Set quantity(innkeeper_c, rations) to 0. }
-  Topic merchant_walk_d_p with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "'Bread?' says {merchant_d}. {trade_bread}". }
-  Topic merchant_walk_d_r with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "'Pilgrims in the yard,' says {merchant_d}, {trade_pilgrims}". }
-  Topic inn_walk_d_p with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "'It is a miracle,' says {innkeeper_d}, {trade_miracle}". }
-  Topic inn_walk_d_r with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "'It is all very well,' says {innkeeper_d}, {trade_chalk}". }
+  Topic merchant_walk_d_p with merchant_d "Ask {merchant_d} about pilgrim trade" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "{trade_bread}". }
+  Topic merchant_walk_d_r with merchant_d "Ask {merchant_d} about pilgrim trade" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "{trade_pilgrims}". }
+  Topic inn_walk_d_p with innkeeper_d "Ask {innkeeper_d} about pilgrim custom" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "{trade_miracle}". }
+  Topic inn_walk_d_r with innkeeper_d "Ask {innkeeper_d} about pilgrim custom" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "{trade_chalk}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_d(group).
   Rule laid_in_d_m when host(walk_d) >= 2 and stance(walk_d, s_profit) and laid_d(walk) == 0 { Set laid_d(walk) to 1. Increase quantity(merchant_d, rations) by 6. }
