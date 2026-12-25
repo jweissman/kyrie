@@ -76,12 +76,29 @@ Orra takes the home green first. If the players light the beacons or an earlier 
 the green, the next column takes the shortest road to a neighbouring settlement. In a one-town region the inn is the fallback.
 A column takes ten gold from a trader with that much left. Rout or kill the occupiers and the money
 returns to its owner, who remembers the help. Taking Orra out of command or disabling her bell or her
-seal stops fresh departures. Soldiers on the road still obey their last orders.
+seal stops fresh departures. Soldiers on the road still obey their last orders unless the forgers turn them.
 
 To stop her without storming the press, open the drain under the loft’s running water. Read the reflection
 in the tide ledger (9). Reach the saints’ lungs (19) through the foundry, work the left pedal and forge
 an order. The widows go to defend Orra at the press. Go through the orchard (27) instead. The headstone
 between the wheel ruts opens a back way to the die. Pull the plate with tongs.
+
+### The false pay office
+
+Drain the stair in the sorting loft. Below it a forger has cut a die deep enough for one strike.
+Wait for a company to march. Strike its wages and the whole column follows the coins into the
+West Vault. Any hounds there fight beside it. Watch through the loft spyhole before going in.
+If the soldiers had taken a town, the merchant gets the levy back. A second column can still
+take the town. You can also strike 300 gold for yourself and lose the chance to recall anyone.
+
+The brass bailiff hangs over the press. Follow the line of dust from his green eye.
+Working the press drops him into the room. At twelfth level his Disintegrate ray deals 24d6
+on a ranged touch. A Fortitude save cuts that to 5d6.
+
+* A climber’s harness from the thieves’ cut holds his heels clear of the trip bar.
+* Shatter or another sonic spell breaks the bar. The glass wand alongside it goes too.
+* Leave the glass intact and the drawer yields a wand of Ice Storm with two charges.
+  Try it on the ranks now counting their wages in the vault.
 
 ## The years below the die
 

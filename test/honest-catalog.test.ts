@@ -46,28 +46,14 @@ describe('a field nothing reads', () => {
   });
 });
 
-// An ability whose record has nothing Kyr can execute is reference only: in the catalog (the Encyclopedia says what
-// it is), never learned, prepared, granted or offered. Minor Image and Goodberry are two of the seven (Plane Shift left
-// them for the travel effect: GT-02; Chain Lightning for the chain, srd-proving-cases.md case 15; Electric Arc, Shock
-// Pulse and Static Shock for the same chain, Orsino's cascade read as it, wiring-1203).
-describe('a reference-only ability', () => {
-  const referenceOnly = Object.keys(Canon.abilities).filter(id => CanonRuntime.referenceOnly(id)).sort();
-  it('is every ability with no effect but the moves the rules resolve themselves', () => {
-    // Zephyrwild plays since its caster and allies are read as the whole company (OR-9873).
-    expect(referenceOnly).toEqual(['create_poison', 'goodberry', 'image', 'minor_image']);
-    expect(CanonRuntime.referenceOnly('wait')).toBe(false);
-  });
-  it('is not offered in a fight, learned, granted or prepared', () => {
-    const ids = new Set(Content.abilities.map(a => a.id));
-    for (const id of referenceOnly) {
-      expect([id, ids.has(id), Creation.executable(id)]).toEqual([id, false, false]);
-      const spell = Canon.abilities[id]!.spell;
-      if (spell) { expect(Creation.spellbook(spell.tradition, spell.level)).not.toContain(id); }
-    }
-    const taught = new Content('reference-only').createCreature(ItemCatalog.canon, 'm', { raceId: 'human', classId: 'mage',
+describe('the last Orsino spells', () => {
+  it('leaves no inert abilities or unplayable spells in the merged catalog', () => {
+    expect(Object.keys(Canon.abilities).filter(id => CanonRuntime.referenceOnly(id))).toEqual([]);
+    const spells = Object.keys(Canon.abilities).filter(id => Canon.abilities[id]!.spell);
+    expect(spells.filter(id => !Creation.executable(id))).toEqual([]);
+    const taught = new Content('the school').createCreature(ItemCatalog.canon, 'm', { raceId: 'human', classId: 'mage',
       abilities: ['minor_image', 'goodberry'] });
-    expect(taught.base.abilities).not.toContain('minor_image');
-    expect(taught.base.abilities).not.toContain('goodberry');
+    expect(taught.base.abilities).toEqual(expect.arrayContaining(['minor_image', 'goodberry']));
   });
 });
 
@@ -80,7 +66,8 @@ describe('the ratchet', () => {
   it('has no playable ability that does nothing', () => {
     expect(Content.abilities.filter(a => !a.effects.length && a.id !== 'wait' && !a.world).map(a => a.id)).toEqual([]);
     // And each of those is invoked by an act of the shared rules (data/rules/minds.kyr's read_feeling for Empathy).
-    expect(Content.abilities.filter(a => a.world).map(a => a.id)).toEqual(['empathy']);
+    expect(Content.abilities.filter(a => a.world).map(a => a.id).sort())
+      .toEqual(['create_poison', 'detect_thoughts_divine', 'empathy', 'goodberry', 'mind_reading']);
   });
   it('has no more unsupported mechanics than it had', () => {
     const families = [Canon.abilities, Canon.conditions, Canon.traits, Canon.items] as Record<string,

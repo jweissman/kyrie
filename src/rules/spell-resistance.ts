@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { Effecting } from './effecting';
 import type { EffectContext } from '../effect-context';
 import { FighterBody } from './fighter-body';
@@ -10,9 +11,16 @@ import type { Fighter } from '../model';
 // that one wholly untouched by the spell, every effect of it; one that succeeds lets it fall as written. A creature
 // with none is never checked. It is told as the caster's own try ("Eda's spell fails against the balor").
 export class SpellResistance {
-  // What a creature resists spells by: the best of its kind's (and what varies it) spell resistance, or none.
+  // What a creature resists spells by: the best of the creature's own resistance and its wards.
   static of(fighter: Fighter): number {
-    return Math.max(0, ...FighterBody.defenses(fighter).map(d => (d.kind === 'spellResistance' ? d.amount : 0)));
+    let best = 0;
+    for (const d of FighterBody.defenses(fighter)) {
+      if (d.kind === 'spellResistance') { best = Math.max(best, d.amount); }
+    }
+    for (const held of fighter.statuses) {
+      if (held.amount && Conditions.of(held.id)?.spellResistance) { best = Math.max(best, held.amount); }
+    }
+    return best;
   }
   // Whether a spell that allows spell resistance gets past this one's: rolled once a casting for each creature.
   static overcomes(target: Fighter, context: EffectContext): boolean {

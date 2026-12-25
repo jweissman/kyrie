@@ -19,6 +19,12 @@ describe('the sheet census', () => {
     expect(now.dead).toBeLessThanOrEqual(held.dead);
     expect(now.unread).toBeLessThanOrEqual(held.unread);
   });
+  it('shows lost actions and lost spellcasting on the sheet', () => {
+    const hidden = census.hidden.filter(h => h.readings.some(r => ['mod:noActions', 'mod:noSpellcasting'].includes(r)));
+    expect(hidden).toEqual([]);
+    const changed = SheetCensus.vary(SheetCensus.subject(), { kind: 'condition', id: 'sheep_form' });
+    expect(SheetCensus.rows(changed)['fighting:Restrictions']).toBe('cannot act, cannot cast spells');
+  });
   it('shows on the sheet a perk\'s initiative, a save of one kind, a blow\'s bonus and the armour class itself', () => {
     const hidden = new Map(census.hidden.map(h => [h.input, h.readings]));
     for (const input of ['perk tactician', 'perk far_seeing', 'perk single_mind', 'quality dexterity']) {

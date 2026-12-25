@@ -333,7 +333,7 @@ describe('SRD alignment and signature spells', () => {
   });
   it('pins signature Meteor Swarm impacts across distinct seeded enemies', () => {
     const spell = Content.abilities.find(ability => ability.id === 'meteor_swarm')!;
-    expect(spell.spell).toEqual({ subschool: 'fire', tradition: 'arcane', level: 9, school: 'evocation' });
+    expect(spell.spell).toEqual({ subschool: 'fire', tradition: 'arcane', level: 9, school: 'evocation', resistance: true });
     expect(spell.effects.map(effect => effect.kind === 'damage' ? {
       amount: effect.amount, damageType: effect.damageType, target: effect.target,
       count: effect.count,

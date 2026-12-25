@@ -8,7 +8,7 @@ export type Printed = { sentence: string } | { lacks: string };
 
 export class EffectSentences {
   // The modifiers the grammar has no word for, each named as the census counts it.
-  private static readonly modifiers = ['count', 'hitDice', 'targetHitDice', 'targetWithoutStatus', 'chain', 'touch', 'triggers'] as const;
+  private static readonly modifiers = ['count', 'hitDice', 'targetHitDice', 'targetHp', 'targetWithoutStatus', 'chain', 'touch', 'triggers'] as const;
   private static readonly targets = new Set(['dead ally', 'random enemy', 'enemies', 'allies', 'party', 'enemy', 'ally',
     'self', 'all', 'it', 'here']);
 
@@ -54,7 +54,7 @@ export class EffectSentences {
   private static action(e: Effect): Printed {
     const a = (x: Amount) => this.amount(x);
     switch (e.kind) {
-      case 'damage': return { sentence: `Deal ${a(e.amount)} ${e.damageType} damage to ${e.target}` };
+      case 'damage': return e.survive ? { lacks: 'damage.survive' } : { sentence: `Deal ${a(e.amount)} ${e.damageType} damage to ${e.target}` };
       case 'heal': return { sentence: `Heal ${a(e.amount)} health to ${e.target}` };
       case 'defend': return { sentence: 'Defend' };
       case 'flee': return e.certain ? { lacks: 'flee.certain' } : { sentence: 'Flee' };

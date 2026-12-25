@@ -63,7 +63,7 @@ export class MechanicsText {
     const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const complex = ability.spell?.sustain || ability.effects.some(e => e.kind === 'kill' && e.survive);
+    const complex = ability.spell?.sustain || ability.effects.some(e => 'survive' in e && e.survive);
     const summary = complex && ability.description ? ability.description : text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }
@@ -142,6 +142,7 @@ export class MechanicsText {
       e.targetTrait ? `only ${e.targetTrait} creatures` : '', e.targetWithoutTrait ? `except ${e.targetWithoutTrait} creatures` : '',
       e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
+      e.targetHp ? `only at ${e.targetHp.min ?? 1} to ${e.targetHp.max ?? 'any number of'} hit points` : '',
       e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
         ? `${e.targetHitDice.min} to ${e.targetHitDice.max}` : e.targetHitDice.max
           ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',

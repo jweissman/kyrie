@@ -36,7 +36,7 @@ const country = async () => {
     Company party "You" of 1 at t0.
     Action mint_day "Wait one day" at t0 { Time 1440 minutes. }
     ${ModuleSource.text(MintSite.sounding()).join('\n')}
-    Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon'],
+    Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements'],
     chart: { width: 3, height: 1, cover: ',h.', rivers: [], roads: {}, parts: {}, places: { s1: 0, s2: 2, t0: 0, t1: 1 } } });
   t.session.extend(new Frontier('larch', NodeBundleSource.shared));
   return t;

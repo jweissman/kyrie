@@ -50,8 +50,7 @@ describe('the families of spells', () => {
     expect(broken(m => { m.cures!.summit = 'cure'; })).toEqual(['cures: its last rung is not its summit']);
     expect(broken(m => { m.sound!.rungs[0]!.srd35 = 'spell:bellow'; })).toEqual(['sound: spell:bellow is not in the SRD\'s spells']);
     expect(broken(m => { m.oneiromancy!.also!.push({ kind: 'perk', id: 'no_such_perk' }); })).toEqual(['oneiromancy: no perk no_such_perk']);
-    // A spell Kyr cannot run is no rung: Mind Reading, which the foresight ladder leaves a gap for.
-    expect(broken(m => { m.foresight!.rungs[4] = { level: 3, spell: 'mind_reading' }; }))
-      .toEqual(['foresight: mind_reading is no playable spell of the catalog']);
+    expect(broken(m => { m.foresight!.rungs[4]!.level = 3; }))
+      .toEqual(['foresight: mind_reading is of level 2, not 3']);
   });
 });

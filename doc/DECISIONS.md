@@ -2466,6 +2466,18 @@ Keep a subschool on each spell, using the SRD heading where given. A subject can
 Build each course out from a signature spell, with a playable lesson from cantrip to ninth level.
 Source: asks/2026-12-25-minor-schools.md. Adds to: DR-452. Capability: I-play/spellcasting.feature.
 
+### DR-454 · Shared spell lists · 2026-12-25 · active
+
+Fill the thinner lists first from Orsino and the SRD. Share a spell's effects across lists and keep the
+level of each list. Record the borrowed list and leave differences in resolution visible until play proves them.
+Source: asks/2026-12-25-spell-migrations.md. Adds to: DR-453. Capability: I-play/spellcasting.feature.
+
+### DR-455 · The false pay office · 2026-12-25 · active
+
+Let a company exploit the Mint’s law of wages once. Recalling a column relieves a town and adds the same
+soldiers to a vault. Let equipment, a spell or a fight decide the price of using the press.
+Source: asks/2026-12-25-false-pay.md. Adds to: DR-446. Capability: II-world/deep-sites.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

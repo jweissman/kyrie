@@ -51,7 +51,8 @@ export class SpellLines {
     weakened: 'weakness', fatigued: 'weariness', slow: 'slowness', polymorphed: 'a changed shape' };
   private static readonly numbers = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
   static of(spell: ArenaAbility, whole = false): string {
-    if (spell.description && (spell.spell?.sustain || spell.effects.some(e => e.kind === 'kill' && e.survive))) {
+    if (spell.description && (spell.world || spell.spell?.sustain
+      || spell.effects.some(e => e.targetHp || ('survive' in e && e.survive)))) {
       return spell.description.replace(/[.]$/, '');
     }
     const harms: Effect[] = spell.effects.filter(e => e.kind === 'damage' || e.kind === 'drain');

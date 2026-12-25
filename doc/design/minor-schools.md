@@ -1,6 +1,6 @@
 # Minor schools
 
-An Illuminationist starts with a choice of lights. Dancing Lights draws every eye. Flare takes the
+An Illuminationist starts with a choice of lights. Dancing Lights follows a friend for a minute. Flare takes the
 edge off a sentry's aim. The first hard choice comes when a friend needs a light and the enemy needs blinding.
 
 A mage takes **Minor schools…** on the page of arts. Reading the courses leaves the old choice in place.

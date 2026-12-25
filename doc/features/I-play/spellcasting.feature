@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A teacher borrows a spell at the level of the teacher's list
+    Spec: test/spell-lists.test.ts
+    In: the same spell on different lists
+    Test: uses each list’s level and keeps the spell’s effects and subschool
+
+  Scenario: A reader can discover a secret through a conversation
+    Spec: test/spell-lists.test.ts
+    In: the same spell on different lists
+    Test: lets either reader uncover a concealed fact once and spends the slot
+
+  Scenario: A word of power takes hold according to the victim's wounds
+    Spec: test/spell-studies.test.ts
+    In: the remaining Orsino spells and SRD words
+    Test: uses current hit points to pick exactly one band of each power word, with no save
+
   Scenario: A mage can study one subject across schools from the first day
     Spec: test/minor-schools.test.ts
     In: minor schools

@@ -22,9 +22,9 @@ class Taught {
         party: [{ name: 'Ama', raceId: 'human', classId }] }) });
     return PlaySession.start(source.resolve('tc.campaign.json'), 'tc', source);
   }
-  static knows(s: PlaySession): boolean {
+  static knows(s: PlaySession, spell = 'drench'): boolean {
     const c = s.campaign.readout.creatures[0]!;
-    return [...c.base.abilities, ...c.state.learnedAbilities].includes('drench');
+    return [...c.base.abilities, ...c.state.learnedAbilities].includes(spell);
   }
   static async read(s: PlaySession) {
     return Played.leg(s, PlayerView.choices(s.campaign).find(c => /drowned book/.test(c.choice.name))!.choice.id);
@@ -46,9 +46,10 @@ describe('a module teaching a spell', () => {
     await Taught.read(s);
     expect(Taught.knows(s)).toBe(false);
   }, 60000);
-  // One of Orsino's spells that Kyr cannot run is refused with why (BOF-05: it had been an invalid argument, no more).
-  it('refuses a spell Kyr cannot run, and says why', async () => {
-    await expect(Taught.start('mage', 'minor_image')).rejects.toThrow(/Minor Image is Orsino's, and Kyr cannot run it/);
+  it('can teach the migrated Minor Image', async () => {
+    const s = await Taught.start('mage', 'minor_image');
+    await Taught.read(s);
+    expect(Taught.knows(s, 'minor_image')).toBe(true);
   }, 60000);
 });
 

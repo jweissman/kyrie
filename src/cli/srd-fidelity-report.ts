@@ -54,7 +54,7 @@ export class SrdFidelityReport {
       'play identity. A grade passes when none of its measured fields differs; it is not full SRD fidelity. Play',
       'identity means the concordance names a focused test; for creatures, the special-attacks field also passes.',
       'Spell levels compare arcane to Sor/Wiz and divine to Clr; a missing list is a mismatch, not a level borrowed',
-      'from another class or domain. Other classes and domains are not assessed by this comparison.',
+      'from another class or domain. Each borrowed spell also names its source list and level in the SRD column.',
       '', `In six generated countries' dens (${e.countries.join(', ')}), ${pct(h.met[1], h.met[2])} of meetings are with a`,
       `kind that has an SRD counterpart and ${pct(h.met[0], h.met[2])} with one passing these fields (${h.met[2]} groups).`, '',
       ...this.fieldCounts(), '', '## Creatures, most met first', '',
@@ -87,7 +87,8 @@ export class SrdFidelityReport {
       : c.verdict === 'converted' ? `≈ ${c.ours}` : v;
   }
   private static spellLine(r: SpellRow): string {
-    return `| ${r.id} | ${r.srd} | ${this.grades(r.grades)} | ${spellFields.map(f => this.cell(r[f])).join(' | ')} |`;
+    const list = SpellFidelity.lists[r.id], source = list ? ` (${list} ${SpellFidelity.spells[r.srd]!.levels[list]})` : '';
+    return `| ${r.id} | ${r.srd}${source} | ${this.grades(r.grades)} | ${spellFields.map(f => this.cell(r[f])).join(' | ')} |`;
   }
   static rowsOf(): CreatureRow[] { return CreatureFidelity.rows(); }
 }

@@ -7,7 +7,7 @@ import { Beside } from '../../src/campaign/beside';
 // The generated site and both greens on just the rules the road and the undercroft use.
 const home = { id: 'town', name: 'Larch' }, other = { id: 'ford', name: 'Ford' };
 export const body = ModuleSource.text(MintSite.lines(home, other)).join('\n');
-export const start = (at = 'town_green', extra = '', site = body) => Tiny.start(`
+export const start = (at = 'town_green', extra = '', site = body, mage = false) => Tiny.start(`
   Place town "Larch" is settlement.
   Place town_green "the green" is room within town outdoors.
   Place ford_green "Ford" is room outdoors.
@@ -19,8 +19,8 @@ export const start = (at = 'town_green', extra = '', site = body) => Tiny.start(
   Company party "You" of 1 at ${at}.
   ${site}
   ${extra}
-  Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon'],
-  party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
+  Goal false.`, { horizon: ['belongings', 'inhabitants', 'probing', 'exploring', 'canon', 'elements'],
+  party: [{ name: 'Ilse', raceId: 'human', classId: mage ? 'mage' : 'warrior', level: mage ? 5 : 1 }] });
 export const at = (t: Tiny, id: string) => t.world.one('at', `t__mint_${id}`);
 export const foes = (t: Tiny, band = '3_guard') => Beside.foes(t.world, t.campaign.readout, `t__mint_${band}`);
 export const offered = (t: Tiny, name: string) => t.journey.choices().find(c => c.command?.startsWith(name))?.command;

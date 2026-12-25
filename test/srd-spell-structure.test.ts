@@ -20,13 +20,7 @@ describe('the spells\' structure, as the SRD has it', () => {
     expect(rows.filter(row => row.school.verdict !== 'exact').map(row => row.id)).toEqual([]);
     expect(rows.filter(row => row.level.verdict !== 'exact' && !row.level.theirs.startsWith('not on '))
       .map(row => row.id)).toEqual([]);
-    const borrowed: Record<string, string> = {
-      augury: 'Clr', barkskin: 'Plant', cloudkill: 'Sor/Wiz', confuse: 'Brd', death: 'War', domination: 'Sor/Wiz',
-      earthquake: 'Earth', entangle: 'Plant', fire_storm: 'Clr', glyph_of_warding: 'Clr', goodberry: 'Drd',
-      horrid_wilting_ocean: 'Water', hold_animal: 'Animal', holy_wrath: 'Good', life_drain: 'Sor/Wiz', nightmare: 'Sor/Wiz',
-      silence: 'Clr', spike_growth: 'Drd', stoneskin: 'Sor/Wiz', sunburst: 'Sun', wail_of_the_banshee_death: 'Death',
-      hold_monster_law: 'Law',
-    };
+    const borrowed = SpellFidelity.lists;
     const adaptations = rows.filter(row => row.level.theirs.startsWith('not on '));
     expect(adaptations.map(r => r.id).sort()).toEqual(Object.keys(borrowed).sort());
     for (const row of adaptations) {

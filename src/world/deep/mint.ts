@@ -40,7 +40,7 @@ export class MintSite {
       post: columns.find(c => c.id === `mint_${bond.column}`)!.base,
       first: columns[early ? 1 : 0]!.band, second: columns[early ? 0 : 1]!.band };
     return [
-      ...[buried ? 'buried' : 'town', 'awake', 'bond', 'wages', 'command', 'tactics'].flatMap(k => this.section(k, town)),
+      ...[buried ? 'buried' : 'town', 'awake', 'bond', 'wages', 'command', 'tactics', 'assay'].flatMap(k => this.section(k, town)),
       ...columns.flatMap(c => this.section('column', { ...town, ...c })),
       ...data.levels.flatMap((title, i) => this.section('level', { n: String(i), title })),
       ...data.rooms.flatMap(r => this.room(MintPlans.room(plan, r), plan)),

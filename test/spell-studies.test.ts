@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { SpellResistance } from '../src/rules/spell-resistance';
+import { HitDicePool } from '../src/rules/hit-dice-pool';
 import { Battle, type Fighter } from '../src/arena';
 import { Content } from '../src/content';
 import { Canon } from '../src/canon/canon';
@@ -59,6 +61,108 @@ describe('the lessons of the minor schools', () => {
       expect(full.stunned).toBe(greater);
       expect(saved).toEqual({ harm: Math.floor(full.harm / 2), deaf: greater ? Math.floor(full.deaf / 2) : 0,
         stunned: false });
+    }
+  });
+});
+
+describe('the remaining Orsino spells and SRD words', () => {
+  it('lights one companion for a minute without blinding anyone', () => {
+    const friend = { ...adept([]), id: 'friend' }, enemy = foe();
+    trial(adept(['dancing_lights'], 1), [friend, enemy]).cast('dancing_lights', 'friend');
+    expect(friend.statuses.find(s => s.id === 'lit')).toMatchObject({ remaining: 10, clock: 'world-time' });
+    expect(enemy.statuses).toEqual([]);
+  });
+  it('caps a green ray and leaves five dice on a Fortitude save', () => {
+    for (const [constitution, level, dice] of [[1, 12, 24], [1, 20, 40], [90, 12, 5]] as const) {
+      const victim = foe('foe', 1, constitution), beam = trial(adept(['disintegrate'], level), [victim]);
+      beam.cast('disintegrate', victim.id);
+      expect(beam.context.events.find(e => e.type === 'save')).toMatchObject({
+        kind: 'fortitude', success: constitution > 1, difficulty: 22 });
+      expect(300 - victim.hp).toBeGreaterThanOrEqual(dice);
+      expect(300 - victim.hp).toBeLessThanOrEqual(6 * dice);
+    }
+  });
+  it('kills a living target on a failed save and deals bounded harm on a success', () => {
+    const weak = foe(), strong = foe('strong', 1, 90);
+    for (const victim of [weak, strong]) {
+      trial(adept(['finger_of_death']), [victim]).cast('finger_of_death', victim.id);
+    }
+    expect(weak.hp).toBe(0);
+    expect(300 - strong.hp).toBeGreaterThanOrEqual(20);
+    expect(300 - strong.hp).toBeLessThanOrEqual(35);
+  });
+  it('strikes each foe with hail and cold without a save', () => {
+    const enemies = [foe(), foe('soldier')], storm = trial(adept(['ice_storm']), enemies);
+    storm.cast('ice_storm', 'foe');
+    for (const victim of enemies) {
+      const hits = storm.context.events.filter(e => e.type === 'damage' && e.target === victim.id);
+      expect(hits).toHaveLength(2);
+      expect(300 - victim.hp).toBeGreaterThanOrEqual(5);
+      expect(300 - victim.hp).toBeLessThanOrEqual(30);
+    }
+    expect(storm.context.events.some(e => e.type === 'save')).toBe(false);
+  });
+  it('puts destructible figments around a friend and lets a melee approach provoke the field', () => {
+    for (const [id, images] of [['minor_image', 1], ['image', 2]] as const) {
+      const friend = { ...adept([]), id: 'friend' };
+      trial(adept([id]), [friend]).cast(id, friend.id);
+      expect(friend.statuses.find(s => s.images)).toMatchObject({ images, remaining: images + 1 });
+    }
+    const mage = adept(['electrostatic_field']), enemy = foe();
+    const { cast, context } = trial(mage, [enemy]);
+    cast('electrostatic_field');
+    enemy.abilities = ['melee'];
+    AbilityUse.perform(lookup('melee'), mage.id, new Expressions('spark'), { ...context, actor: enemy });
+    expect(enemy.hp).toBeLessThanOrEqual(280);
+    expect(enemy.hp).toBeGreaterThanOrEqual(259);
+  });
+  it('gives a willing ally a bear form, changes a foe into a sheep and can undo both', () => {
+    const friend = { ...adept([]), id: 'friend' }, victim = foe();
+    const { cast } = trial(adept(['polymorph', 'heteraeos']), [friend, victim]);
+    cast('polymorph', 'friend');
+    expect(friend.statuses.find(s => s.id === 'polymorphed')?.remaining).toBe(170);
+    expect(Effects.modifiers(friend).attributes?.strength).toBe(8);
+    cast('heteraeos', 'foe');
+    expect(victim.statuses.some(s => s.id === 'sheep_form')).toBe(true);
+    for (const f of [friend, victim]) {
+      const target = { ...f, team: victim.team };
+      trial(adept(['demorph']), [target]).cast('demorph', target.id);
+      expect(target.statuses.some(s => ['polymorphed', 'sheep_form'].includes(s.id))).toBe(false);
+    }
+  });
+  it('checks temporary spell resistance once, using the stronger of native and granted protection', () => {
+    const pixie = { ...content.creature('pixie', 'pix', 'fighters', 1), hp: 300, maxHp: 300 };
+    expect(SpellResistance.of(pixie)).toBe(15);
+    trial(adept(['spell_resistance']), [pixie]).cast('spell_resistance', 'pix');
+    expect(SpellResistance.of(pixie)).toBe(29);
+    expect(pixie.statuses.find(s => s.id === 'resistant_to_spells')?.remaining).toBe(170);
+    const target = { ...pixie, team: foe().team };
+    const storm = trial(adept(['ice_storm'], 7), [target]);
+    storm.cast('ice_storm', target.id);
+    expect(storm.context.events.filter(e => e.type === 'resist')).toHaveLength(1);
+    expect(target.hp).toBe(300);
+    pixie.statuses = [];
+    expect(SpellResistance.of(pixie)).toBe(15);
+  });
+  it('uses current hit points to pick exactly one band of each power word, with no save', () => {
+    for (const [id, cap] of [['power_word_stun', 150], ['power_word_blind', 200], ['power_word_kill', 100],
+      ['power_word_stun_divine', 150], ['power_word_blind_divine', 200], ['death', 100]] as const) {
+      for (const hp of [50, 51, 100, 101, cap, cap + 1]) {
+        const mage = adept([id]), victim = { ...foe(), hp }, play = trial(mage, [victim]);
+        const offered = HitDicePool.aims(lookup(id), mage, [victim], [mage, victim]);
+        expect(offered.length, id).toBe(hp <= cap ? 1 : 0);
+        if (hp > cap) { continue; }
+        play.cast(id, victim.id);
+        expect(play.context.events.some(e => e.type === 'save')).toBe(false);
+        if (cap === 100) { expect(victim.hp).toBe(0); continue; }
+        const held = victim.statuses.filter(s => s.id === (cap === 150 ? 'stun' : 'blinded'));
+        expect(held, id).toHaveLength(1);
+        const low = hp <= 50, mid = hp <= 100;
+        const min = cap === 150 ? (low ? 4 : mid ? 2 : 1) : (low ? 1000 : mid ? 20 : 2);
+        const max = cap === 150 ? min * 4 : (low ? 1000 : mid ? 50 : 5);
+        expect(held[0]!.remaining).toBeGreaterThanOrEqual(min);
+        expect(held[0]!.remaining).toBeLessThanOrEqual(max);
+      }
     }
   });
 });

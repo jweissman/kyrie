@@ -72,6 +72,7 @@
     "held": "{Who} spread out round {whom}, to come at once."
   },
   "abilities": {
+    "disintegrate": "{Who} trains a thin green ray on {whom}. Dust rises where it grazes the floor.",
     "winter_toll": "{Who} shakes a bell at {whom}. Frost crawls across the metal.",
     "first_light": "{Who} catches a fleck of sun on a coin and turns it towards {whom}.",
     "maul": "{Who} rises over {whom}, to maul.",
