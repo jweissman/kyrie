@@ -13,7 +13,7 @@ export interface AimRule { readonly name: string; of(c: AimCase): Answer | undef
 // four methods of AimContinuity, a new one put in by hand among them for each fault found, a hundred and ten times in
 // a month. A rule reads the case (AimCase) and answers (AimAnswer); it knows none of the others. Two that would both
 // answer are settled here, by which stands first; a new one is a name here and a small spec of its own.
-// Which of them ever answer, and how often: scripts/aim-rules.ts.
+// Which of them ever answer, and how often: scripts/watched.ts.
 export class AimOrder {
   static readonly rules: readonly AimRule[] = [
     // What the company needs first: a threat here, one of it down, a rest, help, light, a toll. Or all there is to do

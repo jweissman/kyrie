@@ -1279,6 +1279,7 @@
     "test/small/aim-by-known-ways.test.ts": 900,
     "test/small/aim-continuity.test.ts": 1135,
     "test/small/aim-lead.test.ts": 1292,
+    "test/small/aim-order.test.ts": 1200,
     "test/small/aim-reasons.test.ts": 2100,
     "test/small/aim-row-act.test.ts": 1392,
     "test/small/aim-row-resolve.test.ts": 1770,
