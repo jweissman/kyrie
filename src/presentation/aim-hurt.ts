@@ -1,6 +1,6 @@
 import { CompanyLodging } from './company-lodging';
 import { Promotion, type Candidate } from './promotion';
-import { AimBesides } from './aim-besides';
+import { AimBesides } from './aim-besides'; import { Marks } from './marks';
 import type { Promoted } from './glance-types';
 import type { Continuance } from './aim-continuity';
 import type { AimStand } from './aim-stand';
@@ -25,7 +25,9 @@ export class AimHurt {
   static readonly said = 'You are hurt: rest before you go on into what you have not seen.';
   static readonly braced = 'You are hurt, and your aim\'s way is at a risk: rest first.';
   static needs(who: string): string { return this.said.replace('You are', `${who} is`); }
-  static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'>,
+  // Never a rest beside a danger: the mud elementals that had broken the first rest stood there, more than the company
+  // could take, and it was led to lie down again.
+  static rested(actor: string | undefined, screen: Pick<Screen, 'party' | 'exits' | 'path'> & Partial<Pick<Screen, 'people'>>,
     at: { acts: Promoted[]; cands: Candidate[]; world: Pick<AimStand, 'braces'>; chosen?: true },
     bed: () => Candidate | undefined): { acts: Promoted[]; continuance: Continuance } | undefined {
     const gold = at.acts.find(a => a.continues), step = gold && at.cands.find(c => c.choice === gold.choice);
@@ -36,10 +38,11 @@ export class AimHurt {
     const open = at.cands.filter(c => !c.barred && !c.held && c.choice !== gold?.choice);
     // Finish the detour at the host before leading back over familiar ground (OR-10347).
     // The host may offer more than one service. Lead the lodging itself through the talk.
-    const host = open.find(c => c.leaves?.night);
+    // One's own bed is the same: come home to it at six of fourteen, s0's warrior was led out of it again, twice over.
+    const host = open.find(c => c.leaves?.night || c.does === 'sleep_own_room');
     const home = !into || screen.path.some(p => p.kind === 'site') || at.world.braces;
     const rest = host ? CompanyLodging.letting(host) : home || !into.visited
-      ? open.find(c => CompanyLodging.mends(c)) ?? open.find(c => c.whys.includes('night'))
+      ? open.find(c => CompanyLodging.mends(c) && !screen.people?.some(p => Marks.threat(p))) ?? open.find(c => c.whys.includes('night'))
         ?? (home ? bed() : undefined)
       : undefined;
     if (!rest || rest.choice === gold?.choice) { return undefined; }

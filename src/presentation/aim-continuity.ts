@@ -60,8 +60,12 @@ export class AimContinuity {
   // A light to kindle in the dark is the step before the lead is read: where it is dark the way on is not seen, so no
   // lead is had (AimKindle).
   static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
-    return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen,
+    const led = AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen,
       SnareRound.unstayed(screen, at, Guarded.besets.bind(Guarded, campaign)));
+    // Its way beyond the company, the hurt are led home as they are with no aim followed (AimHurt.homeward): s0's
+    // warrior, at six of fourteen at the foot of the stair, was led on into the hall of the bones, and all three fell.
+    return led.continuance?.kind !== 'frontier' ? led : { ...led, acts: AimHurt.homeward(campaign.playerActor, screen,
+      led.acts, () => AimCare.bed(campaign, screen, at.cands.filter(c => !c.held), { grave: this.grave }).bed) };
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);
@@ -290,7 +294,7 @@ export class AimContinuity {
   private static lightward(campaign: CampaignView, screen: Screen, at: Led & { world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const lit = !at.cands.some(c => c.kind === 'light') && CompanyLight.of(campaign, screen,
-      to => WayPast.first(campaign, screen.place.id, to)).lit;
+      to => WayPast.light(campaign, screen.place.id, to)).lit;
     const way = lit && at.cands.find(c => c.whys.includes('retreat') && !!c.exit
       && screen.exits.some(e => e.id === c.exit && e.destination.id === lit));
     if (!way) { return undefined; }
@@ -520,9 +524,12 @@ export class AimContinuity {
     // The lead's own step back through a room been to, where it reads the rest of the site (AimLeading.rest).
     const led = next && recall.been(next) ? next : undefined;
     // Never toward one that reading passes by (Guarded.dreaded): the forecourt had led on to the long passage for the
-    // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times).
+    // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times). Nor toward
+    // one whose fight its own row would ask of again (Guarded.dreading): from beside the shaft bottom s4's warrior was
+    // led to the winze's foot for the ore bin, whose row asked there, and back for the shaft's (25 December).
     const first = led ?? KnownWays.first(campaign, screen.place.id, id => !recall.been(id) && !grave.has(id)
-      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id),
+      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id)
+      && !Guarded.dreading(campaign, id),
     { able: true });
     // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round. Nor is the
     // lead's own step, the rest of the site the same from wherever in it the company stands. But from the room the aim

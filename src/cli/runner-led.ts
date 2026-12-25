@@ -8,6 +8,7 @@ import type { Offered } from './runner';
 import type { Glance } from '../presentation/glance-types';
 import type { Continuance } from '../presentation/aim-continuity';
 import { LensKept } from '../presentation/lens-kept';
+import { Stranded } from '../presentation/stranded';
 
 // Which of the four act on the aim followed's next step (US-07's AimLead): done to or with what the step names, or
 // going where it is. A turn that leads with one is led, gold or not: the speaking door's words are a1's step at
@@ -48,7 +49,10 @@ export class RunnerLed {
     const bound = frame.bound();
     const ways = new Map(screen.exits.flatMap(e => e.acts.flatMap(a => a.command && a.moves
       ? [[a.command, e.destination.id] as const] : [])));
+    // Never one the page itself holds from: another band drawn out with one at hand (Stranded).
+    const calling = Stranded.calling(screen);
     return primary.filter(o => {
+      if (calling.has(o.does?.split('(')[0])) { return false; }
       // A way to where it is; a journey to the town or site it lies in.
       const act = o.does ?? o.id, way = ways.get(act);
       const far = act.startsWith('travel:') ? act.slice('travel:'.length) : undefined;
