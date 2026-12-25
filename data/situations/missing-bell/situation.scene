@@ -2,7 +2,7 @@
 id: missing-bell
 title: The missing bell
 order: complication
-stakes: truth, belonging
+stakes: truth
 rules: core, bonds, belief, dominion, probing, services
 unclocked: the frame has stood empty for years, and stands so until somebody brings the bell
 bound:
