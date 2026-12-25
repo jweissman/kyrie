@@ -7,6 +7,7 @@ import { DeepGates } from '../../src/world/deep/deep-gates';
 import { DeepKnown } from '../../src/world/deep/deep-known';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
 import { DeepPlans } from '../../src/world/deep/deep-plan';
+import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
 import { DeepTold } from '../../src/world/deep/deep-told';
 
@@ -67,6 +68,24 @@ describe('the gate of a makers\' level', () => {
       }
     }
     expect(ways).toBeGreaterThan(100);
+  });
+  // The Book said the burned men held the way down, and a company walked on past them and down it (25 December).
+  it('lets nobody by who holds it while they stand, on any way down from their room, and on no other', () => {
+    let round = 0;
+    for (const { layout, plan } of makers.flatMap(drawn)) {
+      for (const c of plan.content.filter(x => x.dwellers?.holds)) {
+        const downs = DeepGates.downs(layout, layout.levels[c.room.level]!);
+        const kyr = DeepRooms.lines(c, { site: 'w8', key: 'gates', purpose: plan.purpose }).map(l => DeclaredLines.text(l))
+          .join('\n');
+        const guarded = [...kyr.matchAll(/Guards (\w+)\./g)].map(m => m[1]!);
+        expect([c.room.id, guarded.filter(g => !g.endsWith('_chain'))])
+          .toEqual([c.room.id, downs.filter(l => l.a === c.room.id).map(l => l.id)]);
+        expect(kyr).toMatch(/State \w+_holding blocking ".+ stands? across the way\."/);
+        expect(kyr).toMatch(/Warns ".+"\.\s+Comes ".+"\./);
+        round += downs.some(l => l.a !== c.room.id) ? 1 : 0;
+      }
+    }
+    expect(round).toBeGreaterThan(0);
   });
   it('is held by any of them, from world to world, and never by one kind at two gates of a deep', () => {
     for (const written of makers) {

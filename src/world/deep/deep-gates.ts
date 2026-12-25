@@ -14,6 +14,8 @@ export interface GateHeld { room: string; dwellers: DeepDwellers }
 // level's own danger, so that a company that has come through the level can meet it. It takes the place of whoever was
 // dealt there, and where nobody was, of the last band dealt on the level, but never its only one, so that no level but
 // one of a single band has a fight more. The levels below the works have their wardens (DeepBelow).
+// Nobody goes down by them while they stand (guards, data/rules/passages.kyr): fought, talked round, or gone round by
+// another way down. A company had walked on past the burned men, whom its Book said held the way.
 export class DeepGates {
   // How far past its level a holder's danger goes, as levels of a lone warrior (Challenge), shared by as many as they
   // are; and the most levels past it they may have, where the kind is a small one.
@@ -21,8 +23,11 @@ export class DeepGates {
   static readonly most = 4;
   static of(purpose: DeepPurpose, layout: DeepLayout, level: DeepLevel, key: string): GateHeld | undefined {
     const room = this.gate(layout, level), group = this.holder(purpose, level.index, key);
-    return group && room ? { room, dwellers: { id: `${room}_dwellers`, level: this.rank(group, level.index), group,
-      elite: true, holds: true } } : undefined;
+    if (!group || !room) { return undefined; }
+    const ways = this.downs(layout, level).filter(l => l.a === room)
+      .flatMap(l => [l.id, ...l.mechanism === 'winch' ? [`${l.id}_chain`] : []]);
+    return { room, dwellers: { id: `${room}_dwellers`, level: this.rank(group, level.index), group, elite: true,
+      holds: ways } };
   }
   // Who holds a level's gate, of those who may: never of a kind that holds one above it.
   private static holder(purpose: DeepPurpose, depth: number, key: string): DeepGroup | undefined {
