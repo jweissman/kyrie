@@ -9,6 +9,7 @@ import { RowDepth } from '../../src/frame/row-depth';
 import { ThingAsked } from '../../src/frame/thing-asked';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
+import { LooseCoin } from '../support/loose-coin';
 
 // One act, one press (OR-8049, DR-389; the owner, 28 December: "weirdly _some_ coins let you collect them immediately,
 // but some still take you to a separate investigation flow"): a thing that holds one act is that act on every row the
@@ -55,7 +56,8 @@ class Room {
   static async holds(kyr: string, going: string[], at: string) {
     const { frame } = await Room.at(kyr, going), rows = Room.rows(frame);
     expect(rows.map(r => r.command)).toContain(gather(at));
-    expect(rows.map(r => r.label).filter(l => /scattered coins|look at (a|the) mouldy purse/i.test(l))).toEqual([]);
+    expect(rows.map(r => r.label).filter(l => LooseCoin.named.test(l) || /look at (a|the) mouldy purse/i.test(l)))
+      .toEqual([]);
     // And so of every thing there, one of more acts being a row for each: none asks what to do to it (OR-11130).
     expect(rows.filter(r => ThingAsked.asks(r)).map(r => r.label)).toEqual([]);
     expect(rows.map(r => r.label)).toEqual(expect.arrayContaining(['Turn the bronze idol', 'Knock on the bronze idol']));

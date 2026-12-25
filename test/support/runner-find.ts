@@ -7,6 +7,14 @@ import { TalkWay } from './talk-way';
 // talk, CL-07), or under an opener (TB-12), or among the journeys or the pack's acts folded behind their lens (CL-33,
 // CL-67).
 export class RunnerFind {
+  // A snare across a way, looked at closely: whichever the world has drawn there (a rune, a glyph, a wire, a flag, a
+  // carved wall, something that hums), never a chest or a book.
+  static readonly snare = '^Look closely at the (.+ )?(rune|glyph|wire|flag|wall|thing|object|plate)\\b';
+  // What someone of the company fights in or with is never sold by a walk: its sale is asked about first (OR-2660:
+  // Thea's battleaxe and scale mail had gone to the store for rope, and she fought the newcomers with her fists).
+  static unsold(o?: { label: string; marks?: string[] }): void {
+    if (o?.marks?.includes('grave') && /^Sell /.test(o.label)) { throw new Error(`${o.label}: someone would go without it`); }
+  }
   static async find(r: Runner, s: Said, label: RegExp): Promise<{ said: Said; o?: Offered }> {
     const all = (x: Said) => RunnerOffer.flat([...x.offer.primary, ...x.offer.rest]);
     const here = all(s).find(x => label.test(x.label));

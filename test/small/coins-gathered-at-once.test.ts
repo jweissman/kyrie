@@ -4,6 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Frame } from '../../src/creation/protocol';
+import { LooseCoin } from '../support/loose-coin';
 
 // Coin left lying in a room of a deep is gathered in one act where it lies, and the act tells how much (OR-8133; the
 // owner, 9 December: "it shouldn't require five clicks just to pick up some coins? And again it doesn't really tell you
@@ -22,7 +23,7 @@ describe('scattered coins', () => {
     // The place's question, as every client draws it: the coins' one act its row, in its own words (OR-2080).
     const rows = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame).question!.place!.rows;
     expect(rows.map(r => [r.label, r.command])).toContainEqual(['Gather up the coins', 'change_thing(t__vault_coins_gather)']);
-    expect(rows.some(r => /scattered coins/.test(r.label))).toBe(false);
+    expect(rows.some(r => LooseCoin.named.test(r.label))).toBe(false);
     const before = gold(t), clock = t.screen.elapsed;
     await t.perform('change_thing(t__vault_coins_gather)');
     expect(t.screen.elapsed - clock).toBeLessThan(10);
