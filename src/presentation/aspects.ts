@@ -1,4 +1,4 @@
-import type { Aspect, Mark, Why } from './glance-types';
+import type { Aspect, Mark, Promoted, Why } from './glance-types';
 
 // What an opportunity is to the company that sees it (amendment 6 and its addendum: meaning apart from perception and
 // from presentation). Its aspects come from the reasons it is worth doing and the marks it bears, and those from what
@@ -66,4 +66,9 @@ export class Aspects {
   static draws(w: Why): boolean { return !!this.by[w] || this.led.includes(w); }
   // Whether an act takes the company somewhere: by where its action's movement goes, or a journey set out on.
   static goes(c: { command?: string; to?: string }): boolean { return !!c.to || !!c.command?.startsWith('travel:'); }
+  // What an opener opens onto, where it is not the page's gold, less what was led for the aim alone.
+  static ungilt(inside: Promoted['inside']): Promoted['inside'] {
+    return inside?.map(x => ({ ...x, aspects: x.aspects.filter(y => y !== 'undertaking') }))
+      .filter(x => x.aspects.length || x.weighs);
+  }
 }

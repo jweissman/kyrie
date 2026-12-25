@@ -13,6 +13,7 @@ import { LedAgain, type Stop } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { WayPast } from './way-past';
+import { Words } from './words';
 
 // A company told that what its aim goes to is beyond it as it stands, "more hands, or more seasoning, first", is led to
 // the one or the other (OR-11106). Of sixteen led lives a quarter of the moves had stood so, with an aim and nothing
@@ -54,12 +55,9 @@ export class AimMeanwhile {
       const over = known ? `${said} ${known.said}` : at ? this.look(said, at) : said;
       return { acts: this.first(told.acts), continuance: { ...told.continuance!, said: over } };
     }
-    if (known) { return AimGrown.led(told.acts, known.step, `${said} ${known.said}`); }
+    if (known) { return this.sent(aim, told, known.step, `${said} ${known.said}`); }
     if (other) {
-      const rest = AimBesides.of(told.acts).filter(a => a.choice !== other.choice);
-      return { acts: [{ ...other, continues: true as const }, ...rest].slice(0, Promotion.all),
-        continuance: { kind: 'gilded', witness: other.choice, need: true,
-          said: `${said} There is other work in hand meanwhile.` } };
+      return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
     }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(aim);
@@ -69,11 +67,15 @@ export class AimMeanwhile {
     }
     const home = this.home(aim);
     if (!home) { return undefined; }
-    const look = this.look(said, home.name);
-    // Said, and not led, where the way home is straight back out by the way the gold has just brought the company in.
-    return LedAgain.of(campaign).back(campaign, screen.place.id, home.step.command)
-      ? { acts: told.acts, continuance: { ...told.continuance, said: look } }
-      : AimGrown.led(told.acts, home.step, look);
+    return this.sent(aim, told, home.step, this.look(said, home.name));
+  }
+  // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
+  // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).
+  static sent({ campaign, here }: AimCase, told: { acts: Promoted[]; continuance?: Continuance },
+    step: Candidate, said: string): { acts: Promoted[]; continuance: Continuance } {
+    return LedAgain.of(campaign).back(campaign, here, step.command)
+      ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
+      : AimGrown.led(told.acts, step, said);
   }
   private static look(said: string, town: string): string { return `${said} Look for either at ${town}.`; }
   // What there is to do here before any way from it, and last the ways that ask first, being a risk: over a pot of
@@ -99,7 +101,7 @@ export class AimMeanwhile {
   private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
     const help = Outmatched.helper(aim.campaign), step = this.to(aim, help);
     const at = help && (EntityIndex.of(aim.campaign.module.entities).byId.get(help.at)?.name ?? help.at);
-    return step && help ? { step, said: `${CompanySenses.label(aim.campaign, help.who)}, at ${at}, ${
+    return step && help ? { step, said: `${Words.upper(Outmatched.called(aim.campaign, help.who))}, at ${at}, ${
       help.paid ? 'is looking for work' : 'might come along'}.` } : undefined;
   }
   // The step of the way to them from here; none where they are here.
