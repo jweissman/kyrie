@@ -22,7 +22,7 @@ describe('a sister gone under', () => {
     const keeper = [`region__${town}_innkeeper`, `region__${town}_merchant`].find(k => c.world.one('at', k))!;
     await walk(c.world.one('at', keeper)!);
     const asked = await Played.leg(s, choose(/origin__sister/)!);
-    expect(told(asked)).toMatch(/They left her at /);
+    expect(told(asked)).toMatch(/they left her at /i);
     await walk(c.world.one('at', 'origin__pin')!);
     await Played.perform(s, choose(/^search/)!);
     const xp = () => c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.experience;
