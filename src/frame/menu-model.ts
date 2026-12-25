@@ -243,10 +243,11 @@ export class MenuModel {
   // A journey held (set out on, and not yet come to the end of): going on with it, by the way known from here, and
   // giving it up.
   static readonly unbind = 'unbind';
-  // A pointer to one of the books (view:<book>[:<at>]): which, and where in it; none for any other command.
-  static book(command?: string): { view: string; at?: string } | undefined {
-    const m = /^view:(\w+)(?::(.+))?$/.exec(command ?? '');
-    return m ? { view: m[1]!, ...m[2] ? { at: m[2] } : {} } : undefined;
+  // A pointer to one of the books (view:<book>[:<at>][#<page>]): which, where in it, and which page of its menu; none
+  // for any other command.
+  static book(command?: string): { view: string; at?: string; page?: string } | undefined {
+    const m = /^view:(\w+)(?::([^#]+))?(?:#(.+))?$/.exec(command ?? '');
+    return m ? { view: m[1]!, ...m[2] ? { at: m[2] } : {}, ...m[3] ? { page: m[3] } : {} } : undefined;
   }
   // What a row's command asks of the engine, for every client that plays the rows (the page, the health walk: OR-7100):
   // a journey (travel:place) set out on leg by leg, a journey given up, else the act performed. hand: see Request.

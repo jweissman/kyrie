@@ -5,7 +5,9 @@ import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
 import { FictionalTime } from '../time';
+import { Notebook } from '../frame/notebook';
 import type { Framed } from '../frame/rail-marks';
+import { SheetMenu } from '../frame/sheet-menu';
 import { OpeningPages, type PageRow } from './opening-pages';
 
 // The party's aside (DR-382; the owner, 28 December: "it should reflect HUD-style information about your party, it
@@ -40,8 +42,8 @@ export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value
 // The aim followed, in its own words, or that none is. linked: the same words with whom and where they name linked,
 // each to its page of the encyclopedia (AimNamed, KnownEntry), for a client that draws links. opens: what opens the
 // page the aims are kept on, by its own words beside the label, never the aim's (OR-11378), on which a client marks
-// what is unread: the journal, once the company has one; until then the character's sheet, which has them
-// (SheetMenu.character).
+// what is unread: the journal, once the company has one; until then the page of the character's sheet that has them
+// (SheetMenu.aims), where any is held.
 export interface AsideAim { label: string; text: string; linked?: string; opens?: Choice }
 // The hex they are in: drawn, as the world map near (HexView); its name; all of it in a line, for a client that prints
 // or cannot draw it, and for a reader of the page; and what opens the map of the land, once they have it.
@@ -83,12 +85,14 @@ export class PartyAside {
   }
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {
     const aim = AimSaid.roomy(screen), who = screen.party[0], notes = Surfaces.has(screen, 'the_journal');
-    // No page is read in the pitch dark (OR-2321).
-    const opens = shut || screen.dark || !who ? {} : { opens: { id: 'aside:aim', label: notes ? 'View in journal' : 'See your aims',
-      tone: 'company', command: notes ? 'view:journal' : `view:company:${who.id}` } as const };
+    // No page is read in the pitch dark (OR-2321), and with no aim held and no journal there is none to read: "See your
+    // aims" had opened the character's health and qualities (OR-11561).
+    const seen = !shut && !screen.dark && !!who, held = Notebook.meaning(screen);
+    const opens = seen && (notes || held) ? { opens: { id: 'aside:aim', label: notes ? 'View in journal' : 'See your aims',
+      tone: 'company', command: notes ? 'view:journal' : `view:company:${who.id}#${SheetMenu.aims}` } as const } : {};
     return aim ? { label: aim.parts ? `Your aim, ${aim.parts}` : 'Your aim', text: aim.text,
       ...'opens' in opens && aim.linked ? { linked: aim.linked } : {}, ...opens }
-      : 'opens' in opens ? { label: 'Your aim', text: 'None followed', ...opens } : undefined;
+      : seen ? { label: 'Your aim', text: held ? 'None followed' : 'None yet', ...opens } : undefined;
   }
   // The hour as the clock has it, and what of the day it is: "Day 2, 8:40 a.m." and "Morning, fair, 24 Wolfmoon".
   private static when(s: Screen): NonNullable<AsideShown['when']> {

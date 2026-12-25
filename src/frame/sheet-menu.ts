@@ -21,7 +21,9 @@ export interface SheetPage {
 export interface SheetAt { member?: string; page?: string }
 
 // A page before its rows are laid: what it asks, and the choices on it, those with others under them each a page.
-interface SheetAsk { ask: string; choices: Choice[]; of?: string; says?: string[]; list?: number }
+interface SheetAsk { ask: string; choices: Door[]; of?: string; says?: string[]; list?: number }
+// A choice on a page, and what the page it opens tells, where that is more than its own note and about.
+type Door = Choice & { says?: string[] };
 
 // The menus of the sheets that are read over the scene (the character, the notes, the log), worked out for every
 // client: a client holds only which page of one is shown, and turns to another by its row (SheetMenu.turned). Options
@@ -29,6 +31,8 @@ interface SheetAsk { ask: string; choices: Choice[]; of?: string; says?: string[
 export class SheetMenu {
   // The most a page holds beside its way back.
   static readonly most = 3;
+  // The page the aims are kept on until there is a journal: asked for by its name from the aside (PartyAside).
+  static readonly aims = 'aims';
   static readonly scene: Choice = { id: 'sheet:back', label: 'Back to the scene', tone: 'way', command: 'view:here' };
   // The page a row turns to, where turning is all it does; its first page is ''.
   static turned(command: string | undefined): string | undefined {
@@ -82,15 +86,20 @@ export class SheetMenu {
   }
   // What the first page leads to, in the order it is wanted: the first thing to decide, then what they carry; the rest
   // after.
-  private static doors(screen: Screen, m: MemberRow, sections: Section[], notes?: Notes): Choice[] {
+  private static doors(screen: Screen, m: MemberRow, sections: Section[], notes?: Notes): Door[] {
     const things = this.things(screen, this.of(sections, `pack:${m.id}`)), deciding = this.deciding(m, sections);
-    const aims = Surfaces.has(screen, 'the_journal') ? [] : Notebook.all(notes).filter(n => n.kind === 'matter')
-      .flatMap(n => this.noted(n));
+    const aims = Surfaces.has(screen, 'the_journal') ? [] : Notebook.all(notes).filter(n => n.kind === 'matter');
     return [...deciding.slice(0, 1),
       ...things.length ? [{ id: 'carries', label: `What ${m.name} carries`, tone: 'item' as const, children: things }] : [],
       ...deciding.slice(1),
       ...m.sheet ? [{ id: 'read', label: 'Read an act or a quality', tone: 'member' as const, children: this.read(m) }] : [],
-      ...aims.length ? [{ id: 'aims', label: 'What you mean to do', tone: 'company' as const, children: aims }] : []];
+      ...aims.length ? [{ id: this.aims, label: Notebook.titles.matter, tone: 'company' as const,
+        says: aims.flatMap(n => this.aimed(n)), children: aims.flatMap(n => this.noted(n)) }] : []];
+  }
+  // An aim on the one page they share: whether it is followed, its whole words, and each of its parts.
+  private static aimed(n: Note): string[] {
+    const [kicker = '', words = '', ...rest] = this.known(n);
+    return [`${kicker}: ${words}`, ...rest];
   }
   // Each thing carried, a page of its own: what it is, what is done with it, a card's whole picture (OR-8188), and its
   // entry once the encyclopedia is earned (OR-1243). A flame borne is no item (PackAlight): the body plan's, with
@@ -118,7 +127,7 @@ export class SheetMenu {
       about: `It bears on ${q.rests}.`, children: [] }))];
   }
   // More than a page holds: the first two, and the rest a page on.
-  private static folded(doors: Choice[]): Choice[] {
+  private static folded(doors: Door[]): Door[] {
     return doors.length <= this.most ? doors : [...doors.slice(0, this.most - 1),
       { id: 'else', label: 'Something else…', tone: 'way', children: this.folded(doors.slice(this.most - 1)) }];
   }
@@ -136,22 +145,23 @@ export class SheetMenu {
       rows: [...rows, back === undefined ? this.scene : { ...this.scene, label: 'Back', command: `sheet:${back}` }] });
     for (const c of p.choices.filter(x => x.children)) {
       this.lay(pages, this.under(id, c), { ask: c.label.replace(/…$/, ''), of: c.id, choices: c.children!,
-        says: [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) }, id);
+        says: c.says ?? [c.note, c.about].flatMap(s => s ? [Words.upper(s)] : []) }, id);
     }
   }
   // The page of a choice on a page: the way to it from the first.
   private static under(page: string, c: Choice): string { return page ? `${page}>${c.id}` : c.id; }
   // A choice that opens others, as the row that turns to them.
-  private static turning(c: Choice, page: string): Choice {
+  private static turning(c: Door, page: string): Choice {
     if (!c.children) { return c; }
-    const row: Choice = { ...c, command: `sheet:${page}` };
-    delete row.children; delete row.about;
+    const row: Door = { ...c, command: `sheet:${page}` };
+    delete row.children; delete row.about; delete row.says;
     return row;
   }
-  // The page asked for; one no longer there (the thing on it given away, the last development spent), the nearest
-  // over it that is.
+  // The page asked for, a door by its name alone wherever it is folded (Something else…); one no longer there (the
+  // thing on it given away, the last development spent), the nearest over it that is.
   private static found(pages: Map<string, Omit<SheetPage, 'rail'>>, page = '', rail: Choice[]): SheetPage | undefined {
-    for (let id = page; ; id = id.includes('>') ? id.slice(0, id.lastIndexOf('>')) : '') {
+    const door = pages.has(page) || !page ? page : [...pages.keys()].find(id => id.endsWith(`>${page}`)) ?? page;
+    for (let id = door; ; id = id.includes('>') ? id.slice(0, id.lastIndexOf('>')) : '') {
       const at = pages.get(id);
       if (at || !id) { return at && { ...at, rail }; }
     }

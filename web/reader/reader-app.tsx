@@ -349,7 +349,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     // A pointer to a book (a development to spend is spent in the character).
     // The map at a place (a row led with across the country: Row.chart), charted there.
     if (book?.view === 'map' && book.at) { this.chart(book.at); return; }
-    if (book) { this.show(book.view as View, book.at); return; }
+    if (book) { this.show(book.view as View, book.at, book.page); return; }
     // Nothing that cannot be undone is done by a slip: it is said first, and done when chosen again. So is a fight the
     // company could lose, as it reckons it (see Marks). Which is chosen once is the session's (Grave.press: armed by
     // its focus, the question saying it, OR-2802), in a fight within the battle's turn.

@@ -57,6 +57,10 @@ export class Notebook {
     return n ? 'What you have learned, and what you mean to do. Each a page of your own.'
       : 'Nothing yet: what you learn and mean to do is set down here.';
   }
+  // Whether there is anything the company means to do, for the page of it to hold.
+  static meaning(screen: Screen): boolean {
+    return !!(screen.deadlines.length || (screen.aims ?? screen.objectives).length);
+  }
   // Each aim held, the followed first: its title its heading, its whole words its first fact, its parts, the story it
   // is part of its kicker; followed or to follow by name, and where it names a place the map shows, that place on it.
   private static matters(screen: Screen): Note[] {

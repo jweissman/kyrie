@@ -5,7 +5,9 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { PartyAside, type Asided, type AsideMember } from '../../src/creation/party-aside';
+import { MenuModel } from '../../src/frame/menu-model';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { QuestionMenu } from '../../src/frame/question-menu';
 import { TerminalGame } from '../../src/cli/terminal-game';
 import type { Frame } from '../../src/creation/protocol';
 import type { CombatScreen, MemberRow, Screen } from '../../src/presentation/screen-types';
@@ -78,16 +80,32 @@ describe('the party\'s aside', () => {
       PartyAside.of(changed(screen as Partial<Screen>, more)).aim;
     expect(at({ aims, surfaces: ['the_journal'] })).toMatchObject({ label: 'Your aim', text: 'Find the miller. He is owed.',
       opens: { label: 'View in journal', command: 'view:journal' } });
-    // With no journal the aims are on the character's sheet; with none followed, the way in is there still.
-    expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}`);
-    expect(at({ aims: [], surfaces: ['the_journal'] })).toMatchObject({ text: 'None followed', opens: { command: 'view:journal' } });
+    // With no journal the aims are on a page of the character's sheet; with none followed, the way in is there still.
+    expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}#aims`);
+    expect(at({ aims: [], surfaces: ['the_journal'] })).toMatchObject({ text: 'None yet', opens: { command: 'view:journal' } });
     // Nothing is read in the dark, in a fight, or once the life is over.
     expect(at({ aims, dark: true })).toEqual({ label: 'Your aim', text: 'Find the miller. He is owed.' });
     expect(at({ aims }, { combat: { allies: [] } as unknown as CombatScreen })?.opens).toBeUndefined();
     expect(at({ aims, running: false }, { ending: {} })?.opens).toBeUndefined();
-    const html = drawn();
+    const html = drawn({ frame: changed({ aims } as unknown as Partial<Screen>) });
     expect([...html.matchAll(/<button[^>]*class="[^"]*choice-row/g)]).toHaveLength(PartyAside.of(frame).foot.length);
     expect([...html.matchAll(/data-choice="(aside:\w+)/g)].map(m => m[1])).toEqual(['aside:member', 'aside:member', 'aside:aim']);
+  });
+  // OR-11561 (cold play, 25 December): "See your aims" opened the character's health and qualities, no aim on the page.
+  it('opens the page the aims are on, its words the row\'s own, whether one is followed or none; none where none is held', async () => {
+    const held = await Tiny.start(`${yard} Objective one when true toward lane "Find the miller. He is owed.".`,
+      { party, horizon: ['probing'] });
+    const page = () => {
+      const now = MenuTree.framed({ screen: held.screen, leaf: held.leaf } as unknown as Frame);
+      const book = MenuModel.book(PartyAside.of(now).aim?.opens?.command)!;
+      return QuestionMenu.drawn(now, 'company', [], { member: book.at!, page: book.page! }).page!;
+    };
+    expect([page().ask, page().says]).toEqual(['What you mean to do', ['An aim: Find the miller. He is owed.']]);
+    expect(page().rows.map(r => r.label)).toEqual(['Follow Find the miller', 'Back']);
+    held.follow('one');
+    expect([page().ask, page().says]).toEqual(['What you mean to do', ['Followed: Find the miller. He is owed.']]);
+    expect(page().rows.map(r => r.label)).toEqual(['Back']);
+    expect(PartyAside.of(frame).aim).toEqual({ label: 'Your aim', text: 'None yet' });
   });
   it('follows play: a wound, what ails them, and one down, with why', () => {
     const hurt = PartyAside.of(changed(members((m, i) => i ? { hp: 0, fallen: 'Dying: 2 rounds left.' }
@@ -112,7 +130,7 @@ describe('the party\'s aside', () => {
     const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow];
     const combat = { outcome: 'fighters', allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: [prone] }],
       exchanges: [], foes: [] } as unknown as CombatScreen;
-    const report = { ...frame, combat } as Frame, a = PartyAside.of(report as Asided);
+    const report = { ...changed({ surfaces: ['the_journal'] }), combat } as Frame, a = PartyAside.of(report as Asided);
     expect(a.members.map(m => m.opens?.command)).toEqual([`view:hero:${ilse.id}`, `view:hero:${odo.id}`]);
     // Each as they stand now, not as the fight last had them.
     expect(a.members.map(m => m.ails)).toEqual([[], []]);
@@ -179,6 +197,9 @@ describe('the party\'s aside', () => {
     // An aside left open before play is not play's, nor play's the making's.
     expect(drawn({ aside: 'before' })).toBe('');
   });
+});
+
+describe('the party\'s aside, put away and unfolded', () => {
   it('is unfolded and put away with nothing else changed: play is neither left nor paused', () => {
     expect(AsideStands.toggled(app({ aside: undefined }))).toEqual({ aside: 'play', help: false });
     expect(AsideStands.toggled(app({}))).toEqual({ aside: undefined, help: false });
@@ -202,8 +223,8 @@ describe('the party\'s aside', () => {
   });
   // The owner, 28 December: "Why is there a notification on the hamburger, is there something you're supposed to do?"
   it('marks what is new by the aim, where it is read, and never on the way in; read, the mark is gone', () => {
-    const news = [{ text: 'A new aim: find the miller.' }];
-    expect(drawn({ news })).toMatch(/aside-aim-of">Your aim<span class="unread"/);
+    const news = [{ text: 'A new aim: find the miller.' }], noted = changed({ surfaces: ['the_journal'] });
+    expect(drawn({ news, frame: noted })).toMatch(/aside-aim-of">Your aim<span class="unread"/);
     const mark = (state: object) => renderToStaticMarkup(createElement(GameMark.View,
       { app: app({ aside: undefined, ...state }) }));
     expect(mark({ news })).toBe(mark({}));
