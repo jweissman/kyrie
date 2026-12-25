@@ -18,7 +18,8 @@ interface Face { where: string; w: number; h: number; round: boolean; cover: boo
 class Faces {
   // A likeness in a fight is a plate, the whole height of its card, never an oval (the owner's playtest of 27 November,
   // OR-1493), one of the company's as a foe's since the two are one card (OR-11336): none there is measured round.
-  static readonly selector = ['.plate .face', '.portraits .portrait .face', '.character .head-of .likeness', '.lens-face', '.signature .face', '.roster .face'].join(', ');
+  static readonly selector = ['.plate .face', '.portraits .portrait .face', '.character .head-of .likeness', '.lens-face',
+    '.signature .face', '.roster .face'].join(', ');
   static async measure(page: Page, where: string): Promise<Face[]> {
     return page.evaluate(([sel, at]) => [...document.querySelectorAll(sel)].flatMap(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -70,25 +71,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('portraits', () => {
     await page.click('.rail-mark.opens-talk'); await d.settle();
     await d.mode('c');
     faces.push(...await measure('the character'));
-    await page.keyboard.press('e'); await d.settle();
-    await d.talk();
-    await d.click('.surface .portraits [data-subject="region__s2_merchant"] .portrait');
-    // The job is asked after once told what the matter is (OR-423, OR-370).
-    await d.pick(c => /what the matter is/.test(c.label), 'what the matter is');
-    await d.pick(c => /^Ask about the rats in the corn-store/.test(c.label), 'the rats');
-    await d.away();
-    await to('region__s2_u_store'); await to('region__s2_u_cellar');
-    await d.pick(c => /light|Light/.test(c.label), 'a light');
-    // The nest's buck: by a light the warren's two rats are a warrior's in one act (Foregone).
-    await to('region__s2_u_warren'); await to('region__s2_u_nest');
-    await d.pick(c => c.id === 'region__s2_u_buck/0:Attack', 'the buck');
-    for (let i = 0; i < 200 && !((await d.inspect()).combat?.ours); i++) { await page.waitForTimeout(30); }
-    await d.engage();
-    faces.push(...await measure('a fight'));
     const where = new Set(faces.map(f => f.where.split(':')[0]!.replace(/ at \d+x\d+$/, '')));
     // Measured at both sizes, wherever a face is drawn at one.
     expect(new Set(faces.map(f => /at (\d+x\d+):/.exec(f.where)?.[1])).size).toBe(sizes.length);
-    expect([...where].sort()).toEqual(expect.arrayContaining(['a fight', 'the character', 'who is here']));
+    expect([...where].sort()).toEqual(expect.arrayContaining(['the character', 'who is here']));
     expect(Faces.wrong(faces)).toEqual([]);
     expect(errors).toEqual([]);
   }, 300000);

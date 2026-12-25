@@ -9,9 +9,11 @@ import { MonoBrowser } from './support/mono-browser';
 
 // The conversation page composes with a painting and without one (OR-1092, OR-1088, the owner, 26 November: its
 // composition had been borrowed from the portraits, the name set large over them, and broke without one). Nothing is
-// set over the painting but its credit; the speaker's name heads the exchange in its own column at the frame's one
-// heading scale (--type-heading); without a painting the likeness's column holds a plate, centred in it, on a wide
-// screen, and on a narrow one the page is the conversation alone, the emblem beside the name.
+// set over the painting but its credit and, since DR-422 (OR-11373), the card of who is spoken with: out of what is
+// read, on the line between likeness and words, its foot by the painting's, and on a narrow screen under the likeness,
+// at the head of the words; its name written as a row of the company is, no longer the page's heading. Without a
+// painting the likeness's column holds a plate, centred in it, on a wide screen, and on a narrow one the page is the
+// conversation alone, the emblem beside the name.
 class Composed {
   static async read(page: Page) {
     return page.evaluate(() => {
@@ -22,7 +24,8 @@ class Composed {
       const name = document.querySelector('.talk .speaker .n');
       return { heading, name: name && getComputedStyle(name).fontSize, inDialogue: !!name?.closest('.dialogue'),
         overPainting: document.querySelectorAll('.sitter :is(h1, .n, .r, .when)').length,
-        sitter: box('.talk .sitter'), plate: box('.talk .sitter .plate'), seal: box('.talk .speaker .seal'),
+        sitter: box('.talk .sitter')!, dialogue: box('.talk .dialogue')!, plate: box('.talk .sitter .plate'),
+        seal: box('.talk .speaker .seal'),
         speaker: box('.talk .speaker'), first: box('.talk .lines .line') };
     });
   }
@@ -48,9 +51,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the conversation page, composed', (
       await page.locator('ol.led [data-choice$="#talk"]').first().click(); await driver.settle();
       const painted = await Composed.read(page);
       expect(await page.locator('.talk .sitter img').count()).toBe(1);
-      expect([painted.inDialogue, painted.name, painted.overPainting, painted.seal]).toEqual([true, painted.heading, 0,
-        undefined]);
-      expect(painted.speaker!.y).toBeLessThan(painted.first!.y);
+      expect([painted.inDialogue, painted.overPainting, painted.seal]).toEqual([false, 0, undefined]);
+      expect(parseFloat(painted.name!)).toBeLessThan(parseFloat(painted.heading));
+      const card = painted.speaker!, words = painted.first!, line = painted.dialogue.x;
+      if (width >= 1024) {
+        // On the line, and into the margin alone: clear of the words.
+        expect([card.x < line, card.x + card.w > line, card.x + card.w <= words.x]).toEqual([true, true, true]);
+      } else {
+        expect(card.y).toBeGreaterThanOrEqual(painted.sitter.y + painted.sitter.h - 1);
+        expect(card.y + card.h).toBeLessThanOrEqual(words.y + 1);
+      }
       if (width === 390) {
         const scroll = await page.evaluate(() => {
           const talk = document.querySelector<HTMLElement>('.talk')!;
