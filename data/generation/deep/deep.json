@@ -21,6 +21,7 @@
     ],
     "danger": 1
   },
+  "deeper": "A star cut in the rock points to {to}.",
   "levels": [
     {
       "id": "adit",
@@ -28,6 +29,9 @@
         "the adit level",
         "the upper galleries"
       ],
+      "purpose": "The Delvers dragged their star-iron out to daylight along this level.",
+      "landmark": { "at": "shaft_head", "seen": "At the shaft head a wheel taller than a man stands over the drop." },
+      "gate": "the winding wheel",
       "spine": [
         "mouth",
         "adit",
@@ -81,6 +85,9 @@
         "the haulage level",
         "the deep galleries"
       ],
+      "purpose": "The Delvers loaded their ore here, and ate here between shifts.",
+      "landmark": { "at": "hall", "seen": "Each of them cut a name and a star in the wall of their hall." },
+      "gate": "the walled stair",
       "round": { "from": "shaft_bottom", "to": "hall", "kind": "crawl", "minutes": 30, "names": ["an old heading, half fallen in"] },
       "spine": [
         "shaft_bottom",
@@ -129,6 +136,9 @@
         "the drowned level",
         "the third level"
       ],
+      "purpose": "The Delvers smelted their iron here until the water came up.",
+      "landmark": { "at": "furnace", "seen": "Their furnace stands taller than a house." },
+      "gate": "the rough cut",
       "flooded": true,
       "spine": [
         "stair_foot",
@@ -159,6 +169,9 @@
         "the breach",
         "below the workings"
       ],
+      "purpose": "The Delvers broke through here into a cave older than their mine, and fled.",
+      "landmark": { "at": "heart", "seen": "At its heart hums a lump of star-iron as big as a cart." },
+      "gate": "the crack the firing opened",
       "spine": [
         "breach",
         "vault",
@@ -273,10 +286,10 @@
         "the adit mouth"
       ],
       "lit": true,
-      "wooded": ["A timbered mouth is cut square into the rock at the back of the ledge. It is the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
-      "buried": ["The stair comes down into a timbered mouth cut square into the rock under {town}. It is the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
+      "wooded": ["A timbered mouth is cut square into the rock at the back of the ledge. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
+      "buried": ["The stair comes down into a timbered mouth cut square into the rock under {town}. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."],
       "scenes": [
-        "A timbered mouth opens in the hillside, the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. The spoil of the old workings spreads below it in a grey fan that the heather has never taken. Cold air comes out of it, steady as breath."
+        "A timbered mouth opens in the hillside, the height of a man and the width of a cart. Its lintel is a single oak beam, black with age. Cold air comes out of it, steady as breath."
       ]
     },
     "adit": {
@@ -285,7 +298,7 @@
         "the long adit"
       ],
       "scenes": [
-        "The adit runs straight into the hill, just high enough to walk upright. Oak props hold its roof every few paces. Ruts are worn into the floor where the tubs ran, and a rail of black wood still lies in one of them.",
+        "The adit runs straight into the hill, just high enough to walk upright. Oak props hold its roof every few paces.",
         "A gallery runs on into the hill, dry and cold, the props on either hand furred with white mould. Somewhere ahead water drips into water."
       ]
     },
@@ -294,7 +307,7 @@
         "the crossing"
       ],
       "scenes": [
-        "Two galleries cross under a roof cut higher, to turn the tubs. Tools hang on a rack on the wall, rusted into one shape. Chalk marks on the props point each way: a star toward the shaft, an open hand toward the stopes."
+        "Two galleries cross under a roof cut higher, to turn the tubs. Tools hang on a rack on the wall, rusted into one shape."
       ]
     },
     "stope": {
@@ -304,8 +317,8 @@
         "the wide stope"
       ],
       "scenes": [
-        "A long chamber where the vein was taken out from floor to roof. Walls of stacked stone hold up the hanging wall. The pale ore is gone; what is left glitters faintly where your light touches it.",
-        "The vein was wide here, and the Delvers followed it up and down into a hall of their own making. Its roof is lost in the dark above your light. Rubble lies in heaps where they left it."
+        "A long chamber where the vein was taken out from floor to roof. Walls of stacked stone hold up the hanging wall.",
+        "The vein was wide here, and the Delvers followed it up and down into a hall of their own making. Its roof is lost in the dark above your light."
       ]
     },
     "shaft_head": {
@@ -313,7 +326,7 @@
         "the shaft head"
       ],
       "scenes": [
-        "The gallery widens into a chamber round the head of a shaft. A winding wheel taller than a man stands over the hole on a frame of oak and bronze. A chain runs from it down into the dark. Whatever hangs on the chain is somewhere below."
+        "The gallery widens into a chamber round the head of a shaft. A winding wheel taller than a man stands over the hole on a frame of oak and bronze, its chain running down into the dark."
       ]
     },
     "winze_head": {
@@ -321,7 +334,7 @@
         "the head of the winze"
       ],
       "scenes": [
-        "A square hole drops through the floor in a corner. Ladders lashed to its side go down, one below another, out of your light. The miners' way down, not the ore's: for those who did not trust the cage."
+        "A square hole drops through the floor in a corner. Ladders lashed to its side go down, one below another, out of your light."
       ]
     },
     "vent": {
@@ -345,7 +358,7 @@
         "the smithy"
       ],
       "scenes": [
-        "A side chamber with a hearth cut into the rock and a smoke-hole above it. An anvil stands on a block of oak. Here the Delvers mended their picks; the floor is black with a century of scale."
+        "A side chamber with a hearth cut into the rock and a smoke-hole above it. An anvil stands on a block of oak."
       ]
     },
     "shaft_bottom": {
@@ -371,7 +384,7 @@
         "the Delvers' hall"
       ],
       "scenes": [
-        "A long hall cut in the rock, with benches of the same rock. At the end a hearth's smoke-hole goes up into the dark. Names are cut on every wall, hundreds of them, each with a small star beside it."
+        "A long hall cut in the rock, with benches of the same rock and a hearth at the end. Names are cut on every wall, hundreds of them, each with a small star beside it."
       ]
     },
     "stores": {
@@ -395,7 +408,7 @@
         "the pump-room"
       ],
       "scenes": [
-        "A wheel as tall as two men stands in a pit, under a race cut to bring water onto its paddles. Buckets on a chain hang from its axle into a well-shaft. The shaft goes down to the level below."
+        "A wheel as tall as two men stands in a pit, under a race cut to bring water onto its paddles. Buckets on a chain hang from its axle into a well-shaft."
       ]
     },
     "winze_foot": {
@@ -443,7 +456,7 @@
         "the furnace hall"
       ],
       "scenes": [
-        "A hall where the star-iron was smelted. A furnace like a beehive, taller than a house, stands with its mouth black and its bellows rotted to rags. The floor is glass in places where the slag ran."
+        "A hall where the star-iron was smelted. A furnace like a beehive, taller than a house, stands with its bellows rotted to rags. The floor is glass in places where the slag ran."
       ]
     },
     "deep_cut": {
@@ -451,7 +464,7 @@
         "the deep cut"
       ],
       "scenes": [
-        "Past the furnace a rough cut goes down at a steep slant, hacked out fast by many hands. The pick-marks are still sharp. The air coming up it is colder than the rest of the mine."
+        "Past the furnace a rough cut goes down at a steep slant, hacked out fast by many hands. The pick-marks are still sharp."
       ]
     },
     "strongroom": {
@@ -475,7 +488,7 @@
         "the breach"
       ],
       "scenes": [
-        "The rough cut ends at a hole in the rock that is not the Delvers' work. Its sides are smooth as the inside of a bell, and faintly warm. It opens into a space too large for your light to find the far side."
+        "The rough cut ends at a hole in the rock that is not the Delvers' work. Its sides are smooth as the inside of a bell, and faintly warm."
       ]
     },
     "vault": {
@@ -483,7 +496,7 @@
         "the hollow vault"
       ],
       "scenes": [
-        "A cavern no one cut: a dome of rock streaked with the pale ore. Here the ore gives a light of its own, grey as a winter morning, enough to see by. The Delvers' ladders and props end at its edge as if their makers had stopped there, all at once."
+        "A cavern no one cut: a dome of rock streaked with the pale ore. Here the ore gives a light of its own, grey as a winter morning, enough to see by."
       ]
     },
     "hollow": {
@@ -499,7 +512,7 @@
         "the rift"
       ],
       "scenes": [
-        "At the back of the cavern the floor opens in a crack you could walk into sideways. It goes down, smooth-sided and faintly warm, further than anything the Delvers dug. A smell comes up it like the inside of a shell."
+        "At the back of the cavern the floor opens in a crack you could walk into sideways. It goes down, smooth-sided and faintly warm, further than anything the Delvers dug."
       ]
     },
     "last_gallery": {
@@ -515,7 +528,7 @@
         "the heart of the vein"
       ],
       "scenes": [
-        "At the bottom of the cavern the vein comes together in a mass of star-iron as big as a cart, rooted in the rock and lit from within. It hums, very low, a note you feel in your teeth more than hear."
+        "At the bottom of the cavern the vein comes together in a mass of star-iron as big as a cart, rooted in the rock and lit from within. It hums, so low you feel it in your teeth."
       ]
     },
     "race_head": {
@@ -682,7 +695,7 @@
     "fears": "sunlight",
     "words": {
       "Warns": "A pressure comes into your head, not quite a voice. It is aware of you, and it is not afraid.",
-      "Flinches": "The light of a summer noon comes into the cavern with you, and the pressure in your head becomes a sound like a held breath let go. The thing in the vein draws back from the light, slowly, the way a tide goes out, into the rift at the back of the cavern."
+      "Flinches": "The light of a summer noon comes into the cavern with you, and the pressure in your head becomes a sound like a held breath let go. The thing in the vein draws back from the light, slowly, into the rift at the back of the cavern."
     }
   },
   "bane": {
@@ -725,8 +738,8 @@
     "later": "The same party camped here too, further in: the ring of stones again, smaller, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
     "scene": "A party camped here not long ago, on the dry floor between the props: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
     "journal": [
-      "A damp notebook, the last pages written small to save them. 'The cage is at the bottom and the wheel will not turn: rusted. Ebbe says a bar under the axle would free it, if we had brought one. The ladders in the winze are sound as far as we went. Something lives in the props by the adit; it bit Edda.'",
-      "A damp notebook, the last pages written small. 'The stair at the end of the haulage is walled up, and there is writing on it nobody can read. Under the pump-room the shaft is full of water. Edda says the wheel was turned by water from above, and that is what the dry channel up by the spring is for. She wants to try it. I want to go home.'",
+      "A damp notebook, the last pages written small. 'The cage is at the bottom and the wheel is rusted fast. Ebbe says a bar under the axle would free it. The ladders in the winze are sound as far as we went. Something lives in the props by the adit; it bit Edda.'",
+      "A damp notebook, the last pages written small. 'The stair at the end of the haulage is walled up, with words cut on it. Under the pump-room the shaft is full of water. Edda says water from above turned the wheel: that is what the dry channel by the spring is for. She wants to try it. I want to go home.'",
       "A damp notebook, the last page hardly legible. 'Past the furnace the cut goes down, and the cold comes up it like breath. Brann went down with a rope. The rope came up.'",
       "A notebook with one line in it, written by someone lying down: 'it is not asleep'."
     ]
@@ -737,9 +750,9 @@
   "hook": {
     "topic": "the old workings",
     "trade": { "topic": "what the old workings are worth", "says": "turns a lump of something pale over in the light. 'Bring me star-iron and I will pay for it. Fifteen coin a lump, and no questions.'",
-      "brought": { "ask": "Ask {merchant} where the rest of the star-iron went", "says": "{merchant} weighs the lump in one hand, then the other. 'This is off the top of the vein. The Delvers had the best of it out before my grandmother was born.' The lump goes on the scale. 'They followed the rest down the shaft. The cage hangs there still. Their last gallery broke into the heart of the vein, the old men say, and into what lived in it. Nobody has been below the shaft since.'" },
+      "brought": { "ask": "Ask {merchant} where the rest of the star-iron went", "says": "{merchant} weighs the lump in one hand, then the other. 'This is off the top of the vein. The Delvers followed the rest down the shaft. Their last gallery broke into the heart of the vein, the old men say, and into what lived there. Nobody has been below the shaft since.'" },
       "shown": "A lump of star-iron sits at the end of {merchant}'s counter, holding down a pile of bills where buyers can see it." },
-    "below": "'Below the first level?' says {keeper}, and stops wiping the counter. 'My grandfather's grandfather went down there and never came up.' A long look at your boots. 'Sit down, then. Tonight is on the house. Nobody here believes you, mind.'", "home": "'The heart of the vein?' {keeper} turns it over in both hands, and it is heavier than it looks, and warm. 'My grandfather's grandfather went down for that and never came up. There is no paying for it. Tonight you eat and sleep here, and nobody takes your coin.'"
+    "below": "'Below the first level?' says {keeper}, and stops wiping the counter. 'My grandfather's grandfather went down there and never came up.' A long look at your boots. 'Sit down, then. Tonight is on the house. Nobody here believes you, mind.'", "home": "'The heart of the vein?' {keeper} turns it over in both hands, and it is heavier than it looks, and warm. 'My grandfather's grandfather went down for that and never came up. Tonight you eat and sleep here, and nobody takes your coin.'"
   },
   "ore": {
     "kind": "star_iron",

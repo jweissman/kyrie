@@ -22,16 +22,22 @@ export interface DeepLevel { id: string; index: number; name: string; flooded: b
   // The shape it is drawn as, and its rooms where that shape begins and ends (DeepShapes), where it has one.
   shape?: { name: string; met: DeepShape['met']; from: string; to: string };
 }
-export interface DeepLayout { site: string; levels: DeepLevel[]; links: DeepLink[] }
+// A level as its purpose means it: what it was for, the one thing to be seen on it and the room that is in, and what
+// bars the way down from it (DeepLevelSpec's), on its own record, so that whoever tells of the site reads them here
+// (DR-403).
+export interface MeantLevel extends DeepLevel {
+  purpose: string; landmark: { room: string; seen: string }; gate: string;
+}
+export interface DeepLayout<L extends DeepLevel = DeepLevel> { site: string; levels: L[]; links: DeepLink[] }
 
 // How a deep site lies, drawn from its purpose: each level a spine of rooms from where it is entered, with branches
 // off the spine and loops back into it, every room at its own place on the level's grid; then the ways between
 // levels. Optional rooms (?role) are there or not by the draw; a connector whose rooms are not there is not made,
 // and every level is reached by at least one.
 export class DeepLayouts {
-  static make(purpose: DeepPurpose, site: string, key: string): DeepLayout {
+  static make(purpose: DeepPurpose, site: string, key: string): DeepLayout<MeantLevel> {
     const draw = new Draw(`${key}:layout`), links: DeepLink[] = [];
-    const levels: DeepLevel[] = [];
+    const levels: MeantLevel[] = [];
     for (const [index, spec] of purpose.levels.entries()) {
       levels.push(spec.shaped ? this.shaped({ purpose, spec, index, site }, `${key}:${spec.id}`, links, levels.at(-1))
         : this.level({ purpose, spec, index, site }, draw, links));
@@ -41,7 +47,7 @@ export class DeepLayouts {
     return { site, levels, links: [...links, ...rounds] };
   }
   private static level(at: { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string }, draw: Draw,
-    links: DeepLink[]): DeepLevel {
+    links: DeepLink[]): MeantLevel {
     const { purpose, spec, index, site } = at, rooms: DeepRoom[] = [], taken = new Set<string>();
     const ctx = { purpose, site, spec, index };
     let x = 0, last: DeepRoom | undefined;
@@ -69,12 +75,18 @@ export class DeepLayouts {
       if (!a || !b || draw.next() >= loop.chance) { continue; }
       links.push({ id: `${a.id}__${b.id}`, a: a.id, b: b.id, kind: loop.kind, name: draw.pick(loop.names), minutes: 6 });
     }
-    return { id: `${site}_${spec.id}`, index, name: draw.pick(spec.names), flooded: !!spec.flooded, rooms };
+    return { id: `${site}_${spec.id}`, index, name: draw.pick(spec.names), flooded: !!spec.flooded, rooms,
+      ...this.meant(spec, rooms) };
+  }
+  // What a level was for, its landmark in the room that has it, and its gate, as its spec says.
+  private static meant(spec: DeepLevelSpec, rooms: DeepRoom[]): Pick<MeantLevel, 'purpose' | 'landmark' | 'gate'> {
+    const room = rooms.find(r => r.role === spec.landmark.at) ?? rooms[0]!;
+    return { purpose: spec.purpose, landmark: { room: room.id, seen: spec.landmark.seen }, gate: spec.gate };
   }
   // A level drawn as a shape (DeepShapes), never the shape of the level above it: its rooms at the shape's beats, the
   // ways the shape's, each room lying where the ways put it. Drawn by a key of its own.
   private static shaped(at: { purpose: DeepPurpose; spec: DeepLevelSpec; index: number; site: string }, key: string,
-    links: DeepLink[], above?: DeepLevel): DeepLevel {
+    links: DeepLink[], above?: DeepLevel): MeantLevel {
     const { spec, index, site } = at, shape = DeepShapes.drawn(`${key}:shape`, above?.shape?.name), rooms: DeepRoom[] = [];
     const ids = new Map([...DeepShapes.roles(spec, key)].map(([beat, role]) => {
       const room = this.room(at, { role, x: 0, y: 0 }, rooms), threat = shape.threat[beat];
@@ -86,7 +98,7 @@ export class DeepLayouts {
     for (const r of rooms) { [r.x, r.y] = cells.get(r.id)!; }
     for (const way of ways) { links.push(way); }
     return { id: `${site}_${spec.id}`, index, name: new Draw(`${key}:name`).pick(spec.names), flooded: !!spec.flooded,
-      rooms, shape: { name: shape.name, met: shape.met, from, to } };
+      rooms, ...this.meant(spec, rooms), shape: { name: shape.name, met: shape.met, from, to } };
   }
   // A second way on (OR-10610): every further room of the second level had lain behind one room, and a company that
   // would not fight whoever held it had only the first level left to it (three wolves in the choir on s9). By the

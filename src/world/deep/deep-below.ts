@@ -47,9 +47,9 @@ export class DeepBelow {
     const way = purpose.below, bottom = purpose.levels.at(-1);
     if (!way || !bottom) { return purpose; }
     const f = this.file, depth = purpose.levels.length, floors = this.floors(key);
-    const specs = floors.map(({ id, names, spine, shaped, warden, down, safe, assured }) => ({ id, names,
-      spine, warden, ...shaped ? { shaped } : {}, ...down ? { down } : {},
-      ...safe ? { safe } : {}, ...assured ? { assured } : {} }));
+    const specs = floors.map(({ shaped, down, safe, assured, ...fl }) => ({ id: fl.id, names: fl.names, spine: fl.spine,
+      purpose: fl.purpose, landmark: fl.landmark, gate: fl.gate, warden: fl.warden, ...shaped ? { shaped } : {},
+      ...down ? { down } : {}, ...safe ? { safe } : {}, ...assured ? { assured } : {} }));
     const above: Spec[] = [f.level, ...specs];
     const downs: DeepConnector[] = floors.map((fl, n) => ({ kind: fl.way.kind, from: [above[n]!.id, above[n]!.down!],
       to: [fl.id, fl.spine[0]!], minutes: fl.way.minutes, names: fl.way.names }));

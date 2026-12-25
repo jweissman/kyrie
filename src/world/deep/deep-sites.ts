@@ -3,7 +3,7 @@ import type { Defense } from './woods-counsel';
 import { KyrTemplates } from '../kyr-template';
 import { Canon } from '../../canon/canon';
 import { ItemNames } from 'kyr-lang';
-import { DeepLayouts, type DeepLayout, type DeepLink, type DeepRoom } from './deep-layout';
+import { DeepLayouts, type DeepLayout, type DeepLink, type DeepRoom, type MeantLevel } from './deep-layout';
 import { DeepMechanisms } from './deep-mechanisms';
 import { DeepKnown } from './deep-known';
 import { DeepLoosed } from './deep-loosed';
@@ -102,7 +102,7 @@ export class DeepSites {
   // A deep site's purpose and layout, as its lines are written from them: under the reference game's woods, one level
   // more below the makers' last (DeepBelow).
   static laid(region: Region, site: Site, at: { purpose: DeepPurpose; wooded?: boolean }):
-    { purpose: DeepPurpose; layout: DeepLayout; key: string } {
+    { purpose: DeepPurpose; layout: DeepLayout<MeantLevel>; key: string } {
     const key = `${RegionKey.of(region)}:${site.id}:deep`, purpose = at.wooded ? DeepBelow.extend(at.purpose, key) : at.purpose;
     return { purpose, layout: DeepLayouts.make(purpose, site.id, key), key };
   }
