@@ -1,0 +1,171 @@
+> look
+> shot
+> press Westernesse
+> press New Game
+> press A new life, at once
+> shot
+> press Go on
+> press Go on
+> press Lead the horse
+> press Go on
+> shot
+> press Take up this aim
+> press Hear the wagoner
+> press Take your leave
+> press To the market-place
+> press Into the old woods
+> shot
+> press To the old ride
+> press To the fallen stones
+> press Down to the stair
+> press Light a torch
+> press Collect the bell
+> shot
+> press Talk to Laucian
+> press Ask whether
+> press Ask Laucian to join
+> press Ask why he came alone
+> press Ask about the old ore
+> press Take your leave
+> press Out to the market-place
+> press To Arannis's house
+> press Put the bell
+> shot
+> press Ask whose boots
+> press Take your leave
+> press Ways
+> press To the lodger's room
+> press Force the lodger's trunk
+> press To Myriil's store
+> press Talk to Myriil
+> press Say you wanted more light
+> press Something else
+> press Trade
+> shot
+> press More…
+> press A flask of lamp oil
+> key Escape
+> press Ask what the matter is
+> press Take your leave
+> press To the market-place
+> press Into the old woods
+> press To the old ride
+> press To the fallen stones
+> press Down to the stair
+> press Into the old workings
+> shot
+> press Attack the sturdy wolves
+> press Strike with the battleaxe
+> press Wolf 1
+> press Strike with the battleaxe: Wolf 2
+> press Go on
+> press To the adit
+> press Look closely at the carved wall
+> press Push the switch
+> press To the crossing
+> press To the head of the winze
+> press Gather up the coins
+> press Look at a damp notebook
+> press Unstrap the notebook
+> press Down to the foot
+> press Attack the sturdy bear
+> shot
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Go on
+> press To the ore bin
+> press Strike with the battleaxe
+> press the spider
+> press Strike with the battleaxe
+> shot
+> press Rat 1
+> press Strike with the battleaxe: Rat 2
+> press Go on
+> press Fill a lantern
+> press Collect a lump of star-iron
+> press Look at a blasting charge
+> press Draw the fuse
+> press Draw the fuse
+> press Gather up the coins
+> press To the shaft bottom
+> press Next page
+> press Talk to Gilbert
+> shot
+> press Ask him to come with you
+> press Take your leave
+> press ◆
+> press Next page
+> press Collect a lump of star-iron
+> press To the Delvers' hall
+> press Attack the swift beetles
+> press Attack the swift beetles
+> press Let Laucian Siannodel fight this turn
+> shot
+> press Abilities
+> press Cleave
+> press Beetle 1
+> press Abilities
+> key Escape
+> press More…
+> press Fight on
+> press More…
+> press Fight on
+> press Strike with the battleaxe
+> shot
+> press Beetle 2
+> press More…
+> press Fight on
+> press Go on
+> press Next page
+> press Things
+> press Gather up the coins
+> press More ways
+> press Back
+> press To the long haulage
+> press To the sealed stair
+> shot
+> press Break the wall down
+> press Down to the foot of the stair
+> press Collect a helm of the stars
+> press Yourself
+> shot
+> press Your character
+> shot
+> press What Tam carries
+> press More…
+> press A helm of the stars
+> press Equip
+> key Escape
+> key Escape
+> press Back to the scene
+> press Attack the wood golem
+> press Attack the wood golem
+> press Strike with the battleaxe
+> press Abilities
+> press More…
+> press Guard
+> press You
+> shot
+> press Abilities
+> press Second Wind
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Abilities
+> press Second Wind
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Strike with the battleaxe
+> press Flee
+> press Go on
+> shot
+> press Bind the wounds
+> press Out to the market-place
+> press Next page
+> press Out to the market-place
+> press To the shrine of Arawn
+> shot
+> press Talk to Dayereth
+> shot
