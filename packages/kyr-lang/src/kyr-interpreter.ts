@@ -4,6 +4,7 @@ import { ModuleParser } from './module-parser';
 import { ModuleCompiler } from './module-compiler';
 import { World } from './world';
 import { Transitions, type Plan, type Transition } from './transition';
+import { ActFinds, type Unclear } from './act-finds';
 import { WayLaws } from './way-laws';
 import { KyrRest, type KyrFiring } from './kyr-rest';
 import { ObservationText } from './observation-text';
@@ -102,7 +103,7 @@ export class KyrInterpreter {
   private planned(): { act: KyrAct; t: Transition; plan: Plan }[] {
     return this.offers ??= this.transitions.flatMap(t => this.bindings(t).flatMap(binding => {
       const plan = Transitions.plan(this.world, t, binding, KyrInterpreter.offering);
-      return 'refused' in plan ? [] : [{ t, plan, act: { id: `${t.id}(${t.parameters.map(p => binding[p.name]).join(', ')})`,
+      return 'refused' in plan ? [] : [{ t, plan, act: { id: KyrInterpreter.id(t, binding),
         label: ObservationText.render(t.name, this.world, true, binding), action: t.id, binding } }];
     }));
   }
@@ -126,7 +127,8 @@ export class KyrInterpreter {
   take(act: string): { next: KyrInterpreter; trace: KyrTrace } {
     const offers = this.planned(), offer = offers.find(o => o.act.id === act || o.act.label === act);
     if (!offer) {
-      throw new Error(`${act} is not offered here; offered: ${offers.map(o => o.act.id).join(', ') || 'nothing'}`);
+      const unclear = this.unclear(act), why = unclear ? `: ${ActFinds.said(unclear)}` : '';
+      throw new Error(`${act} is not offered here${why}; offered: ${offers.map(o => o.act.id).join(', ') || 'nothing'}`);
     }
     const chosen = offer.act;
     const action = this.module.actions.find(a => a.id === chosen.action)!;
@@ -146,6 +148,19 @@ export class KyrInterpreter {
       ...action.resolve ? { came: plan.means === 'resolved' ? 'off' as const : 'not off' as const } : {},
       changed: trace.changes, fired: rest.fired, reached: next.reached,
       ...said ? { said: ObservationText.render(said, done, true, chosen.binding) } : {} } };
+  }
+  // Which ?variable keeps an act, by its id, from being offered, its condition finding more than one answer to it.
+  private unclear(act: string): Unclear | undefined {
+    for (const t of this.transitions) {
+      for (const binding of this.bindings(t).filter(b => KyrInterpreter.id(t, b) === act)) {
+        const plan = Transitions.plan(this.world, t, binding, KyrInterpreter.offering);
+        if ('refused' in plan) { return plan.unclear; }
+      }
+    }
+    return undefined;
+  }
+  private static id(t: Transition, binding: Record<string, string>): string {
+    return `${t.id}(${t.parameters.map(p => binding[p.name]).join(', ')})`;
   }
   // Offered, a check is supposed to come off: which it does is the dice's, as it is taken.
   // A check drawn by the dice, for an act and its attempt, bound as it is taken.

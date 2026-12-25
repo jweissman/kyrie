@@ -1,5 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
-import { type Change, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
+import { ActFinds, type Change, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
 import { WhyDependents } from './why-dependents';
 import type { Asked } from './why-fact';
 
@@ -31,9 +31,17 @@ export class WhyUnheld {
       if (p === 'actor') { bound[p] = actor; } else if (p === 'site' && site) { bound[p] = site; }
     }
     const open = this.parameters(act).filter(p => bound[p] === undefined);
-    const fails = this.failing(campaign, this.opened(act.requires, open), bound);
+    const asked = { ...act, requires: this.opened(act.requires, open) };
+    const fails = this.failing(campaign, asked.requires, bound)
+      ?? (open.length ? undefined : this.unclear(campaign, asked, bound));
     const as = Object.entries(bound).map(([k, v]) => `${k} ${v}`).join(', ');
     return `${fails ?? 'nothing fails: it can be done now'}${as ? ` (as ${as})` : ''}`;
+  }
+  // Every part holds, and one of the ?variables it writes by has more than one answer: it is not done (ActFinds). Asked
+  // of an act with none of its parameters open, each of which might have its own answer.
+  private static unclear(campaign: Campaign, act: Operator, bound: Record<string, string>): string | undefined {
+    const unclear = ActFinds.unclear(campaign.world, act, bound);
+    return unclear && `not one answer to what it writes: ${ActFinds.said(unclear)}`;
   }
   private static parameters(act: Operator): string[] { return (act.parameters ?? []).map(p => p.name); }
   // The first of a condition's parts that does not hold with those before it, as written; none, where all do.

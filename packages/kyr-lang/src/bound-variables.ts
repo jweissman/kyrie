@@ -16,11 +16,14 @@ export class BoundVariables {
   // architecture review's A9: `Assert marked(?t)` under `at(ann, hall)`, or under `not lit(?t)`, kept marked(?t)).
   static writes(id: string, when: Predicate, effects: Change[]) {
     const bound = this.binds(when);
-    const written = effects.flatMap(c => JSON.stringify(c, BoundVariables.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
-      .map(v => v.slice(1, -1));
-    for (const v of written) {
+    for (const v of this.written(effects)) {
       if (!bound.has(v)) { throw new Error(`${id} writes ${v}, which its condition does not bind`); }
     }
+  }
+  // Every ?variable changes are written by, as often as each is named.
+  static written(changes: unknown): string[] {
+    return (JSON.stringify(changes, BoundVariables.uncounted).match(/"\?[A-Za-z0-9_]+"/g) ?? [])
+      .map(v => v.slice(1, -1));
   }
   // What a count names is its own to find (count(…)), and not written: read past, as JSON is written; so too a
   // change's guard (Change.when), which is read, not written.

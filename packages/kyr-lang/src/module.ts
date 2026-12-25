@@ -35,6 +35,8 @@ export interface Operator {
   answers?: string;
   parameters?: { name: string; type: string }[];
   actor?: string; schema?: string; bindings?: Record<string, string>;
+  // What its Requires found of the ?variables its changes are written by, written in both (ActFinds, OR-11240).
+  found?: Record<string, string>;
   id: string; name: string; description: string; requires: Predicate;
   success: Change[]; failure: Change[]; cost: number; time: number; resolve?: Call;
   // As many watches as this comes to as it is begun (Time travelTime(way), Time crossing(way) + 2: M19-96).

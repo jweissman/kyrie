@@ -8,7 +8,7 @@
 import { PlayTool } from './play-tool';
 import { WhyTool } from './why-tool';
 import { ActionSchemas } from '../campaign/action-schemas';
-import { ModuleWriter, World, type Operator, type Predicate, type Query, type Value } from 'kyr-lang';
+import { ActFinds, ModuleWriter, World, type Operator, type Predicate, type Query, type Value } from 'kyr-lang';
 import { PlayerFrame, type FrameRows } from '../presentation/player-frame';
 import type { Campaign } from '../campaign/campaign';
 
@@ -132,9 +132,12 @@ export class InspectTool {
   }
   // An action every condition of which holds is still not offered when what it does cannot be done: it would take a
   // count below nothing (thirty coin paid by one who had none: Liberty of the Ice's friction 3; a debt of one pain
-  // that could not be knelt off for six: A Winter in Carth's friction 2). Each count it takes from is said.
+  // that could not be knelt off for six: A Winter in Carth's friction 2). Each count it takes from is said. Nor when
+  // its conditions find two answers for a ?variable it writes by (ActFinds, OR-11240), which is said by its answers.
   private static unpaid(campaign: Campaign, schema: Operator, binding: Binding, labels: Map<string, string>): string[] {
-    const world = campaign.world, op = ActionSchemas.instance(schema, binding, labels);
+    const world = campaign.world, act = ActionSchemas.instance(schema, binding, labels);
+    const unclear = ActFinds.unclear(world, act), op = ActFinds.of(world, act) ?? act;
+    if (unclear) { return [`    cannot be done: ${ActFinds.said(unclear)}, and an act is done once`]; }
     if (world.admits(op.success)) { return []; }
     return op.success.filter(c => c.kind === 'decrease').map(c => `    cannot be done: it takes`
       + ` ${ModuleWriter.value(c.value)} from ${World.format(c.call)}, which stands at ${world.number(c.call)},`
