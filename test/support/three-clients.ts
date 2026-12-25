@@ -138,18 +138,23 @@ export class ThreeClients {
     // The rows of the place's page shown past the four (the one flat page after them, OR-7989), as the page draws them
     // and the others list them; the first page's are the resting scene's rows below.
     const place = this.page.frame.question?.place;
+    // The first page's rows are its own too: a thing's acts stand among the four, where the resting scene has the thing
+    // alone (OR-11130).
+    const four = (place && !place.page.at ? place.rows : [])
+      .filter(r => r.command && !/^(focus|view):/.test(r.command));
     const kinds = place?.page.at ? PlaceQuestion.paged(place).map(r => [r.command, [...r.aspects].sort()]) : [];
     // And what the question's other pages hold beyond the resting scene's rows (PlaceQuestion.others: a gear's use the
     // scene draws only in the dark), which the page reaches by Something else….
     const drawn = ThreeClients.flat(m.choices).map(c => [c.command ?? c.id,
       [...new Set((talk ? talk.marks[c.id] : marks.replies[c.id] ?? marks.rows[c.id] ?? [])
         ?.flatMap(l => l.witnesses.flatMap(w => w.aspects)) ?? [])].map(String).sort()] as const);
-    const had = new Set(drawn.map(([k]) => k));
+    const own = new Set(drawn.map(([k]) => k)), had = new Set([...own, ...four.map(r => r.command!)]);
     const aspects = (id: string) => [...new Set((marks.rows[id] ?? [])
       .flatMap(l => l.witnesses.flatMap(w => w.aspects)))];
     const others = place ? PlaceQuestion.others(place).filter(r => !had.has(r.command))
       .map(r => [r.command, aspects(r.id).map(String).sort()]) : [];
-    return Object.fromEntries([...kinds, ...drawn, ...others]);
+    const first = four.filter(r => !own.has(r.command!)).map(r => [r.command!, aspects(r.id).map(String).sort()]);
+    return Object.fromEntries([...kinds, ...drawn, ...first, ...others]);
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
@@ -157,7 +162,9 @@ export class ThreeClients {
   }
   private runnerRows(): Record<string, string[]> {
     const o = this.said?.offer;
-    return Object.fromEntries([...o?.primary ?? [], ...o?.rest ?? []].map(x => [x.does ?? x.id,
+    // A thing's acts are listed under it (opens), each asked by its command as any row is.
+    const all = [...o?.primary ?? [], ...o?.rest ?? []];
+    return Object.fromEntries([...all, ...all.flatMap(x => x.opens ?? [])].map(x => [x.does ?? x.id,
       [...new Set(x.aspects.map(String))].sort()]));
   }
   static flat(choices: readonly Choice[]): Choice[] {
