@@ -75,12 +75,15 @@ export class AimMeanwhile {
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
       : AimGrown.led(told.acts, step, said);
   }
-  // Someone the company stands beside who could go with it, by their talk's row.
+  // Someone the company stands beside who could go with it, by their talk's row; what is gold in it is the asking them
+  // along (the thread census, s4: the talk with the one at the stair gold, and no row in it).
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
     const help = Outmatched.helper(campaign);
     const step = help?.at === screen.place.id ? open.find(c => !c.barred && !c.exit && c.subject === help!.who
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
-    return step && { step, name: CompanySenses.label(campaign, help!.who) };
+    const asking = step?.leaves?.companion ?? step?.leaves?.help;
+    return step && { step: asking ? { ...step, leaves: { ...step.leaves, advance: asking } } : step,
+      name: CompanySenses.label(campaign, help!.who) };
   }
   // Someone it knows of elsewhere, by the way to them, who and where said (to): the walk there, where the page offers
   // it as one; else home, where they are in the first town; else the first step of the way there.
