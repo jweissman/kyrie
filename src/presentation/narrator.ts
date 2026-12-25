@@ -19,7 +19,7 @@ import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Succession } from './succession'; import { Readings } from './readings';
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
-import { ToldOnce } from './told-once'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
+import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
 import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines'; import { AskedAbout } from './asked-about';
@@ -54,11 +54,12 @@ export interface ExchangeLine extends Typed {
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).
 // act: the action told, by its name; struck: someone was hurt by it (a trap's blade on the way in).
-// held: a fight that had a page of its own, whose blows and end were told there (the page's host says so).
+// held: a fight that had a page of its own, whose blows and end were told there (the page's host says so); down: who
+// of the company a fight left down, for the page after one that is held (FightFates.held).
 // owed: what a speaker has yet to say, past their turn's three sentences (SpeechOwed).
 export interface Exchange { said?: string; lines: ExchangeLine[]; notes: string[]; noted?: Note[]; owed?: Owed;
   tone: 'act' | 'fight' | 'fail'; aims?: { id: string; text: string; now?: true; begins?: string }[]; act?: string;
-  struck?: true; held?: true }
+  struck?: true; held?: true; down?: string }
 // What the page tells, kept apart by what it is for: the present situation (what this place is, and who and what
 // is here), what has changed since the company was last here, and what came of the last thing it did.
 export interface Leaf {
@@ -472,9 +473,7 @@ export class Narrator {
     // Its lines are the fight's, as the fight's end event says, for the page to know them by (the owner, 11 November:
     // a fight's completion from the game's state, not its sentence).
     const result = feedback.ended || (told.moved && feedback.fallback === 'arrival') ? [] : telling;
-    // Of several fights, the last's (bout), said once with its own end (OR-8701).
-    const outcome = feedback.ended ? telling.map(l => ({ ...l, kind: 'fight' as const, concluded: true as const, down: feedback.downed,
-      ...feedback.bout === undefined ? {} : { bout: feedback.bout } })) : [];
+    const outcome = FightFates.concluded(telling, feedback);
     // A chapter opened is told first of all, in its own paragraph, under its title (see Chapters and leaf).
     const chapter = Undertakings.chapter(campaign, event.perceptions);
     // A question someone puts as they are greeted is told after the greeting, as they would say it (RuleWords.askers),
@@ -530,7 +529,8 @@ export class Narrator {
       lines: out, ...owed ? { owed } : {}, notes: noted.map(n => Noted.said(n)), ...noted.length ? { noted } : {},
       ...act ? { act } : {},
       tone: fight ? 'fight' : event.result === 'failure' ? 'fail' : 'act', ...feedback.taken?.length
-        ? { aims: feedback.taken } : {}, ...Narration.placeFirst(true, out) ? {} : { struck: true } };
+        ? { aims: feedback.taken } : {}, ...feedback.fates?.after ? { down: feedback.fates.after } : {},
+      ...Narration.placeFirst(true, out) ? {} : { struck: true } };
   }
   // What stopped an activity is told among what happened, in its place, not first as the result as well: the wait's
   // last rule had been told before the rules written before it (A Winter in Carth's 3: the morning before the night
