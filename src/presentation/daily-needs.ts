@@ -26,8 +26,9 @@ export class DailyNeeds {
   // Whether a row led for a need meets one that is real (hungry, or weary), or is the company's own bed, in its own
   // room: owed a place among the four (Obligations), and never for the night alone, which is no want.
   // A way so led is called by the need: "To the shrine of Lugh, for a bed", its reason beside it saying the bed no
-  // more ("against weariness"). By night alone, or hurt, one led for the bed and for nothing the aim followed asks is
-  // called by it too. A talk is called by it where it is led (asked).
+  // more ("against weariness"), and "for food" with no reason beside it (it had said "you are hungry" as well). By
+  // night alone, or hurt, one led for the bed and for nothing the aim followed asks is called by it too. A talk is
+  // called by it where it is led (asked).
   static wanted(c: Candidate, needs: Needs & Parameters<typeof CompanyLodging.toBed>[0], purpose: readonly Why[]):
     Candidate {
     const bed = c.whys.includes('night'), food = c.whys.includes('hungry'), own = c.does === 'sleep_own_room';
@@ -37,9 +38,9 @@ export class DailyNeeds {
     if (!(bed || food) || !(talk || goes)) { return { ...c, ...need }; }
     const want = !bed ? 'food' : needs.home && !talk ? 'home' : needs.hungry ? 'board' : 'bed';
     if (talk) { return { ...c, want, ...need }; }
-    const beside = CompanyLodging.beside(needs), { night, hungry } = c.notes ?? {};
+    const beside = CompanyLodging.beside(needs), { night, hungry, ...notes } = c.notes ?? {};
     return { ...c, want, label: `${c.label}, for ${this.words[want]}`, ...need,
-      notes: { ...c.notes, ...night ? { night: beside } : {}, ...hungry && bed ? { hungry: beside } : {} } };
+      notes: { ...notes, ...night ? { night: beside } : {}, ...hungry && bed ? { hungry: beside } : {} } };
   }
   // A row's words as it is led. "Talk to Samwise about a bed": still a talk (OR-9890), the bed a row in it. Only of one
   // led for the bed or the food; or, the need real, for anything but a healing: beside someone down the priestess is

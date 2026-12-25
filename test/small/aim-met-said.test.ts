@@ -43,7 +43,7 @@ describe('an aim met', () => {
   it('says the aim it opened by its first clause', () => {
     expect(AimMet.of({ followed: 'pin', objectives: [] } as never, { followed: 'crown', objectives: [{ id: 'crown',
       text: 'Bring the crown up out of the barrow under the beeches, from the king’s bier.' }] } as never,
-    { combat: [{ type: 'gain', milestone: true }] } as never))
+    () => [{ consequences: [{ kind: 'aim', aim: 'pin', by: 'm_pin', handled: 'covered', witness: 'pin' }] }] as never))
       .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {

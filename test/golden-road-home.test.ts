@@ -114,7 +114,7 @@ describe('the road home, on the warrior\'s route', () => {
   });
   it('says why the journey home stopped short', () => {
     expect([at[49]!.at, at[50]!.at]).toEqual(['region__s4_green', 'region__s5_s2_way']);
-    expect(at[50]!.scene.lines.join(' ')).toMatch(/You stopped short of [^.]+\. You are weary\./);
+    expect(at[50]!.scene.lines.join(' ')).toContain('You stopped short of Porthalen. You are weary.');
   });
   // What a place passed on the way said is said with where (GR-07), not as if where the company stopped. Gatesend's
   // thanks, which had been said so as the company passed its green, are said at the green itself now that the journey
@@ -150,7 +150,7 @@ describe('the road home, on the mage\'s route', () => {
   }, 180000);
   it('says why the journey home stopped short', () => {
     expect(at[49]!.at).toBe('region__s5_s2_way');
-    expect(at[49]!.scene.lines.join(' ')).toMatch(/You stopped short of [^.]+\. Night has come on\./);
+    expect(at[49]!.scene.lines.join(' ')).toContain('You stopped short of Porthalen. Night has come on.');
   });
   it('has one gold on the road beside Porthalen: the landing, not a journey to the country it is in', () => {
     expect(at[50]!.at).toBe('region__s1_s5_way');

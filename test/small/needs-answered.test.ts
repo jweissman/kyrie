@@ -57,6 +57,8 @@ describe('a need, answered on the page', () => {
     const t = await hungry();
     expect(t.glance.need).toEqual(['Hungry']);
     expect(rows(t)[0]).toBe('To Levan\'s store, for food');
+    // The need is said once: no "you are hungry" beside "for food".
+    expect(t.glance.acts.find(a => a.label === 'To Levan\'s store, for food')).not.toHaveProperty('note');
     await t.play('^To Levan\'s store');
     expect(rows(t)[0]).toBe('Talk to Levan about food');
     expect(had(t, /merchant/).label).toBe('Buy a ration');

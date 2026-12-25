@@ -83,7 +83,7 @@ describe('an aim done only where somebody brings the company', () => {
     expect(t.gold.map(a => a.label)).toEqual(['Ask Gault to let you up on the leads']);
     assert(t, 'dark');
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.light });
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
   }, 30000);
 });
 // An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the

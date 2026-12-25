@@ -36,7 +36,7 @@ import { PackSaid } from '../presentation/pack-said';
 import { RunnerAgain } from './runner-again';
 import { AttentionReads } from '../presentation/attention-reads';
 import { RunnerEnding } from './runner-ending'; import { RunnerSaid } from './runner-said';
-import { RunnerLens } from './runner-lens';
+import { RunnerLens } from './runner-lens'; import { Travel } from '../session/travel';
 import type { Commanded } from '../session/command-coordinator';
 import { FightBegun } from '../presentation/fight-begun';
 import { ChoiceIds } from '../presentation/choice-ids'; import { ScreenViews } from '../presentation/screen-views';
@@ -149,14 +149,15 @@ export class Runner {
   // Every presentation said so far, as a terminal walk keeps them, for the scene budget (TerminalWalk.budget).
   get scenes(): Presented[] { return this.scene.told.map(t => ({ ...t, sentences: TerminalWalk.count(t.lines) })); }
   private get campaign() { return this.session.campaign; }
-  // A journey just made, said as the page's host says it (EngineHost.travel, Glance.came): where it came, or why it
-  // stopped short ("You are weary", "Night has come on"), which the runner and the terminal had not said (GR-02).
+  // A journey just made, said as the page's host says it (EngineHost.travel, Glance.came): where it came, or where it
+  // was bound and why it stopped short, which the runner and the terminal had not said (GR-02, OR-11211).
   private seenJourney?: object;
   private journeyed(leaf: Leaf, screen: Screen): Leaf {
     const done = this.session.journeyed;
     if (!done || done === this.seenJourney || !leaf.glance) { return leaf; }
     this.seenJourney = done;
-    const to = screen.place.name, travel = { to, arrived: done.arrived, legs: [{ place: to, at: screen.clock }],
+    const place = screen.place.name, to = Travel.named(this.campaign, done.to) ?? place;
+    const travel = { to, arrived: done.arrived, legs: [{ place, at: screen.clock }],
       ...done.stopped ? { stopped: done.stopped } : {} };
     return done.arrived ? leaf : { ...leaf, glance: Glance.came(leaf.glance, travel, leaf) };
   }
