@@ -80,7 +80,7 @@ export class ChoiceRow {
     if (RowWords.signed(parts.label)) { RowWords.unsigned(choice.id, 'ChoiceRow.Act'); }
     return <Act.View choice={choice} draw={draw} quiet={quiet} number={number}
       className={`${ChoiceRow.cls}${className ? ` ${className}` : ''}`}>
-      {hint => <ChoiceRow.Parts {...parts} brief={parts.brief ?? choice.cast?.brief} {...hint ? { aside: hint, brief: '' } : {}}
+      {hint => <ChoiceRow.Parts {...parts} {...hint ? { aside: hint, brief: '' } : { brief: parts.brief ?? choice.cast?.brief }}
         glyph={parts.glyph ?? choice.emblem} {...drawn !== undefined ? { number: drawn } : {}} />}</Act.View>;
   }
   // Anything else that is chosen as a row (a fight's move, Trade): a button with its own data.

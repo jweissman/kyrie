@@ -741,12 +741,12 @@ Feature: Spellcasting
     Wanted: An act that asks for a skill nobody of the company has (lockwork, lore) stands live where it stood shut, once
       one of them has ready a spell that answers it: the act's own title, and beside it who casts what and what it
       spends. One press casts it and does the act, both in the record. What a spell answers is read from its effects,
-      with no line a spell and no author's edit at the place | the owner, 28 December
-      (asks/2026-12-28-content-push.md)
+      with no line a spell and no author's edit at the place | the owner, 24 December
+      (asks/2026-12-24-content-push.md)
     Spec: test/small/spell-asked-for.test.ts
     In: a spell for what an act asks
     Test: lends the skill: the act by its own title, who casts what and what it spends beside it, one press for both
-    Status: closed (28 Dec): SpellAnswers reads what a spell would write (a condition that brings the skill, a verb
+    Status: closed (24 Dec): SpellAnswers reads what a spell would write (a condition that brings the skill, a verb
       tried that wants it) and offers the act with its cast (SpellActs), tried first on a copy of the company; a cast
       that leaves the act impossible is not offered, and a spell known and not ready is said in the shut words. The
       spells themselves are OR-11120, a way's climb and a fight brought on are OR-11121
@@ -757,13 +757,13 @@ Feature: Spellcasting
     Wanted: A mage, a cleric and a bard, each as made at the first level, were led sixty moves on four countries, and not
       one of the twelve was offered a spell for an act they met; one cast a spell outside a fight. Acceptance: each is
       offered within those moves a spell row that suits it (an act that asks what nobody has, a danger or a descent
-      ahead, someone hurt), and at least half take one, following the page | split from OR-11101, 28 December
-      (asks/2026-12-28-content-push.md); narrowed to the first level by the lead the same day, the rest of the list OR-11123,
+      ahead, someone hurt), and at least half take one, following the page | split from OR-11101, 24 December
+      (asks/2026-12-24-content-push.md); narrowed to the first level by the lead the same day, the rest of the list OR-11123,
       the deep's own obstacles OR-11124
     Spec: test/small/first-hour-spells.test.ts
     In: a first-level caster's own spells, in a first hour
     Test: a cleric reads the letters by one prayer, and goes by a watcher in the fog of another
-    Status: closed (28 Dec): the same twelve lives led again: each is offered a spell for an act met (nine) or a danger
+    Status: closed (24 Dec): the same twelve lives led again: each is offered a spell for an act met (nine) or a danger
       ahead (the other three), where none was; six cast one by following the page (four mages Mage Armor before a
       descent, a cleric and a bard a cure). What answers what, in the catalogue: letters, Comprehend Languages (now a
       prayer too); going unseen, Obscuring Mist and Silent Image; what is too heavy, Enlarge Person; a hidden catch,
@@ -780,7 +780,7 @@ Feature: Spellcasting
       climb, jump, levitate, feather fall, mage hand and unseen servant (whose acts say "with the pole", and want words
       of their own), find traps, water breathing, speak with animals, invisibility and the like, each defined by what it
       lends or tries, in the catalogue alone; and all of them sold, taught and found where scrolls and lessons are |
-      split from OR-11120, 28 December
+      split from OR-11120, 24 December
     Status: open (28 Dec)
     How: a condition that grants the skill for as long as the spell lasts, or a verb it tries and what that verb needs
       (Initially Assert needs(opening, lockwork)); SpellAnswers does the rest. The market's list is
@@ -790,8 +790,8 @@ Feature: Spellcasting
   @OR-11124 @P2 @requirement
   Scenario: The deep has obstacles of its own that ask for a spell
     Wanted: A climb, a gap, water, and a dark that no lamp reaches, drawn from the deep's own tables, each answered by a
-      spell and each with a way past for a company with no caster | the owner, 28 December
-      (asks/2026-12-28-content-push.md); split from OR-11120
+      spell and each with a way past for a company with no caster | the owner, 24 December
+      (asks/2026-12-24-content-push.md); split from OR-11120
     Status: open (28 Dec)
     How: beside the casket and the chest in data/generation/deep/rooms.kyrt; after OR-11121 where a way asks the skill,
       and OR-11123 for the spells
@@ -803,7 +803,7 @@ Feature: Spellcasting
       drawn up before the act that brings it on is settled, so that a cast for either would come too late; neither is
       offered with a spell yet. Acceptance: a way shut for want of a skill is gone by with the spell cast for it, at one
       press, saying who casts it and what it spends; an act that brings on a fight is offered so with the cast made
-      before the first blow | split from OR-11101, 28 December
+      before the first blow | split from OR-11101, 24 December
     Status: open (28 Dec)
     How: SkillAsks reads go beside the rest, as SkillReading's uses do; the cast settled before the battle is drawn up
       (Campaign.execute), not in settle

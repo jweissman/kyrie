@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    '328d8ee890dfbfd6', [
+    '3cec950909bbc739', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    '88e7be8e87b399ed', [
+    'd361b37c3aa4819c', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '40488bbdb7fba987', [
+    '5a47137f59744e43', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -99,7 +99,7 @@ const cases: Case[] = [
       'Set Tamsin’s sack down as the orchard tithe',
       'Keep Warden Venn from closing the windfall road']],
   ['winter-in-carth', 'a-winter-in-carth', 'gaunt', 'deadfall', 'cross_road', 'following(hern, actor)',
-    '177f108ce9f2776b', [
+    'ae1e04f87b7e19be', [
       'Search the yew roots below the white thread',
       'Offer the worn coin as the penitent’s old due',
       'Show the company’s place on the Ash board',
@@ -208,6 +208,10 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 28 December (OR-11108: one of a band is called by the band's own noun), each compared path by path against
 // the commit before: tailrace's, warmwall's and windfall's moved by their lost fight's telling alone, "Human 5 hits
 // you." now "The mill deserter hits you."; with the foes' names masked each is the same, blow for blow.
+// Re-pinned 24 December (OR-11120: spells that answer what a first hour asks), each compared path by path against
+// main: skerrow's, the-long-man's, thrume's and winter-in-carth's moved by the rows of the two spells their cleric or
+// bard has of their calling alone, to cast from the pack and to prepare; with those rows withheld all thirty-two paths
+// are byte for byte the same, each fight's blows among them.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {
