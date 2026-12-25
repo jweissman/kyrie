@@ -1,5 +1,6 @@
 import type { Offered, Runner, Said } from '../../src/cli/runner';
 import type { CampaignEvent } from '../../src/record';
+import type { HonestPlayer } from './honest-player';
 
 // What answers one who goes with the company and has asked a favour of it (OR-11135), the first of its answers, as the
 // page leads them. A kept walk with somebody along answers there, as a player would: left, it comes back on them.
@@ -18,5 +19,14 @@ export class FavourAsked {
     if (!came.some(e => e.perceptions?.some(p => /favour(?:town|road|indoors)__asking$/.test(p.id)))) { return; }
     const asked = this.answer(commands().map(id => ({ id })));
     if (asked) { await act(asked.id); }
+  }
+  // And by a player who follows the page until something is so, where a favour asked stands beside the aim's step (it
+  // never leads in its place): answered with the first of its answers, and the page followed again.
+  static async along(p: HonestPlayer, done: () => boolean, most: number): Promise<boolean> {
+    for (let i = 0; i < most && !done(); i++) {
+      const asked = p.glanced.glance.acts.find(a => a.why === 'favour')?.command;
+      if (asked) { p.log.push(`  answers: ${asked}`); await p.glanced.perform(asked); } else { await p.until(done, 1); }
+    }
+    return done();
   }
 }

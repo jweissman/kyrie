@@ -3,6 +3,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { Runner } from '../src/cli/runner';
 import { DangerSense } from '../src/presentation/danger-sense';
+import { FavourAsked } from './support/favour-asked';
 import { HonestPlayer } from './support/honest-player';
 
 // The weir route end to end as one walk (CB-30): Ilse, the elf scholar the weir life begins as, from Gatesend's
@@ -10,7 +11,8 @@ import { HonestPlayer } from './support/honest-player';
 // rats; from there the page leads, as a player who knows only what it shows (HonestPlayer): down through the cellar,
 // the rats in the runs and the old buck in the nest fought with Gesk beside her, and paid; then the sea-gate's aim
 // followed, the pawl found in the gate-well and the gate wound shut; then the road to Porthalen, as the page sets
-// out on it. What each fight was reckoned before it and what it cost are logged, so that a change moving them is seen.
+// out on it, the favour Gesk asks on the way answered (OR-11135; left, he dies of it: OR-11168). What each fight was
+// reckoned before it and what it cost are logged, so that a change moving them is seen.
 const hire = ['go(region__s4_inn_door,region__s4_taproom)', 'region__s4_traveller_brings',
   'recruit(region__s4_traveller)', 'go(region__s4_inn_door,region__s4_green)',
   // The notice on the well-post read first: a job is asked after only by one who has heard of it (OR-370).
@@ -50,7 +52,8 @@ describe('the weir route', () => {
     p = new HonestPlayer(s);
     const shut = () => c.world.related('knows').some(k => k.args[0] === 'party' && k.args[1] === 'gate__shut');
     const at = () => c.world.one('at', 'party') ?? '';
-    expect(await p.until(() => shut() && /^region__s1_/.test(at()), 60)).toBe(true);
+    expect(await FavourAsked.along(p, () => shut() && /^region__s1_/.test(at()), 60)).toBe(true);
+    expect(p.log.some(l => l.startsWith('  answers: '))).toBe(true);
     console.log(`weir route: at Porthalen (${at()}) ${hp().join(', ')}, ${c.history.length} acts`);
     expect(p.log.some(l => /journey: arrived/.test(l))).toBe(true);
   }, 300000);
