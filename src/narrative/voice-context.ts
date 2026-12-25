@@ -31,6 +31,7 @@ export class VoiceContext {
       // Wenna "looks at you for longer than is comfortable" in the oubliette's dark).
       ...Interruption.dark(world, company) ? { sight: 'dark' } : {},
       ...this.free(campaign, actor, company),
+      ...['greet', 'address'].includes(h.kind) && kind === 'person' ? this.seen(campaign, actor, company) : {},
       shelter,
       moment: this.moment(h, pairs), ...h.cause ? { cause: h.cause } : {},
       // The skill a feat was done by (see Telling.feat).
@@ -48,6 +49,23 @@ export class VoiceContext {
     if (pairs.has(`${h.kind}:${actor}`) || (greeting && pairs.has(`met:${actor}`))) { return 'again'; }
     if (!greeting || !pairs.has(`heard:${actor}`)) { return 'first'; }
     return h.kind === 'address' ? 'heard' : 'again';
+  }
+  // What a stranger sees of the company as it comes (OR-11380: of twenty-two lives stood before the same people, none
+  // had been greeted by what it is): the calling of the one who plays; a station other than a hero's, a prince seen as
+  // an aristocrat is; whether one of them is of the speaker's own people, where those are not the country's many; and
+  // the house the speaker keeps, since an innkeeper looks for one thing in a thief and a priest for another.
+  private static readonly houses: Record<string, string> = { inn_talk: 'inn', shop_talk: 'shop', shrine_talk: 'shrine' };
+  private static seen(campaign: CampaignView, actor: string, company: string): Record<string, string> {
+    if (this.bond(campaign, actor, company) !== 'stranger') { return {}; }
+    const w = campaign.world, { creatures, partyIds, inhabitants } = campaign.readout;
+    const race = (id?: string) => creatures.find(c => c.id === id)?.raceId;
+    const calling = creatures.find(c => c.id === partyIds[0])?.classId;
+    const station = w.relates('stationOf') ? w.one('stationOf', company)?.replace('station_', '') : undefined;
+    const people = race(inhabitants?.[actor]?.[0]), talk = w.relates('hearsTalk')
+      ? w.related('hearsTalk').find(r => r.args[0] === actor)?.args[2] : undefined, house = talk && this.houses[talk];
+    return { ...calling ? { calling } : {}, ...house ? { house } : {},
+      ...station && station !== 'hero' ? { station: station === 'prince' ? 'aristocrat' : station } : {},
+      ...people && people !== 'human' && partyIds.some(id => race(id) === people) ? { people: 'own' } : {} };
   }
   // Whether they go with the company (one of it, or led by it), and whether they are free to move: held by someone
   // (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind the grille, had nodded "and works on until you

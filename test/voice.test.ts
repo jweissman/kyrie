@@ -75,7 +75,9 @@ describe('The voice tables', () => {
     // Who did a skilled act, you or a companion (feat: GR-19).
     'by',
     // Whether they go with the company, and whether they are held or lame (OR-10875).
-    'going', 'held'];
+    'going', 'held',
+    // What a stranger sees of the company, and the house the speaker keeps (OR-11380).
+    'calling', 'station', 'people', 'house'];
   it('every line has its own id, names only circumstances the narrator knows, and says where it came from', () => {
     const ids = Voice.tables.flatMap(t => t.lines.map(l => l.id));
     expect(new Set(ids).size).toBe(ids.length);

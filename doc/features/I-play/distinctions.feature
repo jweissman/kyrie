@@ -33,3 +33,8 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     How: a reading in scripts/census beside what lives meet, its number kept as a ratchet that rises; then the differences
       in tables and scenes, each heard of on the page
     When: M22-beta, Game
+
+  Scenario: A stranger greets the company by what is seen of it, and never twice in the same words (OR-11384)
+    Spec: test/small/greeted-by-sight.test.ts
+    In: a greeting
+    Test: is by the calling of whoever comes, as the keeper of that house takes it

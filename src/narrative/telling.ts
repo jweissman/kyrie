@@ -26,7 +26,8 @@ export class Telling {
   static tell(campaign: CampaignView, event: CampaignEvent, unsaid: string[] = []): Voiced[] {
     const company = campaign.playerActor ?? 'party', past = campaign.history.filter(e => e !== event)
       .flatMap(e => e.voiced ?? []);
-    const used = Editor.recency(past.map(v => v.id)), pairs = new Set(past.map(v => `${v.kind}:${v.actor ?? ''}`));
+    const used = Editor.recency(past.map(v => v.id));
+    const pairs = new Set(past.flatMap(v => [`${v.kind}:${v.actor ?? ''}`, `${v.id}:${v.actor ?? ''}`]));
     const petted = new Set(past.filter(v => v.kind === 'pet' || v.kind === 'greet').map(v => v.actor ?? ''));
     // What the world has already said in its own words (a rule's parting, a creature's warning) is not said again; and
     // someone brought home is not told to have left.
@@ -209,10 +210,31 @@ export class Telling {
     // Of many, only what can be said of many, and of one nothing said of one of them (see Voice.fits); of a beast,
     // nothing it would have to say (Fair Weather's 4: a dog that followed a second time said "'For a while, then.'").
     const beast = !!VoiceContext.species(campaign, actor ?? '');
-    const line = this.choose(Voice.fitting(h.kind, context).filter(l => Voice.fits(l, speaking.many, beast)),
-      memory.key, memory.used);
+    const fits = (l: VoiceLine) => Voice.fits(l, speaking.many, beast);
+    const line = h.kind === 'address' ? this.address(Voice.tiers(h.kind, context).flat().filter(fits), actor, memory)
+      : this.choose(Voice.fitting(h.kind, context).filter(fits), memory.key, memory.used);
+    if (!line && h.kind === 'address') {
+      return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) };
+    }
     return line && { id: line.id, kind: h.kind, actor, ...line.speech ? { delivery: 'speech' } : {},
       text: Voice.render(line.text, speaking) };
+  }
+  // How someone takes being spoken to, never twice in the same words from one speaker (OR-11380): the closest line the
+  // company has not heard from anybody; then, all heard, the one heard longest ago that this one has not said; then
+  // none, and they only turn to the company. What the closest line is said for (a captive's bonds, a mother, a grief)
+  // the rest are said for too, so that running out of a captive's words never has them work on. A voice in the dark,
+  // who cannot be seen to turn, and a question still unanswered are said again.
+  private static address(lines: VoiceLine[], actor: string,
+    memory: { used: Set<string>; pairs: Set<string>; key: string }): VoiceLine | undefined {
+    const first = lines[0]?.when ?? {}, why = Object.keys(Voice.weights).filter(k => k in first);
+    const fit = lines.filter(l => why.every(k => l.when?.[k]));
+    const open = fit.find(l => !memory.used.has(l.id));
+    if (open) {
+      const close = Voice.closeness(open);
+      return this.choose(fit.filter(l => Voice.closeness(l) === close), memory.key, memory.used);
+    }
+    const unsaid = fit.filter(l => !memory.pairs.has(`${l.id}:${actor}`));
+    return this.choose(unsaid.length || !(first.sight || first.asking) ? unsaid : fit, memory.key, memory.used);
   }
   // Someone's own words of a kind (greeting, regreeting, parting …), in the order written, and the first that holds.
   private static words(campaign: CampaignView, relation: string, actor: string): string[] {
