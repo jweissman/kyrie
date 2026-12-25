@@ -12,6 +12,7 @@ import type { CreationState } from '../engine/engine-creation';
 import { FirstChoice, type Beginning, type Way, type Where } from '../../src/creation/first-choice';
 import { ReaderStore, type SavedGame } from './reader-store';
 import { WorldStage } from './stage/world-stage';
+import { LifeOffers } from '../../src/world/life-offers';
 import { Scenery } from '../../src/ui/scenery';
 import { Shell } from './shell';
 import { PrologueStage } from './stage/prologue-stage';
@@ -368,8 +369,8 @@ export class ReaderOpening {
   // What New Game says of the game kept here (FirstChoice.step): a new life always begins in a country never seen, in
   // this world; a world of its own is chosen at the door before any world (the owner, 17 December, OR-8691).
   where(): Where {
-    const kept = this.kept()?.seed;
-    return kept && !this.released ? { kept } : {};
+    const kept = this.kept()?.seed, offers = LifeOffers.reference();
+    return kept && !this.released ? { kept, offers } : { offers };
   }
   private released = false;
   // The seed a new game will use, named as the title shows, and its country drawn for it in the engine while the

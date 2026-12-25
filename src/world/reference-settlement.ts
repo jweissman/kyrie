@@ -15,6 +15,7 @@ import { StrategicAtlas } from './strategic-atlas';
 import { Communities } from './community/community';
 import type { Region, Settlement } from './region-writer';
 import making from '../../data/origins/making.json';
+import { LifeOffers, type LifeOffered } from './life-offers';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { RegionKey } from './region-key';
@@ -74,11 +75,8 @@ export class ReferenceSettlement {
   // Either may begin with one of the black cards, or none (the arcana: making.json's cards); and either asks the
   // standing the life begins in (making.json's standings:
   // doc/design/direction-2026-11-29-standing.md (archived: docs-prune-2026-12-28)).
-  static offers(region: Region): { ancestries?: string[]; callings: string[]; unasked: string[]; cards: string[];
-    standings: string[] } {
-    const unasked = [...making.unasked], cards = [...making.cards], standings = [...making.standings];
-    if (!this.of(region)) { return { callings: [...making.callings], unasked, cards, standings }; }
-    return { ancestries: [...making.ancestries], callings: [...making.callings], unasked, cards, standings };
+  static offers(region: Region): LifeOffered {
+    return this.of(region) ? LifeOffers.reference() : LifeOffers.elsewhere();
   }
   // The country's settlements but the reference game's.
   // A calling's small figure, where the owner's sheet has one (making.json's figures; FigureMark draws it, OR-2512).

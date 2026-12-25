@@ -18,6 +18,7 @@ import type { CreationChoice } from '../../src/creation/creation-flow'; import {
 import { EngineStarts, type Starting } from './engine-starts';
 import { EngineTakeUp } from './engine-take-up'; import { ScreenViews } from '../../src/presentation/screen-views';
 import { FirstChoice } from '../../src/creation/first-choice';
+import { LifeOffers } from '../../src/world/life-offers';
 import { Frontier } from '../../src/world/frontier'; import { EngineForesight } from './engine-foresight';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
@@ -106,7 +107,8 @@ export class EngineHost {
       case 'world': case 'ahead': case 'seed': return this.foresight.asked(request);
       // New Game makes a life in this world alone: a world of its own is chosen at the door before any world (the
       // owner, 17 December, OR-8691: "'Another World' should not be an option in Creation").
-      case 'beginning': return FirstChoice.step(request.kept ? { kept: request.kept } : {});
+      case 'beginning': return FirstChoice.step({ ...request.kept ? { kept: request.kept } : {},
+        offers: LifeOffers.reference() });
       case 'idle': await this.idle(); return null; case 'serial': return Serials.of(request.id) ?? null;
       case 'creation': return request.step ? this.chosen(request.step, request.value ?? '') : this.made.state();
       // Set out now (rolled): the life drawn whole from the flow's defaults, as the start made ahead was (OR-120).

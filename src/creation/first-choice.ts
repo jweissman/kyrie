@@ -1,4 +1,6 @@
+import { CreationAsks } from './creation-asks';
 import type { CreationCard, CreationPresent } from './creation-flow';
+import type { Offers } from './protocol';
 
 // How a game is come to, the first things asked of it, each the engine's question and rows for every client: the page
 // draws them as the title's rows, the terminal as its numbered lines (its `adventure` with no world named).
@@ -18,7 +20,8 @@ export type BeginRow = Beginning | 'back' | `world:${string}`;
 // avoid hidden flags and switches unless there's also some means _in the player_ to switch between adventures"): its
 // campaign, named and said in a line, as the setting's list gives it (web/scenarios.ts).
 export interface WorldChoice { id: string; name: string; line: string }
-export interface Where { kept?: string; worlds?: readonly WorldChoice[] }
+// offers: what a life made here may be, so that the making promises what it asks (CreationAsks); unsaid, all.
+export interface Where { kept?: string; worlds?: readonly WorldChoice[]; offers?: Offers }
 export interface FirstStep {
   id: 'begin'; ask: string; present: CreationPresent; all: true; chosen: Beginning;
   cards: (CreationCard & { id: BeginRow })[];
@@ -46,7 +49,7 @@ export class FirstChoice {
     const replaced = where.kept ? ' Your saved game is replaced as this life sets out.' : '';
     return { id: 'begin', ask: 'How will you begin?', present: 'rows', all: true, chosen: 'build', cards: [
       { id: 'build', name: 'Create a character', line: 'Choose who you are, step by step.',
-        say: `Your people, your calling, the stars you were born under and what you did before.${replaced}` },
+        say: `${CreationAsks.said(where.offers)}${replaced}` },
       // Its label short and literal (OR-301: the owner, 24 November, "far too long"); the literary words its line's.
       { id: 'set-out-now', name: 'A new life, at once', line: 'We enter the world as we are: whole, able and ready.',
         say: `We enter the world as we are: a life of this country, whole as the world would make it.${replaced}` },
