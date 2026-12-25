@@ -7,7 +7,6 @@ import { FourWords } from '../../src/frame/four-words';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { RowDepth } from '../../src/frame/row-depth';
 import { ThingAsked } from '../../src/frame/thing-asked';
-import { Doable } from '../../src/presentation/doable';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -54,13 +53,12 @@ class Room {
   }
   // The coins and the purse there are each their one act, on every page, and every row does something by a command.
   static async holds(kyr: string, going: string[], at: string) {
-    const { frame } = await Room.at(kyr, going), rows = Room.rows(frame), g = frame.leaf.glance!;
+    const { frame } = await Room.at(kyr, going), rows = Room.rows(frame);
     expect(rows.map(r => r.command)).toContain(gather(at));
     expect(rows.map(r => r.label).filter(l => /scattered coins|look at (a|the) mouldy purse/i.test(l))).toEqual([]);
-    // And so of every thing there: a row that asks a thing's acts asks more than one.
-    const asked = rows.filter(r => ThingAsked.asks(r));
-    expect(asked.length).toBeGreaterThan(0);
-    expect(asked.filter(r => Doable.one(g, frame.screen, r.id).only).map(r => r.label)).toEqual([]);
+    // And so of every thing there, one of more acts being a row for each: none asks what to do to it (OR-11130).
+    expect(rows.filter(r => ThingAsked.asks(r)).map(r => r.label)).toEqual([]);
+    expect(rows.map(r => r.label)).toEqual(expect.arrayContaining(['Turn the bronze idol', 'Knock on the bronze idol']));
     // Every row does something by a command, so that no client opens a page of its own for one.
     expect(rows.filter(r => /#look$/.test(r.id) && !r.command).map(r => r.label)).toEqual([]);
   }

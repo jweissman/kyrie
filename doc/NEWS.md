@@ -47,6 +47,6 @@ bricks with sockets (OR-11104); fewer walks led round again (OR-11102).
 ## After that
 
 1. Two blind runs on what lands, until three in a row pass (OR-9867).
-2. Where led lives run out of anything to follow (OR-11106), and the rest of the one-screen pages (OR-11130).
+2. Where led lives run out of anything to follow (OR-11106), and what is done to a thing carried told on the one screen (OR-11185).
 3. On the platform, one crossing settled by the engine from its offer to its receipt (OR-8751, DR-398).
 4. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.
