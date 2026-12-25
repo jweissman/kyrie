@@ -81,10 +81,12 @@ export class Presence {
     for (const e of EntityIndex.of(world.module.entities).typed('door')) { near.add(e.id); }
     return near;
   }
-  // Someone who stands across a way out of here, barring it, is met from this side of it.
+  // Someone who stands across a way out of here, barring it, is met from this side of it, but one who holds it from its
+  // other end alone (barsFrom).
   private static guarding(world: World, id: string, here: string): boolean {
     const ways = world.related('guards', id).map(r => r.args[1]);
     return ways.length > 0 && this.test(world, 'able', id)
+      && world.related('barsFrom', id).every(r => r.args[1] === here)
       && ways.some(w => world.related('connects', w!).some(r => r.args[1] === here))
       && !!QueryIndex.of(world.module, 'watched')
       && ways.some(w => world.test(ModuleWriter.call('watched', w!)));

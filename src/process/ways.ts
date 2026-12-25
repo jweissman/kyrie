@@ -191,7 +191,8 @@ export class Ways {
       this.call('able', '?g'), this.call('state', '?g', '?s'), this.call('blocksWhen', '?g', '?s'),
       this.call('at', '?g', '?p'), this.call('connects', passage, '?p', '?q'), ...this.unless('allied', '?g', this.actor),
       ...this.unless('tolerates', '?g', this.actor)));
-    if (guard) {
+    // One who holds it from one end alone (barsFrom) holds it against nobody come from the other.
+    if (guard && this.world.related('barsFrom', guard['?g']!).every(r => r.args[1] === from)) {
       const g = guard['?g']!, dark = this.dark();
       return { ...base, status: 'guarded', via: this.label(g), reason: dark
         ? `In the dark you can hear ${this.label(g)} there.` : this.describe(g) ?? `${this.label(g)} bars the way.` };
