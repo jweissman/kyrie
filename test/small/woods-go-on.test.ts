@@ -15,6 +15,8 @@ const woods = (sky: string) => [
   'Place n "Newmeet" is settlement at 0, 0.',
   'Place n_green "the market-place" is room within n at 1, 1 outdoors.',
   'Place elsewhere "somewhere else" is room.',
+  // The deep's own site, which a country lays within the town, under it (RegionUndertown).
+  'Place n_ud_site "the barrow" is site within n.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
   `Thing sky "the sky" at n is scenery { State weather_fair "Fair.". State weather_${sky} "${sky}.". }`,
@@ -86,10 +88,11 @@ describe('the old woods', () => {
     expect(aims()).toEqual(['t__n_wood_fetch']);
   });
   // Below, the herb had been the aim, and the gold turned the company round at the stair and in the rooms past it (the
-  // world gate's indebted lives; s3's week, 28 December): the stair is the town's, the rooms the deep's own site's.
+  // world gate's indebted lives; s3's week, 28 December): the stair is the town's, the rooms the deep's own site's,
+  // which itself stands in the town (tazegoze's cleric, led out of the barrow for a draught and straight back in).
   it('call nobody back from the deep for their herbs', async () => {
     const t = await Tiny.start(`${woods('rainy')}
-      Place n_ud_site "the barrow" is site. Place n_ud_room "the passage" is room within n_ud_site.
+      Place n_ud_room "the passage" is room within n_ud_site.
       Passage n_ud_way "the way in" is path between n_ud and n_ud_room.
       Company party "You" of 1 at n_ud_room.
       Initially Assert n_wood_steeps(party). Initially Assert n_wood_due(party).
