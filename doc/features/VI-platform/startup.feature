@@ -1060,11 +1060,12 @@ Feature: Start-up and loading
 
   @OR-11294 @P1 @requirement
   Scenario: The hours between two places are reckoned when a story asks for them
-    Wanted: To place its stories the assembly reckons the hours between every two places a country exports, 74,256 of them
-      by 382 searches, some half a second on a busy machine, and is asked 395, to eight places (one start of s0,
-      25 December). Reckoned as they are asked, a search from each place asked about, with every placement, refusal,
-      reason and answer the same over ten seeds | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
-    Status: open (25 Dec): one pair asked for had no hours in the table; its meaning is settled first
+    Spec: test/small/ledger-restore.test.ts
+    In: a ledger made again from its commitments
+    Test: reckons the hours when asked: rounded up, by the nearest room, a world apart with no way, none to itself
+    Status: closed (25 Dec, hours-1225): a country keeps its rooms and ways (RegionWays) and searches once for each place
+      asked about. Every fact, placement, refusal and reason is the same over ten seeds; a country commits some 800
+      facts where it had 45,000 to 90,000, and its stories are placed in about a third of the time (s0 829 ms to 223)
     When: M22-beta, Instruments
 
   @OR-11295 @P2 @requirement

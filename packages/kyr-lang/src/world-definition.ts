@@ -10,6 +10,10 @@ export interface WorldDefinition {
   seen?: Record<string, Predicate>;
   // The kinds of thing there are, where they are listed: who or what comes in play is of one of them (Introduced).
   kinds?: string[];
+  // A measure nobody set, reckoned by whoever made the world when it is asked for (the hours between two places of a
+  // country: OR-11294); nothing where they have no answer, and it reads 0 as any measure not set does. It is no fact
+  // of the world: it wakes nothing, and is not described, compared or kept with it.
+  reckoned?: (call: Call) => number | undefined;
 }
 export interface WorldState {
   relations: Call[];

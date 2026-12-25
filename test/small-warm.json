@@ -700,7 +700,6 @@
   "test/small/led-unchosen.test.ts": 1240,
   "test/small/led-unmet.test.ts": 231,
   "test/small/led-way-out-last.test.ts": 2,
-  "test/small/ledger-many.test.ts": 911,
   "test/small/ledger-merge.test.ts": 1167,
   "test/small/ledger-restore.test.ts": 18,
   "test/small/legal-query-prototype.test.ts": 7,

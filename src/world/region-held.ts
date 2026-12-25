@@ -3,6 +3,7 @@ import type { CountryCache } from '../campaign/country-cache';
 import { Composition, type Composed, type ManifestEntry } from './compose/composition';
 import { Costs } from '../costs';
 import { Ledger, type Commitment } from './compose/ledger';
+import type { WaysKept } from './compose/region-ways';
 import { Trace } from './compose/trace';
 import { RegionRumours } from './region-rumours';
 import type { Region } from './region-writer';
@@ -58,7 +59,7 @@ export class RegionHeld {
   // Kept on disk beside the country where the keeping has a store (OR-7850: a quarter of a second of a life set out
   // into a country kept, every kit placed again): its modules, placements and refusals, the trace, and the ledger's
   // commitments in their order, from which the ledger is made again (Ledger.restore). Only a cache: one that will not
-  // read is placed again.
+  // read is placed again, and so is one kept before its regions' ways were (OR-11294).
   private static file(kept: CountryCache, key: string): string { return `${kept.store!.content}-placed-${key}`; }
   private static async read(kept: CountryCache, key: string, at: { source: BundleSource;
     vocabulary: VocabularyContext }): Promise<Composed | undefined> {
@@ -66,13 +67,13 @@ export class RegionHeld {
     if (!text) { return undefined; }
     try {
       const k = JSON.parse(text) as Omit<Composed, 'ledger' | 'trace'> & { key: string; trace: Trace['entries'];
-        commitments: Commitment[] };
-      if (k.key !== key) { return undefined; }
+        commitments: Commitment[]; ways?: WaysKept[] };
+      if (k.key !== key || !k.ways) { return undefined; }
       const trace = new Trace();
       trace.entries.push(...k.trace);
       return { modules: k.modules, placements: k.placements, refused: k.refused, trace,
         ...Composition.waiting(k.placements),
-        ledger: Ledger.restore(await Composition.vocabulary(at.vocabulary, at.source), k.commitments) };
+        ledger: Ledger.restore(await Composition.vocabulary(at.vocabulary, at.source), k.commitments, k.ways) };
     } catch { return undefined; }
   }
   private static write(kept: CountryCache, key: string, composed: Composed): Composed {
@@ -80,7 +81,7 @@ export class RegionHeld {
     if (store?.write) {
       const { modules, placements, refused, trace, ledger } = composed;
       kept.writes(store.write(this.file(kept, key), JSON.stringify({ key, modules, placements, refused,
-        trace: trace.entries, commitments: ledger.commitments })));
+        trace: trace.entries, commitments: ledger.commitments, ways: ledger.ways })));
     }
     return composed;
   }
