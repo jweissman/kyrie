@@ -53,12 +53,12 @@ Module wrayford "The Third Night" {
   // or fought (OR-11581: the company had cut them down at noon with him at its shoulder, and he said nothing). With no
   // leave asked, by night or by the pier face, whoever sees it calls out (seen_at_rail).
   Relation gaultTurned(group).
-  Query railWatched() means gaultLets(party) and stillHanging() and at(gault, gate_leads) and able(gault)
-    and not asleep(gault) and not riderPeaceBought(riders).
+  Query railClear() means riderPeaceBought(riders) or not gaultLets(party) or asleep(gault) or not able(gault)
+    or not at(gault, gate_leads).
   Action cut_down "Cut the three down from the rail" at gate_leads {
     Grave "The decree is on the gatehouse door: whoever touches them shall hang beside them. Cut down, they cannot be put back.".
     Description "A knife to each rope, and a hand under each, so they do not fall.".
-    Requires state(rail, hanging) and not benighted(actor) and not railWatched().
+    Requires state(rail, hanging) and not benighted(actor) and railClear().
     Time 1.
     On success { Assert state(rail, cut). Assert cutBy(actor). Assert takenDown(wray). Set cutAt(wray) to watch(clock).
       Retract at(wat_dead, limbo). Assert at(wat_dead, gate_leads). Retract at(dunstan_dead, limbo). Assert at(dunstan_dead, gate_leads).

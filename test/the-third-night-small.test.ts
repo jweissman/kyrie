@@ -107,7 +107,7 @@ describe('The Third Night: what a build brings', () => {
     expect(g.holds('buried', 'wat_dead')).toBe(true);
     expect(g.holds('buried', 'dunstan_dead')).toBe(true);
     expect(g.holds('buried', 'joss_dead')).toBe(false);
-    expect(g.page).toMatch(/found Joss Wilder in the morning where he had been left/);
+    expect(g.page).toMatch(/the reeve.s men have found the dead where they were left/);
     expect(g.ending()).toEqual([w('third_man')]);
   }, 240000);
 });

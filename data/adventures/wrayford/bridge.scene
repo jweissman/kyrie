@@ -43,7 +43,7 @@ AMOS. Lower on the way back. No, it is not. But I always say so.
 // The dead go over by day under his eyes: it goes into his day-book, and the reeve reads it in the morning (OR-11582).
 // He sleeps from ten.
 EVENT toll_dead when at(party, bridge_street) and at(pinch, gate_road) and not asleep(pinch) and bearingAny(party) and unlawfulDown() and not inDaybook(party)
-*Amos Pinch looks at what you carry, and then all the way down his board, and lets down the chain. 'It is not on the board,' he says. He writes it in his day-book instead.*
+*Amos Pinch looks at what you carry, and then down his board, and lets down the chain. 'It is not on the board,' he says. He writes it in his day-book.*
 (inDaybook) (Set tollDay(party) to dayN(wray).)
 ---
 EVENT toll_taken when at(party, bridge_street) and at(pinch, gate_road) and not asleep(pinch) and tollDay(party) < dayN(wray) and not carries(party, bridge_token) and quantity(party, gold) >= 1
@@ -198,13 +198,13 @@ SERGEANT. Somebody in this town wanted it done quiet. They all want it done quie
 ---
 // Before him, by his leave: talked round, paid, or fought (OR-11581).
 SCENE gault-rail with gault
-* Ask Gault to turn his back while you take them down [id turn_gault; once; persuasion against dc_fair; 5 minutes; when railWatched() and knows(party, third_night_custom); about: You know what Wrayford says of its unburied dead. He may not.]
-    success: *'They go looking, do they,' says Gault. He considers the smallest pair of boots. 'Lads,' he says, 'there's a cart on the north road I don't like.' They all go to the far parapet to look at it.* (Assert gaultTurned(gault).) (Assert riderPeaceBought(riders).) (Assert riderPeace(riders).)
+* Ask Gault to turn his back while you take them down [id turn_gault; once; persuasion against dc_fair; 5 minutes; when stillHanging() and not railClear() and knows(party, third_night_custom); about: You know what Wrayford says of its unburied dead. He may not.]
+    success: *'They go looking, do they,' says Gault. He considers the smallest pair of boots. 'Lads,' he says, 'there's a cart on the north road I don't like.' They all go and look at it.* (Assert gaultTurned(gault).) (Assert riderPeaceBought(riders).) (Assert riderPeace(riders).)
     failure: *'They stay,' says Gault.* (party to gate_road)
-* Put ten coin in Gault's glove to look the other way [id pay_gault; 1 minute; when railWatched()]
-    *He gives his riders two each and keeps two. 'There's a cart on the north road I don't like,' he tells them. They all go to the far parapet to look at it.*
+* Put ten coin in Gault's glove to look the other way [id pay_gault; 1 minute; when stillHanging() and not railClear()]
+    *He gives his riders two each and keeps two. 'There's a cart on the north road I don't like,' he tells them. They all go and look.*
     (pay Gault 10 gold) (Assert gaultTurned(gault).) (Assert riderPeaceBought(riders).) (Assert riderPeace(riders).)
-* Cut the three down in front of Gault [id cut_watched; 1 minute; when railWatched(); cost: He will stop you, and his riders with him.]
+* Cut the three down in front of Gault [id cut_watched; 1 minute; when stillHanging() and not railClear(); cost: He will stop you, and his riders with him.]
     *The knife is through one strand when his hand closes on your wrist. 'I said don't touch,' says Gault. Behind him four men put down their cards.*
     (no longer gaultLets) (seenAtRail) (Retract peaceable(riders).) (Retract peaceable(gault).) (Assert assails(riders, party).) (Assert ridersRoused(riders).)
 ---
