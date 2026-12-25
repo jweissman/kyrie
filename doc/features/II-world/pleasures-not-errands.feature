@@ -267,3 +267,198 @@ Feature: Pleasures taken without becoming an undertaking or a sale
     How: RegionPleasures and RegionWaterside written for every country, as RegionPastimes is (CountryLines.after), and
       the drawing's cost read before and after
     When: M22-beta, World
+
+  Scenario: has a cat that chooses a lap, and keeps the place
+    Spec: test/features/pleasure/taproom-by-day.pin.test.ts
+    In: a taproom by day
+    Test: has a cat that chooses a lap, and keeps the place
+
+  Scenario: has an old man who plays one move a day, and goes to bed on it
+    Spec: test/features/pleasure/taproom-by-day.pin.test.ts
+    In: a taproom by day
+    Test: has an old man who plays one move a day, and goes to bed on it
+
+  Scenario: has a guest book, and a line written in it is answered
+    Spec: test/features/pleasure/taproom-by-day.pin.test.ts
+    In: a taproom by day
+    Test: has a guest book, and a line written in it is answered
+
+  Scenario: has a woman who draws faces, and she draws a calling as she sees it
+    Spec: test/features/pleasure/taproom-by-day.pin.test.ts
+    In: a taproom by day
+    Test: has a woman who draws faces, and she draws a calling as she sees it
+
+  Scenario: has a song behind the wall that wants a line, and keeps the one it is given
+    Spec: test/features/pleasure/taproom-by-night.pin.test.ts
+    In: a taproom after dark
+    Test: has a song behind the wall that wants a line, and keeps the one it is given
+
+  Scenario: has a hot tub that was somebody else's, and a beard or a crest is seen to in it
+    Spec: test/features/pleasure/taproom-by-night.pin.test.ts
+    In: a taproom after dark
+    Test: has a hot tub that was somebody else's, and a beard or a crest is seen to in it
+
+  Scenario: has a miller's wife with a list on the beam, and whoever loses goes up on it
+    Spec: test/features/pleasure/taproom-by-night.pin.test.ts
+    In: a taproom after dark
+    Test: has a miller's wife with a list on the beam, and whoever loses goes up on it
+
+  Scenario: has a companion who makes a dog on the wall, and remembers the bird that came to it
+    Spec: test/features/pleasure/taproom-by-night.pin.test.ts
+    In: a taproom after dark
+    Test: has a companion who makes a dog on the wall, and remembers the bird that came to it
+
+  Scenario: has a baker short of a hand, and bakes tomorrow what was made for her today
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a baker short of a hand, and bakes tomorrow what was made for her today
+
+  Scenario: has a barber who has never been beaten by a head
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a barber who has never been beaten by a head
+
+  Scenario: has a wedding going by, once, with barley for everybody
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a wedding going by, once, with barley for everybody
+
+  Scenario: has a wolf behind a pig, and somebody in a coat like yours ever after
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a wolf behind a pig, and somebody in a coat like yours ever after
+
+  Scenario: has a feast with a place at it, and knows the guest in the morning
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a feast with a place at it, and knows the guest in the morning
+
+  Scenario: has a spyglass on three legs, and a star that wants a name
+    Spec: test/features/pleasure/on-the-green.pin.test.ts
+    In: a town's green
+    Test: has a spyglass on three legs, and a star that wants a name
+
+  Scenario: has a bean put in behind the shrine that grows by the days
+    Spec: test/features/pleasure/shrine-and-shop.pin.test.ts
+    In: the shrine's garden and the merchant's clock
+    Test: has a bean put in behind the shrine that grows by the days
+
+  Scenario: has a clock with an empty door, and carves whoever is said to live there
+    Spec: test/features/pleasure/shrine-and-shop.pin.test.ts
+    In: the shrine's garden and the merchant's clock
+    Test: has a clock with an empty door, and carves whoever is said to live there
+
+  Scenario: has a wall down beside it, and the stone put into it stays there
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a wall down beside it, and the stone put into it stays there
+
+  Scenario: has a red cow who wants milking, and she is milked however it goes
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a red cow who wants milking, and she is milked however it goes
+
+  Scenario: has nine ducklings to be got across it, and nine on the pond after
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has nine ducklings to be got across it, and nine on the pond after
+
+  Scenario: has a hay barn with room in it, and a hen who wants a boot
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a hay barn with room in it, and a hen who wants a boot
+
+  Scenario: has a hedge with something in it in every season
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a hedge with something in it in every season
+
+  Scenario: has a brown dog who goes along as far as the last gate
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a brown dog who goes along as far as the last gate
+
+  Scenario: has a gate to be raced to with a companion, who does not forget who won
+    Spec: test/features/pleasure/lanes-and-fields.pin.test.ts
+    In: the lanes and the fields by day
+    Test: has a gate to be raced to with a companion, who does not forget who won
+
+  Scenario: has a girl skimming stones, who has been at it ever since
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has a girl skimming stones, who has been at it ever since
+
+  Scenario: has three boys at the end of a jetty who want somebody to go first
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has three boys at the end of a jetty who want somebody to go first
+
+  Scenario: has a hill across the valley, and somebody on it who answers
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has a hill across the valley, and somebody on it who answers
+
+  Scenario: has a storm far enough off to be watched from one end to the other
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has a storm far enough off to be watched from one end to the other
+
+  Scenario: has a heap where every stone is for somebody, and keeps the one set down
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has a heap where every stone is for somebody, and keeps the one set down
+
+  Scenario: has fireflies that learn who stood among them, and answer a small light
+    Spec: test/features/pleasure/water-hill-and-wild.pin.test.ts
+    In: the water, the hill and the wild
+    Test: has fireflies that learn who stood among them, and answer a small light
+
+  Scenario: has a pump to be mended, and it draws after
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a pump to be mended, and it draws after
+
+  Scenario: has three men at skittles, and a mark on their board
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has three men at skittles, and a mark on their board
+
+  Scenario: has an old dog, who knows whose boot it was
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has an old dog, who knows whose boot it was
+
+  Scenario: has a brown hen, who looks at the hands that fed her
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a brown hen, who looks at the hands that fed her
+
+  Scenario: has a game of tag, and it is never over
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a game of tag, and it is never over
+
+  Scenario: has two women shelling peas, and room on the bench
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has two women shelling peas, and room on the bench
+
+  Scenario: has a kite that will not go up, until it does
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a kite that will not go up, until it does
+
+  Scenario: has a hopscotch, and it is chalked longer after
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a hopscotch, and it is chalked longer after
+
+  Scenario: has a garland half woven, and a door for it
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a garland half woven, and a door for it
+
+  Scenario: has a conker that has never lost, and another
+    Spec: test/features/pleasure/the-greens-own.pin.test.ts
+    In: what a town's green has of its own
+    Test: has a conker that has never lost, and another
