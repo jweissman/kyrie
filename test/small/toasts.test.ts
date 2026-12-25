@@ -239,7 +239,7 @@ describe('a toast', () => {
   });
   it('stays as long as it takes to read', () => {
     const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
-    expect([2, 12, 30].map(n => ToastLine.stays(words(n)))).toEqual(['5.5s', '6.0s', '12.0s']);
+    expect([2, 12, 30].map(n => ToastLine.stays(words(n)))).toEqual(['5.5', '6.0', '12.0']);
     expect(html([toast(words(30))])).toContain('style="--stays:12.0s"');
   });
   it('is whole on the Spectrum, in a line of its own over the rows, there with nothing in it', () => {

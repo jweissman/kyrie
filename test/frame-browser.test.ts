@@ -52,7 +52,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
 
   // Each life here begins as kite's brothers' errand (?origin=kin), at the bridge-foot with a brother there: a life's
   // reason for coming is drawn by who it is (Circumstances), and the quick-started one's is a courier's elsewhere.
-  it.each([[1440, 900], [390, 844]])('at %i by %i: never scrolls the page, names each person by their likeness, keeps leave in view',
+  it.each([[1440, 900], [390, 844]])('at %i by %i: never scrolls the page, names each person by their likeness, opens a talk at its first words',
     async (width, height) => {
       const { page, errors, driver } = await MonoBrowser.page(browser, { width, height },
         { site, pointer: width < 500, query: '?world=kite&origin=kin' });
@@ -82,7 +82,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('play held to the screen', () => {
       await driver.pick(c => /#talk$/.test(c.id) && /brother|drover__son/i.test(c.label + c.id), 'your brother');
       expect((await driver.inspect()).mode).toBe('talk');
       expect(await page.locator('.dialogue').innerText()).toMatch(/what he means to do/);
-      expect(await Frame.inView(page, '.dialogue .leave .act')).toBe(true);
+      // It opens at its first words, whatever stands under them (OR-11372; the owner, 25 December: "Conversation
+      // shouldn't start scrolled"): the leave had been brought into view here, and the first of what is said put off
+      // the top by it.
+      expect(await Frame.inView(page, '.dialogue .line >> nth=0')).toBe(true);
       // His answer goes on: asked to, and the leave is still in view.
       const on = (await driver.inspect()).choices.find(c => /to go on$/.test(c.label));
       if (on) { await driver.pick(c => c.id === on.id, 'him to go on'); }
