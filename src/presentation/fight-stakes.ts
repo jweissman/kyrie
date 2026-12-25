@@ -28,12 +28,13 @@ export class FightStakes {
   static harm([least, most]: readonly [least: number, most: number]): string {
     return most <= 0 ? 'nothing' : least >= most ? String(most) : `${least} to ${most}`;
   }
-  // How likely it lands and what it then costs, as a target's row carries them; and as its note says them.
-  static ahead(t: Move['targets'][number]): { odds?: string; harm?: string } {
-    return { ...t.odds === undefined ? {} : { odds: Odds.said(t.odds) }, ...t.harm ? { harm: this.harm(t.harm) } : {} };
+  // How likely it lands and what it then costs, as a target's row carries them; and as its note says them. Of one with
+  // another in front of them, who that is and no more.
+  static ahead(t: Move['targets'][number]): { odds?: string; harm?: string; stake?: string } {
+    return t.meets ? { stake: `meets ${t.meets}` } : { ...t.odds === undefined ? {} : { odds: Odds.said(t.odds) }, ...t.harm ? { harm: this.harm(t.harm) } : {} };
   }
-  static noted({ odds, harm }: { odds?: string; harm?: string }): (string | undefined)[] {
-    return [odds, harm && `for ${harm}`];
+  static noted({ odds, harm, stake }: { odds?: string; harm?: string; stake?: string }): (string | undefined)[] {
+    return [stake, odds, harm && `for ${harm}`];
   }
   // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
   // it. Never the plain blow, which stands first already.

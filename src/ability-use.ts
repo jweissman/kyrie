@@ -101,7 +101,7 @@ export class AbilityUse {
     const priorSpell = context.spell, priorCastId = context.spellCastId;
     const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
     context.drawn = undefined; context.aim = area ? { area, at: chosenId } : undefined;
-    const targetId = AbilityUse.guarded(ability, chosenId, context);
+    const targetId = (actor && AbilityUse.guard(ability, actor, chosenId, context.fighters)?.id) ?? chosenId;
     context.expressions = expressions;
     context.hook ??= AbilityUse.hooks.bind(AbilityUse);
     const effects = ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
@@ -185,17 +185,16 @@ export class AbilityUse {
       }
     }
   }
-  // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act.
-  private static guarded(ability: ArenaAbility, targetId: string, context: EffectContext): string {
-    const actor = context.actor;
-    if (!actor || !ability.effects.some(e => e.target === 'enemy')) { return targetId; }
-    const target = context.fighters.find(f => f.id === targetId);
-    if (!target || target.team === actor.team) { return targetId; }
-    const guard = target.statuses.filter(s => Conditions.of(s.id)?.guard && s.by)
-      .map(s => context.fighters.find(f => f.id === s.by))
+  // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act: who, if
+  // anyone, stands in its way.
+  static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
+    Fighter | undefined {
+    const target = ability.effects.some(e => e.target === 'enemy') ? fighters.find(f => f.id === targetId) : undefined;
+    if (!target || target.team === actor.team) { return undefined; }
+    return target.statuses.filter(s => Conditions.of(s.id)?.guard && s.by)
+      .map(s => fighters.find(f => f.id === s.by))
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
         && !g.statuses.some(s => Effects.skips(s.id)));
-    return guard?.id ?? targetId;
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.

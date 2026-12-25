@@ -1655,6 +1655,7 @@
       "abilities": [
         "falling_blow",
         "defend",
+        "guard",
         "curse",
         "fear",
         "life_drain"

@@ -2,6 +2,7 @@ import { Battle } from './battle';
 import { Effects } from './effects';
 import { Expressions } from './rules/expressions';
 import { AbilityUse } from './ability-use';
+import { HeavyBlow } from './heavy-blow';
 import { Tactics } from './tactics';
 import type { Fighter } from './model';
 import { Spreads, type Spread } from './rules/spread';
@@ -25,10 +26,17 @@ export class Peril {
     for (const foe of foes) {
       const meant = Peril.meant(battle, foe);
       const ability = meant && battle.repertoire.find(a => a.id === meant.ability);
-      if (!ability) { continue; }
+      if (!ability || Peril.answered(battle, foe, ability, target)) { continue; }
       for (const blow of Peril.blows(foe, ability, target)) { spread = Spreads.add(spread, blow); }
     }
     return Spreads.atLeast(spread, target.hp);
+  }
+  // Whether a blow meant for the target no longer finds it: a heavy one it is braced for, or any, with another in front
+  // of it ("That could bring Dain down" had stood under a swing Dain was already on guard against).
+  private static answered(battle: Battle, foe: Readonly<Fighter>, ability: ArenaAbility, target: Readonly<Fighter>):
+    boolean {
+    return (!!foe.windup && HeavyBlow.braced(target as Fighter))
+      || !!AbilityUse.guard(ability, foe as Fighter, target.id, battle.view.combatants as Fighter[]);
   }
   // Whether the chance is one to say: at least one in ten.
   static material(battle: Battle, target: Readonly<Fighter>, foes: readonly Readonly<Fighter>[]): boolean {
