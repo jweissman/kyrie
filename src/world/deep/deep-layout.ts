@@ -119,7 +119,10 @@ export class DeepLayouts {
     if (!role) { throw new Error(`Deep site ${purpose.plan.id}: no role ${where.role}`); }
     const n = rooms.filter(r => r.role === where.role).length;
     const draw = new Draw(`${at.key}:${spec.id}:${where.role}:${n}`);
-    const scene = draw.pick(role.scenes), finds = (role.finds ?? []).filter(f => scene.includes(f.cue));
+    // No look twice on a level while the role has another (OR-11179).
+    const unseen = role.scenes.filter(s => !rooms.some(r => r.scene === s));
+    const scene = draw.pick(unseen.length ? unseen : role.scenes);
+    const finds = (role.finds ?? []).filter(f => scene.includes(f.cue));
     const r: DeepRoom = { id: `${site}_${spec.id}_${where.role}${n ? n + 1 : ''}`, level: index, role: where.role,
       x: where.x, y: where.y, name: role.names[n % role.names.length]!, scene,
       lit: !!role.lit, ...role.open ? { open: true } : {}, ...role.hears ? { hears: role.hears } : {},
