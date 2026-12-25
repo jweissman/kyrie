@@ -2785,6 +2785,7 @@
     "test/small/pools.test.ts": 2220,
     "test/small/harm-ahead.test.ts": 4800,
     "test/resting-grounds-browser.test.ts": 60000,
-    "test/small/resting-need.test.ts": 1300
+    "test/small/resting-need.test.ts": 1300,
+    "test/small/gold-rests-grown.test.ts": 2700
   }
 }
