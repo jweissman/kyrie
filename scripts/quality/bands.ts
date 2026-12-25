@@ -96,7 +96,10 @@ export class QualityBands {
   static readonly capped: Readonly<Record<string, number>> = { staged: 12 };
   static holds(m: string, value: number | null, base: number | undefined): boolean {
     if (value !== null && this.capped[m] !== undefined) { return value <= this.capped[m]; }
-    if (value === null || base === undefined || this.reported.has(m)) { return true; }
+    if (base === undefined || this.reported.has(m)) { return true; }
+    // A walk that reads nothing where it has read something does not hold: the page's journey leg had read 0 over no
+    // legs since 9 December, and passed (OR-8108). What is asked of the network (CI's minutes) may go unread.
+    if (value === null) { return !(this.walked as readonly string[]).includes(m); }
     return value <= this.band(m, base);
   }
   // The most a reading may be and hold.

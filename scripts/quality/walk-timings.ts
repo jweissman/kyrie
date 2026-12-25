@@ -106,10 +106,12 @@ export class WalkTimings {
     // the player reads (EngineTakeUp, PlaySession.soon; OR-7850), counted with the reading, not with a turn.
     const between = performance.now();
     await journey.session.soon();
+    EngineTakeUp.read(journey.session);
+    // As far as a press at once waits; what is not yet due is taken up after, for the heap's sake, and is no wait.
+    const taken = performance.now() - between;
     await this.past(journey.session);
     EngineTakeUp.read(journey.session);
-    const taken = performance.now() - between;
-    this.reading += taken;
+    this.reading += performance.now() - between;
     this.timing(journey.session.campaign);
     const step = this.stepping();
     depths.take(journey.session.told?.question);
@@ -277,25 +279,35 @@ export class WalkTimings {
       .map(l => `${this.tenth(l.ms)} (${this.tenth(l.expand)})`).join(', ');
   }
   // The page's legs: a new life on kite told of every town, set out on its first journeys from where the map offers,
-  // each EngineHost leg timed whole (a fight on the way pressed through by the company's tactics, as the page can).
+  // each EngineHost leg timed whole (a fight on the way pressed through by the company's tactics, as the page can). On
+  // the earned stage, where the frame has a map to set out by, and to the country's own places by id, as
+  // test/journey-receipt sets out: without it the walk had set out for nothing and read 0 over 0 legs, and passed
+  // (OR-8108). No leg walked is no reading.
   static readonly journeys = 6;
   private static async hosted(): Promise<Pick<Record<Walked, Reading>, 'page' | 'page95'>> {
     const legs: number[] = [], host = new EngineHost(this.pressing.bind(this));
     this.host = host;
-    let frame = await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer',
-      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
+    await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
+    let frame = await host.handle({ kind: 'earn' }) as Frame;
     Heard.towns((host as unknown as { session: PlaySession }).session.campaign);
     const h = host as unknown as Record<'leg', (...a: unknown[]) => Promise<unknown>>, leg = h.leg.bind(host);
     h.leg = this.into.bind(this, legs, leg);
     for (let n = 0; n < this.journeys && frame.screen.running; n++) {
-      const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []];
+      const offered = this.sortedPlaces(frame);
       const to = frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       frame = await host.handle({ kind: 'travel', destination: to }) as Frame;
     }
     const sorted = this.sorted(legs);
+    if (!legs.length) { return { page: { value: null, note: 'no leg walked' }, page95: { value: null, note: 'no leg walked' } }; }
     return { page: { value: this.tenth(this.at(sorted, 0.5)), note: `over ${legs.length} of the page's legs` },
       page95: { value: this.tenth(this.at(sorted, 0.95)), note: `the slowest ${this.tenth(sorted.at(-1) ?? 0)} ms` } };
+  }
+  private static sortedPlaces(frame: Frame): { id: string }[] {
+    const { roads = [], destinations = [], mapped = [] } = frame.screen;
+    return [...roads, ...destinations, ...mapped].filter(p => !p.id.startsWith('region__gate_')
+      && p.id !== 'origin__survey').sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
   }
   private static host?: EngineHost;
   private static pressing(m: Message): void {
