@@ -2,7 +2,8 @@
 // A Kyr template (see src/world/kyr-template.ts); what fellows.json gives them to say, filled in the writer, goes in
 // as Kyr strings ({!asks}, {!says}...). Once for the country, `places` the kinds of place a fellow may have something
 // to say at: `mark` each kind of landmark ({kind}) and `marked` each landmark of it ({at}), `door` each door of the
-// makers' works ({at}), `green` each town's green ({at}). For each fellow {f} (one of the company as {member}):
+// makers' works ({at}), `green` each town's green ({at}), `room` each town's taproom, shop and shrine
+// ({at}) and the green outside it ({green}); and `favours`, once. For each fellow {f} (one of the company as {member}):
 // `fellow` that they are one; `home` asked about home; `knows` what their calling taught them, the fact {fact} told
 // (data/kits/fellow, whose planner binds who their kin are, and where, too);
 // `night` each night of their story ({n} the nights told before, {i} this one's number); `kin` their own at home
@@ -12,6 +13,7 @@
 // are awake.
 --- places
   Relation work_door(place). Relation town_green(place).
+  Relation town_room(place, place).
 --- mark
   Relation mark_{kind}(place).
 --- marked
@@ -20,6 +22,23 @@
   Initially Assert work_door({at}).
 --- green
   Initially Assert town_green({at}_green).
+--- room
+  Initially Assert town_room({at}, {green}).
+// What anybody who goes with the company may ask of it (OR-11135; DR-397): a favour, drawn for the country from the
+// table of bricks (data/situations/bricks.json) by the ground it is asked on, a town's room, open country, or
+// under a roof or the ground, and staged where the company has stopped, by one of those who may ask (hasStopped, mayAsk:
+// data/rules/bonds.kyr).
+// A row added to the table is all another favour needs. No place is two of these grounds: two are never asked at once.
+--- favours
+  Stage favour_town "a favour asked in a town" of any complication on town at ?here when travelsWith(?who, party) and at(party, ?here) and hasStopped(party) and town_room(?here, ?green) and mayAsk(?who) {
+    asker bound to ?who. green bound to ?green.
+  }
+  Stage favour_road "a favour asked on the road" of any complication on road at ?here when travelsWith(?who, party) and at(party, ?here) and hasStopped(party) and not indoors(?here) and not town_room(?here, ?green) and mayAsk(?who) {
+    asker bound to ?who.
+  }
+  Stage favour_indoors "a favour asked under a roof or under the ground" of any complication on indoors at ?here when travelsWith(?who, party) and at(party, ?here) and hasStopped(party) and indoors(?here) and not town_room(?here, ?green) and mayAsk(?who) {
+    asker bound to ?who.
+  }
 --- fellow
   Initially Assert fellow({member}).
 --- home

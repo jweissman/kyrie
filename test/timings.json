@@ -2837,6 +2837,7 @@
     "test/small/hex-edge.test.ts": 1382,
     "test/small/hex-view.test.ts": 711,
     "test/small/hex-layout.test.ts": 2,
-    "data/adventures/leftoff/specs": 47000
+    "data/adventures/leftoff/specs": 47000,
+    "test/small/favours.test.ts": 6600
   }
 }

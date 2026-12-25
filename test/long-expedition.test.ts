@@ -7,6 +7,7 @@ import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { WrenRecord } from './support/wren-record';
 import { Played } from './support/played';
+import { FavourAsked } from './support/favour-asked';
 
 // A whole first expedition, as it was played by the words on the page
 // (doc/history/missions/14/expedition.md (archived: docs-archive-2026-12-28)):
@@ -21,7 +22,9 @@ import { Played } from './support/played';
 // Fargrim and Ulfgar first.) (Re-recorded 27 November for the denser deep, OR-1230 to OR-1236: the smithy's coins,
 // the crossing's beads, a wire hooked and a switch pushed in where a glyph was, the shaft head's tanzanite, the ore
 // pass's shifting wall; the beads and the stone sold beside the star-iron; the adit level's other new bands taken out
-// of it, WrenRecord.)
+// of it, WrenRecord.) (Since OR-11135, 24 December: Thoradin asks his favour in the adit, twenty minutes' work, so that
+// each torch is out a room sooner: the next is lit at the crossing's wire, not in the stope, and the last at the shaft
+// head, not the ore pass.)
 class Expedition {
   static readonly steps = [
     'bailey', 'Wooden.Wolf', '^Ask Fargrim what the matter is', 'old.workings', 'Ask.Thoradin.whether',
@@ -31,12 +34,12 @@ class Expedition {
     'way.in', 'passage.to.the.adit$', 'Light.a.torch', 'Darkness', 'Take .* out of the stone casket(?! for)',
     'gallery to the smithy', 'Gather up the coins', 'gallery to the adit$', 'gallery to the crossing',
     'Attack the goblins', 'Gather up the coins', 'Collect a string of star-iron beads(?! for)',
-    'Look closely at the wire across the way', 'Hook the wire with the pole', 'to the old stope',
-    'Collect a lump of star-iron', 'Search the old stope', 'Light a torch', 'Search the old stope',
+    'Light a torch', 'Look closely at the wire across the way', 'Hook the wire with the pole', 'to the old stope',
+    'Collect a lump of star-iron', 'Search the old stope',
     "Push the switch in with the pole's end", 'gap behind the rubble', 'Unstrap the notebook', 'Gather up the coins',
     'Collect a coil of rope', 'Collect a torch(?! for)', 'gap behind the rubble to the old stope',
     'drift to the shaft head', 'Collect a lump of star-iron(?! for)', 'Gather up the coins',
-    'Collect a large heart-cut tanzanite(?! for)', 'drift to the ore pass', 'Light a torch',
+    'Light a torch', 'Collect a large heart-cut tanzanite(?! for)', 'drift to the ore pass',
     'Collect a lump of star-iron', 'Lay a hand on the shifting wall',
     'Collect a string of star-iron beads(?! for)', 'drift to the shaft head', 'drift to the old stope',
     'gap behind the rubble to the air shaft', 'iron rungs', 'track to the foot',
@@ -59,8 +62,11 @@ class Expedition {
         : KnownWays.quarterWay(s.campaign, step, all().map(x => ({ command: x.choice.id })));
       if (via) { await Played.leg(s, via.command); }
       const c = all().find(x => re.test(x.choice.name));
-      if (!c) { throw new Error(`No choice ${step}: ${PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ')}`); }
+      if (!c) { throw new Error(`No choice ${step}: ${all().map(x => x.choice.name).join(' | ')}`); }
       await Played.leg(s, c.choice.id);
+      // Thoradin's favour answered where he asks it (OR-11135): left, the hand is at his shoulder before the shaft.
+      const asked = FavourAsked.answer(all().map(x => ({ id: x.choice.id })));
+      if (asked) { await Played.leg(s, asked.id); }
     }
   }
 }

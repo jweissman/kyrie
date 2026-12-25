@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'bun:test';
+import { RegionFellows } from '../../src/world/region-fellows';
+import { KyrTemplates } from '../../src/world/kyr-template';
+import { Tiny } from '../support/tiny';
+
+// A favour (OR-11135; DR-397): somebody who goes with the company asks something of it, wanted by a time, and what is
+// answered, or left, comes back hours later. On a small country, an inn, its green, a moor and a mine, with two at the
+// green who may be taken on.
+class Country {
+  static readonly hour = 'Wait an hour';
+  // The lines a generated country stages its favours by (data/generation/scenes/fellows.kyrt), as they are written.
+  static readonly drawn = KyrTemplates.group(RegionFellows.template, 'favours', {}, 'fellows').join('\n');
+  static start(stages: string, seed = 'a'): Promise<Tiny> {
+    return Tiny.start(`Place inn "the inn" is room at 0, 0. Place green "the green" is room at 1, 0 outdoors.
+  Place moor "the moor" is room at 2, 0 outdoors. Place mine "the mine" is room at 3, 0.
+  Passage door "the door" is path between inn and green taking 1 minute.
+  Passage lane "the lane" is path between green and moor taking 10 minutes.
+  Passage adit "the adit" is path between moor and mine taking 10 minutes.
+  Person hob "Hob Ware" at green { Role "a drover". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. }
+  Person ansa "Ansa Pell" at green { Role "a carter". Ancestry human. Peaceable. Pronouns she. }
+  Person wolves "the wolves" at mine { Role "wolves, thin and bold". Species wolf. Numbers 2. Level 1. }
+  Objective seen when not at(party, mine) toward mine "The mine has not been seen.".
+  Company party "You" of 1 at green. Initially Set quantity(party, gold) to 9.
+  Relation town_room(place, place). Initially Assert town_room(inn, green).
+  Action take(actor: group, who: group) "Take {who} on" { Requires able(actor) and at(actor, green) and at(who, green)
+      and distinct(actor, who) and not travelsWith(who, actor). Time 1 minute.
+    Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, green). } }
+  ${stages}`, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], seed });
+  }
+  // One favour alone, and Hob Ware an hour along when it is asked.
+  static async asked(brick: string, seed = 'a'): Promise<Tiny> {
+    const t = await this.start(`Stage favour "a favour" of ${brick} at ?here when travelsWith(?who, party)
+    and at(party, ?here) and hasStopped(party) and mayAsk(?who) {
+    asker bound to ?who.${brick === 'dark-lamp' ? ' green bound to green.' : ''} }`, seed);
+    return t.play('Take Hob Ware on', this.hour, 'To the moor', this.hour);
+  }
+  static hours(n: number): string[] { return Array.from({ length: n }, () => this.hour); }
+  static along(t: Tiny, who = 'hob'): boolean { return t.journey.holds('travelsWith', who, 'party'); }
+  static standing(t: Tiny): number { return t.journey.measure('standingWith', 'hob', 'party'); }
+  static fallen(t: Tiny): number {
+    const { partyIds, creatures } = t.campaign.readout;
+    return creatures.filter(c => partyIds.includes(c.id) && c.state.hp <= 0).length;
+  }
+  static led(t: Tiny): string[] { return t.glance.acts.map(a => a.label.split(' · ')[0]!); }
+  static installed(t: Tiny): string[] { return t.campaign.installed.filter(id => id.includes('favour')); }
+}
+
+describe('a companion asks a favour of the company', () => {
+  it('is asked where the company stops, once it has been an hour along, and no second within six hours', async () => {
+    const t = await Country.start(Country.drawn);
+    await t.play('Take Hob Ware on', 'Take Ansa Pell on', 'To the moor');
+    expect(Country.installed(t)).toEqual([]);
+    await t.play(Country.hour);
+    expect(Country.installed(t)).toEqual(['tfavourroad']);
+    await t.play('Add six coins', 'To the green', 'To the inn', ...Country.hours(4));
+    expect(Country.installed(t)).toEqual(['tfavourroad']);
+    await t.play(...Country.hours(3));
+    expect(Country.installed(t)).toEqual(['tfavourroad', 'tfavourtown']);
+    expect(Country.led(t)[0]).toMatch(/^Go out and hold the ladder for (Hob Ware|Ansa Pell)$/);
+  }, 20_000);
+  it('leads the page as an answer owed, over the aim\'s own way on, and never over a danger here', async () => {
+    const t = (await Country.asked('black-hand')).follow('seen'), asked = ["Hold Hob Ware's arm, and cut out the bite",
+      'Tell Hob Ware to put the glove back'];
+    expect(Country.led(t).slice(0, 3)).toEqual([...asked, 'To the mine']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the mine']);
+    t.journey.put('wolves', 'moor');
+    expect(Country.led(t.look())).toEqual(['To the mine', 'Attack the wolves', ...asked]);
+  }, 20_000);
+  it('a debt paid is settled on the road; one left has a man with an adze behind it', async () => {
+    const paid = await Country.asked('tin-bird');
+    expect(paid.journey.latest).toContain('I sold him a tin bird');
+    await paid.play("Add six coins to Hob Ware's four", ...Country.hours(4));
+    expect(paid.journey.latest).toContain('puts a tin bird on the ground between them');
+    expect(paid.journey.measure('quantity', 'party', 'gold')).toBe(3);
+    const left = await Country.asked('tin-bird');
+    await left.play('Tell Hob Ware it is no debt of yours', ...Country.hours(4));
+    expect(left.journey.latest).toContain("'You,' he says to Hob Ware.");
+    expect(left.campaign.history.some(e => (e.combat?.length ?? 0) > 0)).toBe(true);
+  }, 30_000);
+  it('a lamp lit brings an old man in; one left dark costs the company whoever asked', async () => {
+    const lit = await Country.asked('dark-lamp');
+    await lit.play('Go out and hold the ladder for Hob Ware', ...Country.hours(5));
+    expect(lit.journey.latest).toContain('He came in by the lamp');
+    expect(Country.along(lit)).toBe(true);
+    const dark = await Country.asked('dark-lamp');
+    await dark.play('Tell Hob Ware there is no time for the lamp', ...Country.hours(5));
+    expect(dark.journey.latest).toContain('goes home to bury him');
+    expect([Country.along(dark), dark.where('hob')]).toEqual([false, 't__green']);
+  }, 30_000);
+  it('a bite cut out heals, and one left in kills', async () => {
+    const cut = await Country.asked('black-hand');
+    await cut.play("Hold Hob Ware's arm, and cut out the bite", ...Country.hours(9));
+    expect(cut.journey.latest).toMatch(/shuts it, and shows you|hold a cup in three fingers/);
+    const left = await Country.asked('black-hand');
+    expect(Country.fallen(left)).toBe(0);
+    await left.play('Tell Hob Ware to put the glove back', ...Country.hours(9));
+    expect(left.journey.latest).toContain('The glove is still on.');
+    expect(Country.fallen(left)).toBe(1);
+  }, 30_000);
+  // A brick's place is its `home`, which is a word of the shared rules too (home(group, place)): bound to a place, it
+  // had renamed theirs, and a second module at that place was refused, the life with it (OR-11164).
+  it('leaves the shared rules their words, whatever its sockets are called', async () => {
+    const t = await Country.asked('tin-bird'), { relations, entities } = t.campaign.world.module;
+    const named = new Set(entities.map(e => e.id));
+    expect(relations.some(r => r.name === 'home')).toBe(true);
+    expect(relations.filter(r => named.has(r.name)).map(r => r.name)).toEqual([]);
+  }, 20_000);
+  it('is remembered by whoever asked it', async () => {
+    const lit = await Country.asked('dark-lamp'), before = Country.standing(lit);
+    await lit.play('Go out and hold the ladder for Hob Ware');
+    expect(Country.standing(lit)).toBeGreaterThan(before);
+    const dark = await Country.asked('dark-lamp');
+    await dark.play('Tell Hob Ware there is no time for the lamp');
+    expect(Country.standing(dark)).toBe(before);
+  }, 30_000);
+});

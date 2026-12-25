@@ -336,6 +336,11 @@ Stage call "a caller at the house" of caller at hall {
   }` draws one from `data/situations/bricks.json`, whose rows are ids by order and by stake (or `{ "brick": id, "on":
   ["lake"] }`), of those whose every role it can fill, keyed by the staging: a row added moves only the draws it wins.
   A socket for a brick is filled by the same rule. A brick holds only bricks of a lower order (test/small/bricks).
+- **A favour** (OR-11135) is a complication with an `asker: somebody who goes with you`, in the table with the ground it
+  is asked on (`town`, `road`, `indoors`). Whoever asks says by when and who is the worse if it is not done; its first
+  event tells the engine so (`({asker} wants it within 3 hours)`), and what comes of it, done or left, waits on
+  `favourDue(asker)`, never on a clock read in the brick, whose days begin when it is staged. Read
+  `data/situations/dark-lamp`; the proving spec is test/small/favours.
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
 - **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is

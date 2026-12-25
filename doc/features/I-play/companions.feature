@@ -330,14 +330,53 @@ Feature: Companions and hirelings
     Status: open (24 Dec)
     When: M22-beta, World
 
-  @OR-11135 @P1 @requirement
-  Scenario: Whoever goes with the company has a favour to ask, and a life with no aim is offered one
-    Wanted: Each companion, once they know the company a little, asks one thing of it that can be done near where it
-      stands, in their own words and for their own reason, taken or refused in one press, and what comes of it changes how
-      they are with whoever did it; a life that holds no aim is asked first | the owner's play, 28 December ("I don't
-      have an aim but really feel like I should have been offered one (it seems like party members should at least have a
-      favor you could do them if not full paragon intimacy quest lines etc)"; asks/2026-12-24-playtest-footpads-more-combat.md, DR-397)
-    Status: open (28 Dec): the delver and the mourner of the first town each have one (OR-11099); nobody else has
-    How: a table of small wants by who someone is (their trade, their people, their persona's strongest word), each bound to
-      a thing, a place or a person the country already holds; the first use of a complication as a brick (DR-396)
+  @OR-11135
+  Scenario: One who goes with the company asks a favour of it where it stops, an hour along, and no second within six hours (OR-11135)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: is asked where the company stops, once it has been an hour along, and no second within six hours
+
+  Scenario: A favour asked leads the page, each answer a row, over the aim's own way on and under a danger here (OR-11135)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: leads the page as an answer owed, over the aim's own way on, and never over a danger here
+
+  Scenario: A debt taken on is settled on the road, and one left has a man with an adze behind it (OR-11135)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: a debt paid is settled on the road; one left has a man with an adze behind it
+
+  Scenario: A favour left undone by its hour costs the company whoever asked it (OR-11135)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: a lamp lit brings an old man in; one left dark costs the company whoever asked
+
+  Scenario: One who goes with the company dies of a bite nobody cut out (OR-11135, OR-11160)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: a bite cut out heals, and one left in kills
+
+  Scenario: Whoever asked a favour thinks the better of a company that did it (OR-11135)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: is remembered by whoever asked it
+
+  @OR-11161 @P1 @requirement
+  Scenario: A life with no aim is asked a favour first
+    Wanted: A company that holds no aim is asked by whoever goes with it before the next aim comes from anywhere else, and
+      what it takes on so is an aim it can follow. Today a favour is asked where the company stops, aim or none: what aim
+      is followed is the session's, and no rule of the world can read it | split from OR-11135 (the owner's play, 24
+      December: "I don't have an aim but really feel like I should have been offered one")
+    Status: open (24 Dec)
+    How: the followed aim known to the world as a fact (Pursuit), and read by mayAsk (data/rules/bonds.kyr)
+    When: M22-beta, World
+
+  @OR-11162 @P2 @requirement
+  Scenario: What a companion asks follows from who they are
+    Wanted: Which favour somebody asks is drawn by their trade, their people and their persona's strongest word, and there
+      are enough that two companions of one life seldom ask the same thing. Today there are three (a debt behind on the
+      road, a lamp to be lit for an uncle, a bite to be cut out), drawn by the ground they are asked on, whoever asks | split
+      from OR-11135
+    Status: open (24 Dec)
+    How: a row of data/situations/bricks.json for each new one, and a socket of a brick that says whom it may be of
     When: M22-beta, World

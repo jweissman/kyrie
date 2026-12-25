@@ -43,8 +43,13 @@ export class Leaves {
   // What a place offers of itself: its own act; or, while its wild has something to come on, an hour off the tracks
   // (exploring.kyr), done as often as it is offered.
   static offered(choices: Choice[], r: Reading): Why[] {
-    return [...choices.some(c => r.ends?.has(c.command ?? '')) ? ['ends' as const] : [], ...this.owned(choices, r) ? ['own' as const]
+    return [...this.ended(choices, r), ...this.owned(choices, r) ? ['own' as const]
       : choices.some(c => r.schema.get(c.command ?? '') === 'explore') ? ['explore' as const] : []];
+  }
+  // An end of a story here, the player's to choose; and first an answer, where one who goes with the company asks it.
+  private static ended(choices: Choice[], r: Reading): Why[] {
+    const ends = choices.filter(c => r.ends?.has(c.command ?? ''));
+    return !ends.length ? [] : ends.some(c => r.asked?.has(c.command!)) ? ['answer', 'ends'] : ['ends'];
   }
   // The first act on somebody with nothing to say, and each other that is an end (the heifer's fine paid, or begged off
   // her keeper).
@@ -56,7 +61,7 @@ export class Leaves {
   }
   // What is done about somebody beside their talk is the place's own, until it is done, or an end.
   static deed(c: Choice, r: Reading): Why[] {
-    return r.ends?.has(c.command!) ? ['ends'] : r.done.has(c.command!) ? [] : ['own'];
+    return r.ends?.has(c.command!) ? this.ended([c], r) : r.done.has(c.command!) ? [] : ['own'];
   }
   // The acts an opener opens; and those that it may be led for, never what would end a story here one way of several,
   // unless it answers what is asked of the company.

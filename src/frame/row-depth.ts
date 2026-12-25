@@ -121,7 +121,7 @@ export class RowDepth {
   // the first of their names ("from Morwen Ashlock": "from Morwen"), and a road named by the places it is between.
   // And a thing named before its one act (DR-389, ThingTitle), kept by a shorter name where the act goes with that.
   private static readonly steps = ['noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded', 'nameless', 'named',
-    'firsted', 'between', 'told'] as const;
+    'firsted', 'between', 'told', 'measured', 'quartered'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
   }
@@ -152,6 +152,15 @@ export class RowDepth {
   private static between(t: string): string | undefined {
     const m = /^(To|Into|Onto|Along) the ([\w-]+) between ([A-Z][\w'’-]*) and ([A-Z][\w'’-]*)$/.exec(t);
     return m ? `${m[1]} the ${m[3]}–${m[4]} ${m[2]}` : undefined;
+  }
+  // "Gather a handful of bergamot leaves" as "Gather bergamot leaves": how much of it is for the title to say.
+  private static measured(t: string): string | undefined {
+    const some = '(?:bunch|bundle|cluster|handful|sprig|strand|twist)';
+    return t.replace(new RegExp(`^(Gather|Collect|Take|Pick) an? (?:[a-z]+ )?${some} of `), '$1 ');
+  }
+  // "To open fields south-east of Brookfield" as "To open fields": the map says what lies which way of a town.
+  private static quartered(t: string): string | undefined {
+    return t.replace(/ (?:north|south|east|west)(?:-(?:east|west))? of [A-Z].*$/, '');
   }
   // Of "X — Y": the act after a talk or a way that leads to it, else the act before what is said of it.
   private static dashed(t: string): string | undefined {
