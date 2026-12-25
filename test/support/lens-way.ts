@@ -51,9 +51,10 @@ export class LensWay {
     return new Set(Object.values(asked.levels)
       .flatMap(l => l.rows.flatMap(r => [r.id, ...r.command ? [r.command] : []])));
   }
-  // An act that takes the company out of where it stands: a way, a journey, or an act whose action moves it.
+  // An act that takes the company out of where it stands: a way, a journey, or an act whose action moves it. Never a
+  // trying of a shut one (a hasp wrenched, a gangplank pushed at): it is about a way out and is none, and nine in ten
+  // of the observer's first seven thousand breaches had been that (run 51837760375, OR-11382).
   private static moves(a: Promoted, acts: ReadonlyMap<string, Act>): boolean {
-    return !!a.exit || /^(go|enter)\(|^travel:/.test(a.command ?? '')
-      || !!(a.command && acts.get(a.command)?.moves);
+    return a.command ? /^(go|enter)\(|^travel:/.test(a.command) || !!acts.get(a.command)?.moves : !!a.exit;
   }
 }
