@@ -55,8 +55,10 @@ const said = (leaf: Leaf) => (leaf.toasts ?? []).map(x => `${x.id}: ${x.text}`);
 // A result of the kinds named, as a command closes it, told of a leaf with no line drawn for any.
 const part = (consequences: ActConsequence[], more: Partial<CampaignEvent> = {}) => ({ action: 'deed(party)',
   result: 'success', elapsed: 1, changes: [], combat: [], consequences, ...more }) as CampaignEvent;
-const view = (ids: string[], history: CampaignEvent[] = []) => ({ readout: { partyIds: ids }, history }) as unknown as
+const view = (ids: string[], history: CampaignEvent[] = []) => ({ readout: { partyIds: ids }, history,
+  operator: () => undefined, module: { entities: [{ id: 'cyril_body', creatureId: 'cyril', name: 'Cyril, a fool' }] } }) as unknown as
   Parameters<typeof Toasts.of>[0];
+const asked = (said: string) => ({ exchange: { said, lines: [], notes: [], tone: 'act' } }) as unknown as Partial<Leaf>;
 const of = (event: CampaignEvent, ids = ['tam'], leaf: Partial<Leaf> = {}) => Toasts.of(view(ids), event, leaf as Leaf)
   .map(x => `${x.id}: ${x.text}`);
 const engine = { handled: 'told' as const };
@@ -64,24 +66,40 @@ const engine = { handled: 'told' as const };
 describe('what an act came to', () => {
   it('is its coin and its goods, each a sum, where the telling has none', async () => {
     const t = await ask(await start(), 'wage');
-    expect(said(t.leaf)).toEqual(['coin: +14 coin', 'goods:rations: +2 rations']);
+    expect(said(t.leaf)).toEqual(['coin: +14 coin (24 now)', 'goods:rations: +2 rations (5 now)']);
   });
   it('is no thing the telling\'s own line said', async () => {
     const t = await ask(await start(), 'comb');
     expect(t.leaf.exchange?.lines.map(l => l.text)).toContain('You take a bone comb.');
     expect(said(t.leaf)).toEqual([]);
   });
-  it('is that something was noted, the note the Book\'s', async () => {
-    expect(said((await ask(await start(), 'word')).leaf)).toEqual(['noted: Noted in the Book']);
+  // The owner, 25 December (OR-11371): "Either say what we learned or omit the message".
+  it('is what was learned, in its own words, and never that something was noted', () => {
+    const note: ActConsequence = { kind: 'learned', who: 'party', what: 'seam', handled: 'covered', witness: 'note:seam' };
+    const told = (...texts: string[]) => of(part([note]), ['tam'], { exchange: { lines: [], notes: [], tone: 'act',
+      noted: texts.map(text => ({ kind: 'learned', text })) } } as unknown as Partial<Leaf>);
+    expect(told('The seam runs under the mill')).toEqual(['noted: Learned: The seam runs under the mill']);
+    expect(told('Stonemound: a long mound in Oakwood')).toEqual(['noted: Learned of Stonemound, a long mound in Oakwood']);
+    expect(told('The way into Sennet: somewhere to set out for now')).toEqual(['noted: Learned the way into Sennet']);
+    // Too long to be read before it fades, or the company's own deed: the next one that is neither, or nothing.
+    const long = `The road ${'and the road '.repeat(8)}goes on`, deed = 'On the way in you got a wheel out of the ditch';
+    expect(told(long, deed, 'The mill is shut')).toEqual(['noted: Learned: The mill is shut']);
+    expect(told(long, deed)).toEqual([]);
+    expect(told()).toEqual([]);
+  });
+  it('is nothing learned where a speaker has just said it', async () => {
+    const t = await ask(await start(), 'word');
+    expect(t.leaf.exchange?.lines.some(l => l.kind === 'speech')).toBe(true);
+    expect(said(t.leaf)).toEqual([]);
   });
   // The row's own acceptance: each told once, from the result alone, whether by its toast or by the telling's line.
   it('is said once an act over one walk: coin spent, a check rolled, a fact learnt, a thing taken', async () => {
     const t = await start(), told: string[][] = [];
     for (const topic of ['toll', 'word', 'comb']) { told.push(said((await ask(t, topic)).leaf)); }
     await t.perform('t__plead');
-    told.push(said(t.leaf).map(x => x.replace(/[\d]+ against [\d]+, (made|missed)$/, 'N against N')));
-    expect(told).toEqual([['coin: −3 coin'], ['noted: Noted in the Book'], [],
-      ['check:0:0:persuasion: Persuasion N against N']]);
+    told.push(said(t.leaf).map(x => x.replace(/(made|missed), (\w+) [\d]+ against [\d]+$/, 'came, $2 N against N')));
+    expect(told).toEqual([['coin: −3 coin (7 now)'], [], [],
+      ['check:0:0:persuasion: Plead with the carter: came, persuasion N against N']]);
   });
   it('is each kind, by what the result has of it', () => {
     expect(of(part([
@@ -91,11 +109,24 @@ describe('what an act came to', () => {
         witness: 'fight:gain:tam:experience' },
       { kind: 'level', who: 'tam', name: 'Tam', level: 2, ...engine },
       { kind: 'condition', who: 'tam', name: 'Tam', condition: 'poisoned', gained: false, ...engine },
+      { kind: 'health', who: 'tam', name: 'Tam', amount: -3, left: 5, most: 8, handled: 'covered', witness: 'act:deed' },
       { kind: 'joined', who: 'ama', name: 'Ama', ...engine }, { kind: 'parted', who: 'bryn', name: 'Bryn', ...engine }],
-    { combat: [{ type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
-      success: true }] }))).toEqual(['coin: −6 coin', 'thing:acquired: Got a lantern', 'experience: +22 experience',
-      'level:tam: You\'ve gained level 2', 'condition:tam:poisoned: The poison passes out of you', 'joined:ama: Ama joined',
-      'parted:bryn: Bryn left', 'check:0:0:persuasion: Persuasion 22 against 13, made']);
+    { combat: [{ type: 'gain', turn: 0, actor: 'tam', detail: 'experience: found Ironkeep' },
+      { type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
+        success: true }] } as Partial<CampaignEvent>), ['tam'], asked('Haggle with Ama · likely · one try')))
+      .toEqual(['coin: −6 coin for a lantern', 'experience: +22 experience: found Ironkeep',
+        'level:tam: You\'ve gained level 2', 'condition:tam:poisoned: The poison passes out of you',
+        'health:tam: You lost 3 hit points (5 of 8 now)', 'joined:ama: Ama joined the company',
+        'parted:bryn: Bryn left the company',
+        'check:0:1:persuasion: Haggle with Ama: made, persuasion 22 against 13']);
+  });
+  // "Insight 14 against 4, missed", of no contest named (the owner, 25 December).
+  it('is no roll that nothing says the act of, and is another\'s by their name', () => {
+    const check = (actor: string) => part([], { combat: [{ type: 'check', turn: 0, actor, skill: 'insight', rolled: 14,
+      die: 9, difficulty: 16, success: false }] } as Partial<CampaignEvent>);
+    expect(of(check('tam'))).toEqual([]);
+    expect(of(check('cyril'), ['tam', 'cyril'], asked('Play the trick straight · Cyril tries it')))
+      .toEqual(['check:0:0:insight: Play the trick straight: missed, Cyril\'s insight 14 against 16']);
   });
   it('is one of each kind: things alike counted, experience alike said once, unlike by whom', () => {
     const comb = (n: number): ActConsequence => ({ kind: 'spent', item: `comb${n}`, name: 'a bone comb', by: 'tam',
@@ -128,9 +159,9 @@ describe('what an act came to', () => {
     const exchange = (l: object) => ({ exchange: { lines: [{ text: 'Ama joins you.', kind: 'event', consequences: [c],
       ...l }], notes: [], tone: 'act' } }) as unknown as Partial<Leaf>;
     expect(of(part([c]), ['tam'], exchange({}))).toEqual([]);
-    expect(of(part([c]), ['tam'], exchange({ update: true }))).toEqual(['joined:ama: Ama joined']);
+    expect(of(part([c]), ['tam'], exchange({ update: true }))).toEqual(['joined:ama: Ama joined the company']);
     expect(of(part([c]), ['tam'], { ...exchange({}), glanced: { situation: [], presence: [], held: [],
-      unsaid: ['Ama joins you.'] } })).toEqual(['joined:ama: Ama joined']);
+      unsaid: ['Ama joins you.'] } })).toEqual(['joined:ama: Ama joined the company']);
   });
   // The telling's contract reads a toast drawn as the word of what it carries, and an update of the log's as none.
   it('is what the contract holds an update to: coin in the log alone is untold', async () => {
@@ -152,7 +183,7 @@ describe('what an act came to', () => {
     expect(c.history[from]!.consequences?.some(o => 'of' in o && o.of === 'rations')).toBe(true);
     // Told by its last leg alone (the page's one line of it), it is said; told with what its legs brought (the
     // terminal's: Travel.way), the line that says it is enough.
-    expect(Toasts.of(c, c.history.at(-1)!, {} as Leaf).map(x => x.text)).toEqual(['−1 ration']);
+    expect(Toasts.of(c, c.history.at(-1)!, {} as Leaf).map(x => x.text)).toEqual(['−1 ration (2 now)']);
     const way = Travel.way(t.session.journeyed!).map(l => ({ ...l, kind: 'change' as const }));
     expect(way.map(l => l.text)).toEqual(['You eat a ration (2 left).']);
     expect(Toasts.of(c, c.history.at(-1)!, { exchange: { lines: way, notes: [], tone: 'act' } })).toEqual([]);
@@ -161,7 +192,7 @@ describe('what an act came to', () => {
 
 describe('every client', () => {
   it('draws the same toasts from the same result, in a line of their own', async () => {
-    const t = await ask(await start(), 'wage'), leaf = t.leaf, line = '+14 coin · +2 rations';
+    const t = await ask(await start(), 'wage'), leaf = t.leaf, line = '+14 coin (24 now) · +2 rations (5 now)';
     expect(Toasts.line(leaf)).toBe(line);
     expect(new TerminalScene().lines(t.screen, leaf, 'act').at(-1)).toBe(`[${line}]`);
     // Looked at again, the place is told and the act is not.
@@ -182,7 +213,7 @@ describe('every client', () => {
       if ('error' in next) { throw new Error(next.error); }
       asked = next;
     }
-    expect(asked.scene.lines).toContain('[+14 coin · +2 rations]');
+    expect(asked.scene.lines).toContain('[+14 coin (24 now) · +2 rations (5 now)]');
   });
 });
 

@@ -95,7 +95,7 @@ describe('what the company has no grounds to know', () => {
       return c.history.slice(from).map(e => Toasts.line({ toasts: Toasts.of(c, e, {}) })).filter(x => /\byou$/.test(x));
     };
     await S.asked(t);
-    expect(await came('^Give Samwise 5 coin for the shrine')).toEqual(['−5 coin · Samwise thinks better of you']);
+    expect(await came('^Give Samwise 5 coin for the shrine')).toEqual(['−5 coin (25 now) · Samwise thinks better of you']);
     const said = await came('?^Take your leave', 'To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green',
       'To Levan\'s store', '?^Talk to Levan', 'Sell › A bronze hand-bell', '?^Take your leave', 'Wait a while');
     expect([S.standing(t), said]).toEqual([1, []]);
@@ -111,14 +111,15 @@ describe('over a journey\'s legs', () => {
     const legs = all.map((c, i) => i ? JourneyLeg.mark(part([c])) : part([c]));
     const view = { readout: { partyIds: ['tam'] }, history: legs } as unknown as Parameters<typeof Toasts.of>[0];
     const toasts = Toasts.of(view, legs.at(-1)!, {} as Leaf);
-    // Each has the toast for its witness, whatever they come to.
-    expect(toasts.flatMap(x => x.of)).toEqual(all);
+    // Each has the toast for its witness, unless they come to nothing.
+    expect(toasts.flatMap(x => x.of)).toEqual(toasts.length ? all : []);
     return toasts.map(x => x.text);
   };
   it('it is what they come to, said once', () => {
     expect(over(moved(1), moved(1))).toEqual(['Ama thinks better of you']);
     expect(over(moved(1), moved(-2))).toEqual(['Ama thinks less of you']);
-    expect(over(moved(1), moved(-1))).toEqual(['Ama thinks of you as before']);
+    // Thought of as before: the log's alone, since it makes no difference (OR-11371).
+    expect(over(moved(1), moved(-1))).toEqual([]);
     expect(over(moved(0, true), moved(0, false))).toEqual(['Ama is no longer grateful to you']);
   });
 });
