@@ -114,4 +114,18 @@ describe('the way down made sure', () => {
     await t.play('>t__back');
     expect(t.glance.compass?.out?.secured).toBeUndefined();
   });
+  // The gold follower of 24 December (gold-follower-v3-1, P128): the row stood beside an empty sea, two countries off
+  // the stair it meant.
+  it('is offered from its own country alone (OR-11211)', async () => {
+    const far = kyr.replace('Place nm "Newmeet" is settlement at 0, 0.', ['Place vale "the vale" is region at 0, 0.',
+      'Place shore "the shore" is region at 9, 9.', 'Place nm "Newmeet" is settlement within vale at 0, 0.',
+      'Place hythe "the hythe" is settlement within shore at 9, 9.',
+      'Place strand "the strand" is room within hythe at 9, 9 outdoors.',
+      'Passage coast "the coast road" is road between green and strand taking 2 hours.'].join('\n'));
+    const t = await Tiny.start(far, { seed: 'd0', party, horizon: ['inhabitants', 'probing'] });
+    await t.play('>t__back', 'Lever the jammed counterweight free', '>t__foot', '>t__green');
+    expect(descent(t)?.name).toBe('the foot of the stair');
+    await t.play('>t__strand');
+    expect(descent(t)).toBeUndefined();
+  });
 });

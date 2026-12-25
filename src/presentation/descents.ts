@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, Spatial } from 'kyr-lang';
+import { Passages } from './passages';
 import type { Itinerary } from './itinerary';
 import type { KnownCountry } from './known-country';
 
@@ -15,7 +16,10 @@ type Plan = (campaign: CampaignView, place: string) => Itinerary | undefined;
 // barred, a fight, a hurt, nightfall, the dark with no light burning). It is offered only where every room on the way
 // is one the company has been in, so that going down never passes a room it has not seen; and only while the thing that
 // made the place sure stands as the company left it. The telling of a journey names where it went by (Glance.came), so
-// the place is kept. What the company knows of it is read through the knowledge door (KnownCountry).
+// the place is kept. And only from the country it lies in, the way to it in one hex: its own town and the wild about
+// it (OR-11211: "Down to the head of the stair", beside an empty sea two countries off, was the stair at home, and a
+// press of it walked the company back toward it for two hours). From farther off it is a journey, the map's, to a
+// place named. What the company knows of it is read through the knowledge door (KnownCountry).
 export class Descents {
   // plan: the one planner (Itineraries.plan), which the walks about the town are laid by too.
   static of(campaign: CampaignView, plan: Plan, country: KnownCountry): Itinerary[] {
@@ -34,7 +38,13 @@ export class Descents {
   // The way down, by the ways the company knows and can take now, its every room one it has been in.
   private static way(campaign: CampaignView, place: string, laid: Plan, country: KnownCountry): Itinerary[] {
     const plan = laid(campaign, place);
-    return plan && plan.to === place && plan.legs.length > 1 && plan.legs.every(l => country.been(l.to)) ? [plan] : [];
+    return plan && plan.to === place && plan.legs.length > 1 && plan.legs.every(l => country.been(l.to))
+      && this.near(campaign, country.here!, plan) ? [plan] : [];
+  }
+  private static near(campaign: CampaignView, here: string, { to, legs }: Itinerary): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const [from, of] = [here, to].map(id => Spatial.ancestry(byId, id).find(e => e.space?.kind === 'region')?.id);
+    return from === of && !Passages.leaves(campaign.module, here, legs.map(l => l.to));
   }
   private static under(campaign: CampaignView, place: string): boolean {
     return EntityIndex.of(campaign.module.entities).byId.get(place)?.space?.shelter === 'underground';
