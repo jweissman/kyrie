@@ -1,4 +1,8 @@
 Module leftoff "A Hill Left Off" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Aberdoon in the country behind it: old news once its bounds are read, and by which way they went.
+  Entity word: fact "What is said of Aberdoon in the country behind it.".
+  Entity word_counted: fact "That the Ash has the count of Moel Bannow.".
+  Entity word_lost: fact "That the Doon Sheet was sealed with a bare place on it.".
 }

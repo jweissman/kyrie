@@ -2836,6 +2836,7 @@
     "test/small/aims-past-the-edge.test.ts": 508,
     "test/small/hex-edge.test.ts": 1382,
     "test/small/hex-view.test.ts": 711,
-    "test/small/hex-layout.test.ts": 2
+    "test/small/hex-layout.test.ts": 2,
+    "test/leftoff.test.ts": 72000
   }
 }

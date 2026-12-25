@@ -1,0 +1,12 @@
+---
+id: leftoff
+title: A Hill Left Off
+---
+EVENT word_old when boundsDone(party) and not stale(word)
+(Assert stale(word).)
+---
+EVENT word_counted_old when boundsDone(party) and clerkCounts() and not stale(word_counted)
+(Assert stale(word_counted).)
+---
+EVENT word_lost_old when hillLost() and not stale(word_lost)
+(Assert stale(word_lost).)

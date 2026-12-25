@@ -7,7 +7,8 @@
     "folk.scene",
     "stile.scene",
     "bounds.scene",
-    "placed.kyr"
+    "placed.kyr",
+    "placed.scene"
   ],
   "rules": [
     "world"
@@ -24,11 +25,19 @@
     "road": "road"
   },
   "imports": [
-    "party"
+    "party",
+    "word",
+    "word_counted",
+    "word_lost"
   ],
   "roles": {
     "party": {
       "type": "group"
     }
-  }
+  },
+  "optional": [
+    "word",
+    "word_counted",
+    "word_lost"
+  ]
 }

@@ -959,6 +959,51 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into skirl by its sign on the green
 
+  Scenario: leads a life from the first town into leftoff by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into leftoff by its sign on the green
+
+  Scenario: A Hill Left Off: the hill is kept: two remember, Eluned reads the name, the valley answers
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: the hill is kept: two remember, Eluned reads the name, the valley answers
+
+  Scenario: A Hill Left Off: the hill is rubbed out if nothing is done
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: the hill is rubbed out if nothing is done
+
+  Scenario: A Hill Left Off: Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve
+
+  Scenario: A Hill Left Off: the hill is drawn again when Hywel lends the cord, and Eluned inks it
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: the hill is drawn again when Hywel lends the cord, and Eluned inks it
+
+  Scenario: A Hill Left Off: those given a name back talk as those who have it
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: those given a name back talk as those who have it
+
+  Scenario: A Hill Left Off: at the reading only those who remember say aye
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: at the reading only those who remember say aye
+
+  Scenario: A Hill Left Off: the clerk led up the hill is met there, counting, and takes back his scarf
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: the clerk led up the hill is met there, counting, and takes back his scarf
+
+  Scenario: A Hill Left Off: the hill, the cup and the stone are aims, and no one ending is
+    Spec: test/leftoff.test.ts
+    In: A Hill Left Off
+    Test: the hill, the cup and the stone are aims, and no one ending is
+
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
     In: every adventure played from its lead (1 of 4)
@@ -1084,6 +1129,24 @@ Feature: Adventures and their endings
       (data/adventures/skirl/specs: 13, every ending, its test/skirl.test.ts ported)
     How: an ending's epilogue set where the company stands (OR-7223), and the crossing a walk; the bell; the hazard
       tuned against a novice company; specs of the stone and the ear
+    When: M22-beta, World
+
+  @OR-11302 @P3 @requirement
+  Scenario: A Hill Left Off's thin parts: nothing happens between the first afternoon and the third dusk
+    Wanted: A Hill Left Off's thin parts. All it asks can be done in its first afternoon, and then the company waits two
+      days for the bounds; the forgetting does not deepen meanwhile, which would give the days their weight. Cai and
+      Hettie know each other again and neither crosses the stile. Its hill, kept or counted, is told of in the first
+      town and nowhere else: no fact of the canon holds it, so the Ash's count does not read it. Of its nine places the
+      chart-room, the Doon stone, the stile and Crugwen say no kind a painting is chosen by, and its pages have not
+      been looked at at 1280 and 390 | its friction.md (0dcb94a06, adventure/hill-left-off), integrated 25 December
+    Status: open (25 Dec): mended at integration: it was in no country, and is a province now, west, on heath, fell or
+      meadow, led to from the first town by a carter's spoons; people given a name back had gone on talking as those
+      who had none; the valley answered at the reading whoever remembered, and the thin ending followed a full answer;
+      the clerk led up the hill was nowhere, and is met there; what is asked after the Sheet is sealed no longer
+      changes what was sealed; the bell is answered once the valley answers; three aims; the first town hears which way
+      it went
+    How: a dusk each day at which somebody mended slips, or somebody not yet met is lost, unless what was mended is said
+      again (the shape of OR-11303's name given back); a canon fact as Sallowfield's (data/imbar/events.kyr)
     When: M22-beta, World
 
   Scenario: on s0, grows between the company's visits, and each return sees it grown
