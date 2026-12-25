@@ -6,6 +6,8 @@ import { Outfitters } from './outfitters';
 import { SettlementWriter } from './settlement-writer';
 import { DeepPurposes, type DeepPurpose } from './deep/deep-purposes';
 import { DeepSites } from './deep/deep-sites';
+import type { DeepLayout } from './deep/deep-layout';
+import type { DeepPlan } from './deep/deep-plan';
 import { Foundings } from './founding';
 import { RegionMarket } from './region-market';
 import { StrategicAtlas } from './strategic-atlas';
@@ -194,7 +196,8 @@ export class RegionUndertown {
     const purpose = this.purpose(region);
     if (!purpose?.woods || !ReferenceSettlement.is(region, s)) { return undefined; }
     const site: Site = { id: `${s.id}_ud`, kind: purpose.plan.kind, name: this.called(region, s), hours: 0 };
-    return this.besideDeep(region, site, { purpose, wooded: true }).vent;
+    const laid = DeepSites.laid(region, site, { purpose, wooded: true });
+    return DeepSites.beside(laid.purpose, laid.layout).vent;
   }
   private static catacombs(region: Region, s: Settlement): string[] {
     const purpose = this.purpose(region), taken = region.sites.find(x => x.work?.deep);
@@ -215,10 +218,11 @@ export class RegionUndertown {
       where: ReferenceSettlement.is(region, s) ? `under ${ReferenceSettlement.archetype(region).words.wild} above ${s.name}` : `under ${s.name}`, keeperat: SettlementWriter.standing(region, s, 'innkeeper') };
     // What a site placed in the country has from being placed (see RegionSites): that it is named, and found. It
     // lies within the town, under it, so that going down into it is going in, not a journey across the country.
-    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded })
+    const plan = DeepSites.plan(region, site, { purpose, wooded });
+    const deep = DeepSites.lines(region, site, { purpose, values, rivals: false, buried: s.name, wooded, plan })
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
-    const beside = this.besideDeep(region, site, { purpose, wooded });
+    const beside = DeepSites.beside(plan.purpose, plan.layout);
     return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old, approach: FirstDeep.approach(region),
       archetype: ReferenceSettlement.archetype(region),
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
@@ -227,17 +231,17 @@ export class RegionUndertown {
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
-      ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, ModuleSource.text(deep), x => DeepSites.defenses(x))
+      ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],
       ...this.below(region, s, { w, site: site.name, deep: { ...beside,
-        ...this.depths(region, site, { purpose, wooded }),
+        ...this.depths(plan.layout),
         house: wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper') } }),
-      ...this.tally(region, s, { site, deep, purpose, wooded })];
+      ...this.tally(region, s, { site, plan, wooded })];
   }
   // The town's tally-board and its Company: work that always pays, all of it down in the deep (TownTally).
   private static tally(region: Region, s: Settlement,
-    at: { site: Site; deep: string[]; purpose: DeepPurpose; wooded: boolean }): string[] {
-    const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = DeepSites.laid(region, at.site, at);
+    at: { site: Site; plan: DeepPlan; wooded: boolean }): string[] {
+    const t = s.id, key = `${RegionKey.of(region)}:${t}:tally`, { layout } = at.plan;
     const lost = this.named(`${key}:lost`, StoryPeople.country(region));
     const party = this.named(`${key}:overdue`, [...StoryPeople.country(region), lost.handhe, lost.handshe]);
     // (Human, as the names drawn for them are.)
@@ -246,7 +250,7 @@ export class RegionUndertown {
       ...at.wooded ? { witness: ReferenceSettlement.archetype(region).words.witness } : {}, keeper: `${t}_innkeeper`,
       keeperName: s.innkeeper, house: at.wooded ? `${t}_taproom` : SettlementWriter.standing(region, s, 'innkeeper'),
       priest: `${t}_priest`, priestName: s.priest, merchant: `${t}_merchant`, merchantName: s.merchant,
-      ledge: at.site.id, layout, bands: TownTally.bands(ModuleSource.text(at.deep), layout),
+      ledge: at.site.id, layout, bands: TownTally.bands(at.plan),
       lost: new Draw(`${key}:lostas`).chance(0.5) ? [lost.handshe, lost.handhe] : [lost.handhe, lost.handshe],
       overdue: { lost: party.handhe, hand: party.handshe, folk, calling: RegionRecruits.fighting(folk),
         undead: DeepSites.undead.bind(DeepSites), veteran: { name: this.elder(party.handshe), he: false } },
@@ -265,17 +269,9 @@ export class RegionUndertown {
     return KyrTemplates.group(this.vault, 'vault', { t: s.id, w: at.w, town: s.name, site: at.site }, 'undertown vault');
   }
   static readonly ledge = KyrTemplates.parse(below);
-  // What the ledge's template may name of the deep place beside it: its purpose and its rooms by role (OR-2134).
-  private static besideDeep(region: Region, site: Site, at: { purpose: DeepPurpose; wooded: boolean }):
-    Record<string, string> {
-    const { purpose, layout } = DeepSites.laid(region, site, at);
-    return DeepSites.beside(purpose, layout);
-  }
   // Where the ledge's companion's own matter lies below (OR-7452): the far room of the first level ({first}) and of the
   // last ({last}), each the room furthest along its level from the way in, as the tally's marks are.
-  private static depths(region: Region, site: Site, at: { purpose: DeepPurpose; wooded: boolean }):
-    Record<string, string> {
-    const levels = DeepSites.laid(region, site, at).layout.levels;
+  private static depths({ levels }: DeepLayout): Record<string, string> {
     const last = levels.at(-1)!;
     return { first: this.farthest(levels[0]!.rooms), last: last.shape?.to ?? this.farthest(last.rooms) };
   }
