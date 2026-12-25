@@ -20,10 +20,11 @@ export interface Leg { passage: string; way: string; from: string; to: string; m
 // The nearest way to a place: its minutes and its legs, and how many of them go onto or off a road.
 export interface Way { minutes: number; legs: Leg[]; roads: number }
 // What a search goes by: only ways open now (clear), across the open country besides (roam), the ways something
-// bars besides (barred), never one that needs what the company has not got (able); within one area (area), so many
-// legs at most (legs), and its first leg only to one of these (first).
+// bars besides (barred), never one that needs what the company has not got (able), nor one there is no coming back by,
+// which a journey stops before (back); within one area (area), so many legs at most (legs), and its first leg only to
+// one of these (first).
 export interface Over {
-  clear?: boolean; roam?: boolean; barred?: boolean; able?: boolean; area?: string; legs?: number;
+  clear?: boolean; roam?: boolean; barred?: boolean; able?: boolean; back?: boolean; area?: string; legs?: number;
   first?: ReadonlySet<string>;
 }
 // Every place reached from one, in the order settled, with its nearest way.
@@ -324,7 +325,7 @@ export class KnownWays {
     const old = this.edges(was.ways, flags), now = this.edges(ways, flags);
     for (const [k, w] of old) {
       const n = now.get(k);
-      if (!n || n.status !== w.status || n.name !== w.name) { return false; }
+      if (!n || n.status !== w.status || n.name !== w.name || n.oneWay !== w.oneWay) { return false; }
     }
     const settled = new Map(was.tree.order.map((id, i) => [id, i]));
     const byId = EntityIndex.of(campaign.module.entities).byId;
@@ -340,7 +341,7 @@ export class KnownWays {
   private static key(o: Over): string {
     // A first leg kept to none of the places (first, empty) is not one kept to none (no first): the two had shared a
     // key, and a search that could go nowhere was answered by one that went everywhere (the graph's oracle, OR-9743).
-    return [o.clear, o.roam, o.barred, o.able].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
+    return [o.clear, o.roam, o.barred, o.able, o.back].map(x => Number(!!x)).join('') + `|${o.area ?? ''}|${o.legs ?? ''}|`
       + (o.first ? `[${[...o.first].sort().join(',')}]` : '');
   }
   private static search(campaign: CampaignView, from: string, over: Over): Tree {
@@ -369,11 +370,11 @@ export class KnownWays {
     }
     return { order, best };
   }
-  // Whether a search goes by a way: not one that needs what the company has not (able), out of the area it keeps to,
-  // nor, as its first leg, to anywhere but where it may first go.
+  // Whether a search goes by a way: not one that needs what the company has not (able), nor one there is no coming
+  // back by (back), out of the area it keeps to, nor, as its first leg, to anywhere but where it may first go.
   private static takes(w: WayInfo, at: { over: Over; at: string; from: string; byId: Map<string, Entity> }): boolean {
     const { over } = at;
-    return !(over.able && w.status === 'needs') && !(over.first && at.at === at.from && !over.first.has(w.to))
+    return !(over.able && w.status === 'needs') && !(over.back && w.oneWay) && !(over.first && at.at === at.from && !over.first.has(w.to))
       && (!over.area || this.within(at.byId, w.to, over.area));
   }
   // Which of two ways is the quicker; of two as quick, the one onto fewer roads, then the one of fewer legs.

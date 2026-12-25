@@ -49,7 +49,7 @@ export class TerminalGame {
   // The aside as it stands now: its lines, then its rows.
   static aside(session: PlaySession, frame?: Framed): Asked {
     const c = session.campaign, now = frame ?? { screen: ScreenModel.build(c), leaf: {} };
-    // The hex laid on it, as the page's host lays it (ScreenViews.paged).
+    // The hex laid on it, which this client draws (ScreenViews).
     const shown = PartyAside.of({ ...now, screen: ScreenViews.drawn(c, now.screen, ['hex']) });
     return { ask: shown.name, report: PartyAside.lines(shown), rows: shown.foot };
   }

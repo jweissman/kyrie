@@ -15,6 +15,7 @@
 // company advanced headless, by the campaign alone; the move against the world's size; many independent journey
 // commitments advanced at once.
 //   bun scripts/performance/journey-parts.ts [--methods]
+import { Ways } from '../../src/process';
 import { Costs } from '../../src/costs';
 import { PlayTool } from '../../src/cli/play-tool';
 import { Runner } from '../../src/cli/runner';
@@ -61,7 +62,7 @@ export class JourneyParts {
     ...this.on(Guards, 1, 'settled'), ...this.on(HostTransitions, 1, 'apply'), ...this.on(Crossing, 1, 'kept'),
     ...this.on(CampaignTick, 2, 'rules'),
     ...this.on(Itineraries, 3, 'plan'), ...this.on(Overland, 3, 'found'),
-    ...this.on(Travel, 3, 'interrupted', 'lurks', 'oneWay', 'condition', 'barred'),
+    ...this.on(Travel, 3, 'laid', 'interrupted', 'lurks', 'condition', 'barred'), ...this.on(Ways, 3, 'single'),
     ...this.on(Interruption, 3, 'begin', 'check', 'told', 'breaks'),
     ...this.on(Engagement, 3, 'foe', 'halt', 'announced'),
     ...this.on(Journey, 3, 'open'), ...this.on(ActionTime, 3, 'of', 'minutes'),

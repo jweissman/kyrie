@@ -33,6 +33,11 @@ export class Ways {
     return w.relates('lurks') && !this.unseen(w, actor, here) && w.related('lurks').some(r => r.args[1] === there && w.one('at', r.args[0]!) === there
       && w.test(ModuleWriter.call('able', r.args[0]!)));
   }
+  // Whether a way gone by from here to there is one there is no coming back by.
+  static single(w: World, { passage, from, to }: Pick<WayInfo, 'passage' | 'from' | 'to'>): boolean {
+    return w.relates('connects') && w.test(ModuleWriter.call('connects', passage, from, to))
+      && !w.test(ModuleWriter.call('connects', passage, to, from));
+  }
   // Whether a sign where the company stands shows a way to lead deeper (leadsDeeper: DeepTold's), with light to see it.
   static deeper(w: World, actor: string, here: string, there: string): boolean {
     return w.relates('leadsDeeper') && w.related('leadsDeeper', here).some(r => r.args[1] === there)

@@ -15,6 +15,7 @@ import { Guarded } from './guarded';
 import { NearWays } from './near-ways';
 import { Costs } from '../costs';
 import { KeptParts } from './kept-parts';
+import { LaidOnce } from './laid-once';
 import { KnownWays, type Leg, type Tree, type Way } from './known-ways';
 import { Passages } from './passages';
 import { KnownCountry } from './known-country';
@@ -101,12 +102,11 @@ export class Itineraries {
   // Once a world, and what it read noted wherever it is asked again (see WorldMemo).
   private static readonly reached = new WorldMemo<Set<string>>();
   private static reach(campaign: CampaignView, here: string): Set<string> {
-    const world = campaign.world;
-    return this.reached.of(world, `${campaign.playerActor}:${campaign.history.length}:${here}`, () => {
-      const tree = this.tree(campaign, here, false, false), byId = this.byId(campaign);
-      const told = this.country(campaign).told;
+    const world = campaign.world, key = `${campaign.playerActor}:${campaign.history.length}:${here}`;
+    return LaidOnce.of(`reach|${here}`, () => this.reached.of(world, key, () => {
+      const tree = KnownWays.tree(campaign, here), byId = this.byId(campaign), told = this.country(campaign).told;
       return new Set([...tree.order, ...told].flatMap(id => Spatial.ancestry(byId, id).map(e => e.id)));
-    });
+    }));
   }
   private static toward(campaign: CampaignView, destination: string): Itinerary | undefined {
     const entities = this.byId(campaign);
@@ -131,8 +131,7 @@ export class Itineraries {
     const found = near ?? this.settled({ entities }, this.tree(campaign, here, clear, roam), destination);
     if (!found) { return undefined; }
     const { at, so } = found;
-    return { id: destination, to: at, name: this.label(campaign, destination), legs: so.legs,
-      minutes: so.minutes };
+    return { id: destination, to: at, name: this.label(campaign, destination), legs: so.legs, minutes: so.minutes };
   }
   // Every way of the world, known or not, by its passage and its two ends.
   private static connects(world: World): readonly Call[] { return world.related('connects'); }
@@ -148,7 +147,7 @@ export class Itineraries {
   private static label(campaign: CampaignView, id: string): string { return ObservationText.label(campaign.world, id); }
   // The nearest way from here to every place the company can reach (see KnownWays.tree).
   private static tree(campaign: CampaignView, here: string, clear: boolean, roam: boolean): Tree {
-    return KnownWays.tree(campaign, here, { clear, roam });
+    return LaidOnce.of(`${here}|${clear}|${roam}`, () => KnownWays.tree(campaign, here, { clear, roam }));
   }
   // Whether the company stands inside a place's site: the ruin behind its door, or a site gone into from it.
   private static inside(byId: Map<string, Entity>,
@@ -251,7 +250,7 @@ export class Itineraries {
     if (screen.mapped) { return screen; }
     const kept = this.charts.get(screen);
     if (kept) { return kept; }
-    const chart = this.charting.bind(this, campaign, screen, true);
+    const chart = LaidOnce.within(this.charting.bind(this, campaign, screen, true));
     const at = { region: screen.region, key: 'charted', also: (screen.around ?? []).map(d => d.id).join('\u0000') };
     const out = { ...screen, ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, chart))) };
     this.charts.set(screen, out);
@@ -268,11 +267,12 @@ export class Itineraries {
     if (Surfaces.has(screen, 'the_map')) { return this.charted(campaign, screen); }
     if (screen.mapped) { return screen; }
     // Kept from one world to the next as the map's chart is (see kept), under a key of its own.
-    const lay = this.charting.bind(this, campaign, screen, false);
+    const lay = LaidOnce.within(this.charting.bind(this, campaign, screen, false));
     const at = { region: screen.region, key: 'framed', also: (screen.around ?? []).map(d => d.id).join('\u0000') };
     return { ...screen, ...Costs.time('itinerary', () => campaign.within(() => this.kept(campaign, at, lay))) };
   }
-  // Charted for the map (whole), or for a frame without it (no road, nothing mapped).
+  // Charted for the map (whole), or for a frame without it (no road, nothing mapped): every search of the ways made
+  // once for all its journeys (LaidOnce).
   private static charting(campaign: CampaignView, screen: Screen, whole: boolean, names: Map<string, Entity>):
     Pick<Screen, 'destinations' | 'roads' | 'mapped'> {
     const { at, inside } = this.standing(campaign);
@@ -457,12 +457,13 @@ export class Itineraries {
     await j.perform(via.command, via.label);
     return j.find(step);
   }
+  // By no way there is no coming back by, which a journey stops before (OR-11321: the ore pass, led four times).
   private static indoors(campaign: CampaignView, byId: Map<string, Entity>, here: string): Itinerary[] {
     const graph = KnownWays.graph(campaign, false, false, true), enclosed = this.enclosed.bind(this, campaign);
     const walks = new SiteWalks({ byId, been: VisitedPlaces.of(campaign, campaign.playerActor!),
-      tree: KnownWays.tree(campaign, here, { clear: true }), on: graph,
+      tree: KnownWays.tree(campaign, here, { clear: true, back: true }), on: graph,
       falls: Guarded.fallOn.bind(Guarded, campaign) });
-    const out = enclosed(here) ? KnownWays.way(campaign, here, id => !enclosed(id), { barred: false }) : undefined;
+    const out = enclosed(here) ? KnownWays.way(campaign, here, id => !enclosed(id), { back: true }) : undefined;
     return walks.of(here, out).map(w => ({ id: w.id, to: w.id, name: this.label(campaign, w.id), legs: w.way.legs,
       minutes: w.way.minutes, site: true as const, ...w.out ? { out: w.out } : {} }));
   }

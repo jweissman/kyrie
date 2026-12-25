@@ -12,6 +12,7 @@ import { Typography } from '../presentation/typography';
 import type { MenuNode } from './menu-tree';
 import type { Depth } from './row-depth';
 import { QuestionPages, type Group, type Page } from './question-pages';
+import { ApartRows } from './apart-rows';
 import { DangerRows } from './danger-rows';
 import { WayBack } from './way-back';
 import { OnwardRows, type Laid } from './onward-rows';
@@ -202,8 +203,11 @@ export class PlaceQuestion {
     const led = new Set(chosen.flatMap(c => [c.id, c.command ?? '']));
     // The way the company came takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
     const came = WayBack.of(frame, menu);
-    const { offered: first, same } = WayBack.last(frame, chosen, came, c => this.golden(menu, c));
+    const { offered: led4, same: as } = WayBack.last(frame, chosen, came, c => this.golden(menu, c));
     const room = this.room - reserved - (came ? 1 : 0), gold = !!came && this.golden(menu, came);
+    const first = ApartRows.of(led4, this.reasoned(frame, all, came), { room, stays: this.stays.bind(this, menu) });
+    const same = first === led4 ? as : Math.min(as, first.findIndex((c, i) => c !== led4[i]));
+    first.forEach(c => led.add(c.id).add(c.command ?? ''));
     const beside = laid.flatMap(r => r.slice(1)).slice(0, Math.max(0, room - first.length));
     const offered = [...first, ...beside];
     beside.forEach(c => led.add(c.id).add(c.command!));
@@ -269,6 +273,11 @@ export class PlaceQuestion {
     const keep = at.four.slice(0, room - 1);
     return { four: [...keep, g], bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== g)],
       kept: at.kept.filter(c => c !== g), promoted: Math.min(keep.length, at.promoted) };
+  }
+  // The rest's rows with a reason to be offered, but the way back's own.
+  private static reasoned(frame: Pick<Frame, 'screen' | 'leaf'>, all: Choice[], came: Choice | undefined): Choice[] {
+    return (frame.leaf.glance?.offer?.rest ?? []).filter(o => o.whys?.length)
+      .map(o => this.chosen(frame, all, o)).filter(c => c.command !== came?.command);
   }
   private static golden(menu: MenuNode, c: Choice): boolean { return this.tone(menu, c) === 'gold'; }
   // What gives its place among the four to nothing: the aim's gold, a danger.

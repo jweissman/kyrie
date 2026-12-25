@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Played } from '../support/played';
 import { Tiny } from '../support/tiny';
 
 // The walks inside a site (SiteWalks, OR-11318). A led life had gone back through a dungeon's cleared rooms one press
@@ -58,5 +59,26 @@ describe('the walks inside a site', () => {
     const t = await led(down.slice(0, 3));
     expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the yard']);
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__cell']);
+  });
+  // A drop the company can only go down: a journey stops before it (Travel), so a walk begun by it would be led and
+  // refused, over and over (OR-11321: a commoner above an ore pass, led past it four times).
+  it('go by no way there is no coming back by', async () => {
+    const pass = works.replace('is doorway between store and cell.', `is doorway between store and cell one way.
+  Passage pass "the ore pass, feet first" is path between cell and stair one way.`);
+    const t = await Tiny.start(pass, { horizon: ['inhabitants', 'probing', 'belongings'] });
+    for (const s of down) { await t.perform(`go(t__${s})`); }
+    expect([t.where(), t.screen.exits.map(e => e.id), (t.screen.around ?? []).map(d => d.name)])
+      .toEqual(['t__cell', ['exit:t__stair'], []]);
+  });
+  // And the journey goes the way the walk was offered by, though the drop is quicker.
+  it('are gone round a drop there is no coming back by, where a way round is known', async () => {
+    const round = works.replace('is path between hall and store.', `is path between hall and store taking 20 minutes.
+  Passage pass "the ore pass, feet first" is path between cell and stair one way.`);
+    const t = await Tiny.start(round, { horizon: ['inhabitants', 'probing', 'belongings'] });
+    for (const s of down) { await t.perform(`go(t__${s})`); }
+    expect((t.screen.around ?? []).map(d => [d.name, d.stops])).toEqual([['the hall', ['t__store', 't__hall']],
+      ['the yard', ['t__store', 't__hall', 't__stair', 't__yard']]]);
+    await Played.leg(t.session, 'travel:t__hall');
+    expect(t.where()).toBe('t__hall');
   });
 });

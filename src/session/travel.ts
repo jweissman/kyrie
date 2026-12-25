@@ -3,7 +3,8 @@ import type { CampaignEvent } from '../record';
 import { ModuleWriter, ObservationText, EntityIndex, type WorldRule } from 'kyr-lang';
 import { FictionalTime } from '../time';
 import { PlayerFrame } from '../presentation/player-frame';
-import { Itineraries, type Leg } from '../presentation/itinerary';
+import { Itineraries, type Itinerary, type Leg } from '../presentation/itinerary';
+import { KnownWays } from '../presentation/known-ways';
 import { Ways } from '../process';
 import { Overland } from '../presentation/overland';
 import { RuleWords } from '../narrative/rule-words';
@@ -58,7 +59,7 @@ export class Travel {
     const done: Journeyed = { legs: [], arrived: false };
     let legs: Leg[] = [];
     for (let guard = 0; guard < 120; guard++) {
-      const plan = legs.length ? undefined : Itineraries.plan(t.campaign, destination);
+      const plan = legs.length ? undefined : this.laid(t.campaign, destination);
       if (!legs.length && !plan?.legs.length) {
         done.arrived = this.at(t.campaign, destination);
         // Toward a place whose way is not known, as far as the edge of the country it is said to lie in.
@@ -74,7 +75,7 @@ export class Travel {
       // where none is known does the journey stop (the owner's trust contracts, G: six of seven stops left on 6–8 hex
       // journeys were the way going round water, nothing for the player to decide).
       if (legs.some(l => Overland.found(t.campaign, l))) {
-        const round = Itineraries.plan(t.campaign, destination)?.legs.length;
+        const round = this.laid(t.campaign, destination)?.legs.length;
         if (!round) { done.stopped = this.unforeseen; break; }
         const last = done.legs.at(-1);
         if (last) {
@@ -85,6 +86,19 @@ export class Travel {
       }
     }
     return done;
+  }
+  // The way a journey sets out by: the quickest known, but gone round a way there is no coming back by, before which a
+  // journey stops, where there is a way round it (OR-11321: a walk had been led to an ore pass and refused, over and
+  // over). Asked here alone, of the one journey set out on: the map's forty ask no such thing.
+  private static laid(campaign: Campaign, destination: string): Itinerary | undefined {
+    const quick = Itineraries.plan(campaign, destination);
+    if (!quick?.legs.some(l => Ways.single(campaign.world, l))) { return quick; }
+    const roam = quick.legs.some(l => Overland.reckoned(l.passage));
+    for (const clear of [true, false]) {
+      const round = KnownWays.tree(campaign, quick.legs[0]!.from, { clear, roam, back: true }).best.get(quick.to);
+      if (round?.legs.length) { return { ...quick, legs: round.legs, minutes: round.minutes }; }
+    }
+    return quick;
   }
   // One leg, as the page would take it: why the journey stops there, if it does.
   // Its way, and whether the company is held where it lies, are all a leg asks of what is on offer: those two alone are
@@ -101,7 +115,7 @@ export class Travel {
     if (offered.some(c => c.choice.id === 'lie_still')) { return 'You cannot move until what holds you passes'; }
     if (!choice) { return this.barred(t.campaign, leg); }
     // A way that goes one way only is the player's to take, asked about, not the journey's (PT-17).
-    if (this.oneWay(t.campaign, leg)) { return `There is no coming back by ${leg.way}`; }
+    if (Ways.single(t.campaign.world, leg)) { return `There is no coming back by ${leg.way}`; }
     // So is a way whose mouth shows that something lies in wait in there, as the page marks it (Ways.lurking):
     // the careful walks had died on a deep site's second level by a journey walked past the sign into an ambush
     // (SI-01). The ambush is kept: the way taken by hand still leads into it.
@@ -248,11 +262,6 @@ export class Travel {
   // by the same reading: Ways.lurking), read from the world, never from a page built for it.
   private static lurks(campaign: Campaign, leg: Leg): boolean {
     return Ways.lurking(campaign.world, campaign.playerActor!, leg.from, leg.to);
-  }
-  // Whether a leg's way goes one way only.
-  private static oneWay(campaign: Campaign, leg: Leg): boolean {
-    return campaign.world.relates('connects')
-      && !campaign.world.test(ModuleWriter.call('connects', leg.passage, leg.to, leg.from));
   }
   // Why a journey stops after a leg, if it does: in the words the page will show under where it stopped; and what came
   // on the leg and asked nothing, kept as passed on it and told with it.

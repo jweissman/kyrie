@@ -41,7 +41,7 @@ const fen = `
   Goal false.`;
 const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, hythe: 1 } };
 const start = () => Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
-const laid = (t: Tiny) => ScreenViews.paged(t.campaign, t.screen);
+const laid = (t: Tiny) => ScreenViews.drawn(t.campaign, t.screen, ['chart', 'hex']);
 const hex = (t: Tiny): HexDrawn => laid(t).hex!;
 const go = (t: Tiny, way: string, to: string) => t.perform(`go(t__${way},t__${to})`);
 const ids = (h: HexDrawn) => h.places.map(p => p.id.replace('t__', '')).sort();
