@@ -41,8 +41,8 @@
     Result "The {unit} sinks and comes back up. The casket breathes out, once, cold as a well in winter, and stays shut.".
   }
 --- coins
-  // Coin left lying: {lying} and {gathered} from hoards.json; {count} in words. One press (OR-8133, OR-2080).
-  Thing {id} "scattered coins" at {room} {
+  // Coin left lying: {lying}, {gathered} and {name} from hoards.json; {count} in words. One press (OR-8133, OR-2080).
+  Thing {id} "{name}" at {room} {
     State lying "{lying}".
     State gathered "{gathered}".
     Change gather "Gather up the coins" from lying to gathered.

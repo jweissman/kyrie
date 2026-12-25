@@ -632,7 +632,7 @@ Feature: Narration
   Scenario: One fact, one reckoning, read by every surface
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
-    Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+    Test: says why a band's forecast changed, on every surface that names them, from one reckoning
     Sources: the owner, 26 December (asks/2026-12-18-structure.md, family 2); impatient-presser v3-1 P34-P84, P54-P62,
       P72; impatient-presser v3-2 P33/P45-P46, P46/P78/P121, P76-P77, P85/P116; careful-reader v3-6 P30, P50-P76
     Status: closed (26 Dec, reckon-1226). One reckoning per band, keyed by what it depends on (DangerSense: the row,
