@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import { ConsequencesRead, ToldWitness, JourneyLeg, type CampaignEvent, type ActConsequence, type Held, type Thing } from '../record';
  import { Delta, EntityIndex } from 'kyr-lang';
+import { Counted } from '../counted';
 import type { ExchangeLine } from './narrator';
 import { LastingTold } from './lasting-told';
 import { Words } from './words';
@@ -38,7 +39,8 @@ export class ToldConsequences {
     const parts = [...folded.length ? this.owned(campaign, [...folded, ...came], [verb, `${verb}s`], solo)
       : this.owned(campaign, came, ['now carry', 'now carries'], solo),
       ...this.owned(campaign, things.filter(c => c.kind === 'spent'), ['no longer carry', 'no longer carries'], solo),
-      ...search.parts, ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
+      ...this.putBy(left), ...search.parts,
+      ...this.people(left), ...this.learned(campaign, left, solo), ...this.ways(left)];
     const counts = left.filter(ConsequencesRead.held).filter(c => !search.told.has(c));
     const eaten = ToldConsequences.eaten(campaign, event, counts);
     const held = counts.filter(c => !eaten.includes(c)), bodies = ToldBodies.of(campaign.readout.partyIds, left);
@@ -141,13 +143,18 @@ export class ToldConsequences {
     return [...gained.length ? [`you gain ${Words.listed(gained)}`] : [],
       ...spent.length ? [`you give up ${Words.listed(spent)}`] : []];
   }
+  // Taken off for another put on in its place (OR-11207).
+  private static putBy(left: readonly ActConsequence[]): string[] {
+    return left.flatMap(c => c.kind === 'put-by' ? [`${Words.definite(c.name)} ${Counted.several(c.name) ? 'go' : 'goes'} back into the pack`] : []);
+  }
   private static people(left: readonly ActConsequence[]): string[] {
     const joined = left.flatMap(c => c.kind === 'joined' ? [c.name] : []);
     const parted = left.flatMap(c => c.kind === 'parted' && !c.place ? [c.name] : []);
     // Left behind where they are, still the company's to come back for (OR-10870).
     const behind = left.flatMap(c => c.kind === 'parted' && c.place ? [`${c.name} is left behind at ${c.place}`] : []);
     // Led up out of the deep, and come out with it (OR-11201).
-    const out = left.flatMap(c => c.kind === 'led-out' ? [`${c.name} ${c.lame ? 'limps' : 'comes'} out behind you, into the open air`] : []);
+    const out = left.flatMap(c => c.kind === 'led-out' ? [`${c.name} ${Counted.several(c.name)
+      ? c.lame ? 'limp' : 'come' : c.lame ? 'limps' : 'comes'} out behind you, into the open air`] : []);
     return [...joined.length ? [`${Words.listed(joined)} ${joined.length === 1 ? 'joins' : 'join'} you`] : [],
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [], ...behind, ...out];
   }

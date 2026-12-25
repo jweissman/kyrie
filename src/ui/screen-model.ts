@@ -5,7 +5,7 @@ import { CharacterFacts } from '../rules/character-facts'; import { Identities }
 import { Band } from './band'; import { Costs } from '../costs';
 import { Emblems } from '../presentation/emblems'; import { EncyclopediaEntry } from './encyclopedia-entry';
 import { CharacterSheets } from '../presentation/character-sheet';
-import { EntityIndex, ItemNames, ModuleWriter, type Entity, Earned, type World, ObservationText } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type Entity, Earned, type World, ObservationText } from 'kyr-lang';
 import { Passages } from '../presentation/passages';
 import { KnownNames } from '../presentation/known-names'; import { Engaged } from '../presentation/engaged';
 import { MechanicsText } from '../presentation/mechanics-text';
@@ -14,7 +14,7 @@ import { Portraits } from './portraits'; import { Treasure } from '../presentati
 import { Conditions as ConditionSense } from '../ports/conditions'; import { Advancement } from '../rules/advancement';
 import { Bodies } from '../ports/bodies'; import { Content } from '../content';
 import { Illumination } from './illumination'; import { Wards } from '../presentation/wards'; import { Standing } from './standing'; import { Patience } from '../presentation/patience';
-import type { ItemCatalog } from '../item-catalog';
+import { ItemCatalog } from '../item-catalog';
 import { FictionalTime, Calendar } from '../time';
 import { PlayerView, type PlayerSnapshot } from '../presentation/player-view'; import { PlayerFrame } from '../presentation/player-frame';
 import type { CampaignView } from '../campaign-view';
@@ -26,7 +26,7 @@ import { Carriers } from '../presentation/carriers';
 import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../presentation/worn-slots';
 import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { PerkWord } from './perk-word'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
-import { ItemUses } from '../presentation/item-uses'; import { Skies } from './skies';
+import { ItemUses } from '../presentation/item-uses'; import { ItemKnown } from '../presentation/item-known'; import { Skies } from './skies';
 import { Words } from '../presentation/words';
 import { ScreenBeside } from './screen-beside'; import { MemberSheets } from './member-sheets';
 import { Stakes } from '../presentation/stakes';
@@ -461,8 +461,8 @@ export class ScreenModel {
       const plate = PresentationResources.itemPlates().kind(i.definition, catalog);
       const points = PresentationResources.readings().points(campaign.world, i.definition);
       const mends = ItemUses.mends(catalog.use(i.definition));
-      return { id: i.id, name: ItemNames.shown(entities.get(i.id)?.name, d.name), kind: i.definition,
-        description: d.description, ...plate ? { plate } : {},
+      return { id: i.id, name: ItemCatalog.called(d, entities.get(i.id)?.name), kind: i.definition,
+        description: ItemKnown.described(d), ...plate ? { plate } : {},
         owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, this.lights(d.use)),
         ...(this.lights(d.use) ? { light: true } : {}), ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
         ...d.charm?.gives?.includes('light') ? { shines: `${c.id === state.partyIds[0] ? 'your' : `${c.name}'s`} ${d.name.replace(/^the /i, '')}` } : {},

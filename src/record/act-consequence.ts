@@ -6,6 +6,7 @@ import type { Witness } from './told-witness';
 // what came of an act, defined here once:
 // - acquired, spent: a thing come into the company or gone out of it (ownedItem of a member; one passed between two of
 //   them is neither), or what it holds of a kind (quantity: coin and goods) risen or fallen, by so much;
+// - put-by: a thing taken off for another put on in its place, and back in the pack (PutBy);
 // - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
 //   memberOf, of a member's body, where nothing of theirs travelling says it already); parted too, whoever follows it
 //   (following) and is not where it is now, with where they are (place, as it is called: OR-10870);
@@ -36,6 +37,7 @@ export type Handling = { handled: 'told' } | { handled: 'covered'; witness: Witn
 export type ActConsequence = (
   | { kind: 'acquired' | 'spent'; item: string; name: string; by: string; owner: string }
   | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
+  | { kind: 'put-by'; thing: string; name: string; by: string }
   | { kind: 'joined' | 'parted'; who: string; name: string; place?: string }
   | { kind: 'led-out'; who: string; name: string; lame?: true }
   | { kind: 'opened'; way: string; name: string; through?: string[] }

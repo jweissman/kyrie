@@ -1,6 +1,5 @@
 import { Belief } from '../ports/belief';
 import { Conditions } from '../ports/conditions';
-import { ItemCatalog } from '../item-catalog';
 import { Creation } from '../rules/creation';
 import { AbilityUse } from '../ability-use';
 import { CombatProjection } from '../combat-projection';
@@ -69,11 +68,8 @@ export class Items {
         throw new Error(`${creature.name} is not proficient with ${definition.name}`);
       }
       // As many to a slot as it holds (a ring to each hand: the item audit's G10), the first worn taken off for more.
-      const worn = creature.state.inventory!.filter(o => o !== item && o.equipped
-        && store.catalog.get(o.definition).slot === definition.slot);
-      for (const other of worn.slice(0, Math.max(0, worn.length - ItemCatalog.holds(definition.slot) + 1))) {
-        other.equipped = false;
-      }
+      // The record says it (PutBy), as its row had before it was pressed (ChoiceGrouping).
+      for (const other of store.catalog.displaced(creature.state.inventory!, item)) { other.equipped = false; }
       item.equipped = true;
       lease.commit(lease.creatures);
       return [];

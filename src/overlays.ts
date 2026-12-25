@@ -1,4 +1,4 @@
-import { ItemNames, type Instance, ModuleWriter } from 'kyr-lang';
+import { type Instance, ModuleWriter } from 'kyr-lang';
 import { Callings } from './ports/callings';
 import { CharacterFacts } from './rules/character-facts';
 import { Coinage } from './rules/coinage';
@@ -189,7 +189,7 @@ export class Overlays {
           if (!declared.has(kind)) {
             module.entities.push({ id: kind, type: 'itemkind', name: catalog.get(kind).name }); declared.add(kind);
           }
-          module.entities.push({ id, type: 'item', name: ItemNames.called(catalog.get(kind).name) }); declared.add(id);
+          module.entities.push({ id, type: 'item', name: ItemCatalog.called(catalog.get(kind)) }); declared.add(id);
           module.initial.push({ kind: 'assert', call: { kind: 'call', name: 'itemKind', args: [id, kind] } });
         }
       }

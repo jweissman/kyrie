@@ -1,6 +1,7 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { LedOut } from './led-out';
+import { PutBy } from './put-by';
 import { RegardConsequences } from './regard-consequences';
 import type { ActConsequence, Person } from '../record/act-consequence';
 import { ToldWitness, type Witness } from '../record/told-witness';
@@ -29,7 +30,7 @@ export class ActConsequences {
       ...this.people(changes, company, before, after).map(c => worded || said.has(c.who)
         ? this.covered(c, words) : c),
       ...this.behind(company, before, after).map(c => said.has(c.who) ? this.covered(c, words) : c),
-      ...LedOut.of(company, before, after),
+      ...LedOut.of(company, before, after), ...PutBy.of(changes, members, after),
       ...this.opened(changes, company, before, after),
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
