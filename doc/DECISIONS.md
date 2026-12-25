@@ -2271,6 +2271,18 @@ Source: asks/2026-12-25-choice-kept.md. Adds to: DR-420, DR-414, DR-352. Capabil
 
 Trade-off: no places and no prose are added to raise a score, for they are its strongest side. Source: the owner, 25 December (asks/2026-12-25-watch-every-press.md). Adds to: DR-404, DR-395, DR-427. Capability: VI-platform/testing.feature. Rows: OR-11382, OR-9867.
 
+### DR-429 · The hotspots are taken apart by what they decide, not by size: an order of named rules, a list of passes, a settlement in stages · 2026-12-25 · active
+
+"Basically anything here should be broken apart and reconstructed along sounder lines I think. We _can_ keep the interfaces the same but it is an opportunity for some introduction of a pattern." Read by which methods a month's commits touched, the files that `hs repo hotspots` names are three shapes and an instrument. The lead's calls, which can be taken back:
+
+- **One answer chosen from many cases** (AimContinuity 110 commits, PlaceQuestion.asked, Narrator.exchange, AimLeading.lead): a new case had been put in by hand among the branches of a long method, and what it won over was found by reading them all. It is an order of named rules, each reading one case and answering in one way, the first with an answer giving it (AimOrder, AimCase, AimAnswer). AimContinuity first, its answers the same at every glance the specs take; the observer says how often each rule answers, and one that never does is to go.
+- **One thing made by many passes** (Glance.of: 62 of its 117 commits): each consideration threaded through by hand, some twice. It is a list of named passes over one page in the making, each said by how often it changes it (OR-11501).
+- **One act settled in one long method** (Campaign.complete, and execute written twice, once to wait): stages with what each hands on (OR-11502, the interrupted rest first, as DR-387 has it).
+- **A place written as lines** (DeepSites.lines, RegionUndertown.catacombs) is DR-403's: the plan is read, and the text follows it. Nothing new is begun for it.
+- **The world's own measures** (scripts/quantity) were mended for policies that played badly, not for their shape; they are left.
+
+The interface of each stays, so that nothing that asks of them changes. Trade-off: more files, each small; and an order that is read in one place can be got wrong in one place, so that a rule's place in it is said with why. Taken one at a time, between landings, each proved to answer as it did before any rule is changed. Source: the owner, 25 December (asks/2026-12-25-hotspots.md). Adds to: DR-387, DR-408. Capability: VI-platform/incremental.feature. Rows: OR-8751, OR-11501, OR-11502, OR-8671.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
