@@ -13,6 +13,8 @@ export interface Member {
 // Who is met together: a first kind, and perhaps a second beside it (a hound pack with the ghoul it follows); one
 // beyond what the place's danger would give is overwhelming, met rarely, and warns before it comes on.
 export interface Party { members: Member[]; overwhelming?: boolean }
+// The kinds that live in some habitats, each with how common it is.
+export type Living = readonly (readonly [string, number])[];
 
 // What composes an encounter from the canon (the owner, 6 November: the restored bestiary met in ordinary generated
 // places), as Orsino composed its parties: a budget of twice the place's challenge, spent on its members, two to five
@@ -27,14 +29,7 @@ export class Parties {
   // The kinds whose records say they live in any of these habitats, by how common they are (one that does not say, as
   // common as any): none tame, none a device, none met only with what it requires (an elemental, but not the
   // elemental bare).
-  static eligible(habitats: readonly string[]): readonly (readonly [string, number])[] {
-    // Once for a set of habitats, while no module installs a kind of its own.
-    const at = `${Canon.installed.size}:${habitats.join()}`, known = this.living.get(at) ?? this.lived(habitats);
-    this.living.set(at, known);
-    return known;
-  }
-  private static readonly living = new Map<string, readonly (readonly [string, number])[]>();
-  private static lived(habitats: readonly string[]): [string, number][] {
+  static eligible(habitats: readonly string[]): Living {
     return this.kinds().map(id => [id, Canon.creature(id)] as const)
       .filter(([id, s]) => s.habitats?.some(h => habitats.includes(h)) && Canon.temperament(id) !== 'tame')
       .map(([id, s]) => [id, this.common(id, s.abundance)]);
@@ -69,12 +64,12 @@ export class Parties {
   // Orsino's budget was twice the room's challenge for a party of four; a company here is often one, a lone life and a
   // fellow or two, and the budget is that share of it (company, 4 if unsaid).
   // without: the kinds a place has already, whatever breed (Parties.kind). fair: none beyond the budget, and
-  // none that lies in wait or falls on whoever comes in.
+  // none that lies in wait or falls on whoever comes in. living: the eligible kinds, where its caller has them.
   static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
-    without?: string[]; fair?: boolean }): Party | undefined {
+    without?: string[]; fair?: boolean; living?: Living }): Party | undefined {
     const budget = 2 * at.challenge * (at.company ?? 4) / 4, draw = at.draw;
-    const kinds = this.eligible(at.habitats).filter(([species]) => !at.without?.includes(this.kind({ species }))
-      && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
+    const kinds = (at.living ?? this.eligible(at.habitats)).filter(([species]) =>
+      !at.without?.includes(this.kind({ species })) && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
     const within = kinds.filter(([id]) => Challenge.of(id) <= budget);
     const beyond = kinds.filter(([id]) => Challenge.of(id) > budget && Challenge.of(id) <= budget * 4);
     if (!at.fair && beyond.length && draw.chance(this.overwhelming)) {
