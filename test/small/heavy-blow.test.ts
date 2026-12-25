@@ -14,10 +14,10 @@ import { Foregone } from '../../src/ui/foregone';
 // gathers one as a round opens and it lands as the next opens; a guard turns it and leaves the striker open, a quarter
 // of its strength taken breaks it, and left alone it lands whole.
 type Way = (b: Battle) => Command;
-const fight = (kind: string, n: number, seed: string, level = 1): Battle => new Battle({ id: 'bout', combatants: [
-  new Content('w').character('warrior', 'w', 'fighters', 'human'),
-  ...Array.from({ length: n }, (_, i) => new Content(`f${i}`).creature(kind, `f${i}`, 'goblins', level))],
-abilities: Content.abilities }, `heavy-${seed}`);
+const fight = (kind: string, n: number, seed: string, { level = 1, calling = 'warrior' } = {}): Battle => new Battle({
+  id: 'bout', combatants: [new Content('w').character(calling, 'w', 'fighters', 'human'),
+    ...Array.from({ length: n }, (_, i) => new Content(`f${i}`).creature(kind, `f${i}`, 'goblins', level))],
+  abilities: Content.abilities }, `heavy-${seed}`);
 const seeds = Array.from({ length: 16 }, (_, i) => String(i));
 const does = (b: Battle, ability: string, target?: string) =>
   b.legalCommands().find(c => c.ability === ability && (!target || c.target === target));
@@ -58,7 +58,7 @@ describe('a heavy blow', () => {
   it('is turned by a guard, which leaves the striker open on your next turn', () => {
     let met = 0;
     for (const seed of seeds) {
-      const b = fight('hollow_stalker', 1, seed, 2);
+      const b = fight('hollow_stalker', 1, seed, { level: 2 });
       let braced = false;
       play(b, guards, x => {
         if (!braced) { braced = !!gathered(x).length && !!does(x, 'defend'); return; }
@@ -74,8 +74,19 @@ describe('a heavy blow', () => {
     expect(met).toBeGreaterThan(4);
   });
   it('lands whole on one who leaves it alone', () => {
-    const all = seeds.flatMap(seed => landings(play(fight('hollow_stalker', 1, seed, 2), waits).events));
+    const all = seeds.flatMap(seed => landings(play(fight('hollow_stalker', 1, seed, { level: 2 }), waits).events));
     expect(Math.max(...all.map(l => harm(l.came)))).toBeGreaterThan(5);
+  });
+  // A wolf had gathered itself to leap at a thief of seven hit points, which two bites take, and she broke the leap or
+  // outlived it: the packs that gather were beaten by her alone the oftener for it (test/lone-thief-bands,
+  // 25 December). The dead gather at anyone, so that the smallest has something to answer too.
+  it('is gathered by no beast at one so frail that two of its bites would bring them down, and by the dead at anyone', () => {
+    const at = (kind: string, calling: string) => seeds
+      .flatMap(seed => play(fight(kind, 2, seed, { calling }), waits).events)
+      .filter(e => e.type === 'windup').length;
+    expect(at('wolf', 'warrior')).toBeGreaterThan(8);
+    expect(at('wolf', 'mage')).toBe(0);
+    expect(at('zombie', 'mage')).toBeGreaterThan(8);
   });
   // By several blows as by one, since 25 December (OR-11142): a quarter by one alone was past any of a first-level
   // company against a foe of thirty hit points.

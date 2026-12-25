@@ -50,6 +50,8 @@ export class Reckoned {
   }
   // The chance that the actor's own blow lands.
   lands(target: Fighter): number { return this.odds(target).lands; }
+  // What the actor's own blow does one it lands on, on the average.
+  harm(target: Fighter): number { return this.odds(target).harm; }
   private odds(target: Fighter): { lands: number; harm: number } {
     let odds = this.blows.get(target.id);
     if (!odds) {

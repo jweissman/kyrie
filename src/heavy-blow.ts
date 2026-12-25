@@ -3,8 +3,10 @@ import { AbilityUse } from './ability-use';
 import { Content } from './content';
 import { Effects } from './effects';
 import { Holding } from './holding';
+import type { ItemCatalog } from './item-catalog';
 import type { EffectContext } from './effect-context';
 import type { BattleState, CombatEvent, Command, Fighter, Team } from './model';
+import { Parley } from './parley';
 import { Reckoned } from './reckoned';
 import { Spreads, type Spread } from './rules/spread';
 import { Summoning } from './summoning';
@@ -43,6 +45,19 @@ export class HeavyBlow {
     if (band.some(f => f.windup)) { return undefined; }
     const able = band.filter(f => f.abilities.some(id => kit.get(id)?.windup && !f.cooldowns[id]));
     return able[round % (able.length || 1)];
+  }
+  // What one whose turn it is to gather could do: a beast, no blow gathered at prey so small that two of its own bites,
+  // landing, would bring it down from its whole strength (a wolf at a thief of seven hit points). The gathered blow
+  // takes as long as those two and may be broken or guarded besides, so that a thief alone beat packs that gather the
+  // oftener for it (test/lone-thief-bands). A chief or the dead gather at anyone: it is their manner, and something for
+  // the smallest to answer.
+  static worthwhile(legal: Command[], striker: Fighter, fighters: readonly Fighter[], catalog: ItemCatalog): Command[] {
+    if (!Parley.beast(catalog, striker)) { return legal; }
+    const known = new Reckoned(striker);
+    return legal.filter(c => {
+      const ability = Content.ability(c.ability), target = fighters.find(f => f.id === c.target);
+      return !ability?.windup || !target || Summoning.calls(ability) || target.maxHp > 2 * known.harm(target);
+    });
   }
   // Who of a band stands in front of the one that means to gather a blow or a call, and how: the stoutest that can, if
   // any can. legal: what each could do.

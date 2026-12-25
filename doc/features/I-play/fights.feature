@@ -407,6 +407,15 @@ Feature: Fights that cost
       54/90 and 58/90; a smaller opening left by the striker a guard met (4 easier to hit, and no weaker to harm),
       55/88 and 58/93
 
+  Scenario: A beast gathers no blow at prey too small for it
+    Spec: test/small/heavy-blow.test.ts
+    In: a heavy blow
+    Test: is gathered by no beast at one so frail that two of its bites would bring them down, and by the dead at anyone
+    Status: closed (25 Dec): a wolf that gathered itself to leap at a thief of seven hit points gave her the turn, so
+      that packs were beaten by her alone the oftener for it (test/lone-thief-bands). Chiefs and the dead gather at
+      anyone, so that the smallest has something to answer too
+    Sources: OR-11142
+
   @OR-11143 @P2 @requirement
   Scenario: One of a band stands in front of another that gathers a blow
     Spec: test/small/foe-guards.test.ts
