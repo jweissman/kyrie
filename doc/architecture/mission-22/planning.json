@@ -435,7 +435,9 @@
    "OR-10378",
    "OR-10391",
    "OR-10913",
-   "OR-11125"
+   "OR-11125",
+   "OR-11256",
+   "OR-11280"
   ],
   "outside": {
    "OR-9601": "the frame's geometry census misreading a closed fold: an Instruments measure, not a failure a first-hour player meets",
@@ -528,19 +530,29 @@
   },
   "blockers": [
    {
-    "id": "OR-9660",
-    "owner": "The lead: the owner's P0 of 23 December, waiting on the record from the device",
-    "accept": "the owner's record from the device names the boundary the hang stops at, and the mend at that boundary is proved by the cheapest rung that reproduces it; the flight recorder and watchdog (OR-9661) are its instruments"
-   },
-   {
-    "id": "OR-9665",
+    "id": "OR-11125",
     "owner": "The lead",
-    "accept": "the engine's held heap through the first hour under a budget, or its largest holders named"
+    "accept": "what is put into a thing or taken out of it is no step of an aim that waits on what lies hidden, and talirawe's bard goes on from the shaft head"
    },
    {
     "id": "OR-11106",
     "owner": "The lead, with the helper on fights",
     "accept": "on every life of the led readings the page that says where help or a bed is also leads there, or says what stands in the way and offers a step that can be taken: s8's weary company and s22's warrior go on past a hundred moves"
+   },
+   {
+    "id": "OR-11198",
+    "owner": "The helper on the first hour as heard",
+    "accept": "the first hour's lines read aloud in order name whoever they speak of, and say what is wanted, before they lean on it"
+   },
+   {
+    "id": "OR-11256",
+    "owner": "The lead",
+    "accept": "an act that undoes what an incident waits on is told apart from one that serves it, by the way it changes the fact, under a condition too"
+   },
+   {
+    "id": "OR-11280",
+    "owner": "The helper on what the cold plays hit",
+    "accept": "an aim is said met only by the act that met it; one that lapses beside another thing's milestone is not"
    }
   ],
   "platform": [
@@ -555,11 +567,6 @@
     "accept": "three runs in a row pass on version 3 of the reference loop, each above 60 of 100"
    }
   ],
-  "urgent": [
-   {
-    "id": "OR-9660",
-    "why": "P0 and a beta exit blocker (the owner, 23 December)"
-   }
-  ]
+  "urgent": []
  }
 }

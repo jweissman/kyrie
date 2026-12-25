@@ -2150,6 +2150,18 @@ Source: asks/2026-12-25-world-determined.md. Adds to: DR-391, DR-403, DR-408, DR
 - **The wandering** is not a new row. OR-11106 and OR-11116 hold it, the lost intentions first.
 Source: asks/2026-12-25-descriptions-and-daily-needs.md. Adds to: DR-397, DR-411. Capability: I-play/fights.feature. Rows: OR-11310, OR-11311, OR-11312, OR-11313, OR-11106, OR-11116.
 
+### DR-416 · What an act does to an aim is said once; what is already proved is counted; the missing bell is the next situation · 2026-12-25 · active
+
+"Kind of interesting discussion of critical paths in different areas of the game -- I do think we can probably mark the ipad issue resolved for now, although I'll try to check later as well." The review it passed on sees two programmes: making what there is reliable, and making more of the world playable. The lead's calls, which can be taken back:
+
+- **The iPad** is closed on the owner's word (OR-9660, and OR-9665 with it). Its trigger was never read, so it is opened again the first time it comes back. Trade-off: the release gate loses a P0 nobody has shown to be mended.
+- **How an act bears on an aim is said in one place** and read by all who ask: it satisfies, enables, approaches, recovers or reverses it, and what was done completes it or lets it lapse. Five readers now each have their own answer. This comes before any more ranking of the gold: OR-11125, then OR-11256 and OR-11280, then what is left of OR-11106; OR-10869, OR-11036 and OR-11037 after.
+- **What is already proved is counted.** Six capabilities with no representative have a spec that passes (how a thing is known, a word given, repair, standing, containers, holdings). Each is given its met scenario, and what it still lacks stays wanted. Counted apart from anything new.
+- **Every act offered can be done:** each row of sampled frames is taken on a copy of the state (OR-8843, OR-11053, OR-6195, OR-8173 its first cases).
+- **The missing bell is the next situation,** on the shrine that has it: found, hung again or sold, and answered for, are played already; a witness who is wrong, another account, and a change met later are not. Its first proof is OR-8009's.
+- **Held:** the workshop, the house, the supply road and the living site, in that order, for gamma. Twenty defects net and four representatives a week is read for a fortnight before it is a target.
+Source: asks/2026-12-25-critical-paths.md. Adds to: DR-411, DR-396, DR-368. Capability: I-play/gold-thread.feature, III-simulation/knowledge-provenance.feature, VI-platform/startup.feature. Rows: OR-9660, OR-9665, OR-11314, OR-11125, OR-11198, OR-11256, OR-11280, OR-11106, OR-10869, OR-11036, OR-11037, OR-8009, OR-8843, OR-11053, OR-6195, OR-8173.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -1100,3 +1100,12 @@ Feature: Start-up and loading
       installed | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
     Status: open (25 Dec)
     When: M22-gamma, Instruments
+
+  @OR-11314 @P3 @direction
+  Scenario: The engine holds less where a device has little memory
+    Wanted: On a device with little memory the engine's caches keep to a smaller budget, and a deep's text is let go once
+      it is read; what is held after sixty acts is read against the budget (split from OR-9665, 25 December, whose
+      holders were named and none a leak)
+    Status: open (25 Dec)
+    How: the caches' budget is one number (25 MB of 301 to 413 held); scripts/stack-rehearsal reads what is held
+    When: M22-gamma, Instruments

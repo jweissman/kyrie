@@ -70,6 +70,7 @@ unchanged: would a player willingly make a fifth expedition?
 - **The hill left off,** a small adventure of the owner's; favours asked by those who go along
   (OR-11135); a dungeon's gates; the hex's map at a glance (OR-11253).
 - **The first hour as it is heard,** and nine more of the cold plays' faults.
+- **What an act does to an aim, said in one place,** so that the gold leads by it (OR-11125, OR-11256, OR-11280, DR-416).
 
 ## After that
 

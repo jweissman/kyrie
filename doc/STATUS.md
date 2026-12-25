@@ -64,7 +64,7 @@ through the machinery beta leaves.
 |---|---|
 | What stopped an author (r5's seven gaps) | closed: a story, a generated chain and a new kind of place can be added in Kyr alone |
 | Trust | proved: the clients agree, no mark breaks its promise, a command is whole or undone |
-| The first fifteen minutes with no P0, and no P1 that blocks | open: the iPad's hang and the heap behind it wait on a record from the owner's device; adventures nobody entered are entered, in what lands next |
+| The first fifteen minutes with no P0, and no P1 that blocks | open: lives led by the page still walk back over their own ground, one aim fills and empties a casket, and not all of the first hour can be followed by ear. The iPad's hang is closed for now, on the owner's word |
 | Responsive play | an ordinary act answers in time; a world made ahead opens at once; one drawn on the spot is far off its budget |
 | Played quality, by blind runs | open: three in a row above 60 of 100 are asked for, and none has been yet |
 

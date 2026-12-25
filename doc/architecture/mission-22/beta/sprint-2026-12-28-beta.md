@@ -35,14 +35,14 @@ called closed.
 | OR-5350 | 1, 3 | speed | The first and second ways of a new life each settle under 300 ms at both sizes | met: the slowest of the first three ways 236 to 270 ms, asserted there |
 | OR-23 | 1, 3 | speed | From Play to a first frame with no machinery between, for a life made as for one at once | met; the wait that is left is OR-10800 |
 | OR-1138 | 1, 3 | speed | The two largest parts of a world drawn in the page cut; what is left said against 1.5 s | met: the world drawn in the page about 5.8 s, from 6.5; a world made ahead answers a first press inside 1.5 s; what is left is OR-10800 |
-| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | open: waits on the owner's record from the iPad, with OR-9660 |
+| OR-9665 | 1 | the lead | The engine's held heap under a budget, or its largest holders named | closed (25 Dec): its holders named, none a leak; holding less on a small device is OR-11314 |
 | OR-8125 | 1 | adventures | A life that follows the page enters an adventure by its second or third expedition, on three seeds | building (enter-1228): twelve led lives of twelve enter one within a hundred moves there; not landed |
 | OR-149 | 4 | conversation | One excellent conversation in the first town, by play and by reading aloud | met: closed 28 December clause by clause, played on s0, a1 and talirawe; what the blind runs say of it next is theirs |
 | OR-9867 | 4, 7 | blind play | Three runs in a row pass on version 3, each above 60 | open |
 | The 16 P0 and P1 defects no stream held (of 23 live) | 1, 4 | defects 10, speed 4, ways 2 | Each played first, then mended with its spec or closed as gone with the spec that says so | three P0 or P1 live on main of the supported hour: OR-9660, OR-9665, OR-8125. OR-5320 and OR-4881 left the count by being split (OR-10801, OR-10802), not by being met |
 | OR-10895 | 1, 4 | the lead | A new life begins at its origin, clear in its first five minutes; the oubliette for the perk that means it | landed: a new life begins on the way into its town; the oubliette is for the perk that means it |
 | OR-8633, OR-9686, OR-1977 in part | 4 | the lead | The hero's page (DR-377): one component in creation's last page and the Book, looked at in both sizes | landed (DR-377): OR-8633 closed; OR-9686's sheet and company of three, and the owner's eye on OR-1977, left |
-| OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | open |
+| OR-9660 | 1 | the lead, with the owner's record | The hang's boundary read from the owner's iPad, and mended there | closed for now on the owner's word (25 Dec), who looks again later; opened again if it comes back |
 
 Whatever a blind run finds at P0 or P1 comes in as a row of the blind-play stream, named here.
 
