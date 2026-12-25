@@ -4,6 +4,7 @@ import { Defenses, type Defense, type Mitigated } from './rules/defenses';
 import { Fighting } from './rules/fighting';
 import { FighterBody } from './rules/fighter-body';
 import { Bestiary } from './ports/bestiary'; import { Conditions } from './ports/conditions';
+import { EffectShadows } from './ports/effects';
 import type { Fighter } from './model';
 import type { Effect } from 'kyr-lang';
 
@@ -64,16 +65,19 @@ export class KindDefenses {
   }
   // Its kind's defenses beside those fractions: immunity, flat resistance, reduction, regeneration.
   static of(fighter: Fighter): Defense[] { return FighterBody.defenses(fighter); }
+  // A kind of harm as a defense names it: the element it is, where the vocabulary calls the two differently (electric
+  // is lightning, thunder sonic), so that a Lightning Bolt meets what is proof against lightning or the worse for it.
+  static met(type: string): string { return EffectShadows.element(type) ?? type; }
   // A blow, after the attacker's bonus, through the defender's defenses: it carries its damage type, the weapon's
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: Hit & { bonus: number },
     context: EffectContext): Mitigated {
     const defenses = KindDefenses.of(target), physical = RuleConstants.physicalDamage;
-    const expressions = context.expressions;
-    const mitigated = Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
-      physical, defenses, tags: [hit.type, ...hit.tags ?? [], ...context.spell ? ['spell', 'magic'] : []],
+    const expressions = context.expressions, type = KindDefenses.met(hit.type);
+    const mitigated = Fighting.mitigate(hit.amount, type, { bonus: hit.bonus, defender: Effects.modifiers(target),
+      physical, defenses, tags: [type, ...hit.tags ?? [], ...context.spell ? ['spell', 'magic'] : []],
       ...hit.least ? { least: true } : {}, ...expressions ? { evaluate: expressions.number.bind(expressions) } : {} });
-    if (mitigated.amount > 0 && Defenses.stops(defenses, hit.type, physical)) { target.unmended = hit.type; }
+    if (mitigated.amount > 0 && Defenses.stops(defenses, type, physical)) { target.unmended = type; }
     return mitigated;
   }
   // It mends at the end of its turn, unless harm of a kind it cannot mend struck it since the last, which is said

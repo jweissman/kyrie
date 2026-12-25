@@ -1114,8 +1114,8 @@
    "OrsinoMonsters with an element: its affinity and vulnerability traits overlay the creature's."
   ],
   "damage:electric": [
-   "faithful",
-   "Orsino's content deals electric damage, which no Orsino rule or resistance names (its resistance is resistLightning): Kyr keeps it a kind of its own, resisted only by resistance to all, as Orsino's handleHit does."
+   "adapted",
+   "Orsino's content deals electric damage, which no Orsino rule or resistance names (its resistance is resistLightning), so that its handleHit turns it only by resistance to all. Kyr keeps the name on the blow and meets every defense with it as lightning, the SRD's one electricity (vocabulary.json's elements; KindDefenses.met, OR-11410)."
   ],
   "target:randomEnemies": [
    "faithful",

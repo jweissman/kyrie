@@ -2774,6 +2774,7 @@
     "test/small/gear-serves.test.ts": 3430,
     "test/small/gear-worn.test.ts": 2730,
     "test/small/gear-carries.test.ts": 1980,
-    "test/small/gear-thrown.test.ts": 5930
+    "test/small/gear-thrown.test.ts": 5930,
+    "test/small/electric-is-lightning.test.ts": 1790
   }
 }
