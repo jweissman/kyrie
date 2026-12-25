@@ -56,10 +56,8 @@ export class Processes {
   }
   // Whether an act, as offered, would bring about one end of a situation the company has come to, that has others.
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }
-  // Whether that end answers what one who goes with the company has asked of it.
-  static asked(campaign: ProcessSource, action: Operator): boolean { return ProcessAsks.answers(campaign, action); }
-  // And whether that answer is owed now, its hour nearer than a rest is long.
-  static owed(campaign: ProcessSource, action: Operator): boolean { return ProcessAsks.owed(campaign, action); }
+  // Where that end stands as the answer to what one who goes with the company has asked of it; none, where it is none.
+  static asked(campaign: ProcessSource, action: Operator) { return ProcessAsks.stands(campaign, action); }
   // The troubles near where the company stands (Troubles), none in a place that is an adventure's own (story).
   static troubles(campaign: ProcessSource, here: string, story?: string): Troubles {
     return story ? Troubles.none : Troubles.at(campaign, here, this.situations(campaign));

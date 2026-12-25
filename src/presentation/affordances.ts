@@ -30,8 +30,8 @@ export interface Reading {
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
   // deals: the sales worth leading to (Deals); bars: the acts that would bar a way; tries: those that write only that
   // they were tried;
-  // ends: those that would each bring a story here to an end, where it has others, the player's to choose; asked: of
-  // those, what answers one who goes with the company; owed: what does so before a rest would be done (RowSets).
+  // ends: those that would each bring a story here to an end, where it has others, the player's to choose; asks: of
+  // those, what answers one who goes with the company, and where that stands (Processes.asked).
   authored: Set<string>; deals?: ReadonlySet<string>;
   bars?: ReadonlySet<string>; tries?: ReadonlySet<string>; ends?: ReadonlySet<string>;
   // The ids the aim shown names (its people, places and things, and the places of a site it names), those the other
@@ -46,7 +46,7 @@ export interface Reading {
   // The marvels in view its author declares (`Marvel.`: marvel(thing)), by id (Knowing.marvels).
   marvels?: ReadonlySet<string>;
   life?: string; pointed: Set<string>; done: Set<string>; talked: Set<string>;
-  asked?: ReadonlySet<string>; owed?: ReadonlySet<string>;
+  asks?: ReadonlyMap<string, 'owed' | 'here' | 'away'>;
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
   // Whom the last act, done where the company stands, spoke to (see TalkingWith); its own room, standing in it (Home).

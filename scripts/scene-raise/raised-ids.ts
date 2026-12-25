@@ -7,9 +7,12 @@ import { SceneTexts } from '../../src/cli/scene-texts';
 export class RaisedIds {
   private static readonly head = new RegExp(String.raw`^ {2,}(Topic|Action|Observe|Rule|Ending|Chapter|Person|Thing`
     + String.raw`|Place|Discovery|Milestone|Promise|Measure|Entity|Relation|Query|Kind|Passage) (\w+)`, 'gm');
+  // Relations stand several to a line.
+  private static readonly relations = /\bRelation (\w+)\(/g;
   // Each declaration as `Keyword id`.
   static of(kyr: string): Set<string> {
-    return new Set([...kyr.matchAll(this.head)].map(m => `${m[1]} ${m[2]}`));
+    return new Set([...[...kyr.matchAll(this.head)].map(m => `${m[1]} ${m[2]}`),
+      ...[...kyr.matchAll(this.relations)].map(m => `Relation ${m[1]}`)]);
   }
   // The ids of Kyr and scripts together, the scripts lowered at once, as the module is read.
   static lowered(kyr: readonly string[], scenes: readonly SceneText[], root: string): Set<string> {

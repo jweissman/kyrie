@@ -105,12 +105,13 @@ describe('a companion asks a favour of the company', () => {
     expect(left.journey.latest).toContain('The glove is still on.');
     expect(Country.fallen(left)).toBe(1);
   }, 30_000);
+  // Its two answers had stood beside every page's rows after, fourteen running (the repetition census, 25 December).
   // Asked in a barrow and led on out of it, a company could answer nowhere but in the room it was asked in; and with
   // two hours left it was led to a rest of six, and whoever had asked died of the bite (s7's warrior).
   it('is answered wherever whoever asked it is, and leads once a rest would outlast its hour', async () => {
     const t = await Country.asked('black-hand'), cut = "Hold Hob Ware's arm, and cut out the bite";
     await t.play('To the green');
-    expect(Country.led(t).slice(0, 2)).toEqual(['Take up this aim', cut]);
+    expect([Country.led(t).includes(cut), t.journey.offers(cut)]).toEqual([false, true]);
     await t.play(...Country.hours(3));
     expect(Country.led(t)[0]).toBe(cut);
     await t.play(cut, ...Country.hours(9));

@@ -1,4 +1,4 @@
-import { DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { type Call, DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
 import { Nearby } from '../campaign/nearby';
 import type { CampaignView } from '../campaign-view';
 import { ProcessMemo } from './process-memo';
@@ -24,7 +24,10 @@ export class Keepers {
     const w = campaign.world, ours = new Set([campaign.playerActor, ...campaign.readout.partyIds]);
     const there = Nearby.standing(w, place);
     return Object.keys(campaign.readout.inhabitants).filter(g => !ours.has(g) && there.has(g) && w.one('at', g) === place
-      && w.test(ModuleWriter.call('able', g)) && !(w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', g))));
+      && w.test(ModuleWriter.call('able', g)) && !this.peaceable(w, [g]));
+  }
+  private static peaceable(w: At['world'], who: Call['args']): boolean {
+    return w.relates('peaceable') && w.test(ModuleWriter.call('peaceable', ...who));
   }
   // Those of them that fall on whoever comes with no warning first (inhabitants.kyr's temper_falls_on: a savage one).
   static unwarning(campaign: Pick<CampaignView, 'world' | 'playerActor' | 'readout'>, place: string): string[] {
@@ -35,8 +38,7 @@ export class Keepers {
   // Whether what a line tells is there for as long as some band is, which lets nobody be (the husks in a web, spoor at
   // the mouth of a way): it warns of them, whatever sense its author declared, by its condition and never by its words.
   static warns({ world: w }: Pick<CampaignView, 'world'>, { when }: Pick<Observation, 'when'>): boolean {
-    return ProcessNeeds.atoms(when).some(p => p.name === 'able' && w.test(p)
-      && !(w.relates('peaceable') && w.test({ ...p, name: 'peaceable' })));
+    return ProcessNeeds.atoms(when).some(p => p.name === 'able' && w.test(p) && !this.peaceable(w, p.args));
   }
   // Whether an act of the author's names one, in what it asks or does (as Engaged knows an act that answers a threat),
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book
