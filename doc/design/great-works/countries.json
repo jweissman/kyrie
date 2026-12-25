@@ -1,0 +1,486 @@
+{
+  "desert": {
+    "title": "The salt fortress",
+    "work": "great_galleries",
+    "omen": "At noon the battlements cast a shadow towards the sun.",
+    "choice": "Float the payroll or another heavy prize out to the camels and leave the next caravan without drinking water.",
+    "rooms": [
+      {
+        "id": 33,
+        "name": "Wind scoop",
+        "links": [
+          2,
+          34
+        ],
+        "challenge": "Sail a chimney",
+        "play": "Unfurl a bedroll to ride the updraft to the loft or close a shutter and crawl along the vanes.",
+        "traps": [],
+        "fight": {
+          "species": "mephit",
+          "count": 3,
+          "level": 10,
+          "tactics": "They open the wind shutters on climbers. Cut the shutter cords from cover."
+        },
+        "cache": {
+          "items": [
+            "aquamarine"
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "name": "The camel scales",
+        "links": [
+          35
+        ],
+        "challenge": "Match a caravan load",
+        "play": "The balance expects a rider and two panniers. Count the shoe marks to work out the empty side. A loaded camel lowers the cistern door.",
+        "traps": [
+          "Crushed salt below the saddle marks the counterweight’s fall. Keep the handler off the plate."
+        ],
+        "fight": {
+          "species": "yuanti",
+          "count": 2,
+          "level": 11,
+          "tactics": "The weighers demand one living passenger in payment. An empty suit in the saddle buys a moment."
+        },
+        "cache": {
+          "items": [
+            "ruby"
+          ]
+        }
+      },
+      {
+        "id": 35,
+        "name": "The borrowed well",
+        "links": [
+          12,
+          36
+        ],
+        "challenge": "Ration the cistern",
+        "play": "The caravan’s daily share is scratched into the stone. Spend it to float cargo from 12 through the spillway, or hire enough camels to leave the water untouched.",
+        "traps": [
+          "A fresh crack whistles as the level falls. Brace the lip or bury the winch in sand.",
+          "A pale crust on the bottom marks bitter brine. Close the intake above it or spoil the water left."
+        ],
+        "cache": {
+          "items": [
+            "ring_of_major_fire_resistance"
+          ],
+          "risk": "A brittle salt box holds the sluice pin upright. Wedge the pin before lifting or drain the cistern."
+        }
+      },
+      {
+        "id": 36,
+        "name": "The glass road",
+        "links": [
+          7
+        ],
+        "challenge": "Navigate by polarisation",
+        "play": "Sun glare hides a clear channel between sharpened panes. Look through the two pieces of smoky glass at right angles or wait for shade to trace it.",
+        "traps": [
+          "Black grooves focus the noon sun onto the channel. Dust the glass or set the first pack alight."
+        ],
+        "fight": {
+          "species": "ifrit",
+          "count": 1,
+          "level": 14,
+          "tactics": "The guardian attacks the glare of bare steel. Carry a polished decoy on a pole."
+        },
+        "cache": {
+          "items": [
+            "fire_opal",
+            "boots_of_swiftness"
+          ]
+        }
+      }
+    ]
+  },
+  "frost": {
+    "title": "The tomb under the lake",
+    "work": "great_barrow",
+    "omen": "The dead walk under clear lake ice. Every hour their faces are nearer the bank.",
+    "choice": "Break the ice over the ranks and a whole company has a road to the shore.",
+    "rooms": [
+      {
+        "id": 33,
+        "name": "Cairn of breath",
+        "links": [
+          1,
+          34
+        ],
+        "challenge": "Read a thaw",
+        "play": "Warm air rises through one of nine cairns. Cover the vents with snow to trace the breathing shaft, then uncover it for the climb.",
+        "traps": [],
+        "fight": {
+          "species": "wraith",
+          "count": 2,
+          "level": 11,
+          "tactics": "The brothers pursue warm breath. Cover a vent to lure them to the wrong cairn."
+        },
+        "cache": {
+          "items": [
+            "moonlight"
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "name": "The ice lens",
+        "links": [
+          21,
+          35
+        ],
+        "challenge": "Focus winter sun",
+        "play": "Turn a lens of river ice to thaw the foundry door or aim it down through 35 to cut a fishing hole. The lens melts after one use.",
+        "traps": [
+          "The bright spot burns through hide. Screen the rear rank with a shield before turning it."
+        ],
+        "fight": {
+          "species": "wendigo",
+          "count": 1,
+          "level": 13,
+          "tactics": "The hunter circles the pool of light. Turn the lens behind it to expose its back."
+        },
+        "cache": {
+          "items": [
+            "sapphire"
+          ]
+        }
+      },
+      {
+        "id": 35,
+        "name": "The upside-down ford",
+        "links": [
+          16,
+          36
+        ],
+        "challenge": "Fish through a ceiling",
+        "play": "Spear a pouch or banner from the drowned ranks below. Widen the hole for a person and the regiment gains a road onto the lake.",
+        "traps": [
+          "Thin white stars spread under a second body. Use a ladder to share the load.",
+          "Copper hooks beneath the ice catch a spear and pull it under. Tie a loose loop and let go."
+        ],
+        "cache": {
+          "items": [
+            "ring_of_major_cold_resistance"
+          ],
+          "risk": "A submerged glove grips the ring. Thaw it by degrees or the frozen hand snaps shut on the finder."
+        }
+      },
+      {
+        "id": 36,
+        "name": "The blue chimney",
+        "links": [
+          7
+        ],
+        "challenge": "Climb a growing wall",
+        "play": "Water freezes around iron. Grow a stair by pouring a flask over pitons, or lower a rope and accept the noise of the climb.",
+        "traps": [
+          "A high singing note marks the slab separating overhead. Dislodge it from shelter or bring it down on the climber."
+        ],
+        "fight": {
+          "species": "banshee",
+          "count": 1,
+          "level": 14,
+          "tactics": "The singer waits for the loudest climber. Crack a sheet of ice in the empty chimney to draw her down."
+        },
+        "cache": {
+          "items": [
+            "blue_diamond"
+          ]
+        }
+      }
+    ]
+  },
+  "mountain": {
+    "title": "The tower of coffins",
+    "work": "great_watchtower",
+    "omen": "Crows fly up the stair and fall from a high window, each with a head of gold.",
+    "choice": "Sacrifice the coffin hoist to smash the roof of the maker’s chamber.",
+    "rooms": [
+      {
+        "id": 33,
+        "name": "Gale porch",
+        "links": [
+          1,
+          34
+        ],
+        "challenge": "Measure a gust",
+        "play": "Loose feathers mark the rising and falling winds. Jump on the rising current with a cloak spread wide or wait for the bridge to swing in.",
+        "traps": [],
+        "fight": {
+          "species": "wyvern",
+          "count": 1,
+          "level": 11,
+          "tactics": "Stolen boots in the wyvern’s talons mark the far landing. Leave a haunch on the updraft to clear it."
+        },
+        "cache": {
+          "items": [
+            "boots_of_levitation"
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "name": "The countertower",
+        "links": [
+          20,
+          35
+        ],
+        "challenge": "Steer a counterweight",
+        "play": "Choose the empty shaft or the loaded one. A full coffin at the top can drive the counterweight through the roof at 8. It wrecks the hoist for good.",
+        "traps": [
+          "A red stripe races up the cable before the weight falls. Stand behind the pierced screen.",
+          "The governor sprays filings. Oil it or a stalled car leaves its riders dangling."
+        ],
+        "fight": {
+          "species": "automaton",
+          "count": 4,
+          "level": 11,
+          "tactics": "The clockwork crew defends the brake. Burn the signal flags to make them board the wrong car."
+        },
+        "cache": {
+          "items": [
+            "bolt_blade"
+          ],
+          "risk": "A gold keeper doubles as a split pin. Replace it with a nail before lifting the blade or lose the car."
+        }
+      },
+      {
+        "id": 35,
+        "name": "The eagle desk",
+        "links": [
+          36
+        ],
+        "challenge": "Send a forged order",
+        "play": "A brass eagle carries orders down to the sentry in 36. Fold the corners in the pattern on its talons to recall him to 20, or follow its flight to the roof hatch.",
+        "traps": [
+          "Two punctures in the blotter mark a spring beak. Feed the order from the side or lose a finger."
+        ],
+        "cache": {
+          "items": [
+            "ancient_tome"
+          ]
+        }
+      },
+      {
+        "id": 36,
+        "name": "The ninth meridian",
+        "links": [
+          8
+        ],
+        "challenge": "Align an orrery",
+        "play": "Stand in the shadow of the missing moon. The floor turns under the pointer until an opening lines up over the maker. Stop it with a piton.",
+        "traps": [
+          "The outer ring is scored at ankle height. Step inside it before braking or be knocked from the platform."
+        ],
+        "fight": {
+          "species": "archon",
+          "count": 1,
+          "level": 14,
+          "tactics": "The guardian challenges anyone whose shadow crosses the dial. Move under cloud or answer in steel."
+        },
+        "cache": {
+          "items": [
+            "helm_of_the_stars"
+          ]
+        }
+      }
+    ]
+  },
+  "marsh": {
+    "title": "The abbey on stilts",
+    "work": "great_cistern",
+    "omen": "The frogs chant the evening office before the monks open their mouths.",
+    "choice": "Lower the dam to expose the street under the mire and strand the village boats.",
+    "rooms": [
+      {
+        "id": 33,
+        "name": "The reed organ",
+        "links": [
+          2,
+          34
+        ],
+        "challenge": "Tune a disguise",
+        "play": "A reed pipe reproduces the gatekeeper’s croak. Shorten it one joint at a time or coax an answering frog into a jar.",
+        "traps": [],
+        "fight": {
+          "species": "locatah",
+          "count": 3,
+          "level": 10,
+          "tactics": "The ferrymen demand the gatekeeper’s answer and close both reeds on impostors."
+        },
+        "cache": {
+          "items": [
+            "jade"
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "name": "The saint’s stilts",
+        "links": [
+          15,
+          35
+        ],
+        "challenge": "Walk a foundation",
+        "play": "The planks are gone. Lift a pair of ceremonial stilts into their old sockets or cross along the submerged crossbeams with a line.",
+        "traps": [
+          "Black leeches ripple at the waterline. Salt the sockets or lose blood on each crossing.",
+          "One post rocks as the water ebbs. Lash it to its neighbour or tip the walkway into the mire."
+        ],
+        "fight": {
+          "species": "ooze",
+          "count": 2,
+          "level": 12,
+          "tactics": "The oozes climb the occupied stilts. Throw a joint of meat into the water to lead them off."
+        },
+        "cache": {
+          "items": [
+            "wand_of_acid_splash"
+          ]
+        }
+      },
+      {
+        "id": 35,
+        "name": "The drowned street",
+        "links": [
+          36
+        ],
+        "challenge": "Recover a street plan",
+        "play": "Roof tiles spell a street name when seen from the posts. Lower the dam to walk the street and strand the boats, or dive by the red chimney to reach 36.",
+        "traps": [
+          "A chimney exhales bubbles of marsh gas. Douse the torch before opening it or ignite the street."
+        ],
+        "cache": {
+          "items": [
+            "emerald",
+            "golden_torc"
+          ],
+          "risk": "The torc hangs from a bell pull. Hold the clapper or bring the keeper from 36."
+        }
+      },
+      {
+        "id": 36,
+        "name": "The upside-down shrine",
+        "links": [
+          25
+        ],
+        "challenge": "Turn a reflection",
+        "play": "The saint below the surface holds a key that the statue above lacks. Turn the real wrist so its reflection points at the keyhole under the collector’s floor.",
+        "traps": [
+          "A gap in the reflection marks a scissor blade. Slip the key in on a stick to avoid its cut."
+        ],
+        "fight": {
+          "species": "revenant",
+          "count": 1,
+          "level": 14,
+          "tactics": "The drowned abbot guards the key. Right the saint’s reflection to call him away from it."
+        },
+        "cache": {
+          "items": [
+            "staff_of_the_green_flood"
+          ]
+        }
+      }
+    ]
+  },
+  "forest": {
+    "title": "The hall inside the oak",
+    "work": "great_singing_hall",
+    "omen": "A woodcutter hears his own funeral sung from a tree he has yet to fell.",
+    "choice": "Teach the roots a new tune and open a living bridge at the price of the old orchard.",
+    "rooms": [
+      {
+        "id": 33,
+        "name": "Chapel of bark",
+        "links": [
+          1,
+          34
+        ],
+        "challenge": "Graft a door",
+        "play": "Match the growth rings on a fallen bough to scar tissue in the lintel. Bind them with wet thread to grow the first hinge.",
+        "traps": [],
+        "fight": {
+          "species": "dryad",
+          "count": 3,
+          "level": 10,
+          "tactics": "The sisters fight anyone who cuts the living bark. Use a fallen branch to earn their help."
+        },
+        "cache": {
+          "items": [
+            "citrine"
+          ]
+        }
+      },
+      {
+        "id": 34,
+        "name": "The green octave",
+        "links": [
+          22,
+          35
+        ],
+        "challenge": "Conduct a flock",
+        "play": "Seven birds answer seven whistles. Let the one with a stolen brass tongue hear the missing eighth note from 22 and follow it to the high path.",
+        "traps": [
+          "A hush precedes the fall of hooked vines. Ring a second whistle away from the path to draw them aside."
+        ],
+        "fight": {
+          "species": "sprite",
+          "count": 4,
+          "level": 11,
+          "tactics": "They swap the whistles of anyone in the canopy. Get them to compete for the loudest call."
+        },
+        "cache": {
+          "items": [
+            "wand_of_true_strike"
+          ]
+        }
+      },
+      {
+        "id": 35,
+        "name": "The hungry bridge",
+        "links": [
+          27,
+          36
+        ],
+        "challenge": "Trade living timber",
+        "play": "Sing the rising line to draw roots from the graves in 27 across the gulf. The old orchard falls in. A spliced line from 23 preserves the trees.",
+        "traps": [
+          "A shiver travels down each root before it tightens. Cross one by one to avoid the crushing knot.",
+          "The last root is hollow and full of bees. Smoke them out or drop a pack when they swarm."
+        ],
+        "cache": {
+          "items": [
+            "ring_of_thorns"
+          ],
+          "risk": "A living thorn runs through the band. Graft it back into the tree before taking the ring or bind the bearer to the bridge."
+        }
+      },
+      {
+        "id": 36,
+        "name": "The year inside a trunk",
+        "links": [
+          32
+        ],
+        "challenge": "Count a missing year",
+        "play": "A ring of charcoal in the trunk dates the old fire. Count outwards to set the cellar calendar for the funeral, or leave a false date for the rival crew.",
+        "traps": [
+          "The fresh outer ring grows across the exit when cut. Prop the doorway before drawing a sample."
+        ],
+        "fight": {
+          "species": "hollow_stalker",
+          "count": 1,
+          "level": 14,
+          "tactics": "The forester collects a year of life at the threshold. Offer him the forged calendar or hold the door by force."
+        },
+        "cache": {
+          "items": [
+            "priceless_painting"
+          ]
+        }
+      }
+    ]
+  }
+}

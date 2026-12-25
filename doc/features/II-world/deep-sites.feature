@@ -38,3 +38,26 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
       the last survivor separately, and an ordinary way past the king.
     Status: open (25 Dec)
     When: M22-gamma, Game
+
+  Scenario: A referee can draw a Great Work of each school and domain
+    Spec: test/small/content-cycles.test.ts
+    In: the Great Works on paper
+    Test: gives every school and domain its own maker, law, diversion, sanctum and consequence
+    Sources: DR-422, asks/2026-12-25-great-works.md
+
+  Scenario: Each country gives a Great Work a full expedition on paper
+    Spec: test/small/content-cycles.test.ts
+    In: the Great Works on paper
+    Test: holds every plan to a connected map, different trials, heavy opposition and a majority of clean caches
+    Sources: DR-422, asks/2026-12-25-great-works.md
+
+  @OR-11493 @P2 @direction
+  Scenario: A wizard or cleric leaves a Great Work in the country
+    Wanted: Reach a Great Work on foot, learn its maker's law, beat a garrison by it, use the country against
+      the keeper and get home with a clean prize. Find the changed site on a second expedition. Thirty or more
+      different room challenges, heavy combat, traps and caches, a minority dangerous. Prove it for each school
+      and domain, starting with the desert Mint and a second maker on the same plan.
+    How: doc/design/great-works/README.md. The keys exist for tabletop trials. The campaign still needs the
+      country placement and the rules, including the first circuit in OR-11490 to OR-11492.
+    Status: open (25 Dec)
+    When: M22-gamma, World

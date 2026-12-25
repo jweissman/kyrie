@@ -2307,6 +2307,16 @@ two extra adventurers serving at stations are reversible. The travelling company
 
 Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11490, OR-11491, OR-11492.
 
+### DR-422 · A Great Work for each school and domain · 2026-12-25 · active
+
+Each wizard school and cleric domain gets a Great Work. The maker sets the law of the place and the country
+changes its shape. Each has at least thirty rooms with distinct challenges, abundant fights, traps and loot,
+and a mix of safe and dangerous caches. The builder's first plans reuse the royal precincts. A majority of
+the caches are clean. The counts and choice of precincts can change under play. Keep the earlier makers'
+history and the Chandler's Great Work. The first tabletop key and its limits are in [Great Works](design/great-works/README.md).
+
+Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-421. Capability: II-world/deep-sites.feature. Rows: OR-11493.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

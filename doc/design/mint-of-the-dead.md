@@ -1,5 +1,8 @@
 # The Mint of the Dead
 
+The necromancer's [Great Work](great-works/README.md). This key covers the opening circuit. Run
+`bun scripts/census/great-works.ts necromancy desert` for all thirty-seven rooms, including the test die.
+
 *A high-level site for Westernesse. Design and tabletop key, 25 December 2026.*
 
 [The request](../architecture/mission-22/beta/asks/2026-12-25-ultradungeon.md) · [DR-421](../DECISIONS.md) · [Wanted play](../features/II-world/deep-sites.feature)
@@ -252,7 +255,7 @@ for (const [level, foe, count, foeLevel] of [
 
 ## A place to lose a whole season in
 
-The eight rooms are the first playable circuit on paper. Build outwards by following the money. A company can
+The eight rooms are the first circuit of the full tabletop key. Follow the money into the other precincts. A company can
 get the die and go home without ever finding out who owns the king. Each further expedition ought to make one
 earlier room newly interesting.
 
@@ -281,8 +284,7 @@ old industry and the people with a claim on it from the country. Give each shape
 | Necromancer's tower | Crows fly up the inside of a ruined stair and fall out of a window one by one. Each has a gold head. | Walk up the processional stair or ride a coffin hoist past the pay hall. Cut the hoist with a loaded coffin at the top and its counterweight takes the roof off the press. Lose the short way home. |
 
 Start with the fortress. There is a good reason for the walls, the water has a price outside them and the
-players can carry out the robbery without killing the necromancer. Give the tower its vertical ways and the
-tomb its ice before calling either a second site. Keep both as alternatives meanwhile.
+players can carry out the robbery without killing the necromancer. The tower and tomb now have separate routes in the tabletop plans. Both still need trials.
 
 ## Where this fits in Kyrie
 
