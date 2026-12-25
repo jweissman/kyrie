@@ -2421,6 +2421,14 @@ Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-444, DR-445. Capability: II-w
 judgments.~~ (DR-460) Each spell must be available to its school and castable from a legal command with the right cost.
 Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
 
+### DR-448 · A prayer of each level for every domain · 2026-12-25 · active
+
+Give each faith in the catalog a cleric’s way and a cycle of prayers from cantrip to ninth level. A faith may
+already name its prayers by another word, as Order calls its prayers Law. Keep those names. Opening the remaining
+ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
+~~The new prayers are Kyr’s own, with the inherited spells judged separately.~~ (DR-460)
+Source: asks/2026-12-25-divine-domains.md. Adds to: DR-447, DR-022. Capability: I-play/spellcasting.feature.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.

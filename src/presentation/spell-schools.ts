@@ -1,4 +1,5 @@
 import { Abilities } from '../ports/abilities';
+import { Belief } from '../ports/belief';
 import { Traits } from '../ports/traits';
 import { Emblems } from './emblems';
 
@@ -32,7 +33,8 @@ export class SpellSchools {
   }
   // A domain's glyph (the cleric's way that answers in it): a god's, a domain's own (OR-8505).
   static domain(domain: string): string | undefined {
-    const id = SpellSchools.map().get(`domain:${domain}`);
+    const prayers = Belief.domain(domain)?.spellDomain ?? domain;
+    const id = SpellSchools.map().get(`domain:${prayers}`);
     return id && Emblems.has(id) ? id : undefined;
   }
   private static map(): Map<string, string> {

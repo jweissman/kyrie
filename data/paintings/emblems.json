@@ -147,7 +147,7 @@
       }
     },
     "domains": {
-      "about": "The twelve domains.",
+      "about": "The cleric’s domains.",
       "paths": {
         "vitalist": "M24 21c-5-3.5-7.5-7.5-7.5-11a7.5 7.5 0 0 1 15 0c0 3.5-2.5 7.5-7.5 11zM24 21v22M13 24h22",
         "deathspeaker": "M16 42L28 6M28 6C20 6 12 10 9 17c5-4 12-5 19-4",
@@ -160,6 +160,12 @@
         "oceanist": "M6 20c4-4 8-4 12 0s8 4 12 0 8-4 12 0M6 28c4-4 8-4 12 0s8 4 12 0 8-4 12 0M6 36c4-4 8-4 12 0s8 4 12 0 8-4 12 0",
         "cherubist": "M24 36c-7-5-9-9-9-12a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 12zM15 22c-4-1-8-4-9-9 4 1 6 1 9 3M33 22c4-1 8-4 9-9-4 1-6 1-9 3",
         "stormcaller": "M14 28a7 7 0 0 1 1-14 9 9 0 0 1 17-1 7 7 0 0 1 2 15zM25 28l-4 8h6l-3 8",
+        "temple_scribe": "M24 13Q15 6 5 10V36Q15 32 24 39Q33 32 43 36V10Q33 6 24 13V39M11 17L18 19M30 19L37 17",
+        "spellwarden": "M24 4L30 18L44 24L30 30L24 44L18 30L4 24L18 18ZM24 17V31M17 24H31",
+        "maskbearer": "M5 9Q24 17 43 9Q43 35 24 42Q5 35 5 9ZM12 19L19 22L13 24ZM36 19L29 22L35 24ZM18 31Q24 36 30 31",
+        "wayfarer": "M24 4V44M24 9H39L44 15L39 21H24M24 23H9L4 29L9 35H24",
+        "hearthkeeper": "M5 24L24 6L43 24M10 20V41H38V20M24 37C12 33 25 24 22 19C35 30 30 35 24 37Z",
+        "namekeeper": "M8 41H40M13 41V15A11 11 0 0 1 35 15V41M19 19H29M19 25H29M19 31H24",
         "veneficium": "M20 6h8M21 6v10l-9 16a6 6 0 0 0 5 9h14a6 6 0 0 0 5-9l-9-16V6M16 30h16"
       },
       "text": {
@@ -174,6 +180,12 @@
         "oceanist": "⚓",
         "cherubist": "☥",
         "stormcaller": "⚡",
+        "temple_scribe": "☷",
+        "spellwarden": "✧",
+        "maskbearer": "☻",
+        "wayfarer": "➳",
+        "hearthkeeper": "⌂",
+        "namekeeper": "⚿",
         "veneficium": "⚱"
       }
     },
