@@ -58,4 +58,23 @@ describe('the screen\'s economy', () => {
     expect(ScreenEconomy.senses('Odo takes a ring of green bronze from the oak’s roots.')).toEqual(['sight']);
     expect(ScreenEconomy.senses('A bell rings far off.')).toEqual(['sound']);
   });
+  // The first hours' census had counted eleven sentences said aloud as reaching nobody: a speech's first alone was
+  // heard.
+  it('hears a speech to its end, and what is told after it by its own words', () => {
+    const line = '‘You’re back. Tell me,’ says Finnan. The room goes quiet.';
+    expect(ScreenEconomy.heard(line)).toEqual([{ text: '‘You’re back.', senses: ['sound'] },
+      { text: 'Tell me,’ says Finnan.', senses: ['sound'] }, { text: 'The room goes quiet.', senses: ['sound'] }]);
+    expect(ScreenEconomy.heard('‘Well?’ His leg is tied up in a shirt.').map(s => s.senses)).toEqual([['sound'], []]);
+  });
+  // A place's line reaches by the sense its author declared, but for what it tells of long ago, which nobody sees.
+  it('knows a history from a look', () => {
+    for (const told of ['The Barrow-Kin burned their first dead and walled the ashes in here.',
+      'Once it let the sun down the passage one morning a year.', 'She went down for the first king’s crown.']) {
+      expect([told, ScreenEconomy.history(told)]).toEqual([told, true]);
+    }
+    for (const seen of ['Skins are stretched on frames by the door.', 'A rotted pouch lies under a fallen stone.',
+      'The slabs are rough with spirals and lines like roads.', 'The stair ends at a cold stone door.']) {
+      expect([seen, ScreenEconomy.history(seen)]).toEqual([seen, false]);
+    }
+  });
 });

@@ -1,5 +1,6 @@
 import { ClauseLoad } from './clause-load';
 import { Sentences } from './sentences';
+import { SpeechTurns } from './speech-turns';
 import type { Typed } from './line-moments';
 
 // What a screen says at once, and of what kind (the owner, 29 November, after playing mono: "a screen shouldn't give
@@ -58,6 +59,23 @@ export class ScreenEconomy {
       + String.raw`touch|touches|hand|cheek|under your|brushes|chill|heat|grip|weight|heavy)\b`, 'i'),
     taste: /\b(taste|tastes|tasted|tongue|bitter|sweet|salt on your lips)\b/i,
   };
+  // Each sentence of a line, with the senses read in it. What is said is heard to the end of the speech, not its first
+  // sentence alone ("‘You’re back. Tell me.’": the second had been read as reaching nobody).
+  static heard(line: string): { text: string; senses: Sense[] }[] {
+    const said = SpeechTurns.spans(line).filter(s => s.quoted);
+    let at = 0;
+    return Sentences.split(line).map(text => {
+      const from = line.indexOf(text, at);
+      at = from + text.length;
+      return { text, senses: said.some(s => from > s.from && from <= s.to) ? ['sound' as const] : this.senses(text) };
+    });
+  }
+  // Whether a sentence tells what was, as a place's history does ("The Barrow-Kin burned their first dead"), in a
+  // telling that is all of what is: told knowledge, which reaches the company by no sense. By its past verb: one of
+  // those here, or one in -ed with what it was done to after it (never a look: "skins are stretched on frames").
+  private static readonly past = new RegExp(String.raw`\b(?:was|were|had|did|went|came|gave|held|bet|swore|let|built|`
+    + String.raw`(?<!(?:is|are|been|be|being|a|an|the|and|have|has) )[a-z]+ed (?:the|an?|their|his|her|its|your|it|them|him|you))\b`);
+  static history(sentence: string): boolean { return this.past.test(sentence) || /^Once\b/.test(sentence); }
   static senses(sentence: string): Sense[] {
     if (/^[‘'“"]/.test(sentence.trim())) { return ['sound']; }
     return (Object.keys(this.lexicon) as Sense[]).filter(s => this.lexicon[s].test(sentence));
