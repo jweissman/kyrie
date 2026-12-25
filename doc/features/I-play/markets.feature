@@ -210,7 +210,7 @@ Feature: Markets and prices
       fire on the company's first return. Her hire rose from 150 to 300 coin in r5. She waits until the purse holds it
       (data/generation/town/notice.kyrt, returnveteran). In the original s0 reading at 150, the company saves for four trips,
       takes her on, and on the sixth trip fights the band it had gone round without her. The economy's flatness
-      is read against the same life without her (OR-6800): on s4, 90 coin piled at the fifth return against 469
+      is read against the same life without her (OR-6800): on s15, 119 coin piled at the fifth return against 579
       (doc/design/economy-1201.md (archived: docs-prune-2026-12-28))
     When: M22-beta, Game
 
