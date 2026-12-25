@@ -58,7 +58,8 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   'hasCalling', 'hasAncestry', 'craft', 'temperament', 'keenness',
   'price', 'goodsPrice', 'itemKind', 'thanksPriced', 'thanksPricedItem', 'withheld', 'objected', 'searched', 'stage',
   'stageDue', 'tolerates', 'peaceable', 'receipt', 'addressed', 'acquainted', 'greeted', 'been', 'tookWay', 'stoodAt',
-  'arrivedAt', 'toldMatter', 'toldBy', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able', 'awake',
+  'arrivedAt', 'toldMatter', 'toldBy', 'readIn', 'writtenIn', 'warned', 'dark', 'unlit', 'persona', 'keeps', 'able',
+  'awake',
   // A band's terms (a bout or not: conflict.kyr's yields) are its disposition, as peaceable is: what comes
   // of them is told by the fight's own lines (yielded, routed). The adit's badger takes them as a light shows it
   // (OR-8576), and nothing has happened yet that a line could tell.

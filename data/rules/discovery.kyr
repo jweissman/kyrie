@@ -16,7 +16,8 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   Relation hearsay(source).
   Relation witnessed(group, fact).
   // Known by reading it (a tally, a tablet): the writing's own account, as good as whoever wrote it.
-  Relation readIn(group, fact).
+  // And what it is written in (a notice on a post, a letter), which says so for whoever has read it: "read in the notice".
+  Relation readIn(group, fact). Relation writtenIn(fact, entity).
   Relation searched(group, place).
   // Someone has told the company what the matter is where they are (asked "what is the matter?"): only then does it
   // know enough to ask them about the town's particular troubles, its old places and its people (the owner, OR-423: a

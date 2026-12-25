@@ -187,7 +187,7 @@ Module belongings "What the company carries" {
     Time 2 minutes.
     Requires able(actor) and memberOf(carrier, actor) and awake(carrier) and ownedItem(page, carrier)
       and itemKind(page, form) and kindTeaches(form, statement) and not knows(actor, statement) and not benighted(actor).
-    On success { Assert knows(actor, statement). }
+    On success { Assert knows(actor, statement). Assert readIn(actor, statement). Assert writtenIn(statement, page). }
   }
   Action use_item(actor: group, dose: item, form: itemkind, carrier: member, recipient: member) "Use {dose} on {recipient}" {
     Time 2 minutes.

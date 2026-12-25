@@ -1084,7 +1084,7 @@
     Requires capable(actor, lore) and not knows(actor, {t}_u_letters) and not knows(actor, {t}_u_vault_found) and not benighted(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
-    On success { Assert knows(actor, {t}_u_letters). }
+    On success { Assert knows(actor, {t}_u_letters). Assert readIn(actor, {t}_u_letters). }
     Result "The letters are the makers' own, and run round the flag twice over. Their pattern is not a word at all but a count. Three of them, read as numbers, are cut deeper than the rest. Pressed in their order, they would be the key.".
     Otherwise "The letters are the makers' own, and you cannot make them out. The same ring may be cut somewhere else, where whoever cut it meant it to be read.".
   }

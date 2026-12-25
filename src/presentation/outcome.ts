@@ -126,7 +126,8 @@ export class Outcome {
   // Who it was learned from, or heard of, or read in: the learning's own record (see WorldConstructs.learnt; reading
   // a notice, `learnedFrom`, had stopped counting as learning when PL-03 began reading the record: PL-16). What an act
   // asserts of these is not something it makes.
-  static readonly learnt: ReadonlySet<string> = new Set(['knows', 'toldBy', 'heard', 'learnedFrom', 'readIn']);
+  static readonly learnt: ReadonlySet<string> = new Set(['knows', 'toldBy', 'heard', 'learnedFrom', 'readIn',
+    'writtenIn']);
   private static known(world: World, actor: string, fact: string): boolean {
     return world.test(ModuleWriter.call('knows', actor, fact));
   }

@@ -42,19 +42,21 @@ export class CompanyKnowledge {
     // Nor a wonder met (OR-440): its discovery is known and kept, but the thing is told where it stands, not carried as
     // a note (the first day's load, FH-25); the Book's own place for the wonders met is OR-460.
     const spent = CompanyKnowledge.over(world), sources = this.sources(campaign);
-    const wonders = new Set(world.relates('wonder') ? world.related('wonder').map(r => r.args[1]!) : []);
-    const known = this.known(campaign, world.related('knows', actor).map(r => r.args[1]!))
+    const wonders = new Set(this.rows(world, 'wonder').map(r => r.args[1]!));
+    const known = this.known(campaign, this.rows(world, 'knows', actor).map(r => r.args[1]!))
       .filter(e => e.name && !spent.has(e.id) && !wonders.has(e.id));
     return known.map(e => {
-      const told = world.related('toldBy', actor).find(r => r.args[2] === e.id);
-      const found = world.related('learnedFrom', actor).find(r => r.args[2] === e.id);
+      const told = this.rows(world, 'toldBy', actor).find(r => r.args[2] === e.id);
+      const found = this.rows(world, 'learnedFrom', actor).find(r => r.args[2] === e.id);
       const seen = CompanyKnowledge.holds(world, 'witnessed', actor, e.id),
         read = CompanyKnowledge.holds(world, 'readIn', actor, e.id);
       const by = learned.get(e.id);
       const own = !seen && !found && !read && !told && by ? this.own(campaign, by.action, e.id, sources) : undefined;
       const source = seen ? 'seen' as const : found ? 'found' as const : read ? 'read' as const : told ? 'heard' as const
         : own?.source;
-      const writing = read ? sources.writings.get(e.id) : undefined;
+      // What a fact read by an act stands written in (discovery.kyr's writtenIn), where no reading of the page's own
+      // says: the notice on the well-post, a letter carried (OR-8009).
+      const writing = read ? sources.writings.get(e.id) ?? this.rows(world, 'writtenIn', e.id)[0]?.args[1] : undefined;
       const from = found ? labels.get(found.args[1]!) : read && writing ? labels.get(writing)
         : told ? labels.get(told.args[1]!) : own?.from ? labels.get(own.from) : undefined;
       return { id: e.id, text: ObservationText.render(e.name, world), ...source ? { source } : {},
@@ -88,7 +90,7 @@ export class CompanyKnowledge {
   }
   // What is over: every fact the world marks stale (data/rules/discovery.kyr: stale), the spent leads among them.
   static over(world: World): Set<string> {
-    return world.relates('stale') ? new Set(world.related('stale').map(r => r.args[0]!)) : new Set();
+    return new Set(this.rows(world, 'stale').map(r => r.args[0]!));
   }
   // When the company learned each thing it knows, from the log: read once, and then only what the log has added since
   // (a log cut back, by a command undone, is read again).
@@ -117,23 +119,25 @@ export class CompanyKnowledge {
   // hands or under its feet: heard of and since taken, it is not "heard, not yet seen" (the dyke-reeve's rod). So with
   // a place it led to, once the company has been there (the hobs' hold, heard of at the bell-frame and come to).
   private static borne(world: World, actor: string, fact: string): boolean {
-    const shown = world.relates('revealedBy') && world.related('revealedBy').some(r => r.args[1] === fact
+    const shown = this.rows(world, 'revealedBy').some(r => r.args[1] === fact
       && (this.asks(world, 'carries', actor, r.args[0]!) || this.holds(world, 'tookWay', actor, r.args[0]!)));
-    return shown || (world.relates('leadsTo') && world.related('leadsTo')
-      .some(r => r.args[0] === fact && this.holds(world, 'been', actor, r.args[1]!)));
+    return shown || this.rows(world, 'leadsTo')
+      .some(r => r.args[0] === fact && this.holds(world, 'been', actor, r.args[1]!));
   }
   // The facts that lead somewhere the company has since been (leadsTo): heard of a grassed mound north of the fells,
   // and come to it, it is borne out, not "heard, not yet seen" (Friday's surprise, as you were told). Where it has
   // been is read from the log, so a place come to counts and a place only put on the map does not.
   private static reached(campaign: CampaignView, actor: string): Set<string> {
-    const world = campaign.world;
-    if (!world.relates('leadsTo')) { return new Set(); }
     const been = VisitedPlaces.of(campaign, actor);
-    return new Set(world.related('leadsTo').filter(r => been.has(r.args[1]!)).map(r => r.args[0]!));
+    return new Set(this.rows(campaign.world, 'leadsTo').filter(r => been.has(r.args[1]!)).map(r => r.args[0]!));
   }
   // A query (carries) as well as a relation.
   private static asks(world: World, name: string, ...args: string[]): boolean {
     return !!QueryIndex.of(world.module, name) && world.test(ModuleWriter.call(name, ...args));
+  }
+  // The rows of a relation, none where the world has no such relation.
+  private static rows(world: World, name: string, ...first: string[]) {
+    return world.relates(name) ? world.related(name, ...first) : [];
   }
   private static holds(world: World, name: string, ...args: string[]): boolean {
     return world.relates(name) && world.test(ModuleWriter.call(name, ...args));

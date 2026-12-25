@@ -118,7 +118,7 @@ Module seat_news "Word from Dun Rì" {
       and not benighted(actor) and edition(page, event) and published(event) and newsHeadline(event, headline)
       and not knows(actor, event).
     Time 2 minutes.
-    On success { Assert knows(actor, event). }
+    On success { Assert knows(actor, event). Assert readIn(actor, event). Assert writtenIn(event, page). }
     Result "{headline} Beneath the editorial's speculation, the rider's confirmed bulletin: {event}".
   }
 }

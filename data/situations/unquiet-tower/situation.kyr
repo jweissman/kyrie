@@ -144,7 +144,7 @@ Module unquiet_tower "The unquiet tower" {
     Description "Someone who knows the workings of magic can tell what the lantern does without anyone's notes.".
     Requires able(actor) and at(actor, spot) and at(lantern, spot) and state(lantern, lit) and capable(actor, lore)
       and not knows(actor, binding).
-    On success { Assert knows(actor, binding). }
+    On success { Assert knows(actor, binding). Assert readIn(actor, binding). }
     Result "The sigils are a binding, crudely cut and strong: the flame holds the dead it has raised, and nothing else does. Put it out and they are only bones.".
   }
   Discovery binding "The bone lantern holds the risen dead to the tower. Its flame is the only thing that moves them." {

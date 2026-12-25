@@ -79,7 +79,7 @@ Module circus "Wapshott's Peregrine Circus" {
   Action read_sale(actor: group, site: place) "Read the dealer's bill of sale tacked to the basilisk's crate" {
     Time 1 minute.
     Requires able(actor) and at(actor, site) and at(crate, site) and not knows(actor, sale_read).
-    On success { Assert knows(actor, sale_read). }
+    On success { Assert knows(actor, sale_read). Assert readIn(actor, sale_read). }
     Result "A greasy half-sheet, tacked to the slats: ONE BASILISK, JUVENILE, OF THE COCKATRICE STRAIN, WITH CERTIFICATE. FED ON CORN. CROWS AT DAWN. It is signed with an X, and a thumb-print in green dye. There is no certificate.".
   }
   Observe crate_heard near crate when tried(crate, listening) and state(crate, sealed) "Something in the crate shifts its weight, and scratches, and makes a low, indignant, gargling noise. If you are honest with yourself, it sounds like a hen with opinions." teaches crate_clucks.
