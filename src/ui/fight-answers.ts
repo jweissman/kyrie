@@ -4,6 +4,7 @@ import { HeavyBlow } from '../heavy-blow';
 import type { BattleState, Fighter } from '../model';
 import type { CombatScreen } from '../presentation/screen-types';
 import { Reckoned } from '../reckoned';
+import { Summoning } from '../summoning';
 
 // What an act of the one whose turn it is does about a heavy blow gathered against the company (HeavyBlow, OR-3304),
 // for its row in every client: a guard, which turns it (one aimed at a companion too, stood in front of); a blow or a
@@ -13,7 +14,8 @@ export class FightAnswers {
   static of(state: Readonly<BattleState>, actor: Readonly<Fighter>, ability: ArenaAbility): Answers {
     const gathered = HeavyBlow.gathering(state.combatants, actor.team);
     if (!gathered.length) { return {}; }
-    const mine = gathered.find(f => f.windup!.target === actor.id || HeavyBlow.covers(ability));
+    const mine = gathered.filter(f => !Summoning.calls(Content.ability(f.windup!.ability)!))
+      .find(f => f.windup!.target === actor.id || HeavyBlow.covers(ability));
     const known = new Reckoned(actor as Fighter);
     const breaks = gathered.flatMap(f => {
       const odds = HeavyBlow.breaks(ability, known, f);

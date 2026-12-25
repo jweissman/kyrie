@@ -1,6 +1,7 @@
 import type { Battle } from './battle';
 import type { Fighter } from './model';
 import type { ItemCatalog } from './item-catalog';
+import { Summoning } from './summoning';
 import { SettingPort, type SettingTelegraphs } from './ports/setting-port';
 
 type ArenaAbility = Battle['repertoire'][number];
@@ -42,10 +43,10 @@ export class Telegraph {
     return Telegraph.fill(line, { foe, ability, target, called });
   }
   // How it winds a blow up, as its body does: the ability's own (a bear rears up on its hind legs) for a beast, its
-  // kind of creature's otherwise (a titan raises both fists high).
+  // kind of creature's otherwise (a titan raises both fists high). A call is the ability's own, whoever makes it.
   static gesture(foe: Pick<Fighter, 'raceId'> & Partial<Pick<Fighter, 'equipment'>>,
-    ability: Pick<ArenaAbility, 'windup'> & { id?: string }): string {
-    const type = Telegraph.book.type(foe.raceId);
+    ability: Pick<ArenaAbility, 'windup' | 'effects'> & { id?: string }): string {
+    const type = Summoning.calls(ability) ? undefined : Telegraph.book.type(foe.raceId);
     return (type && type !== 'beast' ? Telegraph.book.gestures[type] : undefined)
       ?? (Telegraph.fits(foe, ability) ? ability.windup : undefined) ?? 'gathers itself';
   }

@@ -2116,6 +2116,24 @@
       "recharge": 1,
       "source": { "kyr": true, "notes": "A heavy blow of Kyr's own (HeavyBlow, 28 December, OR-3304), for goblins." }
     },
+    "call_for_help": {
+      "name": "Call for Help",
+      "kind": "natural",
+      "description": "Shout for another of your own, who joins the fight as the next round opens.",
+      "effect": "Summon kin for self.",
+      "windup": "fills its chest to shout for help",
+      "recharge": 3,
+      "source": { "kyr": true, "notes": "A call gathered as a heavy blow is, and broken as one (Summoning.calls, 25 December, OR-11142), for a band's chief. A band is answered once in a fight." }
+    },
+    "call_the_pack": {
+      "name": "Call the Pack",
+      "kind": "natural",
+      "description": "Call another of the pack, which joins the fight as the next round opens.",
+      "effect": "Summon kin for self.",
+      "windup": "backs off a step and lifts its head to call",
+      "recharge": 3,
+      "source": { "kyr": true, "notes": "As Call for Help, for the beast that leads its den (25 December, OR-11142)." }
+    },
     "grave_embrace": {
       "name": "Grave Embrace",
       "kind": "natural",

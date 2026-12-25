@@ -133,7 +133,7 @@ export class Effects {
       throw new Error('A raising restores between 1 and 100 percent of health');
     }
     if (effect.kind === 'summon' && [effect.creature, ...effect.from ?? [], ...Object.values(effect.byAncestry ?? {}).flat()]
-      .some(s => !Bodies.isCreature(s))) { throw new Error('Unknown summoned creature'); }
+      .some(s => s !== Summoning.kin && !Bodies.isCreature(s))) { throw new Error('Unknown summoned creature'); }
   }
   // Harm that reaches a creature meets first what stands before its hit points, by its kind (Pools); a death dealt is
   // no harm, and nothing stands before it.

@@ -110,7 +110,7 @@
   ],
   "elites": [
     { "depth": 0, "groups": [
-      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial", "heard": "A crowbar scrapes on stone in {room}, and a man swears at it.", "variations": ["heavy_handed"],
+      { "ancestry": "human", "calling": "warrior", "count": 1, "label": "the robbers' captain", "role": "the captain of the grave-robbers, who means to have the king's gold", "temperament": "territorial", "heard": "A crowbar scrapes on stone in {room}, and a man swears at it.", "variations": ["heavy_handed", "caller"],
         "parley": {
           "ask": "Ask {band} what is worth having down here",
           "tells": "'Not the king's door,' says {band}. 'There are words cut round it I would not read twice. We went under it. Behind the fallen bones in the ossuary there's a tunnel up into his treasury. Go quiet, and leave me my share.'",

@@ -10,7 +10,7 @@ import type { Battle } from '../battle';
 import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
 import { HarmAhead } from '../harm-ahead';
-import { Reckoned } from '../reckoned';
+import { Reckoned } from '../reckoned'; import { Summoning } from '../summoning';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
@@ -247,6 +247,8 @@ export class CombatModel {
     const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : this.name(state, shown.target)}` : '';
     const whom = state.combatants.find(x => x.id === shown.target);
     const harm = ability && whom && HarmAhead.of(ability, new Reckoned(f), whom);
+    // A call is aimed at nobody, and is said as what it is about to do (Summoning.calls).
+    if (ability && Summoning.calls(ability)) { return { intent: `about to ${name.toLowerCase()}` }; }
     const does = !pending ? 'winding up ' : f.windup ? 'lands ' : ability?.windup ? 'winds up ' : '';
     return { intent: `${does}${name}${target}`, ...harm ? { harm: FightStakes.harm(harm) } : {} };
   }

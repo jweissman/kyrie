@@ -328,7 +328,7 @@ export class MechanicsText {
   // A formula specialized to an actor where possible, with its range: "1d6 + 2 (3–8)".
   // "call 1d4 + 2 (3–6) of: rat, spider, centipede, of level 5, to fight for you until the fight ends".
   static summon(e: Extract<Effect, { kind: 'summon' }>, actor?: Record<string, number>): string {
-    const what = e.byAncestry ? 'the beast your people keep company with'
+    const what = e.byAncestry ? 'the beast your people keep company with' : e.creature === 'kin' ? 'another of its own kind'
       : e.from && e.from.length > 1 ? `one of: ${MechanicsText.species(e.from).join(', ')}`
         : MechanicsText.species([e.from?.[0] ?? e.creature]).map(n => `${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n}`)[0];
     const many = e.amount && !(e.amount.kind === 'literal' && e.amount.value === 1);

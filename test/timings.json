@@ -2854,6 +2854,7 @@
     "test/small/deep-variety.test.ts": 1400,
     "test/small/deep-worlds-apart.test.ts": 1200,
     "test/small/led-beside-danger.test.ts": 800,
-    "test/small/site-rest-led.test.ts": 1000
+    "test/small/site-rest-led.test.ts": 1000,
+    "test/small/foe-calls.test.ts": 1700
   }
 }

@@ -7,6 +7,7 @@ import type { EffectContext } from './effect-context';
 import type { BattleState, CombatEvent, Command, Fighter, Team } from './model';
 import { Reckoned } from './reckoned';
 import { Spreads, type Spread } from './rules/spread';
+import { Summoning } from './summoning';
 
 interface Kit { get(id: string): ArenaAbility | undefined }
 // A heavy blow (an ability with a windup), and what answers it (OR-3304; DR-383's "Fights are dull"). A foe gathers one
@@ -17,6 +18,8 @@ interface Kit { get(id: string): ArenaAbility | undefined }
 // - an act that takes a quarter of the striker's strength from it, or costs it its turn, breaks it;
 // - someone else goads the striker (a condition that forces its target): it turns on them, and the blow is lost;
 // - left alone, it lands whole.
+// A foe gathers a call the same way (an ability with a windup that summons: OR-11142): nothing is aimed at the company,
+// so that no guard answers it. It is broken as a blow is, or another joins the fight.
 // Kyr's own rule: the SRD's nearest are total defense and the concentration a blow breaks.
 export class HeavyBlow {
   // An act takes this share of the striker's whole strength, or all it has left, to break the blow.
@@ -105,6 +108,12 @@ export class HeavyBlow {
       : e.kind === 'damage' || e.kind === 'drain' ? known.mean(e.amount) : 0), 0);
     return lands * (harm >= target.hp ? 1.5 : harm / target.hp);
   }
+  // What one more foe would take, reckoned as two blows of whoever calls it at whichever of the company they would
+  // cost the most, as a share of what that one has left.
+  static another(by: Reckoned, state: BattleState): number {
+    return state.combatants.filter(f => f.hp > 0 && f.team !== by.actor.team)
+      .reduce((n, f) => Math.max(n, Math.min(1, 2 * by.blow(f))), 0);
+  }
   // What a tenth of the tactics' score stands for is one blow of the actor's own: the share of the foes' strength it
   // would take. A share of its own strength kept is worth three times the same share of theirs taken, within bounds:
   // a guard is paid back besides, by the opening it leaves (measured by scripts/fight-study.ts, 28 December).
@@ -119,10 +128,14 @@ export class HeavyBlow {
     if (!gathered.length) { return 0; }
     const worth = HeavyBlow.worth(state, known);
     return Math.round(gathered.reduce((n, foe) => {
-      const { ability: id, target: at } = foe.windup!, heavy = Content.ability(id);
+      const { ability: id, target: at } = foe.windup!, heavy = Content.ability(id), by = new Reckoned(foe);
       const target = state.combatants.find(f => f.id === at);
+      if (heavy && Summoning.calls(heavy)) {
+        return !HeavyBlow.falls(ability, command, foe) ? n
+          : n + worth * HeavyBlow.another(by, state) * HeavyBlow.breaks(ability, known, foe);
+      }
       if (!heavy || !target || target.team !== actor.team || HeavyBlow.braced(target)) { return n; }
-      const by = new Reckoned(foe), whole = HeavyBlow.toll(heavy, by, target);
+      const whole = HeavyBlow.toll(heavy, by, target);
       if (HeavyBlow.guards(ability) && (target === actor || (command.target === at && HeavyBlow.covers(ability)))) {
         return n + worth * whole;
       }
