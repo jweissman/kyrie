@@ -22,31 +22,29 @@ import { FavourAsked } from './support/favour-asked';
 // Fargrim and Ulfgar first.) (Re-recorded 27 November for the denser deep, OR-1230 to OR-1236: the smithy's coins,
 // the crossing's beads, a wire hooked and a switch pushed in where a glyph was, the shaft head's tanzanite, the ore
 // pass's shifting wall; the beads and the stone sold beside the star-iron; the adit level's other new bands taken out
-// of it, WrenRecord.) (Since OR-11135, 24 December: Thoradin asks his favour in the adit, twenty minutes' work, so that
-// each torch is out a room sooner: the next is lit at the crossing's wire, not in the stope, and the last at the shaft
-// head, not the ore pass.)
+// of it, WrenRecord.) (Re-recorded 25 December, every draw of a deep having its world in its key, OR-11175: a pay-token
+// and a garnet in the adit, a tally-board and a hidden switch at the crossing, a zircon at the ore pass.)
 class Expedition {
   static readonly steps = [
     'bailey', 'Wooden.Wolf', '^Ask Fargrim what the matter is', 'old.workings', 'Ask.Thoradin.whether',
-    'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door",
-    '^Ask Ulfgar what the matter is', 'what.the.old.workings', 'Buy.a.torch(?! for)', 'Buy.a.crowbar(?! for)',
-    "Ulfgar's.door", 'path.up.onto.Ironedge.to.the.foot', 'to.the.foot.of.Ironedge$', 'track.to.Goldhold$',
-    'way.in', 'passage.to.the.adit$', 'Light.a.torch', 'Darkness', 'Take .* out of the stone casket(?! for)',
-    'gallery to the smithy', 'Gather up the coins', 'gallery to the adit$', 'gallery to the crossing',
-    'Attack the goblins', 'Gather up the coins', 'Collect a string of star-iron beads(?! for)',
-    'Light a torch', 'Look closely at the wire across the way', 'Hook the wire with the pole', 'to the old stope',
-    'Collect a lump of star-iron', 'Search the old stope',
-    "Push the switch in with the pole's end", 'gap behind the rubble', 'Unstrap the notebook', 'Gather up the coins',
-    'Collect a coil of rope', 'Collect a torch(?! for)', 'gap behind the rubble to the old stope',
-    'drift to the shaft head', 'Collect a lump of star-iron(?! for)', 'Gather up the coins',
-    'Light a torch', 'Collect a large heart-cut tanzanite(?! for)', 'drift to the ore pass',
-    'Collect a lump of star-iron', 'Lay a hand on the shifting wall',
-    'Collect a string of star-iron beads(?! for)', 'drift to the shaft head', 'drift to the old stope',
+    'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door", '^Ask Ulfgar what the matter is',
+    'what.the.old.workings', 'Buy.a.torch(?! for)', 'Buy.a.crowbar(?! for)', "Ulfgar's.door",
+    'path.up.onto.Ironedge.to.the.foot', 'to.the.foot.of.Ironedge$', 'track.to.Goldhold$', 'way.in',
+    'passage.to.the.adit$', 'Light.a.torch', "Collect a Delver's pay-token(?! for)",
+    'Collect a huge cushion-cut garnet(?! for)', 'gallery to the smithy', 'Gather up the coins',
+    'gallery to the adit$', 'gallery to the crossing', 'Attack the goblins', 'Gather up the coins',
+    'Collect a bronze tally-board(?! for)', 'Look closely at the hidden switch',
+    "Push the switch in with the pole's end", 'to the old stope', 'Collect a lump of star-iron', 'Light a torch',
+    'Search the old stope', 'gap behind the rubble', 'Unstrap the notebook', 'Gather up the coins',
+    'Collect a coil of rope(?! for)', 'gap behind the rubble to the old stope', 'drift to the shaft head',
+    'Collect a lump of star-iron(?! for)', 'Gather up the coins', 'drift to the ore pass',
+    'Collect a string of star-iron beads(?! for)', 'Collect a rough zircon blue(?! for)',
+    'Collect a lump of star-iron(?! for)', 'drift to the shaft head', 'drift to the old stope',
     'gap behind the rubble to the air shaft', 'iron rungs', 'track to the foot',
     'to the foot of Ironedge by Brookvillage$', 'path up onto Ironedge to the bailey', "Ulfgar's door",
     'Sell a lump of star-iron', 'Sell a lump of star-iron', 'Sell a lump of star-iron',
-    'Sell a string of star-iron beads', 'Sell a string of star-iron beads', 'Sell a large heart-cut tanzanite',
-    "Ulfgar's door", 'door of the Wooden Wolf', 'Take a bed and supper'];
+    'Sell a string of star-iron beads', 'Sell a rough zircon blue', 'Sell a huge cushion-cut garnet', "Ulfgar's door",
+    'door of the Wooden Wolf', 'Take a bed and supper'];
   static async start() {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
