@@ -26,4 +26,10 @@ describe('the binding of every script', () => {
   it('binds a place set within the canon its manifest names', () => {
     expect(binds('data/adventures/candlewing')).toEqual([]);
   });
+  // An adventure raised from its Kyr (OR-7835): scene-raise had written wrongboat's music_box, clock, folk and sides
+  // with names their lowering bound to nothing, twelve of them.
+  it('binds every name of an adventure raised from its Kyr', () => {
+    expect(scripts('data/adventures/wrongboat').length).toBeGreaterThan(4);
+    expect(binds('data/adventures/wrongboat')).toEqual([]);
+  });
 });
