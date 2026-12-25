@@ -44,12 +44,18 @@ export class Rail {
     await page.waitForSelector('.aside', { state: open ? 'visible' : 'detached' });
   }
   // The book opened by the aim in the aside, at the notes (or, with no journal, the character's sheet, which has the
-  // aims): false where it opens nothing (in the dark, in a fight).
+  // aims): false where it opens nothing (in the dark, in a fight, with no aim held and no journal: OR-11561).
   static readonly book = '.aside [data-choice="aside:aim"]';
-  static async read(page: Page, touch = false): Promise<boolean> {
+  // In a talk the menu has the talk's rows alone: with no aim to press, the character's face is (talking).
+  static async read(page: Page, talking = false): Promise<boolean> {
+    return await Rail.opened(page, Rail.book) || (talking && await Rail.opened(page, Rail.face));
+  }
+  // The first of the party's faces, which opens that one's own page wherever no fight is on: in a talk too.
+  static readonly face = '.aside button.aside-who';
+  static async opened(page: Page, what: string, touch = false): Promise<boolean> {
     await Rail.aside(page, true, touch);
-    const there = await page.locator(Rail.book).count() > 0;
-    if (there) { await page.click(Rail.book); }
+    const there = await page.locator(what).count() > 0;
+    if (there) { await page.locator(what).first().click(); }
     await Rail.aside(page, false, touch);
     return there;
   }

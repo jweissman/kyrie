@@ -107,10 +107,10 @@ describe('a fight that fits its window', () => {
     expect(await OverReport.told(d)).toBe(true);
     await Rail.aside(page, true);
     expect(await page.evaluate(() => document.documentElement.dataset.aside)).toBe(stands);
-    expect(await page.locator('.aside button.aside-who').count()).toBe(4);
-    expect(await OverReport.opened(page, d, '.aside button.aside-who')).toBe(render === 'painted' ? 'hero' : 'party');
-    // With no journal, the page their aims are kept on is the character's sheet.
-    expect(await OverReport.opened(page, d, Rail.book)).toBe('party');
+    expect(await page.locator(Rail.face).count()).toBe(4);
+    expect(await OverReport.opened(page, d, Rail.face)).toBe(render === 'painted' ? 'hero' : 'party');
+    // They hold no aim and have no journal: there is no page of either to open (OR-11561).
+    expect(await page.locator(Rail.book).count()).toBe(0);
     // The game's own rows: Options opened from the foot, and left.
     await Rail.aside(page, true);
     await page.locator('.aside-foot [data-action="options"]').click();

@@ -614,12 +614,17 @@ export class MonoDriver {
       // one menu's row for it (Your character, view:company: the backstage is the character, OR-1492, whose pack is on
       // its page).
       const has = async (s: string) => (await this.page.locator(s).count()) > 0;
-      if (await Rail.read(this.page)) { this.presses += 2; await this.settle(); }
+      const talking = (await this.inspect()).mode === 'talk';
+      if (await Rail.read(this.page, talking)) { this.presses += 2; await this.settle(); }
       else { await this.pick(c => c.id === 'view:company' || c.command === 'view:hero', 'your character'); }
       // Your character opens their display page (HeroPage, DR-377): the sheet, the pack and the tabs are a row on.
       await this.reconfigure();
-      // What they carry is a page of the character's own menu (SheetMenu, OR-8545).
-      if (key === 'i' && await has('.sheet-menu')) { await this.pick(c => c.id === 'carries', 'what they carry'); return; }
+      // What they carry is a page of the character's own menu (SheetMenu, OR-8545), a step back from the page of aims
+      // that the aim opens (OR-11561).
+      if (key === 'i' && await has('.sheet-menu')) {
+        if (!(await this.inspect()).choices.some(c => c.id === 'carries')) { await this.pick(c => c.id === 'sheet:back', 'back'); }
+        await this.pick(c => c.id === 'carries', 'what they carry'); return;
+      }
       const opened = { j: 'journal', c: 'party', i: 'party', m: 'map', h: 'story' }[key];
       if ((await this.inspect()).mode === opened || !await has(tab)) { return; }
     }
