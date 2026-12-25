@@ -103,7 +103,7 @@ export class EncyclopediaLinks {
   // An entry's places: its account, its parts, its rules, and each fact by its label.
   private places(e: Entry, chapter: string): [string, Unit][] {
     const unit: Unit = { self: e.id, chapter, refs: e.refs ?? [] };
-    const told = [...e.text ?? [], ...(e.parts ?? []).map(([, p]) => p), ...e.rules ?? []];
+    const told = [...e.seen ?? [], ...e.text ?? [], ...(e.parts ?? []).map(([, p]) => p), ...e.rules ?? []];
     return [...told.map(p => [p, unit] as [string, Unit]),
       ...(e.facts ?? []).map(([k, v]) => [v, { ...unit, key: k }] as [string, Unit])];
   }
@@ -121,7 +121,8 @@ export class EncyclopediaLinks {
     const unit: Unit = { self: e.id, chapter, refs: e.refs ?? [] };
     const done = new Set(this.places(e, chapter)
       .flatMap(([p]) => Wikilinks.spans(p).flatMap(x => x.link ? [x.link] : [])));
-    return { ...e, ...e.text ? { text: e.text.map(p => this.link(p, unit, done)) } : {},
+    return { ...e, ...e.seen ? { seen: e.seen.map(p => this.link(p, unit, done)) } : {},
+      ...e.text ? { text: e.text.map(p => this.link(p, unit, done)) } : {},
       ...e.parts ? { parts: e.parts.map(([h, p]) => [h, this.link(p, unit, done)] as [string, string]) } : {},
       ...e.rules ? { rules: e.rules.map(p => this.link(p, unit, done)) } : {},
       ...e.facts ? { facts: e.facts.map(([k, v]) => [k, this.link(v, { ...unit, key: k }, done)] as [string, string]) }

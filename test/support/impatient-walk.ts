@@ -11,13 +11,11 @@ import { refused, roundFromBelow } from './mill-journey';
 // warrior of the lost sister), replayed headless on its way into the old workings and back to the shrine, as the run
 // pressed it (test/features/world/gold-to-help.pin): what the banner claimed there, held to the world (BannerClaims).
 // - OR-10191: back in town, "more hands, or more seasoning" had been said of the old workings where no way from here
-//   went into them, the goblins left there reckoned "should be won": now nothing is claimed of them but the way there
-//   (known; OR-10378: a place the aim names, never "still to be found");
+//   went into them, the goblins left there reckoned "should be won": now nothing is claimed of them, and the way back
+//   there is led;
 // - OR-10190: Wenna down and her binding failed, "no way to a bed or a healer is known from here" had been said at the
 //   shrine whose priestess sells both: now she is the step (tended).
 export class ImpatientWalk {
-  static readonly known = 'The way toward the old workings under the beeches is known, '
-    + 'but nothing here goes on along it now.';
   static readonly tended = 'Wenna Hale is down, and Dayereth here can tend them.';
   static async tam(): Promise<Journey> {
     return (await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost', '--as', 'human/warrior/Tam',
@@ -43,16 +41,18 @@ export class ImpatientWalk {
       j.roll(roll); await j.play(step); j.roll();
     }
   }
-  // Back at the shrine from the adit; then Wenna down, Tam at four, her binding tried and failed: what the banner
-  // said each time, and its breaches.
+  // Back at the shrine from the foot of the winze, come to by the fifteenth gold (five of them the night at the shrine
+  // and the level taken there, OR-11141); then Wenna down, Tam at four, her binding tried and failed: what the banner
+  // said each time, or where it led with nothing said, and its breaches.
   static async shrine(): Promise<{ at: string | undefined; back: [string | undefined, string[]];
     down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;
     await this.out(j);
-    await this.gold(j, 10);
+    await this.gold(j, 15);
     const at = j.at('party');
     j.put('party', 'region__s1_shrine');
-    const back: [string | undefined, string[]] = [this.glance(j).continuance?.said,
+    const led = this.glance(j).continuance, to = led && 'witness' in led ? led.witness : undefined;
+    const back: [string | undefined, string[]] = [led?.said ?? to,
       BannerClaims.breaches(c, this.glance(j))];
     Wounded.company(c, m => /Wenna/.test(m.name) ? 0 : 4);
     j.roll('fail'); await j.play('Tend Wenna Hale'); j.roll();

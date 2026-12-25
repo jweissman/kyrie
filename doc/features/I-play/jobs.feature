@@ -250,3 +250,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/tally-board.test.ts
     In: the tally-board
     Test: names the coin actually paid for the standing bounty, including the warden’s double share
+
+  Scenario: sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there

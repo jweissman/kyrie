@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { type Life, Met } from '../../scripts/census/met';
+import { Met, type Life } from '../../scripts/census/met';
 import { MetNight } from '../../scripts/census/met-night';
 import { Tiny } from '../support/tiny';
 
@@ -8,21 +8,29 @@ import { Tiny } from '../support/tiny';
 class Lives {
   static of(life: string, over: Partial<Life>): Life {
     return { life, moves: 100, foes: [], things: [], places: 10, back: 0, sites: ['region__s1'], deeds: {}, known: [],
-      field: [], cast: [], fieldCast: [], asked: {}, crossed: {}, trail: [], ...over };
+      field: [], cast: [], fieldCast: [], asked: {}, crossed: {}, trail: [], unled: {}, aimless: 0, ...over };
   }
   static readonly three = [
     this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, deeds: { go: 60 }, known: ['cure', 'light'],
-      cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 } }),
+      cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 }, aimless: 5 }),
     this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 },
-      crossed: { out: 10 }, asked: { lore: 1, stealth: 1 }, fell: true }),
+      crossed: { out: 10 }, asked: { lore: 1, stealth: 1 }, fell: true, unled: { 'beyond the company': 20, other: 4 } }),
     this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 },
-      crossed: { 'advance gold': 12, out: 8 } })];
+      crossed: { 'advance gold': 12, out: 8 }, unled: { 'beyond the company': 9 }, aimless: 30 })];
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
     expect(MetNight.read(Lives.three)).toEqual({ foes: 2, 'foes all': 3, things: 2, 'things all': 3, sites: 1,
-      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, 'ran out': 0, fell: 1 });
+      'spells known': 0, 'spells cast': 0, 'spells cast all': 2, walked: 50, 'crossed again': 20, unled: 9, aimless: 5,
+      'ran out': 0, fell: 1 });
     expect(MetNight.asked(Lives.three)).toEqual([['lore', 3], ['stealth', 1]]);
+  });
+  // An intention made and its thread lost (OR-11282): what the page said of it, most first.
+  it('counts the acts with an aim held and nothing leading toward it, by why, and those with no aim', () => {
+    expect(MetNight.unled(Lives.three)).toEqual([['beyond the company', 29], ['other', 4]]);
+    expect(['The adit: the goblins are beyond it, and beyond the company as it is; more hands, or more seasoning, first.',
+      'You do not know the way to the light-box yet.', 'Your aim waits for Hob, who is not here now.', undefined]
+      .map(said => Met.unled(said))).toEqual(['beyond the company', 'no way known', 'other', 'unsaid']);
   });
   it('fails a night on which lives meet fewer kinds or walk more, by more than a tenth, and names which', () => {
     const now = MetNight.read(Lives.three);

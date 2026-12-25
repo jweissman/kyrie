@@ -195,6 +195,12 @@ Action heave "Put your shoulder to the wheel" at road before cart {
 - `Make { Place shelter "a lean-to" is room within site. … }` in `On success`, `On failure` or `On discuss` puts a
   place, a way or a thing in the world that was not there (manual, "`Make { … }`"). People are not made: `Bring` someone
   who is `nowhere`.
+- A person or a company is in one place, by the fact `at`. `Assert at(nell, barn)` moves Nell to the barn, and she is
+  no longer in the place she was: no `Retract` is needed. `Assert at(actor, barn)` moves the company the same way, and
+  the page is the barn's. `Retract at(nell, ?p)` takes her out of the world: write it in a `Rule` whose condition
+  finds the place (`when … and at(nell, ?p)`), and in an act name the place (`Retract at(nell, barn)`). Each is held
+  by `test/small/at-moves`. (With `?p` bound by the act's own `Requires`, the retract changes nothing and the act
+  tells its Result all the same: OR-11240.)
 - Whoever plays is always "you" in what is told outside speech (DR-383). Where a line is about whoever acts, name them
   by the act's variable (`{who}`), never by a name: the engine says "you" of the one who plays, and the verb with it.
 

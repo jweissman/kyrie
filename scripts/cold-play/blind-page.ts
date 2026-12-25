@@ -14,15 +14,19 @@
 // Started by the lead, not the agent:
 //   bun scripts/cold-play/blind-page.ts <session folder> [--world iscoed] [--size 1280x800|390x844] [--brief <file>]
 //     [--render painted|spectrum]   (the painted page unasked; the Spectrum is the page's own default)
+//   or, a deployed address opened in place of a build made here, as a stranger opens it: from the site's first page,
+//   in its own default dress (--render and --world only where given), nothing spared as it is spared automation:
+//     --at https://jweissman.github.io/kyrie/      (its revision read from its version.json, before the session begins)
 // The folder gets about.txt (revision, world, viewport, when), the brief (as brief.md, with common.md beside it),
-// play.sh, and the turns the
-// session made (turns.txt). The runner waits for commands appended to in.txt and answers each in out.txt.
+// play.sh, and the turns the session made (turns.txt); and once the session is over, transcript.json, the life as the
+// page keeps it (its world and its commands), for whoever plays it again. The runner waits for commands appended to
+// in.txt and answers each in out.txt.
 import { chromium, type Page } from 'playwright-core';
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { SiteBuild } from '../../src/cli/site-build';
 
-interface Control { n: number; words: string; mark?: string; shut?: boolean }
+interface Control { n: number; words: string; mark?: string; shut?: boolean; lit?: boolean }
 // Read in the page (installed there before it loads): what is drawn and visible, by its words; the colour of a
 // control's mark by its name; the controls a player could press, outermost, in the order drawn.
 const inPage = `
@@ -31,11 +35,19 @@ const inPage = `
   const shown = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
     if (s.display === 'contents') { return true; }
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0; };
-  const words = e => (e.innerText || e.getAttribute('aria-label') || '').split('\\n').map(l => l.trim())
+  // A control that is only a picture is said by the picture's own name.
+  const pictured = e => { const alt = e.querySelector('img[alt]')?.getAttribute('alt');
+    return alt ? 'picture: ' + alt : ''; };
+  const words = e => (e.innerText || e.getAttribute('aria-label') || pictured(e)).split('\\n').map(l => l.trim())
     .filter(Boolean).join(' — ');
   const controls = () => [...document.querySelectorAll(pressable)]
-    .filter(e => shown(e) && !e.parentElement?.closest('button, [data-act], [data-action]'));
-  const tone = e => { const style = [e, ...e.querySelectorAll('*')].map(x => x.getAttribute('style') || '').join(' ');
+    .filter(e => shown(e) && e.getAttribute('aria-hidden') !== 'true'
+      && !e.parentElement?.closest('button, [data-act], [data-action]'));
+  // The painted page's mark is a style of its own; the Spectrum's row bears its tone, or its several.
+  const tone = e => { const bears = [e, ...e.querySelectorAll('[data-tones]')].map(x => x.dataset.tones).find(Boolean)
+      ?? e.dataset.tone ?? /(?:^| )tone-(\\w+)/.exec(e.className?.baseVal ?? e.className)?.[1];
+    if (bears) { return bears.split(' ').join(' and ') + ' mark'; }
+    const style = [e, ...e.querySelectorAll('*')].map(x => x.getAttribute('style') || '').join(' ');
     const named = /--tone-(\\w+)/.exec(style); return named ? named[1] + ' mark' : undefined; };
   window.blindControl = n => controls()[n - 1];
   // In reading order: each block of words where it is drawn, and each control where it stands among them (a heading
@@ -51,13 +63,19 @@ const inPage = `
         if (text) { order.push({ text, heading: /^H[123]$/.test(e.tagName) }); }
         return;
       }
+      // Words drawn outside a paragraph (the Spectrum's head, its status, its console line).
+      const own = [...e.childNodes].some(c => c.nodeType === 3 && c.data.trim());
+      if (own && !e.querySelector(pressable) && e.getBoundingClientRect().width > 2) {
+        order.push({ text: words(e) }); return;
+      }
       for (const c of e.children) { walk(c); }
     };
     walk(document.body);
     const listed = list.map((e, i) => ({ n: i + 1, words: words(e) || '(a control with no words)', mark: tone(e),
-      shut: e.disabled || e.getAttribute('aria-disabled') === 'true' }));
+      shut: e.disabled || e.getAttribute('aria-disabled') === 'true', lit: e.classList.contains('lit') }));
     return { order, controls: listed };
   };`;
+interface Served { url: string; about: string[]; stop?: () => Promise<void> }
 interface Seen { order: { text?: string; heading?: boolean; control?: number }[]; controls: Control[] }
 export class BlindPage {
   private controls: Control[] = [];
@@ -71,14 +89,15 @@ export class BlindPage {
     return BlindPage.said(seen);
   }
   // The page as it reads: its words, and each control where it stands, as [#n] with its words, the colour of its mark
-  // named and (not now) where it cannot be pressed yet. The #n is this listing's, not a key of the page's: a digit
-  // drawn on a row is the page's own (press it with key).
+  // named, (not now) where it cannot be pressed yet and (lit) where the page's own light stands on it. The #n is this
+  // listing's, not a key of the page's: a digit drawn on a row is the page's own (press it with key).
   private static said(s: Seen): string {
     const byN = new Map(s.controls.map(c => [c.n, c]));
     return s.order.map(o => {
       if (o.text) { return o.heading ? `== ${o.text}` : o.text; }
       const c = byN.get(o.control!)!;
-      return `  [#${c.n}] ${c.words}${c.mark ? `  (${c.mark})` : ''}${c.shut ? '  (not now)' : ''}`;
+      const signs = [c.mark, c.shut && 'not now', c.lit && 'lit'].filter(Boolean).map(w => `  (${w})`).join('');
+      return `  [#${c.n}] ${c.words}${signs}`;
     }).filter((l, i, all) => l !== all[i - 1]).join('\n');
   }
   // A control pressed by its visible words (exactly, else the one they begin, else the one they are in), or its number.
@@ -161,39 +180,66 @@ echo "The game did not answer in three minutes."
   private static option(args: string[], k: string, d: string): string {
     const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1]! : d;
   }
-  static async main(args: string[]): Promise<void> {
-    const dir = resolve(args[0] ?? '/var/tmp/kyrie-cold/session'), opt = BlindPage.option.bind(null, args);
-    const world = opt('world', 'iscoed'), [width, height] = opt('size', '1280x800').split('x').map(Number);
-    const render = opt('render', 'painted');
-    mkdirSync(join(dir, 'shots'), { recursive: true });
+  // The page to play: a deployed address as it stands (--at), its revision as its own version.json says it; else this
+  // checkout's build, served here.
+  private static async served(dir: string, args: string[]): Promise<Served> {
+    const opt = BlindPage.option.bind(null, args);
+    const at = opt('at', ''), render = opt('render', at ? '' : 'painted'), world = opt('world', at ? '' : 'iscoed');
+    if (at) {
+      const url = new URL(at), told = await fetch(new URL('version.json', url));
+      if (!told.ok) { throw new Error(`No version.json beside ${at}: ${told.status}`); }
+      const { commit, built } = await told.json() as { commit: string; built: string };
+      if (world) { url.searchParams.set('world', world); }
+      if (render) { url.searchParams.set('render', render); }
+      return { url: String(url), about: [`revision: ${commit}`, `address: ${String(url)} (deployed; built ${built})`,
+        `world: ${world || "the page's own draw"}`, `render: ${render || "the page's own default"}`] };
+    }
     const site = join(dir, '.site');
     await SiteBuild.site(site, {});
     const server = Bun.serve({ port: 0, fetch: SiteBuild.serve.bind(SiteBuild, site) });
+    // --world none: the title as a player first meets it, the world drawn as a new game draws it.
+    // The opening asked for (?opening): the page spares automation its pages, and a player meets them.
+    return { url: `${server.url}mono.html?${world === 'none' ? '' : `world=${world}&`}opening&render=${render}`,
+      about: [`revision: ${SiteBuild.commit()}`, `world: ${world}`, `render: ${render}`],
+      stop: server.stop.bind(server, true) };
+  }
+  // The life as the page keeps it, once the player has done with it.
+  private async keep(): Promise<void> {
+    const kept = await this.page.evaluate('window.kyrieMono?.exportTranscript()').catch(() => undefined);
+    if (kept) {
+      writeFileSync(join(this.dir, 'transcript.json'), typeof kept === 'string' ? kept : JSON.stringify(kept));
+    }
+  }
+  static async main(args: string[]): Promise<void> {
+    const dir = resolve(args[0] ?? '/var/tmp/kyrie-cold/session'), opt = BlindPage.option.bind(null, args);
+    const [width, height] = opt('size', '1280x800').split('x').map(Number);
+    mkdirSync(join(dir, 'shots'), { recursive: true });
+    const served = await BlindPage.served(dir, args), at = opt('at', '');
     const brief = opt('brief', '');
     if (brief && existsSync(brief)) {
       copyFileSync(brief, join(dir, 'brief.md'));
       const common = join(dirname(brief), 'common.md');
       if (existsSync(common)) { copyFileSync(common, join(dir, 'common.md')); }
     }
-    writeFileSync(join(dir, 'about.txt'), [`revision: ${SiteBuild.commit()}`, `world: ${world}`,
-      `viewport: ${width}x${height}${width! < 600 ? ' (touch)' : ''}`, `render: ${render}`, `begun: ${new Date().toISOString()}`].join('\n') + '\n');
+    writeFileSync(join(dir, 'about.txt'), [...served.about,
+      `viewport: ${width}x${height}${width! < 600 ? ' (touch)' : ''}`, `begun: ${new Date().toISOString()}`].join('\n') + '\n');
     writeFileSync(join(dir, 'play.sh'), BlindPage.script(dir)); chmodSync(join(dir, 'play.sh'), 0o755);
     writeFileSync(join(dir, 'in.txt'), ''); writeFileSync(join(dir, 'out.txt'), '');
     const path = process.env.KYRIE_CHROMIUM;
-    const browser = await chromium.launch(path ? { executablePath: path } : {});
+    // At a deployed address the page is not told that it is driven, so that it spares the player nothing.
+    const browser = await chromium.launch({ ...path ? { executablePath: path } : {},
+      ...at ? { args: ['--disable-blink-features=AutomationControlled'] } : {} });
     const page = await browser.newPage({ viewport: { width: width!, height: height! },
       ...width! < 600 ? { hasTouch: true } : {} });
     await page.addInitScript(inPage);
-    // --world none: the title as a player first meets it, the world drawn as a new game draws it.
-    // The opening asked for (?opening): the page spares automation its pages, and a player meets them.
-    await page.goto(`${server.url}mono.html?${world === 'none' ? '' : `world=${world}&`}opening&render=${render}`);
+    await page.goto(served.url);
     const blind = new BlindPage(page, dir);
     let done = 0;
     console.log(`Ready: ${dir}/play.sh look`);
     for (;;) {
       const lines = readFileSync(join(dir, 'in.txt'), 'utf8').split('\n').filter(l => l.trim());
       for (const line of lines.slice(done)) {
-        if (line.trim() === 'quit') { await browser.close(); await server.stop(true); return; }
+        if (line.trim() === 'quit') { await blind.keep(); await browser.close(); await served.stop?.(); return; }
         let said: string;
         try { said = await blind.answer(line); } catch (e) { said = `That did not work: ${String(e).split('\n')[0]}`; }
         appendFileSync(join(dir, 'turns.txt'), `> ${line}\n`);

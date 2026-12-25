@@ -48,7 +48,8 @@ export class EncyclopediaProse {
       if (Abilities.of(id)?.windup) { return `${HandbookText.ability(id)}, gathered first.`; }
       return told ? `${HandbookText.ability(id)}: ${told}` : line;
     });
-    return { ...e, ...rules ? { rules } : {}, ...e.text ? { text: this.untemplated(e) } : {} };
+    return { ...e, ...rules ? { rules } : {}, ...e.seen ? { seen: this.untemplated(e, e.seen) } : {},
+      ...e.text ? { text: this.untemplated(e, e.text) } : {} };
   }
   // What the entry's kind line and stat line say already.
   private static elsewhere(e: Entry): NonNullable<Told['elsewhere']> {
@@ -60,8 +61,8 @@ export class EncyclopediaProse {
   private static fact(e: Entry, key: string): string | undefined { return e.facts?.find(([k]) => k === key)?.[1]; }
   // A creature's description without the generator's sentence of what it fights with and knows ("It fights with
   // claws, armoured in clothing, and knows Curse …"), which its stat line and its rules say already.
-  private static untemplated(e: Entry): string[] {
-    if (!e.facts?.some(([k]) => k === 'Attack')) { return e.text!; }
-    return e.text!.map(p => p.split(/(?<=\.)\s+/).filter(x => !/^It fights with /.test(x)).join(' ')).filter(Boolean);
+  private static untemplated(e: Entry, told: string[]): string[] {
+    if (!e.facts?.some(([k]) => k === 'Attack')) { return told; }
+    return told.map(p => p.split(/(?<=\.)\s+/).filter(x => !/^It fights with /.test(x)).join(' ')).filter(Boolean);
   }
 }

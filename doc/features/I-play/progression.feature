@@ -21,6 +21,12 @@ Feature: Levels and growth
     Test: takes the perk chosen, the four the place's own again, and the next fight reads it
     Sources: OR-8123
 
+  Scenario: asks a perk again at the next level gained, one for every level
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A perk at rest
+    Test: asks a perk again at the next level gained, one for every level
+    Sources: OR-1083
+
   Scenario: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
     Spec: test/advancement.test.ts
     In: advancement
@@ -34,9 +40,9 @@ Feature: Levels and growth
     Sources: OR-8123
 
   Scenario: a level gained opens a way to talk, climb, decipher or slip past that was shut before
-    Wanted: a level gained opens a way to talk, climb, decipher or slip past that was shut before
-    Toward: test/features/character/creation-and-checks.pin.test.ts (Character › Skill and attribute progression:
-      it.todo)
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked
 
   @OR-1246 @P2 @requirement
   Scenario: Perks of the Atlas's tones earn lenses (a perception perk the look lens, a trade perk a trade…
@@ -52,8 +58,14 @@ Feature: Levels and growth
     Wanted: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb, decipher
       or slip past that was shut before) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability
       pinned that no request asked for)
-    Status: open (24 Nov)
-    How: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or slip past that was shut before
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked
+    Status: closed (24 Dec, triage-1224): the capability's one pin is met, as the scenario above this one names it. A
+      level gained at a rest asks a perk; Back Way taken, a way to slip past to the loft is offered where none stood
+      before, and is walked · before: open (24 Nov)
+    How: as it stood on 24 November: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or
+      slip past that was shut before
     When: M22-beta, feature map
 
   @OR-6079 @P3 @direction

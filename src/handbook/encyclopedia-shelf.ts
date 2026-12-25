@@ -71,7 +71,7 @@ export class EncyclopediaShelf {
 .imprint, .imprint a { display: flex; align-items: center; gap: .55em; }
 .imprint .emblem { width: 22px; height: 22px; }
 .over a { color: inherit; }
-.kept-said { margin: 4px 0 0; font: italic 400 16px/1.5 var(--told); color: var(--dim); }
+.kept-said { margin: 4px 0 0; font: 400 16px/1.5 var(--told); color: var(--dim); }
 .four { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr));
   gap: clamp(10px, 2vw, 24px); margin: 24px 0 12px; }
 .subjects { margin-bottom: 40px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15em), 1fr)); }

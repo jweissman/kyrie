@@ -2,6 +2,7 @@ import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { VisitedPlaces } from './visited-places';
 import type { CampaignView } from '../campaign-view';
 import type { PlayerSnapshot } from './player-view';
+import { Processes } from '../process';
 
 // The company's map: the places it has been and the ways it knows of from them, each said available from here,
 // blocked from here, or known and to be checked from there.
@@ -21,7 +22,8 @@ export class CompanyMap {
     // And what it has been told of (a site named to it, leadsTo), before it has been there or knows the way.
     const told = world.relates('leadsTo') ? world.related('leadsTo')
       .filter(r => world.test(ModuleWriter.call('knows', actor, r.args[0]!))).map(r => r.args[1]!) : [];
-    const known = new Set([...visited, ...links.map(l => l.to), ...told]);
+    // And where whoever goes along lives (Processes.homes).
+    const known = new Set([...visited, ...links.map(l => l.to), ...told, ...Processes.homes(world, actor)]);
     return { places: index.ordered(known).filter(e => e.type === 'place')
       .map(e => ({ id: e.id, name: e.name, visited: visited.has(e.id), ...(e.space ? { kind: e.space.kind } : {}) })),
     links: described };

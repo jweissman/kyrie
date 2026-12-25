@@ -56,7 +56,9 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
     expect(renderToStaticMarkup(createElement(SecondLook.Line, { app }))).toBe(
       '<li class="look-line" data-look-line="" aria-live="polite"></li>');
     const line = rule('menu.css', ':root .look-line');
-    expect(line).toMatch(/(?:^|;)\s*height:\s*calc\(2\.8em \+ 16px\)/);
+    // Two lines, or what the page's rows cost and risk at its tallest, whichever is asked (OR-11206).
+    expect(line).toMatch(/(?:^|;)\s*min-height:\s*calc\(2\.8em \+ 16px\)/);
+    expect(rule('menu.css', ':root .look-line > .second-look')).toMatch(/position:\s*absolute/);
     expect(line).toMatch(/overflow:\s*hidden/);
     expect(rule('menu.css', ':root .look-line > .second-look')).toMatch(/background:\s*rgba\(12, 13, 17, \.84\)/);
     // A finger's look, opened with its words, is said in the line.

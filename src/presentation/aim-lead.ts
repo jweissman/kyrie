@@ -3,6 +3,7 @@ import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'ky
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
+import { AimGrown } from './aim-grown';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
@@ -193,7 +194,17 @@ export class AimLeading {
     const rest = this.restOf(campaign, here, site);
     return !rest.way && rest.shunned > 0;
   }
-  private static restOf(campaign: CampaignView, here: string, site: string): { way?: string[]; shunned: number } {
+  // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
+  // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
+  // way joins to it (the first hour's monk had been led to the priest there, and straight back in, unhealed).
+  static restAtRisk(campaign: CampaignView, here: string, site: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const from = SiteOutsides.siteOf(byId, here) === site ? here
+      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
+    return !!from && !!this.restOf(campaign, from, site).risk;
+  }
+  private static restOf(campaign: CampaignView, here: string, site: string):
+    { way?: string[]; shunned: number; risk?: boolean } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
     const shut = new Map<string, string[]>(), risky = new Map<string, string[]>();
@@ -216,7 +227,7 @@ export class AimLeading {
       if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
       (sealed ? shut : risky).set(room, legs);
     }
-    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size };
+    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size, risk: risky.size > 0 };
   }
   // A leg barred where nothing that bars it is there to be worked at.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
@@ -229,16 +240,17 @@ export class AimLeading {
     return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
   }
   // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
-  static spent(name: string): string {
-    return `Nothing more of ${name} is open to the company as it stands: more hands, or more seasoning, first.`;
+  // first: what it wants before that (AimGrown.first), in each of the three.
+  static spent(name: string, first = AimGrown.more): string {
+    return `Nothing more of ${name} is open to the company as it stands: ${first}`;
   }
   // Said where a way into the site is still open, but what is left of it lies past more than the company can take.
-  static past(name: string): string {
-    return `What is left of ${name} lies past more than the company can take as it stands: more hands, or more seasoning, first.`;
+  static past(name: string, first = AimGrown.more): string {
+    return `What is left of ${name} lies past more than the company can take as it stands: ${first}`;
   }
   // Said where the way on into what is left of it goes in among such dwellers.
-  static held(room: string): string {
-    return `The way on, to ${room}, is held by more than the company can take as it stands: more hands, or more seasoning, first.`;
+  static held(room: string, first = AimGrown.more): string {
+    return `The way on, to ${room}, is held by more than the company can take as it stands: ${first}`;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
@@ -513,7 +525,7 @@ export class AimLeading {
   // Whether a place is one no way the company knows from here comes to, nor into the site it lies in.
   static unknown(campaign: CampaignView, here: string, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, space = byId.get(place)?.space;
-    if (!['room', 'site', 'level', 'settlement'].includes(space?.kind ?? '') || place === here) { return false; }
+    if (!['room', 'site', 'level', 'building', 'settlement'].includes(space?.kind ?? '') || place === here) { return false; }
     const site = SiteOutsides.siteOf(byId, place), mine = SiteOutsides.siteOf(byId, here);
     if ((site && site === mine) || Passages.leaves(campaign.module, here, [place])) { return false; }
     return !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, place)

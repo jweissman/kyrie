@@ -25,9 +25,12 @@ export interface ZxRow {
   spent?: boolean;
   // Several opportunities at once (the mark's tones, the engine's: Indicator.of): its bar a gradient of them, flowing.
   tones?: readonly string[];
-  // What it is, said in the line under the rows when the keys or the hand are on it (what its title says beyond its
-  // intent and why it bears its colour, a card's sentence), never its words again.
-  say?: string;
+  // What it is, said in the line under the rows when the keys or the hand are on it, never its words again, and never
+  // cut (ZxSaid): what a press of it costs or risks, a card's sentence. more: what is said after it where there is room
+  // (why it bears its colour).
+  say?: string; more?: string;
+  // What it would say were it not asking to be chosen again: its room is kept, so that no row moves as it asks.
+  kept?: string;
   // Under its words, quieter; and its price, at the right (dear: more than the purse holds).
   aside?: string; price?: string; dear?: boolean;
   // Whom it is aimed at (a fighter's id), as the engine's row says it: lit among the foes while the row is lit.
@@ -42,12 +45,20 @@ export class ZxRows {
   // The keys that take a row: 1 to 9, unseen.
   static readonly most = 9;
   // A row's words: its intent where the engine gives its depths, else its label; and what more there is to say of it,
-  // as a second look says it (RowDepth.look), never its words again (the owner, 30 November, night).
-  static words(id: string, label: string, depths: Depths): { label: string; say?: string } {
+  // as a second look says it (RowDepth.look), never its words again (the owner, 30 November, night), what a press costs
+  // or risks apart from the rest (RowDepth.weighed), the row's own note (its price, its hours, its odds) with it.
+  static words(id: string, label: string, depths: Depths, note?: string): Pick<ZxRow, 'label' | 'say' | 'more'> {
     const d = depths?.[id];
-    if (!d) { return { label }; }
-    const say = RowDepth.look(d, d.intent).join(' · ');
-    return { label: d.intent, ...say ? { say } : {} };
+    if (!d) { return { label, ...note ? { say: note } : {} }; }
+    const { costs, rest } = RowDepth.weighed(d, d.intent, note ? { note } : {});
+    const say = costs.join(' · '), more = rest.join(' · ');
+    return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {} };
+  }
+  // What is said of a row lit: what its press costs or risks, then the rest.
+  static said(row: Pick<ZxRow, 'say' | 'more'>): string { return [row.say, row.more].filter(Boolean).join(' · '); }
+  // What a held row says once it is read, by the hand or the keys alike: that a second press takes it (OR-11208).
+  static again(row: Pick<ZxRow, 'say' | 'label'>): string {
+    return `${row.say ?? row.label} (press it again, or hold it, to take it)`;
   }
   // A mark's one colour: the first tone of what it bears (a cell has one ink).
   static tone(mark: Attested | undefined): string | undefined { return mark?.tone ?? undefined; }
@@ -80,11 +91,13 @@ export class ZxRows {
   static readonly hold = 'HOLD';
   // A row drawn: its bar's cell, its words and aside, its price; lit where the keys or the hand are on it (ink and
   // paper swapped, nothing moved), filling while held.
-  // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress).
-  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight }: { row: ZxRow; n: number; lit: boolean;
-    armed: boolean; taken?: number; pressed?: boolean; onLight: () => void }) {
+  // taken: how many times the keys have taken it while armed (Enter again), committed as a hold is (HeldPress). onRead:
+  // a held row read by the hand, whose second press takes it as Enter's does (OR-11208).
+  static Row({ row, n, lit, armed, taken = 0, pressed = false, onLight, onRead = onLight }: { row: ZxRow; n: number;
+    lit: boolean; armed: boolean; taken?: number; pressed?: boolean; onLight: () => void; onRead?: () => void }) {
     if (RowWords.signed(row.label)) { RowWords.unsigned(row.id, 'ZxRows.Row'); }
-    const handlers = HeldPress.use(row.press, { read: () => { onLight(); row.read?.(); }, take: row.go }, taken);
+    const handlers = HeldPress.use(row.press, { choice: row.id, read: () => { onRead(); row.read?.(); },
+      take: row.go }, taken);
     const many = (row.tones?.length ?? 0) > 1, step = ZxRows.useFlow(many);
     const f = row.figure, inside = <>
       <i className={`row-mark zx-bar${row.tone ? ` tone-${row.tone}` : ''}${many ? ' tones' : ''}`} aria-hidden="true"

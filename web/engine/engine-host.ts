@@ -27,7 +27,7 @@ import { SaveCodec } from './save-codec'; import { KeepFailure } from './keep-fa
 import { KeptGame } from './kept-game'; import { WorldKeying } from './world-keying';
 import { Narrator, type Told } from '../../src/presentation/narrator';
 import { Prologue } from '../../src/presentation/prologue';
-import { FightBegun } from '../../src/presentation/fight-begun';
+import { FightBegun } from '../../src/presentation/fight-begun'; import { FightFates } from '../../src/presentation/fight-fates';
 import { Obituary } from '../../src/narrative/obituary';
 import { BandNames } from '../../src/narrative/band-names';
 import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQuestion } from '../../src/presentation/travel-question';
@@ -145,7 +145,7 @@ export class EngineHost {
     return state;
   }
   private async begin(r: Starting): Promise<Frame> {
-    const game = this.abandon();
+    const game = this.abandon(); this.foresight.begun();
     // Made ready while the player read the page: only what is left of it is waited for, and said as it goes.
     const session = await this.starts.take(r);
     this.starts.said('Telling where you are');
@@ -482,7 +482,7 @@ export class EngineHost {
       this.aside.first.apart(prologue?.opening)), screen, campaign));
     // A fight held on its own page is told there, not again over the place; one foregone, fought through as one act
     // with no page, is told nowhere else (OP-03).
-    if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = { ...leaf.exchange, held: true }; }
+    if (this.fought && leaf.exchange?.tone === 'fight') { leaf.exchange = FightFates.held(leaf.exchange); }
     if (prologue && !this.log.length) {
       this.log.push(Prologue.entry(prologue.told, screen));
     }

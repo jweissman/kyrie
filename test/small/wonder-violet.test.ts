@@ -21,6 +21,21 @@ const glade = `
   }
   Observe wonder_stone_seen at glade when state(wonder_stone, unwoken) "A standing stone hums, very low.".
   Goal false.`;
+// A marvel of more than one act: each is a row of the scene (DR-397), and the one that meets it bears what its likeness
+// does (the adit's seam, kept by kindling it: OR-10745, seen when the two were folded under the seam's own row).
+const drift = `
+  Place drift "the old drift" is room at 0, 0.
+  Company party "You" of 1 at drift.
+  Thing seam "a seam of pale ore" at drift is scenery {
+    Marvel.
+    State dull "A seam of pale ore runs through the rock, dull as bone.".
+    State kindled "The seam burns cold and blue the length of the drift.".
+    State chipped "The seam is chipped where the pick went in.".
+    Change kindle "Hold the flame to the seam" from dull to kindled.
+    Change strike "Strike the seam with the pick" from dull to chipped.
+  }
+  Observe seam_seen at drift when state(seam, dull) "A seam of pale ore runs through the rock.".
+  Goal false.`;
 
 describe('a wonder', () => {
   it('is led with its violet aspect, until it is met', async () => {
@@ -34,5 +49,19 @@ describe('a wonder', () => {
     const t = await start(glade), place = new EngineHost(() => undefined).adopt(t.journey.session).question!.place!;
     const row = place.rows.find(r => /humming stone/.test(r.label))!;
     expect(Fold.mark(place.marks[row.id] ?? [], true)?.tone).toBe('violet');
+  });
+  // Of its two acts the glance leads the seam for wonder by the one that meets it; no act had been named for that, and
+  // the marvel's row bore nothing.
+  it('is violet on the row of the act that meets it, of a marvel\'s two, and the other is plain', async () => {
+    const t = await start(drift), place = new EngineHost(() => undefined).adopt(t.journey.session).question!.place!;
+    const seam = t.leaf.glance?.acts.find(a => a.subject === 't__seam');
+    expect([seam?.aspects, seam?.command]).toEqual([['wonder'], 'change_thing(t__seam_kindle)']);
+    const kindle = 't__seam/0:Hold the flame to the seam', strike = 't__seam/0:Strike the seam with the pick';
+    expect(place.rows.map(r => r.id)).toEqual([kindle, strike]);
+    const mark = Fold.mark(place.marks[kindle]!, true);
+    expect(mark?.tone).toBe('violet');
+    expect(mark?.witnesses.map(w => [w.id, w.aspects])).toEqual([['change_thing(t__seam_kindle)', ['wonder']]]);
+    expect(place.marks[strike]!.flatMap(m => m.witnesses)).toEqual([]);
+    expect(Fold.mark(place.marks[strike]!, true)).toBeUndefined();
   });
 });

@@ -1,0 +1,60 @@
+---
+id: wrayford
+title: The Third Night
+---
+// What the company is told it might do next. Each is true while its question is open and says only what the company has
+// learned; none names a way to answer it.
+//
+// A traveller led here by the world's own word comes with a question: who hangs there, and why still. The decree on the
+// gatehouse door answers it, and what Wrayford does with its dead is asked at the house of one of them (OR-11106: a
+// company led to the city had walked its streets twenty acts with no aim held).
+//
+// Down from the rail, the three are taken up where they lie (the leads, the reeve's yard, the bank or the stair they
+// were lowered to), borne to the Acre and laid there, each its own part of the one undertaking (OR-11287: the three cut
+// down, the aim had ended with them on the leads, and the page led off to the wharf).
+
+## Glossary
+the company is a stranger here: stranger(party)
+the three hang yet: stillHanging()
+the decree is read: knows(party, decree_known)
+the third night is told: knows(party, third_night_custom)
+the dead want burying: unburied()
+they lie on the leads: lyingAt(gate_leads)
+they lie in the yard: lyingAt(reeve_yard)
+they lie on the bank: lyingAt(under_arches)
+they lie on the ferry stair: lyingAt(south_stair)
+they lie in the Acre: lyingAt(wades_acre)
+any lies this side of the water: stillThisSide()
+nobody bears them: not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+one is on a shoulder: someBorne()
+one is borne: bearing(?a, wat_dead) or bearing(?b, dunstan_dead) or bearing(?c, joss_dead)
+the company is in the Acre: at(party, wades_acre)
+the graves are dug: state(graves, dug)
+all three have their graves: buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead)
+the dead were buried by night: buriedByNight(wray)
+Kit has told his plan: knows(party, kit_plan)
+the carters are out: cartersOut(carters)
+the carters are taken: cartersTaken(carters)
+the captain's question is known: knows(party, captain_question)
+the captain has his answer: verdictGiven(wray)
+the letter is read: knows(party, letter_read)
+the hand is matched: knows(party, hand_match)
+the ice is found: knows(party, ice_seen)
+the boy lies in ice: jennetIced(jennet)
+---
+## Aims
+see_the_rail: Three carters hang off the gatehouse at Wrayford's bridge. Find out why.; when the company is a stranger here and the three hang yet and not the decree is read and not the third night is told; toward the gate road
+ask_the_widow: Wat Pardoe, one of the three on the rail, had a house in Wain Row. Ask his people about him.; when the company is a stranger here and the three hang yet and the decree is read and not the third night is told; toward the pardoe kitchen
+bury_the_dead: Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.; when the third night is told and the three hang yet and not the dead were buried by night; toward the gatehouse
+off_the_leads: The three are down, and lie on the gatehouse leads.; when the dead want burying and they lie on the leads and nobody bears them; toward the gate leads
+out_of_the_yard: The reeve's men have the dead under a sheet in the Guildhall yard.; when the dead want burying and they lie in the yard and not they lie on the leads and nobody bears them; toward the reeve yard
+up_from_the_bank: The dead lie on the bank under the first arch.; when the dead want burying and they lie on the bank and not they lie on the leads and not they lie in the yard and nobody bears them; toward the under arches
+up_the_ferry_stair: The dead lie at the south ferry-stair.; when the dead want burying and they lie on the ferry stair and not any lies this side of the water and nobody bears them; toward the south stair
+bear_them_over: You bear the dead of Wrayford to Saint Wade's Acre, over the water.; when the dead want burying and not the company is in the Acre and one is on a shoulder; toward the wades acre
+set_them_down: Lay the dead by the church door in Saint Wade's Acre.; when the dead want burying and the company is in the Acre and one is borne; toward the wades acre
+graves_for_them: The dead lie in Saint Wade's Acre, and no graves are dug.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and not the graves are dug and nobody bears them; toward the wades acre
+lay_them_down: The graves are dug. Lay the dead in them.; when the dead want burying and they lie in the Acre and not any lies this side of the water and not they lie on the ferry stair and the graves are dug and not all three have their graves and nobody bears them; toward the wades acre
+kit_at_midnight: At midnight on the second night Kit Pardoe and the young carters mean to burn the Bridge Company's counting-house.; when Kit has told his plan and not the carters are out and not the carters are taken
+answer_the_captain: The lord's captain comes at dusk on the third day, to ask Wrayford one question: is it in rebellion?; when the captain's question is known and not the captain has his answer; toward the gate leads
+who_wrote_the_letter: Someone in Wrayford wrote to the riders at midnight, naming the road the carters took. The hand has not been matched.; when the letter is read and not the hand is matched; toward the quoin shop
+ice_for_the_boy: In the Hill's ice-house the blocks lie in the straw. In a front room on the bridge a boy has lain under a sheet for four days.; when the ice is found and not the boy lies in ice

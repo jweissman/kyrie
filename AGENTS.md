@@ -141,8 +141,9 @@ One line each; the rest are in [doc/DECISIONS.md](doc/DECISIONS.md), by area, ea
   is a red main. `scripts/support` names every tool. doc/architecture/features.json merges by key.
 - **Gates:** a gate is the runner's exit status, read in its own call before committing, never a grep. Guard spec
   paths (`test -n "$f" &&`); check a spec name is free; never read `process.env` at module load in shared src.
-- **Inner loop:** `bun run check:fast`, `bun run test:small` through `scripts/machine/heavy.sh`, and the specs being
-  fixed. No long tests on this machine (the owner, 25 November): the canary, world gate, full suite and browser runs
+- **Inner loop** (DR-412): between edits `bun run test:for` (the specs nearest the change); before a push `bun run
+  check:fast` and `bun run test:small` (a budget's worth, the cheapest and what changed), through
+  `scripts/machine/heavy.sh`. CI runs every small spec; `test:small:all` here only to chase a red. No long tests on this machine (the owner, 25 November): the canary, world gate, full suite and browser runs
   are CI's. Land small and often; a red main is mended or reverted at once. `gh run watch --interval 60`, one at a time.
 - **Branch nightlies are the lead's** (the owner, 21 December): a builder dispatches ci.yml only; the lead runs one
   nightly lane (`-f only=<job>`) for a batch of branches.

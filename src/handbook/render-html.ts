@@ -70,7 +70,7 @@ export class HandbookHtml {
       + (e.painting ? `<img class="painting" src="../paintings/${HandbookHtml.esc(e.painting)}.webp" alt="" loading="lazy">` : '')
       + facts
       + (e.rules ?? []).map(r => `<p class="rule">${HandbookHtml.esc(r)}</p>`).join('')
-      + (e.text ?? []).map(t => `<p class="desc">${HandbookHtml.esc(t)}</p>`).join('')
+      + [...e.seen ?? [], ...e.text ?? []].map(t => `<p class="desc">${HandbookHtml.esc(t)}</p>`).join('')
       + (e.parts ?? []).map(([h, t]) => `<p class="desc"><b>${HandbookHtml.esc(h)}.</b> ${HandbookHtml.esc(t)}</p>`).join('')
       + (e.notes ?? []).map(n => `<p class="note${/^Not playable|^No calling/.test(n) ? ' bad' : ''}">${HandbookHtml.esc(n)}</p>`).join('')
       + (refs.length ? `<p class="refs">See ${refs.map(r => this.link(r)).join(', ')}</p>` : '')

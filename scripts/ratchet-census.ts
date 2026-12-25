@@ -11,11 +11,12 @@ import { Ratchets } from './ratchet-ledger';
 
 interface Family { name: string; entries: number; falling: number; open: number; sum: number; rising: number }
 export class RatchetCensus {
-  // The ratchets a spec holds as a constant: where, the pattern its number stands in, and what it counts.
+  // The ratchets a spec holds as a constant: where, the pattern its number stands in, and what it counts. One driven
+  // to zero is held as an equality with nothing, and its pattern has no number: it reads as 0.
   static readonly inline: { file: string; at: RegExp; what: string }[] = [
     { file: 'test/small/onclick-ratchet.test.ts', at: /count\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the page\'s own click handlers' },
-    { file: 'test/small/text-inference-ratchet.test.ts', at: /w\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the page\'s reads of words' },
-    { file: 'test/small/text-inference-ratchet.test.ts', at: /d\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'the page\'s reads of id spellings' },
+    { file: 'test/small/text-inference-ratchet.test.ts', at: /expect\(w\)\.toEqual\(\[\]\)/, what: 'the page\'s reads of words' },
+    { file: 'test/small/text-inference-ratchet.test.ts', at: /expect\(d\)\.toEqual\(\[\]\)/, what: 'the page\'s reads of id spellings' },
     { file: 'test/small/scene-fences.test.ts', at: /const kept = (\d+);/, what: 'Kyr fences allowed in scene scripts' },
     { file: 'test/small/start-crossings.test.ts', at: /const open = (\d+);/, what: 'the start\'s crossings still open (who comes)' },
     { file: 'test/casting-audit.test.ts', at: /'bare'\)\.length\)\.toBeLessThanOrEqual\((\d+)\)/, what: 'consequential acts with no named means' },
@@ -36,7 +37,7 @@ export class RatchetCensus {
   static constants(): { file: string; what: string; value?: number }[] {
     return this.inline.map(({ file, at, what }) => {
       const m = at.exec(readFileSync(file, 'utf8'));
-      return { file, what, ...m ? { value: Number(m[1]) } : {} };
+      return { file, what, ...m ? { value: Number(m[1] ?? 0) } : {} };
     });
   }
   // The two kept as lists: capabilities with no representative, Kyr modules the corpus census refuses.

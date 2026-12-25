@@ -93,7 +93,7 @@ export class MonsterManual {
         ...(s.traits ?? []).flatMap(t => HandbookText.trait(t).map(line => `${Canon.traits[t]?.name ?? t}: ${line}`))],
       rulesOf: [...(s.abilities ?? []).map(a => `ability:${a}`),
         ...(s.traits ?? []).flatMap(t => HandbookText.trait(t).map(() => `trait:${t}`))],
-      text: [s.description, ...s.looks && !s.description?.includes(s.looks) ? [s.looks] : []].filter(Boolean),
+      ...MonsterManual.told(s.description, s.looks),
       ...kin.length ? { parts: kin } : {},
       notes: HandbookStatus.notes(s as Parameters<typeof HandbookStatus.notes>[0]),
       refs: [...(s.abilities ?? []).map(a => `ability:${a}`), ...(s.traits ?? []).filter(t => MonsterManual.natured(t))
@@ -170,7 +170,7 @@ export class MonsterManual {
           ['Found', !p.abundance ? 'wherever it can grow' : p.abundance >= 5 ? 'often' : p.abundance >= 3 ? 'here and there'
             : 'seldom']];
         return { id: `plant:${id}`, title: p.name, status: HandbookStatus.of(p), kind: 'plant', facts,
-          text: [p.looks, ...p.stand && !p.stand.includes(p.looks) ? [p.stand] : []],
+          seen: [p.looks], ...p.stand && !p.stand.includes(p.looks) ? { text: [p.stand] } : {},
           ...p.portrait && CanonValidation.paintings.has(p.portrait) ? { painting: p.portrait } : {},
           ...p.yields && gives?.use ? { rules: [`${gives.name}: ${HandbookText.mechanics(`item:${p.yields}`) ?? gives.use}`] }
             : {} };
@@ -179,6 +179,12 @@ export class MonsterManual {
       + 'and more often on the rock it likes; what is gathered from it is carried away.'], entries };
   }
   // A trait of a creature's nature or affinity, which this book has an entry for.
+  // A creature's look as one meeting it sees it, and its account apart; its description alone is what is seen, where no
+  // look is written or the description holds it.
+  private static told(description: string | undefined, looks: string | undefined): Pick<Entry, 'seen' | 'text'> {
+    if (!looks || description?.includes(looks)) { return description ? { seen: [description] } : {}; }
+    return { seen: [looks], ...description ? { text: [description] } : {} };
+  }
   static natured(id: string): boolean { return ['nature', 'affinity'].includes(Canon.traits[id]?.category ?? ''); }
   traits(): Section {
     const entries = Object.entries(Canon.traits).filter(([id]) => MonsterManual.natured(id))
@@ -192,7 +198,7 @@ export class MonsterManual {
         const rules = HandbookText.mechanics(id);
         return { id: `ability:${id}`, title: a.name, status: HandbookStatus.of(a), kind: 'natural ability',
           ...rules ? { rules: [rules] } : {}, ...a.windup ? { facts: [['Wound up', a.windup]] } : {},
-          ...a.description ? { text: [a.description] } : {}, notes: HandbookStatus.notes(a) };
+          ...a.description ? { seen: [a.description] } : {}, notes: HandbookStatus.notes(a) };
       });
     return { id: 'natural-abilities', title: 'Natural abilities', intro: ['What creatures do with their bodies: bites, '
       + 'breath, howls. A blow that must be wound up shows the turn before it falls.'], entries };

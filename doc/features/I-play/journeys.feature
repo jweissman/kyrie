@@ -10,8 +10,9 @@ Feature: Journeys over known ways
     Test: are one place to set out for, the ground the map draws, and the journey goes there
 
   Scenario: the land is revealed as a journey crosses it, hex by hex, not after it
-    Wanted: the land is revealed as a journey crosses it, hex by hex, not after it
-    Toward: test/features/world/exploration.pin.test.ts (World › Non-linear traversal: it.todo)
+    Spec: test/small/board-lit-along.test.ts
+    In: the board lit along a journey
+    Test: lights each hex the journey came to know as the mark passes it, the first passed first, not all at the end
 
   Scenario: exploring a region is an act of its own, rolled on the region's table of finds
     Wanted: exploring a region is an act of its own, rolled on the region's table of finds

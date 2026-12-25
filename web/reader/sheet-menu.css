@@ -49,7 +49,7 @@
    OR-9801: the character's aims had ended on a line cut through its middle); a list of the menu's and the notes' cards
    the same. */
 :is([data-sheet] > .book, .sheet-menu > .sheet-list, .sheet-menu > .note-cards)[data-more]::after { content: ''; position: sticky; z-index: 1; flex: none; display: block; pointer-events: none;
-  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: 0 0 calc(-1 * var(--cut-foot, 14px));
+  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: calc(-1 * var(--cut-foot, 14px)) 0 0;
   background: var(--sign) no-repeat 50% calc(100% - 3px) var(--folio-paper); }
 /* The notes, held up as the encyclopedia's cards: the cards are the menu's own, scrolled within it, under them the
    page's rows, always in view. */

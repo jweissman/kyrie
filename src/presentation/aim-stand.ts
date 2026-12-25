@@ -13,7 +13,9 @@ export interface Standing {
   help: { who: string; at: string } | undefined;
   // within: the company is in the site the aim followed names whole, its lead's step here (on into what is not yet
   // seen of it); deeper: what is said where nothing here is known to hold what the aim waits on, the site named.
-  within: boolean; deeper: string;
+  // braces: whether what is left of the site its step goes to or is in lies only past a fight the one who plays could
+  // fall in (AimHurt).
+  within: boolean; deeper: string; braces: boolean;
 }
 // The ways toward the lead's step as the company knows them, for the gold that goes along them (AimStride) and the
 // stops on them (AimStops).
@@ -46,6 +48,7 @@ export class AimStand {
   get help(): Standing['help'] { return this.read('help'); }
   get within(): boolean { return this.read('within'); }
   get deeper(): string { return this.read('deeper'); }
+  get braces(): boolean { return this.read('braces'); }
   private read<K extends keyof Standing>(kind: K): Standing[K] {
     if (!this.kept.has(kind)) { this.kept.set(kind, this.reads(kind, this.stand, this.lead)); }
     return this.kept.get(kind) as Standing[K];

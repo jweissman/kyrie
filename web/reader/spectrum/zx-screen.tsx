@@ -1,6 +1,5 @@
-import { useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { PageFrame } from '../page-frame';
-import { HeldPlace } from '../held-place';
 import { CommitHold } from '../commit-hold';
 import { ZxPainting } from './zx-painting';
 import { ZxRows, type ZxRow } from './zx-rows';
@@ -13,6 +12,8 @@ import { ZxField, type ZxFieldParts } from './zx-field';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
 import { ZxEmbers } from './zx-embers';
+import { ZxTold } from './zx-told';
+import { ZxSaid } from './zx-said';
 import type { Backdrop } from '../../../src/creation/opening-pages';
 
 // The Spectrum's one frame (OR-2222; the owner, 28 November: "basically 3-5 view templates, just rendering the content,
@@ -23,11 +24,12 @@ import type { Backdrop } from '../../../src/creation/opening-pages';
 // keys), and the diamond in the cell at the bottom right, in the engine's colour, on every page. Every template (scene,
 // talk, trade, fight, page, book) is these parts filled from the engine's rows; the frame lays them out the same way
 // at every size and keeps nothing but which row is lit, which held row is armed, and which page of a long list is up.
-// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved, two lines high. A template
+// Hovering or lighting a row changes no size (OR-2550): the line that says it is reserved (ZxSaid). A template
 // that divides the screen (the fight: ZxField) gives its regions in place of the one box, the rows and the lines under
 // them drawn in its actions' region, each region fixed by the grid.
-// sure: a line the company knows for sure, its mark beside it (the Atlas's deep blue: OR-4915).
-export interface ZxLine { text: string; kind?: string; sure?: true }
+// sure: a line the company knows for sure, its mark beside it (the Atlas's deep blue: OR-4915); now: a line the last
+// press was answered by, never out of sight (ZxTold).
+export interface ZxLine { text: string; kind?: string; sure?: true; now?: true }
 // Its own six, and a registered template's id (ZxTemplates).
 export type ZxKind = 'scene' | 'talk' | 'trade' | 'fight' | 'page' | 'book' | (string & {});
 // A fighter, or a quality, as a line of its own: a name, a bar of blocks (0 to 1), a value.
@@ -47,6 +49,9 @@ export interface ZxParts {
   picture?: ZxPicture;
   head?: string[]; emblem?: string; status?: string; diamond?: { tone?: string; words: string[] };
   title?: string; lines: ZxLine[]; rows: ZxRow[];
+  // What a grave act chosen once asks before it is done: the newest of what is told, whole, its row saying only that it
+  // is chosen again (Grave.again; the painted page's: SceneTold.asking).
+  asked?: string;
   // What the last act came to, between the words and the rows: whole, on as many lines as it takes, and no row moved by
   // it, since the box stands at the screen's foot and grows upward (ZxGrids.place); never scrolled away with the words.
   toast?: string;
@@ -93,11 +98,14 @@ export class ZxScreen {
     ZxAttention.use(shown.rows, lit, light);
     // What the lit row is, else what a key said; and where a page held for a long press's answer was let go with none
     // (CommitHold), that, in the same line.
-    const considered = lit >= 0 ? shown.rows[lit]?.say : undefined, late = PageFrame.useUnanswered();
+    const considered = lit >= 0 && shown.rows[lit] ? ZxRows.said(shown.rows[lit]) : undefined, late = PageFrame.useUnanswered();
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
-    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
+    // The hand come to another row: what was said of the last one goes with it.
+    const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
+      read: (row, n) => ZxKeys.read(row, n, { light, arm, say }), ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
@@ -178,12 +186,10 @@ export class ZxScreen {
   // OR-7183): set after them, the box had grown a line and the rows had moved under the still hand.
   private static Words({ parts, grid }: { parts: ZxParts; grid: ZxGrid }) {
     const gauges = parts.gauges ?? [], at = useRef<HTMLDivElement>(null), busy = !!parts.busy?.trim();
-    HeldPlace.use(at, busy);
+    ZxTold.use(at, parts, busy);
     return <div className="zx-text" ref={at} {...parts.field ? {} : PageFrame.slot('narrative')}>
       {parts.title && <h1 className="zx-title">{parts.title}</h1>}
-      {busy ? <p className="zx-busy" role="status">{parts.busy}</p> : parts.lines.map((l, i) =>
-        <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
-          {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>)}
+      {busy ? <p className="zx-busy" role="status">{parts.busy}</p> : <ZxTold.Lines parts={parts} />}
       {gauges.length > 0 && <ZxScreen.Gauges gauges={gauges} grid={grid} />}
       {parts.body}
     </div>;
@@ -193,42 +199,42 @@ export class ZxScreen {
   // next screen; OR-7182): the line of what is under way set over the rows had moved them down a line under the still
   // pointer, and the row above the one pressed had taken the light.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
-    at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
-      pressed?: string } }) {
+    at: { lit: number; armed?: string; said: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
+      taken?: { id: string; n: number }; pressed?: string } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
         style={{ marginInline: grid.phone ? `calc(-${ZxGrids.outset(grid)}ch - 0.5px)` : 0 }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
-          onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} /></li>)}
+          onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
       </ol>
       {parts.under}
-      <p className="zx-said" aria-live="polite">{at.said}</p>
-      <p className="zx-foot">{grid.phone ? '' : ZxScreen.foot(parts, shown.pages)
-        .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>
+      <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />
+      {!grid.phone && <p className="zx-foot">{ZxScreen.foot(parts, shown.pages)
+        .map(k => <span key={k} className="zx-foot-item">{k}</span>)}</p>}
     </>;
   }
   // The box of words, on whole cells: its width and place by the grid, its height its words' in cells (measured as
-  // they are laid out, before they are painted), no more than the grid allows; its words scroll inside it past that.
+  // they are laid out, before they are painted), no more than the grid allows, but what the last press was answered by
+  // is never cut for the painting's sake (need: ZxTold); its words scroll inside it past that.
   private static Box({ grid, pictured, children }: { grid: ZxGrid; pictured: boolean; children: ReactNode }) {
-    const inner = useRef<HTMLDivElement>(null), [cells, size] = useState(3);
-    const place = ZxGrids.place(grid, pictured, cells);
-    useLayoutEffect(() => {
+    const inner = useRef<HTMLDivElement>(null), [cells, size] = useState(3), [need, needs] = useState(0);
+    const place = ZxGrids.place(grid, pictured, cells, need);
+    const measure = useCallback(() => {
       const el = inner.current;
       if (!el) { return; }
-      const measure = () => size(Math.max(3, Math.ceil((el.getBoundingClientRect().height - 0.5) / grid.cell)));
-      measure();
+      size(Math.max(3, Math.ceil((el.getBoundingClientRect().height - 0.5) / grid.cell)));
+      needs(ZxTold.need(el, grid));
+    }, [grid]);
+    useLayoutEffect(() => {
       const watch = new ResizeObserver(measure);
-      watch.observe(el);
+      if (inner.current) { watch.observe(inner.current); }
       return () => watch.disconnect();
-    }, [grid.cell]);
+    }, [measure]);
     // Measured again as each screen's words are laid out, before they are painted (OR-7183): left to the watch alone,
     // a new screen's first frame stood on the last one's height, and its rows came a line or two off and jumped back.
-    useLayoutEffect(() => {
-      const el = inner.current;
-      if (el) { size(Math.max(3, Math.ceil((el.getBoundingClientRect().height - 0.5) / grid.cell))); }
-    });
+    useLayoutEffect(measure);
     const h = Math.min(cells, place.most);
     return <section className="zx-box" data-region="box" style={{ left: `${place.left * grid.cell}px`,
       top: `${place.top * grid.cell}px`, width: `${place.width * grid.cell}px`, height: `${h * grid.cell}px` }}>

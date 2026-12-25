@@ -20,7 +20,7 @@ export class EncyclopediaPeeks {
   }
   // The heads of the entries a page's links name, for its script to show.
   json(body: string): string {
-    const links = /<a class="wikilink" href="[^"]*\?entry=([^"&#]+)"|<p class="see">[\s\S]*?<\/p>/g;
+    const links = /<a class="wikilink(?: spell)?" href="[^"]*\?entry=([^"&#]+)"|<p class="see">[\s\S]*?<\/p>/g;
     const named = new Set([...body.matchAll(links)]
       .flatMap(m => m[1] ? [m[1]] : [...m[0].matchAll(/\?entry=([^"&#]+)"/g)].map(x => x[1]!))
       .map(x => decodeURIComponent(x)));

@@ -166,7 +166,7 @@ export class BookEntries {
   // for an author, where each of its rules is read from.
   static leafOf(e: BookEntry, authoring?: Authoring): BookLeaf {
     const entry: CreationEntry = { facts: e.facts ?? [], rules: e.rules ?? [],
-      text: [...(e.text ?? []).map(text => ({ text })),
+      text: [...[...e.seen ?? [], ...e.text ?? []].map(text => ({ text })),
         ...(e.parts ?? []).map(([heading, text]) => ({ heading, text }))] };
     return { entry, ...e.kind ? { kind: e.kind } : {}, ...e.category ? { emblem: e.category } : {},
       ...e.plate ? { plate: e.plate } : {}, ...e.figure ? { figure: e.figure } : {},

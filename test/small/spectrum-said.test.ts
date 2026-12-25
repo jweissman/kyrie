@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import type { ReaderApp } from '../../web/reader/reader-app';
+import type { Frame } from '../../src/creation/protocol';
+import type { Choice } from '../../src/presentation/choice-list';
+import { Grave } from '../../src/presentation/grave';
+import { Presses } from '../../src/presentation/press';
+import type { Depth, Why } from '../../src/frame/row-depth';
+import { ZxPlay } from '../../web/reader/spectrum/zx-play';
+import { ZxSaid } from '../../web/reader/spectrum/zx-said';
+import { ZxRows } from '../../web/reader/spectrum/zx-rows';
+import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
+
+// What a press costs, risks or asks is never cut in the Spectrum (OR-11206, the wanderer's run of 24 December, at
+// 1280 by 800: a dark card held to with "Price:…" unread; "they are more than the compan…"; and "Choose it again to do
+// it." lost, so that Attack looked dead). Each row's cost and warning are said first and have their room under the rows
+// whichever is lit; the rest is what gives way; and what a grave act chosen once asks is told whole with the scene.
+class Said {
+  static readonly css = readFileSync(join(import.meta.dir, '../../web/reader/spectrum.css'), 'utf8')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  static readonly wolves: Choice = { id: 'attack', label: 'Attack the wolves of the hollow', tone: 'creature',
+    command: 'attack(wolves)', note: '10 minutes', grave: 'they are more than the company can take' } as Choice;
+  static why(aspect: Why['aspect'], said: string): Why { return { aspect, means: aspect, said } as Why; }
+  static row(armed: boolean) {
+    const c = Said.wolves, depth: Depth = { intent: c.label, title: c.label, why: [Said.why('undertaking', 'the wolves stand in its way'),
+      Said.why('danger', 'more than the company can take')] };
+    const app = { state: { frame: { screen: {}, leaf: {}, question: { focus: { kind: 'place' },
+      ...armed ? { armed: { command: c.command, said: Grave.said(c)! } } : {} } } },
+    props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+    return ZxPlay.row(app, c, { depths: { attack: depth } });
+  }
+  static html(parts: Partial<ZxParts>): string {
+    return renderToStaticMarkup(createElement(ZxScreen.View, { parts: { kind: 'scene', id: 'p', lines: [], rows: [],
+      lit: 0, ...parts } }));
+  }
+}
+describe('what a press costs, risks or asks, in the Spectrum', () => {
+  it('is said first, the price and the warning before why the act is the aim\'s', () => {
+    const row = Said.row(false);
+    expect(row.say).toBe('10 minutes · Danger: more than the company can take');
+    expect(row.more).toBe('Your aim: the wolves stand in its way');
+    expect(ZxRows.said(row)).toBe(`${row.say} · ${row.more}`);
+  });
+  it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
+    const card = { id: 'card', label: 'The Wick', say: 'Gift: you never grow weary. Price: no candle lit is ever yours.',
+      press: Presses.hold('Keep this card'), go: () => undefined };
+    const rows = [card, { id: 'aside', label: 'Set the cards aside', say: 'You begin with no card.', go: () => undefined }];
+    expect(ZxSaid.room(rows)).toEqual([card.say, ZxRows.again(card), 'You begin with no card.']);
+    for (const lit of [0, 1]) {
+      const html = Said.html({ kind: 'page', rows, lit });
+      for (const s of ZxSaid.room(rows)) { expect(html).toContain(`data-said="${s}"`); }
+      expect(html).toContain(`<span class="zx-said-now">${rows[lit]!.say}</span>`);
+    }
+    // No height of its own to cut it at: the room's, at the least two lines.
+    const rule = /\.zx-said \{([^}]*)\}/.exec(Said.css)![1]!;
+    expect(rule).toMatch(/min-height: 2\.5em/);
+    expect(rule).not.toMatch(/[ ;]height:|line-clamp|overflow/);
+  });
+  it('is asked whole with the scene, last of what is told, the row saying to choose it again and moving nothing', () => {
+    const calm = Said.row(false), row = Said.row(true), asked = Grave.said(Said.wolves)!;
+    expect([row.say, row.kept]).toEqual([`${Grave.again}.`, calm.say!]);
+    expect(ZxSaid.room([row])).toEqual([`${Grave.again}.`, ...ZxSaid.room([calm])]);
+    const frame = { question: { armed: { command: 'attack(wolves)', said: asked } } } as unknown as Frame;
+    const html = Said.html({ rows: [row], ...ZxPlay.asked(frame),
+      lines: [{ text: 'Two grey shapes stand up.', kind: 'event', now: true }] });
+    expect(html).toContain(`<div class="zx-now"><p class="zx-line zx-k-asked">${asked}</p></div>`);
+    expect(html.indexOf('Two grey shapes')).toBeLessThan(html.indexOf(asked));
+  });
+});

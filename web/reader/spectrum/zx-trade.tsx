@@ -22,8 +22,7 @@ export class ZxTrade {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, who = t.talk.subject, purse = frame.screen.purse;
     const depths = (t as { depths?: Depths }).depths;
     const rows = t.rows.map(c => ZxTrade.row(ZxPlay.row(app, c, { marks: t.marks, depths }), c));
-    const heard: ZxLine[] = t.lines.slice(-ZxTrade.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
-      kind: l.kind }));
+    const heard = ZxPlay.said(t.lines, ZxTrade.heard);
     // A side of the trade the engine hints a list (TalkAsked.list, doc/design/menu-items.md rule 10) is longer than the
     // Spectrum's screen holds: its frame turns it, as any list is turned there (ZxScreen.paged); else the rows as they are.
     // The rows beside the list (the turn to the other side, Back) stand under every page of it: the list one item
@@ -32,7 +31,7 @@ export class ZxTrade {
     return { kind: 'trade', paged: !t.list, ...fixed ? { fixed } : {}, id: `trade:${who.id}:${frame.screen.elapsed}:${t.lines.length}:${t.page.at}`,
       diamond: ZxPlay.head(app, frame).diamond, head: ['TRADE', ZxPages.plain(Words.upper(frame.screen.place.name))],
       status: purse.uncounted ? 'PURSE NOT COUNTED' : `${purse.coin} ${(purse.currency ?? 'coin').toUpperCase()}`, title: ZxPages.plain(who.name),
-      ...ZxPlay.toast(frame),
+      ...ZxPlay.toast(frame), ...ZxPlay.asked(frame),
       ...who.portrait ? { picture: ZxPainting.sitter(ZxPainting.sitting(who.id, who.portrait.large, s.seed), who.portrait) }
         : ZxPlay.picture(frame),
       lines: [...heard, ...ZxTrade.said(t.buys)], rows, lit: 0, back: app.back,
@@ -48,8 +47,14 @@ export class ZxTrade {
       : c.disabled && !p.dear ? { aside: base.shut! } : {};
     return { ...rest, price, ...p.dear ? { dear: true } : {}, ...left };
   }
-  // A row without its second look: what it costs is at its right, not said again under the rows.
-  static unsaid(row: ZxRow): ZxRow { const out = { ...row }; delete out.say; return out; }
+  // A row without its second look: what it costs is at its right, not said again under the rows. One that asks to be
+  // chosen again still says so.
+  static unsaid(row: ZxRow): ZxRow {
+    const out = { ...row };
+    delete out.more;
+    if (out.say !== ZxPlay.again) { delete out.say; }
+    return out;
+  }
   // What the trader buys: said, as the question carries it, not drawn as rows.
   static said(buys: { name: string; price: number }[]): ZxLine[] {
     return buys.length ? [{ text: `Buys ${buys.slice(0, 4).map(b => `${b.name.toLowerCase()} (${b.price})`).join(', ')}${buys.length > 4

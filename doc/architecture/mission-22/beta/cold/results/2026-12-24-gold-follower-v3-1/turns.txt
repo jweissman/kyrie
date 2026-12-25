@@ -1,0 +1,189 @@
+> look
+> shot
+> press #1
+> shot
+> press New Game
+> shot
+> press Create a character
+> press A woman
+> shot
+> hold The Sower
+> hold Aristocrat
+> hold Averil
+> hold Keen-eyed
+> press Set out into Greenwood
+> shot
+> press Go on
+> press Go on
+> shot
+> press Pay the robbers
+> press Go on
+> look
+> shot
+> press Resolve to hire a crew
+> shot
+> press To Elara's house
+> shot
+> press Ask whether she would come along
+> press Ask Tolman to join the company
+> press Take your leave
+> shot
+> press Resolve to keep 100 coin
+> press Talk to the pedlar
+> press Ask the pedlar to join the company
+> press Take your leave
+> press Ask who drew the map by the door
+> press Say you are going up to the old stones
+> press Say you go together
+> press Ask what the matter is
+> press Ask what work there is
+> press Take your leave
+> shot
+> press To the landing at Streamvillage
+> press Into the old woods
+> shot
+> press To the old ride
+> press To the charcoal-burners' clearing
+> press To the fallen stones
+> shot
+> press Down to the stair
+> press Tolman: light a candle
+> shot
+> press Into the old cisterns
+> press To the gate-hall
+> shot
+> press Unsay the glyph
+> shot
+> press Strike with the small shortsword
+> press Eel 2
+> press Take the high ground
+> press Strike with the dagger
+> press Eel 2
+> press Fist: Eel 1
+> press Strike with the small shortsword
+> press Strike with the dagger
+> press Go on
+> press To the reading-room
+> shot
+> press Search here
+> press Collect Rose Tolley's tally-stick
+> press Back to the gate-hall
+> press Back to the doorway
+> press Back to the stair
+> press Back to the fallen stones
+> press To Elara's house
+> shot
+> press Give Elara Rose Tolley's tally-stick
+> press Say you found no one
+> press Claim from Elara the bounty
+> press Something else
+> press Something else
+> press Ask about the old cisterns
+> press Take your leave
+> press Resolve to go out to Gamel
+> press Set out for the old woods
+> press To the turf-hut
+> shot
+> press Gamel: the lamp in the window
+> press Ask Gamel to go on
+> press Take your leave
+> press Lift the sack off the trench
+> shot
+> press Talk to Gamel
+> press Something else
+> press Tell Gamel this man died long before his father
+> press Take your leave
+> press Resolve to ask at Cedric's store
+> press To Cedric's store
+> shot
+> press Cedric: the bucket of harbour mud
+> press Take your leave
+> press Set out for the old woods
+> press To the way to the Seaward Flat
+> shot
+> press To the Landfall road
+> press Resolve to find the way
+> press Set out for the old cisterns
+> press To the gate-hall
+> shot
+> press To the reading-room
+> press Find the set-in carving
+> press To the head of the stair
+> shot
+> press Collect a coil of rope
+> press Down to the foot of the stair
+> shot
+> press More…
+> press Defend, wait or withdraw
+> press Back
+> press Defend
+> press Strike with the dagger
+> press Fist: the tide-caller
+> press Strike with the dagger
+> press Go on
+> shot
+> press To the colonnade
+> press To the great wheel
+> press Next page
+> press Things
+> press Drive the bronze pin home
+> shot
+> press Back to the colonnade
+> press To the wardens' hall
+> shot
+> press Next page
+> press Resolve to get Wilkin Pike up
+> press Back
+> press Back to the colonnade
+> press Back to the foot of the stair
+> shot
+> press Ask the fish-folk to let you by
+> press Ask Wilkin Pike to come with you
+> press Take your leave
+> press Back to the head of the stair
+> shot
+> press Out to the landing
+> press To Elara's house
+> shot
+> press Talk to Old Pike
+> press Ask Old Pike to join the company
+> press Ask about the children's father
+> shot
+> press Ask about the first party
+> press Take your leave
+> press Resolve to ask at Elara's house
+> press Elara: the salt-stained playbill
+> press Take your leave
+> press Set out for the old woods
+> press To the old ride
+> press To the way
+> shot
+> press To the Stair road
+> press Down to the head of the stair
+> shot
+> press Resolve to keep 100 coin
+> press To the shrine of Rhiannon
+> shot
+> press Hadrian: the shepherd's lamb
+> press Tell Hadrian what troubles you
+> press Take a pallet by the shrine's fire
+> press Set out for the old woods
+> press To the old ride
+> press To the charcoal-burners' clearing
+> press To the way to the Ghessil Uplands
+> press To the Shift Market
+> shot
+> press Ways
+> press Next page
+> press People
+> press Talk to Rusk
+> press Ask about the barrow boy's felt
+> press Ask Rusk to go on
+> press Take your leave
+> press Into the lazar house
+> shot
+> press Ask about Saro
+> press Ask Sister Wenda to go on
+> press Take your leave
+> press Ways
+> shot

@@ -25,7 +25,8 @@ describe('the encyclopedia\'s peoples and callings', () => {
       // Its description, then one continuous account of how it looks, where and how it lives (OR-1801); a people a
       // life may begin as, how it is seen and what that means too (OR-1802), woven, never under heads (OR-8552); what
       // more its records tell after it under heads of their own (OR-9721), none for a people no record settles.
-      expect([e.id, (e.text?.length ?? 0) >= (e.kind === 'playable ancestry' ? 4 : 3),
+      // (Its description is what is seen of it, Entry.seen, set first; its account follows its figures.)
+      expect([e.id, (e.seen?.length ?? 0) + (e.text?.length ?? 0) >= (e.kind === 'playable ancestry' ? 4 : 3),
         (e.parts ?? []).every(([h]) => (PeopleFacts.heads as readonly string[]).includes(h)),
         unsettled.includes(e.id.replace('ancestry:', '')) ? e.parts : 'settled']).toEqual([e.id, true, true,
         unsettled.includes(e.id.replace('ancestry:', '')) ? undefined : 'settled']);

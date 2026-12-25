@@ -40,7 +40,9 @@ describe('what a client remembers', () => {
     const app = { state: { frame: { screen: {}, leaf: {}, question: { focus: { kind: 'place' },
       armed: { command: c.command, said } } } },
       props: { query: new URLSearchParams() } };
-    expect(ZxPlay.row(app as unknown as ReaderApp, c, { depths: undefined }).say).toBe(said);
+    // Whole with the scene, its row under the hand saying only that it is chosen again (OR-11206).
+    expect(ZxPlay.asked(app.state.frame as unknown as Frame).asked).toBe(said);
+    expect(ZxPlay.row(app as unknown as ReaderApp, c, { depths: undefined }).say).toBe(`${Grave.again}.`);
     const draw = { app, index: new Map<string, number>(), open: new Set<string>() } as never;
     const html = renderToStaticMarkup(createElement(Act.View, { choice: c, draw }));
     // Whole on its row where the row has the room (RowAside.Fitted), else that it is chosen again.

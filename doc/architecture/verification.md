@@ -57,7 +57,7 @@ assert, and writes the counts the migration is measured by to `doc/architecture/
 
 `.github/workflows/ci.yml`. **On every push to any branch and every pull request:**
 - **lint and types**: a frozen install, lint, typecheck.
-- **player contracts**: `test:intent`, `test:honest`; **the small worlds**, beside it in two jobs: `test:small` (`KYRIE_SMALL_PART=k/2`).
+- **player contracts**: `test:intent`, `test:honest`; **the small worlds**, beside it in two jobs: `test:small:all --part=k/2`.
 - **the page boots**: Chromium, the page loaded, a character made, a conversation drawn at 820 × 1180. A gate: a bare
   `process.env` read at a module's load once stopped the game loading in the page, and nothing else on a push had a
   browser in it.

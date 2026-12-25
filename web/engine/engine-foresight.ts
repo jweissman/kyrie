@@ -71,6 +71,9 @@ export class EngineForesight {
   async settled(): Promise<void> { await this.drawing?.setting.catch(() => undefined); }
   // Nothing drawn ahead is kept any longer: a kept game is being opened.
   drop(): void { this.revision++; this.drawing = undefined; this.starts.drop(); }
+  // A life is begun: a country still being drawn ahead makes no start ready once it comes (OR-8501: the title's start
+  // was assembled behind the life's first acts). The starts are left alone, since the start begun is theirs to give.
+  begun(): void { this.revision++; this.drawing = undefined; }
   private foreseen(drawing: NonNullable<EngineForesight['drawing']>, setting: Setting) {
     if (this.drawing !== drawing) { return; }
     this.made.begun(setting, EngineForesight.at(drawing.seed));

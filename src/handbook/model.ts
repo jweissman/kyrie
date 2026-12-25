@@ -25,7 +25,12 @@ export interface Entry {
   abilities?: Partial<Record<string, number>>;
   // What it does in play, from its mechanics. Never Orsino's prose when that prose describes rules Kyr does not run.
   rules?: string[];
-  // Its description: what it is like, not what it does.
+  // What one meeting it sees or hears of it: the line a referee would say at the table. Set first and in italics, the
+  // books' only italics but a spell's name and an opening's words (the owner, 25 December: "true 'descriptive' text
+  // belongs in italics, ie something you'd actually hear at a tabletop, whereas sociology and mechanics are always
+  // plain").
+  seen?: string[];
+  // Its account: what it is, how it lives and what is made of it. Always plain.
   text?: string[];
   // What more it is like, each under its own head, as an encyclopedia sets it after its description (a people's look,
   // its ways: OR-1801).

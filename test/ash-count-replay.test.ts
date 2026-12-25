@@ -107,7 +107,7 @@ const cases: Case[] = [
       'Follow Hern over the old fell path',
       'Keep Sister Ord from levying the deadfall road']],
   ['wrayford', 'the-third-night', 'wrayford', 'counting_room', 'drove_road', 'holding(actor, bridge_token_kind)',
-    '20287628da2f5bdd', [
+    '36e54dbe0d3b92e5', [
       'Pry up the new nails in the Bridge Company’s counting-house',
       'Offer the old toll coin as the bridge-company’s first due',
       'Show the company’s place on the Ash board',
@@ -220,6 +220,8 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 25 December (the batch of 24 December), each compared line by line against main: all thirteen moved by the
 // words of a watch gone by alone ("It is still morning." where it had said "Time passes."), and those with a cleric or
 // a bard by the rows of the first level's four spells they have besides; and skerrow's lost fight's blows, one line.
+// Re-pinned 25 December (OR-11187, Wrayford's telling said shorter), compared field by field against main: wrayford's
+// moved by the words of its first page alone, the homecoming told in fewer; no step, mark or outcome of it moved.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

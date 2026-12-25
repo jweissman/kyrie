@@ -35,7 +35,7 @@ export class EncyclopediaKinds {
     const title = w.name.replace(/^the /, '');
     return { id: `wonder:${id}`, title: title.charAt(0).toUpperCase() + title.slice(1), status: 'kyr',
       kind: `${this.titles[k][1]}, ${w.where === 'wild' ? 'in the wild country' : 'within the old makers\' works'}`,
-      text: [w.seen, w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
+      seen: [w.seen], text: [w.taken], facts: [...w.sign ? [['Noticed', w.sign] as [string, string]] : [],
         ['Approached', w.verb], ['Afterwards', w.after]] };
   }
   // The things of power: treasure, worn and wielded or used up, the relics among them (the owner, 28 December: "I

@@ -92,7 +92,7 @@ export class PlayChapters {
     return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`
         + `${a.spell!.domain ? `, ${a.spell!.domain} domain` : ''}`,
-      ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},
+      ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { seen: [a.description] } : {},
       notes: [...HandbookStatus.notes(a), ...status === 'unreachable' ? [`No calling has a slot of level ${level} yet.`] : []] };
   }
   // How long what a spell lays lasts: its turns, or the rest of the fight where the condition ends with the fight and
@@ -118,7 +118,7 @@ export class PlayChapters {
             ...requires.notStatus ? [['Not while', MechanicsText.conditionName(requires.notStatus)] as [string, string]] : [],
             ...requires.interceptWeapon ? [['Needs', 'a weapon that sets against a charge'] as [string, string]] : [],
             ...a.windup ? [['Wound up', a.windup] as [string, string]] : []],
-          ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { text: [a.description] } : {},
+          ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { seen: [a.description] } : {},
           notes: HandbookStatus.notes(a) };
       });
     return { id: 'techniques', title: 'Techniques', intro: ['Abilities that are not spells: a calling\'s, a feat\'s or an '
@@ -159,7 +159,7 @@ export class PlayChapters {
           : c.saveKind ? [['Resisted by', `a ${c.saveKind} save`] as [string, string]] : [],
           ...c.compel ? [['Compels', HandbookText.ability(c.compel)] as [string, string]] : []],
         rules: said ? [like ? `As ${like}.` : `${HandbookText.capital(said)}.`] : [],
-        ...c.description ? { text: [c.description] } : {}, notes: HandbookStatus.notes(c) };
+        ...c.description ? { seen: [c.description] } : {}, notes: HandbookStatus.notes(c) };
     });
     return { id: 'conditions', title: 'Conditions', entries, intro: ['What a creature can be under, from a spell, a blow, '
       + 'a trap or a lit torch. Kept by the creature until it lapses or is removed.'] };

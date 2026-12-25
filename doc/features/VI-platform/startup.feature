@@ -964,7 +964,15 @@ Feature: Start-up and loading
   @OR-8501 @P2 @defect
   Scenario: A life begun gives up what the title was making ready
     Wanted: The title rolls a seed and makes ready the start Set out now asks for it (EngineForesight.foreseen, EngineStarts.foresee), and a life begun otherwise meanwhile did not give that up: the start for the title's seed (lemelefa) was assembled after the life's first act, a second of the worker's, and the second act pressed waited 0.4-0.7 s behind it. Seen when a life is begun before the title's work is done (the browser walk began at once: it now waits on kyrieMono.idle, as a player reading the title does); whether a player's own path meets it (a life made with a seed of its own, a game opened as the title draws) is not yet shown. Acceptance: a life begun drops the title's foresight (EngineForesight.drop), and no start is assembled while a game is played | the lead's browser spikes, 13 December (the owner: "keep pushing here very decisively"): kite's 40-step wander in Chromium, scripts/journey-browser.ts with its crossing columns and --worker-profile
-    Status: open (13 Dec)
+    Spec: test/small/begun-drops-foresight.test.ts
+    In: a life begun while the title's country is drawn
+    Test: has no start assembled for the title's seed once that country comes
+    Status: closed (24 Dec, triage-1224): the host's begin gives up the country being drawn ahead
+      (EngineForesight.begun), so that a country come during play makes no start ready behind it. The spec begins a
+      life while the title's seed is drawn and counts the starts assembled after: the life's own and no other, where
+      it counted the title's too before the mend. The starts themselves are not dropped as EngineForesight.drop drops
+      them, since Set out now takes the start the title made ready, which the spec's second case holds. Shown on the
+      engine's own path; no browser walk of a player's path to it is written · before: open (13 Dec)
     How: the host's begin dropping the foresight it did not take, as opening a kept game does (EngineHost: abandon, foresight.drop); a spec that begins a life while the title's seed is drawn and counts the starts assembled after
     When: M22-beta, Instruments
 
@@ -1049,3 +1057,55 @@ Feature: Start-up and loading
       themselves in any rebase (test/small/ledger-merge), and `bun run test:for` runs the specs nearest a change
       (test/small/test-for))
     When: M22-beta, Instruments
+
+  @OR-11294 @P1 @requirement
+  Scenario: The hours between two places are reckoned when a story asks for them
+    Wanted: To place its stories the assembly reckons the hours between every two places a country exports, 74,256 of them
+      by 382 searches, some half a second on a busy machine, and is asked 395, to eight places (one start of s0,
+      25 December). Reckoned as they are asked, a search from each place asked about, with every placement, refusal,
+      reason and answer the same over ten seeds | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec): one pair asked for had no hours in the table; its meaning is settled first
+    When: M22-beta, Instruments
+
+  @OR-11295 @P2 @requirement
+  Scenario: What is not made yet is never taken for what is not there
+    Wanted: An inn charges more and a store is not restocked while a road into the town is tolled, and whoever keeps the
+      toll may be held back until neared: with them unmade, the inn must charge as if they stood there. For this one
+      relation: whether it holds, whether none does and how many do each give the answer the country made whole gives,
+      before and after they are made | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    How: a question put to what is unmade is answered by what is settled of it, or makes it, and never by its absence
+    When: M22-beta, Instruments
+
+  @OR-11296 @P3 @direction
+  Scenario: A country's stories are placed before its texts are written
+    Wanted: A country is written whole, read back, its stories placed, and its rumours written again. Its commitments
+      (RegionLedger) give the stories what they read of the written country, so that the placing needs no writing | a
+      review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    How: the two ledgers held side by side over ten seeds, every difference named, before either is trusted alone
+    When: M22-gamma, Instruments
+
+  @OR-11297 @P3 @direction
+  Scenario: Somebody far off is known by name, trade and kin before their body is made
+    Wanted: A person three towns away has a name, a trade, a house and a sister, and no saving throws, until something asks
+      for them; the body then made agrees with everything said before | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11298 @P3 @direction
+  Scenario: A behaviour every town has is written once
+    Wanted: That a town whose road is tolled charges more is written out for each town, its roads listed in the condition.
+      One rule over the towns there are, found through its relations, with the same effects and fewer declarations
+      installed | a review the owner passed on, 25 December (asks/2026-12-25-world-determined.md; DR-414)
+    Status: open (25 Dec)
+    When: M22-gamma, Instruments
+
+  @OR-11314 @P3 @direction
+  Scenario: The engine holds less where a device has little memory
+    Wanted: On a device with little memory the engine's caches keep to a smaller budget, and a deep's text is let go once
+      it is read; what is held after sixty acts is read against the budget (split from OR-9665, 25 December, whose
+      holders were named and none a leak)
+    Status: open (25 Dec)
+    How: the caches' budget is one number (25 MB of 301 to 413 held); scripts/stack-rehearsal reads what is held
+    When: M22-gamma, Instruments

@@ -41,7 +41,8 @@ export class CallingWheel {
   // it. Out of the keys' way: the rows are where the keys go (data-nav), the wheel is the hand's.
   static Emblem({ card, i, n, at, lit, taken, told }: { card: CreationCard; i: number; n: number; at: number;
     lit: boolean; taken: boolean; told: Pick<Wheeled, 'look' | 'read' | 'choose' | 'press'> }) {
-    const pressed = HeldPress.use(told.press, { read: () => told.read(card.id), take: () => told.choose(card.id) });
+    const pressed = HeldPress.use(told.press, { choice: card.id, read: () => told.read(card.id),
+      take: () => told.choose(card.id) });
     const near = Math.round(10 + 10 * Math.cos(2 * Math.PI * (i - at) / n)), dwell = useRef(0);
     useEffect(() => () => window.clearTimeout(dwell.current), []);
     // Attended to once the hand rests on it a moment: a hand passing over the wheel on its way elsewhere is no

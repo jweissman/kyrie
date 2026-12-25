@@ -115,7 +115,9 @@ export class TownTally {
     rooms.set(at.ledge, ledgeName);
     const shared = { t: at.t, town: at.town, keeper: at.keeper, keepername: at.keeperName, house: at.house,
       priest: at.priest, merchant: at.merchant, co, coup: TownTally.up(co), site: at.site,
-      bounty: this.bounty(levels.length), ...at.wooded ? { wooded: 'yes' } : {} };
+      bounty: this.bounty(levels.length), ledge: at.ledge,
+      // Under a town, the way down is to be found first (see sealed).
+      open: at.wooded ? '' : `and been(actor, ${at.ledge}) `, ...at.wooded ? { wooded: 'yes' } : {} };
     const second = levels[1] ?? levels[0]!;
     const duty = second.rooms[Math.floor(second.rooms.length / 2)] ?? second.rooms[0]!;
     return [...this.put(shared, 'base', { boardseen: this.seen(at, levels.length) }),
@@ -141,13 +143,14 @@ export class TownTally {
     const bounty = j.kind === 'slay' || j.kind === 'warden';
     const done = `${shared.t}_done(${j.id})`;
     return [...this.put(shared, 'job', said),
+      ...j.tier > 0 ? this.put(shared, 'closed', said) : [], ...station ? this.put(shared, 'unfit', said) : [],
       ...this.put(shared, 'offer', { ...said, ending: 'ask', status: bounty ? `and not ${done} ` : '' }),
       ...bounty ? this.put(shared, 'offer', { ...said, ending: 'earned', status: `and ${done} `,
         offer: `'That clears the chalk for ${j.band!.name}. Your company is owed ${j.pay} coin.'` }) : [],
       ...station ? this.put(shared, station, { j: j.id }) : [],
-      ...shared.wooded ? [...this.put(shared, 'lead', { j: j.id, room: j.room }), ...this.put(shared, 'aim', { j: j.id })]
-        : [],
-      ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id }) : this.put(shared, 'first', { j: j.id }),
+      ...this.put(shared, 'lead', { j: j.id, room: j.room }), ...this.put(shared, 'aim', { j: j.id }),
+      ...prev ? this.put(shared, 'next', { j: j.id, prev: prev.id })
+        : this.put(shared, shared.wooded ? 'first' : 'sealed', { j: j.id }),
       ...this.put(shared, j.kind === 'warden' ? 'slay' : j.kind, { j: j.id, room: j.room, band: j.band?.id ?? '',
         lostname: j.lost ?? '' })];
   }

@@ -208,7 +208,9 @@ export class CreationFlow {
   }
   // How one presents leads too: the names asked next are drawn for it, and the page going on before the engine's answer
   // had shown the hand drawn before (a woman's names) and then swapped in the new (OR-119: the names page flickering).
-  static readonly leading: CreationStepId[] = ['calling', 'specialty', 'before', 'presenting'];
+  // And the standing one is born to: a commoner is asked no calling (OR-8850), and the callings had stood there until
+  // the engine answered, for a press meant for the step before to fall on.
+  static readonly leading: CreationStepId[] = ['standing', 'calling', 'specialty', 'before', 'presenting'];
   // What every page of the making is drawn over, setting out's too (the owner, 27 November: "We shouldn't have the
   // background, and especially it shouldn't pan/zoom, if it's going to be so low res; especially during creation, I'd
   // prefer black curtain and embers"): the black curtain with the title's embers before it, never a painting (OR-1800).

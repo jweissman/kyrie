@@ -27,7 +27,7 @@ export class DrawSpread {
     step: CreationStep }) {
     const read = () => { if (face.down) { turn(c.id); } else { consider(c.id); } };
     const take = () => { if (Presses.held(step.press)) { choose(c.id); } else { read(); } };
-    const pressed = HeldPress.use(step.press, { read, take });
+    const pressed = HeldPress.use(step.press, { read, take, ...face.down ? {} : { choice: c.id } });
     return <button type="button" className={`draw-card${face.down ? ' down' : ''}`} data-control="draw-card"
       data-card={c.id} data-considered={lit || undefined} {...face.down ? { 'data-down': true } : {}}
       {...step.chosen === c.id ? { 'aria-current': true } : {}}

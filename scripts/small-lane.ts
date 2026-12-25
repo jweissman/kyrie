@@ -1,0 +1,122 @@
+#!/usr/bin/env bun
+// test:small, held to a budget (DR-412). The specs of test/small and the packages were bounded file by file and never
+// together, so that every pin written made every later check dearer: the 198 files of 18 to 25 December, fifteen in a
+// hundred, had brought twenty-eight in a hundred of its time. Here the cheapest run first, by the time each takes in a
+// process already warm (test/small-warm.json), until the budget is spent; with them always those changed since main,
+// and those not yet measured. Those left out are counted in the last line, and are CI's, which runs every one on every
+// push and branch (--all, in parts).
+//   bun run test:small                 the budget's worth
+//   bun run test:small:all             every one; --part=k/m the k-th of m parts, for CI's jobs
+//   … --list                           which, and in which process, running none
+//   … --junit=<dir>                    each process's times written there
+//   bun scripts/small-lane.ts --keep=<dir>     those times taken into the ledger
+import { Glob } from 'bun';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { TestFor } from './test-for';
+import { TimingsFromCi } from './timings-from-ci';
+
+export interface Lane { run: string[]; left: string[] }
+export class SmallLane {
+  // Milliseconds of the ledger's time (a CI runner's), over all the processes together: under a minute's wait on the
+  // owner's machine with three heavy runs at once, where the same specs take some three times as long (25 December).
+  static readonly budget = 50_000;
+  static readonly processes = 3;
+  static specs(): string[] {
+    const quarantine = JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as { files: object };
+    const held = new Set(Object.keys(quarantine.files));
+    return ['test/small', 'packages'].flatMap(dir => [...new Glob(`${dir}/**/*.test.ts`).scanSync('.')])
+      .filter(spec => /^(test\/small|packages\/[^/]+\/test)\//.test(spec) && !held.has(spec)).sort();
+  }
+  // The cheapest first until the budget is spent; always, whatever they cost, those named and those not measured.
+  static choose(specs: readonly string[], warm: Readonly<Record<string, number>>, always: ReadonlySet<string>,
+    budget: number): Lane {
+    const sure = specs.filter(s => always.has(s) || warm[s] === undefined), run = new Set(sure);
+    let spent = 0;
+    for (const s of specs.filter(x => !run.has(x)).sort((a, b) => warm[a]! - warm[b]! || (a < b ? -1 : 1))) {
+      if (spent + warm[s]! > budget) { break; }
+      spent += warm[s]!;
+      run.add(s);
+    }
+    return { run: specs.filter(s => run.has(s)), left: specs.filter(s => !run.has(s)) };
+  }
+  // One not yet measured is reckoned a second.
+  private static sum(specs: readonly string[], warm: Readonly<Record<string, number>>): number {
+    return specs.reduce((n, s) => n + (warm[s] ?? 1000), 0);
+  }
+  // A family's specs (mill-round, mill-water) in one process, where the world the first builds is warm for the rest;
+  // the dearest family first, each to the process with the least to do. One too dear for a share of it is broken up.
+  static dealt(specs: readonly string[], warm: Readonly<Record<string, number>>, into: number): string[][] {
+    const share = this.sum(specs, warm) / into / 2, families = new Map<string, string[]>();
+    for (const s of specs) {
+      const name = `${s.startsWith('packages') ? 'p/' : ''}${/^[a-z0-9]+/.exec(basename(s))?.[0] ?? s}`;
+      families.set(name, [...families.get(name) ?? [], s]);
+    }
+    const groups = [...families.values()].flatMap(f => this.sum(f, warm) > share ? f.map(s => [s]) : [f])
+      .sort((a, b) => this.sum(b, warm) - this.sum(a, warm));
+    const out = Array.from({ length: into }, (): string[] => []), load = out.map(() => 0);
+    for (const g of groups) {
+      const least = load.indexOf(Math.min(...load));
+      out[least]!.push(...g);
+      load[least]! += this.sum(g, warm);
+    }
+    return out.map(x => x.sort());
+  }
+  // Each spec's time from a run's reports, over what was kept before: only specs there are, in their order. A runner is
+  // slower than the last by up to half, so what it read is first brought to the ledger's pace, by the middle one of the
+  // specs both have timed: what then stands dearer is a spec grown dearer.
+  static kept(was: Readonly<Record<string, number>>, reports: readonly string[],
+    specs: readonly string[]): Record<string, number> {
+    const now = new Map(Object.entries(was)), read = reports.flatMap(xml => [...TimingsFromCi.times(xml)]);
+    const paces = read.flatMap(([file, ms]) => ms && was[file]! >= 100 ? [was[file]! / ms] : []).sort((a, b) => a - b);
+    const pace = paces[Math.floor(paces.length / 2)] ?? 1;
+    for (const [file, ms] of read) { now.set(file, Math.round(ms * pace)); }
+    return Object.fromEntries(specs.filter(s => now.has(s)).map(s => [s, now.get(s)!]));
+  }
+  // The whole of them, in the ledger's seconds: a ratchet (ratchets.json: small.whole), so that a dear spec is paid for
+  // by another made cheaper, CI running every one.
+  static whole(warm = TestFor.warm()): number {
+    return Math.round(Object.values(warm).reduce((n, ms) => n + ms, 0) / 1000);
+  }
+  private static said(lane: Lane, warm: Readonly<Record<string, number>>): string {
+    const [run, left] = [lane.run, lane.left].map(specs => Math.round(this.sum(specs, warm) / 1000));
+    return `test:small: ${lane.run.length} specs, ${run} s of the ledger's${lane.left.length
+      ? `; ${lane.left.length} dearer left to CI, ${left} s (bun run test:small:all)` : ''}`;
+  }
+  private static async one(specs: string[], n: number, junit?: string): Promise<number> {
+    if (!specs.length) { return 0; }
+    const report = junit ? ['--reporter=junit', `--reporter-outfile=${join(junit, `small-${n}.xml`)}`] : [];
+    const p = Bun.spawn(['bun', 'test', '--no-isolate', '--timeout', '20000', ...report, ...specs.map(s => `./${s}`)],
+      { stdout: 'pipe', stderr: 'pipe' });
+    const [out, err] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
+    const code = await p.exited;
+    process.stdout.write(`${err}${out}`);
+    return code;
+  }
+  private static keep(from: string): number {
+    const reports = readdirSync(from, { recursive: true }).map(String).filter(f => f.endsWith('.xml'))
+      .map(f => readFileSync(join(from, f), 'utf8'));
+    const specs = this.specs(), files = this.kept(TestFor.warm(), reports, specs);
+    const about = 'The time each small spec takes in a process already warm, in milliseconds '
+      + '(scripts/small-lane.ts --keep): the order test:small spends its budget in.';
+    writeFileSync(TestFor.ledger, `${JSON.stringify({ about, files }, null, 1)}\n`);
+    console.log(`${TestFor.ledger}: ${Object.keys(files).length} of ${specs.length} specs`);
+    return 0;
+  }
+  static async main(args: string[]): Promise<number> {
+    const [from, junit, part] = ['keep', 'junit', 'part']
+      .map(name => args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3));
+    if (from) { return this.keep(from); }
+    const specs = this.specs(), warm = TestFor.warm(), list = args.includes('--list');
+    const [k, of] = (part ?? '1/1').split('/').map(Number) as [number, number];
+    const lane = args.includes('--all') ? { run: specs, left: [] }
+      : this.choose(specs, warm, new Set(TestFor.changed('origin/main')), this.budget);
+    const shards = this.dealt(this.dealt(lane.run, warm, of)[k - 1]!, warm, this.processes);
+    if (list) { shards.forEach((x, i) => x.forEach(s => console.log(`${i + 1}\t${warm[s] ?? '?'}\t${s}`))); }
+    if (junit) { mkdirSync(junit, { recursive: true }); }
+    const codes = list ? [] : await Promise.all(shards.map((x, i) => this.one(x, i + 1, junit)));
+    console.log(this.said(lane, warm));
+    return codes.find(c => c !== 0) ?? 0;
+  }
+}
+if (import.meta.main) { process.exit(await SmallLane.main(process.argv.slice(2))); }

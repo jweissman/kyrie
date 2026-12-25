@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import type { ReaderApp } from '../reader-app';
 import type { CreationStep } from '../../../src/creation/creation-flow';
+import { PressGuard } from '../press-guard';
 import { ZxScreen, type ZxMark, type ZxParts } from './zx-screen';
 import type { ZxRow } from './zx-rows';
 import { ZxPages } from './zx-pages';
@@ -19,6 +21,9 @@ import { FigureMark } from '../../../src/presentation/figure-mark';
 export class ZxCreation {
   static View({ app }: { app: ReaderApp }) {
     const at = app.state.creation?.at ?? 'go', step = app.opening.steps().find(x => x.id === at);
+    // Each step a screen of its own, as the painted making has it: a finger's second tap takes a choice as it is let go,
+    // and its click, which comes after, had pressed the row that came under it ("More…", the perks turned unasked).
+    useEffect(() => { PressGuard.changed(); }, [at]);
     return <ZxScreen.View parts={step ? ZxCreation.step(app, step) : ZxCreation.go(app)} />;
   }
   static step(app: ReaderApp, step: CreationStep): ZxParts {

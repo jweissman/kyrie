@@ -31,15 +31,16 @@ export class EncyclopediaData {
       ...s.sections?.length ? { sections: s.sections.map(x => this.section(x)) } : {} };
   }
   private entry(e: Entry): BookEntry {
+    const seen = (e.seen ?? []).map(p => this.plain(p));
     const said = (e.text ?? []).map(p => this.plain(p)), rules = (e.rules ?? []).map(p => this.plain(p));
     const parts = (e.parts ?? []).map(([h, p]) => [h, this.plain(p)] as const);
     const facts = (e.facts ?? []).map(([k, v]) => [k, this.plain(v)] as const);
-    const told = [...said, ...rules, ...parts.map(([, x]) => x), ...facts.map(([, x]) => x)];
+    const told = [...seen, ...said, ...rules, ...parts.map(([, x]) => x), ...facts.map(([, x]) => x)];
     const refs = [...new Set([...e.refs ?? [], ...told.flatMap(x => x.links)])]
       .filter(id => id !== e.id && this.where.has(id)).map(id => HandbookHtml.anchor(id));
     return { id: HandbookHtml.anchor(e.id), title: e.title, ...e.kind ? { kind: e.kind } : {},
       ...e.category ? { category: e.category } : {},
-      ...said.length ? { text: said.map(x => x.text) } : {},
+      ...seen.length ? { seen: seen.map(x => x.text) } : {}, ...said.length ? { text: said.map(x => x.text) } : {},
       ...parts.length ? { parts: parts.map(([h, p]) => [h, p.text] as [string, string]) } : {},
       ...facts.length ? { facts: facts.map(([k, v]) => [k, v.text] as [string, string]) } : {},
       ...rules.length ? { rules: rules.map(x => x.text) } : {},

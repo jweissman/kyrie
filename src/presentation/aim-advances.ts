@@ -1,12 +1,14 @@
 import { Carriers } from './carriers';
 import type { CampaignView } from '../campaign-view';
-import type { Objective, Operator } from 'kyr-lang';
+import { EntityIndex, type Module, type Objective, type Operator } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import { Acts, Processes } from '../process';
 import { Undertakings } from './undertakings';
 import { AimLeads } from './aim-leads';
 import { ChoiceWording } from './choice-wording';
 import { CompanyRecall } from './company-recall';
+import { KnownWays } from './known-ways';
+import { PlayerView } from './player-view';
 
 // Which of the acts offered now advance the aim followed (see Glance): what it waits on, made so or unmade by them.
 export class AimAdvances {
@@ -76,7 +78,7 @@ export class AimAdvances {
     // the aim's step.
     return new Set(rows.filter(r => !r.action.movement && !/^(hold_here|call_on|part_ways|send_off)$/.test(r.action.schema ?? '') && ((r.action.schema === 'buy_item'
       && wanted.has(r.action.bindings?.form ?? '')) || (!/^buy_/.test(r.action.schema ?? '')
-      && (process.advancedBy(r.action)
+      && (process.advancedBy(r.action) || this.takes(campaign, r.action, process.about, actor)
         || (coin && !worn.has(r.action.bindings?.ware ?? '') && this.raises(campaign, r.action, actor)))))).map(r => r.choice.id));
   }
   // The schemas whose rows of could be among of's (OR-5412: what the attention grounds for the aim, not every act):
@@ -84,9 +86,33 @@ export class AimAdvances {
   static schemas(campaign: CampaignView, def = Undertakings.followed(campaign)): Set<string> {
     if (!def) { return new Set(); }
     // Buying, only where of reads it: something someone the aim waits on keeping wants, sold where the company knows.
-    return new Set([...Processes.of(campaign, def).advancesBy,
+    const process = Processes.of(campaign, def), { byId } = EntityIndex.of(campaign.module.entities);
+    return new Set([...process.advancesBy, ...this.taking(campaign.module)
+      .filter(([, to]) => [...process.about].some(id => KnownWays.within(byId, to, id))).map(([act]) => act),
       ...AimLeads.sellers(campaign, def).length ? ['buy_item'] : []]);
   }
+  // Or an act, no way, that takes the company into a place the aim names from out of it: the sergeant asked to let them
+  // up on the leads, where the three they would bury hang. At the foot of his stair, its door locked, the gold had gone
+  // off along the bridge and back (OR-11106). Never one that may fail or hurt: the drain swum past Kell is the
+  // company's own to choose.
+  private static takes(campaign: CampaignView, action: Operator, about: ReadonlySet<string>, actor: string): boolean {
+    if (action.resolve) { return false; }
+    const to = action.success.flatMap(c => (c.kind === 'assert' && c.call.name === 'at' && c.call.args[0] === actor
+      ? [c.call.args[1]!] : []));
+    if (!to.length) { return false; }
+    const { byId } = EntityIndex.of(campaign.module.entities), here = PlayerView.observe(campaign).location?.id ?? '';
+    const into = [...about].filter(id => !KnownWays.within(byId, here, id));
+    return to.some(place => into.some(id => KnownWays.within(byId, place, id)));
+  }
+  // The module's acts, no ways, that take whoever does them to one place its author names, each with that place.
+  private static taking(module: Module): readonly [string, string][] {
+    const kept = this.takers.get(module) ?? module.actions.filter(a => !a.movement).flatMap(a => a.success
+      .flatMap((c): [string, string][] => (c.kind === 'assert' && c.call.name === 'at' && c.call.args[0] === 'actor'
+        ? [[a.id, c.call.args[1]!]] : [])));
+    this.takers.set(module, kept);
+    return kept;
+  }
+  private static readonly takers = new WeakMap<object, readonly [string, string][]>();
   // Coin raised for the aim: a sale only of what is worth the selling, as the debt's own Kyr says it (worthSelling:
   // worth five coin or more), else an act that pays. The reference town's debtor had been led to sell the torch, the
   // pole and the candle for a coin each, then to buy a torch for the dark and sell it again, sixteen times, and had

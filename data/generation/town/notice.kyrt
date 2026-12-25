@@ -110,11 +110,11 @@
 --- bounty
   // The standing bounty: every band of the deep put down or driven off is tallied, by its depth; the Company's wardens paid double.
   // Asked when nothing is chalked, the keeper says so: the board is never empty.
-  Topic {t}_bounty_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and not lowly(actor) {
+  Topic {t}_bounty_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) {!open}and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and not lowly(actor) {
     Says "'Nothing chalked. {coup} pays for every band put down in {site}. {bounty}.'".
   }
   // A commoner is told the bounty is not theirs: the board's heroic work asks a hero.
-  Topic {t}_lowly_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and lowly(actor) {
+  Topic {t}_lowly_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) {!open}and not ({t}_posted(?j) and not {t}_taken(?j)) and not {t}_co_shirked(actor) and lowly(actor) {
     Says "'Nothing chalked that a hireling may take,' says {{keeper}}.".
   }
   Topic {t}_shirked_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_co_shirked(actor) {
@@ -129,17 +129,21 @@
 --- job
   Entity {j}: fact "{fact}".
   Initially Set jobTier({j}) to {tier}.
-  Topic {j}_closed with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and not {t}_ranked(actor, {j}) and not {t}_co_shirked(actor) {
-    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
-  }
-  Topic {j}_unfit with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_ranked(actor, {j}) and not {t}_fits(actor, {j}) and not {t}_co_shirked(actor) {
-    Says "{unfit}".
-  }
     Objective {j}_aim when {t}_taken({j}) and not {t}_done({j}) toward {room} "{aim}".
   Objective {j}_owed when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) toward {keeper} "{owed}".
   Topic {j}_claim with {keeper} "{told}" when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) once {
     Says "{paid}".
     On discuss { Increase quantity(actor, gold) by {pay}. Assert {t}_paid({j}). Retract knows(actor, {j}). Increase deedsFor(actor, {t}_co) by 1. Increase standingWith({keeper}, actor) by 1.{!spent} }
+  }
+--- closed
+  // Said of a job that asks a rank alone: the first three are open to anyone.
+  Topic {j}_closed with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and not {t}_ranked(actor, {j}) and not {t}_co_shirked(actor) {
+    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
+  }
+--- unfit
+  // And of one that asks a station (heroic, menial).
+  Topic {j}_unfit with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_ranked(actor, {j}) and not {t}_fits(actor, {j}) and not {t}_co_shirked(actor) {
+    Says "{unfit}".
   }
 --- offer
   Topic {j}_{ending} with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_may(actor, {j}) and not {t}_co_shirked(actor) {!status}once {
@@ -155,8 +159,6 @@
   Objective {j}_work_aim when {t}_heard(party) and {t}_posted({j}) and not {t}_taken({j}) and {t}_may(party, {j}) and not {t}_co_shirked(party) toward {keeper} "Ask {{keeper}} what work is chalked on the board.".
 --- lead
   // What the job is leads where it is: told it, the company knows where to go, and the talk leads with the asking.
-  // Written where the board is the town's only work (the reference game's); where the troubles' notice is nailed up,
-  // its jobs lead the talk, and the board's work stays a question further on.
   Initially Assert leadsTo({j}, {room}).
 --- heroic
   Initially Assert {t}_heroic({j}).
@@ -164,6 +166,15 @@
   Initially Assert {t}_menial({j}).
 --- first
   Initially Assert {t}_posted({j}).
+--- sealed
+  // Where the way down is still to be found (behind the keeper of the vault under the town), nothing is chalked until
+  // the company has stood on the ledge at its foot ({ledge}): the first job had sent a new company to a room past a
+  // flag nobody in the town believes in, and its aim said for fifty moves that the way was not known (OR-11106).
+  // Asked before then, the keeper says so, and where there is other work.
+  Rule {j}_post when been(party, {ledge}) and not {t}_posted({j}) { Assert {t}_posted({j}). }
+  Topic {t}_sealed_ask with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and not been(actor, {ledge}) and not {t}_co_shirked(actor) once {
+    Says "'None. The way down into {site} is lost,' says {{keeper}}. 'There's other work on the well-post.'".
+  }
 --- next
   Rule {j}_post when {t}_paid({prev}) and not {t}_posted({j}) { Assert {t}_posted({j}). }
 // The kinds of job, each done by what the world records: a lamp lit, a mark chalked, a band dead, a thing found.

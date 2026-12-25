@@ -29,8 +29,8 @@ describe('the encyclopedia in the one register', () => {
     const coloured = rules.flatMap(([sel, body]) => [...body.matchAll(/(?:^|[;\s])color:\s*([^;}]+)/g)]
       .map(m => [sel, m[1]!.trim()] as const));
     const inks = new Set(['var(--ink)', 'var(--dim)', 'var(--faint)', 'inherit']);
-    const rubricated = new RegExp(['h1', 'h2', '\\.over, \\.label',
-      '\\.entry \\.text:first-of-type::first-letter, \\.chapter-head :is\\(h1, \\.opening\\) \\+ \\.lede::first-letter',
+    const rubricated = new RegExp(['h1', 'h2', '\\.over', '\\.label',
+      '\\.chapter-head :is\\(h1, \\.opening\\) \\+ \\.lede::first-letter',
       // A calling's feats under their rubricated head (the owner's OSR manual, 10 December).
       '\\.calling-page \\.feats-head'].map(x => `^${x}$`)
       .join('|'));
@@ -66,9 +66,9 @@ describe('the encyclopedia in the one register', () => {
     const chapter = { id: 'creatures', title: 'Creatures', lede: [], sections };
     const book = { chapters: [chapter], where: () => new Map() };
     const html = new EncyclopediaHtml(book as unknown as Encyclopedia).chapter(chapter as never);
-    expect(html).toMatch(/<div class="spread runs"><article class="item entry creature-entry" id="species-long">/);
-    expect(html).toMatch(/<div class="spread"><article class="item entry creature-entry" id="species-short1">/);
-    expect(html).toMatch(/<div class="spread"><article class="item entry creature-entry" id="species-short3">/);
+    expect(html).toMatch(/<div class="spread runs"><article class="item entry" id="species-long">/);
+    expect(html).toMatch(/<div class="spread"><article class="item entry" id="species-short1">/);
+    expect(html).toMatch(/<div class="spread"><article class="item entry" id="species-short3">/);
     expect(EncyclopediaHtml.css).toContain('.entries .spread.runs > .entry { break-inside: auto; }');
   });
   it('lays its head and its pages on the one paper, the plates\' keys before them', () => {

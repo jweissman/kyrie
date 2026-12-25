@@ -178,9 +178,17 @@ Feature: Architecture and layers
       importing only from those beneath it. An import lint with today's violations counted as a baseline and no new
       one allowed; each fixed a maturity step with its reason (first: CreationFlow out of web/engine into the player
       layer, src/cli importing it from there; the setting's months and signs given as data)
-    Status: open (20 Nov)
-    How: the ratchet built (19 Nov): scripts/layers.ts places every file of src and web/engine on its unit (Kyr the
-      language, the runtime, the generic player, the setting; the clients over them) and lists every import that goes
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: gain no import that goes the wrong way
+    Status: closed (24 Dec, triage-1224): scripts/layers.ts places every file of packages/kyr-lang/src, src and
+      web/engine on its unit and counts 0 imports that go the wrong way, of the 257 first counted; the spec fails on a
+      new one, and holds each unit to those beneath it. The first steps named are in: CreationFlow is the player's
+      (src/creation/creation-flow.ts), and the setting's months and signs are given as data
+      (test/small/setting-installed, test/small/sky-given) · before: open (20 Nov)
+    How: as it stood on 20 November: the ratchet built (19 Nov): scripts/layers.ts places every file of src and
+      web/engine on its unit (Kyr the language, the runtime, the generic player, the setting; the clients over them) and
+      lists every import that goes
       the wrong way, now an import made only for what loading it does too;
       doc/architecture/mission-22/layers-baseline.json keeps them, and test/small/layers fails on a new one or on one
       gone the baseline still lists. Fixed: Words, the player's own wording, out of web/reader into src/presentation
@@ -357,7 +365,15 @@ Feature: Architecture and layers
       ringleader, a victim, a witness) filled by whoever the world has, as Deem's placements would fill them (the
       owner's abstraction tower, 25 November) | The lead, from the owner's question of 27 November (what keeps Kyr
       from describing more abilities)
-    Status: open (27 Nov)
+    Spec: test/small/found-roles.test.ts
+    In: a story whose role is found as it comes in
+    Test: is about whoever its condition finds, named on the page and in its acts
+    Status: closed (24 Dec, triage-1224): a situation of the library takes roles, declared in its manifest and bound
+      where it is staged (`Stage … of <situation> at <place> when … { loser bound to ?who. }`): to a name, to a
+      condition, or to whoever the condition finds as it comes in, chosen among them by the world's seed and kept in a
+      save (OR-10640; test/small/found-roles). A role bound to a name, a condition or the situation's own default is
+      held by test/small/staged-roles (OR-10450). The best stories told over again as such situations is OR-11104
+      (DR-396), open · before: open (27 Nov)
     When: M22-beta, Instruments
 
   @OR-1336 @P2 @direction

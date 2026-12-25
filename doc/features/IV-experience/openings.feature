@@ -88,7 +88,13 @@ Feature: Openings
   @OPR-06 @P2 @requirement
   Scenario: Names of the opening from mixed tongues
     Wanted: Names of the opening from mixed tongues
-    Status: open, a decision for the owner
+    Spec: test/place-names.test.ts
+    In: the first country and its first town are named in Common
+    Test: over a pool of worlds, of every folk
+    Status: closed (24 Dec, triage-1224): the rule decided with T24-20 is built. A maker's work is called first by its
+      name in Common, its old name told only at the place it is learned (src/world/old-places.ts; test/old-names, over
+      ten countries, a case for each seed), and a human country's own name is Common (T24-26, closed on
+      test/place-names) · before: open, a decision for the owner, decided by the lead on 14 Nov
     How: finding, not changed**: towns are Common (dwarvish in a dwarf country: right); countries are Old English
       (Merscfaenn, Faennmeós, Muntecg) over Common towns; the makers' works are pseudo-Latin compounds (Dolorechies,
       Umidusspira, Tenebraetumulo, Nocscustod) and reach the first fifteen minutes as places to set out for
@@ -1035,7 +1041,14 @@ Feature: Openings
   @OR-8533 @P2 @requirement
   Scenario: Who stays with the company after the pit stays for a reason
     Wanted: Freed, the other prisoners stay with the company for no reason the story gives (Wenna "to watch that face"). Acceptance: each who stays says why, by what the life did and where the story goes next (the road Morrow's riders took); one with no reason stays home | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/mill-stays.test.ts
+    In: who stays with the company once the mill is won
+    Test: has Wenna say the road the riders took as her reason, and Aled stay by his mill
+    Status: closed (24 Dec, triage-1224): Morrow beaten and his riders gone over the ford, Wenna gives her reason at
+      the release, pointing forward ("They rode for {town}. I'm coming.", data/openings/oubliette/opening.scene), and
+      goes on with the company; Aled, with no such reason, cuts the noose down and stays by his mill, of the company
+      no longer. "To watch that face" is in the tree nowhere. Wenna and Aled are the two the opening frees
+      · before: open (13 Dec)
     How: Wenna's line at the release given her own reason, pointing forward; Aled at his mill as now
     When: M22-beta, Game
 

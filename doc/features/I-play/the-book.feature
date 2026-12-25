@@ -68,6 +68,12 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
       do)
 
+  Scenario: names the spell prepared in each slot beside its circle
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: names the spell prepared in each slot beside its circle
+    Sources: OR-6194
+
   Scenario: draws a cell for every slot the catalog wears a thing in, in the body's order, a ring to each hand
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
@@ -146,6 +152,61 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Spec: test/small/encyclopedia-reading.test.ts
     In: the book apart's links
     Test: asks every entry it links to (?entry=) of a page that reads it as an entry
+
+  @OR-11470 @P1 @requirement
+  Scenario: Every entry of the books is set by one anatomy
+    Wanted: "No common structure to an entry (sometimes the stat box is above the text, sometimes below …) maybe true
+      'descriptive' text belongs in italics, ie something you'd actually hear at a tabletop, whereas sociology and
+      mechanics are always plain, unless reference a spell eg _dimension door_" | the owner, 25 December
+      (asks/2026-12-25-encyclopedia-anatomy.md)
+    Spec: test/small/book-anatomy.test.ts
+    In: the books set every entry by one anatomy
+    Test: sets the parts of every entry in the one order, none out of its place
+    Status: closed (25 Dec, encyclopedia-1225): every entry is set by EncyclopediaEntry in one order (name, kind, the
+      seen line in italics, plate, figures in the one stat block, account, rules, cross-references), a creature, a
+      spell, a ring and a god alike; italics for the seen line and a spell's name in running words alone; labels in
+      the book face; each read part held to 66 characters. Looked at page by page at 1280 and 390 (DR-019)
+    When: M22-beta, Game
+
+  @OR-11471 @P1 @requirement
+  Scenario: The books are a stage of the pipeline
+    Wanted: "If it's present in the system it's present there; and if an attribute of an entity makes a difference in
+      the engine, it makes a difference (is presented) in the encyclopedia"; and its other side, "being pulled forward
+      in the game, encountered in a life and making a real difference to some outcome. It would be nice if we could
+      say that for most gear and most spells". A census counts each attribute the engine reads that no entry shows,
+      and each entry never met in a life, under a ratchet that only falls | the owner, 25 December
+      (asks/2026-12-25-encyclopedia-anatomy.md)
+    When: M22-beta, Instruments
+
+  @OR-11472 @P2 @requirement
+  Scenario: Thin figures and accounts are filled
+    Wanted: "Identify impoverished stat blocks and descriptions, like those for the deities, and try to systematically
+      improve them": a god's block says more than each domain's alignment; a seen line says a sight or a sound, never
+      a mechanic ("A powerful ring that provides significant protection to the wearer") | the owner, 25 December
+      (asks/2026-12-25-encyclopedia-anatomy.md)
+    When: M22-beta, World
+
+  @OR-11473 @P2 @defect
+  Scenario: No entry says a non-fact, or a word with no referent
+    Wanted: "Removing extraneous information or nonsense -- every profession says 'Coin: not decided by profession' or
+      something similar; and there's similar strange prose throughout really but especially in classes ('They fear the
+      large ones' for the mage description but completely unclear what the referent is!)" | the owner, 25 December
+      (asks/2026-12-25-encyclopedia-anatomy.md)
+    When: M22-beta, World
+
+  @OR-11474 @P3 @requirement
+  Scenario: The frame's book sets the seen line apart
+    Wanted: The book in the frame sets an entry's seen line apart from its account, as the book apart does in italics:
+      today the frame's leaf runs the two together as paragraphs (BookEntries.leafOf) | a cloud builder, 25 December
+      (asks/2026-12-25-encyclopedia-anatomy.md)
+    When: M22-beta, Game
+
+  @OR-11475 @P2 @requirement
+  Scenario: A cycle and a tradition are shown as tables of their own
+    Wanted: "Showcasing some of your new content more effectively": a cycle (the staves, the rings, a spell for each
+      school) is one table across its members, and a tradition is a ladder from its first spell to its capstone, each
+      cell a link to its entry | the owner, 25 December (asks/2026-12-25-encyclopedia-anatomy.md)
+    When: M22-beta, World
 
   @OR-9990 @P2 @requirement
   Scenario: A wikilink hovered shows its entry in a small modal

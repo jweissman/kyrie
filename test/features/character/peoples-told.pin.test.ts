@@ -22,7 +22,8 @@ const counted = new RegExp('\\b(few|fewer|dozen|hundreds?|thousand|twenty|thirty
 describe('Character › Each people told by where it lives, how it lives, and a life begun as one', () => {
   it('tells every people as one account, where it lives and how many among it, never under heads', () => {
     for (const e of peoples) {
-      const account = (e.text ?? []).slice(1);
+      // What is seen of it (Entry.seen) first; its account is its text.
+      const account = e.text ?? [];
       // What more its records tell stands after it under its own heads (OR-9721), never splitting it.
       expect([e.id, account.length >= 2, counted.test(account.join(' ')), (e.parts ?? []).every(([h]) => heads.has(h))])
         .toEqual([e.id, true, true, true]);
@@ -32,7 +33,7 @@ describe('Character › Each people told by where it lives, how it lives, and a 
   });
   it('says it tersely, in plain words', () => {
     for (const e of peoples) {
-      for (const words of (e.text ?? []).slice(1)) {
+      for (const words of e.text ?? []) {
         const sentences = words.split(/(?<=[.!?])\s+/);
         expect([e.id, sentences.length <= 6 && words.length <= 700]).toEqual([e.id, true]);
         expect([e.id, /\bsome(one|thing|body)\b|, and [^,.;]+, and /i.test(words)]).toEqual([e.id, false]);

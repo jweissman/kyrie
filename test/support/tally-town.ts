@@ -33,8 +33,8 @@ export class TallyTown {
   // fragment: in the workings beyond, or come in (to the far room).
   static readonly comers = { id: 'oak_ud_one_newcomers', name: 'the gnolls', room: 'oak_ud_one_beyond', level: 0,
     rank: 12, beyond: true as const };
-  static town(key: string, second = false, veteran = false): Town {
-    return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
+  static town(key: string, second = false, veteran = false, wooded = true): Town {
+    return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded, keeper: 'oak_innkeeper',
       keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',
       merchantName: 'Levan', ledge: 'oak_ud', layout: second ? this.stairs : this.layout,
       bands: second ? [...this.bands, this.comers] : this.bands,
@@ -93,6 +93,12 @@ export class TallyTown {
       ...TownTally.lines(this.town(key, !!second, second === 'veteran')),
       ...extra, 'Company party "You" of 1 at oak_taproom.', `Initially Set quantity(party, gold) to ${coin}.`, 'Goal false.',
     ].join('\n');
+  }
+  // The town whose deep lies under it, its way down still to be found: the same board, chalked once that is.
+  static sealed(): Promise<Tiny> {
+    const [open, shut] = [true, false].map(wooded => TownTally.lines(this.town(this.quiet, false, false, wooded)).join('\n'));
+    return Tiny.start(this.kyr().replace(open!, () => shut!), { horizon: this.horizon, seed: 'tally',
+      party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', gear: ['torch'] } as never] });
   }
   static async start(key?: string, coin?: number, extra?: string[], second: boolean | 'comers' = false):
     Promise<Tiny> {

@@ -145,15 +145,26 @@
 /* The mark's tap is not the row's press: the row is not drawn pressed under it. */
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more:active):not([data-taken]) {
   background-color: transparent; }
-/* The reserved line under the rows (the Spectrum's lesson, OR-2557): one height, two lines of the aside's type, held
-   whether or not a look is open, so that nothing moves when one is. Empty it draws nothing; a look a finger opened
-   stands on the rows' own glass, never bare on the painting (OR-11251), cut at two lines, never grown. */
-:root .look-line { list-style: none; box-sizing: border-box; height: calc(2.8em + 16px); margin: 2px 0 0; padding: 0;
-  overflow: hidden; font: var(--t-aside); line-height: 1.4; }
-:root .look-line > .second-look { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; padding: 6px 12px;
-  border-radius: 6px; background: rgba(12, 13, 17, .84); font: inherit; line-height: inherit; color: var(--ivory); }
+/* The reserved line under the rows (the Spectrum's lesson, OR-2557): one height, two lines of the aside's type or what
+   the page's rows cost and risk takes at its tallest (each laid unseen in its one cell, no text of the page's: SaidRoom,
+   OR-11206), held whether or not a look is open, so that nothing moves when one is. Empty it draws nothing; a look a
+   finger opened stands on the rows' own glass, never bare on the painting (OR-11251), cut at the last whole line. The
+   room is there wherever a finger can be used at all, not from the last input (:root[data-touch]): a mouse and then a
+   finger had moved the page under the finger, whose press was lost. */
+:root .look-line { list-style: none; box-sizing: border-box; position: relative; display: grid;
+  min-height: calc(2.8em + 16px); margin: 2px 0 0; padding: 8px 0; overflow: hidden; font: var(--t-aside);
+  line-height: 1.4; }
+:root .look-line > .look-room { display: none; }
+@media (any-pointer: coarse) {
+  :root .look-line > .look-room { display: block; grid-area: 1 / 1; min-width: 0; padding: 0 12px; visibility: hidden;
+    font: inherit; line-height: inherit; }
+}
+:root .look-line > .look-room::before { content: attr(data-said); }
+:root .look-line > .second-look { position: absolute; top: 0; left: 0; max-width: 100%; box-sizing: border-box; margin: 0;
+  padding: 6px 12px; border-radius: 6px; background: rgba(12, 13, 17, .84); font: inherit; line-height: inherit;
+  color: var(--ivory); }
 :root .look-line > .second-look > p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2; overflow: hidden; text-wrap: pretty; }
+  -webkit-line-clamp: var(--said-lines, 2); overflow: hidden; }
 /* Taking one's leave, quieter than what can be said. */
 :root .talk .dialogue .leave .choice-row.choice-row { color: var(--dim); }
 :root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }

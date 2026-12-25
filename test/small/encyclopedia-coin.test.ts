@@ -12,6 +12,9 @@ describe('the encyclopedia on coin', () => {
       .map(e => [e.id, e.facts!.map(([k]) => k)] as const);
     expect(facts.length).toBeGreaterThan(5);
     expect(facts.filter(([, k]) => k.includes('Gold')).map(([id]) => id)).toEqual([]);
+    // Nor a line that says it brings none (the owner, 25 December: "every profession says 'Coin: not decided by
+    // profession' or something similar"; OR-11473): a figure every calling shares, and a non-fact, is not a figure.
+    expect(facts.filter(([, k]) => k.includes('Coin')).map(([id]) => id)).toEqual([]);
   });
   it('says each trade\'s coin as the purse is paid it', () => {
     const coin = new Map(Creation.catalog().backgrounds.map(b => [`background:${b.id}`, String(b.coin)]));
