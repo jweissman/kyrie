@@ -1,8 +1,7 @@
 import { FeedbackResources } from './feedback-resources';
-import { FightEnd } from '../fight-end';
 import { LineMoments, type SightPart } from './line-moments'; import { FeedbackSights } from './feedback-sights';
 import { CharacterFacts } from '../rules/character-facts';
-import { Narration, type Tidied } from './narration';
+import { Narration, type Tidied } from './narration'; import { FightFates } from './fight-fates';
 import { Conditions } from '../ports/conditions';
 import { Undertakings } from './undertakings';
 import { Sentences } from './sentences';
@@ -60,7 +59,8 @@ export interface ActionFeedback {
   paid?: string[];
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
   // in it (LineMoments: down).
-  ended?: boolean; downed?: string[];
+  // fates: what became of each of the company in it (FightFates.left): told, with its end; after, on the page after.
+  ended?: boolean; downed?: string[]; fates?: { told?: string; after?: string };
   // Of a command of several fights (OR-8700), which the result ends: the last, its end's place among the command's
   // ends (Typed: bout), so that it is said once with that fight's own end and not taken for another's (OR-8701).
   bout?: number;
@@ -365,28 +365,10 @@ export class ActionFeedbackView {
       .map(e => CombatPresenter.format(e, names)).filter(Boolean);
     return lapsed.length ? { lapsed } : {};
   }
-  // Who in the company a fight left down, by name.
-  static downed(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): { downed?: string[] } {
-    if (!event.combat.some(e => e.type === 'end')) { return {}; }
-    const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
-    return fallen.length ? { downed: fallen.map(p => LineMoments.fell(after, p)) } : {};
-  }
   // Of several fights in one command, the last's place among its ends (see bout).
   private static bout(event: CampaignEvent): { bout?: number } {
     const ends = event.combat.filter(e => e.type === 'end').length;
     return ends > 1 ? { bout: ends - 1 } : {};
-  }
-  // How a fight ended, and who in the company fell in it: of several in one command, the last (OR-8701: a first fight
-  // won had said so of a command whose next was lost).
-  private static ended(event: CampaignEvent, before: PlayerSnapshot, after: PlayerSnapshot): string | undefined {
-    const ended = event.combat.findLast(e => e.type === 'end');
-    if (ended?.type !== 'end') { return undefined; }
-    const fallen = after.party.filter(p => p.hp === 0 && before.party.some(b => b.id === p.id && b.hp > 0));
-    return `${ended.outcome === 'fighters' ? FightEnd.won(ended) : ended.outcome === 'escaped' ? ended.fled?.team === 'goblins'
-      ? 'Your opponent flees, and the ground is yours.' : 'You are clear of the fight.'
-      : ended.outcome === 'goblins' ? ended.reason === 'yielded' ? 'You are beaten, and yield.' : 'The fight is lost.'
-        : 'The fight ends with neither side the better.'}`
-      + `${fallen.length ? ` ${Narration.downed(fallen.map(p => LineMoments.fell(after, p)))}` : ''}`;
   }
   // What was learned from words said in the moment (a rule that says and teaches): those words stand for it, and the
   // fact's own text is the journal's (the page read the fact before the rule's words: the register's NAR-10).
@@ -446,7 +428,7 @@ export class ActionFeedbackView {
     const old = new Set(before.choices.map(c => c.id)), now = new Set(after.choices.map(c => c.id));
     const arose = ActionFeedbackView.aims(before, after, ActionFeedbackView.errands(campaign, before, after));
     const { aims, offered, offeredIds, amended } = arose, taken = this.begun(campaign, before, arose.taken);
-    const battleResult = ActionFeedbackView.ended(event, before, after);
+    const battleResult = FightFates.ended(event.combat, before, after);
     // A try or a search that turns up nothing says so, rather than leaving the player to wonder.
     const quiet = ActionFeedbackView.probes.includes(action.schema ?? '') && action.schema !== 'search' && !learned.length && !changed.length
       && !combat.length && !RuleWords.said(event).length;
@@ -476,7 +458,8 @@ export class ActionFeedbackView {
       ...this.ran(event, names), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
       ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
-      ...!response && battleResult ? { ended: true, ...this.downed(event, before, after), ...this.bout(event) } : {},
+      ...!response && battleResult ? { ended: true, ...FightFates.downed(event.combat, before, after),
+        ...this.bout(event) } : {}, ...FightFates.told(event.combat, after),
       ...aims.length ? { aims } : {}, ...offered.length ? { offered, offeredIds } : {},
       ...amended.length ? { amended } : {}, ...taken.length ? { taken } : {}, ...this.borne(campaign, before, after),
       // Not the world's words held back as told lately (see RuleWords).

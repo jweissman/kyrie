@@ -31,7 +31,7 @@ import type { CombatantRow, CombatScreen } from '../presentation/screen-types';
 import { PresentationResources, type Face } from '../ports/presentation-resources';
 import { FightChange } from '../fight-change';
 import { FightRecord } from './fight-record';
-import { FightThreshold } from '../presentation/fight-threshold';
+import { FightThreshold } from '../presentation/fight-threshold'; import { FightFates } from '../presentation/fight-fates';
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
@@ -181,7 +181,8 @@ export class CombatModel {
     }
     // Each fight's told apart: two in one command had been told by the first's end alone, and their gains joined as one
     // ("Tam, Wenna Hale, Tam and Wenna Hale each gain 165 experience", OR-10309).
-    const after = fights.flatMap(lines => [...new Set(Narration.tidy(lines))]);
+    const fates = FightFates.left(told, FightFates.of(state)).told;
+    const after = [...fights.flatMap(lines => [...new Set(Narration.tidy(lines))]), ...fates ? [fates] : []];
     const built = this.build(battle, called, faces, { said });
     // What it cost is what the command's fights cost (told: each fight's record, the one fought last among them), as
     // it ends (impatient-presser-v3-3, P100-P106: Wenna's second wind against the slump, 7 to 13, said "unhurt" at the
