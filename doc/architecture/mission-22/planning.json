@@ -435,8 +435,6 @@
    "OR-10378",
    "OR-10391",
    "OR-10913",
-   "OR-11125",
-   "OR-11256",
    "OR-11280"
   ],
   "outside": {
@@ -530,11 +528,6 @@
   },
   "blockers": [
    {
-    "id": "OR-11125",
-    "owner": "The lead",
-    "accept": "what is put into a thing or taken out of it is no step of an aim that waits on what lies hidden, and talirawe's bard goes on from the shaft head"
-   },
-   {
     "id": "OR-11106",
     "owner": "The lead, with the helper on fights",
     "accept": "on every life of the led readings the page that says where help or a bed is also leads there, or says what stands in the way and offers a step that can be taken: s8's weary company and s22's warrior go on past a hundred moves"
@@ -543,11 +536,6 @@
     "id": "OR-11198",
     "owner": "The helper on the first hour as heard",
     "accept": "the first hour's lines read aloud in order name whoever they speak of, and say what is wanted, before they lean on it"
-   },
-   {
-    "id": "OR-11256",
-    "owner": "The lead",
-    "accept": "an act that undoes what an incident waits on is told apart from one that serves it, by the way it changes the fact, under a condition too"
    },
    {
     "id": "OR-11280",

@@ -1,4 +1,4 @@
-import { type Call, type Module, type Operator, type Predicate, ModuleWriter } from 'kyr-lang';
+import { type Module, type Operator, type Predicate, type Wanted, ModuleWriter } from 'kyr-lang';
 import { ContestedOpening } from './contested-opening';
 import { ProcessActs } from './process-acts';
 import { ProcessMemo } from './process-memo';
@@ -8,7 +8,7 @@ import type { ProcessSource } from './process-view';
 
 // A core of a situation that may be resolved one way or another, as its author writes it ("resolved when it is named
 // or it is buried"), each of which some act brings about: the record, the core, and the facts that would resolve it.
-interface Forked { record: string; core: Predicate; ends: Call[] }
+interface Forked { record: string; core: Predicate; ends: Wanted[] }
 
 // The ends a situation may come to (OR-11112). Which of them it comes to is for the player to say: an act that brings
 // one about is an end, and never only the next step of an aim.
@@ -21,7 +21,7 @@ export class ProcessEnds {
     return ends.length > 0 && !action.movement && ProcessActs.advance(at.world, ends, action);
   }
   // None while a contested opening holds, whose own drama leads.
-  private static open(at: ProcessSource): readonly Call[] {
+  private static open(at: ProcessSource): readonly Wanted[] {
     return ProcessMemo.once(at, 'ends', () => {
       const forked = this.forked(at.module);
       if (!forked.length || ContestedOpening.holds(at)) { return []; }
@@ -34,7 +34,7 @@ export class ProcessEnds {
     return ProcessMemo.of(module, 'forked', () => (module.semantic ?? []).flatMap(r => r.input.kind !== 'situation' ? []
       : r.input.spec.incidents.flatMap((i, n) => {
         const core = r.requires[n]!, ways = !i.core ? [] : this.ways(module, core)
-          .map(w => ProcessNeeds.atoms(w).filter(c => !this.been.includes(c.name)))
+          .map(w => ProcessNeeds.atoms(w).filter(c => !this.been.includes(c.name)).map(c => ({ ...c, way: 'up' as const })))
           .filter(calls => ProcessActs.schemas(module, calls, false).size > 0);
         return ways.length > 1 ? [{ record: r.id, core, ends: ways.flat() }] : [];
       })));

@@ -34,6 +34,7 @@ export { KeyedReads, type Keyed } from './keyed-reads';
 export { KeptReading, type Kept } from './kept-reading';
 export { Makings } from './makings';
 export { WorldMade } from './world-made';
+export { Bearing, type Wanted, type Moved, type Way } from './bearing';
 export { Milestones, type MilestoneSpec } from './milestones';
 export type { AdventureSpec, Bound, SpecClaim, SpecMember, SpecOpening, SpecStep } from './adventure-specs';
 export type { Anchor, Aspect, CompanyDeclaration, Instance, LandChart, Module, Objective, Observation, ObservationView,

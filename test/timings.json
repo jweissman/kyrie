@@ -2804,6 +2804,7 @@
     "test/small/spectrum-said.test.ts": 1149,
     "test/small/press-twice.test.ts": 1167,
     "test/small/pools-seen.test.ts": 3500,
-    "test/small/heard-lint.test.ts": 1200
+    "test/small/heard-lint.test.ts": 1200,
+    "test/small/way-wanted.test.ts": 900
   }
 }

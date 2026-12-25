@@ -1,4 +1,4 @@
-import { type Call, type Objective, EntityIndex, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Wanted, type Way, EntityIndex, ModuleWriter } from 'kyr-lang';
 import { ProcessActs } from './process-acts';
 import { ProcessBars } from './process-bars';
 import { ProcessDays } from './process-days';
@@ -11,24 +11,25 @@ import type { ProcessBar, ProcessDue, ProcessSource, ProcessSupply, ProcessWaits
 // What a process waits on as one world stands, each part worked out once for that world as it is first asked, and what
 // it read noted again wherever it is used again (WorldMemo).
 export class ProcessWaiting implements ProcessWaits {
-  constructor(private readonly at: ProcessSource, private readonly of: Objective) {}
+  // way: which way its condition goes as it is met (ProcessNeeds.of).
+  constructor(private readonly at: ProcessSource, private readonly of: Objective, private readonly way: Way) {}
   // Read as first asked, never as the process is made: every aim held is, only to be asked whether it is open.
-  private get needs(): Waited { return ProcessNeeds.of(this.at.module, this.of.id, this.of.when); }
+  private get needs(): Waited { return ProcessNeeds.of(this.at.module, this.of.id, this.of.when, this.way); }
   private get player(): string { return this.at.playerActor ?? 'party'; }
   private once<T>(part: string, read: () => T): T {
     return ProcessMemo.once(this.at, `${this.of.id}|${this.player}|${part}`, read);
   }
-  get calls(): readonly Call[] { return this.needs.calls; }
+  get calls(): readonly Wanted[] { return this.needs.calls; }
   // Those, with where the things among them lie hidden, and what would bring its facts about: what an act is held
   // against (ProcessActs).
-  get wanted(): readonly Call[] {
+  get wanted(): readonly Wanted[] {
     return this.once('wanted', () => [...this.calls, ...this.hidden(), ...this.shown()]);
   }
   get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
   // A thing it waits on that is hidden until something is found is first searched for where it is found: the
   // dead man's box, under the stone at the keep's door, had left the gold to go on into the keep and be lost there
   // (round 9, P).
-  private hidden(): Call[] {
+  private hidden(): Wanted[] {
     const { world: w, module } = this.at;
     const things = this.calls.filter(c => c.name === 'carries' && !c.args.at(-1)!.startsWith('?'))
       .map(c => c.args.at(-1)!);
@@ -36,16 +37,17 @@ export class ProcessWaiting implements ProcessWaits {
       .filter(f => !w.test(ModuleWriter.call('knows', 'party', f)));
     return (facts.length ? module.observations ?? [] : [])
       .filter(o => o.teaches && facts.includes(o.teaches) && o.place)
-      .map(o => ModuleWriter.call('searched', '?g', o.place!));
+      .map(o => ({ ...ModuleWriter.call('searched', '?g', o.place!), way: 'up' as const }));
   }
   // A fact it waits on that is learned by seeing something come about (the marks on Neblalac's pillar read, and
   // so the Water-Wardens' history known: an observation whose condition is the pillar's state) is waited on through
   // what brings that about: reading the marks had been left unmarked, and the gold gone on to an empty sluice-niche
   // (round 11, T).
-  private shown(): Call[] {
+  private shown(): Wanted[] {
     const { world: w, module } = this.at, facts = this.unknown('party');
     return (facts.length ? module.observations ?? [] : []).filter(o => o.teaches && facts.includes(o.teaches) && o.when)
-      .flatMap(o => ProcessNeeds.atoms(o.when!)).filter(c => c.name !== 'knows' && !w.test(c));
+      .flatMap(o => ProcessNeeds.atoms(o.when!)).filter(c => c.name !== 'knows' && !w.test(c))
+      .map(c => ({ ...c, way: 'up' as const }));
   }
   private unknown(who: string): string[] {
     return this.calls.filter(c => c.name === 'knows' && !c.args.at(-1)!.startsWith('?')).map(c => c.args.at(-1)!)
@@ -89,7 +91,7 @@ export class ProcessWaiting implements ProcessWaits {
   // For each call it waits on a rule or an act away: what of its own that would bring about. Done already, it
   // is no step: the workings found by the pit, the rooms that would have found them too (the cellar, the crypt) had
   // drawn the gold down into dens, from the way back up to the green the aim names.
-  private done(c: Call): boolean {
+  private done(c: Wanted): boolean {
     const brought = this.needs.toward.get(c);
     return !!brought?.length && brought.every(x => ProcessActs.held(this.at.world, x));
   }
