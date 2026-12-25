@@ -216,7 +216,9 @@
     Result "The fuse comes out a finger's breadth at a time, and nothing happens.".
     Otherwise "The fuse catches, and {the} goes off.".
   }
-  Action {id}_fire(actor: group) "Set {the} off from outside the room" {
+  // Its safety said in what its row has room for (OR-11569: "Set the blasting charge off", the rest cut).
+  Action {id}_fire(actor: group) "Pelt {the} from afar" {
+    Description "Stones thrown from outside the room set it off, and hurt no one.".
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
     Time 1.
     On success { Assert state({id}, gone_off). }

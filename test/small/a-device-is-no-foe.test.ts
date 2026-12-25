@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import type { DeepPurpose } from '../../src/world/deep/deep-purposes';
+import { RowDepth } from '../../src/frame/row-depth';
 import barrow from '../../data/generation/deep/barrow.json';
 import deep from '../../data/generation/deep/deep.json';
 import singing from '../../data/generation/deep/singing.json';
@@ -51,13 +52,21 @@ describe('a device a site sets in a room', () => {
     expect([state(t, 'gone_off'), hp(t) <= was]).toEqual([true, true]);
     expect(walk.breaches).toEqual([]);
   });
+  // Its row says it is done from afar, whole on a phone (OR-11569: "Set the blasting charge off", read as setting it
+  // off in one's own face); the fuse's, which may hurt whoever draws it, asks first and leads no page.
+  it('says of each act on it whether it may hurt whoever does it, before it is pressed', async () => {
+    const { t } = await start(charge), rows = t.screen.things.flatMap(x => x.acts);
+    expect(rows.map(a => [RowDepth.intent(a.label), !!a.risk])).toEqual([['Draw the fuse', true],
+      ['Pelt the blasting charge from afar', false]]);
+    expect(t.glance.offer!.primary.map(o => o.command)).not.toContain('t__hall_device_draw');
+  });
   it('or is set off from outside, to no harm', async () => {
     const { t, walk } = await start(charge), was = hp(t);
-    await walk.played('Set the blasting charge off from outside the room');
+    await walk.played('Pelt the blasting charge from afar');
     expect([state(t, 'gone_off'), hp(t)]).toEqual([true, was]);
     expect(t.journey.page).not.toMatch(/The fight is won|experience/);
     t.look();
-    expect(acts(t).filter(a => /fuse|Set the/.test(a))).toEqual([]);
+    expect(acts(t).filter(a => /fuse|Pelt the/.test(a))).toEqual([]);
     expect(walk.breaches).toEqual([]);
   });
 });
