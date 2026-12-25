@@ -23,6 +23,9 @@ const town = (facts: string[]) => ['Place n "Oakhythe" is settlement at 0, 0.',
   'Person n_merchant "Levan" at n_store { Role "keeper of the store". Ancestry human. Peaceable. Sells rations for 2 coin from 6. }',
   'Person n_priest "Samwise" at n_shrine { Role "priestess". Ancestry human. Peaceable. Offers lodging "a pallet" for 1 coin. }',
   'Topic bell with n_priest "Ask Samwise about the bell" when true { Says "\'It rang once,\' says Samwise.". }',
+  'Topic road with n_priest "Ask Samwise about the road" when true once { Says "\'And you?\' says Samwise.". }',
+  'Topic told with n_priest "Tell Samwise" answering road when true { Says "\'Good,\' says Samwise.". }',
+  'Topic untold with n_priest "Say you would rather not say" answering road when true { Says "\'No matter.\'". }',
   'Topic lamp with n_merchant "Ask Levan about the lamp" when true { Says "\'It burns,\' says Levan.". }',
   'Company party "You" of 1 at n_green.', 'Initially Set quantity(party, gold) to 10.', ...facts, 'Goal false.'].join('\n');
 const weary = 'Initially Assert weary(party).';
@@ -76,6 +79,14 @@ describe('a need, answered on the page', () => {
     expect(rows(t)[0]).toBe('To the shrine of Lugh, for food');
     await t.play('^To the shrine');
     expect(had(t, /priest/).label).toBe('Work for Samwise for your keep');
+  });
+  it('is among what is said to a host who has asked something of the company', async () => {
+    const t = await hungry(poor);
+    await t.play('^To the shrine');
+    await t.play('^Ask Samwise about the road');
+    const said = MenuTree.question(frame(t), { kind: 'talk', page: 0, with: t.screen.people.find(p => /priest/.test(p.id))!.id,
+      trading: false }).talk!.rows.map(r => r.label);
+    expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Take your leave']);
   });
   it('is a camp in the open, and for a hungry company the way back to the town', async () => {
     const worn = await start(weary);
