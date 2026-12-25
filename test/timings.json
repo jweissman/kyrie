@@ -2845,6 +2845,7 @@
     "test/small/hex-glance.test.ts": 26,
     "test/small/reason-told.test.ts": 1409,
     "test/small/find-in-a-box.test.ts": 1700,
-    "test/small/first-folk.test.ts": 1800
+    "test/small/first-folk.test.ts": 1800,
+    "test/small/own-bed.test.ts": 1700
   }
 }

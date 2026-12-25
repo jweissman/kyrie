@@ -47,6 +47,10 @@
     On success { Assert {t}_letter_read(actor). }
     Result "The letter is from {letterfrom}. You read it by the window. {letter}".
   }
+// The Company's own have the loft for theirs (notice.kyrt: "The loft is up the ladder"): this room, its stair open to
+// them and no week's rent on it, in place of a bed in the house where the board hangs ({board}; OR-11312).
+--- ours if board
+  Rule {t}_room_ours when rankIn(party, {t}_co) >= 1 and keepsRoom(party, {board}) { Retract keepsRoom(party, {board}). Assert {t}_rented(party). Assert keepsRoom(party, {t}_room). Set {t}_rent_until(party) to watch(clock) + 1000000. }
 // The room bought outright, where the house will sell it (the reference game's loft, OR-7713, the found family): the
 // company's own for good, the week's rent ended. Its shelf keeps what is set on it; who is asked to stay up here waits
 // for the company; coming home from under the stones is cut in the beam, one notch a return, and said by a companion.

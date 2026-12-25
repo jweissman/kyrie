@@ -37,22 +37,24 @@ export class RegionRoom {
         terms: `'Four coin the week, bed and board,' says ${k}. The coins are gone before you have quite decided. 'Top of the stair. There is a chest, and nobody opens it but you.'` };
     }
   }
-  static lines(region: Region, s: Settlement): string[] {
+  // board: the house the town's Company keeps its board in, where it has one (RegionUndertown.board): its members have
+  // this room for theirs.
+  static lines(region: Region, s: Settlement, board?: string): string[] {
     if (!SettlementWriter.rooms(region, s).taproom) { return []; }
     const letter = region.letter ?? RegionLetters.table.default[0]!;
     const keeping = Foundings.of(region, region.settlements.indexOf(s)).keeping;
     return this.fill({ t: s.id, town: s.name, letterfrom: letter.from, letter: letter.news, within: `${s.id}_inn`, under: `${s.id}_taproom`,
-      roomat: '1, 1', offered: '', seen: 'true', away: `not within(party, ${s.id})`, ...this.terms(keeping, `${s.id}_innkeeper`, s.name) });
+      roomat: '1, 1', offered: '', seen: 'true', away: `not within(party, ${s.id})`, ...board ? { board } : {}, ...this.terms(keeping, `${s.id}_innkeeper`, s.name) });
   }
   // The reference game's room (OR-1130, the long haul): the loft over the herb-wife's house, the first thing in the
   // world that is the company's own. Asked for only once the company has been down under the stones (a surface earned,
   // the owner's compactification of 26 November), dearer by the week than a start's purse can spare, and out while it
   // is in the woods or under them, which are of the town. No letter: the town has no scrivener.
-  static reference(s: Settlement): string[] {
+  static reference(s: Settlement, board?: string): string[] {
     const t = s.id, k = `{${t}_innkeeper}`, loft = `${t}_room`;
     const house = HouseKit.draw(`${t}_house`, { made: `${t}_taproom`, room: 'hearth_room' },
       [{ made: loft, room: 'loft_room' }]);
-    return [...this.fill({ t, town: s.name, within: t, under: house.hosts[loft]!, house: `${s.innkeeper}'s house`, roomat: '0, 0', offered: `been(actor, ${t}_ud) and `,
+    return [...this.fill({ t, town: s.name, ...board ? { board } : {}, within: t, under: house.hosts[loft]!, house: `${s.innkeeper}'s house`, roomat: '0, 0', offered: `been(actor, ${t}_ud) and `,
       seen: `been(party, ${t}_ud)`,
       away: `(not within(party, ${t}) or within(party, ${t}_wood) or within(party, ${t}_ud))`,
       roomname: `the loft over ${s.innkeeper}'s house`, roomway: 'the ladder up to the loft',

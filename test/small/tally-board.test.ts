@@ -103,9 +103,11 @@ describe('the tally-board', () => {
     expect(T.told(t)).toMatch(/in the halls/);
     // A delver's duty: a day after the rank, a party of the Company's own overdue; left two days, a shirking that holds
     // back the board's work until it is paid off.
-    for (let i = 0; i < 3 && !T.holds(t, 't__oak_duty', 'party'); i++) { await t.play('^Sleep in your own room'); }
+    // Slept out in the loft the Company's own have, up the ladder from the board; called on when next at it.
+    const night = () => t.play('^Up to the loft|^To the loft', '^Sleep in your own room', '^(To|Down to|Back to|Back down to) Finnan\'s house');
+    for (let i = 0; i < 3 && !T.holds(t, 't__oak_duty', 'party'); i++) { await night(); }
     expect(T.holds(t, 't__oak_duty', 'party')).toBe(true);
-    for (let i = 0; i < 4 && !T.holds(t, 't__oak_co_shirked', 'party'); i++) { await t.play('^Sleep in your own room'); }
+    for (let i = 0; i < 4 && !T.holds(t, 't__oak_co_shirked', 'party'); i++) { await night(); }
     expect(T.holds(t, 't__oak_co_shirked', 'party')).toBe(true);
     await t.play(work);
     expect(T.told(t)).toMatch(/Not while the duty you left stands on the board/);
@@ -115,13 +117,13 @@ describe('the tally-board', () => {
   it('lets the shrine-keeper speak for one she is warm to, for nothing', async () => {
     const t = await T.start(undefined, 0, ['Initially Set standingWith(oak_priest, party) to 3.']);
     await t.play(matter, work, '^Ask Finnan about', '^To the green', '^To the shrine', '^Ask Samwise to speak for you');
-    expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')]).toEqual([1, true]);
+    expect([T.rank(t), T.holds(t, 'keepsRoom', 'party', 't__oak_room')]).toEqual([1, true]);
   });
   it('makes rank a world fact: a fee or a vouching, a bed of one\'s own, and a rise on three deeds', async () => {
     const t = await T.start();
     await t.play(matter, work, '^Ask Finnan about', '^Pay Finnan 10 coin to join');
     expect(T.rank(t)).toBe(1);
-    expect(T.holds(t, 'keepsRoom', 'party', 't__oak_taproom')).toBe(true);
+    expect(T.holds(t, 'keepsRoom', 'party', 't__oak_room')).toBe(true);
     expect(T.holds(t, 'grateful', 't__oak_merchant', 'party')).toBe(true);
     expect(T.n(t, 'quantity', 'party', 'gold')).toBe(20);
     // A job of the second tier is for the Company's own: closed to a stranger, open to a tally-hand.
