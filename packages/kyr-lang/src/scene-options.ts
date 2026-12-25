@@ -57,7 +57,7 @@ export class SceneOptions {
   }
   static lower(page: ScenePage, within: PageWhere): void {
     const head = SceneHeads.read(page, within.front, within), id = SceneNames.ident(page.id);
-    const at: PageWhere = { ...within, page: id, here: head.at ?? (head.with && 'site') };
+    const at: PageWhere = { ...within, page: id, here: head.at ?? (head.with && '?here') };
     // Its prose before its first bullet, told where it holds.
     const first = page.beats.findIndex(b => b.kind === 'option');
     ScenePages.observes({ ...page, beats: first < 0 ? page.beats : page.beats.slice(0, first) }, head, at);
@@ -237,7 +237,8 @@ export class SceneOptions {
     const failure = r.resolve ? [...spends, ...worse.statements, ...other] : [];
     const h: Head = { ...head, when: [...head.when, ...r.when], after: [...head.after], said: [...head.said ?? [],
       ...r.said ?? []] };
-    const where = head.at ? [`at(actor, ${head.at})`] : ['at(actor, site)', `(at(${head.with}, site) or travelsWith(${head.with}, actor))`];
+    const where = head.at ? [`at(actor, ${head.at})`]
+      : ['at(actor, ?here)', `(at(${head.with}, ?here) or travelsWith(${head.with}, actor))`];
     const requires = ['able(actor)', ...where, ...ScenePages.conditions(h, actor, 'actor'),
       ...acts.needs, ...r.risk ? SceneRisks.requires(r.risk) : []];
     const id = r.id ?? this.named(option, beats, at, by.row), label = `${option.label}${by.row ?? ''}`;
@@ -251,7 +252,7 @@ export class SceneOptions {
     const known = { who: 'actor', held: requires };
     SceneLinks.shut(to.link, at, { ...known, line: to.line, made: won_ });
     if (or) { SceneLinks.shut(or.link, at, { ...known, line: or.line, made: lost_ }); }
-    ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once, ...head.at ? {} : { site: true },
+    ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once,
       label: r.risk ? SceneRisks.label(label, r.risk) : label, ...r.risk ? { member: r.risk.member } : {},
       requires, parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {},
       ...r.about ? { about: r.about } : {},
