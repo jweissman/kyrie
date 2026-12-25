@@ -1,6 +1,7 @@
 import { Canon } from '../../src/canon/canon';
 import { RegionEcology } from '../../src/world/region-ecology';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
+import { DeepBelow } from '../../src/world/deep/deep-below';
 import { DeepPacing } from '../../src/world/deep/deep-pacing';
 import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
 
@@ -30,6 +31,13 @@ export class QuantityBestiary {
     }
     return out;
   }
+  // The kinds of the old dark below a deep site's makers' works and of its floors, their wardens among them: a table of
+  // its own, which no purpose names (it had been left out, and with it the wyrm, the hook-claw and the plesiosaur).
+  static under(): Set<string> {
+    const { file } = DeepBelow;
+    return new Set([file, ...file.floors].flatMap(f => [...f.dwellers, ...f.elites, ...f.wardens])
+      .flatMap(g => g.species ? [this.base(g.species)] : []));
+  }
   // Every kind the deep can field, with the purposes that field it.
   static fielded(sample = this.sample): Map<string, string[]> {
     const out = new Map<string, string[]>();
@@ -38,6 +46,7 @@ export class QuantityBestiary {
         out.set(kind, [...out.get(kind) ?? [], art]);
       }
     }
+    for (const kind of this.under()) { out.set(kind, [...out.get(kind) ?? [], 'the old dark']); }
     return out;
   }
   // Every kind some generated placement can field: the deep's, a den's, the open ground's.
