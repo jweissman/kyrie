@@ -2772,6 +2772,7 @@
     "test/small/story-ends.test.ts": 6100,
     "test/small/rope-way.test.ts": 1730,
     "test/small/gear-serves.test.ts": 3430,
-    "test/small/gear-worn.test.ts": 2730
+    "test/small/gear-worn.test.ts": 2730,
+    "test/small/gear-carries.test.ts": 1980
   }
 }

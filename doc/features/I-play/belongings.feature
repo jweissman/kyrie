@@ -507,6 +507,12 @@ Feature: Belongings with a history
     Test: worn, turns a point of the cold that reaches its wearer; in the pack it turns none
     Sources: OR-9861 (the owner, 17 December: "Can you wear all the items that are clearly to be worn?"); OR-9862
 
+  Scenario: A pack lets its bearer carry more, and eases a company its load had slowed
+    Spec: test/small/gear-carries.test.ts
+    In: a pack
+    Test: taken up, eases a company its load had slowed
+    Sources: OR-9862 (the owner, 17 December: "all items should use usable and useful")
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or

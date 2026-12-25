@@ -22,10 +22,11 @@ export class Burden {
     return (c.state.inventory ?? []).reduce((n, i) => n + this.mass(catalog, i.definition), 0);
   }
   // Anyone can carry ten and twice their strength (with what they wear: a belt of giant strength), and what a beast
-  // they lead carries besides (a pack mule's thirty).
+  // they lead carries besides (a pack mule's thirty), or a pack on their back (a backpack's six). Each kind once: a
+  // second pack on the same back carries nothing more.
   static capacity(catalog: ItemCatalog, c: Creature): number {
-    return 10 + 2 * catalog.quality(c, 'strength')
-      + (c.state.inventory ?? []).reduce((n, i) => n + this.carries(catalog, i.definition), 0);
+    const kinds = new Set((c.state.inventory ?? []).map(i => i.definition));
+    return 10 + 2 * catalog.quality(c, 'strength') + [...kinds].reduce((n, k) => n + this.carries(catalog, k), 0);
   }
   static carries(catalog: ItemCatalog, kind: string): number { return catalog.find(kind)?.carries ?? 0; }
 }

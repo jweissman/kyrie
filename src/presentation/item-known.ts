@@ -21,6 +21,8 @@ export class ItemKnown {
     if (item.serves?.length) {
       return `serves for ${item.serves.map(s => catalog.find(s)?.name.toLowerCase() ?? s).join(' and ')}`;
     }
+    // What lets its bearer carry more (a backpack, a mule's panniers), by how much.
+    if (item.carries) { return `carries ${item.carries} more`; }
     const used = this.used(catalog, kind);
     if (used) { return used; }
     if (item.slot && (item.modifiers || item.hooks || item.capability || item.ability || item.charm)) {
