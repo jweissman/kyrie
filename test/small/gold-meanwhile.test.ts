@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { AimGrown } from '../../src/presentation/aim-grown';
+
+// Told that what the aim goes to is beyond the company as it stands, "more hands, or more seasoning, first", the page
+// leads to the one or the other (OR-11106): s4's mage, the goblins in the adit beyond her, had gone forty moves about
+// the woods with nothing led toward her aim, the empty carts at Myriil's house held all the while.
+const country = `
+  Place town "Holm" is settlement at 0, 0.
+  Place yard "the yard" is room within town at 0, 0 outdoors.
+  Place smithy "the smithy" is room within town at 1, 1 indoors.
+  Place barrow "the barrow" is site at 2, 0.
+  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
+  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
+  Passage smithy_door "the smithy door" is door between yard and smithy.
+  Passage track "the track to the barrow" is path between yard and mouth.
+  Passage stair "the stair" is path between mouth and hall.
+  Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+  Person smith "Osric" at smithy { Peaceable. }
+  Person dead "the restless dead" at hall { Role "bones, and awake". Species wolf. Numbers 4. Level 4. Lair hall. }
+  Relation delved(group). Relation heard(group).
+  Objective delve when not delved(party) toward hall "Go down into the barrow.".
+  Goal false.`;
+const at = async (more = '') => {
+  const t = (await Tiny.start(country.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam',
+    raceId: 'human', classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'] })).follow('delve');
+  await t.play('To the barrow\'s mouth');
+  return t;
+};
+const gold = (t: Tiny) => t.gold.map(a => a.label);
+describe('an aim beyond the company as it stands', () => {
+  it('leads home to the town, where hands and work are to be looked for, and nowhere from the town', async () => {
+    const t = await at();
+    expect(gold(t)).toEqual(['Enter Holm']);
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} Look for either at Holm.`);
+    await t.play('To the yard');
+    expect(gold(t)).toEqual([]);
+  }, 30000);
+  it('leads to another aim held that has a step to take now, first of the four, and says so', async () => {
+    const t = await at('Objective ask when not heard(party) toward smithy "Ask at {smithy}.".');
+    expect(t.glance.acts[0]?.label).toBe('Resolve to ask at the smithy');
+    expect(gold(t)).toEqual(['Resolve to ask at the smithy']);
+    expect(t.glance.continuance?.said).toEndWith(`${AimGrown.more} There is other work in hand meanwhile.`);
+    t.follow('ask');
+    expect(gold(t)).toEqual(['Enter Holm']);
+  }, 30000);
+});

@@ -20,7 +20,7 @@ import { AimMeans } from './aim-means';
 import { CompanyRecall } from './company-recall';
 import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
-import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt'; import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
+import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt'; import { AimGrown } from './aim-grown'; import { AimMeanwhile } from './aim-meanwhile'; import { CompanyLodging } from './company-lodging';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
@@ -241,8 +241,9 @@ export class AimContinuity {
   private static grown<T extends Aimed>(campaign: CampaignView, screen: Screen,
     { cands: all, lead }: { cands: Candidate[]; lead: AimLead }, told: T): T | Said {
     const cands = all.filter(c => !c.held), said = told.continuance?.said;
-    if (!said || !CompanyLodging.earned(campaign) || !CompanyLodging.payable(campaign)
-      || AimActing.of(campaign, screen, lead, cands).some(c => !c.exit && c.kind !== 'travel')) { return told; }
+    if (!said || AimActing.of(campaign, screen, lead, cands).some(c => !c.exit && c.kind !== 'travel')) { return told; }
+    if (!CompanyLodging.earned(campaign)) { return AimMeanwhile.led(campaign, screen, cands, told) ?? told; }
+    if (!CompanyLodging.payable(campaign)) { return told; }
     const bed = AimGrown.bed(cands) ?? (WayPast.townly(campaign)(screen.place.id) ? undefined
       : AimCare.bed(campaign, screen, cands, { grave: this.grave, cures: false }).bed);
     return bed ? { ...told, ...AimGrown.led(told.acts, bed, said) } : told;

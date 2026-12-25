@@ -62,7 +62,10 @@ export class HeldLead {
     // Nor where it may be ended here one way or another, which is no waiting (OR-11112).
     const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down
       && at.continuance.said !== AimAside.forked;
-    if (!followed || !waits || this.open(campaign, screen, followed.id)) { return undefined; }
+    return !followed || !waits || this.open(campaign, screen, followed.id) ? undefined : this.instead(campaign, screen);
+  }
+  // The first of the others held that has a step to take now, as the row that takes it up.
+  static instead(campaign: CampaignView, screen: Screen): Promoted | undefined {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(campaign.following?.aside);

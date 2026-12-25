@@ -83,7 +83,7 @@ describe('a level earned and not yet taken', () => {
     const t = await Grown.at('delve', held);
     await t.play('To the barrow\'s mouth');
     const wants = () => t.glance.need?.find(n => /beyond|more than the company/.test(n));
-    expect(wants()).toEndWith(AimGrown.more);
+    expect(wants()).toContain(AimGrown.more);
     Grown.earned(t);
     expect(wants()).toEndWith('a night under a roof first, for you are ready for level 2.');
     // And from that page on the gold goes to the night, what was said still said, till the level is taken (OR-11106).
@@ -94,7 +94,7 @@ describe('a level earned and not yet taken', () => {
     await t.play('To the inn');
     await t.perform(t.gold[0]!.for!);
     expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
-    expect(wants() ?? AimGrown.more).toEndWith(AimGrown.more);
+    expect(wants() ?? AimGrown.more).toContain(AimGrown.more);
   }, 30000);
   // A step of the aim's own in the room stood in is done before the way home; and no way home goes in among a band that
   // could end the company.
