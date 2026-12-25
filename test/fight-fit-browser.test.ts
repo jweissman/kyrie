@@ -52,7 +52,7 @@ describe('a fight that fits its window', () => {
     if (!await page.locator('.fight').count()) { await d.pick(c => /:Attack$/.test(c.id) && !c.id.startsWith('exit:'), 'the attack'); }
     await page.waitForSelector('.fight .hand-menu > *', { timeout: 30000 });
     await d.engage();
-    expect([await page.locator('.fight .company .member').count(), await page.locator('.fight .foes .fighter').count()])
+    expect([await page.locator('.fight .ours .fighter').count(), await page.locator('.fight .foes .fighter').count()])
       .toEqual([company, foes]);
     const faults: string[] = [];
     // In the app's own value (the owner, 2 December: "Why are we parchment …?"; it had been the folio, OR-4285): the

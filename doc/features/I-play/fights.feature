@@ -155,10 +155,10 @@ Feature: Fights that cost
     In: a fight told round by round
     Test: tells the rounds in order, each said once where it begins, and what came since the company acted as new
 
-  Scenario: is the engine's word, and the page draws the company in its head and the rounds as one log
+  Scenario: is the engine's word, and the page draws the company by its cards and the rounds as one log
     Spec: test/small/fight-field.test.ts
     In: the fight laid out as a field
-    Test: is the engine's word, and the page draws the company in its head and the rounds as one log
+    Test: is the engine's word, and the page draws the company by its cards and the rounds as one log
 
   Scenario: shakes the field once for a heavy blow the company took, keyed by that blow, and for nothing else
     Spec: test/small/fight-field.test.ts
@@ -180,10 +180,10 @@ Feature: Fights that cost
     In: a foe's plate on its card
     Test: is drawn where the registry gives it a face, and lettered where it gives none
 
-  Scenario: is hidden by no rule of the fight's stylesheet
+  Scenario: is hidden by no rule of the fight's stylesheets
     Spec: test/small/fight-foe-plates.test.ts
     In: a foe's plate on its card
-    Test: is hidden by no rule of the fight's stylesheet
+    Test: is hidden by no rule of the fight's stylesheets
 
   Scenario: is said of no foe once the fight is over
     Spec: test/small/fight-over-no-intent.test.ts
@@ -1053,16 +1053,13 @@ Feature: Fights that cost
       is OR-10930
     When: M22-beta, Game
 
-  @OR-11072 @P3 @requirement
+  @OR-11072 @P3
   Scenario: A fight's hit points are drawn in the one colour of health
-    Wanted: The company's bars in a fight in the lime that the party's aside and the character's page draw hit points in
-      (--hp), and nothing else on the page in it: the fight has a green of its own still (--life), close by the Atlas's
-      | the owner, 28 December ("XP could "always" be white, green could "always" be HP; maybe a specific lime
-      that is visually distinct from atlas payoff/green indicator"; DR-389)
-    Status: open (28 Dec): the remainder of the aside's measure, left while the fight's page is being changed
-    How: web/reader/fight.css's two rules of --life take --hp, the token goes, and test/small/colour-grammar's list of
-      what draws --hp has them
-    When: M22-beta, Game
+    Spec: test/small/colour-grammar.test.ts
+    In: the colour grammar
+    Test: draws hit points in an oxblood, never danger's ember nor a glaring one, and experience in white
+    Status: closed (25 Dec: the cards of a fight, the company's and the foes', draw what is left of the hurt in --hp;
+      the fight's own green, --life, is gone)
 
   @OR-11108 @P1
   Scenario: is numbered and told of by what its name calls each of them (OR-11108)
@@ -1225,30 +1222,11 @@ Feature: Fights that cost
       numbers, then whom a life has beside it; each read by the nightly's met lane before the next
     When: M22-beta, Game
 
-  @OR-11335 @P2 @requirement
-  Scenario: A condition is on the card of whoever has it, with the turns it has left
-    Wanted: "if you have a condition, it should be right there on your card as a glyph with a pip holding the number of
-      turns" | the owner's play, 25 December (asks/2026-12-25-fight-cards.md; DR-425)
-    How: a glyph for each condition a fight can lay on anyone, its turns left in a pip, on the company's cards and the
-      foes' alike; one with no count has no pip; its name and what it does where it is pointed at or held; the same marks
-      from the engine's rows on every client
-    Status: open (25 Dec)
-    When: M22-beta, Game
-
-  @OR-11336 @P2 @requirement
+  @OR-11336 @P2
   Scenario: The company's card in a fight is the foe's, drawn by one component
-    Wanted: "the player card should be the same component as the enemy; there should be symmetry" | the owner's play, 25
-      December (asks/2026-12-25-fight-cards.md; DR-425)
-    How: one component for whoever is in a fight, and the two it replaces deleted; looked at on contact sheets at 1280 and
-      390, one against one to four against six
-    Status: open (25 Dec)
-    When: M22-beta, Game
-
-  @OR-11337 @P3 @direction
-  Scenario: The resting scene's menu on the left and a fight's on the right, tried beside what stands
-    Wanted: "we could experiment with the opposite flow (normal resting scene menu on the left, and combat's on the rhs)" |
-      the owner's play, 25 December (asks/2026-12-25-fight-cards.md; DR-425)
-    How: both dresses of both pages in the lookbook at 1280, photographed side by side; the phone, which has one column, is
-      not touched
-    Status: open (25 Dec)
-    When: M22-beta, Game
+    Spec: test/small/fight-card.test.ts
+    In: the one card of whoever is in a fight
+    Test: draws a friend and a foe by the same parts, a foe's with what it means to do and without its number
+    Status: closed (25 Dec: the owner's play, "the player card should be the same component as the enemy; there should be
+      symmetry", asks/2026-12-25-fight-cards.md, DR-425); FightCard draws both, of one size and face to face on a wide
+      screen, and how much a card says goes by its own box, never by whose it is

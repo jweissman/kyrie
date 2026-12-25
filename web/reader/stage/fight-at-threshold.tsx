@@ -2,6 +2,7 @@ import type { ReaderApp } from '../reader-app';
 import { Typography } from '../../../src/presentation/typography';
 import { RoundsTold } from '../../../src/ui/rounds-told';
 import { PageFrame } from '../page-frame';
+import { FightCard } from './fight-card';
 import { FightMoves } from './fight-moves';
 import { FightStage } from './fight-stage';
 
@@ -39,7 +40,7 @@ export class FightAtThreshold {
         {reckoned && <p className="reckoning" data-region="reckoning">{Typography.curl(reckoned)}</p>}
         {(combat.known ?? []).map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
       </div>
-      <FightStage.Company allies={combat.allies} /></>}
+      <FightCard.Side fighters={combat.allies} /></>}
       menu={<div className="moves"><FightMoves.View app={app} aim={() => undefined} panel={opens}
         open={node => { if (!node) { engage(); } }} /></div>} />;
   }

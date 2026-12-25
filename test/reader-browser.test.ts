@@ -99,18 +99,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the reader', () => {
     await Reading.fight(d);
     expect((await d.inspect()).mode).toBe('combat');
     expect(await page.locator('.foes .intent').count()).toBeGreaterThan(0);
-    // The company in the fight's head, as the Spectrum's status line has it (CombatScreen.layout 'field', the owner,
-    // 30 November): each of the three by name and numbers; a foe with a painting (a beast) never laid over its words
-    // (the owner, 6 November).
+    // Each of the three and each foe by the one card (OR-11336), a likeness never laid over its words (the owner, 6
+    // November).
     const panel = (side: string) => page.locator(`.${side} .fighter .face`).evaluateAll(faces => faces.map(f => {
       const p = f.getBoundingClientRect(), card = f.parentElement!.getBoundingClientRect();
       const name = f.parentElement!.querySelector('.n b')?.getBoundingClientRect();
       const round = Math.abs(p.width - p.height) <= 1 && p.top >= card.top && p.bottom <= card.bottom + 0.5;
       return [round, !name || p.right <= name.left + 0.5 || p.bottom <= name.top + 0.5];
     }));
-    expect(await page.locator('.fight .company .member').count()).toBe(3);
-    // A foe's likeness is a plate on its card, never an oval (OR-1493): never over its words.
-    expect((await panel('foes')).every(([, clear]) => clear)).toBe(true);
+    expect(await page.locator('.fight .ours .fighter').count()).toBe(3);
+    // A likeness is a plate on its card, never an oval (OR-1493): never over its words.
+    expect([...await panel('foes'), ...await panel('ours')].every(([, clear]) => clear)).toBe(true);
     // The first foe seen whole above the hand, on a phone and on a small laptop (at 1180 by 820 the third of the
     // company had been cut at the mouth, when it stood as cards).
     const seen = [await Reading.whole(page)];

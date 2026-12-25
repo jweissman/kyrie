@@ -26,20 +26,12 @@ export class FightFit {
       const walker = document.createTreeWalker(fight, NodeFilter.SHOW_TEXT);
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!(n.textContent ?? '').trim() || !n.parentElement || !shown(n.parentElement)) { continue; }
-        // A part's dot, out of sight past its line's left edge by design where it begins a line (see fight.css).
-        if (n.parentElement.matches('.sep')) { continue; }
         const range = document.createRange(); range.selectNodeContents(n);
         for (const r of range.getClientRects()) { if (r.width > 0) { words.push([n.parentElement, r]); } }
       }
       const boxes: [Element, DOMRect][] = [...fight.querySelectorAll('.fighter, .hand-menu > *, .status > *, .beat, .turn')]
         .filter(shown).map(e => [e, e.getBoundingClientRect()]);
-      // Its pseudo-element's label (the acting card's tag) is in its card's box above its edge.
-      const tags: [Element, DOMRect][] = [...fight.querySelectorAll('.fighter.acting')].map(e => {
-        const r = e.getBoundingClientRect(), s = getComputedStyle(e, '::before');
-        const right = parseFloat(s.right) || 0, w = parseFloat(s.width) || 0;
-        return [e, new DOMRect(r.right - right - w, r.top + (parseFloat(s.top) || 0), w, parseFloat(s.height) || 0)];
-      });
-      for (const [e, r] of [...words, ...boxes, ...tags]) {
+      for (const [e, r] of [...words, ...boxes]) {
         if (r.left < -0.5 || r.right > W + 0.5) {
           out.push(`past the window's ${r.left < 0 ? 'left' : 'right'} edge (${Math.round(r.left)}–${Math.round(r.right)} of ${W}): ${name(e)}`);
           continue;
@@ -73,7 +65,7 @@ export class FightFit {
         }
       }
       // No words over others: each region's words clear of every other region's (the telling had run under the rows).
-      const regions = ['.beat', '.telling-head', '.field', '.status', '.sides', '.turn', '.moves', '.zx-head', '.zx-region', '.zx-log', '.zx-rows',
+      const regions = ['.beat', '.telling-head', '.ours', '.field', '.status', '.sides', '.turn', '.moves', '.zx-head', '.zx-region', '.zx-log', '.zx-rows',
         '.zx-console', '.zx-text'];
       const region = (e: Element) => regions.find(r => e.closest(r));
       // Only what is in sight: words past a scrolling box's fold are under it, not over anything.
@@ -112,9 +104,21 @@ export class FightFit {
           }
         }
       }
-      // Every face wholly inside its card (the owner, 29 November: Naivara's circle had run past her card's foot).
+      // Every face and every word wholly inside its card (the owner, 29 November: Naivara's circle had run past her
+      // card's foot), and none of a card's words over another's: a card's height is the page's, and how much it says is
+      // chosen by that height (fight-card.css), so that a line too many runs out of it and not into more room.
       for (const f of fight.querySelectorAll('.fighter')) {
-        const c = f.getBoundingClientRect();
+        const c = f.getBoundingClientRect(), said = words
+          .filter(([e]) => f.contains(e) && getComputedStyle(e).opacity !== '0');
+        for (const [i, [e, r]] of said.entries()) {
+          if (r.top < c.top - 0.5 || r.bottom > c.bottom + 0.5 || r.right > c.right + 0.5) {
+            out.push(`out of its card: ${name(e)}`);
+          }
+          for (const [o, b] of said.slice(i + 1)) {
+            const meet = r.left < b.right - 1 && b.left < r.right - 1 && r.top < b.bottom - 2 && b.top < r.bottom - 2;
+            if (o !== e && meet) { out.push(`words over words in a card: ${name(e)} and ${name(o)}`); }
+          }
+        }
         for (const face of f.querySelectorAll('.face')) {
           const r = face.getBoundingClientRect();
           const edges = (b: DOMRect) => [b.left, b.top, b.right, b.bottom].map(Math.round);
@@ -134,25 +138,25 @@ export class FightFit {
       const field = [...document.querySelectorAll('.fight .field, .fight .sides')].map(e => e.getBoundingClientRect())
         .find(r => r.height > 0)!;
       return [...document.querySelectorAll('.fight .fighter')].filter(f => {
-        const r = f.getBoundingClientRect();
-        return r.bottom > Math.min(field.bottom, innerHeight) + 0.5;
+        const r = f.getBoundingClientRect(), ours = f.closest('.ours')?.getBoundingClientRect();
+        return r.bottom > Math.min((ours ?? field).bottom, innerHeight) + 0.5;
       }).map(f => `a card under the field's fold: ${(f.textContent ?? '').trim().slice(0, 30)}`);
     });
   }
-  // Each foe's row a picture with the fight beside it (OR-11132; the owner, 28 December: "pictures should take up the
-  // entire height and be pinned to the lhs -- no borders"): the picture from the row's head to its foot at its left
-  // edge, with no edge or ground of its own, the row bare of a border too.
+  // Each card a picture with the fight beside it, foe and friend (OR-11132, OR-11336; the owner, 28 December: "pictures
+  // should take up the entire height and be pinned to the lhs -- no borders"): the picture from the card's head to its
+  // foot at its left edge, with no edge or ground of its own, the card bare of a border too.
   static async pictures(page: Page): Promise<string[]> {
-    return page.evaluate(() => [...document.querySelectorAll('.fight .foes .fighter')].flatMap(f => {
+    return page.evaluate(() => [...document.querySelectorAll('.fight .fighter')].flatMap(f => {
       const face = f.querySelector(':scope > .face'), who = (f.textContent ?? '').trim().slice(0, 30);
-      if (!face) { return [`a foe with no picture: ${who}`]; }
+      if (!face) { return [`a card with no picture: ${who}`]; }
       const r = f.getBoundingClientRect(), p = face.getBoundingClientRect(), s = getComputedStyle(face);
       const off = ([['left', p.left - r.left], ['head', p.top - r.top], ['foot', r.bottom - p.bottom]] as const)
         .filter(([, by]) => Math.abs(by) > 0.75).map(([edge, by]) => `${edge} by ${by.toFixed(1)}`);
       const edged = [s, getComputedStyle(f)]
         .some(x => parseFloat(x.borderTopWidth) + parseFloat(x.borderLeftWidth) > 0);
-      return [...off.length ? [`a picture short of its row (${off.join(', ')}): ${who}`] : [],
-        ...edged ? [`a border about a foe's row or its picture: ${who}`] : []];
+      return [...off.length ? [`a picture short of its card (${off.join(', ')}): ${who}`] : [],
+        ...edged ? [`a border about a card or its picture: ${who}`] : []];
     }));
   }
   // The hand's rows not wholly in view as the fight is first drawn: cut at the foot of the box that scrolls them. Six

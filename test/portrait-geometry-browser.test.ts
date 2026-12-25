@@ -12,14 +12,13 @@ import { Turned } from './support/turned';
 
 // Portraits are true circles (OR-504, the owner's playtest of 24 November): wherever a face is drawn small, its box is
 // square and round, and its picture covers it. Measured on the first hour's pages that draw faces, at a laptop's
-// 1280 by 800 and a phone's 390 by 844: who is here on Fenkeep's green, the character's page of the book, the people
-// of a busy place, and the company and the rats in a fight. Opt in with KYRIE_BROWSER=1.
+// 1280 by 800 and a phone's 390 by 844: who is here on Fenkeep's green, the character's page of the book, and the
+// people of a busy place. Opt in with KYRIE_BROWSER=1.
 interface Face { where: string; w: number; h: number; round: boolean; cover: boolean }
 class Faces {
-  // A foe's likeness in a fight is a plate on its card, never an oval (the owner's playtest of 27 November, OR-1493):
-  // only the company's faces there are measured round, each a member of its block under the foes since OR-8024.
-  static readonly selector = ['.plate .face', '.portraits .portrait .face', '.fight .ours :is(.fighter, .member) .face',
-    '.character .head-of .likeness', '.lens-face', '.signature .face', '.roster .face'].join(', ');
+  // A likeness in a fight is a plate, the whole height of its card, never an oval (the owner's playtest of 27 November,
+  // OR-1493), one of the company's as a foe's since the two are one card (OR-11336): none there is measured round.
+  static readonly selector = ['.plate .face', '.portraits .portrait .face', '.character .head-of .likeness', '.lens-face', '.signature .face', '.roster .face'].join(', ');
   static async measure(page: Page, where: string): Promise<Face[]> {
     return page.evaluate(([sel, at]) => [...document.querySelectorAll(sel)].flatMap(e => {
       const r = e.getBoundingClientRect(), s = getComputedStyle(e);

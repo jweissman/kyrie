@@ -9,7 +9,7 @@ import type { Fighter } from '../../src/model';
 import type { CombatScreen } from '../../src/presentation/screen-types';
 import { CombatModel } from '../../src/ui/combat-model';
 import { ToldApart } from '../../src/ui/told-apart';
-import { FightStage } from '../../web/reader/stage/fight-stage';
+import { FightCard } from '../../web/reader/stage/fight-card';
 
 // Foes of one kind, each picked out by one name wherever the player looks for one, from the first round (OR-11490; the
 // impatient presser of 24 December, P100: "Which beetle? Neither the list ('Beetle 1', 'Beetle 2') nor the picture
@@ -27,7 +27,7 @@ class Alike {
     abilities: Content.abilities }, 'alike');
   }
   static cards(c: CombatScreen): string {
-    return renderToStaticMarkup(createElement('ul', {}, c.foes.map(f => createElement(FightStage.Card, { key: f.id, fighter: f,
+    return renderToStaticMarkup(createElement('ul', {}, c.foes.map(f => createElement(FightCard.View, { key: f.id, fighter: f,
       foe: true })))).replace(/<[^>]+>/g, '|');
   }
 }

@@ -226,12 +226,10 @@ export class CombatModel {
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
     { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
     CombatantRow {
-    const race = Content.race(catalog, f.raceId)?.name ?? f.raceId;
-    const klass = f.classId ? Content.classes[f.classId as keyof typeof Content.classes]?.name ?? f.classId : '';
     const worn = f.statuses.filter(s => !ConditionSense.law(s.id));
     const apart = told.get(f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
-      line: [race, klass].filter(Boolean).join(' ').toLowerCase(), hp: f.hp, maxHp: f.maxHp,
+      line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // A place's law is everyone's and is told once for the fight, not worn by each.
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
@@ -239,6 +237,15 @@ export class CombatModel {
       ...this.stands(f), acting: f.id === state.actor,
       down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {},
       ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
+  }
+  // What they are, in a line: their people and their calling ("human warrior"), and of the company's their level, which
+  // is not known of a foe; nothing where their name has said it ("the banshee").
+  private static what(catalog: ItemCatalog, f: Fighter): string {
+    const race = (Content.race(catalog, f.raceId)?.name ?? f.raceId).toLowerCase();
+    const kit = f.classId && Content.classes[f.classId as keyof typeof Content.classes];
+    const klass = f.classId && (kit ? kit.name : f.classId).toLowerCase();
+    if (!klass) { return f.name.toLowerCase().includes(race) ? '' : race; }
+    return [...f.team === 'fighters' ? [`level ${f.level}`] : [], race, klass].join(' ');
   }
   // What stands before anyone's hit points that a client draws beside them (Pools), either side's: a guard's barrier,
   // and temporary hit points; an absorption is the boon that lays it.

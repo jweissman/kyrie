@@ -45,7 +45,7 @@ describe('the design system, held by the stylesheets', () => {
   // title's ways in, its sky and its embers (IG-14), and creation's focus mark and its Continue.
   const entry = /\.way-in|\.title-sky|\.motes|\.creation \.card|\.creation-go/;
   const known = new Set([
-    'fight.css .fight .fighter.target', 'fight.css .fight .moves .aiming', 'foundations.css .kicker',
+    'fight.css .fight .moves .aiming', 'foundations.css .kicker',
     'foundations.css .cornered::after', 'frame.css .frame::after',
     'frame.css .ident .indicator',
     'reader.css .fields input:focus, .fields select:focus', 'reader.css .campaign-sheet .card.recommended',

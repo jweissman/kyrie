@@ -13,8 +13,8 @@ controls from one sheet, `web/reader/foundations.css`, read before every other. 
 | Ground | `--ground` `--surface` `--raised` `--lift` `--deep` | the room, the stage, a control, one under the hand |
 | Ink | `--ivory` `--dim` `--faint` `--edge` `--edge-strong` | words, quieter words, rules |
 | Gold | `--gold` `--gold-glow` `--gold-line` `--gold-bright` `--gold-deep` | attention: your choice, your aim, the way on |
-| Meaning | `--ember` `--verdigris` `--azure` `--violet` `--rose` `--life` | harm; learned; water/heard; magic; kin; health in a fight |
-| Measure | `--hp` | hit points left (a likeness's ring, the character's bar) and nothing else; experience in `--ivory` |
+| Meaning | `--ember` `--verdigris` `--azure` `--violet` `--rose` | harm; learned; water/heard; magic; kin |
+| Measure | `--hp` | the hit points of one who is hurt (a card's bar in a fight, a likeness's ring, the character's bar) and nothing else; experience in `--ivory` |
 | Faces | `--do` (Jost) `--told` (Newsreader) | naming what can be done / telling and speaking |
 | Type | `--type-mark` `--type-heading` `--type-ask` `--type-prose` `--type-body` `--type-lead` `--type-control` `--type-note` `--type-kicker` `--type-word` | font shorthands, largest first |
 | Tracking | `--track-kicker` `--track-control` `--track-word` | capitals' letter-spacing |

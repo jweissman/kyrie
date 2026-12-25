@@ -50,14 +50,15 @@ describe('the colour grammar', () => {
     expect(lit).toEqual(['hero.css: .hero-bar i']);
   });
   // One colour of a hurt (the owner, 25 December, DR-422: "it's red (because they're hurt) but oxblood and not
-  // confusable with the red atlas indicator"; and 28 December, DR-389: "XP could 'always' be white"): drawn by the two
+  // confusable with the red atlas indicator"; and 28 December, DR-389: "XP could 'always' be white"): drawn by the
   // measures of hit points and by nothing else, seen on the dark glass, and as far from each of the Atlas's colours as
-  // two of those are from each other; from danger's ember, twice as far. The fight's bars are the fight's own still
+  // two of those are from each other; from danger's ember, twice as far. A fight's cards draw it on either side
   // (OR-11072). And no brighter than the page it stands on (the owner, 25 December, OR-11313).
   it('draws hit points in an oxblood, never danger\'s ember nor a glaring one, and experience in white', () => {
     const drawn = ColourCensus.files().flatMap(f => [...ColourCensus.rules(css(f))]
       .filter(r => /var\(--hp\)/.test(r.body)).map(r => `${f}: ${r.selector}`));
-    expect(drawn).toEqual(['aside.css: .aside-ring .left', 'reader.css: .character .gauge.health .bar i']);
+    expect(drawn).toEqual(['aside.css: .aside-ring .left', 'fight-card.css: .fight .fighter .hp i',
+      'reader.css: .character .gauge.health .bar i']);
     expect(css('reader.css')).toMatch(/\.bar i\.experience \{ background: var\(--ink\); \}/);
     const hp = Oklab.token('hp'), of = (token: string) => Oklab.apart(hp, Oklab.token(token));
     const tones = ['gold', 'ember', 'verdigris', 'azure', 'violet'];

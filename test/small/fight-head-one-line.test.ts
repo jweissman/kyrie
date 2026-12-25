@@ -15,11 +15,12 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 // and then the literal text 'the fight so far' related to nothing …)"). The page as it is first drawn once engaged
 // (OR-10899; its threshold is test/small/fight-threshold's), headless:
 // 1. the head one line, the round and the place, the round in the engine's words, as the telling's rounds are said;
-// 2. the company a block of its own beside the orders, a face, numbers and a bar each, the one acting marked by a tick;
+// 2. the company a block of its own beside the orders, by the one card its foes are drawn by (FightCard, OR-11336), the
+//    one acting marked by a bar at its edge;
 // 3. the reckoning the telling's first line, said on a phone too (Fresh), never hidden there;
 // 4. the way to the whole fight on the telling's own heading, not in the head;
 // 5. on a wide screen the telling over the rows, in the orders' column at the left, whose turn on the rows, and the
-//    foes at the right (DR-378);
+//    two sides at the right, the foes at the page's edge (DR-378);
 // 6. who acts this round under the head, in the field too, said as this round's.
 const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
@@ -44,7 +45,8 @@ const region = (html: string, mark: string): string => {
   return at < 0 ? '' : html.slice(at, html.indexOf('data-slot=', at + 1) < 0 ? undefined : html.indexOf('data-slot=', at + 1));
 };
 const words = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-const css = readFileSync(new URL('../../web/reader/fight.css', import.meta.url), 'utf8');
+const [css, cards] = ['fight.css', 'fight-card.css']
+  .map(f => readFileSync(new URL(`../../web/reader/${f}`, import.meta.url), 'utf8')) as [string, string];
 let frame: Frame, html: string;
 beforeAll(async () => { frame = await fight(); html = page(frame); }, 20000);
 
@@ -59,20 +61,18 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     const header = region(html, 'data-slot="header"');
     expect(header).not.toMatch(/data-region="(company|standing|reckoning)"|<button/);
   });
-  it('draws the company in a block of its own beside the orders, a face, numbers and a bar each, the acting ticked', () => {
+  it('draws the company in a block of its own beside the orders, each by the card a foe has, the acting marked', () => {
     expect(region(html, 'class="field')).toContain('class="side foes"');
     expect(region(html, 'class="field').split('</ul>')[0]).not.toContain('data-region="company"');
     const field = region(html, 'data-region="company"');
     for (const a of frame.combat!.allies) {
-      const m = field.slice(field.indexOf(`data-fighter="${a.id}"`, field.indexOf('data-region="company"')));
+      const m = field.slice(field.indexOf(`data-fighter="${a.id}"`)).split('</li>')[0]!;
       expect(m).toMatch(/^[^>]*>\s*<span class="face/);
-      expect(m.slice(0, 600)).toContain(`${a.hp}/${a.maxHp}`);
-      expect(m.slice(0, 900)).toContain('class="hp"');
+      expect(words(m.slice(m.indexOf('>') + 1))).toContain(`${a.hp} of ${a.maxHp}`);
     }
-    // The one acting by a tick at its side, never an underline.
-    const acting = css.slice(css.indexOf('.fight .company .member.acting::after'));
-    expect(acting.slice(0, acting.indexOf('}'))).toContain('width: 3px');
-    expect(css).not.toMatch(/\.member\.acting[^{]*\{[^}]*text-decoration: underline/);
+    // The one acting by a bar at the card's far edge, never an underline.
+    expect(cards).toContain('.fight .fighter.acting { box-shadow: inset -3px 0 0 var(--ivory); }');
+    expect(cards).not.toMatch(/\.acting[^{]*\{[^}]*text-decoration: underline/);
   });
   it('tells the reckoning as the telling\'s first line, and on a phone in Fresh until the company acts', () => {
     const combat = frame.combat!;
@@ -96,18 +96,20 @@ describe('the fight page\'s head, one line (OR-8024)', () => {
     expect(html.match(/data-action="fight-log"/g)).toHaveLength(1);
     expect(telling.indexOf('class="telling-head"')).toBeLessThan(telling.indexOf('class="beat"'));
   });
-  it('sets the orders at the left on a wide screen, the telling over the rows, and the foes at the right', () => {
-    const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --cols: 1;'));
+  it('sets the orders at the left on a wide screen, the telling over the rows, and the two sides at the right', () => {
+    const wide = css.slice(css.indexOf('  :root .fight.layout-field.fight { --n: 4;'));
     const block = wide.slice(0, wide.indexOf('\n}\n'));
-    expect(block).toContain('grid-template-rows: auto auto auto auto var(--tell-h) auto minmax(0, 1fr)');
+    expect(block).toContain('grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr)');
     expect(block).toMatch(/\.telling > :is\(\.telling-head, \.beat\) \{\s*grid-column: 1;/);
-    expect(block).toContain('> .company { grid-row: 3;');
-    expect(block).toContain('.telling > .telling-head { grid-row: 4;');
-    expect(block).toContain('.telling > .beat { grid-row: 5;');
+    expect(block).toContain('.telling > .telling-head { grid-row: 3;');
+    expect(block).toContain('.telling > .beat { grid-row: 4;');
     expect(block).toMatch(/:is\(\.turn, \.moves\) \{ grid-column: 1;/);
-    expect(block).toContain('> .turn { grid-row: 6; }');
-    expect(block).toContain('> .moves { grid-row: 7;');
-    expect(block).toContain('.sides > .field { grid-column: 2; grid-row: 1 / -1;');
+    expect(block).toContain('> .turn { grid-row: 5; }');
+    expect(block).toContain('> .moves { grid-row: 6;');
+    // The company beside its orders, the foes at the page's edge, each side its own column of one width.
+    expect(block).toContain('minmax(0, 26rem) minmax(0, 26rem)');
+    expect(block).toContain('> .side.ours { grid-column: 2; }');
+    expect(block).toContain('.sides > .field { grid-column: 3; }');
     // Whose turn at the foot of its region, on the rows.
     expect(css).toContain(':root .fight.layout-field.fight > .slot > .turn { height: 88px; align-content: flex-end; row-gap: 6px; }');
   });

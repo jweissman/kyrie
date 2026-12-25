@@ -1,0 +1,152 @@
+/* ---- Whoever is in a fight, by one card, friend or foe (stage/fight-card.tsx; DR-425, OR-11336; the owner, 25
+   December: "the player card should be the same component as the enemy; there should be symmetry"). Their likeness
+   fills the card from its head to its foot at its left edge, with no edge or margin about it (OR-11132; the owner, 28
+   December: "pictures should take up the entire height and be pinned to the lhs -- no borders, take full advantage").
+   Beside it, from the head down: their name, what a foe means to do, what they are; at the foot, how hurt they are.
+   The page gives a card its height (fight.css, --row) and how much it says goes by its own box: never by whose it is.
+   All of it on the dark at every size, words in the page's own inks; one part has a colour, the oxblood of the bar of
+   one who is hurt. Nothing here moves another part as it comes or goes. ---- */
+.fight .fighter { container: fighter / size; position: relative; box-sizing: border-box; min-width: 0; margin: 0;
+  background: var(--ground); --plate: min(110cqh, 40cqw); --back: 7%; }
+.fight .fighter .about { box-sizing: border-box; height: 100%; margin-left: var(--plate); padding: 8px 10px 9px 14px;
+  display: grid; grid-template: "name name" auto "means means" auto "who who" auto ". ." minmax(0, 1fr) "state state" 14px
+    / minmax(0, 1fr) auto; row-gap: 2px; }
+.fight .fighter .about > * { min-width: 0; margin: 0; }
+.fight .fighter .n { grid-area: name; font: 500 15.5px/1.25 var(--do); color: var(--ivory); }
+.fight .fighter .n b { font-weight: 500; overflow-wrap: break-word; }
+.fight .fighter :is(.intent, .who) { font: 400 12.5px/17px var(--do); min-height: 17px; color: var(--dim); }
+.fight .fighter .who { grid-area: who; }
+/* What a foe means to do: at whom and what it costs them, and under it with what. */
+.fight .fighter .intent { grid-area: means; min-height: 34px; }
+.fight .fighter .intent :is(.at, .harm) { color: var(--ivory); white-space: nowrap; }
+.fight .fighter .intent .at { font-weight: 600; }
+.fight .fighter .intent .what { display: block; }
+.fight .fighter .intent .sep { display: none; }
+/* How likely a blow lands and what it costs them, where they are aimed at: in the line of what they are, no line added. */
+.fight .fighter .chance { color: var(--ivory); font-weight: 600; white-space: nowrap; }
+/* How hurt, at the foot: a bar in quarters, and in words. One of the company's hit points in number stand in the words'
+   place to a hand over the card. */
+.fight .fighter .state { grid-area: state; display: grid; grid-template-columns: minmax(24px, 1fr) auto; column-gap: 9px;
+  align-items: center; }
+.fight .fighter :is(.hurt, .points) { grid-area: 1 / 2; justify-self: end; white-space: nowrap; color: var(--ivory); }
+.fight .fighter .hurt { font: 600 12.5px/14px var(--do); }
+.fight .fighter .hurt:first-child { grid-area: 1 / 1; justify-self: start; }
+.fight .fighter .points { font: 500 12.5px/14px var(--do); font-variant-numeric: tabular-nums; opacity: 0; }
+.fight .fighter:hover .points { opacity: 1; }
+.fight .fighter:hover .hurt:has(~ .points) { opacity: 0; }
+.fight .fighter .hp { position: relative; display: block; height: 6px; background: rgba(236, 230, 217, .14); }
+.fight .fighter .hp.whole { background: none; }
+.fight .fighter .hp i { display: block; height: 100%; background: var(--hp); transition: width var(--settle) var(--ease); }
+.fight .fighter .hp:not(.whole)::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--ground) calc(25% - 1px) 25%); }
+/* Whose turn it is: a bar of the page's ink down the card's far edge. */
+.fight .fighter.acting { box-shadow: inset -3px 0 0 var(--ivory); }
+/* Down: the name struck through and the words dimmed, the likeness grey; never the card made see-through (OR-115). */
+.fight .fighter.down :is(.n, .hurt) { color: var(--dim); }
+.fight .fighter.down .n b { text-decoration: line-through; text-decoration-color: var(--dim); }
+.fight .fighter.down .face { filter: grayscale(1); }
+
+/* The likeness: a person's held at their face (FightCard.Face), a beast's by its middle, one with none by their letter. */
+.fight .fighter .face { position: absolute; inset: 0 auto 0 0; width: var(--plate); overflow: hidden; }
+.fight .fighter .face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.fight .fighter .face.plate { display: grid; place-items: center; background: var(--lift); font: 300 34px/1 var(--told);
+  color: var(--dim); }
+.fight .fighter .face.plate b { font-weight: 300; }
+/* A blow lands on the likeness, which is thrown back under it and comes to rest, further for a heavy one: no colour, and
+   the card does not move, so that nothing being read does. Who strikes comes forward the same way. Each has its second
+   name (again), so that one struck by two blows running starts twice (OR-11158, FightPlay). */
+.fight .fighter.hard { --back: 15%; }
+.fight .fighter.struck .face :is(img, b) { animation: blow 440ms var(--ease) both; }
+.fight .fighter.struck.again .face :is(img, b) { animation-name: blow-again; }
+.fight .fighter.leans .face :is(img, b) { animation: lunge 440ms var(--ease) both; }
+.fight .fighter.leans.again .face :is(img, b) { animation-name: lunge-again; }
+@keyframes blow { 14% { transform: translate(calc(-1 * var(--back)), 3%) scale(1.2) rotate(-3deg); }
+  36% { transform: translate(calc(.6 * var(--back)), 0) scale(1.14) rotate(1.5deg); }
+  60% { transform: translate(calc(-.3 * var(--back)), 0) scale(1.06); } 100% { transform: none; } }
+@keyframes blow-again { 14% { transform: translate(calc(-1 * var(--back)), 3%) scale(1.2) rotate(-3deg); }
+  36% { transform: translate(calc(.6 * var(--back)), 0) scale(1.14) rotate(1.5deg); }
+  60% { transform: translate(calc(-.3 * var(--back)), 0) scale(1.06); } 100% { transform: none; } }
+@keyframes lunge { 30% { transform: scale(1.32) translate(3%, 4%); } 100% { transform: none; } }
+@keyframes lunge-again { 30% { transform: scale(1.32) translate(3%, 4%); } 100% { transform: none; } }
+/* What a blow cost, risen off the likeness it landed on. */
+.fight .fighter .cost { position: absolute; z-index: 4; inset: 0 auto 0 0; width: var(--plate); display: grid;
+  place-items: center; pointer-events: none; font: 700 30px/1 var(--do); color: var(--ivory);
+  text-shadow: 0 0 3px #000, 0 0 10px #000, 0 2px 2px #000; font-variant-numeric: tabular-nums;
+  animation: cost .6s var(--ease) both; }
+.fight .fighter .cost.hard { font-size: 44px; }
+@keyframes cost { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 22% { opacity: 1; transform: translateY(0) scale(1.12); }
+  40% { transform: none; } 100% { opacity: .9; transform: translateY(-10px); } }
+
+/* What stands before someone's hit points (OR-11149, Pools): a barrier, the shield over the foot of their likeness with
+   what it will still take on it, and its own bar over theirs; temporary hit points, a bar under it, barred so that the
+   two are told apart by form and place, no hue of their own. All of it in room the card has already; a shield put up or
+   struck starts once, unchanged in colour. */
+.fight .fighter .hp .pool { position: absolute; left: 0; height: 3px; transition: width var(--settle) var(--ease); }
+.fight .fighter .hp .pool.barrier { bottom: calc(100% + 1px); background: var(--ivory); }
+.fight .fighter .hp .pool.temporary { top: calc(100% + 1px);
+  background: repeating-linear-gradient(90deg, var(--ivory) 0 3px, transparent 3px 5px); }
+.fight .fighter .shield { --wide: 32px; position: absolute; z-index: 3; left: calc(var(--plate) - .62 * var(--wide)); bottom: 4px;
+  width: var(--wide); height: calc(1.17 * var(--wide)); display: grid; place-items: center; pointer-events: none;
+  animation: shield-met 320ms var(--ease); }
+.fight .fighter .shield svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--ivory); stroke: var(--ground);
+  stroke-width: 2; }
+.fight .fighter .shield b { position: relative; margin-top: -8%; font: 700 calc(.52 * var(--wide))/1 var(--do); color: var(--ground);
+  font-variant-numeric: tabular-nums; }
+@keyframes shield-met { 0% { transform: scale(.7); } 45% { transform: scale(1.22); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fight .fighter :is(.shield, .face img, .face b) { animation: none; } }
+
+/* Whom to choose: a foe or a friend who can be aimed at is edged in the row's own tone, and the one the hand or the keys
+   are on lit in its tint, deeper pressed (IG-15: the pointer is the reticle); drawn into the card's own box, nothing
+   moves (CN-06), and the rest are as they were, never faded (OR-115). */
+.fight .fighter.target { cursor: pointer; }
+.fight .fighter.target::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--row-tone) 38%, transparent); }
+.fight .fighter.target:hover::after, .fight .fighter.target:focus-within::after {
+  background: color-mix(in oklab, var(--row-tone) var(--tint-hover), transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--row-tone) 75%, transparent); }
+.fight .fighter.target:active::after { background: color-mix(in oklab, var(--row-tone) var(--tint-press), transparent); }
+/* The act is the whole card: no row's diamond drawn over the card's words. */
+.fight .fighter .pick { position: absolute; inset: 0; z-index: 2; background: transparent; border: 0; cursor: pointer; }
+.fight .fighter .pick::before, .fight .fighter .pick::after { display: none; }
+
+/* ---- How much a card says, by its height. Under 128 px what a foe means to do and what they are share a place, the
+   chance of a blow put there while they are aimed at; under 104, at whom and what it costs them, and no more. ---- */
+@container fighter (max-height: 127.9px) {
+  .fight .fighter .about { padding: 5px 10px 6px 14px; grid-template: "name name" auto "line line" auto
+    ". ." minmax(0, 1fr) "state state" 14px / minmax(0, 1fr) auto; }
+  .fight .fighter :is(.intent, .who) { grid-area: line; }
+  .fight .fighter .intent:has(~ .who > .chance), .fight .fighter .intent ~ .who:not(:has(> .chance)) { display: none; }
+}
+@container fighter (max-height: 103.9px) {
+  .fight .fighter .intent { min-height: 17px; }
+  .fight .fighter .intent .what:not(:first-child) { display: none; }
+  .fight .fighter .n { font-size: 14.5px; }
+}
+/* A phone's: two lines beside the likeness, the bar along the card's foot. The chance of a blow is said in the rows that
+   stand in the hand's place, and what they mean to do stays. */
+@container fighter (max-height: 59.9px) {
+  .fight .fighter .about { padding: 4px 8px 6px 10px; grid-template: "name name" minmax(0, 1fr) "line hurt" auto / minmax(0, 1fr) auto;
+    column-gap: 8px; row-gap: 0; align-items: center; }
+  .fight .fighter .n { font-size: 14px; line-height: 17px; }
+  .fight .fighter .n b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fight .fighter .intent:has(~ .who > .chance) { display: block; }
+  .fight .fighter .intent ~ .who { display: none; }
+  .fight .fighter .state { display: contents; }
+  .fight .fighter .state > .hp { position: absolute; left: var(--plate); right: 0; bottom: 0; height: 4px; }
+  .fight .fighter .hp .pool { height: 2px; }
+  .fight .fighter .state > :is(.hurt, .points) { grid-area: hurt; }
+  .fight .fighter .shield { --wide: 22px; bottom: 0; }
+  .fight .fighter .cost { font-size: 22px; }
+  .fight .fighter .cost.hard { font-size: 28px; }
+  .fight .fighter .face.plate { font-size: 22px; }
+}
+/* Half a phone's width: their name, and one thing under it: what a foe means to do, or how hurt one of the company is. */
+@container fighter (max-height: 59.9px) and (max-width: 240px) {
+  .fight .fighter > * { --plate: min(100cqh, 31cqw); }
+  .fight .fighter .about { padding-right: 4px; padding-left: 8px;
+    grid-template: "name" minmax(0, 1fr) "line" auto / minmax(0, 1fr); }
+  .fight .fighter :is(.intent, .who, .hurt, .points) { font-size: 12px; line-height: 16px; min-height: 16px; }
+  .fight .fighter .who, .fight .fighter .intent .for { display: none; }
+  .fight .fighter .state > :is(.hurt, .points) { grid-area: line; justify-self: start; }
+  .fight .fighter .intent ~ .state > .hurt:not(.down, .yields) { display: none; }
+}

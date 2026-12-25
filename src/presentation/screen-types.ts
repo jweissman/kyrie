@@ -542,6 +542,8 @@ export interface CombatScreen {
 }
 export interface CombatantRow extends Stands {
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;
+  // line: what they are, where it is known and their name has not said it: "level 2 human thief" of the company,
+  // "human warrior" of a foe.
   // told: how it is told apart from others called alike ("Beetle 2"), what its card is headed by (CombatModel.told);
   // name is what the telling calls it.
   told?: string; slots?: number[]; maxSlots?: number[];

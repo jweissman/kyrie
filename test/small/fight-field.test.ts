@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Tiny } from '../support/tiny';
 import { EngineHost } from '../../web/engine/engine-host';
+import { FightCard } from '../../web/reader/stage/fight-card';
 import { FightStage } from '../../web/reader/stage/fight-stage';
 import { RoundsTold } from '../../src/ui/rounds-told';
 import type { Frame } from '../../src/creation/protocol';
@@ -12,9 +13,10 @@ import type { ReaderApp } from '../../web/reader/reader-app';
 
 // The fight laid out as the Spectrum lays it out (the owner, 30 November: "Combat is more satisfying on the zx; we
 // should think about why that is and how to add the same simplifications/elements to mono"). The engine says so
-// (CombatScreen.layout 'field'), every client alike, and the page draws it: the company a line in the head, each by
-// name and numbers, the one acting marked; the telling one log in the Spectrum's grammar (RoundsTold), the reckoning
-// whole; a heavy blow the company took shaking the field once, by the engine's own word for it (struck, heavy).
+// (CombatScreen.layout 'field'), every client alike, and the page draws it: the company beside its orders, each by the
+// one card (FightCard), the one acting marked; the telling one log in the Spectrum's grammar (RoundsTold), the
+// reckoning whole; a heavy blow the company took shaking the field once, by the engine's own word for it (struck,
+// heavy).
 const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
       Place cellar "the cellar" is room at 0, 0 indoors.
@@ -29,11 +31,11 @@ const fight = async (): Promise<Frame> => {
   return posts.at(-1)!;
 };
 describe('the fight laid out as a field', () => {
-  it('is the engine\'s word, and the page draws the company in its head and the rounds as one log', async () => {
+  it('is the engine\'s word, and the page draws the company by its cards and the rounds as one log', async () => {
     const f = await fight(), combat = f.combat!;
     expect(combat.layout).toBe('field');
-    const head = renderToStaticMarkup(createElement(FightStage.Company, { allies: combat.allies }));
-    for (const a of combat.allies) { expect(head).toContain(`${a.hp}/${a.maxHp}`); }
+    const cards = renderToStaticMarkup(createElement(FightCard.Side, { fighters: combat.allies }));
+    for (const a of combat.allies) { expect(cards).toContain(`${a.hp} of ${a.maxHp}`); }
     const app = { state: { frame: f, fight: undefined } } as unknown as ReaderApp;
     const told = renderToStaticMarkup(createElement(FightStage.Field, { app, first: true }));
     const lines = RoundsTold.lines(combat.exchanges, new Set(combat.allies.map(a => a.id)));

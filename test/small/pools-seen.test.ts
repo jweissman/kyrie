@@ -12,7 +12,7 @@ import { CombatModel } from '../../src/ui/combat-model';
 import { CombatTelling } from '../../src/ui/combat-telling';
 import { PoolsSeen } from '../../src/ui/pools-seen';
 import { RoundBeats } from '../../src/ui/round-beats';
-import { FightStage } from '../../web/reader/stage/fight-stage';
+import { FightCard } from '../../web/reader/stage/fight-card';
 
 // "A very visible shield that absorbs damage" (OR-11149), and what a blow will do before it is chosen, a foe's too
 // (OR-11182; the owner, 24 December, DR-402): the engine's numbers, as the page draws them.
@@ -30,7 +30,7 @@ class Bout {
     b.step(legal.find(c => c.ability === 'defend') ?? legal.find(c => c.ability === 'wait')!);
   }
 }
-const drawn = (row: Partial<CombatantRow>) => renderToStaticMarkup(createElement(FightStage.Company, { allies: [
+const drawn = (row: Partial<CombatantRow>) => renderToStaticMarkup(createElement(FightCard.Side, { fighters: [
   { id: 'w', name: 'Wren', line: '', hp: 6, maxHp: 10, mana: 0, maxMana: 0, statuses: [], acting: false, down: false, ...row }] }));
 describe('what stands before anyone\'s hit points, seen', () => {
   it('is told of each exchange as it then stood: a guard up, what each blow took of it, and down at its holder\'s turn', () => {
@@ -81,7 +81,7 @@ describe('what stands before anyone\'s hit points, seen', () => {
     expect(both).toContain('aria-label="a guard for 5"');
     expect(both).toContain('class="pool barrier" style="width:50%"');
     expect(both).toContain('class="pool temporary" style="width:20%"');
-    expect(both).toContain('6/10 and 2');
+    expect(both).toContain('6 of 10 and 2');
     expect(drawn({ barrier: 25 })).toContain('width:100%');
   });
 });
@@ -95,7 +95,7 @@ describe('what a blow will do, said before it is chosen', () => {
     const rows = ChoiceList.all(ChoiceList.combat(screen)).find((c: Choice) => c.id === 'ability:melee')!.children!;
     expect(rows.map(r => r.harm)).toEqual(strike.targets.map(t => FightStakes.harm(t.harm!)));
     expect(rows[0]!.note).toStartWith(`${rows[0]!.odds} · for ${rows[0]!.harm} · `);
-    const said = (target: Pick<Choice, 'odds' | 'harm'>) => renderToStaticMarkup(createElement(FightStage.Chance, { target }))
+    const said = (target: Pick<Choice, 'odds' | 'harm'>) => renderToStaticMarkup(createElement(FightCard.Chance, { target }))
       .replaceAll(/<[^>]+>/g, '');
     expect(said(rows[0]!)).toBe(`Hits ${rows[0]!.odds}, for ${rows[0]!.harm}`);
     expect([said({ harm: '2 to 8' }), said({ odds: '3 in 5' }), said({})]).toEqual(['For 2 to 8', 'Hits 3 in 5', '']);

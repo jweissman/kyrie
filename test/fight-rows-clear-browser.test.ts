@@ -37,7 +37,7 @@ const seen = (page: Page) => page.evaluate(() => {
   const say = (e: Element) => (e.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 36);
   const menu = [...document.querySelectorAll('.fight [data-slot="menu"] :is(.choice-row, button, .hand-say, .hand-note)')]
     .filter(e => shown(e) && !e.closest('.fighter'));
-  const content = [...document.querySelectorAll('.fight :is(.fighter, .company .member, .turn .now, .turn .fresh, .beat > *, .telling-head, .status)')].filter(shown);
+  const content = [...document.querySelectorAll('.fight :is(.fighter, .turn .now, .turn .fresh, .beat > *, .telling-head, .status)')].filter(shown);
   const hits: string[] = [];
   for (const m of menu) {
     const a = view(m);
@@ -49,8 +49,8 @@ const seen = (page: Page) => page.evaluate(() => {
       }
     }
   }
-  // Each faced foe's plate: drawn, loaded or its letter, and in its card's box.
-  const plates = [...document.querySelectorAll('.fight .foes .fighter.faced')].map(card => {
+  // Each foe's plate: drawn, loaded or its letter, and in its card's box.
+  const plates = [...document.querySelectorAll('.fight .foes .fighter')].map(card => {
     const face = card.querySelector('.face'), img = face?.querySelector('img');
     const f = face?.getBoundingClientRect(), c = card.getBoundingClientRect();
     const drawn = !!face && shown(face) && !!f && f.width >= 24 && f.height >= 24 && f.left >= c.left - .5
@@ -58,7 +58,7 @@ const seen = (page: Page) => page.evaluate(() => {
     return `${say(card.querySelector('.n b')!)}: ${drawn ? img ? 'painted' : 'lettered' : 'not drawn'}`;
   });
   // How large each likeness is drawn, its plate's side in pixels (OR-7165).
-  const sides = [...document.querySelectorAll('.fight .foes .fighter.faced > .face')].map(f => Math.round(f.getBoundingClientRect().width));
+  const sides = [...document.querySelectorAll('.fight .foes .fighter > .face')].map(f => Math.round(f.getBoundingClientRect().width));
   return { hits, plates, sides };
 });
 
@@ -164,7 +164,7 @@ const plates = (page: Page) => page.evaluate(() => {
     && b.top < a.bottom - 1;
   const faults: string[] = [], wide = innerWidth >= 900 && innerWidth > innerHeight;
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  for (const card of document.querySelectorAll('.fight .foes .fighter')) {
+  for (const card of document.querySelectorAll('.fight .fighter')) {
     const name = (card.querySelector('.n b')?.textContent ?? '').trim(), c = box(card);
     if (wide && c.width > 26 * rem + 1) { faults.push(`${name}: a card ${Math.round(c.width)} px wide`); }
     const face = card.querySelector('.face'), img = face?.querySelector('img');
@@ -186,7 +186,7 @@ const plates = (page: Page) => page.evaluate(() => {
     const chance = card.querySelector('.chance');
     if (chance && getComputedStyle(chance).display !== 'none') {
       const a = box(chance);
-      for (const other of card.querySelectorAll(':scope > .face, .n b, .hurt, :scope > .hp, :scope > .intent')) {
+      for (const other of card.querySelectorAll(':scope > .face, .n b, .hurt, .hp, .intent')) {
         if (meets(a, box(other))) { faults.push(`${name}: "${chance.textContent}" over ${other.className || other.tagName}`); }
       }
     }
