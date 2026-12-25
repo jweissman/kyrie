@@ -304,6 +304,8 @@ export class CompanyRecall {
     const [a, b] = [/[()]/.test(offered) ? offered : `${offered}()`, done].map(c => /^([^(]+)\((.*)\)$/.exec(c));
     if (!a || !b || a[1] !== b[1]) { return false; }
     const want = a[2] ? a[2].split(',') : [], have = b[2]!.split(',');
+    // Its words name who is slipped past before the way, the engine the way before them (OR-11176).
+    if (a[1] === 'slip_past') { return want.every(x => have.includes(x)); }
     let at = 0;
     for (const x of want) { at = have.indexOf(x, at); if (at < 0) { return false; } at++; }
     return true;
