@@ -24,8 +24,8 @@ const town = `
   Objective rats when not cleared(party) toward nest "Clear the rats out of the nest.".
   Goal false.`;
 const party = [{ name: 'Thora', raceId: 'human' as const, classId: 'warrior' as const, outfit: 'own' as const }];
-const under = async () => {
-  const t = await Tiny.start(town, { party, horizon: ['belongings'] });
+const under = async (world = town) => {
+  const t = await Tiny.start(world, { party, horizon: ['belongings'] });
   for (const way of ['go(t__mouth,t__adit)', 'go(t__cut,t__drain)', 'go(t__gap,t__runs)']) { await t.perform(way); }
   return t;
 };
@@ -54,5 +54,17 @@ describe('in the dark with nothing to light', () => {
     t.follow('rats');
     expect(t.gold.map(a => a.label)).toEqual(['To the old drain']);
     expect(await walk(t)).toEqual({ at: 't__green', walked: ['To the old drain', 'To the adit', 'Up to the green'] });
+  });
+  // Nearer than the town, a court open to the sky, from which the way home is back through the dark.
+  it('leads to no light that the way home from comes back by where the company stands', async () => {
+    const t = await under(town.replace('  Company party', `  Place mound "the mound" is site within mere at 1, 2.
+  Place court "the open court" is room within mound at 1, 2 outdoors.
+  Passage steps "the steps" is stair between drain and court.
+  Company party`));
+    t.follow('rats');
+    await t.perform('go(t__gap,t__drain)');
+    await t.perform('go(t__steps,t__court)');
+    await t.perform('go(t__steps,t__drain)');
+    expect(t.gold.map(a => a.label)).toEqual(['To the adit']);
   });
 });

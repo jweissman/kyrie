@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { LedAgain } from '../../src/presentation/led-again';
 
 // Where the aim followed came to a stop, its gold leads back from nowhere until something but walking has been done
 // (AimStops, LedAgain.stopped; OR-11102): the levy's clerk wanted a torc nobody had, and from every shop of the town
@@ -86,5 +87,33 @@ describe('an aim that has come to a stop', () => {
     for (const go of ['causeway,t__end', 'causeway,t__green', 'storedoor,t__store']) { await t.perform(`go(t__${go})`); }
     expect(t.screen.destinations?.map(d => [d.id, d.stops?.at(-1)])).toEqual([['t__bridge', 't__end']]);
     expect(t.gold.map(a => a.label)).toEqual([]);
+  });
+  // Held off by what is beyond the company, however often the page has said so there, it is reckoned again as soon as
+  // someone comes along: s7's warrior came to a stop in the barrow alone, got the friend it asked for at the stair,
+  // and was told there that nothing more of the barrow was open, and led up into the woods.
+  it('is no longer held off there once someone has come along', async () => {
+    const heard = `  Relation heard(group). Relation told(group).
+  Topic tin with smith "Ask {smith} about tin" when true once { Says "'None,' says {smith}.".
+    On discuss { Assert heard(actor). } }
+  Topic lead with smith "Ask {smith} about lead" when true once { Says "'None,' says {smith}.".
+    On discuss { Assert told(actor). } }
+  Topic along with smith "Ask {smith} along" when true once { Says "'Gladly,' says {smith}.".
+    On discuss { Assert travelsWith(smith, actor). } }
+  Company party`;
+    const after = async (word: string) => {
+      const t = (await Tiny.start(town.replace('  Company party', heard),
+        { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+      const go = async (to: string) => {
+        LedAgain.led(t.campaign, [], [], { said: 'More hands first.', held: true });
+        await t.perform(`go(t__forgedoor,t__${to})`);
+      };
+      await go('forge');
+      await t.play('Ask the smith about tin');
+      for (const to of ['green', 'forge']) { await go(to); }
+      await t.play(word);
+      return LedAgain.of(t.campaign).stopped('t__green')?.said;
+    };
+    expect(await after('Ask the smith about lead')).toBe('More hands first.');
+    expect(await after('Ask the smith along')).toBeUndefined();
   });
 });

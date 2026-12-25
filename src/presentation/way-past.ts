@@ -28,11 +28,27 @@ type Led = { acts: Promoted[]; continuance?: Continuance | undefined };
 // a monk of two hit points on s0, the long gallery between him and the stair, was led back down through every room he
 // had done and then nowhere; a warrior of talirawe, her light gone, was led in gold in among the goblins of the adit).
 export class WayPast {
+  // The first place on the way to where the company can see again (CompanyLight.of).
+  static light(campaign: CampaignView, here: string, seen: (id: string) => boolean): string | undefined {
+    return this.first(campaign, here, this.lighter(campaign, here, seen));
+  }
   // The first place on the way to somewhere: the nearest, or, where that passes such a band, the nearest clear one.
   static first(campaign: CampaignView, here: string, to: (id: string) => boolean): string | undefined {
     const legs = KnownWays.way(campaign, here, to, { able: true })?.legs;
     const band = legs && this.enclosed(campaign, here) && legs.some(l => this.dreads(campaign, l.to));
     return (band ? this.round(campaign, here, to) : undefined) ?? legs?.[0]?.to;
+  }
+  // Somewhere to see again that the way home from does not come back by here: thorn's warrior, her lights gone, was led
+  // from the stair below the vault down to the barrow's forecourt, open to the sky, and from there home by the stair,
+  // five times over (test/no-lead-round).
+  private static lighter(campaign: CampaignView, here: string, seen: (id: string) => boolean): (id: string) => boolean {
+    const town = this.townly(campaign);
+    return this.onward.bind(this, campaign, { here, town, seen });
+  }
+  private static onward(campaign: CampaignView, at: { here: string; town: (id: string) => boolean;
+    seen: (id: string) => boolean }, id: string): boolean {
+    return at.seen(id) && (at.town(id)
+      || !KnownWays.way(campaign, id, at.town, { able: true })?.legs.some(l => l.to === at.here));
   }
   // The first place on the way by the fewest legs that goes into no such band, over ways that stand open; where a way
   // at a risk will do (risky), never one from here into a place to avoid.
@@ -58,7 +74,7 @@ export class WayPast {
       const town = this.townly(campaign);
       const home = KnownWays.way(campaign, here, town, { able: true }) ? town : this.outside.bind(this, campaign);
       const lit = CompanyLight.wanted(campaign, here);
-      return [...lit ? [this.to(campaign, here, lit, 'The way to a light')] : [],
+      return [...lit ? [this.to(campaign, here, this.lighter(campaign, here, lit), 'The way to a light')] : [],
         this.to(campaign, here, home, 'The way out')].filter(p => !!p);
     });
   }
