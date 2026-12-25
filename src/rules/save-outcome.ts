@@ -8,7 +8,7 @@ export class SaveOutcome {
   static validate(effect: Effect) {
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     if (effect.onResist && !harms
-      && !(effect.kind === 'apply' && effect.onResist === 'negate')) {
+      && !((effect.kind === 'apply' || effect.kind === 'remove') && effect.onResist === 'negate')) {
       throw new Error('Only damage halves on a resisted spell');
     }
     const save = effect.save;

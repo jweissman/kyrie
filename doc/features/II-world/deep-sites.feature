@@ -9,7 +9,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     In: the reference game's settlement
     Test: says of the deep place under the woods only what is so there: no town over it (OR-643)
 
-  @OR-11550 @P2 @direction
+  @OR-11560 @P2 @direction
   Scenario: A place worse than the deeps warns a company away
     Wanted: On a road out of the first town, a necromancer's stronghold makes itself felt on the road. Advise four to six
       adventurers of tenth level or higher before either entrance. An unready company can turn aside safely,
@@ -19,7 +19,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Status: open (25 Dec)
     When: M22-gamma, World
 
-  @OR-11551 @P2 @requirement
+  @OR-11561 @P2 @requirement
   Scenario: Rob the king by moving his guards' pay
     Wanted: Six officers in a hall can overwhelm a seasoned company. Tip two pairs of wages into side vaults on
       successive bells and return to face two. Pull too soon and four remain. A stolen portrait draws the same
@@ -29,7 +29,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Status: open (25 Dec)
     When: M22-gamma, World
 
-  @OR-11552 @P2 @requirement
+  @OR-11562 @P2 @requirement
   Scenario: The black mouth can cost a pole, a life or the lich's silver heart
     Wanted: Dust and a broken pike give warning. A test consumes only the material put at risk. The sphere stays
       still when the company rolls the king away. Feed it the heart to end the lich's returns. Climb inside and
@@ -51,7 +51,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Test: holds every plan to a connected map, different trials, heavy opposition and a majority of clean caches
     Sources: DR-431, asks/2026-12-25-great-works.md
 
-  @OR-11553 @P2 @direction
+  @OR-11563 @P2 @direction
   Scenario: A wizard or cleric leaves a Great Work in the country
     Wanted: Reach a Great Work on foot, learn its maker's law, beat a garrison by it, use the country against
       the keeper and get home with a clean prize. Find the changed site on a second expedition. Thirty or more
@@ -86,7 +86,7 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     Test: opens the nursery and then the vault by breaking the die and freeing the boy
     Sources: DR-432, asks/2026-12-25-mint-integration.md
 
-  @OR-11554 @P2 @direction
+  @OR-11564 @P2 @direction
   Scenario: A Great Work grows while the commander can still feed it
     Wanted: An expedition returns to its own map, emptied caches and opened doors. A shipment from a raided
       town has paid for another department and a new road into the cleared works. Stop the shipments or kill

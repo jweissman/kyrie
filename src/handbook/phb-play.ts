@@ -1,3 +1,4 @@
+import type { Effect } from 'kyr-lang';
 import { Canon } from '../canon/canon';
 import { CanonRuntime } from '../canon/canon-runtime';
 import { Content } from '../content';
@@ -67,12 +68,17 @@ export class PlayChapters {
         + 'calling has a slot for would be marked unreachable.'],
     sections: [...tables, ...traditions] };
   }
+  // A branch can carry its own attack, save and duration. A random choice or cycle only selects the branch.
+  private static branches(this: void, e: Effect): Effect[] {
+    return e.kind === 'random' || e.kind === 'cycle' ? [e, ...e.effects.flatMap(PlayChapters.branches)] : [e];
+  }
   static spell(id: string, reach: number): Entry {
     const a = Canon.abilities[id]!, level = a.spell!.level;
     const playable = HandbookStatus.of(a);
     const status: Status = playable !== 'unsupported' && level > reach ? 'unreachable' : playable;
     const mechanics = HandbookText.twin(id) ?? HandbookText.mechanics(id);
-    const runtime = Content.abilities.find(ability => ability.id === id), effects = runtime?.effects ?? [];
+    const runtime = Content.abilities.find(ability => ability.id === id),
+      effects = runtime?.effects.flatMap(PlayChapters.branches) ?? [];
     const saves = new Set(effects.flatMap(effect => effect.save
       ? [this.saveLine(effect.save.stat ?? effect.save.kind, effect.save.difficulty)] : []));
     if (!saves.size && runtime?.resist) {

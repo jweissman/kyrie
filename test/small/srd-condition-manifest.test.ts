@@ -13,8 +13,10 @@ describe('Conflict › Fights that cost', () => {
     // eighty-eight with the guard that turns a heavy blow, and what it leaves its striker (OR-3304); ninety-one
     // with what Obscuring Mist, Silent Image and Enlarge Person lay (OR-11120); ninety-three with the SRD's ward
     // against fire and its skin of stone (OR-11181); ninety-five with the stances of Power Attack and Combat Expertise
-    // (OR-7738).
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(95);
+    // (OR-7738). Lesser False Life adds a temporary reserve for the caster.
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(96);
+    expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'lesser_false_life'))
+      .toMatchObject({ source: 'Kyrie', srd: [] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'dazed'))
       .toMatchObject({ srd: [{ id: 'dazed', grade: 'faithful' }] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'srd_shaken'))

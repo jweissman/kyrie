@@ -1,0 +1,1 @@
+Please try to take some of the "custom" spells you've written and align them more clearly with SRD principles and guidelines; especially the names need to be simplified and adjusted in tone but maybe good to do a simple comparison/balancing/leveling pass over our spells versus what the SRD spells permit at a given level

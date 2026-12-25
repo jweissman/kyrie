@@ -109,7 +109,7 @@ describe('a caster\'s first spells', () => {
       return Heroes.of({ name: 'Ada', line: 'human', level: 1, hp: 4, maxHp: 4 }, CharacterSheets.sheet(ItemCatalog.canon, c)).known!;
     };
     const mage = page('mage', 'evoker');
-    expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Quicksilver Soles',
+    expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Quickstep',
       'Detect Secret Doors', 'Light']);
     expect(mage.spells[2]!.said).toBe('Detect Secret Doors. Finds a hidden catch and lets it go.');
     expect(mage.more).toBe('six more');
@@ -122,7 +122,7 @@ describe('a caster\'s first spells', () => {
     const protections = (way: string) => asked.find(x => x.way === way)!.open.filter(p => /^protection_from/.test(p));
     expect([protections('evoker'), protections('abjurer'), protections('oathkeeper')])
       .toEqual([['protection_from_evil_arcane'], ['protection_from_evil_arcane'], ['protection_from_evil']]);
-    // Chaos has no other first-level spell of its own, and must be offered one.
+    // Protection from Law belongs to Chaos and stays available beside Slip Bonds.
     expect(protections('chaotician')).toEqual(['protection_from_evil', 'protection_from_law']);
   });
 });

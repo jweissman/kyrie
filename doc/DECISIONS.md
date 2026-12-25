@@ -2291,12 +2291,6 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
-### DR-437 · An item cycle meets its test in play · 2026-12-25 · active
-
-The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
-
-Source: asks/2026-12-25-content-cycles.md.
-
 ### DR-430 · A place the dead go to be paid · 2026-12-25 · active
 
 Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
@@ -2305,7 +2299,7 @@ Give the players leave to turn back, cheat the garrison or lose everything to a 
 The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
 two extra adventurers serving at stations are reversible. The travelling company still holds four.
 
-Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11550, OR-11551, OR-11552.
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11560, OR-11561, OR-11562.
 
 ### DR-431 · A Great Work for each school and domain · 2026-12-25 · active
 
@@ -2315,7 +2309,7 @@ and a mix of safe and dangerous caches. The builder's first plans reuse the roya
 the caches are clean. The counts and choice of precincts can change under play. Keep the earlier makers'
 history and the Chandler's Great Work. The first tabletop key and its limits are in [Great Works](design/great-works/README.md).
 
-Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-430. Capability: II-world/deep-sites.feature. Rows: OR-11553.
+Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-430. Capability: II-world/deep-sites.feature. Rows: OR-11563.
 
 ### DR-432 · The Mint marches on the towns · 2026-12-25 · active
 
@@ -2355,6 +2349,21 @@ already name its prayers by another word, as Order calls its prayers Law. Keep t
 ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
 The new prayers are Kyr’s own, with the inherited spells judged separately.
 Source: asks/2026-12-25-divine-domains.md. Adds to: DR-435, DR-022. Capability: I-play/spellcasting.feature.
+
+### DR-437 · An item cycle meets its test in play · 2026-12-25 · active
+
+The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
+
+Source: asks/2026-12-25-content-cycles.md.
+
+### DR-438 · Compare Kyr spells with the SRD at the first slot · 2026-12-25 · active
+
+Name a spell for its effect or the thing it calls. Keep the image in the account. For the schools and domains,
+compare the cost of each effect with a spell a caster of that level can already cast. One save can halve a blow and
+prevent its other effect, even the loss of a ward. Keep the spell's id. A Kyr spell stays Kyr's in the concordance.
+The trade-off is a shorter name on the page and less certainty for a caster, especially against a group.
+See [the comparison](architecture/mission-22/beta/spell-levels.md).
+Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-435, DR-436. Capability: I-play/spellcasting.feature.
 
 ## Done
 
