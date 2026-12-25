@@ -13,16 +13,28 @@ import { Promotion, type Candidate } from './promotion';
 // Before all of these, a lasting ward the page would have raised before going on (Wards, OR-2662), the aim's own way
 // too: that stood in gold above the ward, so that whoever followed the page went down unwarded (OR-11120). Not where a
 // danger stands here: it, the aim's way and the ways on hold the page's rows, and the ward would stand on none of them.
+// And where the aim's gold is a way on, or a step of its own here, past a danger that should be won, that danger is
+// dealt with first and the gold stands next to it (OR-11334, DR-397: what a company would likely win is led to). Once
+// the page knew the aim's next step nearly everywhere, sixteen led lives had 19 fights in their first hundred moves
+// where they had had 52: the look at a carved wall was led with the wolf whose den it was standing by, and the way out
+// of three rooms in four with rats or bats in them. Never where the gold is a talk, or goes back or to a bed: a company
+// that has had enough is led out past whatever it left.
 export class Readied {
   private static readonly on: ReadonlySet<Why> = new Set(['named', 'toward', 'deeper', 'unvisited', 'onward']);
+  private static readonly onward: ReadonlySet<Why> = new Set([...this.on, 'advance']);
   private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
   static led(acts: Promoted[], cands: readonly Candidate[] = []): Promoted[] {
     const [first, ...rest] = acts, here = acts.some(a => a.why === 'danger');
     const ward = first?.exit && !here ? rest.find(a => a.why === 'ward') : undefined;
     if (ward) { return [ward, ...acts.filter(a => a !== ward)]; }
+    const won = rest.find(a => a.why === 'danger' && this.has(a, 'fight') && !this.asks(a));
+    if (won && first?.continues && this.onward.has(first.why)
+      && cands.find(c => c.choice === first.choice)?.kind !== 'talk') {
+      return [won, ...acts.filter(a => a !== won)];
+    }
     if (!first?.exit || first.continues || !this.asks(first)) { return acts; }
     const before = this.safe(first, cands)
-      ?? rest.find(a => a.why === 'danger' && this.has(a, 'fight') && !this.asks(a))
+      ?? won
       ?? rest.find(a => !!a.exit && this.on.has(a.why) && !this.asks(a))
       ?? rest.map(a => this.safe(a, cands)).find(a => !!a);
     return before ? [before, ...acts.filter(a => a.choice !== before.choice)].slice(0, Promotion.all) : acts;
