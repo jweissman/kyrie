@@ -14,6 +14,12 @@ describe('every press the specs make, watched', () => {
     expect(said).toContain('2 presses watched in 2 specs: 2 breaches, 1 the watch could not read');
     expect(said).toContain('2 in    2 specs  untold: … gone, N coin | told: "…"');
   });
+  it('says how often each rule of the aim answered, over every part, and which never did', () => {
+    const said = WatchedSum.said([{ spec: '', world: '', rules: { step: 3, safe: 1 } },
+      { spec: '', world: '', rules: { step: 2 } }]);
+    expect(said).toContain('step 5, safe 1');
+    expect(said).toMatch(/never: threat, .*unseeing/);
+  });
   it('parts the specs that play evenly, each in one part, this one in none', () => {
     const parts = [1, 2, 3].map(n => WatchedSpecs.part(n, 3)), all = parts.flat();
     expect([new Set(all).size === all.length, all.includes('test/small/gold-undone.test.ts'),

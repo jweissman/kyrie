@@ -1,8 +1,10 @@
+import { afterAll } from 'bun:test';
 import { appendFileSync } from 'node:fs';
 import { PlaySession } from '../../src/session/play-session';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
 import type { Campaign } from '../../src/campaign/campaign';
+import { AimOrder, type AimRule } from '../../src/presentation/aim-order';
 import { ToldContract } from './told-contract';
 
 // The telling's contract (ToldContract, OR-10066) held at every press any spec makes, and not at a few walks' alone:
@@ -11,14 +13,27 @@ import { ToldContract } from './told-contract';
 // what it finds fails nothing, a fault of its own is written as one, and the spec's answer is the session's. Summed
 // by scripts/watched.ts. A press costs two pages more, so a spec that counts what is read or timed is not watched
 // with sense: the run is one of its own, whose own passes and failures are not read.
+// And which rule of the aim's order gave its answer (AimOrder), at every glance taken: one that never does is to go.
 //   KYRIE_WATCH=<file> bun test --preload ./test/support/watched.ts <specs>; bun scripts/watched.ts <file>
 export interface Watched { spec: string; world: string; presses?: number; kind?: string; act?: string; said?: string;
-  fault?: string }
+  fault?: string; rules?: Record<string, number> }
 export class Watching {
   private static readonly games = new WeakMap<Campaign, ToldContract>();
   private static readonly out = process.env.KYRIE_WATCH;
+  private static readonly rules: Record<string, number> = {};
+  // Each rule counted as it answers, under its name, and written once, as the specs end.
+  private static counted(rule: AimRule): void {
+    const of = rule.of, { rules } = this;
+    (rule as { of: AimRule['of'] }).of = function counted(c) {
+      const answer = of(c);
+      if (answer) { rules[rule.name] = (rules[rule.name] ?? 0) + 1; }
+      return answer;
+    };
+  }
   static begin(): void {
     if (!this.out) { return; }
+    for (const rule of [...AimOrder.rules, ...AimOrder.led]) { this.counted(rule); }
+    afterAll(this.ended.bind(this));
     const carried = Object.getOwnPropertyDescriptor(PlaySession.prototype, 'command')!.value as PlaySession['command'];
     PlaySession.prototype.command = async function command(this: PlaySession, given, controller) {
       // A journey's legs are told as the journey is, at its end.
@@ -37,6 +52,9 @@ export class Watching {
       }
       return done;
     };
+  }
+  private static ended(): void {
+    appendFileSync(this.out!, `${JSON.stringify({ spec: '', world: '', rules: this.rules })}\n`);
   }
   private static contract(c: Campaign): ToldContract {
     const kept = this.games.get(c) ?? new ToldContract();
