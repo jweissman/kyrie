@@ -895,8 +895,12 @@ Feature: Incremental computation
       row's id again through the frame (PlayerView.resolve and ChoiceIds' positional fallback) kept only as an explicit
       compatibility adapter for the kept transcripts, which no new command reaches, held by a census of the clients
       that send a key without its act; and every client reading the Commanded it is given (PlaySession.command: its
-      result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder) |
-      asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct")
+      result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder). An act sent
+      with its row is that row's own and still on offer when it is done, or is refused and the page drawn again: today
+      any act on offer is taken whatever row it came with, and one no longer on offer falls through to the row's id,
+      which may be another act (CommandCoordinator.act; DR-408) |
+      asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct");
+      asks/2026-12-24-arch-review-leverage.md
     Status: open (19 Dec; census the same day, in-process, every command's resolution counted: the golden walk's
       runner sends every act, 0 of 84 found through the frame; a player who follows the page's lead (HonestPlayer, a1,
       80 steps) sends the row's id, 174 of 180 and 120 of 122 found through the frame, twice a command. Resolved once

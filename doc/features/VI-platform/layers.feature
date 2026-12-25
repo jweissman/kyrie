@@ -1899,8 +1899,11 @@ Feature: Architecture and layers
   @OR-11005 @P2 @requirement
   Scenario: A later situation reads the cause of a durable object's change of custody, after a resume
     Wanted: One writing keeps its identity through a transfer, a save and a restore, and a later command asks who holds it
-      now and, apart from that, who passed it on and why, from the committed record | split from OR-2330 | a review the owner
-      passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384)
+      now and, apart from that, who passed it on and why, from the committed record. Passed on twice within one act, both
+      hands are kept, which the difference between the world before and after does not show; and an act refused or put
+      back leaves none (DR-408) | split from OR-2330 | a review the owner
+      passed on, 28 December (asks/2026-12-23-crossing-and-stolen-writing.md, DR-384);
+      asks/2026-12-24-arch-review-leverage.md
     Status: open (28 Dec)
     When: M22-gamma, Instruments
 

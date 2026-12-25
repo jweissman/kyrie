@@ -29,7 +29,8 @@ Feature: Dungeons and sites
     In: the ways through a floor below the makers' works, on ten seeds
     Test: part before its way down, something told of each before one is taken, and its end shown where it begins
 
-  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written (OR-11186)
+  @OR-11186
+  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written
     Spec: test/small/deep-plan.test.ts
     In: a deep's plan
     Test: has everyone its lines have, by name, kind, number, rank and room, and nobody else
@@ -739,8 +740,13 @@ Feature: Dungeons and sites
     Wanted: The plan of a dungeon is made before a line of it is written, and the board and the priest read the plan
       (OR-11186), but a country is still written whole: the town waits for every room below it. Acceptance: the town of
       a country is written, and can be played in, with the dungeon's rooms still unwritten; the rooms are written from
-      the same plan before the company can come to them; ten seeds' countries come out word for word as they do now
-      | split from OR-11186, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403)
+      the same plan before the company can come to them; ten seeds' countries come out word for word as they do now.
+      And of a level still unwritten: its name and its number are the plan's, the same by the stair, the vent, the
+      shortcut and a save taken up (Depth.numbered counts the levels the module lists, in its order); and no rule that
+      asks for the lack of a thing takes one unwritten for one that is not there: what an installed rule reads of the
+      level, a band dead or gone among them, is written with the town or keeps the level from waiting (DR-408)
+      | split from OR-11186, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403;
+      asks/2026-12-24-arch-review-leverage.md)
     Status: open (24 Dec): DeepSites.plan gives the plan alone, and DeepSites.lines takes it. What still wants the
       rooms' lines is the assembling of the country's files (RegionUndertown.catacombs, RegionWriter.files), which
       sets them among the town's
