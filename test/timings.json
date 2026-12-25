@@ -2842,6 +2842,7 @@
     "test/harmless-edits-corpus.test.ts": 52000,
     "test/small/harmless-edits.test.ts": 2400,
     "test/small/known-on-return.test.ts": 1500,
-    "test/small/hex-glance.test.ts": 26
+    "test/small/hex-glance.test.ts": 26,
+    "test/longline.test.ts": 12500
   }
 }

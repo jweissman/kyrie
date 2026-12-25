@@ -1,0 +1,65 @@
+// Corvin Marrick, Ottoline's first apprentice and her reel-hand: he has tied thirty-one years of messengers to the line and read none.
+---
+person: corvin
+name: Corvin Marrick
+at: reel_house
+role: Ottoline Pennow's reel-hand
+people: human
+pronouns: he
+manner: stoic
+peaceable: yes
+persona: resolve 4, wit 2
+---
+*A heavy man sits by the stove with a stick across his knees and a drum of line in his lap, going over it with his thumbs, a yard at a time. He does not stop when you come in.*
+CORVIN. Thirty-one fathoms of it are rotten, I think. I'll know by dark.
+AGAIN:
+CORVIN (not looking up). Door.
+FAREWELL:
+CORVIN. Mind the post. It's not in the way, it's just there.
+---
+SCENE corvin-line
+> [once] Ask Corvin about the line that runs out to the rock
+CORVIN. Fifteen hundred fathoms of three-strand flax. Waxed monthly. She laid every yard herself, in the loft, in January, with the shutters closed. You don't want it cut. If you cut it you will get a kite.
+*It is not a joke. He says it as a safety notice.*
+(learn line_long)
+> [once] Ask Corvin about the paper on the line
+CORVIN (after a time). That's not yours.
+*He sets the drum down.*
+CORVIN. A messenger. It runs on the line, ring of paper, goes up with the evening wind and comes down with the afternoon's. Every dusk, going out. Every afternoon, coming in. It's a custom.
+*He picks up the stick, and puts it down.*
+CORVIN. I tie them. She wrote them. It's on the one side, it's the other side that's the custom. A woman on that rock. I don't know her. I don't ask.
+(learn line_known) (learn aldith_known)
+> [once] [if you know line_known] Ask Corvin why nobody has told the girl
+CORVIN. Because it wasn't mine to tell. And because the day she hears it she'll want to ride out there, and I have buried one child off that cliff, near enough, and that was with my own knot.
+*He rubs his leg.*
+CORVIN. I fell forty feet on the Launch the year the Widow's grandmother was built. It's why I tie the knots and don't fly the kites. It's not modesty.
+(learn corvin_fell)
+> [once] [if you know bonxie_known] Ask Corvin about the bird
+CORVIN. The Old Bonxie. Skua, big as a goose, mean as a notice. Goes for any kite over the Launch at dusk with weight on it, because the weight tells him it's something worth having. Never troubled an empty one in my life.
+*He looks at the window.*
+CORVIN. Fish-heads on the Spit rocks after four. Not before, or the gulls have them. That's what she did, when she sent a man up. Brune has them.
+(learn fish_known)
+> [id corvin_yields_seen] [once] [if you know merrin_skill] [when not corvinYields(party)] Tell Corvin what you saw Merrin do with the Errand
+CORVIN (a long time). Hm.
+*He takes his hands off the stick.*
+CORVIN. She flew like that at seven. Ottoline said: never tell her.
+*He shuts his eyes.*
+CORVIN. I'll buckle her in. I'll check every knot twice, and she'll hate it. And if the line parts I will go down that cliff myself on my back.
+(Assert corvinYields(party).)
+> [id corvin_apron] [once] [if you know corvin_read] [when not corvinApron(party)] Ask Corvin for something of his for the tail
+*He unties the leather apron he has worn since you came in and folds it as if it were a flag.*
+CORVIN. Thirty years in this. It's no use to anybody. It'll weigh the tail properly.
+(Increase tail(widow) by 1.) (Assert corvinApron(party).)
+---
+SITUATION corvin-doing with corvin
+> [id corvin_paper] [if you know aldith_known] [when not messageRead(party)] [when day(clock) >= 1 and hour(clock) >= 13] Ask Corvin to let you read the paper that came in this afternoon
+*He takes his time.*
+CORVIN. In thirty-one years I have taken the paper off the hook and put it in the box and put the box in the bench. I have never once opened one. That was the arrangement.
+*He looks at you.*
+CORVIN. She's dead. The arrangement was with her.
+*He gets up, goes to the bench, and lifts the lid. The box is tin, and there are a great many boxes under it. He takes the top paper out, and puts it in your hand without looking at it.*
+*It is a square, hurried hand that wastes no paper: Third dusk and no kite. If this is temper I have counted your stitches and found one wrong. Send word.*
+(check insight fair) (10 minutes) (Assert messageRead(party).) (learn m1_text)
+OTHERWISE:
+CORVIN. No.
+*He says it so mildly you can tell it is the end of the matter, for now.*

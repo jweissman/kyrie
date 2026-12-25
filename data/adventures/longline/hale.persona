@@ -1,0 +1,34 @@
+// Dame Gwen Hale, who has not said Ottoline Pennow's name in thirty years and has a veil in her basket.
+---
+person: hale
+name: Gwen Hale
+at: green
+role: a widow of the harbour
+people: human
+pronouns: she
+manner: stoic
+peaceable: yes
+persona: resolve 5, wit 2
+---
+*An old woman sits on the bench under the Tail Pole with a covered basket on her knees. She is dressed for a funeral that is not yet held, and has been for some time.*
+HALE (not unkindly). I don't buy kites.
+AGAIN:
+HALE. Still not buying.
+FAREWELL:
+HALE. Mind the pole.
+---
+SCENE hale-bench
+> [once] Ask Hale about the funeral
+HALE. It's tomorrow. I'll sit here. It's as near as I go.
+*She does not say whose.*
+---
+SITUATION hale-doing with hale
+> [id hale_veil] [once] [if you know hale_story] [when not veilGiven(party)] Tell Hale that Ottoline was right about the wind, and that being right was never the offence
+*Hale looks at the pole for some time. A ribbon turns on it, once.*
+HALE. She told him on the slip. In front of everyone. She said: it's a three-day blow, Tobias, don't. And he looked at me, and I looked at her, and I said: let him go if he wants to. I said it. Not her.
+*She lifts the cloth from the basket. A white veil, folded small and gone yellow at the creases.*
+HALE. Thirty years I've put it on her. It isn't hers.
+(check persuasion fair) (15 minutes) (Increase tail(widow) by 1.) (Assert veilGiven(party).)
+OTHERWISE:
+HALE. You've been at Brune. He tells it as if it were weather.
+*She puts the cloth back. You may do better with a different hour, or a different word.*
