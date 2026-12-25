@@ -1,0 +1,184 @@
+{
+  "masters": [
+    "Vessa",
+    "Rill",
+    "Mother Lorn",
+    "Aunt Bale",
+    "Sister Ebb",
+    "Ivet",
+    "Thess",
+    "Alva",
+    "Ossa",
+    "Kell",
+    "Old Thule",
+    "Nera"
+  ],
+  "houses": [
+    "the Mint of Lost Hours",
+    "the Mint of Chalk",
+    "the Red Pay Office",
+    "the Salt Treasury",
+    "the House of Small Change",
+    "the Widow’s Exchange",
+    "the Mint of Crooked Saints"
+  ],
+  "bonds": {
+    "merchant": {
+      "role": "merchant",
+      "title": "silent partner",
+      "species": "lich",
+      "node": 9,
+      "column": "spears",
+      "trace": "A ledger in calfskin. Each sale by {person} in {town} buys a dead soldier for {boss}.",
+      "question": "Ask about the second set of books",
+      "reply": "‘I let {boss} count the till once. Drain the tide ledger and stamp my half of the seal in the mud.’",
+      "work": "Press the half seal into the mud",
+      "effect": "The entries run together. The Black Spears must stay below to count their wages.",
+      "link": "the bullion chute",
+      "prize": "wand_of_sound_lance"
+    },
+    "priest": {
+      "role": "priest",
+      "title": "first penitent",
+      "species": "vampire",
+      "node": 19,
+      "column": "bows",
+      "trace": "A confession in a lead tube. {boss} took absolution from {person} in {town} and kept the voice that gave it.",
+      "question": "Ask about the voice in the tube",
+      "reply": "‘I can only whisper since {boss} came to me. Start the saints’ lungs and blow this little whistle into the wind.’",
+      "work": "Blow the lead whistle into the draught",
+      "effect": "A voice like thunder calls the Salt Company to its oars. The rowers must stay below.",
+      "link": "the singers’ stair",
+      "prize": "staff_of_mercy"
+    },
+    "innkeeper": {
+      "role": "innkeeper",
+      "title": "last lodger",
+      "species": "revenant",
+      "node": 27,
+      "column": "reserve",
+      "trace": "A bill for a hundred winters. {boss} slept under the roof of {person} in {town} and left a child in pledge.",
+      "question": "Ask about the unpaid bill",
+      "reply": "‘I kept the little fellow till I grew old. Lift the right headstone in the orchard and put this room key under it.’",
+      "work": "Set the little key under the stone",
+      "effect": "The key turns by itself. The winter widows must stay on guard until the lodger pays.",
+      "link": "the bier road",
+      "prize": "boots_of_levitation"
+    }
+  },
+  "routes": [
+    {
+      "from": 4,
+      "ends": [
+        11,
+        13,
+        15
+      ],
+      "name": "the leaking sluice"
+    },
+    {
+      "from": 7,
+      "ends": [
+        17,
+        18,
+        20
+      ],
+      "name": "the charcoal lift"
+    },
+    {
+      "from": 12,
+      "ends": [
+        21,
+        22,
+        23
+      ],
+      "name": "the speaking tube"
+    },
+    {
+      "from": 26,
+      "ends": [
+        33,
+        34,
+        35
+      ],
+      "name": "the mourners’ gallery"
+    }
+  ],
+  "guards": [
+    {
+      "species": "nightmare",
+      "label": "a mare with eight burning shoes",
+      "count": 1
+    },
+    {
+      "species": "toll_widow",
+      "label": "three widows on the toll bench",
+      "count": 3
+    },
+    {
+      "species": "mind_destroyer",
+      "label": "a collector of childhood memories",
+      "count": 1
+    },
+    {
+      "species": "pay_guard",
+      "label": "six guards with ivory halberds",
+      "count": 6
+    }
+  ],
+  "relics": [
+    "staff_of_the_necromancer",
+    "ring_of_major_fire_resistance",
+    "boots_of_swiftness",
+    "wand_of_sound_lance",
+    "ring_of_major_cold_resistance",
+    "potion_of_flying"
+  ],
+  "discovery": {
+    "sound": "Tap out a funeral march on the stones",
+    "echo": "Three knocks come back. A cold draught lifts the turf. A lead plate reads KEEP OUT.",
+    "dig": "Dig down to the knocking (two hours)",
+    "opened": "The last stone falls away. A road runs under the roots."
+  },
+  "buried": {
+    "warning": "KEEP OUT. Only enter with four to six adventurers of at least tenth level. Enter the Court and {boss} will send troops against {town} in six hours.",
+    "aid": "A private way leads from the Court to {room}. Ask {person} in {town} about {boss}.",
+    "penny": "A boy in a cart looks up from the penny. The edge bears the name {person}.",
+    "die": "A boy waves from the last pane as it clears. The first die lies in the well. Take it back to {person} in {town}.",
+    "thanks": "‘You found him.’ A small hand takes the die and pushes a heavy bag of gold across the table.",
+    "return": "Give the first die to {person}",
+    "label": "{boss}, {person}’s {title}"
+  },
+  "alternates": [
+    {
+      "room": 13,
+      "seen": "Bubbles rise from a row of holes in one diver’s helmet. A fingernail scratches on the other man’s copper pipe. It leads to a shut air cock.",
+      "answers": [
+        "Haul up the one blowing bubbles",
+        "Open the copper air cock"
+      ],
+      "safe": 1,
+      "after": "The pipe kicks like a hose. A living diver shoots up and throws his case onto the bank."
+    },
+    {
+      "room": 23,
+      "seen": "The broken ropes turn on drums. One turns twice as fast. Two slow coils and one quick one lie side by side under a dead man’s hand.",
+      "answers": [
+        "Join the ends one to one",
+        "Double the slow rope before splicing"
+      ],
+      "safe": 1,
+      "after": "The little loop takes up the slack. The saws stop and the loft swings down."
+    },
+    {
+      "room": 35,
+      "seen": "The traveller’s bowl has no bottom. A wet channel runs from the lip of the shadow’s bowl into the traveller’s cupped hands.",
+      "answers": [
+        "Divide the water between both bowls",
+        "Fill the shadow’s bowl to overflowing"
+      ],
+      "safe": 1,
+      "after": "The traveller drinks from the overflow. A ring comes loose in the bottomless bowl."
+    }
+  ]
+}

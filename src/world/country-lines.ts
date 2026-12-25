@@ -17,6 +17,7 @@ import { RegionRoads } from './region-roads';
 import { RegionRovers } from './region-rovers';
 import { RegionSights } from './region-sights';
 import { RegionSites } from './region-sites';
+import { MintSite } from './deep/mint';
 import { RegionTracts } from './region-tracts';
 import { RegionTraffic } from './region-traffic';
 import { RegionWeather } from './region-weather';
@@ -65,6 +66,7 @@ export class CountryLines {
         when: ModuleWriter.call('been', 'party', w.id) }));
     if (region.calendar) { yield RegionWeather.lines(region, region.calendar); }
     yield RegionTracts.lines(region);
+    yield MintSite.sounding();
     // What is met with in the open country (the owner's OWN-27), and what its lakes grew (RegionElements).
     yield RegionMeetings.lines(region);
     yield RegionAnimals.lines(region);

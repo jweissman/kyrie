@@ -165,7 +165,7 @@ export class RegionWriter {
     const own = this.body(region, taken, vocabulary);
     const body = ModuleSource.text([...own, ...this.deep(region, company),
       ...RegionQuarters.repointed(region, own, this.company(region, company))]);
-    return [`Module ${this.id} ${JSON.stringify(region.name)} {`, ...body, '}'].join('\n');
+    return [this.head(this.id, region.name), ...body, '}'].join('\n');
   }
   // The same, as the files of one module: the country in parts small enough to be read one at a time, then who
   // comes into it in a file of its own, so that the country reads the same whoever comes (see ModuleBundle.warm).
@@ -191,7 +191,7 @@ export class RegionWriter {
   private static *filed(region: Region, company: Company | null, body: string[],
     { taken, vocabulary }: { taken: Record<string, string>; vocabulary: VocabularyContext }):
     Generator<void, [string, string][]> {
-    const head = `Module ${this.id} ${JSON.stringify(region.name)} {`, parts: string[][] = [[]], out: [string, string][][] = [];
+    const head = this.head(this.id, region.name), parts: string[][] = [[]], out: [string, string][][] = [];
     const own = body.filter(l => ModuleSource.ownKind(l));
     // A file ends only where a statement does: a rule whose words come on the line after its condition had been cut
     // between them (a rover's coming, 11 November: the drowned stair's country failed to parse).
@@ -234,6 +234,17 @@ export class RegionWriter {
   }
   private static readonly wholes = new CountryWritings<Record<string, string>>('files', files => ({ ...files }));
   // One file of the module: its text, and what was declared beside it as values (with their Kyr, for inspection).
+  private static head(id: string, name: string) { return `Module ${id} ${JSON.stringify(name)} {`; }
+  // A site unearthed in a country already installed. Keep its template declarations beside its Kyr
+  // exactly as for a country's files, with the same bindings to the player and the land.
+  static site(id: string, name: string, imports: string[], lines: string[]): Record<string, string> {
+    const head = this.head(id, name);
+    const files = this.file(head, 'site.kyr', lines);
+    return { [`${id}/module.json`]: JSON.stringify({ version: 1, source: 'site.kyr', imports,
+      rules: ['core', 'belongings', 'inhabitants', 'probing', 'exploring', 'canon'],
+      ...this.ir(files.map(([path]) => path)) }),
+    ...Object.fromEntries(files.map(([path, text]) => [`${id}/${path}`, text])) };
+  }
   private static file(head: string, name: string, lines: string[]): [string, string][] {
     const { text, source } = ModuleSource.parted(name, lines, head.length + 1);
     return [[name, [head, ...text, '}'].join('\n')], ...source.declared.length

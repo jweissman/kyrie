@@ -96,3 +96,31 @@ authored choices, some operating doors or changing the army. This version counts
 as a recovered clue. Trading individual portraits, striking a new one for every death, Orra growing
 a body at midnight and the sphere permanently erasing a person and their equipment remain tabletop
 rules. The live sphere inflicts 20d6 necrotic damage on a failed save when deliberately touched.
+
+## Under the other hexes
+
+Keep the first road in sight. On every other walkable stretch of generated country, look out in clear
+daylight. Tap out the march on the stones. The answer takes half an hour to hear. Digging takes another
+two hours. At the exposed road the party can still turn back. The Court wakes the garrison.
+
+A plate names a living connection in the nearest settlement. Walk back and speak to that person.
+Their private stair runs from the Court to the room named on the map. Solve the room and use the
+insider’s trick before the assigned column leaves. It stays on guard, dangerous to pass. The person
+goes free and leaves a gift. Killing or routing the commander or breaking the orders also releases
+the claim. Any force already in the field keeps marching.
+
+| Connection | Seat of the bond | Force held back |
+| --- | --- | --- |
+| The merchant and a silent partner | Tide ledger | Black Spears |
+| The priest and a penitent | Saints’ lungs | Salt Company |
+| The innkeeper and a lodger | Orchard of graves | Winter widows |
+
+The [house table](../../../data/generation/deep/mint-bonds.json) sets the possible routes and
+the duties of the three posts. The divers, ropewalk and well each have a second mechanism.
+Read the pipe, the drums or the bowls before following an old solution. An early Salt Company
+puts the priest’s whistle on a much shorter clock.
+
+Only digging installs a buried house. The country, tract and world seed identify it, so visiting
+another one first leaves its draw alone. The [installer](../../../src/world/deep/buried-mints.ts)
+uses the campaign’s own people and land chart. A house owns its clocks, passages, hunts, bonds
+and spoils. Two houses can still attack the same market and take from the same purse.

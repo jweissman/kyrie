@@ -2334,6 +2334,13 @@ undercroft, a draw from all beasts in the menagerie and a hunting pack behind ea
 
 Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-423, DR-381. Capability: II-world/deep-sites.feature.
 
+### DR-425 · A great work in each hex, bound to a person · 2026-12-25 · active
+
+The owner asks for several works in one world, ideally one hidden in each hex. Give the antagonist a tie to a
+person of that world and let the tie shape the work. Two works of the same sort should still play differently.
+
+Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-423, DR-424. Capability: II-world/deep-sites.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
