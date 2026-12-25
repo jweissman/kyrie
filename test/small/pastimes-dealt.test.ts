@@ -60,6 +60,6 @@ describe('small pleasures dealt about a country', () => {
     await t.play('To the road');
     expect(t.journey.seen()).not.toMatch(/ducklings/);
     await t.play('Wait a while');
-    expect(t.journey.seen()).toMatch(/A duck is taking her ducklings over the cart-track/);
+    expect(t.journey.seen()).toMatch(/A duck is taking nine ducklings over the cart-track/);
   });
 });

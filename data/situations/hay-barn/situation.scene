@@ -12,18 +12,18 @@ flags: slept, moved, away
 // A pleasure (OR-11379): an hour asleep in the hay, in good company, and a hen who thinks well of a boot.
 ## Glossary
 there is room: not slept(you) and not moved(you)
-you slept in your boots: slept(you)
+you lay down as you were: slept(you)
 you gave her the boot: moved(you)
 you are awake: slept(you) or moved(you)
 you have been away: away(you)
 ---
 SCENE THE BARN at home when not dark()
 [as feature] [when there is room] *In an open hay barn a boy is asleep under a dog, and a brown hen is asleep on the dog. There is room for you.*
-[as feature] [when you slept in your boots and you have been away] *The brown hen is standing at the door of the hay barn, looking at your boots.*
+[as feature] [when you lay down as you were and you have been away] *The brown hen is standing at the door of the hay barn, looking at your boots.*
 [as feature] [when you gave her the boot and you have been away] *The brown hen is sitting on an old boot in the hay barn. The boy says that there are five eggs under her, and that it was your idea.*
 * Lie down in the hay for a minute [when there is room; an hour]
     *When you open your eyes the light has moved right across the floor. There is a warm egg in the top of your left boot. The hen is looking the other way.*
-    (you slept in your boots)
+    (you lay down as you were)
 * Take your boots off for the hen, and lie down [when there is room; an hour]
     *She walks round the boots twice, and chooses the left one. You go to sleep to the noise she makes about it. When you wake, she has laid in it, and the boy is holding your other boot for the dog.*
     (you gave her the boot)
