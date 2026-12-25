@@ -10,7 +10,7 @@
 // {!ownwagerfirst} all but the last sentence of it, and {!ownwagerlast} that one, where each teaches a fact.
 // Written for each room of the opening, for {!out} to read.
 --- room
-  Place {room} "where you began" is room.
+  Place {room} "Here" is room.
 --- wager
   Rule reason_told when {!out} once says "The wager is still to be won. {!ownwagerfirst}" teaches named { Assert reasonKnown(party). }
   Rule reason_more when reasonKnown(party) once says "{!ownwagerlast}" teaches found { }

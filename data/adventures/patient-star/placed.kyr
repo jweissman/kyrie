@@ -5,7 +5,7 @@ Module season "Hold One Season" {
   Event dagny_pays near dagny when (travelsWith(garret, party) or following(garret, party)) and offered(dagny, party) and at(party, mutual_hall) and not paid(party) "Dagny looks at Garret for a long moment, and then at you. She unlocks the box under the board and counts fourteen crowns onto the table. 'I keep my word,' she says. 'Sit him by the fire before he falls down.'" then {
     Assert paid(party). Assert cameUp(garret). Increase quantity(party, gold) by 14. }
   Event crew_brought_him_placed near dagny when at(garret, mutual_hall) and not broughtBy(garret, party) and at(party, mutual_hall) "Garret is by the hall fire with a blanket round him and a bowl in his hands, and the crew who brought him up are drinking. Dagny does not look at you.".
-  Objective find_garret_placed when not cameUp(garret) and asleep(garret) "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
+  Objective find_garret_placed when not cameUp(garret) and asleep(garret) toward dagny by mutual_yard "Garret, a cutter of the Mutual, is held in an open granary vault under Quell. Dagny will pay fourteen crowns if you bring him up.".
   // ── What is said of the Uplands in the country behind them, once the plateau's question is settled ───────────────────
   Entity word: fact "What is said of the Ghessil Uplands in the country behind them.".
   Entity word_covered: fact "What is said there of the Pit covered.".

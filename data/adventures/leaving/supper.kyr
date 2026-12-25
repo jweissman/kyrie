@@ -2,7 +2,7 @@ Module leaving "The Leaving Supper" {
   Relation served(group). Relation suppered(group). Relation boonDone(group).
   Relation boonNat(group). Relation boonOstrey(group). Relation boonGrain(group). Relation boonNothing(group).
   Kind lv_spoon "Captain Gannick's tin spoon" is treasure worth 3 weighing 0 described "A tin spoon worn narrow on one side. It has eaten a great deal, and not often with pleasure.".
-  Objective ob_supper when not served(party) toward meggy "Supper is at dusk, in the square. Dame Meggy has no hands, and the Captain has refused nine suppers.".
+  Objective ob_supper when not served(party) toward meggy by square "Supper is at dusk, in the square. Dame Meggy has no hands, and the Captain has refused nine suppers.".
   Action carry_out "Have the pot carried out to the long table" at kitchen {
     Requires potReady(actor) and hour(clock) >= 17 and not served(actor).
     Time 10 minutes.

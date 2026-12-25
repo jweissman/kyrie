@@ -6,7 +6,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     On success { Assert walkedOn(party). }
     Result "You go. It is a road, and it goes on, and you go on it.".
   }
-  Objective ob_news when watch(clock) < 120 and not knowsNumbers(party) toward crowther, ashworth "A company of unpaid soldiers has been seen on the east road. Crowther the shepherd, Nan Ashworth and the reeve each know a different part.".
+  Objective ob_news when watch(clock) < 120 and not knowsNumbers(party) toward green, crowther, ashworth by east_road "A company of unpaid soldiers has been seen on the east road. Crowther the shepherd, Nan Ashworth and the reeve each know a different part.".
   Objective ob_watch when watch(clock) < 78 and not watchedFord() toward ford_stones "His riders will come to the ford at dusk. What they find there will be told.".
   Objective ob_works when not planned(party) and not barricadeUp(party) and not bridgeCut(party) toward stansfield "There are two days. A wall, a cut, a flood and a drill each take hours the others need.".
   Objective ob_parley when parleyHeld(party) and not wyreMet(party) toward parley_stone "A white rag on a lance, by the standing stone.".
