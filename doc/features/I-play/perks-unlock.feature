@@ -379,15 +379,25 @@ Feature: Perks that make possible what was impossible
       skill a check rests on and offered to one who knows it (a perk's condition `knowing`); Great Cleave is met by
       Cleave, which carries on through every foe it fells
 
+  Scenario: Power Attack and Combat Expertise are acts of a fight, and the feats that stand on them ask for them
+    Spec: test/small/srd-feats.test.ts
+    In: the SRD's feats, taken as perks
+    Test: Power Attack and Combat Expertise are acts: a stance laid, a blow two harder to land, the stance gone by the next
+    Sources: DR-414. The third slice of OR-7738: thirty-two of the SRD's 110 feats have a counterpart. Each is a
+      technique its feat grants (data/catalog/abilities.json): a stance laid on the striker until their next turn, two
+      off the roll for two on the harm or two on the armour class, where the SRD lets the number be chosen. Cleave
+      asks Power Attack; Improved Feint and Whirlwind Attack ask Combat Expertise
+
   @OR-7738 @P2 @requirement
   Scenario: Perks and feats migrated, with SRD closure or its blockers named
     Wanted: "Where are the perks?" A whole set of perks and feats modelled and migrated, closing an SRD migration around
       them or naming its blockers | the owner, 5 December
-    Status: open (25 Dec, content-flow-1225): 30 of the SRD's 110 feats have a counterpart, 80 none
-      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 80 wait on, by family, each to be checked as
-      its slice is taken: a rule the fight can be given (Power Attack, Combat Expertise, Rapid Shot and Manyshot, which
-      want a technique that asks for a shot weapon, Endurance, Combat Casting, the turning feats, Augment Summoning,
-      Spell Focus by school, the skill feats whose skills the catalog lacks); a cost by spell level at
+    Status: open (25 Dec, content-flow-1225): 32 of the SRD's 110 feats have a counterpart, 78 none
+      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 78 wait on, by family, each to be checked as
+      its slice is taken: a rule the fight can be given (Rapid Shot and Manyshot, which want a technique that asks
+      for a shot weapon; Stunning Fist, written and set aside because its rule's line would tell the books' stock
+      sentence of a blow once more; Endurance, Combat Casting, the turning feats, Augment Summoning, Spell Focus by
+      school, the skill feats whose skills the catalog lacks); a cost by spell level at
       casting (the nine metamagic feats); a caster making a magic thing (the eight item creation feats); a mount in
       a fight (five); a second weapon in the other hand (four); distance and a blow given for leaving it (Mobility,
       Spring Attack, Shot on the Run, Far Shot, Precise Shot, Combat Reflexes); a manoeuvre as an act (bull rush,

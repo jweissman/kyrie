@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { Battle } from '../../src/battle';
 import { Content } from '../../src/content';
+import { CreatureStore } from '../../src/creature-store';
 import { Effects } from '../../src/effects';
 import { ItemCatalog } from '../../src/item-catalog';
 import { CombatProjection } from '../../src/combat-projection';
@@ -19,7 +21,7 @@ const made = (id: string, m: Made, feats: string[] = []): Creature => {
   const c = content.createCreature(catalog, id, { raceId: 'human', classId: m.classId, level: m.level ?? 4 });
   Object.assign(c.base, m.qualities ?? {});
   const armed = (c.state.inventory ?? []).filter(i => !(i.equipped && catalog.get(i.definition).weapon));
-  if (m.wields) { c.state.inventory = [...armed, { id: 'wielded', definition: m.wields, equipped: true }]; }
+  if (m.wields) { c.state.inventory = [...armed, { id: `${id}__wielded`, definition: m.wields, equipped: true }]; }
   for (const f of feats) { Advancement.bestow(c, f); }
   return c;
 };
@@ -35,6 +37,24 @@ const offered = (m: Made, held: string[] = []) => {
   return Advancement.perksOffered(c);
 };
 const axe: Made = { classId: 'warrior', wields: 'battleaxe' }, bow: Made = { classId: 'ranger', wields: 'longbow' };
+// A fight of one who holds a feat against one foe that outlasts it, brought to the holder's turn.
+const fight = (feat: string) => {
+  const [wren, foe] = [made('wren', axe, [feat]), made('foe', axe)];
+  for (const c of [wren, foe]) { c.base.maxHp = c.state.hp = 300; }
+  const b = Battle.encounter(new CreatureStore(catalog, [wren, foe]),
+    [{ creatureId: 'wren', team: 'fighters' as const }, { creatureId: 'foe', team: 'goblins' as const }], { seed: feat });
+  const turn = () => { while (!b.state.outcome && b.state.actor !== 'wren') { b.step(b.chosen()); } };
+  // What wren's act lays and rolls: the conditions laid, by whom they are borne, and the blow's bonus to hit.
+  const act = (ability: string) => {
+    turn();
+    const from = b.events.length;
+    b.step(b.legalCommands().find(c => c.ability === ability)!);
+    const own = b.events.slice(from).filter(e => 'actor' in e && e.actor === 'wren');
+    return { laid: own.flatMap(e => (e.type === 'status' ? [`${e.detail} on ${e.target}`] : [])),
+      toHit: own.flatMap(e => (e.type === 'attack' ? [e.toHit] : []))[0] };
+  };
+  return { act };
+};
 
 describe('the SRD\'s feats, taken as perks', () => {
   it('Improved Initiative is four on the initiative, and Dodge one on the armour class', () => {
@@ -75,6 +95,16 @@ describe('the SRD\'s feats, taken as perks', () => {
     expect([[], ['spell_penetration'], ['spell_penetration', 'greater_spell_penetration']]
       .map(feats => fights(made('subject', mage, feats)).spellPenetration ?? 0)).toEqual([0, 2, 4]);
   });
+  it('Power Attack and Combat Expertise are acts: a stance laid, a blow two harder to land, the stance gone by the next', () => {
+    for (const [feat, ability, stance] of [['hard_hitter', 'power_attack', 'swinging_hard'],
+      ['wary_fighter', 'combat_expertise', 'fighting_warily']] as const) {
+      const f = fight(feat), [traded, plain] = [f.act(ability), f.act('melee')];
+      expect({ feat, laid: traded.laid, less: plain.toHit! - traded.toHit! })
+        .toEqual({ feat, laid: [`${stance} on wren`], less: 2 });
+    }
+    expect([Content.statuses.swinging_hard!.modifiers, Content.statuses.fighting_warily!.modifiers])
+      .toEqual([{ toHit: -2, bonusMeleeDamage: '2' }, { toHit: -2, ac: -2 }]);
+  });
   it('a feat of two skills raises both checks by two', () => {
     const plain = made('plain', axe), deft = made('deft', axe, ['nimble_fingers']);
     expect(['trapwork', 'lockwork'].map(skill => Checks.bonus(catalog, deft, skill).racial
@@ -92,9 +122,11 @@ describe('the SRD\'s feats, taken as perks', () => {
       .toEqual([false, true]);
     expect([open('specialization_axe', axe), open('specialization_axe', axe, ['focus_axe']),
       open('specialization_axe', { ...bow, wields: 'battleaxe' }, ['focus_axe'])]).toEqual([false, true, false]);
+    const chain = ['sidestep', 'wary_fighter'];
     expect([open('whirlwind_attack', { ...axe, qualities: able }), open('whirlwind_attack', { ...axe, qualities: able },
-      ['sidestep']), open('whirlwind_attack', { ...axe, level: 3, qualities: able }, ['sidestep'])])
-      .toEqual([false, true, false]);
+      chain), open('whirlwind_attack', { ...axe, level: 3, qualities: able }, chain)]).toEqual([false, true, false]);
+    expect([open('cleaving', { ...axe, qualities: { strength: 13 } }),
+      open('cleaving', { ...axe, qualities: { strength: 13 } }, ['hard_hitter'])]).toEqual([false, true]);
     expect([open('improved_critical_axe', axe, ['focus_axe']), open('improved_critical_axe', { ...axe, level: 8 },
       ['focus_axe'])]).toEqual([false, true]);
     expect(offered(axe, ['focus_axe'])).toContain('specialization_axe');
@@ -111,6 +143,6 @@ describe('the SRD\'s feats, taken as perks', () => {
   it('every counterpart the concordance names is a perk or a trait the rules hold', () => {
     const named = Object.values(SrdFeatManifest.map).flat().map(m => m.id.replace('?w', 'axe').replace('?s', 'lockwork'));
     expect(named.filter(id => !Traits.of(id))).toEqual([]);
-    expect(named.length).toBeGreaterThanOrEqual(30);
+    expect(named.length).toBeGreaterThanOrEqual(32);
   });
 });

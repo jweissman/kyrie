@@ -214,12 +214,18 @@ Perk point_blank_shot "Point Blank Shot" minor boost offered when level >= 2
   says "Shoots or throws at what is close: +1 to hit and 1 more harm with a bow, a sling or anything thrown." {
   Raise hits with missiles by 1. Raise harm with missiles by 1.
 }
-Perk cleaving "Cleave" minor grant offered when level >= 2 and strength >= 13
+Perk hard_hitter "Power Attack" minor grant offered when level >= 2 and strength >= 13
+  says "Trades aim for weight: a blow two harder to land that does 2 more harm." { Grant power_attack. }
+Perk wary_fighter "Combat Expertise" minor grant offered when level >= 2 and intelligence >= 13
+  says "Trades aim for guard: a blow two harder to land, and its striker 2 harder to hit until their next turn." {
+  Grant combat_expertise.
+}
+Perk cleaving "Cleave" minor grant offered when level >= 2 and strength >= 13 and holding hard_hitter
   says "A blow that fells one foe goes on into the next." { Grant cleave. }
-Perk feinting "Improved Feint" minor grant offered when level >= 2 and intelligence >= 13
+Perk feinting "Improved Feint" minor grant offered when level >= 2 and intelligence >= 13 and holding wary_fighter
   says "Shows a foe one blow and lands another." { Grant feint. }
 Perk whirlwind_attack "Whirlwind Attack" minor grant
-  offered when level >= 4 and dexterity >= 13 and intelligence >= 13 and holding sidestep
+  offered when level >= 4 and dexterity >= 13 and intelligence >= 13 and holding sidestep and holding wary_fighter
   says "One turn of the blade strikes at every foe in reach." { Grant whirlwind. }
 Perk specialization_?w "?w specialization" minor boost for each weaponkind ?w
   offered when level >= 4 and calling warrior and holding focus_?w

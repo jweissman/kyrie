@@ -11,7 +11,10 @@
    {"source":"mercy","id":"blind_fight","fidelity":"adapted","note":"The throw for a blow lost to concealment is made again; the SRD's unseen attackers and its half speed in the dark have no rule here."}
   ],
   "cleave": [
-   {"source":"mercy","id":"cleaving","fidelity":"adapted","note":"Grants the Cleave technique, used as an act; Power Attack is not asked."}
+   {"source":"mercy","id":"cleaving","fidelity":"adapted","note":"Grants the Cleave technique, used as an act; asks Power Attack."}
+  ],
+  "combat-expertise": [
+   {"source":"mercy","id":"wary_fighter","fidelity":"adapted","note":"Grants the technique: two off the roll and two on the armour class, where the SRD lets the number be chosen."}
   ],
   "diehard": [
    {"source":"mercy","id":"diehard","fidelity":"adapted","note":"Four on the company's save against death, where the SRD's makes one stable; Endurance is not written, and not asked."}
@@ -38,7 +41,7 @@
    {"source":"mercy","id":"improved_critical_?w","fidelity":"adapted","note":"Every weapon here tells on a 20 alone, so doubled is one face more; asks the kind's focus and the eighth level."}
   ],
   "improved-feint": [
-   {"source":"mercy","id":"feinting","fidelity":"adapted","note":"Grants the feint, which nobody has untaught; Combat Expertise is not asked."}
+   {"source":"mercy","id":"feinting","fidelity":"adapted","note":"Grants the feint, which nobody has untaught; asks Combat Expertise."}
   ],
   "improved-initiative": [
    {"source":"mercy","id":"improved_initiative","fidelity":"faithful"}
@@ -63,6 +66,9 @@
   ],
   "point-blank-shot": [
    {"source":"mercy","id":"point_blank_shot","fidelity":"adapted","note":"A fight here measures no distance: it holds at any range."}
+  ],
+  "power-attack": [
+   {"source":"mercy","id":"hard_hitter","fidelity":"adapted","note":"Grants the technique: two off the roll and two on the harm, where the SRD lets the number be chosen."}
   ],
   "self-sufficient": [
    {"source":"mercy","id":"self_sufficient","fidelity":"faithful"}
@@ -89,7 +95,7 @@
    {"source":"mercy","id":"specialization_?w","fidelity":"faithful"}
   ],
   "whirlwind-attack": [
-   {"source":"mercy","id":"whirlwind_attack","fidelity":"adapted","note":"Asks Dodge and both scores; Combat Expertise, Mobility and Spring Attack are not written."}
+   {"source":"mercy","id":"whirlwind_attack","fidelity":"adapted","note":"Asks Dodge, Combat Expertise and both scores; Mobility and Spring Attack are not written."}
   ]
  }
 }
