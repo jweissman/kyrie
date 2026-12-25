@@ -25,6 +25,9 @@ export class SceneThings {
       else if (b.kind === 'option' && out.length) {
         const change = this.change(b, file);
         out.at(-1)!.lines.push(change.kyr); out.at(-1)!.parts.push(change.part);
+      } else {
+        // A head not read as one had left the thing out of the world without a word (`THE POUND_LOCK: …`).
+        throw new Error(`${file.file}:${b.line}: a thing begins with its name in capitals (THE OLD BAR: an old bar (nowhere))`);
       }
     }
     return out.flatMap(t => [t.kind ? this.item(t, file) : SceneValues.thing({ id: t.id, name: t.name,

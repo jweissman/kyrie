@@ -67,6 +67,10 @@ describe('the adit\'s three statements, in the script dialect', () => {
     expect(refused(script.replace('    seen as a sign', '    glows as a sign')))
       .toMatch(/^cellar\.scene:14:\d+: an item's line is seen when <words>: …/);
   });
+  it('refuses the head of a first thing where it cannot be read, and never leaves the thing out of the world unsaid', () => {
+    expect(refused(script.replace('YOUR BREAD AND CHEESE: ', 'YOUR BREAD_AND_CHEESE: ')))
+      .toMatch(/^cellar\.scene:13:\d+: a thing begins with its name in capitals /);
+  });
   it('plays them: the member picked goes first, and the bread is eaten, not used', async () => {
     const t = await Tiny.start([prelude, body(lowered(script))], { horizon: ['belongings'] });
     // One who has come alone goes first, and is not said to; of a company it is asked by name (`… — Ama goes first`).
