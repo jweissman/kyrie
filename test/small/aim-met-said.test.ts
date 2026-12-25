@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Pursuit } from '../../src/session/pursuit';
 import { Undertakings } from '../../src/presentation/undertakings';
+import { AimMet } from '../../src/presentation/aim-met';
 
 // An aim met is said to be met, and the aim that what it found opened is followed on into, its way gold (OR-10865). At
 // the old air shaft the sister's cloak-pin was taken up, "She went down for the heart of the vein" was read on it, and
@@ -36,6 +37,14 @@ describe('an aim met', () => {
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__bring');
     expect(told(t)).toEqual(['Your aim is met. Your aim now: Bring the heart of the vein up out of the workings.']);
     expect(t.gold.map(a => a.command)).toEqual(['go(t__rungs,t__foot)']);
+  });
+  // By its first clause (the first hours' census, 25 December): the crown's aim had said the barrow, the beeches and
+  // the bier under the pin's own four sentences, and the Book and the party's aside have it whole.
+  it('says the aim it opened by its first clause', () => {
+    expect(AimMet.of({ followed: 'pin', objectives: [] } as never, { followed: 'crown', objectives: [{ id: 'crown',
+      text: 'Bring the crown up out of the barrow under the beeches, from the king’s bier.' }] } as never,
+    { combat: [{ type: 'gain', milestone: true }] } as never))
+      .toEqual({ met: { on: 'Bring the crown up out of the barrow under the beeches.' } });
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
     const t = await taken(shaft.replace(/ {2}Rule pin_story.*\n/, '').replace('knows(party, story) and not raised', 'carries(party, pin) and not raised'));

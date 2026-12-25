@@ -18,6 +18,15 @@ describe('a danger the glance has named', () => {
     expect(said({ exchange: exchange('The rats under the corn-store stand their ground and watch you.') }))
       .toEqual(['They stand their ground and watch you.']);
   });
+  // One of a level's wanderers, come to where the company comes: here, by the glance, and no more on its way ("The dead
+  // of the mound are here … Something is coming along the passage toward you: the dead of the mound.").
+  it('is not said to be coming where the glance says it is here, known by the rule that brought it', () => {
+    const coming = { text: 'Something is coming along the passage toward you: the rats.', kind: 'event' as const };
+    const leaf = (source: string) => Introduced.said({ exchange: { lines: [{ ...coming, source }], notes: [], tone: 'act' } as
+      Exchange, glanced: {} as { unsaid?: string[] } }, glance, { people: [rats] } as unknown as Pick<Screen, 'people'>);
+    expect(leaf('rule:rats_wanders').glanced.unsaid).toEqual([coming.text]);
+    expect(leaf('rule:hounds_wanders').glanced.unsaid).toBeUndefined();
+  });
   it('keeps its name where the glance did not name it first, or is someone, or the line is held back', () => {
     const line = 'The rats under the corn-store stand their ground and watch you.';
     expect(said({ exchange: exchange(line), glanced: { unsaid: [line] } })).toEqual([line]);

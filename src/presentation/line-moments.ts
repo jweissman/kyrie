@@ -32,7 +32,9 @@ export type Reach = 'near' | 'off' | 'far' | 'glass';
 export interface Typed {
   // An authored line within this occurrence of an event. Two speakers may say the same thing.
   utterance?: string;
+  // fled: a foe who got away, the line of its flight (a flee event), counted with others alike as falls are.
   ended?: Ended; levelled?: Levelled; roll?: Throw; sight?: SightPart; concluded?: true; fell?: string; ours?: true;
+  fled?: string;
   // fates: what became of each of the company in a fight it ran from, as a sentence of its own (FightFates), said
   // though a fall it names was told.
   down?: string[]; fates?: string;
@@ -154,6 +156,9 @@ export class LineMoments {
     if (e.type === 'death') {
       const ours = state.combatants.find(f => f.id === e.actor)?.team === 'fighters';
       return { fell: this.called(state, e.actor), ...ours ? { ours: true as const } : {} };
+    }
+    if (e.type === 'flee' && e.success && state.combatants.find(f => f.id === e.actor)?.team === 'goblins') {
+      return { fled: this.called(state, e.actor) };
     }
     if (e.type === 'gain') {
       const got = CombatPresenter.got(e, this.called(state, e.target));

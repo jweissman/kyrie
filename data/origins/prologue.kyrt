@@ -313,7 +313,7 @@
     On success { Assert answered(actor). Assert wayIn(brother_carried). Assert knows(actor, brother_carried). }
     Result "You take the foot of the door and she takes the head. He is heavier than he looks. He tells you about the bet twice on the way, and it is a worse bet the second time. At the first houses two men come out and take the door from you.".
   }
-  Action woodcutter_tend(actor: group, site: place) "See to his leg first" {
+  Action woodcutter_tend(actor: group, site: place) "Tend his leg first" {
     Speaker woodcutter.
     Requires able(actor) and company(actor) and at(actor, site) and at(woodcutter, site) and not answered(actor).
     Time 10 minutes.

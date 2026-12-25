@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import { Tiny } from '../support/tiny';
+
+// Come back to a place, a company is not told again what it knows well (the first hours' census, 25 December): a trap
+// it made safe itself, which had been said to be so at each end of its way and in every room beside it, eight times in
+// four first hours; nor a creature's looks where it has met it before ("Each is a decaying body with vacant eyes and
+// stiff movements.", seven times).
+const world = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place shed "the shed" is room at 1, 0 indoors.
+  Passage gate "the gate" is path between yard and shed taking 2 minutes.
+  Company party "You" of 1 at yard.
+  Hazard gate_trap "the tripwire" means "Deal (1d4) piercing damage to ally unless dexterity save against (12).".
+  Thing gate_snare "the tripwire" on gate {
+    State primed dangerous "A wire is strung across the gateway.".
+    State sprung "The tripwire has gone off, and is spent.".
+    State made_safe "The tripwire is made safe.".
+    Change cut "Cut the wire where it is tied off" from primed to made_safe.
+    Hurts with gate_trap when primed then sprung.
+  }
+  Observe yard_scene at yard when true "A muddy yard, and a gate in the hedge.".
+  Observe shed_scene at shed when true "A shed of tarred planks.".
+  Person pack "the wolves" at shed { Role "a pair of wolves". Species wolf. Numbers 2. Level 1. Temperament territorial. Lair shed. }
+  Goal false.`;
+describe('what a company knows, come back to', () => {
+  it('is not said again: a trap it made safe, nor how a creature it has met looks', async () => {
+    const t = await Tiny.start(world, { horizon: ['probing', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    await t.perform('change_thing(t__gate_snare_cut)');
+    expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('The tripwire is made safe.');
+    await t.perform('go(t__gate,t__shed)');
+    expect(t.glance.life?.text).toMatch(/^The wolves are here, each /);
+    await t.perform('go(t__gate,t__yard)');
+    expect(t.glance.changed).toEqual([]);
+    await t.perform('go(t__gate,t__shed)');
+    expect(t.glance.life).toMatchObject({ text: 'The wolves are here.', danger: true });
+    const { situation, presence, changed } = t.look().leaf;
+    expect([...situation, ...presence, ...changed].join(' ')).toContain('The tripwire is made safe.');
+  });
+  // The keeper's news, his word of who is not up from below and the card on the ladder had been nineteen clauses on one
+  // return to Finnan's house: the card can wait, the news not.
+  it('leaves a further word of the place itself for a look, where its news has had the three sentences', async () => {
+    const t = await Tiny.start(`
+      Place lane "the lane" is room at 0, 0 outdoors.
+      Place inn "the inn" is room at 1, 0 indoors.
+      Passage door "the inn door" is path between lane and inn.
+      Company party "You" of 1 at lane.
+      Entity later: fact "it is later". Entity mirror: fact "a mirror is going over the pass".
+      Person keeper "Finnan" at inn { Role "innkeeper". Ancestry human. Peaceable. }
+      Observe inn_scene at inn when true "A fire in the middle of the floor.".
+      Observe news near keeper as hearsay when established(later) and not knows(party, mirror) "Finnan has news for you: 'A mirror is going over the pass. That is north of here.'" teaches mirror.
+      Observe card at inn when established(later) "A card on the ladder says the loft is to let.".
+      Goal false.`, { horizon: ['inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'thief' }] });
+    await t.perform('go(t__door,t__inn)');
+    await t.perform('go(t__door,t__lane)');
+    t.campaign.commitWorld(t.world.apply([{ kind: 'assert', call: ModuleWriter.call('established', 't__later') }]));
+    await t.perform('go(t__door,t__inn)');
+    expect(t.leaf.gone).toEqual(['Finnan has news for you: ‘A mirror is going over the pass. That is north of here.’']);
+    expect(t.glance.changed).toEqual([]);
+    expect(t.look().leaf.situation.join(' ')).toContain('A card on the ladder says the loft is to let.');
+  });
+});

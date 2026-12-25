@@ -122,6 +122,14 @@ export class CompanySenses {
     return new Set([...w.relates('kinship') ? w.related('kinship').map(r => r.args[0]!) : [],
       ...w.relates('kin') ? w.related('kin', own).map(r => r.args[1]!) : []]);
   }
+  // Each thing that harms as it stands or once did (a trap set, sprung or made safe), and whether it would now.
+  static traps(campaign: CampaignView): Map<string, boolean> {
+    const w = campaign.world, out = new Map<string, boolean>();
+    for (const { args: [thing, state] } of w.relates('harmsWhen') ? w.related('harmsWhen') : []) {
+      out.set(thing!, !!out.get(thing!) || w.test(ModuleWriter.call('state', thing!, state!)));
+    }
+    return out;
+  }
   static label(campaign: CampaignView, who: string): string { return ObservationText.label(campaign.world, who); }
   // The one of the company, awake, who brings what a sight wants noticing (see Narrator.noticed): a companion and a
   // member, never a traveller of the country not yet joined.

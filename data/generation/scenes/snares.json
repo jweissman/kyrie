@@ -20,7 +20,7 @@
     "tripwire": {
       "called": "the wire across the way",
       "sign": "A wire catches the light low across the way, at the height of an ankle.",
-      "seen": "The wire runs from a peg at one side to a hole in the stone at the other. Whatever it works is behind the hole. Pull it, or catch a foot in it, and it goes.",
+      "seen": "The wire runs from a peg at one side to a hole in the stone at the other. Pull it, or catch a foot in it, and it goes.",
       "ways": [
         { "id": "spring", "label": "Hook the wire with the pole and pull, from well back", "needing": "pole", "to": "drawn" },
         { "id": "pin", "label": "Pin the wire slack against the floor and step over it", "needing": "trapwork", "to": "made_safe" },

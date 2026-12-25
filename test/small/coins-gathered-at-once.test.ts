@@ -28,7 +28,7 @@ describe('scattered coins', () => {
     expect(t.screen.elapsed - clock).toBeLessThan(10);
     expect((gold(t)) - before).toBe(9);
     const told = (t.leaf.exchange?.lines ?? []).map(l => l.text);
-    expect(told[0]).toBe('Nine coin, all told, most of it old and some of it good.');
+    expect(told[0]).toBe('Nine coin, all told.');
     expect(t.campaign.offered().some(o => o.id.includes('vault_coins'))).toBe(false);
   });
 });

@@ -49,7 +49,7 @@
   }
   Initially Assert tried({id}, looking).
   Relation {id}_counted().
-  Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told, most of it old and some of it good." {
+  Rule {id}_counted heard near {id} when state({id}, gathered) and not {id}_counted() says "{count} coin, all told." {
     Assert {id}_counted(). Increase quantity(party, gold) by {coin}. }
 --- camp
   // An earlier party's camp, with what their notebook says of what is below ({scene}, {journal}: the site's purpose's).
