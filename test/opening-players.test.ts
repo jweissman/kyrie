@@ -599,7 +599,7 @@ describe('the careful reader\'s third run, replayed', () => {
     expect(j.latest).toMatch(/Morrow’s riders came through\. Fifteen, or you buy nothing/);
     await played('Pay Myriil your debt', 'To the market-place', "To Arannis's house",
       ["Watch Garrick Thorne's sword hand", 'pass'], 'Ask Garrick Thorne about his hand');
-    expect(j.screen().aims?.map(a => a.text)).toContain("Kill the hollow's wolves for Garrick Thorne: twelve coin.");
+    expect(j.screen().aims?.map(a => a.text)).toContain("Kill the hollow's wolf for Garrick Thorne: twelve coin.");
     expect(walk.breaches).toEqual([]);
   }, 120000);
 });
