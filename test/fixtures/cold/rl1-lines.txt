@@ -117,11 +117,11 @@
 {"act":"exit:region__s1_ud"}
 {"act":"exit:region__s1_wood_stones"}
 {"act":"travel:region__s1_taproom"}
-{"act":"region__s1_innkeeper#talk"}
-{"act":"region__s1_innkeeper#talk"}
+{"act":"region__gate_lull_lead_ask"}
+{"act":"region__s1_innkeeper_matter"}
 {"act":"region__s1_veteran#talk"}
-{"act":"region__s1_innkeeper#talk"}
-{"act":"region__s1_innkeeper#talk"}
+{"act":"region__s1_job1_claim"}
+{"act":"region__s1_job2_ask"}
 {"act":"travel:region__s1_shop"}
 {"act": "sell_valuable(region__s1_shrine_bell,region__s1_merchant)"}
 {"act":"focus:trade:on"}
