@@ -1,5 +1,5 @@
 {
-  "about": "The company makes much of a tame creature: by species, and whether it has been made much of before (moment: first, again).",
+  "about": "The company makes much of a tame creature: by species, how many they are (number: many), and whether it has been made much of before (moment: first, again).",
   "kinds": ["pet"],
   "lines": [
     { "id": "pet.dog.first.1", "when": { "species": "dog", "moment": "first" }, "text": "You crouch and hold out a hand. {Actor} sniffs it carefully, then leans {their} whole weight against your knee while you scratch behind {their} ears." },
@@ -7,12 +7,24 @@
     { "id": "pet.dog.again.1", "when": { "species": "dog", "moment": "again" }, "text": "{Actor} leans into your hand, eyes half shut." },
     { "id": "pet.dog.again.2", "when": { "species": "dog", "moment": "again" }, "text": "{Actor} wags {their} tail hard." },
     { "id": "pet.dog.again.3", "when": { "species": "dog", "moment": "again" }, "text": "{Actor} puts {their} chin on your knee and sighs." },
+    { "id": "pet.dogs.first.1", "when": { "species": "dog", "number": "many", "moment": "first" }, "text": "You crouch and hold out a hand. {Actor} sniff it in turn. Then they push in close and shove one another aside to be scratched." },
+    { "id": "pet.dogs.first.2", "when": { "species": "dog", "number": "many", "moment": "first" }, "text": "{Actor} come to you with their heads low and their tails going. They lean on your legs while you scratch their ears." },
+    { "id": "pet.dogs.again.1", "when": { "species": "dog", "number": "many", "moment": "again" }, "text": "{Actor} crowd round your knees, tails going." },
+    { "id": "pet.dogs.again.2", "when": { "species": "dog", "number": "many", "moment": "again" }, "text": "{Actor} sit down side by side and wait to be scratched." },
+    { "id": "pet.dogs.again.3", "when": { "species": "dog", "number": "many", "moment": "again" }, "text": "{Actor} lie down against your boots." },
     { "id": "pet.cat.1", "when": { "species": "cat" }, "text": "{Actor} allows it, for a moment, then walks away with {their} tail up." },
     { "id": "pet.cat.2", "when": { "species": "cat" }, "text": "{Actor} pushes {their} head hard against your hand and purrs loudly." },
+    { "id": "pet.cats.1", "when": { "species": "cat", "number": "many" }, "text": "{Actor} wind round your ankles, and are gone as soon as you bend down." },
+    { "id": "pet.cats.2", "when": { "species": "cat", "number": "many" }, "text": "{Actor} sit just out of reach until you stop trying. Then one of {them} climbs into your lap." },
     { "id": "pet.horse.1", "when": { "species": "horse" }, "text": "You run a hand down {actor}'s neck. It is warm, and {they} [shift|shifts] {their} weight and [let|lets] you." },
+    { "id": "pet.horses.1", "when": { "species": "horse", "number": "many" }, "text": "{Actor} put their noses down to your hands, one after another, to see whether there is an apple." },
     { "id": "pet.goat.1", "when": { "species": "goat" }, "text": "{Actor} tolerates it, and then tries to eat your sleeve." },
+    { "id": "pet.goats.1", "when": { "species": "goat", "number": "many" }, "text": "{Actor} put up with it. By the time you have scratched the last of {them}, the first has eaten the end of your sleeve." },
     { "id": "pet.sheep.1", "when": { "species": "sheep" }, "text": "Your hand sinks into {actor}'s fleece up to the wrist. It is greasy, and warm, and smells of hill." },
+    { "id": "pet.sheeps.1", "when": { "species": "sheep", "number": "many" }, "text": "{Actor} crowd up against your legs, and your hand sinks into the nearest fleece up to the wrist." },
     { "id": "pet.pig.1", "when": { "species": "pig" }, "text": "{Actor} grunts and leans into the stick while you scratch {their} back." },
-    { "id": "pet.animal.1", "text": "{Actor} lets you." }
+    { "id": "pet.pigs.1", "when": { "species": "pig", "number": "many" }, "text": "{Actor} grunt and push in under the stick, each wanting its own back scratched." },
+    { "id": "pet.animal.1", "text": "{Actor} [stand|stands] still for it." },
+    { "id": "pet.animal.2", "text": "{Actor} [let|lets] you come close, and [put|puts] up with your hand." }
   ]
 }

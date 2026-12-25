@@ -28,4 +28,18 @@ describe('a befriender', () => {
     expect([t.journey.at('t__bran'), bonded(t)]).toEqual(['t__field', true]);
     expect(t.journey.choices().some(c => /Ask (Bran|him) to come with you/.test(c.full))).toBe(true);
   });
+  // The two dogs of the drove's origin, made much of, had been answered with nothing at all (careful-reader-v3-9, its
+  // step 98): every line the tables have for a dog has a verb of one, and none was left to say of two.
+  it('is answered each time, by many as by one, whatever they are', async () => {
+    const kinds = ['dog', 'cat', 'horse', 'goat', 'sheep', 'pig', 'cow'];
+    const herd = kinds.map(k => `  Person ${k}s "the two ${k}s" at yard { Role "a pair". Species ${k}. Numbers 2. Temperament tame. }`);
+    const t = await Tiny.start(`${country.slice(0, country.indexOf('  Person'))}${herd.join('\n')}`,
+      { horizon: ['inhabitants'], pages: true, party: [{ name: 'Wren', raceId: 'human', classId: 'ranger' }] });
+    for (const k of kinds) {
+      const said: string[] = [];
+      for (let n = 0; n < 2; n++) { await t.play(`Make much of the two ${k}s`); said.push(t.journey.latest); }
+      expect([k, said.every(x => x.toLowerCase().includes('two'))]).toEqual([k, true]);
+      if (k === 'dog') { expect(said[0]).not.toBe(said[1]); }
+    }
+  });
 });
