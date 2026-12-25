@@ -178,6 +178,8 @@ your gear is back: not gearInHeap(you)
 the heap is not yet gathered: not pileGathered(you, cellar)
 the silver is under the floor: state(flagslab, down)
 the flag has yet to be lifted: not state(flagslab, up)
+you have searched the wheel-pit: searched(you, wheelpit) and at(you, wheelpit)
+the flag has been lifted: state(flagslab, up)
 the silver is dug up: state(flagslab, up) and at(tollsack, wheelpit)
 Aled uncovers the silver: state(flagslab, up)
 you carry the toll-silver: carries(you, tollsack)
@@ -809,6 +811,10 @@ SCENE THE WHEEL-PIT at wheelpit
 [when the wheel strains] *The race pours past the still wheel and out through a slot of daylight.*
 [when the wheel turns] *The wheel thrashes round an arm's length off, over a slot of daylight.*
 [when the race is dry] *The race has run out, and left the flags bare and wet.*
+// A search under the race had said that nothing was hidden there, over forty years of silver (OR-11205).
+[when you have searched the wheel-pit and the silver is under the floor and the race runs] *The race covers the floor. Whatever is under it stays there till the water stops.*
+[when you have searched the wheel-pit and the silver is under the floor and the race is dry] *One of the flags rocks under your heel.*
+[when you have searched the wheel-pit and the flag has been lifted] *Under the loose flag is only wet sand.*
 [as sign] [when Wenna is penned and the race runs] *Wenna's fingers grip a grating held down by the race.*
 [as sign] [when Wenna is penned and the race is dry] *Wenna's fingers grip a grating with no water on it.*
 * when you are in the wheel-pit and Wenna is penned and Wenna is back in the water:
