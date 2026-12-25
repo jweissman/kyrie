@@ -19,7 +19,7 @@
       "names": ["the porch", "the outer halls"],
       "purpose": "The Stone-Singers let strangers in this far and no further.",
       "landmark": { "at": "doors", "seen": "Every slab in the hall of doors still swings at a push." },
-      "gate": "the pivot-door", "holders": ["the great centipede", "the door-dragon", "the door-beetle"],
+      "gate": "the pivot-door", "holders": ["the great centipede", "the door-dragons", "the door-beetles"],
       "spine": ["mouth", "doors", "gallery", "stair_head"],
       "branches": [
         { "at": "doors", "roles": ["listening", "?dormitory"] },
@@ -111,8 +111,8 @@
   "elites": [
     { "depth": 0, "groups": [
       { "species": "centipede/great", "count": 1, "label": "the great centipede", "role": "a centipede as long as the gallery bends, that knows every bend", "temperament": "territorial", "heard": "A hundred hard feet run along the wall in {room}, and stop." },
-      { "species": "pseudodragon", "count": 1, "label": "the door-dragon", "role": "a pseudodragon", "temperament": "territorial", "variations": ["springing"] },
-      { "species": "beetle", "count": 1, "label": "the door-beetle", "role": "a beetle", "temperament": "territorial", "variations": ["great"] }
+      { "species": "pseudodragon", "count": 3, "label": "the door-dragons", "role": "three pseudodragons", "temperament": "territorial", "variations": ["springing"] },
+      { "species": "beetle", "count": 3, "label": "the door-beetles", "role": "three beetles", "temperament": "territorial", "variations": ["great"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "banshee", "count": 1, "label": "the first cantor", "role": "the first cantor of the choir, who still leads the song", "temperament": "territorial", "heard": "One voice leads a song in {room}, and waits to be answered." },
