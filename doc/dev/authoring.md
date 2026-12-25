@@ -300,7 +300,9 @@ No Kyr is written on a page. A ```` ```kyr ```` fence is an error in `data/` unl
 
 Tools: `bin/kyrie scene lint <file|dir>` (each fault at the script's line), `bin/kyrie scene lower <file>` (the Kyr it
 becomes: read this when a script plays otherwise than you meant), and `bin/kyrie scene play <file> [--watch] [step …]`
-(played from its head, again on each save).
+(played from its head, again on each save). A brick is played by itself too, in a hut with a road past it and a
+neighbour at each: the first line says what fills each of its sockets, one for another brick drawn from the table by
+`--seed`.
 
 ## 5. Situations and incidents
 
