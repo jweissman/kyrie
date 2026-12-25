@@ -13,6 +13,7 @@ import { AimMeans } from './aim-means';
 import { KnownWays } from './known-ways';
 import { MapEarned } from './map-earned';
 import { Guarded } from './guarded';
+import { AimGrown } from './aim-grown';
 import { Outmatched } from './outmatched';
 import { SiteOutsides } from './site-outsides';
 import { Undertakings } from './undertakings';
@@ -58,7 +59,7 @@ export class AimAside {
     // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
     const way = lead!.source === 'barred' ? this.barred(campaign, screen, next) : this.way(campaign, screen, next);
     const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
-    return met ? { said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.many(campaign, met.keeper))}`, room: met.id }
+    return met ? { said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.many(campaign, met.keeper), AimGrown.first(campaign))}`, room: met.id }
       : this.room(campaign, { rooms, here: screen.place.id }, names);
   }
   // The room it waits to be come to, wherever the company stands, its site gone into already: a keeper met in there
@@ -160,7 +161,9 @@ export class AimAside {
   // foot, the barrow had been "still to be explored").
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = lead.source === 'deeper' ? lead.next[0]! : undefined;
-    if (on && Guarded.hostile(campaign, on)) { return AimLeading.held(byId.get(on)?.name ?? on); }
+    if (on && Guarded.hostile(campaign, on)) {
+      return AimLeading.held(byId.get(on)?.name ?? on, AimGrown.first(campaign));
+    }
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))
       .find(e => e.space?.kind === 'site');
     return `Nothing here is known to hold what your aim waits on: ${site?.name ?? 'this place'} is still to be explored.`;
@@ -302,7 +305,8 @@ export class AimAside {
     // more is open" beside that way, which is untrue (OR-10211; impatient-presser-v3-2, P33/P45).
     const recall = CompanyRecall.of(campaign), name = byId.get(site)?.name ?? site;
     const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
-    return on ? AimLeading.past(name) : AimLeading.spent(name);
+    const first = AimGrown.first(campaign);
+    return on ? AimLeading.past(name, first) : AimLeading.spent(name, first);
   }
   static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
     const out = Outmatched.reading(campaign, screen);

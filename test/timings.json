@@ -2542,6 +2542,7 @@
     "test/small/arrival-keeps-consequences.test.ts": 400,
     "test/small/declared-words-drawn.test.ts": 400,
     "test/small/destroyed-grave.test.ts": 397,
+    "test/small/gold-rests-grown.test.ts": 2700,
     "test/small/gold-rests-hurt.test.ts": 1450,
     "test/small/idle-after-wait.test.ts": 745,
     "test/gold-rounds-c.test.ts": 454640,

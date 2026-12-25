@@ -1,0 +1,90 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { GoldBreach } from '../support/gold-breach';
+import { AimGrown } from '../../src/presentation/aim-grown';
+import { Advancement } from '../../src/rules/advancement';
+import type { CreatureStore } from '../../src/creature-store';
+
+// A level earned is taken at the next night under a roof, and nothing had led to one (OR-11141): kite's warrior had the
+// second level's experience by her thirty-third move, went by the inn twice, and stood before what was beyond her,
+// told "more seasoning, first", till the page led nowhere. Now the bed leads before the company sets out, and says why;
+// a step of the aim's about the town stands; and what is beyond the company says what it wants, that night.
+const town = `
+  Place town "Holm" is settlement at 0, 0.
+  Place yard "the yard" is room within town at 0, 0 outdoors.
+  Place inn "the inn" is room within town at 0, 1 indoors.
+  Place smithy "the smithy" is room within town at 1, 1 indoors.
+  Place barrow "the barrow" is site at 2, 0.
+  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
+  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
+  Passage inn_door "the inn's door" is door between yard and inn.
+  Passage smithy_door "the smithy door" is door between yard and smithy.
+  Passage track "the track to the barrow" is path between yard and mouth.
+  Passage stair "the stair" is path between mouth and hall.
+  Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+  Person keeper "Branwen" at inn { Profession priest. Peaceable. Offers lodging "a pallet by the fire" for 1 coin. }
+  Person smith "Osric" at smithy { Peaceable. }
+  Relation delved(group). Relation heard(group).
+  Objective delve when not delved(party) toward mouth "Go down into the barrow.".
+  Objective ask when not heard(party) toward smithy "Ask at {smithy}.".
+  Goal false.`;
+class Grown {
+  static async at(aim: string, world = town, ...who: string[]): Promise<Tiny> {
+    const company = world.replace('of 1 at yard', `of ${1 + who.length} at yard`);
+    return (await Tiny.start(company, { horizon: ['services', 'needs', 'inhabitants'], party: ['Tam', ...who].map(name =>
+      ({ name, raceId: 'human' as const, classId: 'warrior' as const })) })).follow(aim);
+  }
+  // who: which of the company has the second level's experience, the one who plays first.
+  static earned(t: Tiny, who = 0): Tiny {
+    const c = t.campaign, lease = (c as unknown as { creatures: CreatureStore }).creatures
+      .acquire([c.readout.partyIds[who]!]);
+    try {
+      lease.creatures[0]!.state.experience = Advancement.threshold(2);
+      lease.commit(lease.creatures);
+    } finally { lease.release(); }
+    c.refreshProjection();
+    return t.look(true);
+  }
+}
+describe('a level earned and not yet taken', () => {
+  it('leads to a bed before the company sets out, says why, and once it is taken the way on leads', async () => {
+    const t = await Grown.at('delve');
+    expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
+    Grown.earned(t);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.glance.need).toContain('You are ready for level 2: a night under a roof before you set out.');
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    await t.play('To the inn');
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    expect(t.gold[0]?.for).toMatch(/^take_lodging\(/);
+    await t.perform(t.gold[0]!.for!);
+    expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
+    await t.play('To the yard');
+    expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
+    expect(t.glance.need ?? []).toEqual([]);
+  }, 30000);
+  it('names a friend whose level it is, and leads to no bed the company cannot pay for', async () => {
+    const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.glance.need).toContain('Hob is ready for level 2: a night under a roof before you set out.');
+    const poor = Grown.earned(await Grown.at('delve', town.replace('to 5.', 'to 0.')));
+    expect(poor.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
+  }, 30000);
+  it('leaves the aim\'s step about the town, from the green and from beside the bed', async () => {
+    const t = Grown.earned(await Grown.at('ask'));
+    expect(t.gold.map(a => a.label)).toEqual(['To the smithy']);
+    await t.play('To the inn');
+    expect(t.gold.map(a => a.label)).toEqual(['To the smithy']);
+  }, 30000);
+  it('is what the company is told it wants before what is beyond it, in place of more seasoning', async () => {
+    const held = town.replace('Goal false.', `Person dead "the restless dead" at hall {
+      Role "bones, and awake". Species wolf. Numbers 4. Level 4. Lair hall. } Goal false.`)
+      .replace('toward mouth', 'toward hall');
+    const t = await Grown.at('delve', held);
+    await t.play('To the barrow\'s mouth');
+    const wants = () => t.glance.need?.find(n => /beyond|more than the company/.test(n));
+    expect(wants()).toEndWith(AimGrown.more);
+    Grown.earned(t);
+    expect(wants()).toEndWith('a night under a roof first, for you are ready for level 2.');
+  }, 30000);
+});

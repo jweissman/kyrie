@@ -22,7 +22,7 @@ import { CompanyRecall } from './company-recall';
 import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { CompanyBed } from './company-bed';
-import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt';
+import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt'; import { AimGrown } from './aim-grown';
 import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
@@ -227,7 +227,8 @@ export class AimContinuity {
     const { screen, guard, gold, back } = at;
     const acts = gold && back ? this.guarded(campaign, at.acts, gold, { cands: at.cands, exit: back.id, screen })
       : this.besides(campaign, at);
-    const said = back ? Guarded.said(back.way ?? back.name, guard.keeper, Guarded.many(campaign, guard.keeper))
+    const many = Guarded.many(campaign, guard.keeper), first = AimGrown.first(campaign);
+    const said = back ? Guarded.said(back.way ?? back.name, guard.keeper, many, first)
       : Guarded.at(campaign, { room: guard.room, here: screen.place.id }, guard.keeper);
     return { acts, continuance: { kind: 'frontier', said, need: true }, stop: { said, held: true } };
   }
@@ -292,6 +293,7 @@ export class AimContinuity {
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
       ?? AimHurt.rested(campaign.playerActor, screen, at, () => this.bed(campaign, screen, cands).bed)
+      ?? AimGrown.rested(campaign, screen, at)
       ?? this.early(campaign, at)
       ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.gilded(at.acts, map, this.unmapped))
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed

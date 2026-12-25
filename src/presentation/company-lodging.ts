@@ -15,9 +15,10 @@ export class CompanyLodging {
   // Or by day with nothing else on, a site emptied until first light (emptied: EmptyBelow, OR-10570).
   // The company's own room first, whoever lets a bed where it stands (OR-8543: a loft bought, and at night the
   // innkeeper's pallet led to).
+  // And with a level earned to be taken by it (wants, OR-11141).
   static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, emptied = false): { bed?: string } {
     const w = campaign.world, { daylight, weary } = screen.expedition;
-    if (!(daylight === 'night' || weary || emptied || screen.party.some(m => m.hp < m.maxHp / 2))) { return {}; }
+    if (!(daylight === 'night' || weary || emptied || screen.party.some(CompanyLodging.wants))) { return {}; }
     const near = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []];
     const own = this.own(campaign), kept = near.find(d => own.has(d.id));
     if (own.has(screen.place.id)) { return {}; }
@@ -33,6 +34,10 @@ export class CompanyLodging {
     const bed = near.find(d => rooms.has(d.id))?.id;
     return bed ? { bed } : {};
   }
+  // One of the company whom a bed would do good at any hour: hurt, or with a level earned and not yet taken.
+  static wants(this: void, m: Screen['party'][number]): boolean {
+    return m.hp < m.maxHp / 2 || (m.hp > 0 && !!m.toward?.ready);
+  }
   // The rooms the company keeps (the rules' keepsRoom: a room let by the week, a loft bought outright).
   private static own(campaign: CampaignView): Set<string> {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
@@ -43,9 +48,10 @@ export class CompanyLodging {
   static toBed(needs: Abed): string { return this.words[this.reason(needs)].toBed; }
   private static readonly words = { night: { abed: 'for the night', toBed: 'a bed for the night' },
     emptied: { abed: 'until first light', toBed: 'a bed until first light' },
-    weary: { abed: 'a rest for the weary', toBed: 'a bed, against weariness' } };
+    weary: { abed: 'a rest for the weary', toBed: 'a bed, against weariness' },
+    grown: { abed: 'to take the level earned', toBed: 'a bed, to take the level earned' } };
   private static reason(needs: Abed): keyof typeof CompanyLodging.words {
-    return needs.night ? 'night' : needs.emptied && !needs.weary && !needs.hurt.size ? 'emptied' : 'weary';
+    return needs.night ? 'night' : needs.weary || needs.hurt.size ? 'weary' : needs.emptied ? 'emptied' : 'grown';
   }
   // Whoever lets a bed, led to for the bed itself, never for the next thing there is to ask them (OR-10347).
   static letting(c: Candidate): Candidate { return c.leaves?.night ? Leaves.word(c, c.leaves.night) : c; }

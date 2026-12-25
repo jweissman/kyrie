@@ -3,6 +3,7 @@ import { type Entity, type Objective, EntityIndex, Spatial, WorldMemo } from 'ky
 import type { WayOn } from '../process';
 import type { Stand } from './stand';
 import { AimAdvances } from './aim-advances';
+import { AimGrown } from './aim-grown';
 import { Undertakings } from './undertakings';
 import { CompanyRecall } from './company-recall';
 import { KnownWays } from './known-ways';
@@ -229,16 +230,17 @@ export class AimLeading {
     return [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].some(id => SiteOutsides.siteOf(byId, id) === site);
   }
   // Said where nothing of a site the aim goes to is left for the company to go to as it stands.
-  static spent(name: string): string {
-    return `Nothing more of ${name} is open to the company as it stands: more hands, or more seasoning, first.`;
+  // first: what it wants before that (AimGrown.first), in each of the three.
+  static spent(name: string, first = AimGrown.more): string {
+    return `Nothing more of ${name} is open to the company as it stands: ${first}`;
   }
   // Said where a way into the site is still open, but what is left of it lies past more than the company can take.
-  static past(name: string): string {
-    return `What is left of ${name} lies past more than the company can take as it stands: more hands, or more seasoning, first.`;
+  static past(name: string, first = AimGrown.more): string {
+    return `What is left of ${name} lies past more than the company can take as it stands: ${first}`;
   }
   // Said where the way on into what is left of it goes in among such dwellers.
-  static held(room: string): string {
-    return `The way on, to ${room}, is held by more than the company can take as it stands: more hands, or more seasoning, first.`;
+  static held(room: string, first = AimGrown.more): string {
+    return `The way on, to ${room}, is held by more than the company can take as it stands: ${first}`;
   }
   // Inside a site gone into from a place the aim names (Ironkeep's gate-passage, from the room before its gate): on
   // the aim's ground still, never led back out to the mouth (the gold had gone in and straight out again).
