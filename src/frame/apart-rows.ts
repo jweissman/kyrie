@@ -4,15 +4,16 @@ import type { Choice } from '../presentation/choice-list';
 // its place where something of another intention has a reason to be offered. At the adit's mouth the orrery's gear and
 // a topaz were both to be collected, and the way out its companion asked for was nowhere on the page (OR-11322).
 export class ApartRows {
-  // What a row intends: what is done, whoever and whatever it is done to. A way, a person talked with or asked to
-  // come, a page turned are each their own (two ways to two places are two things to do), as is a thing's own change
-  // (reading a tablet, shouldering a trapdoor); lighting is one, by whatever light.
+  // What a row intends: the act its command is of, whoever and whatever it is done to. A way, a person talked with or
+  // asked to come are each their own (two ways to two places are two things to do), as is a thing's own change (reading
+  // a tablet, shouldering a trapdoor), and a journey or a page turned, which are no act; lighting is one, by whatever
+  // light.
   static intention(c: Pick<Choice, 'id' | 'command'>): string {
-    const cmd = c.command ?? c.id, op = /^([a-z_:]+?)\(/.exec(cmd)?.[1];
-    if (op && /^light_/.test(op)) { return 'light'; }
-    return !op || /^(go|travel|talk_to|recruit|focus|view|follow|change_thing)$/.test(op)
-      || /^(exit|travel|focus|view):/.test(cmd) ? cmd : op;
+    const said = c.command ?? c.id, act = /^(\w+)\(/.exec(said)?.[1];
+    return !act || this.own.has(act) ? said : this.lights.has(act) ? 'light' : act;
   }
+  private static readonly own = new Set(['go', 'travel', 'talk_to', 'recruit', 'follow', 'change_thing']);
+  private static readonly lights = new Set(['light_item', 'light_lamp', 'light_fire']);
   // The rows led, the page having room for so many, the second of an intention put after the row that takes its place:
   // the next of the led of another, or else the first of these others. Never one that stays (the aim's gold, a danger).
   static of(rows: Choice[], others: readonly Choice[],
