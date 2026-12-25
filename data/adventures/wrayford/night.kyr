@@ -3,8 +3,8 @@ Module wrayford "The Third Night" {
   Kind gate_key_kind "the gate-ward's key" is gear worth 0 weighing 0
     described "A long iron key on a loop of leather, warm from a sergeant's belt.".
   Item gate_key is gate_key_kind at limbo owned by gault.
-  Action lift_key(actor: group, recipient: member, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" at wheels_taproom before gault {
-    Requires capable(actor, stealth) and memberOf(recipient, actor) and not keyLifted(actor) and not triedKey(actor) and gaultSat(actor).
+  Action lift_key(actor: group, site: place) "Lift the gate-ward's key off Gault's belt while he is at the jug" at wheels_taproom before gault {
+    Requires capable(actor, stealth) and not keyLifted(actor) and not triedKey(actor) and gaultSat(actor).
     Time 1.
     Resolve check(actor, stealth, dc_hard).
     On success { Assert keyLifted(actor). }
