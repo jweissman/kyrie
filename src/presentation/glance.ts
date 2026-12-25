@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; impo
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets'; import { Deals } from './deals';
+import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets'; import { Deals } from './deals'; import { AimHome } from './aim-home';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -81,7 +81,7 @@ export class Glance {
     const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
     const { acts: on, continuance, said: past } = WayPast.led(campaign, screen, { ...s, cands, continuance: next,
       acts: main.length ? main : GlanceSituation.fallback([near, led], { ...reading.needs, leadable, s },
-        cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
+        cands => AimHome.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led, s, continuance }, screen);
     const acts = Readied.led(DoableJourneys.within(screen, Charge.once(LedWords.with(campaign,

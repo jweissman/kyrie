@@ -1,7 +1,7 @@
 import { PresenterNode } from '../../src/presentation/presenter-graph';
 import { CompanyBed } from '../../src/presentation/company-bed';
 import { describe, expect, it, spyOn } from 'bun:test';
-import { AimContinuity } from '../../src/presentation/aim-continuity';
+import { AimHome } from '../../src/presentation/aim-home';
 import { CompanyLodging } from '../../src/presentation/company-lodging';
 import { Tiny } from '../support/tiny';
 
@@ -69,7 +69,7 @@ describe('the way out of a site walked through', () => {
     } finally { PresenterNode.oracle = oracle; }
   });
   it('gives way at the fallen stones to the way on toward the working unseen below the stair', async () => {
-    const home = spyOn(AimContinuity, 'townward'), bed = spyOn(CompanyLodging, 'rest');
+    const home = spyOn(AimHome, 'townward'), bed = spyOn(CompanyLodging, 'rest');
     try {
       const t = await walked(true, () => { home.mockClear(); bed.mockClear(); });
       expect(led(t)[0]).toMatch(/^leads Down to the stair/);

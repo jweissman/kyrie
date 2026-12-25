@@ -16,7 +16,8 @@ export class SnareRound {
     hostile: (place: string) => boolean): T {
     if (screen.warned || !hostile(screen.place.id)) { return at; }
     const stays = new Set(at.cands.filter(c => this.at(c)).map(c => c.choice));
-    return { ...at, cands: at.cands.filter(c => !stays.has(c.choice)), acts: at.acts.filter(a => !stays.has(a.choice)) };
+    const kept = (x: { choice: string }) => !stays.has(x.choice);
+    return { ...at, cands: at.cands.filter(kept), acts: at.acts.filter(kept) };
   }
   // On the way on into a room not been to, and nothing else leading there (OR-7363: at the foot of the singing halls'
   // stair, the carved wall on the way to the choir, nothing was gold, and the way on was the risk alone, red, or a look
