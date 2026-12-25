@@ -56,7 +56,7 @@ Module acquaintance "Somebody who knew you" {
   Place room "Where they are found" is room.
   Relation tie_met(group). Relation tie_over(group). Measure tie_at(group).
   Initially Assert acquainted(keeper, party).
-  Rule tie_meets when addressed(keeper, party) once says {!met} said by keeper {
+  Rule tie_meets when addressed(keeper, party) and not expects(keeper, party) once says {!met} said by keeper {
     Assert tie_met(party). Set tie_at(party) to watch(clock).
   }
   Action tie_help(actor: group, site: place) {!act} {

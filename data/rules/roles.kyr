@@ -199,7 +199,7 @@ Module world_roles "What people are at heart" {
   Relation eyeOpen(callingeye, group). Relation eyeUsed(callingeye, group).
   Entity eye_bar: callingeye "Show the rotten door-bar to". Initially Assert eyeOf(calling_warrior, eye_bar, inn_talk).
   Entity eye_lock: callingeye "Show the scratched lock to". Initially Assert eyeOf(calling_thief, eye_lock, inn_talk).
-  Entity eye_jar: callingeye "Say what is in the jar to". Initially Assert eyeOf(calling_mage, eye_jar, shop_talk).
+  Entity eye_jar: callingeye "Point out the wrong jar to". Initially Assert eyeOf(calling_mage, eye_jar, shop_talk).
   Entity eye_hides: callingeye "Point out the bad hides to". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
   Entity eye_lamp: callingeye "Trim the smoking lamp with". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
   Entity eye_hip: callingeye "Set right the hip of". Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk).

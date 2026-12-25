@@ -2,13 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Overlays } from '../../src/overlays';
 import { OldTies } from '../../src/world/old-ties';
+import { Words } from '../../src/presentation/words';
 import { Tiny } from '../support/tiny';
 
 // Somebody in the first town knew whoever has come, by what they did before, and wants one thing of them (OR-11387).
 class Tie {
   static readonly backgrounds = Object.entries(Overlays.catalog).filter(([, o]) => o.contact);
   // A room with its keeper, and the tie of a background: the module's own lines, in the world they are written for.
-  static async of(id: string, seed = 's0'): Promise<Tiny> {
+  static async of(id: string, seed = 's0', more = ''): Promise<Tiny> {
     const past = Overlays.catalog[id]!, lines = OldTies.write(past.contact!.text, OldTies.wants[past.kind]!).split('\n');
     const own = lines.filter(l => !/^(Module|\}| {2}(Entity|Place|Goal) )/.test(l)).join('\n').replaceAll('keeper', 'finnan');
     const t = await Tiny.start(`
@@ -17,7 +18,7 @@ class Tie {
       Passage door "the door" is doorway between lane and room taking 1 minute.
       Company party "You" of 1 at lane.
       Person finnan "Finnan" at room { Role "an innkeeper". Peaceable. Pronouns he. }
-      ${own} Goal false.`, { horizon: ['bonds', 'services'], seed,
+      ${own} ${more} Goal false.`, { horizon: ['bonds', 'services'], seed,
       party: [{ name: 'Averil', raceId: 'human', classId: past.requiredClass ?? 'thief', backgroundId: id, level: 1 }] });
     await t.perform(this.row(t, 'go('));
     await t.perform(this.row(t, 'talk_to('));
@@ -38,13 +39,21 @@ describe('somebody who knew you', () => {
     expect(OldTies.toYou('{contact} and {member} kept the same altar as novices.'))
       .toBe('You and {keeper} kept the same altar as novices.');
     expect([...new Set(Tie.backgrounds.map(([, o]) => o.kind))].sort()).toEqual(Object.keys(OldTies.wants).sort());
+    // And each act is told back as done ("You mend Finnan's clock."), never as its row again.
+    const acts = Object.values(OldTies.wants).map(w => w.act);
+    expect(acts.filter(act => !Words.echo(act).startsWith('You '))).toEqual([]);
   });
   it('says how they knew whoever has come, and wants one thing, by what was done before', async () => {
     const soldier = await Tie.of('soldier'), scribe = await Tie.of('scribe');
     expect(Tie.told(soldier)).toBe('Finnan served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
     expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
-    expect(JSON.stringify(soldier.leaf)).toMatch(/Be there when the two men come · [\w ]+ · one try/);
+    expect(JSON.stringify(soldier.leaf)).toMatch(/Stand by when the two men come · [\w ]+ · one try/);
+  });
+  // Said before the letter was given, what the letter brought scrolled it off the page (25 December).
+  it('is not said while whoever knew them has something else to have of them first', async () => {
+    const t = await Tie.of('scribe', 's0', 'Initially Assert expects(finnan, party).');
+    expect([Tie.told(t).includes('cheese'), Tie.row(t, 'tie_help(')]).toEqual([false, '']);
   });
   it('remembers what was done for them, and what was not', async () => {
     const ends = new Map<boolean, number>();
@@ -52,6 +61,7 @@ describe('somebody who knew you', () => {
       const t = await Tie.of('soldier', `h${n}`);
       await t.perform(Tie.row(t, 'tie_help('));
       ends.set(Tie.grateful(t), Tie.standing(t));
+      expect(Tie.told(t).includes('Finnan is in your debt, and says so.')).toBe(Tie.grateful(t));
       expect(Tie.row(t, 'tie_help(')).toBe('');
     }
     expect(Object.fromEntries(ends)).toEqual({ true: 3, false: 1 });

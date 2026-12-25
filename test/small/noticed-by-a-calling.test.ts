@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
+import { Words } from '../../src/presentation/words';
 import { Tiny } from '../support/tiny';
 
 // What one calling notices that no other does (OR-11385): the band next door, whose own way past it is the easier for
@@ -35,6 +36,14 @@ class Noticed {
   static holds(t: Tiny, name: string, ...of: string[]) { return t.world.test(ModuleWriter.call(name, ...of)); }
 }
 describe('what a calling notices', () => {
+  // The page had said "Point out the wrong jar to Levan" back, its row again, for what was done (25 December).
+  it('is told back as done, as each calling\'s own way past a band is', async () => {
+    const t = await Noticed.start(houses, 'mage', 's0', ['roles', 'inhabitants']);
+    const { entities } = t.session.campaign.module;
+    const acts = entities.filter(e => ['callingeye', 'bandart'].includes(e.type)).map(e => e.name);
+    expect(acts.length).toBeGreaterThan(12);
+    expect(acts.filter(act => !Words.echo(act).startsWith('You '))).toEqual([]);
+  });
   it('is said of the band next door on coming in, once a day, to that calling alone, and makes its way past the easier', async () => {
     const ranger = await Noticed.start(den, 'ranger'), warrior = await Noticed.start(den, 'warrior'), mage = await Noticed.start(den, 'mage');
     for (const t of [ranger, warrior, mage]) { await Noticed.go(t, 'hall'); }
@@ -73,7 +82,7 @@ describe('what a calling notices', () => {
       }
     }
     expect(said).toEqual({ warrior: 'inn: Show the rotten door-bar to Finnan', thief: 'inn: Show the scratched lock to Finnan',
-      mage: 'shop: Say what is in the jar to Wat', ranger: 'shop: Point out the bad hides to Wat',
+      mage: 'shop: Point out the wrong jar to Wat', ranger: 'shop: Point out the bad hides to Wat',
       cleric: 'shrine: Trim the smoking lamp with Mel', monk: 'shrine: Set right the hip of Mel' });
   }, 20000);
 });

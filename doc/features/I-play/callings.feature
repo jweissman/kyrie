@@ -19,10 +19,10 @@ Feature: Each calling with something of its own
     In: Character › Each calling's first hour
     Test: as a thief: down under the stones, never led into words that could cost her life, three of four standing
 
-  Scenario: as a monk: down under the stones, in flurries and kicks or sitting down before a band, three of four standing
+  Scenario: as a monk: down under the stones, in flurries and kicks, three of four standing
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a monk: down under the stones, in flurries and kicks or sitting down before a band, three of four standing
+    Test: as a monk: down under the stones, in flurries and kicks, three of four standing
 
   Scenario: as a ranger: down under the stones, two of four standing
     Spec: test/features/character/first-hour.pin.test.ts

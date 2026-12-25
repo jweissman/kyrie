@@ -55,7 +55,7 @@ describe('Character › Two lives of one country', () => {
     expect(await thief.talks('traveller')).toBe('You and Thea worked the same barges, years back. ‘My ring is down the well.’');
     expect(await mage.talks('traveller')).toBe('‘A new face,’ says Thea, and is plainly glad of one.');
     expect([thief.offers('tie_help'), mage.offers('tie_help')])
-      .toEqual([[expect.stringMatching(/^Go down the well for the ring · .+ · one try$/)], []]);
+      .toEqual([[expect.stringMatching(/^Go down the well for Thea's ring · .+ · one try$/)], []]);
     thief.s.campaign.forced = 'pass';
     await thief.does('tie_help');
     thief.s.campaign.forced = undefined;
@@ -67,6 +67,8 @@ describe('Character › Two lives of one country', () => {
   }, 120000);
   it('at the store: shut to the one until he has carried water, and open to the other', async () => {
     for (const life of [thief, mage]) { await life.to('shop'); }
+    // A door that will not sell to him takes no day's work of him either, until the water is carried.
+    expect(thief.offers('hire_store')).toEqual([]);
     const [shut, open] = [await thief.talks('merchant'), await mage.talks('merchant')];
     expect(shut).not.toBe(open);
     for (const life of [thief, mage]) { await life.leaves(); }
@@ -74,8 +76,8 @@ describe('Character › Two lives of one country', () => {
     expect([refuses(thief), refuses(mage)]).toEqual([true, false]);
     expect([thief.sold(), mage.sold()]).toEqual([false, true]);
     await thief.does('carry_water(');
-    expect([refuses(thief), thief.sold()]).toEqual([false, true]);
-    expect(mage.offers('show_wrong(')).toEqual(['Say what is in the jar to Levan']);
+    expect([refuses(thief), thief.sold(), thief.offers('hire_store').length]).toEqual([false, true, 1]);
+    expect(mage.offers('show_wrong(')).toEqual(['Point out the wrong jar to Levan']);
   }, 120000);
   it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
     for (const life of [thief, mage]) { await life.to('shrine'); }

@@ -35,7 +35,7 @@ export class OldTies {
   }
   static write(contact: string, want: Want): string {
     const said = JSON.stringify;
-    return KyrTemplates.written(this.template, 'acquaintance', { skill: want.skill, act: said(want.act), well: said(want.well),
+    return KyrTemplates.written(this.template, 'acquaintance', { skill: want.skill, act: said(want.act), well: said(`${want.well} ${table.thanks}`),
       ill: said(table.ill), met: said(`${this.toYou(contact)} '${want.want}'`) });
   }
   // A background's line of its two acquaintances, said to the one of them who has come: of {member}, always the "them"

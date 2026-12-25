@@ -51,6 +51,7 @@ describe('a house that is cold to what somebody is', () => {
     const thief = await Cold.at('innkeeper', 'guardian'), mage = await Cold.at('innkeeper', 'guardian', { classId: 'mage' });
     expect([Cold.served(thief), Cold.served(mage)]).toEqual([false, true]);
     const why = 'The last thief under Finnan\'s roof left by the window, with the spoons.';
+    expect((thief.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain(`‘Not you,’ says Finnan, and goes on wiping down the counter. ${why.replace('\'', '’')}`);
     const refused = RefusalReading.read(thief.session.campaign);
     expect(refused.length).toBeGreaterThan(0);
     expect(new Set(refused.map(r => RefusalReading.why(thief.session.campaign, r)))).toEqual(new Set([why]));

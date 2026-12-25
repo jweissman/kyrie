@@ -14,7 +14,8 @@ Module labour "Work by the day" {
   Action hire_store(actor: group, site: place) "Hire on at the store for the day, 3 coin" {
     Description "A day's carrying and stacking, paid at the end of it.".
     Requires able(actor) and at(actor, site) and at(actor, shop) and able(storekeeper) and at(storekeeper, shop)
-      and not dark() and not weary(actor) and lowly(actor) and quantity(storekeeper, gold) >= 3.
+      and not dark() and not weary(actor) and lowly(actor) and quantity(storekeeper, gold) >= 3
+      and not refusesService(storekeeper, actor).
     Time 48.
     On success { Increase quantity(actor, gold) by 3. Decrease quantity(storekeeper, gold) by 3. Increase wages(actor) by 3.
       Increase fatigue(actor) by 4. Set toiledFrom(actor) to lastSlept(actor). }
@@ -23,7 +24,8 @@ Module labour "Work by the day" {
   Action split_wood(actor: group, site: place) "Split wood for the house's fire, 2 coin" {
     Description "An afternoon at the chopping block behind the house.".
     Requires able(actor) and at(actor, site) and at(actor, taproom) and able(housekeeper) and at(housekeeper, taproom)
-      and not weary(actor) and lowly(actor) and quantity(housekeeper, gold) >= 2.
+      and not weary(actor) and lowly(actor) and quantity(housekeeper, gold) >= 2
+      and not refusesService(housekeeper, actor).
     Time 24.
     On success { Increase quantity(actor, gold) by 2. Decrease quantity(housekeeper, gold) by 2. Increase wages(actor) by 2.
       Increase fatigue(actor) by 2. Set toiledFrom(actor) to lastSlept(actor). }
