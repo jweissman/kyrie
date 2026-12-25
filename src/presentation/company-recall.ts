@@ -38,8 +38,8 @@ interface Read {
   failed: Map<string, Map<string, number>>; grown: number;
   // And how many times, at the company's present strength: a fresh try is one (see missed).
   tries: Map<string, number>;
-  // And how many times each command came off where it was given, by place and command (see undone).
-  cameOff: Map<string, number>;
+  // And how many times each command came off where it was given (see undone).
+  cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
 }
@@ -107,8 +107,8 @@ export class CompanyRecall {
       else { r.tries.set(tried, (r.tries.get(tried) ?? 0) + 1); }
     } else if (here) {
       r.done.set(here, (r.done.get(here) ?? new Set()).add(event.action));
-      const off = `${here} ${event.action}`;
-      r.cameOff.set(off, (r.cameOff.get(off) ?? 0) + 1);
+      const off = r.cameOff.get(here) ?? new Map<string, number>();
+      r.cameOff.set(here, off.set(event.action, (off.get(event.action) ?? 0) + 1));
     }
     if (CompanyRecall.grew(delta)) { r.grown++; }
     for (const p of event.perceptions ?? []) { r.seen.add(p.id); r.texts.add(p.text); }
@@ -305,8 +305,7 @@ export class CompanyRecall {
   // by morning: the act had counted as done, and the page had led off the leads and back to them, round and round).
   // Once more, not for as long as something undoes it.
   undone(place: string, command: string): boolean {
-    const at = `${place} `;
-    return [...this.r.cameOff].filter(([k]) => k.startsWith(at) && CompanyRecall.same(command, k.slice(at.length)))
+    return [...this.r.cameOff.get(place) ?? []].filter(([done]) => CompanyRecall.same(command, done))
       .reduce((n, [, t]) => n + t, 0) === 1;
   }
   private static tried(place: string, action: string, grown: number): string { return `${place} ${grown} ${action}`; }

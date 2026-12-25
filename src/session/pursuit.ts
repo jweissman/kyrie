@@ -41,7 +41,7 @@ export class Pursuit {
     // nor over a story's aim the player follows (a lead, an opening's drama: the monk following Captain Morrow, asked
     // for work at Finnan's, had gone round between the stair and the stones), which the Follow rows turn from.
     // A contested opening let go of (the mill's yard left behind, OR-9648): its drama had been followed unchosen
-    // (ContestedLead) and kept the life's own errand out of the aims held, so every aim held before is gone, and
+    // (Outmatched.contested) and kept the life's own errand out of the aims held, so every aim held before is gone, and
     // nothing chosen was followed past it: the yard had led nothing and said nothing. The origin's errand is the
     // company's again, followed on as the drama was.
     const own = !kept?.chosen && before.length > 0 && gone.length === before.length

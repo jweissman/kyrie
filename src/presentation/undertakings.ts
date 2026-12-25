@@ -10,7 +10,7 @@ import type { Promoted } from './glance-types';
 import { Stories } from './stories';
 import { CompanyRecall } from './company-recall';
 import { ContestedOpening, Processes, type ProcessWaits } from '../process';
-import { ContestedLead } from './contested-lead';
+import { Outmatched } from './outmatched';
 import { InstalledBy } from '../installed-by';
 import { RegionIds } from '../region-ids';
 
@@ -48,7 +48,7 @@ export class Undertakings {
   static followed(campaign: CampaignView, held = this.held(campaign)): Objective | undefined {
     const kept = campaign.following;
     // A contested opening's aim is followed without being taken up: its drama leads by gold, never "Take up this aim".
-    if (ContestedOpening.holds(campaign)) { return ContestedLead.followed(campaign, held); }
+    if (ContestedOpening.holds(campaign)) { return Outmatched.contested(campaign, held); }
     return kept?.chosen ? held.find(o => o.id === kept.id) : undefined;
   }
   // The campaign read as if an aim it holds were the one followed: a view of it, by which nothing is written, with

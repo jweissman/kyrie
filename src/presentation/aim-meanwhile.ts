@@ -8,7 +8,7 @@ import { CompanyBed } from './company-bed';
 import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { HeldLead } from './held-lead';
-import { LedAgain } from './led-again';
+import { LedAgain, type Stop } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import type { Screen } from './screen-types';
@@ -25,13 +25,16 @@ import { WayPast } from './way-past';
 //   looked for: never from the town, nor while a way on not yet taken is led here, which is work to do; nor straight
 //   back by the way the gold has just led in (said, and led from the next place).
 // What was said is said still, and what each is for after it.
+// Only where that was said: as a need, or as what stops the aim here (AimContinuity.grown's callers); a way past the
+// keeper, at a risk, is a step, and stands.
 export class AimMeanwhile {
   // The reasons of rows that go on from here to something not yet seen.
   private static readonly on = new Set<Why>(['deeper', 'onward', 'leads', 'opened']);
   static led(campaign: CampaignView, screen: Screen, cands: Candidate[],
-    told: { acts: Promoted[]; continuance?: Continuance }): { acts: Promoted[]; continuance: Continuance } | undefined {
+    told: { acts: Promoted[]; continuance?: Continuance; stop?: Stop }):
+    { acts: Promoted[]; continuance: Continuance } | undefined {
     const said = told.continuance?.said;
-    if (!said?.endsWith(AimGrown.more)) { return undefined; }
+    if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
     const hand = this.hand(campaign, screen, cands);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const other = HeldLead.instead(campaign, screen);

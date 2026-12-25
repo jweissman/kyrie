@@ -47,9 +47,17 @@ export class Outmatched {
     return campaign.readout.partyIds.length <= 1 && !(w.relates('travelsWith') && w.related('travelsWith').length);
   }
   // Whether a band the aim names, or that stands where it names, is beyond the company as it stands, allies and all
-  // (a contested opening's lead: ContestedLead).
+  // (a contested opening's lead: contested).
   static outmatches(campaign: CampaignView, o: Objective): boolean {
     return this.bands(campaign, o, false).some(id => DangerSense.beyond(campaign, id));
+  }
+  // Which of a contested opening's aims leads (its drama is followed without being taken up): the first it holds, but
+  // one whose fight the company reckons beyond it (grave or deadly) where a later aim it holds is not (the mill's yard,
+  // Morrow beyond a thief and a mage with Wenna and Aled beside them: the gold had led nowhere there, and the ford road
+  // out was the walk-out OR-8022 gated; the wheel-slot, at its cost, leads instead). Reckoned only where the opening
+  // holds more than one aim at once, which its author wrote to be the choice.
+  static contested(campaign: CampaignView, held: Objective[]): Objective | undefined {
+    return held.length < 2 ? held[0] : held.find(o => !this.outmatches(campaign, o)) ?? held[0];
   }
   // The bands of the aims an act offered here would give (an act asserting what the aim holds by), whose warning the
   // giver says as it is given: reckoned ahead while the player reads (DangerAhead, OR-145 (b)), so that the act reads

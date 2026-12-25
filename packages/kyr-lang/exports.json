@@ -1,5 +1,5 @@
 {
- "version": "0.13.2",
+ "version": "0.13.3",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -26,7 +26,7 @@
   "KeptRuns": "type [ number, number ][]",
   "KeptSlot": "interface { measures, relations }",
   "Keyed": "interface { arg?, at?, name }",
-  "KeyedReads": "class { static apart, static named, static of, static read, static said }",
+  "KeyedReads": "class { static apart, static asks, static named, static of, static read, static said }",
   "KyrBound": "class { static call, static change, static predicate, static value }",
   "LineReads": "class { file, free, settle, sleeps, why, woken }",
   "Making": "interface { changes, entities }",
