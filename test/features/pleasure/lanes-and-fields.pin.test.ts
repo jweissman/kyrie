@@ -61,7 +61,7 @@ describe('the lanes and the fields by day', () => {
       expect(await p.back()).toMatch(after);
     }
     const left = await Pastime.met('hedge-side', { outdoors, season: 3 });
-    await left.does('Leave a leafful');
+    await left.does('Set a leafful');
     expect(await left.back()).toMatch(/three hazelnuts on it, and a blue button/);
   });
   it('has a brown dog who goes along as far as the last gate', async () => {

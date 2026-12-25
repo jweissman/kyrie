@@ -87,7 +87,7 @@ export class RegionPastimes {
     const group = this.table.company.night?.includes(p.brick) ? 'fellownight' : p.at.endsWith('_way') ? 'road'
       : p.keeper ? 'kept' : 'pastime';
     return this.group(group, { id: `${p.at}_ease_${p.hour}`, brick: p.brick, at: p.at, keeper: p.keeper ?? '',
-      hour: p.hour === 'day' ? 'not dark()' : 'dark()', later: first ? ' and day(clock) >= 2' : '',
+      hour: p.hour === 'day' ? ' and not dark()' : ' and dark()', later: first ? ' and day(clock) >= 2' : '',
       fair: this.outdoors.has(p.ground) ? foul : '' });
   }
   // Those staged wherever they first can be: the wild's, and the ones a companion begins by day.

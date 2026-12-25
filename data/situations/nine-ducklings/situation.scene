@@ -7,14 +7,14 @@ rules: core
 unclocked: the duck waits for nobody, and is over when the company has gone by
 bound:
   home: the way, a place
-flags: stopped, carried, passed, away
+flags: stopped, ferried, passed, away
 ---
 // A pleasure (OR-11379): a duck taking her nine over a track, and a cart coming. They are on the pond afterwards.
 ## Glossary
-they are crossing: not stopped(you) and not carried(you) and not passed(you)
+they are crossing: not stopped(you) and not ferried(you) and not passed(you)
 you stopped the cart: stopped(you)
-you carried them: carried(you)
-they are over: stopped(you) or carried(you)
+you carried them: ferried(you)
+they are over: stopped(you) or ferried(you)
 you have been away: away(you)
 ---
 SCENE THE DUCK at home when not dark()

@@ -58,8 +58,10 @@ describe('the opening, as the page leads it', () => {
     // it, takes his brother along to it, and is met on the way there; he had wandered back under the town. Or before
     // the barrow (25 December: this country's lives come with a map of it, and none is to be bought in the town, whose
     // buying had led him about it: OR-11254): he goes across the country by it, and the first fight won is his
-    // eighty-third step's, where fifty had been enough. Or before the door of a wild site, not in a room of it.
-    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+(_|$)|region__t\d+$|^howe__/);
+    // eighty-third step's, where fifty had been enough. Or before the door of a wild site, not in a room of it. Or on
+    // the road between two towns, at the pikes that bar it, his fifty-first step's (the towns have their small
+    // pleasures since 25 December, and he comes to the road by day: OR-11379).
+    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+(_|$)|region__t\d+$|region__s\d+_s\d+_way$|^howe__/);
   }, 300000);
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's
