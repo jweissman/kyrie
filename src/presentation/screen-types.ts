@@ -103,12 +103,13 @@ export interface Act {
     band?: string; odds?: readonly [number, number] };
 }
 // underground: below the ground (a cellar, a crypt, a mine), where the town's walks and the map are not to hand; and
-// how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels (Depth.dungeon).
+// how many storeys down (see Depth). dungeon: that ground is a dungeon's, laid out in levels, and which it is, counted
+// from the top (Depth.level).
 // open: said to be under the sky though within a level or a building (a keep's bailey, a barrow's forecourt).
 // indoors: said to be under a roof though it stands in the open of a town (the old corn-store).
 export interface PlaceRef {
   id: string; name: string; kind: string; underground?: boolean; open?: boolean; indoors?: boolean; depth?: number;
-  dungeon?: boolean;
+  dungeon?: number;
 }
 export interface ExitRow {
   id: string; kind: 'exit'; name: string; destination: PlaceRef; transition: Transition; passage: Passage;

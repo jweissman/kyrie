@@ -1,5 +1,4 @@
 Module lowwater "Low Water" {
-  Place wheels_level "the wheel-rooms" is level within undercroft.
   Place w_makers "the room of the first wheel" is room within wheels_level at 0, 0 underground.
   Place w_beasts "the room of the second wheel" is room within wheels_level at 1, 0 underground.
   Place w_aeneans "the room of the third wheel" is room within wheels_level at 2, 0 underground.
