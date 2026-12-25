@@ -4,7 +4,8 @@ import { SpellSchools } from '../presentation/spell-schools';
 import { EmblemCategories } from '../presentation/emblem-categories';
 import { Books } from '../presentation/books';
 
-type Named = Pick<Entry, 'id' | 'title'> & { category?: string | undefined; facts?: [string, string][] | undefined };
+type Named = Pick<Entry, 'id' | 'title'> & { kind?: string | undefined; category?: string | undefined;
+  facts?: [string, string][] | undefined };
 // Every entry's emblem, from the one emblem language (OR-8505; the owner, 13 December: "lots of things don't have
 // emblems"), chosen by what the thing is, never a blank: the owner's drawn emblem of its category where one stands for
 // it (EmblemCategories: orders:beast, items:ring); else its line glyph (a people's, a calling's, a gift's, a kind of
@@ -65,7 +66,8 @@ export class EncyclopediaEmblems {
     }
     if (chapter === 'lands') {
       const land = EncyclopediaEmblems.comes.find(([re]) => re.test(`${e.title} ${e.id}`))?.[1];
-      if (land) { return land; }
+      // A wooded country by what grows there.
+      if (land || e.kind === 'forest country') { return land ?? 'ontology:plant'; }
     }
     if (chapter === 'conditions' || chapter === 'magic' || chapter === 'planes' || section === 'natural-abilities'
       || section === 'creature-traits') {
