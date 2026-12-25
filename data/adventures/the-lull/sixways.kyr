@@ -122,5 +122,6 @@ Module lull "The Lull" {
   Kind pasty_kind "a Sixways pasty" is gear worth 1 weighing 0 described "A big pasty, still warm, crimped along the top, with N.F. pricked into the crust.".
   Kind lull_ribbon "a ribbon of Nan's" is gear worth 1 weighing 0 described "A length of bright red ribbon, the kind a Lull child ties to the Strike Post.".
   Initially Assert serves(gurney, nan).
+  Discovery lull_inside "In the Lull, what is done for its own sake lasts, and what is done for pay has come apart by dark. The valley shuts at midnight: a night in there is a week out here.".
   Discovery nan_hours "Quick Nan goes into the Lull at six on Lullday mornings and sells on the Green, and is back out over the Tump by four, before sunset.".
 }

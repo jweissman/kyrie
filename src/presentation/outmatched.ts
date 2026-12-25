@@ -72,8 +72,20 @@ export class Outmatched {
   static needed(campaign: CampaignView, here: string): { help?: { who: string; at: string } } {
     const o = Undertakings.followed(campaign);
     const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, here))
-      ? this.helper(campaign) : undefined;
+      ? this.helper(campaign) : o && this.beside(campaign, here);
     return help ? { help } : {};
+  }
+  // Or whoever stands here and would go along, where one alone is about to go into a site not yet been in: asked
+  // before, and not after. Four led lives of sixteen had gone down past the one waiting at the stair, met wolves at
+  // the adit's mouth, come straight back up and asked (OR-11319).
+  static beside(campaign: CampaignView, here: string): { who: string; at: string } | undefined {
+    if (!this.alone(campaign)) { return undefined; }
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
+    const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
+    if (!site || site === SiteOutsides.siteOf(byId, here) || AimLeading.goneInto(campaign, site)) { return undefined; }
+    const help = this.helper(campaign);
+    return help?.at === here ? help : undefined;
   }
   // Or the fight the aim builds toward, beyond the company as it stands, however many it is: the core of a situation
   // its author declared, open still, of which the aim is a step (its installation's), a band whom the company has not

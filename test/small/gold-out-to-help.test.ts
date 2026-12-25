@@ -57,4 +57,23 @@ describe('the way out to whoever would go along', () => {
     expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
     expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Up to the adit mouth']);
   }, 60000);
+  // One alone goes in with whoever stands at the way in and would go along, asked before and not after (OR-11319): four
+  // led lives of sixteen had gone down past them, met what was there, come straight back up and asked.
+  it('is not gone past: one alone is led to ask whoever waits at the way in, before going in', async () => {
+    const at = (hob: string) => row()
+      .replace('"Hob" at green', `"Hob" at ${hob}`).replace('Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. }', '')
+      .replace('Objective slay when not dead(troll) toward troll "Put down {troll}."', 'Thing cup "a cup" at hall { State kept "A cup.". }\n  '
+        + 'Objective cup when at(cup, hall) toward workings "Find the cup, in the workings."');
+    const led = async (hob: string) => {
+      const t = await Tiny.start(at(hob), { horizon: ['conflict', 'probing', 'belongings'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
+      return t.follow('cup').perform('go(t__lane,t__ford)');
+    };
+    const met = await led('ford');
+    expect(met.glance.continuance?.said).toBe('Before you go in alone, ask Hob, at the ford, to go with you.');
+    expect(met.gold.map(a => a.label)).toEqual(['Talk to Hob']);
+    // With them along, in; and with nobody here, in: nobody is gone back for.
+    await met.perform('recruit(t__hob)');
+    expect(met.gold.map(a => a.exit)).toEqual(['exit:t__mouth']);
+    expect((await led('green')).gold.map(a => a.exit)).toEqual(['exit:t__mouth']);
+  }, 60000);
 });

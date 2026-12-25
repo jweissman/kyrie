@@ -17,7 +17,7 @@ import { AimWaits } from './aim-waits';
 import { Guarded } from './guarded';
 import { SiteOutsides } from './site-outsides';
 import { VisitedPlaces } from './visited-places';
-import { Processes, type ProcessTarget } from '../process';
+import { Processes, type ProcessTarget, WayBars } from '../process';
 
 // Where the next step of the aim followed was learned (US-07, PD-08): the way its author says it is gone to by, not
 // yet taken (route); what it is toward, not yet come to (toward); at it, where what it waits on is hidden (hidden) or
@@ -227,12 +227,20 @@ export class AimLeading {
       if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
       (sealed ? shut : risky).set(room, legs);
     }
-    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size, risk: risky.size > 0 };
+    // Never back to one the company has stood before and found shut: the cage of the old workings is down, its wheel
+    // wants a crowbar, and every room of the adit had led to the shaft, whose head led out again (OR-11324: sixty of a
+    // life's ninety presses).
+    const past = [...shut.values()].find(way => !way.some((to, i) => {
+      const from = i ? way[i - 1]! : here;
+      return been.has(from) && this.sealed(campaign, { from, to });
+    }));
+    return { way: [...risky.values()][0] ?? past, shunned: shunned.size, risk: risky.size > 0 };
   }
-  // A leg barred where nothing that bars it is there to be worked at.
+  // A leg barred where nothing that bars it is there to be worked at, or the company has nothing to work it with.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
     const ways = KnownWays.stand(campaign, leg.from).ways.filter(w => w.to === leg.to);
-    return !!ways.length && ways.every(w => w.barred && !w.bars);
+    return !!ways.length && ways.every(w => w.barred
+      && (!w.bars || !WayBars.opening(campaign, campaign.playerActor ?? 'party', w.bars)?.able));
   }
   // Whether the company has been within the site: a site never gone into is still all to be gone to, its way in.
   static goneInto(campaign: CampaignView, site: string): boolean {

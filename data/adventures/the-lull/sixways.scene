@@ -54,6 +54,14 @@ DORCAS. Come for the Lull, have you? Everyone has. Sit where you can see the roa
 AGAIN:
 *Dorcas Trewin looks up, and then, before she looks back at you, out of the window at the stone.*
 ---
+SCENE dorcas-inside with dorcas
+> [id dorcas_inside] [once] [when not cameIn(party)] Ask Dorcas Trewin what it is like in the Lull
+*Dorcas leans on the barrel.*
+DORCAS (CONT'D). It's a day off. The whole valley keeps it. Do a thing there because you want to, and it lasts. Do it for pay, and it's come apart by dark.
+*She knocks the bung home.*
+DORCAS. And be out by midnight. It shuts. You'd sleep one night in there, and we'd have had a week out here.
+(learn lull_inside)
+---
 PERSON ruth: Ruth Coll, at coll_kitchen
 Role "herbwife of Sixways". Profession herbalist. Ancestry human. Peaceable. Pronouns she. Manner acerbic.
 Likeness "herbalist". Sells bandages for 1 coin from 6. Sells herbs for 2 coin from 4.

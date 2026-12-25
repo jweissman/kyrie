@@ -6,7 +6,8 @@ Module lull "The Lull" {
   Initially Assert sixwaysRoom(march_road). Initially Assert sixwaysRoom(sx_street). Initially Assert sixwaysRoom(sx_taproom).
   Initially Assert sixwaysRoom(rooke_yard). Initially Assert sixwaysRoom(coll_kitchen). Initially Assert sixwaysRoom(haskett_loft).
   Initially Assert sixwaysRoom(exiles_row). Initially Assert sixwaysRoom(simeon_room). Initially Assert sixwaysRoom(sx_spring).
-  // Gone toward the inn and the stone it names, so that Follow this has somewhere to lead (M21's playability list,
-  // PL-14: no gold at all in Sixways, the inn's door beside the company).
-  Objective obj_wait_for_lull when not cameIn(party) and not lullday() toward sx_taproom, fold_stone "The valley opens one day in seven, at six in the morning, at the Fold-stone; the board by the pump counts the days. Ask at the Waiting Woman what it is like inside, then sit by the stone until the road changes.".
+  // First the one who keeps the inn, who says what it is like in there, and then the stone. (It had named the inn and
+  // the stone together, with nothing to ask at the inn, and led lives were taken in at its door and out again.)
+  Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_inside) toward dorcas "The valley of the Lull opens one day in seven. Ask at the Waiting Woman, the inn at Sixways, what it is like in there.".
+  Objective obj_wait_for_lull when not cameIn(party) and not lullday() and knows(party, lull_inside) toward fold_stone "The Lull opens at six in the morning, at the Fold-stone above Sixways; the board by the pump counts the days. Sit by the stone until the road changes.".
 }
