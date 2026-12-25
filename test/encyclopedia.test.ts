@@ -43,35 +43,39 @@ describe('the Encyclopedia of Imbar', () => {
   });
   it('sets spells, creatures, ancestries and callings as reference pages', () => {
     const creatures = html.chapter(book.chapters.find(c => c.id === 'creatures')!);
-    expect(creatures).toContain('class="item entry creature-entry"');
-    expect(creatures).toContain('class="creature-facts"');
+    // Every kind of entry in the one anatomy (EncyclopediaEntry; test/small/book-anatomy holds its order), its figures
+    // in the one stat block, each term with its value run on.
+    expect(creatures).toContain('<article class="item entry" id="species-unicorn">');
+    expect(creatures).not.toMatch(/creature-entry|creature-facts/);
     // A creature's spells linked to their entries in Magic, never told again (OR-9724).
     expect(creatures).toContain('<b class="rule-name">Spells a day.</b>');
-    expect(creatures).toContain('<a class="wikilink" href="magic.html?entry=ability-charm">Charm Person</a>');
+    // (A spell's name in italics where it is spoken of: its link marked a spell's.)
+    expect(creatures).toContain('<a class="wikilink spell" href="magic.html?entry=ability-charm">Charm Person</a>');
     expect(creatures).toContain('2d6 + 2 × level radiant damage');
     expect(creatures).not.toContain('<b class="rule-name">2d6');
-    const unicorn = /<article class="item entry creature-entry" id="species-unicorn">[^]*?<\/article>/
-      .exec(creatures)![0];
-    expect(unicorn).toContain('<dt>Natural armour</dt><dd>+4</dd>');
-    expect(creatures).toContain('<dt>Wears</dt><dd>');
+    const unicorn = /<article class="item entry" id="species-unicorn">[^]*?<\/article>/.exec(creatures)![0];
+    expect(unicorn).toContain('<div class="statblock">');
+    expect(unicorn).toContain('<dt>Natural armour</dt> <dd>+4</dd>');
+    expect(creatures).toContain('<dt>Wears</dt> <dd>');
     expect(creatures).toContain('<p class="label">Special abilities</p>');
 
     const magic = html.chapter(book.chapters.find(c => c.id === 'magic')!);
-    expect(magic).toContain('class="item entry spell-entry"');
-    expect(magic).toContain('<p class="label">Effect</p>');
-    const charm = /<article class="item entry spell-entry" id="ability-charm">[^]*?<\/article>/.exec(magic)![0];
-    expect(charm).toContain('<dt>Saving throw</dt><dd>Charm (DC');
-    expect(charm).toContain('<dt>Duration</dt><dd>3 turns</dd>');
-    expect(charm.indexOf('class="spell-facts"')).toBeLessThan(charm.indexOf('class="rules"'));
+    expect(magic).not.toContain('spell-entry');
+    // One rule alone has its head run in before it.
+    expect(magic).toContain('<span class="label">Effect</span>');
+    const charm = /<article class="item entry" id="ability-charm">[^]*?<\/article>/.exec(magic)![0];
+    expect(charm).toContain('<dt>Saving throw</dt> <dd>Charm (DC');
+    expect(charm).toContain('<dt>Duration</dt> <dd>3 turns</dd>');
+    expect(charm.indexOf('class="seen"')).toBeLessThan(charm.indexOf('class="statblock"'));
+    expect(charm.indexOf('class="statblock"')).toBeLessThan(charm.indexOf('class="rules'));
 
     const peoples = html.chapter(book.chapters.find(c => c.id === 'peoples')!);
-    expect(peoples).toContain('class="item entry ancestry-entry"');
+    expect(peoples).not.toContain('ancestry-entry');
     expect(peoples).toContain('<div class="statblock">');
-    const lizardfolk = /<article class="item entry ancestry-entry" id="ancestry-lizardfolk">[^]*?<\/article>/
-      .exec(peoples)![0];
-    expect(lizardfolk).toContain('<b>Natural armour.</b> +2');
-    expect(lizardfolk).toContain('<b>Natural weapons.</b> Bite (1d4); Claws (1d4)');
-    expect(lizardfolk).toContain('<b>Languages.</b> Draconic, Common');
+    const lizardfolk = /<article class="item entry" id="ancestry-lizardfolk">[^]*?<\/article>/.exec(peoples)![0];
+    expect(lizardfolk).toContain('<dt>Natural armour</dt> <dd>+2</dd>');
+    expect(lizardfolk).toContain('<dt>Natural weapons</dt> <dd>Bite (1d4); Claws (1d4)</dd>');
+    expect(lizardfolk).toContain('<dt>Languages</dt> <dd>Draconic, Common</dd>');
 
     const callings = html.chapter(book.chapters.find(c => c.id === 'callings')!);
     expect(callings).toContain('<table class="feats">');
@@ -84,7 +88,7 @@ describe('the Encyclopedia of Imbar', () => {
   it('tells of the tongues the land\'s names are in, with who speaks each and some of its words', () => {
     const page = html.chapter(book.chapters.find(c => c.id === 'tongues')!);
     expect(page).toContain('Khuzdul');
-    expect(page).toMatch(/<dt>stone<\/dt><dd>[^<]+<\/dd>/);
+    expect(page).toMatch(/<dt>stone<\/dt> <dd>[^<]+<\/dd>/);
   });
   it('tells of the planes as their thresholds are seen, read from the canon by the Kyr parser', () => {
     const page = html.chapter(book.chapters.find(c => c.id === 'planes')!);

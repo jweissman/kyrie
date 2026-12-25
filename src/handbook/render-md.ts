@@ -23,7 +23,7 @@ export class HandbookMarkdown {
       ...e.painting ? [`<img src="../../web/reader/paintings/${e.painting}.webp" alt="" width="128">`, ''] : [],
       ...StatBlock.line(e) ? [`- ${StatBlock.line(e)}`] : [],
       ...e.facts?.length ? [...e.facts.map(([k, v]) => `- ${k}: ${v}`), ''] : [],
-      ...(e.rules ?? []).flatMap(r => [r, '']), ...(e.text ?? []).flatMap(t => [`> ${t}`, '']),
+      ...(e.rules ?? []).flatMap(r => [r, '']), ...[...e.seen ?? [], ...e.text ?? []].flatMap(t => [`> ${t}`, '']),
       ...(e.parts ?? []).flatMap(([h, t]) => [`> **${h}.** ${t}`, '']),
       ...(e.notes ?? []).flatMap(n => [`*${n}*`, ''])];
   }

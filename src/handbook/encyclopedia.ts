@@ -209,6 +209,7 @@ export class Encyclopedia {
     return { id: e.id, title: e.title, status: e.status, ...e.kind ? { kind: e.kind } : {},
       ...e.facts?.length ? { facts: e.facts } : {}, ...e.abilities ? { abilities: e.abilities } : {},
       ...rules.length ? { rules } : {}, ...rules.length && rulesOf ? { rulesOf } : {},
+      ...e.seen?.length ? { seen: Encyclopedia.unmade(e.seen) } : {},
       ...e.text?.length ? { text: Encyclopedia.unmade(e.text) } : {}, ...e.parts ? { parts: e.parts } : {},
       ...refs?.length ? { refs } : {},
       ...e.painting ? { painting: e.painting } : {},
@@ -231,12 +232,12 @@ export class Encyclopedia {
   private static planes(planes: Plane[]): Section {
     return { id: 'planes-all', title: 'The planes', entries: planes.map(p => ({ id: `plane:${p.id}`, title: p.name
       .replace(/^the /, m => m.toUpperCase().slice(0, 1) + m.slice(1)), status: 'kyr' as const, kind: p.kind,
-      text: [p.seen ?? 'The world under the sky: the material ground from which every road into the planes begins.'] })) };
+      seen: [p.seen ?? 'The world under the sky: the material ground from which every road into the planes begins.'] })) };
   }
   private static lands(lands: Land[]): Section {
     return { id: 'lands-heard', title: 'What is said of them', entries: lands.map(l => ({ id: `land:${l.id}`,
       title: l.name, status: 'kyr' as const, ...l.terrain ? { kind: `${l.terrain} country` } : {},
-      text: [l.heard], ...l.skyline ? { facts: [['Seen from afar', l.skyline]] as [string, string][] } : {} })) };
+      seen: [l.heard], ...l.skyline ? { facts: [['Seen from afar', l.skyline]] as [string, string][] } : {} })) };
   }
   // The planes of Imbar's canon, read by the Kyr parser (never by matching its text): each plane, whether it is the
   // world, an inner plane or an outer one (by the file it is written in), and what is seen at its threshold.

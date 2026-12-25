@@ -23,7 +23,7 @@ export class ReferenceCatalog {
     return this.entries;
   }
   private static page(book: string, e: Entry): [string, Partial<CreationEntry>] {
-    return [e.id, { book, text: [...(e.text ?? []).map(text => ({ text })),
+    return [e.id, { book, text: [...[...e.seen ?? [], ...e.text ?? []].map(text => ({ text })),
       ...(e.parts ?? []).map(([heading, text]) => ({ heading, text }))],
     ...e.levels ? { statbox: e.facts ?? [], levels: e.levels, ways: e.ways ?? [] } : {} }];
   }

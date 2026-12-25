@@ -49,7 +49,7 @@ describe('the encyclopedia files each thing by its kind', () => {
     expect(creatures.filter(e => e.refs?.some(r => r.startsWith('ability:'))).map(e => e.title)).toEqual([]);
     expect(creatures.filter(e => e.rules?.some(r => /^(Flee|Defend)\b/.test(r))).map(e => e.title)).toEqual([]);
     const mind = creatures.find(e => e.id === 'species:mind_destroyer')!;
-    expect(mind.text?.join(' ')).toContain('octopus');
+    expect([...mind.seen ?? [], ...mind.text ?? []].join(' ')).toContain('octopus');
     // Its spells one line, each a link to its entry in Magic and never told again (OR-9724).
     expect(mind.rules?.[0]).toMatch(/^Spells a day: .*\[\[Mind Melt\|ability:psionic_blast\]\]/);
     expect(mind.rules?.some(r => r.startsWith('Mind Melt:'))).toBe(false);

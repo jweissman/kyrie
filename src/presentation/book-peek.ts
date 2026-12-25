@@ -14,7 +14,7 @@ export class BookPeek {
   // The facts that are an entry's effect, told with it: a weapon's harm, an armour's class.
   private static readonly telling: ReadonlySet<string> = new Set(['Harm', 'Damage', 'Armour class', 'AC']);
   static of(e: BookEntry): Peek {
-    const line = e.text?.[0] ? BookPeek.first(e.text[0]) : '', does = BookPeek.does(e);
+    const first = e.seen?.[0] ?? e.text?.[0], line = first ? BookPeek.first(first) : '', does = BookPeek.does(e);
     return { title: e.title, ...e.kind ? { kind: e.kind } : {}, ...line ? { line } : {}, ...does ? { does } : {} };
   }
   // What it does: the facts that say so and its rules; the first of its facts where it has neither.
@@ -28,7 +28,9 @@ export class BookPeek {
   static fuller(a: BookEntry | undefined, b: BookEntry): BookEntry {
     return a && BookPeek.fullness(a) >= BookPeek.fullness(b) ? a : b;
   }
-  private static fullness(e: BookEntry): number { return (e.text?.length ? 2 : 0) + (e.rules?.length ? 1 : 0); }
+  private static fullness(e: BookEntry): number {
+    return (e.seen?.length || e.text?.length ? 2 : 0) + (e.rules?.length ? 1 : 0);
+  }
   // A paragraph's first sentence, cut at a word where it runs past the peek's measure.
   static first(p: string): string {
     return BookPeek.cut(/^.+?[.!?](?=\s|$)/.exec(p.trim())?.[0] ?? p.trim(), this.words);

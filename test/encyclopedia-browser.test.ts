@@ -130,7 +130,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     try {
       await page.goto(`file://${join(site, 'encyclopedia', 'creatures.html')}?entry=species-tyrant`);
       const plate = await page.locator('article .painting').boundingBox();
-      const facts = await page.locator('article .creature-facts').boundingBox();
+      const facts = await page.locator('article .statblock').boundingBox();
       expect(plate).not.toBeNull();
       expect(facts).not.toBeNull();
       expect(facts!.y).toBeGreaterThanOrEqual(plate!.y + plate!.height);
@@ -160,7 +160,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
       if (await page.locator('.entry .painting').count()) { pictured = href; break; }
     }
     expect(pictured).not.toBe('');
-    const entry = await Book.read(page, '.entry .text');
+    const entry = await Book.read(page, '.entry :is(.seen, .text)');
     // Body ink at AA and better, at a reading size, within a reading measure, and nothing past the screen.
     expect(entry.contrast).toBeGreaterThanOrEqual(7);
     expect(entry.size).toBeGreaterThanOrEqual(16);
@@ -180,7 +180,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the Encyclopedia in parchment and i
     await Book.shot(page, `${width}x${height}-chapter`);
     // Dark mode asked for: the book stays light by design, and as legible.
     await page.emulateMedia({ colorScheme: 'dark' });
-    expect((await Book.read(page, '.entry .text')).contrast).toBeGreaterThanOrEqual(7);
+    expect((await Book.read(page, '.entry :is(.seen, .text)')).contrast).toBeGreaterThanOrEqual(7);
     expect(errors).toEqual([]);
     await page.close();
   }, 200000);

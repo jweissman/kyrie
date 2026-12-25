@@ -33,7 +33,9 @@ describe('Interface › Type and affordance on the paper', () => {
     expect(measured.length).toBeGreaterThan(0);
     expect(measured.every(n => n >= 45 && n <= 75)).toBe(true);
     expect(rules.some(r => r.selector.includes('.note-facts p') && /max-width: 66ch/.test(r.body))).toBe(true);
-    expect(readFileSync('src/handbook/encyclopedia-html.ts', 'utf8')).toMatch(/\.entry :is\(\.text[^{]*\{ max-width: 66ch/);
+    // The books' entries too, in whatever part is read (EncyclopediaEntry.css).
+    expect(readFileSync('src/handbook/encyclopedia-entry.ts', 'utf8'))
+      .toMatch(/\.entry :is\(\.seen, \.text[^{]*\{ max-width: 66ch/);
   });
   // The glass since OR-8148: a faint light from above, as the library's had been, never a glow.
   it('lays a faint light from above on the table, never a glow', () => {
