@@ -12,11 +12,18 @@ import { Tiny } from '../support/tiny';
 // What the other side means to do is said, in words, before the company answers it, by every client (the cold play of
 // 25 November: the fight rated best was the one that said the she-bear was rearing up to strike; the terminal and the
 // runner had said nothing of what was coming, the page only "Bite → Wenna" on a card).
-const fight = (foes: string[]) => {
-  const hero = new Content('w').character('warrior', 'w', 'fighters', 'human');
+const fight = (foes: string[], klass: 'mage' | 'warrior' = 'warrior', seed = 'intents') => {
+  const hero = new Content('w').character(klass, 'w', 'fighters', 'human');
   const against = foes.map((kind, i) => new Content(`f${i}`).creature(kind, `f${i}`, 'goblins', 1));
-  const battle = new Battle({ id: 'bout', combatants: [hero, ...against], abilities: Content.abilities }, 'intents');
+  const battle = new Battle({ id: 'bout', combatants: [hero, ...against], abilities: Content.abilities }, seed);
   while (battle.state.actor !== 'w' && !battle.state.outcome) { battle.step(battle.chosen()); }
+  return battle;
+};
+// A bear and a mage who acts before it: it rears up at no one so frail, and strikes at once (HeavyBlow.worthwhile,
+// 25 December), so that where it acts first she is down before her turn, and nothing is left to be said.
+const bear = () => {
+  const battle = fight(['bear'], 'mage', 'first');
+  expect(battle.events.some(e => e.type === 'action')).toBe(false);
   return battle;
 };
 const hall = `
@@ -46,7 +53,7 @@ describe("the other side's intents", () => {
     expect(lines.join(' ')).not.toMatch(/the rat,|rat and the rat/i);
   });
   it('say when a blow could bring one of the company down', () => {
-    const lines = FoeIntents.lines(fight(['bear']), new Map([['w', 'Iselde'], ['f0', 'the bear']]));
+    const lines = FoeIntents.lines(bear(), new Map([['w', 'Iselde'], ['f0', 'the bear']]));
     expect(lines.join(' ')).toMatch(/The bear .*Iselde.* could bring Iselde down\./);
   });
   it('are none for a foe that has acted this round, its blow already struck', () => {
@@ -99,7 +106,7 @@ describe('a killing blow said only where it is a chance worth weighing', () => {
     expect(FoeIntents.lines(battle).join(' ')).toMatch(/could bring .+ down\./);
   });
   it('is said of a bear at a mage', () => {
-    const battle = fight(['bear']), w = battle.state.combatants.find(f => f.id === 'w')!;
+    const battle = bear(), w = battle.state.combatants.find(f => f.id === 'w')!;
     expect(Peril.chance(battle, w, Peril.aimed(battle, w))).toBeGreaterThanOrEqual(Peril.worth);
   });
 });
