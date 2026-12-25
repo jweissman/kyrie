@@ -103,10 +103,10 @@ Feature: Fights that cost
     In: Conflict › A fight blows cannot win has a turn in it
     Test: says nothing of it where the blows bite (zombies), nor before the third round
 
-  Scenario: says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+  Scenario: says by the third round that the blows barely bite, with Flee among the ways out, as the page frames it
     Spec: test/features/conflict/the-banshees-turn.pin.test.ts
     In: Conflict › The banshees' fight turns
-    Test: says by the third round that the blows barely bite, with Flee under Get away, as the page frames it
+    Test: says by the third round that the blows barely bite, with Flee among the ways out, as the page frames it
 
   Scenario: stops pressing on at the turn, once, and goes on when pressed on again
     Spec: test/features/conflict/the-banshees-turn.pin.test.ts

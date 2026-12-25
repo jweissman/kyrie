@@ -14,7 +14,7 @@ import { Played } from '../../support/played';
 // why, the runner led with the fight's pace alone, and pressing on never stopped for it). The hall of the bones and its
 // banshees as the reference dungeon lays them, on the inhabitants' horizon: each of the company's turns as the page's
 // host frames it (CombatModel, ChoiceList.combat: the frame every client draws), fought by the company's own tactics as
-// that key does. By the third round the fight says the blows barely bite and offers Flee under Get away, saying why;
+// that key does. By the third round the fight says the blows barely bite and offers Flee among the ways out, saying why;
 // pressed on, it stops there once, as it stops for a fall, and pressed on again it goes on.
 const hall = `
   Place mound "the barrow under the beeches" is site at 0, 0.
@@ -35,7 +35,7 @@ const fight = async (seed: string, pressed?: (battle: Battle) => void) => {
   await Played.leg(t.session, attack, battle => {
     pressed?.(battle);
     const screen = CombatModel.build(battle, undefined, undefined, { quick: true });
-    const away = ChoiceList.combat(screen).find(s => s.id === 'away')?.choices ?? [];
+    const away = ChoiceList.combat(screen).find(s => s.id === (screen.grind ? 'out' : 'away'))?.choices ?? [];
     turns.push({ round: screen.round, ...screen.grind ? { grind: screen.grind } : {}, away: away.map(c => c.id),
       ...away[0]?.about ? { about: away[0].about } : {} });
     return PlaySession.auto(battle);
@@ -50,7 +50,7 @@ const lasting = (turns: Turn[]) => turns.length > 5 ? 1 : 0;
 const words = 'Your blows barely bite them, and they keep most of their strength';
 
 describe('Conflict › The banshees\' fight turns', () => {
-  it('says by the third round that the blows barely bite, with Flee under Get away, as the page frames it', async () => {
+  it('says by the third round that the blows barely bite, with Flee among the ways out, as the page frames it', async () => {
     let turned = 0, long = 0;
     for (const seed of seeds) {
       const turns = await fight(seed);

@@ -46,6 +46,10 @@ export class DeepPacing {
   // first level's way. At one, a barrow's first level held some forty coin in seven rooms, and a company owing fifty
   // could pay it only by selling its own gear.
   static readonly purse = 4;
+  // And what each level down adds to it: a level worth its danger, by what lies in its every room and not by the luck
+  // of one thing in it. At three, pufopude's second level held 337 to its first's 202, and had passed for ten times as
+  // much by one mail shirt a band carried (test/features/world/the-first-level-pays).
+  static readonly deeper = 20;
   static plan(purpose: DeepPurpose, layout: DeepLayout, key: string): DeepContent[] {
     return layout.levels.flatMap(level => this.level({ purpose, layout, level, key }, new Draw(`${key}:pace:${level.index}`)));
   }
@@ -304,7 +308,7 @@ export class DeepPacing {
     // uncommon, now and then rare or better.
     const stones = [...drawn.filter(k => Stones.kinds.has(k)).map((k, n) => Stones.drawn(`${at.key}:${n}`, k)),
       ...count && aside.next() < 0.25 ? [Stones.drawn(`${at.key}:besides`)] : []];
-    const coin = Math.round((this.purse + draw.int(6) + 3 * depth) * generosity);
+    const coin = Math.round((this.purse + draw.int(6) + this.deeper * depth) * generosity);
     return { items: drawn.filter(k => !Stones.kinds.has(k)), coin, ...stones.length ? { stones } : {} };
   }
 }
