@@ -52,6 +52,40 @@ describe('an aim whose every act is refused now', () => {
     expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
+// What would further it is done where only somebody brings the company, and they do it by day alone: the aim waits for
+// the light, as if the act were barred itself (OR-11317; Wrayford's hanged men, cut down on the leads the sergeant
+// walks a mourner up to). Its place had led, and round it everything not yet seen.
+const leads = town.replace('Objective living when wages(party) < 20 toward shop "Earn your living at the store.".', `
+  Place gate "the gate" is building within town.
+  Place roof "the leads" is room within gate at 2, 0 outdoors.
+  Place arch "the arch" is room within town at 1, 1 outdoors.
+  Place sill "the river sill" is room within town at 2, 1 outdoors.
+  Passage under "the arch way" is path between yard and arch. Passage out "the sill way" is path between arch and sill.
+  Person sergeant "Gault" at arch { Peaceable. }
+  Relation down(group).
+  Action ask_up(actor: group, site: place) "Ask Gault to let you up on the leads" {
+    Requires able(actor) and at(actor, site) and at(actor, arch) and not dark().
+    Time 2 minutes.
+    On success { Retract at(actor, arch). Assert at(actor, roof). }
+    Result "He unlocks the door.".
+  }
+  Action cut(actor: group, site: place) "Cut them down" {
+    Requires able(actor) and at(actor, site) and at(actor, roof).
+    Time 2 minutes.
+    On success { Assert down(actor). }
+    Result "They come down.".
+  }
+  Objective bury when not down(party) toward gate "Bury the dead.".`);
+describe('an aim done only where somebody brings the company', () => {
+  it('leads to them by day, and in the dark waits for the light, a bed led to and never the ways round about', async () => {
+    const t = await (await Tiny.start(leads, { horizon: ['services', 'needs'] })).follow('bury');
+    await t.play('To the arch');
+    expect(t.gold.map(a => a.label)).toEqual(['Ask Gault to let you up on the leads']);
+    assert(t, 'dark');
+    expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.light });
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+  }, 30000);
+});
 // An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the
 // shrine's pallet by). The review of 9 December: a blocking bodily need outranks an aim whose acts are still possible
 // but unwise now. Weary, with a bed to be had, the bed leads before the way out to the barrow, and says why; rested,

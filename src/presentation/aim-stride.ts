@@ -14,11 +14,12 @@ import type { Candidate } from './promotion';
 export class AimStride {
   // The walk that goes furthest along the way to the lead's step, past where this row goes; none where the row is the
   // furthest there is.
+  // on: the places it goes by, where the way is not the aim's (to a light, in the dark with none).
   static of(screen: Screen, ways: AimWays, at: { step: Pick<Candidate, 'exit' | 'choice'>;
-    cands: readonly Candidate[]; grave: readonly string[] }): Candidate | undefined {
+    cands: readonly Candidate[]; grave: readonly string[]; on?: readonly string[] }): Candidate | undefined {
     const around = screen.around ?? [], to = this.to(screen, at.step);
     if (!to || !around.length || !ways.been(to)) { return undefined; }
-    const on = ways.from(screen.place.id), from = on.indexOf(to);
+    const on = at.on ?? ways.from(screen.place.id), from = on.indexOf(to);
     if (from < 0) { return undefined; }
     const walks = new Map(around.filter(d => !d.descent && !d.crosses && d.stops?.every(id => ways.been(id)
       && !ways.falls(id))).map(d => [d.id, `travel:${d.id}`]));

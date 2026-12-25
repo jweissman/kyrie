@@ -28,9 +28,11 @@ export interface ProcessDue { readonly watch: number; readonly coin?: number }
 export interface ProcessBar { readonly at: string; readonly thing: string; readonly needs: readonly string[] }
 // An act that would further it, by its schema's id: the one place it is done at, where it names one, and whoever it
 // wants there; and what bars it now wherever it is done, by the name of what is so and must not be, of the one who acts
-// or of the hour (weary, dark).
+// or of the hour (weary, dark). brought: what bars each act that brings whoever does it to that place (the sergeant,
+// who walks a mourner up to the leads), where any does.
 export interface ProcessStep {
   readonly act: string; readonly at?: string; readonly wants: readonly string[]; readonly bars: readonly string[];
+  readonly brought?: readonly (readonly string[])[];
 }
 // An act that lasts until something it waits on is so, by its schema's id, and the place it is done at.
 export interface ProcessWait { readonly act: string; readonly at: string }

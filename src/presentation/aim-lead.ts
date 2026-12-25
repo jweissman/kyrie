@@ -421,6 +421,10 @@ export class AimLeading {
   // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
   static along(campaign: CampaignView, lead: AimLead, here: string): string[] {
     const byId = EntityIndex.of(campaign.module.entities).byId;
+    // What is left of a site is a way of several rooms, led by its first: the way goes on to the room (OR-11318).
+    const inside = lead.source === 'deeper' ? this.siteOf(byId, here) : undefined;
+    const rest = inside ? this.restWay(campaign, here, inside) : undefined;
+    if (rest && lead.next.includes(rest[0]!)) { return rest; }
     const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
     const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
     const known = this.gone(campaign, here, id => [...step].some(s => KnownWays.within(byId, id, s)));

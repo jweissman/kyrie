@@ -7,6 +7,7 @@ import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { H
 import type { Candidate, Kind } from './promotion';
 import { Marks } from './marks';
 import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
+import { WalkRows } from './walk-rows';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import type { ExitRow, Screen } from './screen-types';
 
@@ -103,7 +104,7 @@ export class Affordances {
       ...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
       ...scene.subjects.flatMap(s => this.ending(s, r, threats)),
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
-      ...this.around(screen, r), ...this.journeys(screen, r),
+      ...WalkRows.of(screen, r, this.held(r)), ...this.journeys(screen, r),
       ...scene.you.flatMap(c => this.yours(c, screen, { r, threat, lightless, threats }))]
       .map((c, order, all) => ({ ...Leaves.sided(this.unled(c, all), all), order }))));
   }
@@ -420,7 +421,7 @@ export class Affordances {
       // still the aim's (the laboratory's lost turns).
       // Never into the dark with nothing to see by: what the aim asks there cannot be done (see CompanyLight).
       // Nor back the way it came where the light is next (turned).
-      ...this.shop(r, dest) ? ['named' as const] : [],
+      ...WalkRows.shop(r, dest) ? ['named' as const] : [],
       ...(r.named.has(dest) || r.occupied?.has(dest)) && !r.needs.dark?.has(dest) && !turned
         && !(r.named.has(r.here) && exit.visited && !r.occupied?.has(dest)) && !r.idle?.has(dest) ? ['named' as const] : [],
       ...toward ? [toward] : [], ...r.held.has(dest) && !r.idle?.has(dest) ? ['held' as const] : [],
@@ -479,26 +480,11 @@ export class Affordances {
     if (!going || c.risk || r.needs.dark?.has(destination.id)) { return []; }
     return r.inward.has(exit) ? ['deeper'] : r.inward.has(`~${exit}`) ? ['onward'] : r.inward.has(`^${exit}`) ? ['out'] : [];
   }
-  // Where a light is to be had, with an aim followed, the dark ahead and nothing to see by (see CompanyLight).
-  private static shop(r: Reading, place: string): boolean { return !!r.aim && !!r.needs.shops?.has(place); }
   // The first try on a way barred: its first act, or, where that act's tries are laid out as rows of their own (PB-29),
   // the first of them (the barrow's seal-stone, pushed and pulled, had been led as no try at all).
   private static firstTry(c: Choice, exit: ExitRow): boolean {
     const [first] = exit.acts, id = `${exit.id}/${first?.key ?? ''}`;
     return c.id === id || (!!first?.children?.length && c.id === `${id}/${first.children[0]!.key}`);
-  }
-  // The other places of the town, walked to directly.
-  private static around(screen: Screen, r: Reading): Candidate[] {
-    const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id));
-    return (screen.around ?? []).map(d => ({ choice: `travel:${d.id}`, command: `travel:${d.id}`,
-      label: `${d.descent ? 'Down to' : 'To'} ${d.name}`,
-      kind: 'travel' as const, order: 0, marks: d.minutes > 10 && Marks.journey(screen.elapsed, d.minutes) ? [Marks.dusk] : [],
-      minutes: d.minutes, visited: visited.has(d.id),
-      pointed: r.pointed.has(d.id), whys: [...(r.named.has(d.id) && !r.idle?.has(d.id)) || this.shop(r, d.id)
-        ? ['named' as const] : [], ...r.toward.has(`travel:${d.id}`) ? [r.toward.get(`travel:${d.id}`)!] : [],
-        ...r.held.has(d.id) && !r.idle?.has(d.id) ? ['held' as const] : [], ...visited.has(d.id) ? [] : ['unvisited' as const],
-        // And to whoever would go along, across the town (OR-417); or on to the unseen (OR-1502: see LeadsOn).
-        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...d.id === r.needs.bed ? ['night' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', night: CompanyLodging.toBed(r.needs) } }));
   }
   // A journey to where the aim shown is, further than the ways from here, by the way the company knows (as far as it
   // is known), unless it goes only as far as here: a far aim had been set out for from the map alone (the owner, 31

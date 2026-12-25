@@ -64,7 +64,18 @@ export class AimWaits {
   // The acts that would further the aim, as its process says them (ProcessView.steps); none where a thing bought would
   // further it too (AimAdvances.schemas), which is done wherever it is sold and never waits.
   private static steps(campaign: CampaignView, def: Objective): readonly ProcessStep[] {
-    return AimLeads.sellers(campaign, def).length ? [] : Processes.of(campaign, def).steps;
+    return AimLeads.sellers(campaign, def).length ? [] : Processes.of(campaign, def).steps
+      .map(s => this.carried(campaign, s));
+  }
+  // One done where no open way known goes, and the company is brought there by an act alone: what bars every such act
+  // bars it too (Wrayford's hanged men are cut down on the gatehouse leads, behind a locked door, and the sergeant
+  // walks a mourner up there by day: after dark the gold had gone round the bridge, its chapel and the burned
+  // toll-house for twenty moves, OR-11317).
+  private static carried(campaign: CampaignView, s: ProcessStep): ProcessStep {
+    const here = Knowing.here(campaign), shut = !s.bars.length && s.brought?.every(b => b.length);
+    const there = here === s.at || (here && KnownWays.way(campaign, here, id => id === s.at, { able: true }));
+    if (!shut || !here || there) { return s; }
+    return { ...s, bars: s.brought!.find(b => b.every(x => x === 'dark')) ?? s.brought![0]! };
   }
   // Those, each done at one place it names; none where any is done anywhere.
   private static places(campaign: CampaignView, def: Objective): (ProcessStep & { at: string })[] {

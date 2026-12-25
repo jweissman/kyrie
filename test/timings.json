@@ -2830,6 +2830,7 @@
     "test/small/staff-spells.test.ts": 1286,
     "test/small/sound-breaks.test.ts": 5830,
     "test/small/sound-carries.test.ts": 6970,
-    "test/small/srd-feats.test.ts": 700
+    "test/small/srd-feats.test.ts": 700,
+    "test/small/site-walks.test.ts": 1700
   }
 }

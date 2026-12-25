@@ -162,7 +162,7 @@ export class AimContinuity {
     if (safe) {
       const walk = AimStride.of(screen, world.ways, { step: safe, cands: eligible, grave: this.grave });
       // Never the walk's first step beside the walk: the great hall, on the way to the forecourt, was led plain too.
-      return this.gilded(walk ? acts.filter(a => a.choice !== safe.choice) : acts, walk ?? safe);
+      return this.gilded(acts, safe, undefined, walk);
     }
     // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
     const grave = acting[0] ?? eligible.find(c => c.whys.includes('advance') && this.risks(campaign, screen, c));
@@ -288,14 +288,17 @@ export class AimContinuity {
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
-  private static lightward(campaign: CampaignView, screen: Screen, at: Led):
+  private static lightward(campaign: CampaignView, screen: Screen, at: Led & { world: AimStand }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
     const lit = !at.cands.some(c => c.kind === 'light') && CompanyLight.of(campaign, screen,
       to => WayPast.first(campaign, screen.place.id, to)).lit;
     const way = lit && at.cands.find(c => c.whys.includes('retreat') && !!c.exit
       && screen.exits.some(e => e.id === c.exit && e.destination.id === lit));
     if (!way) { return undefined; }
-    return this.gilded(at.acts.filter(a => !a.continues), way);
+    // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
+    const on = screen.around?.find(d => d.out)?.stops ?? [], grave = this.grave;
+    const walk = AimStride.of(screen, at.world.ways, { step: way, cands: at.cands, grave, on });
+    return this.gilded(at.acts.filter(a => !a.continues), way, undefined, walk);
   }
   // Somewhere lit, the aim's way on into the dark and nothing to see by: the way toward the town, where a light is had,
   // is the step (a lone warrior's candle burned out in the old workings: at their mouth the gold stopped, and the page
@@ -350,11 +353,12 @@ export class AimContinuity {
   private static nearest(campaign: CampaignView, screen: Screen, to: (id: string) => boolean): string | undefined {
     return KnownWays.first(campaign, screen.place.id, to, { able: true });
   }
-  // An act gold and first, what else led after it, with what is said beside it.
-  private static gilded(acts: Promoted[], step: Candidate, said?: string): Said {
-    const rest = acts.filter(a => a.choice !== step.choice);
-    return { acts: Promotion.continued([Promotion.gild(step), ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: step.choice, ...said ? { said } : {} } };
+  // An act gold and first, what else led after it, with what is said beside it. walk: the walk it begins, which is gold
+  // in its place (AimStride).
+  private static gilded(acts: Promoted[], step: Candidate, said?: string, walk: Candidate = step): Said {
+    const rest = acts.filter(a => a.choice !== step.choice && a.choice !== walk.choice);
+    return { acts: Promotion.continued([Promotion.gild(walk), ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: walk.choice, ...said ? { said } : {} } };
   }
   // With no aim followed, one of the company down is cared for all the same, and the care is gold (AimCare:
   // their wounds bound, a rest that rests, else the way to a healer or a bed): the gold never lies with one of the
@@ -505,7 +509,9 @@ export class AimContinuity {
         stop: { said: risky ?? said, held: !!risky } };
       return !risky && AimAside.held(campaign, at.lead) ? this.grown(campaign, screen, at, told) : told;
     }
-    return this.gilded(at.acts.map(a => AimBesides.plain(a)), way, said);
+    // Back through rooms been to, as far along as a walk here goes (AimStride), as over any ground walked before.
+    const walk = AimStride.of(screen, at.world.ways, { step: way, cands: at.eligible, grave: this.grave });
+    return this.gilded(at.acts.map(a => AimBesides.plain(a)), way, said, walk);
   }
   // With no room not been to a step from here but one past a danger (the robbers' camp past its glyph), the way back
   // through rooms been to toward one not been to by the ways the company knows (come back into the forecourt, the

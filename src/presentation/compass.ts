@@ -47,8 +47,9 @@ export class Compass {
     // beside it (Out to the old drift's mouth, which the page drew as a second of the four: OR-462's one act, one row).
     if (offer.primary.some(o => this.is(o, command) || this.reaches(o, command))) { return offer; }
     if (!displace && offer.primary.length >= Offers.four) { return offer; }
-    const row: Offered = offer.rest.find(o => this.is(o, command)) ?? { choice: command, command, label: `Out to ${Typography.plain(out.name)}`,
-      type: 'journey', aspects: [], marks: [], leaves: true, ...out.minutes ? { minutes: out.minutes } : {} };
+    const row: Offered = { ...offer.rest.find(o => this.is(o, command)) ?? { choice: command, command,
+      label: `Out to ${Typography.plain(out.name)}`, type: 'journey', aspects: [], marks: [],
+      ...out.minutes ? { minutes: out.minutes } : {} }, ...displace ? { leaves: true } : {} };
     const kept = offer.primary.slice(0, Offers.four - 1), moved = offer.primary.slice(Offers.four - 1);
     return { primary: [...kept, row], rest: [...moved, ...offer.rest.filter(o => !this.is(o, command))] };
   }

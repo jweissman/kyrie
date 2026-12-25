@@ -10,6 +10,8 @@ import { SiteScale } from './site-scale';
 import { SiteOutsides } from './site-outsides';
 import { RegionIds } from '../region-ids';
 import { Overland } from './overland';
+import { SiteWalks } from './site-walks';
+import { Guarded } from './guarded';
 import { NearWays } from './near-ways';
 import { Costs } from '../costs';
 import { KeptParts } from './kept-parts';
@@ -29,7 +31,7 @@ export type { Leg } from './known-ways';
 // beyond: a way known to it that leaves the hex the company is in, its legs not laid: all an ordinary turn's scene
 // needs of the aim's journey across the country, which the map lays when it opens (see aimed).
 export interface Itinerary { id: string; to: string; name: string; legs: Leg[]; minutes: number; toward?: string;
-  beyond?: true }
+  beyond?: true; site?: true; out?: true }
 
 type Destination = NonNullable<Screen['destinations']>[number];
 // Which places a list of journeys keeps (only), and how each is laid (lay: a plan, where none is said).
@@ -455,6 +457,15 @@ export class Itineraries {
     await j.perform(via.command, via.label);
     return j.find(step);
   }
+  private static indoors(campaign: CampaignView, byId: Map<string, Entity>, here: string): Itinerary[] {
+    const graph = KnownWays.graph(campaign, false, false, true), enclosed = this.enclosed.bind(this, campaign);
+    const walks = new SiteWalks({ byId, been: VisitedPlaces.of(campaign, campaign.playerActor!),
+      tree: KnownWays.tree(campaign, here, { clear: true }), on: graph,
+      falls: Guarded.fallOn.bind(Guarded, campaign) });
+    const out = enclosed(here) ? KnownWays.way(campaign, here, id => !enclosed(id), { barred: false }) : undefined;
+    return walks.of(here, out).map(w => ({ id: w.id, to: w.id, name: this.label(campaign, w.id), legs: w.way.legs,
+      minutes: w.way.minutes, site: true as const, ...w.out ? { out: w.out } : {} }));
+  }
   // The other places of the town the company is in that are further than a step: each a walk by the town's own ways
   // (from a shop to the inn, by the square), so that going about a town is not going back to its square every time
   // (the owner's interim report: the same few places walked between, over and over).
@@ -464,7 +475,11 @@ export class Itineraries {
     const town = here && Spatial.ancestry(byId, here).find(e => e.space?.kind === 'settlement');
     // Not underground, nor to anywhere underground: a cellar under the corn-store had offered the inn's taproom,
     // thirty minutes off, and the town's walks had offered the ossuary (OWN-57's play).
-    if (!town || byId.get(here)?.space?.shelter === 'underground') { return []; }
+    // Within a site, its own walks: back to its rooms still open, and the way out of it whole (SiteWalks).
+    if (!here) { return []; }
+    if (!town || byId.get(here)?.space?.shelter === 'underground') {
+      return this.indoors(campaign, byId, here);
+    }
     const rooms = this.rooms(campaign, byId, town.id);
     return EntityIndex.of(campaign.module.entities).typed('place').filter(e => rooms.has(e.id) && e.id !== here
       && e.space!.shelter !== 'underground' && this.entrance(campaign, byId, e.id))
@@ -501,8 +516,8 @@ export class Itineraries {
   }
   private static named(d: Itinerary, names: Map<string, Entity>): NonNullable<Screen['destinations']>[number] {
     return { id: d.id, name: names.get(d.id)?.name ?? d.name, minutes: d.minutes,
-      ...d.toward ? { toward: d.toward } : {}, legs: this.told(d.legs, id => names.get(id)?.name ?? id),
-      stops: d.legs.map(l => l.to) };
+      ...d.toward ? { toward: d.toward } : {}, ...d.site ? { site: d.site } : {}, ...d.out ? { out: d.out } : {},
+      legs: this.told(d.legs, id => names.get(id)?.name ?? id), stops: d.legs.map(l => l.to) };
   }
   // The legs of a journey as the page tells them: by each way, to the place it comes to by its name, and one stretch
   // of wild country after another by the same way one leg, their times together (a plan across Beorquudu had said

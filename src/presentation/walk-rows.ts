@@ -1,0 +1,39 @@
+import type { Reading } from './affordances';
+import { CompanyLodging } from './company-lodging';
+import type { Why } from './glance-types';
+import { Marks } from './marks';
+import type { Candidate } from './promotion';
+import type { Screen } from './screen-types';
+
+type Walk = NonNullable<Screen['around']>[number];
+
+// The rows of the walks: the other places of the town, walked to directly, or, within a site, its rooms still open and
+// the way out of it whole (SiteWalks), each with why it would be taken.
+export class WalkRows {
+  // held: the words for an aim only held.
+  static of(screen: Screen, r: Reading, held: string): Candidate[] {
+    const visited = new Set(screen.map.filter(p => p.visited).map(p => p.id));
+    const notes = { named: 'your aim', held, toward: 'toward your aim', help: 'someone who would go with you',
+      night: CompanyLodging.toBed(r.needs) };
+    return (screen.around ?? []).map(d => ({ choice: `travel:${d.id}`, command: `travel:${d.id}`,
+      label: this.label(d), kind: 'travel' as const, order: 0,
+      marks: d.minutes > 10 && Marks.journey(screen.elapsed, d.minutes) ? [Marks.dusk] : [],
+      minutes: d.minutes, visited: visited.has(d.id), pointed: r.pointed.has(d.id),
+      whys: [...d.site ? [] : this.whys(d.id, r, visited.has(d.id)),
+        ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : []],
+      notes: { ...notes, leads: r.on?.get(`travel:${d.id}`) ?? '' } }));
+  }
+  private static label(d: Walk): string { return `${d.descent ? 'Down to' : d.out ? 'Out to' : 'To'} ${d.name}`; }
+  // Why a walk about the town would be taken. One within a site has no reason of its own but that it leads on to the
+  // unseen (LeadsOn): it carries the gold further along a way it goes already (AimStride). The way out had been the
+  // aim's wherever the aim named a place outside, and led a mage back to a road just found to have nothing for it.
+  private static whys(id: string, r: Reading, visited: boolean): Why[] {
+    const idle = r.idle?.has(id), toward = r.toward.get(`travel:${id}`);
+    // And to whoever would go along, across the town (OR-417); or on to the unseen (OR-1502: see LeadsOn).
+    return [...(r.named.has(id) && !idle) || this.shop(r, id) ? ['named' as const] : [], ...toward ? [toward] : [],
+      ...r.held.has(id) && !idle ? ['held' as const] : [], ...visited ? [] : ['unvisited' as const],
+      ...r.help?.at === id ? ['help' as const] : [], ...id === r.needs.bed ? ['night' as const] : []];
+  }
+  // Where a light is to be had, with an aim followed, the dark ahead and nothing to see by (see CompanyLight).
+  static shop(r: Reading, place: string): boolean { return !!r.aim && !!r.needs.shops?.has(place); }
+}

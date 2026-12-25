@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// The walks inside a site (SiteWalks, OR-11318). A led life had gone back through a dungeon's cleared rooms one press
+// at a time, half the ground it walked twice: a site had no walks of its own, as a town has, and the gold on into what
+// is left of it named only the next room.
+const works = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place works "the old workings" is site at 1, 0.
+  Place stair "the stair foot" is room within works at 1, 0 underground.
+  Place hall "the hall" is room within works at 2, 0 underground.
+  Place store "the store" is room within works at 3, 0 underground.
+  Place cell "the cell" is room within works at 4, 0 underground.
+  Place nook "the nook" is room within works at 2, 1 underground.
+  Passage steps "the steps" is stair between yard and stair.
+  Passage gallery "the gallery" is path between stair and hall.
+  Passage arch "the arch" is path between hall and store.
+  Passage door "the low door" is doorway between store and cell.
+  Passage crack "the crack" is path between hall and nook.
+  Relation found(group).
+  Action take(actor: group, site: place) "Take up the silver cup" {
+    Requires able(actor) and at(actor, site) and at(actor, nook).
+    Time 1 minute.
+    On success { Assert found(actor). }
+    Result "It is light, and old.".
+  }
+  Objective find when not found(party) toward works "Find the cup, somewhere in the old workings.".
+  Company party "You" of 1 at yard.
+  Goal found(party).`;
+const down = ['steps,t__stair', 'gallery,t__hall', 'arch,t__store', 'door,t__cell'];
+const led = async (steps: string[]) => {
+  const t = await Tiny.start(works, { horizon: ['inhabitants', 'probing', 'belongings'] });
+  for (const s of steps) { await t.perform(`go(t__${s})`); }
+  return t.follow('find');
+};
+describe('the walks inside a site', () => {
+  it('go to its rooms still open and out of it whole, never to one with nothing left to go to from it', async () => {
+    const t = await led(down);
+    // Not the store: every way from it has been taken.
+    expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the hall', 'the yard']);
+  });
+  it('take the gold to what is left of it in one walk, and then on into it', async () => {
+    const t = await led(down);
+    expect(t.gold.map(a => [a.command, a.label])).toEqual([['travel:t__hall', 'To the hall']]);
+    await t.perform(t.gold[0]!.command!);
+    expect([t.where(), t.gold.map(a => a.exit)]).toEqual(['t__hall', ['exit:t__nook']]);
+  });
+  it('are none a step from here, and never before a way on from here not yet taken', async () => {
+    const t = await led(down.slice(0, 3));
+    expect((t.screen.around ?? []).map(d => d.name)).toEqual(['the yard']);
+    expect(t.gold.map(a => a.exit)).toEqual(['exit:t__cell']);
+  });
+});

@@ -8,12 +8,32 @@ import type { ProcessSource, ProcessStep } from './process-view';
 // toward the store, and hiring on there wants the company not weary and the day not dark).
 export class ProcessSteps {
   static of(from: ProcessSource, schemas: ReadonlySet<string>): ProcessStep[] {
-    const actor = from.playerActor ?? 'party';
     return from.module.actions.filter(a => schemas.has(a.id)).map(act => {
-      const { never, ...step } = this.written(from.module, act);
-      return { ...step, bars: never.filter(c => from.world.test(ModuleWriter.call(c.name, ...c.args.map(() => actor))))
-        .map(c => c.name) };
+      const { act: id, at, wants } = this.written(from.module, act);
+      const by = at === undefined ? [] : this.bringing(from.module, at);
+      return { act: id, wants, bars: this.bars(from, act), ...at === undefined ? {} : { at },
+        ...by.length ? { brought: by.map(b => this.bars(from, b)) } : {} };
     });
+  }
+  private static bars(from: ProcessSource, act: Operator): string[] {
+    const actor = from.playerActor ?? 'party';
+    return this.written(from.module, act).never
+      .filter(c => from.world.test(ModuleWriter.call(c.name, ...c.args.map(() => actor)))).map(c => c.name);
+  }
+  // The acts that bring whoever does them to a place they name, for as long as their module is held.
+  private static bringing(module: Module, at: string): readonly Operator[] {
+    const all = ProcessMemo.of(module, 'bringing', () => {
+      const to = new Map<string, Operator[]>();
+      for (const act of module.actions) {
+        const [who] = (act.parameters ?? []).map(p => p.name);
+        for (const c of act.success) {
+          if (c.kind !== 'assert' || c.call.name !== 'at' || c.call.args[0] !== who) { continue; }
+          to.set(c.call.args[1]!, [...to.get(c.call.args[1]!) ?? [], act]);
+        }
+      }
+      return to;
+    });
+    return all.get(at) ?? [];
   }
   // As it is written, for as long as its module is held; and what it wants not to be so of the one who does it.
   private static written(module: Module, act: Operator): Omit<ProcessStep, 'bars'> & { never: Call[] } {
