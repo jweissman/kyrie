@@ -35,7 +35,7 @@ describe('World › Gold to the help', () => {
       const glance = f.leaf.glance;
       // Once the jar is the aim followed, the gold is never gone, in a talk or out of one.
       if (jar(f)?.followed) { walked.push(`${f.screen.place.name}: ${gold?.label ?? 'nothing gold'}`); }
-      if (glance?.need?.some(n => /beyond you alone: ask Alma/.test(n))) {
+      if (glance?.need?.some(n => /(beyond you alone:|Before you go in alone,) ask Alma/.test(n))) {
         helped.push(gold?.label ?? 'nothing gold');
         // The help is the step the glance names, as the terminal and the runner read it (Runner.going).
         if (!f.question?.talk) { expect(glance.continuance?.kind).toBe('gilded'); }

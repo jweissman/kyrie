@@ -8,6 +8,6 @@ Module lull "The Lull" {
   Initially Assert sixwaysRoom(exiles_row). Initially Assert sixwaysRoom(simeon_room). Initially Assert sixwaysRoom(sx_spring).
   // First the one who keeps the inn, who says what it is like in there, and then the stone. (It had named the two
   // together, and nobody to ask, and led lives were taken in at the inn's door and out again.)
-  Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_heard) toward dorcas "The valley of the Lull opens one day in seven. Ask at the Waiting Woman, the inn at Sixways, what it is like in there.".
+  Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_heard) toward dorcas "The valley opens one day in seven. Ask at the Waiting Woman, the inn at Sixways, what it is like in the Lull.".
   Objective obj_wait_for_lull when not cameIn(party) and not lullday() and knows(party, lull_heard) toward fold_stone "The Lull opens at six in the morning, at the Fold-stone above Sixways; the board by the pump counts the days. Sit by the stone until the road changes.".
 }
