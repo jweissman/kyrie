@@ -1,4 +1,5 @@
 import type { Guarded } from './rules/defenses';
+import type { Kept } from './rules/pools';
 import type { Companion, ConditionInstance } from './creature';
 export type { Creature } from './creature';
 
@@ -80,7 +81,9 @@ export type CombatEvent = (
   | { type: 'action'; turn: number; command: Command; source?: { id: string; kind: 'ability' | 'trap' | 'item' | 'shrine'; name?: string } }
   | { type: 'damage' | 'heal'; turn: number; actor: string; target: string;
     rolled: number; amount: number; hp: number; damageType?: string;
-    modifiers?: { bonus: number; resistance: number; reduction: number; absorbed?: number;
+    modifiers?: { bonus: number; resistance: number; reduction: number;
+      // What each thing before its hit points took of it (see Pools).
+      kept?: Kept;
       critical?: number; halfSave?: boolean;
       // What its defenses kept off the blow, and a defense a tag of the blow passed (see Defenses).
       guarded?: Guarded[]; bypassed?: Guarded[] };
@@ -111,12 +114,13 @@ export type CombatEvent = (
     tool?: number; using?: string; usingName?: string;
     // What its maker's nature added (a Small body's stealth, a lizardfolk's swim: Trait.checks).
     racial?: number }
-  // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it to a stun.
+  // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it (to a stun, or by:
+  // to whoever goaded it onto themselves).
   | { type: 'intercept'; turn: number; actor: string; target: string }
   // A caster's check against a creature's spell resistance: d20 and casting level against it (see SpellResistance).
   | { type: 'resist'; turn: number; actor: string; target: string; die: number; level: number; rolled: number;
     difficulty: number; success: boolean }
-  | { type: 'windup' | 'interrupt'; turn: number; actor: string; target: string; detail: string }
+  | { type: 'windup' | 'interrupt'; turn: number; actor: string; target: string; detail: string; by?: string }
   // A creature answers what another did (Orsino's reactions), by the key that set it off.
   | { type: 'react'; turn: number; actor: string; target: string; detail: string }
   // seen: of experience gained for something seen through, what it was, by its name (Progression.resolutions): the

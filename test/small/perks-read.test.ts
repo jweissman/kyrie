@@ -51,7 +51,9 @@ describe('the perks the rules read', () => {
   });
   it('are written of the company alone', async () => {
     const t = await held(pass, ['dares_a_bout'], ['inhabitants']);
-    expect(t.world.related('holdsPerk').map(r => r.args)).toEqual([[expect.stringContaining('party_1'), 'dares_a_bout']]);
+    // Besides what each of them is at heart (Roles.perk; test/small/roles-read), drawn with them.
+    const taken = t.world.related('holdsPerk').map(r => r.args).filter(([, perk]) => !perk!.startsWith('born_'));
+    expect(taken).toEqual([[expect.stringContaining('party_1'), 'dares_a_bout']]);
   });
   it('Purse First: a band is paid in place of being asked, where there is the coin', async () => {
     expect(at(await held(pass, [], ['inhabitants']))).toEqual(['face_down', 'pass_off', 'talk_round']);

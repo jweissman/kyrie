@@ -1,5 +1,6 @@
 import { SettingPort } from './ports/setting-port';
 import { Persona } from './ports/persona';
+import { Roles } from './ports/roles';
 import { Callings } from './ports/callings';
 import { ItemCatalog } from './item-catalog';
 import { Materials } from './ports/materials';
@@ -8,13 +9,15 @@ import { DailyUses, type Daily } from './rules/daily-uses';
 import { ActorValues } from './rules/actor-values';
 export type Attribute = 'strength' | 'dexterity' | 'intelligence' | 'wisdom' | 'constitution' | 'charisma';
 export type Attributes = Record<Attribute, number>;
-// by: the creature that applied it (Orsino's `by`, read by forceTarget). tempHp: what remains of its temporary hit
-// points. images: how many of its figments are left (see Images).
+// by: the creature that applied it (Orsino's `by`, read by forceTarget). barrier, absorbs (by kind of harm) and tempHp
+// (temporary hit points): what is left of what it puts between harm and its holder (see Pools). images: how many of its
+// figments are left (see Images).
 // waits: laid on its holder by another, it has not yet had its holder's turn to tell on, and does not run down until
 // it has (a stun laid after its holder had acted ran out before it cost a turn: the architecture review's A5).
 export interface ConditionInstance {
   id: string; remaining: number; source?: string; clock?: 'owner-turn' | 'world-time' | 'until-removed';
-  by?: string; tempHp?: number; images?: number; waits?: boolean; dispellable?: true; casterLevel?: number;
+  by?: string; barrier?: number; absorbs?: Record<string, number>; tempHp?: number; images?: number;
+  waits?: boolean; dispellable?: true; casterLevel?: number;
   dispelGroup?: string;
   // What it was laid with, its caster's throw (see ConditionAmount).
   amount?: number;
@@ -42,6 +45,8 @@ export interface Creature {
   // Who a person is, in eco's twenty-six graded words, as the person template drew them (see Persona): twenty-six
   // digits of 1 to 6 in the template's order. None of a creature that is not a person.
   persona?: string;
+  // The role they have at heart, one of sixteen, drawn with the persona (see Roles).
+  role?: string;
   // What it is beside its kind (data/catalog/variations.json): old, of iron, of the red lineage; kept as it was made.
   variations?: string[];
   base: Attributes & {
@@ -101,6 +106,9 @@ export class CreatureSchema {
     }
     if (creature.persona !== undefined && !Persona.valid(creature.persona)) {
       throw new Error(`${creature.id}: a persona is twenty-six graded words, each of 1 to 6`);
+    }
+    if (creature.role !== undefined && !Roles.valid(creature.role)) {
+      throw new Error(`${creature.id}: a role is one of the sixteen, not ${creature.role}`);
     }
   }
   static validate(creature: Creature, catalog: ItemCatalog) {

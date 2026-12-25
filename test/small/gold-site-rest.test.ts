@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { Tiny } from '../support/tiny';
 
 // Gold on through a site's rooms been to, toward the rest of it (OR-7363). With the first deep varied by seed, lives
@@ -45,5 +46,95 @@ describe('gold on through a site\'s rooms been to', () => {
     const t = await Tiny.start(hold(), { horizon: ['probing'] });
     await t.follow('jar').play('To the hall', 'To the passage', 'To the hall', 'To a spy-crack');
     expect(golden(t)).toEqual([expect.stringMatching(/hall/)]);
+  });
+  // A mage of four hit points and her friend had been led on down to the bone hounds with two rooms of the barrow over
+  // them unseen, and s4's warrior down the ore pass feet first to his death, the shaft beside it not yet looked at
+  // (OR-11102, two led lives).
+  it('leads on to the rest of the site before a way in among what could end the company', async () => {
+    const bears = 'Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }';
+    const at = async (chute: string, more: string) => {
+      const t = await Tiny.start(hold().replace('  Company party', `
+  Place pit "the pit" is room within hold at 1, 2 underground.
+  Passage chute "the chute" is shaft between crack and pit${chute}.
+  ${more}
+  Company party`), { horizon: ['probing', 'inhabitants'] });
+      return t.follow('jar').play('To the hall', 'To a spy-crack');
+    };
+    for (const chute of ['', ' one way']) {
+      expect(golden(await at(chute, bears))).toEqual([expect.stringMatching(/hall/)]);
+      expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
+    }
+  });
+  // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
+  // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
+  it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
+    const t = await Tiny.start(hold().replace('  Goal false.', `  Relation found(entity).
+  Objective cross when not found(jar) toward hall "The map marks the hall. Search there.".
+  Goal false.`).replace('toward jar', 'toward hall'), { horizon: ['probing'] });
+    await t.follow('cross').play('To the hall', 'To the passage', 'To the hall');
+    const ways: string[] = [];
+    for (let n = 0, to = t.gold[0]?.command; n < 6 && to; n++, to = t.gold[0]?.command) {
+      ways.push(to);
+      await t.perform(to);
+    }
+    expect(ways).toEqual([...new Set(ways)]);
+    expect(t.glance.continuance?.kind).toBe('frontier');
+  });
+  // So out of a dead end the aim names, the one way there is: a heifer in a pinfold, nothing to be done for her by day,
+  // and the gold out to the wood's edge and straight back in, three times over (gold-rounds, life 0, 24 December).
+  it('leads out of a dead end the aim names, and back into it, no second time', async () => {
+    const t = await Tiny.start(hold().replace('  Goal false.', `  Relation freed(entity).
+  Objective penned when not freed(jar) toward crack "The heifer in the crack is held for a fine.".
+  Goal false.`), { horizon: ['probing'] });
+    await t.follow('penned').play('To the hall', 'To a spy-crack');
+    const ways: string[] = [];
+    for (let n = 0, to = t.gold[0]?.command; n < 6 && to; n++, to = t.gold[0]?.command) {
+      ways.push(to);
+      await t.perform(to);
+    }
+    expect(ways).toEqual([...new Set(ways)]);
+    expect(t.where()).toBe('t__crack');
+    expect(t.glance.continuance?.kind).toBe('frontier');
+  });
+  // The barrow's forecourt had led on by the long passage toward the cross-chamber, beyond the company, and the passage
+  // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
+  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
+    const band = (id: string, at: string, by: string, of: string) => `
+  Person ${id} "the ${id}" at ${at} { Role "a band". Species ${of}. Temperament territorial. Lair ${at}. }
+  Initially Assert drawable(${id}).
+  ${DeepSounds.beside({ id, room: at, temperament: 'territorial' }, [by]).join('\n')}`;
+    const t = await Tiny.start(hold().replace('of 1 at door', 'of 2 at door').replace('  Company party', `
+  Place pit "the pit" is room within hold at 1, 2 underground.
+  Passage chute "the chute" is shaft between crack and pit.
+  Place den "the den" is room within hold at 0, 1 underground.
+  Passage gap "the gap" is path between hall and den.
+  ${band('bears', 'pit', 'crack', 'bear. Numbers 3')}
+  ${band('goblins', 'den', 'hall', 'goblin. Numbers 2. Level 1')}
+  Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'mage' },
+      { name: 'Car', raceId: 'human', classId: 'warrior' }] });
+    await t.follow('jar').play('To the hall', 'To the passage', 'To the store', 'To the passage', 'To the hall', 'To a spy-crack', 'To the hall');
+    for (const to of ['door', 'hall']) { await t.perform(`go(t__way_in,t__${to})`); }
+    expect(golden(t)).toEqual([]);
+    expect(t.glance.continuance?.said).toBe('Down to the den: your aim\'s way, at a risk.');
+  });
+  // A mage had been led to the head of a cage's shaft, out of it and straight back, its wheel on no row led: the only
+  // other way on went in among what could end her (OR-11102, s4's). What else is done in the wheel's room is no step:
+  // she had put beads in a casket there and taken them out again, seven times over, in gold.
+  it('leads to what bars the way to the rest of the site, and to nothing else in its room', async () => {
+    const low = '  Passage low "a low way" is path between passage and store';
+    const at = (turn: string) => Tiny.start(hold()
+      .replace(low, `${low} opening when state(wheel, free) "The grating is down."`)
+      .replace('  Company party', `
+  Place pit "the pit" is room within hold at 2, 1 underground.
+  Passage chute "the chute" is shaft between passage and pit.
+  Person bears "the bears" at pit { Role "bears". Species bear. Numbers 3. Temperament territorial. Lair pit. }
+  Thing casket "a casket" at passage { State open_c "A casket stands open.". Holds. }
+  Thing wheel "the wheel" at passage { State stuck "A wheel holds the grating down.". State free "The grating is up.". ${turn} }
+  Company party`), { horizon: ['probing', 'inhabitants', 'belongings'] })
+      .then(t => t.follow('jar').play('To the hall', 'To a spy-crack', 'To the hall', 'To the passage'));
+    expect(golden(await at('Change turn "Turn the wheel" from stuck to free.'))).toEqual([expect.stringMatching(/wheel/i)]);
+    const fast = await at('');
+    expect(golden(fast)).toEqual([]);
+    expect(fast.glance.continuance).toMatchObject({ kind: 'frontier', said: expect.stringMatching(/wheel bars the way/) });
   });
 });

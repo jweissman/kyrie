@@ -40,7 +40,7 @@ describe('the natures of the first town\'s people', () => {
     await S.asked(t);
     await t.play('^Give Samwise 5 coin for the shrine');
     expect(word()).toBe('comfortable');
-    expect(t.screen.bonds?.map(b => b.line)).toEqual(['Samwise, comfortable: warm']);
+    expect(t.screen.bonds?.map(b => b.line)).toEqual(['Samwise, comfortable, a provider at heart: warm']);
     // Broken: the word read without the purse, it does not change.
     expect(PersonWords.said(even)).toBe(PersonWords.said(even));
     expect([PersonWords.said(even, 3), PersonWords.said(even, 8)]).toEqual(['impoverished', 'comfortable']);

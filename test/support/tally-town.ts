@@ -32,7 +32,7 @@ export class TallyTown {
   // Who comes in on the first level while the company is up (DeepTime's first newcomers), in the second expedition's
   // fragment: in the workings beyond, or come in (to the far room).
   static readonly comers = { id: 'oak_ud_one_newcomers', name: 'the gnolls', room: 'oak_ud_one_beyond', level: 0,
-    rank: 12 };
+    rank: 12, beyond: true as const };
   static town(key: string, second = false, veteran = false): Town {
     return { t: 'oak', town: 'Oakhythe', key, site: 'the barrow', wooded: true, keeper: 'oak_innkeeper',
       keeperName: 'Finnan', house: 'oak_taproom', priest: 'oak_priest', priestName: 'Samwise', merchant: 'oak_merchant',

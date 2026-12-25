@@ -448,7 +448,7 @@ Feature: The Spectrum: the player descaled, a rendering option
       page of the painted page's first minutes, at 1280 and 390 (test/mono-hour-browser)
     Spec: test/features/interface/mono-lessons.pin.test.ts
     In: Interface › The Spectrum's lessons on the painted page
-    Test: says a considered row's second look in one reserved line of fixed height, never under the row
+    Test: says a row's second look, once asked for, in one reserved line of fixed height, never under the row
     When: M22-beta, Game
 
   @OR-2558 @P3 @direction

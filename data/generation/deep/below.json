@@ -6,6 +6,9 @@
       "the old dark",
       "under the works"
     ],
+    "purpose": "Nobody dug this cave: it was here before the makers, and they stopped at it.",
+    "landmark": { "at": "narrows", "seen": "Claws have scored the walls of the narrows at the height of your head." },
+    "gate": "the den",
     "spine": [
       "fissure",
       "cavern",
@@ -37,8 +40,8 @@
         "the foot of the crack"
       ],
       "scenes": [
-        "The crack comes down into a cleft of raw rock, no tool-mark on it anywhere. Water has worn it, long before anyone dug above. The air is still and colder than the rooms above.",
-        "You come down out of the crack onto a floor of wet stone. Above you the made walls end in a line as clean as a cut. Below it the rock is the mountain's own."
+        "The crack comes down into a cleft of raw rock, no tool-mark on it anywhere. Water has worn it, long before anyone dug above.",
+        "You come down out of the crack onto a floor of wet stone. Above you the made walls end in a line as clean as a cut."
       ]
     },
     "cavern": {
@@ -46,8 +49,8 @@
         "the great cave"
       ],
       "scenes": [
-        "A cave too wide for your light, its roof hung with stone grown down in points. The floor is heaped with fallen slabs. Between them a path has been worn by feet that were not yours.",
-        "A cave the size of a hall, its floor a slope of rubble. Pale growths cover the stone in rings. Your steps come back to you from far off, a moment late."
+        "A cave too wide for your light, its roof hung with stone grown down in points. Between them a path has been worn by feet that were not yours.",
+        "A cave the size of a hall, its floor a slope of rubble. Pale growths cover the stone in rings."
       ]
     },
     "pool": {
@@ -55,7 +58,7 @@
         "the black pool"
       ],
       "scenes": [
-        "A pool lies across the floor, black and perfectly still. Your light goes down into it and finds no bottom. Blind white fish turn away from it.",
+        "A pool lies across the floor, black and perfectly still. Your light goes down into it and finds no bottom.",
         "Water stands in a basin of flowstone, clear as air and very cold. Bones lie at the bottom, picked clean, of animals that came down to drink."
       ]
     },
@@ -91,7 +94,7 @@
         "the den"
       ],
       "scenes": [
-        "The narrows open into a round cave, warm, its floor scraped bare. The smell is thick here. At the far side the floor rises in a low heap that glints when your light touches it.",
+        "The narrows open into a round cave, warm, its floor scraped bare. At the far side the floor rises in a low heap that glints when your light touches it.",
         "A dome of rock, dry and warm as a kitchen. The walls are blackened in streaks. In the middle of the floor lies a heap of old metal, worn into a hollow the shape of a sleeper."
       ]
     }
@@ -198,6 +201,9 @@
         "the mould-forest",
         "the pale groves"
       ],
+      "purpose": "The dead of the levels above feed a forest here.",
+      "landmark": { "at": "fungus_grove", "seen": "Its mushrooms stand as high as trees and shed grey dust." },
+      "gate": "the mould-heart",
       "spine": [
         "fungus_shelf",
         "fungus_grove",
@@ -238,7 +244,7 @@
             "the spore shelf"
           ],
           "scenes": [
-            "The chimney lets out onto a shelf of rock. Below it, caps as tall as a man stand in rows, faintly glowing. The air is warm and wet."
+            "The chimney lets out onto a shelf of rock. Below it, caps as tall as a man stand in rows, faintly glowing."
           ]
         },
         "fungus_grove": {
@@ -254,7 +260,7 @@
             "the dry hollow"
           ],
           "scenes": [
-            "A hollow in the rock, dry, where nothing grows. Old ashes lie in a ring. The caps lean away from it."
+            "A hollow in the rock, dry, where nothing grows. Old ashes lie in a ring."
           ],
           "lit": false
         },
@@ -342,6 +348,9 @@
         "the burning deep",
         "the vents"
       ],
+      "purpose": "The fire under the hills comes up here, and smiths once forged by it.",
+      "landmark": { "at": "vents_bridge", "seen": "A bridge of bare rock crosses a gulf of red light." },
+      "gate": "the cleft in the deep forge",
       "spine": [
         "vents_ledge",
         "vents_flues",
@@ -400,7 +409,7 @@
             "the cooled cell"
           ],
           "scenes": [
-            "A side cell where the rock has gone cold. A rusted grate covers its one crack. A rotted blanket lies in one corner."
+            "A side cell where the rock has gone cold. A rusted grate covers its one crack."
           ]
         },
         "vents_bridge": {
@@ -494,6 +503,9 @@
         "the road under the world",
         "the old deep road"
       ],
+      "purpose": "An older people drove their carts through the dark by this road.",
+      "landmark": { "at": "road_gate", "seen": "Its gate stands open, with arrow-slits on both sides." },
+      "gate": "the toll-hall",
       "spine": [
         "road_steps",
         "road_paving",
@@ -637,6 +649,9 @@
         "the black water",
         "the sunk halls"
       ],
+      "purpose": "Old halls went under this water, and beasts moved in.",
+      "landmark": { "at": "sunk_causeway", "seen": "A causeway runs out over it, its stones an inch under." },
+      "gate": "the ledge in the grotto",
       "spine": [
         "sunk_shore",
         "sunk_shallows",

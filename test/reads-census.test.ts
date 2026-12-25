@@ -161,6 +161,17 @@ import kept from '../ratchets.json';
 // bricks-1228 (OR-11113): a trouble is brought up to the walk as it crosses the green, once: held 582 -> 584, the
 // calling over (brings_up) and the turf-cutter's own words for it, one each. Whether anybody with a trouble is near is
 // asked first, of no variable (troubleNear), or the rule was solved again at every move: rules 3,659 -> 3,619.
+// roles-1228 (OR-11095): what an act asks of the place it stands at alone, and is no plain fact (not indoors, a pile
+// lying there, a place to search), is tried of that place before the act is grounded there (SchemaAsks.standing: camp,
+// search and a pile gathered up), and so settled without: whole 769 -> 700, with the walk's warrior a field marshal at
+// heart now, whose drawing out of a band next door is asked fifteen times and gives two.
+// And a schema's need of the place is asked of what stands there before where the company does (SchemaAsks.made), so
+// that a move elsewhere wakes nothing: the dens' rites, the winding-key and the tower's sigils, each asked once a turn
+// of a world where a skill is supposed, no longer: groundings 2,475 -> 2,391 and nothing 2,028 -> 1,944, the rouse's
+// fifteen and a keeper healer's three among them, and settled unmet with them; the rest the same.
+// next-1224 (24 December): with the spells, the rounds, the levels and the fights beside it, one grounding more is
+// asked and gives nothing, 2,391 -> 2,392 and 1,944 -> 1,945, against main's 2,457 and 2,012, and one more is grounded
+// whole, 700 -> 701, against main's 769; the rest the same.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each

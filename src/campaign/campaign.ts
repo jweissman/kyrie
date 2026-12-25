@@ -21,7 +21,7 @@ import { RuntimeCapabilities } from './runtime-capabilities';
 import { Spoils } from './spoils'; import { CampaignTick } from './campaign-tick'; import { Mercy } from './mercy';
 import { WatchLoop, type WatchHost } from './watch-loop'; import { Encounters, type Encounter } from './encounters';
 import { Interruption } from './interruption'; import { HostTransitions } from './host-transitions';
-import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
+import { SpellActs } from '../record/spell-act'; import { Journey } from './journey'; import type { ItemCatalog } from '../item-catalog';
 import { ActionTime } from '../time/action-time'; import { Engagement } from './engagement'; import { CommandResult } from './command-result'; import { CommandRecord } from './command-record'; import { CommandRefused } from './command-refused'; import { CommandLineage } from './command-lineage'; import { OwnInstallation } from './own-installation'; import { JoinOrder } from './join-order'; import { AwaitedStagings } from './awaited-stagings'; import { EventDelta, type Changing } from '../record/event-delta';
 
 export type { ModuleStatus, CampaignState, CampaignSave } from './campaign-types'; import type { CampaignState, CampaignSave, Dated, Restored } from './campaign-types'; import type { CampaignEvent } from '../record/command-event';
@@ -112,7 +112,7 @@ export class Campaign implements WatchHost {
     Object.assign(copy, {
       definition: this.definition && arrays(this.definition), current, creatures,
       record: this.record.fork(copy), encounter: this.encounter, observations: structuredClone(this.observations),
-      executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(),
+      executing: false, held: OwnInstallation.hold(this.held.base), committed, grounding: new CampaignGrounding(copy),
       projection, grounds: this.grounds, vocabulary: this.vocabulary.fork(), joins: this.joins.fork() });
     return copy;
   }
@@ -229,7 +229,7 @@ export class Campaign implements WatchHost {
   private committed: CommittedWorld; private keepFacts() { this.committed.keep(this.current); }
   get world(): World { return this.committed.of(this.current); }
   // Actions are grounded on demand against the current module and controllers (see CampaignGrounding).
-  private grounding = new CampaignGrounding();
+  private grounding = new CampaignGrounding(this);
   get operators(): Operators { return this.grounding.operators(this.module, this.definition?.actors); }
   operator(id: string): Operator | undefined { return this.operators.get(id); }
   available(): Operator[] { return structuredClone(this.offered()) as Operator[]; }
@@ -387,7 +387,9 @@ export class Campaign implements WatchHost {
   }
   // A fight won is worth the foes it defeated, not one that got away (the architecture review's A15); what the
   // command resolves (other than a fight or a rest) happens now.
+  // A spell cast for the act (SpellActs) is cast before any of it is done, and what it lends is the company's by then.
   private settle(action: Operator, battle: Battle | undefined, combat: CombatEvent[]) {
+    const cast = SpellActs.casting(action, this.world); if (cast) { this.field(cast, combat); this.refresh(); }
     const won = battle?.state.outcome === 'fighters' || combat.some(e => e.type === 'end' && e.fled?.team === 'goblins');
     const taken = battle?.state.outcome === 'goblins' && Mercy.spare(this.world, this.creatures,
       { ...this.current, player: this.playerActor, combat }); if (taken) { this.commit(taken); this.refresh(); }
@@ -401,13 +403,12 @@ export class Campaign implements WatchHost {
         world: this.world, creatures: this.creatures }, action.resolve)); this.refresh(); return;
     }
     if (Shelter.finds(action) && !Shelter.rest(action) && !Interruption.breaks(action)) {
-      const e = this.field(action); combat.push(...e); PlaneLaws.carry(this.world, this.live, e, w => this.commit(w));
+      const e = this.field(action, combat); PlaneLaws.carry(this.world, this.live, e, w => this.commit(w));
     }
   }
 
   // The actors as they stand, after anyone has joined the company (see Membership).
-  private liveCache?: LiveCache;
-  get live(): CampaignActor[] {
+  private liveCache?: LiveCache; get live(): CampaignActor[] {
     const { actors, cache } = Membership.live(this.definition?.actors ?? [], this.current, this.liveCache);
     this.liveCache = cache; return actors;
   }
@@ -417,8 +418,7 @@ export class Campaign implements WatchHost {
   private shelter(action: Operator, combat: CombatEvent[], success: boolean): boolean {
     const safe = Shelter.safe(action, (r, s) => this.world.test(ModuleWriter.call(r, s)));
     const due = safe && (Shelter.rest(action) || (success && Interruption.breaks(action) && Shelter.finds(action)));
-    if (due) { combat.push(...this.field(action)); this.refresh(); }
-    return safe;
+    if (due) { this.field(action, combat); this.refresh(); } return safe;
   }
   private randomSeed(action: Operator, domain: string): string {
     const key = RandomStreams.action(this.installations, action);
@@ -426,9 +426,11 @@ export class Campaign implements WatchHost {
   }
   // What an act's draws are keyed by, if it is one of the world as it stands (CommandRecord).
   actKey(id: string) { const op = this.operator(id); return op && RandomStreams.action(this.installations, op); }
-  private field(action: Operator): CombatEvent[] {
-    return FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
+  // What it brings, added to the command's events.
+  private field(action: Operator, combat: CombatEvent[]): CombatEvent[] {
+    const made = FieldResolver.resolve(action, { module: this.module, creatures: this.creatures, world: this.world,
       actors: this.live, seed: this.randomSeed(action, 'field'), forced: this.forced });
+    for (const e of made) { combat.push(e); } return made;
   }
   get tickState() { return { definition: { ...this.definition!, actors: this.live }, creatures: this.creatures,
     current: this.current }; }

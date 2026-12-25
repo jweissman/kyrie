@@ -1,0 +1,35 @@
+import type { Modifiers } from '../rules/modifiers';
+import { Pools, type Kept } from '../rules/pools';
+
+// What stands before anyone's hit points (Pools), in words: what each pool took of a blow, for the chronicle's dice,
+// and what a condition that lays one does, for its card.
+export class PoolsTold {
+  private static readonly took = { barrier: 'on the barrier', absorption: 'absorbed', temporary: 'off temporary hit points' };
+  // In the order the harm met them.
+  static kept(kept: Kept | undefined): string[] {
+    return Pools.order.flatMap(kind => kept?.[kind] ? [`${kept[kind]} ${this.took[kind]}`] : []);
+  }
+  // How a formula grows, where nobody is named to work it out for (the books).
+  private static readonly grows: [RegExp, string][] = [
+    [/^(\d+) \+ floor\(#level \/ (\d+)\) \+ #shield$/, '$1 (1 more every $2 levels, and what a shield is worth)'],
+    [/^min\((\d+), (\d+) \* #castingLevel\)$/, '$2 a caster level (to $1)']];
+  private static grown(formula: string): string | undefined {
+    const [way, words] = this.grows.find(([to]) => to.test(formula)) ?? [];
+    return way && formula.replace(way, words!);
+  }
+  private static pool(amount: (formula: string) => string, named: boolean, text: string): string {
+    return Number.isFinite(Number(text)) ? text : (named ? undefined : this.grown(text)) ?? amount(text);
+  }
+  // Each pool by what its formula comes to for whoever is named, else by how it grows; and a reduction laid beside
+  // them, by what passes it.
+  static laid(m: Modifiers, amount: (formula: string) => string, named: boolean): string[] {
+    const pool = this.pool.bind(this, amount, named);
+    return [...m.barrier ? [`a guard that takes the first ${pool(m.barrier)} harm`] : [],
+      ...Object.entries(m.absorbs ?? {}).map(([type, text]) => `the next ${pool(text)} ${type} harm kept off`),
+      ...m.tempHp ? [`${pool(String(m.tempHp))} more hit points (spent first)`] : [],
+      ...m.reduces ? [this.reduced(m.reduces, ' from each blow of a weapon')] : []];
+  }
+  static reduced({ amount, unless }: NonNullable<Modifiers['reduces']>, from = ''): string {
+    return `${amount} less harm${from}${unless?.length ? `, but from ${unless.join(' or ')}` : ''}`;
+  }
+}

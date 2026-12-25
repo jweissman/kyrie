@@ -40,7 +40,9 @@ describe('World › Gold past the errand', () => {
     expect(jar(f)?.followed).toBe(true);
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
     expect(there(f)).toBe(true);
-    expect(walked.length).toBeGreaterThanOrEqual(4);
+    // Re-pinned 24 December (OR-11102): every place on the way has been walked, so the gold is the one walk through
+    // them, where it had been four or more ways a step at a time.
+    expect(walked).toEqual([expect.stringMatching(/: To the fallen stones under the beeches$/)]);
   }, 120000);
   // The errand seen through (OR-9649): the gold on the deployed page, a life come with the lost sister's letter, had
   // found her cloak-pin at the wood's top and stood there with nothing gold and nothing said, the old stones held and

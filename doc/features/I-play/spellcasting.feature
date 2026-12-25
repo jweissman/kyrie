@@ -853,14 +853,73 @@ Feature: Spellcasting
 
   @OR-11101 @P1 @requirement
   Scenario: A spell that answers what an obstacle asks for is offered where it is asked
-    Wanted: An obstacle asks for a capability (lockwork, brawn, light, a climb, woodcraft, lore: some two hundred and
-      thirty places ask one today); a spell may say which it answers and for how long. Wherever the capability is asked
-      and nobody of the company has it, the spell stands as a way beside the others, saying what it costs, and casting
-      it does the act. One rule, no line a spell and no author's edit at the place. Acceptance: Knock, a climb and a
-      reading of old letters cast at places written before them; some twenty-five of the SRD's spells for use outside a
-      fight (spider climb, jump, levitate, feather fall, mage hand, detect secret doors, find traps, water breathing,
-      speak with animals and the like) defined by it; over led lives with a caster, a spell cast outside a fight in most
-      | the owner, 28 December (asks/2026-12-24-content-push.md)
-    Status: open (28 Dec)
-    How: capable(actor, x) answered by a spell ready to cast, as a perk or a tool answers it now; OR-9741's other half
+    Wanted: An act that asks for a skill nobody of the company has (lockwork, lore) stands live where it stood shut, once
+      one of them has ready a spell that answers it: the act's own title, and beside it who casts what and what it
+      spends. One press casts it and does the act, both in the record. What a spell answers is read from its effects,
+      with no line a spell and no author's edit at the place | the owner, 24 December
+      (asks/2026-12-24-content-push.md)
+    Spec: test/small/spell-asked-for.test.ts
+    In: a spell for what an act asks
+    Test: lends the skill: the act by its own title, who casts what and what it spends beside it, one press for both
+    Status: closed (24 Dec): SpellAnswers reads what a spell would write (a condition that brings the skill, a verb
+      tried that wants it) and offers the act with its cast (SpellActs), tried first on a copy of the company; a cast
+      that leaves the act impossible is not offered, and a spell known and not ready is said in the shut words. The
+      spells themselves are OR-11120, a way's climb and a fight brought on are OR-11121
+    When: M22-beta, Game
+
+  @OR-11120 @P1 @requirement
+  Scenario: What a caster of the first level knows answers what a first hour asks
+    Wanted: A mage, a cleric and a bard, each as made at the first level, were led sixty moves on four countries, and not
+      one of the twelve was offered a spell for an act they met; one cast a spell outside a fight. Acceptance: each is
+      offered within those moves a spell row that suits it (an act that asks what nobody has, a danger or a descent
+      ahead, someone hurt), and at least half take one, following the page | split from OR-11101, 24 December
+      (asks/2026-12-24-content-push.md); narrowed to the first level by the lead the same day, the rest of the list OR-11123,
+      the deep's own obstacles OR-11124
+    Spec: test/small/first-hour-spells.test.ts
+    In: a first-level caster's own spells, in a first hour
+    Test: a cleric reads the letters by one prayer, and goes by a watcher in the fog of another
+    Status: closed (24 Dec): the same twelve lives led again: each is offered a spell for an act met (nine) or a danger
+      ahead (the other three), where none was; six cast one by following the page (four mages Mage Armor before a
+      descent, a cleric and a bard a cure). What answers what, in the catalogue: letters, Comprehend Languages (now a
+      prayer too); going unseen, Obscuring Mist and Silent Image; what is too heavy, Enlarge Person; a hidden catch,
+      Detect Secret Doors; a danger ahead, Mage Armor, an hour a level as the SRD has it; a stranger's wound, any cure
+      (suits(brother, treating)). An act open to a hand that may well fail is offered with the spell that does it
+      outright too. Declined: a rite for mage or bard and Read Magic at will (the SRD gives neither), Erase (whoever
+      has it has the lore), Hide from Undead (a grant does not say from whom), Find Traps (second circle), charms and
+      Command for talk (their save would stand in for the check), a cure for one fallen (no cure reaches the senseless)
+    When: M22-beta, Game
+
+  @OR-11123 @P2 @requirement
+  Scenario: The rest of the SRD's spells for use outside a fight, had where scrolls and lessons are
+    Wanted: Beside those of the first level that answer something (OR-11120), those of the higher circles: spider
+      climb, jump, levitate, feather fall, mage hand and unseen servant (whose acts say "with the pole", and want words
+      of their own), find traps, water breathing, speak with animals, invisibility and the like, each defined by what it
+      lends or tries, in the catalogue alone; and all of them sold, taught and found where scrolls and lessons are |
+      split from OR-11120, 24 December
+    Status: open (24 Dec)
+    How: a condition that grants the skill for as long as the spell lasts, or a verb it tries and what that verb needs
+      (Initially Assert needs(opening, lockwork)); SpellAnswers does the rest. The market's list is
+      RegionMarket.spells, the finds' data/generation/scenes/wonders.json
+    When: M22-beta, Game
+
+  @OR-11124 @P2 @requirement
+  Scenario: The deep has obstacles of its own that ask for a spell
+    Wanted: A climb, a gap, water, and a dark that no lamp reaches, drawn from the deep's own tables, each answered by a
+      spell and each with a way past for a company with no caster | the owner, 24 December
+      (asks/2026-12-24-content-push.md); split from OR-11120
+    Status: open (24 Dec)
+    How: beside the casket and the chest in data/generation/deep/rooms.kyrt; after OR-11121 where a way asks the skill,
+      and OR-11123 for the spells
+    When: M22-beta, Game
+
+  @OR-11121 @P2 @requirement
+  Scenario: A way that asks a skill, and an act that brings on a fight, are answered by a spell too
+    Wanted: A way that asks for a climb says what it needs on its own row and is read apart from the acts, and a fight is
+      drawn up before the act that brings it on is settled, so that a cast for either would come too late; neither is
+      offered with a spell yet. Acceptance: a way shut for want of a skill is gone by with the spell cast for it, at one
+      press, saying who casts it and what it spends; an act that brings on a fight is offered so with the cast made
+      before the first blow | split from OR-11101, 24 December
+    Status: open (24 Dec)
+    How: SkillAsks reads go beside the rest, as SkillReading's uses do; the cast settled before the battle is drawn up
+      (Campaign.execute), not in settle
     When: M22-beta, Game

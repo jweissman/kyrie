@@ -1069,16 +1069,25 @@ Feature: Fights that cost
     Status: open (24 Dec)
     When: M22-beta, Game
 
-  @OR-11181 @P1 @requirement
+  @OR-11181 @P1
   Scenario: A barrier, temporary hit points and absorption are told apart
-    Wanted: "Defend should give you some clear positive bonus, or +5 to a very visible shield that absorbs damage … we
-      should carefully differentiate temp hp from barrier from absorb-like effects etc". Every one of them is a status's
-      tempHp today, spent in the order the statuses came. Acceptance: a barrier is put up by Defend, stands before the
-      rest, is seen on the card as its own bar and is gone when its holder's turn comes round; temporary hit points do
-      not add, the better holds; an absorption takes one kind of harm only; and the log names which took a blow | the
-      owner, 24 December (asks/2026-12-24-cards-realtime-combat.md, DR-402)
-    How: Defenses for what turns each blow, one pool type with a kind beside Effects' soak; design/fight-from-a-deck.md
-    Status: open (24 Dec)
+    Spec: test/small/pools.test.ts
+    In: what stands before anyone's hit points
+    Test: is spent a barrier first, then an absorption of that harm, then temporary hit points
+    Status: closed (24 Dec: Pools, a kind for each; temporary hit points do not add; Protection from Fire absorbs, and
+      Stoneskin takes ten off each blow; the bar on the card is OR-11149)
+
+  Scenario: A guard puts up a barrier, seen on its holder's row until their next turn, and what it takes is told
+    Spec: test/small/pools.test.ts
+    In: Defend
+    Test: stands on its holder's row until their next turn, and each blow it takes names it
+
+  @OR-11149 @P1 @requirement
+  Scenario: A barrier is seen on the card as its own bar
+    Wanted: "a very visible shield that absorbs damage": a fighter's barrier drawn as its own bar beside their hit
+      points, and their temporary hit points as another, from CombatantRow.barrier and .temporary | the owner, 24
+      December (asks/2026-12-24-cards-realtime-combat.md, DR-402); split from OR-11181
+    Status: open (24 Dec): the engine gives both numbers
     When: M22-beta, Game
 
   @OR-11182 @P1 @requirement
@@ -1087,9 +1096,15 @@ Feature: Fights that cost
       says the harm it will likely do to the foe it is aimed at, as a range and against that foe's own protections; and
       each foe's card shows the act it has declared, at whom, and when it falls | the owner, 24 December
       (asks/2026-12-24-cards-realtime-combat.md, DR-402)
-    How: BattleState.intents and Telegraph hold the foe's half already; the range from the act's dice through Defenses
-    Status: open (24 Dec)
+    How: the engine has the range (HarmAhead: targets' harm, the scenario below) and the foe's half already
+      (BattleState.intents, Telegraph; CombatantRow.intent); what is left is the page's
+    Status: open (24 Dec): each target's row carries its harm; the page does not draw it yet
     When: M22-beta, Game
+
+  Scenario: What an act will cost the foe it is aimed at is on its row, and is what it then costs
+    Spec: test/small/harm-ahead.test.ts
+    In: what an act will cost the foe it is aimed at
+    Test: is what it then costs, whoever strikes and whatever turns it, but a telling blow's more
 
   @OR-11183 @P2 @direction
   Scenario: A fight is played from a deck

@@ -214,7 +214,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // act for a room and the place beyond it, whoever stands there and by whichever ways (two had been two acts of the
   // same words, and the engine refused to draw the page: the reference loop).
   Action steal_by(actor: group, origin: place, thruroom: place, farside: place) "Steal through {thruroom} to {farside}" {
-    Description "One who moves quietly takes the company through in the dark, and on by the far way. Seen, there is a fight.".
+    Description "One who moves quietly takes the company through, and on by the far way. Seen, there is a fight.".
     Requires able(actor) and company(actor) and at(actor, origin) and capable(actor, stealth) and mobile(actor)
       and connects(?in, origin, thruroom) and passable(?in, actor) and equippedInto(actor, ?in, thruroom)
       and at(?b, thruroom) and able(?b) and temperament(?b, temper_savage) and not tolerates(?b, actor)
@@ -224,7 +224,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Resolve check(actor, stealth, thruroom) once.
     On success { Assert at(actor, farside). }
     On failure { Assert at(actor, thruroom). }
-    Result "One at a time, keeping to the dark, you go through {thruroom} and out by the far way. Nothing turns to look.".
+    Result "One at a time you go through {thruroom} and out by the far way. Nothing turns to look.".
     Otherwise "Halfway through {thruroom}, a foot finds loose stone, and what stands there turns toward the sound.".
   }
   // One that lies in wait gives itself away to a company next door, on a way it can see, before it springs: told once,
@@ -417,7 +417,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
       Assert deceived(hearers, actor).
     }
     On failure { Assert spokenTo(hearers, actor). Assert assails(hearers, actor). }
-    Result "You say you are after the same thing as {hearers}. You are taken at your word, for as long as you are here.".
+    Result "You say you are after the same thing as {hearers}, and are taken at your word.".
     Otherwise "You say you are after the same thing as {hearers}. The lie is seen through.".
   }
   Rule lie_found_out when deceived(?g, ?c) and not together(?g, ?c) and untilLight(clock) == 1 {
@@ -457,7 +457,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // and said it was paid (OR-1480). A proud one without a price is met by talk, a warning off or a fight.
   Action pay_tribute(actor: group, lord: group, site: place) "Pay {lord} the price named" before lord {
     Time 2 minutes.
-    Description "A proud creature names a price for letting you pass; paid, it keeps its word.".
+    Description "Paid, it keeps its word.".
     Requires warned(lord, actor) and able(lord)
       and temperament(lord, temper_proud) and tribute(lord) > 0 and quantity(actor, gold) >= tribute(lord).
     On success {
@@ -487,12 +487,27 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   // ask again at more of its moves (SchemaAsks; the reads census, 2,498 -> 2,502).
   Query goesIn(way: passage, site: place, whence: place) means connects(way, site, whence).
   Action draw_out(actor: group, lurker: group, whence: place, way: passage, site: place) "Draw out what is in {whence}, and wait for it here" {
-    Description "Make a noise at the way in, and step back to meet whatever comes, weapons out.".
+    Description "Make a noise at the way in, and meet whatever comes.".
     Requires able(actor) and company(actor) and at(actor, site) and drawable(lurker) and able(lurker) and not routed(lurker)
       and at(lurker, whence) and drawnFirst(lurker, whence) and connects(way, whence, site) and visibleTo(way, actor)
       and goesIn(way, site, whence) and passable(way, lurker).
     Time 5 minutes.
     On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
     Result "You make a noise at the way into {whence}, and step back to wait, weapons out. Something comes.".
+  }
+  // A field marshal at heart draws out more than those a place says will come: a band next door that would fight the
+  // company, savage or territorial (OR-11095). One that lies in wait does not stir, and one set to keep a post stays;
+  // and only one alone in its room, for whoever comes is one act of the same words (as drawnFirst).
+  Query anotherThere(g: group, p: place) means at(?o, p) and able(?o) and distinct(?o, g)
+    and (drawable(?o) or temperament(?o, ?t) and comesOut(?t)).
+  Relation comesOut(temperament). Initially Assert comesOut(temper_savage). Initially Assert comesOut(temper_territorial).
+  Action rouse(actor: group, lurker: group, whence: place, way: passage, site: place) "Rouse the band in {whence}" {
+    Requires able(actor) and company(actor) and at(actor, site) and companyHolds(actor, born_fieldmarshal)
+      and temperament(lurker, ?t) and comesOut(?t) and able(lurker) and not routed(lurker) and not tolerates(lurker, actor)
+      and at(lurker, whence) and not anotherThere(lurker, whence) and connects(way, whence, site)
+      and visibleTo(way, actor) and goesIn(way, site, whence) and passable(way, lurker).
+    Time 5 minutes.
+    On success { Assert at(lurker, site). Assert awaits(actor, lurker). }
+    Result "You make a noise, and wait. Something comes.".
   }
 }

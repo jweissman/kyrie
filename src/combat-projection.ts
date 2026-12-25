@@ -1,6 +1,7 @@
 import type { ItemCatalog } from './item-catalog';
 import { LevelDrain } from './rules/level-drain';
 import type { Creature } from './creature';
+import { Roles } from './ports/roles';
 import type { BattleState, EncounterParticipant, Fighter, Team } from './model';
 
 export class CombatProjection {
@@ -20,6 +21,7 @@ export class CombatProjection {
       ...(original?.likeness ? { likeness: original.likeness } : {}),
       ...(fighter.alignment ? { alignment: fighter.alignment } : {}),
       ...(original?.persona ? { persona: original.persona } : {}),
+      ...(original?.role ? { role: original.role } : {}),
       id: fighter.id, name: fighter.name, raceId: fighter.raceId,
       ...fighter.classId ? { classId: fighter.classId } : {},
       base: original ? structuredClone(original.base) : { abilities: [...fighter.abilities],
@@ -33,6 +35,7 @@ export class CombatProjection {
         ...(fighter.prepared
           ? { prepared: structuredClone(fighter.prepared), ready: structuredClone(fighter.ready ?? []) } : {}),
         learnedAbilities: fighter.abilities.filter(id => !CombatProjection.placed.includes(id)
+          && !Roles.grants(original?.role).includes(id)
           && !(original?.base.abilities ?? fighter.abilities).includes(id)
           && (fighter.taught?.includes(id) || (!(original && fighter.abilitySources?.[id]
             && !original.state.learnedAbilities.includes(id)) && !fighter.stock?.[id]))),
@@ -83,6 +86,7 @@ export class CombatProjection {
         ready: structuredClone(creature.state.ready ?? []) } : {}),
       gold: creature.state.gold, experience: creature.state.experience,
       abilities: [...new Set([...creature.base.abilities, ...creature.state.learnedAbilities,
+        ...team === 'fighters' ? Roles.grants(creature.role) : [],
         ...Object.keys(sources)])],
       ...(Object.keys(sources).length ? { abilitySources: sources } : {}),
       ...(Object.keys(stock).length ? { stock } : {}), ...CombatProjection.charges(catalog, creature, stock),

@@ -895,8 +895,12 @@ Feature: Incremental computation
       row's id again through the frame (PlayerView.resolve and ChoiceIds' positional fallback) kept only as an explicit
       compatibility adapter for the kept transcripts, which no new command reaches, held by a census of the clients
       that send a key without its act; and every client reading the Commanded it is given (PlaySession.command: its
-      result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder) |
-      asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct")
+      result, receipt and projection) in place of a frame of its own asked after (OR-8696's remainder). An act sent
+      with its row is that row's own and still on offer when it is done, or is refused and the page drawn again: today
+      any act on offer is taken whatever row it came with, and one no longer on offer falls through to the row's id,
+      which may be another act (CommandCoordinator.act; DR-408) |
+      asks/2026-12-19-architecture-reframe.md ("Sending the grounded act is correct");
+      asks/2026-12-24-arch-review-leverage.md
     Status: open (19 Dec; census the same day, in-process, every command's resolution counted: the golden walk's
       runner sends every act, 0 of 84 found through the frame; a player who follows the page's lead (HonestPlayer, a1,
       80 steps) sends the row's id, 174 of 180 and 120 of 122 found through the frame, twice a command. Resolved once
@@ -925,7 +929,10 @@ Feature: Incremental computation
       the words of a site still to be explored (deeper) read by AimStand from the world, AimContinuity's own readings
       of them deleted; the gold the same over the same walks (399 glances) and the barrow's and the site's specs. Left:
       the light, the way on through rooms been to (onward), what a way seeks (sought), which AimContinuity still reads
-      from the screen; AimAside's own topology; and the Stand read by the session and every client alike)
+      from the screen; AimAside's own topology; and the Stand read by the session and every client alike). The help at
+      hand is named with who and where alone (AimStand.help), and each reader works out the way to them again, which is
+      how s22 was told of Dharash with no row that goes there: the help is to carry its next act or journey, or what
+      bars it (asks/2026-12-24-arch-critique-marginal-cost.md)
     When: M22-beta, Instruments
 
   @OR-9140
@@ -1376,6 +1383,22 @@ Feature: Incremental computation
     How: what joins the world checked for what it adds alone; a country's composing done ahead of the
       crossing, a turn at a time, as its drawing is (OR-8500)
     When: M22-beta, after r5
+
+  @OR-11194 @P2 @requirement
+  Scenario: What a command did to the stories installed is read from the stories it touched
+    Wanted: After each act every installed situation's conditions and phases are tried in the world before and after it
+      (CommandLineage.of), so the cost of an act grows with the stories installed and not with what it did. The
+      review's trial with parts the engine has already (KeyedReads, LineReads) tried 5 conditions for 4,001 at a
+      thousand situations, the lineage the same. Acceptance: the lineage of every act of the golden walk and of four
+      led lives is the same, byte for byte, as the whole reading's; the conditions tried an act do not rise with
+      situations the act does not touch; what is kept for it is measured | the review of 24 December
+      (asks/2026-12-24-arch-critique-marginal-cost.md)
+    Status: open (24 Dec)
+    How: what the final world's changes touch, what the act serves by name, and what is newly installed or cannot be
+      keyed, in the order declared; the whole reading kept beside it as the oracle. With it the reads that ask a whole
+      relation a question about one row: ProcessActs.held, WayBars.opening, Troubles.broughtUp, each only as far as
+      the reads census shows it asked
+    When: M22-beta, Instruments
 
   @OR-10802 @P2 @requirement
   Scenario: A journey's leg takes five milliseconds at the median

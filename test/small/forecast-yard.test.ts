@@ -9,12 +9,13 @@ import { ForecastCalibration, type Position } from '../../src/autoplay/forecast-
 // under "you would likely beat Captain Morrow": careful-reader-v3-6, P50-P76, and careful-reader-v3-7, P57-P88). Two
 // companies meet it: Gytha's (ToldWalk.gytha: a longsword, Aled whole) and Sibyl's, the seventh run's (a shortbow,
 // Aled at twelve of fifteen after the rats), each fallen on by Morrow where its words to him fail
-// (test/fixtures/forecast/talirawe-{ranger,sibyl}-yard.json). The game's own tactics win it about eight fights in ten;
-// plain blows, as a player who presses Attack plays it, six. The calibration's plain play had asked for an "attack" no
-// fight offers and played the game's tactics instead, so both read alike, and the reckoning played only the tactics:
-// Sibyl's yard was "likely". Its fights are played both ways by turns now (PlainBlows), and its words are true of
-// either way to play it, and of both together. Two hundred fights each: of sixty the plain play's draw had swung from
-// 45 to 63 in a hundred, where three hundred say 55 to 57.
+// (test/fixtures/forecast/talirawe-{ranger,sibyl}-yard.json, Morrow as he is made now). The game's own tactics win it
+// about nine fights in ten, and plain blows, as a player who presses Attack plays it, between eight and nine; eight and
+// seven until his toughness was three hit points and no armour (OR-11016), and "it could go against you" with them. The
+// calibration's plain play had asked for an "attack" no fight offers and played the game's tactics instead, so both
+// read alike, and the reckoning played only the tactics: Sibyl's yard was "likely". Its fights are played both ways by
+// turns now (PlainBlows), and its words are true of either way to play it, and of both together. Two hundred fights
+// each: of sixty the plain play's draw had swung from 45 to 63 in a hundred, where three hundred say 55 to 57.
 type Kept = Omit<Position, 'catalog' | 'reckoning'>;
 class Yard {
   static of(file: string): Position {
@@ -27,10 +28,10 @@ class Yard {
 }
 describe('Morrow\'s yard bout, held to the fights it forecasts', () => {
   const yards = [Yard.of('talirawe-ranger-yard.json'), Yard.of('talirawe-sibyl-yard.json')];
-  it('counts the whole company, and says the bout could go against it', () => {
+  it('counts the whole company, and says it would likely win, and that someone could fall', () => {
     for (const yard of yards) {
       expect(yard.encounter.participants.filter(x => x.team === 'fighters').length).toBe(3);
-      expect(yard.reckoning.text).toMatch(/could beat Captain Morrow, but it could go against you/);
+      expect(yard.reckoning.text).toMatch(/would likely beat Captain Morrow, but someone could fall/);
     }
   });
   // Each company and each way to play it by itself, two hundred fights to each: all six in one had come within a few

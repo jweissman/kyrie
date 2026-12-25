@@ -43,9 +43,9 @@ describe('an aim across the hex with no map carried', () => {
 // Before, the foot said "Nothing here bears on your aim now" and the gold wandered the fells. What keeps the tower
 // is far beyond a lone commoner: that is said before the journey is led, what the town has to do leads first, and
 // within, the way up to it is not led (OR-10761; it had been, to the ring-room).
-// In at move 176 of 200 (28 December, OR-8560), where main's was 87 of 120: what is nearer leads, and the woods above
-// the town have finds in them now; and a hundred of those moves are between the store and the stones, two aims held
-// leading to each other (OR-10869, open: fixed, the bound comes down).
+// In at move 136 of 160 (24 December): what is nearer leads, and the woods above the town have finds in them now
+// (OR-8560). A hundred of 176 had been between the store and the stones, two aims held leading to each other; a journey
+// for an aim only held is led once now until something happens (OR-10869), and the bound came down from 200.
 // The life it was found on, begun in the oubliette for the dead man's map, with the coin and the company it comes out
 // with: one begun on the road alone has neither, and is led to earn them first (OR-10869, where that goes round).
 describe('an aim at a tower whose way in wants what the company has not got', () => {

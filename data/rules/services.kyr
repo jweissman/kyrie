@@ -37,7 +37,7 @@ Module world_services "Lodging, goods and camping" {
     Time untilMorning(clock). Resolve recover(actor). Meanwhile asleep(actor).
     On success { Retract hungry(actor). Increase nextMeal(actor) by 144.
       Set lastSlept(actor) to watch(clock) + untilMorning(clock) + 36. Retract weary(actor). }
-    Result "You sleep in your own bed, your own things about you, and wake rested as you have not been since the road.".
+    Result "You sleep in your own bed, and wake rested as you have not been since the road.".
   }
   // Work at an inn: an evening's fetching and carrying for whoever keeps it, for the night's bed and supper on the house;
   // and for one who can hold a room (a bard, or anyone with a tongue for it), a song for the supper, and what the room
@@ -54,7 +54,7 @@ Module world_services "Lodging, goods and camping" {
       and serviceOf(service, lodging) and fee(service) > 0 and not genteel(actor) and not companyHolds(actor, good_for_it).
     Time 18.
     On success { Assert onTheHouse(host, actor). }
-    Result "You fetch water, carry kegs up from the cellar and scrub the long table, and {host} says the bed and supper are yours tonight.".
+    Result "You fetch water, carry up kegs and scrub the long table, and {host} gives you bed and supper.".
   }
   // One whose word is good has a bed on it, in place of working for one (Good for It: OR-11094), and owes the house for
   // the night until it is settled there; a house still owed gives no second. That it is owed is a fact beside how much,
@@ -88,7 +88,7 @@ Module world_services "Lodging, goods and camping" {
     Resolve check(actor, performance, dc_fair).
     On success { Set singsAgain(actor) to watch(clock) + 72. Increase quantity(actor, gold) by 5. }
     On failure { Set singsAgain(actor) to watch(clock) + 72. Increase quantity(actor, gold) by 1. }
-    Result "The room goes quiet to listen, and then sings along. By the end there are coins on the table, five of them yours.".
+    Result "The room goes quiet, and then sings along. Five of the coins on the table are yours.".
     Otherwise "You sing, and the room talks over you. Someone throws a coin, out of pity.".
   }
   Action take_healing(actor: group, healer: group, service: service, site: place) "Ask {healer} for {service}, {fee(service)} coin" {
@@ -109,7 +109,7 @@ Module world_services "Lodging, goods and camping" {
       and memberOf(lost, actor) and fallen(lost) and quantity(actor, gold) >= fee(service).
     Time untilMorning(clock). Resolve raise(lost).
     On success { Decrease quantity(actor, gold) by fee(service). Increase quantity(healer, gold) by fee(service). }
-    Result "{healer} keeps the vigil over {lost} through the long hours, and at the end of them {lost} draws a breath, and then another.".
+    Result "{healer} keeps the vigil through the long hours, and at the end of them {lost} draws a breath.".
   }
   // One the dead have drained of levels (a wraith's touch, a vampire's) has them back by a priest's restoration at the
   // shrine: an hour's prayer, for a price; nothing else gives them back.
@@ -199,6 +199,6 @@ Module world_services "Lodging, goods and camping" {
     Requires able(actor) and at(actor, site) and not indoors(site) and not settled(site) and not hungry(actor).
     Time untilMorning(clock). Resolve rough(actor). Interrupted when threatened(actor). Meanwhile asleep(actor).
     On success { Set lastSlept(actor) to watch(clock). Retract weary(actor). }
-    Result "You find what shelter there is, and sleep as well as you can, with one ear open.".
+    Result "You find what shelter there is, and sleep with one ear open.".
   }
 }

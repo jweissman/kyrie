@@ -34,6 +34,36 @@ Feature: Aims and the gold thread
     In: the way out of a site walked through
     Test: gives way at the fallen stones to the way on toward the working unseen below the stair
 
+  Scenario: From a site with only its ways on to the unseen left, the way out leads to whoever would go along (OR-10869)
+    Spec: test/small/gold-out-to-help.test.ts
+    In: the way out to whoever would go along
+    Test: leads from a site before its ways on to the unseen
+
+  Scenario: Help wanted, an hour's work the light will not last through is led after the way out to it (OR-8125)
+    Spec: test/small/gold-out-to-help.test.ts
+    In: the way out to whoever would go along
+    Test: leads before a long work the light will not last through
+
+  Scenario: One of the company down and the way to a healer past a band, nothing further in is led (OR-8125)
+    Spec: test/small/care-past-a-keeper.test.ts
+    In: one of the company down, the way to a healer past a band
+    Test: is led no further in, only back
+
+  Scenario: A snare is not seen to with a band by that would fall on whoever stays (OR-8125)
+    Spec: test/small/snare-beset.test.ts
+    In: a snare on the way on
+    Test: is left be with a band there that would fall on whoever stays: the way back leads
+
+  Scenario: A company is led out past a band it would likely beat before any way further in, one alone is not (OR-8125, DR-397)
+    Spec: test/small/company-past-a-band.test.ts
+    In: the aim's way out by a band met there
+    Test: leads a company that would likely win, though one of them could fall, before the way further in
+
+  Scenario: A journey for an aim only held is led once from anywhere until something has happened (OR-10869)
+    Spec: test/small/journey-led-round.test.ts
+    In: a journey led
+    Test: is led once from anywhere for an aim only held, with nothing done since
+
   Scenario: A tower whose way in wants climbing or a rope says the need at its foot and leads to whoever sells it, then in and up (OR-8980)
     Spec: test/small/tower-foot-means.test.ts
     In: a tower whose way in wants climbing or a rope
@@ -510,10 +540,6 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-help.pin.test.ts
     Test: marks Look by what it opens, not by the gold row the four already draw
 
-  Scenario: says the way the aim goes on by, and nothing where none of the ways from here is it
-    Spec: test/features/world/gold-to-help.pin.test.ts
-    Test: says the way the aim goes on by, and nothing where none of the ways from here is it
-
   @OR-11150 @P1 @defect
   Scenario: With nothing to see by, the gold goes out toward a light, and no row leads back into the dark
     Spec: test/small/dark-ahead.test.ts
@@ -614,3 +640,110 @@ Feature: Aims and the gold thread
     Test: links "your aim" in the telling to the aside, at the aim
     Sources: OR-11131 (the owner's play, 28 December: "maybe … it could deep-link the text 'your aim' into the aside")
     Status: closed (28 Dec)
+
+  Scenario: The gold over walked ground is one walk about the town as far as it goes, by the name of where it goes, and then the next way on
+    Spec: test/small/gold-strides.test.ts
+    In: the gold over walked ground
+    Test: is one walk about the town as far as it goes, by the name of where it goes, and then the next way on
+
+  Scenario: The gold goes no further than the company has been
+    Spec: test/small/gold-strides.test.ts
+    In: the gold over walked ground
+    Test: goes no further than the company has been
+
+  Scenario: The gold goes a step at a time where a band has come on to the way since, that the company knows nothing of
+    Spec: test/small/gold-strides.test.ts
+    In: the gold over walked ground
+    Test: goes a step at a time where a band has come on to the way since, that the company knows nothing of
+
+  Scenario: An aim that has come to a stop is not led back to where it stopped, and says so
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is not led back to where it stopped, and says so
+
+  Scenario: An aim that has come to a stop is led again once something but walking has been done
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is led again once something but walking has been done
+
+  Scenario: An aim that has come to a stop is led back to less soon each time it comes to the same stop there
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is led back to less soon each time it comes to the same stop there
+
+  Scenario: An aim that has come to a stop is not led back to after another aim was taken up there
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is not led back to after another aim was taken up there
+
+  Scenario: Where the aim stopped is not led back to for a place in it that no known way comes to, by a walk or a journey
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is not led back to for a place in it that no known way comes to, by a walk or a journey
+
+  Scenario: An aim to hand a thing over leads to where the thing is said to lie, and back with it in hand
+    Spec: test/small/gold-fetched.test.ts
+    In: an aim toward someone who is to be handed a thing
+    Test: leads to where the thing is said to lie, and back with it in hand
+
+  Scenario: An aim to hand a thing over leads to whoever it is toward where nothing told says where the thing lies
+    Spec: test/small/gold-fetched.test.ts
+    In: an aim toward someone who is to be handed a thing
+    Test: leads to whoever it is toward where nothing told says where it lies
+
+  Scenario: Someone to be taken home is led to be asked along first, and then home, never told to go their own way
+    Spec: test/small/gold-escort.test.ts
+    In: someone to be taken home
+    Test: is led to be asked along first, and then home, never told to go their own way
+
+  Scenario: With no aim, out in the country, the page leads on to what has not been seen, and then toward the town
+    Spec: test/small/gold-homeward.test.ts
+    In: with no aim, out in the country
+    Test: leads on to what has not been seen, and then toward the town
+
+  Scenario: An aim that waits, waits a road away too: the page leads home, never back to its door
+    Spec: test/small/gold-homeward.test.ts
+    In: an aim that waits
+    Test: waits a road away too: the page leads home, never back to its door
+
+  Scenario: The gold leads on to the rest of the site before a way in among what could end the company
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads on to the rest of the site before a way in among what could end the company
+
+  Scenario: The gold leads on toward no room beyond the company where the one other way on is at a risk, and says so
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads on toward no room beyond the company where the one other way on is at a risk, and says so
+
+  Scenario: The gold leads out of the room the aim names toward the rest of the site once, not back to it and out again
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads out of the room the aim names toward the rest of the site once, not back to it and out again
+
+  Scenario: The gold leads out of a dead end the aim names, and back into it, no second time
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads out of a dead end the aim names, and back into it, no second time
+
+  Scenario: The gold leads to what bars the way to the rest of the site, and to nothing else in its room
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads to what bars the way to the rest of the site, and to nothing else in its room
+
+  Scenario: The gold leads to a bed first for a friend one blow from falling, and names them
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the gold at low health, the way on into somewhere not yet been
+    Test: leads to a bed first for a friend one blow from falling, and names them; not for one with a wound
+
+  @OR-11156 @P2 @requirement
+  Scenario: Someone who would go along is asked before a site known to be more than one alone can take
+    Wanted: One alone is led in past whoever stands at a site's door and would go along, and finds out inside that they need them. Asked always, before any site not yet walked, it cost more lives than it helped: s4's hero mage went in with one friend and fell at 57, where alone and with care they reach Wrayford; the mage's first hour fell at 25 to the bone hounds with Hob along. Wanted: the asking comes first where the site is known, from what has been heard or seen of it, to be more than one alone can take, and the page says from what
+    Status: open (24 Dec): tried as a rule and taken out (rounds-1228); acceptance: s4's and s0's lives all still enter an adventure, and the first-hour lives still stand
+    When: M22-beta, Game
+
+  @OR-11157 @P2 @requirement
+  Scenario: Below, the only way out held by what is beyond the company, the gold does not go round
+    Wanted: The aim is home, the one way out held by a band the company cannot take, and the page leads from room to room and back between things to look at (s4's hero mage, three in the company: the stope, the shaft head and the ore pass, 12 of 40 moves, each led toward the smith at Lakeland and back from the goblins at the drift). A stop that stands as long as its keeper does was tried: 40 moves back of 120 in place of 42, and Wrayford reached 13 acts later. Wanted: once what is here has been done, the page leads to what would change it, a rest, another way out, or the held way itself with its odds said
+    Status: open (24 Dec): acceptance: of 120 moves of that life, no room led to a third time with nothing new in it
+    When: M22-beta, Game

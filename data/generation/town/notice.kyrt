@@ -482,7 +482,7 @@
     On discuss { Assert knows(actor, {t}_op_story2). }
   }
   Topic {t}_op_tell3 with {vet} "Ask {{vet}} about the children's father" when travelsWith({vet}, actor) once {
-    Says "'He went into {beyond} for a sound he heard,' says {vetname}. 'I waited two days at its mouth.'".
+    Says "'He went into {{beyond}} for a sound he heard,' says {vetname}. 'I waited two days at its mouth.'".
     On discuss { Assert knows(actor, {t}_op_story3). }
   }
   Action {t}_op_quest(actor: group, member: member, site: place) "Light the lamp in the niche with {vetname}" {

@@ -1861,7 +1861,10 @@
       {
        "id": "trader-stock",
        "title": "Traders with real stock, means, tastes and ways to restock",
-       "feature": "trade"
+       "feature": "trade",
+       "pins": [
+        "World › A deal, to the sale"
+       ]
       },
       {
        "id": "trade-routes",

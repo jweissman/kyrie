@@ -46,9 +46,10 @@ describe('Character › Each calling\'s first hour', () => {
   // Sixty moves since OR-10361's keyed draw: the warrior's hour walks as the monk's had (above the monk), selling the
   // barrow's first finds in town at forty with no fight yet. At sixty he had met the back-stone's beetles; since 28
   // December (OR-8125) he goes into the Lull on the town's word, where nobody fights him, by the seventieth move, two
-  // friends found and a fight won first (DR-397). How he fights is held in the fragment beside this one.
+  // friends found and a fight won first (DR-397). How he fights is held in the fragment beside this one. Twenty moves
+  // more since 24 December: two aims are followed and an old ride walked before it, and he is there by the eightieth.
   it('as a warrior: down under the stones, and out on the town\'s word', async () => {
-    const h = await made('warrior', 75);
+    const h = await made('warrior', 95);
     begun(h);
     expect(h.places.some(p => /^p(?!arty)\w+__/.test(p)), h.log.join('\n')).toBe(true);
   }, 60000);
@@ -74,12 +75,15 @@ describe('Character › Each calling\'s first hour', () => {
   // town and had met no fight yet, at sixty it meets the robbers' camp and the back-stone's beetles.
   // Fifty since OR-10361's keyed draw: s0 redrawn, she fights in the halls by then, and at sixty the walk is past the
   // barrow's first rooms and three levels down, where two bands come along the passage to one fight (OR-10377).
-  it('as a monk: down under the stones, in flurries and kicks', async () => {
-    const h = await made('monk', 50, true);
-    begun(h);
-    expect(unled(h)).toEqual([]);
-    expect(['flurry_of_blows', 'roundhouse'].some(a => h.used.has(a))).toBe(true);
-  }, 60000);
+  // Four countries, as the thief's and the ranger's (24 December, OR-11018: a foe's blow lands as often as the SRD
+  // says): on s0 the back-stone's beetles put her down with one friend beside her, and she stands on the other three.
+  it('as a monk: down under the stones, in flurries and kicks, three of four standing', async () => {
+    const lives = await walked('monk', 50, true);
+    for (const [, h] of lives) { found(h); }
+    expect(lives.flatMap(([seed, h]) => unled(h).map(l => `${seed}: ${l}`))).toEqual([]);
+    expect(lives.filter(([, h]) => ['flurry_of_blows', 'roundhouse'].some(x => h.used.has(x))).length).toBe(lives.length);
+    expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
+  }, 240000);
   // The ranger, offered since the owner's six figures (29 November), as far as the thief.
   it('as a ranger: down under the stones, three of four standing', async () => {
     const lives = await walked('ranger', 40);

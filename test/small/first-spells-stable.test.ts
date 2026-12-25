@@ -14,8 +14,8 @@ import type { Trait } from '../../src/rules/catalog-schema';
 // creation shows and sets out with (FirstSpells.picks, ranked by what the hand so far lacks, then by each spell's own
 // hash: where the new spell is picked, the hand lacks otherwise, and the later levels' picks may follow from that, by
 // design; its first level is then the old with the new spell in place of one). The spell added
-// is a first-level divination of no catalog's, what Comprehend Languages does under another name, so that its kind
-// is read as any other's.
+// is a first-level divination of no catalog's, what Detect Secret Doors does under another name, so that its kind
+// is read as any other's (what Comprehend Languages lends a mage has already, and no mage is given it: OR-11120).
 const added = 'synthetic_scrying';
 const original = Creation.spellbook.bind(Creation);
 const ways = Object.keys(Canon.traits).filter(id => Canon.traits[id]?.spellAccess?.tradition === 'arcane');
@@ -43,7 +43,7 @@ const picked = (before: string[], after: string[], spell: string) => after.inclu
 
 describe('a spell added changes a mage\'s first spells only where it is chosen', () => {
   let spy: { mockRestore(): void } | undefined;
-  const like = Content.abilities.find(a => a.id === 'comprehend_languages')!;
+  const like = Content.abilities.find(a => a.id === 'detect_secret_doors')!;
   Content.abilities.push({ ...like, id: added });
   afterAll(() => { Content.abilities.splice(Content.abilities.findIndex(a => a.id === added), 1); });
   afterEach(() => { spy?.mockRestore(); spy = undefined; });
@@ -64,11 +64,11 @@ describe('a spell added changes a mage\'s first spells only where it is chosen',
     expect(ways.filter((w, i) => !picked(before[i]!, after[i]!, added))).toEqual([]);
     expect(after.filter(p => p.includes(added)).length).toBeGreaterThan(0);
   });
-  it('holds them for Comprehend Languages itself: without it, a diviner knows what she knew, but the one in its place', () => {
+  it('holds them for Detect Secret Doors itself: without it, a diviner knows what she knew, but the one in its place', () => {
     const before = keys.map(k => drawn('diviner', k)), was = picks('diviner');
-    spy = without('comprehend_languages');
+    spy = without('detect_secret_doors');
     const after = keys.map(k => drawn('diviner', k));
-    expect(keys.filter((_, i) => !onlyWhereChosen(after[i]!, before[i]!, 'comprehend_languages'))).toEqual([]);
-    expect(picked(picks('diviner'), was, 'comprehend_languages')).toBe(true);
+    expect(keys.filter((_, i) => !onlyWhereChosen(after[i]!, before[i]!, 'detect_secret_doors'))).toEqual([]);
+    expect(picked(picks('diviner'), was, 'detect_secret_doors')).toBe(true);
   });
 });

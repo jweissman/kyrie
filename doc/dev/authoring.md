@@ -138,6 +138,17 @@ in a Passage's own words: `Entity sheer: law "the hanging links" needing rope.`,
 
 Name a place as what it is ("the taproom", "the crypt"): its painting is chosen from those words (§9).
 
+**What an act asks.** An act that asks a skill (`Change pick "Pick the lock" from locked to open needing lockwork.`, or
+`Requires capable(actor, lore)`) is offered to a company that has it, and stands shut, saying what it wants, to one that
+has not. Write nothing for a spell: where one of the company has ready a spell that answers it, the act stands live with
+the cast beside it, and one press does both (OR-11101, `src/campaign/spell-answers.ts`). What a spell answers is read
+from its effects: a condition that grants the skill, or a verb it tries that needs it (`needs(opening, lockwork)` in
+data/rules/probing.kyr). A lock a spell opened is told by the state it is left in, not by the act's `Result`, which
+tells of a hand at it: so say what was found in the state's words.
+Someone hurt whom the company may tend says so, `Initially Assert suits(brother, treating).`, taken back once they are
+tended: any cure then answers the act that changes them, and its `Result` is told. A catch made not to look like one asks
+`capable(actor, lockwork) or capable(actor, catches)`, which Detect Secret Doors answers (OR-11120).
+
 **Persons, things and facts.**
 
 ```kyr

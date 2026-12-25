@@ -26,7 +26,7 @@ export class EngineHero {
     const race = Content.race(ItemCatalog.canon, c.raceId)?.name ?? c.raceId;
     const calling = Content.classes[c.classId ?? '']?.name ?? c.classId ?? '';
     const trade = CharacterFacts.given.backgrounds()[c.backgroundId ?? ''], name = member.name ?? c.name;
-    const persona = c.persona && PersonaStory.of(name, member.pronouns, Persona.unpack(c.persona));
+    const persona = c.persona && PersonaStory.of(name, member.pronouns, Persona.unpack(c.persona), c.role);
     return Heroes.of({ name, line: `${race} ${calling}`.trim().toLowerCase(), level: c.base.level,
       hp: c.state.hp, maxHp: c.base.maxHp, ...face ? { face } : {},
       ...trade ? { background: BackgroundCatalog.called(trade, member.pronouns) } : {} },

@@ -78,14 +78,21 @@ export class Fighting {
     const missile = attacker.weapon.missile === true;
     const fixed = attacker.weapon.attackBonus;
     return (fixed === undefined ? attacker.fixedToHit ?? this.statMod(missile ? attacker.dexterity : attacker.strength)
-      : this.thac0(attacker.level) - 21 + fixed)
+      : this.thac0(attacker.level) - 20 + fixed)
       + (attacker.modifiers.toHit ?? 0);
+  }
+  // What the die must reach. A block's to-hit is worked out against a person's armour class, 20 less the SRD's; a
+  // beast's or monster's own is written 21 less it (FixedStatBlock), so a block's blow at a block needs one more.
+  private static need(attacker: Combatant, defender: Combatant): number {
+    const block = attacker.weapon.attackBonus !== undefined || attacker.fixedToHit !== undefined;
+    return this.thac0(attacker.level) - this.armorClass(defender) - this.toHit(attacker)
+      + (block && defender.fixedToHit !== undefined ? 1 : 0);
   }
   // A hit at one concealed is thrown for again (percent: d100), and misses at or under the concealment's chance.
   static attack(attacker: Combatant, defender: Combatant, roll: () => number, percent?: () => number): AttackRoll {
     const toHit = this.toHit(attacker);
     const armorClass = this.armorClass(defender);
-    const need = this.thac0(attacker.level) - armorClass - toHit;
+    const need = this.need(attacker, defender);
     const natural = this.natural(roll, attacker.modifiers);
     const die = Math.max(1, natural + (attacker.modifiers.allRolls ?? 0));
     const success = this.lands(natural, die, need, attacker.weapon.attackBonus !== undefined);
@@ -112,8 +119,7 @@ export class Fighting {
   // The chance an attack lands, before the die is thrown: the d20 (with allRolls) at or above the need and not a 1,
   // and then not evaded. What the company sees on a blow it could strike.
   static chance(attacker: Combatant, defender: Combatant): number {
-    const toHit = this.toHit(attacker);
-    const need = this.thac0(attacker.level) - this.armorClass(defender) - toHit;
+    const need = this.need(attacker, defender);
     const evasion = defender.modifiers.evasion ?? 0;
     let hits = 0, evades = 0;
     for (let r = 1; r <= 20; r++) {
@@ -170,6 +176,10 @@ export class Fighting {
     const melee = missile ? 0 : Math.max(0, meleeBonus);
     const amount = rolled + bonus + stat + melee;
     return { amount: attacker.weapon.damageBonus === undefined ? amount : Math.max(1, amount), critical: bonus };
+  }
+  // What a blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
+  static tags(weapon: WeaponProfile): string[] {
+    return [...weapon.tags ?? [], weapon.natural ? 'natural' : 'manufactured'];
   }
   // Commands.handleHit after the attack: the attacker's bonusDamage (not against itself), then the defender's
   // defenses in their order (see Defenses: immunity, resistance as a fraction, a flat resistance, the best reduction

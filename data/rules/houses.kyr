@@ -40,7 +40,7 @@ Module world_houses "A house of the company's own" {
         Assert roomIs(raised, newroom). Assert roomOf(raised, homeheld). Assert builtOn(raised, standing_room).
       }
     }
-    Result "You carry stone and hold the ends of beams until your hands are raw, and the {newroom} is done.".
+    Result "You carry stone and hold beams until your hands are raw, and the {newroom} is done.".
   }
   // What a room of the house has ready each week, by its kind, found on going into it: a thing, or stores to carry.
   Relation roomKeeps(homeroom, itemkind). Relation roomStores(homeroom, good). Measure roomReady(place).

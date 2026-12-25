@@ -155,7 +155,6 @@
 .ah-pane .act:has(> .prism-bar) { position: relative; }
 .ah-pane .act > .prism-bar { position: absolute; left: -1px;
   top: -1px; bottom: -1px; width: 3px; background: var(--prism); border-radius: 2px 0 0 2px; }
-.to-trade { margin: 14px 0 0; }
 .trading .label { margin: 14px 0 8px; color: var(--accent); display: flex; justify-content: space-between; gap: 12px; }
 .trading .label:first-child { margin-top: 0; }
 .trading .label .purse { color: var(--dim); }
@@ -187,6 +186,10 @@
 /* The numbers a fold holds, beside its word (see TalkStage.span). */
 .more-talk > summary .fold-keys { margin-left: 10px; font: var(--t-key); letter-spacing: 0; color: var(--dim); }
 
+/* On a phone a sale says what it fetches: what cannot be undone is said at its second press (Armed), and had stood in
+   the price's place. */
+@media (max-width: 600px) { .talk .trade-list .grave::after { content: none; } }
+
 /* A long counter (the one narrow exception to the four: the owner, 17 November): its rows a list that scrolls in the
    menu's place, four and half the next in view, so it is seen that there is more, never paged. */
 .talk .trading .trade-list.scrolls { max-height: calc(var(--choice-h) * 4 + var(--choice-h) / 2); overflow-y: auto;
@@ -212,7 +215,6 @@
    words stay the ink of every reply (the owner, 24 November, OR-187: the aim's gold had been the words' colour, and
    blue nowhere). A reply marked for nothing in particular stays bare, as the page's prose. */
 :root .talk .replies .choice-row.choice-row > .row-mark { display: none; }
-:root .talk .replies li.marked > .choice-row.choice-row { padding-left: 18px; }
 :root .talk .replies li.marked > .choice-row.choice-row > .row-mark { display: block; left: 2px; top: 10px; bottom: 10px; }
 .talk .replies .row-label { font: 400 18px/1.45 var(--told); color: var(--ivory); }
 .talk .replies .choice-row:hover .row-label, .talk .replies .choice-row:focus-visible .row-label { color: var(--accent); }

@@ -1,25 +1,30 @@
 import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
+import { Deals } from '../presentation/deals';
+import { Knowing } from '../presentation/knowing';
 import { TalkFocus } from '../presentation/talk-focus';
 import type { Ware } from './wares';
 import type { Screen } from '../presentation/screen-types';
 
 // Whether trading with someone is worth leading with (the owner's play, 30 November: "Trade is promoted when nothing
 // useful can be traded … promote one-shots (rope, rations, lanterns) instead, and only when they are useful"). Trade
-// leads when the company has found something to sell them (a thing recovered, a valuable to show); otherwise it waits
-// a page down. What the company is without and will use up going below (a light, rations), that it can pay for here,
-// is offered by itself in Trade's place, one row: the purchase, not the counter. (A rope is wanted only where a way
-// asks for one, which the way says: not guessed here.) Read from the world the company is
-// in; with no campaign to read (a client's own fixture), Trade leads as before.
+// leads when the company has found something to sell them (a thing recovered, a deal to be made: Deals, a valuable to
+// show); otherwise it is the last of what can be said, a page down where there is no room. What the company is without
+// and will use up going below (a light, rations), that it can pay for here, is offered by itself in Trade's place, one
+// row: the purchase, not the counter. (A rope is wanted only where a way asks for one, which the way says: not guessed
+// here.) Read from the world the company is in; with no campaign to read (a client's own fixture), Trade leads as it
+// did.
 export class TradeUse {
   static readonly needs = ['light', 'rations'] as const;
+  private static readonly appraising: readonly string[] = ['appraise', 'appraise_beyond'];
   static of(campaign: CampaignView | undefined, wares: readonly Ware[], sales: readonly Choice[]):
     { useful: boolean; wanted: Choice[] } {
     if (!campaign) { return { useful: true, wanted: [] }; }
     const world = campaign.world, actor = campaign.playerActor ?? 'party';
     const recovered = world.relates('recovered') ? new Set(world.related('recovered').map(r => r.args[0]!)) : new Set();
-    const useful = sales.some(s => /^(sell_valuable|appraise)/.test(s.does ?? '')
+    const worn = Knowing.worn.bind(Knowing, campaign);
+    const useful = sales.some(s => this.appraising.includes(s.does ?? '') || Deals.is(worn, s.does, s.binds?.ware)
       || (s.targets ?? []).some(t => recovered.has(t)));
     const members = new Set(world.relates('memberOf') ? world.relatedTo('memberOf', actor).map(r => r.args[0]!) : []);
     const kinds = new Set((world.relates('ownedItem') ? world.related('ownedItem') : [])

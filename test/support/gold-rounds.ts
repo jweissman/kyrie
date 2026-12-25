@@ -82,7 +82,7 @@ export class GoldRounds {
     let stopped: string | undefined;
     const breaches: string[] = [], frontiers: (string | undefined)[] = [];
     const contract = new ToldContract(), told: Rounds['told'] = [];
-    let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false;
+    let was: ReturnType<typeof GoldBreach.led> | undefined, risked = false, tired = false;
     // Each question its fights ask held to what is told of their turns too (OR-10871, OR-10872).
     h.glanced.fights = TurnContract.held(c, PlaySession.auto, said => {
       if (told.at(-1)?.said !== said) { told.push({ move: places.length - 1, kind: 'untold', said }); }
@@ -101,7 +101,9 @@ export class GoldRounds {
       const denied = was && GoldBreach.denied(c, was, h.glanced.glance);
       breaches.push(...[broke, denied].flatMap(b => b ? [`move ${n} at ${places.at(-1)}: ${b}`] : []));
       for (const way of WaysShown.lost(h.glanced)) { lost.add(`${places.at(-1)}: ${way}`); }
-      const back = this.turned(h.glanced.glance, was, { places, marks });
+      const weary = !!h.glanced.glance.need?.includes('Weary');
+      const back = weary && !tired ? undefined : this.turned(h.glanced.glance, was, { places, marks });
+      tired = weary;
       turned.push(...back ? [`move ${n}: ${back}`] : []);
       was = GoldBreach.led(c, h.glanced.glance);
       try {
@@ -141,7 +143,7 @@ export class GoldRounds {
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
   // for up to sixty moves (forty, before there was a day's exploring by the town), until the map is had and a journey
   // set out on (see test/gold-rounds-b). Or, till 'in', for
-  // up to two hundred, until the company stands within the work (its _floor, whatever its way in wants,
+  // up to a hundred and sixty, until the company stands within the work (its _floor, whatever its way in wants,
   // OR-8980); within: the move it came there, or -1; far: whether what keeps it was said before (OR-10761).
   static async mapless(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: number; set: boolean;
     within: number; far: boolean; breaches: string[]; log: string[] }> {
@@ -164,7 +166,7 @@ export class GoldRounds {
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
     let mapped = -1, set = false, within = -1;
-    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 200 : 60;
+    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 60;
     for (let n = 0; n < most && c.running && !(till === 'in' ? within >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);
@@ -185,7 +187,9 @@ export class GoldRounds {
     return !!wait;
   }
   // Gone in by the gold, and led straight out again by it with nothing done between (OR-10863; impatient-presser-v3-4,
-  // P78 and P79: the hall's gold to the long haulage, the long haulage's back to the hall).
+  // P78 and P79: the hall's gold to the long haulage, the long haulage's back to the hall). Not where the company grew
+  // weary on the way, and the bed is where it set out from: a need come on since is a reason of its own (tazegoze's
+  // cleric, the green a watch from the shrine).
   private static turned(g: Glance, was: { gold?: string; at: string } | undefined,
     { places, marks }: { places: string[]; marks: number[] }): string | undefined {
     const gold = g.acts.find(a => a.continues), here = places.at(-1)!;

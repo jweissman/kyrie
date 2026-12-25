@@ -1664,6 +1664,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-9649 | The gold on the deployed page stops silent at the wood's top… | closed (24 Dec, defects21-1224): test/small/gold-unfollowed-said | P2 | rows |
 | OR-9661 | No instrument sees a request that never comes back: nothing records a… | closed (23 Dec, hang-1223): test/engine-watchdog | P1 | startup |
 | OR-9662 | The save codec spread 32,768 bytes as one call's arguments at every… | closed (23 Dec, hang-1223): test/save-codec-stack | P1 | startup |
+| OR-9745 | A trader asks buying or selling before the wares | closed (24 Dec, instruments-1224): test/features/world/a-deal-to-the-sale.pin | P2 | trade |
 | OR-9746 | The play keeps leading to the world map and the ways beyond… | closed (24 Dec, hex-1224): test/small/town-leads | P1 | travel |
 | OR-9770 | The oubliette's climb to the grate says a fall is a bruise,… | closed (24 Dec): test/small/opening-scene | P3 | opening |
 | OR-9840 | With the map earned, the scene leads with journeys beyond the hex.… | closed (24 Dec, maponly-1224): test/small/beyond-the-hex | P1 | travel |
@@ -1799,7 +1800,10 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-10940 | Whoever a painted sitter fits is drawn as one, and no two people of a town share a sitter | closed (28 Dec, pictures-1228): test/small/sitters | P2 | art |
 | OR-10941 | The books' chapters are opened by plates in the books' own look | closed (28 Dec, pictures-1228): test/small/book-openings | P2 | art |
 | OR-11094 | A perk for each trait of the persona, offered to whoever has it | closed (28 Dec, perks-1228): test/small/trait-perks | P2 | perks-unlock |
+| OR-11095 | A standing trait for each of the sixteen archetypes | closed (24 Dec, perks-1228): test/small/roles-read; ten of them, the six that wait split into OR-11024 to OR-11029 | P2 | perks-unlock |
 | OR-11159 | The woods beside the first town are worth a walk | closed (24 Dec, misread): the 66 "dead ends" were the ways in to other countries, hidden until told of (RegionGates.leads); the wood is eleven places, eight with somebody or something there | P1 |  |
+| OR-11188 | Trade kept no mark: on the painted page its own row in the talk never drew the one it had, nor did any ware or sale inside it; it always opened on buying, and could stand behind Something else… | closed (24 Dec, instruments-1224): test/features/world/a-deal-to-the-sale.pin | P1 | trade |
+| OR-11189 | A dealer who names a price for a thing was marked by nothing with that thing in the pack; only a sale at half its worth was | closed (24 Dec, instruments-1224): src/presentation/deals.ts, test/features/world/a-deal-to-the-sale.pin | P1 | trade |
 | P1 | A promoted choice is a promise: a false-promise corpus | reference: lives in AP-01 (R9) | — |  |
 | P2 | Three-level navigation; never an empty scene with a way out | reference: lives in AP-07, E136 | — |  |
 | P3 | Stable control positions | reference: lives in UI-01, E136 | — |  |

@@ -21,7 +21,7 @@ import { PlaceLaws } from './rules/place-laws';
 import { GatheredModifiers } from './gathered-modifiers';
 import { SaveOutcome } from './rules/save-outcome';
 import { Lasting } from './rules/lasting'; import { HitDicePool } from './rules/hit-dice-pool';
-import { Images } from './rules/images';
+import { Images } from './rules/images'; import { Pools, type Kept } from './rules/pools';
 import { ConditionAmount } from './rules/condition-amount';
 import { Effecting } from './rules/effecting';
 import { Dispel } from './rules/dispel';
@@ -135,22 +135,22 @@ export class Effects {
     if (effect.kind === 'summon' && [effect.creature, ...effect.from ?? [], ...Object.values(effect.byAncestry ?? {}).flat()]
       .some(s => !Bodies.isCreature(s))) { throw new Error('Unknown summoned creature'); }
   }
-  // Damage that reaches a creature is soaked by its conditions' temporary hit points first (Commands.handleHit).
-  static hp(target: Fighter, amount: number, context: EffectContext, healing = false) {
-    let absorbed = 0;
-    if (!healing) {
-      for (const s of target.statuses.filter(c => (c.tempHp ?? 0) > 0)) {
-        const soak = Math.min(s.tempHp!, amount - absorbed);
-        s.tempHp! -= soak; absorbed += soak;
-      }
-    }
-    const remaining = amount - absorbed;
+  // Harm that reaches a creature meets first what stands before its hit points, by its kind (Pools); a death dealt is
+  // no harm, and nothing stands before it.
+  static hp(target: Fighter, amount: number, context: EffectContext, { healing = false, type, death }:
+    { healing?: boolean; type?: string; death?: true } = {}): { applied: number; kept: Kept } {
+    const kept = healing || death ? {} : Pools.take(target.statuses, amount, type);
+    const remaining = amount - Pools.total(kept);
     const applied = healing ? Math.min(remaining, target.maxHp - target.hp) : Math.min(remaining, target.hp);
     target.hp += healing ? applied : -applied;
     context.events.push({ type: healing ? 'heal' : 'damage', turn: context.turn,
       actor: Effects.sourceId(context), target: target.id, rolled: amount, amount: applied, hp: target.hp });
     if (!healing && target.hp === 0) { context.events.push({ type: 'death', turn: context.turn, actor: target.id }); }
-    return { applied, absorbed };
+    if (kept.absorption) {
+      for (const s of target.statuses) { if (Pools.full(s)) { s.remaining = 0; } }
+      Effects.expire(target, s => Pools.full(s), context);
+    }
+    return { applied, kept };
   }
   private static detail(context: EffectContext, target: Fighter, data: {
     type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel'; detail: string; amount?: number;
@@ -178,7 +178,8 @@ export class Effects {
       level: target.level, bonus, difficulty, success, kind, ...limit ? { limit: true } : {} });
     return success;
   }
-  // Orsino's handleHit after the roll: the attacker's bonusDamage, resistance, damageReduction, temporary hit points.
+  // Orsino's handleHit after the roll: the attacker's bonusDamage, resistance, damageReduction, then what stands before
+  // its hit points.
   static damage(target: Fighter, hit: Hit, context: EffectContext) {
     if (target.hp === 0) { return 0; }
     const { amount: rolled, type } = hit, actor = context.actor;
@@ -190,13 +191,13 @@ export class Effects {
     const share = actor && actor.id !== target.id && type !== 'true' && !context.reflected
       ? Effects.modifiers(target).reflectDamagePercent ?? 0 : 0;
     const back = Math.floor(mitigated.amount * share);
-    const kept = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
-    const { applied, absorbed } = Effects.hp(target, kept, context);
+    const through = KindDefenses.braced(target, Math.floor(mitigated.amount * (1 - share)), context);
+    const { applied, kept } = Effects.hp(target, through, context, { type });
     const event = context.events.findLast(e => e.type === 'damage');
     if (event?.type === 'damage') {
       event.rolled = rolled; event.damageType = type;
       event.modifiers = { bonus: mitigated.bonus, resistance: mitigated.resistance, reduction: mitigated.reduction,
-        ...absorbed ? { absorbed } : {}, ...hit.critical ? { critical: hit.critical } : {},
+        ...Pools.total(kept) ? { kept } : {}, ...hit.critical ? { critical: hit.critical } : {},
         ...KindDefenses.account(mitigated) };
     }
     Effects.aftermath(target, type, context, applied > 0 && hit.triggers !== false);
@@ -291,7 +292,7 @@ export class Effects {
         : context.expressions!.number(p.amount, Effects.context(target));
       const tick = { ...context, actor: undefined, source: { id: source, kind: 'ability' as const } };
       if (p.kind === 'damage') { Effects.damage(target, { amount, type: p.damageType!, triggers: p.triggers }, tick); }
-      else { Effects.hp(target, amount, tick, true); }
+      else { Effects.hp(target, amount, tick, { healing: true }); }
     }
   }
   // What a condition is known by, for a cure that names it: its id, the id it stands for, its kind of harm, its name.
@@ -331,13 +332,13 @@ export class Effects {
         const dealt = Effects.damage(target, KindDefenses.blow(effect, rolled, 'necrotic'), context);
         // What was drawn heals a drainer who is still alive (a shield that answered the blow could have killed it,
         // and the draining raised it: the review's A5).
-        if (actor && actor.hp > 0) { Effects.hp(actor, dealt, context, true); }
+        if (actor && actor.hp > 0) { Effects.hp(actor, dealt, context, { healing: true }); }
         break;
       }
       case 'heal':
         if (target.hp > 0 && target.hp < target.maxHp) {
           const bonus = actor ? Effects.dice(Effects.modifiers(actor).bonusHealing, context, actor) : 0;
-          Effects.hp(target, Math.max(1, rolled + bonus), context, true);
+          Effects.hp(target, Math.max(1, rolled + bonus), context, { healing: true });
         }
         break;
       case 'revive':
@@ -351,7 +352,7 @@ export class Effects {
           Effects.detail(context, target, { type: 'revive', detail: 'returned to life', amount: target.hp });
         }
         break;
-      case 'kill': if (target.hp > 0) { Effects.hp(target, target.hp, context); } break;
+      case 'kill': if (target.hp > 0) { Effects.hp(target, target.hp, context, { death: true }); } break;
       case 'enervate': context.events.push(...LevelDrain.take(target, rolled, context, Effects.immune(target, 'drain'))); break;
       case 'apply': Effects.condition(effect, target, context); break;
       case 'remove': {
@@ -399,8 +400,9 @@ export class Effects {
     target[effect.resource] += amount;
     if (amount) { Effects.detail(context, target, { type: 'gain', detail: effect.resource, amount }); }
   }
-  // Commands.handleStatusEffect: a reapplied status replaces the old one; temporary hit points are rolled now, by
-  // whoever gave it, or by its holder when nobody did (a ward from a lantern lifted off its hook: "14 + 2 * #level" had
+  // Commands.handleStatusEffect: a reapplied status replaces the old one; what it puts before its holder's hit points
+  // (Pools) is rolled now, by whoever gave it, or by its holder when nobody did (a ward from a lantern lifted off its
+  // hook: "14 + 2 * #level" had
   // no level to read, and the page showed the engine's error).
   static condition(effect: Extract<Effect, { kind: 'apply' }>, target: Fighter, context: EffectContext) {
     if (target.hp === 0) { return; }
@@ -417,9 +419,8 @@ export class Effects {
     const out = Flames.out(target.statuses, effect.status);
     target.statuses = target.statuses.filter(s => !out.includes(s) && (s.id !== effect.status
       || (status.stacking === 'source-refresh' && s.source !== context.source?.id)));
-    const pool = status.modifiers.tempHp && context.expressions
-      ? context.expressions.number(status.modifiers.tempHp,
-        Effects.context(context.actor ?? target, context.castingLevel)) : 0;
+    const pools = context.expressions ? Pools.laid(status.modifiers, text => context.expressions!.number(text,
+      Effects.context(context.actor ?? target, context.castingLevel))) : {};
     const images = Images.laid(status.modifiers.images, context, target);
     const amount = ConditionAmount.laid(effect.amount, context.expressions,
       Effects.context(context.actor ?? target, context.castingLevel));
@@ -432,7 +433,7 @@ export class Effects {
       ...!effect.clock && context.actor && context.actor.id !== target.id ? { waits: true } : {},
       ...context.source ? { source: context.source.id } : {}, ...context.actor ? { by: context.actor.id } : {},
       ...Dispel.metadata(effect, context),
-      ...pool ? { tempHp: pool } : {}, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
+      ...pools, ...images ? { images } : {}, ...ConditionAmount.held(amount, prior) });
     Effects.detail(context, target, { type: 'status', detail: effect.status, amount: rounds,
       ...effect.clock ? { clock: effect.clock } : {} });
   }

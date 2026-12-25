@@ -206,6 +206,11 @@ export class Knowing {
     return !!here && w.module.queries.some(q => q.name === 'loose')
       && w.test(ModuleWriter.call('loose', item, actor, here));
   }
+  // Whether one of the company is wearing it, or has it in hand.
+  static worn(campaign: CampaignView, item: string): boolean {
+    const w = campaign.world;
+    return w.relates('wearing') && !!w.one('wearing', item);
+  }
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
     return Knowing.valuable(w, item) && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');

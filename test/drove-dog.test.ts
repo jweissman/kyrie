@@ -21,7 +21,7 @@ describe("the drover's dog by the SRD dog's numbers", () => {
       const fighter = CombatProjection.fighter(ItemCatalog.canon, dog, 'goblins');
       const scores = Effects.scores(fighter) as Record<string, number>;
       const attacker = Effects.combatant(fighter);
-      const target = { ...attacker, armorAc: 4, dexterity: 10, modifiers: {}, fixedToHit: undefined };
+      const target = { ...attacker, armorAc: 5, dexterity: 10, modifiers: {}, fixedToHit: undefined };
       expect(dog.base).toMatchObject({ maxHp: 6, strength: 13, dexterity: 17, constitution: 15,
         intelligence: 2, wisdom: 12, charisma: 6 });
       expect(Fighting.armorClass(attacker)).toBe(6);

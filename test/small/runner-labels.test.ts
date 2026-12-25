@@ -25,15 +25,21 @@ const yard = `
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest, ...s.offer.primary.flatMap(o => o.opens ?? [])];
 const sale = 'sell(t__crown,t__factor)';
-// The crown taken, the factor not yet met: the row that sells, and what it is called.
+// The crown taken, the factor not yet met: his row, which is for the sale, and Trade within his talk, open on the side
+// the sale is on (the owner, 24 December, DR-405: "you should be brought into trade on the side appropriate to the
+// deal"; until then, with nothing else to say to him, his row at the place had been the sale itself).
 async function sold(): Promise<{ r: Runner; row: { id: string; label: string } }> {
   const r = new Runner((await start(yard)).session);
   const take = rows(r.said()).find(x => RunnerOffer.act(x).startsWith('take_item(t__crown,'));
   expect(take).toBeDefined();
   said(await r.ask(JSON.stringify({ act: take!.id })));
-  // With nothing to say to him but the sale, there is no talk to open (Doable, as the page: MT-18): his row sells.
-  expect(rows(r.said()).some(o => RunnerOffer.act(o).startsWith('talk_to(t__factor)'))).toBe(false);
-  const row = r.said().offer.primary.find(o => RunnerOffer.act(o) === sale);
+  const him = r.said().offer.primary.find(o => RunnerOffer.act(o).startsWith('talk_to(t__factor)'));
+  expect(him).toMatchObject({ label: 'Talk to the factor', aspects: ['payoff'] });
+  expect(him!.witnessed).toContain(sale);
+  const talk = said(await r.ask(JSON.stringify({ act: him!.id })));
+  const trade = rows(talk).find(o => o.label === 'Trade');
+  expect(trade).toMatchObject({ does: 'focus:trade:sell', aspects: ['payoff'] });
+  const row = rows(said(await r.ask(JSON.stringify({ act: trade!.id })))).find(o => RunnerOffer.act(o) === sale);
   expect(row).toBeDefined();
   return { r, row: row! };
 }
@@ -51,12 +57,11 @@ describe('a row says what it does', () => {
       said(await r.ask(JSON.stringify({ act: next.id })));
     }
   });
-  // The aim toward a stranger leads with talking to him, the sale after it (Doable.called): the row says the sale, and
-  // doing it sells: the purse up by the factor's price, the crown gone. Called by the opener's words alone ("Talk to
-  // the factor"), it would fail here.
+  // The row that sells says the sale, and doing it sells: the purse up by the factor's price, the crown gone. Called by
+  // the opener's words alone ("Talk to the factor"), it would fail here.
   it('calls a sale by the sale\'s words', async () => {
     const led = await sold();
-    expect(led.row.label).toBe('Talk to the factor — sell the bronze crown');
+    expect(led.row.label).toBe('Sell the bronze crown to the factor');
     const before = led.r.said().purse!.coin, after = said(await led.r.ask(JSON.stringify({ act: led.row.id })));
     expect(after.purse!.coin - before).toBe(20);
     expect(rows(after).some(o => o.id.includes('t__crown'))).toBe(false);

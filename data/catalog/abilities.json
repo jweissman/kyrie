@@ -935,8 +935,10 @@
     "armor": {
       "name": "Mage Armor",
       "kind": "spell",
-      "description": "An unseen armour of force about you or one beside you, as good as a mail coat.",
-      "effect": "Apply mage_armored to ally for 20 turns.",
+      "description": "An unseen armour of force about you or one beside you, as good as a mail coat, for an hour for every level you have.",
+      "effects": [
+        { "kind": "apply", "status": "mage_armored", "duration": { "kind": "deem", "expression": "6 * #castingLevel" }, "clock": "world-time", "target": "ally" }
+      ],
       "cost": 1,
       "spell": {
         "tradition": "arcane",
@@ -948,7 +950,7 @@
         "srd35": "spell:mage-armor",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Converted: the fight, twenty rounds, where the SRD's is an hour a level. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
+        "notes": "The SRD's Mage Armor by its resolution (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 22, the owner's word of 18 November: option 2): the caster or one ally, a +4 armour bonus of force that does not add to worn armour, no temporary hit points. Kept: Orsino's school, abjuration, where the SRD's is conjuration (the school moves abjurers' and conjurers' draws). Its duration the SRD's since OR-11120, an hour a level on the world's clock, so that it is raised before a fight and outlasts it, as Inertial Armor is; it had been twenty rounds, the fight. Before, Orsino's on the caster alone, four harder to hit over worn armour, and twenty temporary hit points."
       }
     },
     "blur": {
@@ -1902,6 +1904,87 @@
         "notes": "The SRD's Comprehend Languages (Brd 1, Clr 1, Sor/Wiz 1), which Orsino's catalog lacks: whoever bears it reads what lore reads for an hour (the SRD's ten minutes a level, at the level Kyr's casters go below at). Laid on a companion, not only the caster, so that it is cast between fights as a ward is."
       }
     },
+    "comprehend_languages_divine": {
+      "name": "Comprehend Languages",
+      "kind": "spell",
+      "description": "For an hour, old letters and strange tongues read as plainly as one's own.",
+      "effect": "Apply lettered to ally for 1 hour.",
+      "spell": {
+        "tradition": "divine",
+        "level": 1,
+        "school": "divination"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The cleric's Comprehend Languages (the SRD's Clr 1; the arcane one is comprehend_languages), as Protection from Evil has its two: a prayer every cleric may say, who has not the lore a mage has (OR-11120)."
+      }
+    },
+    "obscuring_mist_divine": {
+      "name": "Obscuring Mist",
+      "kind": "spell",
+      "description": "Fog rises about you and yours and goes where you go for some ten minutes, and nobody sees far into it.",
+      "effects": [
+        { "kind": "apply", "status": "misted", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "divine",
+        "level": 1,
+        "school": "conjuration"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The cleric's Obscuring Mist (the SRD's Clr 1; the arcane one, Orsino's, hides its caster for a fight and is obscuring_mist): whoever goes in it goes as one who moves quietly does (stealth), for ten minutes, the world's shortest measure, where the SRD's is a minute a level. Omitted: that it stays where it rose, and the miss it gives a blow struck in it, which would be as much the foe's as the company's (OR-11120)."
+      }
+    },
+    "silent_image": {
+      "name": "Silent Image",
+      "kind": "spell",
+      "description": "The likeness of bare wall, or bracken, or nobody at all, stands before you and yours for some ten minutes, and makes no sound.",
+      "effects": [
+        { "kind": "apply", "status": "unremarked", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "illusion"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Silent Image (Brd 1, Sor/Wiz 1), which Orsino's catalog lacks: what it shows is what hides those behind it, so that they go as one who moves quietly does (stealth), for ten minutes, where the SRD's lasts as long as its caster minds it. Omitted: any other likeness, and the disbelief of whoever comes up to it (OR-11120)."
+      }
+    },
+    "enlarge_person": {
+      "name": "Enlarge Person",
+      "kind": "spell",
+      "description": "The one you touch, yourself or a companion, stands twice as tall for some ten minutes: stronger, slower on their feet, and easier to hit.",
+      "effects": [
+        { "kind": "apply", "status": "grown_tall", "duration": 1, "clock": "world-time", "target": "ally" }
+      ],
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "transmutation"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Enlarge Person (Sor/Wiz 1, Strength 1), which Orsino's catalog lacks: two more Strength and two less Dexterity, one off a blow struck and one easier to hit for the size, and the strength of back that heavy things ask for (brawn), for ten minutes, where the SRD's is a minute a level. On one who takes it willingly, so no Fortitude save is made. Omitted: the reach, and the larger weapon's dice (OR-11120)."
+      }
+    },
+    "detect_secret_doors": {
+      "name": "Detect Secret Doors",
+      "kind": "spell",
+      "description": "Hidden catches, and what works them, show themselves to you.",
+      "effect": "Try tracing on it.",
+      "spell": {
+        "tradition": "arcane",
+        "level": 1,
+        "school": "divination"
+      },
+      "source": {
+        "kyr": true,
+        "notes": "The SRD's Detect Secret Doors (Brd 1, Knowledge 1, Sor/Wiz 1), which Orsino's catalog lacks: it shows the mechanism or trigger of what is made to look as if it did not open, as a verb tried (tracing: data/rules/probing.kyr), which wants an eye for hidden catches and no hand for locks. Omitted: its three rounds of minding, and doors, which a search finds here (OR-11120)."
+      }
+    },
     "pratfall": {
       "name": "Pratfall",
       "kind": "technique",
@@ -1957,10 +2040,18 @@
         "notes": "A warrior's interception, in place of positions or reach."
       }
     },
+    "stand_between": {
+      "name": "Stand Between",
+      "kind": "technique",
+      "description": "Stand between a companion and harm: until your next turn, blows aimed at them strike you, and a heavy blow gathered against either of you is turned aside.",
+      "effects": [{ "kind": "apply", "status": "guarded", "duration": 2, "target": "ally" }, { "kind": "apply", "status": "defending", "duration": 1, "target": "self" }],
+      "recharge": 2,
+      "source": { "kyr": true, "notes": "A protector's at heart (OR-11095): Guard and Defend in one turn, for whoever has a companion to stand in front of." }
+    },
     "defend": {
       "name": "Defend",
       "kind": "technique",
-      "description": "Stand on guard until your next turn: harder to hit, and a heavy blow gathered against you is turned aside and leaves its striker open.",
+      "description": "Stand on guard until your next turn: your guard takes the first of any harm, more behind a shield, you are harder to hit, and a heavy blow gathered against you is turned aside and leaves its striker open.",
       "effects": [{ "kind": "apply", "status": "defending", "duration": 1, "target": "self" }],
       "recharge": 2,
       "source": { "orsino": "ability:defend", "fidelity": "adapted", "notes": "Orsino's, but ready again in two turns, not four, so that a guard can answer each heavy blow (28 December, OR-3304)." }
@@ -2526,10 +2617,10 @@
     "minor_restoration": {"name": "Minor Restoration", "kind": "spell", "description": "Cure minor ailments.", "effects": [{"kind": "remove", "status": "", "pattern": "poison|cursed|blinded", "target": "ally"}], "cost": 1, "spell": {"tradition": "divine", "level": 2, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:minor_restoration", "srd35": "spell:restoration-lesser", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Restoration, Lesser by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "nightmare": {"name": "Nightmare", "kind": "spell", "description": "Induce terrifying waking nightmares in an enemy.", "effects": [{"kind": "apply", "status": "fear", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "22 + #level + #bonusSpellDC"}}}, {"kind": "apply", "status": "insane", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "20 + #level + #bonusSpellDC"}}}, {"kind": "apply", "status": "confused", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "divine", "level": 4, "school": "illusion", "domain": "darkness"}, "source": {"orsino": "divineSpell:nightmare", "srd35": "spell:nightmare", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Nightmare by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's fourth still (the SRD's is no Clr spell: OR-9876), its school illusion beside Darkness. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "prayer": {"name": "Prayer", "kind": "spell", "description": "Bolster your team with a prayer.", "effects": [{"kind": "apply", "status": "praying", "duration": 3, "target": "party"}], "cost": 1, "spell": {"tradition": "divine", "level": 2, "school": "enchantment", "domain": "life"}, "source": {"orsino": "divineSpell:prayer", "srd35": "spell:prayer", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Prayer by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's second still (the SRD's third: kept while the draws it moves are unmeasured, OR-9875), its school enchantment beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
-    "protection_from_fire": {"name": "Protection from Fire", "kind": "spell", "description": "Create a watery shield that reduces fire damage.", "effects": [{"kind": "apply", "status": "fireproof", "duration": 3, "target": "ally"}], "cost": 1, "spell": {"tradition": "divine", "level": 2, "school": "abjuration", "domain": "ocean"}, "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection From Energy by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's second still (the SRD's third: kept while the draws it moves are unmeasured, OR-9875), its school abjuration beside Ocean. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
+    "protection_from_fire": {"name": "Protection from Fire", "kind": "spell", "description": "Close a skin of water about yourself or one of the company: it takes the harm of fire until it has taken all it can, twelve for every level you have.", "effects": [{"kind": "apply", "status": "protected_from_fire", "duration": {"kind": "deem", "expression": "100 * #castingLevel"}, "target": "ally"}], "cost": 1, "spell": {"tradition": "divine", "level": 2, "school": "abjuration", "domain": "ocean"}, "source": {"orsino": "divineSpell:protection_from_fire", "srd35": "spell:protection-from-energy", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Protection From Energy by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's second still (the SRD's third: kept while the draws it moves are unmeasured, OR-9875), its school abjuration beside Ocean. What it does is the SRD's since 24 December (OR-11181): it absorbs twelve fire harm a casting level, 120 at the most, for ten minutes a level or until it is full; fire alone, where the SRD's caster chooses the energy. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "resurrect": {"name": "Resurrection", "kind": "spell", "description": "It's alive!", "effects": [{"kind": "revive", "amount": {"kind": "literal", "value": 1}, "target": "dead ally", "percent": 100}], "cost": 1, "spell": {"tradition": "divine", "level": 7, "school": "conjuration", "domain": "life"}, "source": {"orsino": "divineSpell:resurrect", "srd35": "spell:resurrection", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Resurrection by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school conjuration beside Life. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "spike_growth": {"name": "Spike Growth", "kind": "spell", "description": "Cause the ground to sprout painful spikes.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "piercing", "target": "enemies"}, {"kind": "apply", "status": "slow", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "divine", "level": 2, "school": "transmutation", "domain": "nature"}, "source": {"orsino": "divineSpell:spike_growth", "srd35": "spell:spike-growth", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Spike Growth by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's second still (the SRD's is no Clr spell: OR-9876), its school transmutation beside Nature. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
-    "stoneskin": {"name": "Stoneskin", "kind": "spell", "description": "Your skin hardens like stone.", "effects": [{"kind": "apply", "status": "stoneskin", "duration": 3, "target": "self"}], "cost": 1, "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "nature"}, "source": {"orsino": "divineSpell:stoneskin", "srd35": "spell:stoneskin", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Stoneskin by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's third still (the SRD's is no Clr spell: OR-9876), its school abjuration beside Nature. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
+    "stoneskin": {"name": "Stoneskin", "kind": "spell", "description": "Your skin hardens like stone: ten less from each blow of a weapon, but adamantine's.", "effects": [{"kind": "apply", "status": "stoneskin", "duration": 3, "target": "self"}], "cost": 1, "spell": {"tradition": "divine", "level": 3, "school": "abjuration", "domain": "nature"}, "source": {"orsino": "divineSpell:stoneskin", "srd35": "spell:stoneskin", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Stoneskin by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's third still (the SRD's is no Clr spell: OR-9876), its school abjuration beside Nature. What it does is the SRD's reduction since 24 December (OR-11181), 10/adamantine, for Orsino's three turns. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "sunburst": {"name": "Sunburst", "kind": "spell", "description": "A brilliant burst of solar energy injures your foes.", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "radiant", "target": "enemies", "onResist": "half"}], "cost": 1, "spell": {"tradition": "divine", "level": 5, "school": "evocation", "domain": "light"}, "resist": {"kind": "magic", "difficulty": "15 + #bonusSpellDC"}, "source": {"orsino": "divineSpell:sunburst", "srd35": "spell:sunburst", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Sunburst by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its level Orsino's fifth still (the SRD's is no Clr spell: OR-9876), its school evocation beside Light. What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. A cleric's prayers are drawn by domain, so its school moves no draw."}},
     "dominate_person": {"name": "Dominate Person", "kind": "spell", "description": "Control the actions of a humanoid enemy.", "effects": [{"kind": "apply", "status": "dominated", "duration": 10, "target": "enemy", "targetTrait": "humanoid"}], "cost": 1, "spell": {"tradition": "arcane", "level": 5, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:dominate_person", "srd35": "spell:dominate-person", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Dominate Person by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school enchantment (Orsino's necromancy). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the fifth level, after every draw a life begins with."}},
     "symbol_of_insanity": {"name": "Symbol of Insanity", "kind": "spell", "description": "Insanity-inducing symbol that affects all enemies within range.", "effects": [{"kind": "apply", "status": "insane", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + #level + #bonusSpellDC"}}}], "cost": 1, "spell": {"tradition": "arcane", "level": 8, "school": "enchantment"}, "source": {"orsino": "arcaneSpell:symbol_of_insanity", "srd35": "spell:symbol-of-insanity", "conversion": "srd35-westernesse-v1", "fidelity": "adapted", "notes": "The SRD's Symbol of Insanity by its structure (doc/architecture/mission-22/beta/spells-orsino.md (archived: docs-prune-2026-12-28), the pass of 24 December; OR-9874): its school enchantment (Orsino's illusion). What it does is Orsino's still; doc/architecture/mission-21/rules/srd-fidelity.md says how far from the SRD's. No creature casts it, and no caster meets it before a slot of the eighth level, after every draw a life begins with."}},

@@ -72,10 +72,11 @@ export interface Triggers {
 }
 // Standing bonuses a perk gives outside the modifier vocabulary: longer statuses the holder applies, more gold from
 // every source, extra finds when searching, more damage from one ability, sharper searching, and the hours longer a
-// flame the holder lights burns (a torch, a candle, a lantern: the Lantern's gift, OR-118).
+// flame the holder lights burns (a torch, a candle, a lantern: the Lantern's gift, OR-118). And hit points, given once,
+// as the holder is made or takes it up (the SRD's Toughness, OR-11016).
 export interface Bonuses {
   spellDuration?: number; goldMultiplier?: number; loot?: number; abilityDamage?: Record<string, number>;
-  search?: number; light?: number;
+  search?: number; light?: number; hitPoints?: number;
 }
 // One of a trait's statuses (Orsino's trait.statuses): its modifiers, triggers and bonuses, and where or with what it
 // holds (Orsino's whileEnvironment and condition.weapon).
@@ -302,6 +303,9 @@ export interface CharacterClass {
   // Spell slots by spell level for each character level (row 0 is level 1); a high casting attribute adds the SRD's
   // bonus slots (Spellcasting.bonus). Cantrips need no slot.
   spellcasting?: { attribute: Attribute; slots: number[][] };
+  // Of its abilities, the spells everyone of the calling knows beside their own, which name a slot only after those: a
+  // cleric's prayers of letters and of fog (OR-11120).
+  besides?: string[];
   // A psion's power points for each character level (row 0 is level 1), the attribute's modifier added: the one pool
   // (mana) its powers spend, every point back on a long rest (the 3.5 SRD's Psion, OR-2440).
   powers?: { attribute: Attribute; points: number[] };
@@ -446,7 +450,7 @@ export interface Combat {
   // a camp), for an ability that recharges only by night or by day (Ability.recharges).
   recharge: { technique: number; free: string[]; nights: string[] };
   fist: { id: string; name: string; damage: string; type: string; natural: boolean; triggers?: false };
-  ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; drained: string };
+  ids: { slain: string; raising: string; roughRest: string; shelteredRest: string; care: string; drained: string };
   // Orsino's spells a day for a creature with no calling (Combat.maxSpellSlotsForLevel: 2 + level), which its own
   // powers draw on; and the shapes of the areas the catalog's abilities name none for.
   castings: { base: number; perLevel: number }; areas: Record<Area, string[]>;

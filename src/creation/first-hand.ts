@@ -20,23 +20,36 @@ export class FirstHand {
   // Said beside a spell where it may be changed for another.
   static readonly said: Readonly<Record<SpellUse, string>> = { attack: 'to attack', defence: 'to defend',
     abroad: 'outside a fight' };
-  // What one spell serves: harm done to a foe; a friend made harder to hurt; or anything the field takes
-  // (OutsideFight: a healing, a reading of old letters, a sleep laid on a band that has seen nobody).
+  // What one spell serves: harm done to a foe; a friend made harder to hurt; or anything else the field takes
+  // (OutsideFight: a healing, a reading of old letters, a sleep laid on a band that has seen nobody; or a verb tried,
+  // a hidden catch found out). A ward that lasts from one fight to the next is a defence still (Mage Armor).
   static serves(id: string): SpellUse[] {
     const a = Content.ability(id);
     if (!a) { return []; }
-    return [...FirstHand.harm(a) > 0 ? ['attack' as const] : [],
-      ...a.effects.some(e => FirstHand.guards(e)) ? ['defence' as const] : [],
-      ...OutsideFight.safe(id) || OutsideFight.hostile(id) ? ['abroad' as const] : []];
+    const guards = a.effects.some(e => FirstHand.guards(e));
+    return [...FirstHand.harm(a) > 0 ? ['attack' as const] : [], ...guards ? ['defence' as const] : [],
+      ...!guards && (FirstHand.kept(id) || OutsideFight.hostile(id)) ? ['abroad' as const] : []];
+  }
+  // Used where nobody is fighting, and laid on nobody against their will.
+  private static kept(id: string): boolean {
+    return OutsideFight.safe(id) || !!Content.ability(id)?.effects.some(e => e.kind === 'try');
+  }
+  // Whether it lends nothing but skills its caster has already (Comprehend Languages, to a mage, who knows the old
+  // letters: the third of every abjurer's hand, and never once of use in it; OR-11120).
+  private static idle(id: string, skills: readonly string[]): boolean {
+    const lent = Content.ability(id)?.effects.map(e => e.kind === 'apply' ? Content.statuses[e.status]?.grants ?? [] : []);
+    return !!lent?.length && lent.every(grants => grants.length > 0 && grants.every(g => skills.includes(g)));
   }
   // The set: of every hand of so many, the one that serves the most of the three, first with what is known already and
   // then of itself; then the one with the most of its own art, one at least; then whose blow is worth its slot; then
   // one that mends or reads, sooner than one laid on a band; and then by a hash of the spells and the way, so that two
   // ways of one tradition do not set out alike.
-  static of(from: { open: string[]; school: string[]; count: number }, known: string[], key: string): string[] {
+  static of(from: { open: string[]; school: string[]; count: number; skills?: readonly string[] }, known: string[],
+    key: string): string[] {
     // Each spell read once: the hands to weigh are some fifteen hundred to a way.
-    const read = new Map([...from.open, ...known].map(id => [id, { uses: FirstHand.bits(id), blow: FirstHand.blow(id),
-      own: from.school.includes(id) ? 1 : 0, safe: OutsideFight.safe(id) ? 1 : 0,
+    const read = new Map([...from.open, ...known].map(id => [id, {
+      uses: FirstHand.idle(id, from.skills ?? []) ? 0 : FirstHand.bits(id), blow: FirstHand.blow(id),
+      own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? 1 : 0,
       drawn: Expressions.seed(`${id}:${key}`) % 1000 }]));
     const has = known.reduce((n, id) => n | read.get(id)!.uses, 0);
     let best: string[] = [], most = -Infinity;
@@ -76,7 +89,8 @@ export class FirstHand {
   private static guards(e: Effect): boolean {
     if (e.kind !== 'apply' || !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
     const m = Content.statuses[e.status]?.modifiers;
-    return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp);
+    return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp
+      || !!m.barrier || !!m.absorbs || !!m.reduces);
   }
   private static hands(open: readonly string[], count: number): string[][] {
     if (!count) { return [[]]; }

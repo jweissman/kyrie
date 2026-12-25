@@ -55,6 +55,8 @@ export interface ProcessWaits {
   // What bars one of its facts from being seen; and who would teach one that is so barred everywhere it is seen.
   readonly barred: readonly ProcessBar[]; readonly teachers: readonly string[];
   readonly supply: ProcessSupply;
+  // Where what is to be handed to whoever it is toward is said to be had, while the company has none of it.
+  readonly fetched: readonly string[];
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.
   readonly coin: boolean; readonly due?: ProcessDue;
   // The watch before which nothing can end it, where all that would wants what only that hour brings (ProcessDays).

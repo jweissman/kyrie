@@ -16,10 +16,32 @@ Feature: Traders with real stock, means, tastes and ways to restock
     Status: open (15 Dec)
     When: M22-beta, Game
 
-  @OR-9745 @P2 @requirement
-  Scenario: A trader asks buying or selling before the wares
-    Wanted: A trader asks buying or selling before the wares: taking up trade opens on the one question (buying,
-      selling), and only then the store's list, so that a life knows which it is doing; today it opens on the wares to
-      buy, a long list with nothing said | The owner's playtest, 24 December (asks/2026-12-17-playtest.md)
-    Status: open (24 Dec)
-    When: M22-beta, Game
+  Scenario: A deal is marked from the talk to the sale itself
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: marks Trade as the talk was marked, opens it on selling, and marks the sale first of the list
+
+  Scenario: A trader asks buying or selling before the wares, where neither is marked
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: asks which side first where neither is marked, each a row, and either opens its own
+
+  Scenario: One who named a price for a thing is a deal as a dealer in valuables is, and what is worn is none
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+
+  Scenario: marks Trade as the talk was marked, opens it on selling, and marks the sale first of the list
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: marks Trade as the talk was marked, opens it on selling, and marks the sale first of the list
+
+  Scenario: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: is a deal to one who named a price for the thing, from the place on, and none for what is worn
+
+  Scenario: asks which side first where neither is marked, each a row, and either opens its own
+    Spec: test/features/world/a-deal-to-the-sale.pin.test.ts
+    In: World › A deal, to the sale
+    Test: asks which side first where neither is marked, each a row, and either opens its own

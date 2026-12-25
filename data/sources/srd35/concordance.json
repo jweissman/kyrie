@@ -305,6 +305,11 @@
   "command": "command",
   "color_spray": "color-spray",
   "comprehend_languages": "comprehend-languages",
+  "comprehend_languages_divine": "comprehend-languages",
+  "detect_secret_doors": "detect-secret-doors",
+  "enlarge_person": "enlarge-person",
+  "obscuring_mist_divine": "obscuring-mist",
+  "silent_image": "silent-image",
   "cone_of_cold": "cone-of-cold",
   "confuse": "confusion-lesser",
   "confusion": "confusion",
@@ -472,6 +477,11 @@
   "shocking_grasp": "test/shocking-grasp.test.ts",
   "acid_arrow": "test/acid-arrow.test.ts",
   "comprehend_languages": "test/features/world/reading-by-art.pin.test.ts",
+  "comprehend_languages_divine": "test/small/first-hour-spells.test.ts",
+  "detect_secret_doors": "test/small/first-hour-spells.test.ts",
+  "enlarge_person": "test/small/first-hour-spells.test.ts",
+  "obscuring_mist_divine": "test/small/first-hour-spells.test.ts",
+  "silent_image": "test/small/first-hour-spells.test.ts",
   "acid_splash": "test/acid-splash.test.ts",
   "disrupt_undead": "test/disrupt-undead.test.ts",
   "ray_of_frost": "test/ray-of-frost.test.ts",
@@ -624,7 +634,6 @@
     },
   "armor": {
    "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
-   "duration": "the fight, twenty rounds, where the SRD's is an hour a level (srd-proving-cases.md, case 22)",
    "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
   },
@@ -735,6 +744,32 @@
   "blur": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 49)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 49)"
+  },
+  "comprehend_languages": {
+   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is",
+   "duration": "an hour, where the SRD's is ten minutes a level"
+  },
+  "comprehend_languages_divine": {
+   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is",
+   "duration": "an hour, where the SRD's is ten minutes a level"
+  },
+  "obscuring_mist_divine": {
+   "target": "on one who then goes in it, and the company with them (stealth), where the SRD's stays where it rose",
+   "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's is a minute a level"
+  },
+  "silent_image": {
+   "dc": "none is made: what it shows is that nobody is there, and nobody comes up to it",
+   "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's lasts while its caster minds it"
+  },
+  "enlarge_person": {
+   "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion",
+   "dc": "harmless: none is made",
+   "resist": "harmless: nobody resists what they take willingly",
+   "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's is a minute a level"
+  },
+  "detect_secret_doors": {
+   "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",
+   "duration": "at once, for the ten minutes and less the SRD's is minded"
   }
  }
 }

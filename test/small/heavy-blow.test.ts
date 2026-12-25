@@ -98,6 +98,32 @@ describe('a heavy blow', () => {
     }
     expect([broke > 0, held > 0]).toEqual([true, true]);
   });
+  it('is lost when another goads its striker onto themselves, told so, and the row says the odds of it', () => {
+    let lost = 0, said = 0;
+    for (const seed of seeds) {
+      const two = ['w', 'm'].map(id => new Content(id).character('warrior', id, 'fighters', 'human'));
+      const b = new Battle({ id: 'bout', combatants: [...two.map(f => ({ ...f, abilities: [...f.abilities, 'taunt'] })),
+        new Content('f0').creature('hollow_stalker', 'f0', 'goblins', 1)], abilities: Content.abilities }, `goad-${seed}`);
+      for (let i = 0; i < 40 && !b.state.outcome; i++) {
+        const [foe] = gathered(b), { actor } = b.state, ours = b.playerControls(actor), from = b.events.length;
+        const goad = ours && foe ? does(b, 'taunt', foe.id) : undefined, aimed = foe?.windup?.target === actor;
+        if (goad) {
+          const rows = ChoiceList.combat(CombatModel.build(b, undefined, undefined, { quick: true }));
+          const row = ChoiceList.find(rows, 'ability:taunt');
+          expect(!!row?.stake).toBe(!aimed);
+          if (row?.stake) { expect(row.stake).toMatch(/breaks its /); said++; }
+        }
+        b.step(goad ?? (ours ? does(b, 'wait')! : b.chosen()));
+        const now = b.state.combatants.find(f => f.id === 'f0')!, held = now.statuses.some(s => s.id === 'taunted' && s.by === actor);
+        if (!goad || !held) { continue; }
+        expect(!!now.windup).toBe(aimed);
+        if (aimed) { continue; }
+        expect(CombatTelling.since(b.events, from, b.state).map(t => t.text).join(' ')).toMatch(/turns on .*, and the .* it was gathering is lost/);
+        lost++;
+      }
+    }
+    expect([lost > 0, said > 0]).toEqual([true, true]);
+  });
   it('raises what answers it among the four rows for that turn alone, with what it does', () => {
     let risen = 0, quiet = 0;
     const seen = (b: Battle) => {

@@ -8,14 +8,15 @@ import { Tiny } from '../support/tiny';
 class Lives {
   static of(life: string, over: Partial<Life>): Life {
     return { life, moves: 100, foes: [], things: [], places: 10, back: 0, sites: ['region__s1'], deeds: {}, known: [],
-      field: [], cast: [], fieldCast: [], asked: {}, ...over };
+      field: [], cast: [], fieldCast: [], asked: {}, crossed: {}, trail: [], ...over };
   }
   static readonly three = [
     this.of('a mage', { foes: ['wolf'], things: ['rope', 'torch'], back: 30, deeds: { go: 60 }, known: ['cure', 'light'],
       cast: ['cure'], fieldCast: ['cure', 'light'], asked: { lore: 2 } }),
-    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 }, asked: { lore: 1, stealth: 1 },
-      fell: true }),
-    this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 } })];
+    this.of('a warrior', { foes: ['wolf', 'beetle'], things: ['torch'], back: 10, deeds: { go: 40 },
+      crossed: { out: 10 }, asked: { lore: 1, stealth: 1 }, fell: true }),
+    this.of('a thief', { foes: ['wolf', 'beetle', 'troll'], things: ['torch', 'rope', 'candle'], back: 20, deeds: { go: 50 },
+      crossed: { 'advance gold': 12, out: 8 } })];
 }
 describe('what led lives meet, read every night', () => {
   it('counts the kinds a middling life meets, the kinds any did, and what of its acts was walking', () => {
@@ -30,6 +31,13 @@ describe('what led lives meet, read every night', () => {
       'walked: 50, kept 40']);
     expect(MetNight.ledger(now)['met.walked']).toEqual({ direction: 'min', value: 50 });
     expect(MetNight.ledger(now)['met.foes']).toEqual({ direction: 'max', value: 2 });
+  });
+  // Sixteen lives crossed their own ground more by a third in a day, and nothing said what had led them back.
+  it('says what the page led them back over their own ground by, most first, and each life by itself', () => {
+    expect(MetNight.crossed(Lives.three)).toEqual([['out', 18], ['advance gold', 12]]);
+    const now = MetNight.read(Lives.three), said = MetNight.table(Lives.three, now, now);
+    expect(said).toContain('Led back over their own ground by: out 18, advance gold 12.');
+    expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, fell');
   });
   it('names what is placed in the world and met by none of them', () => {
     const { things } = MetNight.unmet(Lives.three);

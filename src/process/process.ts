@@ -37,8 +37,11 @@ export class Process implements ProcessView {
     return own ? ProcessRecords.phase(this.at, own) : this.at.world.test(this.of.when) ? 'open' : 'closed';
   }
   get about(): ReadonlySet<string> {
-    return ProcessMemo.once(this.at, `${this.of.id}|about`,
-      () => ProcessNaming.about(this.at.module, this.at.world, this.of));
+    return ProcessMemo.once(this.at, `${this.of.id}|${this.at.playerActor ?? 'party'}|about`, () => {
+      const { fetched, calls } = this.waitsOn;
+      return fetched.length ? new Set(fetched)
+        : ProcessNaming.escorted(this.at, ProcessNaming.about(this.at.module, this.at.world, this.of), calls);
+    });
   }
   private get apart(): ProcessNames { return ProcessNaming.apart(this.at.module, this.about); }
   get participants(): readonly string[] { return this.apart.participants; }

@@ -2,7 +2,7 @@ import below from '../../../data/generation/deep/below.json';
 import text from '../../../data/generation/deep/below.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../kyr-template';
 import { Draw } from '../land/draw';
-import type { DeepLayout, DeepLevel } from './deep-layout';
+import type { DeepLayout, DeepLevel, DeepRoom } from './deep-layout';
 import type { DeepConnector, DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
 import { DeepCarried } from './deep-carried';
 import { DeepSounds } from './deep-sounds';
@@ -25,6 +25,8 @@ interface Floor extends Spec {
   way: { kind: string; minutes: number; names: string[] }; climb: string[]; heard: string;
   roles: Record<string, DeepRole>; dwellers: DeepGroup[]; elites: DeepGroup[]; wardens: Warden[];
 }
+// A warden as it was drawn for a level: the den it keeps, its id and its own level, and the key's part it was drawn by.
+interface Kept { spec: Spec; salt: string; level: DeepLevel; den: DeepRoom; warden: Warden; id: string; rank: number }
 interface Below {
   level: Spec; roles: Record<string, DeepRole>; lead: string;
   dwellers: DeepGroup[]; elites: DeepGroup[]; wardens: Warden[]; hoard: { seen: string; said: string };
@@ -47,9 +49,9 @@ export class DeepBelow {
     const way = purpose.below, bottom = purpose.levels.at(-1);
     if (!way || !bottom) { return purpose; }
     const f = this.file, depth = purpose.levels.length, floors = this.floors(key);
-    const specs = floors.map(({ id, names, spine, shaped, warden, down, safe, assured }) => ({ id, names,
-      spine, warden, ...shaped ? { shaped } : {}, ...down ? { down } : {},
-      ...safe ? { safe } : {}, ...assured ? { assured } : {} }));
+    const specs = floors.map(({ shaped, down, safe, assured, ...fl }) => ({ id: fl.id, names: fl.names, spine: fl.spine,
+      purpose: fl.purpose, landmark: fl.landmark, gate: fl.gate, warden: fl.warden, ...shaped ? { shaped } : {},
+      ...down ? { down } : {}, ...safe ? { safe } : {}, ...assured ? { assured } : {} }));
     const above: Spec[] = [f.level, ...specs];
     const downs: DeepConnector[] = floors.map((fl, n) => ({ kind: fl.way.kind, from: [above[n]!.id, above[n]!.down!],
       to: [fl.id, fl.spine[0]!], minutes: fl.way.minutes, names: fl.way.names }));
@@ -72,27 +74,35 @@ export class DeepBelow {
   // Each level's warden, in its den, the hoard it lies on, and what is heard from its way down.
   static lines(purpose: DeepPurpose, layout: DeepLayout, key: string): string[] {
     if (!purpose.below) { return []; }
-    const floors = this.floors(key), f = this.file;
-    const first = this.warden({ purpose, layout, spec: f.level, wardens: f.wardens, key, salt: 'below' });
-    return [...first, ...floors.flatMap((fl, n) => [
-      ...this.warden({ purpose, layout, spec: fl, wardens: fl.wardens, key, salt: `below:${fl.id}`, stronger: n + 1 }),
-      ...this.lead(layout, [f.level, ...floors][n]!, fl.heard)])];
+    const floors = this.floors(key), specs = [this.file.level, ...floors], kept = this.wardens(purpose, layout, key);
+    return specs.flatMap((spec, n) => [
+      ...kept.filter(w => w.spec === spec).flatMap(w => this.warden(w, { purpose, layout, key })),
+      ...n ? this.lead(layout, specs[n - 1]!, floors[n - 1]!.heard) : []]);
+  }
+  // The warden drawn for each level below the makers' works, a level stronger each floor down, and the den it keeps.
+  static wardens(purpose: DeepPurpose, layout: DeepLayout, key: string): Kept[] {
+    if (!purpose.below) { return []; }
+    const f = this.file;
+    const specs: { spec: Spec; wardens: Warden[]; salt: string }[] = [{ spec: f.level, wardens: f.wardens, salt: 'below' },
+      ...this.floors(key).map(fl => ({ spec: fl, wardens: fl.wardens, salt: `below:${fl.id}` }))];
+    return specs.flatMap(({ spec, wardens, salt }, n) => {
+      const level = this.level(layout, spec), den = level?.rooms.find(r => r.role === spec.warden);
+      if (!level || !den) { return []; }
+      const warden = new Draw(`${key}:${salt}:warden`).pick(wardens);
+      return [{ spec, salt, level, den, warden, id: this.keeper(level), rank: warden.level + Math.max(0, n - 1) }];
+    });
   }
   // Who keeps a level's den.
   static keeper(level: DeepLevel): string { return `${level.id}_warden`; }
   static level(layout: DeepLayout, spec: DeepLevelSpec): DeepLevel | undefined {
     return layout.levels.find(l => l.id === `${layout.site}_${spec.id}`);
   }
-  private static warden(at: { purpose: DeepPurpose; layout: DeepLayout; spec: Spec; wardens: Warden[]; key: string;
-    salt: string; stronger?: number }): string[] {
-    const { layout, spec, key, salt } = at, level = this.level(layout, spec);
-    const den = level?.rooms.find(r => r.role === spec.warden);
-    if (!level || !den) { return []; }
-    const w = new Draw(`${key}:${salt}:warden`).pick(at.wardens), id = this.keeper(level);
+  private static warden(kept: Kept, at: { purpose: DeepPurpose; layout: DeepLayout; key: string }): string[] {
+    const { layout, key } = at, { level, den, warden: w, id, salt } = kept;
     const hoard = `${level.id}_hoard`, varied = (w.variations ?? []).map(v => ` Variant ${v}.`).join('');
     return [...KyrTemplates.group(this.template, 'warden', { id, label: w.label, den: den.id, role: w.role,
       species: String(w.species), varied, count: String(w.count),
-      rank: String(w.level + (at.stronger ?? 1) - 1),
+      rank: String(kept.rank),
       temperament: w.temperament, hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
     ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true, kind: w.kind }),
     ...DeepCarried.lines({ id, beyond: hoard, purpose: at.purpose,

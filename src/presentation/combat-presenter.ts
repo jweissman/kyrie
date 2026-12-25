@@ -9,6 +9,7 @@ import { ItemNames, SecondPerson } from 'kyr-lang';
 import { Counted } from '../counted';
 import { Words } from './words';
 import { DefenseTelling } from './defense-telling';
+import { PoolsTold } from './pools-told';
 import { PerkText } from './perk-text';
 import { Traits } from '../ports/traits';
 
@@ -42,11 +43,11 @@ export class CombatPresenter {
       // Said as what it is, not as the engine's fraction ("resistance -100%": the second fresh playtest, M19-121).
       m.resistance ? m.resistance > 0 ? m.resistance >= 1 ? 'no harm to it' : `${Math.round(m.resistance * 100)}% resisted`
         : m.resistance <= -1 ? 'double, it is vulnerable' : `${Math.round(-m.resistance * 100)}% more, it is vulnerable` : '', m.reduction ? `reduction ${m.reduction}` : '',
-      m.absorbed ? `${m.absorbed} absorbed` : '', ...DefenseTelling.detail(event)].filter(Boolean) : [];
+      ...PoolsTold.kept(m.kept), ...DefenseTelling.detail(event)].filter(Boolean) : [];
     // A killing blow is told by its weight ("for 13"); what it took beyond what was left is said, so that the two agree
     // (round 10, both players: "for 13" over "takes 1 slashing damage (roll 13)").
     const spent = event.type === 'damage' && event.hp === 0 && event.amount < event.rolled + (m?.bonus ?? 0)
-      && !m?.resistance && !m?.reduction && !m?.absorbed;
+      && !m?.resistance && !m?.reduction && !m?.kept;
     const calculation = [`roll ${event.rolled}`, ...parts, ...spent ? [`${event.amount} was all it had left`] : []].join(', ');
     return `${target} takes ${event.amount} ${event.damageType === 'true' ? '' : event.damageType ?? ''} damage (${foe ? '' : `${event.hp} HP; `}${calculation}).`;
   }
@@ -219,6 +220,11 @@ export class CombatPresenter {
   static format(event: CombatEvent, state: BattleState, dice = true, rolls = true): string {
     return SecondPerson.worded(this.formatted(event, state, dice, rolls));
   }
+  // A heavy blow lost before it landed: goaded away by another, or broken.
+  private static lost(blow: string, actor: string, by?: string): string {
+    return by ? `${actor} turns on ${by}, and the ${blow} it was gathering is lost.`
+      : `${actor} loses the ${blow} ${actor === SecondPerson.mark ? 'you were' : 'it was'} gathering.`;
+  }
   private static formatted(event: CombatEvent, state: BattleState, dice: boolean, rolls: boolean): string {
     const actor = 'actor' in event ? this.called(state, event.actor) : '';
     const target = 'target' in event ? this.called(state, event.target) : '';
@@ -240,8 +246,7 @@ export class CombatPresenter {
       case 'intercept': return `${actor} steps in front of ${target}.`;
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}, ready to strike ${target} next turn.`;
-      case 'interrupt': return `${actor} loses the ${event.detail.toLowerCase()} ${actor === SecondPerson.mark ? 'you were'
-        : 'it was'} gathering.`;
+      case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));
       case 'skip': return `${actor} cannot act.`;
       case 'random': return `${actor} is not in ${SecondPerson.whose(actor)} right mind, and does whatever comes first.`;
       case 'attack': return `${actor} ${event.success ? event.critical ? 'critically hits' : 'hits' : event.evaded

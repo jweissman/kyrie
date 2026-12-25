@@ -10,11 +10,16 @@ import { Promotion, type Candidate } from './promotion';
 // restless dead, and on by the hardest of three doors; she fell so within forty moves on each of three countries. And
 // one alone in the old workings, with eight hit points, was led first through a glyph said to do about seven, the
 // close look at it on no row led.
+// Before all of these, a lasting ward the page would have raised before going on (Wards, OR-2662), the aim's own way
+// too: that stood in gold above the ward, so that whoever followed the page went down unwarded (OR-11120). Not where a
+// danger stands here: it, the aim's way and the ways on hold the page's rows, and the ward would stand on none of them.
 export class Readied {
   private static readonly on: ReadonlySet<Why> = new Set(['named', 'toward', 'deeper', 'unvisited', 'onward']);
   private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
   static led(acts: Promoted[], cands: readonly Candidate[] = []): Promoted[] {
-    const [first, ...rest] = acts;
+    const [first, ...rest] = acts, here = acts.some(a => a.why === 'danger');
+    const ward = first?.exit && !here ? rest.find(a => a.why === 'ward') : undefined;
+    if (ward) { return [ward, ...acts.filter(a => a !== ward)]; }
     if (!first?.exit || first.continues || !this.asks(first)) { return acts; }
     const before = this.safe(first, cands)
       ?? rest.find(a => a.why === 'danger' && this.has(a, 'fight') && !this.asks(a))

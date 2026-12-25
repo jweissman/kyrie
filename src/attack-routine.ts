@@ -4,6 +4,11 @@ import type { CombatEvent, Fighter } from './model';
 // each of them in turn, a roll each, as one action, until what it strikes at is down. The second and later strikes
 // are told as strikes, not as actions of their own.
 export class AttackRoutine {
+  // Whoever strikes, armed with each weapon of their routine in turn: as they stand, for any other act or kind.
+  static armed(actor: Fighter, ability: string): Fighter[] {
+    const routine = ability === 'melee' ? actor.equipment?.routine ?? [] : [];
+    return routine.length ? routine.map(weapon => ({ ...actor, equipment: { ...actor.equipment, weapon } })) : [actor];
+  }
   // perform strikes once and says whether what was struck at is down.
   static strike(actor: Fighter, ability: string, history: CombatEvent[], perform: () => boolean) {
     const routine = ability === 'melee' && actor.equipment?.routine?.length ? actor.equipment.routine : [undefined];

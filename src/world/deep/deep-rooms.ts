@@ -10,6 +10,7 @@ import type { DeepPurpose } from './deep-purposes';
 import { Counted } from '../../counted';
 import { KyrTemplates } from '../kyr-template';
 import { Stones } from './stones';
+import { DeepPlacement } from './deep-placement';
 
 interface Riddle { question: string; answer: string; kind: string }
 
@@ -44,7 +45,7 @@ export class DeepRooms {
         name: this.q(this.called(kind, at.purpose)), kind })),
       ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
         name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
-      ...c.treasure?.coin && ['treasure', 'elite', 'special', 'mob'].includes(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
+      ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r.id) : []];
   }
@@ -53,8 +54,12 @@ export class DeepRooms {
     const own = Object.values(purpose?.valuables ?? {}).flat().find(v => v.id === id);
     return own ? own.name : ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' '));
   }
+  // What a room's dwellers are called, their aspect with them.
+  static label(d: DeepDwellers): string {
+    return d.aspect ? d.group.label.replace(/^the /, `the ${d.aspect} `) : d.group.label;
+  }
   private static dwellers(d: DeepDwellers, room: string): string[] {
-    const q = this.q, g = d.group, label = d.aspect ? g.label.replace(/^the /, `the ${d.aspect} `) : g.label;
+    const q = this.q, g = d.group, label = this.label(d);
     const who = g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
     // A party's second kind stands beside the first, and is fought with it (data/rules/inhabitants.kyr, beside).
     const b = d.beside, varied = DeepRooms.varied;

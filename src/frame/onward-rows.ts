@@ -10,10 +10,11 @@ import { WayBack } from './way-back';
 // offer has them.
 export interface Laid { four: Choice[]; bumped: Choice[]; kept: Choice[]; promoted: number }
 // What the page is laid by: how many rows it has for acts; of the four, which never give way (the aim's gold, a
-// danger), which are the aim's gold, which go by a way on, and the whole way out (Compass); the ways on the page has no
-// row for; and the page More ways… turns to, after any others a counted row does (DangerRows).
+// danger), which are the aim's gold, which go by a way on, the whole way out (Compass), and what the page leads with
+// first; the ways on the page has no row for; and the page More ways… turns to, after any others a counted row does
+// (DangerRows).
 interface Laying { room: number; stays: readonly Choice[]; golden: readonly Choice[]; onward: readonly Choice[];
-  out: Choice | undefined; ways: Choice[]; page: number }
+  out: Choice | undefined; first: Choice | undefined; ways: Choice[]; page: number }
 
 // Each open way on not yet taken (LeadsOn.onward) has its place on the first page, within its four rows (DR-267;
 // OR-10864): its own row, where one row can give way to it; else one counted row, More ways…, which names them and
@@ -69,10 +70,12 @@ export class OnwardRows {
     return ways <= seats || (seats > 0 && ways - (seats - 1) <= QuestionPages.acts);
   }
   // What gives its place: the last row that may, and is no way on; else one of the ways on, which goes with the
-  // others; else the whole way out, for it is a lens away.
-  private static gives(four: readonly Choice[], { stays, golden, onward, out }: Laying): Choice | undefined {
-    return four.findLast(c => c !== out && !stays.includes(c) && !onward.includes(c))
-      ?? four.findLast(c => c !== out && onward.includes(c) && !golden.includes(c)) ?? four.find(c => c === out);
+  // others; else the whole way out, for it is a lens away; and last of all what the page leads with first.
+  private static gives(four: readonly Choice[], { stays, golden, onward, out, first }: Laying): Choice | undefined {
+    const may = four.filter(c => c !== out && !stays.includes(c) && !onward.includes(c));
+    return may.findLast(c => c !== first)
+      ?? four.findLast(c => c !== out && onward.includes(c) && !golden.includes(c)) ?? four.find(c => c === out)
+      ?? may[0];
   }
   private static more(on: Choice[], page: number): Choice {
     return { id: this.id, label: 'More ways…', tone: 'way', command: `focus:page:${page}`,

@@ -718,6 +718,8 @@ Feature: Testing instruments
       runs in a row pass: the clean data the owner asked for. The owner: "We need clean data here, I can't be the only
       one playtesting" | the owner, 24 December (asks/2026-12-17-cold-play.md)
     Status: open (24 Dec)
+    How: temper and screen varied apart (a careful reader on a phone, an impatient one at a desk), more than one world,
+      and the way in the page gives; a run failed breaks the row, read in the order played (DR-411)
     When: M22-beta, Instruments
 
   @OR-9970 @P2 @requirement
@@ -758,6 +760,20 @@ Feature: Testing instruments
       lacks nothing that no row names. What nothing measures is said not measured. A report, never a gate
     When: M22-beta r5, Instruments
 
+  @OR-11195 @P2 @requirement
+  Scenario: What more of the game costs is read as the world grows
+    Wanted: A small set of readings, each with one thing held and one grown: the conditions tried an act against the
+      situations installed; the schemas grounded where the company stands against the people far off; the approaches
+      weighed at one obstacle against the spells known; what is made before the first press against the country's far
+      towns; and the lines of the engine changed to bring in a new spell, brick or obstacle. Counts of work beside
+      times, the small forms run in test/small and the world's own in CI. Acceptance: each reads the same twice, each
+      has a kept slope that only falls, and a planted regression of each kind is caught | the review of 24 December
+      (asks/2026-12-24-arch-critique-marginal-cost.md): "the marginal cost of expanding the game"
+    Status: open (24 Dec)
+    How: the first form with OR-11194, whose acceptance it is; OR-8108 and OR-11187 already part the press at once from
+      what is made after it
+    When: M22-beta, Instruments
+
   @OR-10795 @P3 @direction
   Scenario: A wall of lives being played
     Wanted: Lives played without a person go on in many worlds and stations: any can be taken up as it stands,
@@ -766,3 +782,35 @@ Feature: Testing instruments
       in the transcripts and never filed (asks/2026-12-23-found-in-transcripts.md)
     Status: open (28 Dec)
     When: M23, Game
+
+  @OR-11282 @P1 @requirement
+  Scenario: A life that takes up an intention and keeps it comes to its end, or is told why not
+    Wanted: The led lives follow whatever the page leads with at each moment, so a thread lost is never seen. A walk that
+      takes an aim, a favour or a job offered to it and holds to it until it is met, lost or beyond the company: at every
+      press a step, a bar said, or a wait said; no round of places walked with nothing changed; the end acknowledged and
+      something offered after. The first press where the page leads away from what was taken up is kept | a review the
+      owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
+    Status: open (24 Dec)
+    How: beside the met census (scripts/census/met.ts) on the same honest player, sixteen lives, a count that only falls;
+      each kind of loss it finds is a row, OR-11106 first
+    When: M22-beta, Instruments
+
+  @OR-11283 @P2 @requirement
+  Scenario: Coming back is told from wandering back
+    Wanted: The met census counts every place crossed again as ground lost, so a return with the bell in hand reads as
+      wandering. Told apart: crossed again with nothing changed; come back with something got, to be paid, to rest; come
+      back to a place that has changed; by another way | a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
+    Status: open (24 Dec)
+    How: each crossing read by what the company holds, owes and knows since it was last there; the kept number is the first
+      kind alone, the old one said beside it for a month
+    When: M22-beta, Instruments
+
+  @OR-11285 @P3 @direction
+  Scenario: A rule's conditions are tried in the order that costs least, however they are written
+    Wanted: Two orders of the same conditions differ by a hundredfold in facts read (temper_yields: 133,329 facts to
+      1,182 when it was turned round by hand, OR-10286). The order is the engine's to choose, from what is bound, the
+      index there is and how many facts a relation has; the answers and their order unchanged | a review the owner passed
+      on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
+    Status: open (24 Dec)
+    How: plain conjunctions first, the written order the oracle
+    When: M22-gamma, Instruments

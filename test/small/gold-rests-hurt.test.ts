@@ -22,13 +22,15 @@ const town = `
   Objective delve when not delved(party) toward mound "Go down into the barrow.".
   Goal false.`;
 class Hurt {
-  static async delving(): Promise<Tiny> {
-    return (await Tiny.start(town, { horizon: ['services', 'needs'], party: [{ name: 'Tam', raceId: 'human',
-      classId: 'warrior' }] })).follow('delve');
+  static async delving(...who: string[]): Promise<Tiny> {
+    const company = town.replace('of 1 at yard', `of ${1 + who.length} at yard`);
+    return (await Tiny.start(company, { horizon: ['services', 'needs'], party: ['Tam', ...who].map(name => ({ name,
+      raceId: 'human' as const, classId: 'warrior' as const })) })).follow('delve');
   }
-  static to(t: Tiny, hp: (most: number) => number): Tiny {
+  // who: which of the company, the one who plays first.
+  static to(t: Tiny, hp: (most: number) => number, who = 0): Tiny {
     const c = t.campaign, store = (c as unknown as { creatures: CreatureStore }).creatures;
-    const lease = store.acquire([c.readout.partyIds[0]!]);
+    const lease = store.acquire([c.readout.partyIds[who]!]);
     try {
       const me = lease.creatures[0]!;
       me.state.hp = hp(c.readout.creatures.find(x => x.id === me.id)!.state.hp);
@@ -59,6 +61,16 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
     expect(t.gold.map(a => a.label)).toEqual(['To the yard']);
     await t.play('To the yard');
     expect(t.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
+  }, 30000);
+  // An heir led straight from the healer back to the barrow, Hob at one of twelve beside her, fell with him in the hall
+  // of the bones (OR-11106). A friend only wounded is no stop: one blow from falling, they are.
+  it('leads to a bed first for a friend one blow from falling, and names them; not for one with a wound', async () => {
+    const t = Hurt.to(await Hurt.delving('Hob'), () => 1, 1);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.glance.need).toContain('Hob is hurt: rest before you go on into what you have not seen.');
+    expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
+    const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
+    expect(wounded.gold.map(a => a.label)).toEqual(["To the barrow's mouth"]);
   }, 30000);
 });
 
@@ -98,9 +110,12 @@ describe('a company badly hurt, with no aim followed', () => {
     expect(led(t)[0]).toBe('Up to the yard');
     expect(t.gold).toEqual([]);
   }, 30000);
-  it('is led as before, whole', async () => {
+  // Whole, it had been led in again, the first of two ways both gone by; it is the way toward the town since OR-11106
+  // (AimContinuity.unaimed), with nothing said of a hurt.
+  it('is led toward the town too, whole, and told of no hurt', async () => {
     const t = await walked(...about, 'go(t__adit,t__stair)');
-    expect(led(t)[0]).toBe('Into the old workings');
+    expect(led(t)[0]).toBe('Up to the yard');
+    expect(t.glance.need ?? []).not.toContain(AimHurt.said);
   }, 30000);
   it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
     const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);

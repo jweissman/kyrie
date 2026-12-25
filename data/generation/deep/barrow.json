@@ -12,10 +12,14 @@
     "ground": ["heath", "meadow", "fell"],
     "danger": 1
   },
+  "deeper": "The floor is worn hollow toward {to}.",
   "levels": [
     {
       "id": "barrow",
       "names": ["the passage-grave", "under the mound"],
+      "purpose": "The Barrow-Kin burned their first dead and walled the ashes in here.",
+      "landmark": { "at": "chamber", "seen": "The cross-chamber's roof steps up to one great capstone, black with old smoke." },
+      "gate": "the portal stone",
       "spine": ["mouth", "passage", "chamber", "back_stone"],
       "branches": [
         { "at": "chamber", "roles": ["recess", "recess"] },
@@ -27,6 +31,9 @@
     {
       "id": "halls",
       "names": ["the halls of the dead", "the long halls"],
+      "purpose": "The king's people were laid here in rows, to keep him company.",
+      "landmark": { "at": "gallery", "seen": "In the long gallery they are painted on the walls, walking to his door." },
+      "gate": "the king's door",
       "round": { "from": "stair_foot", "to": "gallery", "kind": "crawl", "minutes": 30, "names": ["a robbers' crawl behind the niches"] },
       "spine": ["stair_foot", "bone_hall", "gallery", "kings_door"],
       "branches": [
@@ -40,6 +47,9 @@
     {
       "id": "grave",
       "names": ["the king's grave", "under the halls"],
+      "purpose": "The first king lies here, shut in with his guard and his treasure.",
+      "landmark": { "at": "heart", "seen": "His bier stands in a ring of stones." },
+      "gate": "the crack under the guard-benches",
       "spine": ["antechamber", "heart"],
       "branches": [
         { "at": "heart", "roles": ["deep_grave"] },
@@ -61,18 +71,18 @@
     "recess": { "dark": "Your hand finds the lip of a stone basin, and dry things in it that crumble at a touch.", "names": ["a side recess", "the north recess", "the south recess"], "scenes": ["A recess off the chamber holds a stone basin. The burned bones of the first-laid are heaped in it, a bead or two among them.", "The slabs of this recess are carved closest, each with the same sign: a ring with a dot at its centre."], "finds": [{ "cue": "a bead or two among them", "found": "Among the burned bones in the basin, a string of amber beads, the cord gone to nothing and the beads still in their order.", "valuable": "amber_beads" }] },
     "vent": { "lit": true, "names": ["the light-box"], "wooded": ["Over the door a shaft of slabs goes up into the beech roots. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of leaf-mould. A body could squeeze through."], "buried": ["Over the door a shaft of slabs goes up into the dark under {town}. Once it let the sun down the passage one morning a year. Now a draught comes down it, smelling of the town. A body could squeeze through."], "scenes": ["Over the door is a box of slabs open to the sky. One morning a year the sun shines through it down the whole passage. A body could squeeze through."] },
     "robbers": { "dark": "Cold ashes underfoot, and the smell of old smoke.", "names": ["the robbers' camp"], "scenes": ["Robbers have camped under the overhang of the forecourt: a hearth of three stones, a bundle of picks, a sack with the bottom cut out."] },
-    "back_stone": { "dark": "A smooth tall stone stops the way. Cold air comes up past its edge from below.", "names": ["the back-stone"], "scenes": ["The chamber's far arm ends in a tall smooth stone. A draught comes up from below where it meets the wall. A portal stone hangs in a slot beside it."] },
+    "back_stone": { "dark": "A smooth tall stone stops the way. Cold air comes up past its edge from below.", "names": ["the back-stone"], "scenes": ["The chamber's far arm ends in a tall smooth stone, hung in a slot. A draught comes up from below where it meets the wall."] },
     "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down into a low chalk hall under the mound, its walls grey with lamp-smoke and lined with niches."] },
     "bone_hall": { "names": ["the hall of the bones"], "scenes": ["A long hall of niches, each with its dead laid on their side, knees drawn up, a pot by the head. The floor is swept clean."] },
     "mourners": { "names": ["the mourners' hall"], "scenes": ["A hall with a hearth and chalk benches, where the living sat with the dead before a burial. A row of bone flutes hangs on pegs along the wall."] },
     "ossuary": { "names": ["the ossuary"], "scenes": ["Bones are stacked into walls to the roof, skulls in rows between courses of long bones. In one place the wall has fallen, and the gap behind it is dug out."] },
     "gallery": { "names": ["the long gallery"], "scenes": ["A gallery runs on under the halls. Painted on its walls, people walk toward its end with pots, children and lights."] },
-    "embalmers": { "names": ["the embalmers' room"], "scenes": ["The dead were made ready here, on stone tables over stone basins. Clay-sealed jars stand in the niches. The air smells of resin."] },
+    "embalmers": { "names": ["the embalmers' room"], "scenes": ["The dead were made ready here, on stone tables over stone basins. Clay-sealed jars stand in the niches."] },
     "well": { "names": ["the well of offerings"], "scenes": ["A shaft drops through the floor inside a kerb worn smooth by hands. Far down, a white heap catches your light."] },
     "kings_door": { "names": ["the king's door"], "scenes": ["The gallery ends at a door of two carved posts and a lintel, each one stone. Between them is a black opening as tall as a man."] },
     "antechamber": { "names": ["the antechamber"], "scenes": ["Beyond the door the chalk gives way to dark rock. The small chamber is empty but for a stone bench, the floor before it worn by knees."] },
-    "treasury": { "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
-    "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber before the king's grave. The king's guard were laid in their arms on the benches down both walls. Most of the benches are empty."] },
+    "treasury": { "hoard": true, "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
+    "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber before the king's grave. The king's guard were laid in their arms on the benches down both walls."] },
     "heart": { "names": ["the king's hall"], "scenes": ["The first king's grave is a ring of standing stones under the rock. On a stone bier in the ring lies a cloak gone to dust in the shape of a body."] },
     "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
   },

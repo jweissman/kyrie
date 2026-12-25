@@ -1,9 +1,22 @@
-# known: a level of a deep site gone through, end to end, known as one way through it.
-// A Kyr template (see src/world/kyr-template.ts), written for each level a company has walked through (see
-// src/world/deep/deep-known.ts, which finds the level's rooms, its ends and the ways between). {id} is the way
-// through, {known} knowing it, {been} that the company has been in every room of it, {from} and {to} its ends,
-// {!minutes} the ways' time together, {clear} what must hold for it to open (no room stirring, no way armed), all Kyr;
-// {said}, {name} and {shut} its words.
+# known: a level of a deep site told on first coming to it, its way deeper marked, and known as one way once walked.
+// A Kyr template (see src/world/kyr-template.ts). `known`, `told` and `deeper` are written by
+// src/world/deep/deep-told.ts from the level's own purpose, landmark and gate (data/generation/deep): {level} is the
+// level, {n} its number, {at} a room of it, {next} the room beside it that is nearer the way down; {name}, {said} and
+// {way} are its words, and {!sign} the makers' sign, quoted, naming rooms as Kyr does.
+--- known
+  // Kept in the Book, with what bars the way down.
+  Discovery {level}_known "Level {n}, {name}. {said}{way}".
+--- told
+  // Told once, by the light the company first sees the level in, wherever it comes in from above or from outside.
+  Observe {level}_told_{at} at {at} as sign when not benighted(party) and not knows(party, {level}_known) "{said}" teaches {level}_known.
+--- deeper
+  // The makers marked the way down for their own people. The page says it on the way's row (passages.kyr).
+  Initially Assert leadsDeeper({at}, {next}).
+  Observe {at}_deeper at {at} as sign when true {!sign}.
+// `through` is written for each level a company has walked through (see src/world/deep/deep-known.ts, which finds the
+// level's rooms, its ends and the ways between). {id} is the way through, {known} knowing it, {been} that the company
+// has been in every room of it, {from} and {to} its ends, {!minutes} the ways' time together, {clear} what must hold
+// for it to open (no room stirring, no way armed), all Kyr; {said}, {name} and {shut} its words.
 --- through
   Discovery {known} "{said}".
   Rule {id}_learned when {!been} and not knows(party, {known}) says "{said}" teaches {known} { }

@@ -1,6 +1,6 @@
 import type { Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why } from './glance-types';
-import type { Scene } from './scene'; import { CompassBearing } from './compass-bearing';
-import type { Choice } from './choice-list';
+import type { Scene } from './scene';
+import type { Choice } from './choice-list'; import { BareWays } from './bare-ways';
 import { Attending } from './attending';
 import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
@@ -105,7 +105,7 @@ export class Promotion {
   static pick(cands: Candidate[], s: Situation): Promoted[] {
     const fit = this.fits(cands, s), lone = new Set(fit.map(x => x.c.subject ?? x.c.choice)).size === 1;
     const picked = this.obliged(this.marked(fit, cands, s, lone), fit, s).map(x => this.promoted(x.c, x.best, x.all));
-    return this.continued(this.lit(picked.length ? picked : this.bare(cands), s));
+    return this.continued(this.lit(picked.length ? picked : this.bare(cands, s), s));
   }
   // What may be led here, ranked.
   private static fits(cands: Candidate[], s: Situation): Fit[] {
@@ -303,8 +303,7 @@ export class Promotion {
       at.byChoice);
     const out = four.slice(0, this.all - kept.length), rest = [...four.slice(out.length), ...others];
     const aspects = Emphasis.order.filter(a => out.some(p => p.aspects.includes(a)));
-    const said = lens === 'places' ? CompassBearing.of([...four, ...others], at.next) : undefined;
-    return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {}, ...said ? { said } : {} };
+    return { promoted: out, rest, ...opened, aspects, ...kept.length ? { kept } : {} };
   }
   // What is done at a thing on a way (a tripwire, a portcullis, a riddle door's words), not going by it: the things
   // lens's, with the thing as its subject, or the way where it names none (round 13's lens gap, the aesthetic line's
@@ -391,16 +390,17 @@ export class Promotion {
     const rest = Object.fromEntries(Object.entries(p).filter(([k]) => k !== 'continues')) as Promoted;
     return { ...rest, aspects, ...aspects.length || !p.aspects.length ? {} : { weighs: true as const } };
   }
-  // The way out toward where the next true lead is, said as that (see AimContinuity.townward; OR-411).
+  // The way out toward where the next true lead is, said as that (see WayPast.townward; OR-411).
   static wayOut(c: Candidate): Promoted { return this.promoted(c, 'out', ['out']); }
-  // Led plain for one reason: that it is the way on (AimContinuity.townward), a bed (EmptyBelow), a snare's safe act
+  // Led plain for one reason: that it is the way on (WayPast.townward), a bed (EmptyBelow), a snare's safe act
   // (SnareRound).
   static ledFor(c: Candidate, why: Why): Promoted { return this.promoted(c, why, [why]); }
   // Where nothing is led with, the ways on, two at most, one not led and taken from here already first, then by the
   // order the quiet row keeps (the way the aim goes, a way the lines name, one not yet taken, then the rest): a gallery
   // with nothing more to do in it had shown nothing at all, and the way up was only under Go… (round 7, both players).
-  private static bare(cands: Candidate[]): Promoted[] {
-    return cands.filter(c => !c.barred && !c.held && (c.kind === 'way' || c.kind === 'travel'))
+  // With someone down, or in the dark, only the ways back (BareWays).
+  private static bare(cands: Candidate[], s: Situation): Promoted[] {
+    return BareWays.of(cands, s)
       .sort((a, b) => Number(!!a.taken) - Number(!!b.taken) || this.placed(a) - this.placed(b) || a.order - b.order)
       .slice(0, 2).map(c => this.promoted(c, 'way', ['way']));
   }
@@ -500,7 +500,9 @@ export class Promotion {
   private static ranked(x: { c: Candidate; best: Why }): number {
     return this.rank(x.best) + (x.c.kind === 'attack' && x.c.marks.some(m => m.danger === 'deadly') ? 5 : 0);
   }
-  private static found(x: { c: Candidate; best: Why }): number { return Number(x.best === 'own' && !!x.c.subject); }
+  // Of the place's own acts, a thing's found in it after its own; and of what mends one badly hurt, another's bed or
+  // healing for coin after the company's own (a bard with a cure ready had been led to the priest: OR-11120).
+  private static found({ c, best }: Fit) { return +(best === 'own' ? !!c.subject : best === 'hurt' && c.kind === 'talk'); }
   private static best(whys: Why[]): Why { return [...whys].sort((a, b) => this.rank(a) - this.rank(b))[0]!; }
   private static rank(w: Why): number { const [tier, n] = this.tiers[w]; return tier * 10 + n; }
   private static way(c: Candidate): boolean { return ['way', 'travel', 'step'].includes(c.kind); }

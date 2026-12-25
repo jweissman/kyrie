@@ -36,7 +36,9 @@ export class SerialStageView {
       style={{ '--x': `${x}%`, '--y': `${y}%` } as CSSProperties}><img src={figure.src} alt="" decoding="async" /></div>;
   }
   private static Words({ words, side }: { words: NonNullable<Moment['words']>; side?: Side }) {
-    return <div className={`serial-words ${words.kind}${side ? ` by-${side}` : ''}`} aria-live="polite">
+    // Its kind under a name of the stage's own: called "aside", a stage direction was drawn as the side panel is, the
+    // whole height of the screen (the owner, 24 December: "skinny but tall … during certain (but not all) narration").
+    return <div className={`serial-words heard-${words.kind}${side ? ` by-${side}` : ''}`} aria-live="polite">
       {words.who && <p className="who">{Typography.curl(words.who.toLowerCase())}</p>}
       <p className="said">{Typography.curl(words.text)}</p></div>;
   }

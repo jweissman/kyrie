@@ -38,7 +38,8 @@ describe('the cycles\' map', () => {
     expect(grid.wand!.school!.evocation).toEqual(['wand_of_magic_missile']);
     expect(grid.wand!.energy!.force).toEqual(['wand_of_magic_missile']);
     expect(grid.ring!.energy!.cold).toEqual(['ring_of_the_firmament']);
-    expect(grid.spell!.school!.divination).toEqual(['true_strike', 'comprehend_languages', 'true_sight']);
+    expect(grid.spell!.school!.divination).toEqual(['true_strike', 'comprehend_languages', 'comprehend_languages_divine',
+      'detect_secret_doors', 'true_sight']);
   });
   it('refuses an empty cell of the grid left unsaid, and a line for a cell that holds something', () => {
     expect(changed(f => { delete f.grid.holes['spell/energy/psychic']; }))

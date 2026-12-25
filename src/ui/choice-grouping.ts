@@ -139,6 +139,13 @@ export class ChoiceGrouping {
     // Said as what it is: with nothing to eat, a rest is no rest (it takes a minute, and says so; the architecture
     // review's H5 found it told and kept as six hours' rest).
     rest_unfed: { slot: 'camp', path: ['Try to rest, with nothing to eat'] },
+    // What a role lets the company do of itself, and with a find it carries (roles.kyr).
+    find_food: { slot: 'camp', path: ['{choice}'] }, see_to_hurts: { slot: 'camp', path: ['{choice}'] },
+    send_for: { slot: 'camp', path: ['{choice}'] }, send_back: { slot: 'camp', path: ['{choice}'] },
+    // Never beside the way in, as a place's own is (draw_out): the way stays a way, led to as for anybody else.
+    rouse: { slot: 'camp', param: 'whence', path: ['Rouse a band next door', 'In {whence}'], alone: 'Rouse the band next door' },
+    teach_companion: { slot: 'camp', param: 'pupil', path: ['Teach a companion', '{skill}, to {pupil}'] },
+    look_over: { slot: 'item', param: 'ware', path: ['Look it over'], alone: 'Look {ware} over' },
     // What one who lies senseless was carrying is taken from the pack, under the thing in their keeping, beside what
     // is given or set down there (CL-67's fold): fourteen "Take a candle from Elen for Bran" had stood among the
     // waits, one for each thing and each who could take it (OR-381).
@@ -267,7 +274,7 @@ export class ChoiceGrouping {
       .map(([, v]) => context.names.get(v) ?? '').filter(Boolean);
     const leaf = { ...ChoiceGrouping.withheld(row, context), ...ChoiceGrouping.timed(row, context),
       ...(action.description ? { about: action.description } : {}),
-      ...(row.by?.length && !context.solo ? { by: row.by } : {}),
+      ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
       ...(choice.fee ? { costs: choice.fee } : {}), ...choice.decides ? { decides: true as const } : {},

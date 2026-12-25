@@ -4,12 +4,15 @@ import { Knowing } from './knowing';
 import { Checks, type Odds } from '../rules/checks';
 import { Harm } from '../rules/harm';
 import type { CampaignView } from '../campaign-view';
+import type { Creature } from '../creature';
 import { OutOf } from './out-of';
 import { ActIndex } from './act-index';
 import { Patience } from './patience';
 import { PerkText } from './perk-text';
 import { Traits } from '../ports/traits';
+import { Spells } from '../process';
 
+type Company = readonly Creature[];
 // The last words on a choice, once it is grounded: a way not named twice, nor for where the company stands; what a
 // thing costs; and how a check looks to the one who would make it.
 export class ChoiceWording {
@@ -46,7 +49,8 @@ export class ChoiceWording {
     // says so. Put to one who warns the company off, and taking the last of their patience, it says what failing brings
     // (OR-10878).
     if (resolve?.name === 'check') {
-      const odds = this.odds(campaign, resolve), by = this.maker(campaign, resolve);
+      const company = Spells.company(campaign, action);
+      const odds = this.odds(campaign, resolve, company), by = this.maker(campaign, resolve, company);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
         + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
           : this.final(Guards.settled(world, action), campaign.module) ? ' · one try' : ''}`;
@@ -133,29 +137,30 @@ export class ChoiceWording {
   static beyond(campaign: CampaignView, check: Call): boolean {
     return this.odds(campaign, check) === this.chances.beyond;
   }
-  private static odds(campaign: CampaignView, check: Call): string | undefined {
-    const odds = this.chance(campaign, check);
+  private static odds(campaign: CampaignView, check: Call, company?: Company): string | undefined {
+    const odds = this.chance(campaign, check, company);
     return odds && this.chances[odds];
   }
   // The odds of an act's check as its row says them, the value itself (ChoiceFight.risky reads it, never the words).
   static of(campaign: CampaignView, action: Operator): Odds | undefined {
-    return action.resolve?.name === 'check' ? this.chance(campaign, action.resolve) : undefined;
+    return action.resolve?.name === 'check' ? this.chance(campaign, action.resolve, Spells.company(campaign, action)) : undefined;
   }
-  private static chance(campaign: CampaignView, check: Call): Odds | undefined {
-    const at = this.made(campaign, check);
+  private static chance(campaign: CampaignView, check: Call, company?: Company): Odds | undefined {
+    const at = this.made(campaign, check, company);
     return at && Checks.odds(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
   }
   // Who of the company would make the check (Checks.maker, as the roll finds them), by the first of their names, where
   // it is not the one who plays and the company is more than one.
-  private static maker(campaign: CampaignView, check: Call): string | undefined {
-    const at = this.made(campaign, check), player = campaign.readout.partyIds[0];
+  private static maker(campaign: CampaignView, check: Call, company?: Company): string | undefined {
+    const at = this.made(campaign, check, company), player = campaign.readout.partyIds[0];
     if (!at || at.company.length < 2) { return undefined; }
     const c = Checks.maker(campaign.catalog, at.company, at.skill, { difficulty: at.difficulty, rests: at.rests });
     return c && c.id !== player ? c.name.split(/[ ,]/)[0] : undefined;
   }
-  // What a check is made by and against, as it stands: the company, its skill, how hard, and what it rests on.
-  private static made(campaign: CampaignView, check: Call) {
-    const read = campaign.readout, company = read.creatures.filter(c => read.partyIds.includes(c.id));
+  // What a check is made by and against, as it stands: the company (as it would stand with a spell cast for the act,
+  // where one is: Spells.company), its skill, how hard, and what it rests on.
+  private static made(campaign: CampaignView, check: Call, supposed?: Company) {
+    const read = campaign.readout, company = supposed ?? read.creatures.filter(c => read.partyIds.includes(c.id));
     const hard = Checks.known(check.args[2]!, id => Checks.measured(id,
       { world: campaign.world, catalog: campaign.catalog, creatures: read.creatures, actors: campaign.actors }));
     return hard === undefined ? undefined : { company, skill: Checks.skill(check.args[1]!), difficulty: hard,

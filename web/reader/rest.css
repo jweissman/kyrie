@@ -624,7 +624,7 @@
 .shell.scene-full .world-page.scale-scene > .world-bar { background: none; border: 0; pointer-events: none; }
 .shell.scene-full .world-page.scale-scene > .world-bar .title-block { pointer-events: auto; box-sizing: border-box;
   width: fit-content; max-width: 100%; margin: -12px -16px; padding: 12px 16px; background: var(--ground); }
-:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse, .stage-toasts, .stage-aim) {
+:root .shell.scene-full .world-page.scale-scene > .world-bar :is(h1.place, .when, .chapter, .stage-purse, .stage-aim) {
   text-shadow: none; }
 .shell.scene-full .world-page.scale-scene .world-body > .surface::after,
 .shell.scene-full .world-page.scale-scene .scene-surface:not(.unlit) .scene-view .scenery::after { content: none; }
@@ -775,8 +775,6 @@
   letter-spacing: .02em; text-transform: none; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar :is(.stage-purse, .stage-aim) { display: inline;
   margin: 0; font-size: 10.5px; line-height: 1.4; }
-.shell.scene-full .world-page.scale-scene[data-head] > .world-bar .stage-toasts { margin: 0; font-size: 10.5px;
-  line-height: 1.4; min-height: 1.4em; }
 .shell.scene-full .world-page.scale-scene[data-head] > .world-bar .sky-sense { margin-top: 2px; }
 .shell.scene-full .world-page.scale-scene:is([data-head="least"], [data-head="lifted"]) > .world-bar
   :is(.chapter, .stage-aim, .sky-sense) { display: none; }

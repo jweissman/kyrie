@@ -332,7 +332,7 @@ Module belongings "What the company carries" {
       and quantity(buyer, gold) < worth(form) and purse(buyer) >= worth(form) and not appraised(ware, buyer)
       and not refusesService(buyer, actor).
     On success { Assert appraised(ware, buyer). }
-    Result "{buyer} turns {ware} over in the light, and hands it back. 'Worth {worth(form)} coin, that. I have not got it in the house today; come back in the morning.'".
+    Result "{buyer} turns {ware} over, and hands it back. 'Worth {worth(form)} coin, that. I have not got it today; come back in the morning.'".
   }
   Action appraise_beyond(actor: group, ware: item, form: itemkind, carrier: member, buyer: group, site: place) "Show {ware} to {buyer}" {
     Time 2 minutes.
@@ -342,7 +342,7 @@ Module belongings "What the company carries" {
       and buysValuables(buyer) and valuable(form) and worth(form) >= 1 and pays(buyer, form) < 1
       and purse(buyer) < worth(form) and not appraised(ware, buyer) and not refusesService(buyer, actor).
     On success { Assert appraised(ware, buyer). }
-    Result "{buyer} turns {ware} over in the light for a long time, and hands it back. 'Worth {worth(form)} coin, that, and there is not that much in this place. Take it to a town.'".
+    Result "{buyer} turns {ware} over, and hands it back. 'Worth {worth(form)} coin, that, and there is not that much in this place. Take it to a town.'".
   }
   Action put_item(actor: group, cargo: item, carrier: member, site: place) "Set down {cargo}" {
     Time 1 minute.
@@ -377,7 +377,7 @@ Module belongings "What the company carries" {
     Requires not earned(actor, the_map) and not mapHad(actor) and able(actor) and company(actor) and at(actor, site)
       and able(maker) and at(maker, site) and drawsMaps(maker) and distinct(actor, maker) and quantity(actor, gold) >= 5.
     On success { Decrease quantity(actor, gold) by 5. Increase quantity(maker, gold) by 5. Give map to actor. Assert mapHad(actor). }
-    Result "{maker} inks the roads and the landmarks onto a sheet while you watch, then rolls it up for you.".
+    Result "{maker} inks the roads and the landmarks onto a sheet while you watch.".
   }
   // Copied out where books are kept (a library: what has stood in one has the encyclopedia too).
   Action copy_map(actor: group, site: place) "Copy out the map of the country kept here" {
@@ -386,6 +386,6 @@ Module belongings "What the company carries" {
     Requires not earned(actor, the_map) and not mapHad(actor) and able(actor) and company(actor) and at(actor, site)
       and library(site) and not benighted(actor).
     On success { Give map to actor. Assert mapHad(actor). }
-    Result "You spend an hour over the map among the books, and trace its roads and landmarks for yourself.".
+    Result "You spend an hour over the map among the books, and trace it for yourself.".
   }
 }

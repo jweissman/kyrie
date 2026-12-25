@@ -22,7 +22,8 @@ import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
-import { AimStand, type Standing } from './aim-stand';
+import { AimStand, type AimWays, type Standing } from './aim-stand';
+import { LedAgain } from './led-again';
 import { Processes } from '../process';
 
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
@@ -56,13 +57,36 @@ export class AimAside {
     // (OR-7767: in the adit, the goblins there, the switch on the way to the pump-room's spider had been nothing gold).
     // And what bars a way on from here, the step (AimLeading's barred): the known way runs through that way alone.
     const way = lead!.source === 'barred' ? this.barred(campaign, screen, next) : this.way(campaign, screen, next);
-    for (const [e, site] of sites.size ? SiteOutsides.sited(campaign.module.entities, byId) : []) {
-      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party, e.id)) || e.id === screen.place.id
+    const met = this.met(campaign, screen, sites, way) ?? this.reached(campaign, screen, sites);
+    return met ? { said: `Your aim waits: ${Guarded.said(met.name, met.keeper, Guarded.many(campaign, met.keeper))}`, room: met.id }
+      : this.room(campaign, { rooms, here: screen.place.id }, names);
+  }
+  // The room it waits to be come to, wherever the company stands, its site gone into already: a keeper met in there
+  // holds the aim as far off as it does at the door (OR-11106: at Joygate the round hall's stone was beyond a warrior,
+  // and the aim waited; a road away the aim named Joygate alone, which another site's way in opens on too, and the gold
+  // went back there, and out again, nine times in forty moves).
+  private static reached(campaign: CampaignView, screen: { place: { id: string } }, read: ReadonlySet<string>):
+    { id: string; name: string; keeper: string } | undefined {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    for (const room of Undertakings.waits(campaign).reached) {
+      const site = SiteOutsides.siteOf(byId, room);
+      if (!site || read.has(site)) { continue; }
+      const met = this.met(campaign, screen, new Set([site]), this.way(campaign, screen, room));
+      if (met) { return met; }
+    }
+    return undefined;
+  }
+  // The first room of those sites the company has been in, not off its way (off), its keeper beyond the company.
+  private static met(campaign: CampaignView, screen: { place: { id: string } }, sites: ReadonlySet<string>,
+    way: ReturnType<typeof AimAside.way>): { id: string; name: string; keeper: string } | undefined {
+    const party = campaign.playerActor, byId = EntityIndex.of(campaign.module.entities).byId, w = this.world(campaign);
+    for (const [e, site] of party && sites.size ? SiteOutsides.sited(campaign.module.entities, byId) : []) {
+      if (!sites.has(site) || !w.test(ModuleWriter.call('been', party!, e.id)) || e.id === screen.place.id
         || (this.off(way, e.id) && SiteOutsides.siteOf(byId, way!.to) === site)) { continue; }
       const keeper = Guarded.beyond(campaign, e.id);
-      if (keeper) { return { said: `Your aim waits: ${Guarded.said(e.name, keeper, Guarded.many(campaign, keeper))}`, room: e.id }; }
+      if (keeper) { return { id: e.id, name: e.name, keeper }; }
     }
-    return this.room(campaign, { rooms, here: screen.place.id }, names);
+    return undefined;
   }
   // Whether a room of the aim's site lies off its way: the lead's next step is in that site, where the company knows
   // it to be, by a known way from here that does not go through that room; never a step outside the site, beyond
@@ -143,7 +167,14 @@ export class AimAside {
   }
   // The aim's Stand where the company stands (AimStand, OR-8751), each of its readings this class's, made when asked.
   static standing(campaign: CampaignView, screen: { place: { id: string } }, lead: AimLead): AimStand {
-    return new AimStand(AimLeading.stand(campaign, screen), lead, AimAside.standingOf.bind(AimAside, campaign));
+    return new AimStand(AimLeading.stand(campaign, screen), lead, this.ways(campaign, lead),
+      AimAside.standingOf.bind(AimAside, campaign));
+  }
+  private static ways(campaign: CampaignView, lead: AimLead): AimWays {
+    const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), led = LedAgain.of(campaign);
+    return { byId: EntityIndex.of(campaign.module.entities).byId, been: been.has.bind(been),
+      from: AimLeading.along.bind(AimLeading, campaign, lead), falls: Guarded.fallOn.bind(Guarded, campaign),
+      stopped: led.stopped.bind(led) };
   }
   private static standingOf(campaign: CampaignView, kind: keyof Standing, stand: Stand, lead: AimLead):
     Standing[keyof Standing] {

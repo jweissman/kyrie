@@ -16,7 +16,7 @@
   // thief's locks come up in the first hour): one try, a while, and it may not come; missed, the casket breathes.
   Relation {id}_picked().
   Action {id}_pick(actor: group) "Feel along the casket's lid for the catch" {
-    Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor) and capable(actor, lockwork) and not {id}_picked().
+    Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked().
     Time 2.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
@@ -154,7 +154,7 @@
   // up in the first hour): one try, a while, and it may not come; missed, every mark springs back, and is heard.
   Relation {id}_picked().
   Action {id}_pick "{picklabel}" at {room} {
-    Requires state({id}, sealed) and capable(actor, lockwork) and not {id}_picked().
+    Requires state({id}, sealed) and (capable(actor, lockwork) or capable(actor, catches)) and not {id}_picked().
     Time 2.
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }

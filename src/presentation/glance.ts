@@ -18,7 +18,7 @@ import { Engaged } from './engaged'; import { AimCare } from './aim-care'; impor
 import { Undertakings } from './undertakings'; import { TalkWeight } from './talk-weight';
 import { AimRoute } from './aim-route'; import { CompanySenses } from './company-senses'; import { AimLeading } from './aim-lead'; import { AimMeans } from './aim-means'; import { AimContinuity } from './aim-continuity';
 import { Home } from './home'; import { Stranded } from './stranded';
-import { AimAside } from './aim-aside'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
+import { AimAside } from './aim-aside'; import { AimStride } from './aim-stride'; import { LedAgain } from './led-again'; import { LedPages } from './led-pages'; import { LedUnchosen } from './led-unchosen'; import { Spent } from './spent';
 import { Perception } from './perception'; import { Companions } from './companions';
 import { Alternatives } from './alternatives'; import { CompanyRecall } from './company-recall';
 import { Acquainted } from './acquainted'; import { DecisionFrame } from './decision-frame';
@@ -28,7 +28,7 @@ import { LeadsOn } from './leads-on'; import { WayPast } from './way-past'; impo
 import type { Arrival, Glance as View, Promoted, Sensed } from './glance-types';
 import { PlayerFrame } from './player-frame'; import { TalkingWith } from './talking-with';
 import type { Told } from './narrator'; import { ArrivalAttention } from './arrival-attention';
-import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets';
+import { AimActing } from './aim-acting'; import { TellingPoints } from './telling-points'; import { GoldSaid } from './gold-said'; import { EmptyBelow } from './empty-below'; import { PlayerRevision } from './player-revision'; import { Processes } from '../process'; import { RowSets } from './row-sets'; import { Deals } from './deals';
 
 // What the narrator hands the glance: the lines it tells of the place now, whether the company has been here before,
 // and what has changed since it was.
@@ -75,13 +75,13 @@ export class Glance {
     // led only as the aim's step, in gold to the map (DoableJourneys.beyond, OR-9840). Nor a way on to an adventure
     // only heard of, before the place's own (CompanySenses.heardWays).
     const near = DoableJourneys.within(screen, led), leadable = LedUnchosen.leadable(campaign, screen, near);
-    const { acts: picked, continuance: next } = AimContinuity.of(campaign, screen, { acts: Promotion.pick(leadable, s),
-      cands: led.filter(c => !c.held), s,
+    const { acts: picked, continuance: next, stop } = AimContinuity.of(campaign, screen, {
+      acts: Promotion.pick(leadable, s), cands: led.filter(c => !c.held), s,
       ...aside ? { aside: aside.said } : {}, ...out ? { out } : {} });
     const main = EmptyBelow.led(picked, led, !!reading.needs.emptied);
     const { acts: on, continuance, said: past } = WayPast.led(campaign, screen, { ...s, cands, continuance: next,
       acts: main.length ? main : GlanceSituation.fallback([near, led], { ...reading.needs, leadable, s },
-        cands => AimContinuity.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
+        cands => WayPast.townward(campaign, { acts: picked, cands, ...out ? { out } : {} })) });
     const held = TalkWeight.heldFor(campaign, Undertakings.heldFor(campaign, screen, on));
     const folded = HeldLead.fold(campaign, { acts: held, cands: led, s, continuance }, screen);
     const acts = Readied.led(DoableJourneys.within(screen, Charge.once(LedWords.with(campaign,
@@ -119,7 +119,7 @@ export class Glance {
       ...Spent.said(cands), ...sensed.length ? { sensed } : {}, why: Promotion.why(leadable, s, offer.primary),
       ...said ? { aim } : {}, ...goal ? { goal } : {}, ...need.length ? { need } : {}, ...after ? { after } : {},
       rail: Surfaces.rail(screen, lenses, offer) }),
-      () => { LedAgain.led(campaign, acts, cands); LedUnchosen.led(campaign, here, offer.primary, cands); });
+      () => { LedAgain.led(campaign, acts, cands, stop); LedUnchosen.led(campaign, here, offer.primary, cands); });
   }
   // What came of the act just done, and what it made relevant (REV-05; see DecisionFrame).
   private static after(campaign: CampaignView, told: Told, at: { screen: Screen; acts: Promoted[]; scene: Scene }) {
@@ -187,7 +187,7 @@ export class Glance {
     { continuance, helped }: { continuance?: View['continuance']; helped: boolean }):
     Pick<View, 'aimed' | 'following' | 'lead' | 'continuance'> {
     const byId = EntityIndex.of(campaign.module.entities).byId, lead = AimLeading.at(campaign, screen);
-    const following = helped ? [] : [...new Set(this.going({ screen, r, byId }, r.named, 'toward'))];
+    const following = helped ? [] : AimStride.past(screen, continuance, this.going({ screen, r, byId }, r.named, 'toward'));
     const aimed = [...new Set([...following, ...this.going({ screen, r, byId }, r.held, 'held')])];
     return { aimed, ...following.length ? { following } : {}, ...lead ? { lead } : {},
       ...continuance ? { continuance } : {} };
@@ -239,7 +239,7 @@ export class Glance {
     return { ...aim ? { aim } : {}, ...advances.size ? { advances } : {}, ...coin ? { coin } : {}, holding, schema,
       ...alternatives.size ? { alternatives } : {}, ...AimMeans.kit(campaign, screen, rows, args),
       args, touches, authored, serves: Undertakings.serving(campaign, rows),
-      ...RowSets.of(campaign, rows),
+      ...RowSets.of(campaign, rows), deals: Deals.among(Knowing.worn.bind(Knowing, campaign), schema, args),
       named, held, occupied: AimLeads.occupied(campaign, named), companions: Companions.possible(campaign),
       sensed: Perception.notes(campaign, at.sensed), lairs: Guarded.lairs(campaign, screen.exits),
       opened: Leaves.brought(at.told, at.told && campaign.changed(at.told.event)),
@@ -345,10 +345,11 @@ export class Glance {
   }
   // Nor whoever a promise was made to (AimWords.promised): it is kept by its deed, and the way back to them is no step.
   private static names(campaign: CampaignView, def: Objective): Set<string> {
-    let kept = this.namings.get(campaign.module);
-    if (!kept) { kept = new Map(); this.namings.set(campaign.module, kept); }
-    if (!kept.has(def.id)) { kept.set(def.id, AimWords.promised(def) ? new Set() : Processes.of(campaign, def).about); }
-    return new Set([...kept.get(def.id)!, ...AimLeads.sellers(campaign, def)]);
+    const m = campaign.module, kept = this.namings.get(m) ?? this.namings.set(m, new Map()).get(m)!;
+    // Where what is to be handed over is to be had turns on the world (ProcessWaits.fetched): kept by it too.
+    const aim = Processes.of(campaign, def), key = [def.id, ...aim.waitsOn.fetched].join('|');
+    if (!kept.has(key)) { kept.set(key, AimWords.promised(def) ? new Set() : aim.about); }
+    return new Set([...kept.get(key)!, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
   // aims name: when it lies in the same settlement or site, or two legs away at most. Found over the known ways (see

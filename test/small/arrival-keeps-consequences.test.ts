@@ -1,6 +1,7 @@
-import { expect, it } from 'bun:test';
+import { describe, expect, it } from 'bun:test';
 import { SceneBudget } from '../../src/presentation/scene-budget';
 import type { ExchangeLine } from '../../src/presentation/narrator';
+import { Tiny } from '../support/tiny';
 
 // What the engine tells of what an act did is never held behind an arrival's three sentences (impatient-presser-v3-3,
 // P115, OR-10302): coming into the Delvers' hall, the last ration eaten on the way ("You eat a ration (none left).")
@@ -19,4 +20,23 @@ it('tells the ration eaten on arriving, and holds the rest of the arrival as bef
   // An update of the log's (the purse's count) is no line of the flow's to keep.
   const update = { ...eaten, text: 'You gain 4 coin.', update: true as const };
   expect(SceneBudget.arriving({}, [update])[0]!.kind).toBe('event');
+});
+// Nor the words of what stops the company there, to be answered before anything else: the king's rising in his barrow,
+// come to in the dark, had been held behind what his level was for, told as the step's own words (24 December).
+describe('a warning on arriving', () => {
+  it('tells the warning that stops the company on arriving, whatever else was told first', async () => {
+    const t = await Tiny.start(`
+  Place yard "the yard" is room at 0, 0 outdoors. Place hall "the hall" is room at 1, 0.
+  Passage gate "the gate" is doorway between yard and hall.
+  Company party "You" of 1 at yard.
+  Person dog "the grey dog" at hall { Role "a dog, and hungry". Species wolf. Level 3. Temperament territorial.
+    Lair hall. Warns "The grey dog gets up off the stones. Its hackles rise. It waits.". }
+  Goal false.`, { horizon: ['inhabitants'] });
+    await t.perform('go(t__gate,t__hall)');
+    const lines = t.leaf.exchange!.lines, warning = lines.filter(l => l.halts).map(l => l.text);
+    expect(warning).toEqual(['The grey dog gets up off the stones. Its hackles rise. It waits.']);
+    const first: ExchangeLine = { text: 'The old kings lie here. Their shields hang in two rows. No one has swept.', kind: 'telling' };
+    const told = SceneBudget.typed([{ parts: [{ text: 'It is pitch dark.' }] }], [], [], SceneBudget.arriving({}, [first, ...lines]));
+    expect(told.unsaid).toEqual(lines.filter(l => !l.halts).map(l => l.text));
+  });
 });

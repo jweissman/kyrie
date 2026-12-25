@@ -5,6 +5,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { RunnerFight } from '../src/cli/runner-fight';
 import { ScreenModel } from '../src/ui/screen-model';
+import { Wounded } from './support/wounded';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
 // the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at Holgar's the
@@ -30,8 +31,8 @@ describe('the drove road, after the third cold play', () => {
   it('leads at the customs-house with the drove, not the taproom', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const r = new Runner(journey.session);
-    // CL-26: the first turn says who the one who plays is, as the page's card does.
-    expect(r.said().you).toBe('Wenna, human warrior, 12 of 12');
+    // CL-26: the first turn says who the one who plays is, as the page's card does (Toughness hers: OR-11016).
+    expect(r.said().you).toBe('Wenna, human warrior, 15 of 15');
     let s: Said | undefined;
     for (const act of ['drove__owain_count_t', 'go(drove__customs_door,drove__customs)', 'drove__bran_count_t',
       'drove__clerk_count_t']) { s = said(await r.ask(JSON.stringify({ act }))); }
@@ -52,6 +53,9 @@ const rlRows = (s: Said) => [...s.offer.primary, ...s.offer.rest];
 describe('the first reference-loop cold round', () => {
   it('keeps its peace, its talk and its words honest along the replay', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Hawise']));
+    // The restless dead of the stair-foot worn down before they are drawn out: on the SRD's blows (OR-11018) she
+    // falls to them at line 80, and the lines after are of her on her feet.
+    Wounded.at(journey.session.campaign, 'region__s1_ud_halls_stair_foot_dwellers', 4);
     const r = new Runner(journey.session);
     const at = new Map<number, Said>();
     // Its fights fought to their ends, however many turns they take now (OR-10497): a line of a fight already over is
@@ -66,10 +70,14 @@ describe('the first reference-loop cold round', () => {
       const blow = line.includes('"fight:');
       if (blow && !fighting) { continue; }
       for (let i = 0; i < 40 && fighting && !blow; i++) { await ask(JSON.stringify({ act: RunnerFight.through })); }
-      // Re-pinned 28 December (OR-8125): the innkeeper's talk is led first for what was seen on the landing, once the
-      // company is home, so he is turned to once more for the board's next job, as he was then.
-      if (n + 1 === 123) { await ask(line); }
-      const s = await ask(line);
+      // Re-pinned 24 December (OR-11102): what was asked of the innkeeper at home is written as what it did, not as his
+      // talk pressed for whatever it led. The captain, lied to, lets the company by, so the aim past her is taken up
+      // again at home, and the talk leads other words. He is told of the first job before it is claimed.
+      if (n + 1 === 123) { await ask(JSON.stringify({ act: 'region__s1_job1_earned' })); }
+      let s = await ask(line);
+      // Finnan may have one thing more to say than he had of her (what is said of the Lull, OR-8125): heard out, her
+      // press of his talk for the next job is made again.
+      if (n + 1 === 124 && !('error' in s) && !rlRows(s).some(o => /^Claim /.test(o.label))) { s = await ask(line); }
       if (!('error' in s)) { at.set(n + 1, s); }
       // Re-pinned 28 December (OR-10660): the captain, drawn out of his recess on the first visit and lied to, had
       // stood in the chamber ever after; he has gone home overnight, and is drawn out again as he was then (line 65).

@@ -112,6 +112,7 @@ export class CompanyChoices {
       ...(context.likeness ? { likeness: context.likeness } : {}),
       ...(context.sign ? { sign: context.sign } : {}),
       ...(context.perk ? { perk: context.perk } : {}),
+      ...(context.role ? { role: context.role } : {}),
       ...(context.pronouns ? { pronouns: context.pronouns } : {}) };
   }
   // The gear a companion sets out with: what was given, and the black card chosen at creation, carried from the first

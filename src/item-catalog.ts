@@ -10,7 +10,7 @@ import { parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'ky
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
-import type { Attribute, Creature } from './creature';
+import type { Attribute, Creature, ItemInstance } from './creature';
 import { CreatureVariants } from './creature-variants';
 export type ItemDefinition = RuntimeItem;
 export interface BodyStatistics {
@@ -31,6 +31,8 @@ export interface Equipment {
   armor?: { type?: string };
   // Its body's natural armour, its hide, beside what it wears (see Statistics.hide).
   hide?: number;
+  // How much harder to hit the shield on its arm makes it, for what a guard is worth behind one (Defend's barrier).
+  shield?: number;
   // A person's own natural weapons, beside what they hold (a lizardfolk's bite: Ancestry.natural).
   bodied?: WeaponProfile[];
   // Resolved by the campaign's catalog; null explicitly means no species body.
@@ -356,11 +358,16 @@ export class CatalogContext {
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
-      ...this.wornType(worn?.definition),
+      ...this.wornType(worn?.definition), ...this.borne(equipped),
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
       ...this.bodied(creature.raceId),
       body: species ? this.bodyStats(species) : null,
       ...routine ? { routine } : {} };
+  }
+  // The shield on the arm, by how much harder to hit it makes whoever bears it.
+  private borne(equipped: readonly ItemInstance[]): { shield?: number } {
+    const shield = equipped.map(i => this.get(i.definition)).find(d => d.slot === 'shield')?.modifiers?.ac ?? 0;
+    return shield < 0 ? { shield: -shield } : {};
   }
   // The type of the armour worn (metal, leather, cloth), for a guard perk (data/rules/perks.mercy).
   private wornType(definition: string | undefined): { armor?: { type: string } } {

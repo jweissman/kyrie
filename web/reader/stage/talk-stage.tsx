@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Glyphs } from '../creation/glyphs';
 import { DigitSettle } from '../digit-settle';
 import type { Talk } from '../../../src/presentation/attending';
@@ -82,10 +82,7 @@ export class TalkStage {
         header={<TalkStage.Speaker app={app} name={name!} role={role.join(' · ')}>
           <Stage.When frame={frame} extra={frame.screen.place.name} /></TalkStage.Speaker>}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
-        menu={<div className="answer" {...SecondLook.considering(app)}>
-            {/* Over the replies, not under the name: the page is brought to what was said last, the head off its top on a
-                phone, and most coin changes hands in talk (OR-9681). */}
-            <Stage.Toasts frame={frame} />
+        menu={<div className="answer">
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}
@@ -144,10 +141,12 @@ export class TalkStage {
   // on to be sold: Mission 20).
   static ToTrade({ app, row, leaves, gilded }: { app: ReaderApp; row: Choice; leaves: Leaf[]; gilded: boolean }) {
     const indicator = Fold.mark(leaves, gilded);
-    // A row like the questions, the width of them all (the owner, 16 November: an action is a full-width row), among them.
-    return <ChoiceRow.Button className={indicator?.tone === 'gold' ? 'aimed' : ''}
-      data={{ action: 'trade', aspects: TalkStage.aspects(leaves) || undefined }} onClick={() => app.choose(row)} label={row.label}
-      {...indicator?.tone ? { indicator } : {}} />;
+    // A row like the questions, the width of them all (the owner, 16 November: an action is a full-width row), among
+    // them, its line marked as theirs are: unmarked, its colour had never been drawn (OR-11188; talk.css li.marked).
+    return <li className={`to-trade${indicator?.tone ? ' marked' : ''}`}>
+      <ChoiceRow.Button className={indicator?.tone === 'gold' ? 'aimed' : ''}
+        data={{ action: 'trade', aspects: TalkStage.aspects(leaves) || undefined }} onClick={() => app.choose(row)}
+        label={row.label} {...indicator?.tone ? { indicator } : {}} /></li>;
   }
   static aspects(leaves: readonly Leaf[] | undefined): string {
     return [...new Set((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))].join(' ');
@@ -289,6 +288,8 @@ export class TalkStage {
   // it a row for each) and their services; or what they will buy of what the company carries, and what they would and
   // cannot pay for (shut); the purse said once above, and what they buy in a line; the turn to the other side and
   // Back, by the leave, are drawn at the foot.
+  // Each row is marked as the question marks it (TalkAsked.marks): none had been drawn, so that the green that led to a
+  // trader, and to Trade, ended at the thing it was for (the owner, 24 December).
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
     const coin = app.state.frame!.screen.purse.coin, { buys } = q;
     const rows = q.rows.filter(c => c.id !== TalkQuestion.back && c.id !== TradeQuestion.more);
@@ -298,22 +299,24 @@ export class TalkStage {
         .join(', ')}{buys.length > 4 ? ', and more' : ''}.</p>}
       <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}
         aria-label={q.list?.label ?? 'Trade'}>
-        {rows.map((c, i) => TalkStage.traded(c, i + 1, draw))}</ol>
+        {rows.map((c, i) => TalkStage.traded(c, i + 1, { draw, leaves: q.marks[c.id] ?? [], gilded: Guidance.shown(app) }))}</ol>
     </section>;
   }
   private static nothing(): void { /* a shut row does nothing */ }
   // One row of the trade: a ware with its price and how many are left (quiet beyond the purse), a shut row with why,
   // a sale or a service as what is said is drawn.
-  private static traded(c: Choice, n: number, draw: Draw): ReactNode {
+  private static traded(c: Choice, n: number, at: { draw: Draw; leaves: Leaf[]; gilded: boolean }): ReactNode {
+    const { draw, leaves, gilded } = at, mark = Fold.mark(leaves, gilded);
     const p = c.priced, label = Typography.curl(c.label);
     const ware = p?.left !== undefined ? `${p.coin} coin · ${p.left > 0 ? `${p.left} left` : 'none left'}` : undefined;
     if (c.disabled && !c.command && !p?.dear) {
       return <li key={c.id}><ChoiceRow.Button shut data={{ action: 'unbought' }} onClick={TalkStage.nothing}
         label={label} aside={ware ?? Typography.curl(`${c.disabled}${p ? ` (${p.coin})` : ''}`)} /></li>;
     }
-    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} />; }
+    if (!ware) { return <TalkStage.Reply key={c.id} choice={c} draw={draw} number={n} leaves={leaves} gilded={gilded} />; }
     // Beyond the purse, it is quieter and says nothing more: what the company has is said once, above.
-    return <li key={c.id}><ChoiceRow.Act choice={c} draw={draw} quiet={!!p?.dear} number={n} label={label}
+    return <li key={c.id} className={mark?.tone ? 'marked' : undefined}><ChoiceRow.Act choice={c} draw={draw}
+      quiet={!!p?.dear} number={n} label={label} {...ChoiceRow.mark(mark)}
       aside={p?.versus ? `${ware} · ${p.versus}` : ware} /></li>;
   }
   // A question already put stays to be put again, quieter, and says so; one the last answer opened is marked new.
@@ -328,7 +331,7 @@ export class TalkStage {
     paying?: string[]; trade: ReactNode; depths?: Record<string, Depth> }) {
     return <>
       <ol className="replies" aria-label={`What you might say to ${name}`}>
-        {shown.map((c, i) => c === 'trade' ? <li key="trade" className="to-trade">{trade}</li>
+        {shown.map((c, i) => c === 'trade' ? <Fragment key="trade">{trade}</Fragment>
           : <TalkStage.Reply key={c.id} choice={c} draw={draw} number={first + i} asked={spent(c)} fresh={opened.has(c.id)}
             leaves={drawn(c)} gilded={gilded} pays={TalkFocus.pays(c, paying)} depth={depths?.[c.id]} />)}</ol>
     </>;
@@ -337,7 +340,7 @@ export class TalkStage {
   // where the row has no room for it not at all (OR-11097: "· aske" on a phone). A row asked again says so itself.
   private static beside(c: Choice, asked?: boolean): ReactNode {
     const said = [c.note, asked && !c.again ? 'asked' : ''].filter(Boolean).join(' · ');
-    return said && <RowAside.View>{`· ${Typography.curl(said)}`}</RowAside.View>;
+    return said && <RowAside.View {...c.cast ? { brief: `· ${c.cast.brief}` } : {}}>{`· ${Typography.curl(said)}`}</RowAside.View>;
   }
   // depth: its three depths as the engine's question holds them (OR-2223): its intent drawn on a phone, its title and
   // why on a second look.

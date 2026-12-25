@@ -26,6 +26,7 @@ import { Creation as RulesCreation } from '../../src/rules/creation';
 import { ItemCatalog } from '../../src/item-catalog';
 import { Sentences } from '../../src/presentation/sentences';
 import { MechanicsText } from '../../src/presentation/mechanics-text';
+import { PerkText } from '../../src/presentation/perk-text';
 import { Checks } from '../../src/rules/checks';
 import type { Trait } from '../../src/rules/catalog-schema';
 import { ProtagonistNames } from '../../src/world/protagonist-names';
@@ -141,7 +142,10 @@ export class Creation {
     const picks = access ? FirstSpells.picks(id, own) : [];
     const way = { name: domain || named, text: CardLines.sentences[id] ?? t?.description ?? '',
       line: CardLines.line(id), of: access?.domain ?? access?.school ?? t?.discipline ?? '',
-      rules: [...CardLines.plain(MechanicsText.modifiers(t?.modifiers ?? {})), ...this.powers(t)] };
+      rules: [...CardLines.plain([...MechanicsText.modifiers(t?.modifiers ?? {}), ...(t?.perks ?? [])
+        // What a gift gives beside its modifiers (Toughness's hit points, a wise eye's searching).
+        .filter(p => p.bonuses).map(p => PerkText.of({ ...p, modifiers: {} }).replace(`${p.name}: `, '').replace(/\.$/, ''))]),
+      ...this.powers(t)] };
     const who = domain ? { title: named, who: `${callingName} of ${domain}` }
       : access || t?.discipline ? { title: Creation.upper(id), who: id }
         : { who: `${callingName}, ${CardLines.manners[id] ?? named.toLowerCase()}` };

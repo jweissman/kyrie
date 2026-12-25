@@ -11,7 +11,6 @@ import { ImpatientWalk } from '../../support/impatient-walk';
 import { refused } from '../../support/mill-journey';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { Fold } from '../../../src/presentation/fold';
-import { LensQuestion } from '../../../src/frame/lens-question';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › Gold to the help (the owner's play of 3
 // December: "I accepted two quests but nothing was giving me gold anywhere"; OR-7350). A lone warrior come with the
@@ -159,8 +158,10 @@ describe('World › One thread of gold to the help', () => {
       await go(pick.command);
     }
     expect(walked[0]).toBe('the edge of the old woods: To Arannis\'s house');
+    // Re-pinned 24 December (OR-11102): the woods had been walked before, so the way back to the stones is one walk
+    // from the inn, where each path of it had been led a step at a time (the edge of the old woods: To the old ride).
     expect(walked).toEqual(expect.arrayContaining([
-      expect.stringMatching(/: Ask Thamior to join the company$/), 'the edge of the old woods: To the old ride',
+      expect.stringMatching(/: Ask Thamior to join the company$/), 'Arannis\'s house: To the fallen stones under the beeches',
       expect.stringMatching(/: Down to the stair under the fallen stones$/)]));
     expect(f.screen.place.id).toBe('region__s1_ud_adit_mouth');
     // OR-7767: on by gold alone to where the job is (the pump-room's spider once; since 28 December, the challenges
@@ -238,29 +239,4 @@ it('marks Look by what it opens, not by the gold row the four already draw', asy
   expect(look.map(l => l.id).filter(id => four.some(f => id.endsWith(f)))).toEqual([]);
   expect(Fold.mark(look, true)?.tone).not.toBe('gold');
   await host.letGo();
-});
-
-// The compass says what it shows as it opens the places lens (impatient-presser-v3-3, P110-P111, OR-10307): pressed
-// twice at the ore bin, it had only changed which rows stood, and nothing said where to go. Its bearing is the way the
-// aim goes on by, where one of the ways from here is the aim's next step; else nothing (DR-397). Said by the engine's
-// lens for every client: the glance's lens, and the first page of its question.
-it('says the way the aim goes on by, and nothing where none of the ways from here is it', async () => {
-  const j = await ImpatientWalk.tam();
-  for (const [step, roll] of [['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'],
-    ...refused.map(r => [r] as const), ['Ask Wenna how to get out', 'pass'], ['Bank the fire'],
-    ['Take Kell as he steps off the ladder', 'pass']] as const) {
-    j.roll(roll); await j.play(step); j.roll();
-  }
-  const host = new EngineHost(() => undefined);
-  let frame = host.adopt(j.session);
-  const said = frame.leaf.glance?.lenses?.places?.said;
-  expect(said).toBe("The compass points your aim's way: To the wheel cellar.");
-  const asked = frame.question?.lenses?.places;
-  expect(asked && LensQuestion.shown(asked)?.says).toBe(frame.leaf.glance?.lenses?.places?.said);
-  await host.letGo();
-  j.put('party', 'region__s1_ud_haulage_chute_foot');
-  frame = new EngineHost(() => undefined).adopt(j.session);
-  const there = frame.leaf.glance?.lenses?.places?.said;
-  // Nothing where no way from here is it: "The compass shows the ways from here" told nobody anything (DR-397).
-  expect(there ?? "The compass points your aim's way").toMatch(/^The compass points your aim's way/);
 });

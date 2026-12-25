@@ -174,6 +174,8 @@ export class AimLeading {
   // outside (AimContinuity). They had read it apart, and the gold went round: from the barrow's forecourt on toward the
   // halls past the band come to the foot of the stair, from the back-stone out again; from the stair under the fallen
   // stones into the barrow, from its forecourt out again.
+  // First of all a room with no fight on the way to it, nor in it, that the one who plays could fall in
+  // (Guarded.dreading: what its row asks of again), the same from anywhere in the site too.
   // The first place on the known way to that room, from here; none where nothing of the site is left to go to.
   static rest(campaign: CampaignView, here: string, site: string): string | undefined {
     return this.restWay(campaign, here, site)?.[0];
@@ -194,7 +196,7 @@ export class AimLeading {
   private static restOf(campaign: CampaignView, here: string, site: string): { way?: string[]; shunned: number } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
-    const shut = new Map<string, string[]>();
+    const shut = new Map<string, string[]>(), risky = new Map<string, string[]>();
     // Past a way something bars too: what bars it is a step of its own (the portal stone's counterweight at the
     // back-stone), and the rooms beyond are still to be gone to. One shut with nothing there to open it by (water to
     // the gallery's roof) only where no other is left: the gold had gone down to the drowned stair's foot for it, and
@@ -202,7 +204,7 @@ export class AimLeading {
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
       const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
-        && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
+        && !risky.has(id) && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
       const room = way?.legs.at(-1)?.to;
       if (!way || !room) { break; }
       if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
@@ -210,10 +212,11 @@ export class AimLeading {
         continue;
       }
       const legs = way.legs.map(l => l.to);
-      if (!way.legs.some(l => this.sealed(campaign, l))) { return { way: legs, shunned: shunned.size }; }
-      shut.set(room, legs);
+      const sealed = way.legs.some(l => this.sealed(campaign, l));
+      if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
+      (sealed ? shut : risky).set(room, legs);
     }
-    return { way: [...shut.values()][0], shunned: shunned.size };
+    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size };
   }
   // A leg barred where nothing that bars it is there to be worked at.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
@@ -267,7 +270,14 @@ export class AimLeading {
     // What bars the only way in is the step, as any bar is (AT-14: a winch's wheel had been a 'deeper' lead, and the
     // gold went on elsewhere).
     if (!into && bar) { return { aim, source: 'barred', next: [bar] }; }
-    return into ? { aim, source: 'deeper', next: [into.to] } : this.unfinished(campaign, stand, aim);
+    // Nor in among dwellers that could end the one who plays while another room of the site is still to be gone to
+    // past none: the rest of it first, back through rooms been to. A mage of four hit points and her friend had been
+    // led down to the bone hounds with two rooms of the barrow over them unseen; and s4's warrior down the ore pass
+    // feet first to his death, the wheel of the cage's shaft beside it not yet looked at (OR-11102; what readies a
+    // company, DR-397).
+    const held = into && Guarded.dreading(campaign, into.to);
+    return (!into || held ? this.unfinished(campaign, stand, aim, held) : undefined)
+      ?? (into ? { aim, source: 'deeper', next: [into.to] } : undefined);
   }
   // The ways on from here, those crossed at a risk last where dwellers here would fall on the company: a snare's way is
   // crossed at a risk (the lead's ruling of 19 December), but its handling is an act done in place, and the dwellers
@@ -286,9 +296,14 @@ export class AimLeading {
   // in the barrow's forecourt the lead had read the aim as here, and the long passage on to the cross-chamber was never
   // gold). Only inside it: from the stair outside, the way back in had led a lone monk past Lambert, waiting there to
   // be asked along, and in alone (World › The first level led on).
-  private static unfinished(campaign: CampaignView, stand: Stand, aim: string): AimLead | undefined {
+  private static unfinished(campaign: CampaignView, stand: Stand, aim: string,
+    held?: string): AimLead | undefined {
     const byId = EntityIndex.of(campaign.module.entities).byId, site = this.siteOf(byId, stand.here);
     const first = site ? this.rest(campaign, stand.here, site) : undefined;
+    // Where the open way on is passed by (held) and its first step is by a way something bars, what bars it (the wheel
+    // of a cage's shaft: a mage had been led to its head, out of it, and straight back, the wheel on no row led).
+    const bar = held ? stand.ways.find(w => w.to === first && w.barred)?.bars : undefined;
+    if (bar) { return { aim, source: 'barred', next: [bar] }; }
     return first && this.siteOf(byId, first) === site ? { aim, source: 'deeper', next: [first] } : undefined;
   }
   // What the aim names lying on another level of the site the company is in, and a room of that level known: the way
@@ -388,6 +403,30 @@ export class AimLeading {
   // something lay hidden, and named the bar of a door it had never seen (AR-21).
   static way(campaign: CampaignView, from: string, to: string): string[] {
     return KnownWays.places(campaign, from, to, { barred: true });
+  }
+  // The places on the known way to the lead's step, the first first: where the company knows it to be, or, where no way
+  // it knows comes there, into the site it is a room of (mouth), or as near as the building or settlement
+  // it stands in (the bridge, for its gatehouse, the ward's stair shut); by the way the gold leads by (KnownWays.led).
+  static along(campaign: CampaignView, lead: AimLead, here: string): string[] {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const step = new Set(lead.next.map(id => CompanyRecall.where(campaign, id) ?? id));
+    const sites = new Set([...step].flatMap(id => SiteOutsides.siteOf(byId, id) ?? []));
+    const known = this.gone(campaign, here, id => [...step].some(s => KnownWays.within(byId, id, s)));
+    if (known.length || sites.has(SiteOutsides.siteOf(byId, here) ?? '')) { return known; }
+    if (sites.size) { return this.gone(campaign, here, id => sites.has(SiteOutsides.siteOf(byId, id) ?? '')); }
+    for (const whole of [...step].flatMap(id => Spatial.ancestry(byId, id).slice(1))) {
+      if (!whole.space || !this.wholes.has(whole.space.kind)) { continue; }
+      if (KnownWays.within(byId, here, whole.id)) { return []; }
+      const near = this.gone(campaign, here, id => KnownWays.within(byId, id, whole.id));
+      if (near.length) { return near; }
+    }
+    return [];
+  }
+  private static readonly wholes = new Set<string>(['building', 'settlement']);
+  private static gone(campaign: CampaignView, here: string, to: (id: string) => boolean): string[] {
+    const way = KnownWays.way(campaign, here, to, { able: true, clear: true })
+      ?? KnownWays.way(campaign, here, to, { able: true });
+    return way?.legs.map(l => l.to) ?? [];
   }
   // Toward a place in a site by the ways known: there, where they go there; else as far as they go into that site, to
   // the nearest room of it the company knows of and has not been in (the well-room beyond the hall, from the porch):

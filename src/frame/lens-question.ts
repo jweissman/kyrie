@@ -24,8 +24,6 @@ export interface LensLevel {
   back?: string;
   // What the thing focused is (its subject), where one is.
   subject?: string;
-  // What the lens says it shows, on its first page (Lensed.said: the compass's bearing, OR-10307).
-  says?: string;
 }
 // depths: each act's on its pages, by its id (RowDepth, OR-8558): its intent drawn where its words would not hold one
 // line, as the place's and a talk's rows are, for every client alike.
@@ -59,10 +57,10 @@ export class LensQuestion {
     if (!LensDrawn.focused(drawn)) {
       levels[this.first] = { rows: [...kept, ...drawn.all.map(a => this.act(a, lens))], focused: [],
         page: { at: 0, of: 1 }, to: {} };
-      return this.deep(this.said(levels, lensed.said));
+      return this.deep(levels);
     }
     this.walk({ lens, drawn, named, part, kept, levels }, [], undefined);
-    return this.deep(this.said(levels, lensed.said));
+    return this.deep(levels);
   }
   // The lens's pages with the depths of the acts on them (a row that turns the lens is the lens's own words, short).
   private static deep(levels: Record<string, LensLevel>): LensAsked {
@@ -118,11 +116,6 @@ export class LensQuestion {
     if (kept.length + rows <= room || kept.length < room) { return kept; }
     const n = Math.max(0, room - 1);
     return n ? [...kept.slice(0, n - 1), kept.at(-1)!] : [];
-  }
-  // What the lens says, on its first page.
-  private static said(levels: Record<string, LensLevel>, says?: string): Record<string, LensLevel> {
-    const first = levels[this.first];
-    return says && first ? { ...levels, [this.first]: { ...first, says } } : levels;
   }
   // An act of the lens as a row of its question: by its choice, its words and its command.
   private static act(a: LensAct | Promoted, lens: Lens): Choice {

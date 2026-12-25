@@ -99,7 +99,8 @@ describe('4-6: classes, specializations, backgrounds, feats, spells and traits',
     expect(Canon.classes.cleric!.specializations).toHaveLength(12);
     const picks = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
     const novice = Probe.creature('novice', { classId: 'cleric', raceId: 'dwarf', traits: ['vitalist'], spells: picks });
-    expect(novice.base.abilities).toEqual(['defend', 'cure_minor', 'sanctify', ...picks]);
+    expect(novice.base.abilities).toEqual(['defend', 'cure_minor', 'comprehend_languages_divine', 'obscuring_mist_divine',
+      'sanctify', ...picks]);
     // The SRD's abjuration beside Life since srd-proving-cases.md case 38.
     expect(Canon.abilities.resist_fire!.spell).toEqual({ tradition: 'divine', level: 2, domain: 'life',
       school: 'abjuration' });

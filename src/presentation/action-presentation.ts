@@ -1,5 +1,6 @@
 import { ActionSchemas } from '../campaign/action-schemas';
 import type { Operator, ExitDefinition } from 'kyr-lang';
+import { SpellActs } from '../record';
 import { ActIndex } from './act-index';
 import { PlayCensus } from './play-census';
 
@@ -37,7 +38,10 @@ export class ActionPresentation {
       ...(action.movement ? { movement: action.movement } : {}),
       ...(action.description ? { description: action.description } : {}), category,
       ...(action.speaker ? { speaker: action.speaker } : {}) };
-    if (!schema || !action.bindings) { return { id: action.id, name: action.name, time, encounter, ...detail }; }
+    // One a spell is cast for is its own row, known by its whole id: the act's and the cast's.
+    if (!schema || !action.bindings || SpellActs.cast(action)) {
+      return { id: action.id, name: action.name, time, encounter, ...detail };
+    }
     const shown = ActionSchemas.placeholders(schema.name).filter(name => schema.parameters?.some(p => p.name === name));
     const implicit = !!action.speaker || (schema.parameters ?? []).every(p => p.name === 'actor');
     if (!shown.length && !implicit) { return { id: action.id, name: action.name, time, encounter, ...detail }; }

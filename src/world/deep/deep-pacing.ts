@@ -69,7 +69,8 @@ export class DeepPacing {
     let stood = false;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
     const feet = this.feet(layout, level);
-    return this.assured(spec, this.doored(this.secured(DeepPlacement.settled(order.map(({ room, way }, i) => {
+    const hoards = new Set(Object.keys(purpose.roles).filter(r => purpose.roles[r]!.hoard));
+    const drawn = order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide };
       if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
@@ -94,7 +95,11 @@ export class DeepPacing {
       content.treasure = this.treasure({ purpose, depth: level.index, key: room.id }, odds.treasure, draw);
       if (guide === 'special') { content.special = true; }
       return content;
-    }), layout, level), path), layout, kept), { depth: level.index, draw: new Draw(`${level.id}:assured`), kept, order, laid });
+    });
+    // Who lives where, settled; then what lies where; then a riddle and a trap, where the level is sure of them.
+    const lived = this.doored(this.secured(DeepPlacement.settled(drawn, layout, level), path), layout, kept);
+    return this.assured(spec, DeepPlacement.hoarded(lived, hoards), { depth: level.index,
+      draw: new Draw(`${level.id}:assured`), kept, order, laid });
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or

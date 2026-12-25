@@ -3,14 +3,13 @@ import { SessionAttention } from '../../src/session/session-attention';
 import type { AttentionState } from '../../src/presentation/attention';
 import type { Request } from '../../src/creation/protocol';
 import { TerminalPicker } from '../../src/cli/terminal-picker';
-import { Considering } from '../../web/reader/considering';
 import { ZxAttention } from '../../web/reader/spectrum/zx-attention';
 
-// The three clients' attention as one state the session holds (OR-7613's acceptance): the terminal's picker,
-// the page's considered row and the Spectrum's lit row, each given the same walk over the same rows, each tell the
-// session the same (the terminal its session directly; the page and the Spectrum through the engine, as
-// EngineHost answers them: SessionAttention.hosted), and each session holds the same attention after every step;
-// a screen drawn anew, the Spectrum lights what its session says.
+// The clients' attention as one state the session holds (OR-7613's acceptance): the terminal's picker and the
+// Spectrum's lit row, each given the same walk over the same rows, each tell the session the same (the terminal its
+// session directly; the Spectrum through the engine, as EngineHost answers it: SessionAttention.hosted), and each
+// session holds the same attention after every step; a screen drawn anew, the Spectrum lights what its session says.
+// The painted page keeps none: a mouse has no lit row there, and nothing is said of the one it rests on (DR-409).
 type Step = { rows: string[]; to?: string; take?: string };
 const walk: Step[] = [{ rows: ['a', 'b', 'c'], to: 'b' }, { rows: ['a', 'b', 'c'], to: 'c' },
   { rows: ['c', 'd'] }, { rows: ['c', 'd'], to: 'd' }, { rows: ['c', 'd'], take: 'd' }, { rows: ['a', 'd'] }];
@@ -30,21 +29,9 @@ class Walked {
     }
     return out;
   }
-  // The engine as the page and the Spectrum are answered: an attention request or a row taken (perform).
+  // The engine as the Spectrum is answered: an attention request or a row taken (perform).
   private static host(attention: SessionAttention): (r: Request) => Promise<unknown> {
     return r => Promise.resolve(SessionAttention.hosted(attention, r as never) ?? null);
-  }
-  static async page(): Promise<AttentionState[]> {
-    const attention = new SessionAttention(), out: AttentionState[] = [], tell = Walked.host(attention);
-    const considering = new Considering();
-    considering.tell = tell;
-    for (const [n, s] of walk.entries()) {
-      await tell({ kind: 'attention', event: { kind: 'offered', available: s.rows } });
-      if (s.to) { considering.set(`look ${s.to}`, n, s.to, s.rows); await Promise.resolve(); }
-      if (s.take) { await tell({ kind: 'perform', command: s.take }); }
-      out.push(attention.state);
-    }
-    return out;
   }
   static async spectrum(): Promise<{ states: AttentionState[]; lit: number[] }> {
     const attention = new SessionAttention(), states: AttentionState[] = [], lit: number[] = [];
@@ -62,10 +49,9 @@ class Walked {
     return { states, lit };
   }
 }
-describe('the three clients\' attention', () => {
+describe('the clients\' attention', () => {
   it('is one state the session holds, the same events from each for the same walk', async () => {
-    const terminal = await Walked.terminal(), page = await Walked.page(), spectrum = await Walked.spectrum();
-    expect(page).toEqual(terminal);
+    const terminal = await Walked.terminal(), spectrum = await Walked.spectrum();
     expect(spectrum.states).toEqual(terminal);
     expect(terminal.map(s => s.attended)).toEqual(['b', 'c', 'c', 'd', undefined, undefined]);
     // A screen drawn anew lights what the session says: c kept across the offer recomposed, nothing after a take.

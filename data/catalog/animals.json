@@ -2875,7 +2875,7 @@
       "looks": "A beast like a barn door on four short legs, its back in plates of bone each as wide as a shield, a spiked tail-club, and a small head under a hood of bone.",
       "statistics": {
         "attributes": "rolled",
-        "hitDie": 10,
+        "hitDie": 8,
         "primary": "constitution",
         "weapon": "tail",
         "armor": "scale"

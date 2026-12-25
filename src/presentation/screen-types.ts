@@ -8,6 +8,7 @@ import type { CharacterSheet, Development, Recruit } from './character-sheet';
 import type { Face } from '../ports/presentation-resources';
 import type { CardPicture } from '../ports/card-picture';
 import type { LikenessFrame } from './likeness-frame';
+import type { CastSaid } from './spell-words';
 
 // Renderer-independent game screen contract. Every executable leaf carries a PlayerView command id; the client
 // never decides what is legal. Rows describe what the party can perceive at its current location.
@@ -75,6 +76,8 @@ export interface Act {
   ground?: string;
   // Who in the company makes it possible (the one with the skill it needs), or why it cannot be done.
   by?: string[]; disabled?: string;
+  // The spell cast for it, by whom, and what it spends (SpellWords.cast).
+  cast?: CastSaid;
   // The names of what it is done to or with, to tell it from another choice that reads the same.
   bound?: string[];
   // What cannot be undone by it, said before it is done.
@@ -119,6 +122,8 @@ export interface ExitRow {
   // Something lies in wait where it leads, and the company can see the sign of it at the way's mouth (lurks, told only
   // in the light: DeepSounds' ambush sign; OR-12).
   lurks?: boolean;
+  // Nearer the way down than the others from here, by the makers' sign where the ways part (leadsDeeper; OR-11172).
+  deeper?: boolean;
   // A way about the settlement or site the company is in (a lane to the hall, a shaft to the level below), however
   // long it takes: not a way out.
   local?: boolean;
@@ -466,8 +471,11 @@ export interface CombatScreen {
     // How much good it would do now, as the game's own tactics weigh it: the best of its uses.
     rank?: number;
     // Each target, with how it takes the ability's damage, and for a blow, the chance it lands; and of one gathering a
-    // heavy blow, which it is and the chance this breaks it.
-    targets: { id: string; name: string; against?: string; odds?: number; breaks?: { blow: string; odds: number } }[];
+    // heavy blow, which it is and the chance this breaks it. harm: what it will likely cost them where it lands, the
+    // least and the most of its dice through their own defenses (HarmAhead), before what stands in front of their hit
+    // points (CombatantRow.barrier) is taken off; nothing for an act that deals none, nor for a friend.
+    targets: { id: string; name: string; against?: string; odds?: number; harm?: [least: number, most: number];
+      breaks?: { blow: string; odds: number } }[];
     // For running, the chance of getting away now; for a thing carried to use up, how many of it the one acting has.
     odds?: number; carried?: number }[];
   // The moment before a fight that came at the company closes: it acts first, and can get back the way it came; and
@@ -504,6 +512,9 @@ export interface CombatantRow {
   // told: how it is told apart from others called alike ("Beetle 2"), said only while a target is chosen
   // (CombatModel.told).
   told?: string; slots?: number[]; maxSlots?: number[];
+  // What stands before its hit points, each its own number and none of it counted in hp (Pools): the barrier a guard
+  // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last.
+  barrier?: number; temporary?: number;
   // Conditions by name: those that hurt, and those that help (a guard, a blessing).
   statuses: string[]; boons?: string[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).

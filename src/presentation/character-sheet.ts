@@ -19,11 +19,13 @@ import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
+import { PoolsTold } from './pools-told';
 import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
 import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
 import { Persona } from '../ports/persona';
+import { Roles } from '../ports/roles';
 import { PersonaStory } from './persona-story';
 import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
@@ -80,6 +82,8 @@ export interface CharacterSheet {
   born?: { sign: string; gifts: string[] };
   // The perk a life began with, by its name and what it says (OR-1975's "what sets one apart").
   apart?: { name: string; line: string };
+  // What they are at heart (Roles), and what it lets them do and where, by its perk's own sentence.
+  heart?: { name: string; line?: string };
   // The perks their levels gave them, each by its name and what it lets them do (OR-11094): one a rule goes by is in no
   // figure of theirs, and once taken had been said nowhere again.
   perks?: { name: string; lets: string }[];
@@ -145,7 +149,7 @@ export class CharacterSheets {
   static persona(campaign: CampaignView, ref: string, c: Creature): string | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
     if (!held) { return undefined; }
-    return PersonaStory.of(c.name, CampaignReading.pronoun(campaign, ref), held);
+    return PersonaStory.of(c.name, CampaignReading.pronoun(campaign, ref), held, c.role);
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
@@ -168,7 +172,8 @@ export class CharacterSheets {
     const hire = this.hire(campaign, group);
     const line = `${Content.race(campaign.catalog, c.raceId)?.name ?? c.raceId} `
       + `${Content.classes[c.classId ?? '']?.name ?? ''}`;
-    const techniques = (c.base.abilities ?? []).map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
+    const techniques = [...c.base.abilities ?? [], ...Roles.grants(c.role)]
+      .map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
       .map(a => ({ name: a.name, text: MechanicsText.full(a, { ...Object.fromEntries(CreatureSchema.attributes
         .map(q => [q, c.base[q]])), level: c.base.level, bonusSpellDC: 0 }) }));
     return { recruit: { line: line.trim().toLowerCase(), level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp, hire,
@@ -208,7 +213,8 @@ export class CharacterSheets {
       fighting: this.fighting(catalog, c), saves: this.saves(catalog, c), skills: this.skills(catalog, c),
       battle: BattleLines.of(catalog, c), ...DoesRows.of(catalog, c),
       worn: WornSlots.of(catalog, c), burden: WornSlots.load(catalog, c),
-      ...this.specialty(c), ...this.born(c), ...this.apart(c), ...this.perks(c) };
+      ...this.specialty(c), ...this.born(c), ...this.apart(c), ...this.heart(c),
+      ...this.perks(c) };
   }
   // What a check on a quality adds: its modifier, rounded down.
   private static check(catalog: ItemCatalog, c: Creature, id: Attribute): number {
@@ -219,6 +225,11 @@ export class CharacterSheets {
     const sign = SettingPort.sky.signs.find(s => s.id === c.sign);
     return sign ? { born: { sign: sign.name.replace(/^the /, 'The '), gifts: SkyGifts.of(c.sign)
       .map(g => this.gift(g)) } } : {};
+  }
+  private static heart({ role }: Creature): Pick<CharacterSheet, 'heart'> {
+    if (!role) { return {}; }
+    const line = Traits.of(Roles.perk(role) ?? '')?.description;
+    return { heart: { name: Roles.named(role), ...line ? { line } : {} } };
   }
   private static apart(c: Creature): Pick<CharacterSheet, 'apart'> {
     const perk = (c.traits ?? []).map(id => Traits.of(id)).find(t => t?.category === 'perk' && t.perk?.offered === 'creation');
@@ -309,6 +320,8 @@ export class CharacterSheets {
       ...m.bonusHealing ? [{ label: 'Healing', value: `${m.bonusHealing} more hit points restored` }] : [],
       ...m.evasion ? [{ label: 'To evade', value: m.evasion > 0 ? `${20 - m.evasion} or more avoids a hit`
         : `no hit is avoided (${this.signed(m.evasion)})` }] : [],
+      // A skin of stone (OR-11181): what each blow is less by, and what passes it.
+      ...m.reduces ? [{ label: 'Off each blow', value: PoolsTold.reduced(m.reduces) }] : [],
       ...Object.keys(m.resist ?? {}).length ? [{ label: 'Turns aside', value: Object.entries(m.resist!)
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       // A luck with the dice: a halfling's, or a perk's (OR-11094).

@@ -590,7 +590,7 @@ Module bound_howe "The Bound Howe" {
   Rule walk_town when host_abroad() and dark() and not at(household, green) and able(household) { Retract at(household, gallery). Retract at(household, forecourt). Assert at(household, green). }
   Rule walk_back when not dark() and at(household, green) { Retract at(household, green). Assert at(household, gallery). }
   Topic clerk_levy with clerk "Ask {clerk} what iron he lacks" when true once {
-    Says "'The shire-reeve,' says {clerk}, 'is short of a hundred weight of iron and gold by midwinter. The king's torc would do. It would melt down to a good third of it, and the shire-reeve would put the rest in a ditch. I would not ask you to fetch it for love. I will pay by the weight: eighty for the king's, and thirty for any other torc of the Kin that is brought to me whole.'".
+    Says "'The shire-reeve,' says {clerk}, 'is short of a hundred weight of iron and gold by midwinter. The king's torc, out of the great howe on the ridge, would melt down to a good third of it, and he would put the rest in a ditch. I would not ask it for love. I will pay by the weight: eighty for the king's, and thirty for any other torc of the Kin brought to me whole.'".
     On discuss { Assert knows(actor, levy_told). }
   }
   Topic clerk_howe with clerk "Ask {clerk} what he knows of the howe" when knows(actor, levy_told) once {
@@ -630,6 +630,8 @@ Module bound_howe "The Bound Howe" {
   Entity rival_told: fact "A second company, with lanterns for its sign, has gone up the ridge road to {outside} and means to be at the howe before the diggers are through.".
   Entity levy_told: fact "The shire-reeve's clerk is raising a levy and is short of iron and gold. He will pay by the weight for the torc of the king of the great howe on the ridge, or for any torc of the Barrow-Kin.".
   Entity warden_told: fact "An old woman keeps a fire on the ridge above {outside}, in sight of the king's howe. The priest says she is the last who still keeps the dead's rest.".
+  // Where the torc lies: up at the foot of the ridge, and then in the howe (the levy's aim leads there first).
+  Initially Assert leadsTo(levy_told, outside). Initially Assert leadsTo(levy_told, howe).
   Initially Assert established(ridge_told). Initially Assert established(levy_told). Initially Assert established(warden_told). Initially Assert established(rival_told).
   Initially Assert established(weather_known). Initially Assert established(king_named).
   Initially Assert established(survey_known).

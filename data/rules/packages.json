@@ -69,6 +69,12 @@
       "belongings": "wearing: the card worn is a table's leader"
     },
     "bonds": {},
+    "roles": {
+      "bonds": "roleOf, standingWith, warmTo, esteemed, firstWord: what a keeper is at heart, whom they are warm to, and the trouble they tell",
+      "care": "needsCare: hurts seen to",
+      "belongings": "valuable, worth, dealerPays: a find looked over",
+      "exploring": "anyHurt: whether anyone has a hurt to see to"
+    },
     "figments": {
       "probing": "looking, listening, prodding, pushing: the ways a figment is tried"
     }

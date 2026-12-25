@@ -6,6 +6,9 @@ import { Ways } from './ways';
 // calls it out; what is drawn out of the next room comes to be met where the company waits for it): the fight the
 // action begins by the company's own choice, if it begins one.
 export class Provocation {
+  // The acts that draw a band out of the next room to where the company waits (inhabitants.kyr): the place's, and a
+  // field marshal's.
+  static readonly draws: ReadonlySet<string> = new Set(['draw_out', 'rouse']);
   static of(action: Operator): string | undefined {
     const actor = action.bindings?.actor;
     return action.success.find(c => c.kind === 'assert' && c.call.name === 'assails' && c.call.args[1] === actor)

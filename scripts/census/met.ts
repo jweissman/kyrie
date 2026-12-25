@@ -11,12 +11,16 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   beside    kinds that stood where the company stood, fought or not (an animal seen, a beast that warned);
 //   things    carried, or named by an act the page draws; deeds    the kinds of act done;
 //   places    stood in, and the sites of the country they are of; back    moves onto ground already stood on;
+//   crossed   those moves by the reason the page led with (Why; gold where it was the aim's step);
+//   trail     each move: where, the aim followed, the reason, the row led with and what stands said, for whoever takes
+//             a life apart (OR-11102);
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
   foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
+  crossed: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>;
 }
@@ -27,12 +31,19 @@ export class Met {
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
     const beside = new Set<string>();
-    const asked = new Map<string, Set<string>>();
-    let stopped: string | undefined, n = 0, back = 0, last = '';
+    const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
+    let stopped: string | undefined, n = 0, back = 0, last = '', led = '';
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
-      if (here !== last && places.has(here)) { back++; }
+      if (here !== last && places.has(here)) {
+        back++;
+        crossed[led] = (crossed[led] ?? 0) + 1;
+      }
       places.add(last = here);
+      const { glance: g, screen } = h.glanced, lead = g.acts[0];
+      led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
+      trail.push(`${here} <${screen.aims?.find(a => a.followed)?.id ?? 'no aim'}> ${led}: ${lead?.label ?? ''}${
+        g.continuance?.said ? ` (${g.continuance.said})` : ''}`);
       for (const { skill } of SkillReading.read(c).wanting) {
         (asked.get(skill) ?? asked.set(skill, new Set()).get(skill)!).add(here);
       }
@@ -56,7 +67,8 @@ export class Met {
     }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
       foes: [...foes], beside: [...beside], things: [...things],
-      places: places.size, back, sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
+      places: places.size, back, crossed, trail,
+      sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
       known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }

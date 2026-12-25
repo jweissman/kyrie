@@ -276,6 +276,7 @@ export class Battle {
     AttackRoutine.strike(actor, ability.id, this.history, () => { AbilityUse.perform(ability, command.target,
       this.expressions, context); return (this.fighters.find(f => f.id === command.target)?.hp ?? 0) <= 0; });
     this.spend(actor, ability.id);
+    for (const { foe, by } of HeavyBlow.goaded(this.fighters)) { HeavyBlow.lose(foe, this.kit, this.context(), by); }
     if (landing) { HeavyBlow.overreached(actor, start, this.context(actor)); }
     if (actor.team === 'fighters' && ability.effects.some(e => e.kind === 'flee') && !context.retreat) { this.held++; }
     // One foe of several getting away leaves the fight alone, and the rest fight on; the last, or the company, ends
@@ -426,7 +427,8 @@ export class Battle {
       const actor = this.actor(); this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
       for (const id of Object.keys(actor.cooldowns)) { actor.cooldowns[id] = Math.max(0, actor.cooldowns[id]! - 1); }
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
-      for (const s of actor.statuses) { delete s.waits; }
+      // And a barrier it put up is down (see Pools).
+      for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
       this.standDown(actor);
       this.finishIfEliminated();
       if (this.outcome) { return; }

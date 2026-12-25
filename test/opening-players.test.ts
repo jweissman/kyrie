@@ -125,10 +125,12 @@ describe('the oubliette\'s yard, run from', () => {
     s = await fought(r, s, true);
     expect([at(), word()]).toEqual([floor, false]);
     expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. \w[\w ]* (is|are) down\./);
-    // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12 and
-    // Aled down. Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or
-    // worse: "A fight: beyond you"), and says what stands in its place.
+    // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12,
+    // Aled down, and Morrow whole (on the SRD's blows, OR-11018, this bout leaves him a hit point, no match for them).
+    // Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or worse: "A
+    // fight: beyond you"), and says what stands in its place.
     Wounded.company(c, m => m.name === 'Gytha' ? 4 : /Aled/.test(m.name) ? 0 : m.state.hp);
+    Wounded.whole(c, 'oubliette__captain');
     s = r.said('look');
     expect(DangerSense.grave.has(DangerSense.there(c, 'oubliette__captain')!.danger)).toBe(true);
     for (let n = 0; n < 4 && s.going?.kind === 'gilded' && s.going.act !== `exit:${yard}`; n++) {
@@ -331,8 +333,9 @@ describe("the oubliette's knot", () => {
     resolved(j);
     expect(broken).toEqual([]);
   }, 60000);
-  // Two lives, by their own dice: he comes off worse to a dwarf, and the better of a human, whom he drops back under
-  // his grate, with the drain left to try.
+  // Lives by their own dice: he comes off worse to one of these three (the first of them today; on the SRD's blows,
+  // OR-11018, no longer to a dwarf warrior), and the better of a human, whom he drops back under his grate, with the
+  // drain left to try.
   it('meets Kell\'s knife where the ruse misses: tied with his grate open, or the company back under it', async () => {
     const missed = async (j: Journey, broken: string[]) => {
       await played(j, [...lit, 'Bank the fire'], broken);
@@ -340,8 +343,12 @@ describe("the oubliette's knot", () => {
       await played(j, [['Take Kell as he steps off the ladder', 'fail']], broken);
       return j.holds('captured', 'party', 'oubliette__kell');
     };
-    const won = await begin('dwarf/warrior/Aud'), lost = await begin(), broken: string[] = [];
-    expect([await missed(won, broken), await missed(lost, broken)]).toEqual([true, false]);
+    const broken: string[] = [], lost = await begin();
+    let won = await begin('dwarf/cleric/Aud'), tied = await missed(won, broken);
+    for (const as of ['lizardfolk/warrior/Aud', 'dwarf/warrior/Aud']) {
+      if (!tied) { won = await begin(as); tied = await missed(won, broken); }
+    }
+    expect([tied, await missed(lost, broken)]).toEqual([true, false]);
     await played(won, ['To the wheel cellar'], broken);
     expect(at(won, 'party')).toBe('region__s1_oubliette_cellar');
     expect([lost.takes('To the wheel cellar'), lost.offers('Bank the fire'), lost.offers('Swim the drain')])

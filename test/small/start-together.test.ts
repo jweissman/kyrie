@@ -21,4 +21,9 @@ describe('the first frame and the first act, read together', () => {
     expect(StartTogether.read(2600.4, 770.2, 230.1)).toEqual({ start: 2600, first: 2831, atOnce: 3601 });
     expect(StartTogether.read(2600, 0, 230)).toEqual({ start: 2600, first: 2830, atOnce: 2830 });
   });
+  it('does not hold a walk that read nothing where it has read something (OR-8108)', () => {
+    expect([QualityBands.holds('page', null, 45.6), QualityBands.holds('page', 45, 45.6)]).toEqual([false, true]);
+    // Never read yet, or asked of the network: nothing to hold it to.
+    expect([QualityBands.holds('page', null, undefined), QualityBands.holds('ci', null, 3)]).toEqual([true, true]);
+  });
 });

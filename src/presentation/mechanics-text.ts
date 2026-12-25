@@ -12,6 +12,7 @@ import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
+import { PoolsTold } from './pools-told';
 import type { Modifiers } from '../rules/modifiers';
 import type { Hooks } from '../rules/catalog-schema';
 
@@ -104,9 +105,10 @@ export class MechanicsText {
   // What using an ability spends, in a few words: "1st-level slot", "cantrip", "2 power points", or nothing.
   static price(ability: ArenaAbility): string {
     const level = ability.spell?.level ?? 0;
-    return level ? `${['1st', '2nd', '3rd'][level - 1] ?? `${level}th`}-level slot` : ability.spell ? 'cantrip'
+    return level ? MechanicsText.slot(level) : ability.spell ? 'cantrip'
       : ability.cost ? MechanicsText.points(ability.cost) : '';
   }
+  static slot(level: number): string { return `${['1st', '2nd', '3rd'][level - 1] ?? `${level}th`}-level slot`; }
   // The summary followed by what each condition it applies does.
   static full(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): string {
     const t = this.ability(ability, actor, told);
@@ -291,11 +293,8 @@ export class MechanicsText {
       out.push(this.harms[kind] ? `${signed(n)} against ${this.harms[kind]}` : `${signed(n)} to ${kind} saves`);
     }
     for (const [a, n] of Object.entries(m.attributes ?? {})) { out.push(`${this.capitalize(a)} ${signed(n)}`); }
-    if (m.tempHp) {
-      const hp = /^\d+$/.test(String(m.tempHp)) ? String(m.tempHp)
-        : this.amount({ kind: 'deem', expression: String(m.tempHp) }, actor);
-      out.push(`${hp} more hit points (spent first)`);
-    }
+    const pools = PoolsTold.laid(m, text => this.amount({ kind: 'deem', expression: text }, actor), !!actor);
+    for (const line of pools) { out.push(line); }
     // How many is the spell's to say (its description: 1d4 and one each three levels); its formula reads badly.
     if (m.images) { out.push('images of them, each as likely as they to take a blow or a touch, one struck gone'); }
     for (const line of this.seen(m)) { out.push(line); }

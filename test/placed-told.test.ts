@@ -15,14 +15,16 @@ import type { Observation } from 'kyr-lang';
 // Placement invariants (engine-pressure.md, section 6(b); PL-07's decision 4): of a1's hostile groups where real play
 // places them (an origin, one life: the undertown written for a company of one), every one a lone first-level warrior
 // beats less than half the time is told before it is engaged, and escapable. A temper that warns first, or one that
-// bars a way (inhabitants.kyr), tells itself and lets a company go before it closes: its escape is leaving. Any other
+// bars a way (inhabitants.kyr), tells itself and lets a company go before it closes: its escape is leaving. A wary
+// one begins nothing but where it is cornered, in its own refuge (temper_cornered), and nowhere else is counted: two
+// such, bats and rats that only a company's own blow sets on, came under half on the SRD's blows (OR-11018). Any other
 // falls on whoever comes in, so it must be heard or seen from a place beside it by anyone, not only by a reader of
 // sign, and in the fight Flight must be open: the warrior offered it on his first turn, every time. (Of the keepers
 // that warn, three can end him before his first turn, one to three fights in ten: the barrow's recess2 raider, the
 // halls' mummy, the vault's barrow ghoul. Warned, he need not stay; were any of them to fall on him unwarned, this
 // would fail.) Ten fights a group, as placements.md's tools fight them; a group not yet come (newcomers, elsewhere or
 // beyond) is not placed.
-interface Group { id: string; temper: string; at: string; won: number; flight: boolean }
+interface Group { id: string; temper: string; begins: boolean; at: string; won: number; flight: boolean }
 const fights = 10;
 class Placed {
   static async campaign(): Promise<Campaign> {
@@ -35,6 +37,7 @@ class Placed {
     return Object.keys(read.inhabitants).filter(g => /__(s1_u_|w\d+_|e1_)/.test(g) && world.one('temperament', g)
       && !/elsewhere|_beyond$/.test(world.one('at', g) ?? 'elsewhere'))
       .map(id => ({ id, temper: world.one('temperament', id)!, at: world.one('at', id)!,
+        begins: world.one('temperament', id) !== 'temper_wary' || world.one('refuge', id) === world.one('at', id),
         ...this.fought(c, Beside.foes(world, read, id)) }));
   }
   // How often a lone first-level warrior who only presses Attack beats them (28 December: one who answers a heavy
@@ -62,9 +65,11 @@ class Placed {
     }
     return { won: won / fights, flight };
   }
+  // Whether one is lethal, and falls on whoever comes in with no word of its own.
+  static falls(g: Group, tells: Set<string>): boolean { return g.won < 0.5 && g.begins && !tells.has(g.temper); }
   // What is wrong with each lethal group that falls on whoever comes in: untold, or no Flight.
   static offenders(groups: Group[], observations: readonly Observation[], tells: Set<string>): string[] {
-    return groups.filter(g => g.won < 0.5 && !tells.has(g.temper)).flatMap(g => {
+    return groups.filter(g => this.falls(g, tells)).flatMap(g => {
       const beside = observations.filter(o => !o.by && o.place !== g.at && JSON.stringify(o.when).includes(`"${g.id}"`));
       return [...beside.length ? [] : [`${g.id}: ${g.temper}, not told before it is engaged`],
         ...g.flight ? [] : [`${g.id}: no Flight`]];
@@ -81,7 +86,7 @@ describe('a1\'s lethal placements, for a lone first-level warrior', () => {
   beforeAll(async () => { c = await Placed.campaign(); groups = Placed.groups(c); }, 120000);
   // The band that falls on whoever comes in and is lethal (at play's 500 turns, the barrow's ossuary, which lies in
   // wait and is heard by anyone as one of the worst).
-  const falls = () => groups.find(g => g.won < 0.5 && !Placed.tells(c).has(g.temper))!;
+  const falls = () => groups.find(g => Placed.falls(g, Placed.tells(c)))!;
   it('are each told before they are engaged, and escapable', () => {
     expect(groups.filter(g => g.won < 0.5).length).toBeGreaterThan(3);
     expect(falls()).toBeDefined();

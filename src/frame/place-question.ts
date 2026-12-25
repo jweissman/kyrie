@@ -113,7 +113,8 @@ export class PlaceQuestion {
     const says = opener.focus ?? thing?.about ?? thing?.note;
     // What it asks first (the riddle's words, each grave or a risk, together on the first page), then the tries on it.
     const all = Attending.all(opener.children!).filter(c => c.command && !c.children?.length);
-    const rows = [...all.filter(c => c.grave || c.risk), ...all.filter(c => !c.grave && !c.risk)];
+    const first = all.filter(c => this.staked(c) || !!c.cast && all.some(o => this.staked(o) && this.same(o, c)));
+    const rows = [...first, ...all.filter(c => !first.includes(c))];
     // Four at a time, everything counted (OR-9020; doc/design/menu-items.md rules 2 and 3): its words and tries, More…
     // where a page follows, and Back to the four (focus:place) or the page before, fourth. The turn is a row of the
     // page, never a control beside it.
@@ -124,6 +125,11 @@ export class PlaceQuestion {
       rows: [...acts, { ...turn, label: this.further }, ...asked.back ? [asked.back] : []] } : asked;
     return this.greyed(frame, { ...counted, page: { ...counted.page, at: counted.page.at + 1, of: counted.page.of + 1 },
       ...says ? { says: this.unsaid(frame, says) } : {} });
+  }
+  private static staked(c: Choice): boolean { return !!c.grave || !!c.risk; }
+  // One act done by hand and with a spell cast for it, which stand side by side.
+  private static same(o: Choice, c: Choice): boolean {
+    return !o.cast && o.does === c.does && JSON.stringify(o.binds) === JSON.stringify(c.binds);
   }
   // The turn to a focus's next page, a row among its four (rule 2: More… counted).
   static readonly further = 'More…';
@@ -218,7 +224,8 @@ export class PlaceQuestion {
     const ranked = lensed && out !== came?.command ? OnwardRows.out(gilt, out, c => this.golden(menu, c)) : gilt;
     const danger = DangerRows.laid(frame, menu, ranked, { room, came,
       golden: ranked.four.filter(c => this.golden(menu, c)), mine: ranked.kept.filter(c => this.kind(c) === 'yours') });
-    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, danger, { room, came, out });
+    const { four, bumped, kept, promoted, on } = this.onward(frame, menu, danger,
+      { room, came, out, first: chosen[0] });
     // The company's own are the person lens's (OR-8198): on pages of their own after the rest, never turned to by
     // next. The waits and rests are neither its own nor the place's (OR-8658; the owner, 15 December: "'waiting'
     // doesn't count as 'yourself'"): the time lens's, on pages of their own under their heading, last of the place's.
@@ -237,11 +244,14 @@ export class PlaceQuestion {
     const yours = QuestionPages.counted(mine!.rows, 'Yourself');
     return this.pager(menu, [...pages, ...yours], { page, promoted, chain: pages.length, counted, came, lensed });
   }
-  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows).
+  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with
+  // first (the ward to raise before the stair had been led, and stood on no first page: OR-11128).
   private static onward(frame: Pick<Frame, 'leaf'>, menu: MenuNode, at: ReturnType<typeof DangerRows.laid>,
-    { room, came, out }: { room: number; came: Choice | undefined; out: string | undefined }) {
+    { room, came, out, first }: { room: number; came: Choice | undefined; out: string | undefined;
+      first: Choice | undefined }) {
     const { four } = at;
-    return OnwardRows.laid(at, { room, stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
+    return OnwardRows.laid(at, { room, first,
+      stays: four.filter(c => at.held.includes(c) || this.stays(menu, c)),
       golden: four.filter(c => this.golden(menu, c)), onward: four.filter(c => OnwardRows.onward(frame, c)),
       out: four.find(c => !!out && c.command === out), page: at.on.length + 1,
       ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
@@ -458,7 +468,8 @@ export class PlaceQuestion {
   // names no thing there and so stands in the company's tone (OR-10650, OR-8658: a search, a notice read, the sky
   // watched, a pile gathered up). What binds no place (a light put out, a wound tended) is the company's.
   private static ofPlace(c: Choice): boolean {
-    return c.tone === 'company' && !!c.binds?.site && !ChoiceKind.time.has(c.does ?? '');
+    return c.tone === 'company' && !!c.binds?.site
+      && !ChoiceKind.time.has(c.does ?? '') && !ChoiceKind.care.has(c.does ?? '');
   }
   private static rank(c: Choice): number {
     if (this.ofPlace(c)) { return 2; }

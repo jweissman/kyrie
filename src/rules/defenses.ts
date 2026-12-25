@@ -32,7 +32,8 @@ interface Blow {
 // The order harm meets a creature's defenses, explicitly: true damage passes all of them; then immunity; then
 // resistance as a fraction (summed from every source, as Orsino adds them: its kind, what varies it, its traits, its
 // conditions, its gear); then the best flat resistance to the kind; then the best reduction the blow does not pass.
-// Temporary hit points, hit points and regeneration's eligibility follow in Effects. Nothing here rolls a die unless a
+// What stands before its hit points (Pools), hit points and regeneration's eligibility follow in Effects. Nothing here
+// rolls a die unless a
 // defense's amount is dice, and then by the caller's stream.
 export class Defenses {
   static readonly kinds = ['immunity', 'resistance', 'reduction', 'regeneration', 'spellResistance'];
@@ -66,6 +67,8 @@ export class Defenses {
   static flat(resist: Record<string, number> | undefined): Defense[] {
     return Object.entries(resist ?? {}).map(([to, amount]) => ({ kind: 'resistance', to: [to], amount, mode: 'flat' }));
   }
+  // A reduction a condition lays on its holder (`reduces`: Stoneskin's) as a defense, beside its kind's own.
+  static laid(reduces: Modifiers['reduces']): Defense[] { return reduces ? [{ kind: 'reduction', ...reduces }] : []; }
   static mitigate(blow: Blow, modifiers: Modifiers, defenses: readonly Defense[] = []): Mitigated {
     const bonus = blow.bonus;
     let damage = Math.max(0, blow.amount + bonus);
@@ -105,7 +108,7 @@ export class Defenses {
     defenses: readonly Defense[]; bypassed: Guarded[] }):
     { reduction: number; typed: boolean } {
     let best = modifiers.damageReduction ?? 0, typed = false, passed: Guarded | undefined;
-    for (const d of defenses) {
+    for (const d of [...defenses, ...Defenses.laid(modifiers.reduces)]) {
       if (d.kind !== 'reduction' || !Defenses.selects(d.to, blow.type, blow.physical)) { continue; }
       const amount = Defenses.amount(d.amount, blow.evaluate);
       const by = (d.unless ?? []).find(tag => blow.tags?.includes(tag));

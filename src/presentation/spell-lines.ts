@@ -14,7 +14,7 @@ type Laid = Extract<Effect, { kind: 'apply' }>;
 export class SpellLines {
   // A first-level caster of middling qualities, for what a formula comes to without its formula.
   static readonly actor = { level: 1, castingLevel: 1, strength: 10, dexterity: 10, constitution: 10, intelligence: 10,
-    wisdom: 10, charisma: 10, castingScore: 10, bonusSpellDC: 0 };
+    wisdom: 10, charisma: 10, castingScore: 10, bonusSpellDC: 0, shield: 0 };
   // What laying a condition does, as a verb with its object ({o}) or the object's possessive ({p}).
   private static readonly verbs: Record<string, string> = {
     minor_warded: 'wards {o} lightly', warded: 'wards {o}', major_warded: 'wards {o} strongly', shielded: 'shields {o}',
@@ -24,7 +24,7 @@ export class SpellLines {
     ghost_touch: 'gives {o} a rotting touch', barkskin: 'turns {p} skin to bark', cunning: 'sharpens {p} wits',
     augured: 'gives {o} an omen', insight: 'clears {p} mind', mind_blank: 'shuts {p} mind to charms and fear',
     protected: 'protects {o}', courage: 'emboldens {o}', darkproof: 'guards {o} against darkness',
-    fireproof: 'guards {o} against fire', death_ward: 'guards {o} against death', inspired: 'inspires {o}',
+    fireproof: 'guards {o} against fire', protected_from_fire: 'guards {o} against fire', death_ward: 'guards {o} against death', inspired: 'inspires {o}',
     battlecry: 'rouses {o}', consecrated: 'hallows the ground about {o}', ion_shield: 'charges {o} with lightning',
     flight: 'lifts {o} into the air', unbarring: 'lets {o} open locks at a touch',
     slow: 'slows {o}', deafened: 'deafens {o}', hexed: 'hexes {o}', cursed: 'curses {o}', confused: 'confuses {o}',
@@ -39,8 +39,12 @@ export class SpellLines {
     warded_from_law: 'wards {o} against law', warded_from_good: 'wards {o} against good', dazzled: 'dazzles {o}',
     dazed: 'dazes {o}', srd_shaken: 'shakes {o}', enfeebled: 'saps {o}', baned: 'unnerves {o}',
     true_strike_focus: 'guides {p} next blow',
+    misted: 'hides {o} in fog', unremarked: 'hides {o} behind an image', grown_tall: 'makes {o} tall and strong',
     prone: 'fells {o}', poison: 'poisons {o}', disease: 'sickens {o}',
   };
+  // What a verb tried comes to (data/rules/probing.kyr).
+  private static readonly tries: Record<string, string> = { opening: 'opens what is locked or barred',
+    tracing: 'finds a hidden catch and lets it go' };
   // What a condition is called when it is ended.
   private static readonly ends: Record<string, string> = { fear: 'fear', frightened: 'fear', poison: 'poison',
     diseased: 'disease', disease: 'disease', cursed: 'curses', blinded: 'blindness', distracted: 'distraction',
@@ -141,6 +145,7 @@ export class SpellLines {
       case 'kill': return `slays ${to}`;
       case 'defend': return 'guards you until your next turn';
       case 'flee': case 'travel': return 'takes you out of the fight';
+      case 'try': return this.tries[e.verb] ?? MechanicsText.effect(e, this.actor);
       default: return MechanicsText.effect(e, this.actor).replace(/ \([^()]*\)/g, '');
     }
   }

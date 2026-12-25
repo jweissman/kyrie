@@ -214,14 +214,132 @@ Feature: Perks that make possible what was impossible
       a fake bonus; a fragment spec for owl, otter, mole, crow and hedgehog; the perk map counting the family
     When: M22-beta, World
 
-  @OR-11095 @P2 @requirement
-  Scenario: A standing trait for each of the sixteen archetypes
-    Wanted: Each of the sixteen roles, by the four temperaments (champion, healer, teacher, counselor; inventor,
-      architect, fieldmarshal, mastermind; performer, composer, persuader, crafter; provider, protector, supervisor,
-      inspector), one trait held from the start and drawn with the person, read in the people met as in the player's
-      own | the owner, 28 December ("We could also have traits for the archetypes"; DR-394)
-    Status: open (28 Dec)
-    How: the role a world fact of the person beside the persona's words; the town natures' temperament the same fact
+  Scenario: A person is one thing at heart, of the sixteen archetypes, from the start
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: is one of the sixteen a person is drawn with, and the one given where one is
+    Sources: DR-394; the owner, 24 December ("We could also have traits for the archetypes"). Drawn with the persona and
+      kept on the record (Creature.role), told at the end of the story and in the bond line of whoever knows the company
+      (OR-11095). Ten let their holder do something (data/rules/perks.mercy's born_…, never offered; its acts in
+      data/rules/roles.kyr); the six that wait are OR-11024 to OR-11029, below
+
+  Scenario: a provider finds the company a day's food outside a town, once a day
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: lets a provider find a day's food outside a town, once a day
+
+  Scenario: a performer plays to an inn's room, and is known to everyone in it
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: lets a performer play to a room, once, and everyone there knows the company
+
+  Scenario: a champion offers a keeper help in place of asking what the matter is
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: lets a champion offer help, once with each keeper, and be told the trouble
+
+  Scenario: a healer sees to the company's hurts for an hour, where they may rest or once one is sorely hurt
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: lets a healer see to the company's hurts, once a day, where they may rest or once one is sorely hurt
+
+  Scenario: a keeper does what they are at heart for a company they are warm to
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart
+    Test: is done by a keeper for a company they are warm to: food put by, and hurts seen to
+
+  Scenario: a protector stands between a companion and a heavy blow, and turns it aside
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart, with somebody beside them
+    Test: lets a protector stand between a companion and a blow, and turn a heavy one aside
+
+  Scenario: What they are at heart, what it lets them do and where, is told on the page of the life made
+    Spec: test/small/hero-page.test.ts
+    In: the hero page
+    Test: says what they are at heart among what made them, and looked at, what that lets them do and where
+
+  Scenario: a supervisor sends a companion back for food
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart, with somebody beside them
+    Test: lets a supervisor send a companion back for food when it runs short, at what a shop asks for it
+
+  Scenario: a supervisor sends for a companion left waiting
+    Spec: test/small/roles-read.test.ts
+    In: what a person is at heart, with somebody beside them
+    Test: lets a supervisor send for a companion left waiting, from another place
+
+  @OR-11190 @P2 @requirement
+  Scenario: A company hurt below is led to its healer's hour, and on from there
+    Wanted: Where one of the company is a healer at heart and somebody is hurt, the page leads to the hour that would
+      mend them, as it leads to a binding or a rest, and what comes after leads on | the lead, 24 December (OR-11095)
+    Status: open (24 Dec): built and left out. Led to it, s0's hero warrior is mended in the barrow and goes on in place
+      of going home at 7 of 11, draws the robbers' captain out of the side recess into the cross-chamber as the page
+      leads her to, is led away from him and back, and there the page leads with nothing (test/adventures-entered: her
+      47th move). Nothing she is led by there is a healer's, so that another company come to it should be led nowhere
+      too (read from the leads, not tried on another life): the hole is theirs, and comes first
+    How: a hard foe stood in the way on, once retreated from, answered by what readies the company or the way home
+      (Readied, DR-397; LedAgain); then `mended` in Affordances.yours reads see_to_hurts again
+    When: M22-beta, Game
+
+  @OR-11024 @P3 @requirement
+  Scenario: A composer at heart makes a song of what the company has brought to an end
+    Wanted: One who is a composer at heart makes a song of a thing the company has finished (an undertaking come to
+      its end, a deep place seen to its floor), an evening's work; a song made is theirs to sing at an inn, to give to
+      whoever it is about, or to sell to one who sings for a living | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: the memory of things finished (undertakings, Overcome) as what a song may be of; the song an item named for
+      it; its hearers the room a performer plays to (roles.kyr's play_to_room). OR-3986 is anyone's song, OR-9274 the
+      piper's pupil
+    When: M22-beta, Game
+
+  @OR-11025 @P3 @requirement
+  Scenario: A persuader at heart learns from a band talked round what lies past it
+    Wanted: One who is a persuader at heart asks a band that has let the company by, or thrown down its arms, what
+      lies beyond it: the next room's holders, a way not seen, what is kept there; told once by each band, and true |
+      the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: waits for bands with something past them to tell (the content push, DR-395): the parley's teller of the
+      tunnel (engagements.feature) made every band's, from the deep's own graph; then the ask, beside what the band
+      already says
+    When: M22-beta, Game
+
+  @OR-11026 @P3 @requirement
+  Scenario: An inventor at heart finds out a recipe nobody has given them
+    Wanted: One who is an inventor at heart tries things together where there is a bench or a fire and comes on a
+      recipe the company did not know, which is the company's from then on | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: waits for recipes that are begun unfound (the content push): `undiscovered` and `experiment` are in
+      making.kyr and pinned (PV-01, test/small/alchemist), and every recipe a life meets is known from the start
+    When: M22-beta, Game
+
+  @OR-11027 @P3 @requirement
+  Scenario: An architect at heart knows where the way down is on a floor that was built
+    Wanted: One who is an architect at heart, on coming to a floor somebody built, is told which way the stair down
+      lies and how far, as its makers would have set it; never on a floor that is a cave | the lead, 24 December
+      (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: the floor's own graph and its purpose (src/world/deep: built or grown), told as an aim the map may follow;
+      held against a hidden stair, which stays hidden and is only said to be near
+    When: M22-beta, Game
+
+  @OR-11028 @P3 @requirement
+  Scenario: A mastermind at heart watches a band and is told which words it will take
+    Wanted: One who is a mastermind at heart watches a band from the next room for an hour and is told which of the
+      words the parley offers it would take, and which would begin a fight; the watching may be seen | the lead, 28
+      December (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: the band's temper and its parley's checks (inhabitants.kyr, Parley) read as odds and said in words, beside
+      the rows they are of; the hour spent as draw_out spends its wait
+    When: M22-beta, Game
+
+  @OR-11029 @P3 @requirement
+  Scenario: A counselor at heart asks somebody what troubles them
+    Wanted: One who is a counselor at heart asks a person who carries a feeling (uneasy, grieving, ashamed) what it
+      is, is told it in their own words, and is thought well of for having asked; once with each person for each
+      feeling | the lead, 24 December (OR-11095; DR-394)
+    Status: open (24 Dec)
+    How: waits for feelings that have something to say (the content push): bonds.kyr's feels, each kind of feeling
+      with its telling drawn from a table by what caused it; the ask in the person's talk
     When: M22-beta, Game
 
   @OR-7422 @P3 @direction

@@ -9,9 +9,12 @@ import { Conditions as ConditionSense } from '../ports/conditions';
 import type { Battle } from '../battle';
 import { Fighting } from '../rules/fighting';
 import { AbilityUse } from '../ability-use';
+import { HarmAhead } from '../harm-ahead';
+import { Reckoned } from '../reckoned';
 import { HitDicePool } from '../rules/hit-dice-pool';
 import { Touch } from '../rules/touch';
 import { Images } from '../rules/images';
+import { Pools } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
 import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers';
@@ -53,6 +56,7 @@ export class CombatModel {
     const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told: told.get(f.id),
       face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId), yielded: yielded.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
+    const known = actor && new Reckoned(actor);
     const answers = new Map(choices.map(c => [c.ability.id, FightAnswers.of(state, actor!, c.ability)]));
     const screen: CombatScreen = {
       turn: state.turn, actor: state.actor, actorName: actor?.name ?? '', ours, outcome: state.outcome,
@@ -70,7 +74,7 @@ export class CombatModel {
         ...(c.ability.spell ? { spell: { level: c.ability.spell.level,
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
         targets: c.requiresTarget ? c.commands.map(cmd => ({
-          ...this.target(c.ability, actor!, cmd.target!, { state, told }),
+          ...this.target(c.ability, known!, cmd.target!, { state, told }),
           ...FightAnswers.broken(answers.get(c.ability.id)!, cmd.target!) })) : [],
         ...c.ability.effects.some(e => e.kind === 'flee') ? { odds: battle.flight() } : {},
         ...c.ability.id === 'demand' && actor ? { odds: battle.parley() } : {},
@@ -216,8 +220,14 @@ export class CombatModel {
       // A place's law is everyone's and is told once for the fight, not worn by each.
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       boons: worn.filter(s => ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
-      acting: f.id === state.actor,
+      ...this.stands(f), acting: f.id === state.actor,
       down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state) };
+  }
+  // What stands before anyone's hit points that a client draws beside them (Pools), either side's: a guard's barrier,
+  // and temporary hit points; an absorption is the boon that lays it.
+  private static stands(f: Fighter): Pick<CombatantRow, 'barrier' | 'temporary'> {
+    const barrier = Pools.standing(f.statuses, 'barrier'), temporary = Pools.standing(f.statuses, 'temporary');
+    return { ...barrier ? { barrier } : {}, ...temporary ? { temporary } : {} };
   }
   // What the company can read off a foe: what it means to do this round, and what it shrugs off or fears.
   private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'defenses'> {
@@ -247,8 +257,9 @@ export class CombatModel {
   }
   // A target as an ability would meet it: its name, and whether it is immune to, resists or is vulnerable to the
   // damage the ability deals.
-  private static target(ability: ArenaAbility, actor: Fighter, id: string,
+  private static target(ability: ArenaAbility, known: Reckoned, id: string,
     { state, told }: { state: BattleState; told: ReadonlyMap<string, string> }) {
+    const { actor } = known;
     const target = state.combatants.find(f => f.id === id);
     const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
@@ -271,7 +282,8 @@ export class CombatModel {
     const name = area ? `${Positions.where(Positions.zone(target, state.combatants), actor)}: ${(pool
       ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
       : told.get(id) ?? target?.name ?? id;
-    return { id, name, ...against ? { against } : {}, ...odds !== undefined ? { odds } : {} };
+    const harm = target && HarmAhead.of(ability, known, target);
+    return { id, name, ...against ? { against } : {}, ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };
   }
   // Whose turn it is, as the fight's head says it (OR-10998): what is done, and to whom, is said of the one who plays
   // as "you", as their blows are told; their card alone is called by their name, as every card is.

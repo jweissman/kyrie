@@ -448,12 +448,37 @@ Feature: Narration
     In: the serial on the set
     Test: is put on by the act that watches it in Tethys, and by no other
 
+  @OR-11197 @P1 @requirement
+  Scenario: An episode of the TV is one story, and can be followed by listening
+    Wanted: An episode opens on its trouble and ends when that is settled. What the player asks and does is said, so that
+      an answer has its question ("The lock clicks open" had come from nowhere); a scene that belongs to another story is
+      left out; a telling longer than two sentences is heard two at a time. Nothing is made up. Acceptance: somebody who
+      only hears the episode can say afterwards who was in it, what was wrong and what was done | the owner, 24 December
+      (asks/2026-12-24-tv-shows-the-prose.md): "the big thing is just incoherence"
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
   @OR-8138 @P2 @requirement
   Scenario: A day's reckoning told at rest
     Wanted: When the company sleeps, one short paragraph in the game's voice sums up the day from its typed consequences (OR-8131):
       what was gained and spent, what was beaten, who joined or parted, and what waits on the morrow (a deadline met or
       not); the session's end-of-chapter beat, durable in history, the same on every client | the lead's proposal, taken by the owner, 9 December (asks/2026-12-09-low-hanging.md (archived: docs-decisions-2026-12-28))
     Status: open (9 Dec)
+
+  @OR-11252 @P1 @requirement
+  Scenario: What an act came to is one quiet line that fades, a level gained among it
+    Spec: test/small/toasts.test.ts
+    In: what an act came to
+    Test: moves nothing and fades: out of the page's flow, on a ground, neutral, and gone of itself
+    Wanted: "Some slight, very simple, fading toast somewhere just to say things like 'You've gained a level' and drain
+      off some pressure from the main narratological element" | the owner, 24 December
+      (asks/2026-12-24-resting-scene.md; DR-409)
+    Status: closed (24 Dec): the engine's toasts at the top of the window in a place and a talk (ToastLine), gone after
+      six seconds, a level said as "You've gained level 2"; the Spectrum's and the terminal's line as they were
+    How: the engine's toasts (Leaf.toasts) drawn in one place clear of every other word at 1280 and 390, neutral, there
+      some seconds and faded, nothing moved by its coming or going; a level gained and a note taken told there and not
+      in the telling nor the head; read by a screen reader once; the Spectrum's and the terminal's the same line
+    When: M22-beta, Game
 
   @OR-9681 @P2 @requirement
   Scenario: Toasts derived from typed command results, never moving the rows or asking acknowledgment
@@ -875,3 +900,8 @@ Feature: Narration
     Status: closed (28 Dec, rows-you-1228): the order, the turn's head ("Your turn"), the arrow ("→ you") and the cost
       ("You 11 of 25") say "you"; a card, which is called by its name, keeps it
     When: M22-beta, Game
+
+  Scenario: The warning that stops the company on arriving is told, whatever else was told first
+    Spec: test/small/arrival-keeps-consequences.test.ts
+    In: a warning on arriving
+    Test: tells the warning that stops the company on arriving, whatever else was told first

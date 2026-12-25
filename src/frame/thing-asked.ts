@@ -42,7 +42,7 @@ export class ThingAsked {
     return menu && !c.command && this.look.test(c.id) ? this.row(frame, menu, c) : c;
   }
   // What is done to a thing of several acts, each act a row of the scene in its words standing alone (OR-11130; the
-  // owner, 28 December: "it should all just be options on the one screen"), the one it is led for first, then the
+  // owner, 24 December: "it should all just be options on the one screen"), the one it is led for first, then the
   // scene's order, a bare closer look last. None for what holds one act (row), a riddle, whose words are asked under
   // what it reads out (Choice.focus), or anything but a thing's look.
   static acts(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
@@ -78,12 +78,14 @@ export class ThingAsked {
     // And what that act asks before it is done (Grave.asks), so that the question finds it armed when chosen once
     // (ArmedRow) and no client does it at one press (OR-8715: the statue's Break, pressed in the lens, armed again and
     // again, never said nor done).
-    const { grave, risk, about, marks } = kid;
+    // And the spell cast for it, said beside it (Choice.cast).
+    const { grave, risk, about, marks, cast, note, emblem } = kid;
     // In the engine's words for it standing alone (Doable's: "Collect a silver penny for Sibyl", as the page says it),
     // never the act's bare word under its thing ("Take": the census's rest phantoms, OR-8098).
     const thing = { ...c, drawnAs: kid.id, label: row.called ?? row.label ?? kid.label, command: kid.command!,
-      ...grave ? { grave } : {}, ...risk ? { risk } : {},
-      ...about ? { about } : {}, ...marks?.length ? { marks } : {} };
+      ...cast ? { cast, ...note ? { note } : {}, ...emblem ? { emblem } : {} } : {},
+      ...grave ? { grave } : {}, ...risk ? { risk } : {}, ...about ? { about } : {},
+      ...marks?.length ? { marks } : {} };
     delete thing.children;
     return thing;
   }

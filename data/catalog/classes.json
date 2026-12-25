@@ -555,7 +555,13 @@
       "gold": 15,
       "abilities": [
         "defend",
-        "cure_minor"
+        "cure_minor",
+        "comprehend_languages_divine",
+        "obscuring_mist_divine"
+      ],
+      "besides": [
+        "comprehend_languages_divine",
+        "obscuring_mist_divine"
       ],
       "playable": true,
       "skills": [
@@ -819,7 +825,9 @@
       "abilities": [
         "defend",
         "inspire",
-        "cure"
+        "cure",
+        "silent_image",
+        "detect_secret_doors"
       ],
       "playable": true,
       "weapons": [

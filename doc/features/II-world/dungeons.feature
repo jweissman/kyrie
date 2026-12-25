@@ -29,10 +29,36 @@ Feature: Dungeons and sites
     In: the ways through a floor below the makers' works, on ten seeds
     Test: part before its way down, something told of each before one is taken, and its end shown where it begins
 
+  @OR-11186
+  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written
+    Spec: test/small/deep-plan.test.ts
+    In: a deep's plan
+    Test: has everyone its lines have, by name, kind, number, rank and room, and nobody else
+
   Scenario: What shapes the first hex and its deep are, read as places and ways, is counted on ten seeds and grows no worse (OR-10896)
     Spec: test/small/place-shapes.test.ts
     In: the first hex and its deep, on ten seeds
     Test: have no more dead ends, nor more ground walked twice, nor fewer ways round than kept
+
+  Scenario: Each level of a deep says what it was for and the one thing to be seen there, once, and the Book keeps it (OR-11171)
+    Spec: test/small/deep-told.test.ts
+    In: a level come to for the first time
+    Test: says what it was for and what is there, once, and marks the way deeper where the ways part
+
+  Scenario: Every level of every deep has its purpose, its landmark and its gate, told wherever it is come in to (OR-11171)
+    Spec: test/small/deep-told.test.ts
+    In: what a level of a deep site says of itself
+    Test: is told wherever the company comes in to it, and kept in the Book
+
+  Scenario: Where the ways of a makers' level part, their sign shows which goes deeper, and its row says so (OR-11172)
+    Spec: test/small/deep-told.test.ts
+    In: what a level of a deep site says of itself
+    Test: shows which way goes deeper at every parting of the makers' levels, and following it comes to the way down
+
+  Scenario: A room made to hold things of worth holds what its level has most of, the level holding no more than it did (OR-11173)
+    Spec: test/small/deep-hoards.test.ts
+    In: a room its makers kept things of worth in
+    Test: holds what its level has most of, and no room of the level but a camp holds more
 
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
@@ -697,23 +723,33 @@ Feature: Dungeons and sites
       to 28 rooms, 231 of 241 of them gone along on the way in. 28 Dec: the way of drawing is built and proved on the
       three floors below the makers' works (OR-10951: a ring and a gauntlet, data/generation/deep/shapes.json; 72 dead
       ends where the ten deeps had 104, the way home 215 rooms where it was 241, 187 of them gone along already); left
-      are the makers' own levels, the first level last, and the hub with keys
+      are the makers' own levels, the first level last, and the hub with keys. 24 Dec: every level has its purpose, its
+      landmark and its gate on its own record (MeantLevel; OR-11171), and its partings say which way goes deeper
+      (OR-11172), which the makers' levels drawn as cells will need: the landmark's room is one the level always has, so
+      a cell is anchored there; the gate is the first way down only, so a second way down wants its own; a hidden vent
+      counts as a parting, though the company does not see it yet; what a room is for has no part in what is drawn for it
+      (DeepPacing deals its guides out in the order of the rooms), so a hoard was given its worth by an exchange
+      (OR-11173) and a cell should say what each of its rooms holds; and a page shows two sentences of a room's scene
+      with what is told on arriving, so a cell's rooms are written to two
     How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World
 
-  @OR-11186 @P2 @requirement
-  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written
-    Wanted: The notice board, the priest, the merchants and the rival parties read a dungeon's plan: its levels in
-      order, each with its purpose, its landmark, its gate and who lives there, by name, kind, number, rank and room,
-      the wardens, newcomers and later comers among them. Today the board and the priest match patterns in the Kyr
-      lines already written (TownTally.bands, WoodsCounsel.depths), so the town cannot be written before the whole
-      dungeon is, and a line worded otherwise loses a band without a word. Acceptance: no reader of a dungeon outside
-      it takes its written lines; on ten seeds the board's jobs and the priest's counsel come out word for word as
-      they do now; and the town of a country is written with the dungeon's rooms still unwritten | the review the
-      owner passed on, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403)
-    Status: open (24 Dec)
-    How: DeepLayout and DeepPacing.plan are the start; what the later writers add (DeepBelow, DeepTime, DeepGuarded)
-      goes into the plan before it is written out; the levels' purposes, landmarks and gates of OR-10896 are fields
-      of the same plan; today's text is the oracle until the readers have moved
+  @OR-11174 @P2 @requirement
+  Scenario: A town is written while its dungeon's rooms are still unwritten
+    Wanted: The plan of a dungeon is made before a line of it is written, and the board and the priest read the plan
+      (OR-11186), but a country is still written whole: the town waits for every room below it. Acceptance: the town of
+      a country is written, and can be played in, with the dungeon's rooms still unwritten; the rooms are written from
+      the same plan before the company can come to them; ten seeds' countries come out word for word as they do now.
+      And of a level still unwritten: its name and its number are the plan's, the same by the stair, the vent, the
+      shortcut and a save taken up (Depth.numbered counts the levels the module lists, in its order); and no rule that
+      asks for the lack of a thing takes one unwritten for one that is not there: what an installed rule reads of the
+      level, a band dead or gone among them, is written with the town or keeps the level from waiting (DR-408)
+      | split from OR-11186, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403;
+      asks/2026-12-24-arch-review-leverage.md)
+    Status: open (24 Dec): DeepSites.plan gives the plan alone, and DeepSites.lines takes it. What still wants the
+      rooms' lines is the assembling of the country's files (RegionUndertown.catacombs, RegionWriter.files), which
+      sets them among the town's
+    How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
+      measures (OR-8490) say whether it is worth its cost
     When: M22-beta, World

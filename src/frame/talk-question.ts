@@ -81,7 +81,9 @@ export interface TalkAsked {
   // Trading: what they would buy of the company's, the rest of their services, the wares on their counter, what they
   // would buy and cannot pay for, and what they buy.
   sales: Choice[]; services: Choice[]; wares: Ware[]; short: NonNullable<Counter['short']>; buys: Counter['buys'];
-  // Every row of the question as drawn, each with its command: Trade (focus:trade:on), the next page
+  // The command that takes trade up (TradeQuestion.opens): on the side that bears a mark, else the question of which.
+  opens: string;
+  // Every row of the question as drawn, each with its command: Trade (opens), the next page
   // (focus:page:<n>), Back from trading (focus:trade:off) and the leave (take_leave, or focus:place) among them;
   // trading, a page of the trade (TradeQuestion, OR-2551), each row's price its own, More… and Back. page: the
   // talk's page, or trading, the trade's.
@@ -167,37 +169,53 @@ export class TalkQuestion {
     // it unchosen for ten turns.
     const spent = !salient.length && !leads && !focused.answers.length && !on && order.length > 0
       && order.every(c => c !== 'trade' && this.spent(asked, c));
-    const spread = this.spread(order, room, c => this.hues(replies, c),
+    // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
+    // put Trade past its More…, its colour counted as none.
+    const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
+    const spread = this.spread(order, room, hues,
       c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
     const waits = focused.answers.length > 0 && room === 1 && later.length > 1;
-    const promised = waits ? spread.filter(c => this.hues(replies, c).length).slice(0, 1) : [];
+    const promised = waits ? spread.filter(c => hues(c).length).slice(0, 1) : [];
     const paged = spent ? this.rested(later, room, focus.page) : waits ? this.waiting(later, promised, focus.page)
       : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : focused.answers;
+    const trade = { sales, services, wares, short: counter?.short ?? [] };
     const out = { talk, lines: conversation?.lines ?? [], trading: focus.trading, ...on ? { owed: on } : {}, asked,
-      opened: [...focused.opened],
-      answers: focused.answers, shown: paged.shown, page: { at: paged.at, of: paged.pages }, trades, sales, services,
-      wares, short: counter?.short ?? [], buys: counter?.buys ?? [] };
+      opened: [...focused.opened], answers: focused.answers, shown: paged.shown, trades, ...trade,
+      page: { at: paged.at, of: paged.pages }, buys: counter?.buys ?? [], opens: TradeQuestion.opens(trade, drawn) };
     const traded = focus.trading ? TradeQuestion.rows(out, { page: focus.page, who: counter?.name ?? talk.subject.name,
-      purse: screen.purse.coin }) : undefined;
-    const rows = (traded?.rows ?? this.talking({ ...out, answers }, salient, focused.more)).map(row => {
-      const name = campaign && PlayerFrame.keptRows(campaign).find(r => r.choice.id === row.id)?.choice.name;
-      return name ? { ...row, label: name } : row;
-    });
+      purse: screen.purse.coin, drawn, asks: !!focus.asks }) : undefined;
+    const rows = this.named(traded?.rows ?? this.talking({ ...out, answers }, salient, focused.more), campaign);
     const hidden = traded?.hidden ?? later
       .filter(x => !paged.shown.includes(x)).flatMap(x => x === 'trade' ? counted : [x]);
     return { ...out, ...traded ? { page: traded.page } : {}, ...traded?.list ? { list: traded.list } : {}, rows,
-      marks: this.marks(rows, replies, { services: counted, hidden, leave: this.left(g, who, talk, replies),
+      marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
+        leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  private static hued(replies: Record<string, Leaf[]>, counted: Choice[], c: Choice | 'trade'): string[] {
+    return this.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
+  }
+  private static drawn(replies: Record<string, Leaf[]>, c: Choice): number {
+    return TradeQuestion.drawn(this.hues(replies[c.id]));
+  }
+  // Each row in the name its act was given in play, where it has one.
+  private static named(rows: Choice[], campaign?: CampaignView): Choice[] {
+    if (!campaign) { return rows; }
+    const kept = PlayerFrame.keptRows(campaign);
+    return rows.map(row => {
+      const name = kept.find(r => r.choice.id === row.id)?.choice.name;
+      return name ? { ...row, label: name } : row;
+    });
   }
   // Every colour the talk bears on its first page where it can be: one past the page's More… takes the place of the
   // last plain row before it, never what pays (s0's gold-follower at Finnan's, rl1fix-1205: the bounty and his plain
   // question about the matter on the page, the blue question of who drew the map past it, his talk's row blue at the
   // place). A colour already on the page leaves the order as it was (the rats the notice sent the company to Holgar
   // about, plain, before the first of his blue questions).
-  private static hues(replies: Record<string, Leaf[]>, c: Choice | 'trade'): string[] {
-    return c === 'trade' ? [] : Emphasis.ranked((replies[c.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
+  private static hues(leaves: readonly Leaf[] | undefined): string[] {
+    return Emphasis.ranked((leaves ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)), true);
   }
   private static spread<T>(order: readonly T[], room: number, hues: (c: T) => string[], kept: (c: T) => boolean): T[] {
     if (order.length <= room) { return [...order]; }
@@ -206,25 +224,22 @@ export class TalkQuestion {
     for (const t of [...tail]) {
       const hue = hues(t);
       if (!hue.length || hue.some(h => shown.has(h))) { continue; }
-      const i = head.map((c, n) => ({ c, n })).reverse().find(x => typeof x.c === 'object' && !hues(x.c).length && !kept(x.c))?.n;
+      const back = head.map((c, n) => ({ c, n })).reverse().filter(x => typeof x.c === 'object' && !kept(x.c));
+      // The last plain row gives its place; else the last whose every colour another of the page bears.
+      const i = (back.find(x => !hues(x.c).length) ?? back.find(x => x.n > 0
+        && hues(x.c).every(h => head.some(y => y !== x.c && hues(y).includes(h)))))?.n;
       if (i === undefined) { break; }
       const out = head[i]!;
       head[i] = t; tail.splice(tail.indexOf(t), 1, out); hue.forEach(h => shown.add(h));
     }
     return [...head, ...tail];
   }
-  // The page of what can be said: Trade among it where it leads; where it does not, after the rest, and never on the
-  // first page (where the rest fits there, Trade is a page of its own).
+  // The page of what can be said: Trade among it where it leads; where it does not, after the rest, on the first page
+  // where there is room for it (a storekeeper's had stood behind a Something else… that took the very row it wanted,
+  // 24 December), else a page down.
   private static paged(order: (Choice | 'trade')[], tail: boolean, room: number, page: number) {
-    if (!tail) { return Paging.of(order, room, page); }
-    const all = Paging.of([...order, 'trade' as const], room, page);
-    if (all.pages > 1 || !order.length || room <= 0) { return all; }
-    return page % 2 ? { shown: ['trade' as const], at: 1, pages: 2 } : { shown: [...order], at: 0, pages: 2 };
+    return Paging.of(tail ? [...order, 'trade' as const] : order, room, page);
   }
-  // Under a question with two answers one row is left beside the leave (waits). What bears a colour takes it, as their
-  // mark at the place promised (Threads: promotion), and the rest waits for the answer, as it does under a question of
-  // three; where nothing does, it is the turn on, the rest on the pages after, the answers on the first alone
-  // (OR-10825: five rows had stood under a question of two answers, where four is the most a page has, DR-267).
   private static waiting<T>(order: T[], promised: T[], page: number): { shown: T[]; at: number; pages: number } {
     return promised.length ? { shown: promised, at: 0, pages: 1 } : this.rested(order, 3, page);
   }
@@ -240,7 +255,7 @@ export class TalkQuestion {
       label: !q.trades && [...salient, ...more].every(c => this.spent(q.asked, c)) ? 'Ask again…' : 'Something else…',
       note: `${q.page.at + 1} of ${q.page.of}` }] : [];
     return [...q.owed ? [q.owed] : [], ...q.answers, ...q.shown.map(c => c === 'trade' ? { id: this.trade, label: 'Trade', tone: 'person' as const,
-      command: 'focus:trade:on' } : c), q.talk.leave, ...next];
+      command: q.opens } : c), q.talk.leave, ...next];
   }
   // What each thing to say bears, as the talk drawer marks it: itself, or what it opens; asked again, or put already
   // in this talk, nothing (see MenuTree.replies).
@@ -256,9 +271,12 @@ export class TalkQuestion {
   // Back from trading, of what is to be said beside the trade (the owner's play, 3 December: the debt's coin in hand at
   // the creditor's counter, "Pay your debt" gold in the talk behind it, and nothing gold in the trade; OR-7352).
   private static marks(rows: Choice[], replies: Record<string, Leaf[]>,
-    of: { services: Choice[]; hidden: Choice[]; talk: Choice[]; leave: Record<string, Leaf[]> }):
+    of: { services: Choice[]; hidden: Choice[]; talk: Choice[]; leave: Record<string, Leaf[]>;
+      sides: Record<string, Choice[]> }):
     Record<string, Leaf[]> {
-    return Object.fromEntries(rows.map(r => [r.id, of.leave[r.id]
+    // Buying or selling asked first, each by what is on that side.
+    const sides = Object.fromEntries(Object.entries(of.sides).map(([id, cs]) => [id, this.fold(replies, cs)]));
+    return Object.fromEntries(rows.map(r => [r.id, of.leave[r.id] ?? sides[r.id]
       ?? (r.id === this.trade ? this.fold(replies, of.services)
       : r.id === this.more || r.id === TradeQuestion.more ? this.fold(replies, of.hidden)
         : r.id === TradeQuestion.back ? this.fold(replies, of.talk) : replies[r.id] ?? [])]));
