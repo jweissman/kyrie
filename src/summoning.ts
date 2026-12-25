@@ -1,6 +1,6 @@
 import { Bestiary } from './ports/bestiary';
 import { RuleConstants } from './ports/rule-constants';
-import type { Effect } from 'kyr-lang';
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import type { EffectContext } from './effects';
 import type { Fighter } from './model';
 
@@ -10,6 +10,22 @@ type Summon = Extract<Effect, { kind: 'summon' }>;
 // its side and belong to it; a summoner holds at most 3 + level / 3 of them, and calling more sends the oldest away.
 // They are the fight's alone: none outlasts it.
 export class Summoning {
+  // What a call for one of the caller's own names (Kyr's own; no kind of creature): another of its kind, or of its
+  // people one with no calling.
+  static readonly kin = 'kin';
+  // A foe's call, gathered as a heavy blow is (HeavyBlow; OR-11142), and answered as the next round opens.
+  static calls(ability: Pick<ArenaAbility, 'windup' | 'effects'>): boolean {
+    return !!ability.windup && ability.effects.some(e => e.kind === 'summon');
+  }
+  // Whether one may call now: a band is answered once in a fight, and one that came at a call calls nobody.
+  static mayCall(actor: Fighter, fighters: readonly Fighter[]): boolean {
+    return !actor.summoner && !fighters.some(f => f.team === actor.team && f.summoner);
+  }
+  // Whether one would: before any blow, where those standing with it are fewer than the other side.
+  static wouldCall(actor: Fighter, fighters: readonly Fighter[]): boolean {
+    const standing = fighters.filter(f => f.hp > 0), own = standing.filter(f => f.team === actor.team).length;
+    return own < standing.length - own;
+  }
   static limit(owner: Fighter): number {
     const { base, perLevels } = RuleConstants.combat.summons;
     return base + Math.floor(owner.level / perLevels);
@@ -30,7 +46,7 @@ export class Summoning {
         && f.name === owner.companion?.name);
       const kept = companion && !standing ? owner.companion : undefined;
       const species = kept?.raceId ?? drawn, id = Summoning.fresh(context);
-      const made = context.content.creature(species, id, owner.team, effect.level);
+      const made = Summoning.made(species, id, owner, { context, level: effect.level });
       const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id };
       if (companion && !owner.companion) { owner.companion = { raceId: species, name: made.name }; }
       context.fighters.push(creature);
@@ -38,13 +54,24 @@ export class Summoning {
     }
     Summoning.trim(owner, context);
   }
+  // One called. What a foe calls is known by its kind as the rest of its band is, never by a name of its own; one of a
+  // people, by what it was set to do, for whoever leads them.
+  private static made(species: string, id: string, owner: Fighter,
+    { context, level }: { context: EffectContext; level: number | undefined }): Fighter {
+    const kind = species === Summoning.kin ? owner.raceId : species, foe = owner.team !== 'fighters';
+    if (!Bestiary.isSpecies(kind)) {
+      return { ...context.content.character('commoner', id, owner.team, kind as Fighter['raceId']), name: 'the lookout' };
+    }
+    const made = context.content.creature(kind, id, owner.team, level);
+    return foe ? { ...made, name: `the ${Bestiary.creature(kind).name.toLowerCase()}` } : made;
+  }
   // What answers a call where the fight is (the owner, 6 November: a ranger calls the animals of the country): of those
   // it could call, the ones that live there; a call of animals any of the catalog's wild animals that live there (an
   // animal added by its record answers in its own country); where none does, any it could call.
   static pool(effect: Summon, owner: Fighter): string[] {
     const called = effect.byAncestry?.[owner.raceId] ?? effect.from ?? [effect.creature];
     const here = Summoning.habitat(owner.environment);
-    if (!here) { return called; }
+    if (!here || called.includes(Summoning.kin)) { return called; }
     const animals = called.every(id => Bestiary.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
     const wild = animals ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
       && Bestiary.temperament(id) !== 'tame' && !Bestiary.creature(id).variantOf) : [];

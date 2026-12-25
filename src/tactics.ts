@@ -11,6 +11,7 @@ import { HeavyBlow } from './heavy-blow';
 import { Holding } from './holding';
 import { Quarry } from './quarry';
 import { Reckoned } from './reckoned';
+import { Summoning } from './summoning';
 import type { ArenaAbility } from 'kyr-lang';
 import { Positions } from './rules/positions';
 import { Targeting } from './rules/targeting';
@@ -93,6 +94,8 @@ export class Tactics {
           score -= Tactics.blunted(Tactics.resistance(target, type));
           break;
         }
+        // A call for one more (Summoning.calls), before any blow where its side is the fewer.
+        case 'summon': score += Summoning.calls(ability) && Summoning.wouldCall(actor, state.combatants) ? 60 : 0; break;
         case 'enervate': score += target.team !== actor.team ? 15 : 0; break;
         case 'heal': score += Math.min(target.maxHp - target.hp, known.mean(effect.amount), 10) * 3; break;
         case 'revive': score += 40; break;

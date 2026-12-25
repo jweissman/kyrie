@@ -75,14 +75,15 @@
     "role": "a captain of the outlaws",
     "raceId": "=#_species",
     "classId": "warrior",
-    "level": 3
+    "level": 3,
+    "variations": "=concat('caller')"
   },
   "den_species_leader": {
     "__no_id": true,
     "role": "=defined('beastRole') ? #beastRole : 'a beast'",
     "raceId": "=#beast",
     "template": "=defined('beastTemplate') ? #beastTemplate : ''",
-    "variations": "=defined('beastTemplate') ? nihil : (hasValue(denLeaderBeast, #beast) ? concat('pack_leader') : nihil)"
+    "variations": "=defined('beastTemplate') ? nihil : (hasValue(denPackBeast, #beast) ? concat('pack_leader', 'pack_voice') : hasValue(denLeaderBeast, #beast) ? concat('pack_leader') : nihil)"
   },
   "den_lair": {
     "__no_id": true,

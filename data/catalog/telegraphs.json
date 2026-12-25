@@ -81,6 +81,8 @@
     "falling_blow": "{Who} reaches up over {whom} with both arms.",
     "great_swing": "{Who} measures {whom} for a swing from the shoulder.",
     "darting_stab": "{Who} watches for a way in under {whom}'s guard.",
+    "call_for_help": "{Who} looks round for help.",
+    "call_the_pack": "{Who} listens for the rest of its pack.",
     "smash": "{Who} draws back to smash {whom}.",
     "charge": "{Who} lowers its head and charges at {whom}.",
     "prepare_charge": "{Who} paws the ground, gathering itself to charge.",
@@ -189,6 +191,8 @@
     "falling_blow": "{Who}'s arms are up over {whom}, about to come down.",
     "great_swing": "{Who} has drawn back to swing at {whom}.",
     "darting_stab": "{Who} is about to spring at {whom}.",
+    "call_for_help": "{Who} is about to shout for help.",
+    "call_the_pack": "{Who} is about to call another of its pack.",
     "default": "{Who} is poised over {whom}, about to strike."
   },
   "spells": {

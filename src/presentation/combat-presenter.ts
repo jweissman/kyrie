@@ -225,6 +225,14 @@ export class CombatPresenter {
     return by ? `${actor} turns on ${by}, and the ${blow} it was gathering is lost.`
       : `${actor} loses the ${blow} ${actor === SecondPerson.mark ? 'you were' : 'it was'} gathering.`;
   }
+  // Whom a heavy blow is gathered at; a call, at nobody (Summoning.calls).
+  private static poised(event: { actor: string; target: string }, target: string): string {
+    return event.actor === event.target ? '' : `, ready to strike ${target} next turn`;
+  }
+  // One called to the fight, by a foe or by one of the company.
+  private static answered(who: string, caller: string, foe: boolean): string {
+    return foe ? `${who} comes at ${SecondPerson.whose(caller)} call.` : `${caller} calls ${who}.`;
+  }
   private static formatted(event: CombatEvent, state: BattleState, dice: boolean, rolls: boolean): string {
     const actor = 'actor' in event ? this.called(state, event.actor) : '';
     const target = 'target' in event ? this.called(state, event.target) : '';
@@ -245,7 +253,7 @@ export class CombatPresenter {
       case 'defend': return `${actor} guards.`;
       case 'intercept': return `${actor} steps in front of ${target}.`;
       case 'resist': return this.resisted(event, actor, target, dice);
-      case 'windup': return `${actor} ${event.detail}, ready to strike ${target} next turn.`;
+      case 'windup': return `${actor} ${event.detail}${this.poised(event, target)}.`;
       case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));
       case 'skip': return `${actor} cannot act.`;
       case 'random': return `${actor} is not in ${SecondPerson.whose(actor)} right mind, and does whatever comes first.`;
@@ -271,7 +279,7 @@ export class CombatPresenter {
       case 'revive': return this.revived(event.detail, target, event.amount ?? 0);
       case 'gain': return this.gained(event, target);
       case 'learn': return this.learnt([event], state);
-      case 'summon': return `${actor} calls ${event.detail}.`;
+      case 'summon': return this.answered(event.detail, actor, this.foe(event, state));
       case 'dismiss': return `${event.detail} goes back whence it came.`;
       case 'react': return `${actor} answers ${target}.`;
       case 'travel': return `${actor} travels to ${event.detail}.`;

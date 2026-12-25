@@ -4,6 +4,7 @@ import type { Command, Fighter } from './model';
 import type { BattleAbilities } from './battle-abilities';
 import { Effects } from './effects';
 import { Parley } from './parley';
+import { Summoning } from './summoning';
 import { Fighting } from './rules/fighting';
 import { HitDicePool } from './rules/hit-dice-pool';
 import { Positions } from './rules/positions';
@@ -38,6 +39,7 @@ export class FightOptions {
     return !a.world && Spellcasting.affordable(actor, a)
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
+      && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
       && !(actor.cooldowns[a.id] ?? 0)
       && (a.spell?.level ?? a.level ?? 0) <= Fighting.maxSpellLevel(actor.level)
       && !(a.spell && Effects.modifiers(actor).noSpellcasting)

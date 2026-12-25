@@ -38,10 +38,22 @@
         "notes": "The SRD dog as a breed of the working dog: 1d8+2 Hit Dice, six fixed scores, a bite at +2 for 1d4+1, saves +4/+5/+1 and AC 15 converted to Westernesse 6. The drover's grey dog is peaceable; this changes her body, not the investigation or a hostile encounter. Omitted: low-light vision, scent, skills, movement and size rules. Kyr's criticals and piercing-wound triggers differ. Named only, never drawn into dens."
       }
     },
+    "caller": {
+      "axis": "role", "word": "", "kinds": ["animal", "monster"],
+      "says": "the others listen for its voice",
+      "abilities": ["call_for_help"],
+      "source": { "kyr": true, "notes": "Whoever others come for (Summoning.calls): the goblin chief, the robbers' captain (25 December, OR-11142)." }
+    },
     "pack_leader": {
       "axis": "role", "word": "lead", "kinds": ["animal"],
       "says": "the one the rest follow, and watch",
       "attributes": { "strength": 1, "constitution": 1, "charisma": 2 }, "health": 1, "traits": ["fierce"]
+    },
+    "pack_voice": {
+      "axis": "manner", "word": "", "kinds": ["animal"],
+      "says": "the one the rest of the pack answers",
+      "abilities": ["call_the_pack"],
+      "source": { "kyr": true, "notes": "The leader of a den whose kind runs in packs (denPackBeast; 25 December, OR-11142)." }
     },
     "frost": {
       "axis": "region", "word": "frost", "kinds": ["animal", "monster"],

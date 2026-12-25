@@ -878,7 +878,7 @@
           "label": "the goblin chief",
           "role": "the biggest of the goblins, in a Delver's iron helm too big for him",
           "temperament": "territorial", "heard": "A goblin gives orders in {room}, in a voice too big for him.",
-          "variations": ["heavy_handed"]
+          "variations": ["heavy_handed", "caller"]
         },
         { "species": "wolf/grey", "count": 1, "label": "the grey wolf", "role": "a wolf", "temperament": "territorial", "variations": ["springing"] },
         { "species": "grey_render", "count": 1, "label": "the grey render", "role": "a grey render", "temperament": "territorial", "variations": ["springing"] }

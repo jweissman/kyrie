@@ -219,6 +219,21 @@
    ]
   }
  },
+ "denPackBeast": {
+  "about": "Of those, the beasts whose pack comes when its leader calls (the catalog's pack_voice).",
+  "discriminator": "any",
+  "groups": {
+   "default": [
+    "crow",
+    "hound",
+    "hyena",
+    "lion",
+    "wolf",
+    "dog",
+    "monkey"
+   ]
+  }
+ },
  "denLeaderBeast": {
   "about": "The beasts that can have a pack leader (a variation of the catalog's that fits animals, not the undead or monsters): a den of any other kind has its leader as it has its beasts.",
   "discriminator": "any",
