@@ -170,7 +170,7 @@ Module theemptyseat "The Empty Seat" {
     Requires able(actor) and not benighted(actor) and at(actor, site) and at(actor, record_room) and knows(actor, bounded_exchange)
       and not knows(actor, station_limits) and (stationProfile(record_room, station_empty) or not able(resident)).
     Time 10 minutes.
-    On success { Assert knows(actor, station_limits). }
+    On success { Assert knows(actor, station_limits). Assert readIn(actor, station_limits). }
     Result "{iv_limits}".
   }
   Kind household_account "a household ledger" is gear worth 0 weighing 1 described "A station household's washing, debts and pressed flowers. Not a military calculation.".

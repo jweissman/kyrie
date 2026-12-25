@@ -560,7 +560,7 @@ Module lab "The undercroft at Lowmouth" {
     Requires capable(actor, lore) and not knows(actor, low_u_letters) and not knows(actor, low_u_vault_found) and not benighted(actor).
     Time 1.
     Resolve check(actor, lore, dc_fair).
-    On success { Assert knows(actor, low_u_letters). }
+    On success { Assert knows(actor, low_u_letters). Assert readIn(actor, low_u_letters). }
     Result "The letters are the makers' own, and run round the flag twice over. Their pattern is not a word at all but a count. Three of them, read as numbers, are cut deeper than the rest. Pressed in their order, they would be the key.".
     Otherwise "The letters are the makers' own, and you cannot make them out. The same ring may be cut somewhere else, where whoever cut it meant it to be read.".
   }
@@ -606,11 +606,12 @@ Module lab "The undercroft at Lowmouth" {
   }
   Entity low_u_notice: fact "A notice on the post by the well, in three hands. 'RATS in the old corn-store, a nest of them. Ten coin, and a lantern. Ask {low_merchant} at {low_shop} for the key.' 'Whoever will go down into the catacombs under the churchyard, where something has come up: fifteen coin, and the shrine's thanks. Ask {low_priest} at {low_chapel}.' 'SPIDERS in the old quarry. Twelve coin from the house. Ask {low_innkeeper} at {low_taproom} for the gate key.'".
   Thing low_u_notice_post "the notice on the well-post" at low_green { }
+  Initially Assert writtenIn(low_u_notice, low_u_notice_post).
   Observe low_u_notice_up near low_u_notice_post of low_u_notice_post as sign when (able(low_u_rats) or able(low_u_dead) or able(low_u_spiders)) and not knows(party, low_u_notice) and not stale(low_u_notice) "A notice is nailed to the post by the well, written over in several hands.".
   Action low_u_notice_read(actor: group, site: place) "Read the notice on the well-post" {
     Requires able(actor) and at(actor, site) and at(actor, low_green) and not knows(actor, low_u_notice) and (able(low_u_rats) or able(low_u_dead) or able(low_u_spiders)) and not stale(low_u_notice).
     Time 1.
-    On success { Assert knows(actor, low_u_notice). Assert toldMatter(low_merchant, actor). Assert toldMatter(low_priest, actor). Assert toldMatter(low_innkeeper, actor). }
+    On success { Assert knows(actor, low_u_notice). Assert readIn(actor, low_u_notice). Assert toldMatter(low_merchant, actor). Assert toldMatter(low_priest, actor). Assert toldMatter(low_innkeeper, actor). }
     Result "A notice on the post by the well, in three hands. 'RATS in the old corn-store, a nest of them. Ten coin, and a lantern. Ask {low_merchant} at {low_shop} for the key.' 'Whoever will go down into the catacombs under the churchyard, where something has come up: fifteen coin, and the shrine's thanks. Ask {low_priest} at {low_chapel}.' 'SPIDERS in the old quarry. Twelve coin from the house. Ask {low_innkeeper} at {low_taproom} for the gate key.'".
   }
   Initially Assert askedOf(low_u_notice, low_merchant).

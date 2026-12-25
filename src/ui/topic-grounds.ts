@@ -49,8 +49,8 @@ export class TopicGrounds {
     const name = seen.map.places.some(p => p.id === place && p.visited) ? this.short(names.get(place)) : undefined;
     return name && `been to ${name}`;
   }
-  // Who or what by its first words only ("Veyas", not "Veyas, herb-wife at …").
-  private static short(name?: string): string | undefined { return name?.split(', ')[0]; }
+  // Who or what by its first words only ("Veyas", not "Veyas, herb-wife at …"; "the notice", not where it is nailed).
+  private static short(name?: string): string | undefined { return name?.split(/, | on the /)[0]; }
   // How a fact was come by, in a few words: from whom or what, or by the company's own eyes.
   private static known(seen: Seen, fact: string): string | undefined {
     const k = seen.knowledge.find(x => x.id === fact), by = this.short(k?.from);

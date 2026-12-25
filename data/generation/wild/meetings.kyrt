@@ -269,7 +269,7 @@
     Requires state({m}_stone, cleared) and not knows(actor, {site}_found).
     Time 1.
     Resolve check(actor, lore, dc_fair).
-    On success { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). }
+    On success { Assert knows(actor, {site}_named). Assert readIn(actor, {site}_named). Assert knows(actor, {site}_found). Assert readIn(actor, {site}_found). }
     Result "The letters are worn, but they will read: the name of the place the road went to, and how many miles, and the turns of the way.".
     Otherwise "The letters are worn past your reading. The hand still points.".
   }

@@ -24,7 +24,7 @@ describe('the notes', () => {
     expect(learnt.filter(k => !k.source).map(k => k.id)).toEqual([]);
     expect(notes.filter(n => n.kind === 'known').length).toBe(before.size);
     const notice = notes.find(n => /^A notice on the post by the well/.test(n.text))!;
-    expect([notice.kind, /^you saw it, /.test(notice.how)]).toEqual(['seen', true]);
+    expect([notice.kind, notice.how.split(', Day')[0]]).toEqual(['reported', 'as the notice on the well-post has it']);
     expect(notes.filter(x => x.kind !== 'known' && !x.how).map(x => x.text)).toEqual([]);
   }, 200000);
 });

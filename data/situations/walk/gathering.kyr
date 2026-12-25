@@ -122,7 +122,7 @@ Module walk "The Walk of the Milestones" {
     Requires able(actor) and company(actor) and at(actor, site) and (at(actor, station_b) or at(actor, station_c) or at(actor, station_d)) and capable(actor, lore) and not knows(actor, stone_true).
     Time 60 minutes.
     Resolve check(actor, lore, dc_hard).
-    On success { Assert knows(actor, stone_true). }
+    On success { Assert knows(actor, stone_true). Assert readIn(actor, stone_true). }
     Result "You rub the recut number with the ash from the bench, and under it the older number comes up, and under that, in the Office's square letters, four lines. It is not a milestone. It is a grant: THE OFFICE TO THE WAYFARER WHO KEEPS THE ROAD, THE ROAD. Whoever walks and clears it, holds it for the Office until the Office comes. It is the very thing the Walk has been saying without knowing, and the very thing a woman with a lead seal has been saying without meaning. The first line is in a hand you have seen on the Bailiff's seal: an old wheel, with a wing.".
     Otherwise "The old inscription is under the new one. It is in a script you do not read well enough. You make out 'wayfarer' and 'keeps', and then the ash gives out.".
   }

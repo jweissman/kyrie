@@ -72,7 +72,8 @@ export class EntityCard {
   }
   // Facts of the company itself that name it, but not its knowing (which is `known`). Kyr does not say which relations
   // the company knows of: this is the prototype's line, not a contract (see the forward-design record).
-  private static readonly unsaid = new Set(['knows', 'assumesFalse', 'toldBy', 'learnedFrom', 'witnessed', 'readIn']);
+  private static readonly unsaid = new Set(['knows', 'assumesFalse', 'toldBy', 'learnedFrom', 'witnessed', 'readIn',
+    'writtenIn']);
   private static ties(world: World, company: string, id: string): string[] {
     return world.view.relations.filter(c => c.args[0] === company && c.args.includes(id) && !this.unsaid.has(c.name))
       .map(c => World.format(c));

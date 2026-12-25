@@ -9,6 +9,7 @@
 // The notice is a thing on the green, found among what is there to look at, not a line of the green's own
 // description (the owner, 7 November: the place had read as a list of objects).
   Thing {notice}_post "the notice on the well-post" at {t}_green { }
+  Initially Assert writtenIn({notice}, {notice}_post).
 // A sign while unread: the first dungeon's invitation, led as soon as no held aim leads (the coordinator's call, 24
 // November, on OR-370 and the owner's "unmistakable" first dungeon).
   Observe {notice}_up near {notice}_post of {notice}_post as sign when ({!open}) and not knows(party, {notice}) and not stale({notice}) "A notice is nailed to the post by the well, written over in several hands.".
@@ -17,7 +18,7 @@
   Action {notice}_read(actor: group, site: place) "Read the notice on the well-post" {
     Requires able(actor) and at(actor, site) and at(actor, {t}_green) and not knows(actor, {notice}) and ({!open}) and not stale({notice}).
     Time 1.
-    On success { Assert knows(actor, {notice}).{!told} }
+    On success { Assert knows(actor, {notice}). Assert readIn(actor, {notice}).{!told} }
     Result {!said}.
   }
 // The notice a lead asked of its givers, and spent (stale) once every job on it is paid, a lead let go from the Notes:
@@ -467,7 +468,7 @@
     Requires able(actor) and at(actor, site) and at(actor, {fromroom}) and travelsWith({hand}, actor) and memberOf(member, actor) and joinedAs(member, {hand}) and awake(member) and knows(actor, {t}_ju_story2) and not {t}_pd_found(actor, {hand}).
     Time 30 minutes.
     Resolve bestow(member, pattern_seer).
-    On success { Assert {t}_pd_found(actor, {hand}). Assert {t}_pd_perk(member, pattern_seer). Assert knows(actor, {t}_ju_wall). }
+    On success { Assert {t}_pd_found(actor, {hand}). Assert {t}_pd_perk(member, pattern_seer). Assert knows(actor, {t}_ju_wall). Assert readIn(actor, {t}_ju_wall). }
     Result "Under the soot, rows of strokes in old chalk. {handfirst} reads them with a finger, party by party, down to the last.".
   }
   Topic {t}_ju_turn_home with {hand} "Ask {{hand}} what she means to do now" when travelsWith({hand}, actor) and {t}_pd_found(actor, {hand}) and {t}_saved(actor) and not {t}_pd_bound(actor, {hand}) once {
