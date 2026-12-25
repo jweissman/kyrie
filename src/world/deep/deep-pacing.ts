@@ -17,8 +17,8 @@ import { Challenge } from '../challenge';
 export interface DeepDwellers { id: string; group: DeepGroup; level: number; aspect?: string; elite?: boolean;
   // A party's second kind, beside the first (see Parties); and a party beyond the room's danger.
   beside?: { id: string; group: DeepGroup; level: number }; overwhelming?: boolean;
-  // The level's own leader, who holds its gate (DeepGates).
-  holds?: true }
+  // The level's own leader, who holds its gate (DeepGates): the ways down nobody has by them.
+  holds?: string[] }
 // What a room holds, by its place in its level's run (Orsino's room guide: entrance, mob, trap, treasure, elite…).
 export interface DeepContent {
   room: DeepRoom; guide: string; dwellers?: DeepDwellers; trap?: { way: DeepLink; trap: Trap; key: string };

@@ -66,9 +66,11 @@ export class DeepRooms {
     const who = g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
     // A party's second kind stands beside the first, and is fought with it (data/rules/inhabitants.kyr, beside).
     const b = d.beside, varied = DeepRooms.varied;
-    return [...this.section('dwellers', { id: d.id, label: q(label), room, role: q(g.role), who,
+    return [...this.section(d.holds ? 'holder' : 'dwellers', { id: d.id, label: q(label), room, role: q(g.role), who,
       count: String(g.count), level: String(d.level), temperament: g.temperament,
-      aspect: d.aspect && g.species ? ` Aspect ${d.aspect}.` : '', varied: varied(g.variations) }),
+      aspect: d.aspect && g.species ? ` Aspect ${d.aspect}.` : '', varied: varied(g.variations),
+      ...d.holds ? { they: `T${label.slice(1)}`, s: g.count > 1 ? '' : 's', es: g.count > 1 ? '' : 'es',
+        guards: d.holds.map(w => ` Guards ${w}.`).join('') } : {} }),
     ...b ? this.section('beside', { id: b.id, label: q(b.group.label), room, role: q(b.group.role),
       species: b.group.species!, count: String(b.group.count), level: String(b.level),
       varied: varied(b.group.variations), by: d.id }) : []];
