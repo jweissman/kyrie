@@ -54,6 +54,11 @@ Feature: Dungeons and sites
     In: what a level of a deep site says of itself
     Test: shows which way goes deeper at every parting of the makers' levels, and following it comes to the way down
 
+  Scenario: A room made to hold things of worth holds what its level has most of, the level holding no more than it did (OR-11173)
+    Spec: test/small/deep-hoards.test.ts
+    In: a room its makers kept things of worth in
+    Test: holds what its level has most of, and no room of the level but a camp holds more
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
@@ -717,7 +722,14 @@ Feature: Dungeons and sites
       to 28 rooms, 231 of 241 of them gone along on the way in. 28 Dec: the way of drawing is built and proved on the
       three floors below the makers' works (OR-10951: a ring and a gauntlet, data/generation/deep/shapes.json; 72 dead
       ends where the ten deeps had 104, the way home 215 rooms where it was 241, 187 of them gone along already); left
-      are the makers' own levels, the first level last, and the hub with keys
+      are the makers' own levels, the first level last, and the hub with keys. 24 Dec: every level has its purpose, its
+      landmark and its gate on its own record (MeantLevel; OR-11171), and its partings say which way goes deeper
+      (OR-11172), which the makers' levels drawn as cells will need: the landmark's room is one the level always has, so
+      a cell is anchored there; the gate is the first way down only, so a second way down wants its own; a hidden vent
+      counts as a parting, though the company does not see it yet; what a room is for has no part in what is drawn for it
+      (DeepPacing deals its guides out in the order of the rooms), so a hoard was given its worth by an exchange
+      (OR-11173) and a cell should say what each of its rooms holds; and a page shows two sentences of a room's scene
+      with what is told on arriving, so a cell's rooms are written to two
     How: Orsino's gauntlet tables read first; Deem's own language changed only where a table cannot say it (a strategy
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World

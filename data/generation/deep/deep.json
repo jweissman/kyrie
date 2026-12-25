@@ -388,6 +388,7 @@
       ]
     },
     "stores": {
+      "hoard": true,
       "names": [
         "the stores"
       ],
@@ -468,6 +469,7 @@
       ]
     },
     "strongroom": {
+      "hoard": true,
       "names": [
         "the paymaster's strongroom"
       ],

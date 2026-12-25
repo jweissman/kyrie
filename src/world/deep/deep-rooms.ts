@@ -10,6 +10,7 @@ import type { DeepPurpose } from './deep-purposes';
 import { Counted } from '../../counted';
 import { KyrTemplates } from '../kyr-template';
 import { Stones } from './stones';
+import { DeepPlacement } from './deep-placement';
 
 interface Riddle { question: string; answer: string; kind: string }
 
@@ -44,7 +45,7 @@ export class DeepRooms {
         name: this.q(this.called(kind, at.purpose)), kind })),
       ...(c.treasure?.stones ?? []).flatMap((g, n) => this.section('stone', { room: r.id, n: String(n), kind: g.kind,
         name: this.q(g.name), type: g.type, worth: String(g.worth), text: this.q(g.text) })),
-      ...c.treasure?.coin && ['treasure', 'elite', 'special', 'mob'].includes(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
+      ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) ? this.coins(r.id, c.treasure.coin) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
       ...c.special ? this.left(r.id) : []];
   }
