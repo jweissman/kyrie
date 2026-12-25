@@ -88,7 +88,7 @@
   // his door or a kill come upon a fact for it; the bargain his debt to the company (dominion's owes), settled by
   // whichever ending comes. Six private flags had stood for these (the corpus thread,
   // doc/design/worked-example-2026-12-10-fading-hero.md (archived: docs-prune-2026-12-28)); what is left is his own telling (owned).
-  Relation {t}_th_owned(group).
+  Relation {t}_th_owned(group). Relation {t}_th_declined(group).
   Entity {t}_th_hero: claim "Garrick Thorne kills wolves".
   Entity {t}_th_legend: fact "Garrick Thorne killed the Blackwater wolf. He is the hero of {town}, and its children play at being him.".
   Entity {t}_th_shakes: fact "Garrick Thorne's sword hand shakes. He cannot fight any more, and hides it.".
@@ -124,9 +124,21 @@
   }
   Topic {t}_th_confide with {t}_th_garrick "Ask Garrick Thorne about his hand" when knows(actor, {t}_th_shakes) and not knows(actor, {t}_th_wolves_known) once {
     Says "'A wolf, in a hollow past the edge of the woods,' says Garrick Thorne, low. 'Kill it for me, and let me carry the pelt home. Twelve coin, and not a word to the children.'".
-    On discuss {
-      Assert inDebtTo({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 12. Assert knows(actor, {t}_th_wolves_known).
-    }
+    On discuss { Assert knows(actor, {t}_th_wolves_known). }
+  }
+  // His offer is taken or refused in the company's own words, and may be taken later (OR-11570: hearing it had bound
+  // the company to it).
+  Topic {t}_th_take with {t}_th_garrick "Say you will kill it for him" answering {t}_th_confide when true {
+    Says "'Good,' says Garrick Thorne, and lets out his breath. 'I will be here.'".
+    On discuss { Assert inDebtTo({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 12. }
+  }
+  Topic {t}_th_leave with {t}_th_garrick "Say it is not for you" answering {t}_th_confide when true {
+    Says "'No. Well,' says Garrick Thorne, and looks at his hand. 'Not a word to the children, all the same.'".
+    On discuss { Assert {t}_th_declined(actor). }
+  }
+  Topic {t}_th_after with {t}_th_garrick "Tell Garrick Thorne you will kill the wolf" when {t}_th_declined(actor) and able({t}_th_wolves) {
+    Says "'You will?' says Garrick Thorne. 'Twelve coin, and the pelt to me. I will be here.'".
+    On discuss { Retract {t}_th_declined(actor). Assert inDebtTo({t}_th_garrick, actor). Set owes({t}_th_garrick, actor) to 12. }
   }
   // The bargain kept among the aims (OR-10126: careful-reader-v3-3, P118-121: his offer had been the talk's words
   // alone, the job in no aim and no row to take it up).
@@ -286,7 +298,7 @@
     Resolve check(actor, brawn, dc_fair).
     On success { Retract state({t}_lg_trunk, strapped). Assert state({t}_lg_trunk, rifled). Increase quantity(actor, gold) by 9. Give lantern to actor. Assert knows(actor, {t}_lg_book). }
     Result "The lock tears out of the wood. Under a cloak lie a lantern and eighteen coins, nine of them the keeper's. At the bottom is a small book.".
-    Otherwise "The lid groans and holds.".
+    Otherwise "The lid groans and holds. It will not give today.".
   }
 //
 // ---- The stray goat (wild): Elspie's goat has gone out into the wild beside the town after a bell, and Elspie asks at

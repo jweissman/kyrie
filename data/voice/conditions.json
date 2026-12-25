@@ -62,7 +62,7 @@
    "ends": "The flames on {target} go out."
   },
   "frozen": {
-   "begins": "{target} is frozen stiff.",
+   "begins": "{target} is frozen stiff by the cold.",
    "ends": "{target} thaws."
   },
   "entangled": {

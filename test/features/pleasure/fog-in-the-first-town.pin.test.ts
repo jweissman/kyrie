@@ -143,6 +143,7 @@ describe('World › The fading folk hero', () => {
     expect(text(s)).toContain('His fingers shake so, he drinks with two.');
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
     expect(text(s)).toContain('Twelve coin, and not a word to the children.');
+    s = await RunnerFind.act(r, s, /^Say you will kill it for him/);
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('able', 'region__s1_th_wolves') }]));
     const before = coin();
     s = await RunnerFind.act(r, said(r), /^Give Garrick Thorne the pelt/);
@@ -163,6 +164,7 @@ describe('World › The fading folk hero', () => {
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Ask Finnan about Garrick Thorne/);
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
+    s = await RunnerFind.act(r, s, /^Say you will kill it for him/);
     s = await RunnerFind.act(r, s, /^To the landing/);
     c.commitWorld(c.world.apply([{ kind: 'retract', call: ModuleWriter.call('able', 'region__s1_th_wolves') }]));
     const before = coin();

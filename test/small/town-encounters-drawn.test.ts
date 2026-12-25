@@ -25,7 +25,8 @@ Company party "You" of 1 at town_green.
 Initially Set quantity(party, rations) to 0. Initially Set quantity(party, gold) to 0.`;
 const values = { t: 'town', s: 'town', innkeeper: 'Hob', town: 'Ashby', wild: 'the old woods' };
 const option = (name: string) => KyrTemplates.fill(template.sections.find(s => s.option === name)!.lines, values);
-const start = (name: string) => Tiny.start([town, ...option(name)].join('\n'), { seed: `drawn:${name}`, horizon: ['probing', 'inhabitants', 'belongings'] });
+const start = (name: string, more: string[] = []) => Tiny.start([town, ...option(name)].join('\n'), { seed: `drawn:${name}`,
+  horizon: ['probing', 'inhabitants', 'belongings', ...more] });
 const call = (rel: string, ...args: string[]) => ModuleWriter.call(rel, ...args);
 // What a player may do here, by its command's beginning (go(party,t__town_inn_door,…), t__town_gt_ask(…)).
 const act = async (t: Tiny, begins: string) => {
@@ -80,6 +81,29 @@ describe('the first town\'s encounters, drawn', () => {
     await act(t, 'talk_to(party,t__town_gt_nell');
     await act(t, 't__town_gt_thanks(');
     expect(t.world.number(call('quantity', 'party', 'rations'))).toBe(3);
+  }, 30000);
+  // His offer had bound the company as it was heard, with no word of theirs (OR-11570).
+  it('the fading hero: his offer is taken or refused by a word of the company\'s, and may be taken later', async () => {
+    const owed = (t: Tiny) => t.world.number(call('owes', 't__town_th_garrick', 'party'));
+    const said = (t: Tiny) => t.campaign.offered().map(o => o.name).filter(n => /^(?:Say|Tell Garrick)/.test(n));
+    const asked = async () => {
+      const t = await start('hero', ['belief', 'conflict']);
+      t.campaign.commitWorld(t.world.apply(['shakes', 'legend'].map(f => (
+        { kind: 'assert' as const, call: call('knows', 'party', `t__town_th_${f}`) }))));
+      await act(t, 'go(party,t__town_inn_door');
+      await act(t, 'talk_to(party,t__town_th_garrick');
+      await act(t, 't__town_th_confide(');
+      expect([owed(t), said(t)]).toEqual([0, ['Say you will kill it for him', 'Say it is not for you']]);
+      return t;
+    };
+    const t = await asked();
+    await act(t, 't__town_th_leave(');
+    expect([owed(t), said(t)]).toEqual([0, ['Tell Garrick Thorne you will kill the wolf']]);
+    await act(t, 't__town_th_after(');
+    expect([owed(t), said(t)]).toEqual([12, []]);
+    const now = await asked();
+    await act(now, 't__town_th_take(');
+    expect([owed(now), said(now)]).toEqual([12, []]);
   }, 30000);
   it('the stopped clock: heard across the green, its wheel worked out, and hung over the shrine\'s door', async () => {
     const t = await start('clock');
