@@ -31,7 +31,7 @@ export class SerialStageView {
         {page.rail.map(row => TitlePage.mark(app, row, () => ({ 'data-nav': true })))}</nav>} />;
   }
   private static Figure({ side, figure }: { side: Side; figure: Figure }) {
-    const [x, y] = figure.whole ?? [50, 0];
+    const [x, y] = figure.at;
     return <div key={figure.who} className={`serial-figure ${side}${figure.whole ? ' whole' : ''}${figure.silent ? ' silent' : ''}`}
       style={{ '--x': `${x}%`, '--y': `${y}%` } as CSSProperties}><img src={figure.src} alt="" decoding="async" /></div>;
   }

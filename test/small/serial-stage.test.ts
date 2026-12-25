@@ -29,6 +29,15 @@ describe('the serial on the set', () => {
       ['Dark.', 'the road', undefined, undefined], ['The end', undefined, undefined, undefined]]);
     expect(moments.every(m => m.painting === 'road')).toBe(true);
   });
+  it('keeps where each one\'s face is, cut out or not, and an old master\'s sitter only while they speak', () => {
+    const whole: Cue = { kind: 'line', speaker: 'B', text: 'No.', face: 'b.webp', at: [40, 20] };
+    const { moments } = SerialStage.of({ id: 'x', title: 'The cart', cues: [{ ...line('A', 'Help.'), at: [55, 12] }, whole,
+      { kind: 'narration', text: 'Rain.' }] });
+    expect(moments.slice(1, -1).map(m => [m.left, m.right])).toEqual([
+      [{ who: 'A', src: 'A.webp', at: [55, 12] }, undefined],
+      [{ who: 'A', src: 'A.webp', at: [55, 12], silent: true }, { who: 'B', src: 'b.webp', at: [40, 20], whole: true }],
+      [{ who: 'A', src: 'A.webp', at: [55, 12], silent: true }, undefined]]);
+  });
   it('is the title\'s own mark, and a page of marks while it plays and two rows at its end', () => {
     expect(OpeningPages.rail[0]).toBe(SerialPage.mark);
     const playing = SerialPage.of({ playing: true }), ended = SerialPage.of({ ended: true, from: 'play' });

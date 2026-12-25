@@ -31,11 +31,14 @@
   transform: translateX(-50%); text-align: center; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .8); }
 .serial-words.by-left { left: auto; right: max(6%, var(--safe-r)); width: min(640px, 46%); transform: none; text-align: left; }
 .serial-words.by-right { left: max(6%, var(--safe-l)); width: min(640px, 46%); transform: none; text-align: left; }
+/* The dark they stand on goes with them, so that they are read over a lit page or a window as over a wall. */
+.serial-words::before { content: ''; position: absolute; z-index: -1; inset: -44px -88px;
+  background: radial-gradient(closest-side, rgba(11, 12, 16, .74), rgba(11, 12, 16, .56) 58%, transparent); }
 .serial-words p { margin: 0; }
 .serial-words .who { margin-bottom: 12px; font: 500 13px/1 var(--do); letter-spacing: .2em; text-transform: uppercase;
   color: var(--dim); }
 .serial-words .said { font: 400 clamp(20px, 2.1vw, 30px)/1.42 var(--told); color: var(--ivory); }
-.serial-words.heard-aside .said { font-size: 19px; font-style: italic; color: var(--dim); }
+.serial-words.heard-aside .said { font-size: clamp(19px, 1.8vw, 25px); font-style: italic; }
 .serial-where { position: absolute; z-index: 1; top: max(5%, var(--safe-t)); left: max(5%, var(--safe-l)); margin: 0;
   font: 500 13px/1.6 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 10px #000; }
 .serial-card { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 18px; padding: 0 24px;

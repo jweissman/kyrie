@@ -16,9 +16,9 @@ class Keys {
   static rule(selector: string): string {
     return [...ColourCensus.rules(Keys.css)].find(r => r.selector === selector)?.body ?? '';
   }
-  // A screen with all there is to say of its keys: rows to move among, pages, a way back.
+  // A screen with all there is to say of its keys: rows to move among, pages, a way back, a diamond.
   static parts(): ZxParts {
-    return { kind: 'scene', id: 's', lines: [], back: () => undefined,
+    return { kind: 'scene', id: 's', lines: [], back: () => undefined, diamond: { words: [] },
       rows: Array.from({ length: 9 }, (_, i) => ({ id: `r${i}`, label: `Row ${i + 1}`, go: () => undefined })) };
   }
   static chars(cells: number): number { return cells * 2 - 2; }
@@ -28,6 +28,8 @@ describe('Interface › The Spectrum\'s keys said whole', () => {
   it('says each key and what it does as one, narrower than the fight\'s actions, and wraps between them', () => {
     const items = ZxScreen.foot(Keys.parts(), 3), desk = ZxGrids.of(1280, 800, 1);
     expect(items).toEqual(['Q A move', 'ENTER take', 'O P page', 'ESC back', 'D why', 'M sound']);
+    // D asks what the diamond holds: a page without one (the serial's) offers no such key (OR-11199).
+    expect(ZxScreen.foot({ ...Keys.parts(), diamond: undefined, rows: [] }, 1)).toEqual(['ESC back', 'M sound']);
     const narrowest = Math.min(Keys.chars(ZxGrids.field(desk).actions.width),
       Keys.chars(ZxGrids.place(desk, true, 10).width));
     expect(Math.max(...items.map(k => k.length))).toBeLessThanOrEqual(narrowest);
