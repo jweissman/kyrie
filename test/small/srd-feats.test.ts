@@ -8,6 +8,7 @@ import { Checks } from '../../src/rules/checks';
 import { Traits } from '../../src/ports/traits';
 import { PerkText } from '../../src/presentation/perk-text';
 import { SrdFeatManifest } from '../../scripts/srd-feat-manifest';
+import { Fighting } from '../../src/rules/fighting';
 import type { Creature } from '../../src/creature';
 
 // The SRD's feats as perks (OR-7738, DR-087; data/rules/perks.mercy, data/sources/srd35/feat-concordance.json): each
@@ -56,10 +57,30 @@ describe('the SRD\'s feats, taken as perks', () => {
     expect(adds('criticalRangeIncrease', axe, 'focus_axe', 'improved_critical_axe')).toBe(1);
     expect(adds('criticalRangeIncrease', { ...axe, wields: 'longsword' }, 'focus_axe', 'improved_critical_axe')).toBe(0);
   });
+  it('Blind-Fight throws once more for a melee blow lost to concealment, and never for one that is shot', () => {
+    const hidden = { ...Effects.combatant(CombatProjection.fighter(catalog, made('foe', axe), 'goblins')) };
+    hidden.modifiers = { ...hidden.modifiers, concealment: 50 };
+    const struck = (m: Made, feats: string[], thrown: number[]) => {
+      const blind = Effects.combatant(CombatProjection.fighter(catalog, made('subject', m, feats), 'fighters'));
+      return Fighting.attack({ ...blind, modifiers: { ...blind.modifiers, toHit: 40 } }, hidden, () => 10,
+        () => thrown.shift()!).success;
+    };
+    expect([struck(axe, [], [30, 90]), struck(axe, ['blind_fight'], [30, 90]), struck(axe, ['blind_fight'], [30, 40]),
+      struck(bow, ['blind_fight'], [30, 90])]).toEqual([false, true, false, false]);
+  });
+  it('Diehard is four on the save against death, and Spell Penetration two and two on the throw against resistance', () => {
+    const saves = (feats: string[]) => fights(made('subject', axe, feats)).saves?.death ?? 0;
+    expect(saves(['diehard']) - saves([])).toBe(4);
+    const mage: Made = { classId: 'mage' };
+    expect([[], ['spell_penetration'], ['spell_penetration', 'greater_spell_penetration']]
+      .map(feats => fights(made('subject', mage, feats)).spellPenetration ?? 0)).toEqual([0, 2, 4]);
+  });
   it('a feat of two skills raises both checks by two', () => {
     const plain = made('plain', axe), deft = made('deft', axe, ['nimble_fingers']);
     expect(['trapwork', 'lockwork'].map(skill => Checks.bonus(catalog, deft, skill).racial
       - Checks.bonus(catalog, plain, skill).racial)).toEqual([2, 2]);
+    expect(Checks.bonus(catalog, made('plain', axe, ['skill_focus_lockwork']), 'lockwork').racial
+      - Checks.bonus(catalog, plain, 'lockwork').racial).toBe(3);
   });
   it('is offered on its prerequisite: a level, a calling, an ability score and the feat it stands on', () => {
     const able = { strength: 10, dexterity: 13, intelligence: 13 };
@@ -77,6 +98,9 @@ describe('the SRD\'s feats, taken as perks', () => {
     expect([open('improved_critical_axe', axe, ['focus_axe']), open('improved_critical_axe', { ...axe, level: 8 },
       ['focus_axe'])]).toEqual([false, true]);
     expect(offered(axe, ['focus_axe'])).toContain('specialization_axe');
+    const thief: Made = { classId: 'thief' };
+    expect([open('skill_focus_stealth', thief), open('skill_focus_stealth', axe), open('skill_focus_astronomy', thief)])
+      .toEqual([true, false, false]);
   });
   it('is said as what it does', () => {
     const said = (id: string) => `${Traits.of(id)!.description} ${PerkText.changes(Traits.of(id)!)}`;
@@ -85,8 +109,8 @@ describe('the SRD\'s feats, taken as perks', () => {
     expect(said('sidestep')).toContain('+1 to armour class');
   });
   it('every counterpart the concordance names is a perk or a trait the rules hold', () => {
-    const named = Object.values(SrdFeatManifest.map).flat().map(m => m.id.replace('?w', 'axe'));
+    const named = Object.values(SrdFeatManifest.map).flat().map(m => m.id.replace('?w', 'axe').replace('?s', 'lockwork'));
     expect(named.filter(id => !Traits.of(id))).toEqual([]);
-    expect(named.length).toBeGreaterThanOrEqual(24);
+    expect(named.length).toBeGreaterThanOrEqual(30);
   });
 });

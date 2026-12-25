@@ -3,6 +3,7 @@ import perksText from '../../data/rules/perks.mercy' with { type: 'text' };
 import perksRead from './perks.read.generated.json';
 import arms from '../../data/catalog/items/arms.json';
 import armour from '../../data/catalog/items/armour.json';
+import skills from '../../data/catalog/skills.json';
 import type { Perk, Trait } from '../rules/catalog-schema';
 import { PerkNames } from './perk-names';
 
@@ -12,27 +13,30 @@ export type Tone = 'gold' | 'blue' | 'red' | 'green' | 'violet';
 // touches: its Atlas colour is never written, only inferred here from what its effects touch, and the perk map
 // (scripts/perk-map.ts) counts every element of the game a perk's effects read or write.
 export class PerkForms {
-  // The catalog domains a perk may be written `for each` of: every kind of weapon, and every type of armour a person
-  // wears (an inherent hide is a body's, not worn).
+  // The catalog domains a perk may be written `for each` of: every kind of weapon, every type of armour a person
+  // wears (an inherent hide is a body's, not worn), and every skill.
   static readonly domains: Readonly<Record<string, readonly string[]>> = {
     weaponkind: [...new Set(Object.values(arms.items as Record<string, { weapon?: { kind?: string } }>)
       .flatMap(i => i.weapon?.kind ? [i.weapon.kind] : []))].sort(),
     armourtype: [...new Set(Object.values(armour.items as Record<string, { armor?: { type?: string } }>)
-      .flatMap(i => i.armor?.type && i.armor.type !== 'inherent' ? [i.armor.type] : []))].sort() };
+      .flatMap(i => i.armor?.type && i.armor.type !== 'inherent' ? [i.armor.type] : []))].sort(),
+    // Every skill a check is made on, by the quality it rests on (a means, a light carried, rests on none).
+    skill: Object.entries(skills.skills as Record<string, { rests?: string }>).filter(([, s]) => s.rests)
+      .map(([id]) => id).sort() };
   // The Atlas family each thing a perk may touch belongs to (the owner, 26 November: gold wisdom and insight, blue
   // perception and lore, red tactics, green trade and talk, violet mathematics). A rule of the game's, not a perk's:
   // a perk's colour is the family its effects touch most, the first touched on a tie; of a trade-off, what it gains
   // (what it lowers is its price, not its colour).
   static readonly families: Readonly<Record<Tone, readonly string[]>> = {
     gold: ['insight', 'rites', 'wisdom', 'will', 'charm', 'fear'],
-    blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search', 'insanity'],
+    blue: ['lore', 'astronomy', 'wayfinding', 'woodcraft', 'reading_the_dead', 'search', 'insanity', 'penetration'],
     red: ['initiative', 'hits', 'guard', 'strength', 'constitution', 'dexterity', 'fortitude', 'reflex', 'brawn',
-      'climbing', 'tumbling', 'intimidation', 'stealth', 'digging', 'poison'],
+      'climbing', 'tumbling', 'intimidation', 'stealth', 'digging', 'poison', 'death'],
     green: ['persuasion', 'deception', 'performance', 'charisma'],
     violet: ['mathematics', 'lockwork', 'trapwork', 'mending', 'intelligence'] };
   // The verbs that touch a fight whatever they name (a kind of weapon, a type of armour), and what each counts as.
   static readonly fought: Readonly<Partial<Record<PerkEffect['verb'], string>>> = {
-    hits: 'hits', harm: 'hits', threat: 'hits', guard: 'guard', armour: 'guard' };
+    hits: 'hits', harm: 'hits', threat: 'hits', unseen: 'hits', guard: 'guard', armour: 'guard' };
   private static expanded?: PerkDeclaration[];
   // The perks as read, expanded over the catalog. What Mercy reads of the text is kept as its reading
   // (perks.read.generated.json, written by `bun scripts/perk-map.ts --write` and held to the text by
@@ -76,6 +80,8 @@ export class PerkForms {
       if (e.verb === 'prove') { t.automaticChecks = [...t.automaticChecks ?? [], e.target!]; }
       if (e.verb === 'grant') { t.grants = { abilities: [...t.grants?.abilities ?? [], e.target!] }; }
       if (e.verb === 'reroll') { m.rerollNaturalOnes = true; }
+      if (e.verb === 'unseen') { m.rerollConcealment = true; }
+      if (e.verb === 'penetration') { m.spellPenetration = (m.spellPenetration ?? 0) + n; }
       if (e.verb === 'initiative') { m.initiative = (m.initiative ?? 0) + n; }
       if (e.verb === 'armour') { m.ac = (m.ac ?? 0) - n; }
       if (e.verb === 'checks') { (t.checks ??= {})[e.target!] = (t.checks[e.target!] ?? 0) + n; }

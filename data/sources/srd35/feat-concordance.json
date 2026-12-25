@@ -7,14 +7,26 @@
   "athletic": [
    {"source":"mercy","id":"athletic","fidelity":"adapted","note":"Climbing alone: there is no skill of swimming."}
   ],
+  "blind-fight": [
+   {"source":"mercy","id":"blind_fight","fidelity":"adapted","note":"The throw for a blow lost to concealment is made again; the SRD's unseen attackers and its half speed in the dark have no rule here."}
+  ],
   "cleave": [
    {"source":"mercy","id":"cleaving","fidelity":"adapted","note":"Grants the Cleave technique, used as an act; Power Attack is not asked."}
+  ],
+  "diehard": [
+   {"source":"mercy","id":"diehard","fidelity":"adapted","note":"Four on the company's save against death, where the SRD's makes one stable; Endurance is not written, and not asked."}
   ],
   "dodge": [
    {"source":"mercy","id":"sidestep","fidelity":"adapted","note":"Against every foe, where the SRD's is against one named each turn."}
   ],
+  "great-cleave": [
+   {"source":"mercy","id":"cleaving","fidelity":"adapted","note":"Cleave here carries a felling blow on through every foe it fells, so the two are one."}
+  ],
   "great-fortitude": [
    {"source":"mercy","id":"great_fortitude","fidelity":"adapted"}
+  ],
+  "greater-spell-penetration": [
+   {"source":"mercy","id":"greater_spell_penetration","fidelity":"faithful"}
   ],
   "greater-weapon-focus": [
    {"source":"mercy","id":"greater_focus_?w","fidelity":"adapted"}
@@ -54,6 +66,12 @@
   ],
   "self-sufficient": [
    {"source":"mercy","id":"self_sufficient","fidelity":"faithful"}
+  ],
+  "skill-focus": [
+   {"source":"mercy","id":"skill_focus_?s","fidelity":"faithful","note":"Offered for a skill one has."}
+  ],
+  "spell-penetration": [
+   {"source":"mercy","id":"spell_penetration","fidelity":"faithful","note":"Offered to those who cast."}
   ],
   "stealthy": [
    {"source":"mercy","id":"soft_footed","fidelity":"faithful","note":"Hide and Move Silently are one skill here."}

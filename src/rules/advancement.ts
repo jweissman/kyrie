@@ -180,8 +180,9 @@ export class Advancement {
     return [...traits.map(t => t.id), ...others].slice(0, this.perksAtOnce);
   }
   // A perk offered on more than a level and a quality: a conjunction (a calling, a profession, a country, a perk held).
+  // A skill known is theirs as a quality is, and makes none.
   private static particular(t: Trait): boolean {
-    return (t.perk!.offered as PerkCondition[]).some(c => c.kind !== 'level' && c.kind !== 'quality');
+    return (t.perk!.offered as PerkCondition[]).some(c => !['level', 'quality', 'knowing'].includes(c.kind));
   }
   // Keyed by the person, who is their persona and not their id alone (every life's first is party_1, and each had been
   // offered the same two at its second level).
@@ -201,6 +202,7 @@ export class Advancement {
       return c.values.includes(creature.professionId ?? '') || c.values.includes(creature.backgroundId ?? '');
     }
     if (c.kind === 'terrain') { return c.values.includes(creature.terrain ?? ''); }
+    if (c.kind === 'knowing') { return PartyCapabilities.knows(c.values[0]!, creature); }
     return (creature.traits ?? []).includes(c.values[0]!);
   }
   private static compared(c: PerkCondition, v: number): boolean { return c.compare === '<=' ? v <= c.n! : v >= c.n!; }

@@ -369,15 +369,25 @@ Feature: Perks that make possible what was impossible
       that is shot. They open at the second level (the general ones), the fourth (Weapon Specialization, Whirlwind
       Attack), the eighth (Improved Critical) and the twelfth (Greater Weapon Specialization)
 
+  Scenario: Blind-Fight, Diehard, Spell Penetration and Skill Focus do in play what the SRD says of them
+    Spec: test/small/srd-feats.test.ts
+    In: the SRD's feats, taken as perks
+    Test: Blind-Fight throws once more for a melee blow lost to concealment, and never for one that is shot
+    Sources: DR-414. The second slice of OR-7738: thirty of the SRD's 110 feats have a counterpart. Blind-Fight is a
+      rule of the fight's concealment throw (Fighting.attack), Spell Penetration of the throw against spell
+      resistance (SpellResistance), Diehard four on the company's save against death; Skill Focus is written for each
+      skill a check rests on and offered to one who knows it (a perk's condition `knowing`); Great Cleave is met by
+      Cleave, which carries on through every foe it fells
+
   @OR-7738 @P2 @requirement
   Scenario: Perks and feats migrated, with SRD closure or its blockers named
     Wanted: "Where are the perks?" A whole set of perks and feats modelled and migrated, closing an SRD migration around
       them or naming its blockers | the owner, 5 December
-    Status: open (25 Dec, content-flow-1225): 24 of the SRD's 110 feats have a counterpart, 86 none
-      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 86 wait on, by family, each to be checked as
-      its slice is taken: a rule the fight can be given (Power Attack, Combat Expertise, Great Cleave, Rapid Shot,
-      Manyshot, Blind-Fight, Diehard, Endurance, Combat Casting, the turning feats, Augment Summoning, Spell Focus
-      and Penetration, Skill Focus, the skill feats whose skills the catalog lacks); a cost by spell level at
+    Status: open (25 Dec, content-flow-1225): 30 of the SRD's 110 feats have a counterpart, 80 none
+      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 80 wait on, by family, each to be checked as
+      its slice is taken: a rule the fight can be given (Power Attack, Combat Expertise, Rapid Shot and Manyshot, which
+      want a technique that asks for a shot weapon, Endurance, Combat Casting, the turning feats, Augment Summoning,
+      Spell Focus by school, the skill feats whose skills the catalog lacks); a cost by spell level at
       casting (the nine metamagic feats); a caster making a magic thing (the eight item creation feats); a mount in
       a fight (five); a second weapon in the other hand (four); distance and a blow given for leaving it (Mobility,
       Spring Attack, Shot on the Run, Far Shot, Precise Shot, Combat Reflexes); a manoeuvre as an act (bull rush,

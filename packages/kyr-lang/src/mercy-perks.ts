@@ -11,12 +11,12 @@ export type PerkKind = 'boost' | 'trade-off' | 'rule' | 'grant' | 'lens';
 // A tier is a budget, not a strength (the perk design, perkdesign-1201 §1): a major and above has a glyph.
 export type PerkTier = 'micro' | 'minor' | 'major' | 'legendary' | 'legend';
 export type PerkVerb = 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks'
-  | 'saves' | 'quality' | 'harm' | 'threat' | 'armour';
+  | 'saves' | 'quality' | 'harm' | 'threat' | 'armour' | 'unseen' | 'penetration';
 // One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour, an
 // ability granted), and by how much, signed (Lower is negative). A natural 1 thrown again touches nothing named.
 export interface PerkEffect { verb: PerkVerb; target?: string; by?: number }
 export interface PerkCondition {
-  kind: 'level' | 'calling' | 'profession' | 'terrain' | 'holding' | 'quality';
+  kind: 'level' | 'calling' | 'profession' | 'terrain' | 'holding' | 'knowing' | 'quality';
   values: string[]; compare?: '>=' | '<='; n?: number;
 }
 export interface PerkDeclaration {
@@ -97,16 +97,16 @@ export class MercyPerks {
     if (kind === 'quality') {
       return { kind, values: [parts[0]!.sourceString], compare: parts[1]!.sourceString as '>=', n: Number(parts[2]!.sourceString) };
     }
-    if (kind === 'holding') { return { kind, values: [parts[1]!.sourceString] }; }
+    if (kind === 'holding' || kind === 'knowing') { return { kind, values: [parts[1]!.sourceString] }; }
     return { kind, values: parts[1]!.asIteration().children.map(x => x.sourceString) };
   }
   private static effect(this: void, node: Node): PerkEffect {
     const alt = node.children[0]!, verb = alt.ctorName.replace('PerkEffect_', '') as PerkVerb, parts = alt.children;
-    if (verb === 'reroll') { return { verb }; }
+    if (verb === 'reroll' || verb === 'unseen') { return { verb }; }
     if (verb === 'teach' || verb === 'prove' || verb === 'grant') { return { verb, target: parts[1]!.sourceString }; }
     const sign = parts[0]!.sourceString === 'Lower' ? -1 : 1;
     const by = sign * Number(parts.find(p => p.ctorName === 'integer')!.sourceString);
-    if (verb === 'initiative' || verb === 'search' || verb === 'armour') { return { verb, by }; }
+    if (['initiative', 'search', 'armour', 'penetration'].includes(verb)) { return { verb, by }; }
     const target = parts.find((p, i) => i > 0 && p.ctorName === 'term')!.sourceString;
     return { verb, target, by };
   }

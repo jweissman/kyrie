@@ -285,6 +285,8 @@ export class MechanicsText {
     if (m.allRolls) { out.push(`${signed(m.allRolls)} to every roll`); }
     if (m.saveVersusAll) { out.push(`${signed(m.saveVersusAll)} to every save`); }
     if (m.rerollNaturalOnes) { out.push('throws a natural 1 again'); }
+    if (m.rerollConcealment) { out.push('throws again for a blow lost to concealment in a melee'); }
+    if (m.spellPenetration) { out.push(`+${m.spellPenetration} against spell resistance`); }
     if (m.xpMultiplier && m.xpMultiplier !== 1) {
       out.push(`learns ${Math.round(Math.abs(m.xpMultiplier - 1) * 100)}% ${m.xpMultiplier > 1 ? 'faster' : 'slower'}`);
     }

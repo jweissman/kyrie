@@ -89,6 +89,12 @@ export class Fighting {
       + (block && defender.fixedToHit !== undefined ? 1 : 0);
   }
   // A hit at one concealed is thrown for again (percent: d100), and misses at or under the concealment's chance.
+  // The concealment's throw. One who fights blind (the SRD's Blind-Fight) and loses a blow in a melee to it throws once
+  // more, and that throw stands.
+  private static unseen(attacker: Combatant, hidden: number, percent: () => number): number {
+    const thrown = percent();
+    return thrown <= hidden && attacker.modifiers.rerollConcealment && !attacker.weapon.missile ? percent() : thrown;
+  }
   static attack(attacker: Combatant, defender: Combatant, roll: () => number, percent?: () => number): AttackRoll {
     const toHit = this.toHit(attacker);
     const armorClass = this.armorClass(defender);
@@ -101,7 +107,7 @@ export class Fighting {
     const result: AttackRoll = { die, need, toHit, armorClass, success, critical };
     const hidden = this.concealment(attacker, defender);
     if (success && hidden > 0 && percent) {
-      const thrown = percent();
+      const thrown = this.unseen(attacker, hidden, percent);
       const visibleConcealment = attacker.modifiers.ignoreConcealment ? 0 : defender.modifiers.concealment ?? 0;
       const rangedWard = attacker.weapon.missile && (defender.modifiers.rangedConcealment ?? 0) > visibleConcealment;
       result.concealment = { die: thrown, chance: hidden, missed: thrown <= hidden,

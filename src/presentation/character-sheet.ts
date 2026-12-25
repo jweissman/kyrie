@@ -326,6 +326,8 @@ export class CharacterSheets {
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       // A luck with the dice: a halfling's, or a perk's (OR-11094).
       ...m.rerollNaturalOnes ? [{ label: 'Rolls again', value: 'a 1' }] : [],
+      ...m.rerollConcealment ? [{ label: 'Fighting blind', value: 'a blow lost to concealment is thrown again' }] : [],
+      ...m.spellPenetration ? [{ label: 'Against spell resistance', value: `${this.signed(m.spellPenetration)} on the throw` }] : [],
       ...m.criticalRangeIncrease ? [{ label: 'A telling blow', value: `on ${20 - m.criticalRangeIncrease} or more` }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }

@@ -205,7 +205,7 @@ Perk guard_?a "?a guard" minor boost for each armourtype ?a offered when level >
 // The SRD's feats (data/sources/srd35/feats.json, each with its counterpart in feat-concordance.json; OR-7738,
 // DR-087; DR-414), taken as every perk is, a level's choice. A feat is offered on its prerequisite: a base attack
 // bonus read as a level, a feat it stands on as a perk held, an ability score as it is. One that names two skills
-// raises those the catalog has. The fighter's are a warrior's.
+// raises those the catalog has. The fighter's are a warrior's. Skill Focus is offered for a skill one has.
 Perk improved_initiative "Improved Initiative" minor boost offered when level >= 2
   says "First to move: +4 initiative." { Raise initiative by 4. }
 Perk sidestep "Dodge" minor boost offered when level >= 2 and dexterity >= 13
@@ -230,6 +230,17 @@ Perk improved_critical_?w "?w improved critical" minor boost for each weaponkind
 Perk greater_specialization_?w "?w greater specialization" minor boost for each weaponkind ?w
   offered when level >= 12 and calling warrior and holding greater_focus_?w and holding specialization_?w
   says "The ?w mastered: every ?w blow does 2 more harm again." { Raise harm with ?w by 2. }
+Perk blind_fight "Blind-Fight" minor rule offered when level >= 2
+  says "Fights what it cannot see: a blow lost to concealment in a melee is thrown for once more." { Reroll concealment. }
+Perk diehard "Diehard" minor boost offered when level >= 2
+  says "Hard to kill: +4 to the save against death." { Raise death saves by 4. }
+Perk spell_penetration "Spell Penetration" minor boost offered when level >= 2 and calling mage or cleric or mystic
+  says "Spells that get through: +2 on the throw against spell resistance." { Raise spell penetration by 2. }
+Perk greater_spell_penetration "Greater Spell Penetration" minor boost
+  offered when level >= 2 and holding spell_penetration
+  says "Few resist such casting: +2 more against spell resistance." { Raise spell penetration by 2. }
+Perk skill_focus_?s "?s focus" micro boost for each skill ?s offered when level >= 2 and knowing ?s
+  says "Long practice at ?s: +3 to its checks." { Raise ?s checks by 3. }
 Perk negotiator "Negotiator" micro boost offered when level >= 2
   says "Hears what the other side wants: +2 to persuade them and +2 to read them." {
   Raise persuasion checks by 2. Raise insight checks by 2.

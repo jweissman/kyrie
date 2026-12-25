@@ -105,6 +105,7 @@ Mercy <: Kyr {
                 | "profession" NonemptyListOf<ident, kwOr> -- profession
                 | "terrain" NonemptyListOf<ident, kwOr> -- terrain
                 | "holding" perkPrerequisite -- holding
+                | "knowing" perkPrerequisite -- knowing
                 | ident PerkCompare integer -- quality
   perkPrerequisite = (identPart | "?")+
   PerkCompare = ">=" | "<="
@@ -113,6 +114,7 @@ Mercy <: Kyr {
              | "Prove" term "checks" "." -- prove
              | "Grant" term "." -- grant
              | "Reroll" "ones" "." -- reroll
+             | "Reroll" "concealment" "." -- unseen
              | PerkDirection "initiative" "by" integer "." -- initiative
              | PerkDirection "search" "by" integer "." -- search
              | PerkDirection "hits" "with" term "by" integer "." -- hits
@@ -120,6 +122,7 @@ Mercy <: Kyr {
              | PerkDirection "harm" "with" term "by" integer "." -- harm
              | PerkDirection "threat" "with" term "by" integer "." -- threat
              | PerkDirection "armour" "class" "by" integer "." -- armour
+             | PerkDirection "spell" "penetration" "by" integer "." -- penetration
              | PerkDirection term "checks" "by" integer "." -- checks
              | PerkDirection term "saves" "by" integer "." -- saves
              | PerkDirection term "by" integer "." -- quality

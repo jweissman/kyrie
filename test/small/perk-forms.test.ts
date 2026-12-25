@@ -48,6 +48,8 @@ const reading = (e: PerkEffect, c: Creature): number => {
     case 'guard': return -Fighting.armorClass(Effects.combatant({ ...f, equipment: { ...f.equipment,
       armor: { type: e.target! } } }));
     case 'armour': return -Fighting.armorClass(Effects.combatant(f));
+    case 'unseen': return Effects.modifiers(f).rerollConcealment ? 1 : 0;
+    case 'penetration': return Effects.modifiers(f).spellPenetration ?? 0;
   }
 };
 
