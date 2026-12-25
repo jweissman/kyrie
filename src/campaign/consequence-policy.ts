@@ -91,6 +91,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // The ways a thing can be tried (passages.kyr, written by figments.kyr and probing.kyr, OR-9563): what it answers
   // to, suits and can be probed by, the rules' reckoning of the acts offered on it, as capable and swappable are.
   'answers', 'suits', 'probeable',
+  // A house cold to what a company is, until it is brought round (roles.kyr, OR-11386): its refusal and its mending are
+  // told in words. And what a calling has noticed wrong in a house (OR-11385), told by the act it offers.
+  'soured', 'turnedAway', 'eyeOpen', 'eyeUsed',
   // Word put about of a thing done, and who tells it in words of their own (discovery.kyr's noised, ownWords): nobody
   // has heard it yet, and it is told a day after, in words, by whoever has.
   'noised', 'ownWords'] as const;

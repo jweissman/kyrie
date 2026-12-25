@@ -27,6 +27,9 @@ describe('the corn-store\'s rats, by ratsbane', () => {
     await RunnerFind.act(r, r.said(), /^Collect a creel of eels/);
     await GeneratedWorld.travel(journey.session, 's4_green');
     await RunnerFind.act(r, r.said(), /^Sell Nest the creel of eels/);
+    // Gek took a mage's coin in the spring that was a leaf by noon, and sells a mage nothing until told what is in the
+    // jar marked for salts (OR-11385, OR-11386).
+    await RunnerFind.act(r, r.said(), /^Say what is in the jar to Gek/);
     await RunnerFind.act(r, r.said(), /^Buy a twist of ratsbane/);
     await GeneratedWorld.travel(journey.session, 's4_u_cellar');
     expect(text(await RunnerFind.act(r, r.said(), /^Lay ratsbane at the rats' hole/))).toContain('By morning');

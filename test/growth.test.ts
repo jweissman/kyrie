@@ -26,6 +26,8 @@ describe('a level gained', () => {
     } finally { lease.release(); }
     // A night under a roof: the level comes, and with it a development.
     await GeneratedWorld.travel(s, 's1_taproom');
+    // Its keeper has had soldiers at harvest, and is paid for the door they broke before one has a bed (OR-11386).
+    await take(/^pay_last\(/);
     await take(/^take_lodging\(/);
     expect(c.readout.creatures.find(x => x.id === c.state.partyIds[0])!.base.level).toBe(2);
     // Out to Neblawigil, a torch lit, the seal-stone rolled aside, and in as far as the way that wants climbing.

@@ -86,8 +86,9 @@ describe('Character › The commoner lives in the engine', () => {
       await AsMeant.ask(r, line.replace('party_1__torch', 'party_1__candle'));
     }
     let s = r.said('look');
+    // Holgar gives no credit, and sells a commoner nothing until he has carried water for him (25 December, OR-11386).
     for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house", '^Holgar: the rats in the corn-store',
-      '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
+      '^Carry water for Holgar', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
       const way = await TalkWay.find(r, s, x => new RegExp(step, 'i').test(x.label));
       s = way.said;
       const said = await AsMeant.ask(r, JSON.stringify({ act: way.o?.id ?? RunnerFight.through }));
