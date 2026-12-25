@@ -78,7 +78,7 @@ Module lull_city_specs "The Lull" {
     Play sixnight_arrive, sixnight_hob, sixnight_awake, sixnight_gap.
     Expect knows(party, beam_names).
     Expect told "There is no Tobias Lindsell".
-    Expect restingBefore(party).
+    Expect tolerates(hands, party).
     Expect at(party, sx_spring).
     Expect sixnightLived(party).
     Expect watch(clock) < 420.

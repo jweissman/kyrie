@@ -11,7 +11,7 @@ import { CompanySenses } from './company-senses';
 import { PlayerView } from './player-view';
 import { CharacterSheets } from './character-sheet';
 import { AimLeading } from './aim-lead';
-import { SiteOutsides } from './site-outsides';
+import { KnownWays } from './known-ways'; import { SiteOutsides } from './site-outsides';
 import { PlayerRevision } from './player-revision';
 import { Processes } from '../process';
 
@@ -86,8 +86,8 @@ export class Outmatched {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
-    if (!site || AimLeading.goneInto(campaign, site) || !SiteOutsides.joins(campaign.world, byId)
-      .some(([room, out]) => out === here && SiteOutsides.siteOf(byId, room) === site)) { return undefined; }
+    if (!site || AimLeading.goneInto(campaign, site) || !KnownWays.graph(campaign).get(here)
+      ?.some(w => SiteOutsides.siteOf(byId, w.to) === site)) { return undefined; }
     const help = this.helper(campaign);
     return help?.at === here ? { ...help, before: true } : undefined;
   }
