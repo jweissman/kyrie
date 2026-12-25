@@ -78,4 +78,22 @@ describe('Interface › The way out of play', () => {
     expect(ZxKeys.key('Escape', now(() => { backed = true; }), set)).toBe(true);
     expect(backed).toBe(true);
   });
+  it('leaves the keys to an entry of the encyclopedia open over the Spectrum, which Escape puts away', () => {
+    let backed = 0, open = true;
+    const now: ZxNow = { parts: { kind: 'scene', id: 's', lines: [], rows: [], back: () => { backed++; } }, rows: [],
+      lit: 0, pages: 1, page: 0 };
+    const keys = new ZxKeys({ current: now }, { light: () => undefined, arm: () => undefined, say: () => undefined,
+      turn: () => undefined, take: () => undefined });
+    const was = globalThis.document, escape = { key: 'Escape', target: null, preventDefault: () => undefined,
+      stopImmediatePropagation: () => undefined } as unknown as KeyboardEvent;
+    globalThis.document = { documentElement: { dataset: {} }, querySelector: (q: string) => open && q === '.enc-overlay'
+      ? {} : null } as unknown as Document;
+    try {
+      keys.handleEvent(escape);
+      expect(backed).toBe(0);
+      open = false;
+      keys.handleEvent(escape);
+      expect(backed).toBe(1);
+    } finally { globalThis.document = was; }
+  });
 });

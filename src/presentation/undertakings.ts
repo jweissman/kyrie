@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Screen } from './screen-types';
 import { type Entity, type Objective, type Operator, EntityIndex, Spatial, ObservationText, Chapters }
   from 'kyr-lang';
-import { AimAdvances } from './aim-advances';
+import { AimAdvances } from './aim-advances'; import { AimNamed } from './aim-named';
 import { Stakes } from './stakes';
 import { FictionalTime } from '../time';
 import { AimWords } from './aim-words'; import { SiteOutsides } from './site-outsides';
@@ -101,6 +101,7 @@ export class Undertakings {
   }
     static shown(campaign: CampaignView, held: { id: string; text: string }[], here: string) {
     const followed = this.followed(campaign)?.id, chosen = this.chosen(campaign);
+    const world = campaign.world;
     const defs = new Map((campaign.module.objectives ?? []).map(o => [o.id, o]));
     const at = { followed, troubles: Processes.troubles(campaign, here, Stories.at(campaign, here)) };
     // The aim followed first, the company's own errand, then the stories' aims, then the rest (see Stories): the
@@ -114,16 +115,17 @@ export class Undertakings {
         ...o.id === followed && chosen ? { chosen: true as const } : {},
         ...def && Stakes.own(def) ? { own: true as const } : {}, ...near && near !== 'known' ? { near } : {},
         ...def ? { places: this.places(campaign, def) } : {}, ...def && this.who(campaign, def).length
-          ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def) }));
+          ? { who: this.who(campaign, def) } : {}, ...this.parts(campaign, def, world),
+        ...def && o.id === followed ? this.named(campaign, def, { text: o.text, here, world }) : {} }));
     const folded = this.folded(campaign, ordered), leads = this.leads(campaign);
     return { objectives: folded.map(o => o.text), ...folded.length ? { aims: folded } : {},
       ...leads.length ? { leads } : {} };
   }
   // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468).
-  private static parts(campaign: CampaignView, def: Objective | undefined) {
+  private static parts(campaign: CampaignView, def: Objective | undefined, world: CampaignView['world']) {
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const parts = def ? Processes.of(campaign, def).parts.map(({ id, done }) =>
-      ({ text: ObservationText.render(byId.get(id)?.name ?? id, campaign.world), done })) : [];
+      ({ text: ObservationText.render(byId.get(id)?.name ?? id, world), done })) : [];
     return parts.length ? { parts } : {};
   }
   // The leads spent: stale, nothing left to ask of them (every job on the notice paid).
@@ -253,6 +255,23 @@ export class Undertakings {
     const placed = new Set(AimWords.strangers(w, o));
     return Processes.of(campaign, o).participants.filter(id => byId.get(id)?.type === 'group' && id !== campaign.playerActor
       && !!w.one('pronouns', id) && !placed.has(id)).map(id => ObservationText.label(w, id));
+  }
+  // The aim's words linked at whom and where it names (AimNamed): besides what they refer to, what the aim is about,
+  // the town the company is in, and the towns of the country made for the life, whose own aims are written with their
+  // names set in them ("the fen north-west of Valerun").
+  private static named(campaign: CampaignView, o: Objective,
+    { text, here, world }: { text: string; here: string; world: CampaignView['world'] }) {
+    const index = EntityIndex.of(campaign.module.entities), places = this.places(campaign, o);
+    const around = [here, ...places].flatMap(id => Spatial.ancestry(index.byId, id))
+      .flatMap(e => e.space?.kind === 'settlement' ? [e] : this.country(e) ? index.within(e.id) : [])
+      .filter(e => e.space?.kind === 'settlement').map(e => e.id);
+    return AimNamed.of(world, o, { text: FictionalTime.prose(text), self: campaign.playerActor,
+      about: [...places, ...Processes.of(campaign, o).about, ...around],
+      told: FictionalTime.prose.bind(FictionalTime) }) ?? {};
+  }
+  // Whether a place is the country made for the life, and no adventure's.
+  private static country(e: Entity): boolean {
+    return e.space?.kind === 'region' && InstalledBy.of(e) === InstalledBy.country;
   }
   private static site(byId: Map<string, Entity>, id: string): string | undefined {
     return Spatial.ancestry(byId, id).find(e => e.space?.kind === 'site')?.id;

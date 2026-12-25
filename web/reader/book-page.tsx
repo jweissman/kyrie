@@ -27,11 +27,13 @@ export type BookGo = (row: PageRow) => () => void;
 // it does in play. No row draws a glyph in its label (OR-8547), and the game's name is not said over every page
 // (OR-8549): the book's running head says whose book it is. Escape takes the row the engine names its way back.
 export class BookPage {
-  static View({ app, at: asked, go, within }: { app: ReaderApp; at?: string; go?: BookGo; within?: string }) {
+  // known: a page of what the company knows itself (KnownEntry), drawn as the books' own are.
+  static View({ app, at: asked, go, within, known }: { app: ReaderApp; at?: string; go?: BookGo; within?: string;
+    known?: EnginePage }) {
     useEffect(() => { BookContent.load(app); });
     const at = asked ?? app.state.book ?? BookPages.shelf, take = go ?? PageActs.take.bind(PageActs, app);
-    const page = BookPages.page(at, { ...BookContent.sources(app), ...within ? { within } : {} }, app.state.options,
-      BooksSeasoned.read()), leaf = page.leaf;
+    const page = known ?? BookPages.page(at, { ...BookContent.sources(app), ...within ? { within } : {} },
+      app.state.options, BooksSeasoned.read()), leaf = page.leaf;
     const cards = page.hints.present === 'cards' ? page.rows.filter(r => r.group && !BookFeats.heads.has(r.group)) : [];
     const rows = page.rows.filter(r => !cards.includes(r));
     const theme = page.hints.theme === 'books' || page.hints.theme === 'folio' ? page.hints.theme : undefined;

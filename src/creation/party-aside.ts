@@ -37,10 +37,12 @@ export interface AsideMember {
 export interface AsideFollower { id: string; name: string; said: string; likeness?: LikenessFrame }
 // A thing the company goes by: what it is, how much, and a word beside it. pressing: it wants seeing to.
 export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value: string; note?: string; pressing?: true }
-// The aim followed, in its own words, or that none is. opens: what opens the page the aims are kept on, on which a
-// client marks what is unread: the notes, once the company has a journal; until then the character's sheet, which has
-// them (SheetMenu.character).
-export interface AsideAim { label: string; text: string; opens?: Choice }
+// The aim followed, in its own words, or that none is. linked: the same words with whom and where they name linked,
+// each to its page of the encyclopedia (AimNamed, KnownEntry), for a client that draws links. opens: what opens the
+// page the aims are kept on, by its own words beside the label, never the aim's (OR-11378), on which a client marks
+// what is unread: the journal, once the company has one; until then the character's sheet, which has them
+// (SheetMenu.character).
+export interface AsideAim { label: string; text: string; linked?: string; opens?: Choice }
 // The hex they are in: drawn, as the world map near (HexView); its name; all of it in a line, for a client that prints
 // or cannot draw it, and for a reader of the page; and what opens the map of the land, once they have it.
 export interface AsideHex { drawn: HexDrawn; name: string; said: string; opens?: Choice }
@@ -82,9 +84,10 @@ export class PartyAside {
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {
     const aim = AimSaid.roomy(screen), who = screen.party[0], notes = Surfaces.has(screen, 'the_journal');
     // No page is read in the pitch dark (OR-2321).
-    const opens = shut || screen.dark || !who ? {} : { opens: { id: 'aside:aim', label: notes ? 'Your notes' : 'Your aims',
+    const opens = shut || screen.dark || !who ? {} : { opens: { id: 'aside:aim', label: notes ? 'View in journal' : 'See your aims',
       tone: 'company', command: notes ? 'view:journal' : `view:company:${who.id}` } as const };
-    return aim ? { label: aim.parts ? `Your aim, ${aim.parts}` : 'Your aim', text: aim.text, ...opens }
+    return aim ? { label: aim.parts ? `Your aim, ${aim.parts}` : 'Your aim', text: aim.text,
+      ...'opens' in opens && aim.linked ? { linked: aim.linked } : {}, ...opens }
       : 'opens' in opens ? { label: 'Your aim', text: 'None followed', ...opens } : undefined;
   }
   // The hour as the clock has it, and what of the day it is: "Day 2, 8:40 a.m." and "Morning, fair, 24 Wolfmoon".

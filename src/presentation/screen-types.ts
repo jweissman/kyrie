@@ -334,10 +334,13 @@ export interface Screen {
   // story: the adventure it is part of (see Stories); none, one of the miscellaneous aims beside the stories.
   // near: a trouble's that somebody has just told of, here at their door or in the town the company is in (Troubles).
   // parts: what it is made of, each done or not (see ProcessView.parts).
+  // linked, names: of the aim followed, its words with whom and where they name linked, and who and where those are, by
+  // the names the company has for them (AimNamed, OR-11378).
   aims?: { id: string; text: string; followed?: true; follow?: string; chosen?: true; own?: true;
     near?: 'here' | 'told'; places?: string[];
     who?: string[]; story?: { id: string; title: string };
-    about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[] }[];
+    about?: string[]; folds?: string[]; parts?: { text: string; done: boolean }[];
+    linked?: string; names?: Named[] }[];
   // The leads, apart from the aims (US-07): what the company knows of work to be had and who to ask of it (a notice, a
   // cold chimney), not held until the one named is asked (see Undertakings.leads).
   leads?: { id: string; text: string; ask: string[] }[];

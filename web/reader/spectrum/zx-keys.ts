@@ -26,6 +26,8 @@ export class ZxKeys {
   stop() { window.removeEventListener('keydown', this, true); }
   handleEvent(e: KeyboardEvent) {
     if (e.metaKey || e.ctrlKey || e.altKey) { return; }
+    // An entry of the encyclopedia over the screen has them all (EncyclopediaOverlay).
+    if (document.querySelector('.enc-overlay')) { return; }
     // The party's aside over the screen has the keys (ReaderKeys), and its own rows and the mark their own Enter.
     if (document.documentElement.dataset.aside === 'over'
       || ((e.key === 'Enter' || e.key === ' ') && (e.target as HTMLElement | null)?.closest?.('.aside, .zx-game'))) { return; }

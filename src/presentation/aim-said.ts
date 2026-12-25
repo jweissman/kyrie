@@ -1,4 +1,5 @@
 import type { Screen } from './screen-types';
+import { Typography } from './typography';
 
 // The aim as a client says it at rest, one rule for the page and the terminal: the aim followed, said as followed;
 // with none followed, the company's own errand (or the first aim held), offered to follow by its title, and never
@@ -25,15 +26,20 @@ export class AimSaid {
     return `${this.short(followed.text)}${parts.length > 1 ? ` · ${done} of ${parts.length} done` : ''}`;
   }
   // The aim followed where there is room for its words (the party's aside, DR-382): its first sentences, as many as
-  // room holds, and how far along it is, where its parts are counted.
-  static roomy(screen: Screen, room = 130): { text: string; parts?: string } | undefined {
+  // room holds, the same with whom and where they name linked (linked: AimNamed), and how far along it is, where its
+  // parts are counted.
+  static roomy(screen: Screen, room = 130): { text: string; linked?: string; parts?: string } | undefined {
     const followed = screen.aims?.find(a => a.followed);
     if (!followed) { return undefined; }
-    const parts = followed.parts ?? [], [first = '', ...rest] = followed.text.split(/(?<=[.!?])\s+/);
-    let text = first;
-    for (const s of rest) { if (`${text} ${s}`.length > room) { break; } text = `${text} ${s}`; }
-    return { text, ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
+    const parts = followed.parts ?? [], [first = '', ...rest] = this.sentences(followed.text);
+    let text = first, n = 1;
+    for (const s of rest) { if (`${text} ${s}`.length > room) { break; } text = `${text} ${s}`; n++; }
+    const linked = followed.linked && this.sentences(followed.linked).slice(0, n).join(' ');
+    const same = !!linked && linked !== text && Typography.plain(linked) === Typography.plain(text);
+    return { text, ...same ? { linked } : {},
+      ...parts.length > 1 ? { parts: `${parts.filter(p => p.done).length} of ${parts.length} done` } : {} };
   }
+  private static sentences(text: string): string[] { return text.split(/(?<=[.!?])\s+/); }
   // An aim by its first clause, as a title: what the aim is, before what it says of it.
   static title(aim: string): string {
     return /^[^,;:.!?]+/.exec(aim)?.[0]?.trim() ?? aim;

@@ -126,15 +126,19 @@
 .aside-facts dd span { color: var(--dim); }
 .aside-facts dd span::before { content: ', '; }
 .aside-facts .pressing :is(dd, dd span) { color: #fff; font-weight: 600; }
-.aside :is(.aside-aim, .aside-aim.act-glyph) { all: unset; box-sizing: border-box; display: grid; gap: 4px; width: 100%;
-  font: var(--type-note); cursor: default; -webkit-tap-highlight-color: transparent; }
-.aside button.aside-aim { cursor: pointer; }
+.aside-aim { display: grid; gap: 4px; font: var(--type-note); }
+.aside-aim :is(p) { margin: 0; }
+.aside-aim-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .aside-aim-of { color: var(--dim); }
 /* Opened at it, from the words that told of it (OR-11131): its label as bright as its words, still. */
 .aside-aim.lit .aside-aim-of { color: inherit; }
+/* The aim's words are plain, and only whom and where they name are ruled under, each a link (OR-11378). */
 .aside-aim-text { font: var(--t-tell); }
-.aside :is(button.aside-aim:is(:hover, :focus-visible), .aside-aim.lit) .aside-aim-text { text-decoration: underline;
-  text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.aside-aim-text a.wikilink { text-underline-offset: 3px; }
+/* The way to the page the aims are kept on, in its own words. */
+.aside :is(.aside-aim-open, .aside-aim-open.act-glyph) { all: unset; box-sizing: border-box; flex: none; padding: 2px 0;
+  font: var(--type-note); color: var(--dim); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.aside .aside-aim-open:is(:hover, :focus-visible) { color: var(--ivory); }
 /* Something new written there, by the label of what opens it. */
 .aside-aim .unread { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%;
   vertical-align: 1px; background: var(--ivory); }
@@ -163,7 +167,7 @@
   --dim: #9A9A9A; --edge: #9A9A9A; --raised: #000000; background: #000000; border-left-width: 2px;
   font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
 :root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
-:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text,
+:root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text, .aside-aim-open,
   .aside-hex-name, .aside-map-of, .row-label) {
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
 /* Room for the hex's name and a few of its places before their words come, so that what is under them seldom moves. */

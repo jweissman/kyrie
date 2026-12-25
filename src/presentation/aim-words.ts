@@ -11,16 +11,20 @@ import { CompanySenses } from './company-senses';
 // of the company's own for them ("an old man by the stove"), or found where the aim says (Ask Beak about the rats in
 // the corn-store at Karir), is said by their name as before.
 export class AimWords {
-  static render(world: World, o: Objective): string {
+  // named: what whoever and wherever it names by reference is written as, given who and the name the company has for
+  // them (AimNamed: a link); as that name where it is not said.
+  static render(world: World, o: Objective, named?: (id: string, label: string) => string): string {
     let text = o.text;
     for (const id of this.strangers(world, o)) {
       const at = text.indexOf(`{${id}}`), after = text.slice(at + id.length + 2);
       // Said between commas where the sentence goes on after them, in a word, a number or another of its places ("You
       // owe {creditor} {owed(loan)} coin" had run on with no comma), and not where it ends with them.
       const shut = /^\s+[\p{L}\p{N}'‘{]/u.test(after) ? ',' : '';
-      text = `${text.slice(0, at)}${this.introduced(world, id, o.text)}${shut}${after}`;
+      const said = this.introduced(world, id, o.text), name = named ? said.split(', ')[0]! : '';
+      text = `${text.slice(0, at)}${named ? named(id, name) : ''}${said.slice(name.length)}${shut}${after}`;
     }
-    return ObservationText.render(text, world);
+    return ObservationText.render(named ? text.replace(/\{([A-Za-z][^\s(),{}|]*)\}/g,
+      (_whole, id: string) => named(id, ObservationText.label(world, id))) : text, world);
   }
   // Those the aim names whom it should say who they are: someone (said with a he, a she or a they), never spoken
   // with, called by their own name, and in a town or a site the aim does not name; never where the name is a
