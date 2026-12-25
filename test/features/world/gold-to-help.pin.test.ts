@@ -187,9 +187,10 @@ describe('World › One thread of gold to the help', () => {
       'go(region__s1_ud_adit_adit__s1_ud_adit_crossing,region__s1_ud_adit_crossing)']));
     // To the shaft bottom, whose one way on to the job is the hall the haulers hold (more than the two can take;
     // OR-11175): said there, before the hall is gone into, and led home for more hands (OR-11106). (Until 25 December
-    // nobody stood in that hall; then the gold led in to them, and they warned the two off.)
+    // nobody stood in that hall; then the gold led in to them, and they warned the two off.) Whoever waits at the stair,
+    // met on the way in, is said and led to, no more the town at large (OR-11544).
     expect(f.screen.place.id).toBe('region__s1_ud_haulage_shaft_bottom');
-    expect(waits()).toMatch(/ lies past more than the company can take as it stands: .* Look for either at \w+\.$/);
+    expect(waits()).toMatch(/ lies past more than the company can take as it stands: .*, at the stair under the fallen stones, is looking for work\.$/);
   }, 120000);
 });
 
