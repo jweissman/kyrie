@@ -24,6 +24,7 @@ import { AtlasOrigins } from './origin-atlas';
 import { RegionKey } from './region-key';
 import { DebtShapes } from './debt-shapes';
 import { OriginOpenings, type OriginOpening } from './origin-opening';
+import { OpeningAfter } from './opening-after';
 import { StockOpenings, type StockOpening } from './stock-openings';
 import { ReferenceSettlement } from './reference-settlement';
 import { ReferenceOrigins } from './reference-origins';
@@ -93,7 +94,7 @@ export class Origins {
   }
   // The reasons for coming as the page is told them while the world is made, where a new life there begins first in a
   // stock opening (opening: StockOpenings.chosen's): none tells its opening then, since that opening is not the life's
-  // first page (the stock opening's after-template tells the origin once the life has come up) and the country painted
+  // first page (the life is told its reason once it has come out: OpeningAfter) and the country painted
   // behind its words is not where the life is. A forest had risen behind "Inside your shirt is the map you won off a
   // drover", and then the oubliette under the mill came up in the dark (the owner's play, 8 December, OR-8021).
   // In their place, the stock opening's own first lines, where it tells some (StockOpenings.told, OR-8078): the wait
@@ -141,9 +142,9 @@ export class Origins {
       roster: '', own: member.name, as }).you ?? member.name };
   }
   // The origin's module, written against this world, for the campaign to install after the region.
-  // opening: a stock opening the life begins in first, whose after-template says what the origin tells in place of its
-  // first watches' lines (see StockOpenings). life: the protagonist as made, whose meeting on the way in is its own
-  // (see meeting).
+  // opening: a stock opening the life begins in first; once out of it, the life is told its reason in place of the
+  // origin's first watch's lines (see StockOpenings). life: the protagonist as made, whose meeting on the way in is
+  // its own (see meeting).
   static write(o: Loaded, at: { region: Region; placements: Placement[]; protagonist: string; root: string;
     files: Record<string, string>; opening?: StockOpening; life?: CreatureGenerationContext })
     : { request: BundleRequest; start: Start; coin: number } | undefined {
@@ -154,8 +155,11 @@ export class Origins {
       this.meeting(at.region, o.manifest.id, at.life)));
     if (prologue) { bound.imports.inn = prologue.inn; }
     const mapped = this.mapped(bound, at.region);
+    const opened = at.opening && OpeningAfter.has(at.opening.after, o.manifest.id)
+      ? { after: at.opening.after, ...StockOpenings.outside(at.opening, at.region, bound.start) } : undefined;
+    Object.assign(bound.imports, opened?.imports);
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
-    const written = ModuleSource.written(() => this.declared(o, values, at.opening, { bound, prologue, mapped }));
+    const written = ModuleSource.written(() => this.declared(o, values, { bound, prologue, mapped, opened }));
     const { text, source } = ModuleSource.parted('origin.kyr', written);
     at.files[`${dir}/origin.kyr`] = text.join('\n');
     if (source.declared.length) { at.files[`${dir}/origin.kyr.ir.json`] = JSON.stringify(source); }
@@ -174,14 +178,14 @@ export class Origins {
   // (KyrTemplates.declared), its head and its closing brace their text; the prologue, an opening's after-words and the
   // map held before that brace. A word that is its line's whole (`{incident}`, `{out}`: lines of Kyr) is put in
   // first, as its lines.
-  private static declared(o: Loaded, values: Record<string, string>, opening: StockOpening | undefined,
-    at: { bound: Bound; prologue?: { lines: string[] }; mapped: string[] }): string[] {
+  // opened: the opening the life begins in, where its reason is told once it has come out (OpeningAfter).
+  private static declared(o: Loaded, values: Record<string, string>, at: { bound: Bound; prologue?: { lines: string[] };
+    mapped: string[]; opened: { after: string; rooms: string[] } | undefined }): string[] {
     const filled = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, this.fill(v, values, 1)]));
-    let text = o.source.replace(/^\{(\w+)\}$/gm, (whole, key: string) => filled[key] ?? whole);
-    const more = opening ? StockOpenings.after(opening, o.manifest.id, values) : [];
-    // A life begun elsewhere first knows nothing yet of what its origin begins knowing: it learns it as it is told
-    // (an opening's after-template teaches it), not under the fallen roof of the opening.
-    if (more.length) { text = text.replace(/Initially Assert knows\(party, (?:\w+|\{\w+\})\)\.\s*/g, ''); }
+    const whole = o.source.replace(/^\{(\w+)\}$/gm, (word, key: string) => filled[key] ?? word);
+    const { text, lines: more } = at.opened
+      ? OpeningAfter.written(at.opened.after, { origin: o.manifest.id, rooms: at.opened.rooms, values: filled }, whole)
+      : { text: whole, lines: [] };
     const lines = text.replace(/\n?\}\s*$/, '').split('\n'), head = lines[0]!;
     // (A template's words are named in small letters alone: any other is put in here, as it is.)
     const body = lines.slice(1).map(l => l.replace(/\{(\w+)\}/g, (whole, key: string) =>
@@ -399,7 +403,8 @@ export class Origins {
     // of, and met on the green as a stranger with a name: OR-11198).
     const who = Object.entries(met.a.who ?? {});
     const whose = who.map(([id]) => this.incident('whose', { id })).join('');
-    return { values: { ...values, incident: this.incident('arrival', { said, whose }) },
+    // said: the same words, for a life that comes this way only after an opening (data/openings/after.kyrt).
+    return { values: { ...values, incident: this.incident('arrival', { said, whose }), said },
       start, imports: { approach, trouble: [this.fact(met.a.fact, met.p!), 'fact'],
         ...Object.fromEntries(who.map(([id, own]) => [id, [`${met.p!.instance}.${own}`, 'group'] as [string, string]])) } };
   }

@@ -2,7 +2,7 @@ import { DeclaredLines, SceneModules, SceneNames, type Operator } from 'kyr-lang
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { Company, Region } from './region-writer';
-import { KyrTemplates } from './kyr-template';
+import { OpeningAfter } from './opening-after';
 import { StrategicAtlas } from './strategic-atlas';
 import { RegionUndertown } from './region-undertown';
 import { RegionKey } from './region-key';
@@ -17,8 +17,7 @@ import library from '../../data/openings/library.json';
 // Its rooms are the region's, written as a town's way in is (RegionWriter, the company's start), so the life begins in
 // one of them; what happens there is a module of its own (data/openings/<id>/opening.kyr) bound to them; and its last
 // room's way leads to where the origin begins, which stays the start's place (the town the life belongs to). What the
-// origin told in its first watches it tells, once the life has come up, by the opening's after-template
-// (data/openings/<id>/after.kyrt, a section by the origin's id).
+// origin told in its first watch it tells once the life has come out of it (OpeningAfter, data/openings/after.kyrt).
 // binds: what else of the region its module is bound to, by the region's id ({s}: the town's, s1_shrine) and type: the
 // people and places a situation it stages is bound to (the undercroft's shrine, its keeper, the barrow it opens on).
 // A bind's module: what another installation exports, by its id and export (the ravine's arcology.landing), where the
@@ -33,7 +32,7 @@ import library from '../../data/openings/library.json';
 // (why_<origin>), else default (the oubliette's reasons, each a fact it reads: OR-8022).
 export interface OpeningManifest {
   // source: its Kyr, or its scene script and the Kyr kept beside it (OR-7825), read as one module.
-  id: string; title: string; source: string | string[]; after?: string; start: string;
+  id: string; title: string; source: string | string[]; start: string;
   // contested: its drama is the life's aim until it is left for the town (ContestedOpening).
   contested?: boolean;
   // holds: the room of its module the company's gear is taken to ({held} in its source: OpeningHeld).
@@ -60,7 +59,8 @@ export interface Opened {
   // The region's own it binds besides its rooms, for the region to export.
   bound?: string[];
 }
-export interface StockOpening { manifest: OpeningManifest; source: string; after?: string }
+// after: what each origin tells a life that has come out of it (OpeningAfter), the same for every opening.
+export interface StockOpening { manifest: OpeningManifest; source: string; after: string }
 type Start = NonNullable<Company['start']>;
 
 export class StockOpenings {
@@ -107,7 +107,7 @@ export class StockOpenings {
   static async load(base: BundleSource, id: string): Promise<StockOpening> {
     const { manifest, at } = await this.manifest(base, id);
     return { manifest, source: await this.source(base, manifest.source, at),
-      ...manifest.after ? { after: await base.read(base.resolve(manifest.after, at)) } : {} };
+      after: await base.read(base.resolve(OpeningAfter.file)) };
   }
   // The opening's manifest by its id, and where it was read.
   private static async manifest(base: BundleSource, id: string): Promise<{ manifest: OpeningManifest; at: string }> {
@@ -156,7 +156,7 @@ export class StockOpenings {
   static write(o: StockOpening, at: { region: Region; start: Start; root: string; files: Record<string, string>;
     placements?: Placement[]; held?: string[]; lying?: string; origin?: string })
     : { request: BundleRequest; start: Start } {
-    const s = at.start.approach?.settlement ?? /^(s\d+)_/.exec(at.start.place)?.[1] ?? at.region.settlements[0]!.id;
+    const s = this.settlement(at.region, at.start);
     const town = at.region.settlements.find(x => x.id === s)?.name ?? '', m = o.manifest, dir = `${at.root}/opening`;
     const names = m.rooms.map(r => r.id), binds = Object.entries(m.binds ?? {});
     const opening: Opened = { settlement: s, start: this.own(s, m, m.start), to: at.start.place,
@@ -194,6 +194,10 @@ export class StockOpenings {
       ?.bindings[within.place];
     return bound ? { within: within.part ? `${bound}_${within.part}` : bound } : {};
   }
+  // The town the life belongs to, whose rooms the opening's are.
+  private static settlement(region: Region, start: Start): string {
+    return start.approach?.settlement ?? /^(s\d+)_/.exec(start.place)?.[1] ?? region.settlements[0]!.id;
+  }
   private static town(text: string, town: string): string { return text.replace(/\{town\}/g, town); }
   // Why the life came, as the module names its reasons (why_<origin>): the origin's own, else the default.
   static reason(source: string, origin: string | undefined): string {
@@ -209,10 +213,12 @@ export class StockOpenings {
   }
   // A room's id in the region: the town's, the opening's and its own (s1_adit_fall).
   private static own(settlement: string, m: OpeningManifest, room: string): string { return `${settlement}_${m.id}_${room}`; }
-  // What the origin tells in place of its first watches' lines, once the life has come up out of the opening.
-  static after(o: StockOpening, origin: string, values: Record<string, string>): string[] {
-    const sections = o.after ? KyrTemplates.parse(o.after).sections.filter(x => x.group === origin) : [];
-    return KyrTemplates.fill(sections.flatMap(x => x.lines), values);
+  // The opening's rooms by their names in it, and each by its id in the region, for the origin's module, which tells
+  // its reason once the life stands outside them (OpeningAfter).
+  static outside(o: StockOpening, region: Region, start: Start):
+    { rooms: string[]; imports: Record<string, [string, string]> } {
+    const rooms = o.manifest.rooms.map(r => r.id), s = this.settlement(region, start);
+    return { rooms, imports: OpeningAfter.imports(rooms, r => this.own(s, o.manifest, r)) };
   }
   // Where the company is first: the opening's first room, where there is one; else where its origin begins.
   static place(start: Start): string { return start.opening?.start ?? start.place; }

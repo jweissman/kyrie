@@ -95,6 +95,10 @@ describe('the gold through the ravine', () => {
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed: 'iscoed', origin: 'drove', opening: 'ravine',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
     const steps: string[] = [];
+    // The dark comes first, and no aim is held in it: the life's own reason is told once it is out (OR-11204), so the
+    // torch is lit for the dark's sake (AimKindle), and the first aim is the ravine's, seen by its light.
+    expect(f.screen.aims ?? []).toEqual([]);
+    f = await Walked.fought(host, GoldFollower.rows(f).find(x => x.row.label === 'Light a torch')!.row.command!);
     for (let i = 0; i < 10 && f.screen.place.id !== 'region__s1_ravine_gallery'; i++) {
       const pick = GoldFollower.pick(f), next = f.leaf.glance?.continuance;
       if (!pick?.command) { break; }
