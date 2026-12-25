@@ -56,7 +56,7 @@ export class AimLed {
   }
   // As far along as a walk here goes, over ground walked before (AimStride).
   private static walk(c: AimCase, step: Candidate): Candidate | undefined {
-    return AimStride.of(c.screen, c.world.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
+    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave });
   }
   // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083).
   static grave(c: AimCase): Answer | undefined {
@@ -64,13 +64,13 @@ export class AimLed {
     return grave && AimAside.led(c.acts, AimAnswer.plain([Promotion.gild(grave)])[0]!);
   }
   static within(c: AimCase): Answer | undefined {
-    const into = c.world.within ? this.inward(c) : undefined;
+    const into = c.stand.within ? this.inward(c) : undefined;
     return into?.continuance.kind === 'gilded' ? into : undefined;
   }
   // Its way comes to a stop further on (AimStops): that said here as it was there, and what leads besides.
   static ended(c: AimCase): Said | undefined {
     const said = c.at.ended ?? c.stops.ended(c.acting(c.able));
-    return said ? AimAnswer.stands(AimInstead.besides(c.campaign, c.at), said) : undefined;
+    return said ? AimAnswer.stands(AimInstead.besides(c), said) : undefined;
   }
   // The step just tried here and not come off, where nothing led it again (a fresh try at the aim's step is led, and
   // gold: CompanyRecall.missed, OR-241): never said to be nothing that bears on the aim (cold play 5's 10, CL-33:
@@ -111,7 +111,7 @@ export class AimLed {
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
   private static inward(c: AimCase): Said {
-    const { unlit } = c, said = c.world.deeper, next = c.lead.next[0], to = new Map(c.exits);
+    const { unlit } = c, said = c.stand.deeper, next = c.lead.next[0], to = new Map(c.exits);
     const into = c.eligible.filter(x => !!x.exit && x.kind === 'way' && !to.get(x.exit)?.visited
       && x.whys.includes('deeper') && !c.dark(x) && !AimAnswer.risky(x))
       .sort((a, b) => Number(c.to(b) === next) - Number(c.to(a) === next));

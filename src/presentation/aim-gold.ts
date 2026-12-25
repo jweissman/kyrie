@@ -15,19 +15,19 @@ export class AimGold {
   // Where what the aim waits on lies here to be found or learned (AimLeading.lies), no way out is its step: in the
   // ossuary, the lettered flag's ring to be found there, the way on into the crypt had been gold, and in the crypt
   // nothing, and the way back (OR-168).
-  static here(c: AimCase): Answer | undefined { return c.gold && c.back && c.world.lies ? this.off(c) : undefined; }
+  static here(c: AimCase): Answer | undefined { return c.gold && c.back && c.stand.lies ? this.off(c) : undefined; }
   // Its next step across the hex, the map's, which no client draws without one (OR-7280): decided by the lead's step,
   // never by a row the aims pass by (the lead's ruling on OR-8741, 19 December). Nor is a way out toward it gold: the
   // page outside would deny it (OR-10378: out of every shop to the green, and there "you carry no map"). The map comes
   // with a level (Earned, DR-409), by no act here: what stands is said.
   static mapless(c: AimCase): Answer | undefined {
-    return c.going && c.world.across ? AimAnswer.stands(AimAnswer.ungilded(c.acts), AimAside.unmapped) : undefined;
+    return c.going && c.stand.across ? AimAnswer.stands(AimAnswer.ungilded(c.acts), AimAside.unmapped) : undefined;
   }
   // The gold as it stands, or the walk it begins (AimStride).
   static step(c: AimCase): Answer | undefined {
-    const { gold, screen, world } = c;
+    const { gold, screen, stand } = c;
     if (!gold || this.wrong(c)) { return undefined; }
-    const walk = AimStride.of(screen, world.ways, { step: gold, cands: c.eligible, grave: AimAnswer.grave });
+    const walk = AimStride.of(screen, stand.ways, { step: gold, cands: c.eligible, grave: AimAnswer.grave });
     return walk ? AimAnswer.gold(c.acts.filter(a => a !== gold), walk)
       : { acts: c.acts, continuance: { kind: 'step', witness: gold.choice } };
   }

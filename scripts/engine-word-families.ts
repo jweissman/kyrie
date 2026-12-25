@@ -62,7 +62,7 @@ export class EngineWordFamilies {
     ['src/presentation/affordances.ts', /startsWith\(`\$\{exit\}\/`\)/, 'row-ids'],
     ['src/presentation/affordances.ts', /'ward:'|'light:'|'mend:'/, 'requests'],
     ['src/presentation/affordances.ts', /startsWith\(`\$\{e\.id\}\/`\)/, 'row-ids'],
-    ['src/presentation/aim-continuity.ts', /travel:/, 'requests'],
+    ['src/presentation/aim-case.ts', /travel:/, 'requests'],
     ['src/presentation/aim-acting.ts', /travel:/, 'requests'],
     ['src/presentation/aim-demand.ts', /travel:/, 'requests'],
     // An aim's names linked in its words: whom it is about is given by reference, and its words say only where the name

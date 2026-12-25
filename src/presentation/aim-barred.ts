@@ -20,7 +20,7 @@ export class AimBarred {
   // well-chamber, its one way out past the lookouts, had been led nothing at all). The keeper at the step's own
   // place, the gold elsewhere, is said with what else shuts it (shut).
   static guard(c: AimCase): Answer | undefined {
-    const guard = c.world.guard, into = c.back?.destination.id === guard?.room;
+    const guard = c.stand.guard, into = c.back?.destination.id === guard?.room;
     return guard && (into || !guard.step) ? AimInstead.grown(c, this.kept(c, guard, into)) : undefined;
   }
   // The gold into the keeper taken off, else what leads besides the aim; said by the way into it where that is the
@@ -30,7 +30,7 @@ export class AimBarred {
     const out = WayPast.past(campaign, AimInstead.nearer(c.acts), c.cands);
     if (out) { return AimAside.led([], out); }
     const many = Guarded.many(campaign, guard.keeper), first = AimGrown.first(CompanyLodging.earned(campaign));
-    return AimAnswer.stands(gold && back ? this.without(c, gold, back.id) : AimInstead.besides(campaign, c.at),
+    return AimAnswer.stands(gold && back ? this.without(c, gold, back.id) : AimInstead.besides(c),
       back ? Guarded.said(back.way ?? back.name, guard.keeper, many, first)
         : Guarded.at(campaign, { room: guard.room, here: c.here }, guard.keeper), { need: true, stop: { held: true } });
   }
@@ -53,29 +53,29 @@ export class AimBarred {
   // leads, the three to be cut down there, the page had said that the gate-ward's door barred the way, offered no
   // word of the rail, and led down to the bank and up again, round).
   static shut(c: AimCase): Answer | undefined {
-    const shut = c.going || c.lead.source !== 'deeper' ? c.world.shut : undefined;
-    return shut ? AimInstead.said(c.campaign, c.at, shut) : undefined;
+    const shut = c.going || c.lead.source !== 'deeper' ? c.stand.shut : undefined;
+    return shut ? AimInstead.said(c, shut) : undefined;
   }
   // Nothing of the site the aim goes to left open to the company (AimLeading.rest): no way into it, nor further in, is
   // its step, and what else there is to do leads, or the way out toward the town (OR-2430).
   static spent(c: AimCase): Answer | undefined {
-    const spent = c.going ? c.world.spent : undefined;
-    return spent ? AimInstead.grown(c, AimInstead.said(c.campaign, c.at, spent)) : undefined;
+    const spent = c.going ? c.stand.spent : undefined;
+    return spent ? AimInstead.grown(c, AimInstead.said(c, spent)) : undefined;
   }
   // The aim's end across the hex held by what is beyond the company (AimAside.far): that said, and what is nearer
   // leads; with nothing nearer to lead, the aim's way after all, first and in no gold, the danger said (OR-10761).
   // Never a way to an adventure known by hearsay alone in its place (OR-10727): only its head is in the world until it
   // is come to, so that nothing can say whether what is there is beyond the company too.
   static far(c: AimCase): Answer | undefined {
-    const said = c.at.risked ? undefined : c.world.far;
+    const said = c.at.risked ? undefined : c.stand.far;
     return said ? AimInstead.grown(c, this.across(c, said)) : undefined;
   }
   private static across(c: AimCase, said: string): Said {
     const at = { ...c.at, risked: true as const,
       acts: c.acts.filter(a => !CompanySenses.heardOnly(c.campaign, HeldActs.to(a) ?? '')) };
-    if (AimInstead.nearer(at.acts).length) { return AimInstead.said(c.campaign, at, said); }
+    if (AimInstead.nearer(at.acts).length) { return AimInstead.said(c, said, at); }
     const { acts } = c.rest(at), gold = acts.find(a => a.continues);
-    if (!gold) { return AimInstead.said(c.campaign, { ...at, acts }, said); }
+    if (!gold) { return AimInstead.said(c, said, { ...at, acts }); }
     return { acts: AimAnswer.ungilded([gold, ...acts.filter(a => a !== gold)]),
       continuance: { kind: 'led', witness: gold.choice, said, need: true } };
   }

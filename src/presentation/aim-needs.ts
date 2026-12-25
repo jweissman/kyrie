@@ -36,7 +36,7 @@ export class AimNeeds {
   // Hurt, a rest or a bed before what is not yet seen (AimHurt); chosen: read again once the lead has chosen its step.
   static hurt(c: AimCase, acts = c.acts, chosen?: true): Answer | undefined {
     return AimHurt.rested(c.campaign.playerActor, c.screen,
-      { acts, cands: c.cands, world: c.world, ...chosen ? { chosen } : {} }, () => c.care().bed);
+      { acts, cands: c.cands, world: c.stand, ...chosen ? { chosen } : {} }, () => c.care().bed);
   }
   // A level earned, the night that takes it before the company sets out (AimGrown).
   static grown(c: AimCase): Answer | undefined {
@@ -49,7 +49,7 @@ export class AimNeeds {
   // play, 3 December: the gold had ended at the fallen stones, the way down to Alma at the stair drawn plain, and its
   // successor was nowhere; OR-7350).
   static help(c: AimCase): Answer | undefined {
-    const help = c.world.help;
+    const help = c.stand.help;
     if (!help) { return undefined; }
     const said = Outmatched.need(c.campaign, help), step = this.helper(c);
     if (step) { return AimAnswer.first(step, AimAnswer.plain(c.acts, step.choice), said); }
@@ -57,7 +57,7 @@ export class AimNeeds {
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
-    return { ...AimInstead.said(c.campaign, c.at, said),
+    return { ...AimInstead.said(c, said),
       ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
   }
   private static helper(c: AimCase): Promoted | undefined {
@@ -69,7 +69,7 @@ export class AimNeeds {
   // stays; with nothing but the bare ways on, the way toward the nearest town, where the notice or the next true lead
   // is (the coordinator's call on OR-411: not to and fro outside; see AimInstead.besides).
   static aside(c: AimCase): Answer | undefined {
-    return c.at.aside ? AimInstead.grown(c, AimInstead.said(c.campaign, c.at, c.at.aside)) : undefined;
+    return c.at.aside ? AimInstead.grown(c, AimInstead.said(c, c.at.aside)) : undefined;
   }
   // In the dark with nothing to see by and nothing to light, no way on into the dark is the aim's step: the way toward
   // the nearest light is (OR-590: on c3 the aim's gold had gone on from room to room under the town, the candle out).
@@ -80,7 +80,7 @@ export class AimNeeds {
     if (!way) { return undefined; }
     // As far as one walk goes, out of the site whole where the light is on the way out (AimStride).
     const on = c.screen.around?.find(d => d.out)?.stops ?? [];
-    const walk = AimStride.of(c.screen, c.world.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
+    const walk = AimStride.of(c.screen, c.stand.ways, { step: way, cands: c.cands, grave: AimAnswer.grave, on });
     return AimAnswer.gold(c.acts.filter(a => !a.continues), way, undefined, walk);
   }
   // A demand on the aim's way met first (AimDemand, OR-5903: the toll before the road on past it): met, it is the
@@ -95,7 +95,7 @@ export class AimNeeds {
     return met && 'said' in met ? AimAnswer.stands(AimAnswer.plain(c.acts, met.on), met.said) : undefined;
   }
   private static demand(c: AimCase): ReturnType<typeof AimDemand.of> {
-    return AimDemand.of(c.campaign, { acts: c.acts, cands: c.open, acting: c.bearing, held: c.world.demand });
+    return AimDemand.of(c.campaign, { acts: c.acts, cands: c.open, acting: c.bearing, held: c.stand.demand });
   }
   // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
   // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
