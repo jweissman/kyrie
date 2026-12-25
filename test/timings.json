@@ -2792,6 +2792,7 @@
     "test/small/author-reread.test.ts": 500,
     "test/small/trader-buys-its-trade.test.ts": 950,
     "test/small/ratchet-census.test.ts": 700,
-    "test/small/one-row-fight-trade.test.ts": 1800
+    "test/small/one-row-fight-trade.test.ts": 1800,
+    "test/small/transcript-waits.test.ts": 434
   }
 }
