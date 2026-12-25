@@ -54,8 +54,8 @@ unchanged: would a player willingly make a fifth expedition?
    OR-11182, DR-401). A fight from a deck is tried beside it (DR-402).
 2. The dungeon as a plan, its levels, their purposes, gates and dwellers, that the town reads before a line of it is
    written (OR-11186, OR-10896, DR-403).
-3. The old woods worth a walk (OR-11159), where led lives run out of anything to follow (OR-11106), and what is done to
-   a thing carried told on the one screen (OR-11185).
+3. Where led lives run out of anything to follow (OR-11106), and what is done to a thing carried told on the one screen
+   (OR-11185).
 4. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass
    (OR-9867).
 5. On the platform, the two readings that read nothing true mended (OR-8108, OR-11187), then one crossing settled by the

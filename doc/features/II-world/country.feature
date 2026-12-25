@@ -566,14 +566,3 @@ Feature: Countries and regions
     How: the chains and stories of data/generation/wild/chains.kyrt, filled by the bricks of OR-11104; ways of one
       choice joined
     When: M22-beta, World
-
-  @OR-11159 @P1 @defect
-  Scenario: The woods beside the first town are worth a walk
-    Wanted: "It just feels so wandery and like there's no POIs to interact with". Read on 24 December over eight worlds, the
-      old woods by the first town hold 73 to 76 places, 66 to 69 of them dead ends and nearly all hidden, with one or two
-      bands and two or three things to act on. Acceptance: over the same eight, every place the page leads into the woods
-      holds somebody, something to do or something to see that is told of later; a place with none of these is no place
-      but a stretch of the way; and no more than one in four is a dead end | the owner's play, 24 December
-      (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
-    Status: open (24 Dec)
-    When: M22-beta, World
