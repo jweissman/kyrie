@@ -178,9 +178,10 @@ export class LedAgain {
   }
   // A step from one place to another by a way of the place, not a journey (travel:): a journey's legs pass hours, and
   // what waits at its end may be open by then (Gatesend's merchant, met on a third walk from the march-stone of
-  // Brynach: test/porthalen-hall), so that it goes round as an act does.
+  // Brynach: test/porthalen-hall), so that it goes round as an act does. A way slipped along past whoever bars it is
+  // one (OR-11176: down a held stair and up it again, twice over).
   static step(campaign: CampaignView, event: CampaignEvent): boolean {
-    return (event.act?.declaration ?? campaign.operator(event.action)?.schema) === 'go';
+    return ['go', 'slip_past'].includes(event.act?.declaration ?? campaign.operator(event.action)?.schema ?? '');
   }
   // Whether a candidate has gone round here: what it is led for, or a talk, itself or all that it could be led for.
   private round(place: string, c: Candidate): boolean {

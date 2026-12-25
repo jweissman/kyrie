@@ -67,11 +67,12 @@ export class Parties {
   }
   // Orsino's budget was twice the room's challenge for a party of four; a company here is often one, a lone life and a
   // fellow or two, and the budget is that share of it (company, 4 if unsaid).
+  static budget(challenge: number, company = 4): number { return 2 * challenge * company / 4; }
   // without: the kinds a place has already, whatever breed (Parties.kind). fair: none beyond the budget, and
   // none that lies in wait or falls on whoever comes in. living: the eligible kinds, where its caller has them.
   static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
     without?: string[]; fair?: boolean; living?: Living }): Party | undefined {
-    const budget = 2 * at.challenge * (at.company ?? 4) / 4, draw = at.draw;
+    const budget = this.budget(at.challenge, at.company), draw = at.draw;
     const kinds = (at.living ?? this.eligible(at.habitats)).filter(([species]) =>
       !at.without?.includes(this.kind({ species })) && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
     const within = kinds.filter(([id]) => Challenge.of(id) <= budget);
@@ -80,10 +81,16 @@ export class Parties {
       return { members: [this.member(draw.weighted(beyond), 1, 1)], overwhelming: true };
     }
     if (!within.length) { return undefined; }
-    // The first of a kind of which five can come to half of it, each as its share allows, where there is one: three
-    // bats had led a level's worst.
+    // One of a kind of which five can come to half of it, each as its share allows, leads: a smaller one drawn (three
+    // bats had been a level's worst) comes beside such a one, or gives way to it.
     const worth = within.filter(([id]) => Challenge.of(id, Math.max(1, Math.ceil(budget / 5))) * 5 >= budget / 2);
-    const first = draw.weighted(worth.length ? worth : within);
+    const leads = worth.filter(([id]) => Challenge.of(id) <= budget * 2 / 3), small = draw.weighted(within);
+    const led = worth.length > 0 && worth.every(([id]) => id !== small);
+    if (led && leads.length && Challenge.of(small) <= budget / 3) {
+      return { members: [this.group(draw.weighted(leads), budget * 2 / 3, at),
+        this.group(small, budget / 3, { ...at, most: 3 })] };
+    }
+    const first = led ? draw.weighted(worth) : small;
     const others = within.filter(([id]) => id !== first && Challenge.of(id) <= budget / 3);
     // A second kind only beside a first that fits its two thirds (a glass golem takes the whole of a small budget).
     if (others.length && Challenge.of(first) <= budget * 2 / 3 && draw.chance(this.beside)) {

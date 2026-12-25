@@ -459,7 +459,9 @@ export class Affordances {
     // The way to whoever would go along, where the aim's fight is beyond the company alone (OR-64).
     if (!tried && r.help && (r.help.at === dest || screen.region?.within[r.help.at] === dest)) { whys.push('help'); }
     const slip = tried && !c.disabled && r.schema.get(c.command ?? '') === 'slip_past' ? r.args.get(c.command!)?.[3] : undefined;
-    if (slip) { whys.unshift('danger'); }
+    // Urgent on the way to somewhere not yet been; never back past them by a way already slipped (OR-11176: at the foot
+    // of a held stair the page had led a thief up past its holder, and down again).
+    if (slip && !exit.visited) { whys.unshift('danger'); }
     // A way into the next hex is set out on from the map, as a journey there (see HexBoundary): led with, it is that
     // journey, never the way's own command, which the campaign refuses (the travel-contract review, 9 November).
     // Never into a room whose dwellers the page reckons could end the company: drawn out (Marks.dreaded), or a lair's
