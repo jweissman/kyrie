@@ -18,9 +18,7 @@ Module dorothea "The Dorothea" {
     Given faced "Captain Gannet swings the quay chain across the road. Three press-gangers spread between the salt carts.".
     Given offer_coin "Offer the old coin as passage through the road books".
     Given coin_taken "The sergeant reads the old rim and waves the deckhands through. His men return to the inland road.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The press-gang sees the twelfth column and clears the road for its own company.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The sergeant marks the slate and lets the deckhands go.".
   }
   Action dor_local_way "Lay Bascom’s netting across the booked gangway" at road_end before dor_counting_party {

@@ -18,9 +18,7 @@ Module wetdrusilla "Wet Drusilla" {
     Given faced "Captain Toma Hedd drops the mooring chain over the quay steps. Three cask-haulers come up from the bilge with grappling hooks.".
     Given offer_coin "Offer the old coin as the Mary’s passage mark".
     Given coin_taken "The leader recognizes the mark from an old sailing list. He leaves the Mary’s water aboard.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The collectors see your column and let the Mary keep its water.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate gives the collectors a reason to leave the ship’s water alone.".
   }
   Action wdr_local_way "Pay the cask-haulers with Alfie’s bucket" at road before wdr_counting_party {

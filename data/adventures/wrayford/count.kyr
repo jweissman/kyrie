@@ -18,9 +18,7 @@ Module wrayford "The Third Night" {
     Given faced "Captain Latter lowers the bridge bar. Four enforcers spread along the plank to seize the carts.".
     Given offer_coin "Offer the old toll coin as the bridge-company’s first due".
     Given coin_taken "The sergeant recognizes the old toll mark. His men leave the carters to their carts.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The press-gang sees the company’s place and clears the drove road.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The board is plain enough to turn the press-gang back toward the river.".
   }
   Action wry_local_way "Show Pinch’s bridge token at the bar" at drove_road before wry_counting_party {

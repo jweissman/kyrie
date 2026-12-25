@@ -18,9 +18,7 @@ Module thrume "Thrume" {
     Given faced "Deacon Marat shutters the lantern. Four sleep-tithe wardens lay a salt-chain across the cattle path.".
     Given offer_coin "Offer the blank coin as the price of an empty bed".
     Given coin_taken "The leader recognizes a carter’s old mark. He leaves the night carts off his list.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The tithe-takers see the twelfth column and leave the night carts alone.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate settles the matter for the tithe-takers. They take their sacks east.".
   }
   Action thm_local_way "Carry Hesper’s hush-stone through the salt watch" at salt_road before thm_counting_party {

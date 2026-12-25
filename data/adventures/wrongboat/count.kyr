@@ -28,9 +28,7 @@ Module wrongboat "The Wrong Boat" {
     Given faced "Scout Pellen lets his hounds off the leash. Four fen trackers string out behind him, hemming the towpath.".
     Given offer_coin "Offer the blank coin as the old ferrymen’s toll".
     Given coin_taken "The sergeant sees the ferry mark. He calls off the hounds and leaves the parcel aboard.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The scouts recognize your company’s column and call off the hounds.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate draws the scouts away from the parcel and back to the road.".
   }
   Action wbt_local_way "Take Bess Lowther’s open towpath" at road before wbt_counting_party {

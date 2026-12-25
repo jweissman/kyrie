@@ -17,9 +17,7 @@ Module tailrace "The Calf in the Tail-Race" {
     Given faced "Jerrit Bale kicks the stop-log free. Six mill deserters pour along the wet sill with hooks raised.".
     Given offer_coin "Offer the blank coin as a mill token".
     Given coin_taken "The leader takes the coin for an old wheel-mark. He orders his men away from the sill.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The deserters recognize their new column and march off without the mill hands.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The grey slate gives the deserters a reason to clear the sill. They will not take a name already entered.".
   }
   Action trl_local_way "Offer Mabet’s herring at the wheel-sill" at road before trl_counting_party {
