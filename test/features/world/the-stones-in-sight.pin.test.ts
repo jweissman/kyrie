@@ -15,6 +15,8 @@ const woods = [
   'Place n "Newmeet" is settlement at 0, 0.',
   'Place n_green "the market-place" is room within n at 1, 1 outdoors.',
   'Place elsewhere "somewhere else" is room.',
+  // The deep's own ground, whose rooms the herbs' errand is not on in (OR-11102).
+  'Place n_ud_site "the old ground" is site within n.',
   'Person n_innkeeper "Sable" at n_green { Role "herb-wife". Ancestry human. Peaceable. }',
   'Person n_priest "Ida" at n_green { Role "shrine-keeper". Ancestry human. Peaceable. }',
   ...RegionWoods.lines({ id: 'n', name: 'Newmeet' } as Settlement, { w: 'n_ud', site: 'the barrow', old: 'the Barrow-Kin' }),

@@ -35,7 +35,7 @@
 .serial-words .who { margin-bottom: 12px; font: 500 13px/1 var(--do); letter-spacing: .2em; text-transform: uppercase;
   color: var(--dim); }
 .serial-words .said { font: 400 clamp(20px, 2.1vw, 30px)/1.42 var(--told); color: var(--ivory); }
-.serial-words.aside .said { font-size: 19px; font-style: italic; color: var(--dim); }
+.serial-words.heard-aside .said { font-size: 19px; font-style: italic; color: var(--dim); }
 .serial-where { position: absolute; z-index: 1; top: max(5%, var(--safe-t)); left: max(5%, var(--safe-l)); margin: 0;
   font: 500 13px/1.6 var(--do); letter-spacing: .2em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 10px #000; }
 .serial-card { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; gap: 18px; padding: 0 24px;

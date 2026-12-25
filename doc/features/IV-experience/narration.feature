@@ -448,6 +448,16 @@ Feature: Narration
     In: the serial on the set
     Test: is put on by the act that watches it in Tethys, and by no other
 
+  @OR-11197 @P1 @requirement
+  Scenario: An episode of the TV is one story, and can be followed by listening
+    Wanted: An episode opens on its trouble and ends when that is settled. What the player asks and does is said, so that
+      an answer has its question ("The lock clicks open" had come from nowhere); a scene that belongs to another story is
+      left out; a telling longer than two sentences is heard two at a time. Nothing is made up. Acceptance: somebody who
+      only hears the episode can say afterwards who was in it, what was wrong and what was done | the owner, 24 December
+      (asks/2026-12-24-tv-shows-the-prose.md): "the big thing is just incoherence"
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
   @OR-8138 @P2 @requirement
   Scenario: A day's reckoning told at rest
     Wanted: When the company sleeps, one short paragraph in the game's voice sums up the day from its typed consequences (OR-8131):

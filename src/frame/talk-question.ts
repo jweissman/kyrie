@@ -171,8 +171,7 @@ export class TalkQuestion {
       && order.every(c => c !== 'trade' && this.spent(asked, c));
     // What Trade bears is what is had within it, as its row's mark is (marks): a talk green for what they would buy had
     // put Trade past its More…, its colour counted as none.
-    const hues = (c: Choice | 'trade') => this.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
-    const drawn = (c: Choice) => TradeQuestion.drawn(this.hues(replies[c.id]));
+    const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const spread = this.spread(order, room, hues,
       c => c !== 'trade' && TalkFocus.pays(c, screen.paying ?? []));
     const tail = trades && !leads;
@@ -194,6 +193,12 @@ export class TalkQuestion {
       marks: this.marks(rows, replies, { services: counted, hidden, sides: traded?.sides ?? {},
         leave: this.left(g, who, talk, replies),
         talk: traded ? [...focused.answers, ...salient, ...focused.more] : [] }) };
+  }
+  private static hued(replies: Record<string, Leaf[]>, counted: Choice[], c: Choice | 'trade'): string[] {
+    return this.hues(c === 'trade' ? this.fold(replies, counted) : replies[c.id]);
+  }
+  private static drawn(replies: Record<string, Leaf[]>, c: Choice): number {
+    return TradeQuestion.drawn(this.hues(replies[c.id]));
   }
   // Each row in the name its act was given in play, where it has one.
   private static named(rows: Choice[], campaign?: CampaignView): Choice[] {
