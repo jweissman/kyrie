@@ -19,14 +19,21 @@
 .when .depth-glyph { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 /* The purse, quiet under where and when (CL-66). */
 .stage-purse { margin: 2px 0 0; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }
-/* What the last act came to (ToastLine): one line in the strip at the window's top, over the head and the telling and
-   clear of the frame's mark, on the page's own ground; it stays some seconds and fades, and nothing moves by it. */
-.toast-line { position: fixed; z-index: 6; top: max(10px, env(safe-area-inset-top)); left: 50%;
-  transform: translateX(-50%); width: max-content; max-width: min(34rem, calc(100vw - 112px)); margin: 0;
-  pointer-events: none; }
-.toast-line > span { display: block; box-sizing: border-box; padding: 6px 14px; border-radius: 6px; background: var(--ground);
-  color: var(--ivory); font: 500 13px/1.4 var(--do); text-align: center; text-wrap: balance;
-  animation: toast-gone .7s ease-in 5.5s forwards; }
+/* What the last act came to (ToastLine): plain words over the painting, in its empty corner, above the company's
+   likenesses where it has them (--faces-h) and clear of the head, the telling and the rows; on a phone and an upright
+   screen at the foot, under the rows. No band behind them (the owner, 25 December: "plain text that faded away, no
+   scrim"): each letter has its own dark edge, by which it is read over a pale sky. It stays as long as it takes to read
+   (--stays) and fades, and nothing moves by it. */
+.toast-line { position: fixed; z-index: 6; left: var(--safe-x, 28px);
+  bottom: calc(var(--safe-y, 28px) + var(--faces-h, 0px)); width: max-content;
+  max-width: min(25rem, calc(100% - var(--panel-w, 0px) - 2 * var(--safe-x, 28px) - 24px)); margin: 0; pointer-events: none; }
+.toast-line > span { display: block; color: var(--ivory); font: 500 15px/1.45 var(--do); text-wrap: pretty;
+  text-shadow: 0 0 1px var(--ground), 0 0 1px var(--ground), 0 0 2px var(--ground), 0 0 2px var(--ground),
+    0 0 3px var(--ground), 0 0 5px var(--ground), 0 0 9px var(--ground), 0 1px 2px var(--deep);
+  animation: toast-gone .9s ease-in var(--stays, 5.5s) forwards; }
+@media (max-width: 899px), (orientation: portrait) {
+  .toast-line { bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); max-width: calc(100% - 2 * var(--safe-x, 28px)); }
+}
 @keyframes toast-gone { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .toast-line > span { animation-duration: 1ms; } }
 .stage-aim { margin: 2px 0 0; font: 450 13px/1.45 var(--do); color: var(--dim); max-width: 46ch; }

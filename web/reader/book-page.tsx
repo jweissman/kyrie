@@ -122,10 +122,10 @@ export class BookPage {
       ...row.say ? { 'aria-describedby': BookPage.peekId(row) } : {},
       ...page.back === row.id ? { 'data-back': true } : {} };
     if (row.act.kind === 'read') {
-      return <ChoiceRow.Link data={{ action: row.id }} href={row.act.href} label={row.label} plain="neutral"
+      return <ChoiceRow.Link data={{ action: row.id }} href={row.act.href} label={Typography.curl(row.label)} plain="neutral"
         own={{ target: '_blank', rel: 'noopener', ...own }} />;
     }
-    return <ChoiceRow.Button data={{ action: row.id }} label={row.label} plain="neutral"
+    return <ChoiceRow.Button data={{ action: row.id }} label={Typography.curl(row.label)} plain="neutral"
       {...row.figure ? { figure: row.figure } : {}}
       {...row.aside ? { aside: row.aside } : {}} own={{ ...own, ...PressGuard.once(take(row)) }} />;
   }

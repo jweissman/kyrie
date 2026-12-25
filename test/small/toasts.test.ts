@@ -199,7 +199,7 @@ describe('every client', () => {
     expect(new TerminalScene().lines(t.screen, leaf, 'look').join('\n')).not.toContain(line);
     const frame = { title: 'T', leaf, screen: t.screen, entries: [] } as unknown as Frame;
     const page = renderToStaticMarkup(createElement(ToastLine.View, { frame }));
-    expect(page).toContain(`data-id="toasts" role="status"><span>${line}</span></p>`);
+    expect(page).toContain(`data-id="toasts" role="status"><span style="--stays:5.5s">${line}</span></p>`);
     expect(page.split(line)).toHaveLength(2);
     expect(ZxPlay.toast(frame).toast).toBe(line);
   });
@@ -221,17 +221,26 @@ describe('a toast', () => {
   const toast = (text: string): Toast => ({ id: 'coin', kind: 'coin', text, of: [] });
   const frame = (toasts?: Toast[]) => ({ title: 'T', entries: [], leaf: toasts ? { toasts } : {} }) as unknown as Frame;
   const html = (toasts?: Toast[]) => renderToStaticMarkup(createElement(ToastLine.View, { frame: frame(toasts) }));
-  // The owner, 24 December (OR-11252): in a line of its own at the window's top, there some seconds and faded.
-  it('moves nothing and fades: out of the page\'s flow, on a ground, neutral, and gone of itself', () => {
+  // The owner, 25 December (OR-11370): above the likenesses, "plain text that faded away, no scrim".
+  it('moves nothing and fades: plain words in the painting\'s corner, no band behind them, and gone of itself', () => {
     expect(html()).toBe('<p class="toast-line" data-id="toasts" role="status"></p>');
-    expect(html([toast('−6 coin')]).replace('<span>−6 coin</span>', '')).toBe(html());
+    expect(html([toast('−6 coin')]).replace(/<span[^>]*>−6 coin<\/span>/, '')).toBe(html());
     const css = readFileSync('web/reader/stage.css', 'utf8');
     const rule = (at: string) => css.split(`${at} {`)[1]!.split('}')[0]!;
     expect(rule('.toast-line')).toMatch(/position: fixed[^]*pointer-events: none/);
-    expect(rule('.toast-line > span')).toMatch(/background: var\(--ground\);\s*color: var\(--ivory\)/);
-    expect(rule('.toast-line > span')).toMatch(/animation: toast-gone \S+ \S+ \S+ forwards/);
+    // Over the likenesses, as high as they stand (ToastLine.above).
+    expect(rule('.toast-line')).toContain('bottom: calc(var(--safe-y, 28px) + var(--faces-h, 0px))');
+    const span = rule('.toast-line > span');
+    expect(span).not.toMatch(/background|border|backdrop/);
+    expect(span).toMatch(/color: var\(--ivory\)[^]*text-shadow: 0 0 1px var\(--ground\)/);
+    expect(span).toMatch(/animation: toast-gone \S+ \S+ var\(--stays, 5\.5s\) forwards/);
     // Only its going is moved, and never a colour.
     expect(/@keyframes toast-gone \{ to \{ ([^}]*) \} \}/.exec(css)![1]).toBe('opacity: 0; visibility: hidden;');
+  });
+  it('stays as long as it takes to read', () => {
+    const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
+    expect([2, 12, 30].map(n => ToastLine.stays(words(n)))).toEqual(['5.5s', '6.0s', '12.0s']);
+    expect(html([toast(words(30))])).toContain('style="--stays:12.0s"');
   });
   it('is whole on the Spectrum, in a line of its own over the rows, there with nothing in it', () => {
     expect(ZxPlay.toast(frame()).toast).toBe('');
