@@ -67,40 +67,14 @@ Module arcology "The Numbered House" {
     State counted "The needle of the dial stands at the figure it was given, and the post is warm to the touch, as if it had thought about it.".
   }
   Observe post_plate at lodge of post as reading when state(post, waiting) "The plate under the dial has one line cut on it, and it is a question: HOW MANY ARE YOU, AND HOW MANY LED? It does not say which hand to count with.".
-  Action give_one(actor: group, site: place) "Give the post your number: one" before usher {
+  // The numbers on the plate, one to six.
+  Measure numeral(fact).
+  Entity n_one: fact "one". Initially Set numeral(n_one) to 1. Entity n_two: fact "two". Initially Set numeral(n_two) to 2. Entity n_three: fact "three". Initially Set numeral(n_three) to 3.
+  Entity n_four: fact "four". Initially Set numeral(n_four) to 4. Entity n_five: fact "five". Initially Set numeral(n_five) to 5. Entity n_six: fact "six". Initially Set numeral(n_six) to 6.
+  Action give_number(actor: group, site: place, n: fact) "Give the post your number: {n}" before usher {
     Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 1. }
-    Result "You give the post your number. The needle swings and waits.".
-  }
-  Action give_two(actor: group, site: place) "Give the post your number: two" before usher {
-    Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 2. }
-    Result "You give the post your number. The needle swings and waits.".
-  }
-  Action give_three(actor: group, site: place) "Give the post your number: three" before usher {
-    Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 3. }
-    Result "You give the post your number. The needle swings and waits.".
-  }
-  Action give_four(actor: group, site: place) "Give the post your number: four" before usher {
-    Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 4. }
-    Result "You give the post your number. The needle swings and waits.".
-  }
-  Action give_five(actor: group, site: place) "Give the post your number: five" before usher {
-    Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 5. }
-    Result "You give the post your number. The needle swings and waits.".
-  }
-  Action give_six(actor: group, site: place) "Give the post your number: six" before usher {
-    Description "The post asks how many you are, and how many you lead.".
-    Requires not counted(actor) and not dead(usher) and state(post, waiting).
-    Time 1 minute. On success { Set offered(actor) to 6. }
+    Requires not counted(actor) and not dead(usher) and state(post, waiting) and numeral(n) >= 1.
+    Time 1 minute. On success { Set offered(actor) to numeral(n). }
     Result "You give the post your number. The needle swings and waits.".
   }
   Rule count_right when offered(party) >= 1 and not counted(party)
