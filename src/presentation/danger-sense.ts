@@ -192,8 +192,8 @@ export class DangerSense {
   // place it was asked from kept for every other; keyed by its place, the first town's census reckoned each band
   // again from each room it was asked in).
   private static setup(campaign: CampaignView, group: string): Sides | undefined {
-    this.scopes.within(campaign);
     const read = campaign.readout;
+    this.scopes.within(JSON.stringify([campaign.module.id, read.seed]), ForecastKeys.rules(campaign.catalog));
     // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
     const coming = ArrivingBeside.of(campaign, group).flatMap(g => read.inhabitants[g] ?? []);
     const foes = this.standing(campaign, [...Beside.members(campaign.world, read.inhabitants, group), ...coming]);

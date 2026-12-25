@@ -1,10 +1,8 @@
 import type { ItemCatalog } from '../item-catalog';
 import type { CreatureStore } from '../creature-store';
-import type { CampaignView } from '../campaign-view';
 import type { Reckoning, Sides } from './danger-sense';
 import type { Memo } from './forecast-cause';
 import { ForecastKept } from './forecast-kept';
-import { ForecastKeys } from './forecast-key';
 import type { Trial } from './rehearsed';
 
 // What one game's forecasts keep (OR-7320): made afresh when another game is reckoned (another world, or another life:
@@ -25,9 +23,9 @@ export class ForecastScopes {
   static readonly open = 8;
   private readonly games = new Map<string, Scope>();
   now: Scope = ForecastScopes.fresh();
-  within(campaign: CampaignView): void {
-    const game = JSON.stringify([campaign.module.id, campaign.readout.seed]), was = this.now;
-    const owner = `${game}:${ForecastKeys.rules(campaign.catalog)}`;
+  // The game reckoned now, by its world and its life, and the rules it is reckoned by.
+  within(game: string, rules: number): void {
+    const owner = `${game}:${rules}`, was = this.now;
     if (was.owner === owner) { return; }
     // What was last said of each band, and foreseen of who stands before whom, is the game's now reckoned alone.
     const { causes, foreseen } = ForecastScopes.fresh(), kept = this.games.get(owner) ?? ForecastScopes.fresh(owner);
