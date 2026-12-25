@@ -129,17 +129,21 @@
 --- job
   Entity {j}: fact "{fact}".
   Initially Set jobTier({j}) to {tier}.
-  Topic {j}_closed with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and not {t}_ranked(actor, {j}) and not {t}_co_shirked(actor) {
-    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
-  }
-  Topic {j}_unfit with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_ranked(actor, {j}) and not {t}_fits(actor, {j}) and not {t}_co_shirked(actor) {
-    Says "{unfit}".
-  }
     Objective {j}_aim when {t}_taken({j}) and not {t}_done({j}) toward {room} "{aim}".
   Objective {j}_owed when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) toward {keeper} "{owed}".
   Topic {j}_claim with {keeper} "{told}" when {t}_taken({j}) and {t}_done({j}) and not {t}_paid({j}) once {
     Says "{paid}".
     On discuss { Increase quantity(actor, gold) by {pay}. Assert {t}_paid({j}). Retract knows(actor, {j}). Increase deedsFor(actor, {t}_co) by 1. Increase standingWith({keeper}, actor) by 1.{!spent} }
+  }
+--- closed
+  // Said of a job that asks a rank alone: the first three are open to anyone.
+  Topic {j}_closed with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and not {t}_ranked(actor, {j}) and not {t}_co_shirked(actor) {
+    Says "'The work on the board is for {co}'s own,' says {{keeper}}. '{closed}'".
+  }
+--- unfit
+  // And of one that asks a station (heroic, menial).
+  Topic {j}_unfit with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_ranked(actor, {j}) and not {t}_fits(actor, {j}) and not {t}_co_shirked(actor) {
+    Says "{unfit}".
   }
 --- offer
   Topic {j}_{ending} with {keeper} "Ask {{keeper}} what work there is" when {t}_heard(actor) and {t}_posted({j}) and not {t}_taken({j}) and {t}_may(actor, {j}) and not {t}_co_shirked(actor) {!status}once {

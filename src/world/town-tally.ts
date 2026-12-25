@@ -143,6 +143,7 @@ export class TownTally {
     const bounty = j.kind === 'slay' || j.kind === 'warden';
     const done = `${shared.t}_done(${j.id})`;
     return [...this.put(shared, 'job', said),
+      ...j.tier > 0 ? this.put(shared, 'closed', said) : [], ...station ? this.put(shared, 'unfit', said) : [],
       ...this.put(shared, 'offer', { ...said, ending: 'ask', status: bounty ? `and not ${done} ` : '' }),
       ...bounty ? this.put(shared, 'offer', { ...said, ending: 'earned', status: `and ${done} `,
         offer: `'That clears the chalk for ${j.band!.name}. Your company is owed ${j.pay} coin.'` }) : [],
