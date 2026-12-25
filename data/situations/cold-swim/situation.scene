@@ -1,0 +1,33 @@
+---
+id: cold-swim
+title: Off the end of the jetty
+order: complication
+stakes: belonging
+rules: core
+unclocked: the boys jump on any day that is not winter
+bound:
+  home: the waterside, a place
+flags: jumped, minded, away
+---
+// A pleasure (OR-11379): a jump into cold water, with a shout. One of the catfolk has another way of enjoying it.
+## Glossary
+the boys are daring: not jumped(you) and not minded(you)
+you jumped: jumped(you)
+you minded the shirts: minded(you)
+it is done: jumped(you) or minded(you)
+one of you hates the wet: memberOf(?m, you) and hasAncestry(?m, ancestry_catfolk)
+you have been away: away(you)
+---
+SCENE THE JETTY END at home when not dark() and season(clock) != 4
+[as feature] [when the boys are daring] *Three boys are standing at the end of the jetty with their shirts off, daring each other. The water is brown and deep. None of them has gone in.*
+[as feature] [when you jumped and you have been away] *The three boys move aside on the jetty to give you a run at it. 'Do the shout again,' says the smallest.*
+[as feature] [when you minded the shirts and you have been away] *The three boys see you coming, and hold out their shirts to you.*
+* Run past the boys and jump in [when the boys are daring and not one of you hates the wet; 20 minutes]
+    *The cold takes your breath away and gives it back a moment later. You come up shouting. All three of them jump in on top of you.*
+    (you jumped)
+* Sit on their shirts, and say they will never do it [when the boys are daring; 20 minutes]
+    *They go in all together, holding hands, so that it is nobody's fault. You sit in the dry and tell them that you have seen bigger splashes. They do it eleven times.*
+    (you minded the shirts)
+---
+EVENT gone when it is done and not at(you, home) and not away(you)
+(you have been away)

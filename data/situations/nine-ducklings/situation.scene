@@ -1,0 +1,34 @@
+---
+id: nine-ducklings
+title: Nine ducklings
+order: complication
+stakes: passage
+rules: core
+bound:
+  home: the way, a place
+flags: stopped, carried, passed, away
+---
+// A pleasure (OR-11379): a duck taking her nine over a track, and a cart coming. They are on the pond afterwards.
+## Glossary
+they are crossing: not stopped(you) and not carried(you) and not passed(you)
+you stopped the cart: stopped(you)
+you carried them: carried(you)
+they are over: stopped(you) or carried(you)
+you have been away: away(you)
+---
+SCENE THE DUCK at home when not dark()
+[as feature] [when they are crossing] *A duck is taking her ducklings over the cart-track, in a line. There are nine. A cart is coming, not fast.*
+[as feature] [when you stopped the cart and you have been away] *There are nine ducklings on the pond. You count them twice.*
+[as feature] [when you carried them and you have been away] *There are nine ducklings on the pond. The duck sees your hat, and takes them all to the far side.*
+* Stand in front of the cart with your hand up [when they are crossing; 10 minutes]
+    *The carter stops, looks at the ducks, and gets out his bread. The ninth one falls into a rut. You lift it out. It weighs nothing, and it shouts at you.*
+    (you stopped the cart)
+* Take the ducklings over in your hat [when they are crossing; 10 minutes]
+    *They will not stay in the hat. The duck walks round you, telling everybody about it. You get six across. The other three have gone over by themselves, and are waiting for you.*
+    (you carried them)
+---
+EVENT by when they are crossing and not at(you, home)
+(passed)
+---
+EVENT gone when they are over and not at(you, home) and not away(you)
+(you have been away)

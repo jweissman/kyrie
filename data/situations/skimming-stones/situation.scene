@@ -1,0 +1,32 @@
+---
+id: skimming-stones
+title: Seven
+order: complication
+stakes: belonging
+rules: core
+unclocked: the water is there every day, and so is she
+bound:
+  home: the waterside, a place
+flags: seven, sunk, away
+---
+// A pleasure (OR-11379): stones skimmed at the water's edge, and somebody small who has been practising since.
+## Glossary
+the stones are here: not seven(you) and not sunk(you)
+you made seven: seven(you)
+you made a splash: sunk(you)
+you have thrown: seven(you) or sunk(you)
+you have been away: away(you)
+---
+SCENE THE STONES at home when not dark()
+[as feature] [when the stones are here] *The bank here is all flat stones, and a small girl is standing on it with her tongue between her teeth. She throws one. 'Two,' she says.*
+[as feature] [when you made seven and you have been away] *The small girl is on the bank. 'Eight,' she says, as soon as she sees you. She has been at it ever since.*
+[as feature] [when you made a splash and you have been away] *The small girl is on the bank beside a rock she can hardly lift. She has been keeping it for you.*
+* Skim a flat grey stone [when the stones are here; 10 minutes]
+    *It goes out low, and you both count aloud. 'Seven,' says the girl. She picks up the next stone and looks at it very hard.*
+    (you made seven)
+* Drop the biggest rock you can lift off the end of the bank [when the stones are here; 10 minutes]
+    *It makes a noise like a cow falling into a well. You are both wet to the knees. 'Again,' says the girl.*
+    (you made a splash)
+---
+EVENT gone when you have thrown and not at(you, home) and not away(you)
+(you have been away)

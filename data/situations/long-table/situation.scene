@@ -1,0 +1,39 @@
+---
+id: long-table
+title: The long table
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the green, a place
+flags: poured, tam, danced, missed, cleared
+---
+// A pleasure (OR-11379; OR-9273's fourth): a feast where nobody wants anything of the company.
+## Glossary
+there is a place for you: not poured(you) and not tam(you) and not danced(you) and not missed(you)
+you took the jug round: poured(you)
+you were Tam: tam(you)
+you danced: danced(you)
+you have eaten: poured(you) or tam(you) or danced(you)
+the tables are gone: cleared(you)
+---
+SCENE THE FEAST at home
+[as feature] [when there is a place for you and dark()] *Tables stand end to end down the middle of the green, with lamps on them, and the whole town is eating. A man moves up to make room for you. Nobody asks you anything.*
+[as feature] [when the tables are gone and you took the jug round and not dark()] *A long strip of the green is pressed flat. A woman calls across it that you have still to try her plum one.*
+[as feature] [when the tables are gone and you were Tam and not dark()] *An old woman is at her window over the green. 'Tam!' she calls to you. 'Wipe your feet!'*
+[as feature] [when the tables are gone and you danced and not dark()] *A grandfather is crossing the green with two full buckets. When he sees you he does four steps of the dance, and spills nothing.*
+* Take the jug round the tables [when there is a place for you and dark(); an hour]
+    *It takes you an hour to reach the end, because everybody wants you to try theirs. At the last table they take the jug away from you and sit you down.*
+    (you took the jug round)
+* Sit by the oldest woman there [when there is a place for you and dark(); an hour]
+    *She calls you Tam, and is glad that you have come. You pass her the soft bread. She tells you what you were like when you were six. You were a terror.*
+    (you were Tam)
+* Get up when the fiddles start [when there is a place for you and dark(); an hour]
+    *You do not know the steps. The third time round you do, and somebody's grandfather has you by the hand and will not let you stop.*
+    (you danced)
+---
+EVENT over when there is a place for you and not dark()
+(missed)
+---
+EVENT morning when you have eaten and not dark() and not cleared(you)
+(the tables are gone)

@@ -1,0 +1,28 @@
+---
+id: far-storm
+title: A storm a long way off
+order: complication
+stakes: discovery
+rules: core
+bound:
+  home: the height, a place
+flags: sat, passed, away
+---
+// A pleasure (OR-11379): a whole storm watched from outside it. The low country shows afterwards where it went.
+## Glossary
+the storm is there: not sat(you) and not passed(you)
+you watched it by: sat(you)
+you have been away: away(you)
+---
+SCENE THE LOW COUNTRY at home when not dark()
+[as feature] [when the storm is there] *Far out over the low country there is a storm, all of it, small enough to cover with your hand. You can see the rain under it. No sound comes.*
+[as feature] [when you watched it by and you have been away] *There is a line of bright water across the low country, where you watched the storm go.*
+* Sit down and watch the storm go by [when the storm is there; 30 minutes]
+    *Lightning stands up inside it. You count forty before the growl gets to you. It goes along the edge of the country from one side to the other, and never comes near. Afterwards you find that you have eaten nothing, and said nothing, for half an hour.*
+    (you watched it by)
+---
+EVENT by when the storm is there and dark()
+(passed)
+---
+EVENT gone when you watched it by and not at(you, home) and not away(you)
+(you have been away)

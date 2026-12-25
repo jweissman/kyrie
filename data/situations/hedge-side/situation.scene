@@ -1,0 +1,51 @@
+---
+id: hedge-side
+title: Something out of the hedge
+order: complication
+stakes: subsistence
+rules: core
+bound:
+  home: the way, a place
+flags: ate, left, away
+---
+// A pleasure (OR-11379): whatever the hedge has in the season, eaten where it grows, or left on a gatepost for the next
+// comer; who leaves something back.
+## Glossary
+the hedge is full: not ate(you) and not left(you)
+you ate it: ate(you)
+you left it: left(you)
+the hedge is picked: ate(you) or left(you)
+it is spring: season(clock) == 1
+it is autumn: season(clock) == 3
+it is not cold: season(clock) < 3
+it is late in the year: season(clock) >= 3
+it is winter: season(clock) == 4
+it is summer: season(clock) != 1 and season(clock) != 3 and season(clock) != 4
+you have been away: away(you)
+---
+SCENE THE HEDGE at home when not dark()
+[as feature] [when the hedge is full and it is spring] *The bank under the hedge is green with wild garlic, and there are primroses in it.*
+[as feature] [when the hedge is full and it is summer] *There are wild strawberries on the bank under the hedge, small as beads, and nobody has found them yet.*
+[as feature] [when the hedge is full and it is autumn] *The hedge is black with berries on the sunny side, as high as you can reach and higher.*
+[as feature] [when the hedge is full and it is winter] *There are rosehips left in the bare hedge, gone soft with the frost.*
+[as feature] [when you ate it and you have been away and it is not cold] *There is a flat place on the bank under the hedge, about your size. A thrush is going over it for what you missed.*
+[as feature] [when you ate it and you have been away and it is late in the year] *The hedge has been picked as high as your arm goes. A thrush is working along the top, where you could not reach.*
+[as feature] [when you left it and you have been away] *The dock leaf is back on the gatepost. There are three hazelnuts on it, and a blue button.*
+* Eat wild garlic off the bank [when the hedge is full and it is spring; 20 minutes]
+    *You eat garlic leaves until your eyes run. Nobody will want to stand near you before tomorrow.*
+    (you ate it)
+* Lie down and look for strawberries [when the hedge is full and it is summer; 20 minutes]
+    *It takes twenty of them to make one mouthful. It is a very good mouthful, so you make another.*
+    (you ate it)
+* Eat blackberries out of the hedge [when the hedge is full and it is autumn; 20 minutes]
+    *The best ones are always one step further in. You come out with purple hands and a thorn in your ear.*
+    (you ate it)
+* Squeeze the rosehips out of their skins [when the hedge is full and it is winter; 20 minutes]
+    *They come out one at a time. They taste of jam, a little, and of cold.*
+    (you ate it)
+* Leave a leafful on the gatepost for whoever comes next [when the hedge is full; 20 minutes]
+    *You pick the good ones, and find a dock leaf without a hole in it. You put a stone on the edge so that it will not blow away.*
+    (you left it)
+---
+EVENT gone when the hedge is picked and not at(you, home) and not away(you)
+(you have been away)

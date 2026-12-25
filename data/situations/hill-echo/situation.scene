@@ -1,0 +1,32 @@
+---
+id: hill-echo
+title: The other side of the valley
+order: complication
+stakes: discovery
+rules: core
+unclocked: he is on his hill every day with the sheep
+bound:
+  home: the height, a place
+flags: named, rude, away
+---
+// A pleasure (OR-11379): an echo, and then an answer that is no echo. He shouts first the next time.
+## Glossary
+nobody has shouted: not named(you) and not rude(you)
+you shouted your name: named(you)
+you were rude: rude(you)
+you have shouted: named(you) or rude(you)
+you have been away: away(you)
+---
+SCENE THE HEIGHT at home when not dark()
+[as feature] [when nobody has shouted] *The hill across the valley is close, and steep as a wall. You cough, and it coughs.*
+[as feature] [when you shouted your name and you have been away] *You are hardly up when it comes over the valley: 'Huw!' A speck on the other hill is waving its hat.*
+[as feature] [when you were rude and you have been away] *From the other hill a man shouts something quite new. He has been working on it.*
+* Shout your name across the valley [when nobody has shouted; 10 minutes]
+    *It comes back three times, smaller each time. Then somebody who is not you shouts 'Huw!'. He is on the other hill, with sheep. You wave, and he waves. That is all either of you wanted.*
+    (you shouted your name)
+* Shout the rudest thing you know [when nobody has shouted; 10 minutes]
+    *It comes back three times. There is a silence. Then a man's voice, a very long way off, says something worse.*
+    (you were rude)
+---
+EVENT gone when you have shouted and not at(you, home) and not away(you)
+(you have been away)

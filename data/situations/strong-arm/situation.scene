@@ -1,0 +1,34 @@
+---
+id: strong-arm
+title: The miller's wife
+order: complication
+stakes: belonging
+rules: core
+unclocked: she has sat there of an evening for years
+bound:
+  home: the room, a place
+flags: beaten, beat, held, away
+---
+// A pleasure (OR-11379): an arm wrestled for a name on a beam. To lose is as good as to win, and told as well.
+## Glossary
+she is waiting: not beaten(you) and not beat(you) and not held(you)
+she put you down: beaten(you)
+you put her down: beat(you)
+you held the candle: held(you)
+it is done: beaten(you) or beat(you) or held(you)
+you have been away: away(you)
+---
+SCENE THE TABLE at home when dark()
+[as feature] [when she is waiting] *The miller's wife has her elbow on the table and her hand open. Nineteen names are chalked on the beam over her head. 'Twenty,' she says to you.*
+[as feature] [when she put you down and you have been away] *Your name is twentieth on the beam, and the letters are neater than yours. There are two more under it.*
+[as feature] [when you put her down and you have been away] *There are twenty names on the beam, and the last is the miller's wife's own. She holds up her cup when she sees you.*
+[as feature] [when you held the candle and you have been away] *There are twenty-two names on the beam now. 'The candle's here,' says the miller's wife, 'and so is the chair.'*
+* Put your elbow on the table [brawn against her arm 16; when she is waiting; 10 minutes]
+    success: *You hold level while the candle drips twice. Then hers goes over. She looks at her hand. She gets up on the bench, and chalks her own name under the nineteen.* (you put her down)
+    failure: *She lets you think that you are winning. Then your knuckles are on the table. She asks how you spell your name, and chalks it up herself.* (she put you down)
+* Hold the candle while she takes on the others [when she is waiting; 30 minutes]
+    *Two carters go down. A man goes down who says he was not ready. He goes down again. She never spills her cup.*
+    (you held the candle)
+---
+EVENT gone when it is done and not at(you, home) and not away(you)
+(you have been away)

@@ -1,0 +1,40 @@
+---
+id: hand-shadows
+title: Shadows on the wall
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the place, a place
+  friend: somebody who goes with you
+flags: heron, goose, morning, again
+---
+// A pleasure (OR-11379): shadows made with the hands on a night's stop, and the one the company made made again.
+## Glossary
+{friend} has made the dog: not heron(you) and not goose(you)
+you made a heron: heron(you)
+you made {friend}: goose(you)
+you have made one: heron(you) or goose(you)
+{friend} is with you: travelsWith(friend, you)
+it is another night: morning(you)
+it has been made again: again(you)
+---
+SCENE THE LIGHT at home when dark()
+[as feature] [when {friend} has made the dog and {friend} is with you] *{friend} sets a light on the floor and holds both hands up in front of it. There is a dog on the wall behind you. It opens its mouth.*
+* Make a heron, and let it look the dog over [when {friend} has made the dog and {friend} is with you; 20 minutes]
+    *You need both arms for it. The heron bends down and looks at the dog from very close. The dog shuts its mouth.*
+    (you made a heron)
+* Make {friend}'s own nose on the wall [when {friend} has made the dog and {friend} is with you; 20 minutes]
+    *It takes three tries. {friend} says that it is nothing like, and turns to see it better. Now there are two.*
+    (you made {friend})
+---
+EVENT dawn when you have made one and not dark() and not morning(you)
+(it is another night)
+---
+EVENT heronagain when it is another night and you made a heron and dark() and {friend} is with you and not again(you)
+*{friend} holds up both arms in the light. It is your heron. The beak is wrong, and {friend} makes it nod to you.*
+(it has been made again)
+---
+EVENT noseagain when it is another night and you made {friend} and dark() and {friend} is with you and not again(you)
+*This time {friend} makes {their friend} own nose. The dog comes and looks at it.*
+(it has been made again)

@@ -1,0 +1,46 @@
+---
+id: limner
+title: The woman who draws faces
+order: complication
+stakes: belonging
+rules: core
+unclocked: the picture is pinned up as soon as it is dry
+bound:
+  home: the room, a place
+flags: still, laughed, away
+facts:
+  picture hung: There is a picture of a stranger on the wall at {home}, between a bishop and a prize pig.
+---
+// A pleasure (OR-11379): the company's picture drawn. What she sees is their calling, and the picture stays on the wall.
+## Glossary
+she wants a face: not still(you) and not laughed(you)
+you sat still: still(you)
+you made her laugh: laughed(you)
+the picture is done: still(you) or laughed(you)
+one of you is a warrior: memberOf(?m, you) and hasCalling(?m, calling_warrior)
+one of you is a mage: memberOf(?m, you) and hasCalling(?m, calling_mage)
+one of you is a thief: memberOf(?m, you) and hasCalling(?m, calling_thief)
+you have been away: away(you)
+---
+SCENE THE DRAWING at home when not dark()
+[as feature] [when she wants a face] *A woman with charcoal on her nose is drawing everyone in the room for practice. 'I can do hands,' she tells you. 'I can't do faces. Sit there.'*
+[as feature] [when you sat still and you have been away] *Your picture is pinned up by the stairs, between a bishop and a prize pig. It has your nose. It has somebody else's chin.*
+[as feature] [when you made her laugh and you have been away] *Your picture is pinned up by the stairs, between a bishop and a prize pig. It is nearly all teeth. People go past it and smile, and do not know why.*
+* Sit still, with your hands on your knees [when she wants a face and one of you is a warrior; 30 minutes]
+    *She does your hands first, with every split knuckle. She is so pleased with them that she nearly leaves it there.*
+    (you sat still) (the inns hear of picture hung)
+* Sit still, and put your inky fingers away [when she wants a face and one of you is a mage and not one of you is a warrior; 30 minutes]
+    *She has seen them. She gets the ink exactly, and the place on your sleeve where you wipe it.*
+    (you sat still) (the inns hear of picture hung)
+* Sit still, where you can see the door [when she wants a face and one of you is a thief and not one of you is a warrior and not one of you is a mage; 30 minutes]
+    *'You keep looking at the door,' she says. So she draws the door as well.*
+    (you sat still) (the inns hear of picture hung)
+* Sit still for the woman with the charcoal [when she wants a face and not one of you is a warrior and not one of you is a mage and not one of you is a thief; 30 minutes]
+    *Your nose itches the whole time. 'What are you listening to?' she says. You had not known that you were.*
+    (you sat still) (the inns hear of picture hung)
+* Pull a face at the woman with the charcoal [when she wants a face; 30 minutes]
+    *She laughs and smudges it. You pull another. By the end the whole room is pulling them, and she is drawing as fast as she can.*
+    (you made her laugh) (the inns hear of picture hung)
+---
+EVENT gone when the picture is done and not at(you, home) and not away(you)
+(you have been away)

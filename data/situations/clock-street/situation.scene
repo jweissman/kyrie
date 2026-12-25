@@ -1,0 +1,41 @@
+---
+id: clock-street
+title: The clock with a street on it
+order: complication
+stakes: preservation
+rules: core
+bound:
+  home: the shop, a place
+  keeper: whoever keeps it
+flags: struck, fox, maker, night, carved
+---
+// A pleasure (OR-11379; OR-9273's fifth): a beautiful clock, and its last figure, which was never made until now.
+## Glossary
+{keeper} is here: at(keeper, home) and alert(keeper)
+you have not heard it: not struck(you)
+the last door is empty: struck(you) and not fox(you) and not maker(you)
+it is to be a fox: fox(you)
+it is to be the maker: maker(you)
+it is decided: fox(you) or maker(you)
+a night has gone: night(you)
+the last one is carved: carved(you)
+---
+SCENE THE CLOCK at home
+[as feature] [when you have not heard it and {keeper} is here] *A clock as tall as a child stands against the back wall. It has a painted street on it, and a row of little doors. It wants a few minutes to the hour.*
+[as feature] [when the last one is carved and it is to be a fox] *The last door in the painted street of the clock stands a little open. A fox is looking out of it at the goose. He is new, and very red.*
+[as feature] [when the last one is carved and it is to be the maker] *The last door in the painted street of the clock stands a little open. A small man in an apron is looking out of it, along the street that he made.*
+* Wait for the clock to strike [when you have not heard it and {keeper} is here; 10 minutes]
+    *The doors open one after another. Out come a miller and a bride. Out comes a goose, with a man running after it. The last door opens, and nobody is in it. 'My father died before he got to that one,' says {keeper}. 'I never knew who it should be.'*
+    (struck)
+* Say that the last one is a fox [when the last door is empty and {keeper} is here]
+    *{keeper} looks at the man and the goose. 'Then he's running the wrong way,' says {keeper}, and laughs out loud.*
+    (it is to be a fox)
+* Say that the last one is the man who made it [when the last door is empty and {keeper} is here]
+    *{keeper} does not answer for a while. Then {they keeper} [goes|go] to look for a small knife and a piece of pear wood.*
+    (it is to be the maker)
+---
+EVENT bed when it is decided and dark() and not night(you)
+(a night has gone)
+---
+EVENT up when a night has gone and not dark() and not carved(you)
+(the last one is carved)

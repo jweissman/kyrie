@@ -1,0 +1,40 @@
+---
+id: copper-tub
+title: The copper tub
+order: complication
+stakes: belonging
+rules: core
+unclocked: a tub is filled for somebody on any night
+bound:
+  home: the room, a place
+flags: bathed, dipped, away
+---
+// A pleasure (OR-11379): a hot bath, ordered by somebody who fell asleep. Somebody of the lizardfolk has it hotter.
+## Glossary
+the tub is full: not bathed(you) and not dipped(you)
+you have had the bath: bathed(you)
+you had your feet in: dipped(you)
+it is emptied: bathed(you) or dipped(you)
+one of you likes it hot: memberOf(?m, you) and hasAncestry(?m, ancestry_lizardfolk)
+one of you has the beard to do: memberOf(?m, you) and hasAncestry(?m, ancestry_dwarf)
+you have been away: away(you)
+---
+SCENE THE TUB at home
+[as feature] [when the tub is full and dark()] *A copper tub steams by the kitchen fire. 'The wool-merchant ordered it,' says the pot-boy, 'and he's asleep with his boots on. It's hot now. Somebody should.'*
+[as feature] [when you have had the bath and you have been away] *The copper tub hangs on its hook with a grey ring round the inside. 'That's you,' says the pot-boy. 'We've tried sand.'*
+[as feature] [when you had your feet in and you have been away] *The copper tub hangs on its hook, clean. The pot-boy looks at your boots and shakes his head.*
+* Get into the hot tub [when the tub is full and dark() and not one of you likes it hot and not one of you has the beard to do; 30 minutes]
+    *The water comes up to your chin. The road floats off you in a grey ring. The pot-boy goes by with his eyes shut and puts a towel on the stool.*
+    (you have had the bath)
+* Get into the tub, and call for a hotter kettle [when the tub is full and dark() and one of you likes it hot; 30 minutes]
+    *'Hot enough?' says the pot-boy. It is not. He brings another kettle, and another. By the fifth the cook has come out to watch, and your crest is standing straight up.*
+    (you have had the bath)
+* Get into the tub, and do your beard last [when the tub is full and dark() and one of you has the beard to do; 30 minutes]
+    *The beard takes longer than all the rest of you. The pot-boy finds a comb. Out of it come two thistles, a nail, and a crumb of a cheese you remember well.*
+    (you have had the bath)
+* Put your feet in, and no more [when the tub is full and dark(); 10 minutes]
+    *You sit on the stool with your feet in the wool-merchant's bath until your toes go pink. The pot-boy says it is a waste of a tub.*
+    (you had your feet in)
+---
+EVENT gone when it is emptied and not at(you, home) and not away(you)
+(you have been away)

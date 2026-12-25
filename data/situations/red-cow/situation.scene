@@ -1,0 +1,29 @@
+---
+id: red-cow
+title: The red cow at the gate
+order: complication
+stakes: livelihood
+rules: core
+unclocked: she knows the company from the first milking
+bound:
+  home: the way, a place
+flags: milked, away
+---
+// A pleasure (OR-11379; OR-3986's milk a cow): a cow milked for a boy with one arm, and the cow remembers.
+## Glossary
+she wants milking: not milked(you)
+she is milked: milked(you)
+you have been away: away(you)
+---
+SCENE THE GATE at home when not dark()
+[as feature] [when she wants milking] *A red cow stands at a gate and shouts at everybody who goes by. Her bag is as tight as a drum. A boy with his arm in a sling says that there is nobody else at home until dark.*
+[as feature] [when she is milked and you have been away] *The red cow puts her head over the gate. She walks along the hedge beside you, as far as the field goes.*
+* Milk the red cow [woodcraft against the cow 12; when she wants milking; 20 minutes]
+    success: *You put your head against her side and find the way of it. The pail rings, and then it stops ringing. She sighs. The boy fills the lid for you, warm, with a hair in it.* (she is milked)
+    failure: *She puts her foot in the pail. You wash it and start again. She puts her foot in the pail. The third time you sing to her, and she stands. The boy says that he will have to learn the song.* (she is milked)
+* Hold her head, and let the boy try with one hand [when she wants milking; 30 minutes]
+    *She breathes down your neck. It takes him a long time, and he does it. He stands there with the pail against his knees, and cannot stop grinning.*
+    (she is milked)
+---
+EVENT gone when she is milked and not at(you, home) and not away(you)
+(you have been away)

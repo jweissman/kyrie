@@ -1,0 +1,36 @@
+---
+id: star-glass
+title: The old woman's spyglass
+order: complication
+stakes: discovery
+rules: core
+bound:
+  home: the green, a place
+flags: looked, mother, pan, morning
+---
+// A pleasure (OR-11379): a star that is two stars through a glass, and the naming of the small one.
+## Glossary
+she is at the glass: not looked(you)
+it has no name: looked(you) and not mother(you) and not pan(you)
+it is your mother's: mother(you)
+it is the Pan: pan(you)
+it is named: mother(you) or pan(you)
+it is on the map: morning(you)
+---
+SCENE THE GLASS at home
+[as feature] [when she is at the glass and dark()] *An old woman has a brass spyglass on three legs in the middle of the green. 'Quick,' she says to you, 'before it goes behind the chimney.'*
+[as feature] [when it has no name and dark()] *The old woman has a map of the sky open on her knees, and a pen ready. 'The big one's taken,' she says. 'The little one has no name.'*
+[as feature] [when it is on the map and it is your mother's] *A bedsheet with the whole sky inked on it hangs in a window over the green. Beside one of the small stars is your mother's name, in square letters.*
+[as feature] [when it is on the map and it is the Pan] *A bedsheet with the whole sky inked on it hangs in a window over the green. All the children can show you the Frying Pan.*
+* Look through the old woman's spyglass [when she is at the glass and dark(); 10 minutes]
+    *You find the star over the chimney. It is two stars, a yellow one and a small blue one close beside it. They have been two all your life, and you did not know.*
+    (looked)
+* Name the small star after your mother [when it has no name and dark()]
+    *She asks you to spell it. She writes it small and square, and blows on the ink.*
+    (it is your mother's)
+* Name the small star the Frying Pan [when it has no name and dark()]
+    *'It's nothing like a frying pan,' she says. She looks again for a long time. 'No. You're right. There's the handle.'*
+    (it is the Pan)
+---
+EVENT dawn when it is named and not dark() and not morning(you)
+(it is on the map)

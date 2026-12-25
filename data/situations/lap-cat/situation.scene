@@ -1,0 +1,38 @@
+---
+id: lap-cat
+title: The cat with one ear
+order: complication
+stakes: belonging
+rules: core
+unclocked: the cat is there at every hour, and has nowhere to be
+bound:
+  home: the room, a place
+flags: slept, put, beside, away
+---
+// A pleasure (OR-11379): a cat chooses the company. One of the catfolk is not sat on, but sat beside.
+## Glossary
+the cat is looking: not slept(you) and not put(you) and not beside(you)
+it slept on you: slept(you)
+you put it down: put(you)
+it sat by you: beside(you)
+it is settled: slept(you) or put(you) or beside(you)
+one of you is of its kind: memberOf(?m, you) and hasAncestry(?m, ancestry_catfolk)
+you have been away: away(you)
+---
+SCENE THE CAT at home
+[as feature] [when the cat is looking] *A grey cat with one ear walks along the bench, looks at everybody on it, and stops in front of you.*
+[as feature] [when it slept on you and you have been away] *The grey cat is in your place on the bench. It sees you, and moves along just far enough.*
+[as feature] [when you put it down and you have been away] *The grey cat sees you come in. It sits down with its back to you, where you cannot miss it.*
+[as feature] [when it sat by you and you have been away] *The grey cat is in the window, at one end of the sill. The other end is yours.*
+* Let the cat get into your lap [when the cat is looking and not one of you is of its kind; 30 minutes]
+    *It turns round three times and lies down with its whole weight. Your leg goes dead. Somebody brings your cup across so that you need not get up.*
+    (it slept on you)
+* Sit down by the cat in the window [when the cat is looking and one of you is of its kind; 30 minutes]
+    *It studies your ears for some time, and makes room. The two of you watch the yard. When a sparrow comes down, you both stop breathing.*
+    (it sat by you)
+* Put the cat on the floor [when the cat is looking]
+    *It hangs from your hands like a wet shirt. You put it down, and it gets up again. You put it down. This time it goes and washes, and does not look round.*
+    (you put it down)
+---
+EVENT gone when it is settled and not at(you, home) and not away(you)
+(you have been away)
