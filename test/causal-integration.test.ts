@@ -110,9 +110,9 @@ it('resolves source-only hazards without synthetic creatures and rejects creatur
 it('preserves a timed spell through field use and consumes its duration only at combat-round boundaries', () => {
   const content = new Content('ward');
   const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], level: 3,
-    spells: ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'] });
+    spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'resist_fire', 'cure_serious'] });
   const enemy = content.createCreature(ItemCatalog.canon, 'enemy', { raceId: 'goblin', classId: 'thief' });
-  Spellcasting.prepare(hero.state, 1, 'prayer', 'resist_fire');
+  Spellcasting.prepare(hero.state, 1, 'owls_wisdom', 'resist_fire');
   const store = new CreatureStore(ItemCatalog.canon, [hero, enemy]);
   FieldUse.perform(store, ['hero'], { ability: 'resist_fire', caster: 'hero', target: 'hero', seed: 'cast' });
   // Resist Fire lasts ten minutes a casting level, three hundred rounds for this third-level caster

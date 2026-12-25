@@ -85,10 +85,12 @@ export class Creation {
   static executable(id: string): boolean { return !!Abilities.of(id) && Repertoire.given.playable(id); }
   // The spells of a tradition at one level that Kyr can execute, optionally within a school or domain. Never a secret
   // one (a family's own, had by a grant: Whim).
-  static spellbook(tradition: string, level: number, restriction?: string): string[] {
+  static spellbook(tradition: string, level: number, restriction?: string, native = false): string[] {
+    const additional = native ? [] : Abilities.study(restriction, level);
     return Abilities.all().filter(([id, a]) => a.spell?.tradition === tradition
       && a.spell.level === level && !a.spell.secret
-      && this.executable(id) && (!restriction || a.spell.school === restriction || a.spell.domain === restriction))
+      && this.executable(id) && (!restriction || a.spell.school === restriction || a.spell.domain === restriction
+        || additional.includes(id)))
       .map(([id]) => id).sort();
   }
   static proficient(p: Proficiencies, item: { kind?: string; weight?: string; type?: string }, field: 'kind' | 'type'): boolean {

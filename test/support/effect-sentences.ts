@@ -67,7 +67,7 @@ export class EffectSentences {
       case 'enervate': return { sentence: `Drain ${a(e.amount)} levels from ${e.target}` };
       case 'revive': return e.percent !== undefined || e.traits ? { lacks: 'revive.percent' }
         : { sentence: `Revive ${e.target} with ${a(e.amount)} health` };
-      case 'kill': return { sentence: `Kill ${e.target}` };
+      case 'kill': return e.survive ? { lacks: 'kill.survive' } : { sentence: `Kill ${e.target}` };
       case 'gain': return { sentence: `Grant ${a(e.amount)} ${e.resource} to ${e.target}` };
       case 'learn': return { sentence: `Teach ${e.ability} to ${e.target}` };
       case 'summon': return e.from || e.byAncestry || e.amount || e.level !== undefined ? { lacks: 'summon.from' }

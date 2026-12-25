@@ -2372,6 +2372,14 @@ spell or clearing a rule that blocks several spells. Pair new invention with pro
 that resolve by the SRD and those proved in play separately. A new name earns neither.
 Source: asks/2026-12-25-spell-migration.md. Adds to: DR-022, DR-168, DR-438. Capability: I-play/spellcasting.feature.
 
+### DR-440 · Three studies at each spell level · 2026-12-25 · active
+
+Give each school and domain three playable studies per level from Orsino or the SRD. Schools may teach a spell
+together. Keep its own school and list visible. Measure exact levels against the caster’s list and report spells
+borrowed from other lists separately. Use the same rule for the lesser and greater spell, limiting the lesser by
+time, targets or the strength of spell it can meet.
+Source: asks/2026-12-25-spell-studies.md. Adds to: DR-438, DR-439. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

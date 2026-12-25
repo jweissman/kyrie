@@ -16,7 +16,7 @@ const fields = {
   ability: ['name', 'kind', 'description', 'effect', 'effects', 'cost', 'recharge', 'windup', 'spell', 'level',
     'resist', 'requires', 'uses', 'area', 'unsupported', 'source', 'recharges', 'world'],
   condition: ['name', 'description', 'lifetime', 'modifiers', 'hooks', 'trigger', 'turnedBy', 'duration', 'saveKind', 'law',
-    'compel', 'forceTarget', 'guard', 'braces', 'drains', 'stacking', 'omits', 'unsupported', 'source', 'grants',
+    'compel', 'forceTarget', 'guard', 'braces', 'privateTime', 'turnSpells', 'drains', 'stacking', 'omits', 'unsupported', 'source', 'grants',
     'begins', 'ends', 'unheld', 'perAmount'],
   trait: ['name', 'category', 'description', 'modifiers', 'requires', 'perks', 'excludes', 'spellAccess', 'grants',
     'omits', 'unsupported', 'source', 'skills', 'automaticChecks', 'carries', 'discipline', 'checks', 'reach',

@@ -16,7 +16,7 @@ import { Canon } from '../src/canon/canon';
 import { CombatProjection } from '../src/combat-projection';
 import type { EffectContext } from '../src/effect-context';
 
-const spells = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
+const spells = ['cure', 'bless', 'anoint', 'owls_wisdom', 'resist_fire', 'cure_serious'];
 class Casters {
   // Of Wisdom 12, whose modifier is one bonus slot, of the first level, by the SRD (OR-1396).
   static cleric(level: number, wisdom = 12) {
@@ -101,7 +101,7 @@ describe('prepared spells', () => {
       .toEqual([[0, 0, 0, 0], [1, 0, 0, 0], [1, 1, 1, 1], [2, 1, 1, 1]]);
     expect(dori.base.maxMana).toBe(0);
     // A first preparation takes each level's own prayers in turn.
-    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['owls_wisdom']]);
     expect(dori.state.ready).toEqual(dori.state.prepared);
     expect(new Content('slots').createCreature(ItemCatalog.canon, 'bran', { raceId: 'human', classId: 'warrior' }).base.maxSlots).toBeUndefined();
   });
@@ -112,7 +112,7 @@ describe('prepared spells', () => {
     Casters.cast(store, 'cure_minor');
     expect(store.get('dori').state.slots).toEqual([3, 1]);
     Casters.cast(store, 'cure');
-    expect(store.get('dori').state.ready).toEqual([['bless', 'anoint'], ['prayer']]);
+    expect(store.get('dori').state.ready).toEqual([['bless', 'anoint'], ['owls_wisdom']]);
     Casters.cast(store, 'cure');
     expect(store.get('dori').state.slots).toEqual([1, 1]);
     // Resist Fire is known and was not prepared: it is cast all the same, from the second level's slot.
@@ -198,11 +198,11 @@ describe('prepared spells', () => {
     expect(dori.state.prepared![0]).toEqual(['cure', 'cure', 'bless']);
     expect(Spellcasting.restore(dori.state, 9999)).toBe(1);
     expect(dori.state.ready![0]).toEqual(['cure', 'cure', 'bless']);
-    expect(() => Spellcasting.prepare(dori.state, 0, 'cure', 'prayer')).toThrow();
+    expect(() => Spellcasting.prepare(dori.state, 0, 'cure', 'owls_wisdom')).toThrow();
   });
   it('rest returns slots: all of them under a roof, one in the open, lowest level first', () => {
     const dori = Casters.cleric(3);
-    for (const id of ['cure', 'bless', 'prayer']) { Spellcasting.spend(dori.state, { id, spell: { level: Spellcasting.levelOf(id) } }); }
+    for (const id of ['cure', 'bless', 'owls_wisdom']) { Spellcasting.spend(dori.state, { id, spell: { level: Spellcasting.levelOf(id) } }); }
     expect(dori.state.slots).toEqual([1, 0]);
     expect(Spellcasting.restore(dori.state, 1)).toBe(1);
     expect(dori.state.slots).toEqual([2, 0]);
@@ -212,7 +212,7 @@ describe('prepared spells', () => {
   it('a creature saved before preparation existed prepares when it is loaded', () => {
     const old = Casters.cleric(3);
     delete old.base.maxSlots; delete old.state.slots; delete old.state.prepared; delete old.state.ready;
-    expect(new CreatureStore(ItemCatalog.canon, [old]).get('dori').state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer']]);
+    expect(new CreatureStore(ItemCatalog.canon, [old]).get('dori').state.prepared).toEqual([['cure', 'bless', 'anoint'], ['owls_wisdom']]);
   });
 });
 

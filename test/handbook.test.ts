@@ -57,7 +57,8 @@ describe('the handbooks', () => {
     expect(PlayChapters.reach()).toBe(9);
     expect(coverage.problems.filter(p => p.kind === 'unreachable' && p.entry.startsWith('ability:'))).toEqual([]);
     expect(PlayChapters.spell('death_wave', 8).status).toBe('unreachable');
-    expect(PlayChapters.spell('weird', 8).status).toBe('unsupported');
+    expect(PlayChapters.spell('weird', 8).status).toBe('unreachable');
+    expect(PlayChapters.spell('image', 8).status).toBe('unsupported');
     expect(PlayChapters.spell('ice_storm', 3).status).toBe('unreachable');
   });
   it('point only at entries some book has', () => {

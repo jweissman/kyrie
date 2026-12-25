@@ -63,7 +63,8 @@ export class MechanicsText {
     const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const summary = text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
+    const complex = ability.spell?.sustain || ability.effects.some(e => e.kind === 'kill' && e.survive);
+    const summary = complex && ability.description ? ability.description : text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }
   // The pool an ability's cost is paid from, in the psion's word (the engine's mana: Spellcasting.points).
@@ -128,7 +129,8 @@ export class MechanicsText {
             : ` ${this.duration(e.duration, e.clock).replace(/^(\d)/, 'for $1').replace(/^a /, 'for a ')}`}`;
         case 'remove': return `end ${e.status ? this.named(e.status, told)
           : (e.pattern ?? 'what holds them').toLowerCase().split('|').join(', ').replace(/, ([^,]*)$/, ' or $1')} on ${to}`;
-        case 'kill': return `slay ${to}`;
+        case 'kill': return e.survive ? `slay ${to} or deal ${this.amount(e.survive, actor)} damage on a Fortitude save`
+          + (e.stun ? ' and stun for one round' : '') : `slay ${to}`;
         case 'gain': return `give ${to} ${amount} ${e.resource}`;
         case 'learn': return `teach ${to} ${Abilities.of(e.ability)?.name ?? e.ability}`;
         case 'summon': return MechanicsText.summon(e, actor);
@@ -145,10 +147,10 @@ export class MechanicsText {
           ? `at most ${e.targetHitDice.max}` : `at least ${e.targetHitDice.min}`} Hit Dice` : '',
       e.touch ? `only if ${e.touch === 'ranged' ? 'a ranged' : 'a'} touch attack lands, worn armour not counting` : '',
       e.chain ? `leaping from them to ${this.amount(e.chain.count, actor)} other foes, each struck once, each taking ${e.chain.ratio === 0.5 ? 'half' : `${e.chain.ratio} of`} what the first took` : '',
-      e.save ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
+      e.save && !(e.kind === 'kill' && e.survive) ? this.save(e.save, told?.elsewhere?.dc ? null : actor) : '',
       e.onResist ? `${e.onResist === 'half' ? 'halved' : 'none'} if resisted` : '',
       // Where the condition has an entry of its own, its save is told there (MechanicsText.setOff), not here again.
-      ...this.triggered(e).map(([id]) => told?.link(id) ? `may leave whoever it hurts ${told.link(id)!}`
+      ...this.triggered(e).map(([id]) => told?.link(id) ? `may leave them ${told.link(id)!}`
         : `may leave whoever it hurts ${this.conditionName(id)}: ${this.setOff(id)}`)]
       .filter(Boolean);
     return qualifiers.length ? `${text} (${qualifiers.join('; ')})` : text;
@@ -204,6 +206,9 @@ export class MechanicsText {
   // A duration that grows with its caster is said at the first casting level and the tenth (see Lasting).
   static duration(d: Duration, clock?: string): string {
     if (clock === 'until-removed') { return 'until it is undone'; }
+    if (typeof d !== 'number' && d.kind === 'deem' && /^\d+d\d+/.test(d.expression)) {
+      return `${d.expression} turns`;
+    }
     if (Lasting.grows(d)) {
       const first = this.duration(Lasting.at(d, 1), clock), tenth = this.duration(Lasting.at(d, 10), clock);
       return `${first.replace(/^0 turns$/, 'no turns')} at the first casting level, ${tenth} at the tenth`;
@@ -323,7 +328,8 @@ export class MechanicsText {
         : MechanicsText.species([e.from?.[0] ?? e.creature]).map(n => `${/^[aeiou]/.test(n) ? 'an' : 'a'} ${n}`)[0];
     const many = e.amount && !(e.amount.kind === 'literal' && e.amount.value === 1);
     return `call ${many ? `${this.amount(e.amount!, actor)} creatures, each ${what}` : `${what}`}`
-      + `${e.level && e.level > 1 ? `, of level ${e.level}` : ''}, to fight for you until the fight ends`;
+      + `${e.level && e.level > 1 ? `, of level ${e.level}` : ''}, to fight for you`
+      + (e.duration ? ` for ${this.duration(e.duration)}` : ' until the fight ends');
   }
   // Effects inside another that chose their target already: "4d6 fire damage to it / 3d12 cold damage to it".
   static inner(effects: Effect[], actor?: Record<string, number>, told?: Told): string {

@@ -96,7 +96,10 @@ export class SpellFidelity {
   }
   // The mean of its harm (or healing) at each caster level, as the catalog's expression and as the SRD writes it.
   private static dice(a: Ability, s: SrdSpell): Field {
-    const e = this.harm(a), theirs = s.damage ?? s.heal;
+    const partial = a.effects?.find(e => e.kind === 'kill' && e.survive);
+    const e = this.harm(a) ?? (partial?.kind === 'kill' && partial.survive
+      ? { kind: 'damage' as const, damageType: 'untyped', amount: partial.survive, target: partial.target } : undefined);
+    const theirs = s.damage ?? s.heal;
     const ours = e && 'amount' in e ? this.levels.map(l => this.mean(e, l)).join('/') : '';
     return this.same(ours, theirs ? this.levels.map(l => this.srdMean(theirs, l)).join('/') : '');
   }
@@ -130,6 +133,12 @@ export class SpellFidelity {
   // read as the scores the catalog's saves of those names use. A save named for what it guards against (paralysis,
   // sleep, charm, fear: what an immunity reads) keeps its name: converted, if a success does what the SRD's does.
   private static save(a: Ability, s: SrdSpell): Field {
+    if (/^Will disbelief .*then Fortitude partial/.test(s.save)) {
+      const death = a.effects?.find(e => e.kind === 'kill');
+      const sequence = death?.survive && death.onResist === 'negate' && a.resist?.kind === 'will'
+        && death.save?.kind === 'fortitude';
+      return this.same(sequence ? 'Will then Fortitude partial' : '', 'Will then Fortitude partial');
+    }
     const m = s.save.match(/^(Fortitude|Reflex|Will) (half|negates|partial)/i);
     const outcome = m && (m[2] === 'half' ? 'half' : 'negates');
     const theirs = m ? `${Canon.rules.saveKinds[m[1]!.toLowerCase()]} ${outcome}` : '';
@@ -151,14 +160,25 @@ export class SpellFidelity {
   // How long what it lays lasts, at the same four casting levels as harm. The former census called every duration
   // of twenty rounds or more `long`, falsely making a minute, ten minutes and an hour the same spell duration.
   private static lasts(a: Ability): string {
-    const laid = a.effects?.find(e => e.kind === 'apply');
-    if (laid?.kind !== 'apply') { return 'instant'; }
+    if (a.spell?.sustain) { return `concentration (up to ${a.spell.sustain} rounds)`; }
+    const laid = a.effects?.find(e => e.kind === 'apply' || e.kind === 'summon' && e.duration !== undefined);
+    if (!laid || !('duration' in laid) || !laid.duration) { return 'instant'; }
+    if (laid.kind === 'apply' && laid.clock === 'until-removed') { return 'permanent'; }
+    const duration = laid.duration;
+    if (typeof duration !== 'number' && duration.kind === 'deem' && /^\d+d\d+/.test(duration.expression)) {
+      return duration.expression.replace(/\s/g, '') + ' rounds';
+    }
     // On the world's clock a turn is a watch, ten minutes: a hundred rounds.
-    const each = laid.clock === 'world-time' ? 100 : 1;
-    return this.duration(this.levels.map(level => each * Lasting.at(laid.duration, level)));
+    const each = laid.kind === 'apply' && laid.clock === 'world-time' ? 100 : 1;
+    // Acid Arrow deals its first round on impact. Only the following rounds live on the target.
+    const impact = laid.kind === 'apply' && laid.status === 'acid_clinging'
+      && a.effects?.some(e => e.kind === 'damage' && e.damageType === 'acid') ? 1 : 0;
+    return this.duration(this.levels.map(level => impact + each * Lasting.at(duration, level)));
   }
   private static theirs(s: SrdSpell): string {
-    const d = s.duration.toLowerCase();
+    const d = s.duration.toLowerCase().replace(/^until expended or /, '');
+    const rolled = /^(\d+d\d+(?:\+\d+)?) rounds/.exec(d);
+    if (rolled) { return rolled[1] + ' rounds'; }
     if (d.startsWith('instantaneous')) { return 'instant'; }
     const scaled = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)\/level/);
     if (scaled) {
@@ -167,7 +187,10 @@ export class SpellFidelity {
     }
     const day = d.match(/^one day\/level/);
     if (day) { return this.duration(this.levels.map(level => 14_400 * level)); }
-    const fixed = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)(?:\s|$)/);
+    if (d === '1 round + 1 round per three levels') {
+      return this.duration(this.levels.map(level => 1 + Math.min(6, Math.floor(level / 3))));
+    }
+    const fixed = d.match(/^(\d+)\s+(rounds?|min(?:ute)?s?[.]?|hours?)(?:[;\s]|$)/);
     if (fixed) {
       const unit = fixed[2]!, multiplier = unit.startsWith('round') ? 1 : unit.startsWith('hour') ? 600 : 10;
       return this.duration(this.levels.map(() => Number(fixed[1]) * multiplier));

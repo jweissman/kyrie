@@ -77,7 +77,21 @@ export class KindDefenses {
     if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), type, RuleConstants.physicalDamage)) {
       target.unmended = type;
     }
+    const held = mitigated.guarded?.find(g => g.defense === 'reduction');
+    if (held) { this.spendReduction(target, hit, held.amount, context); }
     return mitigated;
+  }
+  // A limited ward pays only for damage actually stopped. A bypass costs nothing.
+  private static spendReduction(target: Fighter, hit: Hit, prevented: number, context: EffectContext) {
+    for (const s of target.statuses) {
+      const ward = s.amount && Conditions.of(s.id)?.modifiers.reduces;
+      if (!ward || ward.unless?.some(tag => hit.tags?.includes(tag))) { continue; }
+      s.amount! -= Math.min(prevented, ward.amount, s.amount!);
+      if (s.amount === 0) {
+        s.remaining = 0;
+        Effects.expire(target, x => x === s, context);
+      }
+    }
   }
   // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
   static through(target: Fighter, hit: Hit & { bonus: number }, spell: boolean,

@@ -58,7 +58,7 @@ describe('the schools\' emblems', () => {
     const evoker = school.cards.find(c => c.id === 'evoker')!.entry!;
     const [atWill, first] = evoker.groups!;
     expect(atWill!.rows.map(r => r.name)).toEqual(
-      ['Flare', 'Frostbite', 'Glass Chime', 'Ray of Frost', 'Scald', 'Shock Pulse']);
+      ['Dancing Lights', 'Flare', 'Frostbite', 'Glass Chime', 'Ray of Frost', 'Scald', 'Shock Pulse']);
     expect(first!.rows.length).toBe(3);
     expect([...atWill!.rows, ...first!.rows].every(r => r.line && r.emblem && Emblems.has(r.emblem))).toBe(true);
     expect(evoker.after).toMatch(/^Every mage knows Light too\. Later: /);

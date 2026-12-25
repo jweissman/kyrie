@@ -58,7 +58,7 @@ other outcome. That is noted here and not designed.
 | 1 | Sleep (the SRD's) | sleep | written: four Hit Dice asleep, the least first; a blow wakes a sleeper |
 | 2 | Daze Monster (the SRD's) | attention | not written; the rules carry it (Daze on any living mind of six Hit Dice) |
 | 3 | Deep Slumber (the SRD's) | sleep | written: ten Hit Dice asleep |
-| 4 | Nightmare | shared dreams | written as Orsino's waking terror in a fight; the SRD's is sent to a sleeper far off |
+| 5 | Nightmare | shared dreams | written as Orsino's waking terror in a fight; the SRD's is sent to a sleeper far off |
 | 5 | Dream (the SRD's) | shared dreams | lacking: no spell carries a word to one who is not in the room |
 | 6 | Dreamwalk | dreamwalking | lacking: no rule keeps the places a company has slept in |
 | 7 | Limited Wish (the SRD's) | whims | lacking: the choosing |

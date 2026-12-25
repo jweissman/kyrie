@@ -51,7 +51,7 @@ describe('advancement', () => {
   });
   it('a level rolls the hit die, adds Constitution, and moves a caster\'s slot table on, the same way every time', () => {
     const make = () => new Content('train').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'],
-      spells: ['cure', 'bless', 'anoint', 'prayer', 'cure_moderate', 'cure_serious'], wisdom: 14 });
+      spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'], wisdom: 14 });
     const dori = make(), hp = dori.base.maxHp;
     dori.state.experience = 3000;
     const events = Advancement.train(dori, 'seed');
@@ -61,7 +61,7 @@ describe('advancement', () => {
     // A level is taken at rest: every slot is ready, and the new second-level slot holds a second-level prayer.
     // One of each more for Wisdom 14, by the SRD's bonus spells (OR-1396).
     expect([dori.base.maxSlots, dori.state.slots]).toEqual([[3, 2], [3, 2]]);
-    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['prayer', 'cure_moderate']]);
+    expect(dori.state.prepared).toEqual([['cure', 'bless', 'anoint'], ['owls_wisdom', 'cure_moderate']]);
     const again = make(); again.state.experience = 3000;
     Advancement.train(again, 'seed');
     expect(again.base.maxHp).toBe(dori.base.maxHp);

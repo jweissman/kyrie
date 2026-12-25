@@ -4,6 +4,26 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Every specialist can learn three source spells at each rank
+    Spec: test/spell-studies.test.ts
+    In: specialist studies
+    Test: teaches three playable source spells per rank in every school and domain
+
+  Scenario: The lesser time spell buys a single action before the next combatant moves
+    Spec: test/spell-studies.test.ts
+    In: high magic and its lesser forms
+    Test: allows one private action for Borrowed Moment and 1d4+1 for Time Stop without touching a foe
+
+  Scenario: Summoned allies fight for one full round per caster level
+    Spec: test/spell-studies.test.ts
+    In: high magic and its lesser forms
+    Test: calls one bounded ally on both lists and dismisses it after the last full round
+
+  Scenario: A cleric can keep Implosion going by spending successive actions on different targets
+    Spec: test/spell-studies.test.ts
+    In: high magic and its lesser forms
+    Test: sustains Implosion against four different bodies for one slot, until the caster breaks off
+
   Scenario: A cleric can use negative energy against the living or to mend the undead
     Spec: test/inflict-wounds.test.ts
     In: Inflict Wounds

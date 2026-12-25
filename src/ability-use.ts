@@ -1,3 +1,5 @@
+import { ApparentTime } from './apparent-time';
+import { SpellTurning } from './spell-wards';
 import { Reactions } from './reactions';
 import { Conditions } from './ports/conditions';
 import { CompoundEffects } from './compound-effects';
@@ -93,8 +95,15 @@ export class AbilityUse {
     return !effect.when || expressions.condition(effect.when,
       actor ? Effects.context(actor, context.castingLevel) : context.values ?? {});
   }
-  private static spend(actor: Fighter, ability: ArenaAbility) {
-    Spellcasting.spend(actor, ability);
+  private static spend(actor: Fighter, ability: ArenaAbility, target: string) {
+    const prior = actor.channel?.spell === ability.id ? actor.channel : undefined;
+    if (prior?.targets.includes(target)) { throw new Error('Already targeted in this casting'); }
+    if (!prior) { Spellcasting.spend(actor, ability); }
+    delete actor.channel;
+    const remaining = (prior?.remaining ?? ability.spell?.sustain ?? 1) - 1;
+    if (remaining > 0) {
+      actor.channel = { spell: ability.id, targets: [...prior?.targets ?? [], target], remaining };
+    }
     // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
     if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {
       // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
@@ -129,7 +138,7 @@ export class AbilityUse {
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
     if (effects.length && effects.every(e => !AbilityUse.targets(e, targetId, expressions, context).length
       && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
-    if (actor && !context.free) { AbilityUse.spend(actor, ability); }
+    if (actor && !context.free) { AbilityUse.spend(actor, ability, chosenId); }
     context.spell = !!ability.spell;
     context.spellCastId = ability.spell
       ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
@@ -141,10 +150,14 @@ export class AbilityUse {
     if (targetId !== chosenId) {
       context.events.push({ type: 'intercept', turn: context.turn, actor: targetId, target: chosenId });
     }
-    const resisted = AbilityUse.resisted({ ability, effects, targetId, expressions, context, area: !!area });
+    const turned = SpellTurning.resolve(ability, targetId, context);
+    const landed = turned === ability ? effects
+      : turned.effects.filter(e => AbilityUse.conditionMet(e, actor, context, expressions));
+    const resisted = AbilityUse.resisted({ ability, effects: landed, targetId, expressions, context,
+      area: !!area || turned !== ability });
     let applied = 0, failed = 0;
     const touched = new Set<string>(), alive = new Set(context.fighters.filter(f => f.hp > 0).map(f => f.id));
-    for (const [i, effect] of effects.entries()) {
+    for (const [i, effect] of landed.entries()) {
       const targets = AbilityUse.targets(effect, targetId, expressions, context);
       let success = ['defend', 'flee', 'travel'].includes(effect.kind) && !targets.length;
       if (success) { Effects.apply(effect, actor!, 0, context); }
@@ -157,12 +170,12 @@ export class AbilityUse {
       }
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
-      const next = effects[i + 1];
+      const next = landed[i + 1];
       if (!success && !split && !this.independent(effect, next)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;
-    Reactions.cast(ability, actor, context);
+    if (!actor || !ApparentTime.held(actor)) { Reactions.cast(ability, actor, context); }
     context.drawn = outer; context.aim = aimed; context.applies = laid;
     context.spell = priorSpell; context.spellCastId = priorCastId; context.resisting = resisting;
     return { outcome: applied ? failed ? 'partial' as const : 'success' as const : 'failure' as const,
@@ -192,6 +205,7 @@ export class AbilityUse {
       if (!Volley.of(effect) || !context.actor) { yield aimed; continue; }
       const blows = expressions.amount(effect.count!, Effects.context(context.actor, context.castingLevel));
       for (let n = 0; n < blows; n++) {
+        if (effect.target === 'self' && aimed.hp <= 0) { return; }
         const target = Volley.next(aimed, context.fighters);
         if (!target) { return; }
         yield target;
@@ -210,6 +224,19 @@ export class AbilityUse {
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
         && !g.statuses.some(s => Effects.skips(s.id))
         && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
+  }
+  private static partial(effect: Effect, target: Fighter, { context, expressions }: {
+    context: EffectContext; expressions: Expressions }, values: Record<string, number>) {
+    if (effect.kind === 'apply' && effect.save?.lesser) {
+      Effects.apply({ ...effect, duration: effect.save.lesser }, target, 0, context);
+      return true;
+    }
+    if (effect.kind !== 'kill' || !effect.survive) { return false; }
+    Effects.damage(target, { amount: expressions.harm(effect.survive, values), type: 'untyped' }, context);
+    if (effect.stun) {
+      Effects.condition({ kind: 'apply', target: 'enemy', status: effect.stun, duration: 1 }, target, context);
+    }
+    return true;
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
@@ -249,10 +276,7 @@ export class AbilityUse {
       if (AbilityUse.save({ save: effect.save, target, difficulty }, expressions, context)) {
         // A partial save's lesser hold (see SaveOutcome), never on whoever is proof against it.
         const proof = !!effect.save.kind && Effects.immune(target, effect.save.kind);
-        if (effect.kind === 'apply' && effect.save.lesser && !proof) {
-          Effects.apply({ ...effect, duration: effect.save.lesser }, target, 0, context);
-          return 'partial';
-        }
+        if (!proof && AbilityUse.partial(effect, target, options, values)) { return 'partial'; }
         if (effect.save.success !== 'half') { return false; }
         amount = Math.floor(amount / 2); took = 'partial';
       }

@@ -7,9 +7,13 @@ import type { Ability } from '../rules/catalog-schema';
 export interface AbilityDomain {
   ability(id: string): Ability | undefined;
   all(): [string, Ability][];
+  study?(way: string, level: number): readonly string[];
 }
 export class Abilities {
   static of(id: string): Ability | undefined { return this.installed().ability(id); }
   static all(): [string, Ability][] { return this.installed().all(); }
+  static study(way: string | undefined, level: number): readonly string[] {
+    return way ? this.installed().study?.(way, level) ?? [] : [];
+  }
   private static installed(): AbilityDomain { return Installed.need('abilities'); }
 }

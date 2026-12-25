@@ -17,7 +17,7 @@ const mean = (id: string, castingLevel: number) => {
 };
 const cleric = (level: number) => {
   const c = new Content('cure').createCreature(ItemCatalog.canon, 'dori', { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], level,
-    spells: ['cure', 'bless', 'anoint', 'prayer', 'cure_moderate', 'cure_serious'], wisdom: 14 });
+    spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'], wisdom: 14 });
   c.state.hp = 1;
   return new CreatureStore(ItemCatalog.canon, [c]);
 };

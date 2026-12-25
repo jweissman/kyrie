@@ -76,7 +76,7 @@ describe('summoning', () => {
     expect(summoned.every(f => ['rat', 'spider', 'spider/great/cave', 'centipede'].includes(f.raceId))).toBe(true);
   });
   it('holds at most three and a third of the level, sending the oldest back', () => {
-    const owner = Field.caster('summon_vermin', 1);
+    const owner = Field.caster('summon_monster', 1);
     const context: EffectContext = { actor: owner, fighters: [owner], turn: 1, events: [], content: new Content('limit'),
       abilities: [], retreat: false, location: null, expressions: new Expressions('limit') };
     Summoning.call({ kind: 'summon', creature: 'rat', target: 'self', amount: { kind: 'literal', value: 5 } }, owner, context);
@@ -91,12 +91,12 @@ describe('summoning', () => {
     Field.until(battle, 'caster');
     Field.cast(battle, 'summon_monster_ii');
     const called = battle.state.combatants.find(f => f.summoner === 'caster')!;
-    expect(called.level).toBe(5);
+    expect(called.level).toBe(3);
     const s = Canon.creature(called.raceId);
-    expect(['construct', 'giant', 'demon']).toContain(s.type!);
+    expect(['wolf', 'boar', 'crocodile']).toContain(called.raceId);
     if (s.statistics!.growth?.hitPoints) {
       const g = s.statistics!.growth.hitPoints;
-      expect(called.maxHp).toBe(Math.max(1, g.base + Math.round((called.constitution - 10) / 2) + g.perLevel * 5));
+      expect(called.maxHp).toBe(Math.max(1, g.base + Math.round((called.constitution - 10) / 2) + g.perLevel * 3));
     }
   });
   it('gives a ranger the companion beast of its people', () => {

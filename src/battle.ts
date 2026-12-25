@@ -1,3 +1,4 @@
+import { ApparentTime } from './apparent-time'; import { Summoning } from './summoning';
 import { FightEnd } from './fight-end'; import { Flight } from './rules/flight';
 import { FightOptions, type Standing } from './fight-options'; import { Conditions } from './ports/conditions';
 import { AttackRoutine } from './attack-routine'; import { AbilityUse } from './ability-use';
@@ -262,7 +263,7 @@ export class Battle {
     const start = this.history.length;
     // A creature on the other side winds up a big blow before it lands: this turn it gathers itself.
     if (ability.windup && actor.team !== 'fighters' && !this.winding(actor, command)) {
-      actor.windup = { ...command };
+      delete actor.channel; actor.windup = { ...command };
       this.history.push({ type: 'windup', turn: this.turn, actor: actor.id, target: command.target,
         detail: Telegraph.gesture(actor, ability) });
       this.endTurn(actor);
@@ -271,7 +272,7 @@ export class Battle {
     }
     const landing = !!ability.windup && !!actor.windup;
     delete actor.windup;
-    if (ability.id === Parley.id) { this.demand(actor, command); return this.settled(start); }
+    if (ability.id === Parley.id) { delete actor.channel; this.demand(actor, command); return this.settled(start); }
     const context = this.context(actor);
     if (landing) { context.gathered = true; }
     if (actor.abilitySources?.[ability.id]) { context.source = actor.abilitySources[ability.id]; }
@@ -287,6 +288,7 @@ export class Battle {
       this.depart(actor); this.finishIfEliminated();
     } else if (context.retreat || context.location) { this.finish('escaped', 'retreat', { actor: actor.id, team: actor.team }); }
     else { this.finishIfEliminated(); }
+    if (!this.outcome && ApparentTime.continues(ability, actor, context)) { return this.settled(start); }
     // A creature with actions left this turn (hasted) acts again before its turn ends, if it has anything to do.
     if (!this.outcome && actor.hp > 0 && --this.actions > 0 && !actor.statuses.some(s => Effects.skips(s.id))
       && this.commandsFor(actor).length) {
@@ -350,6 +352,7 @@ export class Battle {
   }
   // Combat.round: initiative for every living creature, then every untimed condition ticks down and expires at zero.
   private round() {
+    if (this.fighters.some(f => f.summonedRounds !== undefined)) { Summoning.tick(this.context()); }
     this.expressions.keyed(`${this.rounds + 1}:morale`); this.rout();
     this.rounds++;
     const living = this.fighters.filter(f => f.hp > 0);
@@ -409,15 +412,15 @@ export class Battle {
   private others(f: Fighter): boolean {
     return this.fighters.some(x => x !== f && x.team === f.team && x.hp > 0 && x.summoner !== f.id);
   }
-  private advance() {
+  private nextActor() {
     do {
       if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
       this.cursor++;
       if (this.cursor >= this.order.length) { this.round(); }
       this.turn++;
     } while (!this.actor() || this.actor().hp === 0);
-    this.startTurn();
   }
+  private advance() { this.nextActor(); this.startTurn(); }
   // Combat.turn's start: cooldowns tick; a creature with noActions loses the turn.
   // A kind's own actions a turn (Orsino's monsterAttacksPerTurn: an owlbear's two, a dragon's three); one for people.
   static actionsOf(f: Fighter): number {
@@ -441,13 +444,9 @@ export class Battle {
       }
       // A creature that loses its turn loses the blow it was winding up.
       if (actor.windup) { HeavyBlow.lose(actor, this.kit, this.context()); }
+      delete actor.channel;
       this.history.push({ type: 'skip', turn: this.turn, actor: actor.id, ...ShakingOff.tick(actor, this.context(actor)) });
-      if (this.turn >= this.maxTurns) { this.finish('draw', 'turn-limit'); return; }
-      do {
-        this.cursor++;
-        if (this.cursor >= this.order.length) { this.round(); }
-        this.turn++;
-      } while (!this.actor() || this.actor().hp === 0);
+      this.nextActor();
     }
   }
   // A guard stands, over a companion or for oneself, until the guard's own next turn.

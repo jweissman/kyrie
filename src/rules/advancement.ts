@@ -135,8 +135,13 @@ export class Advancement {
     // A spell of a level the caster has no slot for is no choice at all: Orsino's reach, within the slot table's.
     const reach = Math.min(Fighting.maxSpellLevel(creature.base.level),
       Spellcasting.table(creature.classId, creature.base.level, creature.base).length);
-    return Array.from({ length: reach }, (_, i) =>
-      Creation.spellbook(spec.spellAccess!.tradition, i + 1)).flat().filter(id => !known.has(id));
+    const { tradition, school, domain } = spec.spellAccess!;
+    // Put the three studies of each rank first. A specialist can spend a lesson on a borrowed cantrip.
+    return Array.from({ length: reach + 1 }, (_, level) => {
+      const list = Creation.spellbook(tradition, level);
+      const studies = Abilities.study(school ?? domain, level).filter(id => list.includes(id));
+      return [...studies, ...(level ? list.filter(id => !studies.includes(id)) : [])];
+    }).flat().filter(id => !known.has(id));
   }
   // The feats a companion with one to take may choose: its class's, of its level or below, not held, and not one
   // that a held feat rules out (a knight is no barbarian), as Orsino's featsForCombatant.

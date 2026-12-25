@@ -94,13 +94,6 @@ export class Effects {
       && (!Number.isSafeInteger(effect.castingLevel) || effect.castingLevel < 1)) {
       throw new Error('A cast has a positive whole-number caster level');
     }
-    for (const amount of [...('amount' in effect ? [effect.amount] : []), ...(effect.save ? [effect.save.difficulty] : [])]) {
-      if (!amount || (amount.kind !== 'literal' && amount.kind !== 'deem')
-        || (amount.kind === 'literal' && (!Number.isSafeInteger(amount.value) || amount.value < 0))
-        || (amount.kind === 'deem' && (typeof amount.expression !== 'string' || !amount.expression.trim()))) {
-        throw new Error('Invalid typed effect amount');
-      }
-    }
     if (effect.kind === 'gain' && !RuleConstants.resources.includes(effect.resource)) {
       throw new Error(`Unknown resource ${effect.resource}`);
     }
@@ -118,6 +111,7 @@ export class Effects {
     if (effect.save?.kind !== undefined && !Object.hasOwn(RuleConstants.saveKinds, effect.save.kind)) {
       throw new Error(`Unknown save category ${effect.save.kind}`);
     }
+    if (effect.kind === 'kill' && effect.stun) { Effects.status(effect.stun); }
     if (effect.kind === 'apply') { Effects.status(effect.status); }
     // Removing a status Kyr cannot execute is harmless: nothing can hold it.
     if (effect.kind === 'remove' && !effect.pattern && !Conditions.of(effect.status)) {
@@ -125,7 +119,8 @@ export class Effects {
     }
     if (effect.kind === 'apply' && effect.clock !== undefined
       && !['owner-turn', 'world-time', 'until-removed'].includes(effect.clock)) { throw new Error('Unknown condition clock'); }
-    const lasting = effect.kind === 'apply' ? Lasting.problem(effect.duration) : undefined;
+    const lasting = (effect.kind === 'apply' || effect.kind === 'summon') && effect.duration !== undefined
+      ? Lasting.problem(effect.duration) : undefined;
     if (lasting) { throw new Error(lasting); }
     if (effect.kind === 'learn' && !abilities.includes(effect.ability)) { throw new Error('Unknown taught ability'); }
     // A raising gives back at most the whole of a body's health (150% set 22 of 15, which no store would keep).
@@ -145,7 +140,7 @@ export class Effects {
     target.hp += healing ? applied : -applied;
     context.events.push({ type: healing ? 'heal' : 'damage', turn: context.turn,
       actor: Effects.sourceId(context), target: target.id, rolled: amount, amount: applied, hp: target.hp });
-    if (!healing && target.hp === 0) { context.events.push({ type: 'death', turn: context.turn, actor: target.id }); }
+    if (!healing && target.hp === 0) { delete target.channel; context.events.push({ type: 'death', turn: context.turn, actor: target.id }); }
     if (kept.absorption) {
       for (const s of target.statuses) { if (Pools.full(s)) { s.remaining = 0; } }
       Effects.expire(target, s => Pools.full(s), context);
@@ -404,7 +399,7 @@ export class Effects {
   // (Pools) is rolled now, by whoever gave it, or by its holder when nobody did (a ward from a lantern lifted off its
   // hook: "14 + 2 * #level" had
   // no level to read, and the page showed the engine's error).
-  static condition(effect: Extract<Effect, { kind: 'apply' }>, target: Fighter, context: EffectContext) {
+  static condition(effect: Extract<Effect, { kind: 'apply' }>, target: Fighter, context: EffectContext): void {
     if (target.hp === 0) { return; }
     // A hold already on is not lengthened: a creature that loses its turns to it is not held a whole fight by the
     // same spell cast again each round (a red dragon frozen throughout by a first-level mage's frostbite).
@@ -414,6 +409,9 @@ export class Effects {
       Effects.context(context.actor ?? target, context.castingLevel));
     if (rounds < 1) { return; }
     const status = Effects.status(effect.status);
+    if (context.field && !effect.clock && status.lifetime === 'persistent' && typeof effect.duration !== 'number') {
+      return Effects.condition({ ...effect, duration: Math.ceil(rounds / 100), clock: 'world-time' }, target, context);
+    }
     const prior = ConditionAmount.prior(status.stacking, target.statuses, effect.status);
     // A flame in hand is one: a lantern lit puts out the candle that burned (see Flames).
     const out = Flames.out(target.statuses, effect.status);

@@ -35,7 +35,7 @@
       "name": "A wand for each school", "kind": "wand", "axis": "school", "of": "item", "by": "held",
       "about": "Each gives its bearer a spell of one school, even in a warrior's hand.",
       "members": {
-        "abjuration": "wand_of_armor", "conjuration": "wand_of_acid_splash", "divination": "wand_of_true_strike",
+        "abjuration": "wand_of_resistance", "conjuration": ["wand_of_acid_splash", "wand_of_armor"], "divination": "wand_of_true_strike",
         "enchantment": "wand_of_bless", "evocation": "wand_of_burning_hands", "illusion": "wand_of_blur",
         "necromancy": "wand_of_shrieking_missile", "transmutation": "wand_of_barkskin"
       }
@@ -150,7 +150,7 @@
     "light_ladder": {
       "name": "Light in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "Read in the dark, burn a mark into an enemy and lead the company into daylight.",
-      "members": {"0": "cool_eyelids", "1": "the_illuminated_page", "2": ["the_open_eye", "first_light"], "3": "robes_of_noon", "4": ["the_burning_lens", "daylight"], "5": ["procession_of_candles", "sunburst"], "6": "the_suns_census", "7": "morning_bells", "8": "the_white_beacon", "9": "dawn_beneath_the_earth"}
+      "members": {"0": "cool_eyelids", "1": "the_illuminated_page", "2": ["the_open_eye", "first_light"], "3": ["robes_of_noon", "daylight"], "4": "the_burning_lens", "5": "procession_of_candles", "6": "the_suns_census", "7": "morning_bells", "8": ["the_white_beacon", "sunburst"], "9": "dawn_beneath_the_earth"}
     },
     "love_ladder": {
       "name": "Love in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",

@@ -68,7 +68,11 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       (0 to 3, sixteen creatures), Heal (5 to 6, five creatures), Dancing Lights (an illusionist's cantrip, evocation) …
       (spells-orsino.md). How: measure each move's draws (the creation pins, SpellSelection's ranked draw) and its
       casters (Battle's level gate) first, then land them in one batch with the kept traces re-pinned | spells-1224
-    Status: open (24 Dec); blocked by its generation impact, unmeasured
+    Spec: test/srd-spell-structure.test.ts
+    In: the spells' structure, as the SRD has it
+    Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
+    Status: closed (25 Dec). The study lists move 39 levels and nine schools. See spell-studies.md for draws,
+      existing casters and the test of Raise Dead at levels eight and nine.
     When: M22-beta, Game
 
   @OR-9876 @P3 @direction

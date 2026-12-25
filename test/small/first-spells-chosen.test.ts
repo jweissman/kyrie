@@ -109,10 +109,10 @@ describe('a caster\'s first spells', () => {
       return Heroes.of({ name: 'Ada', line: 'human', level: 1, hp: 4, maxHp: 4 }, CharacterSheets.sheet(ItemCatalog.canon, c)).known!;
     };
     const mage = page('mage', 'evoker');
-    expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Quickstep',
-      'Detect Secret Doors', 'Light']);
+    expect([mage.head, ...mage.spells.map(x => x.value)]).toEqual(['Spells', 'Magic Missile', 'Second Sight',
+      'Detect Secret Doors', 'Dancing Lights']);
     expect(mage.spells[2]!.said).toBe('Detect Secret Doors. Finds a hidden catch and lets it go.');
-    expect(mage.more).toBe('six more');
+    expect(mage.more).toBe('seven more');
     expect(page('cleric', 'vitalist').head).toBe('Prayers');
   });
 

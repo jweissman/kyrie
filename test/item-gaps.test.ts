@@ -114,7 +114,7 @@ describe('what the item audit found the runtime left undone', () => {
   it('lets the Staff of Mercy strengthen a cleric\'s actual healing', () => {
     const cleric = new Content('mercy-staff').createCreature(ItemCatalog.canon, 'cleric', {
       raceId: 'human', classId: 'cleric', level: 5, traits: ['vitalist'], wisdom: 14,
-      spells: ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'],
+      spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'resist_fire', 'cure_serious'],
     });
     cleric.base.maxHp = 100; cleric.state.hp = 10;
     const bare = new CreatureStore(ItemCatalog.canon, [structuredClone(cleric)]);

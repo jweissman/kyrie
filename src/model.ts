@@ -34,6 +34,7 @@ export interface Fighter {
   statuses: ConditionInstance[];
   // The creature whose call brought it into the fight, for a summoned one.
   summoner?: string;
+  summonedRounds?: number;
   // The animal that answers its call, once one has (see Summoning.call).
   companion?: Companion;
   // Where each of its cycling abilities is in its cycle (Orsino's cycleEffects: prismatic spray's beams).
@@ -51,6 +52,8 @@ export interface Fighter {
   environment?: string;
   // Successful category saves in this encounter; Orsino fails a fourth success of one category automatically.
   saved?: Record<string, number>;
+  // Successive turns of a single casting. Each target can be attempted once, even on a save.
+  channel?: { spell: string; targets: string[]; remaining: number };
   cooldowns: Record<string, number>;
   // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has
   // taken since it began.
@@ -119,7 +122,7 @@ export type CombatEvent = (
     racial?: number }
   // A guard takes a blow meant for the one they guard; a creature winds up a big blow, or loses it (to a stun, or by:
   // to whoever goaded it onto themselves).
-  | { type: 'intercept'; turn: number; actor: string; target: string }
+  | { type: 'intercept'; turned?: true; turn: number; actor: string; target: string }
   // A caster's check against a creature's spell resistance: d20 and casting level against it (see SpellResistance).
   | { type: 'resist'; turn: number; actor: string; target: string; die: number; level: number; rolled: number;
     difficulty: number; success: boolean }

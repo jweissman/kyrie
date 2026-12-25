@@ -1,6 +1,45 @@
 {
   "about": "Conditions: states applied to a creature for a while (or until removed). modifiers use the Orsino vocabulary (see src/rules/modifiers.ts); onTurnEnd damage or healing happens at the end of the holder's turn, or on each tick of a world-time clock. Orsino statuses are generated into data/catalog/orsino/conditions.json; this file holds Kyr's own conditions and deliberate adaptations of Orsino ones.",
   "conditions": {
+    "borrowed_life": {
+      "begins": "A second pulse beats in {target}’s throat.", "ends": "{target}’s second pulse fades.",
+      "name": "Borrowed Life",
+      "description": "Temporary hit points absorb harm until spent.",
+      "lifetime": "encounter",
+      "modifiers": {"tempHp": "1d10 + min(#castingLevel, 10)"},
+      "source": {"kyr": true}
+    },
+    "timestopped": {
+      "name": "Outside Time",
+      "description": "Only the caster acts, and no other creature can be touched.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"orsino": "status:timestopped", "fidelity": "adapted", "notes": "Only the caster acts, and no other creature can be touched."},
+      "privateTime": true
+    },
+    "shapechanged": {
+      "name": "Dragon Form",
+      "description": "A dragon’s hide turns blows and fire. Wings carry you aloft.",
+      "lifetime": "encounter",
+      "modifiers": {"hide": 8, "attributes": {"strength": 12, "constitution": 4}, "resistances": {"fire": 1}, "bonusMeleeDamage": "1d8"},
+      "source": {"orsino": "arcaneSpell:shapechange", "fidelity": "adapted", "notes": "A dragon’s hide turns blows and fire. Wings carry you aloft."}
+    },
+    "spellturn": {
+      "name": "Spell Turning",
+      "description": "Reflect a targeted spell if enough spell levels remain. Touch attacks and areas pass through.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"orsino": "status:spellturn", "fidelity": "adapted", "notes": "Reflect a targeted spell if enough spell levels remain. Touch attacks and areas pass through."},
+      "turnSpells": true
+    },
+    "major_spellturn": {
+      "name": "Perfect Turning",
+      "description": "Reflect a targeted spell if enough spell levels remain. Touch attacks and areas pass through.",
+      "lifetime": "encounter",
+      "modifiers": {},
+      "source": {"orsino": "status:major_spellturn", "fidelity": "adapted", "notes": "Reflect a targeted spell if enough spell levels remain. Touch attacks and areas pass through."},
+      "turnSpells": true
+    },
     "preparing_to_charge": {"name": "Preparing to Charge", "description": "Preparing to Charge", "lifetime": "encounter", "modifiers": {"toHit": 2, "bonusDamage": 2}, "hooks": {"onAttackResolved": [{"kind": "remove", "status": "", "pattern": "Preparing to Charge", "target": "self"}]}, "compel": "charge", "source": {"orsino": "ability:prepare_charge", "fidelity": "adapted", "notes": "Spent by the charge it readies, landed or missed: the SRD's charge is a blow that can miss (28 December, OR-10499)."}},
     "bleed": {"name": "Bleeding", "description": "Suffering from a grievous wound.", "lifetime": "encounter", "modifiers": {"onTurnEnd": [{"kind": "damage", "amount": "1d2", "damageType": "bleed"}]}, "trigger": "piercing", "turnedBy": "metal", "saveKind": "bleed", "source": {"orsino": "status:bleed", "fidelity": "adapted", "notes": "Orsino's, but for its armour: metal turns the point (28 December, OR-10499)."}},
     "defending": {
@@ -915,7 +954,7 @@
     "stoneskin": {
       "name": "Stoneskin",
       "description": "Skin as hard as stone: ten less from each blow of a weapon, but adamantine's.",
-      "lifetime": "encounter",
+      "lifetime": "persistent",
       "modifiers": { "reduces": { "amount": 10, "unless": ["adamantine"] } },
       "begins": "{target}'s skin hardens to stone.",
       "ends": "{target}'s skin softens.",
@@ -924,7 +963,7 @@
         "srd35": "spell:stoneskin",
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
-        "notes": "The SRD's reduction, 10/adamantine, in place of Orsino's three harder to hit (24 December, OR-11181). The SRD ends it once it has kept off ten a casting level: left out, since it is held three turns, not ten minutes a level."
+        "notes": "The SRD's reduction, 10/adamantine, in place of Orsino's three harder to hit (24 December, OR-11181). A reserve of ten per caster level, at most 150, pays for the harm kept off."
       }
     },
     "fire_resistant": {
@@ -1012,6 +1051,14 @@
         "conversion": "srd35-westernesse-v1",
         "notes": "The 3.5 SRD's Defensive Precognition (psion 1, the seer's here: OR-2440): a +1 insight bonus to Armor Class and to saving throws. A minute a level in the SRD; an hour here, and kept beyond a fight (persistent), so that it is foreseen before one."
       }
+    },
+    "foresight_ward": {
+      "begins": "{target} sees the next blow coming.", "ends": "The future closes to {target}.",
+      "name": "Foresight",
+      "description": "A premonition grants +2 to defence and Reflex saves.",
+      "lifetime": "persistent",
+      "modifiers": {"ac": -2, "saves": {"reflex": 2}, "initiative": 2},
+      "source": {"kyr": true}
     },
     "resistant": {
       "name": "Resistance",

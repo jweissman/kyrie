@@ -2900,6 +2900,7 @@
     "test/small/arcane-schools.test.ts": 1497,
     "test/small/divine-domains.test.ts": 3050,
     "test/small/spell-levels.test.ts": 855,
-    "test/inflict-wounds.test.ts": 1051
+    "test/inflict-wounds.test.ts": 1051,
+    "test/spell-studies.test.ts": 1920
   }
 }

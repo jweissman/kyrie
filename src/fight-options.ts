@@ -1,3 +1,4 @@
+import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
 import type { Command, Fighter } from './model';
@@ -26,6 +27,10 @@ export class FightOptions {
   // compelled ability; a taunted one must target its taunter.
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
+    if (ApparentTime.held(actor)) {
+      return this.kit.listed([...new Set([...actor.abilities, 'wait'])]).filter(a =>
+        FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
+    }
     const known = [...actor.abilities, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
@@ -37,6 +42,7 @@ export class FightOptions {
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
   private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
     return !a.world && Spellcasting.affordable(actor, a)
+      && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
@@ -77,6 +83,9 @@ export class FightOptions {
     // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
     const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
       : Positions.aims(actor, fighters, ability);
+    if (ApparentTime.held(actor)) { return targets.filter(t => ApparentTime.allows(ability, actor, t)); }
+    const channel = actor.channel;
+    if (channel?.spell === ability.id) { return targets.filter(t => !channel.targets.includes(t.id)); }
     return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? targets
       : targets.filter(t => FightOptions.open(t, ability)), fighters);
   }

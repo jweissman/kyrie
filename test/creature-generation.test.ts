@@ -25,7 +25,7 @@ describe('compositional creature generation', () => {
     expect(new Content('general').createCreature(ItemCatalog.canon, 'entity', contexts[0]!).classId).toBe('warrior');
   });
   it('derives hit points, spell slots and spells from Orsino\'s chassis, honouring authored scores', () => {
-    const spells = ['cure', 'bless', 'anoint', 'prayer', 'cure_moderate', 'cure_serious'];
+    const spells = ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'];
     const context = { raceId: 'dwarf', classId: 'cleric', traits: ['vitalist'], spells, strength: 18,
       constitution: 15, wisdom: 14, name: 'Chosen' } satisfies CreatureGenerationContext;
     const low = new Content('scaling').createCreature(ItemCatalog.canon, 'low', { ...context, level: 1 });

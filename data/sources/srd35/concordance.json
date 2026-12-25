@@ -191,7 +191,9 @@
   },
   "rat/great": {
    "srd": "dire-rat",
-   "carries": { "disease": "rider:filth_fever" },
+   "carries": {
+    "disease": "rider:filth_fever"
+   },
    "notes": "The Great Rat is the fixed Dire Rat profile; Filth Fever is carried by its gnaw."
   },
   "rat/midden": {
@@ -458,7 +460,28 @@
   "wail_of_the_banshee": "wail-of-the-banshee",
   "wail_of_the_banshee_death": "wail-of-the-banshee",
   "weakness": "ray-of-enfeeblement",
-  "weird": "weird"
+  "weird": "weird",
+  "hold_person_arcane": "hold-person",
+  "hold_monster": "hold-monster",
+  "hold_person_mass": "hold-person-mass",
+  "hold_monster_mass": "hold-monster-mass",
+  "charm_monster": "charm-monster",
+  "dominate_monster": "dominate-monster",
+  "phantasmal_killer": "phantasmal-killer",
+  "summon_monster_divine": "summon-monster-i",
+  "summon_monster_ii_divine": "summon-monster-ii",
+  "summon_monster_iii_divine": "summon-monster-iii",
+  "summon_monster_iv_divine": "summon-monster-iv",
+  "summon_monster_v_divine": "summon-monster-v",
+  "summon_monster_vi_divine": "summon-monster-vi",
+  "summon_monster_vii_divine": "summon-monster-vii",
+  "summon_monster_viii": "summon-monster-viii",
+  "summon_monster_viii_divine": "summon-monster-viii",
+  "summon_monster_ix": "summon-monster-ix",
+  "summon_monster_ix_divine": "summon-monster-ix",
+  "hold_monster_law": "hold-monster",
+  "resistance_divine": "resistance",
+  "light_divine": "light"
  },
  "identities": {
   "boar/wild": "test/wild-boar.test.ts",
@@ -545,7 +568,37 @@
   "blur": "test/blur.test.ts",
   "displacement": "test/blur.test.ts",
   "barkskin": "test/barkskin.test.ts",
-  "life_drain": "test/vampiric-touch.test.ts"
+  "life_drain": "test/vampiric-touch.test.ts",
+  "hold_monster": "test/spell-studies.test.ts",
+  "hold_monster_law": "test/spell-studies.test.ts",
+  "hold_monster_mass": "test/spell-studies.test.ts",
+  "hold_person_arcane": "test/spell-studies.test.ts",
+  "hold_person_mass": "test/spell-studies.test.ts",
+  "phantasmal_killer": "test/spell-studies.test.ts",
+  "shapechange": "test/spell-studies.test.ts",
+  "spellturning": "test/spell-studies.test.ts",
+  "summon_monster": "test/spell-studies.test.ts",
+  "summon_monster_divine": "test/spell-studies.test.ts",
+  "summon_monster_ii": "test/spell-studies.test.ts",
+  "summon_monster_ii_divine": "test/spell-studies.test.ts",
+  "summon_monster_iii": "test/spell-studies.test.ts",
+  "summon_monster_iii_divine": "test/spell-studies.test.ts",
+  "summon_monster_iv": "test/spell-studies.test.ts",
+  "summon_monster_iv_divine": "test/spell-studies.test.ts",
+  "summon_monster_ix": "test/spell-studies.test.ts",
+  "summon_monster_ix_divine": "test/spell-studies.test.ts",
+  "summon_monster_v": "test/spell-studies.test.ts",
+  "summon_monster_v_divine": "test/spell-studies.test.ts",
+  "summon_monster_vi": "test/spell-studies.test.ts",
+  "summon_monster_vi_divine": "test/spell-studies.test.ts",
+  "summon_monster_vii": "test/spell-studies.test.ts",
+  "summon_monster_vii_divine": "test/spell-studies.test.ts",
+  "summon_monster_viii": "test/spell-studies.test.ts",
+  "summon_monster_viii_divine": "test/spell-studies.test.ts",
+  "time_stop": "test/spell-studies.test.ts",
+  "weird": "test/spell-studies.test.ts",
+  "implosion": "test/spell-studies.test.ts",
+  "stoneskin": "test/spell-studies.test.ts"
  },
  "conversions": {
   "sound_burst": {
@@ -655,12 +708,12 @@
    "save": "Willing allies accept the cure. Damage to undead is omitted.",
    "dc": "Willing allies make no save."
   },
-    "mass_heal": {
-     "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",
-     "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
-     "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
-     "dc": "harmless: none is made by willing allies"
-    },
+  "mass_heal": {
+   "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",
+   "target": "the SRD's one or more creatures within close range; Kyr heals every ally in the encounter",
+   "save": "harmless: Kyr applies the cure to willing company members; undead-specific harm is omitted",
+   "dc": "harmless: none is made by willing allies"
+  },
   "armor": {
    "school": "Orsino's abjuration, kept by the owner's word: the SRD's conjuration would move abjurers' and conjurers' draws (srd-proving-cases.md, case 22)",
    "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
@@ -725,24 +778,16 @@
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 38)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 38)"
   },
-  "paralyzing_touch": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)",
-   "duration": "six rounds: the SRD's 1d6+2, its mean rounded up, for Kyr's durations are not rolled (srd-proving-cases.md, case 36)"
-  },
   "hold_person": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
   "calm_emotions": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)",
-   "duration": "three rounds, the census's caster's, at every casting level, for the SRD's concentration up to a round a level: Kyr's casters do not concentrate (srd-proving-cases.md, case 24)"
+   "duration": "One round per caster level. A blow breaks the calm. Concentration is automatic."
   },
   "remove_fear": {
    "save": "harmless: made by none who takes it willingly (srd-proving-cases.md, case 21)",
    "dc": "harmless: none is made (srd-proving-cases.md, case 21)"
-  },
-  "terror": {
-   "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)",
-   "duration": "three rounds for whoever fails, one for whoever saves: the SRD's 1d4, its mean rounded up, for Kyr's durations are not rolled (srd-proving-cases.md, case 20)"
   },
   "shield": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion (srd-proving-cases.md, case 19)",
@@ -775,16 +820,13 @@
    "dc": "harmless: none is made (srd-proving-cases.md, case 49)"
   },
   "comprehend_languages": {
-   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is",
-   "duration": "an hour, where the SRD's is ten minutes a level"
+   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is"
   },
   "comprehend_languages_divine": {
-   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is",
-   "duration": "an hour, where the SRD's is ten minutes a level"
+   "target": "laid on a companion too, not only the caster, so that it is cast between fights as a ward is"
   },
   "obscuring_mist_divine": {
-   "target": "on one who then goes in it, and the company with them (stealth), where the SRD's stays where it rose",
-   "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's is a minute a level"
+   "target": "on one who then goes in it, and the company with them (stealth), where the SRD's stays where it rose"
   },
   "silent_image": {
    "dc": "none is made: what it shows is that nobody is there, and nobody comes up to it",
@@ -793,12 +835,77 @@
   "enlarge_person": {
    "save": "harmless: made by none who takes it willingly, and Kyr's caster lays it only on themselves or a companion",
    "dc": "harmless: none is made",
-   "resist": "harmless: nobody resists what they take willingly",
-   "duration": "ten minutes on the world's clock, its shortest measure, where the SRD's is a minute a level"
+   "resist": "harmless: nobody resists what they take willingly"
   },
   "detect_secret_doors": {
    "target": "the thing it is cast for, where the SRD's is whatever stands in a cone",
    "duration": "at once, for the ten minutes and less the SRD's is minded"
+  },
+  "summon_monster": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_ii": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_ii_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_iii": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_iii_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_iv": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_iv_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_v": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_v_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_vi": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_vi_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_vii": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_vii_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_viii": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_viii_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_ix": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "summon_monster_ix_divine": {
+   "target": "One ally appears at the caster. Kyr uses its local bestiary and has no placement grid."
+  },
+  "hold_person_mass": {
+   "target": "The hold reaches eligible combatants on the opposing side. No spacing check."
+  },
+  "hold_monster_mass": {
+   "target": "The hold reaches eligible combatants on the opposing side. No spacing check."
+  },
+  "implosion": {
+   "target": "One new corporeal enemy each round. A save still spends the attempt."
+  },
+  "weird": {
+   "target": "Every living enemy in the encounter. Kyr omits the thirty-foot grouping."
   }
  }
 }
