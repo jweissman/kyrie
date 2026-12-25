@@ -2,6 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import type { Choice } from '../presentation/choice-list';
 import { Attending } from '../presentation/attending';
 import { Deals } from '../presentation/deals';
+import { Knowing } from '../presentation/knowing';
 import { TalkFocus } from '../presentation/talk-focus';
 import type { Ware } from './wares';
 import type { Screen } from '../presentation/screen-types';
@@ -16,12 +17,14 @@ import type { Screen } from '../presentation/screen-types';
 // did.
 export class TradeUse {
   static readonly needs = ['light', 'rations'] as const;
+  private static readonly appraising: readonly string[] = ['appraise', 'appraise_beyond'];
   static of(campaign: CampaignView | undefined, wares: readonly Ware[], sales: readonly Choice[]):
     { useful: boolean; wanted: Choice[] } {
     if (!campaign) { return { useful: true, wanted: [] }; }
     const world = campaign.world, actor = campaign.playerActor ?? 'party';
     const recovered = world.relates('recovered') ? new Set(world.related('recovered').map(r => r.args[0]!)) : new Set();
-    const useful = sales.some(s => /^appraise/.test(s.does ?? '') || Deals.is(campaign, s.does, s.binds?.ware)
+    const worn = Knowing.worn.bind(Knowing, campaign);
+    const useful = sales.some(s => this.appraising.includes(s.does ?? '') || Deals.is(worn, s.does, s.binds?.ware)
       || (s.targets ?? []).some(t => recovered.has(t)));
     const members = new Set(world.relates('memberOf') ? world.relatedTo('memberOf', actor).map(r => r.args[0]!) : []);
     const kinds = new Set((world.relates('ownedItem') ? world.related('ownedItem') : [])
