@@ -49,6 +49,17 @@ Feature: Wonders and traps
     In: wonders and traps
     Test: says what hurt whoever risks a trap: what it did, and the wound
 
+  Scenario: names only what the catalog has, where the catalog puts it, and says of every hole what it is
+    Spec: test/small/content-cycles.test.ts
+    In: the cycles' map
+    Test: names only what the catalog has, where the catalog puts it, and says of every hole what it is
+    Sources: the owner, 25 December ("we already have a cycle of staves but we could have a cycle of cycles there")
+
+  Scenario: reads the grid of kind by axis from the catalog: a blade's energy its blow's, a wand's school its spell's
+    Spec: test/small/content-cycles.test.ts
+    In: the cycles' map
+    Test: reads the grid of kind by axis from the catalog: a blade's energy its blow's, a wand's school its spell's
+
   @OR-7210 @P2 @direction
   Scenario: The Mathematical Age's great instruments as singularities that exist in the world
     Wanted: The Mathematical Age's great instruments as singularities that exist in the world: one of each per
@@ -137,3 +148,43 @@ Feature: Wonders and traps
       doc/design/caster-sets-2026-12-12.md (archived: docs-prune-2026-12-28))
     Status: open (12 Dec)
     When: M23, Game
+
+  @OR-11450 @P3 @requirement
+  Scenario: A great staff for each school still without one
+    Wanted: The schools' cycle of staves (data/catalog/cycles.json, great_staves) has no staff of enchantment, illusion
+      or divination. One is written only where it is best at something of its own in the duels
+      (scripts/balance/duels.ts) and holds a spell of its school that runs; divination waits on its school, which has
+      three spells. Acceptance: the cycle's hole closed, the staff best in one reading of nine and no staff best in
+      more than half | the owner, 25 December ("we already have a cycle of staves")
+    Status: open (25 Dec)
+    When: M23, World
+
+  @OR-11451 @P3 @requirement
+  Scenario: Rings of energy resistance, a cycle over the SRD's five energies
+    Wanted: The SRD's rings of energy resistance are a cycle over fire, cold, electricity, acid and sonic in three
+      grades (10, 20, 30). The catalog has the Ring of the Firmament alone, which holds off three at once, and no ring
+      against acid or thunder. Made from one table (energy by grade), never fifteen entries by hand; each proved against
+      a creature that deals its energy. Acceptance: the grid's ring by energy row (scripts/census/cycles.ts) full for
+      the five | the owner, 25 December ("trying to find cycles -- magic rings, swords")
+    Status: open (25 Dec)
+    When: M23, World
+
+  @OR-11452 @P2 @requirement
+  Scenario: Blades that carry an energy: the SRD's flaming, frost, shock and thundering
+    Wanted: An axis of the arms' overlay (data/catalog/item-variations.json) that adds a blow's energy, +1d6 of it on
+      a hit, with the SRD's four as its values; an overlay has no field for a hook today. Each proved against a kind
+      weak to its energy and a kind indifferent; drawn rarely, with what it moves in loot draws measured before it
+      lands. Acceptance: the grid's blade by energy cells for cold and sonic filled by the axis | the owner, 25
+      December ("trying to find cycles -- magic rings, swords")
+    Status: open (25 Dec)
+    When: M22-beta, World
+
+  @OR-11453 @P3 @requirement
+  Scenario: A wand for each low spell worth carrying, from one table
+    Wanted: Three wands stand (Magic Missile, Cure Minor Wounds, Paralyzing Touch): five schools and nine energies have
+      none. A wand is its spell and its charges, so the rest are a table's work (spell, charges, worth), each placed
+      in a shop or a tier and proved by its spell's own spec. Acceptance: the grid's wand rows
+      (scripts/census/cycles.ts) filled where a spell of the first three levels runs | the owner, 25 December
+      ("multiplied from tables, not written one by one", DR-395)
+    Status: open (25 Dec)
+    When: M23, World

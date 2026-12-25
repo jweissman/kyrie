@@ -2785,6 +2785,7 @@
     "test/small/holding-ground.test.ts": 3400,
     "test/small/met-night.test.ts": 3680,
     "test/small/families.test.ts": 789,
-    "test/small/whim.test.ts": 2030
+    "test/small/whim.test.ts": 2030,
+    "test/small/content-cycles.test.ts": 774
   }
 }

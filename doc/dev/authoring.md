@@ -617,7 +617,9 @@ repeats, tests, traces and reach, and keeps each kind of evidence apart ([checkl
   kinds of creature through their stages (defined, usable, aligned, placed, useful, integrated) and lists the kinds
   stuck before each. Pick a slice from those lists, and read that page before adding to a catalog. `bun
   scripts/census/weakness.ts --kinds --spells` says, for each kind of harm, the placed kinds the worse for it, and for
-  each offensive spell the placed kind it out-damages its caster's plain weapon against.
+  each offensive spell the placed kind it out-damages its caster's plain weapon against. `bun scripts/census/cycles.ts`
+  prints each cycle of `data/catalog/cycles.json` with its holes, and the grid of kind by axis (staff, ring, blade,
+  wand, creature, spell against school and energy): its gaps are the queue for content made as a cycle.
 - **The world gate** (`bun run quantity`) and **the experience gate** (`bun run quality`, from one replay of the golden
   walk) read the world's numbers; never widen a band to pass.
 - **Write properties, not transcripts.** Assert the phase, the fact, that an act is offered or not, that a line

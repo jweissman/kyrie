@@ -10,7 +10,9 @@ export class Corpus {
   static readonly root = resolve(import.meta.dir, '..', '..');
   // The files that name content of any kind without a life coming by it: Orsino's generated catalog, the pictures,
   // a module's own specs and the sources.
-  static readonly apart = [/^catalog\/orsino\//, /^paintings\//, /\/specs\//, /^sources\//];
+  static readonly apart = [/^catalog\/orsino\//, /^paintings\//, /\/specs\//, /^sources\//,
+    // The cycles' map names its members without a life coming by them: it is no placing, for a thing, a spell or a kind.
+    /^catalog\/cycles\.json$/];
   // A line of Kyr or a script that asks for a thing: a condition, not a placing.
   static readonly asking = /\b(?:Requires|when|unless|if|needs?|holding|carries|carrying|has|have|wields?|wearing)\b/;
   private static read?: CorpusText[];
