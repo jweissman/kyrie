@@ -115,20 +115,6 @@ Module wrayford "The Third Night" {
       Assert at(actor, guild_cellar). Assert heldInCellar(actor). }
     Result "The reeve takes in the stranger: coat, boots, empty hands. 'Why?' he asks. You tell him. He writes it down in his own hand, not his son's. 'Wrayford will owe you for that,' he says, 'and will not know it,' and calls the constable.".
   }
-  // Or somebody the reeve must believe says that nobody took them: the Abbess, whose they are, or the sergeant who had
-  // them in his keeping and was not looking (OR-11583).
-  Action show_claim "Show the reeve the Abbess's letter, and ask for Kit" before hulme {
-    Requires kitBlamed(kit) and kitTaken(kit) and abbessClaims(abbess).
-    Time 1.
-    On success { Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2. }
-    Result "He reads it down to the seal. 'Hers,' he says. 'Then nobody took them from me.' He sends the constable down with the key.".
-  }
-  Action gault_swears "Ask Gault to tell the reeve that the ropes rotted" before gault {
-    Requires kitBlamed(kit) and kitTaken(kit) and gaultTurned(gault).
-    Time 1.
-    On success { Retract kitBlamed(kit). Retract kitTaken(kit). Assert at(kit, carters_yards). Assert kitStoodDown(kit). Increase kitTrust(kit) by 2. }
-    Result "'River damp,' says Gault. 'So I told her, so I'll tell him.' He buckles his belt and goes. Within the hour Kit Pardoe is let out on to the Guildhall step.".
-  }
   Relation reckoningDue(place).
   Relation libertyPlace(place).
   Initially Assert libertyPlace(overbridge_street). Initially Assert libertyPlace(south_stair). Initially Assert libertyPlace(nave).

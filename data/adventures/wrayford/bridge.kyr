@@ -52,33 +52,9 @@ Module wrayford "The Third Night" {
   // Up there by the sergeant's leave, with his eyes on them, nobody cuts the three down until he is talked round, paid
   // or fought (OR-11581: the company had cut them down at noon with him at its shoulder, and he said nothing). With no
   // leave asked, by night or by the pier face, whoever sees it calls out (seen_at_rail).
-  Relation gaultTurned(group). Relation triedGault(group).
+  Relation gaultTurned(group).
   Query railWatched() means gaultLets(party) and stillHanging() and at(gault, gate_leads) and able(gault)
     and not asleep(gault) and not riderPeaceBought(riders).
-  Action turn_gault "Ask Gault to turn his back while you take them down" at gate_leads before gault {
-    Description "You know what Wrayford says of its unburied dead. He may not.".
-    Requires railWatched() and knows(actor, third_night_custom) and not triedGault(actor).
-    Time 5 minutes.
-    Resolve check(actor, persuasion, dc_fair).
-    On success { Assert gaultTurned(gault). Assert riderPeaceBought(riders). Assert riderPeace(riders). }
-    On failure { Assert triedGault(actor). Assert at(actor, gate_road). }
-    Result "'They go looking, do they,' says Gault. He considers the smallest pair of boots. 'Lads,' he says, 'there's a cart on the north road I don't like.' They all go to the far parapet to look at it.".
-    Otherwise "'They stay,' says Gault.".
-  }
-  Action pay_gault "Put ten coin in Gault's glove to look the other way" at gate_leads before gault for 10 gold {
-    Requires railWatched().
-    Time 1 minute.
-    On success { Assert gaultTurned(gault). Assert riderPeaceBought(riders). Assert riderPeace(riders). }
-    Result "He gives his riders two each and keeps two. 'There's a cart on the north road I don't like,' he tells them. They all go to the far parapet to look at it.".
-  }
-  Action cut_watched "Cut the three down in front of Gault" at gate_leads before gault {
-    Grave "He will stop you, and his riders with him.".
-    Requires railWatched().
-    Time 1 minute.
-    On success { Retract gaultLets(actor). Assert seenAtRail(actor). Retract peaceable(riders). Retract peaceable(gault).
-      Assert assails(riders, actor). Assert ridersRoused(riders). }
-    Result "The knife is through one strand when his hand closes on your wrist. 'I said don't touch,' says Gault. Behind him four men put down their cards.".
-  }
   Action cut_down "Cut the three down from the rail" at gate_leads {
     Grave "The decree is on the gatehouse door: whoever touches them shall hang beside them. Cut down, they cannot be put back.".
     Description "A knife to each rope, and a hand under each, so they do not fall.".
