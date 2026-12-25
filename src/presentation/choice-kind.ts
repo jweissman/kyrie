@@ -11,6 +11,9 @@ export class ChoiceKind {
   static readonly waits = new Set(['wait', 'wait_hour', 'wait_for_light', 'wait_for_dark', 'wait_watch']);
   // The turning of the day, the time lens's: the waits, and a night's or six hours' rest.
   static readonly time = new Set([...this.waits, 'rest', 'rest_unfed', 'camp']);
+  // Care of the company's own, though its action binds the place it is taken at (roles.kyr's hour, OR-11095): it
+  // stands with the wounds tended one by one, not among what is done at the place.
+  static readonly care = new Set(['see_to_hurts']);
   static of(a: Act): Pick<Choice, 'does' | 'targets' | 'binds' | 'to' | 'offTrail'> {
     return { ...a.offTrail ? { offTrail: true } : {}, ...a.does ? { does: a.does } : {},
       ...a.targets ? { targets: a.targets } : {},

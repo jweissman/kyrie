@@ -463,7 +463,7 @@ export class ActionFeedbackView {
       : !combat.length && action.schema === 'wait' ? 'wait' : undefined;
     // Otherwise the change tells what happened, or the act said is enough.
     const result = answered ?? facts ?? (fallback === 'arrival' ? `You arrive at ${after.location?.name}.` :
-      fallback === 'wait' ? 'Time passes.' : !combat.length && changed[0] ? FictionalTime.prose(changed[0].text) : '');
+      fallback === 'wait' ? FictionalTime.waited(before.elapsed, after.elapsed) : !combat.length && changed[0] ? FictionalTime.prose(changed[0].text) : '');
     const resources = FeedbackResources.changed(before, after);
     // An aim given whose fight is beyond a company alone is said so by whoever gave it (OR-64; see Outmatched), taken
     // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.

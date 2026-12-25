@@ -50,4 +50,14 @@ describe('the Atlas threads', () => {
     expect(TalkFocus.of(all, { asked: [] }).salient.map(c => c.id)).toEqual(['t1', 't2', 't3']);
     expect(TalkFocus.of(all, { asked: [], coloured: ['t5'] }).salient.map(c => c.id)).toEqual(['t5', 't1', 't2']);
   });
+  // Finnan asks what brings the company, three answers to it, and he would buy what it carries: his row is green for
+  // the trade, which waits for the answer (s0's adversary, 24 December: Trade bears its deal's colour, DR-405).
+  it('leave the page to the answers of a question put, and to nothing else that is plain', () => {
+    const row = (id: string): Choice => ({ id, label: id, tone: 'person', command: id });
+    const opened = (Threads as unknown as { opened(at: object): { kind: string }[] }).opened.bind(Threads);
+    const at = { row: 'finnan#talk', drawn: ['green'], page: ['say_a', 'say_b', 'leave'].map(row), marks: {},
+      all: ['green'] };
+    expect(opened({ ...at, held: ['leave', 'say_a', 'say_b'] })).toEqual([]);
+    expect(opened({ ...at, held: ['leave', 'say_a'] }).map(b => b.kind)).toEqual(['promotion']);
+  });
 });
