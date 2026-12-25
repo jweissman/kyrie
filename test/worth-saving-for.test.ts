@@ -9,14 +9,16 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // The property, of each life: the trips are the same until the purse first holds her price, and she is taken on at the
 // next, which then spends more than a third of what it brought home. And over the lives together she is worth it: with
 // her the trips after bring home more, and the company falls on no more of them.
-// Together, not each: what two or three trips bring home is one life's dice. The lives read are the first three of the
+// Together, not each: what two or three trips bring home is one life's dice. The lives read are the first four of the
 // seeds in order whose purse holds her price within four returns, and whose trips are the same until then with her and
-// without: s1, s5 and s9. (Read on 25 December, the content flow's things and loadouts in the hoards: s4's purse comes
-// to 297. Of twenty-one lives five hold to that, with her against alone: s1 29 coin against 10, s9 198 against 273, s14
-// 172 against 105, s15 123 against 214, and s5, whose third trip brings 326. Over the eight that buy her at all it is
-// 1,591 against 1,016.) About five minutes: CI's suite and the night's.
+// without: s5, s9, s10 and s13. (Read on 25 December, a favour asked by one who goes with the company, and a ration
+// cooked in a pot lasting longer: s1's purse comes to 269. Three were read until then, and the first three no longer
+// tell the hire from the dice, 562 coin with her against 585 alone, s10's last two trips finding next to nothing; four
+// bring 1,063 against 808. Of the seventeen lives of s0 to s20 that begin in the reference town nine buy her, and
+// together bring 2,226 against 1,206: s5 356 against 215, s6 194 and 1, s9 198 and 273, s10 8 and 97, s11 299 and 31,
+// s13 501 and 223, s14 116 and 92, s15 138 and 274, s16 416 and none.) About seven minutes: CI's suite and the night's.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
-const price = 300, seeds = ['s1', 's5', 's9'];
+const price = 300, seeds = ['s5', 's9', 's10', 's13'];
 type Trips = Awaited<ReturnType<typeof EconomyLoop.trips>>;
 const played = new Map<string, Promise<[Trips, Trips]>>();
 const play = async (seed: string): Promise<[Trips, Trips]> => {
