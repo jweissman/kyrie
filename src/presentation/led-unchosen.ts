@@ -18,8 +18,9 @@ import { Undertakings } from './undertakings';
 // passed over: never led, still drawn where it is (Go…, the rest), and still the aim's way where it is one. It
 // stays passed over until it is chosen, so that it does not flicker back on the next turn.
 // Never what cannot wait (an answer owed, a danger, the way back from it, a warning, the dark, someone who would go
-// along into a fight beyond the company) nor the followed aim's own step (the gold stays continuous to its
-// destination); and never where it would leave the four with nothing to lead.
+// along into a fight beyond the company), nor where a company hungry or worn is fed or sleeps (DailyNeeds), nor the
+// followed aim's own step (the gold stays continuous to its destination); and never where it would leave the four with
+// nothing to lead.
 // A row as the four hold it, or a candidate.
 interface Row { for?: string; command?: string; choice: string }
 // Before one command: the rows led in the four (or given way by this rule), and every row drawn; owed: the
@@ -49,7 +50,8 @@ export class LedUnchosen {
   // and its rows are the talk's own question.
   static readonly ways = new Set<Candidate['kind']>(['way', 'step', 'travel']);
   static subject(c: Candidate, s: Pick<Situation, 'aimed'>): boolean {
-    return !c.barred && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w)) && !this.aims(c.whys, s);
+    return !c.barred && !c.need && this.ways.has(c.kind) && !c.whys.some(w => this.kept.has(w))
+      && !this.aims(c.whys, s);
   }
   // Whether a row is offered as the followed aim's own step (its gold stays continuous to its destination: never
   // passed over here, and never counted as repetition by the census: scripts/repetition-census.ts).

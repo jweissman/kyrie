@@ -7,39 +7,41 @@ import type { Candidate } from './promotion';
 //   keeper:      whom the place is about, its seller, host or keeper (see Keeper);
 //   urgent:      what will not wait: a danger, a warning, an answer owed, the dark, someone down;
 //   purpose:     the aim followed's next honest step (the gold row's);
+//   need:        what feeds a hungry company or gives a worn one its sleep, and its own bed in its own room (DR-415);
 //   opportunity: the best of what the Atlas marks here, or a way about the place;
 //   relevance:   anything else with a reason, where places are left.
-// Each duty is one row: the keeper's; one for each urgent subject; one of the purpose; one of the opportunity. A duty
-// the four do not hold takes the place of the last row owed less; where every place is held by a row owed as much or
-// more, the duty is not met and is said as a conflict (see Conflict), never silently buried. Pure.
+// Each duty is one row: the keeper's; one for each urgent subject; one of the purpose; one of the need; one of the
+// opportunity. A duty the four do not hold takes the place of the last row owed less; where every place is held by a
+// row owed as much or more, the duty is not met and is said as a conflict (see Conflict), never silently buried. Pure.
 // One row as obligations weigh it: its candidate, its reasons, its best, and whether its row bears an Atlas mark.
 export interface Weighed { c: Candidate; whys: Why[]; best: Why; marked: boolean }
 
 export class Obligations {
-  static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'opportunity', 'relevance'];
+  static readonly order: readonly Duty[] = ['keeper', 'urgent', 'purpose', 'need', 'opportunity', 'relevance'];
   // What will not wait (Promotion's first tier), a favour asked, and a hurt while someone of the company is senseless.
   static readonly urgent: readonly Why[] = ['helpless', 'dark', 'answer', 'danger', 'warned', 'retreat', 'opened',
     'favour'];
   // The aim followed's own (LensKept.continuing): what it waits on, what it names, a way toward it.
   static readonly purpose: readonly Why[] = ['advance', 'named', 'toward', 'bound', 'kin', 'about'];
   static duty(x: Weighed, down = false): Duty {
-    if (x.whys.includes('keeper')) { return 'keeper'; }
+    // Whoever the place is about, met for a need, is owed for it: a keeper's place gives way to marked acts.
+    if (x.whys.includes('keeper') && !x.c.need) { return 'keeper'; }
     if (x.whys.some(w => this.urgent.includes(w)) || (down && x.whys.includes('hurt'))) { return 'urgent'; }
     if (x.whys.some(w => this.purpose.includes(w))) { return 'purpose'; }
-    return x.marked || this.way(x.c) ? 'opportunity' : 'relevance';
+    return x.c.need ? 'need' : x.marked || this.way(x.c) ? 'opportunity' : 'relevance';
   }
   static rank(d: Duty): number { return this.order.indexOf(d); }
   // The rows owed a place, in the order they are owed: the keeper; the first of each urgent subject; the first of the
   // purpose; the first of the opportunity. ranked: as Promotion ranks them, best first.
   static duties<T extends Weighed>(ranked: T[], down = false): T[] {
     const out: T[] = [], urgent = new Set<string>();
-    for (const d of ['keeper', 'urgent', 'purpose', 'opportunity'] as const) {
+    for (const d of this.order.filter(o => o !== 'relevance')) {
       // The ways of one choice are led together or not at all (see Promotion.together): owed nothing alone.
       // Nor a way for no more than being untaken: beside an act it is no choice (Promotion.room; CL-25), and stays the
       // fill's to lead where there is room.
       for (const x of ranked.filter(y => !y.c.together && this.duty(y, down) === d && !this.idle(y))) {
         const subject = x.c.subject ?? x.c.choice;
-        if (d === 'urgent' ? urgent.has(subject) : out.some(o => this.duty(o, down) === d)) { continue; }
+        if (d === 'urgent' ? urgent.has(subject) : out.some(o => this.serves(o, d, down))) { continue; }
         urgent.add(subject); out.push(x);
       }
     }
@@ -50,7 +52,11 @@ export class Obligations {
   static met<T extends Weighed>(x: T, four: T[], down = false): boolean {
     const d = this.duty(x, down), subject = x.c.subject ?? x.c.choice;
     return four.some(f => f.c.choice === x.c.choice || ((d === 'keeper' || d === 'urgent')
-      ? (f.c.subject ?? f.c.choice) === subject : this.duty(f, down) === d));
+      ? (f.c.subject ?? f.c.choice) === subject : this.serves(f, d, down)));
+  }
+  // The aim's step that feeds the company meets its need as well.
+  private static serves(x: Weighed, d: Duty, down: boolean): boolean {
+    return this.duty(x, down) === d || (d === 'need' && !!x.c.need);
   }
   // The four with every duty met that can be, in the duties' order: a duty missing takes a place left, else the place
   // of the last row owed less than it (never one of a choice's ways led together, which go together or not at all).
@@ -65,7 +71,7 @@ export class Obligations {
     for (const x of duties) {
       const d = this.duty(x, down);
       if (this.met(x, out, down)) { continue; }
-      const y = d === 'purpose' || d === 'opportunity'
+      const y = d === 'purpose' || d === 'need' || d === 'opportunity'
         ? ranked.find(r => !r.c.together && !this.idle(r) && this.duty(r, down) === d && this.free(r, out))
         : this.free(x, out) ? x : undefined;
       if (!y) { continue; }

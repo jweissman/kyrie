@@ -6,7 +6,7 @@ import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
-import { LensKept } from './lens-kept';
+import { LensKept } from './lens-kept'; import type { Want } from './daily-needs';
 import { MarkedFirst } from './marked-first';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
@@ -39,8 +39,10 @@ export interface Candidate {
   passed?: true;
   // Done here with nothing new to give, for now (Spent, OR-6700): never led and never filling the four; drawn grey.
   spent?: true;
+  // need: it meets a need that is real, or is the company's own bed (DailyNeeds), and is owed a place among the four.
+  // want: what a way or a talk is led for, said in its label.
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
-  teaches?: boolean;
+  teaches?: boolean; need?: true; want?: Want;
   // Offered by the last act, the company where it was (ActionFeedback.opened): what its telling just pointed to (the
   // rider's "Out.", and the climb out past him), kept in sight under any lens (LensKept).
   opened?: true;
@@ -125,7 +127,7 @@ export class Promotion {
     // Of the place's own acts, its own (the notice of jobs on the well-post) before a thing's found in it (a forged
     // seal's receipt): the town's offer to everyone first (the integration of the adventure branch).
     return fit.sort((a, b) => this.ranked(a) - this.ranked(b) || Number(a.c.kind === 'attack')
-      - Number(b.c.kind === 'attack') || this.found(a) - this.found(b) || a.c.order - b.c.order);
+      - Number(b.c.kind === 'attack') || Number(!!b.c.need) - Number(!!a.c.need) || this.found(a) - this.found(b) || a.c.order - b.c.order);
   }
   // The ways led with for no more than someone perceived along them (see fits), for a plain act's place.
   private static along(cands: Candidate[], s: Situation): Fit[] {
@@ -237,7 +239,9 @@ export class Promotion {
   }
   // Whom the place is about after the marked and before the bare, so that a later step that puts the last out (the
   // aim's gold come back: AimContinuity) puts the keeper out before any marked act (the lead's ruling, 3 December).
-  private static weight(x: Fit): number { return x.best === 'keeper' ? 1.5 : !this.opportunity(x) ? 0 : MarkedFirst.bears(x) ? 1 : 2; }
+  // A need that is real stands where it ranks, before what the place offers (DailyNeeds; DR-415).
+  private static weight(x: Fit): number { const need = x.c.need && this.tiers[x.best][0]; return x.best === 'keeper'
+    ? 1.5 : need === 2 || !this.opportunity(x) ? 0 : need || MarkedFirst.bears(x) ? 1 : 2; }
   // What is here to be done: below the urgent and the aim, and not whoever the company is speaking with, whose talk
   // leads while it is had (CL-49; the golden route's Gwil Pryce, his boats, the scratch full run of 20 November). The
   // company's needs are among it (the owner, 1 December: "atlas-indicated items should be preferred for recommended
@@ -543,7 +547,7 @@ export class Promotion {
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
       ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
       aspects: Aspects.of(drawn), ...Aspects.weighs(drawn) ? { weighs: true as const } : {},
-      ...c.to ? { to: c.to } : {}, whys: all, ...note ? { note } : {},
+      ...c.to ? { to: c.to } : {}, ...c.want ? { want: c.want } : {}, whys: all, ...note ? { note } : {},
       ...note && Promotion.aimWords.has(note) ? { aimSaid: true as const } : {},
       marks: c.marks,
       ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},

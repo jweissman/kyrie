@@ -2,14 +2,17 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex, ModuleWriter, Spatial } from 'kyr-lang';
 import { Advancement } from '../rules/advancement';
 import { CompanyRecall } from './company-recall';
+import { CompanyBed } from './company-bed';
+import { Knowing } from './knowing';
 import type { Screen } from './screen-types';
 import { Leaves } from './leaves';
 import type { Candidate } from './promotion';
 
-// Where a company that needs a bed is led: one a step from here it can pay for, at night or hurt; and a hurt company in
-// a settlement is never led nothing (hurt counts as night and weariness do; see Affordances.served): where no bed is a
-// step away, a rest it can take here, and else the way out it came by. A mage at two of five hit points, home from the
-// barrow to a store she had talked out, had been led nothing.
+// Where a company that needs a bed is led (and a hungry one, where it is fed: needs): one a step from here it can pay
+// for, at night or hurt; and a hurt company in a settlement is never led nothing (hurt counts as night and weariness
+// do; see Affordances.served): where no bed is a step away, a rest it can take here, and else the way out it came by.
+// A mage at two of five hit points, home from the barrow to a store she had talked out, had been led nothing.
+interface Offered { schema: ReadonlyMap<string, string>; args: ReadonlyMap<string, string[]> }
 type Abed = { night: boolean; weary: boolean; hurt: ReadonlySet<string>; emptied?: 'bed' | 'dusk' };
 // One of the company with a level earned and not yet taken: a night's lodging takes it (Advancement.train).
 export interface Earned { who: string; you: boolean; level: number }
@@ -20,21 +23,72 @@ export class CompanyLodging {
   // a site emptied until first light (EmptyBelow, OR-10570): needed.
   // The company's own room first, whoever lets a bed where it stands (OR-8543: a loft bought, and at night the
   // innkeeper's pallet led to).
-  static bed(campaign: CampaignView, screen: Screen, schema: Map<string, string>, needed = false): { bed?: string } {
-    const w = campaign.world, { daylight, weary } = screen.expedition;
-    if (!(daylight === 'night' || weary || needed)) { return {}; }
-    const near = [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []];
-    const own = this.own(campaign), kept = near.find(d => own.has(d.id));
+  // home: the bed is the company's own.
+  static bed(campaign: CampaignView, screen: Screen, schema: ReadonlyMap<string, string>, needed = false):
+    { bed?: string; home?: true } {
+    const w = campaign.world, { daylight, weary, hungry } = screen.expedition, late = daylight === 'night' || weary;
+    if (!(late || needed)) { return {}; }
+    const near = this.near(screen), own = this.own(campaign), kept = near.find(d => own.has(d.id));
     if (own.has(screen.place.id)) { return {}; }
-    if (kept) { return { bed: kept.id }; }
-    if (!w.relates('offers') || !w.relates('serviceOf')
-      || [...schema.values()].some(k => k.startsWith('take_lodging'))) { return {}; }
-    // Only a bed the company can pay for: one too dear had been led to as "a bed for the night", and nothing there to
-    // take (round 8, M: a hayloft at a hamlet's yard, the purse short).
-    const rooms = new Set(this.hosts(campaign).map(id => w.one('at', id)).filter(Boolean));
-    const bed = near.find(d => rooms.has(d.id))?.id;
+    if (kept) { return { bed: kept.id, home: true }; }
+    if (!w.relates('offers') || !w.relates('serviceOf') || this.let(schema)) { return {}; }
+    const bed = this.host(campaign, near, (late || hungry) && !this.kept(schema));
     return bed ? { bed } : {};
   }
+  // The nearest place a bed is let. Only one the company can pay for: one too dear had been led to as "a bed for the
+  // night", and nothing there to take (round 8, M: a hayloft at a hamlet's yard, the purse short). Else, by the rules'
+  // work_keep, where an evening's work is taken for one, by a company not above it (works: worn, hungry or
+  // benighted, and none taken here).
+  private static host(campaign: CampaignView, near: { id: string }[], works: boolean): string | undefined {
+    const w = campaign.world, company = campaign.playerActor ?? 'party';
+    const paid = this.rooms(campaign, true), bed = near.find(d => paid.has(d.id));
+    if (bed || !works) { return bed?.id; }
+    const above = campaign.module.queries.some(q => q.name === 'genteel')
+      && w.test(ModuleWriter.call('genteel', company)), worked = this.rooms(campaign, false);
+    return above ? undefined : near.find(d => worked.has(d.id))?.id;
+  }
+  private static rooms(campaign: CampaignView, paid: boolean): Set<string | undefined> {
+    const w = campaign.world;
+    return new Set(this.hosts(campaign, paid).map(id => w.one('at', id)).filter(Boolean));
+  }
+  // A step from here: through a door, or across the town.
+  static near(screen: Screen): { id: string }[] {
+    return [...screen.exits.filter(e => e.local).map(e => e.destination), ...screen.around ?? []];
+  }
+  // Whether a night's keep is worked for here.
+  private static kept(schema: ReadonlyMap<string, string>): boolean { return [...schema.values()].includes('work_keep'); }
+  // Whether a bed is let here.
+  static let(schema: ReadonlyMap<string, string>): boolean {
+    return [...schema.values()].some(k => k.startsWith('take_lodging'));
+  }
+  // Where the company's needs lead from here: a bed, and where a hungry company can eat.
+  // One worn as well sleeps where it is fed, so the bed is the one place. Else rations it can pay for, a step from
+  // here; else a bed, whose host feeds it; else, out in the country, the first town it has been in.
+  static needs(campaign: CampaignView, screen: Screen, at: Offered & { needed: boolean }):
+    { bed?: string; food?: string; home?: true } {
+    const { hungry, weary } = screen.expedition, bed = this.bed(campaign, screen, at.schema, at.needed);
+    if (!hungry || this.fed(at) || (weary && (bed.bed || this.let(at.schema)))) { return bed; }
+    const sold = Knowing.provisions(campaign), food = this.near(screen).find(d => sold.has(d.id))?.id
+      ?? (this.let(at.schema) ? undefined : this.bed(campaign, screen, at.schema, true).bed);
+    const town = food || this.let(at.schema) ? undefined : this.town(campaign, screen);
+    return { ...bed, ...food ? { food } : town ? { food: town, ...weary ? { bed: town } : {} } : {} };
+  }
+  // The first town the company has been in, from out of it: the way from here that goes into it, else the town itself,
+  // journeyed to.
+  private static town(campaign: CampaignView, screen: Screen): string | undefined {
+    if (screen.path.some(p => p.kind === 'settlement')) { return undefined; }
+    const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
+    const way = town && screen.exits.find(e => !e.blocked
+      && Spatial.ancestry(byId, e.destination.id).some(x => x.id === town));
+    return way ? way.destination.id : town;
+  }
+  // Whether something done here feeds the company: rations sold to it, food in its pack, found, or put by for it.
+  private static fed(at: Offered): boolean { return [...at.schema.keys()].some(c => this.feeds(c, at)); }
+  static feeds(command: string | undefined, { schema, args }: Offered): boolean {
+    const kind = schema.get(command ?? '') ?? '';
+    return this.eaten.has(kind) || (kind === 'buy_goods' && !!args.get(command!)?.includes('rations'));
+  }
+  private static readonly eaten: ReadonlySet<string> = new Set(['eat_item', 'find_food', 'take_put_by']);
   // Who of the company has a level to take, the one who plays before the rest; none for the fallen, who take none.
   static earned(campaign: CampaignView): Earned | undefined {
     const { partyIds } = campaign.readout, store = campaign.creatureStore;
@@ -48,12 +102,13 @@ export class CompanyLodging {
   }
   // Whether the company has a night to go to at all: a room it keeps, or a host whose fee it has.
   static payable(campaign: CampaignView): boolean { return !!this.own(campaign).size || !!this.hosts(campaign).length; }
-  private static hosts(campaign: CampaignView): string[] {
+  // Who lets a bed whose fee the company has; or, not paid, has not.
+  private static hosts(campaign: CampaignView, paid = true): string[] {
     const w = campaign.world;
     if (!w.relates('offers') || !w.relates('serviceOf')) { return []; }
     const purse = w.number(ModuleWriter.call('quantity', campaign.playerActor ?? 'party', 'gold'));
     return w.related('offers').filter(r => w.test(ModuleWriter.call('serviceOf', r.args[1]!, 'lodging'))
-      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse).map(r => r.args[0]!);
+      && w.number(ModuleWriter.call('fee', r.args[1]!)) <= purse === paid).map(r => r.args[0]!);
   }
   // The first place an aim's step goes to, or where whoever or whatever it goes to is known to be; and whether that
   // lies out of the settlement or site the company stands in (in open country, every other place does), so that a

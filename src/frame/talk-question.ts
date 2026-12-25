@@ -157,10 +157,11 @@ export class TalkQuestion {
     // Their care, for a company with one of it hurt or down, a bed at night, and whatever of theirs the talk is led
     // for, each a row of its own before what is said, never only inside Trade (impatient-presser-v3-1, P73, and v3-4,
     // P143).
-    const care = TradeUse.care(screen, Attending.all(focused.services), led);
+    const care = TradeUse.care(screen, Attending.all(focused.services), { led, wanted: use.wanted });
     // News of whatever they have heard comes after all of it, what the company lacks among it (TalkFocus).
     const [news, own] = [true, false].map(n => focused.salient.filter(c => !!c.news === n)) as [Choice[], Choice[]];
-    const salient = [...care, ...own, ...trades && !leads ? use.wanted : [], ...news];
+    const wanted = trades && !leads ? use.wanted.filter(c => !care.includes(c)) : [];
+    const salient = [...care, ...own, ...wanted, ...news];
     const order: (Choice | 'trade')[] = leads && bears
       ? [...salient.filter(bearing), 'trade', ...salient.filter(c => !bearing(c)), ...focused.more]
       : [...salient, ...leads ? ['trade' as const] : [], ...focused.more];
