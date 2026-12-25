@@ -10,6 +10,7 @@ import { QuantityDays } from './days';
 import { QuantityEarnings } from './earnings';
 import { QuantityBudget } from './budget';
 import { FirstAims } from '../../src/world/first-aims';
+import { Differs } from '../census/differs';
 
 // How each quantity is worked out from what was read (see QuantityMeasures for what each is held to).
 export class Reckon {
@@ -242,6 +243,8 @@ export class Reckon {
     const twins = (r.starts ?? []).flatMap(s => (s.twins ?? []).map(t => `${s.seed} ${t}`));
     return twins.length ? { ...share, note: `${share.note}; ${twins.slice(0, 6).join('; ')}` } : share;
   }
+  // What it changes who somebody is (Differs.answered).
+  static differs(r: Readings): Reading { return Differs.answered(r.differs); }
   static staged(r: Readings): Reading { return QuantityStarts.situationsMet(r.starts); }
   static sites(r: Readings): Reading { return QuantityStarts.sitesMet(r.starts); }
   static deepkinds(r: Readings): Reading { return QuantityStarts.deepKinds(r.starts); }

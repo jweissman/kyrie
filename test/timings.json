@@ -2893,6 +2893,7 @@
     "test/small/a-callings-way-past.test.ts": 5500,
     "test/small/noticed-by-a-calling.test.ts": 2500,
     "test/small/cold-houses.test.ts": 5000,
-    "test/small/old-ties.test.ts": 2600
+    "test/small/old-ties.test.ts": 2600,
+    "test/features/character/two-lives-one-country.pin.test.ts": 21000
   }
 }

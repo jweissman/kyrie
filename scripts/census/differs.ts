@@ -168,6 +168,23 @@ export class Differs {
     }
     return shares;
   }
+  // What the world gate holds (scripts/quantity, `differs`): of two countries, how many things of each kind the page has
+  // for a life of another calling or birth that it has not for the common run, on the mean of those lives. Eight of
+  // them, for the gate's time.
+  static readonly countries = ['s0', 's4'];
+  static readonly apart = ['mage', 'thief', 'cleric', 'monk', 'ranger', 'commoner', 'aristocrat', 'scribe'];
+  static async held(): Promise<Share[]> {
+    const lives = this.lives().filter(l => this.apart.includes(l.name)), shares: Share[] = [];
+    for (const seed of this.countries) { shares.push(...await this.country(seed, lives)); }
+    return shares;
+  }
+  static answered(of: readonly Share[] | undefined): { value: number | null; note: string } {
+    if (!of?.length) { return { value: null, note: 'not read' }; }
+    const mean = (kind: Kind) => of.reduce((n, s) => n + s.only[kind].length, 0) / of.length;
+    const kinds: Kind[] = ['offers', 'told', 'greetings'];
+    return { value: Math.floor(kinds.reduce((n, k) => n + mean(k), 0)), note: `of ${of.length} lives: ${kinds
+      .map(k => `${k} ${mean(k).toFixed(1)}`).join(', ')}; past a band ${mean('past').toFixed(1)}` };
+  }
   // The share of a kind over so many readings, all their rooms taken together.
   static share(of: readonly Share[], kind: Kind | 'numbers'): number {
     const [apart, all] = of.reduce(([a, n], s) => [a + s.shares[kind][0], n + s.shares[kind][1]], [0, 0]);

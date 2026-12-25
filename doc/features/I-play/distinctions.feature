@@ -58,3 +58,8 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/small/old-ties.test.ts
     In: somebody who knew you
     Test: is warm from the first, says how, and wants one thing, by what was done before
+
+  Scenario: Two lives of one country part ways in their first hour, and the count of what differs only rises (OR-11388)
+    Spec: test/features/character/two-lives-one-country.pin.test.ts
+    In: Character › Two lives of one country
+    Test: at the store: shut to the one until he has carried water, and open to the other

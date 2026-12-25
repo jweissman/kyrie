@@ -9,6 +9,7 @@ import type { Found } from './origins';
 import type { Earned } from './earnings';
 import type { Start } from './starts';
 import type { Cost } from '../fight-budget';
+import type { Share } from '../census/differs';
 
 // What the quantity gate reads, over the worlds and the walks (scripts/quantity/quantity.ts gathers them).
 export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; stranded?: Record<string, string[]>;
@@ -32,7 +33,9 @@ export interface Readings { golden?: Walked; gold: Walked[]; countries: Read[]; 
   // A hundred new lives begun as the page begins them, and what each begins in (QuantityStarts, OR-8735).
   starts?: Start[];
   // What each band of the reference game costs a first-level company (QuantityBudget, OR-8129).
-  budget?: Cost[] }
+  budget?: Cost[];
+  // What a life of another calling or birth has in one country's first rooms and the common run has not (Differs).
+  differs?: Share[] }
 // A number as read: one for the measure, and where it is read per seed or walk, each (a band holds each).
 export interface Reading { value: number | null; each?: Record<string, number>; note: string }
 // band: held between a floor and a ceiling (either may be open); up, down: a ratchet that may only rise, or only
@@ -48,7 +51,7 @@ export type Reckoned = 'fights' | 'places' | 'roads' | 'returned' | 'again' | 'b
   | 'take1' | 'take2' | 'takeBelow' | 'fifth' | 'callings' | 'unpainted' | 'forebode' | 'swift' | 'forced' | 'origins' | 'unfound'
   | 'entered' | 'daily' | 'exposure' | 'novelty' | 'earned' | 'fresh' | 'owed' | 'purse' | 'texts' | 'words'
   | 'terrains' | 'beginnings' | 'inhex' | 'basics' | 'unusual' | 'apart' | 'sites' | 'staged' | 'deepkinds' | 'bosses'
-  | 'caches' | 'trivial' | 'costs';
+  | 'caches' | 'trivial' | 'costs' | 'differs';
 
 // The measures, each with its kind and why it is held so (doc/architecture/quantity.md says them at length). A band's
 // floor and ceiling here are its first; baseline.json holds them after.
@@ -326,6 +329,12 @@ export class QuantityMeasures {
     { id: 'caches', label: '12. The least the first dungeon\'s first two levels hold to carry home, across the starts',
       kind: 'report', why: 'each held level has a treasure cache (AGENTS.md), rolled on the deep\'s tables, never '
         + 'placed: the least of any start\'s, each level\'s median and spread said', read: 'caches' },
+    // Whether it matters who somebody is (the owner, 25 December; OR-11380, OR-11388; scripts/census/differs.ts).
+    { id: 'differs', label: '13. Things the first rooms have for a life of another calling or birth and not for the '
+      + 'common run (a life\'s mean, s0 and s4)', kind: 'up', why: '"not just being able to _create_ a different '
+      + 'character but having that difference make a difference in the world" (the owner, 25 December): acts offered, '
+      + 'things told and greetings, counted and not shared out, so that more for everybody never reads as less for '
+      + 'somebody; may only rise', read: 'differs' },
     { id: 'identity', label: 'Consequential people with a name (%)', kind: 'report',
       why: 'OR-304, OR-281: unbaselined at first', read: 'identity' }];
 }
