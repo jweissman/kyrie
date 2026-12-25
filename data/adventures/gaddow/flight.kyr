@@ -1,0 +1,162 @@
+Module gaddow "The Orchard on the Water" {
+  // ── Water. The flight takes three lockfuls to raise a boat; the mere has one. Each way to find another is one act.
+  Entity cut: identity "the cut".
+  Measure water(entity).
+  Initially Set water(cut) to 1.
+
+  Relation eddaOpen(group). Relation eddaWilling(group). Relation eddaSecret(group). Relation eddaBetrayed(group).
+  Relation gilSoft(group). Relation nellSoft(group). Relation reconciled(group). Relation supperSent(group).
+  Relation eddaConfessed(group). Relation haveKey(group). Relation ducksMoved(group). Relation nellCross(group). Relation gilCross(group).
+  Relation brayDeal(group). Relation brayRoof(group). Relation brayKept(group). Relation brayLet(group). Relation reeveHands(group). Relation tollyTrust(group).
+  Relation orchardHead(group). Relation handCarried(group). Relation burnt(group). Relation passed(group).
+  Relation trunkLit(group). Relation whiteLit(group). Relation redLit(group).
+  Relation firedHead(group). Relation firedLow(group).
+
+  Query barge_low() means state(barge, low).
+  Query barge_high() means state(barge, high).
+  Query fireTime() means hour(clock) >= 22 and day(clock) == 1.
+
+  Discovery orchard_known "The Orchard is three hundred and six shells, nine rockets and a trunk of pipes, made by Perdita Quint over three winters, to bloom over the head basin at midnight.".
+  Discovery dry_cut "The cut is low after the dry autumn. The mere has water for one lockful, and the flight takes three.".
+  Discovery pocket_idea "Josiah Cherrett built a side-pond beside the locks, a pocket, that holds half a lockful on the way up and gives it back on the way down. Nobody has worked the pockets in thirty years.".
+  Discovery plan_known "Cherrett's plan of the pockets: Long Meg's is worked from the reed path with a brass pocket-key and the hatch opened before the lock is filled; the Duchess's pond must be empty of everything but water. Each pocket saves a lockful.".
+  Discovery edda_deaf "Edda Poll cannot hear the horn. She cannot hear a knock. She reads what is said to her from the mouth.".
+  Discovery perdita_sight "Perdita Quint can no longer see the fuse-board.".
+  Discovery feud_known "The keepers of Gaddow Steps have not spoken in eleven years. Each says the horn was not answered.".
+  Discovery nell_told "Nell Lowrie knows that Edda Poll cannot hear the horn.".
+  Discovery gil_told "Gil Marrick knows that Edda Poll cannot hear the horn.".
+  Discovery cherrett_word "Josiah Cherrett told a nine-year-old onion-peeler that a canal was a long argument with the ground.".
+  Discovery lamps_known "On Wassail Night each keeper sets a lamp at a lock. For eleven years they have been lit one at a time.".
+  Discovery lamp_warned "A naked lamp on a boat with the Orchard in her is the one thing Perdita Quint will not have aboard.".
+
+  Thing barge "the Mrs Applewhite" at deck {
+    State low "The narrowboat lies in the bottom pound of the Duchess, long, low, tarred black, her cabin roof piled with sacking. Under the sacking are three hundred and six shells.".
+    State high "The narrowboat lies at the head basin, tied to the wharf, her tiller shipped. The parish has come down to look at her.".
+    State burnt "The Mrs Applewhite is gone, and the pound is full of smoke.".
+  }
+  Initially Assert state(barge, low).
+
+  Thing lamp "Tolly's horse-lamp" at deck {
+    State lit "A boy sits on the hatch-coaming with a naked horse-lamp beside him, its glass open, its wick bright. The hatch is open under it.".
+    State out "The horse-lamp stands on the towpath, out, its glass shut.".
+    
+  }
+  Initially Assert state(lamp, lit).
+
+  Thing pocket_meg "Long Meg's pocket-hatch" at meg_pocket {
+    State sealed "A pond of reeds stands beside the lock. Its hatch is an iron plate, green with rust, under a hasp.".
+    State raised "The reeds are cut, the hatch is up, and the pocket is full to its bank.".
+  }
+  Initially Assert state(pocket_meg, sealed).
+  Thing pocket_duchess "the Duchess's pocket-hatch" at pond {
+    State sealed "The pond beside the Duchess is brown and still, and nineteen ducks are on it.".
+    State raised "The pond is open to the lock, and there is not a duck on it.".
+  }
+  Initially Assert state(pocket_duchess, sealed).
+  Thing leat "Bray's leat-gate" at mill {
+    State sealed "The leat-gate is down. Water stands behind it.".
+    State raised "The leat-gate is up, and the leat is running toward the cut.".
+  }
+  Initially Assert state(leat, sealed).
+
+  // The flight.
+  Action work_flight(actor: group) "Work the Mrs Applewhite up the flight" {
+    Requires able(actor) and company(actor) and at(actor, duchess) and barge_low() and not burnt(actor) and water(cut) >= 3.
+    Time 3 hours.
+    On success {
+      Assert state(barge, high). Assert orchardHead(actor). Assert at(actor, head). Assert at(perdita, head). Assert at(tolly, head).
+      Set water(cut) to 0.
+    }
+    Result "You go up with her. At every lock a keeper is at the paddles, and the pound above fills as the one below empties, and the Mrs Applewhite rises past each gate in her own time, black and wet, until the head basin is level with her gunwale and the parish is on the wharf with its cups.".
+  }
+  Action work_flight_short(actor: group) "Try the flight with what water there is" {
+    Requires able(actor) and company(actor) and at(actor, duchess) and barge_low() and not burnt(actor) and water(cut) < 3.
+    Time 30 minutes.
+    Result "You fill the Duchess and she rises a foot, and the pound above sinks to the sill and stops. The mere will not give another lockful. The Mrs Applewhite settles back with a sound like a long sigh.".
+  }
+  Action open_meg_pocket(actor: group) "Cut the reeds and raise the pocket-hatch" {
+    Requires able(actor) and company(actor) and at(actor, meg_pocket) and state(pocket_meg, sealed) and knows(actor, plan_known) and haveKey(actor).
+    Time 2 hours.
+    On success { Assert state(pocket_meg, raised). Increase water(cut) by 1. }
+    Result "The hasp comes off with the brass key, and the hatch after an hour of work with a bar. When it lifts, the pocket drinks and the lock beside it sinks a hand. Another lockful, and a third of it Josiah Cherrett's.".
+  }
+  Action lure_ducks(actor: group) "Draw the ducks off with a ration of bread" {
+    Requires able(actor) and company(actor) and at(actor, pond) and state(pocket_duchess, sealed) and not ducksMoved(actor) and quantity(actor, rations) >= 1.
+    Time 30 minutes.
+    On success { Assert ducksMoved(actor). Decrease quantity(actor, rations) by 1. Assert nellCross(actor). }
+    Result "You break the bread and walk backward along the bank, and nineteen ducks come after you in a line, through the gate and into the Duchess's reach above the lock. From the kitchen window, a face watches you do it.".
+  }
+  Action open_duchess_pocket(actor: group) "Raise the Duchess's pocket-hatch" {
+    Requires able(actor) and company(actor) and at(actor, pond) and state(pocket_duchess, sealed) and knows(actor, plan_known) and ducksMoved(actor).
+    Time 1 hour.
+    On success { Assert state(pocket_duchess, raised). Increase water(cut) by 1. }
+    Result "The hatch is stiff and then it is not. The pond runs out to the lock in a long brown rope and the pound beside it rises a hand.".
+  }
+  Action open_leat(actor: group) "Raise the leat-gate" {
+    Requires able(actor) and company(actor) and at(actor, mill) and state(leat, sealed) and brayDeal(actor).
+    Time 30 minutes.
+    On success { Assert state(leat, raised). Increase water(cut) by 1. }
+    Result "Orrin Bray puts his shoulder to the windlass himself. The gate comes up and the leat begins to run, slowly at first, toward the head pound and the flight.".
+  }
+  Action carry_up(actor: group) "Carry the shells up the towpath by hand-cart" {
+    Requires able(actor) and company(actor) and at(actor, duchess) and barge_low() and not burnt(actor) and reeveHands(actor) and hour(clock) >= 17.
+    Time 5 hours.
+    On success {
+      Assert orchardHead(actor). Assert handCarried(actor). Assert at(actor, head). Assert at(perdita, head). Assert at(tolly, head).
+    }
+    Result "It takes five hours and forty people. The shells go up in sacking, in tubs, and in the arms of the Wassail Society, who are told every ten yards to walk. Perdita goes ahead of the first cart with her hand on the wall. By the end of it you have dropped nothing, but you have not seen all that was dropped.".
+  }
+  Action call_trunk_head(actor: group) "Take the taper and read Perdita the board" {
+    Requires able(actor) and company(actor) and at(actor, head) and orchardHead(actor) and at(perdita, head) and fireTime() and not burnt(actor) and not trunkLit(actor).
+    Time 5 minutes.
+    On success { Assert trunkLit(actor). }
+    Result "Perdita puts the taper in your hand and her thumb on the first line of the board. 'Eleven. Say it back.' You say it back. She nods without looking, and you touch the match to the trunk-fuse. For a moment there is nothing but a hiss, and then the first of the nine rockets goes up with a flat hard crack, and the trunk comes out of the dark: a column of slow gold sparks, thick as a man, branching at the top.".
+  }
+  Action call_trunk_low(actor: group) "Take the taper and read Perdita the board" {
+    Requires able(actor) and company(actor) and at(actor, deck) and not orchardHead(actor) and at(perdita, deck) and fireTime() and not burnt(actor) and not trunkLit(actor).
+    Time 5 minutes.
+    On success { Assert trunkLit(actor). }
+    Result "Perdita puts the taper in your hand and her thumb on the first line of the board. 'Eleven. Say it back.' You say it back. She nods without looking, and you touch the match to the trunk-fuse. For a moment there is nothing but a hiss, and then the first of the nine rockets goes up with a flat hard crack, and the trunk comes out of the dark: a column of slow gold sparks, thick as a man, branching at the top.".
+  }
+  Action call_white_head(actor: group) "Call the white blossom" {
+    Requires able(actor) and company(actor) and at(actor, head) and orchardHead(actor) and at(perdita, head) and fireTime() and not burnt(actor) and trunkLit(actor) and not whiteLit(actor).
+    Time 5 minutes.
+    On success { Assert whiteLit(actor). }
+    Result "'Thirty-one to sixty,' Perdita says, and for the first time her voice is not quite level. 'Do not hurry. It is not a race, it is a tree.' You light them in the order she gives. The white shells go up in threes, burst, hang, and fall slowly as if they had weight, and the sky over the trunk is covered with a blossom that makes no sound at all.".
+  }
+  Action call_white_low(actor: group) "Call the white blossom" {
+    Requires able(actor) and company(actor) and at(actor, deck) and not orchardHead(actor) and at(perdita, deck) and fireTime() and not burnt(actor) and trunkLit(actor) and not whiteLit(actor).
+    Time 5 minutes.
+    On success { Assert whiteLit(actor). }
+    Result "'Thirty-one to sixty,' Perdita says, and for the first time her voice is not quite level. 'Do not hurry. It is not a race, it is a tree.' You light them in the order she gives. The white shells go up in threes, burst, hang, and fall slowly as if they had weight, and the sky over the trunk is covered with a blossom that makes no sound at all.".
+  }
+  Action call_red_head(actor: group) "Call the red apples" {
+    Requires able(actor) and company(actor) and at(actor, head) and orchardHead(actor) and at(perdita, head) and fireTime() and not burnt(actor) and whiteLit(actor) and not redLit(actor).
+    Time 5 minutes.
+    On success { Assert redLit(actor). }
+    Result "'Now,' says Perdita. 'All of them, and then stand away.' You light the last board in one pass. The red shells go up together and break together, and for as long as it takes to draw a breath the whole tree is hung with fruit, each apple lit from within, each a little different, and the water below holds every one of them upside down.".
+  }
+  Action call_red_low(actor: group) "Call the red apples" {
+    Requires able(actor) and company(actor) and at(actor, deck) and not orchardHead(actor) and at(perdita, deck) and fireTime() and not burnt(actor) and whiteLit(actor) and not redLit(actor).
+    Time 5 minutes.
+    On success { Assert redLit(actor). }
+    Result "'Now,' says Perdita. 'All of them, and then stand away.' You light the last board in one pass. The red shells go up together and break together, and for as long as it takes to draw a breath the whole tree is hung with fruit, each apple lit from within, each a little different, and the water below holds every one of them upside down.".
+  }
+
+  // The spark. A naked light and the hatch open; the Orchard is black powder and paper.
+  Rule spark when state(lamp, lit) and hour(clock) >= 13 and not burnt(party)
+    says "Tolly leans over the hatch to see where Perdita has put the matches. There is a small, quite ordinary sound, as if someone had struck a mallet on a wet board, and then the Mrs Applewhite opens along her seam. The Orchard goes up in the Duchess pound a lock-length from the Duchess's own kitchen, all of it at once, in daylight, where it can be seen by nobody. Smoke stands in the pound till dusk." {
+    Assert burnt(party). Assert state(barge, burnt). Assert state(lamp, out).
+    Retract at(perdita, deck). Retract at(tolly, deck).
+  }
+  Rule midnight when day(clock) >= 2 and not firedHead(party) and not firedLow(party) and not burnt(party) and not passed(party)
+    says "The bell in Upper Gaddow strikes twelve. Nothing goes up." {
+    Assert passed(party).
+  }
+  Rule bray_sees when firedHead(party) and not handCarried(party) and brayRoof(party) and not brayKept(party)
+    says "On the roof of Bray's mill a small round figure has not moved since the first shell, and does not move after the last." { Assert brayKept(party). }
+  Rule bray_misses when (firedLow(party) or handCarried(party)) and brayRoof(party) and not brayLet(party)
+    says "From the mill roof, nothing. Orrin Bray sits up there till one in the morning with a cushion and a flask, and is told next day by three people what he missed." { Assert brayLet(party). }
+  Rule fired_head when redLit(party) and orchardHead(party) and not firedHead(party) { Assert firedHead(party). }
+  Rule fired_low when redLit(party) and not orchardHead(party) and not firedLow(party) { Assert firedLow(party). }
+}

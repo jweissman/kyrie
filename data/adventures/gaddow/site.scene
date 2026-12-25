@@ -1,0 +1,45 @@
+---
+id: gaddow
+title: The Orchard on the Water
+description: Gaddow Steps, a flight of three locks on Josiah Cherrett's Wem-side cut, on Wassail Night. A narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who have not spoken in eleven years.
+---
+SITUATION road-scene at road
+*The towpath comes down a long field to a stone bridge, and past the bridge the cut begins: black water, a reed bank, and at the end of it, a gate. A hundred yards on, three more gates climb the hill one above another with their lamps unlit. On the near bank a narrowboat is moored with a barge-horse asleep on its feet beside her.*
+---
+SITUATION duchess-scene at duchess
+[id duchess_scene] *The Duchess is the lowest of the three locks, and the Mrs Applewhite lies in the pound under her gate. A chimney smokes in the keeper's house. The Duchess's pocket, the duck-pond beside her, is down a path to the east; above her on the hill is Long Meg.*
+[id duchess_lamp] [if lamp is lit] [as sign] *On the barge's hatch a boy sits with an open horse-lamp. The hatch under it is open.*
+---
+SITUATION deck-scene at deck
+[id deck_scene] [if barge is low] *The Mrs Applewhite's hold is full to the beams, packed in straw: tubs of shells, tarred pipe, coils of fuse, and a plank board nailed with slates and tapers. Perdita Quint has a stool by the board and a lamp that is not lit.*
+[id deck_scene_high] [unless barge is low] *The Mrs Applewhite's hold has been opened to the sky: tubs of shells, tarred pipe, coils of fuse, and a plank board nailed with slates and tapers.*
+---
+SITUATION pond-scene at pond
+[id pond_scene] [unless pocket_duchess is raised] *A square pond, brown and still, with a sluice-gate on the side toward the lock, almost hidden by weed. Nineteen ducks. A board nailed to the fence says THE BISHOPS in a small hand, and under it, THE GATE IS NOT A STILE.*
+[id pond_scene_open] [if pocket_duchess is raised] *The pond is a hollow in the ground, with a shine of water in the bottom, and a sluice running out of it to the lock.*
+---
+SITUATION meg-scene at meg
+*Long Meg has a beam as long as a cart. The gate is painted white. A man in a leather apron sits on the beam with a clay pipe, looking at the hill and the lock above it as if they owed him money.*
+---
+SITUATION meg-pocket-scene at meg_pocket
+[id meg_pocket_scene] [unless pocket_meg is raised] *A pond of reeds, taller than a man, with a rusted iron hatch at the near end under a hasp. The reeds have grown thick enough that no one has looked at it in thirty years. A cast mark on the hatch reads J.C. NO. 2.*
+[id meg_pocket_open] [if pocket_meg is raised] *The reeds are cut and the pocket is full to its bank, quiet, with a hatch standing open on a clean iron sill.*
+---
+SITUATION meg-house-scene at meg_house
+*A kitchen with a settle, a barge-horn on a nail, a table with one plate and one chair, and a tobacco tin on the mantel with a key-ring tied round it with string.*
+---
+SITUATION nan-scene at nan
+[id nan_scene] *Old Nan is the top lock of the flight, with the head pound lying above it, calm and shallow and level with its sill. The keeper's house stands with its back to the pound. Its door is green. Beside it, an unlit lamp hangs from a bracket, and at the end of the house, behind a clean window, a woman sits at a table with a teapot.*
+[id nan_door] [unless eddaOpen] [as sign] *The door is shut. There is a brass knocker in the shape of a fish.*
+---
+SITUATION nan-kitchen-scene at nan_kitchen
+*The kitchen is scrubbed to the grain. A teapot and two cups, a slate, a clock, a barge-horn on a nail, and nothing out of place. On the inside of the green door, under three coats of paint, runs a faint pattern of lines and letters.*
+---
+SITUATION head-scene at head
+[id head_scene] *The head basin is a long stone pool with a wharf on the village side, and the village standing round it in its good coats. Boys have hung apple-boughs on the railings. There is a cider-cart under the lime tree, and no one in Upper Gaddow has yet looked at the sky with a feeling of confidence.*
+---
+SITUATION mere-scene at mere
+*The mere is a long shallow of reeds and mud with a stone sluice at one end, and a ring of dry ground where the water has been. A heron stands in the middle of it, in the open, as if it were a field.*
+---
+SITUATION mill-scene at mill
+*A water-mill on a leat, its wheel at a stand, a miller's cat in the sun on the mill-race wall, and a flight of whitewashed steps up to a roof from which the whole of the cut could be seen.*

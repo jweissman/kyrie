@@ -1,0 +1,120 @@
+{
+  "arrive": [
+    "^To the Duchess"
+  ],
+  "lamp": [
+    "^To the narrowboat",
+    "Ask Tolly about the lamp",
+    "Ask Tolly to put the lamp out",
+    "^To the Duchess"
+  ],
+  "edda": [
+    "^To Long Meg",
+    "^To Old Nan",
+    "Go round to the window",
+    "^To Edda",
+    "Ask Edda whether she heard",
+    "Ask Edda about the pockets",
+    "Ask Edda to tell the others"
+  ],
+  "supper": [
+    "Tell Edda you will carry",
+    "=until hour(clock) >= 14",
+    "Sit down to Edda"
+  ],
+  "water": [
+    "^To Old Nan lock",
+    "^To Long Meg",
+    "Ask Gil for the pocket-key",
+    "^To Long Meg's pocket",
+    "Cut the reeds",
+    "^To Long Meg",
+    "^To the Duchess",
+    "Ask Nell to move the ducks",
+    "^To the Duchess's pocket",
+    "Raise the Duchess's pocket-hatch",
+    "^To the Duchess",
+    "Work the Mrs Applewhite up"
+  ],
+  "fire": [
+    "=until hour(clock) >= 22",
+    "Take the taper",
+    "Call the white",
+    "Call the red"
+  ],
+  "confess": [
+    "^To Long Meg",
+    "^To Old Nan",
+    "Go round to the window",
+    "^To Edda",
+    "Ask Edda whether she heard",
+    "Ask Edda about the pockets",
+    "^To Old Nan lock"
+  ],
+  "betray": [
+    "^To Long Meg",
+    "Tell Gil that Edda",
+    "^To the Duchess",
+    "Tell Nell that Edda"
+  ],
+  "pockets_soft": [
+    "^To Long Meg",
+    "Ask Gil for the pocket-key",
+    "^To Long Meg's pocket",
+    "Cut the reeds",
+    "^To Long Meg",
+    "^To the Duchess",
+    "Ask Nell to move the ducks",
+    "^To the Duchess's pocket",
+    "Raise the Duchess's pocket-hatch",
+    "^To the Duchess"
+  ],
+  "secret": [
+    "^To Edda",
+    "Promise Edda",
+    "^To Old Nan lock"
+  ],
+  "pockets_hard": [
+    "^To Long Meg",
+    "^To Gil Marrick's kitchen",
+    "Slip the pocket-key",
+    "^To Long Meg",
+    "^To Long Meg's pocket",
+    "Cut the reeds",
+    "^To Long Meg",
+    "^To the Duchess",
+    "^To the Duchess's pocket",
+    "Draw the ducks off",
+    "Raise the Duchess's pocket-hatch",
+    "^To the Duchess"
+  ],
+  "flight": [
+    "Work the Mrs Applewhite up"
+  ],
+  "carry": [
+    "Ask Nell how the cut stands",
+    "^To Long Meg",
+    "^To Old Nan lock",
+    "^To the head basin",
+    "Ask the Reeve for hands",
+    "=until hour(clock) >= 17",
+    "^To Old Nan lock",
+    "^To Long Meg",
+    "^To the Duchess",
+    "Carry the shells"
+  ],
+  "late": [
+    "=until hour(clock) >= 22"
+  ],
+  "fire_low": [
+    "^To the narrowboat",
+    "Take the taper",
+    "Call the white",
+    "Call the red"
+  ],
+  "fire_head": [
+    "Take the taper",
+    "Call the white",
+    "Call the red"
+  ]
+}

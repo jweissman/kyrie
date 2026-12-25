@@ -1,0 +1,38 @@
+Module gaddow "The Orchard on the Water" {
+  Description "Gaddow Steps, a flight of three locks on one of Josiah Cherrett's canals, on Wassail Night: a narrowboat of fireworks at the bottom, a parish at the top, a dry cut between them, and three lock-keepers who do not speak.".
+  Place country "the Gaddow cut" is region within imbar.
+  Place steps "Gaddow Steps" is settlement within country at 0, 0.
+  Place upper "Upper Gaddow" is settlement within country at 1, 0.
+  Place millhamlet "Bray's Mill" is settlement within country at 0, 1.
+
+  Place road "the towpath at the Foot" is room within steps at 0, 0 outdoors.
+  Place duchess "the Duchess lock" is room within steps at 0, 1 outdoors.
+  Place deck "the narrowboat Mrs Applewhite" is room within steps at 1, 1.
+  Place pond "the Duchess's pocket" is room within steps at 1, 2 outdoors.
+  Place duchess_house "Nell Lowrie's kitchen" is room within steps at 0, 2.
+  Place meg "Long Meg lock" is room within steps at 0, 3 outdoors.
+  Place meg_pocket "Long Meg's pocket" is room within steps at 1, 3 outdoors.
+  Place meg_house "Gil Marrick's kitchen" is room within steps at 0, 4.
+  Place nan "Old Nan lock" is room within steps at 0, 5 outdoors.
+  Place nan_kitchen "Edda Poll's kitchen" is room within steps at 1, 5.
+  Place head "the head basin" is room within upper at 0, 0 outdoors.
+  Place mere "the mere" is room within millhamlet at 0, 0 outdoors.
+  Place mill "Bray's mill" is room within millhamlet at 1, 0.
+
+  Passage tow_foot "the towpath" is path between road and duchess taking 5 minutes.
+  Passage tow_low "the towpath" is path between duchess and meg taking 10 minutes.
+  Passage tow_high "the towpath" is path between meg and nan taking 10 minutes.
+  Passage tow_head "the towpath along the head pound" is path between nan and head taking 10 minutes.
+  Passage gang_low "the gangplank" is path between duchess and deck taking 1 minute
+    opening when barge_low() "The Mrs Applewhite is not at the Duchess now.".
+  Passage gang_high "the gangplank" is path between head and deck taking 1 minute
+    opening when barge_high() "The Mrs Applewhite is not at the head basin yet.".
+  Passage to_pond "the duck-pond path" is path between duchess and pond taking 2 minutes.
+  Passage duchess_door "Nell's door" is door between duchess and duchess_house.
+  Passage to_meg_pocket "the reed path" is path between meg and meg_pocket taking 3 minutes.
+  Passage meg_door "Gil's door" is door between meg and meg_house.
+  Passage nan_door "Edda's door" is door between nan and nan_kitchen
+    opening when eddaOpen(party) "The door is shut, and nobody has answered it.".
+  Passage to_mere "the lane to the mere" is path between head and mere taking 25 minutes.
+  Passage to_mill "the leat path" is path between mere and mill taking 10 minutes.
+}

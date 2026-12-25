@@ -1,0 +1,33 @@
+Module gaddow "The Orchard on the Water" {
+  Action knock_nan(actor: group) "Knock at Edda Poll's door" once {
+    Requires able(actor) and company(actor) and at(actor, nan) and not eddaOpen(actor).
+    Time 5 minutes.
+    Result "The fish knocker is cold and heavy. You knock four times and wait, and knock again. Nobody comes. In the window at the end of the house a woman sits and pours tea, and does not look up.".
+  }
+  Action show_yourself(actor: group) "Go round to the window and let her see you" {
+    Requires able(actor) and company(actor) and at(actor, nan) and not eddaOpen(actor) and not eddaBetrayed(actor).
+    Time 10 minutes.
+    On success { Assert eddaOpen(actor). }
+    Result "You go round the end of the house and stand in the window with your hands where they can be seen. The woman at the table raises her eyes to your mouth. She looks at it for some time. Then she gets up, goes to the green door, and opens it without any change in her face.".
+  }
+  Action filch_key(actor: group) "Slip the pocket-key off Gil's tin" {
+    Requires able(actor) and company(actor) and at(actor, meg_house) and not haveKey(actor) and not gilCross(actor) and not gilSoft(actor).
+    Time 10 minutes.
+    Resolve check(actor, stealth, dc_fair).
+    On success { Assert haveKey(actor). }
+    On failure { Assert gilCross(actor). }
+    Result "The key is on a loop of string round the tin. You lift the loop over the tin's lip with two fingers and walk out into the sun with a key in your pocket and no one the wiser.".
+    Otherwise "A hinge sounds behind you. Gil Marrick stands in the door with his pipe in his hand. He looks at the tin and at you, and puts the tin in his apron pocket, and says nothing at all, with considerable force.".
+  }
+  Action supper(actor: group) "Sit down to Edda Poll's table" {
+    Requires able(actor) and company(actor) and at(actor, nan_kitchen) and supperSent(actor) and hour(clock) >= 14 and not reconciled(actor).
+    Time 2 hours.
+    On success { Assert reconciled(actor). Assert gilSoft(actor). Assert nellSoft(actor). }
+    Result "At two the door opens and Gil Marrick comes in with his hat in his hand and his pipe in his pocket. Nell Lowrie is behind him, in her good coat, with mud on it. Neither looks at the other. Edda has laid three places and a fourth for you, and pours, and sits, and looks at the table. 'I cannot hear,' she says. 'I have not heard the horn since the flood. I did not say, because I would lose the lock.' Nobody speaks. The clock on the dresser is quite loud. Then Nell says, in a rough voice, 'I called you nine times through that window,' and Edda says, 'I saw you. I thought you were at the kettle.' It is the stupidest thing anyone has said all day, and Gil laughs, and cannot stop, and Nell throws a spoon at him. By four they have settled it: no more horn, but a lamp, shown from lock to lock in three counts, a thing Edda can see across the whole of the flight. By half past they have agreed on the other business too, which is the water, and Cherrett's plan, and what is owed to a boat full of powder.".
+  }
+  Rule edda_shuts when eddaBetrayed(party) and eddaOpen(party)
+    says "Edda Poll's window is dark and the green door is shut. Somebody has told them." {
+    Retract eddaOpen(party).
+  }
+  Rule betrayal when (gilSoft(party) or nellSoft(party)) and not eddaWilling(party) and not reconciled(party) and not eddaBetrayed(party) { Assert eddaBetrayed(party). Retract eddaSecret(party). }
+}

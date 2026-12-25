@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Orchard on the Water",
+  "pitch": {
+    "heading": "The Orchard on the Water",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "gaddow",
+      "bundle": "../adventures/gaddow/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
