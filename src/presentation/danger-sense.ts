@@ -11,8 +11,8 @@ import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows';
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
-import { ForecastKept } from './forecast-kept';
-import { ForecastCause, type Memo } from './forecast-cause';
+import { ForecastScopes, type Scope } from './forecast-scope';
+import { ForecastCause } from './forecast-cause';
 import { Engagement } from '../campaign/engagement';
 import type { Encounter } from '../campaign/encounters';
 import type { CampaignView } from '../campaign-view';
@@ -35,17 +35,8 @@ export interface Reckoning { danger: Danger; text: string; mortal?: boolean; bou
 type Place = ReturnType<typeof Environment.encounter> & { moment?: Moment; catalog: ItemCatalog };
 // A fight to forecast: who would fight it and where, and what its forecast depends on (ForecastKey): its name and its
 // whole key written out, made once for it (each of up to 192 trials is kept by them).
-interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: string; canon: string; place: Place }
-// What one game's forecasts keep (OR-7320): made afresh when another game is reckoned (another world, or another life:
-// its seed), so that nothing one game reckoned is read in another (campaign isolation), and let go with it. A copy of
-// the game played beside it (a what-if: PlaySession.copy) is the same game, and reads what the game has made ahead.
-// Its rules made anew as a story is installed in play let its forecasts go but not what was last said of each band
-// (causes), the game's own: a band deadly before and slight after had been told with no word why (OR-10551).
-interface Scope { owner?: string; game?: string; reckoned: ForecastKept<Reckoning>; verdicts: ForecastKept<boolean>;
-  asked: ForecastKept<boolean>; doubted: ForecastKept<boolean>;
-  under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
-  braced: ForecastKept<Sides>; causes: Map<string, Memo>;
-  last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
+export interface Sides { ours: Creature[]; foes: Creature[]; key: ForecastKey; id: string; canon: string; place: Place }
+
 
 // How a fight with a group would likely go, as the company reckons it before it starts: the fight played out a few
 // times from where everyone stands now, both sides fighting as the game's own tactics would. It decides nothing; it
@@ -201,7 +192,7 @@ export class DangerSense {
   // place it was asked from kept for every other; keyed by its place, the first town's census reckoned each band
   // again from each room it was asked in).
   private static setup(campaign: CampaignView, group: string): Sides | undefined {
-    this.within(campaign);
+    this.scopes.within(campaign);
     const read = campaign.readout;
     // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
     const coming = ArrivingBeside.of(campaign, group).flatMap(g => read.inhabitants[g] ?? []);
@@ -233,23 +224,11 @@ export class DangerSense {
     const key = ForecastKeys.of(seed, { ...place, catalog: undefined }, [...ours, ...foes], place.catalog);
     return { ours, foes, key, id: ForecastKeys.id(key), canon: ForecastKeys.canonical(key), place };
   }
-  // The forecasts kept for the game reckoned now; another game's let go (OR-7320).
-  private static scope: Scope = DangerSense.fresh();
-  private static fresh(owner?: string): Scope {
-    return { ...owner ? { owner } : {}, reckoned: new ForecastKept(200),
-      verdicts: new ForecastKept(200), asked: new ForecastKept(200), doubted: new ForecastKept(200),
-      under: new ForecastKept(200), tried: new ForecastKept(2000), foreseen: new Map(),
-      braced: new ForecastKept(200), causes: new Map() };
-  }
-  private static within(campaign: CampaignView): void {
-    const game = JSON.stringify([campaign.module.id, campaign.readout.seed]), was = this.scope;
-    const owner = `${game}:${ForecastKeys.rules(campaign.catalog)}`;
-    if (was.owner !== owner) {
-      this.scope = { ...this.fresh(owner), game, ...was.game === game ? { causes: was.causes } : {} };
-    }
-  }
+  // The forecasts kept for the game reckoned now, and beside it (ForecastScopes).
+  private static readonly scopes = new ForecastScopes();
+  private static get scope(): Scope { return this.scopes.now; }
   // Every forecast let go, as a host starting over would (and a spec, to make one afresh beside the one kept).
-  static forget(): void { this.scope = this.fresh(); }
+  static forget(): void { this.scopes.forget(); }
   // What the company reckoned of a fight before it began, by who would be in it and how each stands: a fight joined
   // is reckoned as it was foreseen until something in it has changed (someone hurt, a spell spent). Each reckoning is
   // a few fights played out, and two of them had said two things of one fight a breath apart: "Easily won: Sable

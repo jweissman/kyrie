@@ -46,3 +46,29 @@ describe('a band a step on, reckoned while the player reads', () => {
       expect(ahead.fought).toBe(0);
     });
 });
+
+// Two games open in one process (a spec that walks several lives, an instrument that reads a dozen), each reckoning
+// ahead a few fights at a time by turns: the forecasts kept had been one game's alone, each step of one letting go
+// what the other had just played, and neither was ever done (OR-11338: three lives walked to the first deep and left
+// there held a core at full load until the process ended). Each now plays its fights once, and is done.
+describe('two games reckoning ahead by turns', () => {
+  it('each play their fights once, and are done', async () => {
+    DangerSense.forget();
+    const begun = async (name: string) => (await Tiny.start(world(true).replace('Numbers 3', `Numbers ${name.length}`), {
+      horizon: ['inhabitants', 'canon'], party: [{ name, raceId: 'human', classId: 'warrior' }] })).session.campaign;
+    const games = [await begun('Wyn'), await begun('Hild')], alone: number[] = [];
+    const rats = (c: typeof games[number]) => DangerSense.near(c, 2)[0]!;
+    for (const c of games) {
+      const from = DangerSense.played;
+      while (!DangerSense.step(c, rats(c), 3)) { /* on to its end, alone */ }
+      alone.push(DangerSense.played - from);
+    }
+    DangerSense.forget();
+    const from = DangerSense.played, most = Math.ceil(Math.max(...alone) / 3) + 1;
+    let left = games;
+    for (let turn = 0; left.length && turn < most; turn++) {
+      left = left.filter(c => !DangerSense.step(c, rats(c), 3));
+    }
+    expect([left.length, DangerSense.played - from]).toEqual([0, alone[0]! + alone[1]!]);
+  });
+});

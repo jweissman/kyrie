@@ -486,7 +486,7 @@ Feature: Incremental computation
   Scenario: A fight's forecasts are let go when another game is reckoned
     Spec: test/small/forecast-keyed.test.ts
     In: a forecast kept by what it depends on
-    Test: is let go when another game is reckoned
+    Test: is no other game's, and stands while another is reckoned
     Sources: OR-7320; forecast-1203, 3 Dec
 
   Scenario: A fight's forecast names each dependency in its key

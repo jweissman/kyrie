@@ -41,11 +41,13 @@ describe('a forecast kept by what it depends on', () => {
     expect(afresh.out).toEqual(first.out);
   }, 30000);
 
-  it('is let go when another game is reckoned', async () => {
+  // Another game's are its own (campaign isolation), and each game's stand while the other is reckoned: let go at every
+  // turn of the other, two games reckoning ahead were never done (OR-11338).
+  it('is no other game\'s, and stands while another is reckoned', async () => {
     const a = await begun(), first = told(a, 'here first');
-    told(await begun('another life'), 'here first');
+    expect(told(await begun('another life'), 'here first').played).toBeGreaterThan(0);
     const back = told(a, 'here first');
-    expect(back.played).toBe(first.played);
+    expect(back.played).toBe(0);
     expect(back.out).toEqual(first.out);
   }, 30000);
 

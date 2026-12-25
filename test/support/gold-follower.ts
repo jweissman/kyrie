@@ -25,9 +25,16 @@ export class GoldFollower {
   // of it. The lost sister's aim met at the air shaft, her pin's own aim goes in by the shaft (OR-10865), which
   // comes out past the stair.
   static deep(f: Frame): boolean { return /_ud(_|$)/.test(f.screen.place.id); }
+  // One host to a country, a life after another on it, as New Game begins one: the country drawn once for them all, a
+  // life's beginning at half the time (OR-11338).
+  private static kept?: { seed: string; host: EngineHost };
+  private static host(seed: string): EngineHost {
+    if (this.kept?.seed !== seed) { this.kept = { seed, host: new EngineHost(() => undefined) }; }
+    return this.kept.host;
+  }
   // each: every frame the follower stands before, for a property held at every one (OR-7814).
   static async walk(seed: string, origin: string, most = this.most, each?: (f: Frame) => void): Promise<Followed> {
-    const host = new EngineHost(() => undefined), log: string[] = [], seen = new Map<string, number>();
+    const host = this.host(seed), log: string[] = [], seen = new Map<string, number>();
     // The town's gold thread; contested openings are proved by the-contested-opening pin.
     let f = await host.handle({ kind: 'begin', campaign: 'world', seed, origin, opening: 'none',
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] }) as Frame;
