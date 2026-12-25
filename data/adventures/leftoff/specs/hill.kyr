@@ -49,7 +49,7 @@ Module leftoff_hill "A Hill Left Off, its ways and its endings" {
     Roll pass.
     Play nest, stile, eluned, scarf.
     Expect dunmoreSees(party).
-    Play "Ask Dunmore to write Rushes", "=until boundsOn()".
+    Play "Ask Hettie what she makes of the clerk now", "Ask Dunmore to write Rushes", "=until boundsOn()".
     Expect dunmoreLies(party) and reached(hill_kept).
   }
 
