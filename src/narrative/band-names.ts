@@ -7,7 +7,8 @@ import { BandNoun } from '../rules/band-noun';
 // kind ("the beetle"), a band of one by the band ("the curious ooze"), anyone else by their own name. Never by its
 // place in the band nor its number in the fight (the owner's play, 4 December: "weird to call things 'The First
 // Beetle'… for most player-facing things we should avoid naming them"): only where the player must tell two of a kind
-// apart, choosing whom to strike, is one "Beetle 2" (CombatModel.told, its targets).
+// apart, on a card, as a target, as whom a foe means to guard or strike, and in the round's order, is one "Beetle 2"
+// (CombatModel.told; the presser of 24 December, P100: "Which beetle?").
 export class BandNames {
   static of(campaign: CampaignView): Map<string, string> {
     const party = new Set(campaign.readout.partyIds);

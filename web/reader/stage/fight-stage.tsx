@@ -15,6 +15,7 @@ import { FightAtThreshold } from './fight-at-threshold';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { RoundsTold, type RoundLine } from '../../../src/ui/rounds-told';
+import { Counted } from '../../../src/counted';
 import { Glyphs } from '../creation/glyphs';
 
 // A fight. The company on one side and what it fights on the other, each with how hurt they are, what they are under
@@ -173,13 +174,15 @@ export class FightStage {
   static Told({ app, log, show }: { app: ReaderApp; log: boolean; show: (on: boolean) => void }) {
     const combat = app.state.frame!.combat!;
     const onward = app.menu.sections?.find(x => x.id === 'onward')?.choices[0] ?? app.menu.choices.find(c => c.id === 'onward');
-    const fell = combat.foes.filter(f => f.hp <= 0 || f.down).map(f => f.name.replace(/^The /, 'the '));
+    const down = combat.foes.filter(f => f.hp <= 0 || f.down).map(f => ({ name: f.name.replace(/^The /, 'the ') }));
+    // Several of one kind once, in the plural ("The rats are down."), as the telling has them (AlikeLines).
+    const fell = Counted.together(down).map(({ item: { name }, count }) => count > 1 ? Counted.plural(name) : name);
     const draw = Act.draw(app);
     return (
       <div className="fight-told" id="page" data-region="fight-told">
         <div className="fight-told-col">
           {fell.length > 0 && <p className="told-end">{Typography.curl(Words.upper(
-            `${Words.listed(fell)} ${fell.length > 1 ? 'are' : 'is'} down.`))}</p>}
+            `${Words.listed(fell)} ${down.length > 1 ? 'are' : 'is'} down.`))}</p>}
           {(combat.after ?? []).map(l => <p key={l} className="after">{Typography.curl(l)}</p>)}
           <FightStage.Aftermath app={app} />
           {log && <FightLog.Memo exchanges={combat.exchanges} />}
@@ -382,9 +385,9 @@ export class FightStage {
         {(!foe || f.face) && <FightStage.Face fighter={f} />}
         <FightPlay.Cost beat={beat} id={f.id} />
         {/* How hurt, on the name's own line at its right (OR-1133: read at a glance, before the card is read). */}
-        {/* Called by its kind ("The beetle"); told apart ("Beetle 2") only while whom to strike is asked (the owner, 4
-            December), as the hand's targets are. */}
-        <p className="n"><span className="named"><b>{Typography.curl(Words.upper(target && f.told ? f.told : f.name))}</b>
+        {/* Called by its kind ("The beetle"), and told apart where another of its kind is in the fight ("Beetle 2"), by
+            the one name its target, its guard and the round's order have (CombatantRow.told). */}
+        <p className="n"><span className="named"><b>{Typography.curl(Words.upper(f.told ?? f.name))}</b>
           {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed),
               a word of the name's line: never pinned over the plate or the card's words (OR-7360). And what it then
               costs them, before it is chosen (OR-11182): the name gives way to it, never the bar, which had looked

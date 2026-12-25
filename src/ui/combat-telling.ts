@@ -106,12 +106,10 @@ export class CombatTelling {
       ? new CombatTelling(apart.state, all.unsaid) : all;
     const t = this.addressed(this.telling(g, round, told, bark)), names = apart.names, { cause, effect, parted } = t;
     if (told === all) { return t; }
-    const after = names.filter(n => !new RegExp(n, 'i').test(cause ?? ''));
-    return { ...t, text: ToldApart.introduced(t.text, names),
-      ...cause ? { cause: ToldApart.introduced(cause, names) } : {},
-      ...parted ? { parted: { told: ToldApart.introduced(parted.told, names),
-        logged: ToldApart.introduced(parted.logged, names) } } : {},
-      ...effect ? { effect: ToldApart.introduced(effect, after) } : {} };
+    return { ...t, text: ToldApart.said(t.text, names), ...cause ? { cause: ToldApart.said(cause, names) } : {},
+      ...parted ? { parted: { told: ToldApart.said(parted.told, names),
+        logged: ToldApart.said(parted.logged, names) } } : {},
+      ...effect ? { effect: ToldApart.said(effect, names, cause) } : {} };
   }
   // Told to the one who plays: "you" wherever they stand in it (BattleState.you).
   private static addressed(t: Telling): Telling {

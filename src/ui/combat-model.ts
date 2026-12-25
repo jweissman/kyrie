@@ -36,8 +36,9 @@ import { FightThreshold } from '../presentation/fight-threshold'; import { Fight
 
 // Encounter projection for the game screen. Abilities and targets come from Battle.legalCommands only. Who is in the
 // fight is called as the company knows them (called, from BandNames): "the agile bone hound", as the place and the
-// account afterwards call it, never "the second of the agile bone hounds"; told apart ("Agile bone hound 2") only as
-// a target to choose (CombatModel.told). The company's own are shown by their portraits, and a foe who is someone by
+// account afterwards call it, never "the second of the agile bone hounds"; told apart ("Agile bone hound 2") where one
+// is picked out, on a card, as a target, in what a foe means to do and in the round's order (CombatModel.told), and
+// never in the telling. The company's own are shown by their portraits, and a foe who is someone by
 // their own likeness (faces, by id: CompanyPortraits, Portraits.foes), where they have one; a creature by its kind's
 // painting.
 export class CombatModel {
@@ -52,8 +53,8 @@ export class CombatModel {
     const state = this.called(battle.state, called), actor = state.combatants.find(f => f.id === state.actor);
     const ours = !!actor && battle.playerControls(actor.id), portraits = PresentationResources.creaturePortraits();
     const choices = ours && !state.outcome ? CombatChoices.actions(battle.legalCommands(), battle.repertoire) : [];
-    const told = CombatModel.told(state.combatants), yielded = CombatModel.yielded(battle);
-    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told: told.get(f.id),
+    const told = CombatModel.told(battle, state), yielded = CombatModel.yielded(battle);
+    const rows = state.combatants.map(f => [f.team, this.row(battle.catalog, f, state, { told,
       face: faces?.get(f.id) ?? portraits.face(battle.catalog, f.raceId) ?? this.stranger(f, faces),
       yielded: yielded.has(f.id) })] as const);
     const side = Map.groupBy(rows, ([team]) => team === 'fighters'), foes = (side.get(false) ?? []).map(([, row]) => row);
@@ -89,7 +90,7 @@ export class CombatModel {
       // Who is still to act this round: not those who have fallen since it began (play 8's "then the second of the
       // risen dead", down).
       order: (state.order ?? []).filter((id, i) => !i || state.combatants.some(f => f.id === id && f.hp > 0))
-        .map(id => id === state.you ? 'You' : this.name(state, id)),
+        .map(id => id === state.you ? 'You' : told.get(id) ?? id),
       laws: [...new Set(state.combatants.flatMap(f => f.statuses.map(s => s.id)).filter(id => ConditionSense.law(id)))]
         .map(id => ({ name: ConditionSense.name(id), text: ConditionSense.exact(id)!.description })),
       log: battle.events.map(e => this.line(e, state)).filter(line => !!line).slice(-40),
@@ -160,10 +161,13 @@ export class CombatModel {
     const gist = MechanicsText.gist(ability, actor && Effects.context(actor));
     return gist ? { gist } : {};
   }
-  // Each of those called alike told apart, where the player must choose between them (whom to strike): "Beetle 1",
-  // "Beetle 2", in the order given; one called as no other is, as called.
-  static told<T extends { id: string; name: string }>(fighters: readonly T[]): Map<string, string> {
-    const alike = new Map<string, string[]>();
+  // Each of those called alike told apart, "Beetle 1", "Beetle 2", and one called as no other is, as called: by
+  // everyone who came to the fight, in the order they stood in as it began, so that each keeps one name through it,
+  // whoever falls, runs or is called to it (OR-11490).
+  static told(battle: Battle, { combatants, departed = [] }: BattleState): Map<string, string> {
+    const alike = new Map<string, string[]>(), stood = new Map([...battle.upright].map((id, i) => [id, i]));
+    const fighters = [...combatants, ...departed]
+      .sort((a, b) => (stood.get(a.id) ?? stood.size) - (stood.get(b.id) ?? stood.size));
     for (const f of fighters) { alike.set(f.name.toLowerCase(), [...alike.get(f.name.toLowerCase()) ?? [], f.id]); }
     return new Map(fighters.map(f => {
       const ids = alike.get(f.name.toLowerCase())!, bare = f.name.replace(/^(the|a|an|one of the) /i, '');
@@ -220,17 +224,21 @@ export class CombatModel {
     return new Set(battle.record.flatMap(e => e.type === 'revive' && e.detail === 'yields' ? [e.target] : []));
   }
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
-    { face, told, yielded }: { face?: Face; told?: string; yielded?: boolean } = {}): CombatantRow {
+    { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
+    CombatantRow {
     const race = Content.race(catalog, f.raceId)?.name ?? f.raceId;
     const klass = f.classId ? Content.classes[f.classId as keyof typeof Content.classes]?.name ?? f.classId : '';
     const worn = f.statuses.filter(s => !ConditionSense.law(s.id));
-    return { id: f.id, name: f.name, ...told && told !== f.name ? { told } : {}, line: [race, klass].filter(Boolean).join(' ').toLowerCase(), hp: f.hp, maxHp: f.maxHp,
+    const apart = told.get(f.id);
+    return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
+      line: [race, klass].filter(Boolean).join(' ').toLowerCase(), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
       // A place's law is everyone's and is told once for the fight, not worn by each.
       statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       boons: worn.filter(s => ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
       ...this.stands(f), acting: f.id === state.actor,
-      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {}, ...f.team === 'fighters' ? {} : this.reading(f, state) };
+      down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {},
+      ...f.team === 'fighters' ? {} : this.reading(f, state, told) };
   }
   // What stands before anyone's hit points that a client draws beside them (Pools), either side's: a guard's barrier,
   // and temporary hit points; an absorption is the boon that lays it.
@@ -239,20 +247,21 @@ export class CombatModel {
     return { ...barrier ? { barrier } : {}, ...temporary ? { temporary } : {} };
   }
   // What the company can read off a foe: what it means to do this round, and what it shrugs off or fears.
-  private static reading(f: Fighter, state: BattleState): Pick<CombatantRow, 'intent' | 'harm' | 'defenses'> {
-    const intent = this.intent(f, state), defenses = this.defenses(f);
+  private static reading(f: Fighter, state: BattleState, told: ReadonlyMap<string, string>): Pick<CombatantRow, 'intent' | 'harm' | 'defenses'> {
+    const intent = this.intent(f, state, told), defenses = this.defenses(f);
     return { ...intent ?? {}, ...defenses ? { defenses } : {} };
   }
   // The blow a foe declared as the round began, one it starts winding up, or a wound-up blow about to land. A foe
   // that has acted this round shows only a blow it is still winding up.
-  private static intent(f: Fighter, state: BattleState): { intent: string; harm?: string } | undefined {
+  private static intent(f: Fighter, state: BattleState, told: ReadonlyMap<string, string>):
+    { intent: string; harm?: string } | undefined {
     const pending = (state.order ?? []).includes(f.id), shown = pending ? state.intents?.[f.id] : f.windup;
     // Over, no foe means anything more: the losing company's three banshees had each said "wait" under their names on
     // the frame that ended the fight (the contact sheet of 2 December, fight-1202).
     if (!shown || f.hp === 0 || state.outcome) { return undefined; }
     const ability = Content.abilities.find(a => a.id === shown.ability);
     const name = ability ? this.named(ability, f) : shown.ability;
-    const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : this.name(state, shown.target)}` : '';
+    const target = shown.target && shown.target !== f.id ? ` → ${shown.target === state.you ? 'you' : told.get(shown.target) ?? shown.target}` : '';
     const whom = state.combatants.find(x => x.id === shown.target);
     const harm = ability && whom && HarmAhead.of(ability, new Reckoned(f), whom);
     // A call is aimed at nobody, and is said as what it is about to do (Summoning.calls).
@@ -303,9 +312,6 @@ export class CombatModel {
   // as "you", as their blows are told; their card alone is called by their name, as every card is.
   private static whose(state: BattleState, name: string, ours: boolean): string {
     return state.actor === state.you ? 'Your turn' : ours ? `${name}'s turn` : `${name} acts`;
-  }
-  private static name(state: BattleState, id: string): string {
-    return state.combatants.find(f => f.id === id)?.name ?? id;
   }
   // Readable consequences first; the dice arithmetic stays available in the developer chronicle.
   static line(e: CombatEvent, state: BattleState): string {

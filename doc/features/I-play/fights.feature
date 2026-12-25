@@ -569,10 +569,33 @@ Feature: Fights that cost
       `library`, with a fragment spec that wins the fight with no book destroyed
     When: M22-beta, Game
 
-  Scenario: calls each of a band by its kind, and numbers them only as targets
+  Scenario: calls each of a band by its kind, and numbers them only where one is picked out
     Spec: test/features/conflict/foes-by-kind.pin.test.ts
     In: Conflict › Foes by their kind
-    Test: calls each of a band by its kind, and numbers them only as targets
+    Test: calls each of a band by its kind, and numbers them only where one is picked out
+
+  @OR-11490 @P1 @requirement
+  Scenario: have each one name from the first round, on the card, as a target, as whom another guards and in the order
+    Spec: test/small/alike-foes.test.ts
+    In: foes of one kind
+    Test: have each one name from the first round, on the card, as a target, as whom another guards and in the order
+    Sources: OR-11490 (the impatient presser of 24 December, P100: "Which beetle? Neither the list ('Beetle 1',
+      'Beetle 2') nor the picture says"; the sheets of 25 December, "The revenant" three times over and one standing
+      before "the revenant"). The owner's ruling of 4 December (OR-7456) stands: a number is given only where one of
+      several is picked out, and the telling neither numbers nor counts them
+    Status: closed (25 Dec)
+
+  Scenario: keep them when one of them has gone
+    Spec: test/small/alike-foes.test.ts
+    In: foes of one kind
+    Test: keep them when one of them has gone
+    Sources: OR-11490
+
+  Scenario: are told of as one and another, of two and of more
+    Spec: test/small/alike-foes.test.ts
+    In: foes of one kind
+    Test: are told of as one and another, of two and of more
+    Sources: OR-11490, OR-10871, OR-7456
 
   Scenario: is a sword and the round in words, and the fight page draws no red of its own
     Spec: test/features/conflict/fight-head.pin.test.ts

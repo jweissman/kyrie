@@ -537,8 +537,8 @@ export interface CombatScreen {
 }
 export interface CombatantRow extends Stands {
   id: string; name: string; line: string; hp: number; maxHp: number; mana: number; maxMana: number;
-  // told: how it is told apart from others called alike ("Beetle 2"), said only while a target is chosen
-  // (CombatModel.told).
+  // told: how it is told apart from others called alike ("Beetle 2"), what its card is headed by (CombatModel.told);
+  // name is what the telling calls it.
   told?: string; slots?: number[]; maxSlots?: number[];
   // What stands before its hit points, each its own number and none of it counted in hp (Pools): the barrier a guard
   // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last

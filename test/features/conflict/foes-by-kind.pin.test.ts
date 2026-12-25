@@ -9,9 +9,9 @@ import { AlikeLines } from '../../../src/alike-lines';
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Conflict › Foes by their kind (the owner's play of
 // 4 December, OR-7456: "weird to call things 'The First Beetle'… for most player-facing things we should avoid naming
 // them… only during target do we show that… number suffixes are cleaner ('Beetle 1')"). Two of a band are each "the
-// rat" on their cards, in the order of the round and in the telling; only the targets, where the player must tell
-// them apart, say "Rat 1" and "Rat 2" (the cards too, while whom to strike is asked: CombatantRow.told). The engine
-// names them, so the page, the Spectrum and the terminal say the same.
+// rat" in the telling; where the player must tell them apart they are "Rat 1" and "Rat 2": the targets, and since 25
+// December the cards, what a foe means to do and the round's order (CombatantRow.told; OR-11490, the impatient
+// presser's "Which beetle?"). The engine names them, so the page and the Spectrum say the same.
 const fight = async (kyr: string): Promise<Frame> => {
   const t = await Tiny.start(kyr, { horizon: ['inhabitants'], party: [{ name: 'Ilse', raceId: 'human', classId: 'warrior' }] });
   const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
@@ -23,7 +23,7 @@ const fight = async (kyr: string): Promise<Frame> => {
   return posts.at(-1)!;
 };
 describe('Conflict › Foes by their kind', () => {
-  it('calls each of a band by its kind, and numbers them only as targets', async () => {
+  it('calls each of a band by its kind, and numbers them only where one is picked out', async () => {
     const f = await fight(`
       Place cellar "the cellar" is room at 0, 0 indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }

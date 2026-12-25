@@ -40,7 +40,7 @@ export class Battle {
   // What the fight is for when it is not lives (see Morale), who stood as it began, and whether the band broke.
   // The terms it is fought on (a bout, a band that breaks), read by its reckoning (DangerSense.joining).
   readonly terms: NonNullable<Scenario['terms']>;
-  private readonly upright: Set<string>;
+  readonly upright: ReadonlySet<string>;
   // And what was said in the fights before this one, so that it is not said again in it (see Barks).
   private broke = false; private readonly tested = new Set<string>(); private barked: string[] = [];
   // How often the company has called on the other side to yield, and been refused (see Parley).

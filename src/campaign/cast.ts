@@ -1,5 +1,6 @@
 import type { ItemCatalog } from '../item-catalog';
 import { BandNoun } from '../rules/band-noun';
+import { Counted } from '../counted';
 import { Overlays } from '../overlays';
 import { WorldConstructs, Makings, ModuleWriter, type Module, type Person } from 'kyr-lang';
 import { Content, type CreatureGenerationContext } from '../content';
@@ -103,7 +104,7 @@ export class Cast {
     const bare = this.one(catalog, p, generated);
     // A group its author named as someone's ("Skell's sons") is told by that name, one by one ("The second of Skell's
     // sons"), not by its kind: the barge's fight had been "Human 1", "Human 2" (CO-14).
-    if (bare.of && i < Cast.ordinals.length) { return `The ${Cast.ordinals[i]} of ${p.name}`; }
+    if (bare.of && i < Counted.ordinals.length) { return `The ${Counted.ordinals[i]} of ${p.name}`; }
     return `${bare.word.charAt(0).toUpperCase()}${bare.word.slice(1)} ${i + 1}`;
   }
   // What a band's members are numbered by, for whoever tells of one of them (BandNames): none where they are not.
@@ -126,7 +127,6 @@ export class Cast {
     const kind = unusable ? noun ?? species ?? p.name : role!;
     return { word: kind === noun ? noun : kind.replace(/^(a|an|the) /i, '').toLowerCase(), of: unusable && (/\w['’]s /.test(p.name) || folk && !noun) };
   }
-  private static readonly ordinals = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
   // What a profession means for a person in the world: what they offer, and where they spend their day.
   static professions(module: Module, people: Person[], catalog: ItemCatalog) {
     for (const p of people) {
