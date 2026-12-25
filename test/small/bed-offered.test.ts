@@ -37,7 +37,7 @@ describe('a bed at night', () => {
   it('is the first row of the talk the company is led to for it, at one press', async () => {
     const t = await come('21:30');
     expect(t.glance.acts.map(a => [a.label, a.why, a.note]))
-      .toContainEqual(['Talk to Ruth Coll', 'night', 'for the night: take a pallet by the fire, 1 coin']);
+      .toContainEqual(['Talk to Ruth Coll about a bed and supper', 'night', 'for the night: take a pallet by the fire, 1 coin']);
     expect(talk(t)[0]).toMatch(/^Take a pallet by the fire/);
     expect(talk(t).length).toBeLessThanOrEqual(4);
   });

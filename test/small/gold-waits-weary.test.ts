@@ -38,18 +38,18 @@ describe('an aim whose every act is refused now', () => {
   }, 30000);
   it('leads to a bed, weary, never to the store, and says it waits until the company has slept', async () => {
     const t = assert(await living(), 'weary', 'party');
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.acts.map(a => a.label)).not.toContain('To the store');
     expect(t.glance.need).toContain(AimWaits.slept);
     await t.play('To the inn');
-    expect(t.gold.map(a => a.label)).toEqual(['Talk to Branwen']);
+    expect(t.gold.map(a => a.label)).toEqual(['Talk to Branwen about a bed']);
   }, 30000);
   // To a bed, the night slept through till the hire can be had again (OR-10378; before, the reason was said and
   // nothing led to what would meet it).
   it('says it waits for the light in the dark, and leads to a bed till then, never to the store', async () => {
     const t = assert(await living(), 'dark');
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.light, need: true });
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain(AimWaits.light);
   }, 30000);
 // An aim weariness does not bar (OR-7537: at Finnan's, weary, the gold led on to the debt's expedition and passed the
@@ -69,7 +69,7 @@ describe('an aim weariness does not bar', () => {
   }, 30000);
   it('leads to a bed, weary, before the way out, and says to rest first', async () => {
     const t = assert(await delving(), 'weary', 'party');
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.continuance).toMatchObject({ kind: 'gilded', said: AimWaits.rest });
   }, 30000);
   // For the bed itself: the repetition census's gold-follower had put eight questions to the priest first (OR-10347).

@@ -44,13 +44,18 @@ export class TradeUse {
   // Care had of them that the company needs now, each the act itself that can be had: healing where one of it is hurt
   // (under half) or down and not dead; a bed at night or weary; and whatever else of theirs the page leads the company
   // to them for (led: Promoted.for). OR-10894, the phone run of 28 December: led to the shrine for "a bed for the
-  // night", the player found the pallet on the talk's third page, inside Trade.
-  static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[], led?: string): Choice[] {
-    const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary } = screen.expedition;
+  // night", the player found the pallet on the talk's third page, inside Trade. And hungry, the rations it can buy of
+  // them (wanted), or, where they sell none, the bed whose host feeds it (DailyNeeds, OR-11311).
+  static care(screen: Pick<Screen, 'party' | 'expedition'>, services: readonly Choice[],
+    { led, wanted }: { led?: string | undefined; wanted: readonly Choice[] }): Choice[] {
+    const open = services.filter(c => !!c.command && !c.disabled), { daylight, weary, hungry } = screen.expedition;
+    const food = hungry ? wanted.find(c => c.binds?.goods === 'rations') : undefined;
     const hurt = screen.party.some(m => m.hp < m.maxHp / 2 && !m.conditions.includes('slain'));
+    const bed = daylight === 'night' || weary || (hungry && !food);
     return [...new Set([hurt ? open.find(c => c.does === 'take_healing') : undefined,
-      daylight === 'night' || weary ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) : undefined,
-      led ? open.find(c => c.command === led) : undefined])].filter((c): c is Choice => !!c);
+      bed ? open.find(c => TalkFocus.lodging.has(c.does ?? '')) : undefined,
+      food, led && led !== food?.command ? open.find(c => c.command === led) : undefined])]
+      .filter((c): c is Choice => !!c);
   }
   // Whether a ware of this kind is one the company is without and needs.
   private static lacks(need: (typeof TradeUse.needs)[number], kind: string,

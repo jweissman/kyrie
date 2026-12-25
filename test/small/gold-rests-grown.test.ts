@@ -51,7 +51,7 @@ describe('a level earned and not yet taken', () => {
     const t = await Grown.at('delve');
     expect(t.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
     Grown.earned(t);
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain('You are ready for level 2: a night under a roof before you set out.');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     await t.play('To the inn');
@@ -65,7 +65,7 @@ describe('a level earned and not yet taken', () => {
   }, 30000);
   it('names a friend whose level it is, and leads to no bed the company cannot pay for', async () => {
     const t = Grown.earned(await Grown.at('delve', town, 'Hob'), 1);
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain('Hob is ready for level 2: a night under a roof before you set out.');
     const poor = Grown.earned(await Grown.at('delve', town.replace('to 5.', 'to 0.')));
     expect(poor.gold.map(a => a.label)).toEqual(['To the barrow\'s mouth']);
@@ -90,7 +90,7 @@ describe('a level earned and not yet taken', () => {
     const gold = () => t.gold.map(a => a.label), said = 'a night under a roof first, for you are ready for level 2.';
     expect([gold(), t.glance.continuance?.said?.endsWith(said)]).toEqual([['Enter Holm'], true]);
     await t.play('To the yard');
-    expect(gold()).toEqual(['To the inn']);
+    expect(gold()).toEqual(['To the inn, for a bed']);
     await t.play('To the inn');
     await t.perform(t.gold[0]!.for!);
     expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });

@@ -198,6 +198,16 @@ export class Knowing {
       return kind && w.one('at', who) === at && w.test(call('able', who)) ? [{ who, service, kind }] : [];
     });
   }
+  // Where rations are sold that the company can pay for, by someone who will deal with it (CompanyLodging.needs).
+  static provisions(campaign: CampaignView): Set<string> {
+    const w = campaign.world, company = campaign.playerActor ?? 'party', call = ModuleWriter.call.bind(ModuleWriter);
+    if (!w.relates('sells')) { return new Set(); }
+    const purse = w.number(call('quantity', company, 'gold'));
+    return new Set(w.related('sells').filter(({ args: [who, goods] }) => goods === 'rations'
+      && w.number(call('quantity', who!, goods)) >= 1 && w.number(call('goodsPrice', who!, goods)) <= purse
+      && !(w.relates('refusesService') && w.test(call('refusesService', who!, company))))
+      .flatMap(r => w.one('at', r.args[0]!) ?? []));
+  }
   // Whether a thing lies loose where the company stands, to be gathered up with the rest of what lies there (the
   // rules' loose: seen, no one's, not for sale, not in an unfriendly keeper's lair; OR-1870's pile).
   static loose(campaign: CampaignView, item: string): boolean {

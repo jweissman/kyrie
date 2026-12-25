@@ -255,7 +255,7 @@ export class Glance {
         night: screen.expedition.daylight === 'night',
         settled: screen.path.some(p => ['settlement', 'site'].includes(p.kind)),
         open: screen.exits.some(e => !!e.bearing), alone: screen.party.length === 1,
-        ...CompanyLodging.bed(campaign, screen, schema, needed), ...light } };
+        ...CompanyLodging.needs(campaign, screen, { schema, args, needed }), ...light } };
   }
   // What the company has done here: not the aim's step only tried and not come off, whose fresh try is still the step
   // (OR-241; see CompanyRecall.missed).

@@ -1,7 +1,7 @@
 import type { AttentionReason } from './arrival-attention';
 import type { AfterAct } from './decision-frame';
 import type { Continuance } from './aim-continuity';
-import type { AimLead } from './aim-lead';
+import type { AimLead } from './aim-lead'; import type { Want } from './daily-needs';
 
 // A place at a glance (OWN-18, OWN-19): what the page leads with where the company stands, decided by the engine so
 // that the page draws and does not guess. The full telling, every person and every way stay behind "Look about",
@@ -117,6 +117,8 @@ export interface Promoted {
   weighs?: true;
   // Where doing it takes the company, by its action's movement (Choice.to).
   to?: string;
+  // What need of the company's a way or a talk is led for, said in its label (DailyNeeds).
+  want?: Want;
   // Every reason it is worth doing, best first (why among them): what each aspect stands on (see Grounds).
   whys?: Why[];
   // The one led act that is the followed aim's known next step, where one is known (see Promotion.continued): the
@@ -288,7 +290,7 @@ export interface Successor { kind: 'consequence' | 'lead'; text: string; at?: st
 export interface Sensed { to: string; aspect: Aspect; far: number; who?: string }
 // What a row is owed among the four, before any score (see Obligations): whom the place is about, what will not wait,
 // the aim's step, the best of what is marked, anything else.
-export type Duty = 'keeper' | 'urgent' | 'purpose' | 'opportunity' | 'relevance';
+export type Duty = 'keeper' | 'urgent' | 'purpose' | 'need' | 'opportunity' | 'relevance';
 // A duty the four could not meet, and the rows that held them (see Obligations).
 // said: why, where it is not the four held full (a keeper's place kept while a marked act is held: OR-7362).
 export interface Conflict { duty: Duty; choice: string; label: string; held: { choice: string; duty: Duty }[];

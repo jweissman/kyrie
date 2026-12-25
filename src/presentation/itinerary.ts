@@ -360,10 +360,11 @@ export class Itineraries {
       lay: this.layAimed.bind(this, campaign, at) };
   }
   // The first town the company has been in, while someone of it lies senseless with their wounds not bound (care.kyr's
-  // fallen, slain, woundsBound): the journey there is laid beside the aim's (see AimCare).
+  // fallen, slain, woundsBound), or it is hungry: the journey there is laid beside the aim's (AimCare, DailyNeeds).
   static bed(campaign: CampaignView): string | undefined {
     const party = campaign.playerActor ?? 'party', byId = this.byId(campaign);
-    if (!this.country(campaign).senseless) { return undefined; }
+    const country = this.country(campaign);
+    if (!country.senseless && !country.hungry) { return undefined; }
     return [...VisitedPlaces.of(campaign, party)].map(id => Spatial.ancestry(byId, id)
       .find(e => e.space?.kind === 'settlement')?.id).find(Boolean);
   }

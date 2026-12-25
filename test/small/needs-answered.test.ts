@@ -1,0 +1,114 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { RowDepth } from '../../src/frame/row-depth';
+import { Obligations, type Weighed } from '../../src/presentation/obligations';
+import type { Candidate } from '../../src/presentation/promotion';
+import type { Why } from '../../src/presentation/glance-types';
+import type { Frame } from '../../src/creation/protocol';
+
+// A company hungry or worn is met by a row of the page wherever the need can be met, which says the need in its label
+// (OR-11311, DR-415: the owner on 25 December, "it's still not obvious how to eat or rest"). It had been told it was
+// hungry, and "To Levan's store" and "Talk to Levan" stood among the ways and said nothing of his rations.
+const town = (facts: string[]) => ['Place n "Oakhythe" is settlement at 0, 0.',
+  'Place n_green "the green" is room within n at 1, 1 outdoors.',
+  'Place n_store "Levan\'s store" is room within n at 1, 0 indoors.',
+  'Passage n_store_door "the store door" is door between n_store and n_green.',
+  'Place n_shrine "the shrine of Lugh" is room within n at 2, 1 indoors.',
+  'Passage n_shrine_door "the shrine door" is door between n_shrine and n_green.',
+  'Place n_mill "the mill" is room within n at 0, 1 indoors.',
+  'Passage n_mill_door "the mill door" is door between n_mill and n_green.',
+  'Place n_road "the road" is region at 0, 6 outdoors.',
+  'Passage n_out "the road out" is road between n_green and n_road taking 60 minutes.',
+  'Person n_merchant "Levan" at n_store { Role "keeper of the store". Ancestry human. Peaceable. Sells rations for 2 coin from 6. }',
+  'Person n_priest "Samwise" at n_shrine { Role "priestess". Ancestry human. Peaceable. Offers lodging "a pallet" for 1 coin. }',
+  'Topic bell with n_priest "Ask Samwise about the bell" when true { Says "\'It rang once,\' says Samwise.". }',
+  'Topic lamp with n_merchant "Ask Levan about the lamp" when true { Says "\'It burns,\' says Levan.". }',
+  'Company party "You" of 1 at n_green.', 'Initially Set quantity(party, gold) to 10.', ...facts, 'Goal false.'].join('\n');
+const weary = 'Initially Assert weary(party).';
+const poor = 'Initially Set quantity(party, gold) to 0.';
+const start = (...facts: string[]): Promise<Tiny> => Tiny.start(town(facts), { horizon: ['care', 'needs', 'services',
+  'belongings', 'people'], party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] as never });
+// Its meal due as it sets out, and nothing to eat (needs.kyr).
+const hungry = async (...facts: string[]): Promise<Tiny> => {
+  const t = await start(...facts, 'Rule due when nextMeal(party) == 72 once { Set nextMeal(party) to 0. }');
+  await t.play('=11:00');
+  expect(t.screen.expedition.hungry).toBe(true);
+  return t;
+};
+const frame = (t: Tiny): Frame => MenuTree.framed({ screen: t.screen, leaf: t.leaf } as Frame) as Frame;
+// The page's rows, each in its title; and the first of what is said and had of someone.
+const rows = (t: Tiny): string[] => {
+  const place = MenuTree.question(frame(t), { kind: 'place' }).place!;
+  expect(place.rows.length).toBeLessThanOrEqual(4);
+  return place.rows.map(r => place.depths?.[r.id]?.title ?? r.label);
+};
+const had = (t: Tiny, who: RegExp) => MenuTree.question(frame(t), { kind: 'talk', page: 0,
+  with: t.screen.people.find(p => who.test(p.id))!.id, trading: false }).talk!.rows[0]!;
+const needs = /food|a bed|camp/;
+
+describe('a need, answered on the page', () => {
+  it('is food for a hungry company: the way to it, then whoever sells it, then the ration, eaten as it is bought', async () => {
+    const t = await hungry();
+    expect(t.glance.need).toEqual(['Hungry']);
+    expect(rows(t)[0]).toBe('To Levan\'s store, for food');
+    await t.play('^To Levan\'s store');
+    expect(rows(t)[0]).toBe('Talk to Levan about food');
+    expect(had(t, /merchant/).label).toBe('Buy a ration');
+    await t.perform(had(t, /merchant/).command!);
+    expect(JSON.stringify(t.leaf)).toContain('You are no longer hungry.');
+    expect(rows(t).filter(r => needs.test(r))).toEqual([]);
+  });
+  it('is a bed for a weary one, and a bed and supper for one that is both, had of its host', async () => {
+    const t = await start(weary);
+    expect(rows(t)[0]).toBe('To the shrine of Lugh, for a bed');
+    const both = await hungry(weary);
+    expect(rows(both)[0]).toBe('To the shrine of Lugh, for a bed and supper');
+    expect(rows(both).filter(r => needs.test(r))).toHaveLength(1);
+    await both.play('^To the shrine');
+    expect(rows(both)[0]).toBe('Talk to Samwise about a bed and supper');
+    expect(had(both, /priest/).label).toBe('Take a pallet');
+    await both.play('^Take a pallet');
+    expect([both.screen.expedition.hungry, both.screen.expedition.weary]).toEqual([false, false]);
+  });
+  it('is the evening\'s work that is taken for a bed, where there is no coin for one', async () => {
+    const t = await hungry(poor);
+    expect(rows(t)[0]).toBe('To the shrine of Lugh, for food');
+    await t.play('^To the shrine');
+    expect(had(t, /priest/).label).toBe('Work for Samwise for your keep');
+  });
+  it('is a camp in the open, and for a hungry company the way back to the town', async () => {
+    const worn = await start(weary);
+    await worn.play('>t__n_road');
+    expect(rows(worn)[0]).toBe('Make camp and sleep');
+    const t = await hungry();
+    await t.play('>t__n_road');
+    expect(rows(t)[0]).toBe('To the green, for food');
+  });
+  it('is said of no row while the company is neither', async () => {
+    const t = await start();
+    expect(rows(t).filter(r => needs.test(r))).toEqual([]);
+    await t.play('^To Levan\'s store');
+    expect(rows(t)).toContain('Talk to Levan');
+  });
+});
+describe('a need among the four', () => {
+  const row = (choice: string, whys: Why[], more: Partial<Candidate> = {}, marked = true): Weighed =>
+    ({ c: { choice, label: choice, kind: 'act', whys, order: 0, marks: [], ...more }, whys, best: whys[0]!, marked });
+  it('is owed a place after the aim\'s step and before a marked act, and one row meets it', () => {
+    const four = [row('aim', ['named']), row('spoils', ['spoils']), row('sign', ['sign']), row('ask', ['asked'])];
+    const inn = row('inn', ['night'], { need: true, kind: 'way' }, false), store = row('store', ['hungry'], { need: true }, false);
+    const met = Obligations.meet(four, [...four, store, inn], { all: 4 });
+    expect(met.four.map(x => x.c.choice)).toEqual(['aim', 'spoils', 'sign', 'store']);
+    expect(met.conflict).toEqual([]);
+    // A night with no want in it takes no marked act's place (DR-054).
+    const night = row('inn', ['night'], { kind: 'way' }, false);
+    expect(Obligations.meet(four, [...four, night], { all: 4 }).four).toEqual(four);
+  });
+  it('is kept in the words a phone has room for', () => {
+    expect(RowDepth.intent('To the shrine of Lugh, for a bed')).toBe('To the shrine of Lugh, for a bed');
+    expect(RowDepth.intent('To the loft over Finnan\'s house, for your own bed')).toBe('To the loft, for your own bed');
+    expect(RowDepth.intent('Talk to the keeper of the travellers\' rest about a bed and supper'))
+      .toBe('Ask about a bed and supper');
+  });
+});

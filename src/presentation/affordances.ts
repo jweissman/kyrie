@@ -1,11 +1,9 @@
 import type { Mark, Why } from './glance-types';
-import { ThreatBearing } from './threat-bearing';
-import { Attending } from './attending';
+import { ThreatBearing } from './threat-bearing'; import { Attending } from './attending';
 import type { Choice } from './choice-list'; import { TalkFocus } from './talk-focus';
 import { AimRoute } from './aim-route';
 import { Leaves } from './leaves'; import { Keeper } from './keeper'; import { Home, type HomeReading } from './home';
-import type { Candidate, Kind } from './promotion';
-import { Marks } from './marks';
+import type { Candidate, Kind } from './promotion'; import { Marks } from './marks'; import { DailyNeeds } from './daily-needs'; import { Obligations } from './obligations';
 import { ChoicePrice } from './choice-price'; import { Deals } from './deals'; import { CompanyLodging } from './company-lodging';
 import { SceneModel, type Scene, type SceneSubject } from './scene';
 import type { ExitRow, Screen } from './screen-types';
@@ -70,8 +68,9 @@ export interface Reading {
   needs: { hungry: boolean; rations: number; hurt: Set<string>; night: boolean; weary: boolean; settled: boolean;
     // emptied: a site emptied, others to come into it at first light, and nothing else on (EmptyBelow): what leads.
     open: boolean; abed?: boolean; emptied?: 'bed' | 'dusk';
-    // Where in the settlement a bed is to be had, a step from here, when there is none here.
-    bed?: string;
+    // Where in the settlement a bed is to be had, a step from here, when there is none here (home: the company's own);
+    // and for a hungry company, where it is fed, when nothing here feeds it (DailyNeeds).
+    bed?: string; home?: true; food?: string;
     // When the company carries nothing to make light by: the kinds of thing that light, any of them worth buying.
     unlit?: Set<string>;
     // With nothing to see by, the ways from here into somewhere unlit, and who sells a light (see CompanyLight).
@@ -103,9 +102,10 @@ export class Affordances {
       ...scene.subjects.flatMap(s => this.warning(this.subject(s, screen, r), s, screen)),
       ...scene.subjects.flatMap(s => this.ending(s, r, threats)),
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
-      ...this.around(screen, r), ...this.journeys(screen, r),
+      ...this.around(screen, r), ...this.journeys(screen, r), ...DailyNeeds.journey(screen, r.needs),
       ...scene.you.flatMap(c => this.yours(c, screen, { r, threat, lightless, threats }))]
-      .map((c, order, all) => ({ ...Leaves.sided(this.unled(c, all), all), order }))));
+      .map((c, order, all) => ({ ...Leaves.sided(this.unled(c, all), all), order }))))
+      .map(c => DailyNeeds.wanted(c, r.needs, Obligations.purpose));
   }
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
   // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised
@@ -354,7 +354,10 @@ export class Affordances {
     // A bed at night, weary, hurt or with a level to take (abed: a hurt mage in a spent shop had been led nothing),
     // wherever somebody lets one: a wayside shrine's pallet is a bed as a town's is (OR-8846).
     // Not where the company keeps a room of its own a step from here (needs.bed: CompanyLodging).
-    const bed = r.needs.abed && !r.needs.bed && this.offered(leaves, r, TalkFocus.lodging);
+    // With no coin for one, the evening's work that is taken for it; and it feeds, where no food is sold here.
+    const host = !r.needs.bed && (this.offered(leaves, r, TalkFocus.lodging) ?? this.offered(leaves, r, ['work_keep']));
+    const bed = r.needs.abed && host, meal = r.needs.hungry && !(r.needs.weary && (bed || r.needs.bed))
+      && (leaves.find(c => CompanyLodging.feeds(c.command, r)) ?? (!r.needs.food && !bed && host));
     const cure = r.needs.hurt.size > 0 && this.offered(leaves, r, ['take_healing']);
     // Something to make light by, from one who sells it, for a company that has none (a cleric whose job lay under
     // the ground had walked from the quarry to the chandler's and back without ever being told a torch was a coin).
@@ -366,6 +369,7 @@ export class Affordances {
     const kit = r.kit && leaves.find(c => r.kit!.has(c.command!));
     const sale = Deals.best(leaves, r.deals), lesson = this.offered(leaves, r, ['train_member', 'learn_spell']);
     return [...bed ? [{ why: 'night' as const, note: `${CompanyLodging.abed(r.needs)}: ${ChoicePrice.priced(bed)}`, choice: bed }] : [],
+      ...meal ? [{ why: 'hungry' as const, note: ChoicePrice.priced(meal), choice: meal }] : [],
       // Before the aim: going on with nothing to see by is going on into the dark.
       ...light ? [{ why: 'dark' as const, note: `a light: ${ChoicePrice.priced(light)}`, choice: light }] : [],
       ...hand ? [{ why: 'companion' as const, note: `would join you${ChoicePrice.fee(hand)}`, choice: hand }] : [],
@@ -424,7 +428,7 @@ export class Affordances {
       ...(r.named.has(dest) || r.occupied?.has(dest)) && !r.needs.dark?.has(dest) && !turned
         && !(r.named.has(r.here) && exit.visited && !r.occupied?.has(dest)) && !r.idle?.has(dest) ? ['named' as const] : [],
       ...toward ? [toward] : [], ...r.held.has(dest) && !r.idle?.has(dest) ? ['held' as const] : [],
-      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit, r), ...dest === r.needs.bed ? ['night' as const] : [],
+      ...r.on?.has(exit.id) && c.id === exit.id ? ['leads' as const] : [], ...this.inward(c, exit, r), ...DailyNeeds.whys(dest, r.needs),
       ...exit.local && !exit.visited && !r.needs.night ? ['unvisited' as const] : [], ...first ? ['unlooked' as const] : [],
       // An author's own way through what bars it, open to this company (a thief's pick of the corn-store padlock had
       // been only under Every way: Mission 19).
@@ -461,7 +465,7 @@ export class Affordances {
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
         deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
-        night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
+        ...DailyNeeds.notes(dest, r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
     ...Marks.dreaded(exit.acts, screen.party) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {} }];
   }
   // Someone who could join: a companion, and the help the aim's fight wants (see Outmatched).
@@ -498,7 +502,7 @@ export class Affordances {
         ? ['named' as const] : [], ...r.toward.has(`travel:${d.id}`) ? [r.toward.get(`travel:${d.id}`)!] : [],
         ...r.held.has(d.id) && !r.idle?.has(d.id) ? ['held' as const] : [], ...visited.has(d.id) ? [] : ['unvisited' as const],
         // And to whoever would go along, across the town (OR-417); or on to the unseen (OR-1502: see LeadsOn).
-        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...d.id === r.needs.bed ? ['night' as const] : []], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', night: CompanyLodging.toBed(r.needs) } }));
+        ...r.help?.at === d.id ? ['help' as const] : [], ...r.on?.has(`travel:${d.id}`) ? ['leads' as const] : [], ...DailyNeeds.whys(d.id, r.needs)], notes: { named: 'your aim', held: this.held(r), toward: 'toward your aim', help: 'someone who would go with you', leads: r.on?.get(`travel:${d.id}`) ?? '', ...DailyNeeds.notes(d.id, r.needs) } }));
   }
   // A journey to where the aim shown is, further than the ways from here, by the way the company knows (as far as it
   // is known), unless it goes only as far as here: a far aim had been set out for from the map alone (the owner, 31
@@ -545,12 +549,12 @@ export class Affordances {
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
-      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...kind === 'eat' && n.hungry && n.rations > 0 ? ['hungry' as const] : [], ...n.hungry && r.schema.get(c.command ?? '') === 'find_food' ? ['hungry' as const] : [],
+      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
       ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
-      ...kind === 'rest' && n.hurt.size > 0 && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
-        ? ['hurt' as const] : [], ...kind === 'search' && r.signs.has('') ? ['sign' as const] : [],
+      ...kind === 'rest' && !at.threat && r.schema.get(c.command ?? '') !== 'rest_unfed'
+        ? [...n.hurt.size > 0 ? ['hurt' as const] : [], ...n.weary ? ['exposed' as const] : []] : [], ...kind === 'search' && r.signs.has('') ? ['sign' as const] : [],
       // What the aim waits on, done by the company here (sitting up with the fevered child, a search where what it
       // waits on is hidden): its next step. A search is not the aim's for being made where the aim is: at Seolforfyrd
       // the debt's gold went to "Search", and "nothing is hidden here" (M21's playability list, PL-08).
@@ -588,7 +592,7 @@ export class Affordances {
       .map(k => r.schema.get(k.command!) ?? '');
     if (kinds.length && kinds.every(k => SceneModel.waiting(k))) { return 'wait'; }
     const kind = kinds[0] ?? '';
-    return ({ attack: 'attack', search: 'search', camp: 'camp', rest: 'rest', rest_unfed: 'rest', eat: 'eat',
+    return ({ attack: 'attack', search: 'search', camp: 'camp', rest: 'rest', rest_unfed: 'rest', eat_item: 'eat',
       talk_to: 'talk', explore: 'explore', see_to_hurts: 'tend' } as Record<string, Kind>)[kind] ?? (c.own ? 'act' : 'other');
   }
   // A way's acts gone by in turn, never one that is grave or a risk: the speaking door's first word had been pressed
