@@ -1,0 +1,41 @@
+---
+id: name-in-book
+title: A name in the book
+order: complication
+stakes: belonging
+rules: core, bonds
+unclocked: the book lies on the counter until somebody signs it
+bound:
+  home: the inn, a place
+  asker: somebody who goes with you
+  keeper: the keeper
+flags: done, refused
+facts:
+  name signed: {asker}'s name is in {keeper}'s book, with a stranger's under it.
+---
+// Somebody with nobody in the country, who would like to be from somewhere.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the name is in: done(asker)
+the book is shut: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: A name in the book (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as feature] [when nobody has answered] *A thick book lies on the counter, with a pen on a string.*
+[as fixture] [when the name is in] *{asker}'s name is the last in the book on the counter, with yours under it.*
+[as sound] [when it is new] *'That is the town's book,' says {asker}. 'Your name goes in when somebody signs under it. Nobody has signed under mine.'*
+* Sign the book under {asker}'s name [when nobody has answered; 5 minutes]
+    *{keeper} blots both names. 'Then the bed by the chimney is yours when you want it,' {they keeper} tells {asker}.*
+    (the name is in) ({asker} is obliged to you) ({asker} has a home here) (the inns hear of name signed)
+* Leave the book shut [when nobody has answered]
+    *{asker} reads down the names, and puts the pen back on its string.*
+    (the book is shut) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

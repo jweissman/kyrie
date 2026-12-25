@@ -1,0 +1,42 @@
+---
+id: old-plate
+title: The tin bird
+order: complication
+stakes: livelihood
+rules: core, bonds
+unclocked: the tin bird hangs there until somebody speaks of it
+bound:
+  home: the inn, a place
+  asker: somebody who goes with you
+  keeper: the keeper
+flags: done, refused
+facts:
+  bird down: The tin bird over {keeper}'s hearth was the mark of a fire-office that has shut. It is down.
+---
+// From Quittance's Mark Street, where a house burned under the mark of the wrong fire-office. Here whoever sold the
+// mark goes with the company, and cannot say so.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the bird is down: done(asker)
+the bird stays: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: The tin bird (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as feature] [when nobody has answered] *A tin bird hangs over the hearth, the mark of a fire-office.*
+[as fixture] [when the bird is down] *Over the hearth are four nail-holes and a clean patch in the shape of a bird.*
+[as sound] [when it is new] *{asker} stops you. 'I sold {keeper} that tin bird. If the house burns, the fire-office comes. It shut four years ago. Would you say so? I cannot.'*
+* Take the tin bird down, and tell {keeper} why [when nobody has answered; 5 minutes]
+    *'I have paid six coins a year for that,' says {keeper}. {asker} gives you half of what {they asker} had for it.*
+    (the bird is down) ({asker} is obliged to you) (+3 gold) (the inns hear of bird down)
+* Leave the tin bird up [when nobody has answered]
+    *{asker} looks at the bird, then at {their asker} plate, and says no more about it.*
+    (the bird stays) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

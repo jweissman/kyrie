@@ -8,10 +8,22 @@
     }
   },
   "complication": {
-    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake.",
+    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake; and the favours somebody who goes with the company may ask (OR-11135), by the ground each is asked on (Stage … of any complication on inn): data/generation/scenes/fellows.kyrt.",
     "discriminator": "stakes",
     "groups": {
-      "belonging": ["own-kin"]
+      "belonging": [
+        "own-kin",
+        { "brick": "name-in-book", "on": ["inn"] },
+        { "brick": "lost-verse", "on": ["shrine"] },
+        { "brick": "dark-lamp", "on": ["green"] },
+        { "brick": "unread-letter", "on": ["road"] }
+      ],
+      "livelihood": [
+        { "brick": "old-plate", "on": ["inn"] },
+        { "brick": "own-knife", "on": ["shop"] }
+      ],
+      "preservation": [{ "brick": "lost-verse", "on": ["shrine"] }],
+      "truth": [{ "brick": "unread-letter", "on": ["road"] }]
     }
   }
 }

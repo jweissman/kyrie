@@ -22,6 +22,18 @@ Phrase spent(who: group, kind: kind) reads "-1 {kind}" needs holding(who, kind) 
 Phrase liked(who: group, person: person) reads "{person} liked that", "{person} likes you" {
   Increase standingWith(person, who) by 1.
 }
+// A favour somebody who goes with the company asks (OR-11135; data/rules/bonds.kyr: mayAsk): asked, and no other for
+// two days; done for them; or refused, and they tell no stories that night.
+Phrase asksFavour(person: person) reads "{person} has asked" {
+  Assert askedFavour(person). Set favourNext(clock) to day(clock) + 2.
+}
+Phrase obliged(who: group, person: person) reads "{person} is obliged to you" {
+  Increase standingWith(person, who) by 2. Assert grateful(person, who).
+}
+Phrase refusedFavour(who: group, person: person) reads "{person} is refused" {
+  Decrease standingWith(person, who) by 1 or to nothing. Assert hushed(person).
+}
+Phrase homeHere(person: person, here: place) reads "{person} has a home here" { Assert home(person, here). }
 Phrase disliked(who: group, person: person) reads "{person} disliked that", "{person} did not like that" {
   Decrease standingWith(person, who) by 1 or to nothing.
 }

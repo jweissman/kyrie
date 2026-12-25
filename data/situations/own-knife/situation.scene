@@ -1,0 +1,40 @@
+---
+id: own-knife
+title: The knife left for a bed
+order: complication
+stakes: livelihood
+rules: core, bonds
+unclocked: the knife stays there until somebody pays for it
+bound:
+  home: the shop, a place
+  asker: somebody who goes with you
+  keeper: the keeper
+flags: done, refused
+facts:
+  knife back: {asker} has {their asker} knife back from {keeper}, who had it for a night's bed.
+---
+// Somebody who has paid for a bed with what they work with.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the knife is back: done(asker)
+the knife stays: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: The knife left for a bed (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as feature] [when nobody has answered] *A knife with a mended handle hangs among the goods.*
+[as sound] [when it is new] *'That knife is mine,' says {asker}. 'I left it for a night's bed last winter. {keeper} wants three coins for it, and I cannot ask again.'*
+* Pay {keeper} 3 coins for {asker}'s knife [when nobody has answered]
+    *{asker} tries the edge on {their asker} thumb, and puts the knife where it goes. {They asker} walks out ahead of you.*
+    (the knife is back) (pay 3 gold) ({asker} is obliged to you)
+* Leave the knife where it hangs [when nobody has answered]
+    *{asker} says it was never a good knife.*
+    (the knife stays) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

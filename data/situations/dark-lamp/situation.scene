@@ -1,0 +1,42 @@
+---
+id: dark-lamp
+title: The lamp on the post
+order: complication
+stakes: belonging
+rules: core, bonds
+unclocked: the lamp stays dark until somebody trims it
+bound:
+  home: the green, a place
+  asker: somebody who goes with you
+flags: done, refused
+facts:
+  lamp lit: The old lamp on the green at {home} burns at night again.
+---
+// From Quittance's Round, whose lamplighter could never keep a thing alight that was not on a pole.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the lamp is trimmed: done(asker)
+the lamp burns: done(asker) and dark()
+the lamp stays dark: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: The lamp on the post (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as feature] [when nobody has answered] *A lamp-post stands on the green with its glass black.*
+[as fixture] [when the lamp is trimmed] *The lamp on the post has clean glass and a new wick.*
+[as fixture] [when the lamp burns] *The lamp on the post burns, and people cross the green by it.*
+[as sound] [when it is new] *'Nobody has lit that lamp in years,' says {asker}. 'My uncle was a lamplighter. I still have his wicks. Hold the ladder for me.'*
+* Hold the ladder while {asker} trims the lamp [when nobody has answered; 20 minutes]
+    *{asker} wipes the glass, sets the wick and stays up the ladder a while longer than the work needs.*
+    (the lamp is trimmed) ({asker} is obliged to you) (the inns hear of lamp lit)
+* Leave the lamp dark [when nobody has answered]
+    *{asker} puts the wicks away.*
+    (the lamp stays dark) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

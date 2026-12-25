@@ -52,7 +52,14 @@ export class RegionFellows {
     return [...this.group('places', {}), ...kinds.flatMap(kind => this.group('mark', { kind })),
       ...marks.flatMap(l => this.group('marked', { kind: l.kind!, at: l.id })),
       ...this.doors(region).flatMap(x => this.group('door', { at: x.site.id })),
-      ...region.settlements.filter(x => x.size === 'town').flatMap(x => this.group('green', { at: x.id }))];
+      ...region.settlements.filter(x => x.size === 'town').flatMap(x => this.group('green', { at: x.id })),
+      ...region.settlements.flatMap(x => this.rooms(region, x)), ...this.group('favours', {})];
+  }
+  // Each town's rooms that somebody keeps, where one who goes with the company may ask a favour of it.
+  private static rooms(region: Region, s: Settlement): string[] {
+    const has = SettlementWriter.rooms(region, s);
+    return Object.entries({ taproom: 'innkeeper', shop: 'merchant', shrine: 'priest' } as const).flatMap(([room, role]) =>
+      has[room as keyof typeof has] ? this.group('room', { room, at: `${s.id}_${room}`, keeper: `${s.id}_${role}` }) : []);
   }
   private static marks(region: Region) {
     const said = new Set(Object.values(this.table.callings).flatMap(c => Object.keys(c.remarks)));

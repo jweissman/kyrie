@@ -1,0 +1,39 @@
+---
+id: unread-letter
+title: The letter never opened
+order: complication
+stakes: belonging, truth
+rules: core, bonds
+unclocked: the letter stays sealed until somebody opens it
+bound:
+  home: the road, a place
+  asker: somebody who goes with you
+flags: done, refused
+---
+// From Low Water's Teodor Halm, who found that he had only been carrying the letters.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the letter is read: done(asker)
+the letter stays sealed: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: The letter never opened (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as sound] [when it is new] *{asker} holds out a letter. 'I was to carry this to a man who had died. That was two years ago. I never opened it. You do it.'*
+* Read {asker} the letter as it is written [when nobody has answered; 5 minutes]
+    *'The bearer talks too much,' you read. 'Pay {them asker} when {they asker} stops.' {asker} laughs until {they asker} has to sit down in the road.*
+    (the letter is read) ({asker} is obliged to you)
+* Read {asker} a kinder letter than the one in your hand [when nobody has answered; 5 minutes]
+    *You read that the bearer is honest and has come a long way. {asker} folds the letter small and keeps it, and is quiet for a mile.*
+    (the letter is read) (asker likes you)
+* Give {asker} the letter back sealed [when nobody has answered]
+    *{asker} looks at the seal, and puts the letter away.*
+    (the letter stays sealed) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

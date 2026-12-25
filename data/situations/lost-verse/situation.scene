@@ -1,0 +1,41 @@
+---
+id: lost-verse
+title: The verse left out
+order: complication
+stakes: belonging, preservation
+rules: core, bonds
+unclocked: the verse stays out of the hymn until somebody sings it
+bound:
+  home: the shrine, a place
+  asker: somebody who goes with you
+  keeper: the keeper
+flags: done, refused
+facts:
+  verse sung: They sing the verse for the drowned again at {keeper}'s shrine.
+---
+// From Low Water's Short Hymn: the verses cut from it for length were the ones that did something.
+## Glossary
+it is new: not askedFavour(asker)
+nobody has answered: not done(asker) and not refused(asker)
+the verse is sung: done(asker)
+the hymn stays short: refused(asker)
+it is settled: done(asker) or refused(asker)
+---
+## Stakes
+THE FAVOUR: The verse left out (at home)
+    core answer: what {asker} asks; of asker; resolved when it is settled
+    done when it is settled
+---
+SCENE THE ASKING at home
+[as feature] [when nobody has answered] *The hymn is painted on a board by the door. A verse near the end has been painted over.*
+[as fixture] [when the verse is sung] *A verse is chalked in at the foot of the hymn-board.*
+[as sound] [when it is new] *'They leave out the verse for the drowned here,' says {asker}. 'My mother sang it every night of the floods. Would you sing it with me?'*
+* Sing the lost verse with {asker} [when nobody has answered; 10 minutes]
+    *{keeper} stops with the taper in {their keeper} hand. When you have done, {they keeper} asks for the words again, slowly, and chalks them on the board.*
+    (the verse is sung) ({asker} is obliged to you) (the inns hear of verse sung)
+* Leave the hymn as it is [when nobody has answered]
+    *{asker} sings it alone, very low, and leaves out the end.*
+    (the hymn stays short) ({asker} is refused)
+---
+EVENT heard when it is new
+({asker} has asked)

@@ -2,7 +2,8 @@
 // A Kyr template (see src/world/kyr-template.ts); what fellows.json gives them to say, filled in the writer, goes in
 // as Kyr strings ({!asks}, {!says}...). Once for the country, `places` the kinds of place a fellow may have something
 // to say at: `mark` each kind of landmark ({kind}) and `marked` each landmark of it ({at}), `door` each door of the
-// makers' works ({at}), `green` each town's green ({at}). For each fellow {f} (one of the company as {member}):
+// makers' works ({at}), `green` each town's green ({at}), `room` each town's taproom, shop and shrine
+// ({at}) and who keeps it ({keeper}); and `favours`, once. For each fellow {f} (one of the company as {member}):
 // `fellow` that they are one; `home` asked about home; `knows` what their calling taught them, the fact {fact} told
 // (data/kits/fellow, whose planner binds who their kin are, and where, too);
 // `night` each night of their story ({n} the nights told before, {i} this one's number); `kin` their own at home
@@ -12,6 +13,7 @@
 // are awake.
 --- places
   Relation work_door(place). Relation town_green(place).
+  Relation town_taproom(place, group). Relation town_shop(place, group). Relation town_shrine(place, group).
 --- mark
   Relation mark_{kind}(place).
 --- marked
@@ -20,6 +22,28 @@
   Initially Assert work_door({at}).
 --- green
   Initially Assert town_green({at}_green).
+--- room
+  Initially Assert town_{room}({at}, {keeper}).
+// What anybody who goes with the company may ask of it (OR-11135; DR-397): a favour, drawn for the country from the
+// table of bricks (data/situations/bricks.json) by the ground it is asked on, and staged where the company stands, by
+// one of those who may ask (mayAsk: data/rules/bonds.kyr). A row added to the table is all another favour needs. No
+// place is two of these grounds, so that two are never asked at once.
+--- favours
+  Stage favour_inn "a favour asked at an inn" of any complication on inn at ?here when travelsWith(?who, party) and at(party, ?here) and town_taproom(?here, ?keeper) and mayAsk(?who) and at(?keeper, ?here) {
+    asker bound to ?who. keeper bound to ?keeper.
+  }
+  Stage favour_shop "a favour asked at a shop" of any complication on shop at ?here when travelsWith(?who, party) and at(party, ?here) and town_shop(?here, ?keeper) and mayAsk(?who) and at(?keeper, ?here) {
+    asker bound to ?who. keeper bound to ?keeper.
+  }
+  Stage favour_shrine "a favour asked at a shrine" of any complication on shrine at ?here when travelsWith(?who, party) and at(party, ?here) and town_shrine(?here, ?keeper) and mayAsk(?who) and at(?keeper, ?here) {
+    asker bound to ?who. keeper bound to ?keeper.
+  }
+  Stage favour_green "a favour asked on a green" of any complication on green at ?here when travelsWith(?who, party) and at(party, ?here) and town_green(?here) and mayAsk(?who) {
+    asker bound to ?who.
+  }
+  Stage favour_road "a favour asked on the road" of any complication on road at ?here when travelsWith(?who, party) and at(party, ?here) and not settled(?here) and not indoors(?here) and mayAsk(?who) {
+    asker bound to ?who.
+  }
 --- fellow
   Initially Assert fellow({member}).
 --- home
