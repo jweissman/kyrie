@@ -483,6 +483,18 @@ Feature: Belongings with a history
     Test: holds each stage at its count or above
     Sources: OR-9860 (the owner, 24 December: defined, usable, aligned, placed, useful, integrated)
 
+  Scenario: A rope or a ladder carried makes a way of a shaft, and a rope tied off leaves one behind it
+    Spec: test/small/rope-way.test.ts
+    In: a shaft rigged with a rope
+    Test: stays a way, down and back, after the rope that made it is set down
+    Sources: OR-9862 (the owner, 17 December: "deploy and use a ladder to change the topology of a space")
+
+  Scenario: A shaft with no way down says what would open it
+    Spec: test/small/rope-way.test.ts
+    In: a shaft that wants climbing or a rope
+    Test: is no way for a company with neither, and says what would open it
+    Sources: OR-9862
+
   @OR-9862 @P1 @requirement
   Scenario: Every kind of gear does what it is for, somewhere it matters
     Wanted: Every kind of gear does what it is for, somewhere it matters: of the catalog's 75, 41 are sold, given or
