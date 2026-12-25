@@ -35,21 +35,29 @@ export class Corpus {
   static kyr(line: string): string { return line.replace(/\/\/.*$/, '').replace(/"(?:[^"\\]|\\.)*"/g, '""'); }
   // The parts of a file that name things as code, not as words in prose or speech: Kyr less its quoted text and
   // comments; of JSON, each string that is an id or a Kyr statement (never a description); of a script, its conditions
-  // in brackets, its facts in parentheses and its fenced Kyr.
+  // in brackets, its facts in parentheses and its fenced Kyr. What a phrase of its glossary stands for is Kyr; the
+  // phrase itself is prose, wherever it stands: `the boots are on the gate` asks for no boots.
   static code(path: string, text: string): string[] {
     if (path.endsWith('.json')) {
       return [...text.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(m => m[1]!)
         .filter(v => !/\s/.test(v) || /^(?:Give|Sells|Buys|Requires|Assert|Retract)\b|\b[a-z][A-Za-z]*\(/.test(v));
     }
     if (/\.kyrt?$/.test(path)) { return text.split('\n').map(l => this.kyr(l)); }
-    const out: string[] = [];
+    const said = this.glossary(text), out = said.map(g => this.kyr(g.kyr));
     let fenced = false;
     for (const line of text.split('\n')) {
       if (/^\s*```/.test(line)) { fenced = !fenced; continue; }
       if (fenced) { out.push(this.kyr(line)); continue; }
-      out.push(...[...line.matchAll(/\[([^\]]*)\]|\(([^()]*)\)/g)].map(m => m[1] ?? m[2]!));
+      out.push(...[...line.matchAll(/\[([^\]]*)\]|\(([^()]*)\)/g)]
+        .map(m => said.reduce((t, g) => t.replaceAll(g.phrase, ''), m[1] ?? m[2]!)));
     }
     return out;
+  }
+  // The phrases of a script's ## Glossary, each with the Kyr it stands for, the longest first.
+  private static glossary(text: string): { phrase: string; kyr: string }[] {
+    const page = /^## Glossary\n([\s\S]*?)^---$/m.exec(text)?.[1] ?? '';
+    return [...page.matchAll(/^([^:\n]+): (.+)$/gm)].map(m => ({ phrase: m[1]!, kyr: m[2]! }))
+      .sort((a, b) => b.phrase.length - a.phrase.length);
   }
   // Each word of code in each file, once: the files that name it, and the files in which a condition names it. A kind
   // is an argument or a value, never a relation of the same name (sallowfield's caltrops(party), a flag).
