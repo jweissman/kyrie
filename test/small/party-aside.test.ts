@@ -75,7 +75,7 @@ describe('the party\'s aside', () => {
     const at = (screen: object, more: Partial<Asided> = {}) =>
       PartyAside.of(changed(screen as Partial<Screen>, more)).aim;
     expect(at({ aims, surfaces: ['the_journal'] })).toMatchObject({ label: 'Your aim', text: 'Find the miller. He is owed.',
-      opens: { command: 'view:journal' } });
+      opens: { label: 'View in journal', command: 'view:journal' } });
     // With no journal the aims are on the character's sheet; with none followed, the way in is there still.
     expect(at({ aims, surfaces: [] })?.opens?.command).toBe(`view:company:${lead}`);
     expect(at({ aims: [], surfaces: ['the_journal'] })).toMatchObject({ text: 'None followed', opens: { command: 'view:journal' } });

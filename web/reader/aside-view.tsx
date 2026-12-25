@@ -7,6 +7,7 @@ import { Typography } from '../../src/presentation/typography';
 import { AsideStands } from './aside-stands';
 import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
+import { EncyclopediaOverlay } from './encyclopedia-overlay';
 import { GameMark } from './game-mark';
 import { HexGlance } from './hex-glance';
 import { HexHeld } from './hex-held';
@@ -14,6 +15,7 @@ import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
 import { Scrolled } from './stage/scrolled';
+import { Told } from './stage/told';
 
 // The party's aside, unfolded by the frame's mark (GameMark) and put away by it (DR-382; the owner, 28 December: "a
 // hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"): the
@@ -33,15 +35,24 @@ export class AsideView {
   static words(this: void, s: string): string {
     return AsideView.zx() ? Typography.plain(s).replace(/[\u2018\u2019]/g, '\'') : Typography.curl(s);
   }
+  // The aside's own element. It stands beside the shell, which catches the links of the page (EncyclopediaOverlay), and
+  // so catches those of its own.
+  static framed(app: ReaderApp, { name, over }: { name: string; over: boolean }, inside: ReactNode) {
+    return <aside className="aside" data-region="aside" aria-label={name} onClickCapture={e => EncyclopediaOverlay.caught(app, e)}
+      {...over ? { role: 'dialog', 'aria-modal': true } : {}}>{inside}</aside>;
+  }
+  // A page opened from it, by a row or by a name in the aim's words, puts it away where it covers play, so that what is
+  // opened is seen.
+  static taken(app: ReaderApp, over: boolean, e: Pick<MouseEvent, 'target'>) {
+    if (over && (e.target as Element).closest('button, a[href]')) { app.aside(); }
+  }
   static View({ app }: { app: ReaderApp }) {
     const over = AsideStands.use(app) === 'over';
     const open = AsideStands.open(app), play = open && app.state.aside === 'play', laid = HexHeld.use(app, play);
     if (!open) { return null; }
     const shown = AsideView.of(app, laid?.hex), draw = Act.draw(app), [lead, ...others] = shown.members;
-    // A page opened from it where it covers play puts it away, so that what is opened is seen.
-    const taken = (e: MouseEvent) => { if (over && (e.target as Element).closest('button')) { app.aside(); } };
-    return <aside className="aside" data-region="aside" aria-label={shown.name}
-      {...over ? { role: 'dialog', 'aria-modal': true } : {}}>
+    const taken = AsideView.taken.bind(AsideView, app, over);
+    return AsideView.framed(app, { name: shown.name, over }, <>
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
@@ -59,7 +70,7 @@ export class AsideView {
         {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
       </AsideView.In>
-    </aside>;
+    </>);
   }
   // What is under the head, scrolled where it is longer than the window, and saying so (aside.css): since the hex
   // stands in it, a window 800 px high holds it all for nobody. parts: which of them stand in it.
@@ -135,15 +146,19 @@ export class AsideView {
     return <div data-fact={f.id} className={f.pressing ? 'pressing' : undefined}><dt>{f.label}</dt>
       <dd>{AsideView.words(f.value)}{f.note && <span>{AsideView.words(f.note)}</span>}</dd></div>;
   }
-  // The aim, which opens the page the aims are kept on; by its label, whether something new is written there (News), said
-  // here and never on the way in (the owner, 28 December: "Why is there a notification on the hamburger").
+  // The aim, plain to read: whom and where it names links to their pages (OR-11378), and what opens the page the aims
+  // are kept on its own words beside the label. By the label, whether something new is written there (News), said here
+  // and never on the way in (the owner, 28 December: "Why is there a notification on the hamburger").
   static Aim({ app, aim, draw }: { app: ReaderApp; aim: AsideAim; draw: Draw }) {
-    const said = <><span className="aside-aim-of">{aim.label}{aim.opens && <News.Pip app={app} />}</span>
-      <span className="aside-aim-text">{AsideView.words(aim.text)}</span></>;
     const lit = app.state.lit && app.state.lit.leaf === app.state.frame?.leaf ? ' lit' : '';
-    return aim.opens ? <Act.View choice={aim.opens} draw={draw} variant="glyph" className={`aside-aim${lit}`}
-      said={`${aim.label}: ${Typography.plain(aim.text)}. ${aim.opens.label}${app.state.news?.length ? ', something new' : ''}`}>{said}</Act.View>
-      : <div className={`aside-aim${lit}`}>{said}</div>;
+    return <section className={`aside-aim${lit}`} aria-label={aim.label}>
+      <p className="aside-aim-head">
+        <span className="aside-aim-of">{aim.label}{aim.opens && <News.Pip app={app} />}</span>
+        {aim.opens && <Act.View choice={aim.opens} draw={draw} variant="glyph" className="aside-aim-open"
+          said={`${aim.opens.label}${app.state.news?.length ? ', something new' : ''}`}>{aim.opens.label}</Act.View>}</p>
+      <p className="aside-aim-text">{Typography.spans(aim.linked ?? aim.text).map((s, i) => s.link
+        ? <Told.Link key={i} id={s.link} label={AsideView.words(s.text)} /> : AsideView.words(s.text))}</p>
+    </section>;
   }
   // The game's own rows, small, as the title's dark draws them (BeginMenu.Row: a new life held); what the one under the
   // hand does is said in the line kept for it, so that nothing moves.
