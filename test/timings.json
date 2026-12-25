@@ -2857,6 +2857,8 @@
     "test/small/site-rest-led.test.ts": 1000,
     "test/small/foe-calls.test.ts": 1700,
     "test/small/foe-guards.test.ts": 1450,
-    "test/small/alike-foes.test.ts": 1228
+    "test/small/alike-foes.test.ts": 1228,
+    "test/small/missing-bell.test.ts": 6100,
+    "test/small/open-lock.test.ts": 3100
   }
 }
