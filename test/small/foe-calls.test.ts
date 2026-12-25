@@ -110,6 +110,6 @@ describe('a foe that calls for help', () => {
     while (!b.playerControls(b.state.actor)) { b.step(b.chosen()); }
     const actor = b.state.combatants.find(f => f.id === b.state.actor)!;
     expect(FightAnswers.of(b.state, actor, Content.ability('defend')!)).toEqual({});
-    expect(FightAnswers.of(b.state, actor, Content.ability('melee')!).breaks!.chief!.blow).toBe('call for help');
+    expect(FightAnswers.of(b.state, actor, Content.ability('melee')!).breaks!.chief!.blow).toBe('call');
   });
 });

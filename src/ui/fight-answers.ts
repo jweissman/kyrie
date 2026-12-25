@@ -28,10 +28,11 @@ export class FightAnswers {
       ? { turns: FightAnswers.blow(mine) } : {},
     ...breaks.length ? { breaks: Object.fromEntries(breaks) } : {} };
   }
-  // A blow as it is said of whoever gathers it: "falling blow".
+  // What is gathered as it is said of whoever gathers it, after "its": "falling blow"; and a call as "call", whoever
+  // it is for ("breaks its call the pack" had been said).
   static blow(f: Readonly<Fighter>): string {
-    const id = f.windup!.ability;
-    return (Content.ability(id)?.name ?? id).toLowerCase();
+    const id = f.windup!.ability, ability = Content.ability(id);
+    return ability && Summoning.calls(ability) ? 'call' : (ability?.name ?? id).toLowerCase();
   }
   // The guard's stake in words: "turns its great swing aside".
   static said(a: Answers): { turns?: string } {
