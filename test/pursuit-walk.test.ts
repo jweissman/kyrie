@@ -21,10 +21,10 @@ describe('a traveller led to Wrayford', () => {
     const walk = await PursuitWalk.of(session, () => buried.every(b => c.world.test(b)), 60);
     expect(buried.map(b => c.world.test(b))).toEqual([true, true, true]);
     expect(walk.aims.map(a => a.replace('wrayford__', '')))
-      .toEqual(['see_the_rail', 'ask_the_widow', 'bury_the_dead', 'out_of_the_yard', 'bear_them_over', 'set_them_down',
-        'lay_them_down']);
-    // Once only: on the leads, whose door is locked, the sergeant who let them up is the way down, and is not yet the
-    // step that is led to.
-    expect(walk.lost.map(l => l.split(':')[0])).toEqual(['wrayford__gate_leads']);
+      .toEqual(['see_the_rail', 'ask_the_widow', 'bury_the_dead', 'past_the_sergeant', 'off_the_leads', 'bear_them_over',
+        'set_them_down', 'lay_them_down']);
+    // Never lost: the sergeant who let them up is got round first, and the dead lie on the leads until they are taken
+    // up (OR-11581; they had been in the reeve's yard within the minute, and the stair was locked behind the company).
+    expect(walk.lost).toEqual([]);
   });
 });
