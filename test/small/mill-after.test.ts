@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
 import { MillAlone } from '../support/mill-alone';
 import { MillEnds } from '../support/mill-ends';
 import { Wounded } from '../support/wounded';
@@ -33,6 +34,15 @@ describe('the mill bought, slipped out of, and left', () => {
     expect([k.pays, MillEnds.won(t)]).toEqual([false, [true, false]]);
     for (let n = 0; n < 5; n++) { await t.play('Wait an hour'); }
     expect(t.where(id('miller'))).toBeUndefined();
+  });
+  // The Hales freed had come out to the road without a word, and Morrow and his silver were gone unsaid (OR-11204).
+  it('slipped out of with both the Hales and the silver, it is told as it is left, and the silver is shared', async () => {
+    const t = await MillAlone.freed(), held = t.campaign, flag = id('flagslab');
+    held.commitWorld(held.world.apply([{ kind: 'retract', call: ModuleWriter.call('state', flag, id('down')) },
+      { kind: 'assert', call: ModuleWriter.call('state', flag, id('up')) },
+      { kind: 'assert', call: ModuleWriter.call('at', id('tollsack'), id('wheelpit')) }]));
+    await t.play('the toll-silver: Take', 'Slip out by the wheel-slot');
+    expect(t.journey.latest).toMatch(/whistling stops.*nobody left to hang.*Half is yours.*Both of us, out/s);
   });
   it('leaves Kell to be untied, and Wenna to her father', async () => {
     const { t } = await MillEnds.by([...kellTaken, 'Ask Kell what Morrow pays', cellar, 'Cut Aled', stones, yard],

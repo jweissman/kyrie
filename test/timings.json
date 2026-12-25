@@ -2756,7 +2756,7 @@
     "test/small/mill-led.test.ts": 8500,
     "test/small/mill-round.test.ts": 9459,
     "test/small/mill-endings.test.ts": 7200,
-    "test/small/mill-after.test.ts": 6000,
+    "test/small/mill-after.test.ts": 7500,
     "test/small/mill-page-words.test.ts": 7000,
     "test/small/mill-colours.test.ts": 8344,
     "test/small/scene-questions.test.ts": 2729,
@@ -2842,6 +2842,7 @@
     "test/harmless-edits-corpus.test.ts": 52000,
     "test/small/harmless-edits.test.ts": 2400,
     "test/small/known-on-return.test.ts": 1500,
-    "test/small/hex-glance.test.ts": 26
+    "test/small/hex-glance.test.ts": 26,
+    "test/small/reason-told.test.ts": 1409
   }
 }

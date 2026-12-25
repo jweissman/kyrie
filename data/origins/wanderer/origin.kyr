@@ -2,6 +2,8 @@ Module origin "Over the hills" {
   Kind chapter. Entity title: chapter "Over the hills".
   Entity party: group "You".
   Place approach "The way in" is room.
+  // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
+  Relation reasonKnown(group). Initially Assert reasonKnown(party).
   Observe arrival at approach as fixture when true "{scene}".
   Observe purpose at approach as feature when watch(clock) < 1 and not genteel(party) "You have come over the hills into {region}, looking for work and short of coin.{hear}".
   // A house's heir comes on the house's business, not for work (the owner, 30 November: "An aristocrat has no heroic

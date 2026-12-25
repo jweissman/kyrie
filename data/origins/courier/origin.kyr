@@ -5,6 +5,8 @@ Module origin "The sealed letter" {
   Entity addressee: group "The merchant".
   // The work the merchant tells of once the letter is in hand, and the way there (see Origins.after).
   Entity named: fact "Where it is". Entity found: fact "The way there".
+  // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
+  Relation reasonKnown(group). Initially Assert reasonKnown(party).
   Relation delivered(group).
   Initially Assert expects(addressee, party).
   Observe arrival at approach as fixture when true "{scene}".
@@ -14,6 +16,6 @@ Module origin "The sealed letter" {
     On discuss { Spend scrollcase from actor. Assert delivered(actor). Retract expects(addressee, actor). Increase quantity(actor, gold) by 15.
       Assert knows(actor, named). Assert knows(actor, found). }
   }
-  Objective carry when not delivered(party) and expects(addressee, party) toward addressee by dest "Carry the sealed letter to {merchant} at {dest}, into no other hands.".
+  Objective carry when reasonKnown(party) and not delivered(party) and expects(addressee, party) toward addressee by dest "Carry the sealed letter to {merchant} at {dest}, into no other hands.".
   Goal delivered(party).
 }
