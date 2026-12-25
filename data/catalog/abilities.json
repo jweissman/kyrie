@@ -2132,7 +2132,16 @@
       "effect": "Summon kin for self.",
       "windup": "backs off a step and lifts its head to call",
       "recharge": 3,
-      "source": { "kyr": true, "notes": "As Call for Help, for the beast that leads its den (25 December, OR-11142)." }
+      "source": { "kyr": true, "notes": "As Call for Help, for a beast that runs in packs (25 December, OR-11142)." }
+    },
+    "call_the_night": {
+      "name": "Call the Wolves",
+      "kind": "natural",
+      "description": "Call a wolf out of the dark, which joins the fight as the next round opens.",
+      "effect": "Summon wolf for self.",
+      "windup": "turns its head and whistles into the dark",
+      "recharge": 3,
+      "source": { "kyr": true, "notes": "The SRD vampire's children of the night, as a call gathered and broken as Call for Help is (25 December, OR-11142)." }
     },
     "grave_embrace": {
       "name": "Grave Embrace",

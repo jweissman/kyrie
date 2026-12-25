@@ -52,7 +52,7 @@ describe('1-3: peoples, species, variants and aspects', () => {
     const wolf = Probe.creature('grey', { raceId: 'wolf' });
     expect([human.classId, wolf.classId]).toEqual(['warrior', undefined]);
     expect(human.base.abilities).toEqual(['defend', 'guard', 'cleave', 'second_wind']);
-    expect(wolf.base.abilities).toEqual(['howl', 'flee']);
+    expect(wolf.base.abilities).toEqual(['call_the_pack', 'howl', 'flee']);
     expect(CombatProjection.fighter(ItemCatalog.canon, wolf, 'goblins').equipment.weapon).toMatchObject({ id: 'bite', damage: '1d6' });
     expect(() => Probe.creature('pup', { raceId: 'wolf', classId: 'warrior' })).toThrow('species and takes no class');
     expect(() => Probe.creature('sage', { raceId: 'elf', classId: 'cleric' })).toThrow('an elf cannot be a cleric');
