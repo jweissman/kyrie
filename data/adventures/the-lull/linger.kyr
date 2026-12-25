@@ -86,10 +86,9 @@ Module lull "The Lull" {
   Discovery gap_known "Under the Swallow, where the Idle goes into the hill, is the Weaver's Gap: an old tail-race the river took, which comes out behind the Waiting Woman in Sixways. It is open on the six days the Lull does not keep, and shut on its own." {
     Found by searching weir "Where the Idle goes down into the hill under the weir, a ledge goes in beside the water, and above the ledge somebody long ago cut steps.".
   }
-  Relation sawValley(group).
+  Relation sawValley(group). Relation fedToday(group).
   Rule saw_valley when cameIn(party) and not at(party, tump_shoulder) and not sawValley(party) { Assert sawValley(party). }
   // The Long Table feeds anyone who sits at it.
-  Relation fedToday(group).
   Action sit_at_table "Sit down at the Long Table and eat" at green {
     Description "Whatever comes down the table to you is given; take what you like and pass the rest on.".
     Requires lullOpen() and hour(clock) >= 19 and hour(clock) < 21 and not fedToday(actor).
@@ -107,12 +106,11 @@ Module lull "The Lull" {
     On success { Assert keptWatching(actor). }
     Result "You find a place on a bench and watch, the way the town watches: not the makings, at first, but the light on the Tump, going up it.".
   }
-  Relation keptWatching(group).
+  Relation keptWatching(group). Relation watchingToday(place).
   // The Watching begins, for whoever is at the Table.
   Rule watching_opens at green when lullDusk() and at(party, green) and not watchingToday(lull_country)
     says "The sun goes down behind the Hangers and the light goes up the Tump, the way water goes out of a basin, and leaves the top of it last. Along the Long Table people stop eating. On the grass in front of the Table the day's makings stand in a row, each with its card, and four hundred people look at them." { Assert watchingToday(lull_country). }
   Rule watching_resets when hour(clock) == 0 and watchingToday(lull_country) { Retract watchingToday(lull_country). }
-  Relation watchingToday(place).
   Rule watching_witnessed at green when keptWatching(party) and lullDusk() once
     says "You have watched long enough to see not only what holds, but the moment a thing is judged by the light before anyone touches it. The makers around the table have been doing the same." { }
   Rule unfed_daily when hour(clock) == 0 and fedToday(?g) { Retract fedToday(?g). }

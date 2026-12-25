@@ -29,12 +29,23 @@ export class AimPlaced {
     const { here } = this.stood(campaign), aim = Processes.of(campaign, def);
     const open = here ? [...aim.openings, ...this.shut(campaign, here, aim.about)]
       .filter(w => Acts.at(campaign, w.at, new Set([w.act])).length) : [];
-    if (!here || !open.length) { return undefined; }
+    if (!here || !open.length || this.sooner(campaign, def, here, new Set(open.map(w => w.act)))) { return undefined; }
     const at = new Set(open.map(w => w.at)), recall = CompanyRecall.of(campaign);
     const first = (def.toward ?? []).filter(id => aim.places.includes(id) && id !== here && !at.has(id)
       && !recall.been(id) && this.known(campaign, here, id));
     const next = first.length ? first : [...at].filter(id => id === here || this.known(campaign, here, id));
     return next.length ? { next, acts: new Set(open.map(w => w.act)) } : undefined;
+  }
+  // Whoever its author names, seen where a way open now goes, who can be asked now for what would further it, or an
+  // act so done at a place.
+  private static sooner(campaign: CampaignView, def: Objective, here: string, waits: ReadonlySet<string>): boolean {
+    const named = new Set(def.toward ?? []);
+    const speaker = new Map(campaign.module.actions.flatMap(a => a.speaker ? [[a.id, a.speaker] as const] : []));
+    return Processes.of(campaign, def).steps.some(s => {
+      const who = speaker.get(s.act), at = who ? named.has(who) && CompanyRecall.where(campaign, who) : s.at;
+      return !waits.has(s.act) && !s.bars.length && !!at && (at === here || this.known(campaign, here, at))
+        && Acts.at(campaign, at, new Set([s.act])).length > 0;
+    });
   }
   // The waits for the first way shut on the way it knows to a place the aim is about, where no way open now goes: of
   // those not been to, where any is not.

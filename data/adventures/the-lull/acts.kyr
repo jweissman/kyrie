@@ -8,6 +8,11 @@ Module lull "The Lull" {
   Initially Assert sixwaysRoom(exiles_row). Initially Assert sixwaysRoom(simeon_room). Initially Assert sixwaysRoom(sx_spring).
   // First the one who keeps the inn, who says what it is like in there, and then the stone. (It had named the two
   // together, and nobody to ask, and led lives were taken in at the inn's door and out again.)
-  Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_heard) toward dorcas "The valley opens one day in seven. Ask at the Waiting Woman, the inn at Sixways, what it is like in the Lull.".
-  Objective obj_wait_for_lull when not cameIn(party) and not lullday() and knows(party, lull_heard) toward fold_stone "The Lull opens at six in the morning, at the Fold-stone above Sixways; the board by the pump counts the days. Sit by the stone until the road changes.".
+  Objective obj_ask_lull when not cameIn(party) and not lullday() and not knows(party, lull_heard) toward sx_taproom, dorcas "The Lull opens one day in seven. Ask at the Waiting Woman, the inn at Sixways, what it is like.".
+  Objective obj_wait_for_lull when not cameIn(party) and not lullday() and knows(party, lull_heard) toward fold_stone "The Lull opens at six in the morning, at the Fold-stone above Sixways. Sit there until the road changes.".
+  // Open, it is gone into; and in the valley the thread runs from the ribbons on the Tump to Corin Lindsell and her club.
+  // (Whoever had sat the week out at the stone was led home to the first town with the road open in front of them.)
+  Objective obj_go_in when lullOpen() and not cameIn(party) toward tump_shoulder "The road goes down into the Lull until midnight. Go in by the Tump's shoulder.".
+  Objective obj_ask_linger when lullOpen() and cameIn(party) and not workingNamed(corin) and not knows(party, club_rumour) and not clockKicked(corin) toward green, folk "Ask the people of Linger, on the green, about the ribbons on the Tump.".
+  Objective obj_find_corin when lullOpen() and cameIn(party) and not workingNamed(corin) and (knows(party, club_rumour) or clockKicked(corin)) toward mill_bridge, corin "Some born in the Lull want a week. Ask Corin Lindsell, at the end of the Shift Bridge.".
 }
