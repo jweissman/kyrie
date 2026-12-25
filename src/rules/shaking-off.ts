@@ -21,23 +21,25 @@ export class ShakingOff {
   // What the world laid on one of the company (a pit's fall, a gas's sleep: Items.resolve) runs on the world's clock,
   // which stands still in a fight: one who fell half an hour before had lost every turn of the first fight after
   // (OR-11580). A fight shakes it off them: it costs their first turn there, as a foe's own would, and is over.
-  static roused(statuses: Fighter['statuses']): Fighter['statuses'] {
-    return statuses.map(s => {
-      if (s.clock !== 'world-time' || !Conditions.skips(s.id)) { return s; }
-      const { clock: _, ...held } = s;
-      return { ...held, remaining: 1, waits: true };
+  static borne({ statuses }: Pick<Fighter, 'statuses'>, team: string): Fighter['statuses'] {
+    return team !== 'fighters' ? statuses : statuses.map(s => {
+      const { clock, ...held } = s;
+      return clock === 'world-time' && Conditions.skips(s.id) ? { ...held, remaining: 1, waits: true } : s;
     });
   }
   // What takes a turn from its holder, and for how many more after this one, where that is counted in turns: told with
   // the turn lost ("You cannot act: prone, this turn only."), which had been told with no reason.
-  static lost(holder: Fighter): { held?: string; left?: number } {
+  private static lost(holder: Fighter): { held?: string; left?: number } {
     const [most] = holder.statuses.filter(s => Conditions.skips(s.id)).sort((a, b) => b.remaining - a.remaining);
     return !most ? {} : { held: most.id, ...most.clock || most.again ? {} : { left: Math.max(0, most.remaining - 1) } };
   }
-  static tick(holder: Fighter, context: EffectContext) {
+  // The turn lost, and what took it.
+  static tick(holder: Fighter, context: EffectContext): { held?: string; left?: number } {
+    const lost = this.lost(holder);
     for (const s of holder.statuses.filter(s => s.again && holder.hp > 0)) {
       if (Effecting.given.save(holder, s.again!.kind, s.again!.difficulty, context)) { s.remaining = 0; }
     }
     Effecting.given.expire(holder, s => !!s.again && s.remaining <= 0, context);
+    return lost;
   }
 }

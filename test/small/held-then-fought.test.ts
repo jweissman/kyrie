@@ -48,4 +48,15 @@ describe('one the world threw down, and then a fight', () => {
     await t.play('=1');
     expect(t.campaign.fighters[0]!.statuses).toEqual([]);
   });
+  // P30, "It is pitch dark" with the torch lit at the mouth still burning in his hand an hour later (OR-11588).
+  it('has their light with them where they lie', async () => {
+    const t = await Tiny.start(`${pit('1 hour')}
+      Initially Assert unlit(shaft).`, { party, horizon: ['conflict', 'probing', 'inhabitants', 'services'] });
+    await t.play('Pack › A torch › Light');
+    await t.perform('risk(t__boards,t__member_party_1)');
+    const [alma] = t.campaign.fighters;
+    expect(alma!.statuses.map(s => s.id).sort()).toEqual(['prone', 'torchlit']);
+    expect(t.world.test({ kind: 'call', name: 'capable', args: ['party', 'light'] })).toBe(true);
+    expect(t.journey.latest).not.toMatch(/pitch dark/);
+  });
 });
