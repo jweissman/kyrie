@@ -885,3 +885,8 @@ Feature: Narration
     Status: closed (28 Dec, rows-you-1228): the order, the turn's head ("Your turn"), the arrow ("→ you") and the cost
       ("You 11 of 25") say "you"; a card, which is called by its name, keeps it
     When: M22-beta, Game
+
+  Scenario: The warning that stops the company on arriving is told, whatever else was told first
+    Spec: test/small/arrival-keeps-consequences.test.ts
+    In: a warning on arriving
+    Test: tells the warning that stops the company on arriving, whatever else was told first

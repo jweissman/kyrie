@@ -48,8 +48,9 @@ export interface ExchangeLine extends Typed {
   // Harm done, the line made from a damage event (Narration.made), so that hurt on the way in is told first.
   harm?: true;
   // Of a word said as its talk opened: told before the company's word (their greeting; Spoken.greeted). And a question
-  // the one spoken with puts, its answers offered under it (RuleWords.askers).
-  before?: true; asks?: true;
+  // the one spoken with puts, its answers offered under it (RuleWords.askers). And the words of what stops the company
+  // where it stands, to be answered first (a warning's: RuleWords.taught).
+  before?: true; asks?: true; halts?: true;
 }
 // notes: in the narration's words, for the terminal; noted: the same by kind, for the page (AR-05).
 // aims: the aims it took up, by id with their words (the notes say them too, in the narration's words).

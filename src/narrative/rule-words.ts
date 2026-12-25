@@ -7,7 +7,7 @@ import { EntityIndex, type Module } from 'kyr-lang';
 // source: what the line was made from, a rule's words (rule:<id>) or an observation's (observation:<id>), as the
 // relevance policy names its witnesses (ConsequencePolicy), so that a change it covers is known told by what was drawn
 // (OR-10066), never by its words.
-type Line = { text: string; kind: 'event' | 'change'; update?: true; source?: string; utterance?: string };
+type Line = { text: string; kind: 'event' | 'change'; update?: true; halts?: true; source?: string; utterance?: string };
 
 // A put question is a whole utterance, including the attribution that follows it.
 // asks: a question they put, which the company's answers are offered under: said whole, never owed (SpeechOwed).
@@ -42,18 +42,22 @@ export class RuleWords {
   // flow's (ScreenEconomy). Known by the rule's declaration (its words are the fact's own, and it writes nothing),
   // never by its words read (OR-5203).
   static noting(module: Module): Set<string> { return this.taught(module).noting; }
-  private static taught(module: Module): { teaching: Set<string>; noting: Set<string> } {
+  private static taught(module: Module): Record<'teaching' | 'noting' | 'halting', Set<string>> {
     const kept = this.teachers.get(module);
     if (kept) { return kept; }
+    // halting: those that stop the company where it stands, to be answered before anything else (a band's or a keeper's
+    // warning).
     // A question someone puts may teach something in its words (PutQuestions): it is said, their speech, and no wonder.
-    const rules = (module.rules ?? []).filter(r => r.teaches && r.say && !this.question(module, r.id));
+    const every = module.rules ?? [], rules = every.filter(r => r.teaches && r.say && !this.question(module, r.id));
     const facts = EntityIndex.of(module.entities).byId;
     const made = { teaching: new Set(rules.map(r => r.id)),
-      noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)) };
+      noting: new Set(rules.filter(r => !r.effects.length && facts.get(r.teaches!)?.name === r.say).map(r => r.id)),
+      halting: new Set(every.filter(r => r.effects.some(c => c.kind === 'assert' && c.call.name === 'halts'))
+        .map(r => r.id)) };
     this.teachers.set(module, made);
     return made;
   }
-  private static readonly teachers = new WeakMap<object, { teaching: Set<string>; noting: Set<string> }>();
+  private static readonly teachers = new WeakMap<object, Record<'teaching' | 'noting' | 'halting', Set<string>>>();
   // The rules whose words come with what the company has changing (its coin, its rations: quantity), by id: what came
   // to the purse is said with it, never held back for room (OR-696, cold play 3: six coin picked up where rats warned,
   // the purse 6 → 12 with no line).
@@ -124,12 +128,14 @@ export class RuleWords {
   // change among the rest, said whatever the room (OR-696); and the words of a rule that notes (noting) an update.
   static parted(module: Module, heard: readonly { id: string; text: string; lines?: import('kyr-lang').EventLine[] }[],
     told: { besides?: string; paid?: readonly string[] } = {}): [QuestionLine[], (Line | QuestionLine)[]] {
-    const asked = RuleWords.askers(module, heard), paid = new Set(told.paid), noting = RuleWords.noting(module);
+    const asked = RuleWords.askers(module, heard), paid = new Set(told.paid);
+    const { noting, halting } = RuleWords.taught(module);
     const questions: QuestionLine[] = [], events: (Line | QuestionLine)[] = [];
     for (const p of heard) {
       if (p.text === told.besides) { continue; }
       const id = p.id.split('@')[0]!, speaker = asked.get(p.id);
-      const source = { source: `rule:${id}`, ...noting.has(id) ? { update: true as const } : {} };
+      const source = { source: `rule:${id}`, ...noting.has(id) ? { update: true as const } : {},
+        ...halting.has(id) ? { halts: true as const } : {} };
       if (speaker) {
         questions.push({ ...source, kind: 'speech', text: p.text, by: this.nameOf(module, speaker), asks: true });
         continue;
