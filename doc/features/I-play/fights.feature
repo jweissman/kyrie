@@ -397,10 +397,11 @@ Feature: Fights that cost
     In: a foe that calls for help
     Test: is lost to a blow that takes a quarter of its strength, and nobody comes
     Status: closed (25 Dec): a band's chief (the goblin chief, the robbers' captain, an outlaws' captain), a wolf, a
-      hyena or a vampire, where its side is the fewer, gathers a call as a round opens and one of its own (the
-      vampire's, a wolf) comes as the next does, once in a fight; it is broken as a heavy blow is, and no guard answers
-      it. A pack that is not the fewer springs instead, and crocodiles, eels, hyenas and the great cats gather a blow
-      too | DR-401: what a fight asks; scripts/fight-asks.ts reads it
+      hyena or a vampire, where two at least stand with it and its side is the fewer, gathers a call as a round opens,
+      and one of its own (the vampire's, a wolf) comes as the next does, once in a fight; it is broken as a heavy blow
+      is, and no guard answers it. Any other time it gathers a blow, as crocodiles, eels and the great cats do: one
+      alone that called was struck, as it would have been anyway | DR-401: what a fight asks; scripts/fight-asks.ts
+      reads it
 
   @OR-11143 @P2 @requirement
   Scenario: One of a band stands in front of another that gathers a blow
