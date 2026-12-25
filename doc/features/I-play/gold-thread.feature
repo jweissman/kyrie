@@ -54,10 +54,10 @@ Feature: Aims and the gold thread
     In: a snare on the way on
     Test: is left be with a band there that would fall on whoever stays: the way back leads
 
-  Scenario: A company is led on past a band met on the aim's way that it would likely beat, one alone is not (OR-8125, DR-397)
+  Scenario: A company is led out past a band it would likely beat before any way further in, one alone is not (OR-8125, DR-397)
     Spec: test/small/company-past-a-band.test.ts
     In: the aim's way out by a band met there
-    Test: is led by a company that would likely win, though one of them could fall, its risk said
+    Test: leads a company that would likely win, though one of them could fall, before the way further in
 
   Scenario: A journey for an aim only held is led once from anywhere until something has happened (OR-10869)
     Spec: test/small/journey-led-round.test.ts
