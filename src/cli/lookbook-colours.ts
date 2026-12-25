@@ -59,8 +59,8 @@ export class LookbookColours {
     if (most.n) { return most.shown; }
     return /gradient/.test(value) ? 'ground' : /solid/.test(value) ? 'line' : /px/.test(value) ? 'glow' : 'mark';
   }
-  private static readonly drawnBy: [Shown, RegExp][] = [['ink', /^color$/], ['ground', /^background/],
-    ['line', /^(border|outline|stroke)/], ['glow', /shadow|filter/], ['mark', /^(fill|accent-color)$|^--(tone|prism|row)/]];
+  private static readonly drawnBy: [Shown, RegExp][] = [['ink', /^color$/], ['ground', /^(background|fill$)/],
+    ['line', /^(border|outline|stroke)/], ['glow', /shadow|filter/], ['mark', /^accent-color$|^--(tone|prism|row)/]];
   private static token(name: string, value: string, uses: Map<string, Use[]>): Token {
     const of = uses.get(name) ?? [], alias = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
     return { name, value, shown: LookbookColours.shown(of, value), uses: of, ...alias ? { alias } : {} };

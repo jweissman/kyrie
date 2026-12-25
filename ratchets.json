@@ -355,7 +355,7 @@
   "met.things all": {"direction":"max","value":62},
   "met.unled": {"direction":"min","value":28.5},
   "met.walked": {"direction":"min","value":61.5},
-  "page-template.placements": {"direction":"min","value":192},
+  "page-template.placements": {"direction":"min","value":190},
   "pages-unread": {"direction":"min","value":27},
   "perk-map.boosted": {"direction":"max","value":100},
   "perk-map.tradedOff": {"direction":"max","value":20},

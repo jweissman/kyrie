@@ -125,9 +125,10 @@ export type CombatEvent = (
   // A creature answers what another did (Orsino's reactions), by the key that set it off.
   | { type: 'react'; turn: number; actor: string; target: string; detail: string }
   // seen: of experience gained for something seen through, what it was, by its name (Progression.resolutions): the
-  // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05).
+  // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05). had: of any
+  // other experience but a fight's, what it was had for, as its line says it ("found Ironkeep": Toasts).
   | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
-    turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string;
+    turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string; had?: string;
     // laid: what a condition put before its holder's hit points as it was laid (Pools).
     laid?: Stands;
     clock?: 'owner-turn' | 'world-time' | 'until-removed';

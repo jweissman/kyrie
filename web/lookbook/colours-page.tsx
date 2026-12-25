@@ -55,7 +55,7 @@ export class ColoursPage {
         <section id="written"><h2>Colours written out by hand</h2>
           <p>Outside any token, by sheet, with how many times each is written.</p>
           {facts.written.map(s => <div key={s.sheet} className="lb-written"><h3>{s.sheet}</h3><ul>{s.colours.map(c =>
-            <li key={c.text} title={c.text}><i style={{ background: c.text }} /><code>{c.text}</code> {c.uses}</li>)}</ul>
+            <li key={c.text}><i style={{ background: c.text }} /><code>{c.text}</code> {c.uses}</li>)}</ul>
           </div>)}
         </section>
       </>} />;

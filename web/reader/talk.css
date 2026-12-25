@@ -40,7 +40,7 @@
   display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: min(300px, 36%);
   padding: 10px 18px 12px 16px; background: var(--ground); border: 1px solid var(--edge-strong); }
 .speaker .said-of { min-width: 0; }
-.speaker .n { margin: 0; font: 400 21px/1.25 var(--do); letter-spacing: .01em; color: var(--ivory); text-wrap: balance; }
+.speaker .n { margin: 0; font: 400 20px/1.25 var(--do); letter-spacing: .01em; color: var(--ivory); text-wrap: balance; }
 .speaker .r { margin: 2px 0 0; font: 400 13.5px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
 .speaker .seal { display: none; flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box;
   border: 1px solid var(--edge-strong); border-radius: 50%; fill: none; stroke: var(--accent-line); stroke-width: 1.4;
@@ -127,7 +127,6 @@
   .talk { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(24%, 1fr) auto; }
   .sitter { height: auto; min-height: 0; }
   .talk .dialogue { height: auto; max-height: calc(var(--frame-h) * .76); min-height: 0; overflow: hidden; }
-  .talk .dialogue .lines { max-height: calc(var(--frame-h) * .4); padding-right: 0; }
   .sitter .credit { left: auto; right: var(--safe-r); bottom: 10px; }
   /* Unpainted, no band at all: the conversation is the page, its emblem small beside the speaker's name. */
   .talk:has(.sitter.unpainted) { grid-template-rows: minmax(0, 1fr); }
@@ -157,24 +156,10 @@
   .shell.scene-full .mode-talk .talk .dialogue .lines { flex: 1 1 auto; }
 }
 
-/* ---- Mission 21, step 5: the conversation at its edges. ---- */
-/* On a narrow screen the questions hold their room and the record above gives way (it scrolls, newest last): after an
-   answer they had had 32 px of 250, one in view (the capture walk, 12 November). */
-@media (max-width: 1023px), (orientation: portrait) {
-  .talk .dialogue .lines { flex: 0 1 auto; max-height: none; min-height: 5.5em; }
-  /* Room for four rows and the leave above the rail (M22's third recording: capped at 60%, the second of four had
-     been cut in half under Take your leave on a phone); the record above has its own scroll and its 5.5em. */
-  .talk .dialogue .answer { flex: 0 0 auto; max-height: none; }
-}
-/* On a wide screen the reply takes all the room the rows leave, and the rows stand at the foot, clear of the map and
-   the book, still as a reply grows (OR-49, M22's third review: the reply cut through by the divider at 44% with the
-   foot of the page empty below the rows). */
 @media (min-width: 1024px) and (orientation: landscape) {
   /* What is said and what can be said back in the frame's menu column (OR-305), not a column of the page's own. */
   .talk .dialogue { padding-left: max(clamp(24px, 4vw, 56px), calc(100% - var(--menu-r) - var(--menu-w) + var(--menu-inset)));
     padding-right: calc(var(--menu-r) + var(--menu-inset)); }
-  .talk .dialogue .lines { flex: 1 1 auto; max-height: none; }
-  .talk .dialogue .answer { flex: 0 0 auto; }
 }
 /* The numbers a fold holds, beside its word (see TalkStage.span). */
 .more-talk > summary .fold-keys { margin-left: 10px; font: var(--t-key); letter-spacing: 0; color: var(--dim); }
