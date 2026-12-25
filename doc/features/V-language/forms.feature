@@ -1242,7 +1242,7 @@ Feature: Authoring forms and their lint
   Scenario: A condition the glossary defines of whoever it asks of, read by other lines by its name
     Spec: test/small/scene-flow.test.ts
     In: a script's pages, flowing by links, their choices under them, its conditions in words
-    Test: refuses a predicate on a page, words the glossary lacks, and a link to no page; names a page that leads nowhere
+    Test: refuses what is no condition, words the glossary lacks, and a link to no page; names a page that leads nowhere
     Sources: OR-8097's census, the most reusable of its forms (the coordinator's round 32, 10 December)
     Status: closed (10 Dec, dialect2-1210): a glossary line `<name>(you): <condition of you>` (the one place a
       predicate is written) is a query of one argument, the parser's own (SceneValues.query: its condition read as
@@ -1388,15 +1388,36 @@ Feature: Authoring forms and their lint
 
   @OR-11258 @P2 @requirement
   Scenario: A script's condition is a question, and what a choice changes is said at the choice
+    Spec: test/small/scene-flow.test.ts
+    In: a script's pages, flowing by links, their choices under them, its conditions in words
+    Test: writes nothing for a link to a page that says when it stands, and names the page a choice may leave shut
     Wanted: A link to a page writes whatever its condition would take to be true ("-> the pit, lit" lights the pit), so a
       change to the wording of a condition changes what a choice far from it does. A link writes nothing of itself; the
       lint names a page that a choice may leave shut and which fact is missing; a script with a glossary may still say a
       condition straight in Kyr; naming a condition, or taking a name away, leaves the module the same | a review the
       owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
-    Status: open (24 Dec)
-    How: SceneOptions.leads no longer calls SceneGlossary.makes; the choices of the two openings and the bricks that
-      leaned on it say their change in brackets; each script lowered before and after, the modules compared
+    Status: closed (25 Dec, lang-1224): a link to a page that says when it stands writes nothing (SceneLinks.writes);
+      one with no condition is opened by its flag, as it was. The lint warns at the choice's line of a page it may leave
+      shut, by what holds where the choice is offered and what it does, and names each fact missing (WordedFacts, over
+      no world). A term of a condition may be Kyr as it stands. Two choices leaned on the old way, both the
+      oubliette's: a match that takes, and Wenna's steel; each says `(the pit is lit)`. All 701 scripts of the game and
+      its fixtures lower to the modules they did · before: open (24 Dec)
     When: M22-beta, Instruments
+
+  Scenario: A condition said straight in Kyr is the phrase that names it
+    Spec: test/small/scene-flow.test.ts
+    In: a script's pages, flowing by links, their choices under them, its conditions in words
+    Test: reads a condition said straight in Kyr as the phrase that names it, in every script with a glossary
+
+  Scenario: The lint names a page a choice may leave shut, and the fact it lacks
+    Spec: test/small/scene-diagnostics.test.ts
+    In: a scene script's diagnostics
+    Test: warns at a choice's line of a page it may leave shut, and says which fact is missing
+
+  Scenario: A choice goes where its last line says, whichever kind of line it is (OR-11273)
+    Spec: test/small/scene-flow.test.ts
+    In: a script's pages, flowing by links, their choices under them, its conditions in words
+    Test: goes where the last line under a choice says, whichever kind of line it is
 
   @OR-11259 @P2 @requirement
   Scenario: Words changed in a script leave its acts who they were

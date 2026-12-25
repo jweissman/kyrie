@@ -549,7 +549,7 @@ SCENE THE PIT, DARK at pit when the pit is dark
     *You crouch, your coat held open.*
     (the draught against 12) -> again
 * Strike a match [woodcraft against the draught 25; 1 minute; a match spent either way; press long on the last]
-    success: *The straw takes.* -> the pit, lit
+    success: *The straw takes.* (the pit is lit) -> the pit, lit
     failure: *The draught snuffs it.* -> again
 * when two matches are left and you face the draught and Kell is on the grate:
     WENNA. Not in the open! Turn your back to it.
@@ -563,7 +563,7 @@ SCENE THE PIT, DARK at pit when the pit is dark
 * when no matches are left:
     WENNA. Here. Reach through the bars.
     *Steel rings on flint. The straw catches.*
-    WENNA. There. Now I can see your face. -> the pit, lit
+    WENNA. There. Now I can see your face. (the pit is lit) -> the pit, lit
 ---
 // Morrow at the grate. A light under his floor brings him, and a shout; answered, or left alone in it, he goes back up.
 // He owes six men a winter's pay, and has promised it by noon out of silver nobody has found; he talks low, in sums and

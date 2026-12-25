@@ -81,7 +81,7 @@ export class SceneLint {
       try { ModuleParser.parseWithin(context, readFileSync(join(dir, kyr), 'utf8')); } catch { /* the Kyr lint's */ }
     }
     try {
-      const lowered = SceneLowering.lower(texts, SceneTexts.phrases(this.root)).modules;
+      const { modules: lowered, shut } = SceneLowering.lower(texts, SceneTexts.phrases(this.root));
       const compiled = lowered.flatMap(m => {
         // An opening's slots ({held}, {held_lying}) filled as the world fills them for a life (PersonaLint.filled).
         try { ModuleParser.parseWithin(context, PersonaLint.filled(dirname(m.file), m.kyr)); return []; } catch (e) {
@@ -89,7 +89,10 @@ export class SceneLint {
         }
       });
       // A person's own file binds every name it writes, or says where it does not (OR-7445).
-      return [...compiled, ...compiled.length ? [] : PersonaLint.findings(lowered, texts, context)];
+      return [...compiled, ...compiled.length ? [] : PersonaLint.findings(lowered, texts, context), ...shut.map(s =>
+        ({ level: 'warning' as const, check: 'script flow', where: `${this.shown(s.file)}:${s.line}:1`,
+          message: `-> ${s.to} may leave its page shut: it stands when ${s.when}, and nothing here says so of `
+            + `${s.missing.join(', ')}. Say the change at the choice, in brackets` }))];
     } catch (e) { return [this.error('lower', files[0]!, (e as Error).message)]; }
   }
   // A file of the game's own named from its root, wherever the command is run; any other as given.

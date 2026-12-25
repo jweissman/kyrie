@@ -58,6 +58,7 @@ export class KeptLowerings {
   }
   private static copy(kept: SceneLowered): SceneLowered {
     return { modules: kept.modules.map(m => ({ ...m })), seams: kept.seams.map(s => ({ ...s })),
+      shut: kept.shut.map(s => ({ ...s })),
       counts: { ...kept.counts, pages: { ...kept.counts.pages } }, origins: { ...kept.origins } };
   }
 }

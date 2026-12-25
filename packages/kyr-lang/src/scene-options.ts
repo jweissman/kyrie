@@ -1,5 +1,6 @@
 import { SceneTold } from './scene-told';
 import { SceneActs } from './scene-acts';
+import { SceneLinks } from './scene-links';
 import { SceneValues } from './scene-values';
 import { SceneHeads, type Head } from './scene-heads';
 import { ScenePages, type PageWhere } from './scene-pages';
@@ -17,7 +18,9 @@ import type { Change, EventLine } from './module';
 // ending where it leads. A bullet `* when <condition>:` is a beat the page plays itself (an Event, said by the first
 // who speaks in it). Where a line leads lowers to an ordinary guarded transition (no second runtime): `-> page` opens
 // that page (its `_open` flag, which its own choices wait on), `-> next` the page after this one, `-> again` offers the
-// choice again and `-> back` returns to the place and its offers, both of which change nothing.
+// choice again and `-> back` returns to the place and its offers, both of which change nothing. A page whose head says
+// when it stands (`… when the pit is lit`) has no flag, and a link to it writes nothing: the choice says what it
+// changes, `(the pit is lit) -> the pit, lit` (SceneLinks: OR-11258).
 type Option = Extract<Beat, { kind: 'option' }>;
 type Branch = Extract<Beat, { kind: 'branch' }>;
 interface Read { id?: string; once: boolean; when: string[]; said: Head['said']; time?: string; resolve?: string;
@@ -174,24 +177,15 @@ export class SceneOptions {
       ...b.directions.map(d => ({ kind: 'narration' as const, text: d, guards: [], acts: [], line: b.line })),
       { kind: 'acts' as const, acts: b.acts, line: b.line }, ...part.beats];
   }
-  // Where a line leads, as what it asserts: a page opened; nothing for again and back.
-  // A page whose head names its condition (`… when the pit is lit`) is led to by making that true (SceneGlossary).
-  static leads(link: string | undefined, at: PageWhere, who: string): string[] {
-    if (!link || link === 'again' || link === 'back') { return []; }
-    const to = ScenePages.flag(SceneOptions.next(link, at), at.front), head = at.heads?.get(to);
-    if (!head) { return [`Assert ${to}_open(${who}).`]; }
-    const made = SceneHeads.glossary?.makes(head, who);
-    if (!made) {
-      throw new Error(`${at.file}: -> ${link}: its page holds when ${head}, which no act can make so (facts alone can be)`);
+  // The last line that says where it leads, of an outcome's own (its branch, and the lines under it), else of those
+  // before: a direction's or an act's under a choice as its branch's (OR-11273: only the branch's had been read, and a
+  // page another line led to stayed shut).
+  private static leads(part: { branch: Branch; beats: Beat[] } | undefined, before: readonly Beat[])
+    : { link: string; line: number } | undefined {
+    for (const b of [...before, ...part ? [part.branch, ...part.beats] : []].reverse()) {
+      if ('link' in b && b.link) { return { link: b.link, line: b.line }; }
     }
-    return made;
-  }
-  // `next`: the page after this one in its file (SceneLowering's pages, by order).
-  static next(link: string, at: PageWhere): string {
-    if (link !== 'next') { return link; }
-    const after = at.order?.[at.order.indexOf(at.page) + 1];
-    if (!after) { throw new Error(`${at.file}: -> next on ${at.page}, the last page of its file`); }
-    return after;
+    return undefined;
   }
   private static choice(option: Option, beats: readonly Beat[], by: { head: Head; at: PageWhere; n: number }): void {
     const r = this.read(option, by.at);
@@ -222,8 +216,12 @@ export class SceneOptions {
     const acts = SceneActs.lower(told.acts, actor, told.text), worse = SceneActs.lower(failed.acts, actor, failed.text);
     at.counts.inline += acts.kyr + worse.kyr;
     const spends = by.spends ? [by.spends] : [];
-    const success = [...spends, ...acts.statements, ...this.leads(p.success?.branch.link ?? option.link, at, 'actor')];
-    const failure = r.resolve ? [...spends, ...worse.statements, ...this.leads(p.failure?.branch.link, at, 'actor')] : [];
+    // Where each outcome leads: by its own last line that says, else a line before the branches; the choice's own link
+    // is where it leads done.
+    const to = this.leads(p.success, p.before) ?? option, or = r.resolve ? this.leads(p.failure, p.before) : undefined;
+    const opens = SceneLinks.writes(to.link, at, 'actor'), other = SceneLinks.writes(or?.link, at, 'actor');
+    const success = [...spends, ...acts.statements, ...opens];
+    const failure = r.resolve ? [...spends, ...worse.statements, ...other] : [];
     const h: Head = { ...head, when: [...head.when, ...r.when], after: [...head.after], said: [...head.said ?? [],
       ...r.said ?? []] };
     const requires = ['able(actor)', `at(actor, ${head.at})`, ...ScenePages.conditions(h, actor, 'actor'),
@@ -234,9 +232,11 @@ export class SceneOptions {
     at.origins[id] = { file: at.file, line: option.line };
     // As values where all of it is (OR-8394): its acts' changes, its counter spent, its links' pages opened.
     const spent = by.spends ? [SceneValues.spent(by.spends)] : [];
-    const won_ = SceneOptions.done(spent, acts.changes, this.leads(p.success?.branch.link ?? option.link, at, 'actor'));
-    const lost_ = r.resolve ? SceneOptions.done(spent, worse.changes, this.leads(p.failure?.branch.link, at, 'actor'))
-      : [];
+    const won_ = SceneOptions.done(spent, acts.changes, opens);
+    const lost_ = r.resolve ? SceneOptions.done(spent, worse.changes, other) : [];
+    const known = { who: 'actor', held: requires };
+    SceneLinks.shut(to.link, at, { ...known, line: to.line, made: won_ });
+    if (or) { SceneLinks.shut(or.link, at, { ...known, line: or.line, made: lost_ }); }
     ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once,
       label: r.risk ? SceneRisks.label(by.label, r.risk) : by.label, ...r.risk ? { member: r.risk.member } : {},
       requires, parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {},
@@ -261,7 +261,7 @@ export class SceneOptions {
     const told = this.told(beats, party), acts = SceneActs.lower(told.acts, party, told.text);
     at.counts.inline += acts.kyr;
     ScenePages.unspent([acts], at.file, 'a beat the page plays itself', true);
-    const link = [...beats].reverse().map(b => 'link' in b ? b.link : undefined).find(Boolean) ?? option.link;
+    const { link, line } = this.leads(undefined, beats) ?? option;
     const h: Head = { ...head, when: [...head.when, SceneHeads.said(condition, at.file, option.line), ...r.when],
       after: [...head.after], said: [...head.said ?? [], ...r.said ?? []] };
     const when = [...ScenePages.conditions(h, party, 'party'), ...acts.needs];
@@ -269,11 +269,12 @@ export class SceneOptions {
     const id = r.id ?? this.named(told.text.replace(/['‘’]/g, '').split(/\s+/).slice(0, 6).join(' ')
       || `${at.page} ${condition}`.split(/\s+/).slice(0, 8).join(' '), at);
     at.origins[id] = { file: at.file, line: option.line };
-    const leads = this.leads(link, at, 'party'), then = [...acts.statements, ...leads].join(' ');
+    const leads = SceneLinks.writes(link, at, 'party'), then = [...acts.statements, ...leads].join(' ');
     // Words told, an Event (said by whoever speaks); none, a Rule of the world's (Morrow's side broken: he is beaten).
     // Handed to the compiler as values where all it does is (OR-8392): its acts' changes, its links' pages opened.
     const opened = leads.map(l => SceneValues.fact(l)), effects = acts.changes && opened.every(Boolean)
       ? [...acts.changes, ...opened as Change[]] : undefined;
+    SceneLinks.shut(link, at, { line, who: 'party', held: when, made: effects });
     ScenePages.emit(at, option.line, SceneValues.beat({ id, when, then, ...effects ? { effects } : {},
       ...head.at ? { at: head.at } : {}, ...told.text ? { text: told.text } : {}, lines: told.lines,
       ...r.teaches ? { teaches: r.teaches } : {} }));
