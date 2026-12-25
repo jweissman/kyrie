@@ -21,7 +21,7 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
     Test: plan no road and nothing for the map in a frame while it is hidden, the scene's rows the same (OR-7965)
     Status: closed (8 Dec, map-1214), on the boundary the reverted cut (26a37837a) lacked: the frame (the page's
       host, the terminal) asks Itineraries.framed, which charts whole only where the map is earned and so can be
-      opened, and otherwise plans no road and nothing for the map; the map asked for (Itineraries.charted: the page's
+      opened (since OR-11326 never), and otherwise plans no road and nothing for the map; the map asked for (Itineraries.charted: the page's
       map once earned, MapPlay, the runner's and serve's journeys, the journey harness) is charted whole as before,
       and travel and a plan ask the engine's navigation for the one route set out on (Travel.go, Itineraries.plan),
       neither reading the frame's lists. The four host specs that had read the frame's lists as a directory of places
@@ -47,3 +47,30 @@ Feature: Subsystems that may be absent or swapped without broken assumptions
       runner it replays asks no frame
     Sources: split from OR-7965 (map-1214, 8 December), the lead
     When: M22-beta, Instruments
+
+  @OR-11326 @P2 @requirement
+  Scenario: A page of a life that has the map plans the followed aim's journey and the leads its menu may offer, and no other
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: is no part of the frame, which plans the aim's journey and the leads within the hex, and no other
+    Status: closed (25 Dec, chart-1225): Itineraries.framed lays for every life what a frame's rows draw, the leads
+      within the hex planned and the rest known to be had (FrameLeads); with the map had, nothing is said to be mapped
+      until its chart is laid (Screen.mapped), which the page's host does after the frame has gone (EngineChart), and
+      at once where the map is opened first
+    Sources: the lead's profiles of a1's first town, 25 December
+    When: M22-beta, Instruments
+
+  Scenario: The map's chart is sent after its frame, all that the map drew when it was in the frame
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: comes after it, all that the map drew when it was in the frame
+
+  Scenario: The map opened before its chart has come is drawn whole, its chart asked for at once and sent once
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: comes at once where the map is opened before it has come, the same, and is not sent again
+
+  Scenario: A life without the map is sent no chart
+    Spec: test/small/chart-laid.test.ts
+    In: the map's chart, sent apart from its frame
+    Test: is laid for no life without the map

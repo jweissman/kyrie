@@ -14,6 +14,7 @@ import { Terminal } from '../src/cli/terminal';
 import { TerminalPlay } from '../src/cli/terminal-play';
 import { Digest } from '../src/session/digest';
 import { Played } from './support/played';
+import { Charted } from './support/charted';
 
 // TB-09's first activity: travel as an engine question. The browser's engine host and the terminal's session, from
 // one world and checkpoint, are asked the same travel question (Leaf.travel: its words, a row a place, each with its
@@ -41,6 +42,11 @@ const leafAfter = async (s: PlaySession, command: string) => {
   const screen = ScreenModel.build(s.campaign), charted = Itineraries.charted(s.campaign, screen);
   return { screen, leaf: TravelQuestion.on(Narrator.leaf(s.campaign, screen, told), charted, s.campaign) };
 };
+// The page's: its frame's leaf, asked of the map's chart, which goes to it after the frame (OR-11326).
+const paged = async (host: EngineHost, frame: Frame) => {
+  const { screen } = await Charted.frame(host, frame);
+  return { screen, leaf: TravelQuestion.on(frame.leaf, screen, session(host).campaign) };
+};
 const asked = (travel?: Frame['leaf']['travel']) => travel && { question: travel.question,
   rows: travel.rows.map(r => [r.command, r.place, r.kind]) };
 const offered = (s: PlaySession, at: Awaited<ReturnType<typeof leafAfter>>) =>
@@ -59,7 +65,7 @@ describe('travel as an engine question', () => {
     // Come down into the town first, by the same command: on the road down into it, the wanderer's map holds the town
     // alone, and no journey past it, since the map draws what the company knows (OR-810).
     const down = PlayerView.choices(terminal.campaign).find(r => /,region__s1_green\)$/.test(r.choice.id))!.choice.id;
-    const frame = await host.handle({ kind: 'perform', command: down }) as Frame;
+    const frame = await paged(host, await host.handle({ kind: 'perform', command: down }) as Frame);
     const here = await leafAfter(terminal, down);
     expect(frame.leaf.travel?.rows.length).toBeGreaterThan(0);
     expect(asked(here.leaf.travel)).toEqual(asked(frame.leaf.travel));
@@ -73,6 +79,7 @@ describe('travel as an engine question', () => {
     const semantic = (s: PlaySession, f: { screen: { place: { id: string } }; leaf: Frame['leaf'] }, went: {
       arrived?: boolean; stopped?: string } | undefined) => ({ digest: Digest.of(s.campaign), at: f.screen.place.id,
       arrived: !!went?.arrived || !went?.stopped, stopped: went?.stopped, asked: asked(f.leaf.travel) });
-    expect(semantic(terminal, after, terminal.journeyed)).toEqual(semantic(session(host), there, there.travel));
+    expect(semantic(terminal, after, terminal.journeyed))
+      .toEqual(semantic(session(host), await paged(host, there), there.travel));
   }, 300000);
 });

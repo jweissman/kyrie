@@ -5,6 +5,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { Digest } from '../src/session/digest';
 import { Costs } from '../src/costs';
 import { Heard } from './support/heard';
+import { Charted } from './support/charted';
 
 // A journey's leg told by its receipt, its frame built only where the journey ends (AX-05; platform-separation.md,
 // the trust thread's second step), against the journey as it was, every leg's frame built whole (EngineHost.wholeLegs,
@@ -32,7 +33,7 @@ class Both {
     });
     host.wholeLegs = whole;
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
-    // On the earned stage (OR-1245): the places set out for are the map's (Itineraries.framed, OR-7965).
+    // On the earned stage (OR-1245): the places set out for are the map's (Charted.frame).
     const frame = await host.handle({ kind: 'earn' }) as Frame;
     // Told of every town, as the milestones tell them: the journeys are the matter here, not how the company hears of
     // where they go (the map draws what the company knows since OR-810, and a fresh wanderer's offered few).
@@ -56,10 +57,11 @@ class Both {
   // country is made apart from who comes, where one module whole had held them among the country's. Picked by that
   // order, the journeys had encoded the entanglement itself (seam-1130: the same places offered, four listed later,
   // and the journeys met nothing but arrivals); picked by id, the journeys are those main took, stop for stop.
-  static whither(frame: Frame, n: number): string | undefined {
+  static async whither(host: EngineHost, frame: Frame, n: number): Promise<string | undefined> {
+    const { screen } = await Charted.frame(host, frame);
     // The country's own places, not the provinces' ways in (region__gate_…), as the companion's journeys below: every
     // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201).
-    const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []]
+    const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
       .filter(p => !p.id.startsWith('region__gate_')).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     return frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
   }
@@ -72,7 +74,7 @@ describe('a journey told leg by leg from its receipts', () => {
     const stops = new Set<string>(), screens = { whole: 0, told: 0 };
     let [a, b] = [whole.frame, told.frame], legs = 0, held = 0;
     for (let n = 0; n < 36 && a.screen.running; n++) {
-      const to = Both.whither(a, n);
+      const to = await Both.whither(whole.host, a, n);
       if (!to) { break; }
       if (a.bound) { held++; }
       const before = Costs.mark();
@@ -116,7 +118,8 @@ describe('a journey told leg by leg from its receipts', () => {
     for (let n = 0; n < 45 && a.screen.running; n++) {
       // Nor a grown story's (region__lk…), offered once somebody has brought its trouble up as the company went by
       // (OR-11113), which moved every seventeenth.
-      const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []]
+      const { screen } = await Charted.frame(whole.host, a);
+      const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
         .filter(p => !/^region__(?:gate_|lk)/.test(p.id));
       const to = a.bound?.id ?? offered[(n * 17) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }

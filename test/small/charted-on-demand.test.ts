@@ -135,11 +135,21 @@ describe('the map\'s journeys, planned on demand', () => {
       expect(charted.mapped!.length).toBeGreaterThan(0);
       expect([...charted.destinations!, ...charted.roads!, ...charted.mapped!].map(d => d.id))
         .toEqual(expect.arrayContaining(['t__barrow']));
-      // And earned, the frame is the map's chart.
-      const e = await Tiny.start(fen, { horizon: [], chart, earned: true });
-      await Played.leg(e.session, PlayerView.choices(e.campaign).find(r => r.choice.id.includes('green_out'))!.choice.id);
-      const es = ScreenModel.build(e.campaign);
-      expect(Itineraries.framed(e.campaign, es)).toBe(Itineraries.charted(e.campaign, es));
+    });
+  it('plan nothing for the map in a frame of a life that has it, which says its chart is still to come (OR-11326)',
+    async () => {
+      // Earned, the map had been charted in every frame, open or not. The leads and the roads' towns are known to be
+      // had, for the names and the rows the page draws, and nothing is said to be mapped till the chart is laid.
+      const { c } = await out(fen), s = ScreenModel.build(c);
+      const { out: framed, planned } = plans(() => Itineraries.framed(c, s));
+      expect(planned).toEqual([]);
+      expect(framed.mapped).toBeUndefined();
+      const charted = Itineraries.charted(c, s);
+      const ids = (x: Screen) => [x.destinations, x.roads].map(l => l!.map(d => d.id));
+      expect(ids(framed)).toEqual(ids(charted));
+      expect([...framed.destinations!, ...framed.roads!].filter(d => d.crosses && d.legs.length)).toEqual([]);
+      const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
+      expect(scene(rows(framed))).toEqual(scene(rows(charted)));
     });
   it('plan no lead across the hex in a frame without the map, only those within it (OR-8083)', async () => {
     // A lead whose way leaves the hex is known only to be had, as the aim's is: no row draws it while the map is
@@ -155,8 +165,8 @@ describe('the map\'s journeys, planned on demand', () => {
     expect(across.map(d => d.id)).toContain('t__barrow');
     expect(across.every(d => !d.legs.length)).toBe(true);
     expect(within.map(d => d.id)).toContain('t__yard');
-    // Planned: the lead within the hex, and the town the company stands beside, which is a step away and not offered.
-    expect(planned.sort()).toEqual(['t__hythe', 't__yard']);
+    // Planned: the lead within the hex, and not the town the company stands beside, a step away and not offered.
+    expect(planned).toEqual(['t__yard']);
     const rows = (x: Screen) => Doable.of(Narrator.leaf(c, x).glance!, x);
     expect(scene(rows(framed))).toEqual(scene(rows(s)));
     // Set out on all the same, the journey plans for itself and comes there.

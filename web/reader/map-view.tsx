@@ -127,8 +127,9 @@ export class MapView {
     const named = followed && Aims.named(screen, screen.destinations ?? [], followed)?.id;
     if (named && screen.region?.land && MapView.way(screen, named, g).go) { return named; }
     // The aim's journey, or the way out into the country it leads by (the road the father went out by).
-    const following = app.state.frame?.leaf.glance?.following ?? [];
-    const id = following.find(a => a.startsWith('travel:'))?.slice('travel:'.length)
+    const following = app.state.frame?.leaf.glance?.following ?? [], led = new Set(following);
+    const id = [...screen.destinations ?? [], ...screen.roads ?? []].find(d => led.has(`travel:${d.id}`))?.id
+      ?? following.find(a => a.startsWith('travel:'))?.slice('travel:'.length)
       ?? screen.exits.find(e => following.includes(e.id) && e.transition === 'travel')?.destination.id;
     if (id && screen.region?.land && MapView.way(screen, id, g).go) { return id; }
     // Where the aim is, on the map, though no way there is known yet: chosen, its card says so.

@@ -7,6 +7,7 @@ import { PendingPlacements } from '../../src/campaign/pending-placements';
 import { Runner } from '../../src/cli/runner';
 import { Travel } from '../../src/session/travel';
 import { AsMeant } from '../../test/support/as-meant';
+import { Charted } from '../../test/support/charted';
 import { GoldenWalk } from '../../test/support/golden-walk';
 import { Heard } from '../../test/support/heard';
 import { EngineHost } from '../../web/engine/engine-host';
@@ -294,7 +295,7 @@ export class WalkTimings {
     const h = host as unknown as Record<'leg', (...a: unknown[]) => Promise<unknown>>, leg = h.leg.bind(host);
     h.leg = this.into.bind(this, legs, leg);
     for (let n = 0; n < this.journeys && frame.screen.running; n++) {
-      const offered = this.sortedPlaces(frame);
+      const offered = this.sortedPlaces(await Charted.frame(host, frame));
       const to = frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       frame = await host.handle({ kind: 'travel', destination: to }) as Frame;

@@ -6,6 +6,7 @@ import { QuestionMenu } from '../src/frame/question-menu';
 import { Words } from '../src/presentation/words';
 import { PlayerView } from '../src/presentation/player-view';
 import type { PlaySession } from '../src/session/play-session';
+import { Charted } from './support/charted';
 
 // The page of a game in a generated world, as the web engine gives it: where it offers to set out for, and where the
 // company is bound.
@@ -36,7 +37,8 @@ class Page {
 describe('the page of the first town', () => {
   it('offers the nearest towns and march-stones by the roads, a few, none a single way off', async () => {
     const { host, first } = await Page.begin('wanderer');
-    const green = await Page.take(host, /market-place/);
+    // As the map opened there has it, its chart laid on the frame.
+    const green = await Charted.frame(host, await Page.take(host, /market-place/));
     // Not on the road in, before the town is entered: there the company knows only the town ahead (OR-810, the map
     // draws what the company knows), and the first frame offers no town it has not heard of.
     expect([...first.screen.roads ?? [], ...first.screen.destinations ?? []]

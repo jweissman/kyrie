@@ -6,6 +6,7 @@ import { Origins } from '../src/world/origins';
 import { AtlasOrigins } from '../src/world/origin-atlas';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Walked } from './support/walked';
+import { Charted } from './support/charted';
 
 // Every reason for having come that a country holds sets a life going with a first goal, said plainly once at the first
 // place, kept in the log's opening ("Your first goal: …", OR-5140) and held in the notes, that names a place the map
@@ -26,7 +27,7 @@ class Begun {
       apart: true }) as Frame;
     // The map's places, on the earned stage (OR-1245): a frame without the map charts none (OR-7965).
     const log = await host.handle({ kind: 'story' }) as Entry[], earned = await host.handle({ kind: 'earn' }) as Frame;
-    return { frame, log, earned };
+    return { frame, log, earned: await Charted.frame(host, earned) };
   }
   // Where the company could set out for from here, or is.
   static reachable(frame: Frame): Set<string> {
