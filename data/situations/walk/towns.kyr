@@ -9,7 +9,7 @@ Module walk "The Walk of the Milestones" {
   Passage arch_a "the Station arch" is door between camp_a and station_a.
   Thing gate_bar_a "the camp gate's bar" on gate_a {
     State open "".
-    State dropped blocking "The camp gate is barred from within with a length of ash, and somebody has chalked a number on the bar.".
+    State dropped blocking "".
     Change bar "Drop the bar across the camp gate" from open to dropped needing brawn.
     Change lift "Lift the bar from the camp gate" from dropped to open needing brawn.
   }
@@ -18,18 +18,12 @@ Module walk "The Walk of the Milestones" {
   Person band_a "the walkers" nowhere {
     Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 8. Level 1. Peaceable. Manner cheerful.
     Arrives at green_a when day(clock) >= 2.
-    Arrives "A string of barefoot people comes up the road from the next town in step, singing one line over and over, and takes the green as if it had been told it was theirs. Their feet are grey with chalk and road. The one in front is calling a number, and the rest answer: '{creed_cry}.'".
-    Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
-    Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
   Thing chalk_a "the chalk on the well-stone" at green_a { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_a, bare).
   Thing notice_a "the notice on the post" at green_a { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_a, none).
-  Thing shrine_door_a "the shrine door" at green_a {
-    State open "".
-    State chained "A length of chain has been looped through the shrine door's rings and padlocked. Someone has hung a card on it, in a priest's careful capitals: CLOSED FOR THE PRESERVATION OF ORDER.".
-  }
+  Thing shrine_door_a "the shrine door" at green_a { State open "". State chained "". }
   Initially Assert state(shrine_door_a, open).
   // What every camp and every Station of the Walk looks like, whichever of the four towns it is in.
   Relation walkCamp(place). Initially Assert walkCamp(camp_a). Initially Assert walkCamp(camp_b). Initially Assert walkCamp(camp_c). Initially Assert walkCamp(camp_d).
@@ -44,7 +38,7 @@ Module walk "The Walk of the Milestones" {
   Passage arch_b "the Station arch" is door between camp_b and station_b.
   Thing gate_bar_b "the camp gate's bar" on gate_b {
     State open "".
-    State dropped blocking "The camp gate is barred from within with a length of ash, and somebody has chalked a number on the bar.".
+    State dropped blocking "".
     Change bar "Drop the bar across the camp gate" from open to dropped needing brawn.
     Change lift "Lift the bar from the camp gate" from dropped to open needing brawn.
   }
@@ -53,18 +47,12 @@ Module walk "The Walk of the Milestones" {
   Person band_b "the walkers" nowhere {
     Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_b when day(clock) >= 4.
-    Arrives "A string of barefoot people comes up the road from the next town in step, singing one line over and over, and takes the green as if it had been told it was theirs. Their feet are grey with chalk and road. The one in front is calling a number, and the rest answer: '{creed_cry}.'".
-    Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
-    Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
   Thing chalk_b "the chalk on the well-stone" at green_b { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_b, bare).
   Thing notice_b "the notice on the post" at green_b { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_b, none).
-  Thing shrine_door_b "the shrine door" at green_b {
-    State open "".
-    State chained "A length of chain has been looped through the shrine door's rings and padlocked. Someone has hung a card on it, in a priest's careful capitals: CLOSED FOR THE PRESERVATION OF ORDER.".
-  }
+  Thing shrine_door_b "the shrine door" at green_b { State open "". State chained "". }
   Initially Assert state(shrine_door_b, open).
 
   // ---- The third town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
@@ -74,7 +62,7 @@ Module walk "The Walk of the Milestones" {
   Passage arch_c "the Station arch" is door between camp_c and station_c.
   Thing gate_bar_c "the camp gate's bar" on gate_c {
     State open "".
-    State dropped blocking "The camp gate is barred from within with a length of ash, and somebody has chalked a number on the bar.".
+    State dropped blocking "".
     Change bar "Drop the bar across the camp gate" from open to dropped needing brawn.
     Change lift "Lift the bar from the camp gate" from dropped to open needing brawn.
   }
@@ -83,18 +71,12 @@ Module walk "The Walk of the Milestones" {
   Person band_c "the walkers" nowhere {
     Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_c when day(clock) >= 6.
-    Arrives "A string of barefoot people comes up the road from the next town in step, singing one line over and over, and takes the green as if it had been told it was theirs. Their feet are grey with chalk and road. The one in front is calling a number, and the rest answer: '{creed_cry}.'".
-    Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
-    Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
   Thing chalk_c "the chalk on the well-stone" at green_c { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_c, bare).
   Thing notice_c "the notice on the post" at green_c { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_c, none).
-  Thing shrine_door_c "the shrine door" at green_c {
-    State open "".
-    State chained "A length of chain has been looped through the shrine door's rings and padlocked. Someone has hung a card on it, in a priest's careful capitals: CLOSED FOR THE PRESERVATION OF ORDER.".
-  }
+  Thing shrine_door_c "the shrine door" at green_c { State open "". State chained "". }
   Initially Assert state(shrine_door_c, open).
 
   // ---- The fourth town: the camp, the Station, the green's chalk and notice, and the band that comes on its day.
@@ -104,7 +86,7 @@ Module walk "The Walk of the Milestones" {
   Passage arch_d "the Station arch" is door between camp_d and station_d.
   Thing gate_bar_d "the camp gate's bar" on gate_d {
     State open "".
-    State dropped blocking "The camp gate is barred from within with a length of ash, and somebody has chalked a number on the bar.".
+    State dropped blocking "".
     Change bar "Drop the bar across the camp gate" from open to dropped needing brawn.
     Change lift "Lift the bar from the camp gate" from dropped to open needing brawn.
   }
@@ -113,18 +95,12 @@ Module walk "The Walk of the Milestones" {
   Person band_d "the walkers" nowhere {
     Role "a band of the Walk, barefoot, with ash staves". Calling commoner. Numbers 10. Level 1. Peaceable. Manner cheerful.
     Arrives at green_d when day(clock) >= 8.
-    Arrives "A string of barefoot people comes up the road from the next town in step, singing one line over and over, and takes the green as if it had been told it was theirs. Their feet are grey with chalk and road. The one in front is calling a number, and the rest answer: '{creed_cry}.'".
-    Greets "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
-    Greets again "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
   }
   Thing chalk_d "the chalk on the well-stone" at green_d { State bare "". State l1 "". State l2 "". State l3 "". State l4 "". State after_licensed "". State after_suppressed "". State after_schism "". State after_usurped "". State after_riot "". State after_fades "". }
   Initially Assert state(chalk_d, bare).
   Thing notice_d "the notice on the post" at green_d { State none "". State notice "". State ultimatum "". State end_licensed "". State end_suppressed "". State end_schism "". State end_usurped "". State end_riot "". State end_fades "". }
   Initially Assert state(notice_d, none).
-  Thing shrine_door_d "the shrine door" at green_d {
-    State open "".
-    State chained "A length of chain has been looped through the shrine door's rings and padlocked. Someone has hung a card on it, in a priest's careful capitals: CLOSED FOR THE PRESERVATION OF ORDER.".
-  }
+  Thing shrine_door_d "the shrine door" at green_d { State open "". State chained "". }
   Initially Assert state(shrine_door_d, open).
   Rule host_a when day(clock) >= 2 and host(walk_a) != min(4, (day(clock) - 2) / 2 + 1 + boost(walk_a)) { Set host(walk_a) to min(4, (day(clock) - 2) / 2 + 1 + boost(walk_a)). }
   Rule chalk_a_1 when host(walk_a) == 1 and not decided(walk) and not state(chalk_a, l1) { Assert state(chalk_a, l1). }
@@ -146,6 +122,18 @@ Module walk "The Walk of the Milestones" {
   Rule chalk_d_2 when host(walk_d) == 2 and not decided(walk) and not state(chalk_d, l2) { Assert state(chalk_d, l2). }
   Rule chalk_d_3 when host(walk_d) == 3 and not decided(walk) and not state(chalk_d, l3) { Assert state(chalk_d, l3). }
   Rule chalk_d_4 when host(walk_d) == 4 and not decided(walk) and not state(chalk_d, l4) { Assert state(chalk_d, l4). }
+
+  // The bands come up the road, and greet whoever is there, in the same words in every town: said once for the four.
+  Entity band_comes: fact "A string of barefoot people comes up the road from the next town in step, singing one line over and over, and takes the green as if it had been told it was theirs. Their feet are grey with chalk and road. The one in front is calling a number, and the rest answer: '{creed_cry}.'".
+  Entity band_greets: fact "'Mile and mile,' says the nearest of the walkers, a broad woman with a staff notched like a tally-stick. When you do not answer she is not offended. 'And mile,' she says, helpfully. 'You say that back. It is the whole of the secret and the rest is walking.'".
+  Entity band_greets_again: fact "'Mile and mile,' says the broad woman, as to an old friend, and goes on with what she was doing, which is rubbing tallow into her heels.".
+  Initially Assert arrival(band_a, band_comes). Initially Assert greeting(band_a, band_greets). Initially Assert regreeting(band_a, band_greets_again).
+  Initially Assert arrival(band_b, band_comes). Initially Assert greeting(band_b, band_greets). Initially Assert regreeting(band_b, band_greets_again).
+  Initially Assert arrival(band_c, band_comes). Initially Assert greeting(band_c, band_greets). Initially Assert regreeting(band_c, band_greets_again).
+  Initially Assert arrival(band_d, band_comes). Initially Assert greeting(band_d, band_greets). Initially Assert regreeting(band_d, band_greets_again).
+  // And a camp gate with its bar down, and a shrine door on its chain, look the same in each.
+  Observe gate_barred near ?b of ?b when state(?b, dropped) "The camp gate is barred from within with a length of ash, and somebody has chalked a number on the bar.".
+  Observe shrine_chained near ?d of ?d when state(?d, chained) "A length of chain has been looped through the shrine door's rings and padlocked. Someone has hung a card on it, in a priest's careful capitals: CLOSED FOR THE PRESERVATION OF ORDER.".
 
   // ---- What the chalk and the notice say, on whichever green they stand: written once for the road's four towns, each
   // told of whichever chalk or notice is in that state (OR-9211).

@@ -21,7 +21,7 @@ const ended = async (set: (j: Journey) => Promise<void> | void, lift = false) =>
   const j = Walking.fork(base);
   await set(j);
   await j.play('==day 9 12:00');
-  if (lift) { for (const x of towns) { Walking.retract(j, 'interdict', `walk_${x}`); Walking.assert(j, `lifted_${x}`, 'walk'); } }
+  if (lift) { for (const x of towns) { Walking.retract(j, 'interdict', `walk_${x}`); Walking.assert(j, 'lifted', `walk_${x}`); } }
   await j.play('==day 11 10:00');
   return j;
 };
