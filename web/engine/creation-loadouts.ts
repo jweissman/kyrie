@@ -19,9 +19,10 @@ export class CreationLoadouts {
         lot: Loadouts.simple(catalog, id) ? 'simple' as const : 'any' as const };
     });
   }
-  // A thing as a list says it: its name, an article before a plain one ("a +3 shield", "Boots of Speed").
+  // A thing as a list says it: its name, an article before a plain one, but none before what is worn as armour, which
+  // is so much of it ("a +3 shield", "+1 plate mail", "Boots of Speed").
   private static named(catalog: ItemCatalog, kind: string): string {
-    const name = catalog.find(kind)?.name ?? kind;
-    return /^[A-Z]/.test(name) ? name : `a ${name}`;
+    const thing = catalog.find(kind), name = thing?.name ?? kind;
+    return /^[A-Z]/.test(name) || thing?.armor ? name : `a ${name}`;
   }
 }
