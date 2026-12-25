@@ -80,16 +80,17 @@ describe('a deep site, from the inn', () => {
       ScreenModel.build(s.campaign).clock)!.slice(1).map(Number);
     expect((h1! * 60 + m1!) - (h0! * 60 + m0!)).toBeGreaterThan(0);
     expect((h1! * 60 + m1!) - (h0! * 60 + m0!)).toBeLessThan(10);
-    // The scattered coin is gathered in one act, never tried (OR-8133); the wire across a way is looked at, or
-    // prodded from a pace off (the crossing's trap is a wire since the deep's draws were keyed by room, OR-1234).
+    // The scattered coin is gathered in one act, never tried (OR-8133); what is set across a way (which snare is each
+    // world's own draw, OR-11175) is looked at, or prodded from a pace off.
     const names = Delve.names(s);
     expect(names).toContain('Gather up the coins');
     expect(names).not.toContain('Look closely at scattered coins');
     const tried = /^(Prod|Pry at|Hold a flame to|Push and pull at|Listen at) scattered coins/;
     expect(names.filter(n => tried.test(n))).toEqual([]);
     // Called as it is seen until it is understood (CB-19's UNT-109).
-    expect(names).toContain('Prod the wire across the way with the pole');
-    expect(names.filter(n => /^(Listen at|Hold a flame to) the (trip)?wire/.test(n))).toEqual([]);
+    const snare = names.flatMap(n => /^Prod (the .+) with the pole$/.exec(n)?.[1] ?? [])[0]!;
+    expect(names).toContain(`Look closely at ${snare}`);
+    expect(names.filter(n => n === `Listen at ${snare}` || n.startsWith(`Hold a flame to ${snare}`))).toEqual([]);
   }, 90000);
   it('meets its goblins with words, at the odds the page tells, and a word that goes badly is answered', async () => {
     const { s } = await Delve.start('warrior');

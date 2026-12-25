@@ -64,10 +64,13 @@ describe('what lies in a deep site, with a brother of one\'s own name in the com
     const before = Reach.hand(s);
     await Played.leg(s, [...before.get('a torch')!][0]!);
     const after = Reach.hand(s);
-    for (const name of ['a coil of rope', 'a potion of barkskin', 'a scroll of domination']) {
+    // Which things are in the pack is the world's own draw (OR-11175).
+    const left = s.campaign.module.entities.filter(e => /^region__w8_halls_well_left\d$/.test(e.id));
+    expect(left.length).toBeGreaterThan(0);
+    for (const name of ['a coil of rope', ...left.map(e => e.name)]) {
       expect([name, after.get(name)?.length]).toEqual([name, 1]);
     }
-    expect(after.get('a potion of barkskin')![0]).toStartWith('take_out(region__w8_halls_well_left0,');
+    for (const e of left) { expect(after.get(e.name)![0]).toStartWith(`take_out(${e.id},`); }
   }, 30000);
   // The level's chest is an order chest now where it had a riddle casket (the sites commission, item 2): what it holds
   // is shown, to be taken, once it is opened, as the casket's gift was. Its three marks are pressed as the frieze has

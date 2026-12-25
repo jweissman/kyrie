@@ -20,7 +20,8 @@ describe('the map from inside a site', () => {
     GeneratedWorld.put(s, 'w9');
     const outside = ScreenModel.build(s.campaign).region!.land!.here;
     expect(outside).toBeDefined();
-    await GeneratedWorld.travel(s, 'w9_halls_gallery');
+    GeneratedWorld.put(s, 'w9_halls_gallery');
+    await Played.leg(s, 'wait');
     const screen = ScreenModel.build(s.campaign);
     expect(screen.region!.land!.here).toBe(outside);
     const site = MapView.way(screen, 'region__w9_site'), hex = MapView.way(screen, `hex:${outside}`);

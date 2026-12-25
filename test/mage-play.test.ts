@@ -55,10 +55,11 @@ describe('a mage in the king-barrow', () => {
   it('tells one who is alone that they could fall, with no one to get them up', async () => {
     const s = await Barrow.start([Barrow.mage]);
     GeneratedWorld.put(s, 'w9_barrow_back_stone');
-    const beetles = ScreenModel.build(s.campaign).people.find(p => /beetles/.test(p.name))!;
-    expect(beetles.reckoning?.text).not.toContain('someone');
-    if (beetles.reckoning?.danger === 'hard') {
-      expect(beetles.reckoning.text).toBe('You would likely beat them, but you could fall, with no one to get you up.');
+    // Whoever holds the back-stone, by the world's own draw (OR-11176).
+    const { reckoning } = ScreenModel.build(s.campaign).people.find(p => p.reckoning)!;
+    expect(reckoning!.text).not.toContain('someone');
+    if (reckoning!.danger === 'hard') {
+      expect(reckoning!.text).toBe('You would likely beat them, but you could fall, with no one to get you up.');
     }
   }, 60000);
   it('keeps a conjured light over one who has fallen, where a torch falls with them', async () => {
