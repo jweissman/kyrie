@@ -54,6 +54,16 @@ export class KnownWays {
   static graph(campaign: CampaignView, clear = false, roam = false, barred = false): Map<string, WayInfo[]> {
     return this.grouped(this.known(campaign, roam), { clear, roam, barred });
   }
+  // Every way the company knows, one barred among them, and one off into the open country, which no journey is laid
+  // over (edges): for a map of them (HexView).
+  static every(campaign: CampaignView): readonly WayInfo[] { return this.known(campaign, false); }
+  // A map of what the company knows, worded by the names it has for things, kept while nothing read of the world is
+  // written and `from` is as it was (KeptParts); whole, drawn afresh.
+  static mapped<T>({ world }: CampaignView, at: { key: string; from: string; whole: boolean },
+    read: (names: ReadonlyMap<string, Entity>) => T): T {
+    return at.whole ? read(ObservationText.presented(world))
+      : KeptParts.of(world, at.key, at.from, () => read(ObservationText.presented(world)));
+  }
   private static grouped(ways: readonly WayInfo[], flags: Flags): Map<string, WayInfo[]> {
     const graph = new Map<string, WayInfo[]>();
     for (const w of this.edges(ways, flags).values()) {

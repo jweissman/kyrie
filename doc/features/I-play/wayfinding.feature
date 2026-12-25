@@ -229,6 +229,31 @@ Feature: Wayfinding and bearings
     In: an aim wholly past the edge of the hex
     Test: is held once the map is had
 
+  Scenario: has the town whole and what is known from it, and nothing the company has not heard of
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: has the town whole and what is known from it, and nothing the company has not heard of
+
+  Scenario: keeps each place where it stood as more is found, and draws a deep by its site
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: keeps each place where it stood as more is found, and draws a deep by its site
+
+  Scenario: marks where the aim followed goes
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: marks where the aim followed goes
+
+  Scenario: has the side walked out to on the rim, on the side it lies
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: has the side walked out to on the rim, on the side it lies
+
+  Scenario: is in the party's aside, said in a line for a client that prints, and leaves the page's rows as they were
+    Spec: test/small/hex-view.test.ts
+    In: the hex the company is in
+    Test: is in the party's aside, said in a line for a client that prints, and leaves the page's rows as they were
+
   @OR-7961 @P1 @direction
   Scenario: Internal spaces modelled by their topology
     Wanted: The internal spaces of a site (a dungeon, a house, a hex's sites) modelled by clear connections the game
@@ -366,7 +391,10 @@ Feature: Wayfinding and bearings
     Wanted: The scene, the hex with its places, the hexes about and the region with its kingdoms are one map, each a scroll in
       or out from the next; the ways are the same acts on the map and in the menu, and going is drawn on it as on the world
       map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-23-playtest-you-and-aside.md, DR-382)
-    Status: open (28 Dec): the middle map (DR-380) is its next piece.
+    Status: open (28 Dec): the middle map (DR-380) is its next piece. 25 Dec: the hex as the company knows it is an engine
+      view (HexView, Screen.hex) that the party's aside holds for every client, read only: its places, the ways between
+      them, where the company is and where the aim goes. To come: the page draws it (OR-11253), and it is one map with
+      the scene and the world map, going drawn on it
     When: M23-gamma, Game
 
   @OR-11134 @P2 @requirement

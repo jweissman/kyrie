@@ -1,0 +1,117 @@
+import { EntityIndex, Spatial, type Entity, type Module } from 'kyr-lang';
+import type { CampaignView } from '../campaign-view';
+import { HexBoundary } from '../hex-boundary';
+import { RegionIds } from '../region-ids';
+import { HexBounds } from '../topology/hex-bounds';
+import { HexLayout, type Point } from '../topology/hex-layout';
+import { ModuleGraph } from '../topology/module-graph';
+import type { GraphWay, PlaceGraph } from '../topology/place-graph';
+import { AimLeading } from './aim-lead';
+import { KnownWays } from './known-ways';
+import { LandModel } from './land-model';
+import type { HexDrawn, HexPlace, HexWay } from './screen-types';
+import { Undertakings } from './undertakings';
+import { VisitedPlaces } from './visited-places';
+
+// A hex as its module has it, all of it, known or not: each room by the place it is drawn as (of), where each such
+// place stands (at), the ways between two of them, and the places that go down under the ground.
+interface Laid { of: Map<string, string>; at: Map<string, Point>; ways: Map<string, GraphWay>; deep: Set<string> }
+
+// The hex the company is in, as the company knows it (OR-10939, OR-9205; DR-313, DR-380, DR-409): the module's own
+// places and ways (src/topology), and of them those the company has been to or knows a way to; never one it has not
+// heard of, nor how many are left. Where each stands is worked out from the whole hex once, so that nothing moves as
+// more is found. Read only: it offers no act, and changes no row of the page. None where the company stands on no
+// drawn land.
+export class HexView {
+  // Kept from one world to the next while nothing it read is written, and the company stands where it did, has been
+  // where it had and follows the aim it did (KeptParts); whole, read afresh (the view's oracle: ScreenViews).
+  static of(campaign: CampaignView, here: string, whole = false): HexDrawn | undefined {
+    const actor = campaign.playerActor;
+    if (!actor) { return undefined; }
+    const from = `${here}|${VisitedPlaces.of(campaign, actor).size}|${Undertakings.followed(campaign)?.id ?? ''}`;
+    return KnownWays.mapped(campaign, { key: `hex:${actor}`, from, whole }, names => this.read(campaign, here, names));
+  }
+  private static read(campaign: CampaignView, here: string, names: ReadonlyMap<string, Entity>): HexDrawn | undefined {
+    const m = campaign.module, actor = campaign.playerActor, stands = this.standing(m, here);
+    const hex = stands && HexBoundary.hex(m, stands), laid = hex ? this.laid(m, hex) : undefined;
+    if (!actor || !hex || !laid) { return undefined; }
+    const been = new Set([...VisitedPlaces.of(campaign, actor)].flatMap(p => laid.of.get(p) ?? []));
+    const ways = this.ways(campaign, laid), mine = laid.of.get(stands), aim = this.aim(campaign, here, laid);
+    const known = new Set([...been, ...ways.flatMap(w => [w.from, w.to]), ...mine ? [mine] : []]);
+    return { id: hex, name: this.named(m, laid, names), ways,
+      places: [...known].filter(id => laid.at.has(id)).sort().map(id => {
+        const [x, y] = laid.at.get(id)!;
+        return { id, name: names.get(id)?.name ?? id, kind: this.kind(m, laid, id), x, y,
+          ...id === mine ? { here: true as const } : {}, ...been.has(id) ? { been: true as const } : {},
+          ...id === aim ? { aim: true as const } : {} };
+      }) };
+  }
+  // Where the company stands on the open land: its own place, or, gone into an adventure by its way in within the hex,
+  // that way in.
+  private static standing(m: Module, here: string): string | undefined {
+    if (HexBoundary.hex(m, here)) { return here; }
+    const way = RegionIds.wayTo(here);
+    return way && EntityIndex.of(m.entities).byId.has(way) ? way : undefined;
+  }
+  // The place drawn that the aim's next step lies in, as far as the company knows where it lies.
+  private static aim(campaign: CampaignView, here: string, laid: Laid): string | undefined {
+    const lead = AimLeading.of(campaign, KnownWays.stand(campaign, here));
+    return lead && AimLeading.lying(campaign, lead).map(p => laid.of.get(p)).find(p => p !== undefined);
+  }
+  // What the hex is called: its open country, by its name ("the country about Thornhaven").
+  private static named(m: Module, laid: Laid, names: ReadonlyMap<string, Entity>): string {
+    const all = [...laid.at.keys()], byId = EntityIndex.of(m.entities).byId;
+    const of = all.find(id => LandModel.tract.test(id)) ?? all.find(id => byId.get(id)?.space?.kind === 'settlement');
+    return of ? names.get(of)?.name ?? of : '';
+  }
+  private static kind(m: Module, laid: Laid, id: string): HexPlace['kind'] {
+    const kind = EntityIndex.of(m.entities).byId.get(id)?.space?.kind;
+    return kind === 'settlement' ? 'town' : HexBounds.of(m).some(s => s.edge === id) ? 'edge'
+      : RegionIds.wayIn(id) ? 'way' : laid.deep.has(id) ? 'deep' : kind === 'site' ? 'site' : 'open';
+  }
+  // The ways it knows between two of the places drawn, the quickest of any two alike, one open before one barred: a
+  // town's streets and a site's rooms are the town's and the site's own.
+  private static ways(campaign: CampaignView, laid: Laid): HexWay[] {
+    const out = new Map<string, HexWay>();
+    for (const w of KnownWays.every(campaign)) {
+      const from = laid.of.get(w.from), to = laid.of.get(w.to), way = laid.ways.get(w.passage);
+      if (!from || !to || from === to || !way) { continue; }
+      const barred = w.status === 'blocked', key = [from, to].sort().join(' '), was = out.get(key);
+      const quicker = !was || way.minutes < was.minutes;
+      if (was && (!!was.barred === barred ? !quicker : barred)) { continue; }
+      out.set(key, { id: w.passage, from, to, kind: way.kind, minutes: way.minutes,
+        ...barred ? { barred: true } : {} });
+    }
+    return [...out.values()].sort((a, b) => a.id < b.id ? -1 : 1);
+  }
+  // The whole hex of a module, laid out once for it, and again once the module holds more (an adventure joined).
+  private static laid(m: Module, hex: string): Laid | undefined {
+    return HexBoundary.kept(m, `laid:${hex}`, () => this.lay(m, hex));
+  }
+  private static lay(m: Module, hex: string): Laid | undefined {
+    const byId = EntityIndex.of(m.entities).byId, all = ModuleGraph.of(m, ''), of = new Map<string, string>();
+    const deep = new Set<string>();
+    for (const p of all.places.filter(x => HexBoundary.hex(m, x.id) === hex)) {
+      const as = this.as(byId, p.id);
+      of.set(p.id, as);
+      if (p.depth > 0 && as !== p.id) { deep.add(as); }
+    }
+    const places = [...new Set(of.values())].sort();
+    const entry = places.find(p => byId.get(p)?.space?.kind === 'settlement') ?? places.find(p => LandModel.tract.test(p));
+    if (!entry) { return undefined; }
+    const ways = all.ways.flatMap(w => {
+      const a = of.get(w.a), b = of.get(w.b);
+      return a && b && a !== b ? [{ ...w, a, b }] : [];
+    });
+    const graph: PlaceGraph = { entry, places: places.map(id => ({ id, depth: 0 })), ways };
+    const sides = new Map(HexBounds.of(m).flatMap(s => s.walk.map(l => [l.to, s.turn] as const)));
+    return { of, at: HexLayout.lay(graph, new Map([...sides].filter(([id]) => of.has(id)))), deep,
+      ways: new Map(ways.map(w => [w.id, w])) };
+  }
+  // The place a room is drawn as: an open place of a site, itself; any other of a site's, the site; a town's, the town.
+  private static as(byId: Map<string, Entity>, id: string): string {
+    const line = Spatial.ancestry(byId, id), site = line.find(e => e.space!.kind === 'site');
+    if (site) { return line[0]!.space!.shelter === 'outdoors' ? id : site.id; }
+    return line.find(e => e.space!.kind === 'settlement')?.id ?? id;
+  }
+}

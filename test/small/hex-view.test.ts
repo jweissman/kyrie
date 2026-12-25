@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { Played } from '../support/played';
+import { ScreenViews } from '../../src/presentation/screen-views';
+import { PartyAside } from '../../src/creation/party-aside';
+import { DoableJourneys } from '../../src/presentation/doable-journeys';
+import type { HexDrawn } from '../../src/presentation/screen-types';
+
+// The hex the company is in, as it knows it (OR-10939's and OR-9205's first form; DR-313, DR-380, DR-409): an engine
+// view every client has in the party's aside, read from the module's own places and ways. Only what is known is on it,
+// each place always at the same spot, and nothing on it changes a row of the page. Hythe in the fen about it: a town of
+// two rooms, a barrow with an open mouth and a chamber under it, an old weir nobody has spoken of, and a day's walk
+// east to the bounds; the near fen, over the edge.
+const fen = `
+  Place region "the Reedlands" is region.
+  Place t0 "the near fen" is wilderness within region at 0, 0.
+  Place t1 "the fen about Hythe" is wilderness within region at 1, 0.
+  Place hythe "Hythe" is settlement within region at 1, 0.
+  Place green "the green" is room within hythe at 0, 0 outdoors.
+  Place inn "the inn" is room within hythe at 1, 0.
+  Place barrow "Lacrimerecs" is site within region at 1, 0.
+  Place mouth "the mound's mouth" is room within barrow at 0, 0 outdoors.
+  Place chamber "the chamber" is room within barrow at 0, 1 underground 1 down.
+  Place weir "the old weir" is site within region at 1, 0.
+  Place sluice "the broken sluice" is room within weir at 0, 0 outdoors.
+  Place bounds "the bounds of Hythe" is site within region at 1, 0.
+  Place half "the empty hayfold" is room within bounds at 30, 20 outdoors.
+  Place edge "the east bounds of Hythe" is room within bounds at 40, 20 outdoors.
+  Passage inn_door "the inn door" is door between green and inn.
+  Passage green_out "the town's end" is path between green and t1.
+  Passage t1_t0 "the fen" is path between t1 and t0 taking 60 minutes.
+  Passage t1_mouth "the mound path" is path between t1 and mouth taking 40 minutes.
+  Passage mouth_down "the low stair" is stair between mouth and chamber.
+  Passage mouth_weir "the overgrown path" is path between mouth and sluice taking 20 minutes hidden until weir_known.
+  Entity weir_known: fact "an old weir past the mound".
+  Passage walk_out "the walk east" is path between t1 and half taking 10 hours.
+  Passage walk_on "the walk on east" is path between half and edge taking 10 hours.
+  Initially Assert edgeward(walk_out, edge). Initially Assert edgeward(walk_on, edge).
+  Company party "You" of 1 at green.
+  Relation looked(entity). Objective mound when not looked(chamber) toward chamber "Look under the long mound.".
+  Goal false.`;
+const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, hythe: 1 } };
+const start = () => Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
+const laid = (t: Tiny) => ScreenViews.paged(t.campaign, t.screen);
+const hex = (t: Tiny): HexDrawn => laid(t).hex!;
+const go = (t: Tiny, way: string, to: string) => t.perform(`go(t__${way},t__${to})`);
+const ids = (h: HexDrawn) => h.places.map(p => p.id.replace('t__', '')).sort();
+const place = (h: HexDrawn, id: string) => h.places.find(p => p.id === `t__${id}`)!;
+describe('the hex the company is in', () => {
+  it('has the town whole and what is known from it, and nothing the company has not heard of', async () => {
+    const t = await start();
+    expect(ids(hex(t))).toEqual(['hythe', 't1']);
+    expect(place(hex(t), 'hythe')).toMatchObject({ kind: 'town', name: 'Hythe', here: true, been: true, x: 0.5, y: 0.5 });
+    await go(t, 'green_out', 't1');
+    const h = hex(t);
+    // Never the weir, whose path is unfound, nor the next hex over, which is the world map's.
+    expect(ids(h)).toEqual(['half', 'hythe', 'mouth', 't1']);
+    expect(place(h, 't1')).toMatchObject({ kind: 'open', here: true });
+    expect(h.name).toBe('the fen about Hythe');
+    expect(h.ways.find(w => w.id === 't__t1_mouth')).toEqual({ id: 't__t1_mouth', from: 't__t1', to: 't__mouth',
+      kind: 'path', minutes: 40 });
+  });
+  it('keeps each place where it stood as more is found, and draws a deep by its site', async () => {
+    const t = await start();
+    await go(t, 'green_out', 't1');
+    const before = hex(t);
+    await go(t, 't1_mouth', 'mouth');
+    await go(t, 'mouth_down', 'chamber');
+    const after = hex(t);
+    expect(ids(after)).toEqual(['barrow', 'half', 'hythe', 'mouth', 't1']);
+    expect(place(after, 'barrow')).toMatchObject({ kind: 'deep', here: true });
+    for (const p of before.places) {
+      const { x, y } = after.places.find(q => q.id === p.id)!;
+      expect([p.id, x, y]).toEqual([p.id, p.x, p.y]);
+    }
+  });
+  it('marks where the aim followed goes', async () => {
+    const t = await start();
+    await go(t, 'green_out', 't1');
+    expect(hex(t).places.some(p => p.aim)).toBe(false);
+    await Played.leg(t.session, 'follow:t__mound');
+    await go(t, 't1_mouth', 'mouth');
+    expect(hex(t).places.filter(p => p.aim).map(p => p.id)).toEqual(['t__barrow']);
+  });
+  it('has the side walked out to on the rim, on the side it lies', async () => {
+    const t = await start();
+    await go(t, 'green_out', 't1');
+    const half = place(hex(t), 'half');
+    expect(half.x).toBeGreaterThan(0.7);
+    expect(half.y).toBeCloseTo(0.5, 2);
+  });
+  it('is in the party\'s aside, said in a line for a client that prints, and leaves the page\'s rows as they were', async () => {
+    const t = await start(), was = t.screen;
+    await go(t, 'green_out', 't1');
+    const now = t.screen, seen = laid(t), shown = PartyAside.of({ screen: seen, leaf: {} });
+    expect(shown.hex).toBe(seen.hex);
+    expect(PartyAside.lines(shown).at(-1)).toMatch(/^Known hereabouts: Hythe; the fen about Hythe \(you are here\); /);
+    expect({ ...seen, hex: undefined, chart: undefined }).toEqual({ ...now, hex: undefined, chart: undefined });
+    expect(was.exits.some(e => DoableJourneys.beyond(was, { command: e.acts[0]?.command }))).toBe(false);
+  });
+});

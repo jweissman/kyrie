@@ -3,6 +3,7 @@ import { OpeningPages, type EnginePage, type OptionsAt, type PageRow } from '../
 import { PartyAside } from '../creation/party-aside';
 import type { Framed } from '../frame/rail-marks';
 import { Oracle, type OracleAct } from '../presentation/oracle';
+import { ScreenViews } from '../presentation/screen-views';
 import { BuildStamp } from '../session/build-stamp';
 import { ScreenModel } from '../ui/screen-model';
 import type { PlaySession } from '../session/play-session';
@@ -47,7 +48,9 @@ export class TerminalGame {
   }
   // The aside as it stands now: its lines, then its rows.
   static aside(session: PlaySession, frame?: Framed): Asked {
-    const shown = PartyAside.of(frame ?? { screen: ScreenModel.build(session.campaign), leaf: {} });
+    const c = session.campaign, now = frame ?? { screen: ScreenModel.build(c), leaf: {} };
+    // The hex laid on it, as the page's host lays it (ScreenViews.paged).
+    const shown = PartyAside.of({ ...now, screen: ScreenViews.drawn(c, now.screen, ['hex']) });
     return { ask: shown.name, report: PartyAside.lines(shown), rows: shown.foot };
   }
   static ball(session: PlaySession, last?: OracleAct): EnginePage {

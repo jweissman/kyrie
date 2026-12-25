@@ -29,6 +29,12 @@ export class RegionIds {
     const id = this.door(from);
     return id && to.startsWith(`${id}__`) ? id : undefined;
   }
+  // The way in within the hex of the adventure a place of the world is in (by its installation),
+  // whether the country has one or not; none for a place of the country's own.
+  static wayTo(place: string): string | undefined {
+    const id = /^p(\w+?)__/.exec(place)?.[1];
+    return id && `${this.region}__${this.way(id)}`;
+  }
   // The adventure an aim of the town's leads to, by its installation: whoever knows of it to be asked (…_asking), then
   // the way into it to be gone to (…_aim), as RegionGates.leads writes them. None for any other aim.
   static leadTo(aim: string): string | undefined {

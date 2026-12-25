@@ -1,5 +1,5 @@
 import type { Choice } from '../presentation/choice-list';
-import type { CombatScreen, MemberRow, Screen } from '../presentation/screen-types';
+import type { CombatScreen, HexDrawn, MemberRow, Screen } from '../presentation/screen-types';
 import type { LikenessFrame } from '../presentation/likeness-frame';
 import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
@@ -11,11 +11,12 @@ import { OpeningPages, type PageRow } from './opening-pages';
 // The party's aside (DR-382; the owner, 28 December: "it should reflect HUD-style information about your party, it
 // could bear the book link … it doesn't change or pause the game"): one page of the engine's that every client draws
 // beside play and none leaves play for. Who is in the company and how each of them is, the first of them large; the
-// light, the food and the coin; the hour; the aim followed; and at its foot the game's own few rows
-// (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be _any_
-// in the aside"): each face opens the page of whom it shows, and the aim the page the aims are kept on. Made afresh of
-// each frame, so that it follows play; in a fight, from the fight's own standing of each, and only read. A fight that
-// is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
+// light, the food and the coin; the hour; the aim followed; the hex they are in, as they know it (HexView: an
+// instrument to look at, no lens: nothing on it changes a row of the page, DR-409); and at its foot the game's own few
+// rows (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be
+// _any_ in the aside"): each face opens the page of whom it shows, and the aim the page the aims are kept on. Made
+// afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each, and only read. A
+// fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
 export interface AsideMember {
   id: string; name: string; line: string; likeness?: LikenessFrame;
   hp: number; maxHp: number;
@@ -35,7 +36,7 @@ export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value
 export interface AsideAim { label: string; text: string; opens?: Choice }
 export interface AsideShown {
   id: 'aside'; name: string; when?: { hour: string; day: string };
-  members: AsideMember[]; facts: AsideFact[]; aim?: AsideAim; foot: PageRow[];
+  members: AsideMember[]; facts: AsideFact[]; aim?: AsideAim; hex?: HexDrawn; foot: PageRow[];
 }
 // What the aside is made of: a frame of play, and its fight where there is one.
 export type Asided = Framed & { combat?: CombatScreen; ending?: unknown };
@@ -50,7 +51,7 @@ export class PartyAside {
     const shut = !!fight || (!frame.combat && (!!frame.ending || !screen.running)), aim = this.aim(screen, shut);
     return { id: 'aside', name: this.named, when: this.when(screen),
       members: screen.party.map(m => this.member(m, shut, fight)), facts: this.facts(screen),
-      ...aim ? { aim } : {}, foot };
+      ...aim ? { aim } : {}, ...screen.hex ? { hex: screen.hex } : {}, foot };
   }
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {
     const aim = AimSaid.roomy(screen), who = screen.party[0], notes = Surfaces.has(screen, 'the_journal');
@@ -97,6 +98,16 @@ export class PartyAside {
       ...a.members.map(m => `${m.name}, ${m.line}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
         + `${m.down ? `. ${m.down}` : ''}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
-      ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : []];
+      ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex ? this.known(a.hex) : []];
   }
+  // The hex in a line: the places known in it, the nearest the middle first, and of each whether the company is there
+  // and whether the aim goes there.
+  private static known(hex: HexDrawn): string[] {
+    const said = hex.places.toSorted((a, b) => this.out(a) - this.out(b)).map(p => {
+      const marks = [...p.here ? ['you are here'] : [], ...p.aim ? ['your aim'] : []];
+      return `${p.name}${marks.length ? ` (${marks.join(', ')})` : ''}`;
+    });
+    return said.length ? [`Known hereabouts: ${said.join('; ')}`] : [];
+  }
+  private static out(p: HexDrawn['places'][number]): number { return Math.hypot(p.x - 0.5, p.y - 0.5); }
 }

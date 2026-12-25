@@ -147,6 +147,18 @@ export interface ExitRow {
   // in rations; begins: the walk is set out on from here; side: the side's name.
   walk?: { days: number; rations: number; begins: boolean; side: string };
 }
+// A place of the hex as its map draws it (HexView): a town whole; an open place by itself; a site, whole; one that goes
+// down under the ground; an adventure's way in; a side of the hex walked out to. x, y: where, on a square of side one.
+export interface HexPlace {
+  id: string; name: string; kind: 'town' | 'open' | 'site' | 'deep' | 'way' | 'edge'; x: number; y: number;
+  // Where the company is; been there; where the aim followed goes next.
+  here?: true; been?: true; aim?: true;
+}
+// A way between two of them, by its passage: its kind (a path, a road, a stair) and how long it takes; barred: known,
+// and not open to the company now.
+export interface HexWay { id: string; from: string; to: string; kind: string; minutes: number; barred?: true }
+// The hex the company is in, as it knows it: only places it has been to or knows a way to, and the ways it knows.
+export interface HexDrawn { id: string; name: string; places: HexPlace[]; ways: HexWay[] }
 export interface TargetRow {
   id: string; kind: 'person' | 'creature' | 'animal' | 'thing' | 'feature'; name: string; note?: string; activity?: string;
   // What a thing is known to be for, where it is seen (see ItemKnown): "a polearm, for fighting".
@@ -304,6 +316,8 @@ export interface Screen {
   // chart: the rooms' plan, laid only where a client draws it (ScreenViews.drawn: the page's host), never by
   // ScreenModel.build; region: the country's chart, every turn's.
   chart?: Chart; region?: RegionChart; plan?: Plan;
+  // hex: the hex the company is in, as it knows it, laid as chart is (ScreenViews, HexView); none on no drawn land.
+  hex?: HexDrawn;
   // What the company means to do, in words, the aim followed first; and each by its id: the one followed (see
   // Undertakings), whether the player chose it, and the company's own errand.
   objectives: string[];
