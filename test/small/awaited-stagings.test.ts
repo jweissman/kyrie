@@ -7,6 +7,10 @@ import { PlaySession } from '../../src/session/play-session';
 import { Journey } from '../../src/session/journey';
 import { EventDelta } from '../../src/record/event-delta';
 import { Processes } from '../../src/process';
+import type { Operator, World } from 'kyr-lang';
+import { CampaignGrounding } from '../../src/campaign/campaign-grounding';
+import { KeptGroundings } from '../../src/campaign/kept-groundings';
+import { Twins } from '../support/twins';
 
 // A story staged that something must happen for (Stage … at … when …; OR-10481): nothing of it is in the world until
 // the command that brings it in, whose result says so, and from then it is a story like any other: its undertaking
@@ -45,10 +49,14 @@ class Well {
   Person nan "Nan Pell" at yard { Role "a farmer". Ancestry human. Peaceable. Pronouns she. }
   Relation run(group).
   Action pump "Let the well run dry" at yard { Requires not run(actor). On success { Assert run(actor). } Result "It gives out.". }
+  Relation torn(entity). Entity rope: entity "the rope".
+  Action mend(actor: group) "Mend the rope" { Requires able(actor) and torn(rope).
+    On success { Retract torn(rope). } Result "It holds.". }
   Stage dry "the bucket down the well" of well at green${when} { keeper bound to nan. }
 }`, { horizon: [], base: this.source });
   }
 }
+type Take = (world: World, schema: Operator, actor: string | undefined, ground: () => Operator[]) => object;
 // What the last command brought in; and what of the well the page shows.
 const brought = (t: Tiny) => EventDelta.of(t.campaign.history.at(-1)!).installed;
 const seen = (t: Tiny) => JSON.stringify(t.screen).includes(Well.told);
@@ -64,6 +72,21 @@ describe('a story staged until something happens', () => {
     expect([brought(t), waiting(t.session)]).toEqual([[Well.id], []]);
     await t.play('To the well-green');
     expect([brought(t), seen(t), t.journey.offers('Bring up the bucket')]).toEqual([undefined, true, true]);
+  });
+  // What the world offers is kept from the module it was joined to (OR-11167): the story's own acts are asked, and
+  // those that read what it wrote; an act of the farm's that waits on something else is not asked over again.
+  it('has asked again no act that nothing it wrote has touched, and offers what is offered afresh', async () => {
+    const t = await Well.start(), c = t.campaign, before = c.module, asked: string[] = [];
+    const kept = KeptGroundings.prototype as unknown as { take: Take }, take = kept.take;
+    c.offered();
+    kept.take = function (world, schema, actor, ground) {
+      return take.call(this, world, schema, actor, () => { asked.push(schema.id); return ground(); });
+    };
+    try { await t.play('Let the well run dry'); c.offered(); } finally { kept.take = take; }
+    expect([brought(t), c.module === before]).toEqual([[Well.id], false]);
+    expect(asked).toContain('t__pump');
+    expect(asked).not.toContain('t__mend');
+    expect(c.offered().map(a => a.id)).toEqual(await Twins.afresh(() => CampaignGrounding.cold(c).map(a => a.id)));
   });
   it('is seen by the command that brings it in, where the company stands by it', async () => {
     const t = await Well.start(' when been(party, green)');

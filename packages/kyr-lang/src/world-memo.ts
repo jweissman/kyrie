@@ -3,9 +3,10 @@ import { WorldReads, type Picks } from './world-reads';
 import { ObservationText } from './observation-text';
 import type { Asked } from './asked-entities';
 import { KeptReading, type Kept } from './kept-reading';
+import { ModuleLine, type LineMark } from './module-line';
 
 type Read<T> = { value: T; reads?: string[]; picks?: Picks; asked?: Asked };
-type Carried<T> = { module: World['module']; kept: Kept<T>; asked?: Asked };
+type Carried<T> = { mark: LineMark; kept: Kept<T>; asked?: Asked };
 // A reading done once for a world and a key, and what it read noted again wherever it is used again inside a
 // reading under way (see WorldReads): a view kept from one world to the next (KeptParts, KeptGroundings) that asks of
 // it a second time in the same world must still read what the first asking read, or a later world that writes one
@@ -16,7 +17,8 @@ type Carried<T> = { module: World['module']; kept: Kept<T>; asked?: Asked };
 // of the same module, while nothing it read has been written there, or nothing of what it picked (KeptReading), as a
 // part of the page is (KeptParts): what the company reaches, which nine ways with things propose from, had been
 // worked out afresh for every world, the company's place unchanged (perf2, 29 November). Only the last `lately` keys
-// asked are carried.
+// asked are carried, each knowing its module by its mark (ModuleLine): one not asked again since a story came in had
+// held the whole module before it (OR-11167).
 export class WorldMemo<T> {
   private readonly kept = new WeakMap<World, Map<string, Read<T>>>();
   private readonly carried = new Map<string, Carried<T>>();
@@ -47,7 +49,7 @@ export class WorldMemo<T> {
   private carry(world: World, key: string, read: () => T): Read<T> {
     const was = this.carried.get(key);
     this.carried.delete(key);
-    if (was && was.module === world.module && KeptReading.holds(world, was.kept)
+    if (was && was.mark === ModuleLine.mark(world.module) && KeptReading.holds(world, was.kept)
       && ObservationText.held(world, was.asked)) {
       this.carried.set(key, was);
       return WorldMemo.given(was.kept, was.asked);
@@ -55,7 +57,7 @@ export class WorldMemo<T> {
     const now = KeptReading.read(world, () => ObservationText.lent(world, read)), { value, asked } = now.value;
     if (!now.kept) { return { value, ...asked ? { asked } : {} }; }
     const kept = { ...now.kept, value };
-    this.carried.set(key, { module: world.module, kept, ...asked ? { asked } : {} });
+    this.carried.set(key, { mark: ModuleLine.mark(world.module), kept, ...asked ? { asked } : {} });
     if (this.carried.size > WorldMemo.lately) { this.carried.delete(this.carried.keys().next().value!); }
     return WorldMemo.given(kept, asked);
   }

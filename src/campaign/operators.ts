@@ -42,6 +42,7 @@ export class Operators {
     // Its labels and schemas, carried from those before where the module was joined from theirs.
     this.tables = OperatorTables.of(module, from?.tables);
     if (from?.asked) { this.asked = from.asked; }
+    this.groundings = new KeptGroundings(from?.groundings);
     ({ labels: this.labels, schemas: this.schemas } = this.tables);
     this.relations = new Set(module.relations.map(r => r.name));
     this.queries = new Set(module.queries.map(q => q.name));
@@ -138,7 +139,7 @@ export class Operators {
     return this.groundings.all(world, actor, schemas, { ground, closed, ...only ? { only } : {} });
   }
   // What one schema grounds to (kept from world to world: see KeptGroundings).
-  private readonly groundings = new KeptGroundings();
+  private readonly groundings: KeptGroundings;
   private grounding(world: World, actor: string | undefined, schema: Operator): Operator[] {
     return this.schemaOps(world, schema, actor);
   }
@@ -274,6 +275,7 @@ export class Operators {
     for (const p of parameters) {
       if (!rows.length) { return []; }
       if (rows[0]![p.name] !== undefined) { continue; }
+      KeptGroundings.among = true;
       const pool = p.type === 'entity' ? this.module.entities : this.entities.typed(p.type);
       rows = rows.flatMap(row => pool
         .filter(e => this.fits(schema, p.name, e.id)).map(e => ({ ...row, [p.name]: e.id })));

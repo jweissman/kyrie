@@ -1,7 +1,8 @@
-import { KeyedReads, LineReads, type Module, type Operator, type World, KeptReading, type Kept,
-  WorldReads } from 'kyr-lang';
+import { KeyedReads, LineReads, type Module, type Operator, type World, KeptReading, type Kept, type LineMark,
+  ModuleLine, WorldReads } from 'kyr-lang';
 
-type Grounding = Kept<Operator[]> & { module: Module };
+// mark: the module it was grounded in, by where that stands in its line (ModuleLine). among: see KeptGroundings.among.
+type Grounding = Kept<Operator[]> & { mark: LineMark; among: boolean };
 // Every schema an actor may ground, as last grounded together: the world line they were asked in (World.stamped),
 // the schemas each filed by the keys its grounding read (LineReads: the one vocabulary of keyed reads the world's rules
 // are woken by too) or, filed on nothing, asked every time (shut, or read everything), and the grounding each was given
@@ -33,6 +34,21 @@ interface Actor { kept: Map<string, Grounding[]>; line?: Line }
 export class KeptGroundings {
   private readonly by = new Map<string, Actor>();
   private static readonly none: Operator[] = [];
+  // Said by whoever grounds a schema, as it does: it tried every person, place or thing of a type for one the schema
+  // leaves open, so that one more in the world may be another answer.
+  static among = false;
+  // from: those of the module this one was joined from (ModuleLine; an installation's join, which only appends). What
+  // a schema grounded to there it grounds to here until something it read is written: a story come in on the way brings
+  // acts of its own, and changes no fact without writing it. All two thousand had been asked again for each that came
+  // in, most of them acts of people and places far from the company (OR-11167). One that tried all of a type is asked
+  // again: the join may have brought another.
+  constructor(from?: KeptGroundings) {
+    for (const [actor, was] of from?.by ?? []) {
+      const kept = new Map([...was.kept].map(([id, slots]) => [id, slots.filter(g => !g.among)] as const)
+        .filter(([, slots]) => slots.length));
+      this.by.set(actor, { kept });
+    }
+  }
   // How many actors' groundings are kept at once: the player's, and a few townsfolk planning in turn.
   private static readonly actors = 16;
   // How many worlds' groundings of one schema are kept: the world played in, and one the company only supposes (a
@@ -56,11 +72,12 @@ export class KeptGroundings {
       KeptGroundings.oracle?.(world, { actor, schema, kept: held.value, ground, why: 'its reading holds' });
       return { value: held.value, kept: held };
     }
-    const read = KeptReading.read(world, ground);
+    KeptGroundings.among = false;
+    const read = KeptReading.read(world, ground), among = KeptGroundings.among;
     // The same operators as were kept are given as the same list, so that what is kept by it holds (see all).
     const value = slots.find(was => KeptGroundings.alike(was.value, read.value))?.value ?? read.value;
     if (!read.kept) { return { value }; }
-    const made = { ...read.kept, value, module: world.module };
+    const made = { ...read.kept, value, mark: ModuleLine.mark(world.module), among };
     slots.unshift(made);
     if (slots.length > KeptGroundings.slots) { slots.length = KeptGroundings.slots; }
     kept.set(schema.id, slots);
@@ -75,18 +92,22 @@ export class KeptGroundings {
   private held(world: World, slots: Grounding[]): Grounding | undefined {
     for (let i = 0; i < slots.length; i++) {
       const was = slots[i]!;
-      if (was.module !== world.module || !world.agrees(was.reads, was.stamped)) { continue; }
+      if (!KeptGroundings.stands(was, world) || !world.agrees(was.reads, was.stamped)) { continue; }
       if (i) { slots.splice(i, 1); slots.unshift(was); }
       WorldReads.note(was.reads, was.picks);
       return was;
     }
     for (let i = 0; i < slots.length; i++) {
       const was = slots[i]!;
-      if (was.module !== world.module || !KeptReading.holds(world, was)) { continue; }
+      if (!KeptGroundings.stands(was, world) || !KeptReading.holds(world, was)) { continue; }
       if (i) { slots.splice(i, 1); slots.unshift(was); }
       return was;
     }
     return undefined;
+  }
+  // Whether one was grounded in this world's module; or in one it was joined from, and not among all of a type there.
+  private static stands(was: Grounding, { module }: World): boolean {
+    return was.mark === ModuleLine.mark(module) || (!was.among && ModuleLine.descends(module, was.mark));
   }
   // What the schemas ground to together, in their order: each as `of` has it. A schema the caller finds shut in this
   // world (closed: no one it needs is with the actor, see PresenceGate) grounds to nothing without a reading of its

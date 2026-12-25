@@ -362,6 +362,20 @@ Feature: Incremental computation
     Status: open (29 Nov)
     When: M22-beta, Instruments
 
+  @OR-11167 @P2 @requirement
+  Scenario: A story come in on the way has no act of the world's asked again that it has not touched
+    Spec: test/small/awaited-stagings.test.ts
+    In: a story staged until something happens
+    Test: has asked again no act that nothing it wrote has touched, and offers what is offered afresh
+    Wanted: A module joined on the way (a story staged until something happens, a placement taken up) has only its own
+      acts grounded, and those that read what it wrote | the lead, 25 December, of the reads census's rise with the
+      favours (OR-11135)
+    Status: closed (25 Dec, favours-1224): what a schema grounded to is carried to a module joined from its own
+      (KeptGroundings; ModuleLine), held there by what it read, as a rule held idle is; one that tried every entity of a
+      type is asked again, since the join may have brought another. The golden walk's groundings asked again 2,741 ->
+      2,443, held to the cold computation by the oracles of test/groundings-incremental and test/projection-equals-full
+    When: M22-beta, Instruments
+
   @OR-2791 @P2 @requirement
   Scenario: A schema's groundings asked again for a supposed world kept for two worlds only
     Wanted: A schema's groundings asked again for a supposed world kept for two worlds only (KeptGroundings.slots):
