@@ -102,7 +102,10 @@ export class ZxScreen {
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
     const text = <ZxScreen.Words parts={parts} grid={grid} />;
-    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light, pressed, ...taken ? { taken } : {},
+    // The hand come to another row: what was said of the last one goes with it.
+    const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
+    const menu = <ZxScreen.Menu parts={parts} grid={grid} shown={shown} at={{ lit, armed, light: attend, pressed,
+      read: (row, n) => ZxKeys.read(row, n, { light, arm, say }), ...taken ? { taken } : {},
       said: late ? CommitHold.said : said ?? considered ?? '' }} />;
     // The fighter the lit row is aimed at, as its row says it: lit among the foes.
     const aimed = lit >= 0 ? shown.rows[lit]?.aims : undefined;
@@ -196,15 +199,15 @@ export class ZxScreen {
   // next screen; OR-7182): the line of what is under way set over the rows had moved them down a line under the still
   // pointer, and the row above the one pressed had taken the light.
   private static Menu({ parts, grid, shown, at }: { parts: ZxParts; grid: ZxGrid; shown: { rows: ZxRow[]; pages: number };
-    at: { lit: number; armed?: string; said: string; light: (n: number) => void; taken?: { id: string; n: number };
-      pressed?: string } }) {
+    at: { lit: number; armed?: string; said: string; light: (n: number) => void; read: (row: ZxRow, n: number) => void;
+      taken?: { id: string; n: number }; pressed?: string } }) {
     return <>
       <ol className="zx-rows" {...PageFrame.slot('menu')} aria-label="What you can do"
         // Fractional cells round down at 4/3 scale. Leave half a CSS pixel each side for the last glyph.
         style={{ marginInline: grid.phone ? `calc(-${ZxGrids.outset(grid)}ch - 0.5px)` : 0 }}>
         {shown.rows.map((row, i) => <li key={row.id}><ZxRows.Row row={row} n={i + 1} lit={at.lit === i}
           armed={at.armed === row.id} taken={at.taken?.id === row.id ? at.taken.n : 0} pressed={at.pressed === row.id}
-          onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} /></li>)}
+          onLight={() => { if (!at.pressed && !parts.busy) { at.light(i); } }} onRead={() => at.read(row, i)} /></li>)}
       </ol>
       {parts.under}
       <ZxSaid.View said={at.said} rows={shown.rows} fixed={!!parts.field} />

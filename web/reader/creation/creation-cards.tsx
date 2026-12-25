@@ -4,6 +4,7 @@ import { Typography } from '../../../src/presentation/typography';
 import { Presses, type Press } from '../../../src/presentation/press';
 import { PressGuard } from '../press-guard';
 import { HeldPress } from '../held-press';
+import { PressTwice } from '../press-twice';
 import { Glyphs } from './glyphs';
 import type { Offer } from './composed-options';
 import { Figures } from './figures';
@@ -58,7 +59,9 @@ export class CreationCards {
       turn(id);
       timer.current = window.setTimeout(() => { turn(undefined); read(true); }, CreationCards.turn);
     };
-    return { reading, ...turning ? { turning } : {}, open, back: () => read(false), page: consider };
+    // A page turned to is read as one opened is: its row's next press takes it (OR-11208).
+    const page = (id: string) => { PressTwice.read(id); consider(id); };
+    return { reading, ...turning ? { turning } : {}, open, back: () => read(false), page };
   }
   // lit: the card considered (the menu's lit row); turning: the card being turned over to its page.
   static View({ cards, lit, turning, consider, open, choose, press }: { cards: CreationCard[]; lit: string;
@@ -73,7 +76,7 @@ export class CreationCards {
     turning: boolean; consider: (id: string) => void; open: (id: string) => void; choose: (id: string) => void;
     press?: Press }) {
     // A press opens its page; held (where the engine holds the choice), it is taken.
-    const pressed = HeldPress.use(press, { read: () => open(c.id),
+    const pressed = HeldPress.use(press, { choice: c.id, read: () => open(c.id),
       take: () => { if (Presses.held(press)) { choose(c.id); } else { open(c.id); } } });
     return <button type="button" className={`card${turning ? ' turning' : ''}`} data-control="card" data-card={c.id}
       data-considered={lit || undefined} aria-label={`${c.name}: open its page`}

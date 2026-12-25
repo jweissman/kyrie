@@ -155,7 +155,8 @@ export class Observatory {
     const { cx, cy, r, field } = Observatory, star = (k: number) => sign.stars[k] ?? [0, 0, 1];
     const p = (k: number) => [(star(k)[0]! - .5) * field, (star(k)[1]! - .5) * field] as const;
     const cls = ['obs-sign', lit ? 'lit' : '', chosen ? 'chosen' : '', flare ? 'flare' : ''].filter(Boolean).join(' ');
-    const pressed = HeldPress.use(press, { read: () => onRead(sign.id), take: () => onChoose(sign.id) });
+    const pressed = HeldPress.use(press, { choice: sign.id, read: () => onRead(sign.id),
+      take: () => onChoose(sign.id) });
     return (
       <g className={cls} data-sign={sign.id}
         transform={`rotate(${angle} ${cx} ${cy}) translate(${cx} ${cy - r})${upright ? ` rotate(${-angle})` : ''}`}

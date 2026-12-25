@@ -3,6 +3,7 @@ import { Creation } from '../../web/engine/creation';
 import { EngineCreation } from '../../web/engine/engine-creation';
 import { OpeningPages } from '../../src/creation/opening-pages';
 import type { Setting } from '../../src/creation/protocol';
+import making from '../../data/origins/making.json';
 
 // How a choice of creation is taken is the engine's to say, for every client (OR-1975; the owner, 28 November: "they
 // should be long touch, if only so that a single touch to inspect isn't conflated with long-press to commit ... these
@@ -38,6 +39,14 @@ describe('the press each choice of creation is taken by', () => {
     expect(you.how).toBe('From here a choice is held: press one to read of it; hold it, or press it again, to take it. Back undoes the choice.');
     // Setting out, held long (Presses.long).
     expect(e.state().made.press).toEqual({ kind: 'hold', ms: 4000, take: 'Make this life' });
+  });
+  it('waits, at the standing one is born to, for the engine to say what is asked next: a commoner, no calling', () => {
+    const e = new EngineCreation(), { callings, standings, cards } = making;
+    e.begun({ ...setting, offers: { callings, standings, cards } }, { campaign: 'generated', seed: 'press' });
+    expect(e.state().steps.find(s => s.id === 'standing')!.leads).toBe(true);
+    expect(e.state().steps.map(s => s.id)).toContain('calling');
+    e.choose('standing', 'commoner');
+    expect(e.state().steps.map(s => s.id)).not.toContain('calling');
   });
   it('says where the sky\'s signs stand, a month apart from overhead, and the one overhead as the page comes', () => {
     const sign = made().state().steps.find(s => s.id === 'sign')!;
