@@ -1,6 +1,1765 @@
 {
   "about": "Abilities: what a creature can choose to do. Orsino skills and spells are generated into data/catalog/orsino/abilities.json; this file holds Kyr's own abilities and adaptations. kind is technique, spell (with tradition, level and school or domain; a spell spends one slot) or natural. effect is written in the Kyr effect language; effects is the typed form.",
   "abilities": {
+    "loaded_copper": {
+      "name": "Loaded Copper", "kind": "spell",
+      "description": "Flip a crooked coin at a random foe for 1d3 damage, fire or cold at random.",
+      "effects": [
+        {"kind": "random", "target": "random enemy", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "fire", "target": "enemy", "triggers": false}, {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "cold", "target": "enemy", "triggers": false}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "slip_the_knot": {
+      "name": "Slip the Knot", "kind": "spell",
+      "description": "An ally slips free of entanglement and gains +10 evasion and three points of armour for two rounds.",
+      "effects": [
+        {"kind": "remove", "status": "entangled", "target": "ally"},
+        {"kind": "apply", "status": "deflection", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "chaos"},
+      "source": {"kyr": true}
+    },
+    "the_spilled_vat": {
+      "name": "The Spilled Vat", "kind": "spell",
+      "description": "Tip the vat on one foe. Castings alternate between oil and slime for three rounds. Oil triples fire damage and slime triples acid damage.",
+      "effects": [
+        {"kind": "cycle", "target": "enemy", "effects": [{"kind": "apply", "status": "oiled", "duration": 3, "target": "enemy"}, {"kind": "apply", "status": "slimed", "duration": 3, "target": "enemy"}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_two_masks": {
+      "name": "The Two Masks", "kind": "spell",
+      "description": "Alternate masks each casting. An ally gains three rounds of either 50% concealment or +2 to hit and damage at a cost of two armour.",
+      "effects": [
+        {"kind": "cycle", "target": "ally", "effects": [{"kind": "apply", "status": "displaced", "duration": 3, "target": "ally"}, {"kind": "apply", "status": "bloodfrenzy", "duration": 3, "target": "ally"}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "chaos"},
+      "source": {"kyr": true}
+    },
+    "whistle_down_the_king": {
+      "name": "Whistle Down the King", "kind": "spell",
+      "description": "A foe’s crown bursts for 4d6 sonic damage. A failed Will save costs it two to hit and two armour for four rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "sonic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "reckless", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_misdeal": {
+      "name": "The Misdeal", "kind": "spell",
+      "description": "Deal each foe a hand at random. A failed Will save leaves it blind, silenced or confused for three rounds.",
+      "effects": [
+        {"kind": "random", "target": "enemies", "effects": [{"kind": "apply", "status": "blinded", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "silence", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "confused", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_turncoats_feast": {
+      "name": "The Turncoat’s Feast", "kind": "spell",
+      "description": "Free the company from domination. For four rounds each ally draws either +6 Strength and 1d3 extra melee damage or +4 Dexterity, +10 evasion and +5 initiative.",
+      "effects": [
+        {"kind": "remove", "status": "dominated", "target": "party"},
+        {"kind": "random", "target": "party", "effects": [{"kind": "apply", "status": "major_strength", "duration": 4, "target": "party"}, {"kind": "apply", "status": "agility", "duration": 4, "target": "party"}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "chaos"},
+      "source": {"kyr": true}
+    },
+    "the_heretics_wheel": {
+      "name": "The Heretic’s Wheel", "kind": "spell",
+      "description": "Each casting turns the wheel. Strike one foe for 14d6 fire, cold, then electric damage in sequence. Reflex halves it.",
+      "effects": [
+        {"kind": "cycle", "target": "enemy", "effects": [{"kind": "damage", "amount": {"kind": "deem", "expression": "14d6"}, "damageType": "fire", "target": "enemy", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "amount": {"kind": "deem", "expression": "14d6"}, "damageType": "cold", "target": "enemy", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}, {"kind": "damage", "amount": {"kind": "deem", "expression": "14d6"}, "damageType": "electric", "target": "enemy", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "broken_comet": {
+      "name": "Broken Comet", "kind": "spell",
+      "description": "Strike all foes for 8d6 force damage, half on a Reflex save. A failed Fortitude save stuns for two rounds or slows for four at random.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "force", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "random", "target": "enemies", "effects": [{"kind": "apply", "status": "stun", "duration": 2, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}, {"kind": "apply", "status": "slow", "duration": 4, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}]}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "chaos", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_thirteenth_hour": {
+      "name": "The Thirteenth Hour", "kind": "spell",
+      "description": "Steal two rounds outside time. Nobody else can target you and you gain four extra actions a turn, but cannot cast spells.",
+      "effects": [
+        {"kind": "apply", "status": "timewalk", "duration": 2, "target": "self"},
+        {"kind": "apply", "status": "silence", "duration": 2, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "chaos"},
+      "source": {"kyr": true}
+    },
+    "smudge_the_halo": {
+      "name": "Smudge the Halo", "kind": "spell",
+      "description": "Rub soot over an ally’s brow to erase a sunmark.",
+      "effects": [
+        {"kind": "remove", "status": "sunmarked", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "darkness"},
+      "source": {"kyr": true}
+    },
+    "hood_of_cinders": {
+      "name": "Hood of Cinders", "kind": "spell",
+      "description": "Veil an ally in ash. For four rounds they take half radiant damage and one ranged blow in five misses.",
+      "effects": [
+        {"kind": "apply", "status": "lightproof", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "entropic_ward", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "darkness"},
+      "source": {"kyr": true}
+    },
+    "the_thiefs_vigil": {
+      "name": "The Thief’s Vigil", "kind": "spell",
+      "description": "Lend an ally the watchman’s shadow for an hour of stealth. They gain +1 on saves and are one harder to hit.",
+      "effects": [
+        {"kind": "apply", "status": "unremarked", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "forewarned", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "darkness"},
+      "source": {"kyr": true}
+    },
+    "black_lullaby": {
+      "name": "Black Lullaby", "kind": "spell",
+      "description": "Whisper one foe to sleep for six rounds or until hurt. A sleep save keeps it awake.",
+      "effects": [
+        {"kind": "apply", "status": "asleep", "duration": 6, "target": "enemy", "save": {"kind": "sleep", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "darkness", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "hollow_lantern": {
+      "name": "Hollow Lantern", "kind": "spell",
+      "description": "Burn a foe’s shadow for 4d6 necrotic damage. A failed Will save blinds it for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "necrotic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "blinded", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "darkness", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_fifth_watch": {
+      "name": "The Fifth Watch", "kind": "spell",
+      "description": "Call the company into hiding for four rounds. Each ally gains 10 evasion and is four harder to hit.",
+      "effects": [
+        {"kind": "apply", "status": "hidden", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "darkness"},
+      "source": {"kyr": true}
+    },
+    "midnight_mass": {
+      "name": "Midnight Mass", "kind": "spell",
+      "description": "Snuff every sunmark in the company. Each foe must save against fear or suffer it for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "sunmarked", "target": "party"},
+        {"kind": "apply", "status": "fear", "duration": 5, "target": "enemies", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "darkness", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_starless_pit": {
+      "name": "The Starless Pit", "kind": "spell",
+      "description": "Open a pit beneath one foe for 12d6 cold damage. A failed Reflex save traps it beyond reach for two rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "cold", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "mazed", "duration": 2, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "darkness", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "night_without_dreams": {
+      "name": "Night Without Dreams", "kind": "spell",
+      "description": "Wake all allies. For five rounds they halve psychic damage and resist fear, sleep, insanity and charm outright.",
+      "effects": [
+        {"kind": "remove", "status": "asleep", "target": "party"},
+        {"kind": "apply", "status": "mind_blank", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "darkness"},
+      "source": {"kyr": true}
+    },
+    "eclipse_of_the_heart": {
+      "name": "Eclipse of the Heart", "kind": "spell",
+      "description": "Drain each foe for 9d6 necrotic damage, halved on a Fortitude save. Heal the harm dealt and vanish for three rounds.",
+      "effects": [
+        {"kind": "drain", "amount": {"kind": "deem", "expression": "9d6"}, "damageType": "necrotic", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "greater_invisible", "duration": 3, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "darkness", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "penny_for_the_boatman": {
+      "name": "Penny for the Boatman", "kind": "spell",
+      "description": "Place a coin on an ally’s tongue to end fear.",
+      "effects": [
+        {"kind": "remove", "status": "fear", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "death"},
+      "source": {"kyr": true}
+    },
+    "the_sextons_glove": {
+      "name": "The Sexton’s Glove", "kind": "spell",
+      "description": "Fit an ally with a dead man’s glove. Each hit deals an extra 1d3 necrotic damage for three rounds.",
+      "effects": [
+        {"kind": "apply", "status": "ghost_touch", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "death"},
+      "source": {"kyr": true}
+    },
+    "dust_in_the_throat": {
+      "name": "Dust in the Throat", "kind": "spell",
+      "description": "A failed Fortitude save leaves one foe thirsty for three rounds. Fire hurts twice as much and all saves suffer −1.",
+      "effects": [
+        {"kind": "apply", "status": "thirst", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "borrowed_flame": {
+      "name": "Borrowed Flame", "kind": "spell",
+      "description": "Strip both forms of false life from one foe and strike it for 3d6 radiant damage.",
+      "effects": [
+        {"kind": "remove", "status": "false_life", "target": "enemy"},
+        {"kind": "remove", "status": "major_false_life", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "radiant", "target": "enemy", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_widows_bell": {
+      "name": "The Widow’s Bell", "kind": "spell",
+      "description": "A level 8 toll widow answers your bell and fights beside you.",
+      "effects": [
+        {"kind": "summon", "creature": "toll_widow", "level": 8, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "death"},
+      "source": {"kyr": true}
+    },
+    "open_the_ossuary": {
+      "name": "Open the Ossuary", "kind": "spell",
+      "description": "Hurl a wall of bones through every foe for 6d6 piercing damage. A failed Reflex save shreds armour for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "6d6"}, "damageType": "piercing", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "shred", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_empty_cradle": {
+      "name": "The Empty Cradle", "kind": "spell",
+      "description": "Each foe failing a Will save suffers 2d4 necrotic damage per turn and loses one Intelligence and Wisdom for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "agony", "duration": 5, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_grave_takes_its_due": {
+      "name": "The Grave Takes Its Due", "kind": "spell",
+      "description": "Drain 12d6 health from one foe, half on a Fortitude save. Heal the damage dealt and gain three rounds of death ward.",
+      "effects": [
+        {"kind": "drain", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "necrotic", "target": "enemy", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "death_ward", "duration": 3, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_funeral_levy": {
+      "name": "The Funeral Levy", "kind": "spell",
+      "description": "Call three level 14 pay guards to your side. Each foe failing a fear save is afraid for four rounds.",
+      "effects": [
+        {"kind": "summon", "creature": "pay_guard", "level": 14, "amount": {"kind": "literal", "value": 3}, "target": "self"},
+        {"kind": "apply", "status": "fear", "duration": 4, "target": "enemies", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_last_census": {
+      "name": "The Last Census", "kind": "spell",
+      "description": "Strip death wards from every foe. Each loses three levels until restored unless it makes a Fortitude save.",
+      "effects": [
+        {"kind": "remove", "status": "death_ward", "target": "enemies"},
+        {"kind": "enervate", "amount": {"kind": "literal", "value": 3}, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "death", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "chalk_the_mark": {
+      "name": "Chalk the Mark", "kind": "spell",
+      "description": "Mark the place to strike. An ally gains +1 to hit and +10 initiative for one round.",
+      "effects": [
+        {"kind": "apply", "status": "ready", "duration": 1, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "the_first_lesson": {
+      "name": "The First Lesson", "kind": "spell",
+      "description": "Recite the alphabet. End an ally’s confusion and grant +2 Intelligence and +1 on rolls for two rounds.",
+      "effects": [
+        {"kind": "remove", "status": "confused", "target": "ally"},
+        {"kind": "apply", "status": "cunning", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "the_locksmiths_alphabet": {
+      "name": "The Locksmith’s Alphabet", "kind": "spell",
+      "description": "For an hour an ally reads old inscriptions and can work locks by touch.",
+      "effects": [
+        {"kind": "apply", "status": "lettered", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "unbarring", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "the_unanswerable_riddle": {
+      "name": "The Unanswerable Riddle", "kind": "spell",
+      "description": "Deal 3d6 psychic damage to one foe. A failed Will save dazes it for one round.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "dazed", "duration": 1, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "knowledge", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "map_of_the_unseen": {
+      "name": "Map of the Unseen", "kind": "spell",
+      "description": "For three rounds all allies see invisible foes and gain +1 to hit and +10 initiative.",
+      "effects": [
+        {"kind": "apply", "status": "truesight", "duration": 3, "target": "party"},
+        {"kind": "apply", "status": "ready", "duration": 3, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "erase_the_formula": {
+      "name": "Erase the Formula", "kind": "spell",
+      "description": "Strip both grades of focus from one foe. For three rounds you gain +2 to hit and spell difficulty and +3 on magic saves.",
+      "effects": [
+        {"kind": "remove", "status": "focus", "target": "enemy"},
+        {"kind": "remove", "status": "major_focus", "target": "enemy"},
+        {"kind": "apply", "status": "focus", "duration": 3, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "knowledge", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_anatomists_psalter": {
+      "name": "The Anatomist’s Psalter", "kind": "spell",
+      "description": "For four rounds allies gain +2 to hit and damage and widen their critical range by two.",
+      "effects": [
+        {"kind": "apply", "status": "keen", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "read_the_last_page": {
+      "name": "Read the Last Page", "kind": "spell",
+      "description": "Deal 8d6 psychic damage to all foes. A failed Will save costs two on rolls and saves for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "psychic", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "hexed", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "knowledge", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "council_of_owls": {
+      "name": "Council of Owls", "kind": "spell",
+      "description": "End confusion and insanity in the company. All gain +4 Wisdom and +2 on rolls and saves for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "confused", "target": "party"},
+        {"kind": "remove", "status": "insane", "target": "party"},
+        {"kind": "apply", "status": "major_wisdom", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "the_living_library": {
+      "name": "The Living Library", "kind": "spell",
+      "description": "For five rounds allies gain +6 Intelligence, +3 on rolls, +5 on saves and +4 to spell difficulty.",
+      "effects": [
+        {"kind": "apply", "status": "major_insight", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "steady_hands": {
+      "name": "Steady Hands", "kind": "spell",
+      "description": "Trace a pulse across an ally’s wrist. For one round they gain +2 Dexterity and +5 evasion.",
+      "effects": [
+        {"kind": "apply", "status": "grace", "duration": 1, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_red_stitch": {
+      "name": "The Red Stitch", "kind": "spell",
+      "description": "Stitch an ally’s torn or pitted skin. End bleeding and acid burns and heal 1d6 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "", "pattern": "bleeding|acid burn", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "1d6"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "bitter_milk": {
+      "name": "Bitter Milk", "kind": "spell",
+      "description": "Draw centipede venom from an ally, ending numbness and preventing the second stroke. Heal 2d6 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "centipede_venom", "target": "ally"},
+        {"kind": "remove", "status": "numbed", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d6"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_clean_bed": {
+      "name": "The Clean Bed", "kind": "spell",
+      "description": "Lay an ally on fresh linen. Cure filth fever before or after it strikes and heal 3d6 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "filth_fever", "target": "ally"},
+        {"kind": "remove", "status": "fevered", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d6"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "breath_of_the_midwife": {
+      "name": "Breath of the Midwife", "kind": "spell",
+      "description": "Breathe into an ally’s mouth. End paralysis and stunning and heal 4d6 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "paralyzed", "target": "ally"},
+        {"kind": "remove", "status": "stun", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d6"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_beating_shield": {
+      "name": "The Beating Shield", "kind": "spell",
+      "description": "Set an ally’s heartbeat ringing through their armour. For four rounds they gain 40 temporary hit points and +6 Constitution.",
+      "effects": [
+        {"kind": "apply", "status": "major_endurance", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_stolen_years": {
+      "name": "The Stolen Years", "kind": "spell",
+      "description": "Pour spring water through a dead hand’s print. Restore an ally’s drained levels and heal 6d8 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "drained", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "6d8"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_open_vein": {
+      "name": "The Open Vein", "kind": "spell",
+      "description": "Let your blood run bright. Heal each ally for 8d8 hit points at a cost of 4d6 piercing damage to yourself.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "8d8"}, "target": "party"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "piercing", "target": "self", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_cradle_song": {
+      "name": "The Cradle Song", "kind": "spell",
+      "description": "For four rounds all allies heal 1d3 plus their level each turn and gain +2 to hit, +1 on saves and +1 to spell difficulty.",
+      "effects": [
+        {"kind": "apply", "status": "chanting", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "the_first_morning": {
+      "name": "The First Morning", "kind": "spell",
+      "description": "Call the company back from winter. Restore all drained levels, heal 12d8 hit points each and ward against drain for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "drained", "target": "party"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "12d8"}, "target": "party"},
+        {"kind": "apply", "status": "death_ward", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "life"},
+      "source": {"kyr": true}
+    },
+    "cool_eyelids": {
+      "name": "Cool Eyelids", "kind": "spell",
+      "description": "Lay cool fingers on an ally’s eyes to end dazzling.",
+      "effects": [
+        {"kind": "remove", "status": "dazzled", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "the_illuminated_page": {
+      "name": "The Illuminated Page", "kind": "spell",
+      "description": "Kindle a light over an ally’s shoulder. For an hour they can see in the dark and read forgotten tongues.",
+      "effects": [
+        {"kind": "apply", "status": "lit", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "lettered", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "the_open_eye": {
+      "name": "The Open Eye", "kind": "spell",
+      "description": "Wash blindness from one ally’s eyes. For three rounds they can see invisible foes.",
+      "effects": [
+        {"kind": "remove", "status": "blinded", "target": "ally"},
+        {"kind": "apply", "status": "truesight", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "robes_of_noon": {
+      "name": "Robes of Noon", "kind": "spell",
+      "description": "Clothe an ally in white linen. For five rounds they take half damage from fire and radiance.",
+      "effects": [
+        {"kind": "apply", "status": "fireproof", "duration": 5, "target": "ally"},
+        {"kind": "apply", "status": "lightproof", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "the_burning_lens": {
+      "name": "The Burning Lens", "kind": "spell",
+      "description": "Focus the sun on a foe for 5d6 fire damage. A failed Reflex save leaves it burning for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "fire", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "burning", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "light", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "procession_of_candles": {
+      "name": "Procession of Candles", "kind": "spell",
+      "description": "For five rounds each ally gains +1 to hit and damage. Hits against undead deal another 1d3 radiant damage.",
+      "effects": [
+        {"kind": "apply", "status": "blessed", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "luminous_blade", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "the_suns_census": {
+      "name": "The Sun’s Census", "kind": "spell",
+      "description": "Write each foe’s name in sunlight. A failed Will save leaves it sunmarked for four rounds, vulnerable to fire and radiance.",
+      "effects": [
+        {"kind": "apply", "status": "sunmarked", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "light", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "morning_bells": {
+      "name": "Morning Bells", "kind": "spell",
+      "description": "Ring the company free of fear. For five rounds all resist fear and insanity outright, gain +1 to hit and +2 on Will saves.",
+      "effects": [
+        {"kind": "remove", "status": "fear", "target": "party"},
+        {"kind": "apply", "status": "calm", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "the_white_beacon": {
+      "name": "The White Beacon", "kind": "spell",
+      "description": "For five rounds all allies see invisible foes, resist charm, fear and sleep outright and halve necrotic damage.",
+      "effects": [
+        {"kind": "apply", "status": "truesight", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "darkproof", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "light"},
+      "source": {"kyr": true}
+    },
+    "dawn_beneath_the_earth": {
+      "name": "Dawn Beneath the Earth", "kind": "spell",
+      "description": "Raise the sun underground. Heal each ally for 6d6 and strike every foe for 12d6 radiant damage, halved on a Fortitude save.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "6d6"}, "target": "party"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "radiant", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "light", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "laugh_together": {
+      "name": "Laugh Together", "kind": "spell",
+      "description": "Laugh the jeers away. One ally shakes off mockery.",
+      "effects": [
+        {"kind": "remove", "status": "mocked", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "a_ribbon_of_favour": {
+      "name": "A Ribbon of Favour", "kind": "spell",
+      "description": "Tie your colours to an ally’s sleeve. They gain +2 Charisma and +1 to hit for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "splendor", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "the_honest_vow": {
+      "name": "The Honest Vow", "kind": "spell",
+      "description": "Break a charm on one ally. They resist charm outright and gain +2 on all rolls for three rounds.",
+      "effects": [
+        {"kind": "remove", "status": "charmed", "target": "ally"},
+        {"kind": "apply", "status": "clarity", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "stay_my_hand": {
+      "name": "Stay My Hand", "kind": "spell",
+      "description": "One foe lays down its anger for four rounds or until hurt. A Will save keeps it fighting.",
+      "effects": [
+        {"kind": "apply", "status": "calmed", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "love", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_parting_gift": {
+      "name": "The Parting Gift", "kind": "spell",
+      "description": "Give an ally 5d6 health and vanish from your foes’ sight for two rounds.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "5d6"}, "target": "ally"},
+        {"kind": "apply", "status": "invisible", "duration": 2, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "a_heart_divided": {
+      "name": "A Heart Divided", "kind": "spell",
+      "description": "One foe takes 7d6 psychic damage. A failed Will save costs it 10 evasion for four rounds and dulls its blows.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "7d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "major_distracted", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "love", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_wedding_garland": {
+      "name": "The Wedding Garland", "kind": "spell",
+      "description": "For five rounds the company gains +4 Charisma, +2 to hit and +1 damage. Each ally heals 3d6 health.",
+      "effects": [
+        {"kind": "apply", "status": "major_splendor", "duration": 5, "target": "party"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "3d6"}, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "a_mothers_fury": {
+      "name": "A Mother’s Fury", "kind": "spell",
+      "description": "Take 3d6 piercing damage to give each ally 15 temporary health, +4 to hit, +2 damage and +2 on saves for six rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "piercing", "target": "self", "triggers": false},
+        {"kind": "apply", "status": "major_inspired", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "the_beloveds_name": {
+      "name": "The Beloved’s Name", "kind": "spell",
+      "description": "End madness and confusion across the company. For five rounds all resist charm and insanity and gain +3 on rolls.",
+      "effects": [
+        {"kind": "remove", "status": "insane", "target": "party"},
+        {"kind": "remove", "status": "confused", "target": "party"},
+        {"kind": "apply", "status": "major_clarity", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "love_outlives_the_grave": {
+      "name": "Love Outlives the Grave", "kind": "spell",
+      "description": "Heal the company for 10d8 and turn half the harm of each blow back on the attacker for five rounds.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "10d8"}, "target": "party"},
+        {"kind": "apply", "status": "reflect", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "love"},
+      "source": {"kyr": true}
+    },
+    "erase_the_hex": {
+      "name": "Erase the Hex", "kind": "spell",
+      "description": "Rub a crooked rune from an ally’s palm to lift a hex.",
+      "effects": [
+        {"kind": "remove", "status": "hexed", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "spellcatchers_knot": {
+      "name": "Spellcatcher’s Knot", "kind": "spell",
+      "description": "For three rounds one ally takes half force damage and gains +2 on magic saves.",
+      "effects": [
+        {"kind": "apply", "status": "mageproof", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "the_keymakers_psalm": {
+      "name": "The Keymaker’s Psalm", "kind": "spell",
+      "description": "An ally’s fingers shine through the keyhole. For an hour they grant light and the skill to work locks.",
+      "effects": [
+        {"kind": "apply", "status": "unbarring", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "lit", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "ashen_syllable": {
+      "name": "Ashen Syllable", "kind": "spell",
+      "description": "Burn one foe for 3d6 force damage. Its voice fails for three rounds, shortened to one on a Will save.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "force", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "silence", "duration": 3, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "magic", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_counterseal": {
+      "name": "The Counterseal", "kind": "spell",
+      "description": "Strip a foe of its three grades of ward and strike it for 5d6 force damage.",
+      "effects": [
+        {"kind": "remove", "status": "minor_warded", "target": "enemy"},
+        {"kind": "remove", "status": "warded", "target": "enemy"},
+        {"kind": "remove", "status": "major_warded", "target": "enemy"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "force", "target": "enemy", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "magic", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "ink_of_the_inquisitor": {
+      "name": "Ink of the Inquisitor", "kind": "spell",
+      "description": "For four rounds an ally answers enemy casting with 2d6 true damage, gaining +3 on magic saves and +2 to hit and spell difficulty.",
+      "effects": [
+        {"kind": "apply", "status": "magebane", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "focus", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "break_the_looking_glass": {
+      "name": "Break the Looking Glass", "kind": "spell",
+      "description": "Shatter all foes’ mirror images. Deal 8d6 sonic damage to each, half on a Fortitude save.",
+      "effects": [
+        {"kind": "remove", "status": "mirror_images", "target": "enemies"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "sonic", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "magic", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "litany_of_clear_voices": {
+      "name": "Litany of Clear Voices", "kind": "spell",
+      "description": "End silence across the company. For five rounds all gain +2 on saves and +1 to spell difficulty.",
+      "effects": [
+        {"kind": "remove", "status": "silence", "target": "party"},
+        {"kind": "apply", "status": "minor_insight", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "the_sevenfold_script": {
+      "name": "The Sevenfold Script", "kind": "spell",
+      "description": "For five rounds all allies gain +4 Intelligence and Wisdom, +2 on rolls and +2 to spell difficulty.",
+      "effects": [
+        {"kind": "apply", "status": "enlightened", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "the_unwritten_word": {
+      "name": "The Unwritten Word", "kind": "spell",
+      "description": "Strip both grades of enemy focus. Strike all foes for 15d6 force damage, half on a Will save.",
+      "effects": [
+        {"kind": "remove", "status": "focus", "target": "enemies"},
+        {"kind": "remove", "status": "major_focus", "target": "enemies"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "15d6"}, "damageType": "force", "target": "enemies", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "magic", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "chalk_moss": {
+      "name": "Chalk Moss", "kind": "spell",
+      "description": "Press pale moss to an ally’s skin to stop an acid burn.",
+      "effects": [
+        {"kind": "remove", "status": "acid_burn", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "the_badgers_shoulders": {
+      "name": "The Badger’s Shoulders", "kind": "spell",
+      "description": "Give an ally brawn and +2 Strength for an hour at a cost of two Dexterity, one to hit and one armour.",
+      "effects": [
+        {"kind": "apply", "status": "grown_tall", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "owl_at_the_ear": {
+      "name": "Owl at the Ear", "kind": "spell",
+      "description": "For three rounds an ally sees invisible foes and gains +2 Wisdom and +1 on saves.",
+      "effects": [
+        {"kind": "apply", "status": "truesight", "duration": 3, "target": "ally"},
+        {"kind": "apply", "status": "wisdom", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "the_hounds_below": {
+      "name": "The Hounds Below", "kind": "spell",
+      "description": "Whistle down a crack in the floor. Two level 4 wolves come to fight beside you.",
+      "effects": [
+        {"kind": "summon", "creature": "wolf", "level": 4, "amount": {"kind": "literal", "value": 2}, "target": "self"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "burrowing_briar": {
+      "name": "Burrowing Briar", "kind": "spell",
+      "description": "Pierce a foe for 5d6 damage. A failed Fortitude save costs it two Strength and two damage for four rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "piercing", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "weakened", "duration": 4, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "nature", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "salamanders_coat": {
+      "name": "Salamander’s Coat", "kind": "spell",
+      "description": "For five rounds an ally gains eight armour, shrugs off a quarter of fire damage and stops 10 more per hit.",
+      "effects": [
+        {"kind": "apply", "status": "scaleskin", "duration": 5, "target": "ally"},
+        {"kind": "apply", "status": "fire_resistant", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "the_scent_of_blood": {
+      "name": "The Scent of Blood", "kind": "spell",
+      "description": "For three rounds each foe failing a Will save is two easier to hit and takes 1d8 extra damage when struck.",
+      "effects": [
+        {"kind": "apply", "status": "prey", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "nature", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "winter_in_the_roots": {
+      "name": "Winter in the Roots", "kind": "spell",
+      "description": "Bury all foes in frost for 9d6 cold damage. A failed Fortitude save freezes the victim for two rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "9d6"}, "damageType": "cold", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "frozen", "duration": 2, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "nature", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_bears_of_the_north": {
+      "name": "The Bears of the North", "kind": "spell",
+      "description": "Three level 13 bears wake beneath the stone. For five rounds the company takes half cold damage.",
+      "effects": [
+        {"kind": "summon", "creature": "bear", "level": 13, "amount": {"kind": "literal", "value": 3}, "target": "self"},
+        {"kind": "apply", "status": "waterproof", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "the_wild_hunt": {
+      "name": "The Wild Hunt", "kind": "spell",
+      "description": "For six rounds allies gain +4 to hit, +3 damage, +4 Constitution, +5 evasion and +1 on saves. Disease cannot touch them.",
+      "effects": [
+        {"kind": "apply", "status": "wildheart", "duration": 6, "target": "party"},
+        {"kind": "apply", "status": "keensense", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "nature"},
+      "source": {"kyr": true}
+    },
+    "bilge_rinse": {
+      "name": "Bilge Rinse", "kind": "spell",
+      "description": "Wash the oil from one ally before a spark can set it alight.",
+      "effects": [
+        {"kind": "remove", "status": "oiled", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "ocean"},
+      "source": {"kyr": true}
+    },
+    "harbour_fog": {
+      "name": "Harbour Fog", "kind": "spell",
+      "description": "Wrap an ally in sea fog. Wash away a sunmark and turn aside one blow in five for four rounds.",
+      "effects": [
+        {"kind": "remove", "status": "sunmarked", "target": "ally"},
+        {"kind": "apply", "status": "concealed", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "ocean"},
+      "source": {"kyr": true}
+    },
+    "anchor_prayer": {
+      "name": "Anchor Prayer", "kind": "spell",
+      "description": "Plant an ally’s feet for three rounds. Gain +3 on saves and two armour at a cost of two to hit.",
+      "effects": [
+        {"kind": "apply", "status": "dug_in", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "ocean"},
+      "source": {"kyr": true}
+    },
+    "the_divers_bell": {
+      "name": "The Diver’s Bell", "kind": "spell",
+      "description": "Seal an ally in a bubble for four rounds. Cold, acid and sonic damage fall by half.",
+      "effects": [
+        {"kind": "apply", "status": "waterproof", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "acidproof", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "soundproof", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "ocean"},
+      "source": {"kyr": true}
+    },
+    "boiling_spring": {
+      "name": "Boiling Spring", "kind": "spell",
+      "description": "Scald all foes for 4d6 fire damage. A failed Reflex save costs one on all rolls for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "fire", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "scalded", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "ocean", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "fishers_knot": {
+      "name": "Fisher’s Knot", "kind": "spell",
+      "description": "Cast a net over the enemy ranks. Each foe must make a Reflex save or stay entangled for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "entangled", "duration": 4, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "ocean", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_whales_mouth": {
+      "name": "The Whale’s Mouth", "kind": "spell",
+      "description": "Swallow a foe for three rounds. It loses its actions and takes 2d6 acid damage each turn unless it makes a Reflex save.",
+      "effects": [
+        {"kind": "apply", "status": "engulfed", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "ocean", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "salt_in_the_wound": {
+      "name": "Salt in the Wound", "kind": "spell",
+      "description": "Flay each foe for 8d6 slashing damage. A failed Fortitude save adds four rounds of agony for 2d4 necrotic damage a turn and −1 Intelligence and Wisdom.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "slashing", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "agony", "duration": 4, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "ocean", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "breakwater": {
+      "name": "Breakwater", "kind": "spell",
+      "description": "For five rounds allies gain five armour and 15 evasion. Each answers a charge with 3d8+1 piercing damage.",
+      "effects": [
+        {"kind": "apply", "status": "major_deflection", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "braced", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "ocean"},
+      "source": {"kyr": true}
+    },
+    "the_weight_of_the_sea": {
+      "name": "The Weight of the Sea", "kind": "spell",
+      "description": "Crush every foe for 16d6 bludgeoning damage, half on a Fortitude save. Silence the survivors for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "16d6"}, "damageType": "bludgeoning", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "silence", "duration": 3, "target": "enemies"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "ocean", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "clerks_rebuke": {
+      "name": "Clerk’s Rebuke", "kind": "spell",
+      "description": "Strike the bench for 1d3 force damage to one foe. Will halves it.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "1d3"}, "damageType": "force", "target": "enemy", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "10 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "right_of_reply": {
+      "name": "Right of Reply", "kind": "spell",
+      "description": "Break an ally’s silence. For two rounds they resist fear and insanity and gain +2 on Will saves and +1 to hit.",
+      "effects": [
+        {"kind": "remove", "status": "silence", "target": "ally"},
+        {"kind": "apply", "status": "calm", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "law"},
+      "source": {"kyr": true}
+    },
+    "the_bailiffs_chain": {
+      "name": "The Bailiff’s Chain", "kind": "spell",
+      "description": "Bind a foe in iron script for three rounds of entanglement unless it makes a Reflex save.",
+      "effects": [
+        {"kind": "apply", "status": "entangled", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "12 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "oath_of_office": {
+      "name": "Oath of Office", "kind": "spell",
+      "description": "Swear in an ally. For three rounds they gain +2 to hit and damage, are two harder to hit and answer melee with a blow.",
+      "effects": [
+        {"kind": "apply", "status": "oathbound", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "law"},
+      "source": {"kyr": true}
+    },
+    "seal_of_forfeit": {
+      "name": "Seal of Forfeit", "kind": "spell",
+      "description": "Strike one foe for 4d6 radiant damage. A failed Will save costs it 1d6 radiant damage each time it heals for five rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "4d6"}, "damageType": "radiant", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "marked_for_judgment", "duration": 5, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_witness_stand": {
+      "name": "The Witness Stand", "kind": "spell",
+      "description": "Strip both kinds of invisibility and ordinary concealment from all foes. Deal 5d6 force damage to each, half on a Will save.",
+      "effects": [
+        {"kind": "remove", "status": "invisible", "target": "enemies"},
+        {"kind": "remove", "status": "greater_invisible", "target": "enemies"},
+        {"kind": "remove", "status": "concealed", "target": "enemies"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "force", "target": "enemies", "triggers": false, "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "writ_of_restraint": {
+      "name": "Writ of Restraint", "kind": "spell",
+      "description": "For four rounds each foe failing a Will save loses five Dexterity, ten initiative and one action per turn, down to one.",
+      "effects": [
+        {"kind": "apply", "status": "slow", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_court_adjourns": {
+      "name": "The Court Adjourns", "kind": "spell",
+      "description": "Ring the company free of confusion and insanity. Foes failing a Will save fall silent for four rounds.",
+      "effects": [
+        {"kind": "remove", "status": "confused", "target": "party"},
+        {"kind": "remove", "status": "insane", "target": "party"},
+        {"kind": "apply", "status": "silence", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_kings_peace": {
+      "name": "The King’s Peace", "kind": "spell",
+      "description": "For five rounds allies turn a quarter of incoming harm back on attackers and answer enemy spells with 2d6 true damage.",
+      "effects": [
+        {"kind": "apply", "status": "minor_reflect", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "magebane", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "law"},
+      "source": {"kyr": true}
+    },
+    "the_final_decree": {
+      "name": "The Final Decree", "kind": "spell",
+      "description": "Crush all foes under tablets of stone for 14d6 force damage, half on a Fortitude save. A failed Will save costs two turns.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "14d6"}, "damageType": "force", "target": "enemies", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "dazed", "duration": 2, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "law", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "scrape_the_slug": {
+      "name": "Scrape the Slug", "kind": "spell",
+      "description": "Draw slime off one ally like a glove. Acid loses its triple bite.",
+      "effects": [
+        {"kind": "remove", "status": "slimed", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "poison"},
+      "source": {"kyr": true}
+    },
+    "adders_kiss": {
+      "name": "Adder’s Kiss", "kind": "spell",
+      "description": "Bless an ally’s blade for three rounds. Each hit can poison its victim for three rounds unless it saves.",
+      "effects": [
+        {"kind": "apply", "status": "poisoning_blade", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "poison"},
+      "source": {"kyr": true}
+    },
+    "the_cupbearers_cure": {
+      "name": "The Cupbearer’s Cure", "kind": "spell",
+      "description": "Draw poison and lingering centipede venom out of one ally. Restore feeling to their hands.",
+      "effects": [
+        {"kind": "remove", "status": "poison", "target": "ally"},
+        {"kind": "remove", "status": "poisoned", "target": "ally"},
+        {"kind": "remove", "status": "centipede_venom", "target": "ally"},
+        {"kind": "remove", "status": "numbed", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "poison"},
+      "source": {"kyr": true}
+    },
+    "bellbane": {
+      "name": "Bellbane", "kind": "spell",
+      "description": "A drop behind one foe’s ear makes light and sound unbearable. A failed poison save triples radiant and sonic harm for two rounds.",
+      "effects": [
+        {"kind": "apply", "status": "migraine", "duration": 2, "target": "enemy", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "poison", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_leaking_crucible": {
+      "name": "The Leaking Crucible", "kind": "spell",
+      "description": "Douse one foe in slime for three rounds unless it makes a Reflex save. Follow with acid for triple damage.",
+      "effects": [
+        {"kind": "apply", "status": "slimed", "duration": 3, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "poison", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_tasters_grace": {
+      "name": "The Taster’s Grace", "kind": "spell",
+      "description": "For four rounds allies halve poison damage, shrug off a quarter of acid damage, resist disease outright and gain +1 on saves.",
+      "effects": [
+        {"kind": "apply", "status": "naturality", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "poison"},
+      "source": {"kyr": true}
+    },
+    "lead_in_the_veins": {
+      "name": "Lead in the Veins", "kind": "spell",
+      "description": "Each foe failing a poison save loses four Strength and deals four less damage for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "major_weakened", "duration": 5, "target": "enemies", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "poison", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_bitter_orchard": {
+      "name": "The Bitter Orchard", "kind": "spell",
+      "description": "Burst a fruit over the enemy for 7d6 acid damage each. A failed Reflex save leaves acid clinging for 2d4 more each turn for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "7d6"}, "damageType": "acid", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "acid_clinging", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "poison", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "sleep_of_the_asp": {
+      "name": "Sleep of the Asp", "kind": "spell",
+      "description": "Breathe across the enemy ranks. Each foe failing a poison save lies paralyzed for three rounds, even under blows.",
+      "effects": [
+        {"kind": "apply", "status": "paralyzed", "duration": 3, "target": "enemies", "save": {"kind": "poison", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "poison", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "coronation_of_vipers": {
+      "name": "Coronation of Vipers", "kind": "spell",
+      "description": "Crown the company with snakes. For four rounds all resist poison damage outright and each hit deals 2d8 extra poison damage.",
+      "effects": [
+        {"kind": "apply", "status": "greater_toxicity", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "poison"},
+      "source": {"kyr": true}
+    },
+    "sailors_whistle": {
+      "name": "Sailor’s Whistle", "kind": "spell",
+      "description": "Blow a gust across an ally’s ears to lift deafness.",
+      "effects": [
+        {"kind": "remove", "status": "deafened", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "storm"},
+      "source": {"kyr": true}
+    },
+    "grounding_pike": {
+      "name": "Grounding Pike", "kind": "spell",
+      "description": "Plant a copper pike beside an ally. Lightning and sonic damage fall by half for three rounds.",
+      "effects": [
+        {"kind": "apply", "status": "stormproof", "duration": 3, "target": "ally"},
+        {"kind": "apply", "status": "soundproof", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "storm"},
+      "source": {"kyr": true}
+    },
+    "wind_at_the_back": {
+      "name": "Wind at the Back", "kind": "spell",
+      "description": "Carry an ally’s blows home. They gain +1 to hit and +10 evasion and are three harder to hit for three rounds.",
+      "effects": [
+        {"kind": "apply", "status": "high_ground", "duration": 3, "target": "ally"},
+        {"kind": "apply", "status": "deflection", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "storm"},
+      "source": {"kyr": true}
+    },
+    "forked_tongue": {
+      "name": "Forked Tongue", "kind": "spell",
+      "description": "Strike a foe for 3d6 electric damage. A failed Fortitude save stills its tongue for two rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "electric", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "silence", "duration": 2, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "storm", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "hail_on_the_roof": {
+      "name": "Hail on the Roof", "kind": "spell",
+      "description": "Pelt all foes for 3d6 cold damage and 2d6 bludgeoning damage. Reflex halves each barrage.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "cold", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "2d6"}, "damageType": "bludgeoning", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "storm", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_thunderhead": {
+      "name": "The Thunderhead", "kind": "spell",
+      "description": "Wrap an ally in cloud for four rounds. One blow in five misses. Attackers take 1d6 electric damage plus the ally’s level.",
+      "effects": [
+        {"kind": "apply", "status": "concealed", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "ion_shield", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "storm"},
+      "source": {"kyr": true}
+    },
+    "the_lightning_rod": {
+      "name": "The Lightning Rod", "kind": "spell",
+      "description": "Draw every foe’s aim for two rounds unless they make a Will save. Return half the harm for three rounds.",
+      "effects": [
+        {"kind": "apply", "status": "reflect", "duration": 3, "target": "self"},
+        {"kind": "apply", "status": "taunted", "duration": 2, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "storm", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "windless_eye": {
+      "name": "Windless Eye", "kind": "spell",
+      "description": "Clear the company’s ears and lift everyone into flight for four rounds. Each gains 20 evasion and five armour.",
+      "effects": [
+        {"kind": "remove", "status": "deafened", "target": "party"},
+        {"kind": "apply", "status": "flight", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "storm"},
+      "source": {"kyr": true}
+    },
+    "the_broken_sky": {
+      "name": "The Broken Sky", "kind": "spell",
+      "description": "Strip lightning wards from all foes. Strike each for 12d6 electric damage, halved on a Reflex save.",
+      "effects": [
+        {"kind": "remove", "status": "stormproof", "target": "enemies"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "electric", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "storm", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "judgment_of_the_peaks": {
+      "name": "Judgment of the Peaks", "kind": "spell",
+      "description": "Shelter allies from half of sonic harm for five rounds. Thunder strikes everyone for 16d6. Fortitude halves it.",
+      "effects": [
+        {"kind": "apply", "status": "soundproof", "duration": 5, "target": "party"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "16d6"}, "damageType": "sonic", "target": "all", "triggers": false, "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "19 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "storm", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "last_laugh": {
+      "name": "Last Laugh", "kind": "spell",
+      "description": "Break a taunt’s hold on an ally with a louder laugh.",
+      "effects": [
+        {"kind": "remove", "status": "taunted", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "the_raised_hem": {
+      "name": "The Raised Hem", "kind": "spell",
+      "description": "Stand an ally upright on higher ground. They rise from prone and gain +1 to hit for two rounds.",
+      "effects": [
+        {"kind": "remove", "status": "prone", "target": "ally"},
+        {"kind": "apply", "status": "high_ground", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "the_burglars_blessing": {
+      "name": "The Burglar’s Blessing", "kind": "spell",
+      "description": "Lend an ally a thief’s fingers and a blank face. Grant lockwork and stealth for one hour.",
+      "effects": [
+        {"kind": "apply", "status": "unbarring", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "unremarked", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "the_false_witness": {
+      "name": "The False Witness", "kind": "spell",
+      "description": "Strip a foe of true sight and second sight. A failed Will save leaves it confused for two rounds.",
+      "effects": [
+        {"kind": "remove", "status": "truesight", "target": "enemy"},
+        {"kind": "remove", "status": "second_sight", "target": "enemy"},
+        {"kind": "apply", "status": "confused", "duration": 2, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "trickery", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "stolen_faces": {
+      "name": "Stolen Faces", "kind": "spell",
+      "description": "Give an ally 1d4 doubles plus one per three caster levels, up to four extra, for five rounds.",
+      "effects": [
+        {"kind": "apply", "status": "mirror_images", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "the_crooked_ledger": {
+      "name": "The Crooked Ledger", "kind": "spell",
+      "description": "Strike a foe for 6d6 psychic damage. A failed Will save costs it two on rolls and saves for four rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "6d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "hexed", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "trickery", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_baited_hook": {
+      "name": "The Baited Hook", "kind": "spell",
+      "description": "Vanish for three rounds even while attacking. Each foe failing a Will save acts at random for two rounds.",
+      "effects": [
+        {"kind": "apply", "status": "greater_invisible", "duration": 3, "target": "self"},
+        {"kind": "apply", "status": "confused", "duration": 2, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "trickery", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "a_thousand_alibis": {
+      "name": "A Thousand Alibis", "kind": "spell",
+      "description": "Surround each ally with 1d4 doubles plus one per three caster levels, up to four extra, for four rounds.",
+      "effects": [
+        {"kind": "apply", "status": "mirror_images", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "borrowed_knives": {
+      "name": "Borrowed Knives", "kind": "spell",
+      "description": "Deal 9d6 psychic damage to each foe. Each failing a charm save turns against its side for three rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "9d6"}, "damageType": "psychic", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "charmed", "duration": 3, "target": "enemies", "save": {"kind": "charm", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "trickery", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_fools_coronation": {
+      "name": "The Fool’s Coronation", "kind": "spell",
+      "description": "For five rounds half the blows aimed at allies miss and a quarter of incoming harm returns to attackers.",
+      "effects": [
+        {"kind": "apply", "status": "displaced", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "minor_reflect", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "rivet_charm": {
+      "name": "Rivet Charm", "kind": "spell",
+      "description": "Tap an ally’s breastplate to mend the two points of armour lost to shredding.",
+      "effects": [
+        {"kind": "remove", "status": "shred", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "the_first_rank": {
+      "name": "The First Rank", "kind": "spell",
+      "description": "Set an ally’s spear for three rounds. A charge draws 3d8+1 piercing damage.",
+      "effects": [
+        {"kind": "apply", "status": "braced", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "rallying_drum": {
+      "name": "Rallying Drum", "kind": "spell",
+      "description": "Beat fear out of one ally. For three rounds they gain +2 Constitution, +1 to hit and +1 on saves.",
+      "effects": [
+        {"kind": "remove", "status": "fear", "target": "ally"},
+        {"kind": "apply", "status": "rallied", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "picket_duty": {
+      "name": "Picket Duty", "kind": "spell",
+      "description": "Post an ally for three rounds. They gain +2 damage and strike at a foe attempting melee.",
+      "effects": [
+        {"kind": "apply", "status": "overwatch", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "the_rams_head": {
+      "name": "The Ram’s Head", "kind": "spell",
+      "description": "Batter a foe for 5d6 bludgeoning damage. A failed Fortitude save stuns for one round.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "bludgeoning", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "stun", "duration": 1, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "war", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_breach": {
+      "name": "The Breach", "kind": "spell",
+      "description": "Open a foe’s guard. On a failed Reflex save it is ten easier to hit and takes double harm for one round.",
+      "effects": [
+        {"kind": "apply", "status": "overreached", "duration": 1, "target": "enemy", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "15 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "war", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "rain_of_nails": {
+      "name": "Rain of Nails", "kind": "spell",
+      "description": "Rake all foes for 8d6 piercing damage, half on a Reflex save. A failed Fortitude save adds four rounds of bleeding.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "piercing", "target": "enemies", "triggers": false, "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "success": "half"}},
+        {"kind": "apply", "status": "bleed", "duration": 4, "target": "enemies", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "war", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_last_redoubt": {
+      "name": "The Last Redoubt", "kind": "spell",
+      "description": "For four rounds allies gain 10 temporary hit points and one armour. Each answers enemy melee with 3d6 slashing.",
+      "effects": [
+        {"kind": "apply", "status": "shielded", "duration": 4, "target": "party"},
+        {"kind": "apply", "status": "blade_barrier", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "break_their_line": {
+      "name": "Break Their Line", "kind": "spell",
+      "description": "Strip all foes of their guard. Inspire all allies for three rounds. A failed fear save leaves a foe afraid for four.",
+      "effects": [
+        {"kind": "remove", "status": "defending", "target": "enemies"},
+        {"kind": "apply", "status": "major_inspired", "duration": 3, "target": "party"},
+        {"kind": "apply", "status": "fear", "duration": 4, "target": "enemies", "save": {"kind": "fear", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "war", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "saints_of_the_sword": {
+      "name": "Saints of the Sword", "kind": "spell",
+      "description": "For four rounds the company gains +4 to hit and damage. Each hit deals an extra 2d6 true damage.",
+      "effects": [
+        {"kind": "apply", "status": "pure_strike", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "war"},
+      "source": {"kyr": true}
+    },
+    "a_hand_up": {
+      "name": "A Hand Up", "kind": "spell",
+      "description": "Catch a fallen ally by the wrist and lift them to their feet.",
+      "effects": [
+        {"kind": "remove", "status": "prone", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "the_pilgrims_star": {
+      "name": "The Pilgrim’s Star", "kind": "spell",
+      "description": "Light an ally’s path for an hour. They gain +1 on saves and are one harder to hit.",
+      "effects": [
+        {"kind": "apply", "status": "lit", "duration": 6, "clock": "world-time", "target": "ally"},
+        {"kind": "apply", "status": "forewarned", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "seven_league_laces": {
+      "name": "Seven League Laces", "kind": "spell",
+      "description": "Free an ally from slowness and entanglement. For three rounds they gain +5 evasion and two armour.",
+      "effects": [
+        {"kind": "remove", "status": "slow", "target": "ally"},
+        {"kind": "remove", "status": "entangled", "target": "ally"},
+        {"kind": "apply", "status": "dodge", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "the_long_way_round": {
+      "name": "The Long Way Round", "kind": "spell",
+      "description": "One foe takes 3d6 psychic damage. A failed Will save leaves it fatigued for four rounds.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "3d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "fatigue", "duration": 4, "target": "enemy", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "13 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "travel", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_rope_bridge": {
+      "name": "The Rope Bridge", "kind": "spell",
+      "description": "For three rounds all allies gain +1 to hit, one armour and +1 on Reflex saves.",
+      "effects": [
+        {"kind": "apply", "status": "srd_hastened", "duration": 3, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "the_guides_lantern": {
+      "name": "The Guide’s Lantern", "kind": "spell",
+      "description": "Raise a lantern to cure the company’s blindness. For four rounds one ranged blow in five misses each ally.",
+      "effects": [
+        {"kind": "remove", "status": "blinded", "target": "party"},
+        {"kind": "apply", "status": "entropic_ward", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "the_mountain_pass": {
+      "name": "The Mountain Pass", "kind": "spell",
+      "description": "Loose a rockslide for 7d6 bludgeoning damage to all foes. Rubble slows them for three rounds, or one on a Reflex save.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "7d6"}, "damageType": "bludgeoning", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "slow", "duration": 3, "target": "enemies", "save": {"kind": "reflex", "difficulty": {"kind": "deem", "expression": "16 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}, "lesser": 1}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "travel", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_caravan_bell": {
+      "name": "The Caravan Bell", "kind": "spell",
+      "description": "Lift fatigue and paralysis from all allies. Give each 20 temporary hit points, +4 Constitution and +2 on saves for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "fatigue", "target": "party"},
+        {"kind": "remove", "status": "paralyzed", "target": "party"},
+        {"kind": "apply", "status": "vital_boost", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "road_of_no_return": {
+      "name": "Road of No Return", "kind": "spell",
+      "description": "Each foe failing a Will save wanders beyond reach for three rounds, unable to act.",
+      "effects": [
+        {"kind": "apply", "status": "mazed", "duration": 3, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "18 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "travel", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_last_mile": {
+      "name": "The Last Mile", "kind": "spell",
+      "description": "For five rounds allies gain flight, an extra action each turn, +4 Dexterity, +10 initiative and seven armour.",
+      "effects": [
+        {"kind": "apply", "status": "flight", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "haste", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "the_first_cup": {
+      "name": "The First Cup", "kind": "spell",
+      "description": "Offer a sip of well water. One ally loses thirst and its weakness to fire.",
+      "effects": [
+        {"kind": "remove", "status": "thirst", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "light_in_the_window": {
+      "name": "Light in the Window", "kind": "spell",
+      "description": "Hang a candle in the air beside an ally. It gives light and a flame for one hour.",
+      "effects": [
+        {"kind": "apply", "status": "candlelit", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "loaf_of_the_road": {
+      "name": "Loaf of the Road", "kind": "spell",
+      "description": "Break warm bread for one ally. Lift fatigue and heal 2d4 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "fatigue", "target": "ally"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "2d4"}, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "dry_cloak": {
+      "name": "Dry Cloak", "kind": "spell",
+      "description": "Dry an ally’s clothes. For four rounds they take half damage from cold and lightning.",
+      "effects": [
+        {"kind": "remove", "status": "drenched", "target": "ally"},
+        {"kind": "apply", "status": "waterproof", "duration": 4, "target": "ally"},
+        {"kind": "apply", "status": "stormproof", "duration": 4, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "guest_right": {
+      "name": "Guest Right", "kind": "spell",
+      "description": "Bless an ally for five rounds. The first enemy attack or hostile spell draws 2d6 radiant damage.",
+      "effects": [
+        {"kind": "apply", "status": "consecrated", "duration": 5, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "salt_at_the_door": {
+      "name": "Salt at the Door", "kind": "spell",
+      "description": "Shake the company free of fear. For four rounds all resist fear outright and gain +2 on saves.",
+      "effects": [
+        {"kind": "remove", "status": "fear", "target": "party"},
+        {"kind": "apply", "status": "courage", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "the_banked_hearth": {
+      "name": "The Banked Hearth", "kind": "spell",
+      "description": "Thaw every frozen ally. Each heals 5d6 hit points and takes half cold damage for five rounds.",
+      "effects": [
+        {"kind": "remove", "status": "frozen", "target": "party"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "5d6"}, "target": "party"},
+        {"kind": "apply", "status": "waterproof", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "no_weapons_at_table": {
+      "name": "No Weapons at Table", "kind": "spell",
+      "description": "Heal each ally for 4d6. Still every foe for four rounds or until hurt. A Will save keeps it fighting.",
+      "effects": [
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "4d6"}, "target": "party"},
+        {"kind": "apply", "status": "calmed", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "hospitality", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "the_long_table": {
+      "name": "The Long Table", "kind": "spell",
+      "description": "Feed the company. For six rounds each gains 20 temporary hit points, +4 Constitution and +2 on saves.",
+      "effects": [
+        {"kind": "apply", "status": "vital_boost", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "the_hosts_reckoning": {
+      "name": "The Host’s Reckoning", "kind": "spell",
+      "description": "Halve fire harm to allies for five rounds. Strike every foe for 12d6 fire and heal each ally for 6d8.",
+      "effects": [
+        {"kind": "apply", "status": "fireproof", "duration": 5, "target": "party"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "6d8"}, "target": "party"},
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "12d6"}, "damageType": "fire", "target": "enemies", "triggers": false}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "hospitality", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "a_familiar_tune": {
+      "name": "A Familiar Tune", "kind": "spell",
+      "description": "Hum an old marching song to lift despair from one ally.",
+      "effects": [
+        {"kind": "remove", "status": "despair", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 0, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "read_the_epitaph": {
+      "name": "Read the Epitaph", "kind": "spell",
+      "description": "End an ally’s confusion and lend them an hour of lore to read forgotten inscriptions.",
+      "effects": [
+        {"kind": "remove", "status": "confused", "target": "ally"},
+        {"kind": "apply", "status": "lettered", "duration": 6, "clock": "world-time", "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 1, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "grandmothers_apron": {
+      "name": "Grandmother’s Apron", "kind": "spell",
+      "description": "For three rounds an ally resists charm outright and takes half necrotic damage.",
+      "effects": [
+        {"kind": "apply", "status": "protected", "duration": 3, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 2, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "the_veterans_lesson": {
+      "name": "The Veteran’s Lesson", "kind": "spell",
+      "description": "Recall a drill. An ally gains +20 to hit and ignores concealment on their next attack within two rounds.",
+      "effects": [
+        {"kind": "apply", "status": "true_strike_focus", "duration": 2, "target": "ally"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 3, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "the_forgotten_blow": {
+      "name": "The Forgotten Blow", "kind": "spell",
+      "description": "A foe relives a wound for 5d6 psychic damage. A failed Fortitude save opens it for three rounds of bleeding.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "5d6"}, "damageType": "psychic", "target": "enemy", "triggers": false},
+        {"kind": "apply", "status": "bleed", "duration": 3, "target": "enemy", "save": {"kind": "fortitude", "difficulty": {"kind": "deem", "expression": "14 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 4, "domain": "remembrance", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "roll_of_the_missing": {
+      "name": "Roll of the Missing", "kind": "spell",
+      "description": "Lift despair across the company. For four rounds all resist fear outright and gain +2 on saves.",
+      "effects": [
+        {"kind": "remove", "status": "despair", "target": "party"},
+        {"kind": "apply", "status": "courage", "duration": 4, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 5, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "the_ancestors_hand": {
+      "name": "The Ancestor’s Hand", "kind": "spell",
+      "description": "For five rounds all allies gain +4 Intelligence and +2 on rolls. Each hit adds 1d3 necrotic damage.",
+      "effects": [
+        {"kind": "apply", "status": "major_cunning", "duration": 5, "target": "party"},
+        {"kind": "apply", "status": "ghost_touch", "duration": 5, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 6, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "burden_of_regret": {
+      "name": "Burden of Regret", "kind": "spell",
+      "description": "Each foe takes 8d6 psychic damage. A failed Will save adds four rounds of despair.",
+      "effects": [
+        {"kind": "damage", "amount": {"kind": "deem", "expression": "8d6"}, "damageType": "psychic", "target": "enemies", "triggers": false},
+        {"kind": "apply", "status": "despair", "duration": 4, "target": "enemies", "save": {"kind": "will", "difficulty": {"kind": "deem", "expression": "17 + floor((#castingScore - 10) / 2) + #bonusSpellDC"}}}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 7, "domain": "remembrance", "resistance": true},
+      "source": {"kyr": true}
+    },
+    "remember_your_name": {
+      "name": "Remember Your Name", "kind": "spell",
+      "description": "Break domination and restore drained levels across the company. Each ally heals 6d8 hit points.",
+      "effects": [
+        {"kind": "remove", "status": "dominated", "target": "party"},
+        {"kind": "remove", "status": "drained", "target": "party"},
+        {"kind": "heal", "amount": {"kind": "deem", "expression": "6d8"}, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 8, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
+    "the_returning_host": {
+      "name": "The Returning Host", "kind": "spell",
+      "description": "For six rounds allies gain +2 on rolls and saves, +5 initiative and turn half the harm of every blow back on attackers.",
+      "effects": [
+        {"kind": "apply", "status": "augured", "duration": 6, "target": "party"},
+        {"kind": "apply", "status": "reflect", "duration": 6, "target": "party"}
+      ],
+      "cost": 1, "spell": {"tradition": "divine", "level": 9, "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
     "dry_thread": {
       "name": "Dry Thread", "kind": "spell",
       "description": "Draw a dry thread through an ally’s sleeves to shake off drenching and halve cold damage for a round.",

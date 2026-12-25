@@ -19,6 +19,12 @@ export class CardLines {
     shadowmancer: 'Cold and shadow', oathkeeper: 'Holding and guarding', wildcaller: 'Thorn and bark',
     chaotician: 'Ire and confusion', warbringer: 'Smiting and favour', oceanist: 'Water and salt',
     cherubist: 'Mending and calm', stormcaller: 'Wind and thunder', veneficium: 'Venom and fever',
+    temple_scribe: 'Old tongues and locks',
+    spellwarden: 'Wards and countermagic',
+    maskbearer: 'False faces and stealth',
+    wayfarer: 'Light and safe passage',
+    hearthkeeper: 'Shelter and guest right',
+    namekeeper: 'Ancestors and lost years',
     toughness: 'Hard to bring down', brave: 'Unshaken by fear', strong_willed: 'A mind that holds',
     wise: 'Perception and insight', compassion: 'A healer’s heart', discipline: 'Steady in everything',
   };

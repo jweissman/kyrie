@@ -122,11 +122,95 @@
       "about": "Change the body, its armour and the ground under its feet.",
       "members": {"0": "copper_clot", "1": "quicksilver_soles", "2": "soft_rivets", "3": "knotted_shadow", "4": "the_bellfounders_hand", "5": "glass_marrow", "6": "the_long_stride", "7": "mercury_flood", "8": "the_iron_orchard", "9": "a_second_pair_of_arms"}
     },
+    "chaos_ladder": {
+      "name": "Chaos in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Turn a coin, a wheel or the next casting to chance.",
+      "members": {"0": "loaded_copper", "1": "slip_the_knot", "2": "the_spilled_vat", "3": "the_two_masks", "4": "whistle_down_the_king", "5": "the_misdeal", "6": "the_turncoats_feast", "7": "the_heretics_wheel", "8": "broken_comet", "9": "the_thirteenth_hour"}
+    },
+    "darkness_ladder": {
+      "name": "Darkness in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Move through the watch unseen and put guards to sleep.",
+      "members": {"0": "smudge_the_halo", "1": "hood_of_cinders", "2": "the_thiefs_vigil", "3": "black_lullaby", "4": "hollow_lantern", "5": "the_fifth_watch", "6": "midnight_mass", "7": "the_starless_pit", "8": "night_without_dreams", "9": "eclipse_of_the_heart"}
+    },
+    "death_ladder": {
+      "name": "Death in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Take life, strip its defences and call the Mint’s dead to service.",
+      "members": {"0": "penny_for_the_boatman", "1": "the_sextons_glove", "2": "dust_in_the_throat", "3": "borrowed_flame", "4": "the_widows_bell", "5": "open_the_ossuary", "6": "the_empty_cradle", "7": "the_grave_takes_its_due", "8": "the_funeral_levy", "9": "the_last_census"}
+    },
+    "knowledge_ladder": {
+      "name": "Knowledge in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Decipher locks, see the invisible and read the enemy’s weak points.",
+      "members": {"0": "chalk_the_mark", "1": "the_first_lesson", "2": "the_locksmiths_alphabet", "3": "the_unanswerable_riddle", "4": "map_of_the_unseen", "5": "erase_the_formula", "6": "the_anatomists_psalter", "7": "read_the_last_page", "8": "council_of_owls", "9": "the_living_library"}
+    },
+    "life_ladder": {
+      "name": "Life in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Treat a wound early or spend blood to save the company.",
+      "members": {"0": "steady_hands", "1": "the_red_stitch", "2": "bitter_milk", "3": "the_clean_bed", "4": "breath_of_the_midwife", "5": "the_beating_shield", "6": "the_stolen_years", "7": "the_open_vein", "8": "the_cradle_song", "9": "the_first_morning"}
+    },
     "light_ladder": {
-      "name": "The Light domain's ladder", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
-      "about": "The spells a cleric of Light has by the domain alone, one rung a spell level.",
-      "members": {"0": null, "1": null, "2": null, "3": null, "4": "daylight", "5": "sunburst", "6": null, "7": null, "8": null, "9": null},
-      "holes": {"*": {"gap": "the domain has two spells of its own; its rungs are the light lane's to write"}}
+      "name": "Light in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Read in the dark, burn a mark into an enemy and lead the company into daylight.",
+      "members": {"0": "cool_eyelids", "1": "the_illuminated_page", "2": ["the_open_eye", "first_light"], "3": "robes_of_noon", "4": ["the_burning_lens", "daylight"], "5": ["procession_of_candles", "sunburst"], "6": "the_suns_census", "7": "morning_bells", "8": "the_white_beacon", "9": "dawn_beneath_the_earth"}
+    },
+    "love_ladder": {
+      "name": "Love in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Break a charm or pay for an ally’s safety with your own blood.",
+      "members": {"0": "laugh_together", "1": "a_ribbon_of_favour", "2": "the_honest_vow", "3": "stay_my_hand", "4": "the_parting_gift", "5": "a_heart_divided", "6": "the_wedding_garland", "7": "a_mothers_fury", "8": "the_beloveds_name", "9": "love_outlives_the_grave"}
+    },
+    "magic_ladder": {
+      "name": "Magic in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Open a door, answer a spell and strip a rival’s wards.",
+      "members": {"0": "erase_the_hex", "1": "spellcatchers_knot", "2": "the_keymakers_psalm", "3": "ashen_syllable", "4": "the_counterseal", "5": "ink_of_the_inquisitor", "6": "break_the_looking_glass", "7": "litany_of_clear_voices", "8": "the_sevenfold_script", "9": "the_unwritten_word"}
+    },
+    "nature_ladder": {
+      "name": "Nature in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Call the pack and bring winter underground.",
+      "members": {"0": "chalk_moss", "1": "the_badgers_shoulders", "2": "owl_at_the_ear", "3": "the_hounds_below", "4": "burrowing_briar", "5": "salamanders_coat", "6": "the_scent_of_blood", "7": "winter_in_the_roots", "8": "the_bears_of_the_north", "9": "the_wild_hunt"}
+    },
+    "ocean_ladder": {
+      "name": "Ocean in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Hide in fog, entangle a crew or crush an army under the sea.",
+      "members": {"0": "bilge_rinse", "1": "harbour_fog", "2": "anchor_prayer", "3": "the_divers_bell", "4": "boiling_spring", "5": "fishers_knot", "6": "the_whales_mouth", "7": "salt_in_the_wound", "8": "breakwater", "9": "the_weight_of_the_sea"}
+    },
+    "law_ladder": {
+      "name": "Law in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Restrain a foe and punish the breaking of the peace.",
+      "members": {"0": "clerks_rebuke", "1": "right_of_reply", "2": "the_bailiffs_chain", "3": "oath_of_office", "4": "seal_of_forfeit", "5": "the_witness_stand", "6": "writ_of_restraint", "7": "the_court_adjourns", "8": "the_kings_peace", "9": "the_final_decree"}
+    },
+    "poison_ladder": {
+      "name": "Poison in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Draw out venom or make a foe vulnerable to acid, light and sound.",
+      "members": {"0": "scrape_the_slug", "1": "adders_kiss", "2": "the_cupbearers_cure", "3": "bellbane", "4": "the_leaking_crucible", "5": "the_tasters_grace", "6": "lead_in_the_veins", "7": "the_bitter_orchard", "8": "sleep_of_the_asp", "9": "coronation_of_vipers"}
+    },
+    "storm_ladder": {
+      "name": "Storm in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Ground lightning and turn the full thunder against both sides.",
+      "members": {"0": "sailors_whistle", "1": "grounding_pike", "2": "wind_at_the_back", "3": "forked_tongue", "4": "hail_on_the_roof", "5": "the_thunderhead", "6": "the_lightning_rod", "7": "windless_eye", "8": "the_broken_sky", "9": "judgment_of_the_peaks"}
+    },
+    "trickery_ladder": {
+      "name": "Trickery in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Pick a lock under cover and leave a dozen false faces behind.",
+      "members": {"0": "last_laugh", "1": "the_raised_hem", "2": "the_burglars_blessing", "3": "the_false_witness", "4": "stolen_faces", "5": "the_crooked_ledger", "6": "the_baited_hook", "7": "a_thousand_alibis", "8": "borrowed_knives", "9": "the_fools_coronation"}
+    },
+    "war_ladder": {
+      "name": "War in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Brace a line, break a guard and arm the whole company.",
+      "members": {"0": "rivet_charm", "1": "the_first_rank", "2": "rallying_drum", "3": "picket_duty", "4": "the_rams_head", "5": "the_breach", "6": "rain_of_nails", "7": "the_last_redoubt", "8": "break_their_line", "9": "saints_of_the_sword"}
+    },
+    "travel_ladder": {
+      "name": "Travel in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Light the road and carry the company over the last mile.",
+      "members": {"0": "a_hand_up", "1": "the_pilgrims_star", "2": "seven_league_laces", "3": "the_long_way_round", "4": "the_rope_bridge", "5": "the_guides_lantern", "6": "the_mountain_pass", "7": "the_caravan_bell", "8": "road_of_no_return", "9": "the_last_mile"}
+    },
+    "hospitality_ladder": {
+      "name": "Hospitality in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Offer shelter, enforce guest right and turn the hearth on a hostile host.",
+      "members": {"0": "the_first_cup", "1": "light_in_the_window", "2": "loaf_of_the_road", "3": "dry_cloak", "4": "guest_right", "5": "salt_at_the_door", "6": "the_banked_hearth", "7": "no_weapons_at_table", "8": "the_long_table", "9": "the_hosts_reckoning"}
+    },
+    "remembrance_ladder": {
+      "name": "Remembrance in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Recover drained years and fight with the skill of a lost friend.",
+      "members": {"0": "a_familiar_tune", "1": "read_the_epitaph", "2": "grandmothers_apron", "3": "the_veterans_lesson", "4": "the_forgotten_blow", "5": "roll_of_the_missing", "6": "the_ancestors_hand", "7": "burden_of_regret", "8": "remember_your_name", "9": "the_returning_host"}
     },
     "major_arcana": {
       "name": "The major arcana", "kind": "card", "axis": "face", "of": "item", "by": "face",

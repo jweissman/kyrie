@@ -96,11 +96,11 @@ describe('1-3: peoples, species, variants and aspects', () => {
 describe('4-6: classes, specializations, backgrounds, feats, spells and traits', () => {
   it('gives a cleric its domain cantrips and the spells it picks, gated by ⌈level / 2⌉, as Orsino does', () => {
     expect(Canon.classes.cleric!.specializations).toContain('vitalist');
-    expect(Canon.classes.cleric!.specializations).toHaveLength(12);
+    expect(Canon.classes.cleric!.specializations).toHaveLength(18);
     const picks = ['cure', 'bless', 'anoint', 'prayer', 'resist_fire', 'cure_serious'];
     const novice = Probe.creature('novice', { classId: 'cleric', raceId: 'dwarf', traits: ['vitalist'], spells: picks });
     expect(novice.base.abilities).toEqual(['defend', 'cure_minor', 'comprehend_languages_divine', 'obscuring_mist_divine',
-      'sanctify', ...picks]);
+      'sanctify', 'steady_hands', ...picks]);
     // The SRD's abjuration beside Life since srd-proving-cases.md case 38.
     expect(Canon.abilities.resist_fire!.spell).toEqual({ tradition: 'divine', level: 2, domain: 'life',
       school: 'abjuration' });

@@ -2897,6 +2897,7 @@
     "test/small/mint.test.ts": 5460,
     "test/small/mint-hunts.test.ts": 8020,
     "test/small/mint-hexes.test.ts": 3830,
-    "test/small/arcane-schools.test.ts": 1497
+    "test/small/arcane-schools.test.ts": 1497,
+    "test/small/divine-domains.test.ts": 3050
   }
 }

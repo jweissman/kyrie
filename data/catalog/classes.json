@@ -587,7 +587,13 @@
         "oceanist",
         "cherubist",
         "stormcaller",
-        "veneficium"
+        "veneficium",
+        "temple_scribe",
+        "spellwarden",
+        "maskbearer",
+        "wayfarer",
+        "hearthkeeper",
+        "namekeeper"
       ],
       "weapons": [
         "light_mace",

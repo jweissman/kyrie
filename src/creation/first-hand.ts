@@ -46,14 +46,16 @@ export class FirstHand {
   // ways of one tradition do not set out alike.
   static of(from: { open: string[]; school: string[]; count: number; skills?: readonly string[] }, known: string[],
     key: string): string[] {
-    // Each spell read once: the hands to weigh are some fifteen hundred to a way.
+    // Read each spell once. The school is the highest priority in rank, so any hand without it
+    // loses if a spell of the school is available. Keep the original order for ties.
     const read = new Map([...from.open, ...known].map(id => [id, {
       uses: FirstHand.idle(id, from.skills ?? []) ? 0 : FirstHand.bits(id), blow: FirstHand.blow(id),
       own: from.school.includes(id) ? 1 : 0, safe: FirstHand.kept(id) ? 1 : 0,
       drawn: Expressions.seed(`${id}:${key}`) % 1000 }]));
     const has = known.reduce((n, id) => n | read.get(id)!.uses, 0);
     let best: string[] = [], most = -Infinity;
-    for (const hand of FirstHand.hands(from.open, from.count)) {
+    const own = from.school.filter(id => from.open.includes(id));
+    for (const hand of FirstHand.hands(from.open, from.count, own.length ? own : undefined)) {
       const n = FirstHand.rank(hand.map(id => read.get(id)!), has);
       if (n > most) { best = hand; most = n; }
     }
@@ -92,8 +94,16 @@ export class FirstHand {
     return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp
       || !!m.barrier || !!m.absorbs || !!m.reduces);
   }
-  private static hands(open: readonly string[], count: number): string[][] {
-    if (!count) { return [[]]; }
-    return open.flatMap((id, i) => FirstHand.hands(open.slice(i + 1), count - 1).map(rest => [id, ...rest]));
+  private static *hands(open: readonly string[], count: number, required?: readonly string[],
+    start = 0): Generator<string[]> {
+    if (!count) { yield []; return; }
+    for (let i = start; i <= open.length - count; i++) {
+      const id = open[i]!, need = required?.includes(id) ? undefined : required;
+      if (count === 1) {
+        if (!need) { yield [id]; }
+        continue;
+      }
+      for (const rest of FirstHand.hands(open, count - 1, need, i + 1)) { yield [id, ...rest]; }
+    }
   }
 }

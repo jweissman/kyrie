@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: All the domains of the gods have a way and a full cycle of prayers
+    Spec: test/small/divine-domains.test.ts
+    In: prayers of the eighteen domains
+    Test: gives each faith its sign and ten prayers through the ninth level
+
+  Scenario: Clerics can learn the prayers of their own way as they advance
+    Spec: test/small/divine-domains.test.ts
+    In: prayers of the eighteen domains
+    Test: lets each cleric learn and cast a prayer of every level with the slots earned
+
+  Scenario: The Mint’s own soldiers answer the prayers of Death
+    Spec: test/small/divine-domains.test.ts
+    In: prayers of the eighteen domains
+    Test: sends the Mint’s dead to fight beside the priest
+
   Scenario: Each arcane school has a complete cycle from cantrip to ninth level
     Spec: test/small/arcane-schools.test.ts
     In: eight arcane schools in the dungeon

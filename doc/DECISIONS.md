@@ -2348,6 +2348,14 @@ These are Kyr spells. The trade-off is breadth in the dungeon while the inherite
 judgments. Each spell must be available to its school and castable from a legal command with the right cost.
 Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
 
+### DR-436 · A prayer of each level for every domain · 2026-12-25 · active
+
+Give each faith in the catalog a cleric’s way and a cycle of prayers from cantrip to ninth level. A faith may
+already name its prayers by another word, as Order calls its prayers Law. Keep those names. Opening the remaining
+ways expands the choice at creation and changes some seeded clerics. Each way still has to serve a first outing.
+The new prayers are Kyr’s own, with the inherited spells judged separately.
+Source: asks/2026-12-25-divine-domains.md. Adds to: DR-435, DR-022. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

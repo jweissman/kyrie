@@ -1,6 +1,42 @@
 {
   "about": "Traits: permanent grants. Orsino traits are generated into data/catalog/orsino/traits.json with their categories: lineage (given at birth by an ancestry), nature, affinity, character, feat, party and specialization (a school or domain with spell access). This file holds Kyr's own traits and adaptations.",
   "traits": {
+    "temple_scribe": {
+      "name": "Temple scribe", "category": "specialization",
+      "description": "You keep the temple archives. You can read a dead language and follow the cut of a key.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "knowledge"},
+      "source": {"kyr": true}
+    },
+    "spellwarden": {
+      "name": "Spellwarden", "category": "specialization",
+      "description": "You guard the holy names. You can silence a rival and strip the wards from an enemy.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "magic"},
+      "source": {"kyr": true}
+    },
+    "maskbearer": {
+      "name": "Maskbearer", "category": "specialization",
+      "description": "You wear a new face at every feast. You lend it to a friend when the watch draws near.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "trickery"},
+      "source": {"kyr": true}
+    },
+    "wayfarer": {
+      "name": "Wayfarer", "category": "specialization",
+      "description": "You tend the shrines at crossroads. You light the way and lift the fallen.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "travel"},
+      "source": {"kyr": true}
+    },
+    "hearthkeeper": {
+      "name": "Hearthkeeper", "category": "specialization",
+      "description": "You keep the sacred fire. You feed the hungry and punish violence at your table.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "hospitality"},
+      "source": {"kyr": true}
+    },
+    "namekeeper": {
+      "name": "Namekeeper", "category": "specialization",
+      "description": "You recite the names of the dead. You call their gifts back to the living.",
+      "modifiers": {}, "spellAccess": {"tradition": "divine", "domain": "remembrance"},
+      "source": {"kyr": true}
+    },
     "rises_again": {
       "name": "Rises Again",
       "category": "nature",
