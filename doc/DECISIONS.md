@@ -2247,6 +2247,18 @@ Source: asks/2026-12-25-fight-cards.md. Adds to: DR-378, DR-422. Capability: I-p
 Trade-off: a chart's shape is no longer the author's to draw.
 Source: asks/2026-12-25-coordinates.md. Adds to: DR-133, DR-315. Capability: none (buglist: authoring). Rows: OR-9202.
 
+### DR-427 · A walk keeps the undertaking its player chose; helpers are asked for findings first · 2026-12-25 · active
+
+"it may be that we need to change what sort of work we ask for, ie disco and derisk rather than prototype and conflict". And of adventures, "You don't feel the adventures provide useful engine pressure?" The lead's calls, which can be taken back:
+
+- **The first press at which a chosen undertaking has no step, no wait and no word** is what drives OR-11106 from here: a favour and a job walked so (OR-11282), and a place come back to with something told from one come back to with nothing (OR-11283).
+- **A named condition has one meaning for every reader** (OR-11288): of a fixed subject, of one the caller binds, and of anyone at all, which says that help exists and not whose. One contract, before a second reader is mended by itself.
+- **A helper is asked for a finding or a proof first,** in a tree that changes no engine file; what it finds is built once, by whoever lands. Trade-off: a mend comes a step later, and no two trees change the same file.
+- **Adventures come in one at a time,** and each answers one thing it found by a mend before the next. The second companion's favour is of another setting, in Kyr and scenes alone: what it cannot say is the next capability to weigh.
+- **Leaving a dungeon's levels unmade is not the next cost to take** (OR-11174 read no gain on s0); the toll keeps its place as the proof that what is unmade is not taken for absent (OR-11295). What is next is chosen from the landed build, measured.
+
+Source: asks/2026-12-25-choice-kept.md. Adds to: DR-420, DR-414, DR-352. Capability: VI-platform/testing.feature, I-play/gold-thread.feature. Rows: OR-11282, OR-11283, OR-11106, OR-11288, OR-11295, OR-11174, OR-11180.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
