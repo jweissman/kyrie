@@ -88,7 +88,7 @@ describe('the old stones, below the dome', () => {
   it('shows the cup as laid out for the dead before it is taken, and says what taking it has done', async () => {
     const j = await start();
     const seen = await j.play('>s1_manor_kitchen');
-    expect(seen).toMatch(/horn lantern hangs on a nail/);
+    expect(seen).toMatch(/horn lantern hangs by the kitchen door/);
     Placed.at(j, r('s1_stones_under'));
     // Read where the company stands, not waited for: what is down here warns it off, and while it does there is no
     // wait but standing its ground (OR-163: Engaged).
