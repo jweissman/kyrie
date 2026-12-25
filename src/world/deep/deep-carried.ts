@@ -23,7 +23,7 @@ export class DeepCarried {
   static readonly kinds = new Set(Object.keys(treasure.possessionCount.groups));
   // The depths the template's tiers are written for; deeper is as the deepest.
   static readonly deepest = Object.keys(treasure.possessionTier.groups).length - 1;
-  static readonly pairs = table.carried as [string, string][];
+  static readonly pairs = table.carried as [string, string, string][];
   static roll(key: string, kind: string, depth: number): Carried {
     const known = this.kinds.has(kind) ? kind : 'any';
     return Stones.possessions(key, { kind: known, depth, deep: `d${Math.min(depth, this.deepest)}` }) as unknown as Carried;
