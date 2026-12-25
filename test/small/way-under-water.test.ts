@@ -39,4 +39,15 @@ describe('a way under water', () => {
     expect(golden(t)).not.toContain('To the stair foot');
     expect(t.glance.acts[0]?.label).toBe('To the long hall');
   });
+  // And with every other room gone to, it is led back to no more: it was stood before and found shut (OR-11324; a
+  // cleric on talirawe, led to the old workings' shaft from every room and out of it again, sixty presses of ninety).
+  it('is led back to no more once it has been stood before, with nothing else left', async () => {
+    const t = await start(workings);
+    t.follow('vein');
+    for (const to of ['stair foot', 'sealed stair', 'long hall', 'far store', 'long hall', 'sealed stair']) {
+      await t.play(`To the ${to}`);
+    }
+    expect(golden(t)).toEqual([]);
+    expect(t.glance.continuance).toMatchObject({ kind: 'frontier' });
+  });
 });

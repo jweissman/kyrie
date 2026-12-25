@@ -411,8 +411,10 @@ export class AimContinuity {
   // stair drawn plain, and its successor was nowhere; OR-7350).
   private static helped(campaign: CampaignView, at: Pick<Led, 'acts' | 'cands' | 'out'>, who: string):
     { acts: Promoted[]; continuance: Continuance } {
-    const said = `Your aim's fight is beyond ${Outmatched.alone(campaign) ? 'you alone' : 'the company as it is'}: `
-      + Outmatched.asked(campaign, who);
+    const said = Outmatched.beside(campaign, campaign.world.one('at', campaign.playerActor ?? 'party') ?? '')
+      ? `Before you go in alone, ${Outmatched.asked(campaign, who)}`
+      : `Your aim's fight is beyond ${Outmatched.alone(campaign) ? 'you alone' : 'the company as it is'}: `
+        + Outmatched.asked(campaign, who);
     const led = at.acts.find(a => a.why === 'help' || at.cands.some(c => c.choice === a.choice && c.whys.includes('help')));
     const cand = led ? undefined : at.cands.find(c => !c.held && !c.barred && c.whys.includes('help'));
     const step = led ? AimFriend.asking(led) : cand && Promotion.gild(cand);
