@@ -41,8 +41,8 @@ export interface BundleRequest {
   // The module that staged it (StagedSituations): what it tells of a place, it tells as that module does.
   stagedBy?: string;
   // The query of that module's that brings it into the world, where it is not there from the start (AwaitedStagings).
-  // found: the roles its staging leaves to be found as it comes in, in the order that query is asked of them, each with
-  // the type it must be; filled: once it comes, who or what each is (FoundRoles).
+  // found: the roles its staging leaves to be found as it comes in, its place first where that is one, each with the
+  // type it must be; filled: once it comes, who or what each is (FoundRoles).
   awaits?: string; found?: Record<string, string>; filled?: Record<string, string>;
   // The installed module it is a part of (ModuleExtension): named under that one's namespace, drawing on its random
   // identity, compiled against what it declares; installed after it, as no installation of its own.
