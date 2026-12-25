@@ -53,7 +53,7 @@ export class ChoiceWording {
       const odds = this.odds(campaign, resolve, company), by = this.maker(campaign, resolve, company);
       name += `${by ? ` · ${by} tries it` : ''}${odds ? ` · ${odds}` : ''}`
         + `${Patience.stakes(campaign, action, Transitions.takes(action).minutes) ? ' · fail, and you fight'
-          : this.final(Guards.settled(world, action), campaign.module) ? ' · one try' : ''}`;
+          : this.closes(campaign, action) ? ' · one try' : ''}`;
     }
     // Risking a hazard says what it would do to whoever goes first, once it is understood.
     const hurt = resolve?.name === 'expose' && action.schema === 'risk' ? this.hurt(campaign, action, resolve) : undefined;
@@ -117,6 +117,10 @@ export class ChoiceWording {
   // badly is not talked to again), or what it needs, failing it takes away, and nothing in the world undoes that (a
   // word put badly in a disputation can be put again the next day). A cold playtest failed one and learnt only after
   // that it had been the only try (the audit's SLIP-08).
+  // The same of an act as it is offered.
+  static closes(campaign: CampaignView, action: Operator): boolean {
+    return action.resolve?.name === 'check' && this.final(Guards.settled(campaign.world, action), campaign.module);
+  }
   static final(action: Operator, module: Module): boolean {
     const needs = this.needs(action.requires);
     const closing = action.failure.filter(c => (c.kind === 'assert' && needs.not.has(World.key(c.call)))

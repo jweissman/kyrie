@@ -66,7 +66,9 @@ export class LensQuestion {
   private static deep(levels: Record<string, LensLevel>): LensAsked {
     const depths: Record<string, Depth> = {};
     for (const l of Object.values(levels)) {
-      for (const r of l.rows) { if (!l.to[r.id] && !depths[r.id]) { depths[r.id] = RowDepth.of(r.label); } }
+      for (const r of l.rows.filter(x => !l.to[x.id] && !depths[x.id])) {
+        depths[r.id] = RowDepth.of(r.label, [], undefined, r);
+      }
     }
     return { levels, depths };
   }

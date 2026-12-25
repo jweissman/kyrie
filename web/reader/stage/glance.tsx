@@ -219,14 +219,14 @@ export class GlanceStage {
   // open: the row whose second look stands open (SecondLook, OR-2270).
   static Asked({ app, draw, row, n, open }: { app: ReaderApp; draw: Draw; row: Choice; n: number; open?: string }) {
     const leaves = app.state.frame?.question?.place?.marks[row.id] ?? [], depth = GlanceStage.depth(app, row.id);
-    const words = RowDepths.words(depth, () => row.label);
+    const words = RowDepths.words(depth, () => row.label), beside = RowDepths.beside(depth, words, row.note);
     const seen = SecondLook.parts(open, app.state.frame, row.id, { depth, drawn: words, gilded: Guidance.shown(app) });
     // Done here with nothing new to give (Spent, OR-6700): its words grey, as every client draws it.
     return <li data-question="row" data-continues={GlanceStage.continues(app, row) || undefined}
       data-condition={Pip.condition({ spent: !!row.spent })}>
       <ChoiceRow.Act choice={row} draw={draw} shown={n} className="led-act asked"
         {...ChoiceRow.mark(Fold.mark(leaves, Guidance.shown(app)))} {...seen.look ? { look: seen.look } : {}}
-        more={seen.more} label={Typography.curl(words)} {...row.note ? { aside: Typography.curl(row.note) } : {}} /></li>;
+        more={seen.more} label={Typography.curl(words)} {...beside ? { aside: Typography.curl(beside) } : {}} /></li>;
   }
   // Whether a row of the question is the act the aim is carried on by, said on it as on one the glance leads with
   // (Acts): the way the company came, the last of the four, or a way on beside a danger's rows, which stand first.
@@ -585,7 +585,8 @@ export class GlanceStage {
         const said = GlanceStage.note(a, c, label), aimed = !!said && !!a.aimSaid;
         // Beneath it only what it adds: never what kind of thing it is (its indicator says that), but whom it is done
         // with where its words do not say (the owner, 11 November: "Offer the heel of a loaf": to whom?).
-        const note = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
+        const own = (aimed && !gilded ? undefined : said) ?? GlanceStage.whom(app, a, label);
+        const note = RowDepths.beside(depth, label, own);
         // One indicator at the left carries what it is: one colour, by the precedence every client reads (see Pip);
         // the rest of it stays neutral (the owner, 11 November: colour concentrated, sparing, consistent).
         const seen = SecondLook.parts(open, app.state.frame, a.choice, { depth, drawn: label, gilded });

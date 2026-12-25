@@ -40,19 +40,20 @@ export interface ZxRow {
 }
 // The question's depths, as the engine carries them where it does (OR-2223: RowDepths, by row id), read where they are
 // and the label where they are not: typed here by what is read of them, so the Spectrum stands with or without them.
-export type Depths = Record<string, Pick<Depth, 'intent' | 'title' | 'says' | 'why'>> | undefined;
+export type Depths = Record<string, Pick<Depth, 'intent' | 'title' | 'says' | 'why' | 'stake'>> | undefined;
 export class ZxRows {
   // The keys that take a row: 1 to 9, unseen.
   static readonly most = 9;
   // A row's words: its intent where the engine gives its depths, else its label; and what more there is to say of it,
   // as a second look says it (RowDepth.look), never its words again (the owner, 30 November, night), what a press costs
-  // or risks apart from the rest (RowDepth.weighed), the row's own note (its price, its hours, its odds) with it.
-  static words(id: string, label: string, depths: Depths, note?: string): Pick<ZxRow, 'label' | 'say' | 'more'> {
+  // or risks apart from the rest (RowDepth.weighed), the row's own note (its price, its hours, its odds) with it; and at
+  // its right, lit or not, what it stakes that its intent does not say (Depth.stake).
+  static words(id: string, label: string, depths: Depths, note?: string): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
     const d = depths?.[id];
     if (!d) { return { label, ...note ? { say: note } : {} }; }
     const { costs, rest } = RowDepth.weighed(d, d.intent, note ? { note } : {});
     const say = costs.join(' · '), more = rest.join(' · ');
-    return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {} };
+    return { label: d.intent, ...say ? { say } : {}, ...more ? { more } : {}, ...d.stake ? { price: d.stake } : {} };
   }
   // What is said of a row lit: what its press costs or risks, then the rest.
   static said(row: Pick<ZxRow, 'say' | 'more'>): string { return [row.say, row.more].filter(Boolean).join(' · '); }

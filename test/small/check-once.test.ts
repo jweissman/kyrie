@@ -3,6 +3,10 @@ import { Tiny } from '../support/tiny';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { PlaySession } from '../../src/session/play-session';
+import { MenuTree } from '../../src/frame/menu-tree';
+import type { Frame } from '../../src/creation/protocol';
+import type { ReaderApp } from '../../web/reader/reader-app';
+import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // A try limit on a check (CB-05): `Resolve check(…) once.` is a try spent whatever comes of it. Failed, the plea is
 // not offered again, and the world keeps that it was made (a fact, kept in a save); made of one keeper, it may still be
@@ -50,5 +54,25 @@ describe('a check tried once', () => {
     free.journey.roll('fail');
     await free.play('Plead with Wat');
     expect(pleas(free)).toContain('Plead with Wat to open the gate');
+  });
+  // OR-11567 (the careful reader's run of 25 December, P88): "Sit down across from Morwen" had taken a coin, said only
+  // under the rows, and only of the row lit. What a press takes and that there is one try stand on the row itself.
+  it('says on its row that there is one, and what a press takes, where the row\'s few words leave them out', async () => {
+    const dealt = yard(true).replace(/}\s*$/, `}
+      Action sit(actor: group, site: place) "Sit down across from Wat Underwood and let him deal you in, a penny a hand" {
+        Requires able(actor) and at(actor, site) and quantity(actor, gold) >= 1.
+        On success { Decrease quantity(actor, gold) by 1. } }
+      Initially Set quantity(party, gold) to 3.`);
+    const t = await Tiny.start(dealt, { party, horizon: [], pages: true });
+    const frame = { screen: t.screen, leaf: t.leaf } as unknown as Frame;
+    const { rows, depths } = MenuTree.question(frame, { kind: 'place' }).place!;
+    const app = { state: { frame: { ...frame, question: { focus: { kind: 'place' } } } },
+      props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+    const drawn = rows.map(c => ZxPlay.row(app, c, { depths })).filter(r => /^(?:Sit|Plead)/.test(r.label));
+    // Not said again in the line under the rows, which says the rest of what a lit one weighs.
+    expect(drawn.map(r => [r.label, r.price, r.say]).sort()).toEqual([
+      ['Plead with Hild to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
+      ['Plead with Wat to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
+      ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
 });

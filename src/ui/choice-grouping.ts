@@ -268,6 +268,10 @@ export class ChoiceGrouping {
     const minutes = context.world ? ActionTime.minutes(action, context.world) : choice.time * 10;
     return { minutes, ...ActionTime.until(action, minutes, context.world) };
   }
+  // What doing it takes, whether there is one try at it, and whether it rules out others said there.
+  private static stakes({ fee, final, decides }: Row['choice']): { costs?: number; final?: true; decides?: true } {
+    return { ...fee ? { costs: fee } : {}, ...final ? { final } : {}, ...decides ? { decides } : {} };
+  }
   private static place(out: Grouped, row: Row, context: GroupingContext) {
     const { choice, action } = row;
     const bound = Object.entries(action.bindings ?? {}).filter(([k]) => !['actor', 'site'].includes(k))
@@ -277,7 +281,7 @@ export class ChoiceGrouping {
       ...(row.by?.length && !context.solo ? { by: row.by } : {}), ...row.cast ? { cast: row.cast } : {},
       ...(bound.length ? { bound } : {}), ...(action.grave ? { grave: action.grave } : {}), ...this.press(action),
       ...(action.answers ? { answer: true } : {}), ...ChoiceGrouping.owned(action), ...ChoiceIds.again(action),
-      ...(choice.fee ? { costs: choice.fee } : {}), ...choice.decides ? { decides: true as const } : {},
+      ...ChoiceGrouping.stakes(choice),
       ...context.rows ? {} : { ...ChoiceGrouping.grounded(action, context), ...Lessons.of(action, context.names) } };
     const schema = action.schema ?? action.id, b = action.bindings ?? {}, by = action.speaker;
     ChoiceGrouping.warn(leaf, action, context);

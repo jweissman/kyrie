@@ -13,6 +13,8 @@ export interface PublicChoice {
   keyed?: string;
   // What doing it takes from the purse (ChoiceWording.costs): a talk opened never says it as it opens (OR-9890).
   fee?: number;
+  // Whether, failed, it cannot be tried again (ChoiceWording.closes).
+  final?: true;
   // Whether it rules out others said to the same person, offered now (Alternatives.said): a talk opened never says it
   // as it opens either, the words left for the player to choose among (OR-10432).
   decides?: true;

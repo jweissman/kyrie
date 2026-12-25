@@ -16,4 +16,9 @@ export class RowDepths {
   static words(depth: Depth | undefined, given: () => string): string {
     return depth ? RowDepth.line(depth, RowDepths.phone()) : given();
   }
+  // What the words drawn leave out of what the row stakes (Depth.stake: its coin, its one try), said beside them before
+  // whatever else is.
+  static beside(depth: Depth | undefined, drawn: string, note?: string): string | undefined {
+    return [drawn === depth?.title ? '' : depth?.stake, note].filter(Boolean).join(' · ') || undefined;
+  }
 }

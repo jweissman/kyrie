@@ -21,7 +21,7 @@ export class RowDepths {
     const depths: Record<string, Depth> = {};
     place.rows.forEach((r, i) => {
       const led = i < place.promoted ? primary[i]?.choice : undefined;
-      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press);
+      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press, r);
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });
@@ -51,6 +51,6 @@ export class RowDepths {
     return { ...talk, depths: this.each(talk.rows, talk.marks) };
   }
   private static each(rows: Choice[], marks: Record<string, Leaf[]>): Record<string, Depth> {
-    return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id])]));
+    return Object.fromEntries(rows.map(r => [r.id, RowDepth.of(r.label, marks[r.id], undefined, r)]));
   }
 }

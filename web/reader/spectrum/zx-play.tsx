@@ -30,7 +30,7 @@ import { ZxTold } from './zx-told';
 export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
-    const { label, ...line } = ZxPlay.plainly(ZxRows.words(c.id, ZxPages.plain(c.label), at.depths, c.note));
+    const { label, price, ...line } = ZxPlay.plainly(ZxRows.words(c.id, ZxPages.plain(c.label), at.depths, c.note));
     const mark = Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)), tone = ZxRows.tone(mark);
     // Chosen once, it asks to be chosen again; what it asks is said whole with the scene (ZxParts.asked).
     const asks = !!Grave.armed(c, app.state.frame?.question);
@@ -39,13 +39,13 @@ export class ZxPlay {
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
     return { id: c.id, label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
       ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
-      ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
+      ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : price ? { price } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
       ...asks ? { say: ZxPlay.again, ...line.say ? { kept: line.say } : {} } : line };
   }
-  private static plainly(row: Pick<ZxRow, 'label' | 'say' | 'more'>): Pick<ZxRow, 'label' | 'say' | 'more'> {
+  private static plainly(row: Pick<ZxRow, 'label' | 'say' | 'more' | 'price'>): Pick<ZxRow, 'label' | 'say' | 'more' | 'price'> {
     return { label: row.label, ...row.say ? { say: ZxPages.plain(row.say) } : {},
-      ...row.more ? { more: ZxPages.plain(row.more) } : {} };
+      ...row.more ? { more: ZxPages.plain(row.more) } : {}, ...row.price ? { price: row.price } : {} };
   }
   // What its row says then, the rest said with the scene.
   static readonly again = `${Grave.again}.`;

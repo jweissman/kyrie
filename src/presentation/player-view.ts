@@ -169,6 +169,7 @@ export class PlayerView {
       if (PlayerView.slot.test(row.choice.name)) { throw new Error(`Unfilled slot in a row: ${row.choice.name}`); }
       const fee = ChoiceWording.costs(world, row.action, campaign.playerActor);
       if (fee > 0) { row.choice.fee = fee; }
+      if (ChoiceWording.closes(campaign, row.action)) { row.choice.final = true; }
       return [row];
     }, 'word', row.action.id) ?? []);
     const deciding = Alternatives.said(rows);
