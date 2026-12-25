@@ -107,7 +107,9 @@ export type CombatEvent = (
     immune?: boolean; limit?: boolean;
     // The condition a blow would have left, when the save is against one (a slash's shred, a stab's bleeding).
     against?: string }
-  | { type: 'defend' | 'death' | 'skip' | 'random'; turn: number; actor: string }
+  | { type: 'defend' | 'death' | 'random'; turn: number; actor: string }
+  // A turn lost: to what, and for how many turns more after it (ShakingOff.lost).
+  | { type: 'skip'; turn: number; actor: string; held?: string; left?: number }
   // A check made outside a fight (see Checks): unrolled when it could not have gone otherwise.
   | { type: 'check'; turn: number; actor: string; skill: string; rolled: number; difficulty: number; success: boolean;
     die?: number; stat?: string; modifier?: number; trained?: number; unrolled?: boolean; proof?: boolean;

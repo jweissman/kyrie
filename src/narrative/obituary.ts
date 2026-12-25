@@ -12,7 +12,7 @@ import type { Memorial } from '../memorial';
 import { BlowWeight } from '../blows/blow-weight';
 
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
-type Death = Extract<CombatEvent, { type: 'defend' | 'death' | 'skip' | 'random' }>;
+type Death = Extract<CombatEvent, { type: 'defend' | 'death' | 'random' }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 // How it came to this, when no one of the company is left standing: where and when, what began it, who struck the
 // last blow and with what, and how long it went on. Told from the record of what happened, nothing more.

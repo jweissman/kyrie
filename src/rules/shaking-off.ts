@@ -1,3 +1,4 @@
+import { Conditions } from '../ports/conditions';
 import { Effecting } from './effecting';
 import type { EffectContext } from '../effect-context';
 import type { Expressions } from './expressions';
@@ -16,6 +17,22 @@ export class ShakingOff {
     held.again = { kind: effect.save.kind,
       difficulty: context.expressions.amount(effect.save.difficulty,
         actor ? Effecting.given.context(actor, context.castingLevel) : {}) };
+  }
+  // What the world laid on one of the company (a pit's fall, a gas's sleep: Items.resolve) runs on the world's clock,
+  // which stands still in a fight: one who fell half an hour before had lost every turn of the first fight after
+  // (OR-11580). A fight shakes it off them: it costs their first turn there, as a foe's own would, and is over.
+  static roused(statuses: Fighter['statuses']): Fighter['statuses'] {
+    return statuses.map(s => {
+      if (s.clock !== 'world-time' || !Conditions.skips(s.id)) { return s; }
+      const { clock: _, ...held } = s;
+      return { ...held, remaining: 1, waits: true };
+    });
+  }
+  // What takes a turn from its holder, and for how many more after this one, where that is counted in turns: told with
+  // the turn lost ("You cannot act: prone, this turn only."), which had been told with no reason.
+  static lost(holder: Fighter): { held?: string; left?: number } {
+    const [most] = holder.statuses.filter(s => Conditions.skips(s.id)).sort((a, b) => b.remaining - a.remaining);
+    return !most ? {} : { held: most.id, ...most.clock || most.again ? {} : { left: Math.max(0, most.remaining - 1) } };
   }
   static tick(holder: Fighter, context: EffectContext) {
     for (const s of holder.statuses.filter(s => s.again && holder.hp > 0)) {
