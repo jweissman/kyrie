@@ -64,7 +64,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the words of the resting page', () 
       let aims = 0;
       for (let step = 0; step < 5; step++) {
         await page.waitForTimeout(900);
-        // Every row under the hand in turn: the page takes no notice of the first a hand not yet moved comes to rest on.
+        // Every row under the hand in turn: the page takes no notice of the first a hand not yet moved rests on.
         for (const row of await page.locator('.glance .choice-row').all()) {
           await row.hover();
           await page.waitForTimeout(120);
