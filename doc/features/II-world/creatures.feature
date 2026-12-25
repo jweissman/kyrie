@@ -192,7 +192,7 @@ Feature: Creatures with lore
     In: the dead of mist, and force
     Test: a first-level mage's Magic Missile out-damages their staff and their fist on the barrow's spirits
 
-  Scenario: What a thing is made of says what breaks it: metal and lightning, glass and sound, wood and fire
+  Scenario: What a thing is made of says what breaks it: metal and lightning, glass and sound, wood and fire, living wood and blight
     Spec: test/small/made-of.test.ts
     In: what a thing is made of, and the harm that breaks it
     Test: metal takes half again of lightning; clay and stone take it as it comes

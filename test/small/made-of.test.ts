@@ -27,6 +27,9 @@ describe('what a thing is made of, and the harm that breaks it', () => {
     expect(each(['golem/wood', 'elemental/wood_element', 'dryad', 'golem/clay', 'nymph'], 'fire')).toEqual([
       ['golem/wood', 15], ['elemental/wood_element', 15], ['dryad', 15], ['golem/clay', 10], ['nymph', 10]]);
   });
+  it('the dryad is living wood, and blight withers her; dead wood and a nymph take it as it comes', () => {
+    expect(each(['dryad', 'golem/wood', 'nymph'], 'necrotic')).toEqual([['dryad', 15], ['golem/wood', 10], ['nymph', 10]]);
+  });
   it('a first-level mage\'s Shocking Grasp does more to an automaton than their staff or fist, and than to clay', () => {
     const metal = HarmProbe.compared('shocking_grasp', 'automaton'), clay = HarmProbe.compared('shocking_grasp', 'golem/clay');
     expect(metal.spell).toBeGreaterThan(metal.weapon * 3);

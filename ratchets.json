@@ -564,9 +564,9 @@
   "srd-conditions.divergent": {"direction":"min","value":12},
   "subtitle-census.repeats": {"direction":"min","value":0},
   "untimed-specs": {"direction":"min","value":1},
-  "weakness.bare": {"direction":"min","value":2},
+  "weakness.bare": {"direction":"min","value":1},
   "weakness.far": {"direction":"min","value":2},
-  "weakness.idle": {"direction":"min","value":29},
+  "weakness.idle": {"direction":"min","value":15},
   "world-caches.byHand": {"direction":"min","value":19},
   "world-caches.hidden": {"direction":"min","value":0},
   "world-starters": {"direction":"min","value":693}

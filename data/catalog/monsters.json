@@ -753,6 +753,7 @@
         "summon_animal"
       ],
       "traits": ["wooden"],
+      "resistances": {"necrotic": -0.5},
       "habitats": [
         "grove"
       ],
@@ -768,7 +769,7 @@
       "source": {
         "orsino": "monsterType:Dryad",
         "fidelity": "adapted",
-        "notes": "Composed by OrsinoMonsters (fey class, Dryad type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
+        "notes": "Composed by OrsinoMonsters (fey class, Dryad type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template. Kyr's own besides: she is living wood, and takes half again of necrotic harm (blight) and, by her Wooden trait, of fire."
       }
     },
     "elemental": {
