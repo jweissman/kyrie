@@ -3,7 +3,7 @@ import { AdventureCensus } from '../../scripts/adventure-census';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import kept from '../../ratchets.json';
 
-// The corpus in the reference hex, counted on the reference seeds (OR-8125, scripts/adventure-census.ts): of the 58
+// The corpus in the reference hex, counted on the reference seeds (OR-8125, scripts/adventure-census.ts): of the 60
 // authored adventures, how many have a way in on the first country's land, in the first town's own hex, within two
 // hexes of it, an entry the first town gives, and one given at once. Each held by a ratchet that only rises. First
 // read (10 December, census-1210): on s0, s4 and s7 every one is placed in the country and led to by the first town
@@ -15,7 +15,7 @@ describe('the corpus in the reference hex', () => {
   for (const seed of AdventureCensus.seeds) {
     it(`${seed}: placed, in the hex, near, findable and open no fewer than kept`, async () => {
       const now = await AdventureCensus.placed(seed, NodeBundleSource.shared);
-      expect(now.corpus).toBe(59);
+      expect(now.corpus).toBe(60);
       for (const count of AdventureCensus.counts) {
         expect([count, now[count]]).toEqual([count, Math.max(now[count], ledger[`adventure-census.${seed}.${count}`]!.value)]);
       }

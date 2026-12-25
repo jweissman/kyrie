@@ -125,6 +125,7 @@ plan. The core city retains a costly fallback for each job, so the siege cannot 
 | the Candlewood — Ennor Tillet | Walks before the relief column through the dark streets with a shuttered lantern and a felt-wrapped stick, and says where the road goes when no one can see it. If she crossed the mere and was not seen again, Pim walks in front, and does not talk. |
 | Ostrel Mere — Mererid Hoyle | Says what a held thing costs the city: a face held is a face lost, and what was taken is walked home, by night, at the pace of an oar. If the whale came down, she sits by the gate and says she can feel it in the table. |
 | the Skirl — Gwenllian Rennick | Sings the wall's gate shut and open in two voices with her apprentice, so that it stands on the beat between them. If the Span gave under the wedding, she does not sing at all, and Corrie sings both parts flat. |
+| the Doon commote — Nest Hobday | Sets a cup before the empty chair for whoever is on no list, and reads the Ash's count of her sister's hill against it. If the hill was sealed off the Sheet, she sets the cup out all the same, and cannot say who told her to. |
 
 ### The second bell: the offer that almost works
 

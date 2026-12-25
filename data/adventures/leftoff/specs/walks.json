@@ -48,5 +48,14 @@
     ">chapel",
     "=until duskNow()",
     "Untie the ribbon"
+  ],
+  "reads": [
+    ">stile",
+    "Ask Dunmore what his form asks",
+    ">chart_room",
+    "Ask Eluned about the Sheet",
+    "Ask Eluned what became",
+    "Tell Eluned you know what the clerk wrote",
+    "Tell Eluned that someone in the valley remembers"
   ]
 }
