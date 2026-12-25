@@ -17,7 +17,8 @@ describe('the telling of a fight just won', () => {
   it('tells the fall in the fight, not again as lying dead; the next page says where it lies', async () => {
     const t = await Tiny.start(den, { horizon: ['inhabitants'] });
     await t.perform(t.journey.choices().find(c => /^attack\(/.test(c.command))!.command);
-    expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toMatch(/falls/);
+    // Told in one line, where it cost nobody anything ("the grey wolf has fallen"), or blow by blow ("It falls").
+    expect(t.leaf.exchange?.lines.map(l => l.text).join(' ')).toMatch(/falls|has fallen/);
     expect(t.leaf.presence.join(' ')).not.toMatch(/lies dead/);
     await t.play('To the fellside', 'To the den');
     expect(t.leaf.presence.join(' ')).toMatch(/grey wolf lies dead/i);
