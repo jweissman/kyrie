@@ -255,3 +255,8 @@ Feature: Jobs, debts and payoffs
     Spec: test/small/tally-board.test.ts
     In: the tally-board
     Test: sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there
+
+  Scenario: sends nobody after a band whose way in is found only by searching
+    Spec: test/small/tally-board.test.ts
+    In: the tally-board
+    Test: sends nobody after a band whose way in is found only by searching

@@ -73,3 +73,8 @@ Feature: Puzzles and mechanisms
     How: a direction, kept whole, not commissioned; the core pages' contact run leaves wonder out until a wonder has
       its instrument
     When: M22-beta, Game
+
+  Scenario: is open to a company that leads somebody along it
+    Spec: test/features/world/known-way.pin.test.ts
+    In: World › Known ground crossed in one act
+    Test: is open to a company that leads somebody along it

@@ -584,3 +584,8 @@ Feature: The title and Play
     Status: closed (28 Dec): the wizard in one ivory, where he stands in the title's plate; the studio's name and the
       game's in a ring turning to rest about him; the ring goes, and the plate is cut to about him. The embers begun on
       the stab stay OR-7765's, the field before the identity OR-9684's
+
+  Scenario: leaves the keys to an entry of the encyclopedia open over the Spectrum, which Escape puts away
+    Spec: test/features/interface/way-out.pin.test.ts
+    In: Interface › The way out of play
+    Test: leaves the keys to an entry of the encyclopedia open over the Spectrum, which Escape puts away

@@ -119,3 +119,8 @@ Feature: Looking, searching and reading a place
     Status: open (7 Dec)
     How: a tool relation between a profession's work and its things, read by Knowing.use before the weapon kind
     When: M22-beta, Game
+
+  Scenario: of a place that keeps something back says what is in the way, never that it is not there
+    Spec: test/small/search-told.test.ts
+    In: a search
+    Test: of a place that keeps something back says what is in the way, never that it is not there
