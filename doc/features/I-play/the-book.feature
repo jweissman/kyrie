@@ -110,6 +110,22 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Sources: OR-8189 (slice 1 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28)), reversing
       OR-7410 for the sheet alone
 
+  Scenario: holds a spell, each of them: the eight great staves, and neither of Orsino's plain ones
+    Spec: test/small/staff-spells.test.ts
+    In: a great staff
+    Test: holds a spell, each of them: the eight great staves, and neither of Orsino's plain ones
+    Sources: the owner, 25 December ("we already have a cycle of staves"); the SRD's staves hold spells of a school
+
+  Scenario: lets its bearer cast the spell it holds from their own slots, and one without it cannot, each of the eight
+    Spec: test/small/staff-spells.test.ts
+    In: a great staff
+    Test: lets its bearer cast the spell it holds from their own slots, and one without it cannot, each of the eight
+
+  Scenario: gives its spell to no one without a slot to cast it from: a warrior bears it as a staff
+    Spec: test/small/staff-spells.test.ts
+    In: a great staff
+    Test: gives its spell to no one without a slot to cast it from: a warrior bears it as a staff
+
   @OR-9723 @P2 @direction
   Scenario: The encyclopedia's entrance pages invite
     Wanted: The encyclopedia's entrance pages (the bestiary's, and every page that opens a part) are largely empty:

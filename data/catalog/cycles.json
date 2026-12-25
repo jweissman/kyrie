@@ -10,8 +10,8 @@
   },
   "cycles": {
     "great_staves": {
-      "name": "The great staves", "kind": "staff", "axis": "school", "of": "item",
-      "about": "The SRD's eight staves are one for each school of magic. Kyr's great staves (OR-10498) stand on the same axis by what each does: the Closed Circle answers a blow (abjuration), Mercy heals (the SRD's healing is conjuration), Cinders burns (evocation), the Necromancer withers (necromancy), the Long Hour hastens (transmutation).",
+      "name": "The great staves", "kind": "staff", "axis": "school", "of": "item", "by": "held",
+      "about": "The SRD's eight staves are one for each school of magic, each holding spells of its school. Kyr's great staves (OR-10498) stand on the same axis, each by the spell it holds (grants.ability): whoever bears it can cast that spell as one of their own, from their own slots (Kyr has no charges for a thing worn: OR-8364). The Closed Circle holds Dispel Magic, Mercy a cure (the SRD's healing is conjuration), Cinders Fireball, the Necromancer Vampiric Touch, the Long Hour Haste.",
       "members": {
         "abjuration": "staff_of_the_closed_circle", "conjuration": "staff_of_mercy", "divination": null,
         "enchantment": null, "evocation": "staff_of_cinders", "illusion": null,
@@ -23,9 +23,9 @@
         "illusion": {"gap": "the school has Displacement and Mirror Image; a staff of them must do more than the Closed Circle and the Anchor already do for one struck at (OR-11450)"}
       },
       "beside": {
-        "staff_of_power": "the SRD's Staff of Power stands outside its eight, a staff of many schools",
-        "staff_of_the_green_flood": "the woodlands' staff, as the SRD's staff of the woodlands is: a domain's, not a school's",
-        "staff_of_the_anchor": "a staff of weight: what it does is a blow's, of no school",
+        "staff_of_power": "the SRD's Staff of Power stands outside its eight, a staff of many schools; of them it holds evocation's Lightning Bolt",
+        "staff_of_the_green_flood": "the woodlands' staff, as the SRD's staff of the woodlands is: a domain's, not a school's; it holds Barkskin",
+        "staff_of_the_anchor": "a staff of weight, of no school; it holds Gravity Well, and evocation's place is the staff of Cinders'",
         "arcane_conduit": "Orsino's plain staff: it sharpens every spell and holds none",
         "darkwood_staff": "Orsino's plain staff, the least: it sharpens every spell and holds none"
       }
@@ -83,7 +83,7 @@
     "kinds": ["staff", "ring", "blade", "wand", "creature", "spell"],
     "axes": ["school", "energy"],
     "holes": {
-      "staff/school": {"gap": "no staff holds a spell yet; the great staves stand on the schools' axis by what each does"},
+      "staff/school": {"gap": "no staff of the school is written: one must hold a spell of it that runs and be best at something of its own (OR-11450)"},
       "staff/energy": {"excluded": "a staff is its school's; the energy of its blow follows from that, and none is added for the axis"},
       "ring/school": {"gap": "no ring holds a spell; the SRD's do (invisibility, the ram), and one waits on a use a staff's held spell has not"},
       "ring/energy": {"excluded": "the SRD's rings of energy resistance stand on its five energies alone: fire, cold, electricity, acid, sonic"},
