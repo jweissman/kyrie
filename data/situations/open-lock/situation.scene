@@ -1,0 +1,104 @@
+---
+id: open-lock
+title: The lock on the pound
+order: situation
+stakes: legitimacy
+rules: core, bonds, belief, belongings, dominion
+unclocked: the boots hang on the gate for as long as nobody finds the lock
+bound:
+  home: the pound, a place
+  keeper: the keeper
+  near: somebody in the town, or nobody
+cast: boy (the boy on the wall)
+things: pound_lock (the pound lock)
+flags: bootsBack, bootsSold
+claims:
+  picked: A boy had the lock off the pound's gate.; held by keeper, firmly
+facts:
+  picked told: {keeper} says a boy had the lock off the pound's gate, and keeps his boots for it.; bears out picked
+  mule told: The boy says {keeper} had the lock in {their keeper} hand when the mule was let drink.
+  key left: The pound's lock was in the trough with {keeper}'s own key in it, on its red string.; refutes picked
+---
+// A thing missing, of the missing bell's kind (DR-416, DR-420): whoever lost it is sure it was taken, and has made
+// somebody pay for it. Given back without a word, sold, or shown for what it is, it is met again a night later.
+## Glossary
+the boy is blamed: believes(keeper, picked)
+the boy is let off: conviction(keeper, picked) == 0
+you have heard of the boots: knows(you, picked_told)
+you have heard of the mule: knows(you, mule_told)
+you know of the key: knows(you, key_left)
+the lock lies by the trough: at(pound_lock, home)
+you have the lock: carries(you, pound_lock)
+the lock is back: keeps(keeper, pound_lock)
+the lock is sold: keeps(near, pound_lock)
+the boots are back: bootsBack(keeper)
+the boots are sold: bootsSold(keeper)
+the boots are on the gate: not bootsBack(keeper) and not bootsSold(keeper)
+you are at the pound: at(you, home)
+{keeper} has slept on it: hasSleptOn(keeper)
+---
+## Stakes
+THE GATE: The lock on the pound (at home)
+    boots: the boots on the gate; of keeper; resolved when you have heard of the boots
+    core lock: the pound's lock; of keeper; resolved when the lock is back or the lock is sold or the boy is let off
+    done when the boots are back or the boots are sold
+---
+## Cast
+THE BOY: the boy on the wall (at home)
+    a human; he; peaceable
+    seen when the boots are on the gate: A boy sits on the wall in his bare feet. His boots hang on the gate by their laces.
+---
+## Things
+THE POUND LOCK: the pound's lock, a lock (nowhere)
+---
+SCENE THE TROUGH at home
+* Feel along the bottom of the trough [once; when you have heard of the mule; 5 minutes]
+    *The lock comes up open out of the mud, with {keeper}'s key in it on a red string.*
+    (you know of the key) (the lock lies by the trough)
+---
+SCENE AT THE GATE with keeper
+> [once] [when the boots are on the gate] Ask {keeper} whose boots those are
+KEEPER. The boy's. He had the lock off my gate. He can have them when I have it.
+(you have heard of the boots)
+> [once] [when you have heard of the mule and the boy is blamed] Ask {keeper} where the lock was when the mule drank
+KEEPER. On the gate. I have locked that gate for thirty years.
+(you tell keeper of mule told)
+> [when you have the lock and the boy is blamed] Give {keeper} the lock
+KEEPER. In the trough? Then he can pay for the wetting.
+(-1 lock) (the lock is back) ({keeper} sleeps on it)
+> [when you have the lock and the boy is let off] Hand {keeper} the lock
+*{keeper} hangs it on the gate, and tries it twice.*
+(-1 lock) (the lock is back)
+> [once] [when you know of the key and the boy is blamed] Tell {keeper} whose key was in the lock
+*{keeper} feels for the string at {their keeper} neck, and it is not there.*
+KEEPER. Then I did it, and I do not remember it.
+(you tell keeper of key left) (the boy is let off) ({keeper} sleeps on it)
+> [once] [when the lock is sold and the boy is blamed] Tell {keeper} it was you who sold it
+KEEPER. Then it was never him.
+(the boy is let off) ({keeper} disliked that)
+---
+SCENE IN TOWN with near
+> [when you have the lock] Sell {near} the lock
+NEAR. Four coins. I know a pound that wants one.
+(-1 lock) (the lock is sold) (+4 gold)
+---
+SCENE ON THE WALL with boy
+> [once] [when the boots are on the gate] Ask the boy about the lock
+BOY (says the boy). It was never on. The lock was in {their keeper} hand while the mule drank.
+(you have heard of the mule)
+---
+EVENT sold once when the lock is sold
+({keeper} sleeps on it)
+---
+SCENE THE BOOTS at home when you are at the pound
+* when the boy is let off and the boots are on the gate: [id untied]
+    *{keeper} unties the boots and stands them on the wall by the boy, the right way round.*
+    (the boots are back)
+* when {keeper} has slept on it and the boots are back and the lock is back: [id minded]
+    BOY (says the boy). I have the gate now, for a coin a week. The key stays round my neck.
+* when {keeper} has slept on it and the boy is blamed and the lock is back: [id walked]
+    KEEPER (says {keeper}). His boots fetched four coins. He walked home without them.
+    (the boots are sold) (the boy leaves)
+* when {keeper} has slept on it and the boy is blamed and the lock is sold: [id bought]
+    KEEPER (says {keeper}). {near} sold me my own lock this morning. The boots paid for it.
+    (the boots are sold) (the boy leaves)
