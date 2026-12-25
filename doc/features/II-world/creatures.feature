@@ -224,3 +224,21 @@ Feature: Creatures with lore
     In: kinds placed in the open country by their records
     Test: the small beasts of the lost country are seen in the woods, on the meadows and by the sea
     Sources: OR-11105
+
+  Scenario: a beast that holds its ground is one that warns first, on ground that is no site's and no country's own
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: is one that warns first, on ground that is no site's and no country's own
+    Sources: OR-11105
+
+  Scenario: a beast that holds its ground stands in a few stretches of its ground, away from every road and town, and moves no sighting
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: stands in a few stretches of its ground, away from every road and town, and moves no sighting
+    Sources: OR-11105
+
+  Scenario: a beast that holds its ground warns a company that comes on it, in its temper's plain words, and lets go one that goes on
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: warns a company that comes on it, in its temper's plain words, and lets go one that goes on
+    Sources: OR-11105

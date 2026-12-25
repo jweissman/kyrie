@@ -54,7 +54,8 @@ export class QuantityBestiary {
     const habitats = Object.keys(Canon.habitats);
     const dens = [...habitats.flatMap(h => RegionEcology.recorded(h)),
       ...Object.values(RegionEcology.tables.denBeast.groups).flat()].map(r => this.base(r._key));
-    const open = RegionEcology.seen(new Set(habitats)).map(([id]) => this.base(id));
+    const open = [...RegionEcology.seen(new Set(habitats)), ...RegionEcology.holding(new Set(habitats))]
+      .map(([id]) => this.base(id));
     return new Set([...this.fielded(sample).keys(), ...dens, ...open]);
   }
   // The bestiary's kinds nothing generated fields.
