@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view'; import { Offers } from './
 import { Threshold } from './threshold'; import { HeldActs, type Host } from './held-acts';
 import { LedWords } from './led-words'; import { HeldLead } from './held-lead';
 export type { Host };
-import { type Call, type Entity, type Module, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
+import { type Call, type Entity, type Objective, type Predicate, Spatial, ModuleWriter, EntityIndex } from 'kyr-lang';
 import { AimLeads } from './aim-leads';
 import { Affordances, type Reading } from './affordances';
 import { Knowing } from './knowing'; import { Attending } from './attending'; import { RegionIds } from '../region-ids';
@@ -42,8 +42,6 @@ export interface Telling { kept: { id: string; text: string }[]; known: boolean;
 // the aims name. Decided here, from the screen, the company's own story and what the module declares, so that the page
 // draws and does not guess; everything else stays where it was, a deliberate look away (Look about, Every way, More).
 export class Glance {
-  // What each aim names, a site's every room among them, read once for a module.
-  private static readonly namings = new WeakMap<Module, Map<string, ReadonlySet<string>>>();
   static of(campaign: CampaignView, screen: Screen, told: Told | undefined, telling: Telling): View {
     const recall = CompanyRecall.of(campaign), here = screen.place.id, asks = ArrivalAttention.asks(campaign);
     const arrival: Arrival = !told ? 'opening' : !told.moved ? 'stay'
@@ -344,12 +342,11 @@ export class Glance {
     return def && Processes.of(campaign, def).words.places.includes(here) ? [here] : [];
   }
   // Nor whoever a promise was made to (AimWords.promised): it is kept by its deed, and the way back to them is no step.
+  // Asked of the world as it stands, which keeps it (Process.about): kept once for a module, it had gone on naming the
+  // shepherd's boy after he came along, never his home, and no row led there for twenty acts (OR-11106).
   private static names(campaign: CampaignView, def: Objective): Set<string> {
-    const m = campaign.module, kept = this.namings.get(m) ?? this.namings.set(m, new Map()).get(m)!;
-    // Where what is to be handed over is to be had turns on the world (ProcessWaits.fetched): kept by it too.
-    const aim = Processes.of(campaign, def), key = [def.id, ...aim.waitsOn.fetched].join('|');
-    if (!kept.has(key)) { kept.set(key, AimWords.promised(def) ? new Set() : aim.about); }
-    return new Set([...kept.get(key)!, ...AimLeads.sellers(campaign, def)]);
+    const about = AimWords.promised(def) ? [] : Processes.of(campaign, def).about;
+    return new Set([...about, ...AimLeads.sellers(campaign, def)]);
   }
   // The way from here toward a place an aim names (the first leg of the known way there), for the first two places the
   // aims name: when it lies in the same settlement or site, or two legs away at most. Found over the known ways (see

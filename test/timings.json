@@ -2796,6 +2796,8 @@
     "test/small/one-row-fight-trade.test.ts": 1800,
     "test/small/transcript-waits.test.ts": 434,
     "test/small/death-counts-foes.test.ts": 1050,
-    "test/small/at-moves.test.ts": 1100
+    "test/small/at-moves.test.ts": 1100,
+    "test/small/gold-to-a-building.test.ts": 1200,
+    "test/pursuit-wrayford.test.ts": 5600
   }
 }

@@ -21,7 +21,11 @@ export class CompanyMap {
     // And what it has been told of (a site named to it, leadsTo), before it has been there or knows the way.
     const told = world.relates('leadsTo') ? world.related('leadsTo')
       .filter(r => world.test(ModuleWriter.call('knows', actor, r.args[0]!))).map(r => r.args[1]!) : [];
-    const known = new Set([...visited, ...links.map(l => l.to), ...told]);
+    // And where whoever goes along to be taken home lives, who knows the way: a shepherd's son untied in the hobs' pens
+    // had gone with a company twenty acts, its map open, and no page said where to set out for (OR-11106).
+    const homes = world.relates('home') && world.relates('following') ? world.related('home')
+      .filter(r => world.test(ModuleWriter.call('following', r.args[0]!, actor))).map(r => r.args[1]!) : [];
+    const known = new Set([...visited, ...links.map(l => l.to), ...told, ...homes]);
     return { places: index.ordered(known).filter(e => e.type === 'place')
       .map(e => ({ id: e.id, name: e.name, visited: visited.has(e.id), ...(e.space ? { kind: e.space.kind } : {}) })),
     links: described };

@@ -15,7 +15,7 @@ export class MetNight {
   static readonly slack = 0.1;
   static readonly rising = ['foes', 'foes all', 'things', 'things all', 'sites', 'spells known', 'spells cast',
     'spells cast all'];
-  static readonly falling = ['walked', 'crossed again', 'ran out', 'fell'];
+  static readonly falling = ['walked', 'crossed again', 'unled', 'aimless', 'ran out', 'fell'];
   static median(xs: readonly number[]): number {
     const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
     return s.length % 2 ? s[m]! : ((s[m - 1] ?? 0) + (s[m] ?? 0)) / 2;
@@ -26,7 +26,9 @@ export class MetNight {
   static casts(l: Life): string[] { return [...new Set([...l.cast, ...l.fieldCast])]; }
   static share(n: number, l: Life): number { return Math.round((100 * n) / Math.max(1, l.moves)); }
   static middling(lives: readonly Life[], of: (l: Life) => number): number { return this.median(lives.map(of)); }
-  // Kinds a middling life meets, and the kinds any of them did; walking and crossing again as shares of its acts (%);
+  private static total(of: Record<string, number>): number { return Object.values(of).reduce((a, b) => a + b, 0); }
+  // Kinds a middling life meets, and the kinds any of them did; walking, crossing again, an aim held with nothing
+  // leading toward it (unled) and no aim held (aimless) as shares of its acts (%);
   // and the lives that came to a page leading nowhere, or fell, before their moves were done (OR-11106, OR-11107).
   static read(lives: readonly Life[]): Record<string, number> {
     return { foes: this.middling(lives, l => l.foes.length), 'foes all': this.all(lives, l => l.foes).length,
@@ -36,6 +38,8 @@ export class MetNight {
       'spells cast all': this.all(lives, l => this.casts(l)).length,
       walked: this.middling(lives, l => this.share(l.deeds.go ?? 0, l)),
       'crossed again': this.middling(lives, l => this.share(l.back, l)),
+      unled: this.middling(lives, l => this.share(this.total(l.unled), l)),
+      aimless: this.middling(lives, l => this.share(l.aimless, l)),
       'ran out': lives.filter(l => l.stopped).length, fell: lives.filter(l => l.fell).length };
   }
   static ledger(now: Record<string, number>): RatchetLedger {
@@ -52,6 +56,7 @@ export class MetNight {
   // by the reason the page gave, by how many moves.
   static asked(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.asked)); }
   static crossed(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.crossed)); }
+  static unled(lives: readonly Life[]): [string, number][] { return this.summed(lives.map(l => l.unled)); }
   private static summed(of: readonly Record<string, number>[]): [string, number][] {
     const sum = new Map<string, number>();
     for (const [k, n] of of.flatMap(r => Object.entries(r))) { sum.set(k, (sum.get(k) ?? 0) + n); }
@@ -68,6 +73,7 @@ export class MetNight {
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
       ...Object.entries(now).map(([k, n]) => `| ${k} | ${n} | ${kept[k] ?? 'none'} |`), '',
       `Led back over their own ground by: ${this.crossed(lives).map(([k, n]) => `${k} ${n}`).join(', ')}.`, '',
+      `An aim held and nothing leading toward it: ${this.unled(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'never'}.`, '',
       ...lives.map(l => `- ${l.life}: ${l.moves} moves, ${this.share(l.back, l)} in a hundred of them back${l.stopped
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',

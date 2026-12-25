@@ -135,6 +135,18 @@ describe('the tally-board', () => {
     // Said short (the four depths' fees in one sentence had been a run-on of 48 words: test/first-hour-speakers).
     expect(TownTally.bounty(4)).toBe('2 coin a band on the first level, and more the deeper it is');
   });
+  it('sends nobody to a deep whose way down is lost, and chalks its first job once the company has stood there', async () => {
+    const t = await T.sealed();
+    await t.play(matter, work);
+    expect(T.told(t)).toContain("'None. The way down into the barrow is lost,' says Finnan. 'There's other work on the well-post.'");
+    expect([T.holds(t, 't__oak_taken', 't__oak_job1'), T.aims(t)]).toEqual([false, []]);
+    // One question of the work there is, whatever the answer.
+    expect(T.labels(t).filter(l => /what work there is/.test(l)).length).toBe(1);
+    await t.play('^To the green$', '^Down to the stair under the fallen stones$');
+    expect(T.aims(t)).toContain('Ask Finnan what work is chalked on the board.');
+    await t.play('^(To|Back to|Up to|Out to) the green$', "^(To|In to|Back to) Finnan's house$", work);
+    expect([T.holds(t, 't__oak_taken', 't__oak_job1'), T.told(t)]).toEqual([true, expect.stringMatching(/\d+ coin/)]);
+  });
   it('gates by station: a commoner the humble jobs and no rank past the first, a house nothing beneath it', async () => {
     const first = (kind: string) => Array.from({ length: 80 }, (_, i) => `s${i}`)
       .find(k => TownTally.jobs(T.town(k))[0]!.kind === kind)!;

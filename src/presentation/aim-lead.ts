@@ -513,7 +513,7 @@ export class AimLeading {
   // Whether a place is one no way the company knows from here comes to, nor into the site it lies in.
   static unknown(campaign: CampaignView, here: string, place: string): boolean {
     const byId = EntityIndex.of(campaign.module.entities).byId, space = byId.get(place)?.space;
-    if (!['room', 'site', 'level', 'settlement'].includes(space?.kind ?? '') || place === here) { return false; }
+    if (!['room', 'site', 'level', 'building', 'settlement'].includes(space?.kind ?? '') || place === here) { return false; }
     const site = SiteOutsides.siteOf(byId, place), mine = SiteOutsides.siteOf(byId, here);
     if ((site && site === mine) || Passages.leaves(campaign.module, here, [place])) { return false; }
     return !KnownWays.way(campaign, here, id => KnownWays.within(byId, id, place)

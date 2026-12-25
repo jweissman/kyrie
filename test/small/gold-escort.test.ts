@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
+import { Glanced } from '../support/glanced';
 
 // Someone to be taken home is first led to be asked along, and then their home is the aim's way (OR-11106,
 // ProcessNaming.escorted): kite's warrior untied the shepherd's boy in the hobs' pit, asked him what he knew, climbed
@@ -40,5 +41,22 @@ describe('someone to be taken home', () => {
       await t.perform(act);
     }
     expect(led).toEqual(['lead(t__boy)', 'go(t__rope,t__mouth)', 'go(t__hole,t__hill)', 'go(t__road,t__green)']);
+  });
+  // His home is nowhere the company has been: once he comes along it is where he lives that the aim is for, on the page
+  // open all the while (OR-11106: twenty acts with him at their side, and "the way toward Grassland is known, but
+  // nothing here goes on along it now"; reopened, the same game led there).
+  it('is led home on the page kept open since they were found, as on the same game reopened', async () => {
+    const taken = pens.replace(/Objective take .*$/m, `Objective take when acceptsEscort(boy, party) and not freed(boy)
+      "{boy} wants taking home to {town}.".`).replace('of 1 at green', 'of 1 at hill');
+    const t = await Tiny.start(taken, { horizon: ['inhabitants'] });
+    for (const go of ['hole,t__mouth', 'rope,t__pit']) { await t.perform(`go(t__${go})`); }
+    t.follow('take');
+    for (const act of ['lead(t__boy)', 'go(t__rope,t__mouth)', 'go(t__hole,t__hill)', 'go(t__road,t__green)']) {
+      expect(t.gold[0]?.for ?? t.gold[0]?.command).toBe(act);
+      const kept = Glanced.of(t.session).glance, reopened = Glanced.of(t.session.copy()).glance;
+      expect([kept.following, kept.acts, kept.continuance])
+        .toEqual([reopened.following, reopened.acts, reopened.continuance]);
+      await t.perform(act);
+    }
   });
 });
