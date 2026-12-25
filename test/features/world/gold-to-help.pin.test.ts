@@ -92,25 +92,21 @@ describe('World › Gold past the snare', () => {
       'take_item(origin__cache,region__member_party_1)', 'follow:region__s1_wood_below', 'go(region__s1_wood_down,region__s1_ud)',
       // Asked by hand: the aim that the dead man's box opened is followed here (OR-10865), and leads on in, where with
       // none followed the four had led the talk for the asking.
-      'talk_to(region__s1_ud_waiting)', 'region__s1_ud_waiting_ask(party,region__s1_ud)',
-      'recruit(region__s1_ud_waiting)', 'focus:place',
+      'talk_to(region__s1_ud_waiting)', 'recruit(region__s1_ud_waiting)', 'focus:place',
       'light_item(region__party_1__torch)', 'follow:region__s1_ud_bring', 'go(region__s1_ud_in,region__s1_ud_porch_mouth)',
       'go(region__s1_ud_porch_mouth__s1_ud_porch_doors,region__s1_ud_porch_doors)',
       'go(region__s1_ud_porch_doors__s1_ud_porch_gallery,region__s1_ud_porch_gallery)',
       'go(region__s1_ud_porch_gallery__s1_ud_porch_stair_head,region__s1_ud_porch_stair_head)',
+      // Whoever holds the level's way down, the door-spider here (OR-11176): put down before its door is worked free.
+      'attack(region__s1_ud_porch_stair_head_dwellers)',
       'change_thing(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot_wheel_free)',
       'go(region__s1_ud_porch_stair_head__s1_ud_choir_stair_foot,region__s1_ud_choir_stair_foot)']) {
-      f = await host.handle(MenuModel.request(c)) as Frame;
+      f = await Walked.fought(host, c);
     }
     expect(f.screen.place.name).toBe('the foot of the stair');
-    // Re-pinned 28 December (OR-10610): a passage round behind the choir now leaves the stair's foot, with no snare on
-    // it, and the gold takes that first. Walked and come back from, the choir's wall is the way left: the look leads.
+    // The passage round behind the choir (OR-10610) leaves the stair's foot too, with no snare on it: something can be
+    // heard on it now, and the look leads first.
     const gold = () => GoldFollower.rows(f).filter(x => x.tone === 'gold').map(x => x.row.command ?? '');
-    const round = 'region__s1_ud_choir_stair_foot__s1_ud_choir_tuning';
-    expect(gold()).toEqual([`go(${round},region__s1_ud_choir_tuning)`]);
-    for (const to of ['region__s1_ud_choir_tuning', 'region__s1_ud_choir_stair_foot']) {
-      f = await host.handle(MenuModel.request(`go(${round},${to})`)) as Frame;
-    }
     expect(gold()).toEqual([expect.stringMatching(/^look_closely\(region__s1_ud_choir_choir_hall_snare/)]);
   }, 120000);
 });
@@ -185,7 +181,11 @@ describe('World › One thread of gold to the help', () => {
     expect(deep).toEqual(expect.arrayContaining([
       expect.stringMatching(/^change_thing\(region__s1_ud_adit_crossing_snare/),
       'go(region__s1_ud_adit_adit__s1_ud_adit_crossing,region__s1_ud_adit_crossing)']));
-    expect(f.screen.place.id).toBe(job);
+    // To the job's door: a band drawn for the hall before it (the haulers, more than the two can take; OR-11175) warns
+    // them off there, and the page says so and leads no further. (Until 25 December nobody stood in that hall.)
+    const stop = f.leaf.glance!.continuance;
+    expect(f.screen.exits.map(e => e.destination.id)).toContain(job);
+    expect(stop?.kind === 'frontier' ? stop.said : stop).toMatch(/ warn you off here, but do not bar the way out\.$/);
   }, 120000);
 });
 
@@ -212,11 +212,11 @@ describe('World › The leave carries the aim on', () => {
 // OR-10191): what the banner claims there, of the deep and of a healer, the world bears out.
 describe('World › The banner said true, back at the shrine', () => {
   it('claims no seasoning nor want of a healer the world does not bear out, back at the shrine', async () => {
-    // Fifteen golds end at the winze's foot, since her pin's own aim is followed from the air shaft straight into the
-    // workings (OR-10865). Re-pinned 24 December, OR-11141: ten did, before both slept at the shrine for the level they
-    // had earned; and at the second level the way back into the workings is led from there, where at the first it was
-    // only said to be known (that line: test/small/aim-reasons).
-    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_ud_haulage_winze_foot',
+    // Fifteen golds end on the workings' second level, whichever of its rooms (OR-11175), since her pin's own aim is
+    // followed from the air shaft straight into them (OR-10865). Re-pinned 24 December, OR-11141: ten did, before both
+    // slept at the shrine for the level they had earned; and at the second level the way back into the workings is led
+    // from there, where at the first it was only said to be known (that line: test/small/aim-reasons).
+    expect(await ImpatientWalk.shrine()).toEqual({ at: expect.stringMatching(/^region__s1_ud_haulage_/),
       back: ['travel:region__s1_ud_site', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest#talk', said: ImpatientWalk.tended }, []] });
   }, 120000);

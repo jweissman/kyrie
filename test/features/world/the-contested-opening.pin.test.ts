@@ -294,10 +294,9 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.latest).not.toMatch(/Aled|Half is yours/);
     expect(j.campaign.world.number(ModuleWriter.call('quantity', 'party', 'gold'))).toBe(gold);
   }, 60000);
-  // Home (OR-7792, the owner's basic fantasy: a friend, a home, an adventure with them, home again, and wanting to go
-  // again): released with Wenna, down once to the stair, the loft bought of Finnan, down to the back-stone, its band
-  // fought and its find taken up, and home. Wenna's line names both from the world's record of the trip, kept and
-  // counted; the find goes on the shelf, and the loft points at the level below.
+  // Home (OR-7792, the owner's basic fantasy: a friend, a home, an adventure with them, home, and wanting to go again):
+  // released with Wenna, down once to the stair, the loft bought, down to the back-stone, its band fought, its find
+  // taken up, and home. Wenna's line names both by the world's own names; the loft points at the level below.
   it('comes home with Wenna to the loft, by what the trip met, and looks to the level below', async () => {
     const j = await begin('s0'), P = (x: string) => `region__s1_${x}`, told = () => j.taken.at(-1)?.told ?? '';
     const n = (x: string) => j.campaign.world.number(ModuleWriter.call(P(x), 'party'));
@@ -309,22 +308,22 @@ describe('the contested opening, the oubliette under the mill', () => {
       'Ask Finnan to sell you the loft outright');
     expect(j.holds('ownsHome', 'party', P('house'))).toBe(true);
     await j.play('?Take your leave', ...['ud', 'ud_barrow_mouth', 'ud_barrow_passage'].map(x => `>${P(x)}`), '?Light',
-      '?Look closely at the glowing rune', '?pole', `>${P('ud_barrow_chamber')}`,
-      `>${P('ud_barrow_back_stone')}`);
+      '?Look closely at the shimmering glyph', '?pole', ...['chamber', 'back_stone'].map(x => `>${P(`ud_barrow_${x}`)}`));
     // At a wound's edge: on the SRD's blows (OR-11018) this seed's put down whoever held the torch, the find unseen.
     Wounded.at(j.campaign, P('ud_barrow_back_stone_dwellers'));
     await j.play('Attack', 'Take', `>${P('room')}`);
     // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
     expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
-    expect(told()).toMatch(/'We put down the vicious beetles and came up with a broken dagger\.'/);
+    const [band, found] = ['dwellers', 'find0'].map(x => j.campaign.module.entities.find(e =>
+      e.id === P(`ud_barrow_back_stone_${x}`))!.name.split(', ')[0]!);
+    expect(told()).toContain(`We put down ${band} and came up with ${found}.`);
     expect([n('returns'), n('foes_home'), n('finds_home')]).toEqual([1, 1, 1]);
     expect(j.holds(P('home_remembers'), P('ud_barrow_back_stone_find0'))).toBe(true);
     expect(told()).toContain('past the deepest level you have walked');
     await j.perform(`put_in(${P('ud_barrow_back_stone_find0')},${P('room_shelf')})`);
     // Told once, by the act that sets it there (OR-7861).
-    expect(told()).toMatch(/You set a broken dagger on the shelf over the bed\./);
-    expect(told()).not.toMatch(/in the shelf|You set a broken dagger[\s\S]*You set a broken dagger/);
+    expect(told().split(`You set ${found} on the shelf over the bed.`).length).toBe(2);
   }, 120000);
 });
 

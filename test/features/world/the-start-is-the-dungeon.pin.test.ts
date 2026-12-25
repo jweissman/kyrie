@@ -26,7 +26,7 @@ describe('World › The start is the dungeon', () => {
     const purse = r.said('look').purse?.coin ?? 0;
     const store = ReferenceSettlement.provisions.concat(ReferenceSettlement.arms).reduce((t, [, fee]) => t + fee, 0);
     expect(purse).toBeLessThan(store / 4);
-    let fights = 0, ledge: string[] = [];
+    let fights = 0, ledge: string[] = [], waited: string | undefined;
     for (let i = 0; i < 70 && c.running && fights === 0; i++) {
       const at = c.world.one('at', 'party') ?? '';
       been.add(at);
@@ -34,6 +34,7 @@ describe('World › The start is the dungeon', () => {
         const said = r.said('look');
         const offered = [...said.offer.primary, ...said.offer.rest, ...Object.values(said.offer.lenses ?? {}).flat()];
         ledge = flat(offered as Row[]).map(x => x.label);
+        waited = c.world.one('at', 'region__s1_ud_waiting');
       }
       if (!await h.step()) { break; }
       fights = c.history.filter(e => e.combat.some(x => x.type === 'initiative')).length;
@@ -42,9 +43,10 @@ describe('World › The start is the dungeon', () => {
     expect([...been].filter(p => !/^region__s1_(approach|green|taproom|shop|shrine|wood|ud)/.test(p))).toEqual([]);
     expect(been.has('region__s1_taproom') && been.has('region__s1_wood_stones')).toBe(true);
     expect([...been].some(p => p.startsWith('region__s1_ud_'))).toBe(true);
-    // Someone on the ledge, inside, to take on for a fee, and talked to there.
+    // Someone on the ledge, inside, to take on for a fee, and talked to there (as the company comes to it: taken on, he
+    // is of the company).
     const waiting = c.module.entities.find(e => e.id === 'region__s1_ud_waiting')!;
-    expect(c.world.one('at', waiting.id)).toBe('region__s1_ud');
+    expect(waited).toBe('region__s1_ud');
     expect(c.world.number({ kind: 'call', name: 'hire', args: [waiting.id] })).toBeGreaterThan(0);
     expect(ledge.some(l => l.includes(waiting.name.split(', ')[0]!))).toBe(true);
     expect(fights).toBeGreaterThan(0);

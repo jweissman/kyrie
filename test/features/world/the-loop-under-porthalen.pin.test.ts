@@ -47,17 +47,18 @@ const careful = ['~To the old quarry pit', '~quarry adit', '~cut gallery', '~Att
   '~Collect a book of the dead', '~Down to the charnel passage', '~To the undercroft', '~Rest six hours',
   '~Press the three deep-cut letters', '~sealed vault'];
 // The workings' first stretch, and back up to Holgar's by the churchyard (its stone door shouldered open from below).
-const workings = ['~To the adit$', '~Search here', '~crossing', '~Look closely at the humming thing', '~To the old stope',
-  '~Search here', '~Collect a bronze tally-board', '~Collect a lump of star-iron', '~To a worked-out stope$',
-  '~Attack the goblin chief', 'through', '~Collect a lump of star-iron'];
-const homeward = ['~To the old stope', '~To the crossing', '~To the adit$', '~adit mouth', '~stair below the vault',
+// Which rooms its ore, its chief and its snare have is the world's own draw (OR-11175; here since 25 December).
+const workings = ['~To the adit$', '~crossing', '~Look closely at the carved wall', '~Push the switch in with the pole',
+  '~To the old stope', '~Search here', '~Collect a lump of star-iron', '~To the crossing', '~To the spring',
+  '~Attack the goblin chief', 'through'];
+const homeward = ['~To the crossing', '~To the adit$', '~adit mouth', '~stair below the vault',
   '~sealed vault', '~Up to the undercroft', '~charnel', '~ossuary', '~crypt', '~Set your shoulder', '~Up to the churchyard',
   '~landing at Porthalen', "~To Holgar's salt-house"];
 // The second expedition: down by the churchyard, through the vault to the shaft head and the cage. The workings' mouth
 // is named by the workings once the company has been through them (as the opening's longer beats left it, OR-441).
 const again = ['~To the landing at Porthalen', '~To the churchyard', '~crypt', '~ossuary', '~charnel', '~undercroft',
   '~sealed vault', '~stair below the vault', '~adit mouth|old workings under Porthalen by the way in', '~To the adit$', '~crossing', '~To the old stope',
-  '~To the shaft head', '~Press the word .Coffin', '~Work the seized wheel free', '~Down to the shaft bottom'];
+  '~To the shaft head', '~Press the word .Egg', '~Work the seized wheel free', '~Down to the shaft bottom'];
 class Walk {
   s!: Said;
   readonly log: string[] = [];
@@ -67,10 +68,10 @@ class Walk {
     const { journey } = await PlayTool.start(PlayTool.parse(GoldenWalk.args()));
     const walk = new Walk(new Runner(journey.session), journey.session);
     for (const line of GoldenWalk.lines().slice(0, GoldenWalk.opened())) { await AsMeant.ask(walk.r, line); }
-    // The workings' first level's packs of wolves (OR-1230 put them in the mine, and they go about it, and newcomers
-    // come to it from beyond) and the crossing's charge and rats taken out of it: the loop is the subject, and a
-    // careful first life worn by three ways down falls to them.
-    for (const room of ['mouth', 'shaft_head', 'crossing', 'beyond']) { walk.clear(`region__s1_ud_adit_${room}`); }
+    // The workings' first level's bands (its wolves go about it, and newcomers come to it from beyond) taken out of it,
+    // but the goblin chief at its spring: the loop is the subject, and a careful first life worn by three ways down
+    // falls to them.
+    for (const room of ['mouth', 'adit', 'stope', 'shaft_head', 'crossing', 'beyond']) { walk.clear(`region__s1_ud_adit_${room}`); }
     // And the hungry dead of the ossuary worn down before they are met: on the SRD's blows (OR-11018) their heavy one
     // ends a lone first life that answers nothing, and the loop is walked past them, not lost to them.
     Wounded.at(journey.campaign, 'region__s1_u_dead', 4);
@@ -213,7 +214,8 @@ describe('the reference journey under Porthalen', () => {
       expect(walk.s.scene.lines.join(' ')).not.toMatch(/hillside/);
       // The vault's aim ends once the keeper lets the company by.
       expect(walk.s.aims?.some(a => a.id === 'region__s1_u_vault_sought')).toBe(false);
-      // Into the workings' first stretch: star-iron found in the stope, the goblin chief met beyond it and fought.
+      // Into the workings' first stretch: star-iron found in the stope, the goblin chief met at the spring and fought.
+      Wounded.at(walk.session.campaign, 'region__s1_ud_adit_race_head_dwellers');
       await walk.play(workings);
       expect(walk.fights).toBe(7);
       // Out again by the churchyard, and Holgar buys the star-iron; only then does he say where the rest of it went:

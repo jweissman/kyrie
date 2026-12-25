@@ -70,18 +70,18 @@ describe('Character › Each calling\'s first hour', () => {
     expect(lives.filter(([, h]) => [...h.offered].some(l => FirstHour.words.test(l))).length).toBeGreaterThan(0);
     expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
   }, 240000);
-  // Sixty moves since 19 December (OR-8733): the oubliette's yard is talked round now where the gold leads, and the
-  // monk comes out with Wenna, ten coin and no fight in it; at forty moves the hour sold the barrow's first finds in
-  // town and had met no fight yet, at sixty it meets the robbers' camp and the back-stone's beetles.
-  // Fifty since OR-10361's keyed draw: s0 redrawn, she fights in the halls by then, and at sixty the walk is past the
-  // barrow's first rooms and three levels down, where two bands come along the passage to one fight (OR-10377).
-  // Four countries, as the thief's and the ranger's (24 December, OR-11018: a foe's blow lands as often as the SRD
-  // says): on s0 the back-stone's beetles put her down with one friend beside her, and she stands on the other three.
+  // Fifty moves in four countries, as the thief's and the ranger's are forty (24 December, OR-11018: a foe's blow lands
+  // as often as the SRD says). How she fights is read of the lives that fight, a candle lit no blow: nine hit points
+  // are led into no band that could fell them, and since the levels are drawn with their worlds and held at their gates
+  // (25 December, OR-11175, OR-11176) three of the four turn back from the first band they meet, to the town for hands.
   it('as a monk: down under the stones, in flurries and kicks, three of four standing', async () => {
     const lives = await walked('monk', 50, true);
     for (const [, h] of lives) { found(h); }
     expect(lives.flatMap(([seed, h]) => unled(h).map(l => `${seed}: ${l}`))).toEqual([]);
-    expect(lives.filter(([, h]) => ['flurry_of_blows', 'roundhouse'].some(x => h.used.has(x))).length).toBe(lives.length);
+    const fought = lives.filter(([, h]) => [...h.used.keys()].some(x => !x.startsWith('item-')));
+    expect(fought.length).toBeGreaterThan(0);
+    expect(fought.filter(([, h]) => !['flurry_of_blows', 'roundhouse'].some(x => h.used.has(x))).map(([seed]) => seed))
+      .toEqual([]);
     expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
   }, 240000);
   // The ranger, offered since the owner's six figures (29 November), as far as the thief.

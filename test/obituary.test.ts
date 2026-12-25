@@ -23,7 +23,10 @@ describe('the ending', () => {
       && x.state.hp > 0); i++) { await Played.leg(s, 'wait'); }
     const told = Obituary.of(s.campaign);
     expect(told.title).toBe('Wenna is dead');
-    expect(told.lines).toContain('You were set upon as you went to wait a while.');
+    // Set upon as she waits, or, by a band that warns before it comes on, where she stood her ground (which of them has
+    // the hall is the world's own draw: OR-11175).
+    const about = /^You were set upon as you went to wait a while\.$|^It began when you stood your ground against the /;
+    expect(told.lines.filter(l => about.test(l)).length).toBe(1);
     // Whoever keeps the haulage way (the bone hounds when this was written; a party drawn from the bestiary now).
     // What struck the last blow, as known: one of the band, or a wound one of them gave (bleeding from a hound's bite),
     // by its condition's name: since the tactics of 7 November Wenna bleeds to death of Orsino's bleed, which had been
