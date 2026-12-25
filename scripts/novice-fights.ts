@@ -34,7 +34,9 @@ export type Policy = 'stand' | 'careful' | 'plain';
 //     before one that came at it closes (sure, PT-10) if the page's word then is grave or deadly, whenever the one who
 //     plays is at half their hit points or fewer, and whenever a blow is gathered against them that could put them
 //     down, as its card says a turn ahead (OR-11142: a leap for 11 to 26 at a thief of seven, which had come at her
-//     whole, so that the half was never reached);
+//     whole, so that the half was never reached). That last is the instrument learning to play, and no change to the
+//     fights: since there have been blows a turn in the gathering, a novice who reads the page runs from one (the
+//     lead's call, 25 December), and a reading of this company's before then is not to be set beside one after;
 //   plain: to the end too, every turn the plain blow of a player who only presses Attack (PlainBlows).
 export class NoviceFights {
   static readonly maxTurns = 150;
