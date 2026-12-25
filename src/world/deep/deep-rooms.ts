@@ -7,6 +7,7 @@ import { Draw } from '../land/draw';
 import { RegionMarvels, type Fragment } from '../region-marvels';
 import type { DeepContent, DeepDwellers } from './deep-pacing';
 import type { DeepPurpose } from './deep-purposes';
+import type { DeepRoom } from './deep-layout';
 import { Counted } from '../../counted';
 import { KyrTemplates } from '../kyr-template';
 import { Stones } from './stones';
@@ -49,7 +50,7 @@ export class DeepRooms {
       ...c.treasure?.coin && DeepPlacement.coined.has(c.guide) 
         ? this.coins(r.id, c.treasure.coin, { key }) : [],
       ...c.special ? this.camp(r.id, { level: r.level, purpose: at.purpose, first: at.first === r.id }) : [],
-      ...c.special ? this.left(r.id, key) : []];
+      ...c.special ? this.left(r, key) : []];
   }
   // A thing by its own name: the makers' own by the name the site gives it, a catalog item by the catalog's.
   static called(id: string, purpose?: DeepPurpose): string {
@@ -119,12 +120,13 @@ export class DeepRooms {
     return this.section('coins', { id: own?.id ?? `${room}_coins`, room, lying, gathered, coin: String(coin),
       count: String(Counted.words[coin] ?? coin) });
   }
-  // What the earlier party left at their camp, of what a company carries against the worst (hoards.json#left).
+  // What the earlier party left at their camp, of what a company carries against the worst (hoards.json#left), none of
+  // it dearer than its depth allows (Stones.dearest).
   static readonly kept = table.left;
-  private static left(room: string, key: string): string[] {
+  private static left({ id: room, level }: DeepRoom, key: string): string[] {
     const draw = new Draw(`${key}:left`), stocks = world.shops as unknown as Record<string, { stock: [string, number][] }>;
     const kinds = this.kept.flatMap((kind, n) => {
-      const pool = stocks[kind]?.stock ?? [];
+      const pool = (stocks[kind]?.stock ?? []).filter(([k]) => Stones.worth(k) <= Stones.dearest(level));
       return pool.length && (n === 0 || draw.next() < 0.5) ? [draw.pick(pool)[0]] : [];
     });
     return kinds.length ? [...this.section('pack', { room }),

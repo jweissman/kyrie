@@ -317,7 +317,8 @@ export class DeepPacing {
     // No better than the purpose has: a mine of the Delvers has no Orsino legendary hoard at its bottom.
     const high = !purpose.finds || purpose.finds[better] ? better : low;
     const tier = draw.next() < 0.8 ? low : high;
-    const list = purpose.finds?.[tier] ?? Stones.tiers[tier] ?? [];
+    const most = Stones.dearest(depth);
+    const list = (purpose.finds?.[tier] ?? Stones.tiers[tier] ?? []).filter(k => Stones.worth(k) <= most);
     const own = (purpose.valuables?.[tier] ?? []).map(v => v.id);
     const count = (draw.next() < 0.3 * generosity ? 1 : 0) + (draw.next() < 0.06 * generosity ? 1 : 0);
     // Most of what is worth carrying home is the makers' own; the rest is gear left lying, by those after them one
@@ -326,12 +327,13 @@ export class DeepPacing {
     const drawn = Array.from({ length: Math.min(count, list.length) }, (_, n) => {
       if (own.length && draw.next() < 0.6) { return draw.pick(own); }
       const found = draw.pick(list);
-      return purpose.finds && aside.next() < 1 / 3 ? Stones.loot(deep, `${at.key}:${n}`) ?? found : found;
+      return purpose.finds && aside.next() < 1 / 3 ? Stones.within(`${at.key}:${n}`, most, k => Stones.loot(deep, k),
+        k => Stones.worth(k)) ?? found : found;
     });
     // A stone besides, one time in four where there is anything, as Orsino's gemstone draws one: mostly common or
     // uncommon, now and then rare or better.
-    const stones = [...drawn.filter(k => Stones.kinds.has(k)).map((k, n) => Stones.drawn(`${at.key}:${n}`, k)),
-      ...count && aside.next() < 0.25 ? [Stones.drawn(`${at.key}:besides`)] : []];
+    const stones = [...drawn.filter(k => Stones.kinds.has(k)).map((k, n) => Stones.lying(`${at.key}:${n}`, depth, k)),
+      ...count && aside.next() < 0.25 ? [Stones.lying(`${at.key}:besides`, depth)] : []].filter(s => !!s);
     const coin = Math.round((this.purse + draw.int(6) + this.deeper * depth) * generosity);
     return { items: drawn.filter(k => !Stones.kinds.has(k)), coin, ...stones.length ? { stones } : {} };
   }
