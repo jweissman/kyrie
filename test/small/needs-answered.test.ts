@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { RowDepth } from '../../src/frame/row-depth';
+import { TradeUse } from '../../src/frame/trade-use';
 import { Obligations, type Weighed } from '../../src/presentation/obligations';
 import type { Candidate } from '../../src/presentation/promotion';
 import type { Why } from '../../src/presentation/glance-types';
@@ -58,6 +59,8 @@ describe('a need, answered on the page', () => {
     await t.play('^To Levan\'s store');
     expect(rows(t)[0]).toBe('Talk to Levan about food');
     expect(had(t, /merchant/).label).toBe('Buy a ration');
+    // Among many wares it is the act still, never the counter's own row for it ("A ration").
+    expect(TradeUse.bought({ id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
     await t.perform(had(t, /merchant/).command!);
     expect(JSON.stringify(t.leaf)).toContain('You are no longer hungry.');
     expect(rows(t).filter(r => needs.test(r))).toEqual([]);

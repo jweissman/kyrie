@@ -66,7 +66,7 @@ describe('a level emptied until first light', () => {
   }, 30000);
   it('is said where a bed is let, and the bed leads, plain, among four rows at most', async () => {
     const t = await emptied();
-    expect(t.glance.acts[0]!.label).toBe('To the inn');
+    expect(t.glance.acts[0]!.label).toBe('To the inn, for a bed');
     await t.play('To the inn');
     expect(t.glance.need).toContain(said);
     expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Wait until dark', note: 'then a bed until first light' });
@@ -74,7 +74,7 @@ describe('a level emptied until first light', () => {
     expect(t.gold).toEqual([]);
     // In the morning a bed is eight hours, and no way to first light: the day is waited out, and then the bed leads.
     await t.perform(t.glance.acts[0]!.command!);
-    expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Talk to Branwen' });
+    expect(t.glance.acts[0]).toMatchObject({ why: 'night', label: 'Talk to Branwen about a bed and supper' });
     await t.perform(t.glance.acts[0]!.for ?? t.glance.acts[0]!.command!);
     // Morning: those who follow the dead have moved in, and nothing is said of a level left empty.
     expect(t.world.one('at', 't__pit_top_newcomers')).toBe('t__hall');
@@ -91,7 +91,7 @@ describe('a level emptied until first light', () => {
   it('leads the bed itself by day once its night reaches first light, and says so of the way to it', async () => {
     const t = await emptied();
     await t.play('=13:00');
-    expect(t.glance.acts[0]).toMatchObject({ label: 'To the inn', why: 'night', note: 'a bed until first light' });
+    expect(t.glance.acts[0]).toMatchObject({ label: 'To the inn, for a bed', why: 'night', note: 'until first light' });
     await t.play('To the inn');
     expect(t.glance.acts[0]).toMatchObject({ why: 'night', note: 'until first light: take a pallet by the fire, 1 coin' });
     await t.perform(t.glance.acts[0]!.for!);

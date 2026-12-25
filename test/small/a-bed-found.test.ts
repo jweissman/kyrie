@@ -55,7 +55,7 @@ describe('a bed and a place to rest', () => {
     const t = await Tiny.start(town, { party, horizon: packs });
     await t.play('=22:00');
     expect(rows(t)[0]).toBe('To the hostel');
-    expect(led(t, 'To the hostel, for a bed and supper')?.note).toBe('a bed for the night');
+    expect(led(t, 'To the hostel, for a bed and supper')?.note).toBe('for the night');
     await t.play('To the hostel');
     expect(rows(t)).toContain('Talk to Samwise');
     expect(led(t, 'Talk to Samwise about a bed and supper')?.note).toContain('for the night: take a pallet');

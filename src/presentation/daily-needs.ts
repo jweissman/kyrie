@@ -34,7 +34,14 @@ export class DailyNeeds {
     const want = !goes || !(real || !c.whys.some(w => purpose.includes(w))) ? undefined
       : bed ? needs.home && c.kind !== 'talk' ? 'home' : needs.hungry ? 'board' : 'bed' : 'food';
     return { ...c, ...want ? { want, label: this.said(c.label, want) } : {},
+      ...want ? { notes: { ...c.notes, ...this.once(c, 'night'), ...this.once(c, 'hungry') } } : {},
       ...real || own ? { need: true as const } : {} };
+  }
+  // The reason beside a row whose label says the bed says it no more: "To the shrine of Lugh, for a bed", "against
+  // weariness".
+  private static once(c: Candidate, why: 'night' | 'hungry'): Candidate['notes'] {
+    const note = c.notes?.[why];
+    return note ? { [why]: note.replace(/^a bed,? /, '') } : {};
   }
   // "To the shrine of Lugh, for a bed"; "Talk to Samwise about a bed": still a talk (OR-9890), the bed a row in it.
   // Said once, of a label that says it already.
