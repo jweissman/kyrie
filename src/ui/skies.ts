@@ -1,4 +1,4 @@
-import { PlaceShelter } from '../narrative/place-shelter';
+import { PlaceShelter } from '../place-shelter';
 import { SkyOver } from '../campaign/sky-over';
 import type { World } from 'kyr-lang';
 

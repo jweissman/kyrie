@@ -1,6 +1,6 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
-import { PartyAside, type AsideAim, type AsideFact, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
+import { PartyAside, type AsideAim, type AsideFact, type AsideFollower, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
 import type { PageRow } from '../../src/creation/opening-pages';
 import type { HexDrawn } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
@@ -48,8 +48,9 @@ export class AsideView {
       <AsideView.In parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
         {lead && <div onClick={taken}>
           <AsideView.Lead m={lead} draw={draw} />
-          {others.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
-            <AsideView.Other m={m} draw={draw} /></li>)}</ul>}
+          {others.length + shown.followers.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
+            <AsideView.Other m={m} draw={draw} /></li>)}
+          {shown.followers.map(f => <li key={f.id}><AsideView.Follower f={f} /></li>)}</ul>}
         </div>}
         {shown.hex ? <div onClick={taken}><HexGlance.View app={app} hex={shown.hex} region={laid?.region}
           words={AsideView.words} told={AsideView.zx()} /></div>
@@ -95,8 +96,17 @@ export class AsideView {
       <AsideView.How m={m} />
     </div>;
   }
+  // Whoever follows the company and is not one of it, after it: no ring, for the company does not keep their health,
+  // and no page of their own to open.
+  static Follower({ f }: { f: AsideFollower }) {
+    return <div className="aside-other" data-follower={f.id}>
+      <div className="aside-who"><span className="aside-round"><AsideView.Face m={f} /></span>
+        <span className="aside-name">{AsideView.words(f.name)}</span></div>
+      <p className="aside-how"><span>{AsideView.words(f.said)}</span></p>
+    </div>;
+  }
   // Their likeness, or the first letter of their name where none is painted.
-  static Face({ m }: { m: AsideMember }) {
+  static Face({ m }: { m: Pick<AsideMember, 'name' | 'likeness'> }) {
     return m.likeness ? <CharacterPage.Likeness frame={m.likeness} className="aside-likeness" />
       : <span className="aside-likeness initial" aria-hidden="true">{m.name.charAt(0)}</span>;
   }
