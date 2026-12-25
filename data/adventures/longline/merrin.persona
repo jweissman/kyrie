@@ -1,0 +1,75 @@
+// Merrin Pennow, fifteen, Ottoline's granddaughter: the best small-kite hand on the Shore, and nobody has told her about the Anvil.
+---
+person: merrin
+name: Merrin Pennow
+at: green
+role: Ottoline Pennow's granddaughter
+people: human
+pronouns: she
+manner: proud
+peaceable: yes
+persona: wit 4, resolve 4
+---
+*A girl sits on the foot of the Tail Pole with a kite across her knees, mending a spar with thread and her teeth. She does not look up until you are close enough to be rude.*
+MERRIN (without stopping). Funeral's tomorrow, at the dusk turn. Wake's at the Reel and Anchor and it's paid for. If you're after kites, the shop's shut.
+AGAIN:
+MERRIN (looking up, this time). You again.
+FAREWELL:
+MERRIN (to the spar). Mind the pole. Pim has a theory about it.
+---
+SCENE merrin-widow
+> [once] Ask Merrin about the kite on the trestles
+MERRIN. The Widow. It's the only one Gran ever built that lifts a person. She'd built three before and she'd flown none of them, she said she'd sooner be right than airborne.
+*She bites the thread.*
+MERRIN. She finished the bridle on Sunday. The tail's undone. She wanted the tail done last, and she wanted it done by everybody.
+(learn tail_known)
+> [once] Ask Merrin what her grandmother asked for
+MERRIN (flat, fast, like a thing learned). To be flown out on the Widow at the dusk turn, with the line let go at the end. That's all. That's the whole of the will. Corvin says it means the line paid out to the end of the drum, and then the drum let go, and he's wrong, he's always wrong about the sentences.
+*She turns the spar over.*
+MERRIN. I think it means somebody rides.
+(learn widow_wish)
+> [once] [if you know widow_wish] Ask Merrin who ought to ride
+MERRIN. Me.
+*She says it before you've finished.*
+MERRIN. I weigh seven stone. I've flown the Gull and the Drover and the big diamond off the north rock in a gale. Corvin says no. Corvin says no to rain.
+(learn merrin_wants)
+> [once] Ask Merrin why her grandmother flew at dusk every day of her life
+MERRIN (shrugs, hard). She said that's when the wind turns and a person ought to be out in it. She said you could fly in the morning any day of the week, but nobody ever sent anything anywhere in the morning.
+*Her hands stop on the spar.*
+MERRIN. I've thought about that. A lot, lately. She never said what she was sending.
+(learn merrin_unknown)
+> [once] [if you know line_known] Tell Merrin about the other kite
+*Merrin listens with her whole face. You tell it as plainly as you can: the brown kite, the paper on the line, the rock.*
+MERRIN (very quietly). Thirty-one years.
+*She puts the kite down on the turf, carefully, like something asleep.*
+MERRIN. I was in that loft every day. I thought I was the only one she told things to.
+(learn merrin_knows)
+(Assert merrinKnows(party).)
+> [id merrin_decoy] [once] [if you know bonxie_known] [when merrinTaught(party) and not decoyFlying(party)] Ask Merrin to fly her gull-decoy off the south edge at dusk
+MERRIN (grinning for the first time). The Gull? He hates the Gull. He stoops at it every August, it's the only fight he's ever won.
+*She goes and gets it from the rafters: a grey kite shaped like a fat bird, with a yellow eye.*
+MERRIN. South edge at dusk. I'll bring a flask and a bad attitude.
+(Assert decoyFlying(party).)
+> [id merrin_leave] [once] [if you know ysolt_left] [if ysolt is at loft] [when not merrinLeave(party)] Ask Merrin what she thinks of Ysolt Kestrow flying the Widow
+MERRIN (immediately). No.
+*Then, because you wait:*
+MERRIN. She left. She took Gran's drawing and left, and Gran said her name once in my hearing in twenty years, and she said it like a person closing a drawer.
+*She picks at the thread.*
+MERRIN. She's also the best man-kite hand on the coast, and I'm not stupid.
+(learn merrin_ysolt)
+---
+SITUATION merrin-doing with merrin
+> [id merrin_lesson] [once] [when not merrinTaught(party)] Offer to fly the little Errand kite with Merrin, and watch how she does it
+*She is suspicious for a minute and a half and then she is not. She flies the Errand off the green in a wind you would swear was too light, climbs it in steps, parks it, makes it dance on a slack line and brings it down without a bounce.*
+MERRIN. See. Seven stone. And I never let go.
+*You have not seen anyone fly a kite like it. You have not seen a kite behave like that.*
+(an hour) (Assert merrinTaught(party).) (learn merrin_skill)
+> [id merrin_give_leave] [once] [if you know merrin_ysolt] [when not merrinLeave(party)] Tell Merrin that Gran would have chosen the best flyer, and that is not the same as the best-loved
+*It takes her a long time. She does not like it. She is fifteen, and she is not stupid.*
+MERRIN. If she's better, she should. If she's not better, if she's even level, it's me.
+*She looks you in the eye.*
+MERRIN. You'll tell me which. Honestly. Not to be kind.
+(Assert merrinLeave(party).) (check insight fair) (10 minutes)
+OTHERWISE:
+MERRIN. You don't know who's better. You've just said it because it sounded wise.
+*She goes back to the spar.*

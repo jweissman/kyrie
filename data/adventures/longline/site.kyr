@@ -1,0 +1,198 @@
+Module longline "The Long Line" {
+  // The Skelling Shore: a cliff town, a headland the town calls the Launch, and a sea-stack a mile and a quarter off it
+  // across a tide-race called the Quern. Ottoline Pennow, kitemaker, died three nights ago. Her last kite, the Widow, is
+  // to go out at the dusk turn of the second day with her ashes on it. For thirty-one years a second kite has come in
+  // from the Anvil by day on the sea breeze, and hers has gone out at dusk on the land breeze.
+  Description "Skelling Head, where a kitemaker's funeral kite is to go out over the water at the dusk turn, and the old woman on the rock it is flown to does not yet know she has died.".
+  Place country "the Skelling Shore" is region within imbar.
+  Place cliff_road "the cliff road" is wilderness within country at 0, 0.
+  Place skelling "Skelling Head" is settlement within country at 0, 1.
+  Place launch_site "the Launch" is site within country at 1, 2.
+  Place anvil_site "the Anvil" is site within country at 2, 3.
+  Place sail_loft "Pennow's sail-loft" is building within skelling.
+  Place harbour "the harbour" is building within skelling.
+  Place road "the end of the cliff road" is room within cliff_road at 0, 0 outdoors.
+  Place green "the Tail-Pole green" is room within skelling at 1, 1 outdoors.
+  Place loft "the sail-loft floor" is room within sail_loft at 0, 1.
+  Place slip "the harbour slip" is room within harbour at 2, 1 outdoors.
+  Place launch "the cliff edge of the Launch" is room within launch_site at 0, 0 outdoors.
+  Place reel_house "the reel house" is room within launch_site at 1, 0.
+  Place ledge "the landing ledge of the Anvil" is room within anvil_site at 0, 0 outdoors.
+  Passage coming_in "the last of the cliff road" is road between road and green taking 10 minutes.
+  Passage loft_door "the sail-loft door" is door between green and loft.
+  Passage slip_steps "the steps down to the slip" is path between green and slip taking 10 minutes.
+  Passage launch_path "the turf path to the Launch" is path between green and launch taking 25 minutes.
+  Passage reel_door "the reel-house door" is door between launch and reel_house.
+
+  Relation aldithTold(group). Relation aldithSoft(group). Relation aldithSent(group). Relation aldithAshore(group). Relation beaconLit(group).
+  Relation messageRead(group). Relation replyRead(group). Relation corvinYields(group). Relation corvinRead(group).
+  Relation veilGiven(group). Relation flagGiven(group). Relation ribbonsTaken(group). Relation silkTaken(group). Relation patternSold(group).
+  Relation merrinTaught(group). Relation merrinLeave(group). Relation yourLesson(group). Relation harnessKeyed(group).
+  Relation baitSet(group). Relation skiffStanding(group). Relation rigged(group). Relation tailBent(group).
+  Relation riderMerrin(group). Relation riderYsolt(group). Relation riderCorvin(group). Relation riderYou(group).
+  Relation launched(group). Relation landed(group). Relation torn(group). Relation sentAlone(group). Relation turnOver(group).
+  Relation decoyFlying(group). Relation merrinKnows(group). Relation corvinApron(group). Relation resolved(group). Relation gathered(group).
+  Relation ysoltAsked(group). Relation boxOpened(group). Relation fated(group).
+  Measure tail(entity).
+  Query tailLong() means tail(widow) >= 3.
+  Query birdBusy() means baitSet(party) or decoyFlying(party).
+  Query riderUp() means riderMerrin(party) or riderYsolt(party) or riderCorvin(party) or riderYou(party).
+  Query turnWindow() means day(clock) == 2 and hour(clock) >= 18 and hour(clock) < 21.
+  Query dusk1() means day(clock) >= 2 or (day(clock) == 1 and hour(clock) >= 18).
+  Query afternoon2() means day(clock) >= 3 or (day(clock) == 2 and hour(clock) >= 13).
+  Query slackTime() means day(clock) >= 3 or (day(clock) == 2 and hour(clock) >= 21).
+  Kind ll_fish "a pail of fish-heads" is treasure worth 1 weighing 2 described "Cod heads and gurnard heads, a day old, in a bucket with a cloth on it.".
+
+  Discovery tail_known "The Widow wants a tail of fifty yards of cloth, a rag from every house that owed Ottoline a kindness, and the tail must be done before she flies.".
+  Discovery widow_wish "Ottoline asked to be flown out on the Widow at the dusk turn of the second day, and the line let go.".
+  Discovery merrin_wants "Merrin Pennow means to ride the Widow, and Corvin says no to rain.".
+  Discovery merrin_unknown "Ottoline never said what she was sending out at dusk.".
+  Discovery merrin_knows "Merrin knows about the other kite, and the woman on the rock.".
+  Discovery merrin_skill "Merrin flies a kite as nobody on the Shore does: she weighs seven stone and never lets go.".
+  Discovery merrin_ysolt "Merrin will let the best flyer ride the Widow if she is told honestly which that is.".
+  Discovery line_long "The line to the Anvil is fifteen hundred fathoms of waxed flax, laid by Ottoline herself.".
+  Discovery line_known "Every dusk for thirty-one years Ottoline's kite has gone out to the Anvil on the land breeze, and every afternoon another has come in on the sea breeze, with a paper messenger on the line.".
+  Discovery aldith_known "A woman on the Anvil flies the other kite, and Corvin ties the messengers and has never read one.".
+  Discovery m1_text "Aldith's afternoon message: no kite for three dusks; she has counted Ottoline's stitches and found one wrong.".
+  Discovery corvin_fell "Corvin fell forty feet from the Launch in his thirties, and will not buckle a rider in lightly.".
+  Discovery bonxie_known "The Old Bonxie stoops at any kite with weight on it above the Launch at dusk.".
+  Discovery fish_known "Fish-heads laid on the Spit rocks after four o'clock on the second day will draw the Bonxie; Brune has them.".
+  Discovery slack_known "The Quern lies down at slack water, twenty to seven on the second evening, and Brune's skiff can live in it for twenty minutes.".
+  Discovery lamp_ban "Brune banned flying after dark when a kite took the harbour lamp, and has never enforced it against Ottoline.".
+  Discovery hale_story "Tobias Hale sailed for the Banks against Ottoline's warning, and Gwen Hale has hated the warning since.".
+  Discovery ysolt_offer "Ysolt Kestrow has come to buy the Widow's pattern for the coast wardens, who want lookouts on a rope.".
+  Discovery ysolt_left "Ysolt left Ottoline's loft twenty years ago with a drawing of the bridle, and was not forgiven.".
+  Discovery ysolt_best "Ysolt is the best man-kite flyer on the coast, and will only ride if the girl says so.".
+  Discovery lesson_known "Ysolt has shown you how to take a lift: lean in, give with the line, breathe out.".
+  Discovery m2_text "Aldith's reply.".
+  Discovery corvin_read "Corvin has read a messenger for the first time.".
+  Discovery aldith_met "Aldith Voss has been told that Ottoline is dead.".
+  Discovery aldith_story "Aldith went to the Anvil to be rid of Ottoline, and Ottoline's first kite said: no.".
+
+  Thing widow "the Widow" at loft {
+    State bare "The Widow lies on the trestles: ash spine, sail-cloth wing, a harness slung under it like a swing.".
+    State hauled "The Widow lies on the turf at the Launch, weighted at the corners.".
+    State rigged "The Widow stands to the wind on the Launch line, held by a single knot of Corvin's.".
+  }
+  Entity bonxie: entity "the Old Bonxie".
+  Observe bonxie_seen at launch when day(clock) >= 1 "A brown skua the size of a goose sits on the cliff post and watches the empty sky above the reel as a man watches a door." teaches bonxie_known.
+
+  Action carry "Carry the Widow up to the Launch" at loft before widow {
+    Requires state(widow, bare) and tail(widow) >= 1.
+    Time 60 minutes.
+    On success { Retract state(widow, bare). Assert state(widow, hauled). Assert at(widow, launch). Assert at(actor, launch). }
+    Result "Four of you carry her up the turf path, wing flat, tail coiled in a basket. Pim walks in front, holding the basket's lid.".
+  }
+  Action rig "Rig the Widow on the Launch line" at launch before widow {
+    Requires state(widow, hauled).
+    Time 30 minutes.
+    On success { Retract state(widow, hauled). Assert state(widow, rigged). Assert rigged(party). }
+    Result "Corvin tests the bridle one knot at a time, with his thumb, and nods once at each.".
+  }
+
+  Action send_truth "Send a messenger up the line: Ottoline is dead" at launch {
+    Requires day(clock) >= 1 and hour(clock) >= 18 and knows(actor, line_known) and not aldithSent(party) and not slackTime().
+    Time 20 minutes.
+    On success { Assert aldithSent(party). Assert aldithTold(party). }
+    Result "The Errand goes up on the land wind, and the ring of paper runs after it. You wrote: Ottoline Pennow died in her sleep three nights ago. We will send her out on the Widow at the dusk turn tomorrow. The paper climbs the line like a bead and is lost in the dusk.".
+  }
+  Action send_soft "Send a messenger up the line: Ottoline is poorly, the kite will come tomorrow" at launch {
+    Requires hour(clock) >= 18 and day(clock) == 1 and knows(actor, line_known) and not aldithSent(party).
+    Time 20 minutes.
+    On success { Assert aldithSent(party). Assert aldithSoft(party). }
+    Result "You write that Ottoline is poorly, and that the big kite will fly tomorrow at the turn. The paper climbs the line and is lost in the dusk. Nobody says anything. It is the kind of lie that is told for someone else's sake.".
+  }
+  Action read_m2 "Take the reply off the line" at launch {
+    Requires day(clock) == 2 and hour(clock) >= 13 and aldithTold(party) and not replyRead(party).
+    Time 10 minutes.
+    On success { Assert replyRead(party). Assert knows(actor, m2_text). }
+    Result "The paper has a thumbprint of tar on it. The hand is square and wastes none of the paper. 'Then you will fly her out. I will not ask anyone to ride. If anyone comes I will have the kettle on. I have a heap of driftwood I have been not burning for thirty years, and I will light it at the turn. Tell Corvin the knots have been right the whole time. It was against the rule to say.'".
+  }
+  Action read_m2_silent "Take the answering paper off the line" at launch {
+    Requires day(clock) == 2 and hour(clock) >= 13 and not aldithSent(party) and not replyRead(party).
+    Time 10 minutes.
+    On success { Assert replyRead(party). }
+    Result "Two dusks now and nothing. If it is temper, stop. If it is not temper, send someone with a mouth. Under it: I will not light a fire for a quarrel.".
+  }
+  Action read_to_corvin "Read Aldith's reply aloud to Corvin" at reel_house with corvin {
+    Requires replyRead(party) and aldithTold(party) and not corvinRead(party).
+    Time 10 minutes.
+    On success { Assert corvinRead(party). Assert corvinYields(party). Assert knows(actor, corvin_read). }
+    Result "You read it out, to the last line. Corvin looks at the stove for a long time. 'Thirty-one years,' he says. 'She might have said.' He lifts the lid of the bench, takes out the top tin and opens it. 'I'll read them in order,' he says. 'You can go and see to the kite.'".
+  }
+  Action bait "Lay the fish-heads on the Spit rocks" at launch {
+    Requires holding(actor, ll_fish) and day(clock) == 2 and hour(clock) >= 16 and not baitSet(party).
+    Time 20 minutes.
+    On success { Spend ll_fish from actor. Assert baitSet(party). }
+    Result "You lay the heads out on the black rocks below the Launch, where the gulls will see them and the Bonxie will see the gulls.".
+  }
+
+  Observe merrin_after at green when merrinKnows(party) "Merrin has stopped mending the spar, and watches the sea over the roofs." .
+  Observe ysolt_copy at loft when patternSold(party) "On the bench by the purse, a clean sheet of paper has a bridle drawn on it in Ysolt's hand, twenty-six knots, all different lengths.".
+  Observe aldith_boat at slip when aldithAshore(party) and at(aldith, slip) "A tarred coracle is drawn up on the slip with its paddle across it. Brune stands by it with his arms folded, looking at an old woman who sits on a bollard with a gaff across her knees.".
+  Observe aldith_waits at launch when aldithAshore(party) and at(aldith, launch) "Aldith Voss stands by the reel-post with her back to the town, looking at the line.".
+  Rule beacon_up when aldithTold(party) and day(clock) == 2 and hour(clock) >= 17 { Assert beaconLit(party). }
+  Rule aldith_crosses when aldithSoft(party) and afternoon2() and not aldithAshore(party) { Assert aldithAshore(party). Assert at(aldith, slip). }
+  Rule gather when day(clock) == 2 and hour(clock) >= 17 and not gathered(party) { Assert gathered(party). Assert at(merrin, launch). Assert at(corvin, launch). Assert at(ysolt, launch). }
+  Rule aldith_goes_up when aldithAshore(party) and gathered(party) and at(aldith, slip) { Assert at(aldith, launch). }
+
+  Action fly_alone "Let the Widow go out empty, with the ashes in her harness" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party).
+    Time 20 minutes.
+    On success { Assert launched(party). Assert sentAlone(party). Assert turnOver(party). }
+    Result "Corvin gives line. The Widow climbs off the cliff edge and leans out over the sea.".
+  }
+  Action fly_aldith "Give Aldith the line, and let the Widow go out empty" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and aldithAshore(party) and at(aldith, launch).
+    Time 20 minutes.
+    On success { Assert launched(party). Assert sentAlone(party). Assert turnOver(party). }
+    Result "Aldith takes the line in both hands, and gives it a pull as one tests a rope for the first time.".
+  }
+  Action ride_merrin_taught "Buckle Merrin into the Widow's harness" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party) and corvinYields(party) and merrinTaught(party).
+    Time 20 minutes.
+    Resolve check(actor, wayfinding, dc_easy).
+    On success { Assert launched(party). Assert riderMerrin(party). }
+    Result "Corvin goes over every knot with his thumb, twice, and does not speak. Merrin does not look down.".
+    Otherwise "The wind takes the Widow's weight and gives it back. Corvin brings her down again. The turn is shorter by twenty minutes.".
+  }
+  Action ride_merrin_raw "Buckle Merrin into the Widow's harness" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party) and corvinYields(party) and not merrinTaught(party).
+    Time 20 minutes.
+    Resolve check(actor, wayfinding, dc_fair).
+    On success { Assert launched(party). Assert riderMerrin(party). }
+    Result "Corvin checks every knot twice. Merrin does not look down.".
+    Otherwise "The wind lifts the Widow a yard and drops her on the turf. Corvin checks the bridle, and the turn is shorter by twenty minutes.".
+  }
+  Action ride_ysolt "Ask Ysolt to take the harness" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party) and corvinYields(party) and merrinLeave(party).
+    Time 20 minutes.
+    On success { Assert launched(party). Assert riderYsolt(party). }
+    Result "Ysolt takes off her good coat and folds it over the reel-post. She straps in as one puts on a glove.".
+  }
+  Action ride_corvin "Ask Corvin to ride her himself" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party) and corvinRead(party).
+    Time 20 minutes.
+    Resolve check(actor, wayfinding, dc_hard).
+    On success { Assert launched(party). Assert riderCorvin(party). }
+    Result "Corvin gives his stick to Merrin, who takes it without a word. Ysolt, who has the reel, nods at him once.".
+    Otherwise "Corvin's bad leg gives under the first lift and he comes down on one knee, and the lift goes by without him.".
+  }
+  Action ride_you "Take the harness yourself" at launch before widow {
+    Requires state(widow, rigged) and turnWindow() and not launched(party) and not aldithAshore(party) and yourLesson(party).
+    Time 20 minutes.
+    Resolve check(actor, wayfinding, dc_fair).
+    On success { Assert launched(party). Assert riderYou(party). }
+    Result "You lean in on the lift and breathe out.".
+    Otherwise "You fight the lift, and it throws you back on the turf, and nothing is broken but the time.".
+  }
+
+  Rule rider_torn when launched(party) and riderUp() and not resolved(party) and not tailLong() and not birdBusy() { Assert resolved(party). Assert torn(party). Assert turnOver(party). }
+  Rule rider_lands when launched(party) and riderUp() and not resolved(party) { Assert resolved(party). Assert landed(party). Assert turnOver(party). }
+
+  Objective find_wish when not launched(party) and not slackTime() toward loft "Ottoline Pennow asked to be flown out on the Widow at the dusk turn tomorrow. The Widow has no tail yet.".
+  Objective rags when tail(widow) < 3 and not launched(party) toward green "A tail wants rags from the houses that owed Ottoline a kindness: three at the least.".
+  Milestone ll_ms_line "found out what goes out over the water at dusk" worth 40 when knows(party, line_known).
+  Milestone ll_ms_flown "got Ottoline's kite out over the Quern" worth 150 when launched(party).
+
+}

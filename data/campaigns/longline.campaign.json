@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Long Line",
+  "pitch": {
+    "heading": "The Long Line",
+    "text": "Ottoline Pennow, kitemaker of Skelling Head, asked to be flown out over the water at the dusk turn and the line let go. Her last kite has no tail, her granddaughter wants the harness, her reel-hand wants nobody in it, and an old woman on a rock a mile and a quarter out has not yet been told."
+  },
+  "modules": [
+    {
+      "id": "longline",
+      "bundle": "../adventures/longline/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

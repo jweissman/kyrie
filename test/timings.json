@@ -10,6 +10,7 @@
     "data/adventures/haywad/specs": 14000,
     "data/adventures/hollins/specs": 500,
     "data/adventures/latethunder/specs": 14000,
+    "test/longline.test.ts": 12500,
     "data/adventures/leaven/specs": 14000,
     "data/adventures/liberty-of-the-ice/specs": 52300,
     "data/adventures/low-water/specs": 51300,

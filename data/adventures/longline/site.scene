@@ -1,0 +1,30 @@
+---
+id: longline
+title: The Long Line
+description: Skelling Head, a cliff town, and the funeral kite its kitemaker left unfinished.
+---
+SITUATION road-scene at road
+ *The cliff road ends at a green. Every gable in the town has a kite-reel bolted to its ridge, and from the nearest, small and red and very high, a line runs out over the roofs to the sea.*
+ *Wind off the water. It smells of tar, wrack and hot bread, in that order.*
+---
+SITUATION green-scene at green
+ *A square of cropped turf with a painted pole in the middle of it, forty feet high, and from every foot of the pole hang ribbons, thousands of them, faded to the colour of old tea. The loft is on the north side. The steps down to the harbour are on the south. The turf path to the Launch goes up between two gorse banks and out of sight.*
+[when ribbonsTaken(party)] *The pole is bare on its sunward side, to the height of a child's reach.*
+---
+SITUATION loft-scene at loft
+ *A long loft under the roof with its shutters hooked open: sailcloth on every beam, spars racked like oars, a floor chalked with curves. Ottoline Pennow's stool is at the end bench with a cup on it. In the middle of the floor, laid out on trestles and held down by sandbags, is a kite the size of a barn door.*
+---
+SITUATION slip-scene at slip
+ *A stone slip with three boats drawn up on it and a fish-house at its head. The harbour is small, and beyond its arm the water goes a different colour, in a long wrinkled stripe. That is the Quern, going out on the ebb.*
+[when not birdBusy()] *Gulls stand on every post. None is on the north post. Nobody has ever said why.*
+---
+SITUATION launch-scene at launch
+ *Turf, thrift and then nothing: the cliff stops, and the sea is two hundred feet down. A stone reel-post stands at the edge, as thick as a man, with a drum on it wound with line. The line goes out and up over the water in one long curve, and at the end of it a mile and a quarter off, when the haze allows, a stack of dark rock stands up out of the Quern like a thumb. That is the Anvil.*
+[if on day 1] [if from 13 o'clock] *High over the headland, a brown kite with a white eye painted on it hangs in the afternoon wind. A scrap of paper rides the line a yard under it.*
+[when beaconLit(party)] *On the Anvil's flat top, small and orange, a fire.*
+---
+SITUATION reel-scene at reel_house
+ *A stone hut with a stove, two stools and a rack of drums. Every drum has a date inked on its flange. There are a great many of them. Some are very old and very small. A pole with a hook on its end leans by the door.*
+---
+SITUATION ledge-scene at ledge
+ *A shelf of rock the size of a barn floor, white with birds, and a hut built into the lee of it out of driftwood and tarred sail. A heap of wood, stacked and sealed under a hide, stands at the highest point. Everything on the Anvil is held down with something.*
