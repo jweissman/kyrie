@@ -15,12 +15,12 @@ const foe: CombatantRow = { id: 'b1', name: 'The first banshee', line: 'banshee'
   face: { id: 'spirit', src: 'assets/monsters/spirit.png', medium: 'assets/monsters/spirit.png' } };
 describe('a foe\'s plate on its card', () => {
   it('is drawn where the registry gives it a face, and lettered where it gives none', () => {
-    const painted = renderToStaticMarkup(createElement(FightStage.Card, { fighter: foe, took: 0, foe: true }));
+    const painted = renderToStaticMarkup(createElement(FightStage.Card, { fighter: foe, foe: true }));
     expect(painted).toContain('class="face whole"');
     expect(painted).toContain('src="assets/monsters/spirit.png"');
     const bare: CombatantRow = { ...foe };
     delete bare.face;
-    expect(renderToStaticMarkup(createElement(FightStage.Card, { fighter: bare, took: 0, foe: true }))).not.toContain('class="face');
+    expect(renderToStaticMarkup(createElement(FightStage.Card, { fighter: bare, foe: true }))).not.toContain('class="face');
   });
   it('is hidden by no rule of the fight\'s stylesheet', () => {
     const css = readFileSync(join(import.meta.dir, '../../web/reader/fight.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');

@@ -41,6 +41,8 @@ unchanged: would a player willingly make a fifth expedition?
 
 - **The fight's hand** leads with the fighter's own moves, and the way out stands below them (OR-11154). The tide-caller
   is gone, the slump is the mud elemental, and a plesiosaur has the sunk halls (OR-8656).
+- **A fight's round is seen blow by blow** (OR-11158): each one leans to their blow, the struck are thrown back, what it
+  cost rises off them and their bar falls then; any press goes straight on.
 - **Each level of a dungeon** says its number truly, what it is for and which way leads down (OR-11155, DR-401).
 - **Every act on a thing** is a row on the scene, never behind a question of its own (OR-11130).
 - **On branches of their own:** story bricks with sockets (OR-11104), roles that come of who a person is (OR-11095),
@@ -48,8 +50,8 @@ unchanged: would a player willingly make a fifth expedition?
 
 ## After that
 
-1. The fight itself: a round seen blow by blow, a barrier told apart from the rest, and what a blow will do said before
-   it is chosen (OR-11158, OR-11181, OR-11182, DR-401). A fight from a deck is tried beside it (DR-402).
+1. The fight itself: a barrier told apart from the rest, and what a blow will do said before it is chosen (OR-11181,
+   OR-11182, DR-401). A fight from a deck is tried beside it (DR-402).
 2. The old woods worth a walk (OR-11159), and where led lives run out of anything to follow (OR-11106).
 3. Two blind runs on what lands, until three in a row pass (OR-9867).
 4. On the platform, one crossing settled by the engine from its offer to its receipt (OR-8751, DR-398).

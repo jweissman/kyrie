@@ -126,6 +126,9 @@ export class BlindPage {
   private async settle() {
     await this.page.waitForFunction(() => !(window as unknown as { kyrieMono?: { inspect(): { pending: boolean } } })
       .kyrieMono?.inspect().pending, null, { timeout: 60000 }).catch(() => undefined);
+    // A round of a fight is watched to its end, as a player watches it (FightPlay).
+    await this.page.waitForFunction(() => !document.querySelector('.fight.playing'), null, { timeout: 10000 })
+      .catch(() => undefined);
     // A page still being made (a world drawn, a life set out on) has nothing to press yet: waited for, a while.
     await this.page.waitForFunction('window.blindRead().controls.length > 0', null, { timeout: 180000 })
       .catch(() => undefined);

@@ -90,9 +90,10 @@ export class MonoDriver {
     await page.click(selector, held ? { delay: MonoDriver.held } : {});
   }
   async key(key: string) { this.presses++; await this.page.keyboard.press(key); await this.settle(); }
+  // The page at rest: the engine has answered, and a round of a fight is played to its end (FightPlay).
   async settle() {
     await this.page.waitForFunction(() => !(window as unknown as { kyrieMono: { inspect(): { pending: boolean } } })
-      .kyrieMono.inspect().pending, null, { timeout: 60000 });
+      .kyrieMono.inspect().pending && !document.querySelector('.fight.playing'), null, { timeout: 60000 });
   }
   // What the page draws to be chosen, where a selector found nothing: each choice by its id, place in the menu and
   // whether it is seen, with the stage's mode.

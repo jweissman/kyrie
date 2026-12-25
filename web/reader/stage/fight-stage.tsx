@@ -9,6 +9,8 @@ import { FightLog } from '../fight-log';
 import { Scrolled } from './scrolled';
 import { PageFrame } from '../page-frame';
 import { FightMoves, type Aiming } from './fight-moves';
+import { FightPlay } from './fight-play';
+import type { Beat } from '../../../src/ui/round-beats';
 import { FightAtThreshold } from './fight-at-threshold';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
@@ -34,9 +36,11 @@ export class FightStage {
     const [log, show] = useState(false), moves = useRef(null), sides = useRef(null),
       told = useRef(null), field = useRef(null);
     const [aiming, aim] = useState<Aiming | undefined>(), [panel, open] = useState<string | undefined>();
-    const s = app.state, frame = s.frame!, combat = frame.combat!, mark = s.fight;
+    const s = app.state, frame = s.frame!, asked = frame.combat!, mark = s.fight;
+    // The round as it is played, blow by blow; then as it stands (FightPlay).
+    const play = FightPlay.use(asked, mark), combat = play?.seen ?? asked, beat = play?.beat;
     // Aiming and an open kind are let go whenever the fight moves on, and with Escape.
-    useEffect(() => { aim(undefined); open(undefined); }, [combat.round, combat.actorName, combat.exchanges.length]);
+    useEffect(() => { aim(undefined); open(undefined); }, [asked.round, asked.actorName, asked.exchanges.length]);
     // A level at a time, as Not now and Back are (OR-1561): out of aiming to the kind it was aimed from, then the hand.
     // Taken before the page's own keys (capture) and kept from them while there is something to put away: Escape had
     // put the aiming away and opened the game's own page of then over the fight as well (OR-4480's app.back, 2 December).
@@ -53,13 +57,15 @@ export class FightStage {
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
     // over").
     const turn = Typography.curl(combat.whose ?? '');
-    Scrolled.useCue(moves, combat); Scrolled.useCue(sides, combat); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
+    Scrolled.useCue(moves, asked); Scrolled.useCue(sides, asked); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
     // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
     // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed
     // at round 1, the last blows and what the fight cost under its fold). Before the first blow it stands at its head,
     // where how the fight began and the reckoning are.
     useLayoutEffect(() => {
       const el = told.current as HTMLElement | null;
+      // While a round is played its newest line is the one being shown: at its foot.
+      if (el && !log && beat) { el.scrollTop = el.scrollHeight; return; }
       if (el && !log && combat.exchanges.length && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible') {
         // Ended, as a turn is: from the newest blows' head, how it ended and what it cost under them in the taller log
         // an end has (fight.css, .ended). At its foot, the blow that ended it had been scrolled away over the end's own
@@ -75,22 +81,22 @@ export class FightStage {
         const foot = latest && FightStage.unacted(combat) ? latest.getBoundingClientRect().bottom - top + 8 - el.clientHeight : head;
         el.scrollTop = Math.min(el.scrollHeight, head, Math.max(0, foot));
       }
-    }, [combat.exchanges.length, combat.outcome, log]);
+    }, [combat.exchanges.length, combat.outcome, log, !beat]);
     // The field held in view over the hand to its last foe's foot, so that on a phone the hand never stands under a foe
     // cut at the field's fold (the owner, 2 December); the company stands under it, always in view.
-    Scrolled.useHeld(sides, '.foes', combat);
+    Scrolled.useHeld(sides, '.foes', asked);
     // A fight the page never had to ask about (one foregone, fought through by the company's own tactics: BP-01) is
     // told by its end, in a sentence or two, not shown as a fight page.
-    if (combat.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
+    if (asked.outcome && (mark?.first ?? true)) { return <FightStage.Told app={app} log={log} show={show} />; }
     // A heavy blow taken shakes the field once (keyed by the blow, as the Spectrum's).
-    const shake = FightStage.shaken(combat);
+    const shake = FightStage.shaken(combat) ? ` shaken${(combat.exchanges.at(-1)?.n ?? 0) % 2 ? ' again' : ''}` : '';
     // The page in its regions (OR-8024, the owner, 8 December: the head had been "chaos", the round, the place, the
     // company's numbers, the reckoning and "The fight so far" in one line, the last related to nothing beside it): the
     // head one line, the round and the place, and under it who acts this round; the foes, and the company beside the
     // orders, each with a face and a bar; the telling under its own heading, which holds the way to the whole fight; whose
     // turn; the rows.
     return (
-      <PageFrame.View kind="fight" className={`fight${across ? ' across' : ''}${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''} layout-field${log ? ' reading' : ''}${combat.outcome ? ' ended' : ''}`}
+      <PageFrame.View kind="fight" className={`fight${across ? ' across' : ''}${aiming ? ' aiming' : ''}${combat.stage ? ` ${combat.stage}` : ''} layout-field${log ? ' reading' : ''}${asked.outcome ? ' ended' : ''}${beat ? ' playing' : ''}`}
         header={<div className="status">
           <p className="head-line"><FightStage.Head combat={combat} /><span className="sep" aria-hidden="true"> · </span>
             <span data-id="place">{Typography.curl(frame.screen.place.name)}</span></p>
@@ -98,24 +104,24 @@ export class FightStage {
         narrative={<>{(combat.laws ?? []).map(l => <p key={l.name} className="law"><b>{l.name}.</b> {l.text}</p>)}
         <div className="sides" ref={sides}>
           {/* The field of cards: the foes (the company beside the orders, by face, numbers and bar). */}
-          <div className={`field${shake ? ' shaken' : ''}`} ref={field} key={shake ?? 'field'}>
-            <ul className="side foes" aria-label="Against you">{combat.foes.map(f => <FightStage.Card key={`${f.id}:${f.hp}`} fighter={f}
-              took={mark ? (mark.hp[f.id] ?? f.hp) - f.hp : 0} foe dark={!!frame.screen.dark} app={app}
+          <div className={`field${shake}`} ref={field}>
+            <ul className="side foes" aria-label="Against you">{combat.foes.map(f => <FightStage.Card key={f.id} fighter={f}
+              beat={beat} foe dark={!!frame.screen.dark} app={app}
               target={aiming?.targets.get(f.id)} />)}</ul>
           </div>
         </div>
-        <FightStage.Company allies={combat.allies} />
+        <FightStage.Company allies={combat.allies} beat={beat} />
         {/* The telling under its own heading, which turns it to the whole fight and back: the toggle on what it toggles
             (it had stood at the head's far end, over nothing it opened). On a wide screen it stands over the rows, cause
             over answer; on a phone its heading stands over the newest lines (Fresh), the log before it a scroll away. */}
         <div className="telling" data-region="telling">
           <FightStage.TellingHead log={log} show={show} />
           <div className="beat" aria-live="polite" ref={told}>{log ? <FightLog.Memo exchanges={combat.exchanges} />
-            : <FightStage.Field app={app} first={first} across={across} />}</div>
+            : <FightStage.Field app={app} combat={combat} first={first} across={across} />}</div>
         </div>
         {/* Fresh's newest lines not while the whole fight is read: they are the log's own, and said twice beside it
             they had read as a blow told again in a round that had none (impatient-presser-v3-1, P17, OR-10180). */}
-        <div className="turn"><FightStage.Fresh app={app} reading={log} across={across} /><p className="now">{turn}
+        <div className="turn"><FightStage.Fresh app={app} combat={combat} playing={!!beat} reading={log} across={across} /><p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}
@@ -210,15 +216,16 @@ export class FightStage {
   // small face, the name over a bar, the one acting marked by a tick at its side (it had been underlined), one down said
   // so. How many hit points are left is the bar's to show (the owner, 28 December: "I still don't like this "1 of 2"
   // style we have for presenting HP"); the number is said to a hand over them, in room kept for it, and to a reader.
-  static Company({ allies }: { allies: CombatantRow[] }) {
+  static Company({ allies, beat }: { allies: CombatantRow[]; beat?: Beat | undefined }) {
     return <ul className="side ours company" aria-label="The company" data-region="company">{allies.map(a => {
       const down = a.down || a.hp <= 0 || !!a.yielded;
-      return <li key={a.id} className={`member${a.acting ? ' acting' : ''}${down ? ' down' : ''}`} data-fighter={a.id}
+      return <li key={a.id} className={`member${a.acting ? ' acting' : ''}${down ? ' down' : ''}${FightPlay.marks(beat, a.id)}`} data-fighter={a.id}
         aria-current={a.acting || undefined}>
         <FightStage.Face fighter={a} />
         <span className="who"><b>{Typography.curl(Words.short(a.name))}</b>
           <span className={`of${down ? '' : ' points'}`}>{a.yielded ? 'yields' : down ? 'down' : `${a.hp}/${a.maxHp}`}</span></span>
         <span className="hp" aria-hidden="true"><i style={{ width: `${down || !a.maxHp ? 0 : (a.hp / a.maxHp) * 100}%` }} /></span>
+        <FightPlay.Cost beat={beat} id={a.id} />
       </li>;
     })}</ul>;
   }
@@ -230,8 +237,9 @@ export class FightStage {
   // one foe the log stood in view beside Fresh, and the newest lines and the end were read twice).
   // across: the reckoning, the moment and the lore, read at the threshold it was engaged from (FightAtThreshold), are
   // not said again until the company has acted.
-  static Field({ app, first, across }: { app: ReaderApp; first: boolean; across?: boolean }) {
-    const frame = app.state.frame!, combat = frame.combat!, ours = new Set(combat.allies.map(a => a.id));
+  static Field({ app, combat = app.state.frame!.combat!, first, across }: { app: ReaderApp; combat?: CombatScreen;
+    first: boolean; across?: boolean }) {
+    const frame = app.state.frame!, ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours), fresh = FightStage.fresh(lines), over = !!combat.outcome,
       read = !!across && FightStage.beginning(combat);
     // The reckoning the telling's first line (OR-8024: it had been the head's, and hidden on a phone); until the
@@ -261,8 +269,10 @@ export class FightStage {
   // only on a phone or an upright screen (fight.css: not on a wide screen, where the log stands in its own column at
   // its newest), and there the log's own copies of these lines are not drawn (data-fresh, OR-8004), so each is told
   // once: the log the fight before, this its newest, read (and said to a reader) here.
-  static Fresh({ app, reading, across }: { app: ReaderApp; reading?: boolean; across?: boolean }) {
-    const combat = app.state.frame!.combat!, ours = new Set(combat.allies.map(a => a.id));
+  // playing: a round being played (FightPlay), read at its newest line, the one being shown.
+  static Fresh({ app, combat = app.state.frame!.combat!, playing, reading, across }: { app: ReaderApp;
+    combat?: CombatScreen; playing?: boolean; reading?: boolean; across?: boolean }) {
+    const ours = new Set(combat.allies.map(a => a.id));
     const lines = RoundsTold.lines(combat.exchanges, ours);
     const latest = reading ? [] : [...FightStage.fresh(lines)].map(i => lines[i]!);
     const reckoning = !across && FightStage.unacted(combat) ? combat.standing : undefined;
@@ -273,7 +283,7 @@ export class FightStage {
     // (OR-10872); before it has acted, and once the fight is over, at its newest, what came before under a fade at its
     // head (fight.css).
     const at = FightStage.useRead(`${combat.exchanges.length}:${combat.outcome ?? ''}`,
-      !combat.outcome && !FightStage.beginning(combat));
+      !playing && !combat.outcome && !FightStage.beginning(combat));
     if (!latest.length && !combat.outcome && !reckoning && !began.length) { return null; }
     return <div className="fresh" aria-live="polite" data-region="fresh" ref={at}>
       {/* Its first sentence, as the head had said it: the rest is the log's, at its head (the whole fight). */}
@@ -337,22 +347,22 @@ export class FightStage {
     return <span className="fight-head" data-region="round">
       <Glyphs.View id={head.emblem} className="head-glyph" />{head.title}</span>;
   }
-  static Card({ fighter: f, took, foe, dark, app, target }: { fighter: CombatantRow; took: number; foe?: boolean;
+  static Card({ fighter: f, beat, foe, dark, app, target }: { fighter: CombatantRow; beat?: Beat | undefined; foe?: boolean;
     dark?: boolean; app?: ReaderApp; target?: Choice }) {
     // Beaten in a bout, it yields: said so, and drawn as one beaten, never as merely hurt (OR-8422).
     const hurt = f.yielded ? 'yields' : foe && dark ? (f.hp > 0 ? 'standing' : 'down') : Words.hurt(f.hp, f.maxHp);
     const band = foe ? FightStage.band(f, dark) : f.maxHp ? (f.hp / f.maxHp) * 100 : 0;
     // A face panel for one of the company, and for a foe that has a painting (a den's wolves, the rats).
-    const marks = [!foe || f.face ? ' faced' : '', f.down || f.yielded ? ' down' : '', f.acting ? ' acting' : '', took > 0 ? ' struck' : '',
+    const marks = [!foe || f.face ? ' faced' : '', f.down || f.yielded ? ' down' : '', f.acting ? ' acting' : '', FightPlay.marks(beat, f.id),
       target ? ' target' : ''];
     return (
       <li className={`fighter${marks.join('')}`} data-fighter={f.id}>
         {(!foe || f.face) && <FightStage.Face fighter={f} />}
+        <FightPlay.Cost beat={beat} id={f.id} />
         {/* How hurt, on the name's own line at its right (OR-1133: read at a glance, before the card is read). */}
         {/* Called by its kind ("The beetle"); told apart ("Beetle 2") only while whom to strike is asked (the owner, 4
             December), as the hand's targets are. */}
         <p className="n"><b>{Typography.curl(Words.upper(target && f.told ? f.told : f.name))}</b>
-          {took > 0 && !foe && <span className="took" key={`${f.hp}`}>−{took}</span>}
           <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>
           {/* Said as what it is, a blow's chance of landing (OR-1133's cold reading: "3 in 5" alone had to be guessed),
               a word of the name's line: never pinned over the plate or the card's words (OR-7360). */}
