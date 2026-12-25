@@ -40,7 +40,10 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       several solutions. Acceptance: a census of authored conditions that name an item or a private flag where a
       capability would serve, falling, beginning with the openings | The owner, 24 December
       (asks/2026-12-17-encyclopedia-notes.md)
-    Status: open (24 Dec)
+    Status: open (24 Dec); 25 Dec, content-1225: a kind of thing does the work of what is asked (the catalog's
+      `serves`, read by passages.kyr's meets: test/small/gear-serves), so a need written as one thing is met by
+      another with no author's edit: flint and steel for a flame, a climber's harness for a rope, a piton for iron
+      spikes. The census of authored conditions that name one item or flag is not begun
     When: M22-beta, World
 
   @OR-11104 @P1 @requirement

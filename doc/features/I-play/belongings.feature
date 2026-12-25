@@ -528,7 +528,15 @@ Feature: Belongings with a history
       that changes a place's topology; a hand mirror to see one's own face; a musical instrument played; manacles to
       walk a prisoner to gaol. Each as a capability or need (OR-9741), never one flag; held by item-pipeline.usable
       and useful rising | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec)
+    Status: open (24 Dec); 25 Dec, content-1225: 43 of gear's 75 kinds are useful, 37 before. Proved: a rope or a
+      ladder makes a way of a shaft and a rope tied off leaves one (test/small/rope-way); flint and steel strikes the
+      flame a change or a try asks for, a climber's harness has its rope (the catalog's `serves`:
+      test/small/gear-serves); a cloak is worn against cold (test/small/gear-worn); a backpack and a pouch carry
+      (test/small/gear-carries); caltrops and a fishing net are used on a foe (test/small/gear-thrown). 32 kinds
+      remain, each wanting something the rules do not have: a camp kept by a tent or a bedroll (a rest between the
+      rough night and the roof's, and firewood for it); thirst, for the waterskin and the flask; a prisoner taken and
+      a gaol that receives one, for manacles; the garments of OR-9861; fish to catch, a blade to whet, a lock to
+      fit, a whistle heard; and the story's own things (the cell key, the dead man's map, the sandbag, the alms bowl)
     When: M22-beta, World
 
   @OR-9864 @P2 @requirement
