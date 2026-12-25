@@ -534,6 +534,10 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
     else if (app.attention.kind === 'person' && app.menu.talk) { app.choose(app.menu.talk.leave); }
     // From what is asked in place of the four (a thing's acts, a riddle's words), by its own way back.
     else if (app.asked?.back) { app.choose(app.asked.back); }
+    // The rail's talk lens, open over the place: put away as its mark puts it away (OR-7131: it was passed over, and
+    // Escape with it open brought up the aside). Never in a fight, whose page draws no rail: the lens is kept through
+    // one begun where it was open, and the press would have done nothing to be seen.
+    else if (s.talking && !s.frame?.combat) { LensHeld.hold(app); app.setState({ talking: false }); }
     // Nothing nearer to go back to: the party's aside, the game's own rows at its foot (PartyAside, OR-4480).
     else { app.aside(); }
   }

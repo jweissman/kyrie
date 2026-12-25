@@ -2766,6 +2766,7 @@
     "test/small/calendar.test.ts": 400,
     "test/small/bricks.test.ts": 3100,
     "test/small/trouble-brought-up.test.ts": 2600,
-    "test/small/story-ends.test.ts": 6100
+    "test/small/story-ends.test.ts": 6100,
+    "test/small/talk-lens-put-away.test.ts": 520
   }
 }
