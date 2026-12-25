@@ -28,8 +28,8 @@ export class AimCase {
   get acts(): Promoted[] { return this.at.acts; }
   get cands(): Candidate[] { return this.at.cands; }
   get open(): Candidate[] { return this.once('open', () => this.cands.filter(c => !c.held)); }
-  get world(): AimStand { return this.once('world', () => AimAside.standing(this.campaign, this.screen, this.lead)); }
-  get stops(): AimStops { return this.once('stops', () => new AimStops(this.screen, this.world.ways)); }
+  get stand(): AimStand { return this.once('stand', () => AimAside.standing(this.campaign, this.screen, this.lead)); }
+  get stops(): AimStops { return this.once('stops', () => new AimStops(this.screen, this.stand.ways)); }
   // The rows that could be led with. A wait is only in the dark, except where the aim's step is to stand here until
   // the day (AimPlaced).
   get able(): Candidate[] {

@@ -21,7 +21,7 @@ describe("the aim's rules, in one order", () => {
       .toEqual(['down', 'guard', 'step', 'stands'].map(n => names.indexOf(n)).sort((a, b) => a - b));
   });
   it('gives the first answer, and asks none after it', async () => {
-    const t = await Tiny.start(road);
+    const t = await Tiny.start(road, { horizon: [] });
     const asked: string[] = [], rules = [...AimOrder.rules, ...AimOrder.led] as { name: string; of: unknown }[];
     const kept = rules.map(r => r.of as (c: unknown) => unknown);
     rules.forEach((r, i) => { r.of = function heard(c: unknown) { asked.push(r.name); return kept[i]!(c); }; });

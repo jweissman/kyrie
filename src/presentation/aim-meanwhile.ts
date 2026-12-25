@@ -1,8 +1,8 @@
-import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
 import { AimAnswer, type Continuance } from './aim-answer';
+import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { CompanyBed } from './company-bed';
 import { CompanySenses } from './company-senses';
@@ -12,7 +12,6 @@ import { HeldLead } from './held-lead';
 import { LedAgain, type Stop } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
-import type { Screen } from './screen-types';
 import { WayPast } from './way-past';
 
 // A company told that what its aim goes to is beyond it as it stands, "more hands, or more seasoning, first", is led to
@@ -36,12 +35,11 @@ export class AimMeanwhile {
   // way like any other never taken, with the vault behind the company spent (the first quarter hour).
   private static readonly on = new Set<Why>(['deeper', 'onward', 'leads', 'opened', 'unvisited']);
   private static readonly back = new Set<Why>(['retreat', 'out', 'way']);
-  static led(campaign: CampaignView, screen: Screen, cands: Candidate[],
-    told: { acts: Promoted[]; continuance?: Continuance; stop?: Stop }):
+  static led(aim: AimCase, told: { acts: Promoted[]; continuance?: Continuance; stop?: Stop }):
     { acts: Promoted[]; continuance: Continuance } | undefined {
-    const said = told.continuance?.said;
+    const { campaign, screen } = aim, said = told.continuance?.said;
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
-    const hand = this.hand(campaign, screen, cands);
+    const hand = this.hand(aim);
     if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
     const other = HeldLead.instead(campaign, screen);
     if (other) {
@@ -51,12 +49,12 @@ export class AimMeanwhile {
           said: `${said} There is other work in hand meanwhile.` } };
     }
     if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
-    const untaken = this.untaken(campaign, screen, cands);
+    const untaken = this.untaken(aim);
     if (untaken) {
       const here = told.acts.filter(a => !this.back.has(a.why)), back = told.acts.filter(a => this.back.has(a.why));
       return { acts: [...here, untaken, ...back].slice(0, Promotion.all), continuance: told.continuance };
     }
-    const home = this.home(campaign, screen, cands);
+    const home = this.home(aim);
     if (!home) { return undefined; }
     const look = `${said} Look for either at ${home.name}.`;
     // Said, and not led, where the way home is straight back out by the way the gold has just brought the company in.
@@ -65,19 +63,18 @@ export class AimMeanwhile {
       : AimGrown.led(told.acts, home.step, look);
   }
   // Someone the company stands beside who could go with it, by their talk's row.
-  private static hand(campaign: CampaignView, screen: Screen, cands: Candidate[]):
-    { step: Candidate; name: string } | undefined {
+  private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
     const help = Outmatched.helper(campaign);
-    const step = help?.at === screen.place.id ? cands.find(c => !c.barred && !c.exit && c.subject === help!.who
+    const step = help?.at === screen.place.id ? open.find(c => !c.barred && !c.exit && c.subject === help!.who
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
     return step && { step, name: CompanySenses.label(campaign, help!.who) };
   }
   // Out of the charnel passage the ossuary had been left, the way to it no row of the four, and the company led home.
   // None past one here that can be answered otherwise than by a fight, and is not yet: the man with the black candle.
-  private static untaken(campaign: CampaignView, screen: Screen, cands: Candidate[]): Promoted | undefined {
+  private static untaken({ campaign, screen, open }: AimCase): Promoted | undefined {
     if (Guarded.parleys(campaign, screen.place.id)) { return undefined; }
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
-    const way = cands.find(c => !!c.exit && !c.barred && !!this.why(c)
+    const way = open.find(c => !!c.exit && !c.barred && !!this.why(c)
       && !Guarded.over(campaign, to.get(c.exit) ?? '')
       && !c.marks.some(m => !!m.ask || AimAnswer.grave.includes(m.kind)));
     return way && Promotion.ledFor(way, this.why(way)!);
@@ -88,14 +85,13 @@ export class AimMeanwhile {
     return this.on.has(a.why) && !a.marks.some(m => m.kind === 'one-way');
   }
   private static why(c: Candidate): Why | undefined { return c.whys.find(w => this.on.has(w)); }
-  private static home(campaign: CampaignView, screen: Screen, cands: Candidate[]):
-    { step: Candidate; name: string } | undefined {
+  private static home({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {
     if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }
     const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
     const { grave } = AimAnswer, inTown = WayPast.townly(campaign);
     // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
-    const step = town ? AimCare.bed(campaign, screen, cands, { grave, cures: false }).bed
-      ?? cands.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
+    const step = town ? AimCare.bed(campaign, screen, open, { grave, cures: false }).bed
+      ?? open.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
         && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
     return step && { step, name: byId.get(town!)?.name ?? town! };
   }
