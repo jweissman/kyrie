@@ -2921,6 +2921,7 @@
     "test/small/cord-not-given-away.test.ts": 1270,
     "test/small/a-row-leaves.test.ts": 1350,
     "test/small/mint.test.ts": 5460,
-    "test/small/mint-hunts.test.ts": 8020
+    "test/small/mint-hunts.test.ts": 8020,
+    "test/small/mint-hexes.test.ts": 3830
   }
 }

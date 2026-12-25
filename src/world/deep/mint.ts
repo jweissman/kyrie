@@ -1,10 +1,12 @@
+import book from '../../../data/generation/deep/mint-bonds.json';
+import { MintPlans, type MintPlan, type MintTown } from './mint-plans';
+import { Draw } from '../land/draw';
 import data from '../../../data/generation/deep/mint.json';
 import { MintHunts } from './mint-hunts';
 import { DeepRooms } from './deep-rooms';
 import type { Region } from '../region-writer';
 
-type Town = { id: string; name: string };
-type Room = typeof data.rooms[number];
+type Room = ReturnType<typeof MintPlans.room>;
 
 // The live key of Orra's desert Mint. Always write both ends of a road in one declaration. A lock
 // belongs to the road, so an expedition can work round it, and every lock stays open on the return.
@@ -13,28 +15,44 @@ export class MintSite {
     return DeepRooms.section(`mint_${group}`, values);
   }
   // Take the shortest road out of the first town. Some small countries have no drawn roads.
-  static neighbour(region: Region): Town | undefined {
+  static neighbour(region: Region): MintTown | undefined {
     const road = region.atlas?.ways.filter(w => w.start === 0 || w.end === 0)
       .sort((a, b) => a.cells.length - b.cells.length)[0];
     return region.settlements[road ? road.start || road.end : 1];
   }
-  static lines(home: Town, other?: Town, seed = home.name): string[] {
-    const town = { t: home.id, town: home.name, other: other?.name ?? 'the inn',
+  static sounding(): string[] {
+    return this.section('sounding', book.discovery);
+  }
+  static lines(home: MintTown, other?: MintTown, seed = home.name) {
+    const town = { t: home.id, other: other?.name ?? 'the inn',
       dealer: other ? `${other.id}_merchant` : `${home.id}_innkeeper`,
       target: other ? `${other.id}_green` : `${home.id}_taproom` };
+    return this.write(MintPlans.draw(seed, home, false), town);
+  }
+  static buried(plan: MintPlan, x: number, y: number, other: string) {
+    return [...this.section('imports', {}), ...this.write(plan, {
+      t: 'town', x: String(x), y: String(y), other, dealer: 'seller', target: 'refuge' })];
+  }
+  private static write(plan: MintPlan, place: Record<string, string>): string[] {
+    const { buried, early, bond, words, seed } = plan;
+    const columns = data.columns.map((c, i) => early && i < 2 ? { ...c, delay: data.columns[1 - i]!.delay } : c);
+    const town = { ...place, ...words, token: DeepRooms.called(bond.prize),
+      post: columns.find(c => c.id === `mint_${bond.column}`)!.base,
+      first: columns[early ? 1 : 0]!.band, second: columns[early ? 0 : 1]!.band };
     return [
-      ...['town', 'wages', 'command', 'tactics'].flatMap(k => this.section(k, town)),
-      ...data.columns.flatMap(c => this.section('column', { ...town, ...c })),
+      ...[buried ? 'buried' : 'town', 'awake', 'bond', 'wages', 'command', 'tactics'].flatMap(k => this.section(k, town)),
+      ...columns.flatMap(c => this.section('column', { ...town, ...c })),
       ...data.levels.flatMap((title, i) => this.section('level', { n: String(i), title })),
-      ...data.rooms.flatMap(r => this.room(r)),
+      ...data.rooms.flatMap(r => this.room(MintPlans.room(plan, r), plan)),
+      ...plan.roads.flatMap(r => this.section('way', { id: `mint_${r.from}`, to: `mint_${r.to}`, way: r.way })),
       ...MintHunts.lines(seed)
     ];
   }
-  private static room(r: Room) {
+  private static room(r: Room, plan: MintPlan) {
     const id = `mint_${r.id}`, { name, seen, after, fight } = r;
     const floor = data.starts.filter(n => r.id >= n).length - 1;
     const pos = r.id - data.starts[floor]!;
-    const trap = data.traps[(r.id - 1) % data.traps.length]!;
+    const trap = data.traps[Draw.index(`${plan.seed}:trap:${id}`, data.traps.length)]!;
     const dice = r.id === 6 ? '20d6' : r.id < 3 ? '1d6' : floor === 0 ? '4d6' : '6d6';
     return [
       ...this.section('room', { id, name, seen, after, dice, energy: trap.energy,

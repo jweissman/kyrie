@@ -125,3 +125,21 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
     In: the Mint hunting pits
     Test: unleashes every occupied pen in one fight when the gold comes down
     Sources: DR-424, asks/2026-12-25-mint-hunts.md
+
+  Scenario: A single bond can support many different houses
+    Spec: test/small/mint-hexes.test.ts
+    In: buried Mints
+    Test: changes routes, posts, prizes and marching order even for the same creditor
+    Sources: DR-425, asks/2026-12-25-mint-hexes.md
+
+  Scenario: A person named on the road can prevent a sortie
+    Spec: test/small/mint-hexes.test.ts
+    In: buried Mints
+    Test: lets a named townsfolk contact bind one column before it can march
+    Sources: DR-425, asks/2026-12-25-mint-hexes.md
+
+  Scenario: Excavating another hex leaves the first house awake
+    Spec: test/small/mint-hexes.test.ts
+    In: buried Mints
+    Test: keeps two excavations on their own hexes with separate armies and treasure
+    Sources: DR-425, asks/2026-12-25-mint-hexes.md

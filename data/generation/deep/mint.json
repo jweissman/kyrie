@@ -357,7 +357,7 @@
         16,
         24
       ],
-      "seen": "Dame Orra’s silver heart swings inside the bell. At the top of each stroke the chain slackens. The floor jumps on the downstroke.",
+      "seen": "{boss}’s silver heart swings inside the bell. At the top of each stroke the chain slackens. The floor jumps on the downstroke.",
       "answers": [
         "Slip the chain at the top of the stroke",
         "Stamp on the falling chain"
@@ -368,7 +368,7 @@
         "species": "lich",
         "count": 1,
         "rank": 14,
-        "label": "Dame Orra, mistress of the Mint"
+        "label": "{boss}, mistress of the Mint"
       },
       "prize": [
         "staff_of_the_necromancer"
@@ -1023,7 +1023,7 @@
         "Hold the plate down with both hands"
       ],
       "safe": 0,
-      "after": "The seal shears off. Orra can issue no more orders. Two chains drop into the dark below the die.",
+      "after": "The seal shears off. {boss} can issue no more orders. Two chains drop into the dark below the die.",
       "prize": [
         "diamond_necklace"
       ]
@@ -1056,13 +1056,13 @@
       "id": 39,
       "name": "The lost years",
       "links": [],
-      "seen": "Orra has stacked the stolen years in thin glass sheets. At the bottom a boy in a carter’s boots is holding up the whole pile.",
+      "seen": "{boss} has stacked the stolen years in thin glass sheets. At the bottom a boy in a carter’s boots is holding up the whole pile.",
       "answers": [
         "Break the lowest sheet",
         "Brace the stack before drawing out the boy"
       ],
       "safe": 1,
-      "after": "He runs out into the light. On the floor lie two small boots and the last of Orra’s gold.",
+      "after": "He runs out into the light. On the floor lie two small boots and the last of {boss}’s gold.",
       "prize": [
         "boots_of_swiftness",
         "red_diamond"

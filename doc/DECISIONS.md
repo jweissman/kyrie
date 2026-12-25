@@ -2407,6 +2407,13 @@ undercroft, a draw from all beasts in the menagerie and a hunting pack behind ea
 
 Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-444, DR-381. Capability: II-world/deep-sites.feature.
 
+### DR-446 · A great work in each hex, bound to a person · 2026-12-25 · active
+
+The owner asks for several works in one world, ideally one hidden in each hex. Give the antagonist a tie to a
+person of that world and let the tie shape the work. Two works of the same sort should still play differently.
+
+Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-444, DR-445. Capability: II-world/deep-sites.feature.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.

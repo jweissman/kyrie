@@ -1,3 +1,4 @@
+import { BuriedMints } from './deep/buried-mints';
 import { HexBoundary } from '../hex-boundary';
 import type { Campaign } from '../campaign/campaign';
 import type { BundleSource } from '../campaign/bundle-source';
@@ -69,6 +70,7 @@ export class Frontier {
   private async widened(campaign: Campaign): Promise<{ region?: Region; rid: string } | undefined> {
     await ModuleBundle.pending.nearing(campaign, this.base);
     await this.renew(campaign);
+    await BuriedMints.open(campaign, this.base, this.seed);
     const gate = Frontier.gate(campaign.world.one('at', 'party') ?? '');
     if (gate) { await this.province(campaign, gate); return undefined; }
     const at = /^(.+)__edge_(north|east|south|west)$/.exec(campaign.world.one('at', 'party') ?? '');
