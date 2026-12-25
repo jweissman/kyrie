@@ -61,6 +61,7 @@ export class KnowledgeDoor {
       'src/presentation/presence.ts': 'projected presence',
       'src/presentation/telling.ts': 'projected telling and moved consequences',
       'src/presentation/known-ways.ts': 'projected known ways',
+      'src/narrative/beliefs.ts': 'what others have heard and hold true, for the projected telling alone',
       'web/engine/kept-game.ts': 'kept player revision persistence',
       'src/cli/runner-fidelity.ts': 'promise-fidelity replay instrumentation',
     };
