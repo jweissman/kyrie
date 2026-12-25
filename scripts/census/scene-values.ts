@@ -24,6 +24,13 @@ export class SceneValuesCensus {
     const here = readdirSync(dir).sort(), own = here.some(f => SceneModules.is(f)) ? [dir] : [];
     return [...own, ...here.flatMap(f => statSync(join(dir, f)).isDirectory() ? this.dirs(join(dir, f)) : [])];
   }
+  // The scripts the canon's vocabulary alone does not read, whichever way they are lowered: each buys a kind of item
+  // its own module declares, and the oubliette's holds what only an opening is given. Kept by name, not by how many a
+  // part holds: a folder more deals every folder after it to another part. The list only falls.
+  static readonly apart: ReadonlySet<string> = new Set([...['glassfall/people', 'half-the-hive/smoke', 'hollins/pye',
+    'house-that-grows/lowmere', 'let-one-remember/wendmouth', 'low-water/halm', 'parliament-of-books/imprimatur',
+    'quiet-in-the-sky/larum', 'skeel/skeel', 'tallow/people', 'the-lull/sixways']
+    .map(f => `data/adventures/${f}.scene`), 'data/openings/oubliette/opening.scene']);
   static count(): { values: Record<string, number>; kyr: Record<string, number>; fallbacks: number; folders: number } {
     const values: Record<string, number> = {}, kyr: Record<string, number> = {};
     const phrases = SceneTexts.phrases(this.root);
@@ -48,11 +55,12 @@ export class SceneValuesCensus {
   }
   // Every script lowered with its values and as their Kyr (ModuleSource.asText), each module parsed both ways: the
   // declarations whose parses differ, fact for fact (OR-8406), where a value's line has no column of its own (where
-  // its characters begin; an act it names said at its line's first column, not its own: OR-8408). Those the canon's
-  // vocabulary alone does not read (a module's own kinds of item) are counted apart.
+  // its characters begin; an act it names said at its line's first column, not its own: OR-8408).
+  // unread: a script the canon's vocabulary alone does not read that is none of those kept (apart), or one of those
+  // that it reads now, to be let go from them.
   // part: the part'th of so many of the folders, in order (CI's shards spread the parts: OR-8412).
-  static differences(part = 0, of = 1): { same: number; differ: string[]; unread: number; declared: string[] } {
-    const phrases = SceneTexts.phrases(this.root), out = { same: 0, differ: [] as string[], unread: 0,
+  static differences(part = 0, of = 1): { read: number; differ: string[]; unread: string[]; declared: string[] } {
+    const phrases = SceneTexts.phrases(this.root), out = { read: 0, differ: [] as string[], unread: [] as string[],
       declared: [] as string[] };
     for (const dir of this.dirs().filter((_d, i) => i % of === part)) {
       const files = readdirSync(dir).filter(f => SceneModules.is(f)).sort()
@@ -69,10 +77,15 @@ export class SceneValuesCensus {
       if (own !== only) { out.declared.push(`${relative(this.root, dir)}: ${own} | ${only}`); }
       for (const [i, m] of values.entries()) {
         let x: Record<string, unknown>, y: Record<string, unknown>;
-        try { [x, y] = [this.parsed(m.kyr), this.parsed(text[i]!.kyr)]; } catch { out.unread++; continue; }
+        out.read++;
+        try { [x, y] = [this.parsed(m.kyr), this.parsed(text[i]!.kyr)]; } catch (e) {
+          if (!this.apart.has(m.file)) { out.unread.push(`${m.file}: ${(e as Error).message}`); }
+          continue;
+        }
+        if (this.apart.has(m.file)) { out.unread.push(`${m.file}: read now`); }
         const keys = [...new Set([...Object.keys(x), ...Object.keys(y)])]
           .filter(k => this.unplaced(x[k]) !== this.unplaced(y[k]));
-        if (keys.length) { out.differ.push(`${m.file}: ${keys.join(', ')}`); } else { out.same++; }
+        if (keys.length) { out.differ.push(`${m.file}: ${keys.join(', ')}`); }
       }
     }
     return out;
@@ -92,10 +105,13 @@ export class SceneValuesCensus {
   }
   // Where its characters begin (at, end) apart, and the column of a parse's own span (a value's line has none of its
   // own: its declaration's); the authored places compared whole, line and column (OR-8408), each in the files its
-  // reader named them by (OR-8409).
+  // reader named them by (OR-8409). Nor the Kyr's own line of an act named whose authored place is known: a value is
+  // written on one line, and says such a name at its declaration's (ActionIdentities.references), which nothing reads
+  // where the author's is (A Hill Left Off's ink_hill, whose `done(eluned_cord)` its Kyr says two lines down).
   private static unplaced(x: unknown): string {
     return JSON.stringify(x, (k, v: unknown) => ['at', 'end', 'references', 'signatureTypes'].includes(k) ? undefined
-      : k === 'span' && v && typeof v === 'object' ? { ...v, column: undefined } : v) ?? '';
+      : k === 'span' && v && typeof v === 'object' ? { ...v, column: undefined }
+        : v && typeof v === 'object' && 'authored' in v && 'within' in v ? { ...v, span: undefined } : v) ?? '';
   }
   static main(args: string[]): void {
     const c = this.count();

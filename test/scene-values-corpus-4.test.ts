@@ -11,9 +11,8 @@ describe('the corpus lowered with its values and as their Kyr, part 4 of 4', () 
     const d = SceneValuesCensus.differences(3, 4);
     expect(d.differ).toEqual([]);
     expect(d.declared).toEqual([]);
-    // Every module of its part read, or not read by the canon's vocabulary alone (its own kinds of item, a cast's
-    // trade) whichever way it is lowered.
-    expect(d.same + d.unread).toBeGreaterThan(60);
-    expect(d.unread).toBeLessThanOrEqual(0);
+    // Every module of its part read, but those the canon's vocabulary alone does not, kept by name (apart).
+    expect(d.unread).toEqual([]);
+    expect(d.read).toBeGreaterThan(60);
   }, 120000);
 });
