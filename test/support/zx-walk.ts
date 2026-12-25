@@ -92,11 +92,14 @@ export class ZxWalk {
     tried.add(`${place}|${pick.text}`);
     return pick;
   }
-  // Below the stair, toward the first fight (ZxHour.fight): a blow at a foe in a fight, else the way down, else the
-  // page's lead, else a leave.
+  // Below the stair, toward the first fight (ZxHour.fight): a blow at a foe in a fight, else a band standing here
+  // attacked, else the way down, else the page's lead, else a leave. Nobody lives at the way in since OR-11175, so that
+  // no fight comes on the company there; the first is the robbers', in their camp off the forecourt, and is the
+  // company's to begin. The walk had gone past its Attack and paced between the stair and the forecourt to its end.
   static below<R extends Pick<ZxWalkRow, 'text' | 'gold'>>(rows: R[], fight: boolean): R {
     return fight ? rows.find(r => /^Strike|^Attack/i.test(r.text)) ?? rows[0]!
-      : rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
+      : rows.find(r => /^Attack\b/.test(r.text))
+        ?? rows.find(r => /down|descend|go in|into the|deeper|below/i.test(r.text)) ?? rows.find(r => r.gold)
         ?? rows.find(r => /leave/i.test(r.text)) ?? rows[0]!;
   }
   // Each row hovered in turn, and every row's box read before and after: what moved, by the hovered row's words (the
