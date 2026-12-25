@@ -49,7 +49,8 @@ describe('a foe that calls for help', () => {
     const b = Called.fight(2, [Called.chief()], 'a');
     while (!b.playerControls(b.state.actor)) { b.step(b.chosen()); }
     expect(HeavyBlow.gathering(b.state.combatants, 'fighters').map(f => f.windup!.ability)).toEqual(['call_for_help']);
-    expect(FoeIntents.lines(b)).toEqual(['The goblin chief is about to shout for help.']);
+    expect(FoeIntents.lines(b)).toEqual([
+      'The goblin chief is about to shout for help. Hurt for 4, the goblin chief loses it.']);
     expect(CombatModel.build(b, undefined, undefined, { quick: true }).foes[0]!.intent).toBe('about to call for help');
   });
   it('is joined by one of its people, who acts from the round after', () => {

@@ -52,8 +52,9 @@ export interface Fighter {
   // Successful category saves in this encounter; Orsino fails a fourth success of one category automatically.
   saved?: Record<string, number>;
   cooldowns: Record<string, number>;
-  // A big blow this creature is winding up, to land on its next turn unless it is interrupted.
-  windup?: Command;
+  // A big blow this creature is winding up, to land on its next turn unless it is interrupted; and the harm it has
+  // taken since it began.
+  windup?: Command & { taken?: number };
   // Who last hurt it in this fight, and the harm it has done the other side: what a foe reads in choosing whom to go
   // for (see Quarry).
   struck?: string; harm?: number;

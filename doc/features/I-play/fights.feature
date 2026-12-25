@@ -419,6 +419,14 @@ Feature: Fights that cost
     Status: closed (25 Dec): "That could bring Dain down" stood under a swing Dain was on guard against; and the
       company's tactics no longer send another in front of one who is braced, on whom the swing had fallen whole
 
+  @OR-11144 @P2 @requirement
+  Scenario: A heavy blow is broken by the company together
+    Spec: test/small/heavy-blow.test.ts
+    In: a heavy blow
+    Test: is broken by harm that comes to a quarter of its striker's strength, by one blow or by several
+    Status: closed (25 Dec): the harm since it began adds up; a quarter by one act alone was past any of a first-level
+      company against the robbers' captain, so that his rows had nothing to offer against it
+
   @OR-11033 @P2
   Scenario: What answers a heavy blow stands among the four rows on that turn
     Spec: test/small/heavy-blow.test.ts
