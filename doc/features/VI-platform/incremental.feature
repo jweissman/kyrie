@@ -976,6 +976,12 @@ Feature: Incremental computation
     Test: is one account, its fights fought at once or waited on
     Sources: OR-11502; asks/2026-12-24-glance-aim-campaign.md; DR-387, DR-429
 
+  Scenario: Who has the resting page's four rows is one list of named claims over the engine's offer
+    Spec: test/small/four-seats.test.ts
+    In: the resting page's four rows
+    Test: are seated by each claim once, the offer cut before any takes a place and the ways on last
+    Sources: OR-11507; asks/2026-12-25-hotspots.md; DR-429; old and new alike at every page the specs' play comes to
+
   @OR-9140
   Scenario: A temperament's rules are asked of whom the company faces, not of every temperament in the country
     Spec: test/small/temper-facing.test.ts

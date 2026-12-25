@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'bun:test';
+import { FourSeats } from '../../src/frame/four-seats';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceRest } from '../../src/frame/place-rest';
+import { RestingPage } from '../../src/frame/resting-page';
+import { Narrator } from '../../src/presentation/narrator';
+import { ScreenModel } from '../../src/ui/screen-model';
+import { Tiny } from '../support/tiny';
+
+// Who has the resting page's four rows is one list of claims over the engine's offer (FourSeats; DR-429, OR-11507):
+// which gives way to which is read in the list and nowhere else, and a row the four have is on no page after them.
+describe('the resting page\'s four rows', () => {
+  const page = async () => {
+    const t = await Tiny.start(`
+      Place green "the green" is room at 0, 0 outdoors.
+      Place mill "the mill" is room at 0, 1 outdoors.
+      Place wood "the wood" is room at 1, 0 outdoors.
+      Passage lane "the lane" is path between green and mill.
+      Passage ride "the ride" is path between green and wood.
+      Company party "You" of 1 at green.
+      Item bell "a brass bell" is jeweled_box at green.
+      Objective on when not been(party, mill) toward mill "Go to {mill}.".
+      Goal false.`, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+    t.follow('on');
+    const screen = ScreenModel.build(t.campaign), leaf = Narrator.leaf(t.campaign, screen), frame = { screen, leaf };
+    return new RestingPage(frame, MenuTree.of(frame));
+  };
+  it('are seated by each claim once, the offer cut before any takes a place and the ways on last', () => {
+    const names = FourSeats.passes.map(p => p.name);
+    expect(new Set(names).size).toBe(names.length);
+    expect(names.indexOf('cut')).toBeLessThan(Math.min(...['gilt', 'next', 'out', 'danger'].map(n => names.indexOf(n))));
+    expect(names.slice(-2)).toEqual(['danger', 'onward']);
+  });
+  it('are never more than the page has room for, the aim\'s step among them, and none of them again after', async () => {
+    const at = await page(), seats = FourSeats.of(at), four = seats.four.map(c => c.id);
+    expect(seats.four.length).toBeLessThanOrEqual(at.room);
+    expect(seats.four.some(c => at.golden(c))).toBe(true);
+    const { pages } = PlaceRest.pages(at, seats), after = pages.slice(1).flatMap(p => p.rows).map(c => c.id);
+    expect(after.filter(id => four.includes(id))).toEqual([]);
+    expect(after).toContain(PlaceRest.yourself.id);
+  }, 20000);
+  it('are worked out from what the page is read as once', async () => {
+    const at = await page();
+    expect(at.led).toBe(at.led);
+    expect(FourSeats.of(at)).toEqual(FourSeats.of(at));
+  }, 20000);
+});

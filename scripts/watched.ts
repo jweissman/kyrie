@@ -1,13 +1,14 @@
 #!/usr/bin/env bun
 // What the specs' own play breached of the telling's contract, summed (test/support/watched.ts wrote it as they ran):
 // the presses watched, the breaches by kind, the commonest by what they say, the specs whose play met them, and
-// how often each rule of the aim's order answered (AimOrder), and each pass over a page changed it (GlanceLeads). A
-// measure, not a gate: it exits 0 whatever it finds.
+// how often each rule of the aim's order answered (AimOrder), and each pass over a page changed it (GlanceLeads,
+// FourSeats). A measure, not a gate: it exits 0 whatever it finds.
 //   bun scripts/watched.ts <file> [--each 12]
 //   bun scripts/watched.ts --files 3/8      the specs that play, the third of eight parts (WatchedSpecs)
 import { readFileSync } from 'node:fs';
 import { WatchedSpecs } from './watched-specs';
 import { AimOrder } from '../src/presentation/aim-order';
+import { FourSeats } from '../src/frame/four-seats';
 import { GlanceLeads } from '../src/presentation/glance-leads';
 import { GlanceRows } from '../src/presentation/glance-rows';
 import type { Watched } from '../test/support/watched';
@@ -36,7 +37,7 @@ export class WatchedSum {
     return [...this.times('the aim\'s rules, by how often each answered', lines.flatMap(w => w.rules ? [w.rules] : []),
       [...AimOrder.rules, ...AimOrder.led].map(r => r.name)),
     ...this.times('the page\'s passes, by how often each changed it', lines.flatMap(w => w.passes ? [w.passes] : []),
-      [...GlanceRows.held, ...GlanceRows.about, ...GlanceLeads.passes].map(p => p.name))];
+      [...GlanceRows.held, ...GlanceRows.about, ...GlanceLeads.passes, ...FourSeats.passes].map(p => p.name))];
   }
   private static times(title: string, all: Record<string, number>[], names: string[]): string[] {
     if (!all.length) { return []; }

@@ -6,7 +6,7 @@ type Told = Pick<GlancePage, 'campaign' | 'screen' | 'told'>;
 // The ways from here to a place the act just done told of by name (OR-8006: "Look up at the hill" says the hill-path
 // starts behind the houses, and its way had stood eighteenth of twenty-one past the four): read from what the act's
 // author wrote it says (its report, its references the places it names), never from the words as they came out. The
-// place's question leads its ways with them (PlaceQuestion.standing); the four are the offer's, as ever.
+// place's question leads its ways with them (PlaceRest.standing); the four are the offer's, as ever.
 export class TellingPoints {
   // As the glance holds them: none said where there are none.
   static said(page: Told): { pointed?: string[] } {

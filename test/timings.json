@@ -2881,6 +2881,7 @@
     "test/small/fight-card.test.ts": 1183,
     "test/small/condition-marks.test.ts": 690,
     "test/small/rule-stands.test.ts": 3700,
-    "test/small/warned-comes-on.test.ts": 2300
+    "test/small/warned-comes-on.test.ts": 2300,
+    "test/small/four-seats.test.ts": 700
   }
 }

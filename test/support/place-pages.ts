@@ -21,7 +21,7 @@ export class PlacePages {
   // The most pages turned in seeking, past any place's chain of pages (Iscoed's green: twelve, and its own three).
   static readonly most = 24;
   static async seek(page: Page, find: string, settle: () => Promise<unknown>): Promise<boolean> {
-    // Back to the first page. A page for each kind, each kind's rows paging within it (PlaceQuestion.turned, the lead's
+    // Back to the first page. A page for each kind, each kind's rows paging within it (PlaceRest.turned, the lead's
     // call of 10 December), so a town's green runs to a dozen pages (its people nine pages on, the old woman's riddle
     // after them on the tenth: OR-7120), more than the eight this had turned when the kinds were folded (OR-1495).
     if (!await page.locator(find).count()) { await PlacePages.unlensed(page, settle); }

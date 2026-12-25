@@ -1,0 +1,67 @@
+import type { Choice } from '../presentation/choice-list';
+import type { Frame } from '../creation/protocol';
+import type { Offered } from '../presentation/offer';
+import { Attending } from '../presentation/attending';
+import { Doable } from '../presentation/doable';
+import { DoableJourneys } from '../presentation/doable-journeys';
+import type { MenuNode } from './menu-tree';
+import { PlaceMarks } from './place-marks';
+import { ThingAsked } from './thing-asked';
+import { WayBack } from './way-back';
+
+export type Seen = Pick<Frame, 'screen' | 'leaf'>;
+
+// The resting page in the making, as the passes that seat its four rows (FourSeats) and the rows past them (PlaceRest)
+// read it: what the engine offers here, the way back, how many rows are left for acts, and which row is the aim's gold
+// or a danger. Each worked out once, when first asked. Nothing here decides: which row gives its place to which is a
+// pass's, and their list says in what order (DR-429).
+export class RestingPage {
+  // The most rows a page has, Back and More… counted (DR-267).
+  static readonly most = 4;
+  private readonly kept = new Map<string, unknown>();
+  // reserved: how many of the four a row of the question's own has taken (SpeechOwed).
+  constructor(readonly frame: Seen, readonly menu: MenuNode, private readonly reserved = 0) {}
+  // Every choice of the scene, whoever's or whatever's it is.
+  get all(): Choice[] {
+    return this.once('all', () => [...Attending.all(this.menu.choices),
+      ...Attending.all(this.menu.scene.subjects.flatMap(x => x.choices))]);
+  }
+  // What the engine offers first, each as the row that does it; a thing of several acts leads with the act it is led
+  // for, its others behind it (OR-11130).
+  get led(): Choice[][] {
+    return this.once('led', () => (this.frame.leaf.glance?.offer?.primary ?? [])
+      .map(o => ThingAsked.rows(this.frame, this.menu, RestingPage.chosen(this.frame, this.all, o), o.command)));
+  }
+  // The way the company came, which takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
+  get came(): Choice | undefined { return this.once('came', () => WayBack.of(this.frame, this.menu)); }
+  get room(): number { return RestingPage.most - this.reserved - (this.came ? 1 : 0); }
+  // Whether every lens is out (OR-8629; the diamond stands where two or more are offered, OR-8296): then the four are
+  // all the first page holds, no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no
+  // More…"), and the rest is a lens away.
+  get lensed(): boolean { return Object.keys(this.frame.leaf.glance?.lenses ?? {}).length > 1; }
+  // The way all the way out (Compass), by its command.
+  get out(): string | undefined { return this.frame.leaf.glance?.compass?.out?.command; }
+  // The rest's rows with a reason to be offered, but the way back's own.
+  get reasoned(): Choice[] {
+    return (this.frame.leaf.glance?.offer?.rest ?? []).filter(o => o.whys?.length)
+      .map(o => RestingPage.chosen(this.frame, this.all, o)).filter(c => c.command !== this.came?.command);
+  }
+  golden(c: Choice): boolean { return PlaceMarks.tone(this.menu, c) === 'gold'; }
+  // What gives its place among the four to nothing: the aim's gold, a danger.
+  stays(c: Choice): boolean { return ['gold', 'red'].includes(PlaceMarks.tone(this.menu, c) ?? ''); }
+  // The row one of the four is: the menu's own choice that does it, else the act as offered, done by its command, or by
+  // the map where it is a journey beyond the hex (Doable's chart: from the middle of a road, OR-10553).
+  static chosen(frame: Seen, all: Choice[], o: Offered): Choice {
+    const held = all.find(c => c.id === o.choice) ?? all.find(c => !!o.command && c.command === o.command);
+    if (held) { return held; }
+    const row = frame.leaf.glance && Doable.one(frame.leaf.glance, frame.screen, o.choice, o.command);
+    // Led with beyond the hex and not the aim's own: the map's one row, as the engine has it (DoableJourneys.charting).
+    const map = !row?.chart && all.find(c => c.id === 'view:map');
+    if (map && DoableJourneys.beyond(frame.screen, { command: o.command, exit: o.choice })) { return map; }
+    return { id: o.choice, label: o.label, tone: 'way', command: row?.chart ? row.does! : o.command ?? o.choice };
+  }
+  private once<T>(key: string, read: () => T): T {
+    if (!this.kept.has(key)) { this.kept.set(key, read()); }
+    return this.kept.get(key) as T;
+  }
+}

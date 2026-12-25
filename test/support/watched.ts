@@ -6,8 +6,8 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import type { Campaign } from '../../src/campaign/campaign';
 import { AimOrder, type AimRule } from '../../src/presentation/aim-order';
 import { GlanceLeads } from '../../src/presentation/glance-leads';
-import type { GlancePass } from '../../src/presentation/glance-page';
 import { GlanceRows } from '../../src/presentation/glance-rows';
+import { FourSeats } from '../../src/frame/four-seats';
 import { ToldContract } from './told-contract';
 
 // The telling's contract (ToldContract, OR-10066) held at every press any spec makes, and not at a few walks' alone:
@@ -17,7 +17,7 @@ import { ToldContract } from './told-contract';
 // by scripts/watched.ts. A press costs two pages more, so a spec that counts what is read or timed is not watched
 // with sense: the run is one of its own, whose own passes and failures are not read.
 // And which rule of the aim's order gave its answer (AimOrder), at every glance taken: one that never does is to go.
-// So with the passes a page is made by (GlanceRows, GlanceLeads): how often each changed what it was given.
+// So with the passes a page is made by (GlanceRows, GlanceLeads, FourSeats): how often each changed what it was given.
 //   KYRIE_WATCH=<file> bun test --preload ./test/support/watched.ts <specs>; bun scripts/watched.ts <file>
 export interface Watched { spec: string; world: string; presses?: number; kind?: string; act?: string; said?: string;
   fault?: string; rules?: Record<string, number>; passes?: Record<string, number> }
@@ -36,9 +36,10 @@ export class Watching {
     };
   }
   // Each pass counted as it changes what it is given: the rows, or the acts led and the aim's step among them.
-  private static changing<T>(pass: GlancePass<T>, drawn: (made: T) => unknown): void {
+  private static changing<T, P>(pass: { readonly name: string; of(made: T, page: P): T },
+    drawn: (made: T) => unknown): void {
     const of = pass.of, { passes } = this;
-    (pass as { of: GlancePass<T>['of'] }).of = function changing(made, page) {
+    (pass as { of(made: T, page: P): T }).of = function changing(made, page) {
       const was = JSON.stringify(drawn(made)), now = of(made, page);
       if (JSON.stringify(drawn(now)) !== was) { passes[pass.name] = (passes[pass.name] ?? 0) + 1; }
       return now;
@@ -49,6 +50,7 @@ export class Watching {
     for (const rule of [...AimOrder.rules, ...AimOrder.led]) { this.counted(rule); }
     for (const pass of [...GlanceRows.held, ...GlanceRows.about]) { this.changing(pass, rows => rows); }
     for (const pass of GlanceLeads.passes) { this.changing(pass, l => [l.acts, l.continuance, l.pull, l.past]); }
+    for (const pass of FourSeats.passes) { this.changing(pass, at => at); }
     afterAll(this.ended.bind(this));
     const carried = Object.getOwnPropertyDescriptor(PlaySession.prototype, 'command')!.value as PlaySession['command'];
     PlaySession.prototype.command = async function command(this: PlaySession, given, controller) {

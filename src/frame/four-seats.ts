@@ -1,0 +1,99 @@
+import type { Choice } from '../presentation/choice-list';
+import { ApartRows } from './apart-rows';
+import { DangerRows } from './danger-rows';
+import { OnwardRows, type Laid } from './onward-rows';
+import { PlaceRest } from './place-rest';
+import { Pulled } from './pulled';
+import type { Page } from './question-pages';
+import type { RestingPage } from './resting-page';
+import { WayBack } from './way-back';
+
+// The page's rows as the passes leave them: the four, those put off them, the rest, how many of the four stand as the
+// offer has them (Laid); what is given to a danger here, which gives its place to nothing (held), and the pages its
+// counted row turns to (danger); and the ways on that More ways… turns to (ways).
+export interface Seats extends Laid { held: Choice[]; danger: Page[]; ways: Choice[] }
+// One rule of who sits: its name, and the seats as it leaves them, given them as the last left them.
+export interface SeatPass { readonly name: string; of(at: Seats, page: RestingPage): Seats }
+type PassName = 'came' | 'apart' | 'beside' | 'cut' | 'gilt' | 'next' | 'out' | 'danger' | 'onward';
+
+// Which rows have the resting page's four places, by one rule after another over the engine's offer (DR-429). Each
+// knows what it seats and what never gives way to it, and nothing of the others; a new claim on the four is a name in
+// the list, with why it stands where it does.
+export class FourSeats {
+  // First what the offer is without what has a place already (the way back), and without two rows of one intention;
+  // then it is cut to the page's room, and the rest is known. After that every pass takes one place for a claim, a
+  // later claim over an earlier one's: the aim's step, what pulls next, the way out, then a danger here, and last each
+  // way on, which counts what is left.
+  static readonly passes: readonly SeatPass[] = this.named('came', 'apart', 'beside', 'cut', 'gilt', 'next', 'out',
+    'danger', 'onward');
+  static of(page: RestingPage): Seats {
+    const four = page.led.map(r => r[0]!);
+    return this.passes.reduce<Seats>((at, pass) => pass.of(at, page),
+      { four, bumped: [], kept: [], promoted: four.length, held: [], danger: [], ways: [] });
+  }
+  // The way back out of the offer, for it is the page's own last row.
+  static came(at: Seats, page: RestingPage): Seats {
+    const { offered, same } = WayBack.last(page.frame, at.four, page.came, c => page.golden(c));
+    return { ...at, four: offered, promoted: same };
+  }
+  // The four are four different things to do (ApartRows): the second of an intention gives its place.
+  static apart(at: Seats, page: RestingPage): Seats {
+    const four = ApartRows.of(at.four, page.reasoned, { room: page.room, stays: page.stays.bind(page) });
+    return four === at.four ? at
+      : { ...at, four, promoted: Math.min(at.promoted, four.findIndex((c, i) => c !== at.four[i])) };
+  }
+  // The other acts of a thing led with, in what places are left (OR-11130).
+  static beside(at: Seats, page: RestingPage): Seats {
+    const others = page.led.flatMap(r => r.slice(1)).slice(0, Math.max(0, page.room - at.four.length));
+    return { ...at, four: [...at.four, ...others] };
+  }
+  // The four are so many as the page has room for, the others put off; and the rest is every other row of the place.
+  static cut(at: Seats, page: RestingPage): Seats {
+    const { four } = at, { room } = page;
+    return { ...at, four: four.slice(0, room), bumped: four.slice(room), kept: PlaceRest.kept(page, four),
+      promoted: Math.min(room, at.promoted) };
+  }
+  // The aim's next step among the four (doc/design/menu-items.md rule 4: "the urgent first, then the aim's next step"):
+  // with the rest a lens away and no page turned on to it, a row of the rest that bears the aim's gold, where none of
+  // the four does nor the way back, takes the last of the four's places, after the offer's own (the page draws the
+  // offer's, promoted, and then the question's rows after them), the one it displaces the rest's.
+  static gilt(at: Seats, page: RestingPage): Seats {
+    const { came, room } = page;
+    if (!page.lensed || (came && page.golden(came)) || room < 1 || at.four.some(c => page.golden(c))) { return at; }
+    const step = [...at.bumped, ...at.kept.filter(c => !PlaceRest.apart(c))].find(c => page.golden(c));
+    if (!step) { return at; }
+    const keep = at.four.slice(0, room - 1);
+    return { ...at, four: [...keep, step],
+      bumped: [...at.four.slice(keep.length), ...at.bumped.filter(c => c !== step)],
+      kept: at.kept.filter(c => c !== step), promoted: Math.min(keep.length, at.promoted) };
+  }
+  // What pulls next once an aim is seen through (Pulled).
+  static next(at: Seats, page: RestingPage): Seats {
+    return { ...at, ...Pulled.placed(page.frame, page.all, at,
+      { room: page.room, stays: at.four.filter(c => page.stays(c)) }) };
+  }
+  // The whole way out beside the one step back, where the rest is a lens away (OnwardRows.out).
+  static out(at: Seats, page: RestingPage): Seats {
+    return !page.lensed || page.out === page.came?.command ? at
+      : { ...at, ...OnwardRows.out(at, page.out, c => page.golden(c)) };
+  }
+  // Whoever here means the company harm (DangerRows), over every claim but the aim's.
+  static danger(at: Seats, page: RestingPage): Seats {
+    const { on, ...laid } = DangerRows.laid(page.frame, page.menu, at, { room: page.room, came: page.came,
+      golden: at.four.filter(c => page.golden(c)), mine: at.kept.filter(c => PlaceRest.kind(c) === 'yours') });
+    return { ...at, ...laid, danger: on };
+  }
+  // Each open way on not yet taken has its place among them (OR-10864, OnwardRows). first: what the page leads with
+  // first (the ward to raise before the stair had been led, and stood on no first page: OR-11128).
+  static onward(at: Seats, page: RestingPage): Seats {
+    const { frame, menu, room, came, out } = page, { four } = at;
+    const { on, ...laid } = OnwardRows.laid(at, { room, first: page.led[0]?.[0],
+      stays: four.filter(c => at.held.includes(c) || page.stays(c)), golden: four.filter(c => page.golden(c)),
+      onward: four.filter(c => OnwardRows.onward(frame, c)), out: four.find(c => !!out && c.command === out),
+      page: at.danger.length + 1, ways: OnwardRows.missing(frame, menu, [...four, ...came ? [came] : []]) });
+    return { ...at, ...laid, ways: on };
+  }
+  private static named(...names: PassName[]): SeatPass[] {
+    return names.map(name => ({ name, of: this[name].bind(this) }));
+  }
+}

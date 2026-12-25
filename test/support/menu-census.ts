@@ -4,6 +4,7 @@ import type { Frame } from '../../src/creation/protocol';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { DangerRows } from '../../src/frame/danger-rows';
 import { PlaceQuestion } from '../../src/frame/place-question';
+import { PlaceRest } from '../../src/frame/place-rest';
 import { OnwardRows } from '../../src/frame/onward-rows';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Campaign } from '../../src/campaign/campaign';
@@ -81,7 +82,7 @@ export class MenuCensus {
     const rows = Array.from({ length: first.page.of }, (_, n) =>
       MenuTree.question(frame, { kind: 'place', page: n }).place?.rows ?? []).flat();
     // The way back is its way's own row (WayBack), and stands for the tries at that way as the way does
-    // (PlaceQuestion.gone).
+    // (PlaceRest.gone).
     const back = frame.leaf.glance?.back;
     const ids = new Set(rows.flatMap(r => [r.id, r.command ?? '', ...r.id === PlaceQuestion.wayCame && back ? [back] : []]));
     const lenses = Object.values(frame.leaf.glance?.lenses ?? {});
@@ -92,8 +93,8 @@ export class MenuCensus {
     // Nor what is spent here, off the pages until it is renewed (OR-8098), but a way, which is always there.
     const spent = new Set((frame.leaf.glance?.spent ?? []).filter(x => !/^(exit|travel):/.test(x)));
     // Nor a walk to a place of the town further than a step that no aim names: no place's way (OR-7989), reached by
-    // the ways between, as PlaceQuestion.far keeps it off every client's rows.
-    const far = PlaceQuestion.far(frame);
+    // the ways between, as PlaceRest.far keeps it off every client's rows.
+    const far = PlaceRest.far(frame);
     return [...new Set(acts.filter(a => !DoableJourneys.beyond(frame.screen, { command: a.command, exit: a.choice })
       && !far.has(a.command ?? a.choice)
       && !spent.has(a.choice) && !(a.command && spent.has(a.command))

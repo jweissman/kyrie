@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import { Doable, type Row } from '../../src/presentation/doable';
-import { PlaceQuestion } from '../../src/frame/place-question';
+import { RestingPage } from '../../src/frame/resting-page';
 import type { Witness } from '../../src/presentation/attest';
 import type { Screen } from '../../src/presentation/screen-types';
 
@@ -66,7 +66,7 @@ describe('a journey across the country', () => {
   // made for the lead is the map's all the same (OR-10553: it had set out by itself, the map never opened).
   it('led with where the menu holds no row for it, opens the map', () => {
     const lead = { choice: 'travel:gatesend', command: 'travel:gatesend', label: 'Set out for Gatesend' };
-    const one = Doable.one.bind(Doable), question = PlaceQuestion as unknown as { chosen(f: object, all: object[],
+    const one = Doable.one.bind(Doable), question = RestingPage as unknown as { chosen(f: object, all: object[],
       o: typeof lead): { command: string } };
     const charted = { id: 'map:gatesend', chart: 'gatesend', does: 'view:map:gatesend' } as unknown as Row;
     Doable.one = () => charted;
