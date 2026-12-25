@@ -1,0 +1,93 @@
+// A Hill Left Off, played by the labels a player sees. Day one begins at eight; the bell strikes at dusk, and the
+// commote beats its bounds on the third dusk (day 3, eight at night). Checks are made to pass: these are the ways the
+// story parts, and not the dice.
+Module leftoff_hill "A Hill Left Off, its ways and its endings" {
+  Spec stile_shut "the stile does not open until Teg has told the name" seed leftoff from arrive {
+    Play "Into the Two Cups".
+    Expect not knows(party, bannow_way).
+    Play "Ask Teg who she is", "Ask Teg how it began", "Ask Teg how to get to the hill".
+    Expect knows(party, bannow_way).
+  }
+
+  Spec cup_given "Nest remembers her sister only when the cup, the name and Teg are all there" seed leftoff from arrive {
+    Roll pass.
+    Play "Into the Two Cups", "Turn the second cup over".
+    Expect no choice "Put the cup in Nest".
+    Play "Ask Teg who she is", "Put the cup in Nest".
+    Expect nestMended(party).
+    Expect mended(party) == 1.
+  }
+
+  Spec kept "the hill is kept: two remember, Eluned reads the name, the valley answers" seed leftoff from arrive {
+    Roll pass.
+    Play nest, stile, eluned.
+    Expect elunedReads(party).
+    Play "=until boundsOn()".
+    Expect reached(hill_kept).
+  }
+
+  Spec thin "the answer is thin if only one remembers" seed leftoff from arrive {
+    Roll pass.
+    Play nest, reads, "=until boundsOn()".
+    Expect reached(by_heart).
+  }
+
+  Spec rubbed "the hill is rubbed out if nothing is done" seed leftoff from arrive {
+    Play "=until boundsOn()".
+    Expect reached(rubbed_out).
+  }
+
+  Spec clerk_up "Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve" seed leftoff
+    from arrive {
+    Roll pass.
+    Play nest, stile, eluned, ">stile", "Tell Dunmore how the stile is passed", "=until boundsOn()".
+    Expect reached(counted) and not reached(hill_kept).
+  }
+
+  Spec clerk_lies "Dunmore is turned by his mother's scarf and asked to write Rushes: the hill is kept" seed leftoff
+    from arrive {
+    Roll pass.
+    Play nest, stile, eluned, scarf.
+    Expect dunmoreSees(party).
+    Play "Ask Dunmore to write Rushes", "=until boundsOn()".
+    Expect dunmoreLies(party) and reached(hill_kept).
+  }
+
+  Spec clerk_true "Dunmore, turned and not asked, writes down what he sees" seed leftoff from arrive {
+    Roll pass.
+    Play nest, stile, eluned, scarf, "=until boundsOn()".
+    Expect reached(counted).
+  }
+
+  Spec drawn "the hill is drawn again when Hywel lends the cord, and Eluned inks it" seed leftoff from arrive {
+    Roll pass.
+    Play nest, stile, cord.
+    Expect inked(party).
+    Play "=until boundsOn()".
+    Expect reached(inked).
+  }
+
+  Spec cord_kept "Hywel will not lend the cord to someone who does not know why Eluned scraped the hill" seed leftoff
+    from arrive {
+    Roll pass.
+    Play nest, ">bell_barn".
+    Expect no choice "Tell Hywel why Eluned scraped".
+    Play "Ask Hywel for the hill".
+    Expect not holding(party, lo_cord).
+  }
+
+  Spec bell "the chapel rope is pulled at dusk, once the bell's answer is known" seed leftoff from arrive {
+    Roll pass.
+    Play nest, ">bell_barn", bell.
+    Expect bellAnswered(party).
+    Expect mended(party) == 2.
+  }
+
+  Spec rope "a mended Nest tells of the rope at the chapel door, and the bell's answer follows" seed leftoff from arrive {
+    Roll pass.
+    Play nest.
+    Expect not knows(party, bell_nine).
+    Play "Into the Two Cups", "Ask Nest about the rope".
+    Expect knows(party, bell_nine).
+  }
+}

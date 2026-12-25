@@ -14,6 +14,8 @@ Module leftoff "A Hill Left Off" {
   Discovery scarf_stitch "Dunmore's scarf is worked in the Bannow stitch. Annis Bannow, Hywel's sister, went down the valley at sixteen.".
   Discovery eluned_proof "Eluned will read the hill's name at the bounds if she sees one person in the valley who can remember it.".
 
+  Entity seat_witness: fact "Nest Hobday will set the second cup before the empty throne at Dun Rì; the Ash's list of Moel Bannow has two hundred and twelve on it, and no names.".
+
   Relation nestMended(group). Relation caiMended(group). Relation bellAnswered(group). Measure mended(group).
   Relation inked(group). Relation elunedReads(group). Relation dunmoreSees(group). Relation dunmoreLed(group).
   Relation dunmoreLies(group). Relation boundsDone(group). Relation fateTold(entity).

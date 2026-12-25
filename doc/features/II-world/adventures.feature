@@ -964,45 +964,37 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into leftoff by its sign on the green
 
-  Scenario: A Hill Left Off: the hill is kept: two remember, Eluned reads the name, the valley answers
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
+    Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
 
-  Scenario: A Hill Left Off: the hill is rubbed out if nothing is done
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: the hill is rubbed out if nothing is done
+    Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is rubbed out if nothing is done
 
-  Scenario: A Hill Left Off: Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve
+    Spec: data/adventures/leftoff/specs/hill.kyr
     Test: Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve
 
-  Scenario: A Hill Left Off: the hill is drawn again when Hywel lends the cord, and Eluned inks it
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: the hill is drawn again when Hywel lends the cord, and Eluned inks it
+    Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is drawn again when Hywel lends the cord, and Eluned inks it
 
-  Scenario: A Hill Left Off: those given a name back talk as those who have it
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: those given a name back talk as those who have it
+    Spec: data/adventures/leftoff/specs/mended.kyr
     Test: those given a name back talk as those who have it
 
-  Scenario: A Hill Left Off: at the reading only those who remember say aye
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: at the reading only those who remember say aye
+    Spec: data/adventures/leftoff/specs/mended.kyr
     Test: at the reading only those who remember say aye
 
-  Scenario: A Hill Left Off: the clerk led up the hill is met there, counting, and takes back his scarf
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
+  Scenario: the clerk led up the hill is met there, counting, and takes back his scarf
+    Spec: data/adventures/leftoff/specs/mended.kyr
     Test: the clerk led up the hill is met there, counting, and takes back his scarf
 
-  Scenario: A Hill Left Off: the hill, the cup and the stone are aims, and no one ending is
-    Spec: test/leftoff.test.ts
-    In: A Hill Left Off
-    Test: the hill, the cup and the stone are aims, and no one ending is
+  Scenario: Nest, her sister known to her again, will take the second cup to Dun Rì
+    Spec: data/adventures/leftoff/specs/mended.kyr
+    Test: Nest, her sister known to her again, will take the second cup to Dun Rì
 
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
@@ -1147,6 +1139,16 @@ Feature: Adventures and their endings
       it went
     How: a dusk each day at which somebody mended slips, or somebody not yet met is lost, unless what was mended is said
       again (the shape of OR-11303's name given back); a canon fact as Sallowfield's (data/imbar/events.kyr)
+    When: M22-beta, World
+
+  @OR-11309 @P2 @requirement
+  Scenario: two written stories have no way in: Tallow's long campaign and the Book of Faces' revision
+    Wanted: a door, or their situations taken apart for use elsewhere (DR-396). Tallow's long campaign
+      (data/adventures/tallow/long-*, 48 files, 11,353 words) is played by its own two campaign files alone, for
+      forty-six specs (test/long-*); no province and no door of the site leads to it. The Book of Faces' revision
+      (revision.kyr and revision.scene, 4,117 words: the Collegium's twelve hooks, the assay stair, the Counterpoise)
+      is in its standalone module and no door offers that; its province leaves the two files out. Both are whole and
+      written; neither is cut (DR-034). Counted 25 December over every campaign the site offers and every province.
     When: M22-beta, World
 
   Scenario: on s0, grows between the company's visits, and each return sees it grown
