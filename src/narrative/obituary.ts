@@ -49,8 +49,7 @@ export class Obituary {
     const killer = blow ? names.get(blow.actor) ?? this.thing(campaign, blow.actor) : undefined;
     const weapon = blow ? this.weapon(campaign, last.combat, blow) : '';
     const rounds = last.combat.filter(c => c.type === 'initiative').length;
-    const foes = new Set(last.combat.filter((c): c is Of<'action'> => c.type === 'action' && !party.has(c.command.actor))
-      .map(c => c.command.actor));
+    const foes = this.foes(last.combat, party);
     return { title, lines: [
       `${this.list(all.length ? all : [who])} fell${fell ? ` at ${fell}` : ''}, ${FictionalTime.part(last.elapsed)} of ${
         this.day(last.elapsed)}.`,
@@ -65,6 +64,14 @@ export class Obituary {
         + ' you.',
     ].filter(Boolean), memorial: { name: who, place: where,
       how: killer ? `${this.upper(killer)} killed ${who}.` : 'Nobody saw how.' } };
+  }
+  // Those the company fought: whoever stood against it as the fight began (its first order), and whoever acted in it
+  // after. Counted by who had acted alone, a second wolf that never came to its turn was not there: "one against one"
+  // of a death to two (OR-8070).
+  private static foes(combat: readonly CombatEvent[], party: ReadonlySet<string>): Set<string> {
+    const began = combat.find((c): c is Of<'initiative'> => c.type === 'initiative')?.order.map(o => o.id) ?? [];
+    const acted = combat.filter((c): c is Of<'action'> => c.type === 'action').map(c => c.command.actor);
+    return new Set([...began, ...acted].filter(id => !party.has(id)));
   }
   // The one who plays, fallen and not come round at a rest (Orsino's system shock: FieldUse.shock), with someone of the
   // company still standing over them (OR-683): where they fell, and when they died.
