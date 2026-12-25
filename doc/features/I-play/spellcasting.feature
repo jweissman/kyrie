@@ -781,7 +781,7 @@ Feature: Spellcasting
       of their own), find traps, water breathing, speak with animals, invisibility and the like, each defined by what it
       lends or tries, in the catalogue alone; and all of them sold, taught and found where scrolls and lessons are |
       split from OR-11120, 24 December
-    Status: open (28 Dec)
+    Status: open (24 Dec)
     How: a condition that grants the skill for as long as the spell lasts, or a verb it tries and what that verb needs
       (Initially Assert needs(opening, lockwork)); SpellAnswers does the rest. The market's list is
       RegionMarket.spells, the finds' data/generation/scenes/wonders.json
@@ -792,7 +792,7 @@ Feature: Spellcasting
     Wanted: A climb, a gap, water, and a dark that no lamp reaches, drawn from the deep's own tables, each answered by a
       spell and each with a way past for a company with no caster | the owner, 24 December
       (asks/2026-12-24-content-push.md); split from OR-11120
-    Status: open (28 Dec)
+    Status: open (24 Dec)
     How: beside the casket and the chest in data/generation/deep/rooms.kyrt; after OR-11121 where a way asks the skill,
       and OR-11123 for the spells
     When: M22-beta, Game
@@ -804,7 +804,7 @@ Feature: Spellcasting
       offered with a spell yet. Acceptance: a way shut for want of a skill is gone by with the spell cast for it, at one
       press, saying who casts it and what it spends; an act that brings on a fight is offered so with the cast made
       before the first blow | split from OR-11101, 24 December
-    Status: open (28 Dec)
+    Status: open (24 Dec)
     How: SkillAsks reads go beside the rest, as SkillReading's uses do; the cast settled before the battle is drawn up
       (Campaign.execute), not in settle
     When: M22-beta, Game

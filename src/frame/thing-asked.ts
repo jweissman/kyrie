@@ -42,7 +42,7 @@ export class ThingAsked {
     return menu && !c.command && this.look.test(c.id) ? this.row(frame, menu, c) : c;
   }
   // What is done to a thing of several acts, each act a row of the scene in its words standing alone (OR-11130; the
-  // owner, 28 December: "it should all just be options on the one screen"), the one it is led for first, then the
+  // owner, 24 December: "it should all just be options on the one screen"), the one it is led for first, then the
   // scene's order, a bare closer look last. None for what holds one act (row), a riddle, whose words are asked under
   // what it reads out (Choice.focus), or anything but a thing's look.
   static acts(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
