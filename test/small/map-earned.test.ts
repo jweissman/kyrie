@@ -1,85 +1,51 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
-import { Earned, ModuleWriter } from 'kyr-lang';
-import { PlayerView } from '../../src/presentation/player-view';
-import { Items } from '../../src/campaign/items';
-import type { CreatureStore } from '../../src/creature-store';
-import { readFileSync } from 'node:fs';
+import { LastingTold } from '../../src/presentation/lasting-told';
+import { Surveyors } from '../../src/world/surveyors';
 
-// The map of the land earned early, by an ordinary act whose consequence the world keeps (the owner, 2 December:
-// "openings stay in the hex ... But you could earn a map quickly hopefully — l. 3 should probably just come with one,
-// or you could visit a surveyor, or a library etc."; OR-7281): a map bought of one who draws them, and one copied out
-// where books are kept, each putting a map of the land in the company's hands (and so earning the world map: Earned),
-// each had once (mapHad). No level earns it (the owner, 5 December, OR-7814: under compactification the map is found).
-const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizon: ['belongings', 'care'], ...options });
+// The map of the land comes with the fourth level of whoever plays, and by nothing before it (the owner, 24 December:
+// "there's basically no way to access world map before level 4"; DR-409, OR-11254): not found, bought or copied, and
+// not brought by a companion of a higher level. It is said once, as it comes, and kept after.
 const town = `
   Place green "the green" is room at 0, 0 outdoors.
-  Place loft "Osbert's loft" is room at 1, 0.
-  Place books "the reading room" is room at 2, 0.
-  Passage stair "the outside stair" is stair between green and loft.
+  Place books "the reading room" is room at 1, 0.
   Passage door "the door" is door between green and books.
-  Person osbert "Osbert" at loft { Role "who draws the maps of the country". Ancestry human. Peaceable. Pronouns he. }
-  Initially Assert drawsMaps(osbert). Initially Assert library(books).
+  Initially Assert library(books).
+  Item atlas "a map of the district" is map at green.
   Company party "You" of 1 at green.
   Goal false.`;
-const warrior = (level: number) => ({ party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level,
-  backgroundId: 'soldier' }] });
-const maps = (t: Tiny) => t.screen.items.filter(i => i.kind === 'map').length;
-const gold = (t: Tiny) => t.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
-const earned = (t: Tiny) => t.world.related('earned', 'party').some(r => r.args[1] === 'the_map');
-const act = (t: Tiny, schema: RegExp) => PlayerView.choices(t.campaign).find(r => schema.test(r.choice.id))?.choice.id;
+const one = (name: string, level: number) => ({ name, raceId: 'human', classId: 'warrior', level, backgroundId: 'soldier' });
+const start = (...party: ReturnType<typeof one>[]) => Tiny.start(town.replace('of 1', `of ${party.length}`),
+  { horizon: ['belongings', 'care'], party });
+const mapped = (t: Tiny) => t.screen.surfaces?.includes('the_map');
+const told = (t: Tiny) => (t.leaf.exchange?.lines ?? []).map(l => l.text);
 describe('the map of the land', () => {
-  it('is bought of one who draws them, for five coin, once', async () => {
-    const t = await start(town, warrior(1));
-    t.journey.coin(8);
-    await t.perform('go(t__stair,t__loft)');
-    const buy = act(t, /^buy_survey\(/);
-    expect(buy).toBe('buy_survey(t__osbert)');
-    await t.perform(buy!);
-    expect({ maps: maps(t), earned: earned(t), gold: gold(t) }).toEqual({ maps: 1, earned: true, gold: 3 });
-    expect(act(t, /^buy_survey\(/)).toBeUndefined();
+  it('comes at the fourth level of whoever plays, and at none before', async () => {
+    const at = await Promise.all([1, 2, 3, 4].map(async level => mapped(await start(one('Wenna', level)))));
+    expect(at).toEqual([false, false, false, true]);
   });
-  it('is copied out where books are kept, once', async () => {
-    const t = await start(town, warrior(1));
-    expect(act(t, /^copy_map\(/)).toBeUndefined();
+  it('is not a companion\'s to bring: the fourth level of another in the company gives none', async () => {
+    const t = await start(one('Wenna', 1), one('Garrick', 4));
+    expect(mapped(t)).toBe(false);
+    // The lenses are the whole company's, by the highest of it.
+    expect(t.screen.surfaces).toContain('lens_go');
+  });
+  it('is not had by a map picked up, nor out of a library\'s books', async () => {
+    const t = await start(one('Wenna', 1));
+    await t.perform(t.campaign.offered().find(o => /atlas/.test(o.id) && /take|pick/i.test(o.schema ?? o.id))!.id);
+    expect(t.screen.items.filter(i => i.kind === 'map')).toHaveLength(1);
     await t.perform('go(t__door,t__books)');
-    await t.perform(act(t, /^copy_map\(/)!);
-    expect({ maps: maps(t), earned: earned(t) }).toEqual({ maps: 1, earned: true });
-    expect(act(t, /^copy_map\(/)).toBeUndefined();
+    expect(t.campaign.offered().filter(o => /map/i.test(o.id) && !/atlas/.test(o.id)).map(o => o.id)).toEqual([]);
+    expect(mapped(t)).toBe(false);
+    expect(told(t)).not.toContain(LastingTold.mapped);
   });
-  // A dead man's map (the dice origin's gear) marks one door in the woods of the hex, not the land (OR-7814).
-  it('is not earned by a dead man\'s map carried', async () => {
-    const t = await start(town, warrior(1));
-    Items.take((t.campaign as unknown as { creatures: CreatureStore }).creatures, 't__party_1',
-      { id: 'dead_map', definition: 'dead_mans_map' });
-    await t.perform('wait');
-    expect(earned(t)).toBe(false);
-  });
-  it('is earned by no level, the fifth included', async () => {
-    const fifth = await start(town, warrior(5));
-    await fifth.perform('wait');
-    expect({ maps: maps(fifth), earned: earned(fifth) }).toEqual({ maps: 0, earned: false });
-  });
-});
-
-// No life begins with the map earned (OR-7814): what every origin, calling and background gives a life to carry at its
-// beginning, read from the data alone (no world), holds no item Earned counts as a map of the land. The rule the
-// multi-seed opening walk had proved, at the cost of a world a life (that walk is the night's: test/canary.json).
-const kit = (node: unknown): string[] => {
-  if (Array.isArray(node)) { return node.flatMap(kit); }
-  if (!node || typeof node !== 'object') { return []; }
-  return Object.entries(node).flatMap(([k, v]) => ['gear', 'startingGear', 'otherwise'].includes(k) && Array.isArray(v)
-    ? v.filter((g): g is string => typeof g === 'string') : kit(v));
-};
-const json = (file: string): unknown => JSON.parse(readFileSync(file, 'utf8'));
-describe('a life begun', () => {
-  it('carries no map of the land, from any origin, calling or background', () => {
-    const library = json('data/origins/library.json') as { origins: string[] };
-    const files = [...library.origins.map(f => `data/origins/${f}`), 'data/catalog/classes.json',
-      'data/catalog/backgrounds.json'];
-    const carried = files.flatMap(f => kit(json(f)).map(g => `${f}: ${g}`));
-    expect(carried.length).toBeGreaterThan(10);
-    expect(carried.some(c => c.endsWith(': dead_mans_map'))).toBe(true);
-    expect(carried.filter(c => Earned.maps.has(c.split(': ')[1]!))).toEqual([]);
+  // A life begun outside the reference country is sent across the hex by its reason for coming: it holds the map from
+  // the start, as the way it came, and is told so where it begins.
+  it('is held from the start by a life whose country is not the reference one', async () => {
+    const lines = Surveyors.held().filter(l => !/^\s*(?:\/\/|Place )/.test(l)).join('\n').replaceAll('mapstart', 'green');
+    const t = await Tiny.start(town.replace('  Goal false.', `${lines}\n  Goal false.`),
+      { horizon: ['belongings', 'care'], party: [one('Wenna', 1)] });
+    expect(mapped(t)).toBe(true);
+    expect(t.screen.observed.map(o => o.text).join(' ')).toContain('You came here across the country');
   });
 });

@@ -121,31 +121,31 @@ Feature: Wayfinding and bearings
       (doc/architecture/record.md)
     When: re-heard, 29 Nov
 
-  Scenario: is never among the four with no map carried, and a walker that takes it fails
+  Scenario: is never among the four before the map is had, and a walker that takes it fails
     Spec: test/small/undrawn-never-offered.test.ts
     In: a row no client draws
-    Test: is never among the four with no map carried, and a walker that takes it fails
+    Test: is never among the four before the map is had, and a walker that takes it fails
 
   @OR-7282 @P1 @requirement
-  Scenario: leads, in its stead, to the map where it is earned, and the map bought there
+  Scenario: is not gold either: what stands is said
     Spec: test/small/undrawn-never-offered.test.ts
     In: a row no client draws
-    Test: leads, in its stead, to the map where it is earned, and the map bought there
+    Test: is not gold either: what stands is said
 
   @OR-7283 @P1 @requirement
-  Scenario: leads in gold to the map once the map is carried
+  Scenario: leads in gold to the map once the map is had
     Spec: test/small/undrawn-never-offered.test.ts
     In: a row no client draws
-    Test: leads in gold to the map once the map is carried
+    Test: leads in gold to the map once the map is had
 
   Scenario: is never led by the scene with no aim of it: the causeway west is the map's
     Spec: test/small/beyond-the-hex.test.ts
-    In: a way beyond the hex, the map carried
+    In: a way beyond the hex, the map had
     Test: is never led by the scene with no aim of it: the causeway west is the map's
 
   Scenario: is led only as the aim's step, in gold to the map
     Spec: test/small/beyond-the-hex.test.ts
-    In: a way beyond the hex, the map carried
+    In: a way beyond the hex, the map had
     Test: is led only as the aim's step, in gold to the map
 
   Scenario: a life on talirawe with the map carried is led by the page to no way beyond the hex
@@ -153,54 +153,81 @@ Feature: Wayfinding and bearings
     In: World › The town leads out
     Test: a life on talirawe with the map carried is led by the page to no way beyond the hex
 
-  Scenario: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
+  Scenario: gives a son come home the map he came by, and leads him across the hex by drawn rows alone
     Spec: test/features/world/openings-in-the-hex.pin.test.ts
     In: World › Openings in the hex
-    Test: leads a son come home to a map within the hex he began in, by drawn rows alone, then across it
+    Test: gives a son come home the map he came by, and leads him across the hex by drawn rows alone
 
-  Scenario: leads a courier to a map within the hex the letter began in, by drawn rows alone, then across it
+  Scenario: gives a courier the map the letter came by, and leads them across the hex by drawn rows alone
     Spec: test/features/world/openings-in-the-hex.pin.test.ts
     In: World › Openings in the hex
-    Test: leads a courier to a map within the hex the letter began in, by drawn rows alone, then across it
+    Test: gives a courier the map the letter came by, and leads them across the hex by drawn rows alone
 
-  @OR-7281 @P1 @requirement
-  Scenario: is bought of one who draws them, for five coin, once
+  @OR-11254 @P1 @requirement
+  Scenario: comes at the fourth level of whoever plays, and at none before
     Spec: test/small/map-earned.test.ts
     In: the map of the land
-    Test: is bought of one who draws them, for five coin, once
+    Test: comes at the fourth level of whoever plays, and at none before
+    Status: closed (25 Dec): the map of the land is had at the fourth level of whoever plays, and by no find (Earned,
+      DR-409); up to three sides of the first hex are walked out to on foot, two days out and two back, the days and the
+      food on the row before it is set out on (RegionBounds, HexBounds); none is crossed; an aim that lies wholly past
+      the edge is told of and not held until the map is had (BeyondEdge). A life whose country is not the reference one
+      holds the map from the start, as the way it came
 
-  Scenario: is copied out where books are kept, once
+  Scenario: is not a companion's to bring: the fourth level of another in the company gives none
     Spec: test/small/map-earned.test.ts
     In: the map of the land
-    Test: is copied out where books are kept, once
+    Test: is not a companion's to bring: the fourth level of another in the company gives none
 
-  Scenario: is earned by no level, the fifth included
+  Scenario: is not had by a map picked up, nor out of a library's books
     Spec: test/small/map-earned.test.ts
     In: the map of the land
-    Test: is earned by no level, the fifth included
+    Test: is not had by a map picked up, nor out of a library's books
 
-  @OR-7284 @P2 @requirement
-  Scenario: The first town's surveyor found by play, and the map bought, on the reference seed
-    Wanted: In the reference game's first town (s0), the surveyor is found by investigation alone (the map pinned up
-      in Trader 2's house seen, asked after) and the map bought, played by the page's rows; no reference life's reason
-      crosses the hex, so nothing yet leads there in gold. A walk-based pin over s0: look about Trader 2's house, ask
-      after the map, climb to the loft, buy it; and a cold play reading whether a player finds it unprompted
-    How: a pin beside test/small/undrawn-never-offered, on s0 through HonestPlayer's talk rows
-    When: M22-beta, Game
-
-  @OR-7285 @P2 @requirement
-  Scenario: Libraries where a map is copied, placed in the first hex of a country
-    Wanted: Only two places are libraries yet (the unquiet tower's library, the Silent Library of Thrume), neither near
-      a first town, so the library's way to the map is rarely met in a life's first hour. Place a library (an order's
-      book-room, a reeve's archive) by template within the hex of a country's first town, found by investigation, its
-      copy_map the map; the encyclopedia is earned there too, so the owner's rule on earned surfaces is asked first
-    How: a town template group and a placement within the first hex; a pin that a life copies the map there
-    When: M22-beta, World
-
-  Scenario: a life begun carries no map of the land, from any origin, calling or background
+  Scenario: is held from the start by a life whose country is not the reference one
     Spec: test/small/map-earned.test.ts
-    In: a life begun
-    Test: carries no map of the land, from any origin, calling or background
+    In: the map of the land
+    Test: is held from the start by a life whose country is not the reference one
+
+  Scenario: is at most three sides, of as many lands as there are, in the reference country alone
+    Spec: test/small/hex-edge.test.ts
+    In: the edge of the first town's hex
+    Test: is at most three sides, of as many lands as there are, in the reference country alone
+
+  Scenario: says what a side costs in days and in food before it is set out for, and leads nobody there
+    Spec: test/small/hex-edge.test.ts
+    In: the edge of the first town's hex
+    Test: says what a side costs in days and in food before it is set out for, and leads nobody there
+
+  Scenario: is two days out with a night in the open, and all that is done there is to have seen it
+    Spec: test/small/hex-edge.test.ts
+    In: the edge of the first town's hex
+    Test: is two days out with a night in the open, and all that is done there is to have seen it
+
+  Scenario: is worth fifteen coin of word to the surveyor, once
+    Spec: test/small/hex-edge.test.ts
+    In: the edge of the first town's hex
+    Test: is worth fifteen coin of word to the surveyor, once
+
+  Scenario: is not held before the map is had, and what was told of it is known all the same
+    Spec: test/small/aims-past-the-edge.test.ts
+    In: an aim wholly past the edge of the hex
+    Test: is not held before the map is had, and what was told of it is known all the same
+
+  Scenario: A story whose next part lies past the edge of the hex is gone on with by its one other aim, and by that part once the map is had
+    Spec: test/small/aims-past-the-edge.test.ts
+    In: an aim wholly past the edge of the hex
+    Test: leaves its story followed by the one other aim held, and is followed itself where the map is had
+
+  Scenario: is not held from a place on no hex either, the company's own hex being the one it came from
+    Spec: test/small/aims-past-the-edge.test.ts
+    In: an aim wholly past the edge of the hex
+    Test: is not held from a place on no hex either, the company's own hex being the one it came from
+
+  Scenario: is held once the map is had
+    Spec: test/small/aims-past-the-edge.test.ts
+    In: an aim wholly past the edge of the hex
+    Test: is held once the map is had
 
   @OR-7961 @P1 @direction
   Scenario: Internal spaces modelled by their topology
@@ -323,23 +350,23 @@ Feature: Wayfinding and bearings
     Status: open (r5, recovered from hex-1210 at 8d117b2d5).
     When: M22-beta, World
 
-  @OR-11254 @P1 @requirement
-  Scenario: The world map is had at level 4, and the hex's edge is walked to and not crossed before it
-    Wanted: "There's basically no way to access world map before level 4? You can manually walk to the edge of the hex --
-      this should take days and many rations -- but you can't cross without world map so all you've done is explore it"
-      | the owner, 24 December (asks/2026-12-24-resting-scene.md; DR-409)
-    Status: open (24 Dec)
-    How: the map earned by the company's level and by nothing else; the edge of the first hex a place come to by days on
-      foot, its cost in food said before it is set out for; no aim offered under level 4 whose next step lies over the
-      edge, measured over the led lives and every adventure's openings before the change lands
-    When: M22-beta, Game
+  @OR-11260 @P2 @direction
+  Scenario: The walk to the hex's edge and the map's journeys across it agree about how far a hex is
+    Wanted: A side of the first hex is two days out on foot (20 hours, OR-11254: "this should take days and many rations"),
+      and with the map had the next hex over is set out for in 30 to 80 minutes across country, 60 to 230 by road
+      (measured on s0, 24 December). Whoever has walked to the edge and then has the map is told two different
+      sizes of one country. The map's own times are left as they are for now | the lead, 25 December
+    How: one measure of a hex for both, the map's journeys in days with their food said, or the edge nearer; the
+      caravans, letters and pursuits timed by the map's minutes counted first
+    Status: open (25 Dec)
+    When: M22-gamma, World
 
   @OR-10939 @P2 @direction
   Scenario: One map by scale, scrolled in and out
     Wanted: The scene, the hex with its places, the hexes about and the region with its kingdoms are one map, each a scroll in
       or out from the next; the ways are the same acts on the map and in the menu, and going is drawn on it as on the world
       map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-23-playtest-you-and-aside.md, DR-382)
-    Status: open (28 Dec): the middle map (DR-380) is its next piece
+    Status: open (28 Dec): the middle map (DR-380) is its next piece.
     When: M23-gamma, Game
 
   @OR-11134 @P2 @requirement

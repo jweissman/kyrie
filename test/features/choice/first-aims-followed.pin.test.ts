@@ -72,24 +72,26 @@ describe('Choice and consequence › The First Aims followed', () => {
 });
 
 // A new life's first aim, taken up where it begins, leads (DR-010: the gold is continuous to its destination). Where
-// its reason lies across the country and no map is carried, the page says so and goes on to the one who draws maps,
-// told of on the first page: through the town's gate, up the stair, to them. OR-10378 had taken the gold off the gate,
-// since the way on is the map's, and the first page of these lives said what they lacked and led nowhere (nightly
-// 51006556305's follow-offered). Whatever stands between (a brother in the green) is the aim's step too.
+// its reason lies across the country the life holds the map from the start (OR-11254), and its first page leads in
+// gold, whatever stands between (a town's gate, a brother in the green) the aim's step too. OR-10378 had taken the gold
+// off the gate, since the way on was the map's, and the first page of these lives said what they lacked and led nowhere
+// (nightly 51006556305's follow-offered).
 describe('Choice and consequence › a new life\'s first aim, taken up where it begins', () => {
-  it.each([['a1', 'lost'], ['a1', 'kin'], ['kite', 'lost']])('leads step by step to a map: %s, %s', async (seed, origin) => {
-    const host = new EngineHost(() => undefined), maker = 'origin__survey';
+  it.each([['a1', 'lost'], ['a1', 'kin'], ['kite', 'lost']])('leads in gold from the first page: %s, %s', async (seed, origin) => {
+    const host = new EngineHost(() => undefined);
     const press = async (command: string) => await host.handle({ kind: 'perform', command } as never) as Frame;
     await host.handle({ kind: 'world', seed });
     await host.handle({ kind: 'creation', step: 'origin', value: origin });
     const begun = await host.handle({ kind: 'set-out', origin }) as Frame;
+    expect(begun.screen.surfaces).toContain('the_map');
     let frame = await press(begun.question!.place!.rows.find(r => r.id.startsWith('follow:'))!.command!);
-    for (let i = 0; i < 5 && frame.screen.place.id !== maker; i++) {
+    // As far as the map, which the aim's way across the country opens.
+    for (let i = 0; i < 5; i++) {
       const at = frame.screen.place.id, gold = frame.leaf.glance!.acts.filter(a => a.continues);
       expect([at, gold.length]).toEqual([at, 1]);
+      if (gold[0]!.command!.startsWith('travel:')) { break; }
       frame = await press(gold[0]!.command!);
     }
-    expect(frame.screen.place.id).toBe(maker);
     await host.letGo();
   }, 60000);
 });

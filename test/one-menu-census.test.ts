@@ -15,6 +15,7 @@ import { PageCensus, type Kind, type Page } from './support/page-census';
 import { PageWalks } from './support/page-walks';
 import { MarkedLeft } from '../scripts/marked-left';
 import { Wounded } from './support/wounded';
+import { MapHad } from './support/map-had';
 
 // One page, one menu, strict four (the owner's playtest of 27 November, OR-1490): on every resting page of the census's
 // walks (the warrior's golden walk, which is the first hour, the cold mage's, eighty steps of the gold-follower), on a
@@ -38,6 +39,9 @@ describe('every resting page of the census walks', () => {
   for (const w of ContinuityCensus.walks) {
     it(`${w.name}: one menu, the engine's rows, four promoted at most, the lenses' acts reached`, async () => {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', w.as]));
+      // The map not had yet, as in any life below the fourth level begun in the reference country: one begun in
+      // Iscoed's comes with it (OR-11254).
+      MapHad.without(journey.session.campaign);
       const s = journey.session, r = new Runner(s), honest = new HonestPlayer(s), wrong: string[] = [];
       // The wolves and the hounds of Redkeep worn down for the gold's walk: on the SRD's blows (OR-11018) they are
       // beyond a lone warrior, who turns back at the gate and stands the rest of her eighty steps in the taproom. The

@@ -11,6 +11,7 @@ import { Runner, type Said } from '../../src/cli/runner';
 import { Terminal } from '../../src/cli/terminal';
 import { TerminalScene } from '../../src/cli/terminal-scene';
 import { TerminalMarks } from '../../src/cli/terminal-marks';
+import { TerminalMenus } from '../../src/cli/terminal-menus';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import type { Told } from '../../src/presentation/narrator';
 import { PlayerView } from '../../src/presentation/player-view';
@@ -158,7 +159,12 @@ export class ThreeClients {
   }
   private terminalRows(at: ReturnType<ThreeClients['terminalAsked']>): Record<string, string[]> {
     const offered = Terminal.foreground(this.terminal, at.glance, at.screen, { question: at.question });
-    return Object.fromEntries([...offered.first, ...offered.rest ?? []].map(l => [l.id, TerminalMarks.aspects(l)]));
+    // The map, a row on the page, is a key of the terminal's menu (m, or map typed: TerminalMenus).
+    const keys = at.question.place ? TerminalMenus.scene({ first: [], all: [], ...at.screen.surfaces
+      ? { surfaces: at.screen.surfaces } : {} }).keys ?? {} : {};
+    const map = Object.values(keys).some(k => k.command === 'map') ? [['view:map', []] as const] : [];
+    return Object.fromEntries([...[...offered.first, ...offered.rest ?? []]
+      .map(l => [l.id, TerminalMarks.aspects(l)] as const), ...map]) as Record<string, string[]>;
   }
   private runnerRows(): Record<string, string[]> {
     const o = this.said?.offer;

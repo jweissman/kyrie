@@ -21,6 +21,7 @@ import { PaintedSky } from '../src/ui/painted-sky';
 import { GeneratedWorld } from './support/generated';
 import { Glanced } from './support/glanced';
 import { Played } from './support/played';
+import { MapHad } from './support/map-had';
 
 // What is met with in the open country (the owner's OWN-27): a few dozen stretches of each country hold something,
 // drawn by their land from data/generation/wild/meetings.kyrt, one near each town at the edge of what it knows; a
@@ -74,6 +75,9 @@ class Wild {
     const { seed, keeper, home } = Wild.first(story), play = Wild.plays[story]!;
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
     const s = await PlaySession.start(w.path, seed, w.source), t = Journey.of(s, true);
+    // Most live over the edge of the hex the company begins in: an aim to go to them is held once the map is had
+    // (OR-11254), and is the map's from then.
+    MapHad.give(s.campaign);
     // (Its scenarios placed, a country may have moved the hut along its shore.)
     const { cell } = RegionElements.of(w.report.region).find(e => e.id === keeper)!;
     // What the town says of them is an aim, and on the map, with nothing of the story in the world yet (OR-8127).

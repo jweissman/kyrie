@@ -1,7 +1,7 @@
 import { type Entity, type LandChart, type Module, EntityIndex, Spatial } from 'kyr-lang';
 
 interface Found { hexes: Map<string, string | undefined>; cells: Map<string, number | undefined>;
-  doors?: Map<string, number>; marked?: Set<string> }
+  doors?: Map<string, number>; marked?: Set<string>; more: Map<string, { size: number; value: unknown }> }
 
 // Which hex of its country's land a place stands at, and whether a way from one place to another crosses from one hex
 // to the next. One reading for the page, which leaves such a way to the map (see Passages), and for the campaign,
@@ -23,8 +23,17 @@ export class HexBoundary {
   private static readonly lands = new WeakMap<Module, Found>();
   private static found(module: Module): Found {
     let found = this.lands.get(module);
-    if (!found) { this.lands.set(module, found = { hexes: new Map(), cells: new Map() }); }
+    if (!found) { this.lands.set(module, found = { hexes: new Map(), cells: new Map(), more: new Map() }); }
     return found;
+  }
+  // What else is worked out of a module's land, by name: once for the module, and again once it holds more (the sides
+  // walked out to, HexBounds; a hex laid out, HexView).
+  static kept<T>(module: Module, name: string, read: () => T): T {
+    const { more } = this.found(module), size = module.entities.length + module.initial.length, was = more.get(name);
+    if (was?.size === size) { return was.value as T; }
+    const value = read();
+    more.set(name, { size, value });
+    return value;
   }
   static hex(module: Module, id: string): string | undefined {
     return this.once(this.found(module).hexes, id, () => this.read(module, id));

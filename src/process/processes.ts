@@ -1,4 +1,5 @@
 import { type Objective, type Operator, type World, ModuleWriter } from 'kyr-lang';
+import { BeyondEdge } from './beyond-edge';
 import { ContestedOpening } from './contested-opening';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
@@ -16,7 +17,8 @@ export class Processes {
     const aim = campaign.module.objectives?.find(o => o.id === id);
     return aim ? this.of(campaign, aim) : this.situations(campaign).find(s => s.id === id);
   }
-  // The aims held: those whose condition holds. In a contested opening only its own, its drama (ContestedOpening): the
+  // The aims held: those whose condition holds, but for one that lies wholly past the edge of the hex before the map of
+  // the land is had (BeyondEdge). In a contested opening only its own, its drama (ContestedOpening): the
   // origin's errand waits for the town.
   // Worked out once for a world and its aims (asked some thirty times a turn on the golden walk, by the screen, the
   // glance and the talk alike). What it read (each aim's condition) noted again wherever it is used again (WorldMemo):
@@ -24,10 +26,16 @@ export class Processes {
   static held(campaign: ProcessSource): ProcessView[] { return this.aims(campaign).map(o => this.of(campaign, o)); }
   private static aims(campaign: ProcessSource): readonly Objective[] {
     return ProcessMemo.once(campaign, 'held', () => {
-      const own = ContestedOpening.installed(campaign)?.id;
+      const own = ContestedOpening.installed(campaign)?.id, beyond = BeyondEdge.of(campaign);
       return (campaign.module.objectives ?? []).filter(o => (!own || InstalledBy.of(o) === own)
-        && campaign.world.test(o.when));
+        && campaign.world.test(o.when) && !beyond?.holds(this.of(campaign, o)));
     });
+  }
+  // The aims told of and not held for lying wholly past the edge of the hex (BeyondEdge): none once the map is had.
+  static past(campaign: ProcessSource): readonly Objective[] {
+    const beyond = BeyondEdge.of(campaign);
+    return !beyond ? [] : (campaign.module.objectives ?? []).filter(o => campaign.world.test(o.when)
+      && beyond.holds(this.of(campaign, o)));
   }
   // Those of these aims held for knowing a fact that one of so many rules teaches (OR-10865: the sister's pin tells
   // that she went down for the heart of the vein, and the country's aim is to bring it up).

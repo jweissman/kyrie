@@ -58,10 +58,9 @@ class Both {
   // and the journeys met nothing but arrivals); picked by id, the journeys are those main took, stop for stop.
   static whither(frame: Frame, n: number): string | undefined {
     // The country's own places, not the provinces' ways in (region__gate_…), as the companion's journeys below: every
-    // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201); nor the
-    // wanderer's own town's surveyor's loft, within the hex it begins in (OR-7282), which had moved it too.
+    // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201).
     const offered = [...frame.screen.roads ?? [], ...frame.screen.destinations ?? [], ...frame.screen.mapped ?? []]
-      .filter(p => !p.id.startsWith('region__gate_') && p.id !== 'origin__survey').sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+      .filter(p => !p.id.startsWith('region__gate_')).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
     return frame.bound?.id ?? offered[(n * 11) % Math.max(1, offered.length)]?.id;
   }
 }
@@ -115,11 +114,10 @@ describe('a journey told leg by leg from its receipts', () => {
     const stops = new Set<string>();
     let [a, b] = [whole.frame, told.frame];
     for (let n = 0; n < 45 && a.screen.running; n++) {
-      // Nor the wanderer's own town's surveyor's loft (OR-7282), a place within the hex the life begins in, which had
-      // moved which place every thirteenth was as the ways in had; nor a grown story's (region__lk…), offered once
-      // somebody has brought its trouble up as the company went by (OR-11113), which moved every seventeenth.
+      // Nor a grown story's (region__lk…), offered once somebody has brought its trouble up as the company went by
+      // (OR-11113), which moved every seventeenth.
       const offered = [...a.screen.roads ?? [], ...a.screen.destinations ?? [], ...a.screen.mapped ?? []]
-        .filter(p => !/^region__(?:gate_|lk)/.test(p.id) && p.id !== 'origin__survey');
+        .filter(p => !/^region__(?:gate_|lk)/.test(p.id));
       const to = a.bound?.id ?? offered[(n * 17) % Math.max(1, offered.length)]?.id;
       if (!to) { break; }
       a = await whole.host.handle({ kind: 'travel', destination: to }) as Frame;

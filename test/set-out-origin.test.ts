@@ -32,10 +32,14 @@ describe('a life set out from Play', () => {
     await host.handle({ kind: 'world', seed: 'kite' });
     await host.handle({ kind: 'creation' });
     let f = await host.handle({ kind: 'set-out', origin: 'kin' }) as Frame;
-    const place = (f.question as { place?: { rows: Choice[] } }).place?.rows ?? [];
-    f = await host.handle({ kind: 'perform', command: place.find(c => /^To the bridge-foot/.test(c.label))!.command! }) as Frame;
-    const turn = ((f.question as { place?: { rows: Choice[] } }).place?.rows ?? [])
-      .find(c => c.command === 'talk_to(drover__son)');
+    // His father's road goes over the edge of the hex, and this country's lives come with the map of it (OR-11254): the
+    // errand is there to be taken up first, and the way in to the bridge-foot then leads.
+    const offered = () => (f.question as { place?: { rows: Choice[] } }).place?.rows ?? [];
+    const take = async (label: RegExp) => await host.handle({ kind: 'perform',
+      command: offered().find(c => label.test(c.label))!.command! }) as Frame;
+    f = await take(/^Resolve to look for your father/);
+    f = await take(/^To the bridge-foot/);
+    const turn = offered().find(c => c.command === 'talk_to(drover__son)');
     expect(turn).toBeDefined();
     f = await host.handle({ kind: 'perform', command: turn!.command! }) as Frame;
     const lines = (f.question as { talk?: { lines: { kind: string; text: string }[] } }).talk?.lines ?? [];

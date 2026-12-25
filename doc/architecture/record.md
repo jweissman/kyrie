@@ -1333,6 +1333,7 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-7001 | Asking a companion to stay tells nothing: on s0, below in the… | closed (11 Dec, bugs-1219): test/small/stay-here-told | P2 | companions |
 | OR-7002 | Town news told to a company still below as if it had… | closed (10 Dec, bugs-1219): test/small/second-expedition | P2 | news |
 | OR-7100 | The deployed site's health smoke (pages.yml: scripts/health-smoke.ts on /health) has said "nothing… | closed (2 Dec, health-1202): test/health-walk | P1 | testing |
+| OR-7111 | An aim across the hex walked on foot while the map is… | superseded (25 Dec) by DR-409: test/small/aims-past-the-edge | P2 | adventures |
 | OR-7113 | The first dungeon's only way in on s7 is through a band… | closed (2 Dec, entry-1202): test/secure-entry | P1 | dungeons |
 | OR-7120 | The walk out of iscoed's old adit (riddle-engaged at 1280 and 390,… | closed (19 Dec, defects4-1219): test/riddle-engaged-browser | P1 | testing |
 | OR-7121 | A pack tile stands past the safe zone's foot at 1180×820 ("A… | duplicate (7 Dec) | P3 | scene-acts |
@@ -1371,6 +1372,9 @@ registers' readers take from it (the views, the gate, the pace, the census, an i
 | OR-7268 | The Spectrum's status line cuts a long place name mid-word on a… | closed (2 Dec, rhythm-1202): test/small/spectrum-busy-place | P2 | spectrum |
 | OR-7269 | The opening's first page flashes by: "says something but I completely miss… | closed (2 Dec, rhythm-1202): test/opening-read-browser | P1 | openings |
 | OR-7280 | A row no client draws was offered: with no map carried, an… | closed (2 Dec, hexmap-1202): test/small/undrawn-never-offered | P1 | wayfinding |
+| OR-7281 | is bought of one who draws them, for five coin, once | superseded (25 Dec) by DR-409: test/small/map-earned | P1 | wayfinding |
+| OR-7284 | The first town's surveyor found by play, and the map bought… | superseded (25 Dec) by DR-409: test/small/hex-edge | P2 | wayfinding |
+| OR-7285 | Libraries where a map is copied, placed in the first hex… | superseded (25 Dec) by DR-409: test/small/map-earned | P2 | wayfinding |
 | OR-7320 | A fight reckoned before it is joined costs more than its bound… | closed (3 Dec, forecast-1203): test/small/forecast-time | P1 | fights |
 | OR-7348 | Scene treasure written to the world, the design id in the 3… | duplicate of OR-7743 (r5) | P2 |  |
 | OR-7350 | The gold handed to a companion is drawn plain: a lone company… | closed (3 Dec, gold-1203): test/features/world/gold-to-help.pin | P0 | gold-thread |

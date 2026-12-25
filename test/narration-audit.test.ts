@@ -35,12 +35,15 @@ class Audit {
     const all = this.text(leaf), out: string[] = [], seen = new Map<string, number>();
     for (const sentence of all.flatMap(t => this.sentences(t))) { seen.set(sentence, (seen.get(sentence) ?? 0) + 1); }
     out.push(...[...seen].filter(([, n]) => n > 1).map(([sentence]) => `said twice: ${sentence}`));
+    // One who calls the company over from the door they are at is there to speak, though not on the green (bonds.kyr's
+    // brings_up, OR-11113: Reed, from the shrine by it).
+    const called = all.flatMap(t => /^(\S+(?: \S+)?) calls you over\.$/.exec(t)?.[1] ?? []);
     for (const t of all) {
       if (/\b[a-z0-9]+__[a-z0-9_]+\b/.test(t) || /\{[A-Za-z?]+\}/.test(t)) { out.push(`raw text: ${t}`); }
       for (const m of t.matchAll(/[’'],? (?:says|asks|calls|shouts|mutters|answers) ([A-Z][\w-]+(?: [A-Z][\w-]+)?)/g)) {
         const speaker = m[1]!;
         if (who.animals.some(a => a.includes(speaker))) { out.push(`an animal speaks: ${t}`); }
-        else if (!who.people.some(p => p.includes(speaker) || speaker.includes(p.split(' ')[0]!))) {
+        else if (![...who.people, ...called].some(p => p.includes(speaker) || speaker.includes(p.split(' ')[0]!))) {
           out.push(`absent speaker ${speaker}: ${t}`);
         }
       }

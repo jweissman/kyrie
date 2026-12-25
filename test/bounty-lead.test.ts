@@ -11,7 +11,6 @@ import { GeneratedWorld } from './support/generated';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame } from '../src/creation/protocol';
 import type { Choice } from '../src/presentation/choice-list';
-import { AimContinuity } from '../src/presentation/aim-continuity';
 import { GoldFollower } from './support/gold-follower';
 import { Walked } from './support/walked';
 import { Played } from './support/played';
@@ -87,9 +86,8 @@ describe('a price on a power', () => {
 // up the widow's bounty at Porthalen and nothing turned gold; the gold walked the old stones and then said to ask Oswy
 // Tolley, and once he was hired nothing was gold anywhere and nothing was said). The aim named no place: its words and
 // its condition name only her price, so its lead was "here", nothing led and nothing said. It goes toward where the
-// raiders hold out now (the kit's `toward lair`). On iscoed that is the mound across the country, the map hidden: the
-// gold leads to the surveyor's loft, where a map is to be had, saying why (AimContinuity.unmapped), and from the map
-// on to the hold.
+// raiders hold out now (the kit's `toward lair`). On iscoed that is the mound across the country, which the life
+// holds the map of from the start (OR-11254): the gold leads to the map, and from the map on to the hold.
 describe('the widow\'s price on iscoed', () => {
   it('leads in gold from her word to the raiders\' hold, the help hired or not', async () => {
     const host = new EngineHost(() => undefined);
@@ -111,9 +109,8 @@ describe('the widow\'s price on iscoed', () => {
     // company's page, not among the four).
     f = await act('follow:pricePatron__chief_price');
     const gold = (x: Frame) => GoldFollower.rows(x).filter(r => r.tone === 'gold').map(r => r.row.label);
-    // Something gold at once, and why: the mound lies across the country, no map carried.
-    expect(gold(f)).toEqual(["To Simkin Twelvetrees's loft"]);
-    expect(f.leaf.glance?.continuance).toMatchObject({ kind: 'gilded', said: AimContinuity.unmapped });
+    // Something gold at once: the mound lies across the country, and the map is had.
+    expect(gold(f)).toEqual(['Set out for a great long mound with a door of stone']);
     // Oswy hired, as the cold round hired him: the gold still leads on.
     // Turned to, he is asked where his drove went as his talk opens: the four lead his talk for it, and a row titled
     // by a question asks it at one press (OR-2324), where it had taken a second press here.
@@ -123,7 +120,7 @@ describe('the widow\'s price on iscoed', () => {
     f = await act(row(f, /to join the company/));
     f = await act(row(f, /^Take your leave/));
     expect(host.played!.campaign.readout.partyIds).toHaveLength(2);
-    expect(gold(f)).toEqual(["To Simkin Twelvetrees's loft"]);
+    expect(gold(f)).toEqual(['Set out for a great long mound with a door of stone']);
     // Followed in gold, the map's set-out taken as the map takes it (a journey to the gold's destination), to the hold.
     const path: string[] = [];
     for (let n = 0; n < 12 && !/^raidersHold__/.test(f.screen.place.id); n++) {

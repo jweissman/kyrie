@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { Advancement } from '../../src/rules/advancement';
 import { Tiny } from '../support/tiny';
 import { Earned, ModuleWriter, type Surface } from 'kyr-lang';
 import { TerminalMenus } from '../../src/cli/terminal-menus';
@@ -14,9 +15,9 @@ import { CreatureStore } from '../../src/creature-store';
 import type { CampaignActor } from '../../src/campaign/definition';
 import type { RailLens } from '../../src/presentation/glance-types';
 
-// Surfaces are earned (compactification, the owner, 26 November; OR-1240), the map and the books by a find (the
+// Surfaces are earned (compactification, the owner, 26 November; OR-1240), the books by a find (the
 // owner's playtest of 27 November, OR-1491): the engine writes earned(company, surface) for the player's company, and
-// only asserts it. The map once one of the company carries a map of the land; the encyclopedia once it has stood in a
+// only asserts it. The map at the fourth level of whoever plays (map-earned); the encyclopedia once it has stood in a
 // library; the journal once one of it has done the work of learning (a scribe); the lenses by a perk, and all of them
 // after act I (OR-1880).
 // The screen says what is earned (Screen.surfaces), and a save from before earning was said is brought up to date,
@@ -33,34 +34,38 @@ describe('surfaces earned', () => {
     expect(t.screen.surfaces).toEqual([]);
   });
   // The lenses once act I is over (the owner, 27 November, late, OR-1880: "they unfold after act I"), and early by a
-  // perk; the map by no level, only by a map of the land carried (the owner, 5 December; OR-7814).
+  // perk; and the map of the land with them (the owner, 24 December; DR-409).
   // And the figures with them, the numbers behind the character page's words (the owner, 3 December: "a more advanced
   // version of the character sheet you get at act II along with the map"; OR-7410).
-  it('earns no map at the third level, and every lens and the figures at the fourth', async () => {
+  it('earns nothing at the third level, and every lens, the map and the figures at the fourth', async () => {
     const third = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 3,
       backgroundId: 'soldier' }] });
     expect(third.screen.surfaces).toEqual([]);
     const t = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4,
       backgroundId: 'soldier' }] });
-    expect(t.screen.surfaces).toEqual([...Earned.lenses, 'the_figures']);
+    expect(t.screen.surfaces).toEqual([...Earned.lenses, 'the_map', 'the_figures']);
   });
   it('earns a perk\'s lens at the first: the haggler\'s people', async () => {
     const t = await Tiny.start(rooms, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,
       backgroundId: 'soldier', perk: 'haggler' }] });
     expect(t.screen.surfaces).toEqual(['lens_talk']);
   });
-  it('earns the map once a map of the land is carried, and keeps it', async () => {
-    const t = await Tiny.start(`${rooms} Item atlas "a map of the district" is map at yard.`, { party: [{ name: 'Wenna',
-      raceId: 'human', classId: 'warrior', level: 1, backgroundId: 'soldier' }] });
+  it('says the map once, as the level it comes with is reached, and keeps it', async () => {
+    const t = await Tiny.start(`${rooms} Initially Assert restful(yard). Initially Set quantity(party, rations) to 2.`,
+      { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 3, backgroundId: 'soldier' }] });
     expect(t.screen.surfaces).toEqual([]);
-    const take = t.campaign.offered().find(o => /atlas/.test(o.id) && /take|pick/i.test(o.schema ?? o.id))!;
-    await t.perform(take.id);
-    expect(t.screen.surfaces).toEqual(['the_map']);
-    // Said as it is earned, a find (OR-9746: the owner, granted the map, could not tell why), and only then.
+    // Enough learnt for the fourth level, which a night's rest brings (Advancement.train).
+    const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures, lease = store.acquire(['t__party_1']);
+    lease.creatures[0]!.state.experience = Advancement.threshold(4);
+    lease.commit(lease.creatures); lease.release();
+    await t.perform(t.campaign.offered().find(o => (o.schema ?? o.id) === 'rest')!.id);
+    // (OR-9746: the owner, granted the map, could not tell why.)
     const told = () => (t.leaf.exchange?.lines ?? []).map(l => l.text);
+    expect(t.screen.surfaces).toContain('the_map');
     expect(told()).toContain(LastingTold.mapped);
     await t.perform('wait');
     expect(told()).not.toContain(LastingTold.mapped);
+    expect(t.screen.surfaces).toContain('the_map');
   });
   it('earns the journal with a scribe among the company', async () => {
     const t = await Tiny.start(rooms, { party: [{ name: 'Odo', raceId: 'human', classId: 'mage', level: 1,

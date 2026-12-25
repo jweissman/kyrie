@@ -19,10 +19,10 @@ import { Narrator } from '../src/presentation/narrator';
 import { Ratchets } from '../scripts/ratchet-ledger';
 
 // No aim lies dead: the gold leads every live aim, or says what stands (the lead's ruling, 2 December). A way across
-// the hex is the map's alone (the owner, 25 November) and the map is hidden till one is carried (Earned), so an aim
-// whose step is a journey across the hex is said while no map is carried, not gold on a row no client draws: the s0
-// gold-follower, told of the Posts' office at Broadrest by Thea's road-tale, had followed it twenty turns with nothing
-// gold, its step a journey no row offered (the repetition census). Once a map is carried, the map leads it.
+// the hex is the map's alone (the owner, 25 November) and the map comes with the fourth level (Earned, DR-409), so an
+// aim that lies wholly across it is not held before then (BeyondEdge, OR-11254): the s0 gold-follower, told of the
+// Posts' office at Broadrest by Thea's road-tale, had followed it twenty turns with nothing gold, its step a journey no
+// row offered (the repetition census). Once the map is had such an aim is held, and the map leads it.
 // On s0 from the start, every work's aim made known at once (a harness's reach into the world), each followed in turn.
 const live = (s: Said): boolean => {
   // Every row the page has: the four, the rest, and the rest as its lenses keep it.
@@ -47,7 +47,7 @@ describe('the adventures present as the world starts', () => {
   }, 60000);
 });
 describe('an aim across the hex', () => {
-  it('is said while no map is carried, never gold on a row no one draws, and led by the map once one is', async () => {
+  it('is not held before the map is had, and is led by the map once it is; none held ever lies dead', async () => {
     const { journey } = await begun;
     const s = journey.session, c = s.campaign, r = new Runner(s);
     const sought = (c.module.objectives ?? []).filter(o => /_sought$/.test(o.id));
@@ -55,18 +55,19 @@ describe('an aim across the hex', () => {
       call: ModuleWriter.call('knows', 'party', o.id.replace(/_sought$/, '_named')) }))));
     c.refreshProjection();
     expect(Earned.of(c.world, c.playerActor)).not.toContain('the_map');
-    const held = Undertakings.held(c).filter(o => /_sought$/.test(o.id)).map(o => o.id);
+    const held = () => Undertakings.held(c).filter(o => /_sought$/.test(o.id)).map(o => o.id);
     const followed = async () => {
       const out: { id: string; said: Said | { error: string } }[] = [];
-      for (const id of held) { out.push({ id, said: await r.ask(JSON.stringify({ follow: id })) }); }
+      for (const id of held()) { out.push({ id, said: await r.ask(JSON.stringify({ follow: id })) }); }
       return out;
     };
     const before = await followed();
     expect(before.filter(f => 'error' in f.said || !live(f.said)).map(f => f.id)).toEqual([]);
-    const said = before.filter(f => !('error' in f.said) && /no map of the land/.test(f.said.going?.said ?? ''));
-    expect(said.length).toBeGreaterThan(0);
+    const near = held();
+    expect(near.length).toBeLessThan(sought.length);
     Earned.grant(c);
     c.refreshProjection();
+    expect(held().length).toBeGreaterThan(near.length);
     const after = await followed();
     expect(after.filter(f => 'error' in f.said || !live(f.said)).map(f => f.id)).toEqual([]);
     expect(after.filter(f => !('error' in f.said) && /no map of the land/.test(f.said.going?.said ?? ''))).toEqual([]);

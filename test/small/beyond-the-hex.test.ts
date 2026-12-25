@@ -4,11 +4,11 @@ import { Played } from '../support/played';
 import { DoableJourneys } from '../../src/presentation/doable-journeys';
 import { Doable } from '../../src/presentation/doable';
 
-// Ways to another hex appear only on the map, the map carried or not (the owner, 25 November: "The scene's menu offers
+// Ways to another hex appear only on the map, the map had or not (the owner, 25 November: "The scene's menu offers
 // only the ways within its hex; crossing hexes begins by opening the map, and an aim whose way leaves the hex leads,
-// in gold, to the map"; OR-9840). On talirawe, once a map was carried, the town's glance had led the road out, the
+// in gold, to the map"; OR-9840). On talirawe, once the map was had, the town's glance had led the road out, the
 // edge of another country and Icelake hexes off, and a life led by the page left the hex. Here Hythe's green has a
-// causeway west into the near fen, the next hex; Kell on the green sells a map of the country.
+// causeway west into the near fen, the next hex.
 const fen = `
   Place region "the Reedlands" is region.
   Place t0 "the near fen" is wilderness within region at 0, 0.
@@ -24,17 +24,13 @@ const fen = `
   Passage green_road "the causeway west" is path between green and t0.
   Passage t1_t0 "the fen" is path between t1 and t0.
   Passage t0_mouth "the mound's foot" is path between t0 and mouth.
-  Person kell "Kell" at green { Role "who draws the maps of the country". Ancestry human. Peaceable. Pronouns she. }
-  Initially Assert drawsMaps(kell).
   Company party "You" of 1 at green.
   Relation looked(entity). Objective mound when not looked(barrow) toward barrow "Look into the long mound.".
   Goal false.`;
 const chart = { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {},
   places: { t0: 0, t1: 1, hythe: 1, barrow: 0 } };
 const mapped = async () => {
-  const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'] });
-  t.journey.coin(8);
-  await t.perform('buy_survey(t__kell)');
+  const t = await Tiny.start(fen, { chart, horizon: ['belongings', 'care'], earned: true });
   expect(t.screen.surfaces).toContain('the_map');
   return t.look();
 };
@@ -42,7 +38,7 @@ const beyond = (t: Tiny) => t.glance.acts.filter(a => DoableJourneys.beyond(t.sc
 // The four as every client draws them: none sets out across the hex; a row led there opens the map.
 const across = (t: Tiny) => Doable.flat(Doable.of(t.glance, t.screen)).filter(r => r.led
   && DoableJourneys.beyond(t.screen, { command: r.does }));
-describe('a way beyond the hex, the map carried', () => {
+describe('a way beyond the hex, the map had', () => {
   it('is never led by the scene with no aim of it: the causeway west is the map\'s', async () => {
     const t = await mapped();
     expect(t.screen.exits.some(e => e.crosses)).toBe(true);

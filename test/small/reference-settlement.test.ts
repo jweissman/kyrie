@@ -38,7 +38,7 @@ describe('the reference game\'s settlement', () => {
     // And Morwen Ashlock at the fire, who deals Fog (the arcana's first table: OR-2582).
     // And the Company's hand at the fire, and the delver overdue below (the second expedition: TownReturn); and its
     // old hand, away below until the first return, worth saving for (OR-5443). And the surveyor up the outside stair,
-    // found by asking after the map by the door, who sells the map of the land (the owner, 2 December; OR-7281). And
+    // found by asking after the map by the door, who pays for word of the hex's sides (OR-11254). And
     // the owner's town encounters (6 December; uneasy.kyrt): the Harts, Garrick Thorne and Wat, the hollow's
     // wolves, and the Wizard of the Wicks.
     expect(own.sort()).toEqual([`${t}_ant_bet`, `${t}_ant_oswy`, `${t}_cohand`, `${t}_innkeeper`, `${t}_merchant`,

@@ -296,13 +296,10 @@ describe('Pleasure › A lead to the waterside', () => {
     expect(knows('region__s1_ws_heard')).toBe(true);
     // A lead, not an aim: no gold toward it.
     expect(all(s).filter(o => o.aspects.includes('undertaking')).some(o => /Brookfast/.test(o.label))).toBe(false);
-    // The map bought of the one who draws them, and opened: the boats are somewhere to set out for.
-    s = await RunnerFind.act(r, s, /^Ask Finnan who drew the map by the door/);
+    // The map had, as the fourth level gives it (OR-11254), and opened: the boats are somewhere to set out for.
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('earned', 'party', 'the_map') }]));
+    c.refreshProjection();
     s = await RunnerFind.act(r, s, /^Take your leave/);
-    s = await RunnerFind.act(r, s, /^To the landing at Streamhold/);
-    // The map-maker's loft by whoever keeps it (OR-10361: s0 redrawn, Aldred Tolley is Gilbert).
-    s = await RunnerFind.act(r, s, /^To \w+ Tolley's loft/);
-    s = await RunnerFind.act(r, s, /^Buy a map of the country/);
     s = await RunnerFind.act(r, s, /^Open the world map/);
     expect(all(s).map(o => o.label)).toContain('Set out for the waterside at Brookfast');
     // Gone to, the boat is lent and rowed out in the evening.

@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import { ModuleWriter, ObservationText, type Entity, type Objective,
-  type Observation, type Predicate, type World } from 'kyr-lang';
+  type Observation, type World } from 'kyr-lang';
 import type { Ways } from '../process';
 import { RegionIds } from '../region-ids';
 import { AimWords } from './aim-words';
@@ -17,41 +17,7 @@ import type { CardTable, Screen } from './screen-types';
 // - which things perceived are growing things;
 // - what each observation is, as its author wrote it (its aspect, anchor, what it teaches and who would notice it).
 // - who each of the company is, in their persona's words as the world holds them (core.kyr's persona).
-// A telling of where the map of the land is had (mapTellings): the act, who tells it, and where it is to be had.
-export type MapTelling = { act: string; teller?: string; toward: string[] };
 export class CompanySenses {
-  // Where the map of the land is to be had (MapEarned): where one who draws maps stands, where the company can pay
-  // them (buying), and every library.
-  static mapSources(campaign: CampaignView, buying: boolean): Set<string> {
-    const w = campaign.world;
-    const drawers = buying && w.relates('drawsMaps')
-      ? w.related('drawsMaps').flatMap(r => w.one('at', r.args[0]!) ?? []) : [];
-    const kept = w.relates('library') ? w.related('library').map(r => r.args[0]!) : [];
-    return new Set([...drawers, ...kept]);
-  }
-  // The tellings of where the map of the land is had that the company has not yet been told (MapEarned.sought,
-  // OR-8852): each act that teaches a fact leading to where one who draws maps stands, or to a library; who tells it
-  // (toldBy); and where it is to be had: where the grounds it asks are seen while not known (an observation there
-  // teaches them: the map pinned up by the inn's door), else where its teller stands.
-  static mapTellings(campaign: CampaignView): MapTelling[] {
-    const w = campaign.world;
-    if (!w.relates('leadsTo')) { return []; }
-    const sources = this.mapSources(campaign, true);
-    const facts = new Set(w.related('leadsTo').filter(l => sources.has(l.args[1]!)).map(l => l.args[0]!)
-      .filter(f => !this.known(campaign, f)));
-    if (!facts.size) { return []; }
-    return campaign.module.actions.flatMap(a => {
-      const fact = a.success.find(c => c.kind === 'assert' && c.call.name === 'knows' && facts.has(c.call.args[1] ?? ''));
-      if (fact?.kind !== 'assert') { return []; }
-      const by = a.success.find(c => c.kind === 'assert' && c.call.name === 'toldBy' && c.call.args[2] === fact.call.args[1]);
-      const teller = by?.kind === 'assert' ? by.call.args[1] : undefined;
-      const unknown = this.grounds(a.requires).filter(g => !this.known(campaign, g));
-      const seen = (campaign.module.observations ?? []).filter(o => o.teaches && unknown.includes(o.teaches) && o.place)
-        .map(o => o.place!);
-      const at = teller && w.one('at', teller);
-      return [{ act: a.id, ...teller ? { teller } : {}, toward: unknown.length ? seen : at ? [at] : [] }];
-    });
-  }
   // An adventure's way in within the first town's own hex (OR-8125) known by hearsay alone: what a townsperson heard
   // (AdventureHearsay), and neither the town's lead nor the way found (its own fact: RegionGates). It stands on the map
   // and among the ways, there to be gone to, after the place's own (heardWays), and no aim is led there: told of
@@ -64,21 +30,21 @@ export class CompanySenses {
   // Organ Stair, heard of at the inn, had led for being untaken over the way up the barrow's mound, and whoever took
   // the first way not yet taken came to the first dungeon thirty moves later (OR-10726). With the place's own ways
   // taken, it leads as any other way not yet taken does.
+  // And always a walk out to a side of the hex (ExitRow.walk), where it is set out on: days there and back, offered
+  // after whatever else there is, and led by nothing. Once out on it, the way on is a way like another.
   static heardWays(cands: readonly Candidate[], campaign?: CampaignView, screen?: Pick<Screen, 'exits'>): Set<string> {
     if (!campaign || !screen) { return new Set(); }
     const to = new Map(screen.exits.filter(e => !e.crosses).map(e => [e.id, e.destination.id]));
-    const untaken = cands.filter(c => c.kind === 'way' && !c.visited && !c.barred && to.has(c.exit ?? ''));
+    const walks = new Set(screen.exits.filter(e => e.walk?.begins).map(e => e.id));
+    const out = cands.filter(c => c.kind === 'way' && walks.has(c.exit ?? ''));
+    const untaken = cands.filter(c => c.kind === 'way' && !c.visited && !c.barred && to.has(c.exit ?? '')
+      && !walks.has(c.exit!));
     const heard = untaken.filter(c => this.heardOnly(campaign, to.get(c.exit!)!));
-    return new Set(heard.length < untaken.length ? heard.map(c => c.choice) : []);
+    return new Set([...out, ...heard.length < untaken.length ? heard : []].map(c => c.choice));
   }
   private static known(campaign: CampaignView, fact: string): boolean {
     const w = campaign.world;
     return w.test(ModuleWriter.call('knows', campaign.playerActor ?? 'party', fact));
-  }
-  // The facts an act asks the one who does it to know.
-  private static grounds(p: Predicate): string[] {
-    if (p.kind === 'and' || p.kind === 'or') { return [...this.grounds(p.left), ...this.grounds(p.right)]; }
-    return p.kind === 'call' && p.name === 'knows' && p.args[0] === 'actor' && p.args[1] ? [p.args[1]] : [];
   }
   // Whether the company could pay what someone asks to join it (people.kyr's recruit: quantity(actor, gold) >= hire):
   // one it cannot pay is not advertised until it can (Companions; OR-8851).

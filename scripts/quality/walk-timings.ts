@@ -306,8 +306,7 @@ export class WalkTimings {
   }
   private static sortedPlaces(frame: Frame): { id: string }[] {
     const { roads = [], destinations = [], mapped = [] } = frame.screen;
-    return [...roads, ...destinations, ...mapped].filter(p => !p.id.startsWith('region__gate_')
-      && p.id !== 'origin__survey').sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
+    return [...roads, ...destinations, ...mapped].filter(p => !p.id.startsWith('region__gate_')).sort((x, y) => x.id < y.id ? -1 : x.id > y.id ? 1 : 0);
   }
   private static host?: EngineHost;
   private static pressing(m: Message): void {

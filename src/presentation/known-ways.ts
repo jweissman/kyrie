@@ -171,14 +171,14 @@ export class KnownWays {
     const tree = this.tree(campaign, from, over), at = tree.order.find(id => id !== from && to(id));
     return at === undefined ? undefined : tree.best.get(at);
   }
-  // Whether the places an aim's next step is about lie across the hex while no map of the land is carried, so that
-  // no client draws a way there (DoableJourneys.undrawn) and the map is first to be earned (MapEarned, OR-7280).
+  // Whether the places an aim's next step is about lie across the hex before the map of the land is had, so that no
+  // client draws a way there (DoableJourneys.undrawn, OR-7280).
   static across(campaign: CampaignView, screen: Pick<Screen, 'place' | 'surfaces' | 'region'>, next: readonly string[]):
     boolean {
     return !!screen.region?.land?.tracts && !Earned.has(screen.surfaces, 'the_map')
       && Passages.leaves(campaign.module, screen.place.id, next);
   }
-  // The same from where the company stands, read from the world (AimAside.stands): no map of the land carried, and a
+  // The same from where the company stands, read from the world (AimAside.stands): no map of the land had, and a
   // way to those places leaving the hex.
   static unmapped(campaign: CampaignView, here: string, next: readonly string[]): boolean {
     return !Earned.has(Earned.of(campaign.world, campaign.playerActor), 'the_map')

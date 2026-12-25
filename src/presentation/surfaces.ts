@@ -7,9 +7,9 @@ import type { Offer } from './offer';
 
 // The game's own surfaces as every client shows them (compactification, the owner, 26 November): each only once the
 // company has earned it (Earned, Screen.surfaces): the rail's lenses by a perk or the end of act I; the world map, by
-// a map of the land carried; the encyclopedia by a library stood in; the journal and the story so far by a scholar or a
-// scribe among the company. A screen that says nothing of them (made before earning was, or in a world that keeps none)
-// shows them all.
+// the fourth level of whoever plays; the encyclopedia by a library stood in; the journal and the story so far by a
+// scholar or a scribe among the company. A screen that says nothing of them (made before earning was, or in a world
+// that keeps none) shows them all.
 export class Surfaces {
   static readonly lenses: readonly RailLens[] = ['talk', 'go', 'look', 'wait', 'search'];
   // The glance's lens each rail lens draws (the search glass turns the scene to what can be looked at: Look's).

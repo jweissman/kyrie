@@ -177,8 +177,8 @@ export class ReferenceSettlement {
       // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
       // arcana-2026-11-29.md).
       ...ReferenceSettlement.table(t),
-      // And one who draws the maps of the country, found by asking after the map pinned up in Trader 2's house: the map
-      // of the land earned within the hex (the owner, 2 December; Surveyors).
+      // And one who draws the maps of the country, found by asking after the map pinned up in Trader 2's house: they
+      // pay for word of its sides (Surveyors, RegionBounds).
       ...Surveyors.sought(region, s),
     ];
   }

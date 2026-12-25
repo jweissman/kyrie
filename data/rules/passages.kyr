@@ -16,6 +16,8 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // says (the deep sites': DeepTold): the way's row says so, to whoever has light to see the sign by.
   Relation leadsDeeper(place, place).
   Relation connects(passage, place, place).
+  // A way of the walk out to a side of the country about a town, days there and back, and which side (HexBounds).
+  Relation edgeward(passage, place).
   Relation on(entity, passage).
   Relation guards(group, passage).
   Relation state(entity, condition) exclusive.

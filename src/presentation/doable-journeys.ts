@@ -102,9 +102,9 @@ export class DoableJourneys {
     return { ...opening, id: this.id(r.id), does: `view:map:${to}`, chart: to, label: DoableJourneys.open,
       called: DoableJourneys.open };
   }
-  // Whether a journey is one no row can offer while the world map is hidden (compactification; earned by a map
-  // carried): one across a country drawn in hexes, which is the map's alone (the owner, 25 November). The aim's step
-  // that is such a journey is said, not gold (AimContinuity: OR-7112): gold on a row no client draws is dead gold.
+  // Whether a journey is one no row can offer while the world map is hidden (compactification; earned by the fourth
+  // level, Earned): one across a country drawn in hexes, which is the map's alone (the owner, 25 November). The aim's
+  // step that is such a journey is said, not gold (AimContinuity: OR-7112): gold on a row no client draws is dead gold.
   static unmapped(screen: Screen, command?: string): boolean {
     return !Surfaces.has(screen, 'the_map') && this.leaves(screen, command);
   }

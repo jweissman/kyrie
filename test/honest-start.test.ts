@@ -36,9 +36,8 @@ describe('the opening, as the page leads it', () => {
     expect(restored.campaign.world.one('at', 'party')).toBe(c.world.one('at', 'party'));
     expect(new HonestPlayer(restored).aim()).toBe(p.aim());
   }, 240000);
-  // Its errand done, the son goes about the town as the page leads, and is led down under it: a fight won and
-  // something found there, by the page's leads alone.
-  it('leads a son with his errand done down under the town, to a fight won and something found', async () => {
+  // Its errand done, the son goes where the page leads: a fight won and something found there, by its leads alone.
+  it('leads a son with his errand done to a fight won and something found', async () => {
     const p = await start('kin'), c = p.s.campaign;
     expect(await p.until(() => held(p, 'tell_kin'), 12)).toBe(true);
     expect(await p.until(() => !held(p, 'tell_kin'), 16)).toBe(true);
@@ -52,12 +51,15 @@ describe('the opening, as the page leads it', () => {
     expect(await p.until(() => {
       if (won()) { where ||= c.world.one('at', 'party') ?? ''; }
       return won() && carried().some(id => !before.has(id));
-    }, 50)).toBe(true);
+    }, 90)).toBe(true);
     // Down under the town, or, the aim now followed first (HeldActs.follow), at the raiders' ledge, or, its gold step
     // first of the four (the owner, 18 November, OR-110), in the deep site the aim names: a fight won. Or on the road
     // to it since 28 December (OR-8125): told the works' tower is beyond him, he is offered another aim he holds beside
-    // it, takes his brother along to it, and is met on the way there; he had wandered back under the town.
-    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+_|region__t\d+$/);
+    // it, takes his brother along to it, and is met on the way there; he had wandered back under the town. Or before
+    // the barrow (25 December: this country's lives come with a map of it, and none is to be bought in the town, whose
+    // buying had led him about it: OR-11254): he goes across the country by it, and the first fight won is his
+    // eighty-third step's, where fifty had been enough.
+    expect(where).toMatch(/_u_|_ud|raidersHold|region__w\d+_|region__t\d+$|^howe__/);
   }, 300000);
   // Mission 20's reference journey, as far as the page's leads take a lone warrior: out to Seolforfyrd, the parley, the
   // stolen bell rung to send the hobs running, the boy untied, the hold walked through and left, the toll-house's

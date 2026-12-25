@@ -2,14 +2,16 @@ import type { Module } from 'kyr-lang';
 import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
 
 // The places of a module and the ways between them, read from what its source declares (the facts its Place and
-// Passage lines are lowered to), its grid left unread. A way to anywhere it does
-// not hold is left out.
+// Passage lines are lowered to), its grid left unread. A way to anywhere it does not hold is left out. The places are
+// its rooms, and the wild countries a way goes to themselves (a tract of open country): any other holds its rooms only.
 export class ModuleGraph {
   // A tick of the world's clock, in minutes: what a way's time is counted in.
   static readonly tick = 10;
   static of(module: Module, entry: string): PlaceGraph {
-    const places: GraphPlace[] = module.entities.filter(e => e.space?.kind === 'room')
-      .map(e => ({ id: e.id, depth: e.space!.depth ?? 0 }));
+    const gone = new Set(module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'connects'
+      ? c.call.args.slice(1) : []));
+    const places: GraphPlace[] = module.entities.filter(e => e.space?.kind === 'room'
+      || e.space?.kind === 'wilderness' && gone.has(e.id)).map(e => ({ id: e.id, depth: e.space!.depth ?? 0 }));
     return { entry, places, ways: this.ways(module, new Set(places.map(p => p.id))) };
   }
   private static ways(module: Module, places: ReadonlySet<string>): GraphWay[] {

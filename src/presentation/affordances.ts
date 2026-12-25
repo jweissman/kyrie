@@ -461,7 +461,7 @@ export class Affordances {
       ...tried ? Leaves.tries(c, whys, r) : {}, pointed: r.pointed.has(dest),
       notes: { retreat: dest === r.back ? 'the way you came' : 'up, toward the light', named: 'your aim', toward: 'toward your aim', held: this.held(r),
         help: 'someone who would go with you', ...r.sensed?.has(dest) ? { companion: r.sensed.get(dest)! } : {},
-        deeper: 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
+        deeper: exit.walk ? c.note ?? '' : 'further in', onward: 'toward the rest of it', out: 'back out', leads: r.on?.get(exit.id) ?? '',
         night: CompanyLodging.toBed(r.needs), unlooked: exit.blocked ?? '' }, visited: exit.visited }),
     ...Marks.dreaded(exit.acts, screen.party) || (r.lairs?.has(dest) && !whys.some(w => w === 'named' || w === 'toward')) ? { held: true as const } : {} }];
   }

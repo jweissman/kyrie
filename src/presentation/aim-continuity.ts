@@ -21,7 +21,6 @@ import { CompanyRecall } from './company-recall';
 import { AimDemand } from './aim-demand';
 import { AimCare } from './aim-care';
 import { AimStandoff } from './aim-standoff'; import { AimHurt } from './aim-hurt'; import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
-import { MapEarned } from './map-earned';
 import { AimWaits } from './aim-waits';
 import { WayPast } from './way-past';
 import { AimKindle } from './aim-kindle';
@@ -129,7 +128,7 @@ export class AimContinuity {
     // never by a row the aims pass by (the lead's ruling on OR-8741, 19 December). Nor is a way out toward it gold: the
     // page outside would deny it (OR-10378: out of every shop to the green, and there "you carry no map").
     if (going && world.across) {
-      return this.mapless(campaign, screen, acts.map(a => a.continues ? AimBesides.plain(a) : a), cands);
+      return this.mapless(acts.map(a => a.continues ? AimBesides.plain(a) : a));
     }
     if (gold && !off) {
       const walk = AimStride.of(screen, world.ways, { step: gold, cands: eligible, grave: this.grave });
@@ -318,8 +317,6 @@ export class AimContinuity {
       past: this.round.bind(this, campaign, screen, cands) });
     const bed = at.s.down ? AimCare.bed(campaign, screen, cands, { grave: this.grave }) : {};
     const care = stand ?? AimCare.of(campaign, screen, { cands, ...bed });
-    // And where the map is earned, the aim's step lying across the hex: earning it (MapEarned, OR-7280).
-    const map = at.world.across ? MapEarned.here(campaign, cands) : undefined;
     // Weary with a bed to be had, the bed before the aim's way on (AimWaits.rested, OR-7537).
     return (care && this.interim(at.acts, care)) ?? AimWaits.rested(campaign, screen, at)
       ?? AimHurt.rested(campaign.playerActor, screen, at,
@@ -327,7 +324,7 @@ export class AimContinuity {
       ?? AimGrown.rested(CompanyLodging.earned(campaign), screen,
         () => CompanyLodging.setting(campaign, screen.place.id, at.lead.next), at)
       ?? this.early(campaign, screen, at)
-      ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined) ?? (map && this.gilded(at.acts, map, this.unmapped))
+      ?? this.lightward(campaign, screen, at) ?? (demand?.continuance.kind === 'gilded' ? demand : undefined)
       // Every act that would further it refused now wherever it is done (weary, dark): what stands is said, or the bed
       // leads, never a way toward its place (AimWaits: OR-7986, OR-7537).
       ?? AimWaits.led(campaign, at);
@@ -340,18 +337,12 @@ export class AimContinuity {
       continuance: { kind: 'gilded', witness: at.step.choice, said: at.said } }
       : { acts: rest, continuance: { kind: 'frontier', said: at.said, need: true } };
   }
-  // The aim's step a way across the hex while no map is carried (DoableJourneys.undrawn): no row any client draws, so
-  // never gold, and never among the four (OR-7280; OR-7112 had said it and kept it plain, a row no client drew, which
-  // the walkers walked). Where an act here earns the map (MapEarned: the surveyor's, a library's), that is the step,
-  // gold; else what stands is said.
+  // The aim's step a way across the hex before the map of the land is had (DoableJourneys.undrawn): no row any client
+  // draws, so never gold, and never among the four (OR-7280; OR-7112 had said it and kept it plain, a row no client
+  // drew, which the walkers walked). The map comes with a level (Earned, DR-409), by no act here: what stands is said.
   static readonly unmapped = AimAside.unmapped;
-  private static mapless(campaign: CampaignView, screen: Screen, acts: Promoted[], cands: Candidate[]):
-    Said {
-    const earn = MapEarned.way(campaign, screen, cands, to => this.nearest(campaign, screen, to));
-    return earn ? this.gilded(acts, earn, this.unmapped) : { acts, continuance: { kind: 'frontier', need: true, said: AimAside.mapless(campaign) } };
-  }
-  private static nearest(campaign: CampaignView, screen: Screen, to: (id: string) => boolean): string | undefined {
-    return KnownWays.first(campaign, screen.place.id, to, { able: true });
+  private static mapless(acts: Promoted[]): Said {
+    return { acts, continuance: { kind: 'frontier', need: true, said: this.unmapped } };
   }
   // An act gold and first, what else led after it, with what is said beside it. walk: the walk it begins, which is gold
   // in its place (AimStride).

@@ -139,7 +139,7 @@ describe('World › The town leads out', () => {
   }, 240_000);
   // And with a map of the land carried (OR-9840; the owner, 25 November: "Ways to another hex appear only on the map …
   // crossing hexes begins by opening the map, and an aim whose way leaves the hex leads, in gold, to the map"). The
-  // same life, the map earned from the start (as a map bought of a surveyor or copied at a library earns it). Before,
+  // same life, the map earned from the start (as the fourth level earns it). Before,
   // the town's glance led the road out to the bridge over the Redwater, the edges of Shadowgrove and Snakesfen and the
   // woods of Wolvesgrove (leads beyond the hex at seven turns), and the life walked out of the hex (4 of 130 moves).
   // Now the scene leads with no way beyond the hex but the aim's own gold. About thirty seconds.

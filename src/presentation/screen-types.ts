@@ -143,6 +143,9 @@ export interface ExitRow {
   unmarked?: boolean;
   // Which way a step across the open country goes (north-east), as the land lies (see Headings).
   bearing?: string;
+  // A way of a walk out to a side of the hex (HexBounds): what going on to the side and coming back costs, in days and
+  // in rations; begins: the walk is set out on from here; side: the side's name.
+  walk?: { days: number; rations: number; begins: boolean; side: string };
 }
 export interface TargetRow {
   id: string; kind: 'person' | 'creature' | 'animal' | 'thing' | 'feature'; name: string; note?: string; activity?: string;

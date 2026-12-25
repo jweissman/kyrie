@@ -8,11 +8,10 @@ import type { Campaign } from '../src/campaign/campaign';
 import type { PublicChoice } from '../src/presentation/action-presentation';
 
 // Several modules placed in one town keep to their own places (COR-05): in a1, Lowmouth holds the town's own places,
-// Wapshott's circus on its ground, the players at the lime-kiln, a quarrel in the inn's back garden, and the
-// wanderer's origin the surveyor's loft up its outside stair (the map of the land earned in the hex, OR-7282). Another
+// Wapshott's circus on its ground, the players at the lime-kiln, and a quarrel in the inn's back garden. Another
 // module's choice is offered at a place only by what of it is there: someone of it stood there to be asked (Gosse on
-// the green), something of it there (Wapshott's bill), a way of it from there and where that way goes, or a word of
-// it put to someone there (the priest asked of the players). Nothing of a module is offered anywhere it is not.
+// the green), something of it there (Wapshott's bill), a way of it from there and where that way goes, or a word of it
+// put to someone there (the priest asked of the players). Nothing of a module is offered anywhere it is not.
 class Offered {
   static module(id: string): string | undefined { return /^([a-z0-9]+)__/.exec(id)?.[1]; }
   // What a choice at a place names of another module that is not there (the town's own and the company's are
@@ -46,7 +45,8 @@ describe('two modules in one town', () => {
     const party = c.playerActor ?? 'party', town = c.module.entities.find(e => e.name === 'Riverview')!;
     const rooms = c.module.entities.filter(e => e.type === 'place' && e.space?.kind === 'room' && e.space.parent === town.id);
     const owners = new Set(rooms.map(r => Offered.module(r.id)));
-    expect([...owners].sort()).toEqual(['circus', 'fellowship', 'origin', 'players', 'quarrel', 'region', 'walk']);
+    // Re-pinned on purpose: the wanderer's origin had the surveyor's loft here, and holds the map instead (OR-11254).
+    expect([...owners].sort()).toEqual(['circus', 'fellowship', 'players', 'quarrel', 'region', 'walk']);
     const strays: string[] = [];
     for (const r of rooms) {
       const was = c.world.one('at', party)!;

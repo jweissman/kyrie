@@ -69,10 +69,10 @@ Feature: Aims and the gold thread
     In: a tower whose way in wants climbing or a rope
     Test: says the need at its foot and leads to whoever sells a rope, then in and up
 
-  Scenario: A commoner on pufopude, the owner's seed, is led to Cloudtower, what keeps it told of first, back for the iron spikes its broken stair wants, and in (OR-8980, OR-10761)
+  Scenario: A warrior of the fourth level on pufopude, the owner's seed, sets out across the country for Cloudtower, what keeps it told of first, and is led up its broken stair and in (OR-8852, OR-8980, OR-10761, OR-11254)
     Spec: test/gold-rounds-b.test.ts
-    In: an aim at a tower whose way in wants what the company has not got
-    Test: leads to whoever sells it and on in, what keeps it told of first (pufopude)
+    In: an aim at a tower whose way in wants climbing
+    Test: is led to and on in, what keeps it told of first (pufopude)
 
   Scenario: A commoner on seed owner10 is led into no fight that ends her, a way into a band that lies in wait reckoned as the assault it is (OR-8981)
     Spec: test/gold-rounds.test.ts
@@ -90,10 +90,10 @@ Feature: Aims and the gold thread
     Test: goes down by the wheel on the gold alone, never twice in one place under one lead
 
   @OR-7112 @P1 @requirement
-  Scenario: is said while no map is carried, never gold on a row no one draws, and led by the map once one is
+  Scenario: is not held before the map is had, and is led by the map once it is; none held ever lies dead
     Spec: test/aims-across-the-hex.test.ts
     In: an aim across the hex
-    Test: is said while no map is carried, never gold on a row no one draws, and led by the map once one is
+    Test: is not held before the map is had, and is led by the map once it is; none held ever lies dead
 
   Scenario: leads every life creation offers on s0 to the stair under the stones by gold within twelve acts
     Spec: test/features/world/gold-to-the-deep.pin.test.ts

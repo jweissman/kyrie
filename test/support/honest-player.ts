@@ -9,7 +9,6 @@ import { QuestionMenu } from '../../src/frame/question-menu';
 import { LedAgain } from '../../src/presentation/led-again';
 import { PlayerView } from '../../src/presentation/player-view';
 import { ScreenModel } from '../../src/ui/screen-model';
-import { MapEarned } from '../../src/presentation/map-earned';
 import { Walked } from './walked';
 import { Played } from './played';
 
@@ -49,10 +48,9 @@ export class HonestPlayer {
     if (person && !lead.command?.startsWith('travel:')) {
       const sub = Attending.place(SceneModel.build(g.screen)).subjects.find(x => x.id === person.id);
       const replies = Attending.all(sub?.choices ?? []).filter(c => c.command && !/^(buy|sell)_/.test(c.command));
-      // A sale led for the aim is in Trade, drawn in the aim's gold: opened, and the sale made (see TalkStage.ToTrade);
-      // and the map of the land bought where it is led for (MapEarned).
+      // A sale led for the aim is in Trade, drawn in the aim's gold: opened, and the sale made (see TalkStage.ToTrade).
       // And what opens the aim's way, bought where it is led for (AimMeans.kit: Streamvillage's iron spikes).
-      if (lead.for && (/^(sell|buy)_/.test(lead.for) || MapEarned.earns(lead.for))) {
+      if (lead.for && /^(sell|buy)_/.test(lead.for)) {
         this.log.push(`  trades: ${lead.for}`); await this.perform(lead.for); return true;
       }
       // A talk led for spoils is never led for the sale (OR-7530), which is drawn inside it in the payoff it is led

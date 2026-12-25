@@ -3,7 +3,7 @@ import { FamilyNames } from '../canon/family-names';
 import type { BundleSource } from '../campaign/bundle-source';
 import type { BundleRequest } from '../campaign/module-bundle';
 import type { CreatureGenerationContext } from '../content';
-import { Earned, type VocabularyContext } from 'kyr-lang';
+import type { VocabularyContext } from 'kyr-lang';
 import { Surveyors } from './surveyors';
 import type { Company, Region, Settlement } from './region-writer';
 import type { Placement } from './world-assembler';
@@ -153,9 +153,9 @@ export class Origins {
     const prologue = ModuleSource.written(() => this.prologue(bound, at.region,
       this.meeting(at.region, o.manifest.id, at.life)));
     if (prologue) { bound.imports.inn = prologue.inn; }
-    const surveyed = this.surveyed(o.manifest, bound, at.region);
+    const mapped = this.mapped(bound, at.region);
     const names = Object.keys(bound.imports), dir = `${at.root}/origin`;
-    const written = ModuleSource.written(() => this.declared(o, values, at.opening, { bound, prologue, surveyed }));
+    const written = ModuleSource.written(() => this.declared(o, values, at.opening, { bound, prologue, mapped }));
     const { text, source } = ModuleSource.parted('origin.kyr', written);
     at.files[`${dir}/origin.kyr`] = text.join('\n');
     if (source.declared.length) { at.files[`${dir}/origin.kyr.ir.json`] = JSON.stringify(source); }
@@ -172,10 +172,10 @@ export class Origins {
   // The origin's module as its writer's lines (OR-8067): the author's Kyr filled as Origins.fill fills it (each word in
   // as it is, and a word's own words filled once more), each of its declarations a value where it is one
   // (KyrTemplates.declared), its head and its closing brace their text; the prologue, an opening's after-words and the
-  // surveyor's stair before that brace. A word that is its line's whole (`{incident}`, `{out}`: lines of Kyr) is put in
+  // map held before that brace. A word that is its line's whole (`{incident}`, `{out}`: lines of Kyr) is put in
   // first, as its lines.
   private static declared(o: Loaded, values: Record<string, string>, opening: StockOpening | undefined,
-    at: { bound: Bound; prologue?: { lines: string[] }; surveyed: string[] }): string[] {
+    at: { bound: Bound; prologue?: { lines: string[] }; mapped: string[] }): string[] {
     const filled = Object.fromEntries(Object.entries(values).map(([k, v]) => [k, this.fill(v, values, 1)]));
     let text = o.source.replace(/^\{(\w+)\}$/gm, (whole, key: string) => filled[key] ?? whole);
     const more = opening ? StockOpenings.after(opening, o.manifest.id, values) : [];
@@ -190,22 +190,16 @@ export class Origins {
     // once, however many ask for it.
     return [this.fill(head, values), ...KyrTemplates.runs(body, filled, `origin ${o.manifest.id}`),
       ...at.bound.imports.inn ? [ModuleSource.place({ generator: 'origins', construct: 'Place' },
-        { id: 'inn', name: 'the inn', kind: 'room' })] : [], ...at.prologue?.lines ?? [], ...more, ...at.surveyed,
+        { id: 'inn', name: 'the inn', kind: 'room' })] : [], ...at.prologue?.lines ?? [], ...more, ...at.mapped,
       '}', ''];
   }
   // A life begun outside the reference game's country is sent across the hex (the drover's ruts, the makers' works,
-  // the next town), where no way is drawn while no map is carried (the owner, 2 December: "openings stay in the hex
-  // ... you could visit a surveyor"): its town's surveyor's stair is in plain sight, said where it begins, so that
-  // its first step is within the hex, to the map that reaches the rest (MapEarned). Not for a life that carries a map.
-  private static surveyed(o: OriginManifest, bound: Bound, region: Region): string[] {
-    if (ReferenceSettlement.of(region) || o.gear?.some(g => Earned.maps.has(g))) { return []; }
-    const place = bound.start.place;
-    const s = region.settlements.find(x => x.id === bound.start.approach?.settlement || place === x.id
-      || place.startsWith(`${x.id}_`));
-    if (!s) { return []; }
-    Object.assign(bound.imports, { surveytown: [`region.${s.id}`, 'place'], surveygreen: [`region.${s.id}_green`, 'place'],
-      surveystart: [`region.${place}`, 'place'] });
-    return Surveyors.told(region, s);
+  // the next town), where no way is drawn without the map of the land. No level can be asked of it first, its reason
+  // lying over there: it holds the map from the start, as the way it came (OR-11254).
+  private static mapped(bound: Bound, region: Region): string[] {
+    if (ReferenceSettlement.of(region)) { return []; }
+    bound.imports.mapstart = [`region.${bound.start.place}`, 'place'];
+    return Surveyors.held();
   }
   // A life that begins on the way into a town meets something going on there first (see OriginPrologue), its people
   // going on to the town's inn.

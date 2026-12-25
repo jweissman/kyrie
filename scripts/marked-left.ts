@@ -2,6 +2,7 @@ import { PlayTool } from '../src/cli/play-tool';
 import { Runner } from '../src/cli/runner';
 import { AsMeant } from '../test/support/as-meant';
 import { HonestPlayer } from '../test/support/honest-player';
+import { MapHad } from '../test/support/map-had';
 import { ContinuityCensus } from './continuity-census';
 import { DoableJourneys } from '../src/presentation/doable-journeys';
 import { ScreenModel } from '../src/ui/screen-model';
@@ -21,6 +22,8 @@ export class MarkedLeft {
     const pages: (MarkedOut | undefined)[] = [];
     for (const walk of ContinuityCensus.walks) {
       const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', walk.as]));
+      // Before the map is had, as test/one-menu-census reads them.
+      MapHad.without(journey.session.campaign);
       const session = journey.session, runner = new Runner(session), honest = new HonestPlayer(session);
       const turns = walk.lines ? ContinuityCensus.lines(walk.lines) : Array.from({ length: walk.steps ?? 0 }, () => '');
       for (const line of turns) {

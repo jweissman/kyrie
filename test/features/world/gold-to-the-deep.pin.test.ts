@@ -110,15 +110,11 @@ describe('World › Gold to the deep, past a first town\'s kit', () => {
     for (const start of HouseKit.starts) { await HouseKit.walk(start); }
   }, 120_000);
 });
-// No map before one is found (the owner, 5 December: "I also thought we weren't doing maps due to compactification,
-// just the compass, since all POIs should be accessible within the current hex"; OR-7814). At a frame no row the
-// engine offers opens the map (view:map, a chart, a way across the hex) while the map is not among the surfaces
-// earned, and in the reference country it is never earned on the way. Held at every frame of every s0 life followed
-// by its gold (test/features/world/gold-to-the-deep), and before any world, by test/small/map-earned's census: no
-// origin, calling or background begins a life with a map of the land. (The openings of every life on s1 and s2, a
-// world each, three minutes on CI, are retired for that census: what had earned the map at an opening was the gear
-// a life began with.) That a dead man's map marks a door in the woods, not the land, and that no level draws the
-// map, are test/small/map-earned's and surfaces-earned's, on a fragment.
+// No map before the fourth level (the owner, 24 December: "there's basically no way to access world map before level
+// 4"; DR-409, OR-11254). At a frame no row the engine offers opens the map (view:map, a chart, a way across the hex)
+// while the map is not among the surfaces earned, and in the reference country it is not earned on the way to the first
+// deep. Held at every frame of every s0 life followed by its gold (test/features/world/gold-to-the-deep). That the map
+// comes with that level alone, by nothing found or bought, is test/small/map-earned's, on a fragment.
 class Unmapped {
   static readonly reference = new Set(['s0', 's1']);
   static flat(cs: readonly Choice[]): Choice[] { return cs.flatMap(c => [c, ...Unmapped.flat(c.children ?? [])]); }

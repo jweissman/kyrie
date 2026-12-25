@@ -1,5 +1,5 @@
 {
- "version": "0.11.0",
+ "version": "0.12.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -109,8 +109,8 @@
   "Discovery": "class { static describe, static lower, static supported, static validate }",
   "DiscoveryBinding": "interface { actor, fact, place, source }",
   "DiscoveryDefinition": "interface { deniedBy?, found?, id, knownBy?, sources, text }",
-  "Earned": "class { static act, static every, static grant, static has, static lenses, static maps, static now, static of, static perks, static surfaces }",
-  "Earning": "interface { learning, level?, mapped, perks? }",
+  "Earned": "class { static act, static every, static grant, static has, static lenses, static now, static of, static perks, static surfaces }",
+  "Earning": "interface { learning, level?, own?, perks? }",
   "Effect": "type EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; lowering?: Change; count?: Amount; hitDice?: number; targetHitDice?: { min?: number; max?: number; }; targetWithoutStatus?: string; chain?: { count: Amount; ratio: number; }; touch?: 'melee' | 'ranged'; triggers?: false; }",
   "EndingOrder": "class { static asks, static contest, static rank, static rivals, static shuts, static within }",
   "EndingSpec": "interface { id, over?, text, title, when }",

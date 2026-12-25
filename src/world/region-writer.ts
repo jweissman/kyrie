@@ -11,6 +11,7 @@ import { Turns } from './turns';
 import { RegionIds } from '../region-ids';
 import type { Landmark } from './region-land';
 import { RegionExplore } from './region-explore';
+import { RegionBounds } from './region-bounds';
 import { RegionGeography } from './region-geography';
 import { RegionPeoples } from './region-peoples';
 import { RegionRumours } from './region-rumours';
@@ -318,10 +319,12 @@ export class RegionWriter {
   }
   // The deep under the reference game's woods (RegionUndertown's catacombs there, sized by no company): the country's,
   // which its shrine's lost bell lies in and its merchant asks after, written with the company's lines it once was
-  // among, after the country's own (OR-4544).
+  // among, after the country's own (OR-4544). And the woods' finds (RegionExplore), and the edge of the hex walked out
+  // to (RegionBounds, OR-11254).
   private static deep(region: Region, company: Company | null): string[] {
     const town = ReferenceSettlement.of(region);
-    return company && town ? [...RegionUndertown.lines(region, town), ...RegionExplore.lines(region, town)] : [];
+    return company && town ? [...RegionUndertown.lines(region, town), ...RegionExplore.lines(region, town),
+      ...RegionBounds.lines(region, town)] : [];
   }
   // Who comes into the country, and where: a region beyond the first has no company of its own.
   private static company(region: Region, company: Company | null): string[] {

@@ -54,8 +54,8 @@ describe('back in town with what was won', () => {
     const ask = s.campaign.module.actions.find(a => a.topic && /_rivals_asked$/.test(a.id))!;
     const heard = TopicGrounds.of(ask.requires).find(g => g.kind === 'knows')!.on;
     s.campaign.commitWorld(s.campaign.world.apply([{ kind: 'assert', call: ModuleWriter.call('knows', 'party', heard) },
-      // And a map of the land carried (the earned stage's, as a surveyor's, a library's or the third level's would give
-      // it): Moonlake lies across the hex, and no way across is drawn without one (OR-7282).
+      // And the map of the land had, as the fourth level gives it: Moonlake lies across the hex, and no way across is
+      // drawn without it (OR-7282).
       { kind: 'assert', call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
     await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^Ask .*old cisterns/.test(x.choice.name))!.choice.id);
     // The aim it gives followed, as the player chooses it (the owner, 12 November: none is followed for them).

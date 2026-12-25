@@ -1,11 +1,11 @@
-import { EntityIndex } from 'kyr-lang';
+import { EntityIndex, type Objective } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
 import { Knowing } from '../presentation/knowing';
 import { CompanyRecall } from '../presentation/company-recall';
-import { ContestedOpening } from '../process';
+import { ContestedOpening, Processes } from '../process';
 import { RegionIds } from '../region-ids';
 
 // The aim the company follows, as the player's own state changes it (OR-8709): chosen in the notes, carried on after a
@@ -76,9 +76,10 @@ export class Pursuit {
       // Not in the town whose word to an adventure is held: which of the two is the player's to choose, and the page
       // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
       // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).
-      const next = part.length === 1 ? part[0] : (come || lone)
-        ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen));
       const aside = (kept?.aside ?? []).filter(a => now.has(a));
+      const next = (part.length === 1 ? part[0] : (come || lone)
+        ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
+        ?? (aside.length ? undefined : this.meanwhile(campaign, story, held));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
@@ -87,6 +88,16 @@ export class Pursuit {
       if (!next) { delete current.following; if (aside.length && !led) { current.resume = aside; } return; }
       current.following = { id: next.id, chosen: true, ...aside.length ? { aside } : {} };
     }
+  }
+  // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
+  // OR-11254): the one other aim of it still held, meanwhile. The sea-gate wound shut and the reeve to be told over the
+  // edge, the company goes on after whoever sawed the pawl's pin; nothing had been followed, with the story half done.
+  private static meanwhile(campaign: Campaign, story: string, held: readonly Objective[]): Objective | undefined {
+    const [other, ...more] = this.of(story, held);
+    return other && !more.length && this.of(story, Processes.past(campaign)).length ? other : undefined;
+  }
+  private static of(story: string, aims: readonly Objective[]): Objective[] {
+    return aims.filter(o => Undertakings.story(o.id) === story);
   }
   // Whether the town's word to an adventure is held (held: the aims held, by id), and the company in a town, where
   // whoever knows more of it is to be asked.

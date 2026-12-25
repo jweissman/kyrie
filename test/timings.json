@@ -1813,8 +1813,7 @@
     "test/small/lookbook.test.ts": 7423,
     "test/small/mage-casts.test.ts": 1983,
     "test/small/map-draws-knowledge.test.ts": 1505,
-    "test/small/map-earned.test.ts": 2045,
-    "test/small/map-sought.test.ts": 1186,
+    "test/small/map-earned.test.ts": 455,
     "test/small/map-signs.test.ts": 380,
     "test/small/map-ways.test.ts": 1510,
     "test/small/marvel-typed.test.ts": 714,
@@ -2832,6 +2831,9 @@
     "test/small/sound-carries.test.ts": 6970,
     "test/small/srd-feats.test.ts": 700,
     "test/small/site-walks.test.ts": 1700,
-    "test/small/persona-story.test.ts": 2000
+    "test/small/persona-story.test.ts": 2000,
+    "test/small/aims-past-the-edge.test.ts": 508,
+    "test/small/hex-edge.test.ts": 1382,
+    "test/small/hex-view.test.ts": 711
   }
 }

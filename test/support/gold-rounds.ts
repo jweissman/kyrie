@@ -43,10 +43,11 @@ export interface Rounds {
 // with no opening, as the page began it then.
 // reason: its reason for coming, chosen as it is made, where the spec is of a life someone played: the reasons a
 // country holds are dealt by their number, and one more of them (the wager's, 28 December) deals every life another.
+// level: the level it begins at, where an origin is given (a life of the fourth has the map of the land: DR-409).
 // past: how many times it is carried on past a stop the page said: the company lets the day or the night go by, and
 // follows on (OR-8551: what the owner saw came on that life's second day).
 export interface Life { seed: string; standing: string; calling: string; opening?: string; origin?: string;
-  reason?: string; past?: number }
+  reason?: string; past?: number; level?: number }
 export class GoldRounds {
   static readonly seed = 's0';
   static readonly callings = ['warrior', 'mage', 'thief', 'monk', 'ranger'];
@@ -58,7 +59,7 @@ export class GoldRounds {
     const n = typeof i === 'number' ? i : 0, given = typeof i === 'number' ? undefined : i;
     if (given?.origin) {
       await host.handle({ kind: 'begin', campaign: 'world', seed: given.seed, origin: given.origin, opening: 'none',
-        party: [{ name: 'Randal', raceId: 'human', classId: given.calling }] });
+        party: [{ name: 'Randal', raceId: 'human', classId: given.calling, ...given.level ? { level: given.level } : {} }] });
       return { host, life: `${given.seed}: ${given.origin} ${given.calling}, ${host.played!.campaign.module.id}` };
     }
     await host.handle({ kind: 'world', seed: given?.seed ?? this.seed });
@@ -139,13 +140,13 @@ export class GoldRounds {
     }
     return { life: name, at: at(), moves: n, step, since };
   }
-  // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
-  // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
-  // for up to sixty moves (forty, before there was a day's exploring by the town), until the map is had and a journey
-  // set out on (see test/gold-rounds-b). Or, till 'in', for
-  // up to a hundred and sixty, until the company stands within the work (its _floor, whatever its way in wants,
-  // OR-8980); within: the move it came there, or -1; far: whether what keeps it was said before (OR-10761).
-  static async mapless(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: number; set: boolean;
+  // An aim across the hex, in a life that has the map of the land (one of the fourth level: OR-8852, OR-11254): the
+  // opening walked by the page's leads, then told of the first work whose site lies across the hex from there (a
+  // harness's reach), its aim followed by the page's leads for up to sixty moves, until a journey is set out on (see
+  // test/gold-rounds-b). Or, till 'in', for up to a hundred and sixty, until the company stands within the work (its
+  // _floor, whatever its way in wants, OR-8980); within: the move it came there, or -1; far: whether what keeps it was
+  // said before (OR-10761).
+  static async across(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: boolean; set: boolean;
     within: number; far: boolean; breaches: string[]; log: string[] }> {
     const { host } = await this.begun(life), s = host.played!, c = s.campaign;
     let h = new HonestPlayer(s);
@@ -157,7 +158,8 @@ export class GoldRounds {
     // The first work whose site lies across the hex from where the opening left the company.
     const work = (c.module.objectives ?? []).map(o => o.id).filter(id => /__w\d+_sought$/.test(id))
       .find(id => Passages.leaves(c.module, here, [id.replace(/_sought$/, '')])) ?? '';
-    if (!work) { return { work, mapped: -1, set: false, within: -1, far: false, breaches: [], log: h.log.slice(-12) }; }
+    const mapped = Earned.of(c.world, c.playerActor).includes('the_map');
+    if (!work) { return { work, mapped, set: false, within: -1, far: false, breaches: [], log: h.log.slice(-12) }; }
     const named = ModuleWriter.call('knows', 'party', work.replace(/_sought$/, '_named'));
     c.commitWorld(c.world.apply([{ kind: 'assert', call: named }]));
     c.refreshProjection();
@@ -165,16 +167,15 @@ export class GoldRounds {
     h = new HonestPlayer(s, /^follow:/);
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
-    let mapped = -1, set = false, within = -1;
+    let set = false, within = -1;
     const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 60;
     for (let n = 0; n < most && c.running && !(till === 'in' ? within >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);
       if (broke) { breaches.push(`move ${n}: ${broke}`); }
       frontiers.push(k?.kind === 'frontier' ? k.said : undefined); marks.push(LedAgain.of(c).mark);
-      if (mapped < 0 && Earned.of(c.world, c.playerActor).includes('the_map')) { mapped = n; }
       if (!(await h.step())) { break; }
-      set = mapped >= 0 && h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
+      set = h.log.some((l, i) => i > 0 && /journey:/.test(l) && /Set out/.test(h.log[i - 1] ?? ''));
       if (within < 0 && c.world.one('at', 'party') === inside) { within = n; }
     }
     return { work, mapped, set, within, far: frontiers.some(f => /^By all they say of/.test(f ?? '')), breaches: [...breaches, ...this.stalls(frontiers, marks)],

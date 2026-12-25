@@ -8,6 +8,7 @@ import { GeneratedWorld } from './support/generated';
 import { ModuleWriter } from 'kyr-lang';
 import { PlayerView } from '../src/presentation/player-view';
 import { Played } from './support/played';
+import { MapHad } from './support/map-had';
 
 // A den heard of is a den of something, until the company has been there: play 10 was told "Something has made its
 // den there" and its aim said "The spiders have a den at the north-western cave" (NAR-12, notes knowing what nobody
@@ -19,6 +20,8 @@ describe('a den in the wild, heard of', () => {
   it('is something\'s den in the aims until it has been seen', async () => {
     const world = await WorldAssembler.assemble('thorn', NodeBundleSource.shared, { region: { terrain: 'mountain' } });
     const s = await PlaySession.start(world.path, 'thorn', world.source);
+    // The den lies over the edge of the hex the company begins in: its aim is held once the map is had (OR-11254).
+    MapHad.give(s.campaign);
     const placement = world.report.placements.find(p => p.scenario === 'den')!, den = placement.bindings.den!;
     // The innkeeper asked of the place can be asked again, for the way, until the company has been there (WM-04).
     const taproom = s.campaign.world.one('at', `region__${carrier(world, den)}_innkeeper`)!.replace(/^region__/, '');

@@ -113,17 +113,6 @@ Feature: Adventures and their endings
     In: the room in the barley
     Test: on s0, grows between the company's visits, and each return sees it grown
 
-  @OR-7111 @P2 @direction
-  Scenario: An aim across the hex walked on foot while the map is hidden
-    Wanted: An aim across the hex walked on foot while the map is hidden: today a way across the hex is the map's alone
-      (the owner, 25 November) and the map is earned by a map carried, so an aim whose every place lies in another hex
-      has its step said, not gold, until then (OR-7112: DoableJourneys.unmapped; Thea's road-tale of the Posts' office at Broadrest). Wanted,
-      the lead's option (a): its gold goes on foot by the ways that do exist toward its way in (the hex's edge way,
-      the road), leg by leg, so that told of a place a company can set out for it before it carries a map; a ruling
-      on the map's monopoly of crossings first | the lead, 2 December (reckon-1202, the repetition census)
-    Status: open (2 Dec)
-    When: M22-beta, World
-
   @OR-5600 @P2 @requirement
   Scenario: gives every province of the country a lead
     Spec: test/small/town-leads.test.ts

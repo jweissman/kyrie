@@ -6,6 +6,7 @@ import { Ways } from '../process';
 import { ModuleCanon } from '../campaign/module-canon';
 import { Depth } from './depth';
 import { HexBoundary } from '../hex-boundary';
+import { HexBounds } from '../topology/hex-bounds';
 
 export interface ExitActs { acts: Act[]; passage?: Passage; via?: string }
 interface Known {
@@ -180,6 +181,8 @@ export class Passages {
     const local = !!area && Spatial.ancestry(this.entities, k.destination).some(e => e.id === area.id);
     const crosses = this.crosses(here, k.destination, transition);
     const cell = crosses ? this.cell(k.destination) : undefined;
+    const out = HexBounds.cost(this.world.module, here, k.destination);
+    const walk = out && { days: out.days, rations: out.rations, begins: out.begins, side: this.place(out.edge).name };
     return { id: `exit:${k.destination}`, kind: 'exit', name: k.name ?? this.place(k.destination).name,
       destination: this.place(k.destination), transition, passage: k.passage, ...local ? { local } : {},
       ...crosses ? { crosses, ...cell !== undefined ? { cell } : {} } : {},
@@ -190,7 +193,7 @@ export class Passages {
       ...k.oneWay ? { oneWay: true } : {}, ...k.unmarked && !visited.has(k.destination) ? { unmarked: true } : {},
       ...k.keyed ? { keyed: true } : {},
       ...Ways.lurking(this.world, this.actor, here, k.destination) ? { lurks: true } : {},
-      ...Ways.deeper(this.world, this.actor, here, k.destination) ? { deeper: true } : {},
+      ...Ways.deeper(this.world, this.actor, here, k.destination) ? { deeper: true } : {}, ...walk ? { walk } : {},
       visited: visited.has(k.destination), acts };
   }
   // Whether a way goes from the hex of the country the company stands in to another (see HexBoundary): the map's to

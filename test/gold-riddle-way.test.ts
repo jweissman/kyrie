@@ -12,8 +12,8 @@ describe('a riddle on the way, as the gold leads it', () => {
   it('moves the gold off each try once made, and the gold-follower goes in past the door', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'human/warrior/Wenna']));
     const s = journey.session, within: string[][] = [];
-    // A map of the land carried (the earned stage's, as a surveyor's, a library's or the third level's would give it):
-    // Redkeep lies across the hex from where the life begins, and no way across is drawn without one (OR-7282).
+    // The map of the land had, as the fourth level gives it: Redkeep lies across the hex from where the life begins,
+    // and no way across is drawn without it (OR-7282).
     s.campaign.commitWorld(s.campaign.world.apply([{ kind: 'assert',
       call: ModuleWriter.call('earned', s.campaign.playerActor ?? 'party', 'the_map') }]));
     const p = new HonestPlayer(s);

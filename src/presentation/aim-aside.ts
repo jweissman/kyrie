@@ -11,7 +11,6 @@ import { Unread } from './unread';
 import { Shut } from './shut';
 import { AimMeans } from './aim-means';
 import { KnownWays } from './known-ways';
-import { MapEarned } from './map-earned';
 import { Guarded } from './guarded';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { Outmatched } from './outmatched';
@@ -149,7 +148,7 @@ export class AimAside {
     return this.of(campaign, at, false)?.said ?? this.shut(campaign, stand, lead)
       ?? this.far(campaign, stand, lead) ?? this.spent(campaign, stand, lead)
       ?? (guard ? Guarded.at(campaign, { room: guard.room, here: stand.here }, guard.keeper) : undefined)
-      ?? (across ? this.mapless(campaign) : undefined);
+      ?? (across ? this.unmapped : undefined);
   }
   // In the site the aim followed names whole, its lead's step here (AimContinuity's within, OR-7351).
   private static within(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
@@ -202,12 +201,7 @@ export class AimAside {
     }
   }
   private static world(campaign: CampaignView) { return campaign.world; }
-  static readonly unmapped = 'That lies across the country, and you carry no map of the land to find the way by.';
-  // And what a map costs, where one is sold that the purse does not come to (MapEarned.way leads to no surveyor then).
-  static mapless(campaign: CampaignView): string {
-    const short = MapEarned.short(campaign);
-    return short ? `${this.unmapped} One costs ${short.price} coin, and you have ${short.have}.` : this.unmapped;
-  }
+  static readonly unmapped = 'That lies past the edge of this country, and you have no map of the land yet.';
   // The first place of the known way on to the lead's step, or a place a way from here where the company knows what
   // the aim names to be (the dead of the crypt's job, in the ossuary past the crypt, the lead's step the yard's
   // locked door), where a keeper met there is beyond the company (Guarded): that place, its keeper by name, and whether
@@ -233,7 +227,7 @@ export class AimAside {
     return undefined;
   }
   // Whether the lead's step lies across the hex with no map carried (KnownWays.unmapped), the lead's ruling on OR-8741
-  // (19 December: mapless is the lead's step's, never a row the aims pass by), where the company was told it lies
+  // (19 December: unmapped is the lead's step's, never a row the aims pass by), where the company was told it lies
   // (AimLeading.lying), or where its author says it is gone to by (AimLeading.route).
   // Every place it lies, where there are several: one of them within the hex is gone to without a map.
   static across(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
