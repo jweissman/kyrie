@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { EntityIndex, type Operator, ModuleWriter, ItemNames } from 'kyr-lang';
+import { EntityIndex, type Operator, ModuleWriter, ItemNames, type World } from 'kyr-lang';
 import { Spells } from '../process';
 import { SpellActs } from '../record';
 import { PartyCapabilities } from '../rules/party-capabilities';
@@ -67,10 +67,14 @@ export class SkillReading {
       .map(skill => ({ skill, only: needing }))].filter(l => l.only.size);
     if (!lacking.length) { return { uses, wanting }; }
     // Grounded once, as if the company had every skill it lacks; each choice that opens is kept for the one skill
-    // that opens it alone.
-    const all = world.apply(lacking.map(l => ({ kind: 'assert' as const,
-      call: ModuleWriter.call('capable', actor, l.skill.id) })));
-    const gained = campaign.operators.applicable(all, actor, new Set(lacking.flatMap(l => [...l.only])))
+    // that opens it alone. One that will not have some skill in whoever does it (a song no priest would sing so) is
+    // grounded as if they had all but that, or the one lack had hidden what the other would open (OR-11193).
+    const wanted = new Set(lacking.flatMap(l => [...l.only])), lacked = new Set(lacking.map(l => l.skill.id));
+    const apart = [...wanted].filter(id => [...asks.refused.get(id) ?? []].some(x => lacked.has(x)));
+    const together = new Set([...wanted].filter(id => !apart.includes(id)));
+    const gained = [...campaign.operators.applicable(this.having(world, actor, lacked), actor, together),
+      ...apart.flatMap(id => campaign.operators.applicable(
+        this.having(world, actor, lacked, asks.refused.get(id)), actor, new Set([id])))]
       .filter(op => !legal.has(op.id));
     for (const { skill, only } of lacking) {
       const one = world.apply([{ kind: 'assert', call: ModuleWriter.call('capable', actor, skill.id) }]);
@@ -88,6 +92,11 @@ export class SkillReading {
     // what else would do).
     const once = wanting.filter((w, i) => wanting.findIndex(x => x.choice.id === w.choice.id) === i);
     return { uses, wanting: once };
+  }
+  // The world as it would be if the company had these skills, but for those left out.
+  private static having(world: World, actor: string, skills: ReadonlySet<string>, but?: ReadonlySet<string>): World {
+    return world.apply([...skills].filter(x => !but?.has(x))
+      .map(x => ({ kind: 'assert' as const, call: ModuleWriter.call('capable', actor, x) })));
   }
   // The kinds of thing what is here needs that nobody in the company is carrying, as one of each (a ten-foot pole).
   private static things(campaign: CampaignView, actor: string, near: readonly { args: readonly string[] }[]) {

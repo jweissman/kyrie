@@ -1,6 +1,6 @@
 import type { Operator, Predicate, World } from 'kyr-lang';
 
-interface Call { kind: 'call'; name: string; args: string[] }
+interface Asked { name: string; args: string[]; refused: boolean }
 // What a module's acts ask a skill for: read by what tells the player who does each and what they lack (SkillReading),
 // and by what a spell of theirs would answer (SpellAnswers); kept by its operators (Operators.asks).
 export class SkillAsks {
@@ -10,6 +10,9 @@ export class SkillAsks {
   readonly needing: ReadonlySet<string>;
   // And by the skill each check is made of, the schemas that make it, whether or not they ask for it besides.
   readonly checked: ReadonlyMap<string, ReadonlySet<string>>;
+  // And the skills a schema will not have in whoever does it (not capable(actor, rites): a song, sung as no priest
+  // would), by the schema.
+  readonly refused: ReadonlyMap<string, ReadonlySet<string>>;
   private readonly length: number;
   // Read once for a module's actions, and again where they grow; was: what was read before.
   static of(actions: readonly Operator[], was?: SkillAsks): SkillAsks {
@@ -17,6 +20,7 @@ export class SkillAsks {
   }
   private constructor(private readonly actions: readonly Operator[]) {
     const named = new Map<string, Set<string>>(), needing = new Set<string>(), checked = new Map<string, Set<string>>();
+    const refused = new Map<string, Set<string>>();
     for (const a of actions) {
       if (a.resolve?.name === 'check' && a.resolve.args[1]) { SkillAsks.put(checked, a.resolve.args[1], a.id); }
       const params = new Set((a.parameters ?? []).map(p => p.name));
@@ -24,21 +28,26 @@ export class SkillAsks {
         if (c.name === 'capable' && c.args[1] && !params.has(c.args[1])) {
           SkillAsks.put(named, c.args[1], a.id);
         }
+        if (c.name === 'capable' && c.args[1] && c.refused) { SkillAsks.put(refused, a.id, c.args[1]); }
         if (['equippedFor', 'meets'].includes(c.name) && a.id !== 'go') { needing.add(a.id); }
       }
     }
-    this.named = named; this.needing = needing; this.checked = checked; this.length = actions.length;
+    this.named = named; this.needing = needing; this.checked = checked; this.refused = refused;
+    this.length = actions.length;
   }
-  private static put(of: Map<string, Set<string>>, skill: string, id: string) {
-    (of.get(skill) ?? of.set(skill, new Set()).get(skill)!).add(id);
+  private static put(of: Map<string, Set<string>>, key: string, id: string) {
+    (of.get(key) ?? of.set(key, new Set()).get(key)!).add(id);
   }
-  private static calls(p: Predicate | undefined, out: Call[] = []): Call[] {
+  // refused: read under a "not", as what must not be so.
+  private static calls(p: Predicate | undefined, out: Asked[] = [], refused = false): Asked[] {
     if (!p) { return out; }
     const node = p as unknown as { kind: string; name?: string; args?: string[]; left?: Predicate; right?: Predicate;
       value?: Predicate };
-    if (node.kind === 'call' && node.name) { out.push(node as Call); }
-    if (node.kind === 'and' || node.kind === 'or') { this.calls(node.left, out); this.calls(node.right, out); }
-    if (node.kind === 'not') { this.calls(node.value, out); }
+    if (node.kind === 'call' && node.name) { out.push({ name: node.name, args: node.args ?? [], refused }); }
+    if (node.kind === 'and' || node.kind === 'or') {
+      this.calls(node.left, out, refused); this.calls(node.right, out, refused);
+    }
+    if (node.kind === 'not') { this.calls(node.value, out, !refused); }
     return out;
   }
   // What the things near the company need, each need its thing and its kind.
