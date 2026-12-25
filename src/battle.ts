@@ -235,6 +235,8 @@ export class Battle {
       const free = f === begins ? legal : this.ungathered(legal);
       if (legal.length) { this.intents.set(f.id, wound ?? Tactics.choose({ ...this.view, actor: f.id }, free)); }
     }
+    const gathers = begins && this.heavy(begins.id) ? begins : undefined;
+    for (const c of HeavyBlow.screen(gathers, theirs, f => this.commandsFor(f))) { this.intents.set(c.actor, c); }
   }
   // Whether one means a heavy blow this round, to gather or to land.
   private heavy(id: string): boolean { return !!this.kit.get(this.intents.get(id)?.ability ?? '')?.windup; }

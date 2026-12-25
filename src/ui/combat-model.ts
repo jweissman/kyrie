@@ -263,8 +263,9 @@ export class CombatModel {
   // damage the ability deals.
   private static target(ability: ArenaAbility, known: Reckoned, id: string,
     { state, told }: { state: BattleState; told: ReadonlyMap<string, string> }) {
-    const { actor } = known;
-    const target = state.combatants.find(f => f.id === id);
+    const { actor } = known, aimed = state.combatants.find(f => f.id === id);
+    // Whoever stands in front of them is whom it finds, and is reckoned on (OR-11143).
+    const guard = AbilityUse.guard(ability, actor, id, state.combatants), target = guard ?? aimed;
     const types = ability.effects.flatMap(e => e.kind === 'damage' || e.kind === 'drain' ? [e.damageType ?? 'necrotic']
       : e.kind === 'attack' ? [actor.equipment.weapon.type] : []);
     const defender = target && Effects.modifiers(target), physical = RuleConstants.physicalDamage;
@@ -285,9 +286,10 @@ export class CombatModel {
     const caught = area ? Positions.caught(actor, id, area, state.combatants) : [];
     const name = area ? `${Positions.where(Positions.zone(target, state.combatants), actor)}: ${(pool
       ? HitDicePool.held(pool, caught) : caught).map(f => told.get(f.id) ?? f.name).join(', ')}`
-      : told.get(id) ?? target?.name ?? id;
+      : told.get(id) ?? aimed?.name ?? id;
     const harm = target && HarmAhead.of(ability, known, target);
-    return { id, name, ...against ? { against } : {}, ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };
+    return { id, name, ...guard ? { meets: told.get(guard.id) ?? guard.name } : {}, ...against ? { against } : {},
+      ...odds !== undefined ? { odds } : {}, ...harm ? { harm } : {} };
   }
   // Whose turn it is, as the fight's head says it (OR-10998): what is done, and to whom, is said of the one who plays
   // as "you", as their blows are told; their card alone is called by their name, as every card is.

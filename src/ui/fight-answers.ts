@@ -1,4 +1,5 @@
 import type { ArenaAbility } from 'kyr-lang';
+import { AbilityUse } from '../ability-use';
 import { Content } from '../content';
 import { HeavyBlow } from '../heavy-blow';
 import type { BattleState, Fighter } from '../model';
@@ -17,7 +18,9 @@ export class FightAnswers {
     const mine = gathered.filter(f => !Summoning.calls(Content.ability(f.windup!.ability)!))
       .find(f => f.windup!.target === actor.id || HeavyBlow.covers(ability));
     const known = new Reckoned(actor as Fighter);
-    const breaks = gathered.flatMap(f => {
+    // One with another in front of it is reached by nothing aimed at it alone.
+    const open = gathered.filter(f => !AbilityUse.guard(ability, actor as Fighter, f.id, state.combatants));
+    const breaks = open.flatMap(f => {
       const odds = HeavyBlow.breaks(ability, known, f);
       return odds > 0 ? [[f.id, { blow: FightAnswers.blow(f), odds }] as const] : [];
     });

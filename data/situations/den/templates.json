@@ -76,7 +76,7 @@
     "raceId": "=#_species",
     "classId": "warrior",
     "level": 3,
-    "variations": "=concat('caller')"
+    "variations": "=concat('heavy_handed', 'caller')"
   },
   "den_species_leader": {
     "__no_id": true,

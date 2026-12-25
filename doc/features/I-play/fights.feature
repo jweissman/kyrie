@@ -401,6 +401,23 @@ Feature: Fights that cost
       comes as the next does, once in a fight; it is broken as a heavy blow is, and no guard answers it | DR-401: what a
       fight asks; scripts/fight-asks.ts reads it
 
+  @OR-11143 @P2 @requirement
+  Scenario: One of a band stands in front of another that gathers a blow
+    Spec: test/small/foe-guards.test.ts
+    In: one who stands in front of another that gathers
+    Test: is found by a blow aimed at the other
+    Status: closed (25 Dec): of a band that can guard (an outlaws' den, the king's men), the stoutest means as the round
+      opens to stand in front of whoever gathers, and says so; from its turn to its next what is aimed at the one behind
+      finds it, unless it falls on more than one or the guard cannot act; the row says whom a blow would meet | DR-401
+
+  @OR-11148 @P2
+  Scenario: A heavy blow already answered is not said to bring anyone down
+    Spec: test/small/foe-guards.test.ts
+    In: one of the company braced for a heavy blow
+    Test: is not said to be about to fall to it
+    Status: closed (25 Dec): "That could bring Dain down" stood under a swing Dain was on guard against; and the
+      company's tactics no longer send another in front of one who is braced, on whom the swing had fallen whole
+
   @OR-11033 @P2
   Scenario: What answers a heavy blow stands among the four rows on that turn
     Spec: test/small/heavy-blow.test.ts
