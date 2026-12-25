@@ -197,7 +197,9 @@ export class ZxHour {
     await this.look('the trade');
     // A ware by its act's own words, as every client says it ("A torch", "A candle — 1 coin": TradeQuestion.ware); the
     // bare names had matched none of Levan's rows (OR-8748: bought false at every size).
-    const bought = await this.find(/^(?:an? |a stick of )?(?:torch|candle|chalk)\b/i);
+    // A trade opens on the side of the deal there is (OR-9745), so the wares may be a turn away, by Buy….
+    const ware = /^(?:an? |a stick of )?(?:torch|candle|chalk)\b/i;
+    const bought = await this.find(ware) || (await this.find(/^Buy…$/) && await this.find(ware));
     await this.look('a ware bought');
     // Selling the other side of the trade (buying first, each side a list: TradeQuestion, OR-8628), turned to by Sell….
     const sell = /^Sell a (torch|candle|ten-foot pole)/;

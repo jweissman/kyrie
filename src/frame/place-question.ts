@@ -468,7 +468,8 @@ export class PlaceQuestion {
   // names no thing there and so stands in the company's tone (OR-10650, OR-8658: a search, a notice read, the sky
   // watched, a pile gathered up). What binds no place (a light put out, a wound tended) is the company's.
   private static ofPlace(c: Choice): boolean {
-    return c.tone === 'company' && !!c.binds?.site && !ChoiceKind.time.has(c.does ?? '');
+    return c.tone === 'company' && !!c.binds?.site
+      && !ChoiceKind.time.has(c.does ?? '') && !ChoiceKind.care.has(c.does ?? '');
   }
   private static rank(c: Choice): number {
     if (this.ofPlace(c)) { return 2; }

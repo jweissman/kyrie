@@ -19,7 +19,8 @@ import { ThreadViews as Views } from './thread-views';
 //   views:     one row drawn in different colours by two views of the one tree (the place's page, its leads, its rows,
 //              within an opener, a lens, a reply, the talk's own page);
 //   promotion: a container drawn in a colour that the page it opens shows only past its first page, a row of no
-//              colour shown in its place (the heuristic chose apart from the marks);
+//              colour shown in its place (the heuristic chose apart from the marks); the answers to a question put to
+//              the company are the page while it is open, and stand in no colour's place (TalkQuestion);
 //   forecast:  a row coloured by what an act past it does, where the engine labels it no forecast (a witness not of
 //              its own act, kept here, grounded as certain).
 // Pure: it reads the frame's question, and asks the pages and talks it opens of the frame (MenuTree.question), never
@@ -76,15 +77,16 @@ export class Threads {
     }
     const all = this.colours(this.said(talk).flatMap(c => replies[c.id] ?? []));
     return [...views.breaches(),
-      ...this.opened({ row, drawn, page: talk.rows, marks: talk.marks, leave: talk.talk.leave.id, all })];
+      ...this.opened({ row, drawn, page: talk.rows, marks: talk.marks, all,
+        held: [talk.talk.leave, ...talk.answers].map(x => x.id) })];
   }
   // A container's colours against the page it opens: each on a row of its first page, or past it with no plain row
   // standing in its place; and every colour of what it holds on the container.
   private static opened(at: { row: string; drawn: string[]; page: Choice[]; marks: Record<string, Leaf[]>;
-    leave?: string; all: string[] }): ThreadBreach[] {
+    held?: string[]; all: string[] }): ThreadBreach[] {
     const shown = at.page.filter(x => !this.paging(x.id)), out: ThreadBreach[] = [];
     const first = new Set(shown.flatMap(x => this.colours(at.marks[x.id])));
-    const plain = shown.filter(x => x.command && !x.disabled && x.id !== at.leave
+    const plain = shown.filter(x => x.command && !x.disabled && !at.held?.includes(x.id)
       && !this.colours(at.marks[x.id]).length).map(p => p.id);
     for (const c of at.drawn.filter(x => !first.has(x))) {
       if (!at.all.includes(c)) { out.push({ kind: 'holds', row: at.row, said: `${c}, and no row it opens is` }); }

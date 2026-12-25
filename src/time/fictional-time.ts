@@ -41,6 +41,12 @@ export class FictionalTime {
     const hour = Math.floor((8 * 60 + tick * this.minutesPerTick) / 60) % 24;
     return hour < 5 ? 'night' : hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : hour < 21 ? 'evening' : 'night';
   }
+  // What a wait in which nothing came has to tell: the part of the day it has come to ("Time passes." had said
+  // nothing, six times in a wanderer's hour).
+  static waited(from: number, to: number): string {
+    const was = this.part(from), now = this.part(to);
+    return was === now ? `It is still ${now}.` : `It is ${now} now.`;
+  }
   // Watches from this one until first light (six in the morning), while it is dark.
   static untilLight(tick: number, night: Night = this.night): number {
     if (!this.dark(tick, night)) { return 0; }

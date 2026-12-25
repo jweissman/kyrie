@@ -155,7 +155,6 @@
 .ah-pane .act:has(> .prism-bar) { position: relative; }
 .ah-pane .act > .prism-bar { position: absolute; left: -1px;
   top: -1px; bottom: -1px; width: 3px; background: var(--prism); border-radius: 2px 0 0 2px; }
-.to-trade { margin: 14px 0 0; }
 .trading .label { margin: 14px 0 8px; color: var(--accent); display: flex; justify-content: space-between; gap: 12px; }
 .trading .label:first-child { margin-top: 0; }
 .trading .label .purse { color: var(--dim); }

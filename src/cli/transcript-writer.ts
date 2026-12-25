@@ -10,7 +10,7 @@ export class TranscriptWriter {
     let quiet = 0;
     for (const t of j.taken) {
       const said = t.page.trim();
-      const nothing = !said || /^(An hour passes|Time passes|A while passes)\.$/.test(said);
+      const nothing = !said || /^(An hour passes|Time passes|A while passes|It is (still )?\w+( now)?)\.$/.test(said);
       if (/^Wait/.test(t.label) && nothing) { quiet++; continue; }
       if (quiet) { lines.push(`*(${quiet} ${quiet === 1 ? 'wait' : 'waits'} in which nothing is told)*`, ''); quiet = 0; }
       lines.push(`**${t.label}**`, '', said || '*(nothing is told)*', '');

@@ -42,7 +42,7 @@ describe('a change of note', () => {
     const t = await start(), c = t.campaign, before = PlayerView.observe(c);
     const event = await Played.leg(t.session, 'wait'), screen = ScreenModel.build(c);
     const feedback = ActionFeedbackView.read(c, event, before);
-    expect(feedback.fallback).toBe('wait');
+    expect(feedback).toMatchObject({ fallback: 'wait', result: 'It is still morning.' });
     const leaf = Narrator.leaf(c, screen, { event, feedback, moved: false });
     const first = leaf.exchange!.lines[0]!;
     expect(first.passageOfTime).toBe(true);
