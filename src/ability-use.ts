@@ -290,9 +290,8 @@ export class AbilityUse {
     const melee = Effects.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
     const damage = Fighting.weaponDamage(attacker, rolled, roll.critical, melee);
     const before = target.hp;
-    // What the blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
-    const tags = [...attacker.weapon.tags ?? [], attacker.weapon.natural ? 'natural' : 'manufactured'];
-    Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical, tags,
+    Effects.damage(target, { amount: damage.amount, type: attacker.weapon.type, critical: damage.critical,
+      tags: Fighting.tags(attacker.weapon),
       ...attacker.weapon.damageBonus !== undefined ? { least: true } : {},
       ...attacker.weapon.triggers === false ? { triggers: false as const } : {} },
       { ...context, actor, applies: AbilityUse.lays(attacker.weapon.onHit ?? []) });

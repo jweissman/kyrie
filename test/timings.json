@@ -1666,6 +1666,7 @@
     "test/small/grounding-subset.test.ts": 819,
     "test/small/guidance-calling.test.ts": 542,
     "test/small/haggle.test.ts": 717,
+    "test/small/harm-ahead.test.ts": 4800,
     "test/small/harm-triggers-installed.test.ts": 413,
     "test/small/haystack.test.ts": 1909,
     "test/small/head-beside-telling.test.ts": 435,

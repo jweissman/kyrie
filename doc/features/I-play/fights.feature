@@ -1091,9 +1091,15 @@ Feature: Fights that cost
       says the harm it will likely do to the foe it is aimed at, as a range and against that foe's own protections; and
       each foe's card shows the act it has declared, at whom, and when it falls | the owner, 24 December
       (asks/2026-12-24-cards-realtime-combat.md, DR-402)
-    How: BattleState.intents and Telegraph hold the foe's half already; the range from the act's dice through Defenses
-    Status: open (24 Dec)
+    How: the engine has the range (HarmAhead: targets' harm, the scenario below) and the foe's half already
+      (BattleState.intents, Telegraph; CombatantRow.intent); what is left is the page's
+    Status: open (24 Dec): each target's row carries its harm; the page does not draw it yet
     When: M22-beta, Game
+
+  Scenario: What an act will cost the foe it is aimed at is on its row, and is what it then costs
+    Spec: test/small/harm-ahead.test.ts
+    In: what an act will cost the foe it is aimed at
+    Test: is what it then costs, whoever strikes and whatever turns it, but a telling blow's more
 
   @OR-11183 @P2 @direction
   Scenario: A fight is played from a deck

@@ -171,6 +171,10 @@ export class Fighting {
     const amount = rolled + bonus + stat + melee;
     return { amount: attacker.weapon.damageBonus === undefined ? amount : Math.max(1, amount), critical: bonus };
   }
+  // What a blow carries for a defense to be passed by: its weapon's tags, and a body's or a made thing's.
+  static tags(weapon: WeaponProfile): string[] {
+    return [...weapon.tags ?? [], weapon.natural ? 'natural' : 'manufactured'];
+  }
   // Commands.handleHit after the attack: the attacker's bonusDamage (not against itself), then the defender's
   // defenses in their order (see Defenses: immunity, resistance as a fraction, a flat resistance, the best reduction
   // the blow does not pass; true damage ignores them all). bonus is the attacker's rolled bonusDamage (zero when a

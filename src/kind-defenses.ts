@@ -68,13 +68,20 @@ export class KindDefenses {
   // tags, and a spell's (spell, magic). Harm of a kind its regeneration cannot mend stops it at the turn's end.
   static mitigate(target: Fighter, hit: Hit & { bonus: number },
     context: EffectContext): Mitigated {
-    const defenses = KindDefenses.of(target), physical = RuleConstants.physicalDamage;
     const expressions = context.expressions;
-    const mitigated = Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
-      physical, defenses, tags: [hit.type, ...hit.tags ?? [], ...context.spell ? ['spell', 'magic'] : []],
-      ...hit.least ? { least: true } : {}, ...expressions ? { evaluate: expressions.number.bind(expressions) } : {} });
-    if (mitigated.amount > 0 && Defenses.stops(defenses, hit.type, physical)) { target.unmended = hit.type; }
+    const mitigated = KindDefenses.through(target, hit, !!context.spell, expressions?.number.bind(expressions));
+    if (mitigated.amount > 0 && Defenses.stops(KindDefenses.of(target), hit.type, RuleConstants.physicalDamage)) {
+      target.unmended = hit.type;
+    }
     return mitigated;
+  }
+  // The same reckoned alone, nothing written on whoever it is aimed at (HarmAhead asks it of a blow not yet struck).
+  static through(target: Fighter, hit: Hit & { bonus: number }, spell: boolean,
+    evaluate?: (amount: string) => number): Mitigated {
+    return Fighting.mitigate(hit.amount, hit.type, { bonus: hit.bonus, defender: Effects.modifiers(target),
+      physical: RuleConstants.physicalDamage, defenses: KindDefenses.of(target),
+      tags: [hit.type, ...hit.tags ?? [], ...spell ? ['spell', 'magic'] : []],
+      ...hit.least ? { least: true } : {}, ...evaluate ? { evaluate } : {} });
   }
   // It mends at the end of its turn, unless harm of a kind it cannot mend struck it since the last, which is said
   // (the briefing's "fire stopped regeneration"): a heal of nothing, naming what stopped it.
