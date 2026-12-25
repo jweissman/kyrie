@@ -124,6 +124,25 @@
         "kyr": true
       }
     },
+    "incorporeal": {
+      "name": "Ethereal Form",
+      "category": "nature",
+      "description": "A body of mist: half of every blow passes through it, and few blows find it. Force takes hold of it as of anything solid, and hurts it more.",
+      "modifiers": {
+        "evasion": 5,
+        "resistances": {
+          "bludgeoning": 0.5,
+          "piercing": 0.5,
+          "slashing": 0.5,
+          "force": -0.5
+        }
+      },
+      "source": {
+        "orsino": "trait:incorporeal",
+        "fidelity": "adapted",
+        "notes": "Orsino's Ethereal Form as it was (five harder to hit, half of every blow), with Kyr's own weakness laid on it: half again of force, the SRD's vulnerability. The SRD has force strike the incorporeal as it strikes the solid; here it is the worse for it, so that a Magic Missile is the answer to what a blade half passes through."
+      }
+    },
     "weapon_master": {
       "name": "Weapon master",
       "category": "calling",

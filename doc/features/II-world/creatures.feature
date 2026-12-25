@@ -186,3 +186,8 @@ Feature: Creatures with lore
     Spec: test/small/weakness-census.test.ts
     In: the kinds of harm, each with a kind the worse for it
     Test: holds each count at what is kept or below
+
+  Scenario: The dead of mist are the worse for force, and a Magic Missile out-damages a staff on them
+    Spec: test/small/force-on-mist.test.ts
+    In: the dead of mist, and force
+    Test: a first-level mage's Magic Missile out-damages their staff and their fist on the barrow's spirits
