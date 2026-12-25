@@ -43,7 +43,7 @@ export class MarkedLeft {
     const bare = glance.acts.filter(act => !act.aspects.length
       && !(act.command?.startsWith('travel:') && DoableJourneys.unmapped(ScreenModel.build(session.campaign), act.command)));
     const last = bare.filter(act => !act.weighs);
-    const plain = bare.some(act => act.why !== 'answer') && left.some(row => row.aspects.length);
+    const plain = bare.some(act => act.why !== 'answer' && act.why !== 'favour') && left.some(row => row.aspects.length);
     const ranked = last.length > 0 && left.some(row => row.aspects.length || row.weighs);
     return ranked || plain ? { plain, ...ranked ? { ranked: last.map(act => act.why) } : {} } : undefined;
   }
