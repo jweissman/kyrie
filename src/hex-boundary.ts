@@ -29,12 +29,17 @@ export class HexBoundary {
   // What else is worked out of a module's land, by name: once for the module, and again once it holds more (the sides
   // walked out to, HexBounds; a hex laid out, HexView).
   static kept<T>(module: Module, name: string, read: () => T): T {
-    const { more } = this.found(module), size = module.entities.length + module.initial.length, was = more.get(name);
-    if (was?.size === size) { return was.value as T; }
+    const { more } = this.found(module);
+    if (this.holds(module, name)) { return more.get(name)!.value as T; }
     const value = read();
-    more.set(name, { size, value });
+    more.set(name, { size: this.size(module), value });
     return value;
   }
+  // Whether it is worked out already, for the module as it now is.
+  static holds(module: Module, name: string): boolean {
+    return this.found(module).more.get(name)?.size === this.size(module);
+  }
+  private static size(module: Module): number { return module.entities.length + module.initial.length; }
   static hex(module: Module, id: string): string | undefined {
     return this.once(this.found(module).hexes, id, () => this.read(module, id));
   }

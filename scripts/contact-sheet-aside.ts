@@ -60,7 +60,7 @@ export class SheetAside {
   // The aside unfolded, and the hex in it drawn, where it is.
   private static async unfold(page: Page): Promise<void> {
     await Rail.aside(page, true);
-    await page.waitForFunction(() => !document.querySelector('.aside-hex [data-board="loading"]'));
+    await page.waitForFunction(() => !document.querySelector('.aside-hex:is(.awaited, :has([data-board="loading"]))'));
     await page.waitForTimeout(700);
   }
   // On a wide window, the pages the aside is left open beside.

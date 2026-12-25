@@ -34,6 +34,7 @@ import { Itineraries } from '../../src/presentation/itinerary'; import { TravelQ
 import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
+import { EngineHex } from './engine-hex';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
 import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
@@ -80,7 +81,7 @@ export class EngineHost {
   // of a shared process and is counted there (OR-8771). live: the hosts asked anything since they were last let go,
   // where a harness keeps them.
   static live?: Set<EngineHost>;
-  async letGo(): Promise<void> { await this.up.letGo(this.danger); await this.idle(); }
+  async letGo(): Promise<void> { this.aside.hex.stop(); await this.up.letGo(this.danger); await this.idle(); }
   // The command under way, if any, which a checkpoint waits for.
   private working: Promise<unknown> = Promise.resolve(); private readonly underway = new EngineUnderway();
   // Which game the host plays: one begun or opened is the next. A command that ends after another game has begun
@@ -99,6 +100,7 @@ export class EngineHost {
     const attended = SessionAttention.hosted(this.session?.attention, request); if (attended) { return attended; }
     // The lens turned on or put away (OR-8539): the session's, kept with the game, nothing of the world changed.
     if (request.kind === 'lens') { if (this.session) { this.session.lens = request.lens; this.saving(); } return null; }
+    if (request.kind === 'hex') { return this.aside.hex.opened(request.open); }
     this.danger.stop();
     switch (request.kind) {
       case 'catalog': return Creation.catalog(); case 'setting': return this.creation.setting(request.campaign);
@@ -492,14 +494,8 @@ export class EngineHost {
     else if (country && this.country && country !== this.country) { leaf.heading = { kind: 'country', title: country }; }
     if (this.told || this.crossed) { this.crossed = true; }
     this.country = country;
-    if (this.resumed) { this.resumed = false; leaf.recap = this.recap(screen); }
+    if (this.resumed) { this.resumed = false; leaf.recap = KeptGame.recap(this.log, screen); }
     return leaf;
-  }
-  // Taken up again, what the company is about and the last thing it did (a game continued after a reload gave no word
-  // of either: the play-structure investigation's PT-36).
-  private recap(screen: Screen): Leaf['recap'] {
-    const aim = screen.objectives[0], last = this.log.findLast(e => e.said);
-    return { ...aim ? { aim } : {}, ...last ? { last: { said: last.said!, told: last.lines[0] ?? '', at: last.at } } : {} };
   }
   private frame(): Frame {
     const session = this.session!, campaign = session.campaign;
@@ -542,7 +538,9 @@ export class EngineHost {
       ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });
   }
   // The frame with the question asked of it from the session's focus (OR-1451), kept as the last frame told.
-  protected readonly aside = new EngineAside(); private readonly keeping = this.kept.bind(this);
+  protected readonly aside = new EngineAside(new EngineHex(() => ({ session: this.session, screen: this.screen,
+    acting: this.busy === this.game && !this.turn && this.working }), m => this.post(m), () => this.up.heard()));
+  private readonly keeping = this.kept.bind(this);
   // A command of the session's own done (an aim followed, the focus), held as the last, and the game kept.
   private kept(done: Commanded) { this.commanded = done; this.saving(); }
   protected asked(frame: Frame): Frame { return this.aside.asked(this.session!, frame); }

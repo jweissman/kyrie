@@ -2,12 +2,14 @@ import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
 import { PartyAside, type AsideAim, type AsideFact, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
 import type { PageRow } from '../../src/creation/opening-pages';
+import type { HexDrawn } from '../../src/presentation/screen-types';
 import { Typography } from '../../src/presentation/typography';
 import { AsideStands } from './aside-stands';
 import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
 import { GameMark } from './game-mark';
 import { HexGlance } from './hex-glance';
+import { HexHeld } from './hex-held';
 import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
@@ -19,9 +21,10 @@ import { Scrolled } from './stage/scrolled';
 // keeps to what is left of the width, and it may be left open as play goes on; on any other it takes the whole window
 // (AsideStands). It decides nothing and keeps nothing but which of the foot's rows is considered.
 export class AsideView {
-  static of(app: ReaderApp): AsideShown {
-    const s = app.state;
-    return PartyAside.of(s.phase === 'play' ? s.frame : undefined);
+  // hex: the one the engine sent for it (HexHeld), laid on the frame's screen as every client's is.
+  static of(app: ReaderApp, hex?: HexDrawn): AsideShown {
+    const frame = app.state.phase === 'play' ? app.state.frame : undefined;
+    return PartyAside.of(frame && hex ? { ...frame, screen: { ...frame.screen, hex } } : frame);
   }
   private static zx(): boolean {
     return typeof document !== 'undefined' && document.documentElement.dataset.render === 'spectrum';
@@ -32,8 +35,9 @@ export class AsideView {
   }
   static View({ app }: { app: ReaderApp }) {
     const over = AsideStands.use(app) === 'over';
-    if (!AsideStands.open(app)) { return null; }
-    const shown = AsideView.of(app), draw = Act.draw(app), [lead, ...others] = shown.members;
+    const open = AsideStands.open(app), play = open && app.state.aside === 'play', laid = HexHeld.use(app, play);
+    if (!open) { return null; }
+    const shown = AsideView.of(app, laid?.hex), draw = Act.draw(app), [lead, ...others] = shown.members;
     // A page opened from it where it covers play puts it away, so that what is opened is seen.
     const taken = (e: MouseEvent) => { if (over && (e.target as Element).closest('button')) { app.aside(); } };
     return <aside className="aside" data-region="aside" aria-label={shown.name}
@@ -47,8 +51,9 @@ export class AsideView {
           {others.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
             <AsideView.Other m={m} draw={draw} /></li>)}</ul>}
         </div>}
-        {shown.hex && <div onClick={taken}><HexGlance.View app={app} hex={shown.hex}
-          words={AsideView.words} told={AsideView.zx()} /></div>}
+        {shown.hex ? <div onClick={taken}><HexGlance.View app={app} hex={shown.hex} region={laid?.region}
+          words={AsideView.words} told={AsideView.zx()} /></div>
+          : play && !laid && app.state.frame!.screen.region?.land && <HexGlance.Awaited told={AsideView.zx()} />}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
         {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />

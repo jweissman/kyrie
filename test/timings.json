@@ -2835,13 +2835,13 @@
     "test/small/persona-story.test.ts": 2000,
     "test/small/aims-past-the-edge.test.ts": 508,
     "test/small/hex-edge.test.ts": 1382,
-    "test/small/hex-view.test.ts": 1100,
+    "test/small/hex-view.test.ts": 1585,
     "test/small/hex-layout.test.ts": 2,
     "data/adventures/leftoff/specs": 47000,
     "test/small/favours.test.ts": 6600,
     "test/harmless-edits-corpus.test.ts": 52000,
     "test/small/harmless-edits.test.ts": 2400,
     "test/small/known-on-return.test.ts": 1500,
-    "test/small/hex-glance.test.ts": 12
+    "test/small/hex-glance.test.ts": 26
   }
 }

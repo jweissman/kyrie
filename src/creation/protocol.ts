@@ -278,6 +278,9 @@ export type Request =
   // The lens the player turned on over the scene, or put away (none): the session's, held across acts, places and a
   // game taken up again, and said in each frame's question (Question.lens, OR-8539).
   | { kind: 'lens'; lens?: import('../presentation/glance-types').Lens }
+  // The party's aside opened in play, or put away: while it is open the hex the company is in is laid for it after each
+  // frame, and sent by itself (the hex message, EngineHex).
+  | { kind: 'hex'; open: boolean }
   // A companion's choice in a fight ("ability>target"); none lets them fight this turn on their own.
   | { kind: 'fight'; choice?: string; through?: boolean }
   // Travel along known ways to a place the company knows (see Travel): leg after leg, until it arrives or something
@@ -320,6 +323,9 @@ export type Message =
   // for whoever measures where an act's settling went (test/input-answered-browser's layers, OR-127); never drawn.
   | { kind: 'reply'; id: number; value?: unknown; error?: string; at?: [number, number] }
   | { kind: 'frame'; frame: Frame }
+  // The hex the company is in, for the party's aside while it is open (Request hex): never in a frame, which would have
+  // waited on it. at: the place the company was at when it was laid, whose frame it goes with; none on no drawn land.
+  | { kind: 'hex'; at: string; hex?: import('../presentation/screen-types').HexDrawn }
   // The game to keep in this browser, once a command is done (sent after its frame, so play does not wait on it):
   // packed small (see SaveCodec), with what the title page says of it.
   // The game kept after a command: its state, and its world the first time it is kept or after it changes.
