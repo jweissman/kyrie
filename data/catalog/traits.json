@@ -143,6 +143,48 @@
         "notes": "Orsino's Ethereal Form as it was (five harder to hit, half of every blow), with Kyr's own weakness laid on it: half again of force, the SRD's vulnerability. The SRD has force strike the incorporeal as it strikes the solid; here it is the worse for it, so that a Magic Missile is the answer to what a blade half passes through."
       }
     },
+    "metal_bodied": {
+      "name": "Metal-bodied",
+      "category": "nature",
+      "description": "Plate and rivet all through, with nothing in it that is not metal. Lightning runs the whole of it.",
+      "modifiers": {
+        "resistances": {
+          "lightning": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for whatever is made of metal throughout (the automaton, the clockwork soldier, a golem of iron, bronze, silver, gold or platinum): half again of lightning, the SRD's vulnerability. The SRD's iron golem is slowed by electricity, never hurt; here the harm is the plainer picture."
+      }
+    },
+    "brittle": {
+      "name": "Brittle",
+      "category": "nature",
+      "description": "Hard, and with no give in it. A sound loud enough cracks it through.",
+      "modifiers": {
+        "resistances": {
+          "sonic": -1
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for what is glass or crystal (a golem of either, an elemental of crystal or jewel): twice of sonic harm, as the SRD's Shatter falls hardest on a crystalline creature."
+      }
+    },
+    "wooden": {
+      "name": "Wooden",
+      "category": "nature",
+      "description": "Wood through and through. It burns.",
+      "modifiers": {
+        "resistances": {
+          "fire": -0.5
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "Kyr's own, for a body of wood (a golem of it, an elemental of it, the dryad in her bark): half again of fire, the SRD's vulnerability."
+      }
+    },
     "weapon_master": {
       "name": "Weapon master",
       "category": "calling",

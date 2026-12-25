@@ -154,7 +154,8 @@
         "rapid_strike"
       ],
       "traits": [
-        "construct"
+        "construct",
+        "metal_bodied"
       ],
       "worth": {
         "base": 350,
@@ -432,7 +433,8 @@
       ],
       "traits": [
         "construct",
-        "disciplined"
+        "disciplined",
+        "metal_bodied"
       ],
       "worth": {
         "base": 350,
@@ -750,7 +752,7 @@
         "hide",
         "summon_animal"
       ],
-      "traits": [],
+      "traits": ["wooden"],
       "habitats": [
         "grove"
       ],

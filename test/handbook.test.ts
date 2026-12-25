@@ -78,7 +78,11 @@ describe('the handbooks', () => {
     expect(listed).toEqual([]);
     const head = handbooks.books.find(b => b.id === 'mm')!.sections.find(s => s.id === 'species')!.intro!.join(' ');
     expect(head).toMatch(/Any kind may be met changed by age, young or old;.*by undeath, skeletal/);
-    expect(Object.fromEntries(mm.find(e => e.id === 'species:golem')!.parts ?? []).Kinds).toMatch(/one material: clay, /);
+    // The materials that give a golem nothing are named first, beside those that say what they make it the worse for.
+    const golem = Object.fromEntries(mm.find(e => e.id === 'species:golem')!.parts ?? []).Kinds!;
+    expect(golem).toMatch(/one material: clay, .*, or one of these\. /);
+    expect(golem).toContain('Iron: hurt by lightning.');
+    expect(golem).toContain('Glass: hurt by sonic.');
     expect(mm.find(e => e.id === 'species:hound')!.refs).toContain('species:dog');
   });
   it('account for every definition of Orsino\'s creature families', () => {

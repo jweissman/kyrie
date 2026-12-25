@@ -19,14 +19,16 @@ export class CreatureKin {
     return CreatureVariants.structuralsFor(s).map(id => [id, CreatureVariants.variations[id]!]);
   }
   // "A dragon is always of one lineage. Red: fire breath; resists fire." A sentence a kind that gives something; those
-  // that give nothing are named in the first.
+  // that give nothing are named in the first, beside the rest where some give and some do not ("A golem is always of
+  // one material: clay or stone, or one of these. Iron: hurt by lightning.").
   private static kinds(s: Species): [string, string][] {
     const kinds = this.structurals(s);
     if (!s.requires || !kinds.length) { return []; }
     const said = kinds.map(([id, v]) => [HandbookText.capital(v.word || id), this.gives(v)] as const);
     const bare = said.filter(([, gives]) => !gives).map(([word]) => word.toLowerCase());
     const head = `${HandbookText.capital(this.a(s.name.toLowerCase()))} is always of one ${s.requires}`;
-    return [['Kinds', [bare.length === said.length ? `${head}: ${this.or(bare)}.` : `${head}.`,
+    const rest = bare.length === said.length ? '' : ', or one of these';
+    return [['Kinds', [bare.length ? `${head}: ${this.or(bare)}${rest}.` : `${head}.`,
       ...said.filter(([, gives]) => gives).map(([word, gives]) => `${word}: ${gives}.`)].join(' ')]];
   }
   // What a kind gives, plainly: its powers by name, then what its nature makes it proof against or hurt by, once each
