@@ -6,6 +6,8 @@ import { FoeIntents } from '../../src/foe-intents';
 import { HeavyBlow } from '../../src/heavy-blow';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { Command, Fighter } from '../../src/model';
+import { CompanyPortraits } from '../../src/paintings/company-portraits';
+import { PresentationInstall } from '../../src/paintings/presentation-install';
 import { FightAnswers } from '../../src/ui/fight-answers';
 import { CombatModel } from '../../src/ui/combat-model';
 import { CombatTelling } from '../../src/ui/combat-telling';
@@ -21,8 +23,8 @@ class Called {
   static chief(id = 'chief'): Fighter {
     return Called.foe(id, { raceId: 'goblin', classId: 'ranger', level: 2, variations: ['caller'] }, 'the goblin chief');
   }
-  static wolf(): Fighter {
-    return Called.foe('wolf', { raceId: 'wolf' }, 'the lone wolf');
+  static wolf(id = 'wolf'): Fighter {
+    return Called.foe(id, { raceId: 'wolf' }, 'the lone wolf');
   }
   static fight(company: number, foes: Fighter[], seed: string): Battle {
     const ours = Array.from({ length: company }, (_, i) =>
@@ -58,12 +60,26 @@ describe('a foe that calls for help', () => {
       const b = Called.play(Called.fight(2, [Called.chief()], seed), 3, Called.waits);
       const [came] = b.state.combatants.filter(f => f.summoner === 'chief');
       expect([came?.raceId, came?.classId, came?.name]).toEqual(['goblin', 'thief', 'the lookout']);
-      expect(Called.told(b)).toContain('The lookout comes at their call.');
+      expect(Called.told(b)).toContain('The goblin chief calls for help. The lookout comes at their call.');
     }
+  });
+  it('of a people that is painted, is joined by one with a face, and nobody else\'s here', () => {
+    PresentationInstall.install();
+    const captain = Called.foe('chief', { raceId: 'human', classId: 'warrior', level: 3, variations: ['caller'] }, 'the captain');
+    const b = Called.play(Called.fight(2, [captain], 'a'), 3, Called.waits), taken = new Set<string>();
+    const faces = new Map(['w0', 'w1', 'chief'].map(id => [id, CompanyPortraits.member({ id, name: id, raceId: 'human',
+      classId: 'thief' }, {}, taken)!] as const));
+    const face = CombatModel.build(b, undefined, faces, { quick: true }).foes.find(f => f.name === 'the lookout')?.face;
+    expect([!!face, [...faces.values()].some(f => f.id === face?.id)]).toEqual([true, false]);
   });
   it('is joined by another of its kind, where it is a beast', () => {
     const b = Called.play(Called.fight(2, [Called.wolf()], 'a'), 3, Called.waits);
     expect(b.state.combatants.filter(f => f.summoner).map(f => [f.raceId, f.name])).toEqual([['wolf', 'the wolf']]);
+  });
+  it('of a pack that is not the fewer, springs instead', () => {
+    const b = Called.play(Called.fight(2, [Called.wolf(), Called.wolf('second')], 'a'), 4, Called.waits);
+    const gathered = b.events.flatMap(e => e.type === 'windup' ? e.detail : []);
+    expect([...new Set(gathered)]).toEqual([Content.ability('bearing_leap')!.windup!]);
   });
   it('is answered once in a fight, and never by those who came', () => {
     const b = Called.play(Called.fight(4, [Called.chief(), Called.chief('second')], 'b'), 9, Called.waits);

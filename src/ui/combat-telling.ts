@@ -7,6 +7,7 @@ import { LineMoments } from '../presentation/line-moments';
 import { Barks } from '../narrative/barks';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
+import { Summoning } from '../summoning';
 import { ItemNames, SecondPerson } from 'kyr-lang';
 import { ToldApart } from './told-apart';
 import { PoolsSeen } from './pools-seen';
@@ -252,6 +253,9 @@ export class CombatTelling {
       : Content.abilities.find(a => a.id === c.ability)?.name ?? c.ability;
     if (c.ability === 'wait') { return [`${actor} waits.`]; }
     if (c.ability === 'demand') { return [`${actor} calls on them to throw down their arms.`]; }
+    // A foe's call for another of its own (Summoning.calls), told as it is named: "The goblin chief calls for help."
+    const called = Content.ability(c.ability);
+    if (called && Summoning.calls(called)) { return [`${actor} calls${called.name.slice('call'.length).toLowerCase()}.`]; }
     const target = c.target && c.target !== c.actor ? ` on ${this.name(c.target)}` : '';
     // A blow that brings its target down is told with what it was dealt too, its falling said after (the owner, 18
     // November); a number is what the die gave it, not the little left to take (BP-02).
