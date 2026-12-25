@@ -7,7 +7,7 @@ whether delivery is healthy, all three generated from one reading at one revisio
 ruled now, by area, is [DECISIONS.md](DECISIONS.md); what the documentation holds is
 [INVENTORY.md](INVENTORY.md).
 
-**Last reconciled: 24 December 2026.** Its dates stood at the 28th until the calendar was read against the clock; a date
+**Last reconciled: 25 December 2026.** Its dates stood at the 28th until the calendar was read against the clock; a date
 from 4 December on, here and under this page, is read with [architecture/calendar.md](architecture/calendar.md).
 The news of the work: [NEWS.md](NEWS.md).
 
@@ -82,7 +82,7 @@ scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledg
 |---|---|---|
 | Sources | rich, readable, every painting and picture licensed or the owner's | several times over its budget of words, most of them in a few dozen literal adventures |
 | Kyr | every language gate met; its package tested by itself; a story left, taken up, drawn and concluded from evidence | a body that changes form, a thing that becomes others, two roles acting as one; the scene dialect has no rolled tables |
-| Generation | every choice keyed; four typed chains, three written as data alone; a house gains a room in play | most older templates are still filled by TypeScript; each kind of site has its own chooser |
+| Generation | every choice keyed; four typed chains, three written as data alone; a house gains a room in play; a place is written by its ways alone | most older templates are still filled by TypeScript; each kind of site has its own chooser |
 | Installation | campaigns isolated by construction | a module's shadowing still rewrites text before it is parsed; adventures are installed whole |
 | The runtime | runs a society with no fight, no fantasy and no client | the fight is still orchestrated inside the campaign |
 | The command | one transaction, one result, typed consequences | an offered row does not yet carry its act's identity to the receipt |
@@ -90,7 +90,7 @@ scripts/health/tracks.ts`, `scripts/support health` and `bun scripts/corpus-ledg
 | Speed | acts, charts and rows are incremental, each against a cold oracle | none of the targets is met on the nightly's runner; a new life drawn on the spot takes seconds |
 | The clients | decide nothing | an older tablet can hang |
 | Persistence | saves, replay and digests exact | no compatibility between versions is promised; saves carry compiled declarations |
-| The instruments | the page's promises, a life's meetings and the world's numbers read nightly | too many specs hold a transcript, so that content moves several of them |
+| The instruments | the page's promises, a life's meetings and the world's numbers read nightly; any spec's walk can be watched for what no act should do | too many specs hold a transcript, so that content moves several of them |
 
 ## What you can do in it
 

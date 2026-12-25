@@ -96,16 +96,31 @@ unchanged: would a player willingly make a fifth expedition?
   (PR #99).
 - **Marks:** what keeps an Atlas mark's promise is declared once, and read every night over every route (OR-10740,
   OR-10748).
+- **Conditions on the card:** in a fight each condition is a glyph on its own creature's card, pointed at for what it
+  does, and each foe's card says what it means to do (DR-425).
+- **Someone who goes off is said to go,** and where, if the company knows; whoever was on the last page and is gone is
+  held to a word at every press (OR-11382).
+- **Ways, and no coordinates:** a place is written by what it opens on. 5,583 coordinates are out of 1,230 files, and
+  the language refuses one (DR-426, OR-9202).
+- **The Long Line,** the owner's adventure of the kite, and more of its kind made out of tables: a missing bell, a lock
+  on the pound.
+- **Small pleasures:** twenty-nine new ones, dealt about every country and each played through by its own pin
+  (OR-11379). What was learned fades in the painting's empty corner, and not over the reading (OR-11370).
+- **Who a character is makes a difference:** a stranger greets the company by its calling and its station, each calling
+  has a way past a band of its own and notices what others do not, a cold house can be brought round, and somebody in the
+  first town knew one from before (OR-11380).
+- **An aim to find something out** is met by finding it out or by meeting whom it was after, and the page says so
+  (OR-11508).
+- **A gate that did not hold:** the impatient player's ten worst faults at Wrayford's gatehouse mended, the talk with the
+  hangman's man among them.
+- **A world made ahead** opens its first screen in about half the engine's time (OR-11262).
+- **The specs watch the world:** a run may be watched for what no act should ever do (a thing gone and nobody told, a
+  word for one unmet), its breaches summed and never halting it (DR-428).
 
 ## Next to land
 
-- **The Long Line,** the owner's adventure of the kite, and more of its kind made out of tables: a missing bell, a lock
-  on the pound.
-- **Who a character is makes a difference** (OR-11380): greetings by calling and station, a way past a band of one's own,
-  what only some notice.
-- **A line that fades above the portraits,** saying what was learned, and a talk that opens at its first words
-  (OR-11370, OR-11372).
-- **Twenty to thirty small pleasures,** each pinned (OR-11379).
+- **An undertaking kept to:** the page's leading holds one chosen thing for longer, and comes back to it (OR-11106).
+- **What the conversation page and the fight still cut short** on a phone, from the page's own reviews.
 
 ## After that
 
