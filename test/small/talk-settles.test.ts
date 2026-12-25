@@ -1,0 +1,60 @@
+import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TalkScroll } from '../../web/reader/stage/talk-scroll';
+import { TalkStage } from '../../web/reader/stage/talk-stage';
+import type { ReaderApp } from '../../web/reader/reader-app';
+
+// Where a talk stands in its page (OR-11372; the owner, 25 December: "Conversation shouldn't start scrolled if we can
+// avoid it"). A page of 800 high, scrolled as one: the answer's first words so far down it, and its last row; read by
+// the boxes the page would give (the pages themselves: test/reply-in-view-browser).
+class Page {
+  scrollTop = 0;
+  static readonly high = 800;
+  constructor(readonly reply: number, readonly last: number) {}
+  readonly clientTop = 0;
+  readonly clientHeight = Page.high;
+  getBoundingClientRect() { return { top: 0, bottom: Page.high }; }
+  at(top: number, high = 20) {
+    return { parentElement: this,
+      getBoundingClientRect: () => ({ top: top - this.scrollTop, bottom: top + high - this.scrollTop }) };
+  }
+  querySelectorAll(of: string) { return of.includes('.leave') ? [this.at(this.last - 60), this.at(this.last - 20)] : []; }
+  querySelector() { return null; }
+  settled(opens: boolean, waiting = false): number {
+    const as = (e: unknown) => e as HTMLElement;
+    TalkScroll.settle(as(this.at(this.reply + 100)), waiting ? undefined : as(this.at(this.reply)), opens);
+    return this.scrollTop;
+  }
+}
+const was = globalThis.getComputedStyle;
+beforeEach(() => {
+  globalThis.getComputedStyle = (() => ({ overflowY: 'auto', position: 'static', scrollPaddingTop: '40px',
+    scrollPaddingBottom: '20px' })) as unknown as typeof getComputedStyle;
+});
+afterEach(() => { globalThis.getComputedStyle = was; });
+describe('a talk', () => {
+  it('opens at its first words, however far down its rows go', () => {
+    expect([new Page(80, 400).settled(true), new Page(80, 1300).settled(true)]).toEqual([0, 0]);
+  });
+  it('is not moved by an answer that stands in view with its rows', () => {
+    expect(new Page(500, 780).settled(false)).toBe(0);
+  });
+  it('is brought down as far as its last row needs, and never past the answer\'s first words', () => {
+    expect(new Page(500, 900).settled(false)).toBe(120);
+    expect(new Page(300, 1500).settled(false)).toBe(260);
+  });
+  it('has what you said in view while the answer is waited for', () => {
+    expect([new Page(200, 500).settled(false, true), new Page(900, 1200).settled(false, true)]).toEqual([0, 240]);
+  });
+});
+// OR-11373: "maybe literally on the gutter line/margin we could have a tiny station ID/quick persona card".
+describe('whoever is spoken with', () => {
+  it('is named on a card of their own, by their name and what they are', () => {
+    const app = { menu: { talk: { subject: { portrait: { large: 'x.webp' } } } } } as unknown as ReaderApp;
+    const card = renderToStaticMarkup(createElement(TalkStage.Speaker, { app, name: 'Baldrus',
+      role: 'Keeper of the store at Mossrest' }));
+    expect(card).toBe('<header class="speaker"><div class="said-of"><h1 class="n">Baldrus</h1>'
+      + '<p class="r">Keeper of the store at Mossrest</p></div></header>');
+  });
+});

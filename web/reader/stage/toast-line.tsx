@@ -16,18 +16,20 @@ export class ToastLine {
     const said = Toasts.line(frame.leaf), at = useRef<HTMLParagraphElement>(null);
     ToastLine.above(at);
     return <p ref={at} className="toast-line" data-id="toasts" role="status">
-      {said && <span key={frame.entries.at(-1)?.id ?? 0} style={{ '--stays': ToastLine.stays(said) } as CSSProperties}>
+      {said && <span key={frame.entries.at(-1)?.id ?? 0} style={{ '--stays': `${ToastLine.stays(said)}s` } as CSSProperties}>
         {Typography.curl(said)}</span>}</p>;
   }
   // How long it stays: a glance to it and a third of a second a word, and never under five and a half seconds.
   static stays(said: string): string {
-    return `${Math.max(5.5, 2 + said.split(/\s+/).length / 3).toFixed(1)}s`;
+    return Math.max(5.5, 2 + said.split(/\s+/).length / 3).toFixed(1);
   }
-  // How high the company's likenesses stand at the foot of the painting, where it has any.
+  // How high the company's likenesses stand at the foot of the painting, where it has any; in a talk, the card of
+  // whoever is spoken with.
   private static above(at: RefObject<HTMLElement | null>) {
     useLayoutEffect(() => {
-      const faces = at.current?.parentElement?.querySelector('.surface .portraits');
-      at.current?.style.setProperty('--faces-h', faces ? `${Math.ceil(faces.getBoundingClientRect().height) + 14}px` : '0px');
+      const faces = at.current?.parentElement?.querySelector('.surface .portraits, .talk .speaker');
+      const high = faces ? Math.ceil(faces.getBoundingClientRect().height) + 14 : 0;
+      at.current?.style.setProperty('--faces-h', `${high}px`);
     });
   }
 }

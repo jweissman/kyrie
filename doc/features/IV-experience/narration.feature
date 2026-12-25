@@ -485,12 +485,13 @@ Feature: Narration
   Scenario: What an act came to is one quiet line that fades, a level gained among it
     Spec: test/small/toasts.test.ts
     In: what an act came to
-    Test: moves nothing and fades: out of the page's flow, on a ground, neutral, and gone of itself
+    Test: moves nothing and fades: plain words in the painting's corner, no band behind them, and gone of itself
     Wanted: "Some slight, very simple, fading toast somewhere just to say things like 'You've gained a level' and drain
       off some pressure from the main narratological element" | the owner, 24 December
       (asks/2026-12-24-resting-scene.md; DR-409)
     Status: closed (24 Dec): the engine's toasts at the top of the window in a place and a talk (ToastLine), gone after
-      six seconds, a level said as "You've gained level 2"; the Spectrum's and the terminal's line as they were
+      six seconds, a level said as "You've gained level 2"; the Spectrum's and the terminal's line as they were. Moved on
+      25 December to the painting's empty corner, with no band behind it (OR-11370)
     How: the engine's toasts (Leaf.toasts) drawn in one place clear of every other word at 1280 and 390, neutral, there
       some seconds and faded, nothing moved by its coming or going; a level gained and a note taken told there and not
       in the telling nor the head; read by a screen reader once; the Spectrum's and the terminal's the same line

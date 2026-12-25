@@ -9,7 +9,6 @@ import { Typography } from '../../../src/presentation/typography';
 import { RecruitSaid } from '../../../src/presentation/recruit-said';
 import { Words } from '../../../src/presentation/words';
 import { Act, type Draw } from './act';
-import { Stage } from './stage';
 import { Moments } from './moments';
 import { Told } from './told';
 import { TalkFocus } from '../../../src/presentation/talk-focus';
@@ -55,8 +54,9 @@ export class TalkStage {
     useLayoutEffect(() => { DigitSettle.seen(DigitSettle.drawn()); });
     const s = app.state, frame = s.frame!, who = talk.subject, draw = Act.draw(app), q = TalkStage.question(app, talk, at);
     // A name begins with a capital where it heads the page ("The wagoner", not "the wagoner": the owner, 7 November).
-    const [name, ...role] = [Words.upper(Words.short(who.name)), who.note && Words.described(who.note)]
-      .filter(Boolean) as string[];
+    // What they are in as few words as say it, before its first comma ("Keeper of the store at Mossrest", and not all he
+    // sells and buys): the rest is the book's to say.
+    const name = Words.upper(Words.short(who.name)), role = who.note && Words.short(Words.described(who.note));
     // What the aim followed asks of them is drawn in its gold, as their likeness is (the owner, 8 November): the
     // glance's own next step (Emphasis.within), never a reply whose words echo the aim's (M21's PL-15); each reply as
     // what the glance found in it, and only that (the question's marks: Attest.reply), as it stands now.
@@ -77,10 +77,9 @@ export class TalkStage {
     // No × beside the menu: taking your leave is its last row, and Escape (the owner, 16 November night: every
     // control of a page in its one menu or its rail).
     return (
-      <PageFrame.View kind="talk" className="talk" body="dialogue"
+      <PageFrame.View kind="talk" className="talk" body="dialogue" apart
         background={<TalkStage.Sitter app={app} />}
-        header={<TalkStage.Speaker app={app} name={name!} role={role.join(' · ')}>
-          <Stage.When frame={frame} extra={frame.screen.place.name} /></TalkStage.Speaker>}
+        header={<TalkStage.Speaker app={app} name={name} role={role} />}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
         menu={<div className="answer">
             <div className="choosing">
@@ -96,7 +95,7 @@ export class TalkStage {
                     depth={q.depths?.[c.id]} />)}</ol></>}
                 {/* Trade in the aim's gold where what the aim asks of them is had in trade (a sale, to the debtor home
                     with what would fetch coin: Mission 20). */}
-                <TalkStage.Topics draw={draw} name={name!} shown={q.shown} first={a + 1} spent={spent} opened={opened}
+                <TalkStage.Topics draw={draw} name={name} shown={q.shown} first={a + 1} spent={spent} opened={opened}
                   depths={q.depths}
                   gilded={gilded} drawn={drawn} paying={frame.screen.paying} trade={trade && <TalkStage.ToTrade app={app}
                     row={trade} leaves={drawn(trade)} gilded={gilded} />} />
@@ -179,59 +178,38 @@ export class TalkStage {
       </div>
     );
   }
-  // Who is spoken with, heading the exchange in its own column at the frame's one heading scale (OR-1088: a large,
-  // faint name in a void above had been cut off from what was said): their name, what they are, and where and when; on
-  // a narrow screen with no painting, their emblem small beside the name, the plate's.
-  static Speaker({ app, name, role, children }: { app: ReaderApp; name: string; role: string; children?: ReactNode }) {
+  // Who is spoken with, on a small card at the edge between their likeness and what is said (OR-11373; the owner, 25
+  // December: "literally on the gutter line/margin we could have a tiny station ID/quick persona card"): their name and
+  // what they are, as a row of the company says it. It heads the page and no longer the reading, whose first words are
+  // the first thing in it; where and when are the place's, a turn away, and the aside's. With no painting on a narrow
+  // screen, their emblem is small beside the name, the plate's.
+  static Speaker({ app, name, role }: { app: ReaderApp; name: string; role?: string }) {
     return (
       <header className="speaker">
         {!app.menu.talk!.subject.portrait && <Glyphs.View id={Glyphs.met(app.menu.talk!.subject)} className="seal" />}
         <div className="said-of">
-          {role && <p className="r">{Typography.curl(role)}</p>}
           <h1 className="n">{Typography.curl(name)}</h1>
-          {children}
+          {role && <p className="r">{Typography.curl(role)}</p>}
         </div>
       </header>
     );
   }
-  // What has passed between you, newest last and kept in view; when the newest is longer than there is room for, from
-  // its beginning (what you said), not its end; but a new aim it brings is kept in view whole, before its beginning
-  // (round 5: "A new aim" fell below the room for talk, and was seen only in the notes).
-  // How deep the fade over what was said before is (talk.css .lines[data-above]).
-  static readonly fade = 48;
+  // What has passed between you, newest last. The talk opens at its first words (OR-11372), and each answer comes into
+  // view from its own first words with what can be said to it (TalkScroll.settle): the page scrolls, not a box of its
+  // own (OR-149).
   static Lines({ lines, pending, ready, app }: { lines: TalkLine[]; pending?: string; ready?: string; app?: ReaderApp }) {
-    const end = useRef<HTMLDivElement>(null), newest = useRef<HTMLParagraphElement>(null);
-    const aim = useRef<HTMLParagraphElement>(null), answer = useRef<HTMLParagraphElement>(null);
-    // What is kept in view whole when it comes: a new aim, or something seen through (the moment had been cut through);
-    // but never by scrolling the answer's first words out of view (M22's second review, OR-40: Fox's reply to the
-    // letter had been pushed off the top, "You know now" and "A new aim" whole beneath it).
-    // Nothing said yet (the talk's first page), nothing is brought to the head: the page opens at its top, the
-    // speaker's name in view (OR-7183: the first line had been scrolled to the window's top edge as if it were what
-    // you said, and "The boy" stood cut at the top at 1280 by 800).
+    const end = useRef<HTMLDivElement>(null), answer = useRef<HTMLParagraphElement>(null), opened = useRef(false);
+    // The answer is what was said since you last spoke. The talk is opening until you have said anything, or where it
+    // comes with the first thing you say to them already said (a question asked by the row that turned to them).
     const from = lines.map(l => l.kind).lastIndexOf('you');
-    const replied = lines.findIndex((l, i) => i > from && ['speech', 'telling', 'event'].includes(l.kind)), last = lines.map((l, i) => l.kind === 'aim'
-      || l.ended ? i : -1).reduce((a, b) => Math.max(a, b), -1);
+    const said = lines.findIndex((l, i) => i > from && ['speech', 'telling', 'event'].includes(l.kind));
+    const replied = said < 0 ? from : said;
     useLayoutEffect(() => {
-      // One page (OR-149): what you said last brought to the head of the view, the answer under it; the page
-      // scrolls, not a box of its own.
-      TalkScroll.settle(newest.current, end.current, pending ? undefined
-        : answer.current ?? newest.current ?? end.current?.parentElement?.querySelector<HTMLElement>('.line'));
-      const box = end.current?.parentElement, first = newest.current;
-      if (box && first && first.getBoundingClientRect().top < box.getBoundingClientRect().top) {
-        box.scrollTop -= box.getBoundingClientRect().top - first.getBoundingClientRect().top;
-      }
-      const below = box && aim.current ? aim.current.getBoundingClientRect().bottom - box.getBoundingClientRect().bottom : 0;
-      const room = box && answer.current ? answer.current.getBoundingClientRect().top - box.getBoundingClientRect().top
-        : Infinity;
-      if (box && below > 0) { box.scrollTop += Math.min(below, Math.max(0, room)); }
-      // The answer's first words below the fade over what was said before (M22's third review: each reply's first line
-      // had been faded as if it had scrolled away).
-      const under = box && answer.current ? TalkStage.fade - (answer.current.getBoundingClientRect().top
-        - box.getBoundingClientRect().top) : 0;
-      if (box && under > 0 && box.scrollTop > 4) { box.scrollTop -= Math.min(box.scrollTop, under); }
-      // Where what was said begins above what is in view (an aim kept whole under it), the box says so at its head.
-      box?.toggleAttribute('data-above', box.scrollTop > 4);
-    }, [lines.length, pending]);
+      const first = end.current?.parentElement?.querySelector<HTMLElement>('.line');
+      const opens = from < 0 || !opened.current && !lines.slice(0, from).some(l => l.kind === 'you');
+      opened.current = true;
+      TalkScroll.settle(end.current, pending ? undefined : answer.current ?? first, opens);
+    }, [lines.length, pending, from]);
     // The whole of it, one page (OR-149): nothing folded away above (the fold of what was said before, "Said
     // before…", had been drawn for none since; it is gone: OR-2081).
     const line = (l: TalkLine, i: number) => {
@@ -242,22 +220,20 @@ export class TalkStage {
       // Things learned together are one "You know now", a line each: four of them, each under its own label, had
       // filled the room for talk, and only the first label was in view (Mission 20's fourth round, E 34).
       // By what the label says, given or not: notes from the engine carry "You know now" as theirs (round 5's three).
-      const prior = lines[i - 1], said = (x: TalkLine) => x.label ?? 'You know now';
-      const more = l.kind === 'learned' && prior?.kind === 'learned' && said(l) === said(prior);
-      return ended ? <div key={i} ref={i === last && last > from ? aim : undefined}><Moments.SeenThrough ended={ended} ready={ready} /></div>
+      const prior = lines[i - 1], label = (x: TalkLine) => x.label ?? 'You know now';
+      const more = l.kind === 'learned' && prior?.kind === 'learned' && label(l) === label(prior);
+      return ended ? <div key={i}><Moments.SeenThrough ended={ended} ready={ready} /></div>
         : levelled ? <Moments.Levelled key={i} levels={[levelled]} />
         : l.roll || l.kind === 'roll' ? null
         : l.kind === 'learned' || l.kind === 'aim'
-          ? <p key={i} ref={i === from ? newest : i === last && last > from ? aim : undefined}
-            className={`line learned ${l.kind}${more ? ' more' : ''}`}>
+          ? <p key={i} className={`line learned ${l.kind}${more ? ' more' : ''}`}>
             {!more && <b>{l.label ?? (l.kind === 'aim' ? TalkStage.aimed(app, l) : 'You know now')}</b>}
             <Told.Said text={l.text} /></p>
-          : <p key={i} ref={i === from ? newest : i === replied ? answer : undefined} className={`line ${l.kind}`}>
+          : <p key={i} ref={i === replied ? answer : undefined} className={`line ${l.kind}`}>
             <Told.Said text={l.text} /></p>;
     };
     return (
-      <div className="lines" aria-live="polite"
-        onScroll={e => e.currentTarget.toggleAttribute('data-above', e.currentTarget.scrollTop > 4)}>
+      <div className="lines" aria-live="polite">
         {lines.map((l, i) => line(l, i))}
         {pending && <p className="line you waiting">{Typography.curl(Words.echo(Words.lastSaid(pending)))}</p>}
         <div ref={end} />

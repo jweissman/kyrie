@@ -76,8 +76,13 @@ Feature: Voices and dialogue
 
   @OR-11373 @P2 @requirement
   Scenario: Who is speaking is told beside the talk, not in it
+    Spec: test/small/talk-settles.test.ts
     Wanted: "we could explore different layouts so that the header/title isn't in the reading area (maybe literally on the
       gutter line/margin we could have a tiny station ID/quick persona card...?)" Two or three are drawn, photographed at
       1280 and 390, and one is chosen | the owner's play, 25 December (asks/2026-12-25-friday-playtest.md; DR-422)
-    Status: open (25 Dec)
+    Status: closed (25 Dec, toast-1225): of three drawn, a small card on the line between the likeness and what is said,
+      over the painting's foot, with their name and what they are in few words; on a phone and an upright screen a line
+      under the likeness, which stays with it. Not chosen: their name written down the margin, which is read with the
+      head on one side and has no room for what they are; and a caption across the painting's foot, far from what is
+      said and over the likeness's hands. Where and when are no longer said in a talk: the aside has them
     When: M22-beta, Game

@@ -33,15 +33,16 @@
   background: radial-gradient(ellipse at 50% 45%, rgba(239, 230, 209, .06), transparent 70%), var(--raised); }
 .sitter-emblem { width: 52%; height: auto; aspect-ratio: 1; fill: none; stroke: var(--accent-line); stroke-width: 1.2;
   stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
-/* Who is spoken with, heading what is said: the frame's one heading scale, what they are as a kicker over it, where
-   and when under it (OR-1088). */
-.speaker { display: flex; align-items: flex-start; gap: var(--s4); margin: 0 0 var(--s5); }
+/* Who is spoken with: a card on the line between their likeness and what is said, over the painting's foot, clear of the
+   face, and a little way into the margin, never into the words (OR-11373). On the page's own ground, so that it is read
+   over any painting; as a row of the company is written, their name and what they are under it. */
+.speaker { position: absolute; z-index: 3; bottom: var(--safe-b); right: calc(100% - max(300px, 44%) - 20px);
+  display: flex; align-items: center; gap: 12px; box-sizing: border-box; max-width: min(300px, 36%);
+  padding: 10px 18px 12px 16px; background: var(--ground); border: 1px solid var(--edge-strong); }
 .speaker .said-of { min-width: 0; }
-.speaker .n { margin: 0; font: var(--type-heading); letter-spacing: .01em; color: var(--ivory); }
-.speaker .r { margin: 0 0 6px; font: var(--type-kicker); letter-spacing: var(--track-kicker); text-transform: uppercase;
-  color: var(--dim); }
-.speaker .when { margin: 8px 0 0; }
-.speaker .seal { display: none; flex: none; width: 52px; height: 52px; padding: 10px; box-sizing: border-box;
+.speaker .n { margin: 0; font: 400 21px/1.25 var(--do); letter-spacing: .01em; color: var(--ivory); text-wrap: balance; }
+.speaker .r { margin: 2px 0 0; font: 400 13.5px/1.4 var(--do); color: var(--dim); text-wrap: pretty; }
+.speaker .seal { display: none; flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box;
   border: 1px solid var(--edge-strong); border-radius: 50%; fill: none; stroke: var(--accent-line); stroke-width: 1.4;
   stroke-linecap: round; stroke-linejoin: round; }
 
@@ -52,9 +53,6 @@
 /* Trading, the lines hold their room from the first: each purchase told above had pushed the counter down, and the
    next touch bought what had moved under it (round 5). */
 .dialogue:has(.trading) .lines { height: 44%; }
-/* What was said goes on above what is in view: its head fades, so a cut line reads as continued, not as the start
-   (Mission 21's scenes: a long answer's first lines scrolled out to keep the aim under it whole). */
-.lines[data-above] { mask-image: linear-gradient(180deg, transparent, #000 48px); }
 /* A line is a block of its own: the place's foot's .aim and .you, flex rows, had laid a new aim's label out as a column
    three words high beside it (round 5). */
 .lines .line { display: block; margin: 0 0 .8em; animation: arrive var(--settle) var(--ease) both; }
@@ -130,18 +128,12 @@
   .sitter { height: auto; min-height: 0; }
   .talk .dialogue { height: auto; max-height: calc(var(--frame-h) * .76); min-height: 0; overflow: hidden; }
   .talk .dialogue .lines { max-height: calc(var(--frame-h) * .4); padding-right: 0; }
-  .sitter .credit { left: var(--safe-l); bottom: 10px; }
+  .sitter .credit { left: auto; right: var(--safe-r); bottom: 10px; }
   /* Unpainted, no band at all: the conversation is the page, its emblem small beside the speaker's name. */
   .talk:has(.sitter.unpainted) { grid-template-rows: minmax(0, 1fr); }
   .talk .sitter.unpainted { display: none; }
-  .talk:has(.sitter.unpainted) .dialogue { max-height: none; padding-top: var(--safe-t); }
   .talk:has(.sitter.unpainted) .speaker .seal { display: block; }
   .dialogue { width: 100%; max-width: 46rem; margin: 0 auto; padding: 20px var(--safe-r) var(--safe-b) var(--safe-l); }
-}
-/* On a phone the emblem stands over the speaker's words, not beside them: the column is too narrow for both. */
-@media (max-width: 600px) {
-  .speaker { flex-direction: column; gap: var(--s3); }
-  .speaker .seal { width: 40px; height: 40px; padding: 8px; }
 }
 /* What else could be said, a touch away under the few things that are salient; trading apart from it. */
 .more-talk { margin: 10px 0 0; }
@@ -201,8 +193,9 @@
    no menu held apart at the foot. What you said is said, in the telling's own type ("You ask Owain how many head came
    down."), not a label in capitals behind a diamond. No little marks: the rows' bars and key squares go, and the aim's
    gold is the colour of the words. The map and the Book recede while it lasts. ---- */
-.talk .dialogue { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.talk .dialogue .lines, .talk .dialogue .lines[data-above] { flex: none; max-height: none; min-height: 0; height: auto;
+.talk .dialogue { display: block; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  scroll-padding: 40px 0 28px; }
+.talk .dialogue .lines { flex: none; max-height: none; min-height: 0; height: auto;
   overflow: visible; mask-image: none; padding: 0; }
 .talk .dialogue .answer, .talk .dialogue .answer > .choosing { flex: none; max-height: none; overflow: visible;
   mask-image: none; }
@@ -235,8 +228,9 @@
      speaker's opening words and the four rows under them stand inside the safe zone before anything is scrolled
      (test/safe-zone-browser: Bask, painted now, had put Something else… 37 px past it at 390), and the page is not
      brought down past the face to show the last row (OR-11013: the wagoner's two paragraphs had put his likeness and
-     his name off the top as the talk began). */
-  .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 420px; }
+     his name off the top as the talk began); and where little is said, taking what that leaves up to a little over half
+     the screen, so that the conversation stands at the foot. */
+  .sitter { flex: 1 1 28vh; height: auto; min-height: 132px; max-height: 56vh; }
   .sitter.unpainted { flex: none; min-height: 0; }
   /* Whoever is painted stands from the very top of the glass, and stays while what is said goes by beneath (OR-8557: on
      a phone the talk's own face had been scrolled away before it was seen; an old master had been a slit across the
@@ -248,6 +242,18 @@
   .sitter[data-goes]:not(.unpainted) { position: relative; }
   .talk:has(.sitter:not(.unpainted))::before { content: ''; flex: none; position: sticky; top: 0; z-index: 1;
     height: var(--page-safe-t, 0px); margin-bottom: calc(-1 * var(--page-safe-t, 0px)); background: var(--ground); }
+  /* The card is a line across the page under the likeness, a little over a row high, and stays with it as what is said
+     goes by beneath; unpainted, it heads the page, the emblem beside the name. */
+  .speaker { position: sticky; top: calc(var(--page-safe-t, 0px) + 96px); right: auto; bottom: auto; flex: none;
+    max-width: none; padding: 7px var(--safe-r) 8px var(--safe-l); border-width: 0 0 1px; border-color: var(--edge); }
+  /* What goes by under it fades there, never a line cut through its letters. */
+  .speaker::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: 16px;
+    pointer-events: none; background: linear-gradient(to bottom, var(--ground), transparent); }
+  .speaker .said-of { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .speaker .n { font-size: 18px; }
+  .speaker .r { margin: 0; }
+  .talk:has(.sitter.unpainted) .speaker { top: 0; }
+  .talk:has(.sitter[data-goes]) .speaker { position: relative; top: auto; }
   .sitter.in-place > img { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(64%, 420px);
     height: calc(100% - var(--page-safe-t, 0px) * .55); }
   /* What goes on below the foot fades there, never a row cut through its letters. */
@@ -256,6 +262,7 @@
   /* The page's own foot is clear of the glass's already. */
   .talk .dialogue { flex: none; max-height: none; overflow: visible;
     padding-bottom: calc(var(--safe-b) - var(--page-safe-b, 0px) + 14px); }
+  .talk .dialogue .answer { padding-bottom: 0; }
 }
 /* The conversation's words on the dark, never on the place's painting showing through beneath them (OR-506: on a phone
    the reply's rows had stood over the street at 2.3:1). */
