@@ -50,7 +50,7 @@ export class AimMeanwhile {
         continuance: { kind: 'gilded', witness: other.choice, need: true,
           said: `${said} There is other work in hand meanwhile.` } };
     }
-    if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.on.has(a.why))) { return undefined; }
+    if (told.continuance?.kind !== 'frontier' || told.acts.some(a => this.goes(a))) { return undefined; }
     const untaken = this.untaken(campaign, screen, cands);
     if (untaken) {
       const here = told.acts.filter(a => !this.back.has(a.why)), back = told.acts.filter(a => this.back.has(a.why));
@@ -82,13 +82,21 @@ export class AimMeanwhile {
       && !c.marks.some(m => !!m.ask || AimContinuity.grave.includes(m.kind)));
     return way && Promotion.ledFor(way, this.why(way)!);
   }
+  // Whether a row led goes on from here to something not yet seen, and could be come back by: feet first down the ore
+  // pass, into what lay in wait at its foot, s4's mage and one hired hand were led first of the four, and died of it.
+  private static goes(a: Promoted): boolean {
+    return this.on.has(a.why) && !a.marks.some(m => m.kind === 'one-way');
+  }
   private static why(c: Candidate): Why | undefined { return c.whys.find(w => this.on.has(w)); }
   private static home(campaign: CampaignView, screen: Screen, cands: Candidate[]):
     { step: Candidate; name: string } | undefined {
     if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }
     const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
-    const { grave } = AimContinuity;
-    const step = town ? AimCare.bed(campaign, screen, cands, { grave, cures: false }).bed : undefined;
+    const { grave } = AimContinuity, inTown = WayPast.townly(campaign);
+    // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
+    const step = town ? AimCare.bed(campaign, screen, cands, { grave, cures: false }).bed
+      ?? cands.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)
+        && inTown(c.choice.replace(/^travel:/, ''))) : undefined;
     return step && { step, name: byId.get(town!)?.name ?? town! };
   }
 }
