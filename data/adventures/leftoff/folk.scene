@@ -143,17 +143,17 @@ HYWEL. Nine at dusk. A stroke for each of the nine families that came up here in
 *He weighs the rope in his hand.*
 HYWEL. I keep on. If I stopped, it would be I who forgot.
 (learn bell_nine)
-> [id hywel_cord_no] [once] [when not knows(party, clerk_pencil) and not hywelTrusts(party)] Ask Hywel for the hill's cord
+> [id hywel_cord_no] [once] [when not knows(party, clerk_pencil)] Ask Hywel for the hill's cord
 HYWEL. The chart-cord? Whom for?
 *You say: the chartwright.*
 HYWEL. The woman who rubbed us out. No.
 (learn cord_known)
-> [id hywel_cord] [once] [when knows(party, clerk_pencil) and not hywelTrusts(party) and not boundsDone(party)] Tell Hywel why Eluned scraped the hill, and ask for the cord
+> [id hywel_cord] [once] [when knows(party, clerk_pencil) and not boundsDone(party)] Tell Hywel why Eluned scraped the hill, and ask for the cord
 *You tell it. He listens like a man picking stones out of a field.*
 HYWEL. A fool who protects what she is a fool to. Aye. I have been one.
 *He reaches up and takes a cord of undyed wool from a peg and puts it in your hands.*
 HYWEL. I would rather be known by forty neighbours than drawn for one clerk. But it is for the hill to be asked, and nobody has asked, in three years. You are asking. Tell her not to draw the sheep.
-(Assert hywelTrusts(party).) (learn cord_known) (+1 lo_cord)
+(learn cord_known) (+1 lo_cord)
 > [id hywel_scarf] [once] [if you hold lo_scarf] Show Hywel the scarf
 *Hywel takes it as he would a lamb that has come back with the flock. He runs a thumb along the stitch.*
 HYWEL. That is Annis. That is my sister's, the little doors. She went down the valley at sixteen to be a lady's maid in the city and never wrote, because she could not spell. Whose is it?
