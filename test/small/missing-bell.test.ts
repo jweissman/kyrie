@@ -18,7 +18,7 @@ class Bell {
     return S.start(S.nature('provider'), undefined, 30, base);
   }
   static readonly found = ['?^Take your leave', 'To the green', '>t__oak_ud', 'Search here', 'Take', '>t__oak_green'];
-  static readonly told = ["To Finnan's house", '^Ask Finnan who took the shrine\'s bell'];
+  static readonly told = ["To Finnan's house", '^Ask Finnan about the shrine\'s bell'];
   static readonly night = ['Wait until dark', 'Wait until first light'];
   static offers(t: Tiny, words: RegExp): boolean { return S.labels(t).some(l => words.test(l)); }
   static note(t: Tiny, words: string) {

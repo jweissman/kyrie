@@ -44,7 +44,7 @@ the bell is sold: keeps(trader, bell)
 {keeper} has none for you: refusesService(keeper, you)
 ---
 SCENE AT THE FIRE with teller
-> [when not you have heard of the tinker and the tinker is blamed] Ask {teller} who took the shrine's bell
+> [when not you have heard of the tinker and the tinker is blamed] Ask {teller} about the shrine's bell
 TELLER. A tinker. He went by with a sack, the night my mother left for the stones. I heard it ring.
 (you have heard of the tinker)
 > [once] [when you know of the pans and the tinker is blamed] Tell {teller} that {trader} buys a tinker's pans
