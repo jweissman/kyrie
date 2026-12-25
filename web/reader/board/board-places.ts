@@ -3,7 +3,7 @@ import {
     DodecahedronGeometry, DoubleSide,
   Group, IcosahedronGeometry, InstancedMesh, type Material, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D,
     PlaneGeometry, type Scene,
-  SphereGeometry, TorusGeometry, Vector3,
+  SphereGeometry, TorusGeometry, type Vector2, Vector3,
 } from 'three';
 import type { BoardGround } from './board-ground';
 import type { BoardLook } from './board-look';
@@ -108,14 +108,12 @@ export class BoardPlaces {
   }
   // A way over the land as it is drawn (at): where you are bound, or to what is chosen. The way shown before is taken
   // away, and its shapes given back (what they are made of is kept for the next).
-  way(which: 'bound' | 'chosen', cells: number[], at: (x: number, z: number) => number, aimed = false): void {
+  way(which: 'bound' | 'chosen', points: Vector2[], at: (x: number, z: number) => number, aimed = false): void {
     this.scene.remove(...this.ways[which]);
     for (const o of this.ways[which]) { o.traverse(x => BoardPlaces.free(x)); }
     this.ways[which] = [];
-    if (cells.length < 2) { return; }
-    const grid = this.ground.grid, end = grid.centres[cells.at(-1)!]!;
-    const curve = new CatmullRomCurve3(cells.map(c => new Vector3(grid.centres[c]!.x, 0, grid.centres[c]!.y)), false,
-      'centripetal');
+    if (points.length < 2) { return; }
+    const end = points.at(-1)!, curve = new CatmullRomCurve3(points.map(p => new Vector3(p.x, 0, p.y)), false, 'centripetal');
     const n = Math.round(curve.getLength() / 0.15), o = new Object3D(),
       dots = new InstancedMesh(new CircleGeometry(0.028, 10), which === 'bound' ? aimed ? this.gold : this.ivory : this.pale, n);
     for (let i = 0; i < n; i++) {

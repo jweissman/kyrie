@@ -17,7 +17,7 @@ export class BoardCamera {
   private static readonly FAR = 12;
   private static readonly AHEAD = 0.5;
   readonly camera: PerspectiveCamera;
-  readonly controls: MapControls;
+  private readonly controls: MapControls;
   private glide?: { from: Vector3; to: Vector3; start: number; near: number; far: number };
   // The country known, as a middle and a reach, past which the view is drawn back.
   private bounds?: { at: Vector2; reach: number };
@@ -45,6 +45,8 @@ export class BoardCamera {
     element.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { this.stop(); } },
       { signal: this.listening.signal });
   }
+  // Told each time it moves by the player's own hand.
+  moved(then: () => void): void { this.controls.addEventListener('change', then); }
   get distance(): number { return this.camera.position.distanceTo(this.controls.target); }
   // Whether the view is still moving (a glide, or the drag's easing out).
   step(now: number): boolean {
