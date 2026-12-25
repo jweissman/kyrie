@@ -22,7 +22,7 @@ class Called {
     return Called.foe(id, { raceId: 'goblin', classId: 'ranger', level: 2, variations: ['caller'] }, 'the goblin chief');
   }
   static wolf(): Fighter {
-    return Called.foe('wolf', { raceId: 'wolf', variations: ['pack_leader', 'pack_voice'] }, 'the lead wolf');
+    return Called.foe('wolf', { raceId: 'wolf' }, 'the lone wolf');
   }
   static fight(company: number, foes: Fighter[], seed: string): Battle {
     const ours = Array.from({ length: company }, (_, i) =>
@@ -56,7 +56,7 @@ describe('a foe that calls for help', () => {
     for (const seed of seeds) {
       const b = Called.play(Called.fight(2, [Called.chief()], seed), 3, Called.waits);
       const [came] = b.state.combatants.filter(f => f.summoner === 'chief');
-      expect([came?.raceId, came?.classId, came?.name]).toEqual(['goblin', 'commoner', 'the lookout']);
+      expect([came?.raceId, came?.classId, came?.name]).toEqual(['goblin', 'thief', 'the lookout']);
       expect(Called.told(b)).toContain('The lookout comes at their call.');
     }
   });

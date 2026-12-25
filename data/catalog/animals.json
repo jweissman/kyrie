@@ -388,6 +388,7 @@
         "armor": "scale"
       },
       "abilities": [
+        "crushing_bite",
         "flee"
       ],
       "traits": ["cold_blooded"],
@@ -606,6 +607,7 @@
         "armor": "hide_armor"
       },
       "abilities": [
+        "crushing_bite",
         "defend",
         "flee"
       ],
@@ -1084,6 +1086,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "call_the_pack",
         "flee"
       ],
       "traits": [],
@@ -1112,6 +1115,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "flee"
       ],
       "traits": [],
@@ -1372,6 +1376,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "flee"
       ],
       "traits": [],
@@ -1907,6 +1912,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "flee"
       ],
       "traits": [],
@@ -1987,6 +1993,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "call_the_pack",
         "howl",
         "flee"
       ],
@@ -2297,6 +2304,7 @@
         "armor": "fur"
       },
       "abilities": [
+        "bearing_leap",
         "hide",
         "flee"
       ],

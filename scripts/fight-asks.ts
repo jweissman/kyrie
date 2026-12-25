@@ -4,7 +4,9 @@ import type { Creature } from '../src/creature';
 import type { Command } from '../src/model';
 import { PlayTool } from '../src/cli/play-tool';
 import { Environment } from '../src/campaign/environment';
+import { Content } from '../src/content';
 import { Expressions } from '../src/rules/expressions';
+import { Summoning } from '../src/summoning';
 import { Tactics } from '../src/tactics';
 import { CombatChoices } from '../src/ui/combat-choices';
 import { FightStudy } from './fight-study';
@@ -24,15 +26,19 @@ import { NoviceMeeting } from './novice-meeting';
 //   counted as a choice;
 // - a blow's, where the plain blow is so much better than any other act;
 // - and idle otherwise: whatever is pressed, it comes out the same.
-//   bun scripts/fight-asks.ts [--seed s0] [--trials 2] [--dice 8] [--callings warrior,mage] [--four]
-//     [--bands captain,chief] [--json]
+// Of a company of several one act weighs little, so whole fights are read too (--whole): each band fought by the plain
+// blow alone and by the game's tactics, and what the difference comes to: fights won, and strength lost.
+//   bun scripts/fight-asks.ts [--seed s0] [--trials 2] [--dice 8] [--callings warrior,mage] [--four] [--whole]
+//     [--at region__s1_ud] [--bands captain,chief] [--json]
 interface End { won: boolean; lost: number }
 export interface Turn {
-  who: string; band: string; said: string; round: number; gathered: boolean; acts: number;
+  who: string; band: string; said: string; round: number; gathered: string; acts: number;
   alive: boolean; better?: string; blow: boolean;
 }
 interface Table { setup: Setup; seed: string; dice: number }
 interface Act { command: Command; said: string }
+interface How { trials: number; dice: number; four: boolean; at: string; bands: string[] }
+interface Whole { who: string; band: string; said: string; plain: End[]; tactics: End[] }
 export class FightAsks {
   static readonly most = 5;
   static readonly worth = 0.1;
@@ -49,15 +55,27 @@ export class FightAsks {
     return { ...c, id: `${c.id}_${calling}`, state: { ...c.state,
       inventory: (c.state.inventory ?? []).map(i => ({ ...i, id: `${i.id}_${calling}` })) } };
   }
-  // How the fights are read: how many of each, how many dice to an act, the callings together or each alone, and the
-  // bands alone whose names have one of these words in them (all, where none is given).
-  static async read(seed: string, callings: string[],
-    how: { trials: number; dice: number; four: boolean; bands: string[] }): Promise<Turn[]> {
+  static async read(seed: string, callings: string[], how: How): Promise<Turn[]> {
+    return (await this.tables(seed, callings, how)).flatMap(({ who, band, said, setup }) =>
+      Array.from({ length: how.trials }, (_, t) => this.fight({ setup, seed: `${setup.seed}:${t}`, dice: how.dice })
+        .map(turn => ({ ...turn, who, band, said }))).flat());
+  }
+  static async whole(seed: string, callings: string[], how: How): Promise<Whole[]> {
+    return (await this.tables(seed, callings, how)).map(({ who, band, said, setup }) => {
+      const [plain, tactics] = [true, false].map(careless => Array.from({ length: how.trials }, (_, t) =>
+        this.end(NoviceFights.battle(setup, `${setup.seed}:whole:${t}`), setup, careless)));
+      return { who, band, said, plain: plain!, tactics: tactics! };
+    });
+  }
+  // The bands and who meets them: the callings together or each alone, and of the bands those whose names have one of
+  // the words asked for in them (all, where none is).
+  private static async tables(seed: string, callings: string[], how: How):
+    Promise<{ who: string; band: string; said: string; setup: Setup }[]> {
     const each = await Promise.all(callings.map(c => this.company(seed, c)));
     const companies = how.four ? [{ who: 'four', company: each.flatMap(e => e.company) }]
       : each.map((e, i) => ({ who: callings[i]!, company: e.company }));
     const campaign = each[0]!.campaign;
-    const bands = FightStudy.bands(campaign, 'region__s1_ud')
+    const bands = FightStudy.bands(campaign, how.at)
       .filter(b => !how.bands.length || how.bands.some(word => b.name.includes(word)));
     return companies.flatMap(({ who, company }) => bands.flatMap(band => {
       const foes = band.members.flatMap(id => campaign.readout.creatures.filter(c => c.id === id));
@@ -66,9 +84,7 @@ export class FightAsks {
       const setup: Setup = { seed: `asks:${band.id}`, catalog: campaign.catalog, company, foes, lead: company[0]!.id,
         prisoners: false, place: Environment.encounter(campaign.world, campaign.world.one('at', 'party')!,
           company.map(c => c.id), band.id), ...reading.moment ? { moment: reading.moment } : {} };
-      const said = NoviceFights.said(setup);
-      return Array.from({ length: how.trials }, (_, t) => this.fight({ setup, seed: `${setup.seed}:${t}`, dice: how.dice })
-        .map(turn => ({ ...turn, who, band: band.name, said }))).flat();
+      return [{ who, band: band.name, said: NoviceFights.said(setup), setup }];
     }));
   }
   // One fight played by the tactics, each turn of the company's tried as it is asked.
@@ -83,7 +99,7 @@ export class FightAsks {
   }
   private static turn(battle: Battle, table: Table, line: Command[]): Omit<Turn, 'who' | 'band' | 'said'> {
     const acts = this.offered(battle), at = { round: battle.events.filter(e => e.type === 'initiative').length,
-      acts: acts.length, gathered: battle.view.combatants.some(f => f.windup && f.team !== 'fighters') };
+      acts: acts.length, gathered: this.gathered(battle) };
     if (acts[0]?.said !== 'blow' || acts.length < 2) { return { ...at, alive: false, blow: false }; }
     const [blow, ...others] = acts.map(act => ({ said: act.said,
       ends: Array.from({ length: table.dice }, (_, d) => this.on(table, line, act.command, d)) }));
@@ -93,6 +109,13 @@ export class FightAsks {
     return { ...at, blow: gain <= -this.worth && first <= -this.worth,
       alive: others.some(o => o.ends.filter((e, d) => this.apart(e, blow!.ends[d]!)).length * 2 > table.dice),
       ...gain >= this.worth && first >= this.worth ? { better: best.said } : {} };
+  }
+  // What a foe has gathered as the turn is asked: a blow, a call, either behind another of its band; or nothing.
+  private static gathered(battle: Battle): string {
+    const foe = battle.view.combatants.find(f => f.windup && f.hp > 0 && f.team !== 'fighters');
+    const ability = foe && Content.ability(foe.windup!.ability);
+    return !ability ? 'nothing' : `a ${Summoning.calls(ability) ? 'call' : 'blow'}`
+      + (foe.statuses.some(s => s.id === 'guarded') ? ', guarded' : '');
   }
   // The acts the hand offers: the plain blow first; the same blow at each other foe that is not just like it; then a
   // guard, and the rest each at whom the tactics would aim it, the likeliest first. Running and words never (they end a
@@ -119,13 +142,21 @@ export class FightAsks {
   }
   // The fight from the same moment, on other dice from there, the act done and the rest left to the tactics.
   private static on(table: Table, line: Command[], act: Command, dice: number): End {
-    const battle = NoviceFights.battle(table.setup, table.seed), ours = new Set(table.setup.company.map(c => c.id));
+    const battle = NoviceFights.battle(table.setup, table.seed);
     for (const c of line) { battle.step(c); }
     Reflect.set(battle, 'expressions', new Expressions(`${table.seed}:${line.length}:${dice}`));
     battle.step(act);
-    while (!battle.state.outcome) { battle.step(battle.chosen()); }
+    return this.end(battle, table.setup);
+  }
+  // The rest of a fight, the company's turns by the tactics or, careless, by the plain blow at whoever is nearest
+  // falling.
+  private static end(battle: Battle, setup: Setup, careless = false): End {
+    while (!battle.state.outcome) {
+      const plain = careless && battle.playerControls(battle.view.actor) ? this.offered(battle)[0] : undefined;
+      battle.step(plain?.said === 'blow' ? plain.command : battle.chosen());
+    }
     const end = battle.events.findLast(e => e.type === 'end'), outcome = battle.state.outcome;
-    const whole = table.setup.company.reduce((n, c) => n + c.state.hp, 0);
+    const whole = setup.company.reduce((n, c) => n + c.state.hp, 0), ours = new Set(setup.company.map(c => c.id));
     const left = battle.view.combatants.reduce((n, f) => n + (ours.has(f.id) ? f.hp : 0), 0);
     return { lost: 1 - left / whole, won: outcome === 'fighters'
       || (outcome === 'escaped' && end?.type === 'end' && end.fled?.team !== 'fighters') };
@@ -147,12 +178,23 @@ export class FightAsks {
       idle: this.share(turns.filter(t => !t.alive && !t.better && !t.blow), turns),
       better: [...better].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => `${k} ${n}`).join(', ') };
   }
+  private static worked({ who, band, said, plain, tactics }: Whole): string {
+    return `${who} ${said} ${band.split(',')[0]!}: plain ${this.came(plain)}; tactics ${this.came(tactics)}`;
+  }
+  private static came(all: End[]): string {
+    const won = all.filter(e => e.won).length, lost = all.reduce((n, e) => n + e.lost, 0);
+    return `won ${Math.round(100 * won / all.length)}% lost ${Math.round(100 * lost / all.length)}%`;
+  }
   static async main(args: string[]): Promise<void> {
     const option = FightStudy.option.bind(FightStudy, args), four = args.includes('--four');
     const callings = option('callings', Object.keys(FightStudy.callings).join(',')).split(',');
-    const turns = await this.read(option('seed', 's0'), callings,
-      { trials: Number(option('trials', '2')), dice: Number(option('dice', '8')), four,
-        bands: option('bands', '').split(',').filter(Boolean) });
+    const how: How = { trials: Number(option('trials', '2')), dice: Number(option('dice', '8')), four,
+      at: option('at', 'region__s1_ud'), bands: option('bands', '').split(',').filter(Boolean) };
+    if (args.includes('--whole')) {
+      for (const w of await this.whole(option('seed', 's0'), callings, how)) { console.log(this.worked(w)); }
+      return;
+    }
+    const turns = await this.read(option('seed', 's0'), callings, how);
     if (args.includes('--json')) { console.log(JSON.stringify(turns)); return; }
     console.log('all', JSON.stringify(this.summary(turns)));
     for (const cut of ['who', 'said', 'gathered'] as const) {

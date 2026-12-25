@@ -1,3 +1,4 @@
+import { ItemCatalog } from './item-catalog';
 import { Bestiary } from './ports/bestiary';
 import { RuleConstants } from './ports/rule-constants';
 import type { ArenaAbility, Effect } from 'kyr-lang';
@@ -11,7 +12,9 @@ type Summon = Extract<Effect, { kind: 'summon' }>;
 // They are the fight's alone: none outlasts it.
 export class Summoning {
   // What a call for one of the caller's own names (Kyr's own; no kind of creature): another of its kind, or of its
-  // people one with no calling.
+  // people a first-level thief, as the robbers and the goblins a chief leads are (one with no calling, of a people who
+  // are no thieves). Against the robbers' captain one with no calling, of three hit points, was not worth the two turns
+  // the call took, and one of his own calling was too much for a pair (scripts/fight-asks.ts, 25 December).
   static readonly kin = 'kin';
   // A foe's call, gathered as a heavy blow is (HeavyBlow; OR-11142), and answered as the next round opens.
   static calls(ability: Pick<ArenaAbility, 'windup' | 'effects'>): boolean {
@@ -60,7 +63,8 @@ export class Summoning {
     { context, level }: { context: EffectContext; level: number | undefined }): Fighter {
     const kind = species === Summoning.kin ? owner.raceId : species, foe = owner.team !== 'fighters';
     if (!Bestiary.isSpecies(kind)) {
-      return { ...context.content.character('commoner', id, owner.team, kind as Fighter['raceId']), name: 'the lookout' };
+      const calling = ItemCatalog.canon.ancestry(kind)?.classes.includes('thief') ? 'thief' : 'commoner';
+      return { ...context.content.character(calling, id, owner.team, kind as Fighter['raceId']), name: 'the lookout' };
     }
     const made = context.content.creature(kind, id, owner.team, level);
     return foe ? { ...made, name: `the ${Bestiary.creature(kind).name.toLowerCase()}` } : made;
@@ -71,7 +75,8 @@ export class Summoning {
   static pool(effect: Summon, owner: Fighter): string[] {
     const called = effect.byAncestry?.[owner.raceId] ?? effect.from ?? [effect.creature];
     const here = Summoning.habitat(owner.environment);
-    if (!here || called.includes(Summoning.kin)) { return called; }
+    // One creature named by itself is that creature, wherever the fight is.
+    if (!here || (!effect.from && !effect.byAncestry)) { return called; }
     const animals = called.every(id => Bestiary.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
     const wild = animals ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
       && Bestiary.temperament(id) !== 'tame' && !Bestiary.creature(id).variantOf) : [];
