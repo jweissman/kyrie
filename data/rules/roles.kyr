@@ -190,34 +190,22 @@ Module world_roles "What people are at heart" {
     Result "It is forty trips to the well. After the thirtieth, {townkeeper} holds the door for you.".
   }
   // What one calling notices under a town's roofs and no other does (OR-11385): a table, a thing wrong in whichever house
-  // it is, told once to a company with one of that calling in it, at the first such house it comes to. Whoever keeps the
-  // house, shown it, thinks the better of the company by as much as it takes to be warm to it, and gives what the house
-  // has to give: a night, better prices, bread.
-  Kind callingeye. Relation eyeOf(callingkind, callingeye, commontalk). Relation eyeSees(callingeye, fact).
+  // it is, offered to a company with one of that calling in it at the first such house it comes to. The offer is the
+  // notice: a rule that spoke of it as the company came in took the place of what the keeper had to say, and broke off a
+  // wait. Whoever keeps the house, shown it, thinks the better of the company by as much as it takes to be warm to it,
+  // and gives what the house has to give: a night, better prices, bread.
+  Kind callingeye. Relation eyeOf(callingkind, callingeye, commontalk).
   Relation eyeOpen(callingeye, group). Relation eyeUsed(callingeye, group).
-  Entity eye_bar: callingeye "Show the rotten door-bar to".
-    Entity eye_bar_seen: fact "The bar of this door sits in rotten wood. One good shoulder would have it in.".
-    Initially Assert eyeOf(calling_warrior, eye_bar, inn_talk). Initially Assert eyeSees(eye_bar, eye_bar_seen).
-  Entity eye_lock: callingeye "Show the scratched lock to".
-    Entity eye_lock_seen: fact "There are new scratches round the lock of the cash-box, thin ones, from a hairpin.".
-    Initially Assert eyeOf(calling_thief, eye_lock, inn_talk). Initially Assert eyeSees(eye_lock, eye_lock_seen).
-  Entity eye_jar: callingeye "Say what is in the jar to".
-    Entity eye_jar_seen: fact "One of the jars on the shelf is marked for salts. It is not salts.".
-    Initially Assert eyeOf(calling_mage, eye_jar, shop_talk). Initially Assert eyeSees(eye_jar, eye_jar_seen).
-  Entity eye_hides: callingeye "Point out the bad hides to".
-    Entity eye_hides_seen: fact "The hides in the corner were salted too late. They will be walking by Friday.".
-    Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
-    Initially Assert eyeSees(eye_hides, eye_hides_seen).
-  Entity eye_lamp: callingeye "Trim the smoking lamp with".
-    Entity eye_lamp_seen: fact "The shrine lamp smokes. Somebody has filled it with cooking oil.".
-    Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk). Initially Assert eyeSees(eye_lamp, eye_lamp_seen).
-  Entity eye_hip: callingeye "Set right the hip of".
-    Entity eye_hip_seen: fact "{?g} stands with one hip high, as people do who no longer notice the pain.".
-    Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk). Initially Assert eyeSees(eye_hip, eye_hip_seen).
+  Entity eye_bar: callingeye "Show the rotten door-bar to". Initially Assert eyeOf(calling_warrior, eye_bar, inn_talk).
+  Entity eye_lock: callingeye "Show the scratched lock to". Initially Assert eyeOf(calling_thief, eye_lock, inn_talk).
+  Entity eye_jar: callingeye "Say what is in the jar to". Initially Assert eyeOf(calling_mage, eye_jar, shop_talk).
+  Entity eye_hides: callingeye "Point out the bad hides to". Initially Assert eyeOf(calling_ranger, eye_hides, shop_talk).
+  Entity eye_lamp: callingeye "Trim the smoking lamp with". Initially Assert eyeOf(calling_cleric, eye_lamp, shrine_talk).
+  Entity eye_hip: callingeye "Set right the hip of". Initially Assert eyeOf(calling_monk, eye_hip, shrine_talk).
   Query keepsHouseBy(c: group) means at(c, ?p) and at(?g, ?p) and hearsTalk(?g, ?t, ?talk).
   Rule eye_opens when company(?c) and keepsHouseBy(?c) and at(?c, ?p) and at(?g, ?p) and hearsTalk(?g, ?t, ?talk)
-    and alert(?g) and not hostile(?g, ?c) and eyeOf(?k, ?e, ?talk) and eyeSees(?e, ?w) and memberOf(?m, ?c) and awake(?m)
-    and hasCalling(?m, ?k) and not eyeUsed(?e, ?c) says "{?w}" {
+    and alert(?g) and not hostile(?g, ?c) and eyeOf(?k, ?e, ?talk) and memberOf(?m, ?c) and awake(?m)
+    and hasCalling(?m, ?k) and not eyeUsed(?e, ?c) {
     Assert eyeUsed(?e, ?c). Assert eyeOpen(?e, ?g).
   }
   Action show_wrong(actor: group, owneye: callingeye, townkeeper: group, site: place) "{owneye} {townkeeper}" {
@@ -231,11 +219,11 @@ Module world_roles "What people are at heart" {
       If hearsTalk(townkeeper, ?t, shop_talk), Assert haggledWith(townkeeper, actor).
       If hearsTalk(townkeeper, ?t, shop_talk), Assert haggledDown(townkeeper).
       If hearsTalk(townkeeper, ?t, shrine_talk), Increase quantity(actor, rations) by 2. }
-    Result "{townkeeper} puts a thumb into the wood up to the joint, and says a word. Tonight's bed is paid for." when not distinct(owneye, eye_bar).
-    Result "{townkeeper} looks at the scratches, and at you, and decides. Tonight's bed is paid for." when not distinct(owneye, eye_lock).
-    Result "{townkeeper} carries the jar out at arm's length, and comes back with kinder prices." when not distinct(owneye, eye_jar).
-    Result "{townkeeper} smells the hides, and wishes otherwise. The prices are kinder after that." when not distinct(owneye, eye_hides).
-    Result "The flame stands up clear. {townkeeper} had thought it was the god, and gives you two days' bread." when not distinct(owneye, eye_lamp).
+    Result "One good shoulder would have it in. {townkeeper} puts a thumb into the wood up to the joint, and says a word. Tonight's bed is paid for." when not distinct(owneye, eye_bar).
+    Result "They are thin ones, from a hairpin. {townkeeper} looks at them, and at you, and decides. Tonight's bed is paid for." when not distinct(owneye, eye_lock).
+    Result "It is marked for salts, and it is not salts. {townkeeper} carries the jar out at arm's length, and comes back with kinder prices." when not distinct(owneye, eye_jar).
+    Result "They were salted too late, and will be walking by Friday. {townkeeper} smells them, and wishes otherwise. The prices are kinder after that." when not distinct(owneye, eye_hides).
+    Result "Somebody had filled it with cooking oil. The flame stands up clear. {townkeeper} had thought it was the god, and gives you two days' bread." when not distinct(owneye, eye_lamp).
     Result "It goes back with a crack like a dry branch. {townkeeper} walks to the door and back, twice, and gives you two days' bread." when not distinct(owneye, eye_hip).
   }
   Goal false.

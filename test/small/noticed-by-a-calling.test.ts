@@ -7,8 +7,10 @@ import { Tiny } from '../support/tiny';
 const den = `
   Place hall "the hall" is room at 0, 0.
   Place den "the den" is room at 1, 0.
+  Place stair "the stair" is room at 0, 1.
+  Passage foot "the foot of the stair" is doorway between stair and hall taking 1 minute.
   Passage arch "the arch" is doorway between hall and den taking 1 minute.
-  Company party "You" of 1 at hall.
+  Company party "You" of 1 at stair.
   Person gang "the wolves" at den { Role "wolves". Species wolf. Numbers 2. Temperament territorial. }
   Initially Assert bandSort(gang, sort_beast). Goal false.`;
 const houses = `
@@ -33,16 +35,24 @@ class Noticed {
   static holds(t: Tiny, name: string, ...of: string[]) { return t.world.test(ModuleWriter.call(name, ...of)); }
 }
 describe('what a calling notices', () => {
-  it('is said of the band next door, once a day, to that calling alone, and makes its way past the easier', async () => {
+  it('is said of the band next door on coming in, once a day, to that calling alone, and makes its way past the easier', async () => {
     const ranger = await Noticed.start(den, 'ranger'), warrior = await Noticed.start(den, 'warrior'), mage = await Noticed.start(den, 'mage');
-    for (const t of [ranger, warrior, mage]) { await t.perform('wait'); }
+    for (const t of [ranger, warrior, mage]) { await Noticed.go(t, 'hall'); }
     expect(Noticed.told(ranger)).toContain('There are droppings by the way to the den, full of fur.');
     expect(Noticed.told(warrior)).toContain('The floor of the den is clawed');
     expect([Noticed.holds(mage, 'artRead', 't__gang', 'party'), /droppings|clawed/.test(Noticed.told(mage))]).toEqual([false, false]);
     await Noticed.go(ranger, 'den');
     expect(Noticed.act(ranger, 'try_art(')!.id).toContain('dc_easy');
-    await ranger.perform('wait');
-    expect(Noticed.told(ranger)).not.toContain('droppings');
+    for (const to of ['hall', 'stair', 'hall']) {
+      await Noticed.go(ranger, to);
+      expect([to, Noticed.told(ranger).includes('droppings')]).toEqual([to, false]);
+    }
+  });
+  // Said in the midst of an act, it was told in place of what a search had found, and broke off a wait.
+  it('is never said of a band that comes next door while the company stands there', async () => {
+    const t = await Noticed.start(den.replace('at den {', 'at stair {').replace('at stair.', 'at hall.'), 'ranger');
+    await t.perform('wait');
+    expect([Noticed.holds(t, 'artRead', 't__gang', 'party'), Noticed.told(t).includes('droppings')]).toEqual([false, false]);
   });
   it('is one thing wrong in one kind of house, shown to its keeper for what that house gives', async () => {
     const said: Record<string, string> = {};

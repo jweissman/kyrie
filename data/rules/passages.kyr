@@ -125,6 +125,10 @@ Module world_passages "Passages, obstacles and the condition of things" {
   Query passable(w: passage, a: group) means visibleTo(w, a) and not barredFor(w, a) and not watchedAgainst(w, a)
     and not hazardous(w) and not unopened(w)
     and equippedFor(a, w).
+  // A company in the watch it comes into a place, by a way it took. What is said of a company's coming in is said then,
+  // and never in the midst of what it does there: a rule that speaks stops a wait, and is told before what a search found.
+  Query comesIn(c: group) means company(c) and arrivedAt(c) == watch(clock) and at(c, ?p) and stoodAt(c, ?p)
+    and tookWay(c, ?w) and connects(?w, ?o, ?p).
   Goal false.
 
   Action go(actor: group, way: passage, origin: place, destination: place) "Take {way} to {destination}" {

@@ -458,8 +458,8 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     and not (memberOf(?m, c) and awake(?m) and levelOf(?m) + 3 >= levelOf(?f)).
   Query hasArt(c: group, a: bandart, g: group) means bandSort(g, ?s) and artOf(?k, a, ?s) and memberOf(?m, c)
     and awake(?m) and hasCalling(?m, ?k) and not farBeyond(g, c).
-  // What the calling notices from next door, by a way that can be seen through, and nobody else does (OR-11385): once a
-  // day, of one band, and its way with that band is the easier for it (artRead).
+  // What the calling notices from next door as it comes in, by a way that can be seen through, and nobody else does
+  // (OR-11385): once a day, of one band, and its way with that band is the easier for it (artRead).
   Relation artTell(bandart, bandsort, fact). Relation artRead(group, group). Measure artLooks(group).
   Entity art_office_seen: fact "Nobody tied the hands of the dead in {?p}, or shut their eyes. They were never finished.".
     Initially Assert artTell(art_office, sort_dead, art_office_seen).
@@ -478,7 +478,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity art_gentle_seen: fact "There are droppings by the way to {?p}, full of fur. Whatever is in there has eaten today.".
     Initially Assert artTell(art_gentle, sort_beast, art_gentle_seen).
   Query bandNextDoor() means company(?c) and at(?c, ?q) and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s).
-  Rule art_noticed when bandNextDoor() and company(?c) and watch(clock) >= artLooks(?c) and at(?c, ?q)
+  Rule art_noticed when bandNextDoor() and comesIn(?c) and watch(clock) >= artLooks(?c) and at(?c, ?q)
     and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s) and able(?g) and visibleTo(?w, ?c) and artTell(?a, ?s, ?f)
     and hasArt(?c, ?a, ?g) and not tolerates(?g, ?c) and not spokenTo(?g, ?c) and not artRead(?g, ?c) says "{?f}" {
     Assert artRead(?g, ?c). Set artLooks(?c) to watch(clock) + 144.

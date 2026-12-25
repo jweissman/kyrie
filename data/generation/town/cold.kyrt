@@ -28,6 +28,6 @@
 >> for: genteel(party)
   Entity {k}_cold: fact "{{k}} keeps a drawer of notes, every one signed by somebody dressed like you.".
 --- sours
-  Rule {k}_sours when at(party, {room}) and at({k}, {room}) and alert({k}) and not turnedAway(party) and not acquainted({k}, party) and memberOf(?m, party) and awake(?m) and not companion(?m) and ({!for}) once says "'Not you,' says {{k}}, and goes on wiping down the counter." said by {k} teaches {k}_cold {
+  Rule {k}_sours when comesIn(party) and at(party, {room}) and at({k}, {room}) and alert({k}) and not turnedAway(party) and not acquainted({k}, party) and memberOf(?m, party) and awake(?m) and not companion(?m) and ({!for}) once says "'Not you,' says {{k}}, and goes on wiping down the counter." said by {k} teaches {k}_cold {
     Assert refusesService({k}, party). Assert soured({k}, party). Assert turnedAway(party).
   }
