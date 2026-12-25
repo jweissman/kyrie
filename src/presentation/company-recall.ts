@@ -1,6 +1,6 @@
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { VisitedPlaces } from './visited-places';
-import { EntityIndex, ModuleWriter, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
+import { EntityIndex, Spatial, type Entity, type Module, type WorldDelta, Delta } from 'kyr-lang';
 import { CompanySenses } from './company-senses';
 import { Knowing } from './knowing';
 import { Presence } from './presence';
