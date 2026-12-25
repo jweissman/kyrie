@@ -23,7 +23,8 @@ describe('every catalog ability as an effect sentence', () => {
     // 539 with two of the SRD's feats that are acts: Power Attack and Combat Expertise (OR-7738); 542 with
     // the three calls: Call for Help, Call the Pack, Call the Wolves (OR-11142).
     // 543 with the distinct arcane Summon Elemental.
-    expect(census.total).toBe(543);
+    // 545 with First Light and Winter Toll.
+    expect(census.total).toBe(545);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

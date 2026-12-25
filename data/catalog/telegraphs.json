@@ -72,6 +72,8 @@
     "held": "{Who} spread out round {whom}, to come at once."
   },
   "abilities": {
+    "winter_toll": "{Who} shakes a bell at {whom}. Frost crawls across the metal.",
+    "first_light": "{Who} catches a fleck of sun on a coin and turns it towards {whom}.",
     "maul": "{Who} rises over {whom}, to maul.",
     "grave_embrace": "{Who} drifts toward {whom} with its arms out.",
     "closing_coils": "{Who} reaches round {whom} on every side.",
@@ -155,6 +157,8 @@
     }
   },
   "kinds": {
+    "pay_guard": { "slam": "{Who} sets both feet together and raises a linen fist over {whom}." },
+    "toll_widow": { "claws": "{Who} reaches out to rake {whom} with nails black as iron." },
     "wolf": { "bite": "{Who} slinks round {whom}, low and quiet, looking for an opening." },
     "hound": { "bite": "{Who} goes for {whom}, snarling." },
     "dog": { "bite": "{Who} goes for {whom}, snarling." },

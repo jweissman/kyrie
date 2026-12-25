@@ -1,5 +1,7 @@
 # The Mint of the Dead
 
+[The pay road](great-works/mint-road.md) covers the live campaign, the new levels and the siege.
+
 The necromancer's [Great Work](great-works/README.md). This key covers the opening circuit. Run
 `bun scripts/census/great-works.ts necromancy desert` for all thirty-seven rooms, including the test die.
 

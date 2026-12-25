@@ -11,10 +11,10 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
 
   @OR-11490 @P2 @direction
   Scenario: A place worse than the deeps warns a company away
-    Wanted: Far from the first town, a necromancer's stronghold makes itself felt on the road. Advise four to six
+    Wanted: On a road out of the first town, a necromancer's stronghold makes itself felt on the road. Advise four to six
       adventurers of tenth level or higher before either entrance. An unready company can turn aside safely,
       watch the dead and learn a rule worth coming back to exploit. Entry stays open to the reckless.
-    How: Try the Mint of the Dead in a desert fortress first. A frost tomb and tower should each change the
+    How: The first town has the Mint now. A frost tomb and tower should each change the
       exploit and the way out. Keep the first deep intact. The owner's ask is in asks/2026-12-25-ultradungeon.md.
     Status: open (25 Dec)
     When: M22-gamma, World
@@ -57,7 +57,41 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
       the keeper and get home with a clean prize. Find the changed site on a second expedition. Thirty or more
       different room challenges, heavy combat, traps and caches, a minority dangerous. Prove it for each school
       and domain, starting with the desert Mint and a second maker on the same plan.
-    How: doc/design/great-works/README.md. The keys exist for tabletop trials. The campaign still needs the
-      country placement and the rules, including the first circuit in OR-11490 to OR-11492.
+    How: doc/design/great-works/README.md. The desert Mint has a road in the reference town. The
+      other makers still need campaign placement, their own laws and their own country variations.
+    Status: open (25 Dec)
+    When: M22-gamma, World
+
+  Scenario: The first town offers the Mint and a way to thin the guard before fighting
+    Spec: test/small/mint.test.ts
+    In: the Mint of the Dead
+    Test: warns a novice before the alarm and lets the company draw two pairs out on successive bells
+    Sources: DR-423, asks/2026-12-25-mint-integration.md
+
+  Scenario: The Mint takes a town and sends the second company round it
+    Spec: test/small/mint.test.ts
+    In: the Mint of the Dead
+    Test: marches by the milestone and outflanks a town already taken
+    Sources: DR-423, asks/2026-12-25-mint-integration.md
+
+  Scenario: A forged order exposes the seal but troops on the road keep marching
+    Spec: test/small/mint.test.ts
+    In: the Mint of the Dead
+    Test: diverts the vanguard at the beacons and leaves it in the field after the seal breaks
+    Sources: DR-423, asks/2026-12-25-mint-integration.md
+
+  Scenario: Two levels lie behind the die
+    Spec: test/small/mint.test.ts
+    In: the Mint of the Dead
+    Test: opens the nursery and then the vault by breaking the die and freeing the boy
+    Sources: DR-423, asks/2026-12-25-mint-integration.md
+
+  @OR-11494 @P2 @direction
+  Scenario: A Great Work grows while the commander can still feed it
+    Wanted: An expedition returns to its own map, emptied caches and opened doors. A shipment from a raided
+      town has paid for another department and a new road into the cleared works. Stop the shipments or kill
+      the commander to keep the town free. No last department while the town keeps paying.
+    How: Try the Perpetual Company, the Borough of Last Appeal and the Fleet in the Orchard on paper first.
+      See doc/design/great-works/enduring-works.md and asks/2026-12-25-mint-integration.md.
     Status: open (25 Dec)
     When: M22-gamma, World

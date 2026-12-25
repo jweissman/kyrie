@@ -14,6 +14,106 @@
     "celestial": "defensive"
   },
   "species": {
+    "pay_guard": {
+      "name": "Pay guard",
+      "tongues": [
+        "common"
+      ],
+      "type": "undead",
+      "kind": "monster",
+      "description": "Each took a gold piece under the tongue for a second term of service. They march long after their wounds close.",
+      "looks": "A dead soldier wound in linen up to the eyes, a disk of gold sewn over each lid.",
+      "portrait": "monsters/mummy",
+      "statistics": {
+        "attributes": {
+          "strength": 12,
+          "dexterity": 8,
+          "constitution": 12,
+          "intelligence": 10,
+          "wisdom": 12,
+          "charisma": 5
+        },
+        "weapon": "slam",
+        "armor": "cloth",
+        "primary": "strength",
+        "actions": 2,
+        "growth": {
+          "hitPoints": {
+            "base": 10,
+            "perLevel": 3
+          }
+        }
+      },
+      "abilities": [
+        "falling_blow",
+        "paralyzing_touch"
+      ],
+      "traits": [
+        "undead",
+        "regeneration"
+      ],
+      "habitats": [
+        "desert"
+      ],
+      "worth": {
+        "base": 300,
+        "perLevel": 50
+      },
+      "source": {
+        "kyr": true,
+        "notes": "A soldier of the Mint of the Dead."
+      }
+    },
+    "toll_widow": {
+      "name": "Toll widow",
+      "tongues": [
+        "common"
+      ],
+      "type": "undead",
+      "kind": "monster",
+      "description": "She rings the joints stiff before she comes near enough to drink.",
+      "looks": "A dead woman in a gown of widow’s weeds with tiny bells sewn into the hem.",
+      "portrait": "monsters/lich",
+      "statistics": {
+        "attributes": {
+          "strength": 8,
+          "dexterity": 8,
+          "constitution": 16,
+          "intelligence": 16,
+          "wisdom": 12,
+          "charisma": 5
+        },
+        "weapon": "claws",
+        "armor": "cloth",
+        "primary": "strength",
+        "actions": 1,
+        "growth": {
+          "hitPoints": {
+            "base": 10,
+            "perLevel": 3
+          }
+        }
+      },
+      "abilities": [
+        "winter_toll",
+        "life_drain"
+      ],
+      "traits": [
+        "undead",
+        "formidable"
+      ],
+      "habitats": [
+        "desert"
+      ],
+      "worth": {
+        "base": 300,
+        "perLevel": 50
+      },
+      "source": {
+        "kyr": true,
+        "notes": "A soldier of the Mint of the Dead."
+      }
+    },
     "angel": {
       "name": "Angel",
       "tongues": ["common"],

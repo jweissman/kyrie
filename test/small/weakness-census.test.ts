@@ -17,8 +17,11 @@ describe('the kinds of harm, each with a kind the worse for it', () => {
     const kinds = WeaknessCensus.kinds(), by = new Map(kinds.map(k => [k.id, k]));
     // A habitat's; a first dungeon's table (the barrow's mourners); a table's alone (the singing halls' tuners).
     expect([by.has('wolf'), by.get('banshee')?.first, by.get('automaton')?.first]).toEqual([true, true, true]);
+    // The balor now keeps the royal funeral in the Mint, beyond the first dungeon.
+    expect(by.get('balor')?.first).toBe(false);
+    expect(WeaknessCensus.named().get('balor')?.has('generation/deep/mint.json')).toBe(true);
     // An old name is the kind it means, once; a kind nothing places is not read.
-    expect([by.has('great_rat'), by.has('rat/dire'), by.has('balor')]).toEqual([false, true, false]);
+    expect([by.has('great_rat'), by.has('rat/dire'), by.has('marilith')]).toEqual([false, true, false]);
   });
   it('reads what each is the worse for as the fight does, electric as lightning', () => {
     expect(ids('radiant')).toEqual(expect.arrayContaining(['banshee', 'mummy', 'zombie']));
