@@ -124,7 +124,7 @@ describe('the oubliette\'s yard, run from', () => {
     expect(s.moment).toBe('fight');
     s = await fought(r, s, true);
     expect([at(), word()]).toEqual([floor, false]);
-    expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. \w[\w ]* (is|are) down\./);
+    expect(s.scene.lines.join(' ')).toMatch(/You are clear of the fight\. You\b[^.]* down\b/);
     // Then as the run stood after its rout (made so, not fought for: its dice are the page's): Gytha at 4 of 12,
     // Aled down, and Morrow whole (on the SRD's blows, OR-11018, this bout leaves him a hit point, no match for them).
     // Aled tended, the gold never leads up into a Morrow the company reckons it could lose to (grave, or worse: "A

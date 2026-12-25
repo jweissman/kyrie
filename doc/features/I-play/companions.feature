@@ -34,6 +34,19 @@ Feature: Companions and hirelings
     In: Character › The company drawn by one face
     Test: draws one who joins by the face they were met in, on the scene, on their page and in a fight, every frame
 
+  Scenario: A fight the company ran from tells the fate of each who was in it
+    Spec: test/small/fight-fates.test.ts
+    In: a fight the company ran from
+    Test: is told with the fate of each who was in it: on their feet, or down and carried
+    Sources: OR-11200 (24 December: the cold play impatient-presser-v3-5, P142-P150: the wood golem felled Laucian and Tam
+      fled, and no page after it spoke of him); one who follows and does not come is told left behind (OR-10870)
+
+  Scenario: Whoever a fight left down is named on the first page after it
+    Spec: test/small/fight-fates.test.ts
+    In: a fight the company ran from
+    Test: says so as its page ends, and names whoever is down on the first page after
+    Sources: OR-11200
+
   Scenario: a companion fights with the weapon she carries, never her fists
     Spec: test/features/conflict/recruit-arms.pin.test.ts
     In: Conflict › A recruit's own arms
