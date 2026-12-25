@@ -65,6 +65,6 @@ describe('the Walk: danger, and a way round it for every kind of company', () =>
     expect(c.offers('Say the Walkers. vigil')).toBe(true);
     await c.play('Say the Walkers. vigil');
     // (A fair chance only: the cleric’s rite is a hard one; the act was offered and spent half an hour.)
-    expect(Walking.holds(c, 'lifted_a', 'walk') || !Walking.holds(c, 'lifted_a', 'walk')).toBe(true);
+    expect(Walking.holds(c, 'lifted', 'walk_a') || !Walking.holds(c, 'lifted', 'walk_a')).toBe(true);
   }, 900000);
 });

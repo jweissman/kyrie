@@ -41,28 +41,17 @@ Module walk "The Walk of the Milestones" {
   Topic dray_leave with dray "Ask {dray} what it would take to give the Walk leave" when true once {
     Says "'Leave,' says {dray}. He looks at the post. 'I cannot give what I have not been given. I would have to be shown that it was lawful, or that it was kind, or that I was not being driven. One of those would do. I have not been shown any.' A pause that goes on one breath too long. 'Do not tell me which. I will know it when I see it.'".
   }
-  Action read_dray_kin(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
-    Requires bound_by(m_kin) and capable(actor, insight) and not knows(actor, bound_seen).
+  // What the bailiff lets slip, by what it is that binds him.
+  Relation letsSlip(fact, fact).
+  Entity slip_kin: fact "'It was a thing my mother said once,' says {dray}, 'at a table, that I would rather she had not. About my brother. It is not a thing that is for sale, and I should be obliged if you did not make it one.' He does not say what. You noticed the hand: it stopped on the word 'brother'.". Initially Assert letsSlip(m_kin, slip_kin).
+  Entity slip_duty: fact "'I am a man of the book,' says {dray}, with some force. 'If the Bench's book says a thing, I do it, and if it does not, I wait for it to. I would give them leave tomorrow, if the book said the road was theirs to keep. It does not. I have looked.'". Initially Assert letsSlip(m_duty, slip_duty).
+  Entity slip_debt: fact "'I have a note,' says {dray}, and stops, and turns the tablet face down. 'There is a gentleman with a very good plain coat who is kind enough to hold it. I do not think about it. I would rather not think about whoever it is, that has found the sums so easy to arrange.' You saw the hand shake.". Initially Assert letsSlip(m_debt, slip_debt).
+  Action read_dray(actor: group, site: place, bond: fact, said: fact) "Watch {dray} while he says what he cannot be asked" before dray {
+    Requires bound_by(bond) and letsSlip(bond, said) and capable(actor, insight) and not knows(actor, bound_seen).
     Time 5 minutes.
     Resolve check(actor, insight, dc_fair).
     On success { Assert knows(actor, bound_seen). }
-    Result "'It was a thing my mother said once,' says {dray}, 'at a table, that I would rather she had not. About my brother. It is not a thing that is for sale, and I should be obliged if you did not make it one.' He does not say what. You noticed the hand: it stopped on the word 'brother'.".
-    Otherwise "{dray} says nothing you can use, and says it very carefully.".
-  }
-  Action read_dray_duty(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
-    Requires bound_by(m_duty) and capable(actor, insight) and not knows(actor, bound_seen).
-    Time 5 minutes.
-    Resolve check(actor, insight, dc_fair).
-    On success { Assert knows(actor, bound_seen). }
-    Result "'I am a man of the book,' says {dray}, with some force. 'If the Bench's book says a thing, I do it, and if it does not, I wait for it to. I would give them leave tomorrow, if the book said the road was theirs to keep. It does not. I have looked.'".
-    Otherwise "{dray} says nothing you can use, and says it very carefully.".
-  }
-  Action read_dray_debt(actor: group, site: place) "Watch {dray} while he says what he cannot be asked" before dray {
-    Requires bound_by(m_debt) and capable(actor, insight) and not knows(actor, bound_seen).
-    Time 5 minutes.
-    Resolve check(actor, insight, dc_fair).
-    On success { Assert knows(actor, bound_seen). }
-    Result "'I have a note,' says {dray}, and stops, and turns the tablet face down. 'There is a gentleman with a very good plain coat who is kind enough to hold it. I do not think about it. I would rather not think about whoever it is, that has found the sums so easy to arrange.' You saw the hand shake.".
+    Result "{said}".
     Otherwise "{dray} says nothing you can use, and says it very carefully.".
   }
 
@@ -119,120 +108,72 @@ Module walk "The Walk of the Milestones" {
   Topic priest_walk_a with priest_a "Ask {priest_a} what the church makes of the Walk" when day(clock) >= 2 once {
     Says "'The Walk is not a heresy,' says {priest_a}, with the care of a man laying a plank across a ditch. 'It is a custom. I have no canon against customs. But the road is not holy, and a priest who says it is has the order of things wrong. The altar is holy. I should like it understood.' A pause. 'My curate says I am a hard man. I have been a priest forty years. I may be.' If the door is chained, it is on his word.".
   }
-  Relation lifted_a(group).
-  Action vigil_a(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_a}, and ask whether it is a heresy" with priest_a {
-    Requires interdict(walk_a) and capable(actor, rites) and not lifted_a(walk).
+  // The vigil lifts a shrine's chain in whichever town it hangs: whose door it is, and on which leg of the road.
+  Relation walkShrine(group, group, thing). Relation lifted(group).
+  Initially Assert walkShrine(priest_a, walk_a, shrine_door_a). Initially Assert walkShrine(priest_b, walk_b, shrine_door_b).
+  Initially Assert walkShrine(priest_c, walk_c, shrine_door_c). Initially Assert walkShrine(priest_d, walk_d, shrine_door_d).
+  Action vigil(actor: group, site: place, priest: group, leg: group, door: thing) "Say the Walkers' vigil in the proper form before {priest}, and ask whether it is a heresy" with priest {
+    Requires walkShrine(priest, leg, door) and interdict(leg) and capable(actor, rites) and not lifted(leg).
     Time 30 minutes.
     Resolve check(actor, rites, dc_hard).
-    On success { Retract interdict(walk_a). Assert lifted_a(walk). Assert state(shrine_door_a, open). }
-    Result "You say the vigil through in the old form, to the end, with the responses; and {priest_a} listens as a man does who is waiting to be wrong, and is not. 'That is the office for the road-dead,' he says slowly. 'It is in the third book. It has not been said aloud in this country in sixty years.' He goes to the door himself and takes the chain off. 'I shall write to the bishop that I did not know what I was forbidding.'".
-    Otherwise "{priest_a} hears you out and finds a flaw in the third response, which is a fair one. The chain stays.".
+    On success { Retract interdict(leg). Assert lifted(leg). Assert state(door, open). }
+    Result "You say the vigil through in the old form, to the end, with the responses; and {priest} listens as a man does who is waiting to be wrong, and is not. 'That is the office for the road-dead,' he says slowly. 'It is in the third book. It has not been said aloud in this country in sixty years.' He goes to the door himself and takes the chain off. 'I shall write to the bishop that I did not know what I was forbidding.'".
+    Otherwise "{priest} hears you out and finds a flaw in the third response, which is a fair one. The chain stays.".
   }
   Topic priest_walk_b with priest_b "Ask {priest_b} what the church makes of the Walk" when day(clock) >= 4 once {
     Says "'They are decent people,' says {priest_b}, and sounds, for a moment, as though that were a complaint. 'They have no priest, and they do not seem to want one. They pray at their stones in the open air and they say the Name at the end, and it is a perfectly good Name. I have no case.' He looks at his hands. 'It is the not-asking that bothers me.'".
   }
-  Relation lifted_b(group).
-  Action vigil_b(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_b}, and ask whether it is a heresy" with priest_b {
-    Requires interdict(walk_b) and capable(actor, rites) and not lifted_b(walk).
-    Time 30 minutes.
-    Resolve check(actor, rites, dc_hard).
-    On success { Retract interdict(walk_b). Assert lifted_b(walk). Assert state(shrine_door_b, open). }
-    Result "You say the vigil through in the old form, to the end, with the responses; and {priest_b} listens as a man does who is waiting to be wrong, and is not. 'That is the office for the road-dead,' he says slowly. 'It is in the third book. It has not been said aloud in this country in sixty years.' He goes to the door himself and takes the chain off. 'I shall write to the bishop that I did not know what I was forbidding.'".
-    Otherwise "{priest_b} hears you out and finds a flaw in the third response, which is a fair one. The chain stays.".
-  }
   Topic priest_walk_c with priest_c "Ask {priest_c} what the church makes of the Walk" when day(clock) >= 6 once {
     Says "'I am told that I am to forbid them,' says {priest_c}, 'and I find I cannot. I was a young man on that road once. If they want to say the names of the dead aloud, I should like to know who has the right to stop them.' He glances at the sky. 'The bishop's man will not see it that way. I will be told so, in writing.'".
-  }
-  Relation lifted_c(group).
-  Action vigil_c(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_c}, and ask whether it is a heresy" with priest_c {
-    Requires interdict(walk_c) and capable(actor, rites) and not lifted_c(walk).
-    Time 30 minutes.
-    Resolve check(actor, rites, dc_hard).
-    On success { Retract interdict(walk_c). Assert lifted_c(walk). Assert state(shrine_door_c, open). }
-    Result "You say the vigil through in the old form, to the end, with the responses; and {priest_c} listens as a man does who is waiting to be wrong, and is not. 'That is the office for the road-dead,' he says slowly. 'It is in the third book. It has not been said aloud in this country in sixty years.' He goes to the door himself and takes the chain off. 'I shall write to the bishop that I did not know what I was forbidding.'".
-    Otherwise "{priest_c} hears you out and finds a flaw in the third response, which is a fair one. The chain stays.".
   }
   Topic priest_walk_d with priest_d "Ask {priest_d} what the church makes of the Walk" when day(clock) >= 8 once {
     Says "'I have not made up my mind,' says {priest_d}, and then, because that is not true: 'I have made up my mind to say nothing, and I am at some pains to do it well. It is a lonely thing, a decision to say nothing.' He straightens a candle that did not need it.".
   }
-  Relation lifted_d(group).
-  Action vigil_d(actor: group, site: place) "Say the Walkers' vigil in the proper form before {priest_d}, and ask whether it is a heresy" with priest_d {
-    Requires interdict(walk_d) and capable(actor, rites) and not lifted_d(walk).
-    Time 30 minutes.
-    Resolve check(actor, rites, dc_hard).
-    On success { Retract interdict(walk_d). Assert lifted_d(walk). Assert state(shrine_door_d, open). }
-    Result "You say the vigil through in the old form, to the end, with the responses; and {priest_d} listens as a man does who is waiting to be wrong, and is not. 'That is the office for the road-dead,' he says slowly. 'It is in the third book. It has not been said aloud in this country in sixty years.' He goes to the door himself and takes the chain off. 'I shall write to the bishop that I did not know what I was forbidding.'".
-    Otherwise "{priest_d} hears you out and finds a flaw in the third response, which is a fair one. The chain stays.".
-  }
-  Rule interdict_b heard at green_b when flashpoint(f_b) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted_b(walk) and not interdict(walk_b) and not decided(walk) says "The priest here has chained the shrine door against the Walk. Nobody has seen him do it; the chain was there at dawn." { Assert interdict(walk_b). Assert state(shrine_door_b, chained). }
-  Rule interdict_c heard at green_c when flashpoint(f_c) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted_c(walk) and not interdict(walk_c) and not decided(walk) says "The priest here has chained the shrine door against the Walk. Nobody has seen him do it; the chain was there at dawn." { Assert interdict(walk_c). Assert state(shrine_door_c, chained). }
-  Rule interdict_d heard at green_d when flashpoint(f_d) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted_d(walk) and not interdict(walk_d) and not decided(walk) says "The priest here has chained the shrine door against the Walk. Nobody has seen him do it; the chain was there at dawn." { Assert interdict(walk_d). Assert state(shrine_door_d, chained). }
-  Topic merchant_walk_a_p with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once {
-    Says "'Bread?' says {merchant_a}. 'My friend, I have never sold so much bread in a week. I laid in six sacks on the strength of a rumour and the rumour was kind. If the Walk walks to the Last Day I shall be a rich man and I shall be very sorry for the world.' A look of pure delight. 'You will have a loaf? On the house? No. Four crowns. But a warm one.'".
-  }
-  Topic merchant_walk_a_r with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once {
-    Says "'Pilgrims in the yard,' says {merchant_a}, in the voice of a man to whom a thing has been done. 'Forty. On the straw. No beer, they say. No beer! And my regulars have gone to the ale-house in the next street, who have never forgiven me, and I do not suppose they will. There is a great deal of singing.' He wipes the bar. 'They are very clean. I will say that. It is the only thing I will say.'".
-  }
-  Topic inn_walk_a_p with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once {
-    Says "'It is a miracle,' says {innkeeper_a}, without irony, and counts coins into a jar. 'I do not say it is a holy one. I say that for the first time in my life the whole street comes in to buy rope.' He lowers his voice. 'I should like to know who is paying for the bread, because I think I should like to thank him. Or send him a bill.'".
-  }
-  Topic inn_walk_a_r with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once {
-    Says "'It is all very well,' says {innkeeper_a}, 'for those who sell chalk.' The bar gets a long wipe. 'They eat at my table and say a prayer to the road and leave a penny in the jar and it is the wrong sort of penny. I had a quiet house. I had a very quiet house, and I liked it.' He looks at the door. 'Do not let it get about that I said it.'".
-  }
+  Entity shrine_barred: fact "The priest here has chained the shrine door against the Walk. Nobody has seen him do it; the chain was there at dawn.".
+  Rule interdict_b heard at green_b when flashpoint(f_b) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted(walk_b) and not interdict(walk_b) and not decided(walk) says "{shrine_barred}" { Assert interdict(walk_b). Assert state(shrine_door_b, chained). }
+  Rule interdict_c heard at green_c when flashpoint(f_c) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted(walk_c) and not interdict(walk_c) and not decided(walk) says "{shrine_barred}" { Assert interdict(walk_c). Assert state(shrine_door_c, chained). }
+  Rule interdict_d heard at green_d when flashpoint(f_d) and day(clock) >= 9 and curate_gone(walk) and not licensed(walk) and not lifted(walk_d) and not interdict(walk_d) and not decided(walk) says "{shrine_barred}" { Assert interdict(walk_d). Assert state(shrine_door_d, chained). }
+  // What the Walk has done for trade, as those who keep a shop or an inn say it: six answers for the four towns' eight.
+  Entity trade_bread: fact "'My friend, I have never sold so much bread in a week. I laid in six sacks on the strength of a rumour and the rumour was kind. If the Walk walks to the Last Day I shall be a rich man and I shall be very sorry for the world.' A look of pure delight. 'You will have a loaf? On the house? No. Four crowns. But a warm one.'".
+  Entity trade_pilgrims: fact "in the voice of a man to whom a thing has been done. 'Forty. On the straw. No beer, they say. No beer! And my regulars have gone to the ale-house in the next street, who have never forgiven me, and I do not suppose they will. There is a great deal of singing.' He wipes the bar. 'They are very clean. I will say that. It is the only thing I will say.'".
+  Entity trade_miracle: fact "without irony, and counts coins into a jar. 'I do not say it is a holy one. I say that for the first time in my life the whole street comes in to buy rope.' He lowers his voice. 'I should like to know who is paying for the bread, because I think I should like to thank him. Or send him a bill.'".
+  Entity trade_chalk: fact "'for those who sell chalk.' The bar gets a long wipe. 'They eat at my table and say a prayer to the road and leave a penny in the jar and it is the wrong sort of penny. I had a quiet house. I had a very quiet house, and I liked it.' He looks at the door. 'Do not let it get about that I said it.'".
+  Entity trade_cheese: fact "'I have been selling the same cheese since the spring thaw. Yesterday a woman bought the cheese because it had been near the Walk.' A pause. 'I have raised the price of cheese. I am not proud. I am only very, very fed.'".
+  Entity trade_grateful: fact "'The priest has said so, and the bailiff. Everyone has a view and nobody has a loaf. I have sold out of everything I stock and the carter cannot get through for staves.' A dry laugh. 'If the Walk wants a miracle, I should be glad of a cart.'".
+  Topic merchant_walk_a_p with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "'Bread?' says {merchant_a}. {trade_bread}". }
+  Topic merchant_walk_a_r with merchant_a "Ask {merchant_a} how trade goes since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "'Pilgrims in the yard,' says {merchant_a}, {trade_pilgrims}". }
+  Topic inn_walk_a_p with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_resent) once { Says "'It is a miracle,' says {innkeeper_a}, {trade_miracle}". }
+  Topic inn_walk_a_r with innkeeper_a "Ask {innkeeper_a} how the inn has done since the Walk came" when host(walk_a) >= 1 and stance(walk_a, s_profit) once { Says "'It is all very well,' says {innkeeper_a}, {trade_chalk}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_a(group).
   Rule laid_in_a_m when host(walk_a) >= 2 and stance(walk_a, s_profit) and laid_a(walk) == 0 { Set laid_a(walk) to 1. Increase quantity(merchant_a, rations) by 6. }
   Rule laid_in_a_i when host(walk_a) >= 2 and stance(walk_a, s_resent) and laid_a(walk) == 0 { Set laid_a(walk) to 1. Increase quantity(innkeeper_a, rations) by 6. }
   Rule eaten_a_m when host(walk_a) >= 3 and stance(walk_a, s_resent) and day(clock) > fed_a(walk) and not decided(walk) { Set fed_a(walk) to day(clock). Set quantity(merchant_a, rations) to 0. }
   Rule eaten_a_i when host(walk_a) >= 3 and stance(walk_a, s_profit) and day(clock) > fed_a(walk) and not decided(walk) { Set fed_a(walk) to day(clock). Set quantity(innkeeper_a, rations) to 0. }
-  Topic merchant_walk_b_p with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once {
-    Says "'It is a miracle,' says {merchant_b}, without irony, and counts coins into a jar. 'I do not say it is a holy one. I say that for the first time in my life the whole street comes in to buy rope.' He lowers his voice. 'I should like to know who is paying for the bread, because I think I should like to thank him. Or send him a bill.'".
-  }
-  Topic merchant_walk_b_r with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once {
-    Says "'It is all very well,' says {merchant_b}, 'for those who sell chalk.' The bar gets a long wipe. 'They eat at my table and say a prayer to the road and leave a penny in the jar and it is the wrong sort of penny. I had a quiet house. I had a very quiet house, and I liked it.' He looks at the door. 'Do not let it get about that I said it.'".
-  }
-  Topic inn_walk_b_p with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once {
-    Says "'Trade?' says {innkeeper_b}. 'I have been selling the same cheese since the spring thaw. Yesterday a woman bought the cheese because it had been near the Walk.' A pause. 'I have raised the price of cheese. I am not proud. I am only very, very fed.'".
-  }
-  Topic inn_walk_b_r with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once {
-    Says "'I am to be grateful,' says {innkeeper_b}. 'The priest has said so, and the bailiff. Everyone has a view and nobody has a loaf. I have sold out of everything I stock and the carter cannot get through for staves.' A dry laugh. 'If the Walk wants a miracle, I should be glad of a cart.'".
-  }
+  Topic merchant_walk_b_p with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "'It is a miracle,' says {merchant_b}, {trade_miracle}". }
+  Topic merchant_walk_b_r with merchant_b "Ask {merchant_b} how trade goes since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "'It is all very well,' says {merchant_b}, {trade_chalk}". }
+  Topic inn_walk_b_p with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_resent) once { Says "'Trade?' says {innkeeper_b}. {trade_cheese}". }
+  Topic inn_walk_b_r with innkeeper_b "Ask {innkeeper_b} how the inn has done since the Walk came" when host(walk_b) >= 1 and stance(walk_b, s_profit) once { Says "'I am to be grateful,' says {innkeeper_b}. {trade_grateful}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_b(group).
   Rule laid_in_b_m when host(walk_b) >= 2 and stance(walk_b, s_profit) and laid_b(walk) == 0 { Set laid_b(walk) to 1. Increase quantity(merchant_b, rations) by 6. }
   Rule laid_in_b_i when host(walk_b) >= 2 and stance(walk_b, s_resent) and laid_b(walk) == 0 { Set laid_b(walk) to 1. Increase quantity(innkeeper_b, rations) by 6. }
   Rule eaten_b_m when host(walk_b) >= 3 and stance(walk_b, s_resent) and day(clock) > fed_b(walk) and not decided(walk) { Set fed_b(walk) to day(clock). Set quantity(merchant_b, rations) to 0. }
   Rule eaten_b_i when host(walk_b) >= 3 and stance(walk_b, s_profit) and day(clock) > fed_b(walk) and not decided(walk) { Set fed_b(walk) to day(clock). Set quantity(innkeeper_b, rations) to 0. }
-  Topic merchant_walk_c_p with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once {
-    Says "'Trade?' says {merchant_c}. 'I have been selling the same cheese since the spring thaw. Yesterday a woman bought the cheese because it had been near the Walk.' A pause. 'I have raised the price of cheese. I am not proud. I am only very, very fed.'".
-  }
-  Topic merchant_walk_c_r with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once {
-    Says "'I am to be grateful,' says {merchant_c}. 'The priest has said so, and the bailiff. Everyone has a view and nobody has a loaf. I have sold out of everything I stock and the carter cannot get through for staves.' A dry laugh. 'If the Walk wants a miracle, I should be glad of a cart.'".
-  }
-  Topic inn_walk_c_p with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once {
-    Says "'Bread?' says {innkeeper_c}. 'My friend, I have never sold so much bread in a week. I laid in six sacks on the strength of a rumour and the rumour was kind. If the Walk walks to the Last Day I shall be a rich man and I shall be very sorry for the world.' A look of pure delight. 'You will have a loaf? On the house? No. Four crowns. But a warm one.'".
-  }
-  Topic inn_walk_c_r with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once {
-    Says "'Pilgrims in the yard,' says {innkeeper_c}, in the voice of a man to whom a thing has been done. 'Forty. On the straw. No beer, they say. No beer! And my regulars have gone to the ale-house in the next street, who have never forgiven me, and I do not suppose they will. There is a great deal of singing.' He wipes the bar. 'They are very clean. I will say that. It is the only thing I will say.'".
-  }
+  Topic merchant_walk_c_p with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "'Trade?' says {merchant_c}. {trade_cheese}". }
+  Topic merchant_walk_c_r with merchant_c "Ask {merchant_c} how trade goes since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "'I am to be grateful,' says {merchant_c}. {trade_grateful}". }
+  Topic inn_walk_c_p with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_resent) once { Says "'Bread?' says {innkeeper_c}. {trade_bread}". }
+  Topic inn_walk_c_r with innkeeper_c "Ask {innkeeper_c} how the inn has done since the Walk came" when host(walk_c) >= 1 and stance(walk_c, s_profit) once { Says "'Pilgrims in the yard,' says {innkeeper_c}, {trade_pilgrims}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_c(group).
   Rule laid_in_c_m when host(walk_c) >= 2 and stance(walk_c, s_profit) and laid_c(walk) == 0 { Set laid_c(walk) to 1. Increase quantity(merchant_c, rations) by 6. }
   Rule laid_in_c_i when host(walk_c) >= 2 and stance(walk_c, s_resent) and laid_c(walk) == 0 { Set laid_c(walk) to 1. Increase quantity(innkeeper_c, rations) by 6. }
   Rule eaten_c_m when host(walk_c) >= 3 and stance(walk_c, s_resent) and day(clock) > fed_c(walk) and not decided(walk) { Set fed_c(walk) to day(clock). Set quantity(merchant_c, rations) to 0. }
   Rule eaten_c_i when host(walk_c) >= 3 and stance(walk_c, s_profit) and day(clock) > fed_c(walk) and not decided(walk) { Set fed_c(walk) to day(clock). Set quantity(innkeeper_c, rations) to 0. }
-  Topic merchant_walk_d_p with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once {
-    Says "'Bread?' says {merchant_d}. 'My friend, I have never sold so much bread in a week. I laid in six sacks on the strength of a rumour and the rumour was kind. If the Walk walks to the Last Day I shall be a rich man and I shall be very sorry for the world.' A look of pure delight. 'You will have a loaf? On the house? No. Four crowns. But a warm one.'".
-  }
-  Topic merchant_walk_d_r with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once {
-    Says "'Pilgrims in the yard,' says {merchant_d}, in the voice of a man to whom a thing has been done. 'Forty. On the straw. No beer, they say. No beer! And my regulars have gone to the ale-house in the next street, who have never forgiven me, and I do not suppose they will. There is a great deal of singing.' He wipes the bar. 'They are very clean. I will say that. It is the only thing I will say.'".
-  }
-  Topic inn_walk_d_p with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once {
-    Says "'It is a miracle,' says {innkeeper_d}, without irony, and counts coins into a jar. 'I do not say it is a holy one. I say that for the first time in my life the whole street comes in to buy rope.' He lowers his voice. 'I should like to know who is paying for the bread, because I think I should like to thank him. Or send him a bill.'".
-  }
-  Topic inn_walk_d_r with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once {
-    Says "'It is all very well,' says {innkeeper_d}, 'for those who sell chalk.' The bar gets a long wipe. 'They eat at my table and say a prayer to the road and leave a penny in the jar and it is the wrong sort of penny. I had a quiet house. I had a very quiet house, and I liked it.' He looks at the door. 'Do not let it get about that I said it.'".
-  }
+  Topic merchant_walk_d_p with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "'Bread?' says {merchant_d}. {trade_bread}". }
+  Topic merchant_walk_d_r with merchant_d "Ask {merchant_d} how trade goes since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "'Pilgrims in the yard,' says {merchant_d}, {trade_pilgrims}". }
+  Topic inn_walk_d_p with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_resent) once { Says "'It is a miracle,' says {innkeeper_d}, {trade_miracle}". }
+  Topic inn_walk_d_r with innkeeper_d "Ask {innkeeper_d} how the inn has done since the Walk came" when host(walk_d) >= 1 and stance(walk_d, s_profit) once { Says "'It is all very well,' says {innkeeper_d}, {trade_chalk}". }
   // The Walk eats what it finds: the one of the pair who resents it has nothing left by dawn, the other has laid in bread.
   Measure laid_d(group).
   Rule laid_in_d_m when host(walk_d) >= 2 and stance(walk_d, s_profit) and laid_d(walk) == 0 { Set laid_d(walk) to 1. Increase quantity(merchant_d, rations) by 6. }
