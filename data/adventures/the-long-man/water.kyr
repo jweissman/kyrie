@@ -40,11 +40,10 @@ Module longman "The Long Man" {
   Discovery town_known "Under Hollow Water stands a town of the people who built the Long Man, drowned by its own builders.".
   Observe street_teaches at drowned_street when true "Whoever lived here walked out of these doors uphill, and let the water in after them." teaches town_known.
   Observe wheel_looked near wheel when tried(wheel, looking) "The great wheel is grey as the wall and taller than a man. In its hub is a square socket, its edges notched in a close pattern, made for something that is not here.".
-  Measure drawsAt(place).
+  Measure drawsAt(place). Query mowerKeeps() means knows(party, mower_keeps).
   // What the company is asked, and what it comes to see it must do.
   // Toward the Mower itself, wherever it has been seen (PL-14: the aim had named only the bounty, a thing known). What
   // it keeps, once seen, puts the bounty aside; it does not earn it, so that the aim is not said to be met.
-  Query mowerKeeps() means knows(party, mower_keeps).
   Objective lay_mower when knows(party, bounty_known) and not paidBounty(venn) and able(mower) and not mowerKeeps() toward mower "Aldous Venn will pay forty crowns for the Mower's mask.".
   Objective keep_wall when knows(party, teeth_taken) and knows(party, wall_known) and not state(leak_gate, mended) and not drawn(hollow) and not broke(long_man) "The Long Man is leaking where its bronze was taken, and the storm is coming.".
   Objective warn_merrow when knows(party, notches_known) and not convinced(ysolt) and not broke(long_man) "If the Long Man goes, the water will come over the chapel roof. Someone should tell Mother Ysolt.".

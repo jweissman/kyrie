@@ -42,13 +42,14 @@ interface Read {
   cameOff: Map<string, Map<string, number>>;
   // The words it saw as it came somewhere, and how many times each line (a return's lines: OR-5444).
   arrived: Set<string>; recalled: Map<string, number>;
-  // The memory last made of it, for as long as its last command and what is declared are what they were, all that it
-  // reads: a page asks where each trader and each thing of an aim was last seen, and had put the last command together
-  // again for every one.
-  now?: { module: Module; last?: CampaignEvent; is: CompanyRecall };
 }
+// The memory last made of a log, for as long as its last command and what is declared are what they were, all that it
+// reads: a page asks where each trader and each thing of an aim was last seen, and had put the last command together
+// again for every one.
+interface Made { module: Module; last?: CampaignEvent; is: CompanyRecall }
 export class CompanyRecall {
   private static readonly logs = new WeakMap<readonly CampaignEvent[], Read>();
+  private static readonly now = new WeakMap<Read, Made>();
   private constructor(private readonly r: Read, private readonly lastly: { talked: Set<string>; done: Set<string>;
     from?: string; came?: string; behind?: string; left?: string; acted?: boolean; grown: number; failed?: boolean;
     eased?: boolean; went: Map<string, string | undefined> }) {}
@@ -79,11 +80,11 @@ export class CompanyRecall {
     }
     for (; r.read < log.length - 1; r.read++) { this.take(campaign, r, log[r.read]!); }
     r.last = log[r.read - 1];
-    const last = log.at(-1), { module } = campaign;
-    if (r.now?.module !== module || r.now.last !== last) {
-      r.now = { module, ...last ? { last } : {}, is: this.made(campaign, r, last) };
-    }
-    return r.now.is;
+    const last = log.at(-1), { module } = campaign, now = this.now.get(r);
+    if (now?.module === module && now.last === last) { return now.is; }
+    const is = this.made(campaign, r, last);
+    this.now.set(r, { module, ...last ? { last } : {}, is });
+    return is;
   }
   private static made(campaign: CampaignView, r: Read, last: CampaignEvent | undefined): CompanyRecall {
     const { actor } = r, talked = new Set<string>(), done = new Set<string>(), from = r.at.get(actor);

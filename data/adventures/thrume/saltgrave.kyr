@@ -60,11 +60,10 @@ Module thrume "Thrume" {
   Discovery carts_known "By night the Red Lantern's carters carry the deepest sleepers up the cart road to the workings, in salt-carts.".
   Discovery hush_named "The sleepers carried from the Red Lantern go 'down to Hush, where it is quiet'.".
   Discovery quietly_emptied "Cornered, Mother Quietly was emptied like a cup by whatever was behind her, and dropped a grey humming stone.".
-  Kind hush_stone "a grey pebble that hums at the edge of hearing" is treasure worth 1 weighing 0.
+  Query thrumeKnown() means knows(party, thrume_known). Kind hush_stone "a grey pebble that hums at the edge of hearing" is treasure worth 1 weighing 0.
   Item hush_pebble "a grey humming pebble" is hush_stone at lantern_front hidden until quietly_emptied.
   Discovery col_gone "Col Dunmore, sixteen, started sleeping at the Red Lantern after his father died in the Number Four, and has not come home in three nights.".
   Objective find_col when knows(party, col_gone) and not freed(col) "Hesper Dunmore's son Col did not come home from the Red Lantern.".
   // What Thrume is, once known, puts the bounty aside; it does not earn it.
-  Query thrumeKnown() means knows(party, thrume_known).
   Objective lay_thane when knows(party, bounty_known) and not thrumeKnown() toward morrach "The Margravine will pay a lordship for Thane Mórrach's head.".
 }

@@ -14,9 +14,9 @@ import { ToldWitness, type Witness } from '../record/told-witness';
 // regarded: whose regard for the company its own changes wrote (RegardConsequences), its words said or not.
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
 // a second comparison of the two worlds (OR-9912).
-// goals: the installed modules' goals, which an aim may be met by (AimsConcluded).
+// goals: the installed modules' goals, which an aim may be met by; on: whom and what it was done to (AimsConcluded).
 export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: readonly string[];
-  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta; goals?: Concluding['goals'] }
+  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta; goals?: Concluding['goals']; on?: Concluding['on'] }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
 // What an act did to the company, read from its delta and its events: the consequences its record keeps
@@ -41,7 +41,7 @@ export class ActConsequences {
       ...this.learned(changes, members, after, { combat, said, words }),
       ...RegardConsequences.of(delta, company, { before, after, done: act.regarded }),
       ...this.moved(changes, company), ...this.ended(combat),
-      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals, id: act.id })];
+      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals, on: act.on })];
   }
   static covered<C extends ActConsequence>(c: C, witness: Witness): C { return { ...c, handled: 'covered', witness }; }
   // Things in the order they were given, where a gain says so (the lantern, then the flasks: "You take a lantern and
@@ -66,6 +66,7 @@ export class ActConsequences {
     const { before, combat, action, success, words } = by, world = host.world;
     const written = success ? action.success : action.failure;
     return this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
+      on: Object.values(action.bindings ?? {}),
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
         wrote: written.map(c => c.call.name) } : {} });

@@ -7,8 +7,8 @@ import type { Witness } from '../record/told-witness';
 // through (by), what of the record says so (witness), and what it turns on (reads: conditions, a denial after "!").
 // there: it meets only an aim that led to where it was done.
 interface Reason { by: string; witness: Witness; reads: ReadonlySet<string>; there?: true }
-// id: the act's command, which names what it was done to.
-export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[]; id?: string;
+// on: whom and what the act was done to, as it was bound.
+export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[]; on?: readonly string[] | undefined;
   goals?: readonly { id: string; goal: Predicate }[] }
 
 // The aims an act met, and why (OR-11280, OR-11209). Any aim gone in the same act as any milestone's experience had
@@ -24,14 +24,13 @@ export class AimsConcluded {
     if (!reasons.length) { return []; }
     return (after.module.objectives ?? []).flatMap(o => {
       const waits = this.waits(o), why = reasons.find(r => [...r.reads].some(x => waits.has(x))
-        && (!r.there || this.led(o, company, after, act.id)));
+        && (!r.there || this.led(o, company, after, act.on ?? [])));
       return why && before.test(o.when) && !after.test(o.when) ? [{ kind: 'aim' as const, aim: o.id, by: why.by,
         handled: 'covered' as const, witness: why.witness }] : [];
     });
   }
   // Whether the aim led to where the company stands, or to someone or something there, or to what the act was done to.
-  private static led(o: Objective, company: string, world: World, id = ''): boolean {
-    const on = /\((.*)\)/.exec(id)?.[1]?.split(',') ?? [];
+  private static led(o: Objective, company: string, world: World, on: readonly string[]): boolean {
     const here = world.relates('at') ? world.one('at', company) : undefined;
     return (o.toward ?? []).some(to => on.includes(to) || (!!here && (to === here || world.one('at', to) === here)));
   }
