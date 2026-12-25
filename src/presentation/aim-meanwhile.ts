@@ -2,7 +2,7 @@ import type { CampaignView } from '../campaign-view';
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
-import { AimContinuity, type Continuance } from './aim-continuity';
+import { AimAnswer, type Continuance } from './aim-answer';
 import { AimGrown } from './aim-grown';
 import { CompanyBed } from './company-bed';
 import { CompanySenses } from './company-senses';
@@ -79,7 +79,7 @@ export class AimMeanwhile {
     const to = new Map(screen.exits.map(e => [e.id, e.destination.id]));
     const way = cands.find(c => !!c.exit && !c.barred && !!this.why(c)
       && !Guarded.over(campaign, to.get(c.exit) ?? '')
-      && !c.marks.some(m => !!m.ask || AimContinuity.grave.includes(m.kind)));
+      && !c.marks.some(m => !!m.ask || AimAnswer.grave.includes(m.kind)));
     return way && Promotion.ledFor(way, this.why(way)!);
   }
   // Whether a row led goes on from here to something not yet seen, and could be come back by: feet first down the ore
@@ -92,7 +92,7 @@ export class AimMeanwhile {
     { step: Candidate; name: string } | undefined {
     if (WayPast.townly(campaign)(screen.place.id)) { return undefined; }
     const { byId } = EntityIndex.of(campaign.module.entities), town = CompanyBed.home(campaign, byId);
-    const { grave } = AimContinuity, inTown = WayPast.townly(campaign);
+    const { grave } = AimAnswer, inTown = WayPast.townly(campaign);
     // Its first step; else, every step of it past a band or a snare already come by, the journey as the page offers it.
     const step = town ? AimCare.bed(campaign, screen, cands, { grave, cures: false }).bed
       ?? cands.find(c => c.kind === 'travel' && !c.barred && !c.marks.some(m => !!m.ask)

@@ -11,7 +11,7 @@ import { Promotion, type Candidate } from './promotion';
 import { AimBesides } from './aim-besides';
 import { CompanyLodging } from './company-lodging';
 import type { Promoted } from './glance-types';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { Screen } from './screen-types';
 
 // Why the aim followed waits, where every act that would further it is refused here and now by its own requirement on

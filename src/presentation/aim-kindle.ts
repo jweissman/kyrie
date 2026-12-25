@@ -3,7 +3,7 @@ import { AimBesides } from './aim-besides';
 import type { Screen } from './screen-types';
 import { Promotion, type Candidate } from './promotion';
 import type { Promoted } from './glance-types';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import { Undertakings } from './undertakings';
 import { EntityIndex, Spatial } from 'kyr-lang';
 

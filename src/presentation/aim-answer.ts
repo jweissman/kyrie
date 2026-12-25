@@ -1,0 +1,61 @@
+import { AimBesides } from './aim-besides';
+import type { Promoted } from './glance-types';
+import type { Stop } from './led-again';
+import { Promotion, type Candidate, type Situation } from './promotion';
+
+// How the aim followed goes on from here (the owner's trust contracts, 18 November, B: "Gold must not vanish silently
+// because the route planner and local opportunity projection interpret an objective differently"). One of four is
+// always so, said with the glance (Glance.continuance):
+//   step:     an act of the four is the step, gold (Promotion.continued);
+//   gilded:   none was, but one offered here acts on the lead's step: it is led with, gold;
+//   led:      the step is here and grave (a fight, a trap, a one-way drop): led with, never gold (PB-16b), and said;
+//   frontier: nothing offered acts on it: what stands is said (what bars the way, that the place has given what it
+//             had), never a silent nothing; need: said with the needs too (a keeper beyond the way: Guarded).
+// need: said with the needs as well, where what stands is the company's own need (AimWaits: a bed, weary).
+export type Continuance = { kind: 'step' | 'gilded' | 'led'; witness: string; said?: string; need?: true }
+  | { kind: 'frontier'; said: string; need?: true };
+
+// What was led with, what could be, and, where the aim's fight would end the one who goes alone, who to take along.
+// out: the ways out of what the aim is about (Threshold.leaving), each a retreat; ended: what stands where its way
+// comes to a stop (AimStops); risked: what holds its end across the hex already said (AimBarred.far).
+export type Led = { acts: Promoted[]; cands: Candidate[]; s: Situation; aside?: string; out?: Set<string>;
+  risked?: true; ended?: string };
+// stop: where the aim goes no further from here, that it does not, and why (AimStops).
+export type Said = { acts: Promoted[]; continuance: Continuance; stop?: Stop };
+export type Aimed = { acts: Promoted[]; continuance?: Continuance; stop?: Stop };
+// What a rule of the aim's order (AimOrder) says: its answer, or that the case is to be asked again as it changes it
+// (a gold that is no step taken off).
+export type Answer = Aimed | { again: Led };
+
+// An answer made: the one place a row is turned gold, or what stands is said in its stead.
+export class AimAnswer {
+  // The marks never led in gold.
+  static readonly grave: readonly string[] = ['grave', 'fight', 'trap', 'one-way'];
+  static risky(c: Pick<Candidate, 'marks'>): boolean { return c.marks.some(m => this.grave.includes(m.kind)); }
+  // An act gold and first, what else led after it, with what is said beside it. walk: the walk it begins, which is gold
+  // in its place (AimStride).
+  static gold(acts: Promoted[], step: Candidate, said?: string, walk: Candidate = step): Said {
+    return this.first(Promotion.gild(walk), acts.filter(a => a.choice !== step.choice), said);
+  }
+  // The same of a step of the aim's between now and its own, the rest plain.
+  static interim(acts: Promoted[], step: Candidate, said?: string): Said {
+    return this.first(Promotion.gild(step), this.plain(acts, step.choice), said);
+  }
+  static first(step: Promoted, rest: Promoted[], said?: string): Said {
+    return { acts: Promotion.continued([step, ...rest.filter(a => a.choice !== step.choice)].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: step.choice, ...said ? { said } : {} } };
+  }
+  // None gold, and why. stop: that the aim goes no further from here, held or not (AimStops).
+  static stands(acts: Promoted[], said: string, on: { need?: true; stop?: { held: boolean } } = { need: true }): Said {
+    return { acts, continuance: { kind: 'frontier', said, ...on.need ? { need: true } : {} },
+      ...on.stop ? { stop: { said, held: on.stop.held } } : {} };
+  }
+  // None of them gold, but for one left out.
+  static plain(acts: Promoted[], but?: string): Promoted[] {
+    return acts.filter(a => a.choice !== but).map(a => AimBesides.plain(a));
+  }
+  // The gold taken off where it is, the rest as they are; only: off that one alone.
+  static ungilded(acts: Promoted[], only?: Promoted): Promoted[] {
+    return acts.map(a => (only ? a === only : a.continues) ? AimBesides.plain(a) : a);
+  }
+}

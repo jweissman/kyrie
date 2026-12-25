@@ -1,5 +1,5 @@
 import { AimBesides } from './aim-besides';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import { CompanyLodging, type Earned } from './company-lodging';
 import type { Promoted } from './glance-types';
 import { Promotion, type Candidate } from './promotion';

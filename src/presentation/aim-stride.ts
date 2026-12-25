@@ -1,5 +1,5 @@
 import type { AimWays } from './aim-stand';
-import type { Continuance } from './aim-continuity';
+import type { Continuance } from './aim-answer';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 
