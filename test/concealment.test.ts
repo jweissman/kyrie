@@ -39,7 +39,8 @@ describe('concealment', () => {
     expect(Fighting.concealment(ranged, { ...target, modifiers: { ...target.modifiers, concealment: 50 } })).toBe(50);
     const caster = { ...c.character('cleric', 'caster', 'fighters'), level: 3, hp: 300, maxHp: 300,
       abilities: ['entropic_shield'], maxSlots: [1], slots: [1], prepared: [['entropic_shield']], ready: [['entropic_shield']] };
-    const enemy = { ...c.creature('wolf', 'enemy', 'goblins'), hp: 300, maxHp: 300 };
+    // A boar gathers no blow (a wolf does, so that it acts first, and the ward had a turn gone as it was read).
+    const enemy = { ...c.creature('boar', 'enemy', 'goblins'), hp: 300, maxHp: 300 };
     const battle = new Battle({ id: 'entropic-shield', combatants: [caster, enemy], abilities: Content.abilities },
       'entropic-shield', 100);
     for (let turn = 0; turn < 30 && battle.state.actor !== 'caster'; turn++) {
