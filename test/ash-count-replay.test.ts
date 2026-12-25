@@ -26,7 +26,7 @@ const cases: Case[] = [
       'Throw Jago’s pie to the Cawse hounds',
       'Keep Jory Bracken from claiming the shipwrecked']],
   ['skerrow', 'skerrow', 'skerrow', 'lamp_room', 'shore_road', 'lined(actor)',
-    '3cec950909bbc739', [
+    '859ebe7142e84e85', [
       'Lift the brass-edged tile under the lamp-room mat',
       'Offer the old coin as the keeper’s due',
       'Show the company’s place on the Ash board',
@@ -51,7 +51,7 @@ const cases: Case[] = [
       'Lay Bascom’s netting across the booked gangway',
       'Keep Captain Dorr’s press-gang off the quay road']],
   ['the-long-man', 'the-long-man', 'longman', 'rest', 'road_end', 'noticedCart(dunnet)',
-    'd361b37c3aa4819c', [
+    'd4d48a70944f3fc8', [
       'Lift the stone bowl in the keeper’s niche',
       'Offer the old coin as the mill-keeper’s water mark',
       'Show the company’s place on the Ash board',
@@ -59,7 +59,7 @@ const cases: Case[] = [
       'Take Dunnet’s marked cart-way past the sluice',
       'Stop Surveyor Stour at the water-measure']],
   ['thrume', 'thrume', 'thrume', 'lantern_back', 'salt_road', 'holding(actor, hush_stone)',
-    '5a47137f59744e43', [
+    '68b27674ac50f419', [
       'Lift the board at the end of the salt seam',
       'Offer the blank coin as the price of an empty bed',
       'Show the company’s place on the Ash board',
@@ -215,6 +215,8 @@ async function digest(c: Case): Promise<string> {
 // Re-pinned 24 December (OR-11018, a foe's blow landing as the SRD says; OR-11016, Toughness three hit points), each
 // compared path by path against the commit before: the five with companions (the same five) moved by their lost fight's
 // blows alone; every other path byte for byte the same.
+// Re-pinned 24 December (those two together), compared path by path against the commit before both: skerrow's,
+// the-long-man's and thrume's moved by the two prayers' rows and their lost fight's blows, and by nothing else.
 describe('the Ash\'s count, staged in thirteen ways in, plays as it did', () => {
   for (const c of cases) {
     it(`${c[0]}: every way through its count, as the player has it, as before`, async () => {

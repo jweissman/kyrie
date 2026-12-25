@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import type { CreatureStore } from '../../src/creature-store';
 import { WaysShown } from '../support/ways-shown';
 import { FirstSpells } from '../../src/creation/first-spells';
 import { Canon } from '../../src/canon/canon';
+import { Spellcasting } from '../../src/rules/spellcasting';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import type { Frame } from '../../src/creation/protocol';
@@ -78,6 +80,14 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
     expect([live(t, /^Heave the block/), live(t, /feel along the lid/i)]).toEqual([[], []]);
     await t.perform(rows(t, /^Steal by/).find(r => r.does)!.does!);
     expect(t.world.related('t__gone')).toHaveLength(1);
+  });
+  it('a cleric\'s slots are named for the prayers that are hers before the two that every cleric has', async () => {
+    const t = await as('cleric', 'oceanist');
+    const her = (t.campaign as unknown as { creatures: CreatureStore }).creatures.get('t__party_1');
+    const shared = ['comprehend_languages_divine', 'obscuring_mist_divine'];
+    const own = Spellcasting.known(her).filter(id => !shared.includes(id)), first = her.state.prepared![0]!;
+    expect(shared.every(id => her.base.abilities.includes(id))).toBe(true);
+    expect(first.slice(0, own.length).every(id => own.includes(id))).toBe(true);
   });
   it('a bard goes by behind an image, and finds a hidden catch, sure, with no hand for locks', async () => {
     const t = await as('bard');
