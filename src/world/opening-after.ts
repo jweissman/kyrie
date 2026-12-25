@@ -5,7 +5,11 @@ import { KyrTemplates, type KyrTemplate } from './kyr-template';
 // (Initially Assert reasonKnown, and the facts the section teaches) is put off until the section tells it, the first
 // time the life stands outside the opening's rooms ({!out}). An origin with no section keeps what it knows from the
 // first (a debt, which is in the journal wherever the life begins: OR-9891).
+// Out of a contested opening it is once the rooms have let the company go, wherever in them it stands: Morrow talked
+// round in the mill's yard, no aim was held there, nothing was gold and nothing said (OR-9648, once more by OR-11204).
 export interface ReasonTold { text: string; lines: string[] }
+// The opening's rooms by their names in it, and whether they hold the company until they let it go.
+export interface OpeningRooms { rooms: readonly string[]; contested?: boolean | undefined }
 export class OpeningAfter {
   static readonly file = 'data/openings/after.kyrt';
   // The opening's rooms as the origin's module names them, bound to the region's own.
@@ -17,11 +21,12 @@ export class OpeningAfter {
     return this.template(after).sections.some(x => x.group === origin);
   }
   // The origin's text with its beginning put off, and the lines that tell it.
-  static written(after: string, at: { origin: string; rooms: readonly string[]; values: Record<string, string> },
+  static written(after: string, at: OpeningRooms & { origin: string; values: Record<string, string> },
     text: string): ReasonTold {
     const lines = KyrTemplates.met(this.template(after), at.origin, at.values);
     const taught = lines.flatMap(l => [...l.matchAll(/\bteaches (\w+)/g)].map(m => m[1]!));
-    const out = at.rooms.map(r => `not at(party, ${this.room(r)})`).join(' and ');
+    const out = at.rooms.map(r => at.contested ? `not (at(party, ${this.room(r)}) and contested(${this.room(r)}))`
+      : `not at(party, ${this.room(r)})`).join(' and ');
     return { text: this.begun(text, taught),
       lines: [...at.rooms.flatMap(r => KyrTemplates.fill(KyrTemplates.met(this.template(after), 'room', {}),
         { room: this.room(r) })),

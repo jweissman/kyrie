@@ -40,7 +40,7 @@ class Reason {
       const aims = (module.objectives ?? []).filter(a => this.atFirst(a.when, held)).map(a => a.id);
       // What it tells once out, and the writes a rule may not make (a rule teaches by what it says).
       const rules = (module.rules ?? []).filter(r => r.id.startsWith('reason_') || r.id.endsWith('_tells'));
-      return [{ id: o.manifest.id, aims, told: rules.map(r => r.say ?? ''),
+      return [{ id: o.manifest.id, aims, told: rules.map(r => r.say ?? ''), when: rules.map(r => r.when),
         refused: rules.filter(r => r.effects.some(c => c.call.name === 'knows')).map(r => r.id) }];
     });
   }
@@ -55,6 +55,14 @@ describe('the reason a life begun in an opening came for', () => {
     expect([...new Set(found.map(o => o.id))].sort()).toEqual(['courier', 'lost', 'map', 'order', 'wager', 'wanderer']);
     // Told in the origin's own words, each hole of its template filled.
     expect(found.filter(o => !o.told.length || o.refused.length || o.told.some(l => !l || /[{]!/.test(l)))).toEqual([]);
+  });
+  it('is told in a contested opening\'s own yard once it has let the company go, and in no other\'s rooms', async () => {
+    // Morrow talked round, the yard had led nothing and said nothing (test/features/world/the-contested-opening).
+    const told = async (seed: string, opening: string, held: string[]) => (await Reason.begun(seed, opening))
+      .find(o => o.id === 'wager')!.when.map(w => Reason.atFirst(w, new Set(held)))[0];
+    expect(await told('a1', 'oubliette', ['at(party,opening_yard)', 'contested(opening_yard)'])).toBe(false);
+    expect(await told('a1', 'oubliette', ['at(party,opening_yard)'])).toBe(true);
+    expect(await told('talirawe', 'undercroft', ['at(party,opening_cellar)'])).toBe(false);
   });
   it('is told by every origin once the life is out, but a debt, which is in the journal from the first', async () => {
     const after = readFileSync(OpeningAfter.file, 'utf8');
