@@ -26,6 +26,7 @@ export { EntityIndex } from './entity-index';
 export { Goers } from './goers';
 export { Grammars } from './grammars';
 export { FactJoin, type JoinedFacts } from './fact-join';
+export { ActFinds, type Unclear } from './act-finds';
 export { Guards } from './guards';
 export { ItemNames } from './item-names';
 export { KeptParses } from './kept-parses';

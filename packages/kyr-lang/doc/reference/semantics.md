@@ -31,6 +31,12 @@ count below nothing. Taken, its `On success` changes are made, bound, as one mom
 begins, before any of its changes is made. The compiler refuses an `If` that reads what a change above it writes, said
 at the act's line, and that is the same rule. Its `Result` is what it says.
 
+An act's changes may be written by the `?variables` its `Requires` binds, as a rule's are by its `when`:
+`Requires at(nan, ?p).` and `Retract at(nan, ?p).` take Nan from wherever she is, and an `If` that names `?p` reads the
+same place. A rule fires for each answer; an act is done once. Where its `Requires` finds more than one answer for a
+variable its changes are written by, the act is not offered, and taken by its id it is refused by that variable and its
+answers (`?p may be hall or yard`). A variable its `Requires` does not bind is refused as the module is checked.
+
 In lamps.kyr, `Light the lamps` writes `If lit(tin), Increase light(hall) by 5.` above `Assert lit(tin).`. The tin lamp
 is not lit as the act begins, so the hall gets no five.
 

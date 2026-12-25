@@ -21,7 +21,8 @@ import { BegunRules } from './begun-rules';
 import type { CampaignDefinition } from './definition';
 import type { CreatureStore } from '../creature-store';
 
-export interface PendingAction { action: string; until: number }
+// found: what its Requires found of what it writes, as it was begun (Operator.found).
+export interface PendingAction { action: string; until: number; found?: Record<string, string> }
 // What a rule found idle is held to (see CampaignTick.instances): all its condition reads, by name; the keys it is held
 // idle by (KeyedReads), and their stamps where it was found so; the part of its condition it is held idle by, where one
 // keeps it from holding alone (RuleHolds); the module it was found idle in, weakly: a rule not asked again since a
@@ -103,7 +104,7 @@ export class CampaignTick {
       if (pending) {
         if (current.elapsed < pending.until) { continue; }
         delete current.pending![actor.id];
-        const action = host.operators.get(pending.action);
+        const action = host.operators.begun(pending);
         // An undertaking whose conditions no longer hold when its time is up is obstructed: its authored failure
         // (the aftermath of a broken rite, a wasted journey) happens instead.
         if (action && Planner.applicable(host.world, action)) { this.act(host, decisions, { actor: actor.id, goal: 'continuing', action, plan: [] }); }
@@ -114,7 +115,7 @@ export class CampaignTick {
       if (!choice) { continue; }
       const duration = ActionTime.of(choice.action, host.world);
       if (duration > 1) {
-        (current.pending ??= {})[actor.id] = { action: choice.action.id, until: current.elapsed + duration - 1 };
+        (current.pending ??= {})[actor.id] = Agency.begun(choice.action, current.elapsed + duration - 1);
         continue;
       }
       const plan = choice.plan.actions;

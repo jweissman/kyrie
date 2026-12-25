@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'bun:test';
+import { InspectTool } from '../../src/cli/inspect-tool';
 import { Tiny } from '../support/tiny';
 
 // Where someone is, as an author moves them (AU-38, The Warm Wall's friction: found by trying, the guide silent). A
 // person or a company is in one place, so `Assert at(…)` alone moves them there, and `Retract at(person, ?p)` takes a
-// person out of the world. The three sentences of doc/dev/authoring.md (§3, Actions) are these cases.
+// person out of the world, in a Rule and in an act alike: an act's changes are written by what its Requires finds
+// (OR-11240: it had told its Result and left her where she was). The sentences of doc/dev/authoring.md (§3, Actions)
+// are these cases.
 const yard = `
   Place yard "the yard" is room at 0, 0 outdoors.
   Place barn "the barn" is room at 1, 0.
@@ -20,6 +23,17 @@ const yard = `
   Rule nan_goes when dismissed(nan) and at(nan, ?p) { Retract at(nan, ?p). }
   Action part "Send Hob home" at barn { Requires at(hob, barn). On success { Retract at(hob, barn). }
     Result "Hob goes home.". }
+  Action home(actor: group) "Send Nan home, wherever she is" { Requires at(nan, ?p). On success { Retract at(nan, ?p). }
+    Result "Nan goes home.". }
+  Topic fetch with hob "Ask Hob to walk Nan home" when at(nan, ?p) and not dismissed(nan) {
+    Says "'Aye,' says Hob.". On discuss { Retract at(nan, ?p). } }
+  Relation token(place).
+  Action hand "Hand the tokens round" at yard { On success { Assert token(yard). Assert token(barn). }
+    Result "Two tokens, two doors.". }
+  Action lose "Lose the barn's token" at yard { Requires token(barn). On success { Retract token(barn). }
+    Result "It is gone down the drain.". }
+  Action spend "Take back the token" at yard { Requires token(?at). On success { Retract token(?at). }
+    Result "The token is back in the box.". }
   Goal false.`;
 class Yard {
   static start(): Promise<Tiny> { return Tiny.start(yard, { horizon: [] }); }
@@ -45,7 +59,7 @@ describe('where someone is, as an author moves them', () => {
     expect(t.screen.place.id).toBe('t__barn');
     expect(Yard.here(t)).toEqual(['Hob, a carter']);
   });
-  it('a person retracted from wherever a rule finds them is out of the world; an act names the place', async () => {
+  it('a person retracted from wherever a rule finds them is out of the world, or from a place an act names', async () => {
     const t = await Yard.start();
     await t.play('Send Nan to the barn', 'Slip into the barn');
     expect(Yard.here(t)).toEqual(['Nan, a drover', 'Hob, a carter']);
@@ -55,5 +69,27 @@ describe('where someone is, as an author moves them', () => {
     await t.play('Send Hob home');
     expect(Yard.places(t, 't__hob')).toEqual([]);
     expect(Yard.here(t)).toEqual([]);
+  });
+  it('an act takes a person from wherever its Requires finds them, as a rule does', async () => {
+    const t = await Yard.start();
+    await t.play('Send Nan home, wherever she is');
+    expect(Yard.places(t, 't__nan')).toEqual([]);
+    expect(Yard.here(t)).toEqual([]);
+    const asked = await Yard.start();
+    await asked.play('Send Nan to the barn', 'Slip into the barn', 'Ask Hob to walk Nan home');
+    expect(Yard.places(asked, 't__nan')).toEqual([]);
+    expect(Yard.here(asked)).toEqual(['Hob, a carter']);
+  });
+  it('an act that finds two things to write by is not offered, and says which variable; with one, it is', async () => {
+    const t = await Yard.start(), spend = 't__spend(party,t__yard)';
+    expect(() => t.campaign.execute(spend)).toThrow(`Unavailable campaign action: ${spend}`);
+    await t.play('Hand the tokens round');
+    expect(t.campaign.offered().map(o => o.id)).not.toContain(spend);
+    expect(() => t.campaign.execute(spend)).toThrow(`${spend} (?at may be t__yard or t__barn)`);
+    expect(t.campaign.within(() => InspectTool.report(t.campaign, 'Take back')).at(-1))
+      .toBe('    cannot be done: ?at may be t__yard or t__barn, and an act is done once');
+    expect(t.world.related('t__token')).toHaveLength(2);
+    await t.play('Lose the barn\'s token', 'Take back the token');
+    expect(t.world.related('t__token')).toHaveLength(0);
   });
 });

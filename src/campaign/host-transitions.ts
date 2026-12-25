@@ -1,4 +1,4 @@
-import { Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
+import { ActFinds, Transitions, type Invocation, type Operator, type Transition, type TransitionContext, type World }
   from 'kyr-lang';
 import { SpellActs } from '../record/spell-act';
 
@@ -53,7 +53,8 @@ export class HostTransitions {
     if (this.oracle && op) {
       const made = op();
       this.count(made, 'offered');
-      const was = world.test(t.requires, binding) && world.admits(made.success);
+      const own = world.test(t.requires, binding) ? ActFinds.of(world, made) : undefined;
+      const was = !!own && world.admits(own.success);
       if (held !== was) { throw new Error(`${t.id}: offered ${held} by its transition, ${was} by its Operator, at ${JSON.stringify(binding)}`); }
     }
     return held;
