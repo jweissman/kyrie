@@ -15,7 +15,7 @@ export class ProcessNeeds {
     return ProcessMemo.of(module, `waits|${id}`, () => this.read(module, when, way));
   }
   private static read(module: Module, when: Predicate, way: Way): Waited {
-    const wanted = Bearing.asked(when, way), toward = new Map<Wanted, Wanted[]>();
+    const wanted = Bearing.asked(when, way, this.namedConditions(module)), toward = new Map<Wanted, Wanted[]>();
     // An aim that may end in more ways than one may end badly, and which is which is not said: what would bring one of
     // its ends about by a rule is waited on either way (the votes that carry the sale of a plot, and those against).
     const sure = way === 'up' || new Set(wanted.filter(w => w.way === 'up').map(w => w.name)).size < 2;
@@ -48,6 +48,13 @@ export class ProcessNeeds {
     }
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
     return { calls, toward };
+  }
+  // The conditions its module names, read through to what they say (OR-11288). Not one that looks for whoever or
+  // whatever answers (a potion in anybody's pack: memberOf(?m, party)), of which anyone who joined and anything taken
+  // up would be a step; nor what is carried, which is waited on by that name (ProcessWaiting).
+  private static namedConditions(module: Module) {
+    return module.queries.filter(q => q.name !== 'carries'
+      && !Bearing.asked(q.body).some(c => c.args.some(x => x.startsWith('?'))));
   }
   // And an act that brings it about, for what it needs to be known, been to or held first: the lettered flag
   // pressed lifts it, and pressing it wants the letters known, which are found by searching where they are cut; the
