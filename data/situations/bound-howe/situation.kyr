@@ -120,7 +120,7 @@ Module bound_howe "The Bound Howe" {
   }
   Initially Set encounterXp(king) to 600.
   Person sworn "the king's sworn" at throne {
-    Role "two of the king's sworn men". Species revenant. Numbers 2. Level 6. Temperament obedient. Lair throne.
+    Role "two of the king's sworn men". Species revenant. Variant sworn. Numbers 2. Level 6. Temperament obedient. Lair throne.
     Warns "Two figures in rotted mail stand from either side of the seat, where you took them for part of the stone, and set their spears.".
   }
   Initially Set encounterXp(sworn) to 300.

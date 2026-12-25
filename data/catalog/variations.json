@@ -44,6 +44,12 @@
       "abilities": ["call_for_help"],
       "source": { "kyr": true, "notes": "Whoever others come for (Summoning.calls): the goblin chief, the robbers' captain (25 December, OR-11142)." }
     },
+    "sworn": {
+      "axis": "role", "word": "", "kinds": ["animal", "monster"],
+      "says": "stands before its own, and takes what is aimed at them",
+      "abilities": ["guard"],
+      "source": { "kyr": true, "notes": "Whoever steps in front of one of its own who gathers a blow (HeavyBlow), given to a band by name: the king's men, the drowned wardens (25 December, OR-11143)." }
+    },
     "pack_leader": {
       "axis": "role", "word": "lead", "kinds": ["animal"],
       "says": "the one the rest follow, and watch",

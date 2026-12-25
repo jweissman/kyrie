@@ -20,8 +20,9 @@ describe('every catalog ability as an effect sentence', () => {
     // 528 with the eight heavy blows and the guard that turns one (OR-3304); 529 with Long Breath, a
     // perk's own (OR-11094); 530 with Stand Between, a protector's at heart (OR-11095); 535 with the five spells a
     // first hour asks for (OR-11120); 537 with Whim, oneiromancy's (OR-9691), and the SRD's Shatter (OR-8348);
-    // 539 with two of the SRD's feats that are acts: Power Attack and Combat Expertise (OR-7738).
-    expect(census.total).toBe(539);
+    // 539 with two of the SRD's feats that are acts: Power Attack and Combat Expertise (OR-7738); 542 with
+    // the three calls: Call for Help, Call the Pack, Call the Wolves (OR-11142).
+    expect(census.total).toBe(542);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {
