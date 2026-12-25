@@ -1,0 +1,57 @@
+# after: what a life's reason tells it once it has come out of a stock opening (src/world/opening-after.ts)
+// A Kyr template, one section by the origin's id, written into that origin's module when the life began in an opening,
+// whichever it was (data/openings). The origin's own first lines are told only in its first watch (watch(clock) < 1),
+// which a life that came up out of a hole in the ground has spent: the reason is told here instead, the first time the
+// life stands outside the opening's rooms ({!out}), or where somebody is there to tell it. Until then the origin's aims,
+// which ask for reasonKnown(party), are not said to be the life's own (OR-11204: "Your first goal: Twelve coin says you
+// will not go down…", of a wager nobody had spoken of), and a fact a section teaches is not known from the first, as
+// the origin has it. Every origin that can be drawn has a section (test/small/reason-told).
+// {!ownwager} is what the origin's own observation of that name (wager) says, told here and written once;
+// {!ownwagerfirst} all but the last sentence of it, and {!ownwagerlast} that one, where each teaches a fact.
+// Written for each room of the opening, for {!out} to read.
+--- room
+  Place {room} "where you began" is room.
+--- wager
+  Rule reason_told when {!out} once says "The wager is still to be won. {!ownwagerfirst}" teaches named { Assert reasonKnown(party). }
+  Rule reason_more when reasonKnown(party) once says "{!ownwagerlast}" teaches found { }
+--- lost
+  Rule reason_told when {!out} once says "Your sister is still to be found. {!ownletterfirst}" teaches named { Assert reasonKnown(party). }
+  Rule reason_more when reasonKnown(party) once says "{!ownletterlast}" teaches found { }
+--- map
+  Rule reason_told when {!out} once says "{!ownmapfirst}" teaches named { Assert reasonKnown(party). }
+  Rule reason_more when reasonKnown(party) once says "{!ownmaplast}" teaches found { }
+--- order
+  // At the shrine itself the brothers' letter is told by the place's own line (the origin's letter).
+  Rule reason_told when {!out} and not at(party, shrine) and not reasonKnown(party) once says "The brothers' errand is still to be done. {!ownletter}" teaches named { Assert reasonKnown(party). }
+  Rule reason_read when at(party, shrine) and not reasonKnown(party) once says "The brothers' errand is still to be done." teaches named { Assert reasonKnown(party). }
+--- courier
+  Rule reason_told when {!out} once says "{!ownerrand}" { Assert reasonKnown(party). }
+--- herbs
+  Rule reason_told when {!out} once says "{!ownerrand}" teaches sick { }
+--- kin
+  Rule reason_told when {!out} once says "{!ownletter}" teaches missing { }
+--- wanderer
+  Rule reason_told when {!out} and not genteel(party) once says "{!ownpurpose}" { Assert reasonKnown(party). }
+  Rule reason_told_house when {!out} and genteel(party) once says "{!ownpurposehouse}" { Assert reasonKnown(party). }
+// The town's trouble, seen on the way in (data/origins/wanderer/incident.kyrt).
+--- wanderer seen if said
+  Rule trouble_seen when at(party, approach) once says {!said} teaches trouble { }
+--- drove
+  // Bran taken at the march-stone while you were under the ground: Owain tells it on the green, and so it is known.
+  Relation toldBran(group).
+  Event owain_tells at green when at(party, green) and not toldBran(party) "'Where were you?' says Owain. 'The customs-men were waiting at the march-stone. They counted, and they took Bran. He threw his tally-stick down for you.' Behind the customs-house the drove is bawling in the pens." then { Assert toldBran(party). }
+  Observe bran_held at green when toldBran(party) and not knows(party, held) "Bran ap Ifor is held in the customs-house." teaches held.
+--- pans
+  // The pans gone cold in the night while you were under the ground: the salter tells it at the salt-house door, and
+  // so the cold pans and the wage owed are known.
+  Relation toldCold(group).
+  Event salter_tells at shop when at(party, shop) and not toldCold(party) "{!owncharge}" then { Assert toldCold(party). }
+  Observe pans_cold at shop when toldCold(party) and not knows(party, cold) "The salt-pans are going cold, and the fuel boat from {fuelvillage} is two days late." teaches cold.
+  Observe wage_owed at shop when toldCold(party) and not knows(party, wage) "{merchant} owes you a week's wage, eighteen coin, once the salt is sold." teaches wage.
+--- weir
+  // Your aunt's weir, and the gate above it that will not shut: Nest tells it on the hamlet's green, and so the failing
+  // gate and the tide to come are known.
+  Relation toldGate(group).
+  Event nest_tells at hamletgreen when at(party, hamletgreen) and not toldGate(party) "{!owncharge}" then { Assert toldGate(party). Assert reasonKnown(party). }
+  Observe gate_failing at hamletgreen when toldGate(party) and not knows(party, failing) "The sea-gate above {hamlet} has not shut since the new moon." teaches failing.
+  Observe tide_coming at hamletgreen when toldGate(party) and not knows(party, tide) "The spring tide comes in six days." teaches tide.

@@ -5,15 +5,17 @@ Module origin "The sealed letter" {
   Entity addressee: group "The merchant".
   // The work the merchant tells of once the letter is in hand, and the way there (see Origins.after).
   Entity named: fact "Where it is". Entity found: fact "The way there".
+  // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
+  Relation reasonKnown(group). Initially Assert reasonKnown(party).
   Relation delivered(group).
   Initially Assert expects(addressee, party).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe errand at approach as feature when watch(clock) < 1 "The scroll-case has not been off your shoulder in eleven days. In it is a letter under the seal of {sender}, for {merchant} at {destname}, into no other hands. Half the fee was paid at the start. The other half, and whatever {merchant} thinks it worth, is at the far end of the road. The next town on from {homename} is {destname}.".
+  Observe errand at approach as feature when watch(clock) < 1 "You have carried the scroll-case eleven days. In it is a letter under the seal of {sender}, for {merchant} at {destname}, into no other hands. Half the fee was paid at the start. The other half, and whatever {merchant} thinks it worth, is at the far end of the road. The next town on from {homename} is {destname}.".
   Topic deliver with addressee "Give {merchant} the sealed letter" when holding(actor, scrollcase) and not delivered(actor) once {
     Says "{merchant} breaks the seal with a thumbnail, reads it standing, then sits and reads it again. Fifteen coin are counted out onto the board, slowly. 'You did not read it,' {merchant} says.{after}".
     On discuss { Spend scrollcase from actor. Assert delivered(actor). Retract expects(addressee, actor). Increase quantity(actor, gold) by 15.
       Assert knows(actor, named). Assert knows(actor, found). }
   }
-  Objective carry when not delivered(party) and expects(addressee, party) toward addressee by dest "Carry the sealed letter to {merchant} at {dest}, into no other hands.".
+  Objective carry when reasonKnown(party) and not delivered(party) and expects(addressee, party) toward addressee by dest "Carry the sealed letter to {merchant} at {dest}, into no other hands.".
   Goal delivered(party).
 }

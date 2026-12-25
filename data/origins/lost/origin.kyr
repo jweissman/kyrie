@@ -5,6 +5,8 @@ Module origin "Gone under" {
   // Where she went, and the way, as her letter told it: the aim is on the map (Origins.delve).
   Entity named: fact "Where it is". Entity found: fact "The way there".
   Initially Assert knows(party, named). Initially Assert knows(party, found).
+  // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
+  Relation reasonKnown(group). Initially Assert reasonKnown(party).
   // Known from her letter: said where it grounds a question (OR-1680).
   Entity sisters_letter: source "your sister's letter". Initially Assert reveals(sisters_letter, named).
   Initially Assert at(sisters_letter, approach). Initially Assert learnedFrom(party, sisters_letter, named).
@@ -26,7 +28,7 @@ Module origin "Gone under" {
   // door, where nothing was to be found: CO-02).
   Discovery pin_found "In the dust at the door, where the light gives out, a cloak-pin of twisted copper catches it. Your mother gave it to her the day she left." { Found by searching delving. }
   Item pin "your sister's cloak-pin" is cloak_pin at delving hidden until pin_found.
-  Objective gone when not carries(party, pin) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
+  Objective gone when reasonKnown(party) and not carries(party, pin) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her").

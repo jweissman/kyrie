@@ -2757,7 +2757,7 @@
     "test/small/mill-led.test.ts": 8500,
     "test/small/mill-round.test.ts": 9459,
     "test/small/mill-endings.test.ts": 7200,
-    "test/small/mill-after.test.ts": 6000,
+    "test/small/mill-after.test.ts": 7500,
     "test/small/mill-page-words.test.ts": 7000,
     "test/small/mill-colours.test.ts": 8344,
     "test/small/scene-questions.test.ts": 2729,
@@ -2803,6 +2803,7 @@
     "test/small/fight-fates.test.ts": 3300,
     "test/small/spectrum-answer.test.ts": 883,
     "test/small/spectrum-said.test.ts": 1149,
-    "test/small/press-twice.test.ts": 1167
+    "test/small/press-twice.test.ts": 1167,
+    "test/small/reason-told.test.ts": 1409
   }
 }

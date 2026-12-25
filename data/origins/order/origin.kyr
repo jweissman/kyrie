@@ -28,6 +28,8 @@ Module origin "The brothers' errand" {
   // The bed the priest gives, once the letter is read: lodging for nothing, for as long as the errand lasts.
   Entity bed: service "the bed in the back". Initially Assert serviceOf(bed, lodging). Initially Set fee(bed) to 0.
   Initially Assert expects(priest, party). Initially Assert knows(party, named).
+  // Its reason, known from the first; begun in a stock opening, once it is told (data/openings/after.kyrt).
+  Relation reasonKnown(group). Initially Assert reasonKnown(party).
   // Where the writing is, known from the letter: said where it grounds a question (OR-1680).
   Entity brothers_letter: source "the brothers' letter". Initially Assert reveals(brothers_letter, named).
   Initially Assert at(brothers_letter, shrine). Initially Assert learnedFrom(party, brothers_letter, named).
@@ -54,7 +56,7 @@ Module origin "The brothers' errand" {
   // 7 November: every origin's first goal names a place the company can go to).
   // What "copied" asks, said: the old writing read, who made the place or how its makers ended (round 8, N: the
   // inscription read at the king's door, and no way to tell what copying the writing would take).
-{then}  Objective errand_letter when expects(priest, party) and not copied(party) toward priest "The brothers want the old writing at {delving} read and set down: who made the place, or how its makers ended. Their letter is for {priest}, who will show you the way.".
+{then}  Objective errand_letter when reasonKnown(party) and expects(priest, party) and not copied(party) toward priest "The brothers want the old writing at {delving} read and set down: who made the place, or how its makers ended. Their letter is for {priest}, who will show you the way.".
   Objective errand when not expects(priest, party) and not copied(party) and not knows(party, history) and not knows(party, fate) toward delving "The brothers want the old writing at {delving} read and set down. Find what is written there of who made the place, or how its makers ended.".
   // Known, and not yet set down there: a clue to what is cut at the place, which is still to be gone to.
   Objective errand_known when not expects(priest, party) and not copied(party) and not setDown(party) and not writingRead(party) and (knows(party, history) or knows(party, fate)) toward delving "You know now what the old writing at {delving} should say. The brothers asked for it copied where it is cut: go there, and set it down.".

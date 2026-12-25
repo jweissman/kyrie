@@ -401,6 +401,7 @@ o_turn: Morrow can't pay his six. Say so.; when there is his debt to tell him an
 o_ask: Morrow wants the silver by noon. Ask Aled.; when you have seen the cellar and his price is still to be found and Aled has yet to tell of the silver and Aled is still alive and you are in the mill; toward Aled
 o_dig: The race is off the loose flag. Lift it.; when the silver is still his price and you know where the silver lies and the race is dry and the flag has yet to be lifted and you are in the mill; toward the wheelpit
 o_take: Take up the silver.; when the silver is still his price and the silver is dug up and you are in the mill; toward the toll-silver
+o_gate: Morrow is down below, and nobody keeps the gate. Get the Hales out.; when Morrow is in the cellar and Morrow holds the mill and the bell is quiet and you are in the yard and Aled is with you and Wenna is with you and you are not caged; toward the road
 o_pay: Take Morrow his silver.; when the silver is still his price and you carry the toll-silver and the silver is unpaid and you are in the mill and the steps are no trap to you; toward the yard
 o_yard: Captain Morrow keeps the mill yard. Put him out.; when you have seen the cellar and Morrow holds the mill and you have no word of Morrow's and you are in the mill and you are not caged and Morrow is not routed; toward the yard
 o_slip: Morrow is too much for you. The wheel-slot goes out.; when you have seen the yard and the talk is spent and Morrow holds the mill and you are in the mill and your gear is back and the wheel-slot is untried and Morrow is not routed and you are not caged; toward the wheelpit
@@ -860,7 +861,7 @@ SCENE THE SLUICE BANK at bank
     *The bolt slides back.* (you draw the gate-bolt) -> back
 ---
 SCENE THE YARD at yard
-[as sign] [when Morrow is in the cellar] *Nobody is in the yard. Six men snore in the barn.*
+[as sign] [when Morrow is in the cellar] *Nobody keeps the yard. Morrow is whistling in the cellar, and his six snore in the barn.*
 [when Morrow holds the mill and Aled is still below and not the wheel turns] *Full daylight, and a noose hung from the still wheel.*
 [when Morrow holds the mill and Aled is still below and the wheel turns] *The wheel turns, and the noose goes round with it.*
 [when Aled is on the rope] *Aled Hale stands on the wheel's rim, the noose round his neck.*
@@ -1003,6 +1004,20 @@ SCENE AS THE DAY GOES ON
     *Wenna turns her face to the wall.*
 * when Aled is dead and you are with the store-keeper and Morrow holds the mill and you are without Wenna:
     STOREKEEPER. They hanged Aled Hale. I paid for silver.
+// Slipped out of with Morrow in it still, the mill is told as it is left, by whoever was freed: what he has not got, and
+// what becomes of the silver (OR-11204: "You lift the latch. Nobody calls out", and the Hales on the road without a word).
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Aled is with you and Aled is up:
+    *Up at the mill the whistling stops. Morrow has found nobody left to hang.*
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Aled is with you and Aled is up and you carry the toll-silver:
+    ALED. You brought it out past the lot of them. Half is yours. (-1 toll_silver) (+30 gold)
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Aled is with you and Aled is up and the silver is under the floor:
+    ALED. It's under the flags yet, forty years of it. Let him dig.
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Aled is with you and Aled is up and Wenna is with you:
+    WENNA. Both of us, out from under his nose. I'll be telling that one at eighty.
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Aled is with you and Aled is up and Wenna is penned:
+    ALED. My girl's still under that wheel.
+* when you slipped out and you are on the road below the mill and Morrow holds the mill and Wenna is with you and Aled is roped in the cellar and it is before noon:
+    WENNA. My father's still on that shaft. He hangs at noon.
 * when Aled is dead and Wenna is with you and you are out of the mill and you slipped out: [teaches hanged]
     WENNA. I'm going back to cut him down.
     *She goes back up the ford road alone.* (Wenna stays to bury him)
