@@ -94,9 +94,9 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     // A condition defined of whoever it asks of (OR-8434): of you, once, named; else said at its line.
     const glossed = (line: string) => () => SceneLowering.lower([{ file: 'cave.scene',
       text: head.replace('## Glossary\n', `## Glossary\n${line}\n`) + body }], phrases);
-    expect(glossed('held(hob): at(hob, mouth)')).toThrow(/cave\.scene:8:1: held\(hob\): a condition defined is of you, once/);
-    expect(glossed('held(you): at(hob, mouth)')).toThrow(/a condition defined is of you, once/);
-    expect(glossed('held(you): at(you, mouth)\nheld(you): seen(you)')).toThrow(/a condition defined is of you, once/);
+    expect(glossed('held(hob): at(hob, mouth)')).toThrow(/cave\.scene:8:1: held\(hob\): a condition defined is of you/);
+    expect(glossed('held(you): at(hob, mouth)')).toThrow(/a condition defined is of you/);
+    expect(glossed('held(you): at(you, mouth)\nheld(you): seen(you)')).toThrow(/cave\.scene:9:1: held\(you\): said already at cave\.scene:8 /);
     expect(glossed('the cave is (dark): dark_cave(mouth)')).toThrow(/a phrase is words, or <name>\(you\)/);
     expect(glossed('held(you): at(you, mouth)')).not.toThrow();
     // A sighting's condition is said in the glossary's words too (OR-8436).
@@ -106,6 +106,15 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     expect(cast('seen when Hob is with you: Hob waits.')).not.toThrow();
     const nowhere = SceneScript.read(`${head}${body}---\nSCENE STUCK at mouth\n* Wait [1 minute]\n`, 'cave.scene');
     expect(SceneOptions.nowhere(nowhere).map(n => n.page)).toEqual(['STUCK']);
+  });
+  // The second line had taken the first one's meaning with nothing said, whatever its capitals (OR-11257).
+  it('refuses a phrase said twice in a glossary at its second line, and names the first', () => {
+    const glossed = (second: string) => () => SceneLowering.lower([{ file: 'cave.scene',
+      text: head.replace('Hob is with you: travelsWith(hob, you)\n', m => `${m}${second}\n`) + body }], phrases);
+    expect(glossed('the  cave is DARK: seen(you)')).toThrow(
+      /cave\.scene:13:1: the {2}cave is DARK: said already at cave\.scene:8 \(the cave is dark: dark_cave\(mouth\)\)/);
+    expect(glossed('the cave is dark: dark_cave(mouth)')).toThrow(/a phrase has one meaning/);
+    expect(glossed('the cave is very dark: dark_cave(mouth)')).not.toThrow();
   });
   // Its pages the mill's eight rooms since it was made good (28 December, DR-390, OR-11019), each named in words.
   it('writes the oubliette as pages named in words, the pit, the cellar and the yard, with no Kyr on any page', () => {

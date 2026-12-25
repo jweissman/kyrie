@@ -254,7 +254,8 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    (packages/kyr-lang/test/front-matter).
 2. **`## Glossary`**: `<words>: <condition>`, the one place a predicate is written. `you` is the company, or whoever
    acts. Pages then use the words: `[when the pit is lit]`. A phrase of facts alone, or of a measure said to be so much
-   (`arrivedAt(captain) == watch(clock)`), is also an act: `(Aled is free)`.
+   (`arrivedAt(captain) == watch(clock)`), is also an act: `(Aled is free)`. A phrase is said once: the same words
+   again, whatever their capitals, are refused at the second line.
 3. **`## Stakes`**: the situation, written in words (see §5). From the oubliette:
 
    ```
