@@ -28,7 +28,7 @@ describe('the terminal\'s fight', () => {
       content.createCreature(ItemCatalog.canon, rats, { raceId: 'wolf' })]);
     const battle = Battle.encounter(store, [{ creatureId: 'ama', team: 'fighters' }, { creatureId: rats, team: 'goblins' }],
       { seed: 'terminal-fight' });
-    while (battle.state.actor !== 'ama') { battle.step(battle.legalCommands()[0]!); }
+    while (battle.state.actor !== 'ama') { battle.step(battle.chosen()); }
     const [one, other] = [await said(battle, false), await said(battle, true)];
     const moves = (lines: string[]) => lines.filter(l => /^\d+\. /.test(l));
     expect(moves(one).length).toBeGreaterThan(3);
