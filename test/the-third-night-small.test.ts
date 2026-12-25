@@ -148,3 +148,17 @@ describe('The Third Night: a stranger at the captain\'s supper', () => {
     expect(g.j.offers('ask the carters, not the Bench')).toBe(false);
   }, 240000);
 });
+
+// What is done at the rail, and what answers for it, is in the adventure's own specs (data/adventures/wrayford/specs).
+describe('The Third Night: Kit Pardoe, held for the three the company cut down', () => {
+  it('is an undertaking from the morning he is taken until somebody answers for it', async () => {
+    const g = await Wrayford.start(), aimed = () => (g.j.screen().aims ?? []).some(a => a.id === w('free_kit'));
+    await g.play('To Northgate', 'To the Market Cross', 'To the Bridge End', 'Ask Sergeant Gault to let you up',
+      'Put ten coin in Gault\'s glove', 'Cut the three down from the rail');
+    expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
+    await g.play('Out to the Bridge End', 'Wait until dark', 'Make camp', '=142');
+    expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([true, true]);
+    await g.play('Into the gatehouse', 'Ask Gault to tell the reeve that the ropes rotted');
+    expect([g.holds('kitTaken', 'kit'), aimed()]).toEqual([false, false]);
+  }, 240000);
+});
