@@ -51,8 +51,32 @@ describe('the one who buys what the wild gives', () => {
     await t.play("To Finnan's house", '^Talk to Finnan');
     expect(S.told(t)).toMatch(/'You went down,' says Finnan\. 'Did you see anything of my mother\?'/);
     await t.play('^Say you found no one');
-    expect(S.told(t)).toMatch(/Look at the foot of the stair, if you go again/);
+    expect(S.told(t)).toMatch(/Search the stair under the fallen stones, if you go again/);
     expect(S.holds(t, 'knows', 'party', 't__oak_bell_lost')).toBe(true);
+  });
+  // The gold follower of 24 December (gold-follower-v3-1, P57 to P109) was told "the foot of the stair", went twice to
+  // the room of that name in the deep below, and never found her (OR-11210).
+  it('makes an aim of where to look, whose gold goes to the stair and to the search, past a room called its foot', async () => {
+    const t = await bound('Place oak_low "the foot of the stair" is room within oak at 1, 8 underground. '
+      + 'Passage oak_lower "the lower steps" is steps between oak_ud and oak_low.');
+    await t.play('^Say you go better alone');
+    await down(t, '>t__oak_low', '>t__oak_ud');
+    await t.play("To Finnan's house", '^Talk to Finnan', '^Say you found no one');
+    await t.perform('follow:t__oak_bell_find');
+    expect(t.screen.aims?.find(a => a.followed)?.text)
+      .toBe("Search the stair under the fallen stones for the shrine's bell.");
+    const gold = () => t.glance.acts.filter(a => a.continues).map(a => a.choice);
+    await t.play('?^Take your leave');
+    expect(gold()).toEqual(['exit:t__oak_green']);
+    await t.play('To the green');
+    expect(gold()).toEqual(['exit:t__oak_ud']);
+    await t.play('>t__oak_ud');
+    expect(gold()).toEqual(['company/0:Search here']);
+    await t.play('Search here');
+    await t.play('Take');
+    // Found, it is taken on to whoever is to hang it.
+    expect(t.screen.aims?.find(a => a.followed)?.text).toContain("Take the shrine's bell to Samwise");
+    expect(gold()).toEqual(['exit:t__oak_green']);
   });
   it('asks where the bell was, will not take it, and hears it hung', async () => {
     const t = await bound(), before = S.standing(t, 'innkeeper');
@@ -60,7 +84,7 @@ describe('the one who buys what the wild gives', () => {
     await down(t, 'Search here', 'Take');
     await t.play("To Finnan's house", '^Talk to Finnan');
     expect(S.told(t)).toMatch(/Finnan has seen the bell\. 'Where was it\?'/);
-    expect(answers(t)).toEqual(['Say it lay at the foot of the stair', 'Hold the bell out to Finnan']);
+    expect(answers(t)).toEqual(['Say it lay at the stair under the fallen stones', 'Hold the bell out to Finnan']);
     await t.play('^Hold the bell out to Finnan');
     expect(S.told(t)).toMatch(/'No,' says Finnan\. 'Give it to Samwise\. I want to hear it\.'/);
     await t.play('^Take your leave', 'To the green', 'To the shrine of Lugh', '?^Talk to Samwise',
