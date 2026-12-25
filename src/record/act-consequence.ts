@@ -9,6 +9,7 @@ import type { Witness } from './told-witness';
 // - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
 //   memberOf, of a member's body, where nothing of theirs travelling says it already); parted too, whoever follows it
 //   (following) and is not where it is now, with where they are (place, as it is called: OR-10870);
+// - led-out: whoever follows it, come up with it out of the deep into the open air (lame: on a bad leg; LedOut);
 // - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
 //   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
 // - opened: a way the company could not pass before and can now;
@@ -36,6 +37,7 @@ export type ActConsequence = (
   | { kind: 'acquired' | 'spent'; item: string; name: string; by: string; owner: string }
   | { kind: 'acquired' | 'spent'; of: string; name: string; quantity: number; left: number }
   | { kind: 'joined' | 'parted'; who: string; name: string; place?: string }
+  | { kind: 'led-out'; who: string; name: string; lame?: true }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
   | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }

@@ -3,7 +3,7 @@ import { SettingPort } from '../ports/setting-port';
 import { Calendar } from '../time';
 import { PartyCapabilities } from '../rules/party-capabilities';
 import type { CampaignView } from '../campaign-view';
-import { PlaceShelter } from './place-shelter';
+import { PlaceShelter } from '../place-shelter';
 
 // A month of Imbar is a moon: thirty days from new to new.
 const phases = ['a new moon', 'a thin crescent moon', 'the moon at its first quarter', 'a waxing moon, near full',

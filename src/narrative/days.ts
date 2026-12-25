@@ -4,7 +4,7 @@ import { Voice } from './voice';
 import { Editor } from './editor';
 import { FictionalTime } from '../time';
 import { Journeys } from './journeys';
-import { PlaceShelter } from './place-shelter';
+import { PlaceShelter } from '../place-shelter';
 import type { Voiced } from './telling';
 
 // The day's turn as a wait comes to it (data/voice/day.json): first light, or dark, or the hour a watch in which nobody

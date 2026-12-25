@@ -5,7 +5,7 @@ import { type LandChart, ModuleWriter } from 'kyr-lang';
 import { FictionalTime, Calendar } from '../time';
 import { Voice } from './voice';
 import { Editor } from './editor';
-import { PlaceShelter } from './place-shelter';
+import { PlaceShelter } from '../place-shelter';
 import { SkyOver } from '../campaign/sky-over';
 import type { Voiced } from './telling';
 

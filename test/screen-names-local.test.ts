@@ -1,7 +1,7 @@
 import { describe, expect, it, spyOn } from 'bun:test';
 import { ScaleCosts } from '../scripts/scale-costs';
 import { ScreenModel } from '../src/ui/screen-model';
-import { PlaceShelter } from '../src/narrative/place-shelter';
+import { PlaceShelter } from '../src/place-shelter';
 import { ObservationText } from 'kyr-lang';
 import { Operators } from '../src/campaign/operators';
 import { PlayerView } from '../src/presentation/player-view';

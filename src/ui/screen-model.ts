@@ -97,17 +97,17 @@ export class ScreenModel {
     const visited = new Set(view.map.places.filter(p => p.visited).map(p => p.id));
     const unclaimed = new Map([...grouped.targets].filter(([id]) => !present.has(id)));
     const companions = this.companions(campaign, view.actor, { unclaimed, present });
-    const scene = this.scene(campaign, view, present), along = this.along(world, view.actor);
+    const scene = this.scene(campaign, view, present), company = this.along(world, view.actor);
     // Whether where they stand is unlit, read once: the company's light and each member's flame borne say it.
     const unlit = !!here && world.test(ModuleWriter.call('unlit', here));
     const items = this.items(campaign, grouped, entities), party = this.party(view, campaign, grouped, { unlit, bare });
-    const dark = view.observations.some(o => o.id === 'darkness'), stakes = Stakes.of(campaign), owed = Owed.of(campaign);
+    const dark = view.observations.some(o => o.id === 'darkness'), stake = Stakes.of(campaign), owed = Owed.of(campaign);
     // Who has something to be asked now, of the revision's one offer (OR-7964): never the campaign asked again.
     // A word of the rules said to them (OR-9500: asking them to join) is not something to ask them.
     const asked = new Set(frame.offered.flatMap(a => a.speaker && !a.addressee ? [a.speaker] : []));
     // Each person in the one painting they are met in wherever they are (see Portraits).
     const rows = WaresStacked.of(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
-      ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
+      ...this.marks(p.id, { ...company, stake, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
       ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? [], p.name) })));
     // What is drawn beside the rows, in four parts where it has always been laid, or none of it (see rows).
@@ -129,7 +129,7 @@ export class ScreenModel {
       deadlines: view.deadlines.map(d => `${d.pressure}: ${FictionalTime.at(d.at)}${d.passed ? ' (passed)' : ''}`),
       capabilities: (view.capabilities ?? []).map(c => `${c.name} — ${c.providers.join(', ')}`), ...kept,
       // Not the counters here nor the town's services: views, worked out only where a step draws them (ScreenViews).
-      ...stakes.size ? { aimed: [...stakes] } : {}, ...charted,
+      ...stake.size ? { aimed: [...stake] } : {}, ...charted,
       map: view.map.places.map(p => ({ id: p.id, name: p.name, visited: p.visited, here: p.id === here,
         zone: passages.path(p.id).slice(0, -1).at(-1)?.name ?? p.zone ?? '' })), ...journeys,
       unplaced: [...grouped.unplaced, ...[...unclaimed.entries()].flatMap(([id, acts]) =>
@@ -149,17 +149,18 @@ export class ScreenModel {
   // How someone here stands to the company: with it, one it has a stake in, one with something to be asked now (not
   // only written: the hobs' Gaffer, whose terms wait on a parley, had been led "Talk to the Gaffer" onto nothing to
   // say, M21's PL-20), one with something for it now (see Owed).
-  private static marks(id: string, sets: Record<'along' | 'stakes' | 'owed' | 'asked', Set<string>>) {
-    return { ...sets.along.has(id) ? { companion: true } : {}, ...sets.stakes.has(id) ? { stake: true } : {},
-      ...sets.asked.has(id) ? { asked: true } : {},
-      ...sets.owed.has(id) ? { owed: true } : {} };
+  private static marks(id: string, sets: Record<'companion' | 'lame' | 'stake' | 'owed' | 'asked', Set<string>>) {
+    return Object.fromEntries(Object.entries(sets).filter(([, of]) => of.has(id)).map(([mark]) => [mark, true])) as
+      Pick<TargetRow, 'companion' | 'lame' | 'stake' | 'asked' | 'owed'>;
   }
   // Whoever travels with the company is with it, not met where it is.
   // Who is with the company: whoever has joined it, and whoever follows it (one in custody, a child brought home),
   // who goes where it goes and is not announced in every room it comes to (the Liberty of the Ice's friction 14).
-  private static along(world: CampaignView['world'], actor?: string): Set<string> {
-    return new Set(actor ? ['travelsWith', 'following'].filter(name => world.relates(name))
-      .flatMap(name => world.related(name).filter(r => r.args[1] === actor).map(r => r.args[0]!)) : []);
+  // And who is lame (hobbled: a broken leg), which the party's aside says of whoever follows it.
+  private static along(world: CampaignView['world'], actor?: string): Record<'companion' | 'lame', Set<string>> {
+    const [joined, follows, lame] = ['travelsWith', 'following', 'hobbled'].map(name => actor && world.relates(name)
+      ? world.related(name).filter(r => name === 'hobbled' || r.args[1] === actor).map(r => r.args[0]!) : []);
+    return { companion: new Set([...joined!, ...follows!]), lame: new Set(lame) };
   }
   // Family are named as what they are to you: "Ion, your brother", not "Ion, the drover's son".
   // What a role names said by name ("the fuel boatman of Tolleth", not "of {region__s5}": the cold pans, 19 November).

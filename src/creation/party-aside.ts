@@ -1,6 +1,6 @@
 import type { Choice } from '../presentation/choice-list';
 import type { CombatScreen, HexDrawn, MemberRow, Screen } from '../presentation/screen-types';
-import type { LikenessFrame } from '../presentation/likeness-frame';
+import { LikenessFrames, type LikenessFrame } from '../presentation/likeness-frame';
 import { AimSaid } from '../presentation/aim-said';
 import { Surfaces } from '../presentation/surfaces';
 import { Words } from '../presentation/words';
@@ -10,13 +10,13 @@ import { OpeningPages, type PageRow } from './opening-pages';
 
 // The party's aside (DR-382; the owner, 28 December: "it should reflect HUD-style information about your party, it
 // could bear the book link … it doesn't change or pause the game"): one page of the engine's that every client draws
-// beside play and none leaves play for. Who is in the company and how each of them is, the first of them large; the
-// light, the food and the coin; the hour; the aim followed; the hex they are in, as they know it (HexView: an
-// instrument to look at, no lens: nothing on it changes a row of the page, DR-409); and at its foot the game's own few
-// rows (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there really shouldn't be
-// _any_ in the aside"): each face opens the page of whom it shows, and the aim the page the aims are kept on. Made
-// afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each, and only read. A
-// fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
+// beside play and none leaves play for. Who is in the company and how each of them is, the first of them large; whoever
+// follows it; the light, the food and the coin; the hour; the aim followed; the hex they are in, as they know it
+// (HexView: an instrument to look at, no lens: nothing on it changes a row of the page, DR-409); and at its foot the
+// game's own few rows (OpeningPages.foot). No act of play is a row of it (DR-389; the owner, 28 December: "there really
+// shouldn't be _any_ in the aside"): each face opens the page of whom it shows, and the aim the page the aims are kept
+// on. Made afresh of each frame, so that it follows play; in a fight, from the fight's own standing of each, and only
+// read. A fight that is over is not a fight here, its report still up (OR-11070). Before play, its foot alone.
 export interface AsideMember {
   id: string; name: string; line: string; likeness?: LikenessFrame;
   hp: number; maxHp: number;
@@ -28,6 +28,9 @@ export interface AsideMember {
   // What opens their page (HeroPage), where one can be opened now: not in a fight.
   opens?: Choice;
 }
+// Someone who goes with the company and is not one of it (a delver led out on a broken leg, a child brought home): by
+// name, with their likeness where they have one, and that they follow, whatever slows them said (OR-11201).
+export interface AsideFollower { id: string; name: string; said: string; likeness?: LikenessFrame }
 // A thing the company goes by: what it is, how much, and a word beside it. pressing: it wants seeing to.
 export interface AsideFact { id: 'light' | 'food' | 'coin'; label: string; value: string; note?: string; pressing?: true }
 // The aim followed, in its own words, or that none is. opens: what opens the page the aims are kept on, on which a
@@ -39,7 +42,8 @@ export interface AsideAim { label: string; text: string; opens?: Choice }
 export interface AsideHex { drawn: HexDrawn; name: string; said: string; opens?: Choice }
 export interface AsideShown {
   id: 'aside'; name: string; when?: { hour: string; day: string };
-  members: AsideMember[]; facts: AsideFact[]; aim?: AsideAim; hex?: AsideHex; foot: PageRow[];
+  members: AsideMember[]; followers: AsideFollower[]; facts: AsideFact[]; aim?: AsideAim; hex?: AsideHex;
+  foot: PageRow[];
 }
 // What the aside is made of: a frame of play, and its fight where there is one.
 export type Asided = Framed & { combat?: CombatScreen; ending?: unknown };
@@ -48,12 +52,13 @@ export class PartyAside {
   static readonly named = 'The party';
   static of(frame?: Asided): AsideShown {
     const foot = OpeningPages.foot(!!frame && !frame.ending, !!frame);
-    if (!frame) { return { id: 'aside', name: this.named, members: [], facts: [], foot }; }
+    if (!frame) { return { id: 'aside', name: this.named, members: [], followers: [], facts: [], foot }; }
     const screen = frame.screen, fight = frame.combat?.outcome ? undefined : frame.combat;
     // Nothing is opened from it in a fight, nor once the life is over and its end is told.
     const shut = !!fight || (!frame.combat && (!!frame.ending || !screen.running)), aim = this.aim(screen, shut);
     return { id: 'aside', name: this.named, when: this.when(screen),
-      members: screen.party.map(m => this.member(m, shut, fight)), facts: this.facts(screen),
+      members: screen.party.map(m => this.member(m, shut, fight)), followers: this.followers(screen),
+      facts: this.facts(screen),
       ...aim ? { aim } : {}, ...screen.hex ? { hex: this.hex(screen, screen.hex, shut) } : {}, foot };
   }
   // The map of the land is opened from the hex it holds, and opening it changes no row of the page (DR-409).
@@ -61,6 +66,14 @@ export class PartyAside {
     const map = !shut && !screen.dark && !!screen.region?.land && Surfaces.has(screen, 'the_map');
     return { drawn, name: Words.upper(drawn.name), said: this.known(drawn),
       ...map ? { opens: { id: 'aside:map', label: 'The map of the land', tone: 'company', command: 'view:map' } } : {} };
+  }
+  // Whoever the page has as with the company and as no member of it (ScreenModel.along, Portraits.joined), alive.
+  private static followers(screen: Screen): AsideFollower[] {
+    return screen.people.filter(p => p.companion && !p.member && p.state !== 'dead').map(p => {
+      const likeness = p.portrait && LikenessFrames.of({ portrait: p.portrait });
+      return { id: p.id, name: Words.upper(p.name.split(', ')[0]!), said: p.lame ? 'with you, lame' : 'with you',
+        ...likeness ? { likeness } : {} };
+    });
   }
   private static aim(screen: Screen, shut: boolean): AsideAim | undefined {
     const aim = AimSaid.roomy(screen), who = screen.party[0], notes = Surfaces.has(screen, 'the_journal');
@@ -106,6 +119,7 @@ export class PartyAside {
     return [...a.when ? [`${a.when.hour} · ${a.when.day}`] : [],
       ...a.members.map(m => `${m.name}, ${m.line}: ${m.said}${m.ails.length ? `, ${m.ails.join(', ')}` : ''}`
         + `${m.down ? `. ${m.down}` : ''}`),
+      ...a.followers.map(f => `${f.name}, ${f.said}`),
       ...a.facts.map(f => `${f.label}: ${f.value}${f.note ? `, ${f.note}` : ''}`),
       ...a.aim ? [`${a.aim.label}: ${a.aim.text}`] : [], ...a.hex?.said ? [a.hex.said] : []];
   }

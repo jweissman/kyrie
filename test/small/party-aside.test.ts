@@ -132,6 +132,15 @@ describe('the party\'s aside', () => {
     expect(html).toMatch(new RegExp(`role="img" aria-label="2 of ${ilse.maxHp} hit points"`));
     for (const said of ['poisoned', 'Down', 'Dying: 2 rounds left.']) { expect(words(html)).toContain(said); }
   });
+  // Someone led out of a deep, who goes with the company and is not one of it, stood nowhere in it (OR-11201).
+  it('has whoever follows the company after it, by name and how they go, with no ring and no page to open', () => {
+    const gil = { id: 'gil', kind: 'person', name: 'Gilbert Thorne, a delver', acts: [], companion: true, lame: true };
+    const html = drawn({ frame: changed({ people: [gil, { ...gil, id: 'odo', member: 'odo' }] } as unknown as Partial<Screen>) });
+    expect(html.match(/data-follower="[^"]*"/g)).toEqual(['data-follower="gil"']);
+    const his = /<div class="aside-other" data-follower.*?<\/p><\/div>/.exec(html)![0];
+    expect(words(his).trim()).toBe('G Gilbert Thorne with you, lame');
+    expect(his).not.toMatch(/<button|<svg/);
+  });
   it('is its foot alone before play', () => {
     const a = PartyAside.of();
     expect([a.members, a.facts, a.when, a.aim]).toEqual([[], [], undefined, undefined]);
