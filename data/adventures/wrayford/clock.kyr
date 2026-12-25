@@ -42,8 +42,49 @@ Module wrayford "The Third Night" {
   Query stranger(g: group) means not homecomer(g).
   // ── Aims the page can lead with ───────────────────────────────────────────────────────────────────────────────────
   // Each is true while its question is open and says only what the company has learned; none names a way to answer it.
+  // A traveller led here by the world's own word comes with a question: who hangs there, and why still. The decree on
+  // the gatehouse door answers it, and what Wrayford does with its dead is asked at the house of one of them (OR-11106:
+  // a company led to the city had walked its streets twenty acts with no aim held).
+  Objective see_the_rail when stranger(party) and stillHanging() and not knows(party, decree_known) and not knows(party, third_night_custom)
+    toward gate_road "Three carters hang off the gatehouse at Wrayford's bridge. Find out why they hang there yet.".
+  Objective ask_the_widow when stranger(party) and stillHanging() and knows(party, decree_known) and not knows(party, third_night_custom)
+    toward pardoe_kitchen "Wat Pardoe, one of the three on the rail, had a house in Wain Row. Ask his people what is to be done for him.".
   Objective bury_the_dead when knows(party, third_night_custom) and stillHanging() and not buriedByNight(wray)
     toward gatehouse "Wrayford buries its dead on the third day, or they do not rest. Three men have hung on the gatehouse rail since the night of the rising.".
+  // Down from the rail and not yet in the ground: taken up where they lie (the leads, the reeve's yard, the bank or the
+  // stair they were lowered to), borne to the Acre, and laid there, each its own part of the one undertaking (OR-11287:
+  // the three cut down, the aim had ended with them on the leads, and the page led off to the wharf). Who bears whom is
+  // said in each condition itself, where the page reads which act is the step.
+  Query unburied() means state(rail, cut) and not releaseUnderway(wray) and not mothersMet(wray) and not verdictGiven(wray)
+    and not (buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead)).
+  Query lyingAt(p: place) means at(wat_dead, p) or at(dunstan_dead, p) or at(joss_dead, p).
+  Query stillThisSide() means lyingAt(gate_leads) or lyingAt(reeve_yard) or lyingAt(under_arches).
+  // Asked by name where setting them down short of the Acre would end it, which is no step of it.
+  Query someBorne() means borne(wat_dead) or borne(dunstan_dead) or borne(joss_dead).
+  Objective off_the_leads when unburied() and lyingAt(gate_leads)
+      and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward gate_leads "The three are down from the rail, and lie on the gatehouse leads. They are not buried there.".
+  Objective out_of_the_yard when unburied() and lyingAt(reeve_yard) and not lyingAt(gate_leads)
+      and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward reeve_yard "The reeve's men have the dead under a sheet in the Guildhall yard, to wait for the captain. They are not buried there.".
+  Objective up_from_the_bank when unburied() and lyingAt(under_arches) and not lyingAt(gate_leads) and not lyingAt(reeve_yard)
+      and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward under_arches "The dead lie on the bank under the first arch, on the city's side of the water.".
+  Objective up_the_ferry_stair when unburied() and lyingAt(south_stair) and not stillThisSide()
+      and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward south_stair "The dead lie at the south ferry-stair, a street from Saint Wade's Acre.".
+  Objective bear_them_over when unburied() and not at(party, wades_acre) and someBorne()
+    toward wades_acre "You have the dead of Wrayford on your shoulders. Saint Wade's Acre, over the water, is where the city buries.".
+  Objective set_them_down when unburied() and at(party, wades_acre)
+      and (bearing(?a, wat_dead) or bearing(?b, dunstan_dead) or bearing(?c, joss_dead))
+    toward wades_acre "You stand in Saint Wade's Acre with the dead on your shoulders. Lay them by the church door.".
+  Objective graves_for_them when unburied() and lyingAt(wades_acre) and not stillThisSide() and not lyingAt(south_stair)
+      and not state(graves, dug) and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward wades_acre "The dead lie by the church door in Saint Wade's Acre, and there are no graves dug.".
+  Objective lay_them_down when unburied() and lyingAt(wades_acre) and not stillThisSide() and not lyingAt(south_stair)
+      and state(graves, dug) and not (buried(wat_dead) and buried(dunstan_dead) and buried(joss_dead))
+      and not bearing(?a, wat_dead) and not bearing(?b, dunstan_dead) and not bearing(?c, joss_dead)
+    toward wades_acre "The graves are dug in Saint Wade's Acre, and the dead lie beside them.".
   Objective kit_at_midnight when knows(party, kit_plan) and not cartersOut(carters) and not cartersTaken(carters)
     "At midnight on the second night Kit Pardoe and the young carters mean to burn the Bridge Company's counting-house.".
   Objective answer_the_captain when knows(party, captain_question) and not verdictGiven(wray)

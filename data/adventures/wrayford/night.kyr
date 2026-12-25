@@ -34,7 +34,8 @@ Module wrayford "The Third Night" {
   Action take_up(actor: group, bearer: member, body: entity, site: place) "Have {bearer} take up {body}" {
     Description "Over the shoulder. Whoever bears the dead goes at half pace.".
     Requires able(actor) and company(actor) and at(actor, site) and memberOf(bearer, actor) and awake(bearer)
-      and deadBody(body) and at(body, site) and not borne(body) and not buried(body) and not bearing(bearer, ?o) and not inCart(body).
+      and deadBody(body) and at(body, site) and not borne(body) and not buried(body) and not bearing(bearer, ?o) and not inCart(body)
+      and not at(body, wades_acre).
     Time 1 minute.
     On success { Assert bearing(bearer, body). }
     Result "{bearer} gets {body} up over one shoulder, and stands, and finds the weight.".
