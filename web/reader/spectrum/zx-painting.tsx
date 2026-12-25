@@ -26,7 +26,7 @@ export interface ZxDrawn { dx: number; dy: number; dw: number; dh: number; face?
 // What is kept of a painting: its screen in black and white, or where its pixels could not be read, the painting drawn
 // in black and white without them (ZxUnread).
 // face: where a likeness's face came to stand on the screen (fractions of its width and height), for automation.
-export type ZxMade = { screen: ZxScreen; face?: [number, number] } | HTMLCanvasElement;
+export type ZxMade = { face?: [number, number] } & ({ screen: ZxScreen } | { unread: HTMLCanvasElement });
 export class ZxPainting {
   private static readonly cache = new Map<string, Promise<ZxMade | undefined>>();
   static readonly kept = 12;
@@ -44,11 +44,11 @@ export class ZxPainting {
         const to = canvas.current?.getContext('2d');
         if (!live || !made || !to) { return; }
         const at = ink ?? ZxColour.white;
-        if (made instanceof HTMLCanvasElement) { ZxPainting.inked(to, made, at); }
+        if ('unread' in made) { ZxPainting.inked(to, made.unread, at); }
         else if (!air) { to.putImageData(ZxPainting.image(ZxColour.dress(made.screen, at)), 0, 0); }
         else { stop = ZxPainting.weather(to, ZxColour.dress(made.screen, at), { air, kind: kind ?? 'scene' }); }
         draw(`${src}@${width}x${height}`);
-        place(made instanceof HTMLCanvasElement || !made.face ? undefined : made.face.map(v => v.toFixed(3)).join(','));
+        place(made.face?.map(v => v.toFixed(3)).join(','));
       });
       return () => { live = false; stop(); };
     }, [src, focus, width, height, asked, held, inked]);
@@ -193,13 +193,15 @@ export class ZxPainting {
     ctx.drawImage(img, drawn.dx, drawn.dy, drawn.dw, drawn.dh);
     // A page opened from a file reads no painting's pixels (the browser counts every file another origin, OR-2417):
     // the painting drawn in black and white by what a canvas does unread (ZxUnread), at the screen's size.
+    const held = drawn.face ? { face: drawn.face } : {};
     let data: ImageData;
-    try { data = ctx.getImageData(0, 0, width, height); } catch { return ZxPainting.unread(ctx, width, height); }
+    try { data = ctx.getImageData(0, 0, width, height); }
+    catch { return { unread: ZxPainting.unread(ctx, width, height), ...held }; }
     const filtering = performance.now();
     const screen = ZxFilter.screen(data.data, { width, height });
     const filter = performance.now() - filtering;
     ZxPainting.timings.push({ src, ms: performance.now() - started, filter });
-    return { screen, ...drawn.face ? { face: drawn.face } : {} };
+    return { screen, ...held };
   }
   // A tainted canvas: its pixels cannot be read back, so the painting is drawn in black and white on a canvas of its
   // own (ZxUnread), and the working canvas, tainted for good, let go.

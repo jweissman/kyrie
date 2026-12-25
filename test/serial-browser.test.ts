@@ -10,7 +10,7 @@ import { MonoBrowser } from './support/mono-browser';
 // skinny but tall (taking up the entire screen) during certain (but not all) narration": a stage direction's caption
 // had worn the side panel's own class, OR-11196). Whatever kind of words a moment has, they stand at the foot of the
 // picture, whole and on the screen, and never the height of it.
-describe.skipIf(!process.env.KYRIE_BROWSER)('the serial on the painted stage', () => {
+describe.skipIf(!process.env.KYRIE_BROWSER)('the serial on the stage', () => {
   let site = '', built = false, browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
     site = process.env.KYRIE_SPEC_SITE ?? '';
@@ -43,6 +43,35 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the serial on the painted stage', (
       }
       expect(await stage.count()).toBe(1);
       expect([wrong, [...seen].sort(), errors]).toEqual([[], ['aside', 'said', 'told'], []]);
+      await page.close();
+    }, 180000);
+    // On the Spectrum whoever speaks is held by the face over their words (a sitter cut out for the painted page was
+    // framed half below them), and no key is offered that asks nothing there (D why: OR-11199).
+    it(`shows each one's face over their words on the Spectrum, at ${size.width}`, async () => {
+      const { page, errors } = await MonoBrowser.page(browser, size, { site, query: '?render=spectrum' });
+      const mark = '[aria-label*="Westernesse, the serial"], [title*="Westernesse, the serial"]', wrong: string[] = [];
+      await page.locator(mark).first().click({ timeout: 60000 });
+      await page.locator('[aria-label="Pause"], [title="Pause"]').first().click();
+      let faces = 0, was = '';
+      for (let at = 0; at < 200 && !await page.locator('.zx-row').count(); at++) {
+        await page.waitForFunction(now => {
+          const said = document.querySelector('.zx')?.textContent ?? '', canvas = document.querySelector('.zx-canvas');
+          return said !== now && (!canvas || canvas.hasAttribute('data-drawn'));
+        }, was, { timeout: 30000 });
+        const seen = await page.evaluate(() => {
+          const canvas = document.querySelector<HTMLElement>('.zx-canvas[data-face]'), r = canvas?.getBoundingClientRect();
+          const face = r && r.top + Number(canvas!.dataset.face!.split(',')[1]) * r.height;
+          return { face, box: document.querySelector('[data-region="box"]')?.getBoundingClientRect().top,
+            text: document.querySelector('.zx')?.textContent ?? '' };
+        });
+        was = seen.text;
+        faces += seen.face === undefined ? 0 : 1;
+        if (/D why/.test(was) || (seen.face !== undefined && (seen.face < 0 || seen.face >= (seen.box ?? 0)))) {
+          wrong.push(`${at} ${seen.face} over ${seen.box}: ${was.slice(0, 80)}`);
+        }
+        await page.keyboard.press('ArrowRight');
+      }
+      expect([wrong, faces > 3, errors]).toEqual([[], true, []]);
       await page.close();
     }, 180000);
   }

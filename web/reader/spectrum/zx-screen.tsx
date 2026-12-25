@@ -276,11 +276,12 @@ export class ZxScreen {
       {...d?.tone ? {} : { 'aria-hidden': true, tabIndex: -1 }} onClick={() => say(ZxKeys.why(parts))}>{d?.tone ? '◆' : ''}</button>;
   }
   // The keys, each whole (a key and what it does never parted at a line's end): as many lines as the box's width
-  // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions).
+  // needs, so that none is cut at its right (it had read "… D why M s" in the scene's box and the fight's actions). D is
+  // offered on the pages that have a diamond, and asks nothing on the rest (the title's, the serial's: OR-11199).
   static foot(parts: ZxParts, pages: number): string[] {
     const n = Math.min(parts.rows.length, ZxRows.most);
     return [...n > 1 ? ['Q A move', 'ENTER take'] : n ? ['ENTER takes'] : [], ...pages > 1 ? ['O P page'] : [],
-      ...parts.back ? ['ESC back'] : [], 'D why', 'M sound'];
+      ...parts.back ? ['ESC back'] : [], ...parts.diamond ? ['D why'] : [], 'M sound'];
   }
   // How many rows a page of the screen shows: the grid's four, or every row where they are a page the engine has paged
   // already (PlaceQuestion, TalkQuestion, TradeQuestion, a step of the making): the frame pages only what no engine

@@ -2013,7 +2013,7 @@
    "sex": "woman",
    "age": "adult",
    "station": "middling",
-   "face": 25
+   "face": 36
   },
   "engineer": {
    "form": "portrait",
@@ -4879,7 +4879,7 @@
    "sex": "woman",
    "age": "young",
    "station": "labouring",
-   "face": 25
+   "face": 29
   },
   "remonstrant": {
    "form": "portrait",

@@ -49,7 +49,7 @@ export class ZxKeys {
     const page = /^(ArrowRight|p|P)$/.test(key) ? 1 : /^(ArrowLeft|o|O)$/.test(key) ? -1 : 0;
     if (page && now.pages > 1) { set.turn(now.page + page); set.light(0); set.say(undefined); return true; }
     if (key === 'Escape' && now.parts.back) { now.parts.back(); return true; }
-    if (key === 'd' || key === 'D') { set.say(ZxKeys.why(now.parts)); return true; }
+    if ((key === 'd' || key === 'D') && now.parts.diamond) { set.say(ZxKeys.why(now.parts)); return true; }
     return /^[1-9]$/.test(key);
   }
   private static take(row: ZxRow | undefined, n: number, now: ZxNow, set: ZxSet): boolean {
