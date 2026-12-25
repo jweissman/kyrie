@@ -1,4 +1,5 @@
 import type { AimWays } from './aim-stand';
+import type { Bar } from './led-again';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { AimStride } from './aim-stride';
@@ -24,11 +25,23 @@ export class AimStops {
       const stop = this.ways.stopped(place);
       if (stop?.held) { return stop.said; }
       if (stop && !this.ways.from(place).length) {
-        return `Nothing at ${this.ways.name(place)} bears on your aim now: `
+        return stop.bar ? this.still(stop.bar) : `Nothing at ${this.ways.name(place)} bears on your aim now: `
           + 'what it waits on is still to be found.';
       }
     }
     return undefined;
+  }
+  // What the page has named already as barring the way from here to the aim's step (OR-11542: up the stair from the
+  // hall under Palelake, where black water had barred the way, the page said that Palelake was still to be explored,
+  // and from its door the gold went back in).
+  before(): Bar | undefined {
+    return this.ways.over(this.screen.place.id).map(place => this.ways.stopped(place)?.bar).find(Boolean);
+  }
+  // A bar said again from elsewhere: it, and where.
+  still({ thing, at, works }: Bar): string {
+    const name = this.ways.name(thing), where = this.ways.called(at);
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} still bars the way${where ? ` at ${where}` : ''}, and `
+      + (works ? 'what opens it is still to be worked out.' : 'nothing has opened it yet.');
   }
   // The same of the first of the rows that act on the lead's step.
   ended(acting: readonly Candidate[]): string | undefined { return acting.map(c => this.said(c)).find(Boolean); }

@@ -100,9 +100,12 @@ export class AimLed {
       .some(([k, v]) => k !== 'actor' && c.lead.next.includes(v)));
     // With nothing led here but the bare ways on, the way out toward the town (OR-411: in the ossuary, the crypt's
     // stair up barred and dark, the gold had gone to the crypt and back nine times, nothing marked).
-    const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way');
+    const bare = c.acts.length > 0 && c.acts.every(a => a.why === 'way'), barred = c.lead.source === 'barred';
+    // What bars the way is said for the bar it is, here or from before it (AimStops.before).
+    const bar = barred ? AimAside.bar(c.campaign, { thing: c.lead.next[0]!, at: c.here }, tried) : c.stops.before();
     return AimAnswer.stands(bare ? WayPast.townward(c.campaign, c.at) : c.acts,
-      AimAside.frontier(c.campaign, c.here, c.lead, tried), { stop: { held: false } });
+      bar && !barred ? c.stops.still(bar) : AimAside.frontier(c.campaign, c.here, c.lead, tried),
+      { stop: { held: false, ...bar ? { bar } : {} } });
   }
   // Further into a site the aim is in, nothing within known to hold what it waits on: the way on into a room not been
   // to, the lead's first, is its step, gold, the frontier said beside it; a way into a fight that could end the
