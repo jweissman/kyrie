@@ -1,5 +1,5 @@
 {
- "version": "0.10.1",
+ "version": "0.11.0",
  "world": {
   "Arithmetic": "interface { kind, left, op, right }",
   "Asked": "interface { every?, ids, names, of? }",
@@ -200,7 +200,7 @@
   "PerkEffect": "interface { by?, target?, verb }",
   "PerkKind": "type 'boost' | 'trade-off' | 'rule' | 'grant' | 'lens'",
   "PerkTier": "type 'micro' | 'minor' | 'major' | 'legendary' | 'legend'",
-  "PerkVerb": "type 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks' | 'saves' | 'quality'",
+  "PerkVerb": "type 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks' | 'saves' | 'quality' | 'harm' | 'threat' | 'armour'",
   "Person": "interface { actions, arrives?, aspect?, authored?, backgroundId?, buys?, classId?, count?, creature?, device?, gear?, horizon?, id, level, name, names?, offers?, persona?, place?, professionId?, raceId?, role?, roles?, seen?, sells?, template?, traits?, variations?, wants? }",
   "PersonPart": "type [ 'Role', string ] | [ 'Ancestry' | 'Profession' | 'Background' | 'Calling' | 'Pronouns' | 'Species' | 'Temperament' | 'Manner' | 'Lair' | 'Refuge' | 'Fears' | 'Variant', string ] | [ 'Peaceable' ] | [ 'Numbers' | 'Level', number ] | [ 'Offers', string, string, number ] | [ 'Sells', string, number, number ] | [ 'Buys', string, number ]",
   "PersonaBinding": "class { static unbound }",

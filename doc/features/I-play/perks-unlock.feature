@@ -358,11 +358,31 @@ Feature: Perks that make possible what was impossible
       then what unlocks it, then one arc and its perks proved in the reference game before any other
     When: after the persona's wiring (persona2-1204) and OR-7420, Game and World
 
+  Scenario: The SRD's feats are perks a level may offer, each on its prerequisite
+    Spec: test/small/srd-feats.test.ts
+    In: the SRD's feats, taken as perks
+    Test: is offered on its prerequisite: a level, a calling, an ability score and the feat it stands on
+    Sources: DR-414; the owner, 25 December ("It would be nice to get all the feats in there for all the levels",
+      asks/2026-12-25-feats.md); DR-087. The first slice of OR-7738: nineteen more of the SRD's feats have a
+      counterpart (data/sources/srd35/feat-concordance.json), twenty-four of its 110. Three forms were written for
+      them (harm with a kind of weapon, the throw a blow tells on, armour class), and a perk may ask for a weapon
+      that is shot. They open at the second level (the general ones), the fourth (Weapon Specialization, Whirlwind
+      Attack), the eighth (Improved Critical) and the twelfth (Greater Weapon Specialization)
+
   @OR-7738 @P2 @requirement
   Scenario: Perks and feats migrated, with SRD closure or its blockers named
     Wanted: "Where are the perks?" A whole set of perks and feats modelled and migrated, closing an SRD migration around
       them or naming its blockers | the owner, 5 December
-    Status: open (7 Dec, register-1207)
+    Status: open (25 Dec, content-flow-1225): 24 of the SRD's 110 feats have a counterpart, 86 none
+      (`bun scripts/srd-feat-manifest.ts`). A first reading of the rules the 86 wait on, by family, each to be checked as
+      its slice is taken: a rule the fight can be given (Power Attack, Combat Expertise, Great Cleave, Rapid Shot,
+      Manyshot, Blind-Fight, Diehard, Endurance, Combat Casting, the turning feats, Augment Summoning, Spell Focus
+      and Penetration, Skill Focus, the skill feats whose skills the catalog lacks); a cost by spell level at
+      casting (the nine metamagic feats); a caster making a magic thing (the eight item creation feats); a mount in
+      a fight (five); a second weapon in the other hand (four); distance and a blow given for leaving it (Mobility,
+      Spring Attack, Shot on the Run, Far Shot, Precise Shot, Combat Reflexes); a manoeuvre as an act (bull rush,
+      disarm, grapple, overrun, sunder, trip); and a penalty for arms and armour one is not trained in (the eight
+      proficiencies)
     How: an audit first (beside OR-6097), then a migration by proof slices
     When: M22-beta, Game
 

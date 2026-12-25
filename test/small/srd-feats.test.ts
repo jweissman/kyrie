@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'bun:test';
+import { Content } from '../../src/content';
+import { Effects } from '../../src/effects';
+import { ItemCatalog } from '../../src/item-catalog';
+import { CombatProjection } from '../../src/combat-projection';
+import { Advancement } from '../../src/rules/advancement';
+import { Checks } from '../../src/rules/checks';
+import { Traits } from '../../src/ports/traits';
+import { PerkText } from '../../src/presentation/perk-text';
+import { SrdFeatManifest } from '../../scripts/srd-feat-manifest';
+import type { Creature } from '../../src/creature';
+
+// The SRD's feats as perks (OR-7738, DR-087; data/rules/perks.mercy, data/sources/srd35/feat-concordance.json): each
+// changes its holder's fighting or checks, is offered on its prerequisite, and is said by its effect.
+const content = new Content('srd-feats'), catalog = ItemCatalog.canon;
+type Made = { classId: string; level?: number; wields?: string; qualities?: Record<string, number> };
+const made = (id: string, m: Made, feats: string[] = []): Creature => {
+  const c = content.createCreature(catalog, id, { raceId: 'human', classId: m.classId, level: m.level ?? 4 });
+  Object.assign(c.base, m.qualities ?? {});
+  const armed = (c.state.inventory ?? []).filter(i => !(i.equipped && catalog.get(i.definition).weapon));
+  if (m.wields) { c.state.inventory = [...armed, { id: 'wielded', definition: m.wields, equipped: true }]; }
+  for (const f of feats) { Advancement.bestow(c, f); }
+  return c;
+};
+const fights = (c: Creature) => Effects.combatant(CombatProjection.fighter(catalog, c, 'fighters')).modifiers;
+// What a feat adds to a number of its holder's fighting, beside one made the same without it.
+// The same life made twice (a made life's kit and nature are drawn by its id).
+const adds = (key: 'ac' | 'initiative' | 'toHit' | 'criticalRangeIncrease', m: Made, ...feats: string[]) =>
+  (fights(made('subject', m, feats))[key] ?? 0) - (fights(made('subject', m))[key] ?? 0);
+const harm = (m: Made, ...feats: string[]) => fights(made('subject', m, feats)).bonusDamage;
+const offered = (m: Made, held: string[] = []) => {
+  const c = made('asked', m, held);
+  c.state.advances = { qualities: 0, spells: 0, perks: 1 };
+  return Advancement.perksOffered(c);
+};
+const axe: Made = { classId: 'warrior', wields: 'battleaxe' }, bow: Made = { classId: 'ranger', wields: 'longbow' };
+
+describe('the SRD\'s feats, taken as perks', () => {
+  it('Improved Initiative is four on the initiative, and Dodge one on the armour class', () => {
+    expect([adds('initiative', axe, 'improved_initiative'), adds('ac', axe, 'sidestep')]).toEqual([4, -1]);
+  });
+  it('Weapon Focus is one to hit with its kind in hand, in a fight as it is projected, and none with another', () => {
+    expect([adds('toHit', axe, 'focus_axe'), adds('toHit', { ...axe, wields: 'longsword' }, 'focus_axe')]).toEqual([1, 0]);
+  });
+  it('Point Blank Shot is one to hit and one more harm with what is shot, and nothing with a blade in hand', () => {
+    expect([adds('toHit', bow, 'point_blank_shot'), harm(bow, 'point_blank_shot')]).toEqual([1, '1']);
+    expect([adds('toHit', axe, 'point_blank_shot'), harm(axe, 'point_blank_shot')]).toEqual([0, undefined]);
+  });
+  it('Weapon Specialization is two more harm with its kind of weapon, the greater two again, and none with another', () => {
+    const kept = ['focus_axe', 'specialization_axe'];
+    expect(harm(axe, ...kept)).toBe('2');
+    expect(harm({ ...axe, level: 12 }, ...kept, 'greater_focus_axe', 'greater_specialization_axe')).toBe('2 + 2');
+    expect(harm({ ...axe, wields: 'longsword' }, ...kept)).toBeUndefined();
+  });
+  it('Improved Critical tells on one face more of the die with its kind of weapon', () => {
+    expect(adds('criticalRangeIncrease', axe, 'focus_axe', 'improved_critical_axe')).toBe(1);
+    expect(adds('criticalRangeIncrease', { ...axe, wields: 'longsword' }, 'focus_axe', 'improved_critical_axe')).toBe(0);
+  });
+  it('a feat of two skills raises both checks by two', () => {
+    const plain = made('plain', axe), deft = made('deft', axe, ['nimble_fingers']);
+    expect(['trapwork', 'lockwork'].map(skill => Checks.bonus(catalog, deft, skill).racial
+      - Checks.bonus(catalog, plain, skill).racial)).toEqual([2, 2]);
+  });
+  it('is offered on its prerequisite: a level, a calling, an ability score and the feat it stands on', () => {
+    const able = { strength: 10, dexterity: 13, intelligence: 13 };
+    const open = (id: string, m: Made, held: string[] = []) => {
+      const c = made('asked', m, held), on = Traits.of(id)!.perk!.offered;
+      return Array.isArray(on) && on.every(x => Advancement.holds(c, x));
+    };
+    expect([open('sidestep', { ...axe, qualities: { dexterity: 12 } }), open('sidestep', { ...axe, qualities: able })])
+      .toEqual([false, true]);
+    expect([open('specialization_axe', axe), open('specialization_axe', axe, ['focus_axe']),
+      open('specialization_axe', { ...bow, wields: 'battleaxe' }, ['focus_axe'])]).toEqual([false, true, false]);
+    expect([open('whirlwind_attack', { ...axe, qualities: able }), open('whirlwind_attack', { ...axe, qualities: able },
+      ['sidestep']), open('whirlwind_attack', { ...axe, level: 3, qualities: able }, ['sidestep'])])
+      .toEqual([false, true, false]);
+    expect([open('improved_critical_axe', axe, ['focus_axe']), open('improved_critical_axe', { ...axe, level: 8 },
+      ['focus_axe'])]).toEqual([false, true]);
+    expect(offered(axe, ['focus_axe'])).toContain('specialization_axe');
+  });
+  it('is said as what it does', () => {
+    const said = (id: string) => `${Traits.of(id)!.description} ${PerkText.changes(Traits.of(id)!)}`;
+    expect(said('specialization_axe')).toContain('every axe blow does 2 more harm');
+    expect(said('improved_critical_axe')).toContain('19');
+    expect(said('sidestep')).toContain('+1 to armour class');
+  });
+  it('every counterpart the concordance names is a perk or a trait the rules hold', () => {
+    const named = Object.values(SrdFeatManifest.map).flat().map(m => m.id.replace('?w', 'axe'));
+    expect(named.filter(id => !Traits.of(id))).toEqual([]);
+    expect(named.length).toBeGreaterThanOrEqual(24);
+  });
+});

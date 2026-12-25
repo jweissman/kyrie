@@ -329,7 +329,7 @@ export class CatalogContext {
     const tags = [...w.tags ?? [], ...CatalogContext.wonder(id) && !w.tags?.includes('magic') ? ['magic'] : [],
       ...passes && !w.tags?.includes(passes) ? [passes] : []];
     return { id, name: name ?? this.get(id).name, damage: w.damage, type: w.type,
-      ...w.weight ? { weight: w.weight } : {},
+      ...w.weight ? { weight: w.weight } : {}, ...w.kind ? { kind: w.kind } : {},
       ...w.missile ? { missile: true } : {}, ...w.intercept ? { intercept: true } : {},
       ...w.natural ? { natural: true } : {}, ...w.triggers === false ? { triggers: false as const } : {},
       ...tags.length ? { tags } : {} };

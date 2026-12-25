@@ -11,7 +11,7 @@ export type PerkKind = 'boost' | 'trade-off' | 'rule' | 'grant' | 'lens';
 // A tier is a budget, not a strength (the perk design, perkdesign-1201 §1): a major and above has a glyph.
 export type PerkTier = 'micro' | 'minor' | 'major' | 'legendary' | 'legend';
 export type PerkVerb = 'teach' | 'prove' | 'grant' | 'reroll' | 'initiative' | 'search' | 'hits' | 'guard' | 'checks'
-  | 'saves' | 'quality';
+  | 'saves' | 'quality' | 'harm' | 'threat' | 'armour';
 // One effect: what it does (its verb), what it touches (a skill, a save, a quality, a kind of weapon or armour, an
 // ability granted), and by how much, signed (Lower is negative). A natural 1 thrown again touches nothing named.
 export interface PerkEffect { verb: PerkVerb; target?: string; by?: number }
@@ -106,7 +106,7 @@ export class MercyPerks {
     if (verb === 'teach' || verb === 'prove' || verb === 'grant') { return { verb, target: parts[1]!.sourceString }; }
     const sign = parts[0]!.sourceString === 'Lower' ? -1 : 1;
     const by = sign * Number(parts.find(p => p.ctorName === 'integer')!.sourceString);
-    if (verb === 'initiative' || verb === 'search') { return { verb, by }; }
+    if (verb === 'initiative' || verb === 'search' || verb === 'armour') { return { verb, by }; }
     const target = parts.find((p, i) => i > 0 && p.ctorName === 'term')!.sourceString;
     return { verb, target, by };
   }

@@ -81,7 +81,8 @@ Mercy <: Kyr {
   // Perks (OR-6090; the owner, 1 December: "perks are a reverse map of what's implemented"): what a character may
   // take that changes what they can do. Each is declared once: its tier, its kind, its glyph (an emblem), the conditions it is offered on, and its effects, each a statement of what its holder
   // can do that they could not (a skill taught, a check raised or proved, a quality raised or lowered, a save, the
-  // initiative, blows with a kind of weapon, guard in a kind of armour, a search). Its Atlas colour is never written:
+  // initiative, blows with a kind of weapon (whether they land, their harm, the throw they tell on), guard in a kind of
+  // armour or in any, a search). Its Atlas colour is never written:
   // it is read from what its effects touch (MercyPerks, PerkForms). `for each` writes one perk for every element of a
   // catalog domain (a kind of weapon, a type of armour), `?x` the element in its id, its name and its effects.
   // Its tier and kind are written first, as words (the perk design, perkdesign-1201: micro, minor, major,
@@ -116,6 +117,9 @@ Mercy <: Kyr {
              | PerkDirection "search" "by" integer "." -- search
              | PerkDirection "hits" "with" term "by" integer "." -- hits
              | PerkDirection "guard" "in" term "armour" "by" integer "." -- guard
+             | PerkDirection "harm" "with" term "by" integer "." -- harm
+             | PerkDirection "threat" "with" term "by" integer "." -- threat
+             | PerkDirection "armour" "class" "by" integer "." -- armour
              | PerkDirection term "checks" "by" integer "." -- checks
              | PerkDirection term "saves" "by" integer "." -- saves
              | PerkDirection term "by" integer "." -- quality

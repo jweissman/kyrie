@@ -1,20 +1,77 @@
 {
  "about": "Explicit semantic counterparts between SRD feats and local content. Presence is not an execution grade; the manifest judges that separately.",
  "feats": {
-    "great-fortitude": [
-     {"source":"mercy","id":"great_fortitude","fidelity":"adapted"}
-    ],
-    "iron-will": [
-     {"source":"mercy","id":"iron_will","fidelity":"adapted"}
-    ],
-    "lightning-reflexes": [
-     {"source":"mercy","id":"lightning_reflexes","fidelity":"adapted"}
-    ],
-    "greater-weapon-focus": [
-     {"source":"mercy","id":"greater_focus_?w","fidelity":"adapted"}
-    ],
+  "acrobatic": [
+   {"source":"mercy","id":"acrobatic","fidelity":"adapted","note":"Tumbling alone: there is no skill of jumping."}
+  ],
+  "athletic": [
+   {"source":"mercy","id":"athletic","fidelity":"adapted","note":"Climbing alone: there is no skill of swimming."}
+  ],
+  "cleave": [
+   {"source":"mercy","id":"cleaving","fidelity":"adapted","note":"Grants the Cleave technique, used as an act; Power Attack is not asked."}
+  ],
+  "dodge": [
+   {"source":"mercy","id":"sidestep","fidelity":"adapted","note":"Against every foe, where the SRD's is against one named each turn."}
+  ],
+  "great-fortitude": [
+   {"source":"mercy","id":"great_fortitude","fidelity":"adapted"}
+  ],
+  "greater-weapon-focus": [
+   {"source":"mercy","id":"greater_focus_?w","fidelity":"adapted"}
+  ],
+  "greater-weapon-specialization": [
+   {"source":"mercy","id":"greater_specialization_?w","fidelity":"faithful"}
+  ],
+  "improved-critical": [
+   {"source":"mercy","id":"improved_critical_?w","fidelity":"adapted","note":"Every weapon here tells on a 20 alone, so doubled is one face more; asks the kind's focus and the eighth level."}
+  ],
+  "improved-feint": [
+   {"source":"mercy","id":"feinting","fidelity":"adapted","note":"Grants the feint, which nobody has untaught; Combat Expertise is not asked."}
+  ],
+  "improved-initiative": [
+   {"source":"mercy","id":"improved_initiative","fidelity":"faithful"}
+  ],
+  "investigator": [
+   {"source":"mercy","id":"searcher","fidelity":"adapted","note":"Searching, with Lore where the SRD has Gather Information."}
+  ],
+  "iron-will": [
+   {"source":"mercy","id":"iron_will","fidelity":"adapted"}
+  ],
+  "lightning-reflexes": [
+   {"source":"mercy","id":"lightning_reflexes","fidelity":"adapted"}
+  ],
+  "negotiator": [
+   {"source":"mercy","id":"negotiator","fidelity":"faithful"}
+  ],
+  "nimble-fingers": [
+   {"source":"mercy","id":"nimble_fingers","fidelity":"faithful"}
+  ],
+  "persuasive": [
+   {"source":"mercy","id":"persuasive","fidelity":"faithful"}
+  ],
+  "point-blank-shot": [
+   {"source":"mercy","id":"point_blank_shot","fidelity":"adapted","note":"A fight here measures no distance: it holds at any range."}
+  ],
+  "self-sufficient": [
+   {"source":"mercy","id":"self_sufficient","fidelity":"faithful"}
+  ],
+  "stealthy": [
+   {"source":"mercy","id":"soft_footed","fidelity":"faithful","note":"Hide and Move Silently are one skill here."}
+  ],
+  "toughness": [
+   {"source":"orsino","id":"toughness","fidelity":"adapted","note":"A trait a life is made with (OR-11016), not yet a level's choice."}
+  ],
+  "track": [
+   {"source":"mercy","id":"track","fidelity":"adapted","note":"Teaches Woodcraft, which reads tracks."}
+  ],
   "weapon-focus": [
    {"source":"mercy","id":"focus_?w","fidelity":"faithful"}
+  ],
+  "weapon-specialization": [
+   {"source":"mercy","id":"specialization_?w","fidelity":"faithful"}
+  ],
+  "whirlwind-attack": [
+   {"source":"mercy","id":"whirlwind_attack","fidelity":"adapted","note":"Asks Dodge and both scores; Combat Expertise, Mobility and Spring Attack are not written."}
   ]
  }
 }

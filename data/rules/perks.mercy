@@ -202,6 +202,57 @@ Perk greater_focus_?w "?w greater focus" micro boost for each weaponkind ?w
 Perk guard_?a "?a guard" minor boost for each armourtype ?a offered when level >= 2
   says "Practised in one kind of armour: +1 to armour class in it." { Raise guard in ?a armour by 1. }
 
+// The SRD's feats (data/sources/srd35/feats.json, each with its counterpart in feat-concordance.json; OR-7738,
+// DR-087; DR-414), taken as every perk is, a level's choice. A feat is offered on its prerequisite: a base attack
+// bonus read as a level, a feat it stands on as a perk held, an ability score as it is. One that names two skills
+// raises those the catalog has. The fighter's are a warrior's.
+Perk improved_initiative "Improved Initiative" minor boost offered when level >= 2
+  says "First to move: +4 initiative." { Raise initiative by 4. }
+Perk sidestep "Dodge" minor boost offered when level >= 2 and dexterity >= 13
+  says "Seldom where the blow lands: +1 to armour class." { Raise armour class by 1. }
+Perk point_blank_shot "Point Blank Shot" minor boost offered when level >= 2
+  says "Shoots or throws at what is close: +1 to hit and 1 more harm with a bow, a sling or anything thrown." {
+  Raise hits with missiles by 1. Raise harm with missiles by 1.
+}
+Perk cleaving "Cleave" minor grant offered when level >= 2 and strength >= 13
+  says "A blow that fells one foe goes on into the next." { Grant cleave. }
+Perk feinting "Improved Feint" minor grant offered when level >= 2 and intelligence >= 13
+  says "Shows a foe one blow and lands another." { Grant feint. }
+Perk whirlwind_attack "Whirlwind Attack" minor grant
+  offered when level >= 4 and dexterity >= 13 and intelligence >= 13 and holding sidestep
+  says "One turn of the blade strikes at every foe in reach." { Grant whirlwind. }
+Perk specialization_?w "?w specialization" minor boost for each weaponkind ?w
+  offered when level >= 4 and calling warrior and holding focus_?w
+  says "A warrior's long study of the ?w: every ?w blow does 2 more harm." { Raise harm with ?w by 2. }
+Perk improved_critical_?w "?w improved critical" minor boost for each weaponkind ?w
+  offered when level >= 8 and holding focus_?w
+  says "Every ?w blow looks for the gap and tells on a 19 as on a 20." { Raise threat with ?w by 1. }
+Perk greater_specialization_?w "?w greater specialization" minor boost for each weaponkind ?w
+  offered when level >= 12 and calling warrior and holding greater_focus_?w and holding specialization_?w
+  says "The ?w mastered: every ?w blow does 2 more harm again." { Raise harm with ?w by 2. }
+Perk negotiator "Negotiator" micro boost offered when level >= 2
+  says "Hears what the other side wants: +2 to persuade them and +2 to read them." {
+  Raise persuasion checks by 2. Raise insight checks by 2.
+}
+Perk persuasive "Persuasive" micro boost offered when level >= 2
+  says "Believed, or feared: Deception +2, Intimidation +2." {
+  Raise deception checks by 2. Raise intimidation checks by 2.
+}
+Perk nimble_fingers "Nimble Fingers" micro boost offered when level >= 2
+  says "Small works give way: Trapwork +2, Lockwork +2." {
+  Raise trapwork checks by 2. Raise lockwork checks by 2.
+}
+Perk self_sufficient "Self-Sufficient" micro boost offered when level >= 2
+  says "Needs no town: Mending +2, Woodcraft +2." { Raise mending checks by 2. Raise woodcraft checks by 2. }
+Perk athletic "Athletic" micro boost offered when level >= 2
+  says "Goes up what others go round: Climbing +2." { Raise climbing checks by 2. }
+Perk acrobatic "Acrobatic" micro boost offered when level >= 2
+  says "Falls well and lands standing: Tumbling +2." { Raise tumbling checks by 2. }
+Perk soft_footed "Stealthy" micro boost offered when level >= 2
+  says "Unseen and unheard: Stealth +2." { Raise stealth checks by 2. }
+Perk track "Track" minor grant offered when level >= 2
+  says "Follows what went this way, and knows what it was: Woodcraft." { Teach woodcraft. }
+
 // A conjunction, on the second list (the owner, 1 December: "Howdy, Sheriff", desert and blue: a cowboy-investigator):
 // only for a life of the law that began in the desert (the design's law professions, those the portraits and the
 // backgrounds have). Its rule change (a desert town's people asked about strangers) waits on OR-6097.

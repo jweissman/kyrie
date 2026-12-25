@@ -25,6 +25,9 @@ const made = (id: string, traits: string[] = [], more: Partial<Creature> = {}): 
 };
 const fighter = (c: Creature) => CombatProjection.fighter(catalog, c, 'fighters');
 const declared = PerkForms.declared();
+// A fighter with a weapon of a kind in hand, or one that is shot (`missiles`).
+const armed = (f: ReturnType<typeof fighter>, named: string) => Effects.combatant({ ...f, equipment: { ...f.equipment,
+  weapon: { ...f.equipment.weapon, kind: named, ...named === 'missiles' ? { missile: true } : {} } } });
 // What an effect changes, for one holding the perk and one not: a number the rules read, or whether they can at all.
 const reading = (e: PerkEffect, c: Creature): number => {
   const f = fighter(c);
@@ -39,10 +42,12 @@ const reading = (e: PerkEffect, c: Creature): number => {
     case 'quality': return Effects.scores(f)[e.target as 'strength'];
     case 'initiative': return Effects.modifiers(f).initiative ?? 0;
     case 'search': return Searching.score(c);
-    case 'hits': return Fighting.toHit(Effects.combatant({ ...f, equipment: { ...f.equipment,
-      weapon: { ...f.equipment.weapon, kind: e.target! } } }));
+    case 'hits': return Fighting.toHit(armed(f, e.target!));
+    case 'harm': return `${armed(f, e.target!).modifiers.bonusDamage ?? 0}`.split('+').reduce((n, x) => n + Number(x), 0);
+    case 'threat': return armed(f, e.target!).modifiers.criticalRangeIncrease ?? 0;
     case 'guard': return -Fighting.armorClass(Effects.combatant({ ...f, equipment: { ...f.equipment,
       armor: { type: e.target! } } }));
+    case 'armour': return -Fighting.armorClass(Effects.combatant(f));
   }
 };
 

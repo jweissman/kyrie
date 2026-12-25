@@ -326,6 +326,7 @@ export class CharacterSheets {
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       // A luck with the dice: a halfling's, or a perk's (OR-11094).
       ...m.rerollNaturalOnes ? [{ label: 'Rolls again', value: 'a 1' }] : [],
+      ...m.criticalRangeIncrease ? [{ label: 'A telling blow', value: `on ${20 - m.criticalRangeIncrease} or more` }] : [],
       ...m.untargetable ? [{ label: 'Out of reach', value: 'nothing can be aimed at them' }] : []];
   }
   // A kind of harm and by how much: a tenth's proof and a third's had read alike (the staves' census, OR-10498).
@@ -381,8 +382,9 @@ export class CharacterSheets {
   // The skills the member brings, where each comes from, and what a check on it adds.
   static skills(catalog: ItemCatalog, c: Creature): SkillRow[] {
     return Object.entries(CharacterFacts.given.skills())
-      .filter(([id]) => PartyCapabilities.brings(catalog, id, c) || Checks.automatic(c, id))
-      .map(([id, s]) => ({ id, name: s.name, text: s.description, from: this.from(c, id),
+      .filter(([id]) => this.theirs(catalog, c, id) || this.raised(c, id))
+      .map(([id, s]) => ({ id, name: s.name, text: s.description,
+        from: this.theirs(catalog, c, id) ? this.from(c, id) : 'untrained',
         ...s.means ? { means: true } : {}, ...Checks.automatic(c, id) ? { sure: true as const } : {},
         ...Checks.qualities[id] ? { check: Checks.total(catalog, c, id) } : {} }));
   }
@@ -395,6 +397,14 @@ export class CharacterSheets {
     }
     if ((Callings.table()[c.classId ?? '']?.skills ?? []).includes(id)) { return 'calling'; }
     return Checks.automatic(c, id) ? 'perk' : 'gear';
+  }
+  private static theirs(catalog: ItemCatalog, c: Creature, id: string): boolean {
+    return PartyCapabilities.brings(catalog, id, c) || Checks.automatic(c, id);
+  }
+  // A skill they never learnt whose check a perk or their nature raises all the same (a feat's +2: the sheet census had
+  // found it nowhere on the sheet).
+  private static raised(c: Creature, id: string): boolean {
+    return !!Checks.qualities[id] && Checks.racial(c, id) !== 0;
   }
   // A level's development: what is left to spend, and each way of spending it with what it would change; where the
   // engine offers it now, the command that spends it (`offered`: the member's commands, by id), and where it does
