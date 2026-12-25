@@ -31,7 +31,8 @@ describe('the company\'s own page', () => {
     const t = await start(yard, { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 1,
       backgroundId: 'soldier' }] });
     const who = t.screen.party[0]!.id;
-    expect(opens(t)).toEqual([`view:hero:${who}`, `view:company:${who}`]);
+    // The face opens it; the aim, with none held, opens nothing (OR-11561).
+    expect(opens(t)).toEqual([`view:hero:${who}`, undefined]);
     const html = drawn(t);
     expect(marks(html)).toEqual(['explore', 'explore', 'lenses', 'explore']);
     expect(html).toMatch(/data-fold="folded"/);
