@@ -9,6 +9,7 @@ import { Expressions } from '../src/rules/expressions';
 import { Burden } from '../src/rules/burden';
 import { Checks } from '../src/rules/checks';
 import { LootTables } from '../src/canon/loot-tables';
+import { KindDefenses } from '../src/kind-defenses';
 import { Battle } from '../src/battle';
 import { Creation } from '../src/rules/creation';
 import { FieldUse } from '../src/campaign/field-use';
@@ -28,6 +29,31 @@ class Kit {
 }
 
 describe('what the item audit found the runtime left undone', () => {
+  it('turns ten, twenty or thirty points of the matching dragon breath only while worn', () => {
+    for (const [lineage, energy] of Object.entries({ red: 'fire', white: 'cold', blue: 'lightning',
+      black: 'acid', bronze: 'sonic' })) {
+      const dragon = new Content('rings').creature(`dragon/${lineage}_lineage`, 'worm', 'goblins');
+      const breath = Content.abilities.find(a => dragon.abilities.includes(a.id) && a.id.startsWith('breathe_'));
+      const harm = breath?.effects.find(e => e.kind === 'damage');
+      if (harm?.kind !== 'damage' || !harm.damageType) { throw new Error(lineage); }
+      for (const [grade, amount] of [['', 10], ['major_', 20], ['greater_', 30]] as const) {
+        const s = Kit.store(), definition = `ring_of_${grade}${energy}_resistance`;
+        Items.take(s, 'hero', { id: 'band', definition });
+        const struck = (type: string) => KindDefenses.through(
+          CombatProjection.fighter(ItemCatalog.canon, s.get('hero'), 'fighters'),
+          { type, amount: 38, bonus: 0 }, false).amount;
+        expect(struck(harm.damageType)).toBe(38);
+        Items.equip(s, 'hero', 'band');
+        expect(struck(harm.damageType), definition).toBe(38 - amount);
+        expect(struck(energy === 'cold' ? 'fire' : 'cold')).toBe(38);
+        if (grade) {
+          Items.take(s, 'hero', { id: 'second', definition: `ring_of_${energy}_resistance` });
+          Items.equip(s, 'hero', 'second');
+          expect(struck(harm.damageType), 'only the stronger ring counts').toBe(38 - amount);
+        }
+      }
+    }
+  });
   it('lets characters equip distinct legendary staves and higher-value elite weapons', () => {
     const kinds = ['staff_of_the_anchor', 'staff_of_cinders', 'staff_of_mercy',
       'blade_of_the_last_watch', 'hammer_of_the_fallen_star'];

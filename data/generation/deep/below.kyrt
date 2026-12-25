@@ -16,3 +16,7 @@
   // (src/world/deep/deep-guarded.ts; OR-8900).
   Place {hoard} "under the cache" is room within {within}.
   Observe {id}_hoard_seen at {room} when able({id}) and deepLaden({id}) "Stones glitter in a heap against the far wall. Their keepers stand between them and you.".
+
+--- precaution
+  Observe {id}_warning at {entry} as sign when able({id}) and at({id}_ward, {room}) {!sign}.
+  Item {id}_ward {!name} is {kind} at {room}.

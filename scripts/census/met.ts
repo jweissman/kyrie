@@ -1,10 +1,10 @@
 import type { CampaignView } from '../../src/campaign-view';
+import { ItemCatalog } from '../../src/item-catalog';
 import { Canon } from '../../src/canon/canon';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { Crossings } from '../../test/support/crossings';
 import { FirstHour } from '../../test/support/first-hour';
 import { HonestPlayer } from '../../test/support/honest-player';
-import { PageLacks } from './page-lacks';
 
 // What a life meets (DR-395; the owner, 28 December: "It's no use if we add a bunch of things to the game that don't
 // actually end up encountered in play"): lives made as the page makes one and led by the page alone (HonestPlayer), and
@@ -22,18 +22,17 @@ import { PageLacks } from './page-lacks';
 //             a life apart (OR-11102);
 //   unled     the moves with an aim held and nothing leading toward it, by why the page said so; aimless    those with
 //             no aim held at all (OR-11282: an intention made, and its thread lost);
-//   lacks     pages that show no way never taken where there is one, or no work where the aim is beyond the company
-//             (PageLacks): which, its move and its place;
 //   stopped   the page led nowhere before the moves were done; fell    the company did;
 //   asked     what an act there asked for that nobody of the company had, and at how many places.
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
-  foes: string[]; fights?: string[]; beside?: string[]; things: string[]; places: number; back: number; walked?: number;
-  crossed: Record<string, number>; came?: Record<string, number>; trail: string[];
+  // Observed in the pack, equipped, and spent in combat. Older kept lives have none of these readings.
+  carried?: string[]; equipped?: string[]; usedInCombat?: string[];
+  foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
+  crossed: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
   asked: Record<string, number>; unled: Record<string, number>; aimless: number;
-  lacks?: string[];
 }
 export class Met {
   static readonly callings = ['warrior', 'mage', 'thief', 'cleric'];
@@ -46,9 +45,10 @@ export class Met {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
-    const beside = new Set<string>(), came: Record<string, number> = {};
+    const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
+    const beside = new Set<string>();
     const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
-    const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s), lacks: string[] = [];
+    const unled: Record<string, number> = {}, fights: string[] = [], walk = new Crossings(s);
     let stopped: string | undefined, n = 0, aimless = 0, walked = 0;
     for (; n < moves && c.running; n++) {
       const here = c.world.one('at', 'party') ?? '';
@@ -56,7 +56,6 @@ export class Met {
       const { glance: g, screen } = h.glanced, lead = g.acts[0];
       const led = lead ? `${lead.why}${lead.continues ? ' gold' : ''}` : 'none';
       const aim = screen.aims?.find(a => a.followed)?.id;
-      lacks.push(...PageLacks.of(h.glanced).map(k => `${k} ${n} ${here}`));
       if (!aim) { aimless++; } else if (!g.acts.some(a => a.continues)) {
         const why = Met.unled(g.continuance?.said);
         unled[why] = (unled[why] ?? 0) + 1;
@@ -69,7 +68,10 @@ export class Met {
       for (const [, id] of JSON.stringify(h.glanced.screen).matchAll(/"command":"([^"]+)"/g)) {
         for (const x of Met.named(c, id!)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
       }
-      for (const i of h.glanced.screen.items) { things.add(i.kind); }
+      for (const i of screen.items) {
+        things.add(i.kind); carried.add(i.kind);
+        if (i.equipped) { equipped.add(i.kind); }
+      }
       for (const kind of Met.beside(c, h.glanced.screen.people.map(p => p.id))) { beside.add(kind); }
       const from = c.history.length, need = Crossings.need(h.glanced);
       try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
@@ -80,32 +82,33 @@ export class Met {
         const deed = /^\w+/.exec(e.action)?.[0] ?? e.action;
         deeds[deed] = (deeds[deed] ?? 0) + 1;
         for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
-        const met = new Set<string>();
-        Met.fought(c, e.combat, met, cast);
-        for (const kind of met) { foes.add(kind); }
-        if (met.size && e.combat.some(x => x.type === 'initiative')) { fights.push(`${n} ${[...met].join('+')}`); }
+        Met.fought(c, e.combat, foes, cast);
+        for (const kind of Met.used(c.readout.partyIds, e.combat)) { usedInCombat.add(kind); }
       }
     }
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
-      foes: [...foes], fights, beside: [...beside], things: [...things],
-      places: places.size, back: Object.values(came).reduce((a, b) => a + b, 0), crossed, came, walked,
-      trail, unled, aimless, lacks,
+      foes: [...foes], beside: [...beside], things: [...things],
+      carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat],
+      places: places.size, back, crossed, trail, unled, aimless,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
-      known: this.known(c), field: [...field], cast: [...cast], fieldCast: [...fieldCast],
+      known: [...new Set(Met.known(c))], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
-  }
-  // The spells the company knows.
-  private static known(c: Pick<CampaignView, 'readout'>): string[] {
-    const known = c.readout.partyIds.flatMap(id => {
-      const x = c.readout.creatures.find(k => k.id === id);
-      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
-    });
-    return [...new Set(known.filter(a => Canon.abilities[a]?.spell))];
   }
   // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
   static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {
     return id.split(/[(),]/).slice(1).flatMap(a => [a, a.split('__').at(-1)!])
       .filter(a => !!c.catalog.definition(a) || !!Canon.abilities[a]?.spell);
+  }
+  private static known(c: Pick<CampaignView, 'readout'>) {
+    return c.readout.partyIds.flatMap(id => {
+      const x = c.readout.creatures.find(k => k.id === id);
+      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
+    }).filter(a => Canon.abilities[a]?.spell);
+  }
+  static used(party: readonly string[],
+    events: readonly { type: string; command?: { actor: string; ability: string } }[]) {
+    return events.flatMap(({ type, command }) => type === 'action' && command && party.includes(command.actor)
+      && ItemCatalog.carried(command.ability) ? [command.ability.slice('item-'.length)] : []);
   }
   static fought(c: Pick<CampaignView, 'readout'>, events: readonly { type: string }[], foes: Set<string>,
     cast: Set<string>): void {

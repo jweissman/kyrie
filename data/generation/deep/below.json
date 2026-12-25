@@ -162,9 +162,15 @@
       ],
       "count": 1,
       "level": 8,
+      "weight": 2,
       "label": "the wyrm",
-      "role": "a young red dragon that came up through the deep ways and sleeps on what it found",
-      "temperament": "territorial"
+      "role": "a young red dragon asleep on a bed of charcoal",
+      "temperament": "territorial",
+      "precaution": {
+        "at": "pool",
+        "item": "ring_of_fire_resistance",
+        "sign": "The stone has run like wax. A blackened arrow points to the pool. Under it you read ‘A ring against the flame.’"
+      }
     },
     {
       "species": "dragon",
@@ -175,15 +181,79 @@
       ],
       "count": 1,
       "level": 8,
+      "weight": 2,
       "label": "the wyrm",
-      "role": "a young black dragon that lairs where the water comes up from below",
-      "temperament": "territorial"
+      "role": "a young black dragon that spits acid from a ledge above the water",
+      "temperament": "territorial",
+      "precaution": {
+        "at": "pool",
+        "item": "ring_of_acid_resistance",
+        "sign": "Acid has eaten pits in the rock. A brass plate reads ‘Our last ring lies by the pool.’"
+      }
+    },
+    {
+      "species": "dragon",
+      "kind": "dragon",
+      "variations": [
+        "white_lineage",
+        "young"
+      ],
+      "count": 1,
+      "level": 8,
+      "weight": 2,
+      "label": "the wyrm",
+      "role": "a young white dragon that keeps its kills in a bank of ice",
+      "temperament": "territorial",
+      "precaution": {
+        "at": "pool",
+        "item": "ring_of_cold_resistance",
+        "sign": "A frozen glove grips a scrap of hide. On it a shaking hand has written ‘I left the ring by the pool.’"
+      }
+    },
+    {
+      "species": "dragon",
+      "kind": "dragon",
+      "variations": [
+        "blue_lineage",
+        "young"
+      ],
+      "count": 1,
+      "level": 8,
+      "weight": 2,
+      "label": "the wyrm",
+      "role": "a young blue dragon that draws sparks between its horns",
+      "temperament": "territorial",
+      "precaution": {
+        "at": "pool",
+        "item": "ring_of_lightning_resistance",
+        "sign": "A fork of black glass runs down the wall. A chalk hand points to the pool beside a sketch of a ring."
+      }
+    },
+    {
+      "species": "dragon",
+      "kind": "dragon",
+      "variations": [
+        "bronze_lineage",
+        "young"
+      ],
+      "count": 1,
+      "level": 8,
+      "weight": 2,
+      "label": "the wyrm",
+      "role": "a young bronze dragon whose cry brings stone down from the roof",
+      "temperament": "territorial",
+      "precaution": {
+        "at": "pool",
+        "item": "ring_of_sonic_resistance",
+        "sign": "Two broken bells lie here. Inside one you read ‘Against the roar, wear the ring by the pool.’"
+      }
     },
     {
       "species": "mind_destroyer",
       "kind": "aberration",
       "count": 1,
       "level": 8,
+      "weight": 5,
       "label": "the old one",
       "role": "a mind destroyer grown old in the dark, which keeps what its prey carried",
       "temperament": "savage"

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'bun:test';
+import { DeepBelow } from '../../src/world/deep/deep-below';
+import { DeepLayouts } from '../../src/world/deep/deep-layout';
+import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 import { Tiny } from '../support/tiny';
 import { Content } from '../../src/content';
 import { CreatureStore } from '../../src/creature-store';
@@ -37,5 +40,33 @@ describe('a cloak', () => {
     await t.perform(wear!);
     const worn = t.campaign.readout.creatures.find(c => c.id === 't__party_1')!.state.inventory!;
     expect(worn.find(i => i.definition === 'cloak')?.equipped).toBe(true);
+  });
+});
+
+describe('a ring against the dragon', () => {
+  it('points the way until the ring is taken and lets the finder wear it', async () => {
+    const key = 'ward-1', p = DeepBelow.extend(DeepPurposes.of(DeepPurposes.order[0]!)!, key);
+    const layout = DeepLayouts.make(p, 'bd', key), k = DeepBelow.wardens(p, layout, key)[0]!;
+    const entry = k.level.rooms.find(r => r.role === 'fissure')!.id;
+    const pool = k.level.rooms.find(r => r.role === 'pool')!.id;
+    const lines = DeepBelow.lines(p, layout, key).filter(s => s.includes(`${k.id}_ward`));
+    const { sign, item } = k.warden.precaution!;
+    const t = await Tiny.start(`
+      Place ${entry} "the fissure" is room at 0, 0 outdoors.
+      Place ${pool} "the pool" is room at 1, 0 outdoors.
+      Place den "the den" is room at 2, 0 outdoors.
+      Passage path "a wet crawl" is passage between ${entry} and ${pool}.
+      Company party "You" of 1 at ${entry}.
+      Person ${k.id} "the wyrm" at den { Role "a wyrm". Species dragon. Lair den. }
+      ${lines.join('\n')}
+      Goal false.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'fighter' }],
+      horizon: ['belongings', 'inhabitants'] });
+    expect(JSON.stringify(t.screen)).toContain(sign);
+    for (const verb of ['go(', `take_item(t__${k.id}_ward`, `equip_item(t__${k.id}_ward`, 'go(']) {
+      await t.perform(t.journey.choices().find(c => c.command?.startsWith(verb))!.command!);
+    }
+    expect(t.world.one('at', 'party')).toBe(`t__${entry}`);
+    expect(t.screen.items.find(i => i.kind === item)?.equipped).toBe(true);
+    expect(JSON.stringify(t.screen)).not.toContain(sign);
   });
 });

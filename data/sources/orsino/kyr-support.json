@@ -233,6 +233,10 @@
    "faithful",
    "Added to every save."
   ],
+  "modifier:bonusPoisonDamage": [
+   "adapted",
+   "A separate die roll of poison on each weapon hit, subject to poison defenses."
+  ],
   "modifier:bonusDamage": [
    "faithful",
    "Added to every hit the holder deals to another creature, rolled when it is dice."

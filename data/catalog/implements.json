@@ -1,0 +1,30 @@
+{
+  "about": "The SRD's three grades of energy resistance, at one coin to ten gp. The plain fire ring keeps its old id. Charged wands are Westernesse's, like the old wands of the two traditions. Each casts one of the catalog's low spells. Lesser works are cut from twigs in the field, the greater from a whole stave.",
+  "grades": {
+    "minor": {"amount": 10, "value": 1200, "mark": "a single notch"},
+    "major": {"amount": 20, "value": 2800, "mark": "a pair of notches"},
+    "greater": {"amount": 30, "value": 4400, "mark": "three deep notches"}
+  },
+  "metals": {
+    "fire": {"name": "Fire", "band": "red gold, warm even in snow"},
+    "cold": {"name": "Cold", "band": "pale silver beaded with dew"},
+    "lightning": {"name": "Lightning", "band": "copper braided about a sliver of glass"},
+    "acid": {"name": "Acid", "band": "iron sheathed in green enamel"},
+    "sonic": {"name": "Sonic", "band": "bell metal that gives no sound when struck"}
+  },
+  "wands": {
+    "armor": {"name": "Mage Armor", "wood": "A rib of white oak with a coat of mail cut into the bark.", "target": "ally", "charges": 6, "value": 90},
+    "true_strike": {"name": "True Strike", "wood": "A straight black thorn with a sight of brass at its tip.", "target": "self", "charges": 6, "value": 90},
+    "bless": {"name": "Bless", "wood": "A sprig of olive bound with a strip of altar linen.", "target": "self", "charges": 5, "value": 150},
+    "blur": {"name": "Blur", "wood": "A twist of willow whose edges swim in the light.", "target": "ally", "charges": 5, "value": 350},
+    "barkskin": {"name": "Barkskin", "wood": "A knot of elm. Fresh bark grows over every cut.", "target": "ally", "charges": 5, "value": 350},
+    "burning_hands": {"name": "Burning Hands", "wood": "Five charred fingers fan out from a stem of ash.", "target": "enemy", "charges": 6, "value": 150},
+    "ray_of_frost": {"name": "Ray of Frost", "wood": "A length of pine tipped with a needle of ice.", "target": "enemy", "charges": 8, "value": 45},
+    "acid_splash": {"name": "Acid Splash", "wood": "A hollow reed with a sour green stain at its lip.", "target": "enemy", "charges": 8, "value": 45},
+    "sound_lance": {"name": "Sound Lance", "wood": "A split hazel rod that hums between the fingers.", "target": "enemy", "charges": 4, "value": 900},
+    "toxic_spray": {"name": "Toxic Spray", "wood": "A stem of hemlock sealed at both ends with wax.", "target": "enemy", "charges": 8, "value": 60},
+    "shrieking_missile": {"name": "Shrieking Missile", "wood": "A narrow shaft of yew with a whistle of bone.", "target": "enemy", "charges": 5, "value": 180},
+    "holy_wrath": {"name": "Holy Wrath", "wood": "A rod of cedar crowned with a little sun of beaten gold.", "target": "enemy", "charges": 4, "value": 580},
+    "pain": {"name": "Pain", "wood": "A briar switch. Its thorns point back towards the hand.", "target": "enemy", "charges": 4, "value": 800}
+  }
+}

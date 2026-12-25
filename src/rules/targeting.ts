@@ -43,14 +43,22 @@ export class Targeting {
   // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
   // where it is aimed at nobody (Positions.aims).
   // Reckoned once an ability: it had been reckoned again for every fighter weighed as a target, most of the time a
-  // forecast's trials spent (OR-114).
-  static aimed(effects: Effects, reach: Reach): readonly Fighter[] | undefined {
-    const kind = Targeting.kinds(effects);
-    let aimed: readonly Fighter[] | undefined;
+  // forecast's trials spent (OR-114). known: whom each kind of target comes to for this actor as the fight stands,
+  // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
+  static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
+    known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
+    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait);
+    const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
-      const all = reach.of(effect.target), whom = kind ? all.filter(f => Targeting.bears(f, effect.targetTrait!)) : all;
-      if (!whom.length) { return []; }
-      if (Targeting.selected(effect.target)) { aimed = aimed?.filter(f => whom.includes(f)) ?? whom; }
+      let whom = known.get(effect.target);
+      if (!whom) {
+        const all = Targeting.candidates(effect.target, actor, fighters);
+        known.set(effect.target, whom = { all, ids: new Set(all.map(f => f.id)) });
+      }
+      const ids = !kind ? whom.ids
+        : new Set(whom.all.filter(f => Targeting.matches(effect, f)).map(f => f.id));
+      if (!ids.size) { return undefined; }
+      reach.set(effect, ids);
     }
     return aimed;
   }
@@ -87,8 +95,12 @@ export class Targeting {
     const dice = ActorValues.hitDice(fighter);
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
+  private static matches(effect: Effect, fighter: Fighter): boolean {
+    return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
+      && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
+  }
   static eligible(effect: Effect, fighter: Fighter): boolean {
-    return (!effect.targetTrait || this.bears(fighter, effect.targetTrait)) && this.withinHitDice(effect, fighter)
+    return this.matches(effect, fighter) && this.withinHitDice(effect, fighter)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));
   }

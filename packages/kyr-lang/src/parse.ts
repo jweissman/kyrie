@@ -52,8 +52,9 @@ type EffectBody =
 export type Save = { stat?: string; kind?: string; difficulty: Amount; success?: 'negate' | 'half'; again?: true;
   lesser?: number };
 // onResist: what a resisted spell save does to this damage. targetTrait: the effect only touches creatures with that
-// trait (Orsino's condition.trait). count: how many distinct living enemies 'random enemies' draws (Orsino's
-// randomEnemies), all of them if there are fewer. hitDice: how many Hit Dice of those it would fall on it falls on,
+// trait. targetWithoutTrait spares those bearing the trait. count: distinct living enemies drawn by
+// 'random enemies' (Orsino's randomEnemies), all of them if there are fewer. hitDice: how many Hit Dice
+// it affects,
 // the fewest first (the SRD's Sleep's four: see HitDicePool). chain: a harm that leaps from the one it is aimed at to
 // as many other foes, each struck once, each taking that share of what the first took (see Chain). touch: it falls
 // only on one a touch attack lands on, melee or ranged, rolled before it (the SRD's touch spells: see Touch).
@@ -62,7 +63,7 @@ export type Save = { stat?: string; kind?: string; difficulty: Amount; success?:
 // lowering: the world change a declared verb lowers to (OR-1332), its target still the role word it was aimed at
 // (`tried(it, opening)`), which each reader binds in its own context: what the forecast and the world read of it.
 export type Effect = EffectBody & { when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string;
-  lowering?: Change;
+  targetWithoutTrait?: string; lowering?: Change;
   count?: Amount; hitDice?: number; targetHitDice?: { min?: number; max?: number }; targetWithoutStatus?: string;
   chain?: { count: Amount; ratio: number }; touch?: 'melee' | 'ranged';
   triggers?: false };
@@ -90,7 +91,7 @@ export type Area = 'burst' | 'cone' | 'line';
 // source: where it is written, told as a line and a column only when it cannot be read (counting the lines of every
 // sentence read had been an eighth of reading the catalog's).
 type UnboundVerb = { kind: 'verb'; text: string; source: ohm.Interval; target: 'self';
-  when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string };
+  when?: string; save?: Save; onResist?: 'half' | 'negate'; targetTrait?: string; targetWithoutTrait?: string };
 type AbilityForm = Effect | UnboundVerb;
 export type VerbResolver = (text: string) => Effect;
 type Ast = AbilityForm | AbilityForm[] | Amount;
@@ -148,6 +149,7 @@ export class AbilityParser {
   private static outcome(effect: AbilityForm, outcome: ohm.Node): void {
     const node = outcome.ctorName === 'Outcome' ? outcome.children[0]! : outcome;
     if (node.ctorName === 'Outcome_resisted') { effect.onResist = AbilityParser.verdict(node.children[2]!); return; }
+    if (node.ctorName === 'Outcome_excluded') { effect.targetWithoutTrait = node.children[3]!.sourceString; return; }
     if (node.ctorName === 'Outcome_only') {
       effect.targetTrait = [node.children[3]!, ...node.children[5]!.children].map(n => n.sourceString).join('|');
       return;
@@ -262,6 +264,7 @@ export class AbilityParser {
     }
     return { ...effect, ...form.when ? { when: form.when } : {}, ...form.save ? { save: form.save } : {},
       ...form.onResist ? { onResist: form.onResist } : {},
+      ...form.targetWithoutTrait ? { targetWithoutTrait: form.targetWithoutTrait } : {},
       ...form.targetTrait ? { targetTrait: form.targetTrait } : {} };
   }
 }

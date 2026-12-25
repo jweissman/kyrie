@@ -318,3 +318,15 @@ Feature: Creatures with lore
     In: the bestiary the world fields
     Test: what a settlement keeps and what the country gives its deep are placed
     Sources: OR-11105
+
+  Scenario: A sign before the dragon gives a reason to take the long way
+    Spec: test/features/world/the-big-dungeon.pin.test.ts
+    In: World › The Big Dungeon under the old woods
+    Test: offers a detour for the ring against the dragon drawn below the works
+    Sources: OR-11451
+
+  Scenario: Taking the ring retires the warning
+    Spec: test/small/gear-worn.test.ts
+    In: a ring against the dragon
+    Test: points the way until the ring is taken and lets the finder wear it
+    Sources: OR-11451

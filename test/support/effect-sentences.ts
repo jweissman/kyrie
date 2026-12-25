@@ -36,7 +36,8 @@ export class EffectSentences {
     const when = effect.when ? `If (${effect.when}), ` : '';
     const resisted = effect.onResist ? `; resisting ${this.verdict(effect.onResist)} it` : '';
     const only = effect.targetTrait ? `; only on ${effect.targetTrait.split('|').join(' or ')}` : '';
-    return { sentence: `${when}${action.sentence}${save.sentence}${resisted}${only}.` };
+    const except = effect.targetWithoutTrait ? `; not on ${effect.targetWithoutTrait}` : '';
+    return { sentence: `${when}${action.sentence}${save.sentence}${resisted}${only}${except}.` };
   }
 
   private static save(save: Save): Printed {

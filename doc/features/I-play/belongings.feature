@@ -552,7 +552,10 @@ Feature: Belongings with a history
       and the diviner's eye among them; 7 wonders, the wand of wonder and the necromancer's staff among them): each
       placed by a table or a story, or shelved with its reason; held by item-pipeline.placed rising | the owner, 24
       December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec)
+    Spec: test/small/item-pipeline.test.ts
+    In: the things of the catalog, defined to integrated
+    Test: counts a room tier as placement without inventing a story or a use
+    Status: closed (25 Dec). The missing kinds were in room loot. The census reads their tiers now.
     When: M22-beta, World
 
   Scenario: the spells' stages are each held at their count or above
@@ -598,3 +601,9 @@ Feature: Belongings with a history
       night's led lives as totals (scripts/census/met-night.ts) and joined to no spell's or kind's row; a spell
       with no SRD entry named (169 of 337) is not read for aligned · before: open (24 Dec)
     When: M22-beta, Instruments
+
+  Scenario: A room can yield a staff no shop or story names
+    Spec: test/small/item-pipeline.test.ts
+    In: the things of the catalog, defined to integrated
+    Test: counts a room tier as placement without inventing a story or a use
+    Sources: OR-11430, OR-9864

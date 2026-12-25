@@ -93,10 +93,15 @@ export class OrsinoTranslate {
       } else if (key === 'onTurnEnd' && Array.isArray(value)) {
         const periodic = this.effects.periodic(value as Raw[]);
         if (typeof periodic === 'string') { unsupported[key] = periodic; } else { m.onTurnEnd = periodic; }
+      } else if (key === 'bonusPoisonDamage' && (typeof value === 'string' || typeof value === 'number')) {
+        const rider = this.effects.effect({ type: 'damage', kind: 'poison', amount: value }, 'enemy', from);
+        if (typeof rider === 'string') { unsupported[key] = rider; }
+        else { hooks.onAttackHit = [...hooks.onAttackHit ?? [], ...rider]; }
       } else if (HOOKS.includes(key) && Array.isArray(value)) {
         const translated = (value as Raw[]).map(e => this.effects.effect(e, 'enemy', `${from}.${key}`));
         const failure = translated.find((t): t is string => typeof t === 'string');
-        if (failure) { unsupported[key] = failure; } else { hooks[key as HookKey] = translated.flat() as Effect[]; }
+        if (failure) { unsupported[key] = failure; }
+        else { const k = key as HookKey; hooks[k] = [...hooks[k] ?? [], ...translated.flat() as Effect[]]; }
       } else if (/^onEnemy[A-Z]/.test(key) && Array.isArray(value)) {
         const translated = (value as Raw[]).map(e => this.effects.effect(e, 'enemy', `${from}.${key}`));
         const failure = this.reaction(key) ?? translated.find((t): t is string => typeof t === 'string');
@@ -172,7 +177,7 @@ export class OrsinoTranslate {
       if (condition?.unsupported) { unsupported[`status:${id}`] = `Applies ${id}, which Kyr cannot execute.`; }
     }
     if (!effects.length && ((d.effects ?? []) as Raw[]).length) { unsupported.effects = 'No effect Kyr can execute.'; }
-    const requires = this.requires(d.condition, unsupported);
+    const requires = this.requires(d.condition, unsupported, effects);
     const offensive = spell && effects.some(x => x.onResist);
     const domain = d.domain as string | undefined, school = d.school as string | undefined;
     return { name: OrsinoTranslate.said(d.name), kind: spell ? 'spell' : 'technique', description: String(d.description ?? d.name),
@@ -191,7 +196,7 @@ export class OrsinoTranslate {
     return `Orsino reads the count "${raw}" with parseInt, ${Number.isNaN(read) ? 'finds no number and touches no one'
       : `and always draws ${read}`}; Kyr evaluates it as written.`;
   }
-  private requires(condition: unknown, unsupported: Omissions): Ability['requires'] {
+  private requires(condition: unknown, unsupported: Omissions, effects: Effect[]): Ability['requires'] {
     if (!condition || typeof condition !== 'object') { return undefined; }
     const c = condition as Raw, out: NonNullable<Ability['requires']> = {};
     for (const [key, value] of Object.entries(c)) {
@@ -200,6 +205,9 @@ export class OrsinoTranslate {
       else if (key === 'status' || key === 'notStatus') {
         unsupported[`condition:${key}`] = `Names ${String(value)}, which Kyr has no condition for.`;
       }
+      else if (key === 'notTrait' && typeof value === 'string' && effects.every(e => e.target === 'enemy')) {
+        for (const effect of effects) { effect.targetWithoutTrait = value; }
+      }
       else if (key === 'hasInterceptWeapon' && value === true) { out.interceptWeapon = true; }
       else { unsupported[`condition:${key}`] = 'Kyr does not check this ability condition.'; }
     }
@@ -207,8 +215,8 @@ export class OrsinoTranslate {
   }
   // Every status an ability defines inline (Prepare Charge's "Preparing to Charge") is registered before any ability is
   // translated, so an ability that requires or removes one (Charge) finds it whatever order they come in.
-  private prescan() {
-    for (const e of this.family('ability', 'arcaneSpell', 'divineSpell').filter(x => !x.shadowedBy)) {
+  private prescan(entries: RegistryEntry[]) {
+    for (const e of entries) {
       for (const raw of ((e.definition as Raw).effects ?? []) as Raw[]) {
         if ((raw.type === 'buff' || raw.type === 'debuff') && raw.status && typeof raw.status === 'object') {
           this.statusId(raw.status, e.id);
@@ -217,9 +225,12 @@ export class OrsinoTranslate {
     }
   }
   abilities(): Record<string, Ability> {
-    this.prescan();
-    return Object.fromEntries(this.family('ability', 'arcaneSpell', 'divineSpell').filter(e => !e.shadowedBy)
-      .map(e => [e.key, this.ability(e)]));
+    // Keep the later definition at its old id for existing callers. A spell hidden by the other tradition
+    // still belongs to its own spellbook. The source's superseded techniques stay out of the draw.
+    const entries = this.family('ability', 'arcaneSpell', 'divineSpell').filter(e => !e.shadowedBy
+      || e.family === 'arcaneSpell' && e.shadowedBy.startsWith('divineSpell:'));
+    this.prescan(entries);
+    return Object.fromEntries(entries.map(e => [e.shadowedBy ? `${e.key}_arcane` : e.key, this.ability(e)]));
   }
   items(): Record<string, ItemKind> {
     const out: Record<string, ItemKind> = {};
@@ -389,22 +400,7 @@ export class OrsinoTranslate {
         item.unsupported = { type: `Damage kind ${item.weapon.type} is not an Orsino damage kind.` };
       }
     }
-    OrsinoTranslate.casts(abilities);
+    OrsinoEffects.casts(abilities);
     return { abilities, conditions, items, traits, blessings: this.blessings(), backgrounds: this.backgrounds() };
-  }
-  static named(effects: Effect[]): string[] {
-    return effects.flatMap(e => e.kind === 'cast' ? [e.ability]
-      : e.kind === 'random' || e.kind === 'cycle' ? OrsinoTranslate.named(e.effects) : []);
-  }
-  // An ability that casts another plays only if the other does.
-  static casts(abilities: Record<string, Ability>) {
-    for (const a of Object.values(abilities)) {
-      const missing = OrsinoTranslate.named(a.effects ?? []).filter(id => !abilities[id] || abilities[id]!.unsupported);
-      for (const id of missing) {
-        const name = abilities[id]?.name;
-        (a.unsupported ??= {})[`cast:${id}`] = name ? `Casts ${name}, which Kyr cannot execute.`
-          : `Casts ${id}, which Kyr does not have.`;
-      }
-    }
   }
 }

@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test';
 import { ContentCycles, type CyclesFile } from '../../scripts/census/cycles';
 
+import { GenerationImplements } from '../../scripts/generation-implements';
+import { Canon } from '../../src/canon/canon';
+import { LootTables } from '../../src/canon/loot-tables';
 // The cycles' map (data/catalog/cycles.json; the owner, 25 December: "a cycle of cycles"), held to the catalog: every
 // member is a thing of the catalog standing where the catalog puts it, every value of an axis without one is said to
 // be a gap or an exclusion, and so is every empty cell of the grid of kind by axis. The instrument is
@@ -35,15 +38,24 @@ describe('the cycles\' map', () => {
     () => {
     const grid = ContentCycles.grid();
     expect(grid.blade!.energy!.lightning).toEqual(['bolt_blade']);
-    expect(grid.wand!.school!.evocation).toEqual(['wand_of_magic_missile', 'wand_of_lightning']);
+    expect(grid.wand!.school!.evocation).toContain('wand_of_lightning');
+    expect(Object.values(grid.wand!.school!).every(ids => ids.length > 0)).toBe(true);
+    expect(Object.values(grid.wand!.energy!).every(ids => ids.length > 0)).toBe(true);
     expect(grid.wand!.energy!.force).toEqual(['wand_of_magic_missile']);
-    expect(grid.ring!.energy!.cold).toEqual(['ring_of_the_firmament']);
-    expect(grid.spell!.school!.divination).toEqual(['true_strike', 'comprehend_languages', 'comprehend_languages_divine',
-      'detect_secret_doors', 'true_sight']);
+    expect(grid.ring!.energy!.cold).toContain('ring_of_the_firmament');
+    expect(grid.spell!.school!.divination).toEqual(expect.arrayContaining(['true_strike', 'augury', 'true_sight']));
+    expect(grid.spell!.energy!.psychic).toContain('pain');
+  });
+  it('puts every worked ring and wand in its own loot tier and on the shelf of wonders', () => {
+    for (const [id, item] of Object.entries(GenerationImplements.items())) {
+      expect(Canon.item(id), id).toEqual(item);
+      expect(Canon.isWonder(id), id).toBe(true);
+      expect(LootTables.tiers[LootTables.tier(item)], id).toContain(id);
+    }
   });
   it('refuses an empty cell of the grid left unsaid, and a line for a cell that holds something', () => {
-    expect(changed(f => { delete f.grid.holes['spell/energy/psychic']; }))
-      .toEqual(['grid spell/energy/psychic: empty, and not said']);
+    expect(changed(f => { delete f.grid.holes['blade/energy/cold']; delete f.grid.holes['blade/energy']; }))
+      .toContain('grid blade/energy/cold: empty, and not said');
     expect(changed(f => { f.grid.holes['blade/energy/fire'] = { gap: 'none' }; }))
       .toEqual(['grid blade/energy/fire: said to be empty, and holds longsword_of_flames, phoenix_talon']);
   });

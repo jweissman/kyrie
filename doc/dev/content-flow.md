@@ -91,7 +91,9 @@ Five pieces for each entry (DR-022; the rules line's brief of 14 November):
   caster's choice in its tradition (the `first` column). A second naming of one spell carries `spell.like`.
 - **A new thing enters loot.** Every kind in arms, armour, gear, consumables, wonders, valuables and gems is in the
   room loot table at the tier its `value` gives, unless it says `drops: false` (`src/canon/loot-tables.ts`). It moves
-  every draw of that tier. The things' census does not read that table (OR-11430).
+  every draw of that tier. The things' census counts those tiers under
+  `loot`, with `only loot` for things no file places. Repeated draws add weight alone. A tier is evidence of a
+  possible find. Look for the thing in a led life's `things` before claiming a meeting.
 - **A first-dungeon table changes every country.** An edit under `data/generation/` moves each seed's world: the
   canary and the kept traces are CI's to run and yours to answer.
 - **A kind alike to another lowers `creature-pipeline.distinct`:** both then tell one signature. Give a new kind an
@@ -101,3 +103,19 @@ Five pieces for each entry (DR-022; the rules line's brief of 14 November):
   `SpellWays.asking`): add a new such relation there.
 - **One behaviour change a commit,** each commit green alone, its fallout answered in the same commit. The wave of
   18 December landed many kinds at once and left 44 specs red over 13 suites.
+
+## 7. From a find to a decision
+
+The nightly records kinds seen on the page (`things`), held in the company inventory (`carried`), worn or in hand
+(`equipped`) and activated in a fight (`usedInCombat`). These sets overlap. A ring works passively and a wand can
+be used from the pack. The report excludes old logs from the new counts. Read the names alongside each life's
+trail to find a tempting offer passed over, or a tool the player never had occasion to use.
+
+For the dragon wardens, follow a life that reaches the old dark. Did the player notice the warning, take the
+detour to the pool, and trade a ring already worn for the right protection? Ask which clue they followed and
+whether they would take that route again. A combat spec can measure harm prevented. Only a player can say
+whether the detour was worth it.
+
+Edit `data/catalog/implements.json` for charged wands and rings of energy resistance. Bootstrap writes the ordinary
+item records. Check the school and energy grid with `bun scripts/census/cycles.ts --grid`, then the choices in
+`test/fight-carried.test.ts`, `test/item-gaps.test.ts` and the detour in the Big Dungeon pin.

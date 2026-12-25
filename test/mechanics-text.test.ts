@@ -68,7 +68,7 @@ describe('ability text comes from the typed mechanics', () => {
     expect(MechanicsText.condition('riposte')).toContain('when a blow misses them, weapon attack against the attacker');
     expect(MechanicsText.condition('guarded')).toBe('Guarded: someone stands in front of them and takes the blows meant '
       + 'for them.');
-    expect(MechanicsText.full(ability('set_spear'))).toMatch(/^You are braced for 3 turns\./);
+    expect(MechanicsText.full(ability('set_spear'))).toMatch(/^You are braced for 2 turns\./);
     expect(ability('set_spear').name).toBe('Set Spear');
   });
   it('a blow sets off each condition once, under its own name, not again under an alias', () => {

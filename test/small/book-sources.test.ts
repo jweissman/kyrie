@@ -43,6 +43,9 @@ describe('where each entry of the books is read from', () => {
       return !words.some(w => w.length > 2 && at.toLowerCase().includes(w));
     }).map(e => `${e.id} ${e.origin!.file}:${e.origin!.line}`);
     expect(wrong).toEqual([]);
+    for (const id of ['item-wand-of-true-strike', 'item-ring-of-major-cold-resistance']) {
+      expect(entries.find(e => e.id === id)?.origin?.file, id).toBe('data/catalog/implements.json');
+    }
     const wolf = entries.find(e => e.id === 'species-wolf')!.origin!;
     expect(line(wolf.file, wolf.line).trim()).toBe('"wolf": {');
   });

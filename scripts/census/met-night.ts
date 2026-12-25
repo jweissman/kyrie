@@ -84,6 +84,15 @@ export class MetNight {
     return { things: ItemPipeline.read().filter(r => r.stages.includes('placed') && !things.has(r.id)).map(r => r.id),
       spells: Object.entries(Canon.abilities).filter(([id, a]) => !!a.spell && !spells.has(id)).map(([id]) => id) };
   }
+  // A kind counts once per stage across all measured lives. A screen can offer a thing nobody picks up.
+  static gear(lives: readonly Life[]): string[] {
+    const measured = lives.filter(l => l.carried && l.equipped && l.usedInCombat);
+    if (!measured.length) { return []; }
+    const packed = this.all(measured, l => l.carried!), worn = this.all(measured, l => l.equipped!);
+    const used = this.all(measured, l => l.usedInCombat!);
+    return [`In ${measured.length} measured ${measured.length === 1 ? 'life' : 'lives'}, `
+      + `companies carried ${packed.length} kinds of gear, equipped ${worn.length} and used ${used.length} in combat (${used.join(', ') || 'none'}).`, ''];
+  }
   static table(lives: readonly Life[], now: Record<string, number>, kept: Record<string, number>): string {
     const { things, spells } = this.unmet(lives);
     return [`### What ${lives.length} led lives met`, '', '| Reading | Now | Kept |', '|---|---|---|',
@@ -96,6 +105,7 @@ export class MetNight {
         ? `, stopped (${l.stopped.slice(0, 60)})` : ''}${l.fell ? ', fell' : ''}`), '',
       `Asked for in vain: ${this.asked(lives).map(([k, n]) => `${k} ${n}`).join(', ') || 'nothing'}.`, '',
       `Foes met: ${this.all(lives, l => l.foes).join(', ')}.`, '',
+      ...this.gear(lives),
       `Placed and met by none: ${things.length} things (${things.join(', ')}).`, '',
       `Known to none: ${spells.length} spells.`, ''].join('\n');
   }

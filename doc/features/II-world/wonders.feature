@@ -166,7 +166,10 @@ Feature: Wonders and traps
       against acid or thunder. Made from one table (energy by grade), never fifteen entries by hand; each proved against
       a creature that deals its energy. Acceptance: the grid's ring by energy row (scripts/census/cycles.ts) full for
       the five | the owner, 25 December ("trying to find cycles -- magic rings, swords")
-    Status: open (25 Dec)
+    Spec: test/item-gaps.test.ts
+    In: what the item audit found the runtime left undone
+    Test: turns ten, twenty or thirty points of the matching dragon breath only while worn
+    Status: closed (25 Dec). The table in data/catalog/implements.json feeds the catalog and the loot tiers.
     When: M23, World
 
   @OR-11452 @P2 @requirement
@@ -186,5 +189,8 @@ Feature: Wonders and traps
       in a shop or a tier and proved by its spell's own spec. Acceptance: the grid's wand rows
       (scripts/census/cycles.ts) filled where a spell of the first three levels runs | the owner, 25 December
       ("multiplied from tables, not written one by one", DR-395)
-    Status: open (25 Dec)
+    Spec: test/fight-carried.test.ts
+    In: a thing that casts a spell
+    Test: lets a warrior cast each worked wand on its intended side and spends one charge
+    Status: closed (25 Dec). The table in data/catalog/implements.json feeds the catalog and the loot tiers.
     When: M23, World

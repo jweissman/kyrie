@@ -14,6 +14,16 @@ describe('the things of the catalog, defined to integrated', () => {
     const kept = Ratchets.read('ratchets.json'), counts = ItemPipeline.counts(readings);
     for (const stage of ItemPipeline.stages) { expect(counts[stage]).toBeGreaterThanOrEqual(kept[`item-pipeline.${stage}`]!.value); }
   });
+  it('counts a room tier as placement without inventing a story or a use', () => {
+    const staff = readings.find(r => r.id === 'staff_of_the_necromancer')!;
+    expect(staff.named).toEqual([]);
+    expect(staff.tiers).toEqual(['legendary']);
+    expect(staff.stages).toContain('useful');
+    expect(staff.stages).not.toContain('integrated');
+    expect(of('wand_of_wonder')).toEqual(['defined', 'placed']);
+    expect(readings.find(r => r.id === 'box')!.tiers).toEqual([]);
+    expect(readings.filter(r => !r.named.length && !r.tiers.length).map(r => r.id)).toEqual([]);
+  });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
     for (const id of ['manacles', 'waterskin', 'boots', 'gloves']) {

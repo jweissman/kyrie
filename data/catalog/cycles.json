@@ -3,6 +3,7 @@
   "axes": {
     "school": ["abjuration", "conjuration", "divination", "enchantment", "evocation", "illusion", "necromancy", "transmutation"],
     "energy": ["fire", "cold", "lightning", "acid", "sonic", "poison", "necrotic", "radiant", "force", "psychic"],
+    "breath": ["fire", "cold", "lightning", "acid", "sonic"],
     "grade": ["lesser", "plain", "greater"],
     "classical": ["air", "earth", "fire", "water"],
     "level": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"],
@@ -18,7 +19,7 @@
         "necromancy": "staff_of_the_necromancer", "transmutation": "staff_of_the_long_hour"
       },
       "holes": {
-        "divination": {"gap": "waits on the school: three divinations run (True Strike, Comprehend Languages, True Seeing), too few for a staff to hold"},
+        "divination": {"gap": "waits on the school: the staff needs a use beyond the Wand of True Strike and a place in the duels"},
         "enchantment": {"gap": "the school has spells worth holding (Hold Person, Deep Slumber, Dominate Person); no staff is written, and one must be best at something of its own in the duels (OR-11450)"},
         "illusion": {"gap": "the school has Displacement and Mirror Image; a staff of them must do more than the Closed Circle and the Anchor already do for one struck at (OR-11450)"}
       },
@@ -28,6 +29,26 @@
         "staff_of_the_anchor": "a staff of weight, of no school; it holds Gravity Well, and evocation's place is the staff of Cinders'",
         "arcane_conduit": "Orsino's plain staff: it sharpens every spell and holds none",
         "darkwood_staff": "Orsino's plain staff, the least: it sharpens every spell and holds none"
+      }
+    },
+    "school_wands": {
+      "name": "A wand for each school", "kind": "wand", "axis": "school", "of": "item", "by": "held",
+      "about": "Each gives its bearer a spell of one school, even in a warrior's hand.",
+      "members": {
+        "abjuration": "wand_of_armor", "conjuration": "wand_of_acid_splash", "divination": "wand_of_true_strike",
+        "enchantment": "wand_of_bless", "evocation": "wand_of_burning_hands", "illusion": "wand_of_blur",
+        "necromancy": "wand_of_shrieking_missile", "transmutation": "wand_of_barkskin"
+      }
+    },
+    "resistance_rings": {
+      "name": "Rings against the five breaths", "kind": "ring", "axis": "breath", "of": "item", "by": "resistance",
+      "about": "Each of the SRD's five energies has a band in three grades. Count the cuts inside.",
+      "members": {
+        "fire": ["ring_of_fire_resistance", "ring_of_major_fire_resistance", "ring_of_greater_fire_resistance"],
+        "cold": ["ring_of_cold_resistance", "ring_of_major_cold_resistance", "ring_of_greater_cold_resistance"],
+        "acid": ["ring_of_acid_resistance", "ring_of_major_acid_resistance", "ring_of_greater_acid_resistance"],
+        "lightning": ["ring_of_lightning_resistance", "ring_of_major_lightning_resistance", "ring_of_greater_lightning_resistance"],
+        "sonic": ["ring_of_sonic_resistance", "ring_of_major_sonic_resistance", "ring_of_greater_sonic_resistance"]
       }
     },
     "protection_rings": {
@@ -87,16 +108,11 @@
       "staff/energy": {"excluded": "a staff is its school's; the energy of its blow follows from that, and none is added for the axis"},
       "ring/school": {"gap": "no ring holds a spell; the SRD's do (invisibility, the ram), and one waits on a use a staff's held spell has not"},
       "ring/energy": {"excluded": "the SRD's rings of energy resistance stand on its five energies alone: fire, cold, electricity, acid, sonic"},
-      "ring/energy/acid": {"gap": "the Firmament holds off fire, frost and lightning at once; no ring holds off acid (OR-11451)"},
-      "ring/energy/sonic": {"gap": "no ring holds off thunder (OR-11451)"},
       "blade/school": {"excluded": "a blade strikes; what it carries is an energy, not a school's spell"},
       "blade/energy": {"excluded": "the SRD's energy blades are flaming, frost, shock and thundering; blight, radiance and dread are unholy and holy arms' business"},
       "blade/energy/cold": {"gap": "the SRD's frost blade: an axis of the arms' overlay, which cannot yet add a blow's energy (OR-11452)"},
       "blade/energy/sonic": {"gap": "the SRD's thundering blade (OR-11452)"},
-      "wand/school": {"gap": "three wands stand; a wand of each school's low spell is a table's work (OR-11453)"},
-      "wand/energy": {"gap": "a wand's energy is its spell's; wands of the rays and the touches are the same table's work (OR-11453)"},
-      "creature/school": {"excluded": "a creature has no school: its powers are its kind's"},
-      "spell/energy/psychic": {"gap": "no spell deals dread; a mystic's powers do, and are not spells"}
+      "creature/school": {"excluded": "a creature has no school: its powers are its kind's"}
     }
   }
 }

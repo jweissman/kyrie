@@ -125,9 +125,10 @@ export class SpellLines {
       : verbs.map((v, i) => v.replace('{o}', i ? it : noun).replace('{p}', this.possessive(i ? it : noun)))
         .join(' and ');
     const spans = [...new Set(laid.map(e => MechanicsText.duration(e.duration, e.clock)))];
-    const excluded = laid[0]!.targetWithoutStatus;
+    const excluded = laid[0]!.targetWithoutStatus, spared = laid[0]!.targetWithoutTrait;
     const except = excluded && laid.every(effect => effect.targetWithoutStatus === excluded)
-      ? ` unless ${MechanicsText.conditionName(excluded)}` : '';
+      ? ` unless ${MechanicsText.conditionName(excluded)}`
+      : spared && laid.every(e => e.targetWithoutTrait === spared) ? ` unless ${spared}` : '';
     return `${timed && spans.length === 1 ? `${said} ${this.lasting(spans[0]!)}` : said}${except}`;
   }
   private static other(e: Effect, named: Set<string>): string {

@@ -80,7 +80,7 @@ describe('the loadouts', () => {
     expect([monk.armorAc, monk.weapon.damage, monk.modifiers.initiative]).toEqual([7, kit('monk').weapon.damage, 2]);
     expect(thief.worn).toEqual(expect.arrayContaining(['plate/plus1', 'longsword_of_flames/plus1', 'round_shield/plus2',
       'ring_of_fire_resistance']));
-    expect(thief.modifiers.resistances).toEqual({ fire: 0.5 });
+    expect(thief.modifiers.resist).toEqual({ fire: 10 });
   });
 });
 
