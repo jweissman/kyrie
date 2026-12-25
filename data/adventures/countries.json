@@ -2193,7 +2193,7 @@
    "name": "the Skelling Shore",
    "topic": "Skelling Head, where a kite goes out over the sea every dusk on a mile of line",
    "terrain": "hills",
-   "rumour": "'North on the sea cliffs there is Skelling Head,' says {keeper}. 'They fly kites there, and some of them will lift a man. Every dusk one goes out over the water on a mile of line, and the harbour-master looks the other way.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open, and the Ash wants lookouts all down the coast.'",
+   "rumour": "'North on the sea cliffs there is Skelling Head,' says {keeper}. 'They fly kites there, and some of them will lift a man. Every dusk one goes out over the water on a mile of line, and Anselm Brune, their harbour-master, looks the other way.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open, and the Ash wants lookouts all down the coast.'",
    "heard": "North on the sea cliffs lies Skelling Head, where a kite goes out over the water every dusk on a mile of line, and nobody will say who it is for. The Rì's succession is open, and the Ash wants lookouts all down the coast.",
    "skyline": "a cliff town with a kite-reel on every gable, and one red kite very high over the sea",
    "far": "a kite goes out over the sea every dusk, and nobody will say who it is for",
@@ -2219,7 +2219,7 @@
     "seen": "A carter on {heart} has a red sailcloth kite tied to his tail-board. PENNOW, SKELLING HEAD is stamped on its spar, and one stitch in it is crooked.",
     "ask": "merchant",
     "about": "the crooked stitch",
-    "says": "'Pennow kites, from Skelling Head,' says {who}. 'Every one has a stitch wrong, on purpose, and nobody there will say why. One goes out over the sea at dusk on a mile of line, and they will not say who that is for either.'"
+    "says": "'Pennow kites, from Skelling Head,' says {who}. 'Every one has a stitch wrong, and nobody there will say why. One goes out over the sea every dusk, on a mile of line.'"
    }
   }
  ]
