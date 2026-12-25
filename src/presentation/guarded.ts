@@ -53,6 +53,11 @@ export class Guarded {
     return Keepers.bands(campaign, place).some(g => !Knowing.tolerates(campaign, g)
       && DangerSense.shuns(campaign, g));
   }
+  // As hostile, of a band there that gives no warning first (Keepers.unwarning).
+  static besets(campaign: CampaignView, place: string): boolean {
+    return Keepers.unwarning(campaign, place)
+      .some(g => !Knowing.tolerates(campaign, g) && DangerSense.shuns(campaign, g));
+  }
   // The lairs a way from here leads into, whose sign shows at its mouth (lurks), and whose keeper the company reckons
   // could end it: never led into, as a room is not whose dwellers could be drawn out of it (Marks.dreaded). What lies
   // in wait cannot be drawn out, so no act there told it: the way on had been said to be held, and led in gold all the

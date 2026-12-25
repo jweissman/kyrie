@@ -62,11 +62,12 @@ export class AimContinuity {
   static of(campaign: CampaignView, screen: Screen, at: Led): { acts: Promoted[]; continuance?: Continuance } {
     return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen, this.unstayed(campaign, screen, at));
   }
-  // With a band standing by that has not warned and would fall on whoever stays, a fight the company would not likely
-  // win (Guarded.hostile), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push a
-  // switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125).
+  // With a band standing by that falls on whoever stays without a warning, a fight the company would not likely win
+  // (Guarded.besets), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push a
+  // switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125). Beside a wary band
+  // the snare is still seen to (the adit's goblins, on the way to the pump-room: OR-7767).
   private static unstayed(campaign: CampaignView, screen: Screen, at: Led): Led {
-    if (screen.warned || !Guarded.hostile(campaign, screen.place.id)) { return at; }
+    if (screen.warned || !Guarded.besets(campaign, screen.place.id)) { return at; }
     const stays = new Set(at.cands.filter(c => SnareRound.at(c)).map(c => c.choice));
     return { ...at, cands: at.cands.filter(c => !stays.has(c.choice)),
       acts: at.acts.filter(a => !stays.has(a.choice)) };
