@@ -2713,9 +2713,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "heights"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A goat of the sound stone: it follows a climber at a distance, stands on the footing that holds, and will not go where the shale slides. The goatherds of Kell Ford trust it over a rope. No habitats are written for it, so no generated country draws it into a den: it lives on the Hesper Fells' road alone (The Long Muster's Road, doc/adventures/anthology/the-long-muster.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/ridge_goat)."
+        "notes": "A goat of the sound stone: it follows a climber at a distance, stands on the footing that holds, and will not go where the shale slides. The goatherds of Kell Ford trust it over a rope. Seen on the heights of any country, by its record (RegionAnimals), and a keeper of the way down under the mountains (data/generation/deep/country.json); first written for the Hesper Fells' road (data/adventures/muster)."
       }
     },
     "bone_kite": {
@@ -2741,9 +2745,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "heights"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A bird of the broken stone: it perches only on masonry that will bear weight and circles over what is loose. The legion's engineers called it the surveyor's bird. No habitats are written for it, so no generated country draws it into a den: it lives on the Hesper Fells' road alone (The Long Muster's Road, doc/adventures/anthology/the-long-muster.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/bone_kite)."
+        "notes": "A bird of the broken stone: it perches only on masonry that will bear weight and circles over what is loose. The legion's engineers called it the surveyor's bird. Seen over the heights of any country, by its record (RegionAnimals); first written for the Hesper Fells' road (data/adventures/muster)."
       }
     },
     "pass_marmot": {
@@ -2769,9 +2777,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "heights"
+      ],
+      "abundance": 2,
       "source": {
         "kyr": true,
-        "notes": "The Pass's sentinel: one whistle for a stranger, two for the giant. The whole colony dives into its holes at the second. No habitats are written for it, so no generated country draws it into a den: it lives on the Hesper Fells' road alone (The Long Muster's Road, doc/adventures/anthology/the-long-muster.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/pass_marmot)."
+        "notes": "The Pass's sentinel: one whistle for a stranger, two for the giant. The whole colony dives into its holes at the second. Seen on the heights of any country, by its record (RegionAnimals); first written for the Hesper Fells' road (data/adventures/muster)."
       }
     },
     "salt_ox": {

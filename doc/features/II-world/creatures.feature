@@ -206,3 +206,9 @@ Feature: Creatures with lore
     Spec: test/small/weakness-told.test.ts
     In: what a foe is the worse for, told
     Test: is said on its page in the book: its own and its nature's in one line, its material's among its kinds
+
+  Scenario: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
+    Sources: OR-11105

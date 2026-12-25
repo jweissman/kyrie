@@ -10,13 +10,14 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // kinds (its tables named 18); kinds with no habitat (the mephit, the automaton, the xill, the lillend) and kinds of a
 // purpose's habitats it had not written (the zombie, the wisp, the eel) went into its tables by depth, from their
 // challenge, and it fielded 49. The old dark below the makers' works is counted since 24 December, and it fields 54,
-// the tide-caller and the slump gone (OR-8656).
+// the tide-caller and the slump gone (OR-8656). Placed rose from 101 as kinds with no ground written were given one
+// (OR-11105): the Hesper Fells' three on the heights, 104.
 const fielded = QuantityBestiary.fielded(), placed = QuantityBestiary.placed();
 
 describe('the bestiary the world fields', () => {
-  it('the deep fields at least 54 kinds, and some placement 101, of the catalog', () => {
+  it('the deep fields at least 54 kinds, and some placement 104, of the catalog', () => {
     expect(fielded.size).toBeGreaterThanOrEqual(54);
-    expect(placed.size).toBeGreaterThanOrEqual(101);
+    expect(placed.size).toBeGreaterThanOrEqual(104);
     expect(Canon.catalogued.length).toBeGreaterThanOrEqual(placed.size);
   });
   it('every kind a deep table writes is a kind of the bestiary, measured, and not tame', () => {
