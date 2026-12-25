@@ -26,10 +26,10 @@ place of my purpose." Wanting to go on was 9 from P27 to P105, and 4 from P130.
    round with it, and Morrow is gone unsaid, with his aim and the gold. On the road the freed Hales have no word, and the
    new aim is a wager. The life was drawn with the wager for its origin and the oubliette for its opening, so the wager was
    never told. The Hales should close the mill in a line or two, and an aim should come from somebody. New: OR-11204.
-2. **On a phone the line pressed for is not drawn (P127, P145).** Myriil's answer, and "You lift the latch. Nobody calls
-   out.", are in the page and not on the screen, over a third of a page of black. The painting and the older lines should
-   give way first. New: OR-11203; OR-10892, closed on 28 December, made a line "whole or not at all", and this is the
-   page alone).
+2. **On a phone the line pressed for is not in view (P127, P145).** Myriil's answer, and "You lift the latch. Nobody calls
+   out.", are in the page and not on the screen, over a third of a page of black: the telling's box stays at its top and
+   says nothing of more below. The painting and the older lines should give way first. New: OR-11203; OR-10892, closed on
+   28 December, mended the painted page alone.
 3. **The search lies (P69).** Twenty minutes in the wheel-pit: "Nothing is hidden here but what you can already see." Forty
    years of silver are under its loose flag. It should say that the race covers the floor. New: OR-11205.
 4. **People are mute at the moments that matter (P39, P109, P117, P122, P130).** "'You gave him your word. On our
