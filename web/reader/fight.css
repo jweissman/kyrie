@@ -62,8 +62,6 @@
 .fight .fighter .n { display: flex; align-items: baseline; gap: 8px; font: 500 16px/1.25 var(--do); margin: 0 0 8px; }
 .fight .fighter .n b { font-weight: 500; flex: 1; min-width: 0; }
 .fight .fighter .of { font: 400 12.5px var(--do); color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fight .fighter .took { font: 600 14px var(--do); color: var(--ivory); animation: took 1.2s var(--ease) both; }
-@keyframes took { from { opacity: 0; transform: translateY(-6px); } 20% { opacity: 1; transform: none; } }
 .fight .fighter .hp { display: block; height: 4px; background: rgba(236, 230, 217, .08); overflow: hidden; }
 .fight .fighter .hp i { display: block; height: 100%; background: var(--life); transition: width var(--settle) var(--ease); }
 .fight .foes .fighter .hp i { background: var(--dim); }
@@ -104,9 +102,34 @@
 .fight .fighter .face.plate { display: grid; place-items: center; font: 300 34px/1 var(--told); color: var(--dim); }
 .fight .fighter.acting .face { border-right-color: var(--edge); }
 .fight .fighter.down .face { filter: grayscale(1); }
-.fight .fighter.struck { animation: struck .7s var(--ease); }
-@keyframes struck { 0% { transform: translateX(-3px); } 18% { transform: translateX(2px); }
-  36% { transform: none; } }
+/* A round played blow by blow (OR-11158, FightPlay): who strikes leans across to the other side, who is struck is knocked
+   back and shakes, harder for a heavy blow, and what it cost rises off their picture. Only what moves is animated, never
+   a colour. Each has its second name (again), so that one struck by two blows running starts twice. */
+.fight { --lean: 12px; --knock: 7px; }
+.fight .member { --lean: -8px; --knock: 5px; }
+.fight .hard { --knock: 13px; }
+.fight :is(.fighter, .member).leans { animation: lean .42s var(--ease); }
+.fight :is(.fighter, .member).struck { animation: struck .42s var(--ease); }
+.fight :is(.fighter, .member).leans.again { animation-name: lean-again; }
+.fight :is(.fighter, .member).struck.again { animation-name: struck-again; }
+@keyframes lean { 28% { transform: translateY(var(--lean)); } 100% { transform: none; } }
+@keyframes lean-again { 28% { transform: translateY(var(--lean)); } 100% { transform: none; } }
+@keyframes struck { 10% { transform: translateX(calc(-1 * var(--knock))); } 34% { transform: translateX(calc(.6 * var(--knock))); }
+  58% { transform: translateX(calc(-.3 * var(--knock))); } 100% { transform: none; } }
+@keyframes struck-again { 10% { transform: translateX(calc(-1 * var(--knock))); }
+  34% { transform: translateX(calc(.6 * var(--knock))); } 58% { transform: translateX(calc(-.3 * var(--knock))); }
+  100% { transform: none; } }
+/* The way on from a fight that has ended waits until its last blow has fallen, its room kept. */
+.fight.playing.ended .moves { visibility: hidden; }
+.fight .cost { position: absolute; z-index: 4; left: 0; top: 0; bottom: 0; width: var(--plate, 96px); display: grid;
+  place-items: center; pointer-events: none; font: 700 30px/1 var(--do); color: var(--ivory);
+  text-shadow: 0 0 3px #000, 0 0 10px #000, 0 2px 2px #000; font-variant-numeric: tabular-nums;
+  animation: cost .6s var(--ease) both; }
+.fight .cost.hard { font-size: 44px; }
+.fight .member .cost { width: var(--mface); font-size: 22px; }
+.fight .member .cost.hard { font-size: 28px; }
+@keyframes cost { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 22% { opacity: 1; transform: translateY(0) scale(1.12); }
+  40% { transform: none; } 100% { opacity: .9; transform: translateY(-10px); } }
 /* Between the sides: what has just passed, the latest large. */
 .fight .beat { align-self: start; padding: 4px 0; }
 .fight .beat .began { font-size: 18px; color: var(--ivory); }
@@ -366,11 +389,9 @@
   /* The card's words as a grid: the name the card's width (cut short by nothing beside it), how hurt beside the bar
      under it, then its lines. */
   .fight .fighter { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; align-content: start; }
-  .fight .fighter > :not(.face, .chance, .pick) { grid-column: 1 / -1; }
+  .fight .fighter > :not(.face, .chance, .pick, .cost) { grid-column: 1 / -1; }
   .fight .fighter > .n { display: contents; }
   .fight .fighter > .n > b { grid-column: 1 / -1; grid-row: 1; white-space: normal; overflow: visible; margin-bottom: 4px; }
-  .fight .fighter > .n:has(.took) > b { grid-column: 1; }
-  .fight .fighter > .n > .took { grid-column: 2; grid-row: 1; }
   .fight .fighter > .n:has(> .chance) > b { grid-column: 1; }
   .fight .fighter > .n > .chance { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; margin: 0; }
   .fight .fighter > .hp { grid-column: 1; grid-row: 2; align-self: center; }
@@ -468,12 +489,26 @@
 :root .fight.layout-field .foes .fighter.faced > .face { inset: 0 auto 0 0; width: var(--plate); height: 100%; border: 0;
   border-radius: 0; background: none; }
 :root .fight.layout-field .foes .fighter .face img { object-fit: cover; padding: 0; object-position: 50% 30%; }
-/* A blow lands on the picture, which gives under it and comes back: no colour, and the row does not move. */
-.fight.layout-field .foes .fighter.struck { animation: none; }
-.fight.layout-field .foes .fighter.struck .face img { animation: blow 420ms var(--ease) both; }
-@keyframes blow { 0% { transform: none; } 16% { transform: translate(5%, 2%) scale(1.14) rotate(-1.5deg); }
-  42% { transform: translate(-2%, 0) scale(1.05); } 100% { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .fight.layout-field .foes .fighter.struck .face img { animation: none; } }
+/* A blow lands on the picture, which is thrown back under it and comes to rest, further for a heavy one: no colour, and
+   the row does not move, so that nothing being read does. Who strikes comes forward the same way: the picture alone. */
+.fight.layout-field .foes .fighter:is(.struck, .leans) { animation: none; }
+.fight.layout-field .foes .fighter.struck .face img { animation: blow 440ms var(--ease) both; }
+.fight.layout-field .foes .fighter.struck.again .face img { animation-name: blow-again; }
+.fight.layout-field .foes .fighter.leans .face img { animation: lunge 440ms var(--ease) both; }
+.fight.layout-field .foes .fighter.leans.again .face img { animation-name: lunge-again; }
+.fight.layout-field .foes .fighter { --back: 7%; }
+.fight.layout-field .foes .fighter.hard { --back: 15%; }
+@keyframes blow { 14% { transform: translate(calc(-1 * var(--back)), 3%) scale(1.2) rotate(-3deg); }
+  36% { transform: translate(calc(.6 * var(--back)), 0) scale(1.14) rotate(1.5deg); }
+  60% { transform: translate(calc(-.3 * var(--back)), 0) scale(1.06); } 100% { transform: none; } }
+@keyframes blow-again { 14% { transform: translate(calc(-1 * var(--back)), 3%) scale(1.2) rotate(-3deg); }
+  36% { transform: translate(calc(.6 * var(--back)), 0) scale(1.14) rotate(1.5deg); }
+  60% { transform: translate(calc(-.3 * var(--back)), 0) scale(1.06); } 100% { transform: none; } }
+@keyframes lunge { 30% { transform: scale(1.32) translate(3%, 4%); } 100% { transform: none; } }
+@keyframes lunge-again { 30% { transform: scale(1.32) translate(3%, 4%); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .fight.layout-field .foes .fighter:is(.struck, .leans) .face img, .fight .member:is(.struck, .leans) { animation: none; }
+}
 :root .fight.layout-field .foes .fighter .tags { display: none; }
 :root .fight.layout-field .foes .fighter .hp { margin: 4px 0 2px; }
 .fight.layout-field .beat .told { margin: 0 0 .35em; font-size: 15.5px; line-height: 1.45; color: var(--faint); }
@@ -596,7 +631,12 @@
   :root .fight.layout-field > .slot > .sides { grid-template-columns: minmax(0, 1fr); }
 }
 .fight .field.shaken { animation: field-shake 360ms var(--ease) 1; }
+.fight .field.shaken.again { animation-name: field-shake-again; }
 @keyframes field-shake {
+  0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+}
+@keyframes field-shake-again {
   0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); }
   70% { transform: translateX(-2px); }
 }

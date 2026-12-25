@@ -1043,15 +1043,24 @@ Feature: Fights that cost
     In: the fight's pace
     Test: stands under the blow and a move of the fighter's own, the way out after them all
 
-  @OR-11158 @P1 @requirement
+  @OR-11158 @P1 @requirement @met
   Scenario: A round is seen blow by blow
     Wanted: "We really need to explore ways to make it more active and engaging. It's very flat and boring … it just needs
       a lot more energy. We should think about how the Spectrum theme does this". A round's blows fall one after
       another on the page: who strikes leans to it, who is struck is knocked back, what it cost rises off them and their
       bar falls then, a miss is seen to miss; a press goes straight to the end of it, and stillness is kept where motion
-      is unwanted. Nothing flashes a colour (DR-035) | the owner's play, 24 December (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
-    How: the exchanges the frame already holds (CombatScreen.exchanges: actor, struck, heavy), played by the page in
-      their order; then the same on the Spectrum; then sound; and the active time of OR-10930 read against it
+      is unwanted. Nothing flashes a colour (DR-035) | the owner's play, 24 December
+      (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
+    Spec: test/small/round-beats.test.ts
+    In: a round seen blow by blow
+    Test: shows the fight as it stood when each had fallen, and says nothing before its time
+
+  @OR-11184 @P2 @requirement
+  Scenario: The Spectrum and the fight's sounds keep the same beats
+    Wanted: The rest of OR-11158: the Spectrum's field plays a round by the same beats (RoundBeats), where it had shown
+      only the last blow's number; and each blow is heard as it falls, not the round at once | the owner's play, 24
+      December (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
+    How: ZxField from RoundBeats.at in place of the last exchange alone; SoundCues asked a beat at a time
     Status: open (24 Dec)
     When: M22-beta, Game
 
