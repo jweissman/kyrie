@@ -640,6 +640,11 @@ Feature: Aims and the gold thread
     In: an aim that has come to a stop
     Test: is led again once something but walking has been done
 
+  Scenario: An aim that has come to a stop is not led back to after another aim was taken up there
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: is not led back to after another aim was taken up there
+
   Scenario: Where the aim stopped is not led back to for a place in it that no known way comes to, by a walk or a journey
     Spec: test/small/gold-stops.test.ts
     In: an aim that has come to a stop
@@ -674,6 +679,11 @@ Feature: Aims and the gold thread
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
     Test: leads on to the rest of the site before a way in among what could end the company
+
+  Scenario: The gold leads on toward no room beyond the company where the one other way on is at a risk, and says so
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads on toward no room beyond the company where the one other way on is at a risk, and says so
 
   Scenario: The gold leads to what bars the way to the rest of the site, and to nothing else in its room
     Spec: test/small/gold-site-rest.test.ts
