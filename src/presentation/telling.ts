@@ -1,5 +1,5 @@
-import { type Call, type Change, type Module, ModuleWriter, type Operator, type Predicate, World, WorldMemo, type WorldRule }
-  from 'kyr-lang';
+import { type Call, type Change, type Module, ModuleWriter, type Operator, type Predicate, World, WorldMemo,
+  type WorldRule } from 'kyr-lang';
 import { Outcome, type Foreseeing } from './outcome';
 
 // What a telling would move someone to do (CL-31; the critical path's third gate, causal telling): a thing the company
