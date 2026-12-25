@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { KyrObservations, ModuleCompiler, ModuleParser, ModuleWriter, World, type Call, type Change, type Operator,
-  type Predicate } from 'kyr-lang';
+import { KyrObservations, ModuleCompiler, ModuleParser, ModuleWriter, World, WorldReads, type Call, type Change,
+  type Operator, type Predicate } from 'kyr-lang';
 import { ActionSchemas } from '../../src/campaign/action-schemas';
 import { Operators } from '../../src/campaign/operators';
 import { Planner } from '../../src/campaign/planner';
@@ -10,7 +10,8 @@ import { Nearby } from '../../src/campaign/nearby';
 import { Tiny } from '../support/tiny';
 
 // Fewer of the world's questions where a decision asks the most (OR-8596; OR-9100 to OR-9102), each answering as
-// before: what a query proposes tried against only the parts that ask of it, the facts first (OR-9100); the lines
+// before: what a query proposes tried against only the parts that ask of it, the facts first (OR-9100), and no more
+// read of a need unmet than the part that is (OR-11135); the lines
 // perceived found by the places the company stands at, not by asking each line of the module (OR-9101); and a
 // candidate tested against what its joins have not proved of it, not the whole precondition (OR-9102). Held here to
 // grounding every binding afresh and to the lines' order, on fragments; scripts/performance/asks-oracle.ts held the
@@ -20,6 +21,7 @@ const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module pokes
   Relation at(entity, place) exclusive. Relation probeable(thing). Relation tried(thing). Relation lit(place).
   Relation carries(group, thing). Relation sells(group, thing). Relation keeper(group). Relation able(group).
   Relation connects(passage, place, place). Relation shut(passage). Relation distinct(entity, entity).
+  Relation keeps(group, place). Relation fits(thing, thing).
   Entity party: group "Party". Entity bryn: group "Bryn". Entity hall: place "Hall". Entity yard: place "Yard".
   Entity cup: thing "Cup". Entity bell: thing "Bell". Entity ale: thing "Ale". Entity door: passage "Door".
   Query reaches(a: group, t: thing) means (at(a, ?p) and at(t, ?p)) or carries(a, t).
@@ -28,6 +30,7 @@ const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module pokes
   Initially Assert able(party). Initially Assert lit(hall). Initially Assert probeable(cup). Initially Assert probeable(bell).
   Initially Assert at(cup, hall). Initially Assert at(bell, yard). Initially Assert sells(bryn, ale).
   Initially Assert connects(door, hall, yard). Initially Assert connects(door, yard, hall).
+  Initially Assert fits(ale, cup).
   Action poke(actor: group, target: thing, site: place) "Poke {target}" {
     Requires able(actor) and at(actor, site) and reaches(actor, target) and sees(actor) and probeable(target)
       and not tried(target).
@@ -41,6 +44,14 @@ const module = new ModuleCompiler().instantiate(ModuleParser.parse(`Module pokes
   Action go(actor: group, way: passage, origin: place, destination: place) "Go by {way}" {
     Requires at(actor, origin) and connects(way, origin, destination) and not shut(way) and connects(way, ?back, origin).
     On success { Assert at(actor, destination). }
+  }
+  Action turn_in(actor: group, chamber: place, site: place) "Sleep in your own room" {
+    Requires able(actor) and at(actor, site) and at(actor, chamber) and keeps(actor, chamber).
+    On success { Retract keeps(actor, chamber). }
+  }
+  Action fill(actor: group, target: thing, filling: thing) "Fill {target} with {filling}" {
+    Requires able(actor) and reaches(actor, target) and fits(filling, target) and carries(actor, filling).
+    On success { Assert tried(target). }
   }
   Goal false.
 }`), 'pokes').module;
@@ -74,17 +85,29 @@ describe('fewer questions, the same answers', () => {
       seed.n = (Math.imul(seed.n, 1103515245) + 12345) >>> 0;
       const at = seed.n % 2 ? 'hall' : 'yard', changes: Change[][] = [move(world, 'party', at), move(world, 'bryn', at),
         [flip(world, 'lit', at)], [flip(world, 'tried', 'cup')], [flip(world, 'carries', 'party', 'bell')],
-        [flip(world, 'carries', 'party', 'ale')], [flip(world, 'shut', 'door')], [flip(world, 'able', 'party')]];
+        [flip(world, 'carries', 'party', 'ale')], [flip(world, 'shut', 'door')], [flip(world, 'able', 'party')],
+        [flip(world, 'keeps', 'party', 'hall')], [flip(world, 'fits', 'ale', seed.n % 3 ? 'cup' : 'bell')]];
       world = world.apply(changes[(seed.n >>> 3) % changes.length]!);
     }
   });
   it('tries what a query proposes against only the parts asking of it, the facts first (OR-9100)', () => {
     const world = new World(module).apply(module.initial);
     const asks = (SchemaAsks as unknown as { of(w: World, s: Operator, bound: boolean): {
-      proposing: { tests: Predicate[] }[] } }).of(world, schema('poke'), true);
+      proposing: { facts: Predicate[]; tests: Predicate[] }[] } }).of(world, schema('poke'), true);
     // Not able(actor) nor sees(actor): asked of the actor alone, they are the closed part, asked once before.
-    expect(asks.proposing.map(n => n.tests.map(said))).toEqual([['probeable(target)', 'reaches(actor, target)',
-      'not tried(target)']]);
+    expect(asks.proposing.map(n => [n.facts.map(said), n.tests.map(said)])).toEqual([[['probeable(target)'],
+      ['reaches(actor, target)', 'not tried(target)']]]);
+  });
+  it('reads of what is unmet only the part that is, each part that shares nothing asked by itself', () => {
+    const world = new World(module).apply(module.initial);
+    const read = (id: string) => {
+      const { value, reads } = WorldReads.apart(() => SchemaAsks.met(world, schema(id), 'party'));
+      return { met: value, reads: reads?.toSorted() };
+    };
+    // A company that keeps no room, wherever it stands; and one that carries nothing to fill a cup with, though the
+    // cup it reaches is filled by something.
+    expect(read('turn_in')).toEqual({ met: false, reads: ['keeps'] });
+    expect(read('fill')).toEqual({ met: false, reads: ['carries'] });
   });
   it('asks of a candidate only what its joins have not proved (OR-9102)', () => {
     const buy = schema('buy'), proved = new Set(parts(buy.requires).filter((p): p is Call => p.kind === 'call'
