@@ -4,6 +4,11 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Witnesses who remember faces, names and what happened, imperfectly
 
+  Scenario: A witness who heard the bell go, and is honestly wrong about who had it, owns to it when shown better
+    Spec: test/small/missing-bell.test.ts
+    In: the missing bell
+    Test: told to the witness, has them own to it before the room, and make it good a day later
+
   @OR-9247 @P3 @requirement
   Scenario: Two honest witnesses to the empty fold
     Wanted: The shepherd swears she saw three men drive the sheep over the ridge at dusk. The miller's boy swears no
