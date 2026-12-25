@@ -26,11 +26,14 @@ const wood = (town: boolean, herbwife = false) => `
 const party = [{ name: 'Wenna', raceId: 'human' as const, classId: 'warrior' as const },
   { name: 'Thea', raceId: 'human' as const, classId: 'warrior' as const }];
 // Thea down after a fight, the aim followed.
-const down = async (o: { town?: boolean; herbwife?: boolean; seed?: string } = {}): Promise<Tiny> => {
+const down = async (o: { town?: boolean; herbwife?: boolean; seed?: string; dead?: true } = {}): Promise<Tiny> => {
   const t = await Tiny.start(wood(o.town ?? true, o.herbwife), { party, horizon: ['care', 'needs', 'services', 'belongings'], ...o.seed ? { seed: o.seed } : {} });
   const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
   const lease = store.acquire([...t.campaign.readout.partyIds]);
-  try { lease.creatures[1]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+  const { state } = lease.creatures[1]!;
+  state.hp = 0;
+  if (o.dead) { state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' }); }
+  try { lease.commit(lease.creatures); } finally { lease.release(); }
   t.campaign.refreshProjection();
   return t.follow('onward');
 };
@@ -96,6 +99,14 @@ describe('the gold with one of the company down', () => {
     expect(gold(t)).toEqual([]);
     expect(t.glance.continuance).toEqual({ kind: 'frontier', need: true,
       said: 'Thea is down, and no way to a bed or a healer is known from here.' });
+  });
+  // The thief of s0, Hob dead of his bite at the shrine: "Hob is down, and Samwise here can tend them", nine dressings
+  // bought for him, and then out by every way and back to the healer, two hundred moves and no adventure entered.
+  it('leads the aim on past one who is dead, whom no dressing and no bed brings round', async () => {
+    const t = await down({ herbwife: true, dead: true });
+    expect(t.screen.party.find(m => m.name === 'Thea')?.fallen).toMatch(/^Dead/);
+    expect(gold(t)).toEqual(['To the far end of the path']);
+    expect(t.glance.continuance?.said ?? '').not.toMatch(/Thea/);
   });
 });
 

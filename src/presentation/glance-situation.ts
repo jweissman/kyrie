@@ -5,6 +5,7 @@ import { Promotion, type Candidate, type Situation } from './promotion';
 import type { Promoted } from './glance-types';
 import { LensKept } from './lens-kept';
 import { CompanyLodging } from './company-lodging';
+import { Conditions as ConditionSense } from '../ports/conditions';
 
 // What the place is like for choosing its leads (Glance.of): a threat here, a warning, the dark, the company's needs
 // settled or open, someone down or dying (as Glance.of reads it of the campaign), an aim followed.
@@ -13,7 +14,7 @@ export class GlanceSituation {
     dying: boolean): Situation {
     return { threat: scene.subjects.some(x => SceneModel.threat(x)), warned: !!screen.warned,
       dark: !!screen.dark, settled: needs.settled, open: needs.open,
-      down: screen.party.some(m => m.hp <= 0), dying,
+      down: screen.party.some(m => m.hp <= 0 && !ConditionSense.dead(m.conditions)), dying,
       aimed: !!screen.aims?.some(a => a.followed) };
   }
   // Nothing led at all, everything here gone round (OR-417): the way toward the town, where the next true lead is.

@@ -1,5 +1,6 @@
 import { CompanyLodging } from './company-lodging';
 import { CompanySenses } from './company-senses';
+import { Conditions as ConditionSense } from '../ports/conditions';
 import { Guarded } from './guarded';
 import { KnownWays } from './known-ways';
 import { WayPast } from './way-past';
@@ -21,9 +22,11 @@ import type { Candidate } from './promotion';
 // (a frontier, with the needs). AimContinuity draws the four from it.
 export type Care = { step?: Candidate; said: string };
 export class AimCare {
-  // Who of the company lies senseless and not dead, and whether their wounds are bound (care.kyr's woundsBound).
+  // Who of the company lies senseless and not dead, and whether their wounds are bound (care.kyr's woundsBound). The
+  // dead had been read as down: s0's thief, Hob dead at the shrine, was led to ask for a dressing nine times over, and
+  // then out by every way and back to the healer, and never on (OR-11492).
   static down(campaign: CampaignView, screen: Pick<Screen, 'party'>): { m: Screen['party'][number]; bound: boolean }[] {
-    return screen.party.filter(m => m.hp <= 0 && !m.conditions.includes('slain'))
+    return screen.party.filter(m => m.hp <= 0 && !ConditionSense.dead(m.conditions))
       .map(m => ({ m, bound: !!m.ref && CompanySenses.bound(campaign, m.ref) }));
   }
   // Whether a rest could still kill one of them: someone down whose wounds are not bound.

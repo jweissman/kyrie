@@ -40,6 +40,9 @@ export class Conditions {
   static sorely(hp: number, max: number): boolean { return 3 * hp < 2 * max; }
   static law(id: string): boolean { return !!this.of(id)?.law; }
   static name(id: string): string { return this.of(id)?.name ?? id; }
+  // Whether one of whom a page lists these conditions is dead, whom nothing but a raising brings back: a page lists
+  // them by their names, never by their ids.
+  static dead(listed: readonly string[]): boolean { return listed.includes(this.name('slain')); }
   // Named for the spell that lays it (Owl's Wisdom, Shield of Faith), so that one stands under it, not one is it: a
   // spell's own effect, which no catalog lists, or a condition whose source is the spell of its own name.
   static spell(id: string): boolean {
