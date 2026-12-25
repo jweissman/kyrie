@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import origin from '../../data/origins/map/origin.kyr' with { type: 'text' };
 import { Tiny } from '../support/tiny';
 
 // The thread of the gold (the owner's player report, 12 November: led out of a place and back to it, and nothing there
@@ -52,5 +53,20 @@ describe('the gold\'s thread, in miniature', () => {
     t.journey.put('party', 't__walk');
     expect((await thread(t.look())).slice(0, 3)).toEqual(['t__walk: To the gate-passage',
       't__gate: To the door of Murkweard', 't__door: Search here']);
+  });
+  // By the origin's own lines: the box sold, the stones on its lid "real enough to sell", had set the search going
+  // again, and tazegoze's cleric was led back to the stones and out of them for days (test/gold-rounds-c).
+  it('is done for good, the box sold after', async () => {
+    const own = origin.match(/^ {2}(Relation|Objective|Rule) .*$/gm)!.join('\n').replaceAll('{delving}', '{door}')
+      .replaceAll('delving', 'door').replace('{where}', 'the moor');
+    const world = murkweard.replace(/^ {2}Objective .*$/m, () => own).replace('  Goal false.', `
+  Person levan "Levan" at door { Role "a storekeeper". Ancestry human. Peaceable. }
+  Initially Assert buysValuables(levan). Initially Set quantity(levan, gold) to 600.
+  Goal false.`);
+    const t = (await Tiny.start(world, { horizon: ['services', 'belongings', 'inhabitants'] })).follow('marked');
+    await thread(t);
+    await t.perform(t.journey.choices().find(c => c.command.startsWith('sell_valuable(t__cache'))!.command);
+    expect(t.world.test({ kind: 'call', name: 'carries', args: ['party', 't__cache'] })).toBe(false);
+    expect(t.screen.aims?.map(a => a.id) ?? []).toEqual([]);
   });
 });
