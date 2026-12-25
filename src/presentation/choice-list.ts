@@ -459,9 +459,9 @@ export class ChoiceList {
       return { ...base, ...ahead, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
-      const f = fighters.find(x => x.id === t.id);
+      const f = fighters.find(x => x.id === t.id), under = (f?.statuses ?? []).filter(s => !s.helps).map(s => s.name);
       const hp = f && `${f.hp}/${f.maxHp}`, ahead = FightStakes.ahead(t);
-      const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...new Set(f?.statuses ?? []), t.against]
+      const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...under, t.against]
         .filter(Boolean).join(' · ');
       return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
         ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };

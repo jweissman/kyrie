@@ -10,7 +10,9 @@ export interface Face { id: string; src: string; medium: string; at?: [number, n
 // cut: a sitter's figure alone, its field let through, for the place to be seen behind them.
 export interface Portrait { src: string; large: string; cut?: string; focus: number; across?: number; credit?: string;
   card?: CardPicture }
-export interface EmblemSet { about?: string; paths: Record<string, string>; text?: Record<string, string> }
+// kinds: what each emblem of the set is drawn for, where it stands for several things by their kind.
+export interface EmblemSet { about?: string; kinds?: Record<string, string[]>; paths: Record<string, string>;
+  text?: Record<string, string> }
 // The owner's drawn emblems (OR-7170): a sheet of nine cut to ink on nothing, each cell under web/reader/paintings at
 // `path`, its category `set:cell` and said by its word; a sheet of plates (the wonders) is each a singular thing's.
 export interface DrawnSheet { sheet: string; set: string; path: string; kind?: 'emblem' | 'plate'; cells: string[];

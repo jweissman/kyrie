@@ -262,6 +262,7 @@
   "test/small/compound-kind-lint.test.ts": 90,
   "test/small/condemned.test.ts": 1891,
   "test/small/condition-lines-filled.test.ts": 2,
+  "test/small/condition-marks.test.ts": 6,
   "test/small/conditions-port.test.ts": 1,
   "test/small/conditions-told.test.ts": 3,
   "test/small/consequence-census.test.ts": 62,

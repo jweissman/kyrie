@@ -1,6 +1,7 @@
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CombatScreen, TargetRow } from '../../src/presentation/screen-types';
 import type { SceneSubject } from '../../src/presentation/scene';
+import { ConditionMarks } from '../../src/presentation/condition-marks';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
 import { Stage } from '../reader/stage/stage';
@@ -108,7 +109,7 @@ export class Inhabited {
           <div className="bar" aria-hidden="true"><span style={{ width: `${Math.round(100 * r.hp / r.maxHp)}%` }}
             className={r.hp <= r.maxHp / 3 ? 'low' : ''} /></div>
           <p className={`hp${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'Down' : `${r.hp} of ${r.maxHp}`}
-            {r.statuses.length > 0 && ` · ${r.statuses.join(', ').toLowerCase()}`}{r.acting && ' · to act'}</p>
+            {r.statuses.length > 0 && ` · ${r.statuses.map(s => ConditionMarks.brief(s)).join(', ').toLowerCase()}`}{r.acting && ' · to act'}</p>
         </div>)}</section>)}</div>;
   }
   static Scene({ kit }: { kit: Kit }) {

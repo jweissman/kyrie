@@ -415,6 +415,356 @@
         "sign_ship": "✶",
         "sign_wolf": "✶"
       }
+    },
+    "conditions": {
+      "about": "What someone in a fight is under, on their card (OR-11335; the owner, 25 December: \"right there on your card as a glyph with a pip holding the number of turns\"): drops of blood, one laid flat, stars, a closed ring, an eye struck through, a closed eye, words struck through, a skull, a coil with no way out, a mark, a cracked shield, an arrow down, an arrow up, a light over the head, one box grown to a greater, two strokes onward, a smear. Each kind names the conditions drawn by it (data/catalog), by one of these or by an emblem of another set that says the same (a flame, a phial, an hourglass); every condition but a place's law has one (test/small/condition-marks).",
+      "kinds": {
+        "worn_bleeding": [
+          "bleed",
+          "bleeding"
+        ],
+        "worn_prone": [
+          "prone"
+        ],
+        "worn_stunned": [
+          "stun",
+          "dazed",
+          "dazzled",
+          "color_unconscious",
+          "color_blinded"
+        ],
+        "worn_held": [
+          "disabled",
+          "engulfed",
+          "entangled",
+          "paralyzed",
+          "petrified",
+          "calmed",
+          "frozen"
+        ],
+        "worn_blinded": [
+          "blinded",
+          "in_the_dark"
+        ],
+        "worn_unseen": [
+          "hidden",
+          "invisible",
+          "greater_invisible",
+          "blurred",
+          "concealed",
+          "displaced",
+          "mirror_images",
+          "misted",
+          "unremarked"
+        ],
+        "worn_silenced": [
+          "silence"
+        ],
+        "worn_diseased": [
+          "disease",
+          "infected",
+          "filth_fever",
+          "fevered",
+          "slain"
+        ],
+        "worn_maddened": [
+          "confused",
+          "insane",
+          "feebleminded",
+          "distracted",
+          "major_distracted",
+          "mazed"
+        ],
+        "worn_marked": [
+          "prey",
+          "sunmarked",
+          "marked_for_judgment",
+          "mocked",
+          "taunted"
+        ],
+        "worn_broken": [
+          "shred",
+          "reckless",
+          "overreached"
+        ],
+        "worn_lowered": [
+          "weakened",
+          "major_weakened",
+          "enfeebled",
+          "fatigue",
+          "weary",
+          "thirst",
+          "numbed"
+        ],
+        "worn_lifted": [
+          "agility",
+          "grace",
+          "strength",
+          "major_strength",
+          "strengthened",
+          "cunning",
+          "major_cunning",
+          "wisdom",
+          "major_wisdom",
+          "endurance",
+          "major_endurance",
+          "splendor",
+          "major_splendor",
+          "enlightened",
+          "inspired",
+          "major_inspired",
+          "vigor",
+          "vital_boost",
+          "false_life",
+          "major_false_life",
+          "srd_agile",
+          "srd_splendid",
+          "srd_cunning",
+          "srd_wise",
+          "high_ground"
+        ],
+        "worn_blessed": [
+          "blessed",
+          "anointed",
+          "chanting",
+          "praying",
+          "consecrated",
+          "courage",
+          "major_courage",
+          "heartened",
+          "rallied",
+          "divine_champion",
+          "divine_power",
+          "favor_chaos",
+          "favor_darkness",
+          "favor_death",
+          "favor_knowledge",
+          "favor_life",
+          "favor_light",
+          "favor_love",
+          "favor_magic",
+          "favor_nature",
+          "favor_oceans",
+          "favor_order",
+          "favor_poison",
+          "favor_storms",
+          "favor_trickery",
+          "favor_war"
+        ],
+        "worn_grown": [
+          "enlarged",
+          "grown_tall",
+          "polymorphed",
+          "shapechanged"
+        ],
+        "worn_quick": [
+          "haste",
+          "srd_hastened",
+          "flight",
+          "timewalk",
+          "ready"
+        ],
+        "worn_smeared": [
+          "slimed",
+          "oiled",
+          "drenched",
+          "acid_burn",
+          "acid_clinging"
+        ],
+        "wait": [
+          "slow",
+          "summoning",
+          "ticking",
+          "timestopped"
+        ],
+        "fire": [
+          "burning",
+          "scalded"
+        ],
+        "venom": [
+          "poison",
+          "poisoned",
+          "centipede_venom",
+          "poisoning_blade",
+          "toxicity",
+          "greater_toxicity"
+        ],
+        "harm": [
+          "agony",
+          "migraine"
+        ],
+        "curse": [
+          "cursed",
+          "hexed",
+          "baned",
+          "doom"
+        ],
+        "fear": [
+          "fear",
+          "srd_shaken",
+          "despair"
+        ],
+        "charm": [
+          "charmed",
+          "dominated",
+          "charming"
+        ],
+        "sleep": [
+          "asleep"
+        ],
+        "thunder": [
+          "deafened"
+        ],
+        "drain": [
+          "drained"
+        ],
+        "move": [
+          "fleeing"
+        ],
+        "heal": [
+          "tended",
+          "meditating"
+        ],
+        "light": [
+          "lit",
+          "lamplit",
+          "candlelit",
+          "torchlit"
+        ],
+        "craft": [
+          "unbarring"
+        ],
+        "sight": [
+          "augured",
+          "major_augured",
+          "clarity",
+          "major_clarity",
+          "focus",
+          "major_focus",
+          "insight",
+          "minor_insight",
+          "major_insight",
+          "keensense",
+          "truesight",
+          "second_sight",
+          "mind_reading",
+          "lettered",
+          "true_strike_focus"
+        ],
+        "spark": [
+          "electrostatic_field",
+          "ion_shield"
+        ],
+        "fight": [
+          "battlecry",
+          "bloodfrenzy",
+          "rage",
+          "keen",
+          "ghost_touch",
+          "oathbound",
+          "overwatch",
+          "preparing_to_charge",
+          "pure_strike",
+          "riposte",
+          "disrupting",
+          "luminous_blade",
+          "blade_barrier",
+          "swinging_hard",
+          "wildheart"
+        ],
+        "ward": [
+          "acidproof",
+          "barkskin",
+          "calm",
+          "darkproof",
+          "death_ward",
+          "defending",
+          "deflection",
+          "major_deflection",
+          "dodge",
+          "dug_in",
+          "fireproof",
+          "invulnerable",
+          "ironskin",
+          "lightproof",
+          "mage_armored",
+          "mageproof",
+          "major_reflect",
+          "major_spellturn",
+          "major_warded",
+          "mind_blank",
+          "mindproof",
+          "minor_reflect",
+          "minor_warded",
+          "naturality",
+          "protected",
+          "reflect",
+          "resistant",
+          "scaleskin",
+          "shielded",
+          "shield_of_faith",
+          "soundproof",
+          "spellturn",
+          "steelskin",
+          "stoneskin",
+          "stormproof",
+          "warded",
+          "waterproof",
+          "braced",
+          "warding_glyph",
+          "magebane",
+          "wayfarer_guard",
+          "guarded",
+          "warded_from_evil",
+          "warded_from_chaos",
+          "warded_from_good",
+          "warded_from_law",
+          "entropic_ward",
+          "protected_from_fire",
+          "fire_resistant",
+          "inertial_armored",
+          "forewarned",
+          "fighting_warily"
+        ]
+      },
+      "paths": {
+        "worn_bleeding": "M19 7c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19zM36 24c3.2 4.4 5 7 5 10a5 5 0 0 1-10 0c0-3 1.8-5.6 5-10z",
+        "worn_prone": "M11 24a4.5 4.5 0 1 0 .01 0zM17 35l11-6 13 6M28 29l-3-9 8-3M6 42h36",
+        "worn_stunned": "M24 5l3.2 8.8L36 17l-8.8 3.2L24 29l-3.2-8.8L12 17l8.8-3.2zM12 29l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM36 29l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",
+        "worn_held": "M21 15h-5a9 9 0 0 0 0 18h5M27 15h5a9 9 0 0 1 0 18h-5M16 24h16",
+        "worn_blinded": "M6 24c5-8 11-12 18-12s13 4 18 12c-5 8-11 12-18 12S11 32 6 24zM9 41L39 7",
+        "worn_unseen": "M6 19c5 8 11 12 18 12s13-4 18-12M24 31v8M13 28l-4 7M35 28l4 7",
+        "worn_silenced": "M7 9h34v23H24l-9 9v-9H7zM18 15l12 11M30 15L18 26",
+        "worn_diseased": "M24 6c-10 0-16 7-16 15 0 5 2 9 6 11v9h20v-9c4-2 6-6 6-11 0-8-6-15-16-15zM17.5 19a4 4 0 1 0 .01 0zM30.5 19a4 4 0 1 0 .01 0zM20.5 41v-6M27.5 41v-6",
+        "worn_maddened": "M24 25c-3-2-1-7 3-6 6 1 7 9 2 13-7 5-17 0-17-9C12 12 21 6 30 8c9 2 13 11 11 19-2 10-11 15-20 14",
+        "worn_marked": "M24 9a15 15 0 1 0 .01 0zM24 19a5 5 0 1 0 .01 0zM24 3v10M24 35v10M3 24h10M35 24h10",
+        "worn_broken": "M24 6L10 11v11c0 9 6 15 14 20 8-5 14-11 14-20V11zM27 8l-7 12 9 6-6 15",
+        "worn_lowered": "M17 7h14v17h9L24 41 8 24h9z",
+        "worn_lifted": "M17 41h14V24h9L24 7 8 24h9z",
+        "worn_blessed": "M24 16a8 8 0 1 0 .01 0zM24 4v6M24 38v6M4 24h6M38 24h6M9.5 9.5l4.5 4.5M34 34l4.5 4.5M38.5 9.5L34 14M14 34l-4.5 4.5",
+        "worn_grown": "M8 41h14V27H8zM16 20V8h24v24H29M28 20l7-7M28 13h7v7",
+        "worn_quick": "M9 9l15 15L9 39M24 9l15 15-15 15",
+        "worn_smeared": "M17 6c3.5 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.5 6-11zM34 13c2.8 3.6 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2.2-5.4 5-9zM5 38c5 0 5-6 9.5-6s5 6 9.5 6 5-6 9.5-6 4.5 6 9.5 6"
+      },
+      "text": {
+        "worn_bleeding": "♦",
+        "worn_prone": "▁",
+        "worn_stunned": "※",
+        "worn_held": "∞",
+        "worn_blinded": "⊘",
+        "worn_unseen": "◌",
+        "worn_silenced": "⊗",
+        "worn_diseased": "☠",
+        "worn_maddened": "@",
+        "worn_marked": "◎",
+        "worn_broken": "◇",
+        "worn_lowered": "▼",
+        "worn_lifted": "▲",
+        "worn_blessed": "☼",
+        "worn_grown": "◰",
+        "worn_quick": "»",
+        "worn_smeared": "∿"
+      }
     }
   },
   "drawn": {

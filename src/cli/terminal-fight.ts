@@ -11,6 +11,7 @@ import { RoundsTold } from '../ui/rounds-told';
 import { FoeIntents } from '../foe-intents';
 import { FightAnswers, type Answers } from '../ui/fight-answers';
 import { FightStakes } from '../presentation/fight-stakes';
+import { ConditionMarks } from '../presentation/condition-marks';
 
 // A fight in the terminal, on the company's turn: its moves in one order from turn to turn, a strike first and the
 // rest by name, four in the hand and every one a step further, as the page's fight leads with. Typed (headless) by
@@ -52,7 +53,7 @@ export class TerminalFight {
     if (TerminalInput.picks(input)) { return this.picked(state, legal, input, onward); }
     // By name, never by id ("region__s2_u_rats_person_2" had stood in the table: the headless review, 12 November).
     console.table(state.combatants.map(f => ({ name: f.name, hp: `${f.hp}/${f.maxHp}`,
-      mana: f.mana, statuses: f.statuses.map(s => s.id).join(', ') })));
+      mana: f.mana, statuses: ConditionMarks.of(f.statuses).map(s => ConditionMarks.signed(s)).join(', ') })));
     // Whose turn, as every client says it ("Wenna's turn"): the turn's count had read as a round's ("Turn 5").
     console.log(`${state.combatants.find(f => f.id === state.actor)!.name}'s turn`);
     let every = false;

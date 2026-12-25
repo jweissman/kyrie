@@ -11,6 +11,7 @@ import { FightMoves, type Aiming } from './fight-moves';
 import { FightPlay } from './fight-play';
 import { FightAtThreshold } from './fight-at-threshold';
 import { FightCard } from './fight-card';
+import { FightWorn } from './fight-worn';
 import { Act } from './act';
 import { ChoiceRow } from './choice-row';
 import { RoundsTold, type RoundLine } from '../../../src/ui/rounds-told';
@@ -121,7 +122,8 @@ export class FightStage {
         </div>
         {/* Fresh's newest lines not while the whole fight is read: they are the log's own, and said twice beside it
             they had read as a blow told again in a round that had none (impatient-presser-v3-1, P17, OR-10180). */}
-        <div className="turn"><FightStage.Fresh app={app} combat={combat} playing={!!beat} reading={log} across={across} /><p className="now">{turn}
+        <div className="turn"><FightWorn.Said fighters={[...combat.allies, ...combat.foes]} />
+          <FightStage.Fresh app={app} combat={combat} playing={!!beat} reading={log} across={across} /><p className="now">{turn}
           {s.pending && <span className="working"> · {Typography.curl(Words.lastSaid(s.pending.said))}…</span>}</p>
           {/* The fight's turn (see FightTurn: OR-1971), over the rows that answer it, the way out beside the blow, while
               it holds: in the beat it had been under the round's blows, out of view on a desk and on a phone. */}

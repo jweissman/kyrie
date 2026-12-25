@@ -1,5 +1,6 @@
 import type { Choice } from '../../src/presentation/choice-list';
 import type { CombatScreen } from '../../src/presentation/screen-types';
+import { ConditionMarks } from '../../src/presentation/condition-marks';
 import { Typography } from '../../src/presentation/typography';
 import { Words } from '../../src/presentation/words';
 import { Stage } from '../reader/stage/stage';
@@ -136,7 +137,7 @@ export class Literary {
     return <section className="side"><h3>{title}</h3>{rows.map(r => <p key={r.id} className={r.down ? 'down' : ''}>
       <span className="who">{Typography.curl(Words.upper(r.told ?? r.name))}</span> <span className="line-of">{r.line}</span>
       <span className={`hp${r.down || r.hp <= r.maxHp / 3 ? ' hurt' : ''}`}>{r.down ? 'down'
-        : `${r.hp} of ${r.maxHp}`}{r.statuses.length > 0 && `, ${r.statuses.join(', ').toLowerCase()}`}</span></p>)}
+        : `${r.hp} of ${r.maxHp}`}{r.statuses.length > 0 && `, ${r.statuses.map(s => ConditionMarks.brief(s)).join(', ').toLowerCase()}`}</span></p>)}
     </section>;
   }
   // What is looked up opens in the column, above what can be done, and closes back into it.

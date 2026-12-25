@@ -1,3 +1,4 @@
+import type { ConditionMark } from '../../src/presentation/condition-marks';
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { Glob } from 'bun';
 import { createElement } from 'react';
@@ -45,6 +46,7 @@ const app = (state: object) => ({ state: { phase: 'play', frame, aside: 'play', 
 const drawn = (state: object = {}) => renderToStaticMarkup(createElement(AsideView.View, { app: app(state) }));
 const words = (html: string) => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 
+const prone: ConditionMark = { id: 'prone', name: 'Prone', glyph: 'worn_prone', turns: 1, said: 'Prone.' };
 describe('the party\'s aside', () => {
   it('says who is in the company and how each is, what they go by, the hour and the aim', () => {
     const a = PartyAside.of(frame);
@@ -96,7 +98,7 @@ describe('the party\'s aside', () => {
   });
   it('has each as the fight has them in a fight, only to be read, and no row of the place\'s', () => {
     const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow];
-    const combat = { allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: ['Prone'] },
+    const combat = { allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: [prone] },
       { id: odo.id, hp: 0, maxHp: odo.maxHp, statuses: [], down: true }] } as unknown as CombatScreen;
     const a = PartyAside.of(changed({}, { combat }));
     expect(a.members.map(m => [m.said, m.ails, m.opens])).toEqual([[`2 of ${ilse.maxHp} hit points`, ['prone'], undefined],
@@ -108,7 +110,7 @@ describe('the party\'s aside', () => {
   // gone, and a page asked for was refused. The presses in the browser: test/way-out-browser.
   it('opens the character and the notes over the report of a fight that has ended, and the report is there again after', () => {
     const [ilse, odo] = frame.screen.party as [MemberRow, MemberRow];
-    const combat = { outcome: 'fighters', allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: ['Prone'] }],
+    const combat = { outcome: 'fighters', allies: [{ id: ilse.id, hp: 2, maxHp: ilse.maxHp, statuses: [prone] }],
       exchanges: [], foes: [] } as unknown as CombatScreen;
     const report = { ...frame, combat } as Frame, a = PartyAside.of(report as Asided);
     expect(a.members.map(m => m.opens?.command)).toEqual([`view:hero:${ilse.id}`, `view:hero:${odo.id}`]);

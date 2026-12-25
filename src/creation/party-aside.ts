@@ -100,7 +100,8 @@ export class PartyAside {
     const now = combat?.allies.find(a => a.id === m.id), maxHp = now?.maxHp ?? m.maxHp;
     const hp = Math.max(0, now?.hp ?? m.hp);
     const down = now ? now.down || hp <= 0 : !!m.fallen || hp <= 0;
-    const ails = [...new Set((now ? now.statuses : m.conditions).map(c => c.toLowerCase()))];
+    const under = now ? now.statuses.filter(s => !s.helps).map(s => s.name) : m.conditions;
+    const ails = [...new Set(under.map(c => c.toLowerCase()))];
     return { id: m.id, name: m.name, line: `Level ${m.level} ${m.line}`, ...m.likeness ? { likeness: m.likeness } : {},
       hp, maxHp, ...hp < maxHp ? { hurt: true } : {}, said: down ? 'Down' : hp < maxHp ? `${hp} of ${maxHp} hit points`
         : `${hp} hit points, unhurt`,

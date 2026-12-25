@@ -10,12 +10,14 @@ import { Told } from '../../web/reader/stage/told';
 // had to ask about is told by its end, a sentence of who fell, what it cost and the way on, with no hand, no cards and
 // no round (BP-01); and an act's outcome is told in prose, its dice the engine's log's (BP-03), never a fold or a
 // toggle of the page's own (OR-2081); a fight's dice are its log's, blow by blow.
-const rat = (n: string, hp: number, name = `The ${n} rat`) => ({ id: n, name, line: 'rat', hp, maxHp: 3, mana: 0, maxMana: 0 });
+const rat = (n: string, hp: number, name = `The ${n} rat`) => ({ id: n, name, line: 'rat', hp, maxHp: 3,
+  mana: 0, maxMana: 0, statuses: [] });
 const onward: Choice = { id: 'onward', label: 'Go on', tone: 'way', command: 'onward' };
 const fight = (first: boolean, foes = [rat('first', 0), rat('second', 0)]) => {
   const combat = { turn: 3, actor: 'wat', actorName: 'Wat', ours: false, outcome: 'won', round: 2, order: [],
     foes, allies: [{ id: 'wat', name: 'Wat', line: 'human warrior', hp: 14,
-      maxHp: 14, mana: 0, maxMana: 0 }], abilities: [], log: [], exchanges: [{ n: 0, text: 'Wat strikes the first rat.',
+      maxHp: 14, mana: 0, maxMana: 0, statuses: [] }],
+    abilities: [], log: [], exchanges: [{ n: 0, text: 'Wat strikes the first rat.',
       detail: 'd20 15 against 11', round: 1 }], after: ['The rat-runs are quiet.'] };
   const app = { state: { frame: { combat, screen: { place: { name: 'the rat-runs' }, objectives: [], aims: [] },
     opening: [] }, fight: { seen: 0, hp: {}, first }, open: [], keyed: false, cursor: 0 },

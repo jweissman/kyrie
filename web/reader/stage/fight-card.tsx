@@ -8,11 +8,13 @@ import { Typography } from '../../../src/presentation/typography';
 import { Words } from '../../../src/presentation/words';
 import { Act } from './act';
 import { FightPlay } from './fight-play';
+import { FightWorn } from './fight-worn';
 
 // Whoever is in a fight, friend or foe, by one card (the owner, 25 December: "the player card should be the same
 // component as the enemy; there should be symmetry"; DR-425, OR-11336): their likeness the card's whole height at its
-// left; their name, what a foe means to do, and what they are where it is known; and at its foot how hurt they are. The
-// company had been a line of small round faces over green bars, and a foe a row of its own making.
+// left; their name, what a foe means to do, and what they are where it is known; and at its foot what they are under
+// (FightWorn) and how hurt they are. The company had been a line of small round faces over green bars, and a foe a row
+// of its own making.
 // What it shows it shows of either side alike, by what the engine gives of them: a foe's hurt in words and by a bar of
 // four bands, never its hit points (the owner, 7 November: what one can see, not what one counts), and in the dark only
 // whether it stands; one of the company's is their own, its number said where they are pointed at. Nobody unhurt has a
@@ -43,6 +45,7 @@ export class FightCard {
             goes (CN-06; OR-7360: never over the likeness nor the card's words). */}
         {foe && <FightCard.Intent fighter={f} />}
         <p className="who">{target ? <FightCard.Chance target={target} /> : Typography.curl(Words.upper(f.line)) || '\u00a0'}</p>
+        <FightWorn.View of={f.id} worn={f.statuses} />
         <div className="state">
           <FightCard.Bars fighter={f} left={FightCard.left(f, { foe: !!foe, dark: !!dark })} />
           {hurt && <span className={`hurt ${hurt.replace(' ', '-')}`} data-region="hurt">{hurt}</span>}

@@ -5,6 +5,7 @@ import { PageFrame } from '../page-frame';
 import { FightCard } from './fight-card';
 import { FightMoves } from './fight-moves';
 import { FightStage } from './fight-stage';
+import { FightWorn } from './fight-worn';
 
 // A fight's threshold (OR-10899, DR-378): the place's own composition, the place's name at the left, what is told over
 // the rows at the right. Told: who stands against the company in a sentence, how it came to this (and any blow struck
@@ -40,7 +41,8 @@ export class FightAtThreshold {
         {reckoned && <p className="reckoning" data-region="reckoning">{Typography.curl(reckoned)}</p>}
         {(combat.known ?? []).map((l, i) => <p key={`k${i}`} className="known">{Typography.curl(l)}</p>)}
       </div>
-      <FightCard.Side fighters={combat.allies} /></>}
+      <FightCard.Side fighters={combat.allies} />
+      {combat.allies.some(a => a.statuses.length) && <div className="worn-room"><FightWorn.Said fighters={combat.allies} /></div>}</>}
       menu={<div className="moves"><FightMoves.View app={app} aim={() => undefined} panel={opens}
         open={node => { if (!node) { engage(); } }} /></div>} />;
   }

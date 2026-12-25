@@ -72,8 +72,12 @@ export class ZxField {
       <span className="zx-gauge-name">{foe.name}</span><span className="zx-gauge-value">{foe.value}</span>
       <span />
       <span className="zx-foe-state"><span className="zx-gauge-bar" aria-hidden="true">{ZxField.bar(foe.bar)}</span>
-        {foe.marks.length > 0 && <span className="zx-foe-marks">{foe.marks.join(', ')}</span>}</span>
+        {foe.marks.length > 0 && <span className="zx-foe-marks">{ZxField.marks(foe.marks)}</span>}</span>
     </li>;
+  }
+  // What someone is under, in a line of words, a count never parted from the name it counts.
+  static marks(marks: readonly string[]): string {
+    return marks.map(m => m.replace(/ (\d+)$/, '\u00a0$1')).join(', ');
   }
   // The steps the number a blow cost rises by, a quarter of a line each, its ink stepping down after the third.
   static readonly rise = 6;

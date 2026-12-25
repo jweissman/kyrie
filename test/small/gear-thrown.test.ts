@@ -29,7 +29,7 @@ class Thrown {
       const events = f.battle.step({ actor: 'hero', ability: `item-${item}`, target: 'foe' });
       const save = events.find(e => e.type === 'save') as { success: boolean; kind: string; difficulty: number };
       const laid = events.flatMap(e => e.type === 'status' && e.target === 'foe' ? [e.detail] : []);
-      const shown = CombatModel.build(f.battle).foes[0]!.statuses;
+      const shown = CombatModel.build(f.battle).foes[0]!.statuses.map(s => s.name);
       return { saved: save.success, kind: save.kind, difficulty: save.difficulty, laid, shown,
         kept: f.store.get('hero').state.inventory!.some(i => i.id === id) };
     });

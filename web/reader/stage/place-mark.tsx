@@ -19,7 +19,7 @@ import { PlaceStage } from './place-stage';
 // scene: a glyph in the title would compete with the pips (the owner, 11 November).
 export class PlaceMark {
   static get families(): Record<string, string[]> {
-    return (Emblems.sets.places as unknown as { kinds: Record<string, string[]> } | undefined)?.kinds ?? {};
+    return Emblems.sets.places?.kinds ?? {};
   }
   static readonly words: Record<string, string> = { town: 'a town', ruin: 'a ruin', shrine: 'a holy place',
     cave: 'under the ground', road: 'a road', wild: 'open country' };

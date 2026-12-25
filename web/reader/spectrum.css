@@ -129,7 +129,9 @@
    once (OR-3057). Half again as tall as the four by three it was (the owner, 29 November: "sometimes they're cropped
    — their card should be maybe 50% taller"; OR-3301): a standing creature's head and feet had been cut off. */
 .zx-foe.sprited { grid-template-columns: 4ch 1ch minmax(0, 1fr) auto; grid-template-rows: auto 1fr; min-height: 4.5em; }
-.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; align-self: start; }
+.zx-foe.sprited .zx-foe-state { grid-column: 3 / 5; align-self: start; flex-wrap: wrap; row-gap: 0; }
+/* Its conditions on the bar's line where they fit it, else on the two under it, which the sprite's height has. */
+.zx-foe.sprited .zx-foe-marks { max-width: 100%; max-height: 2em; line-height: 1; align-self: center; white-space: normal; }
 .zx-foe-sprite { grid-row: span 2; position: relative; width: 4ch; height: 4.5em; overflow: hidden; }
 .zx-sprite { display: block; width: 4ch; height: 4.5em; image-rendering: pixelated; image-rendering: crisp-edges; }
 .zx-hit { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; color: var(--zx-bright);
@@ -147,7 +149,7 @@
 .zx-log .zx-line { margin: 0; line-height: 1.5; padding-left: 1ch; text-indent: -1ch; }
 .zx-foes-region .zx-line { margin: 0; line-height: 1.25; }
 .zx-region .zx-title { margin-bottom: 0; }
-.zx-line.zx-k-began, .zx-line.zx-k-coming { color: var(--zx-dim); }
+.zx-line.zx-k-began, .zx-line.zx-k-coming, .zx-line.zx-k-worn { color: var(--zx-dim); }
 .zx-line.zx-k-latest, .zx-line.zx-k-after, .zx-line.zx-k-stands { color: var(--zx-bright); }
 .zx-rows { flex: none; list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25em; }
 /* A row: its bar's cell, its words (and under them its aside), its price; nothing in it runs sideways (the owner,

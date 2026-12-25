@@ -1,3 +1,4 @@
+import type { ConditionMark } from './condition-marks';
 import type { Held } from './press';
 import type { BondRow } from './bonds-shown';
 import type { QuarterRow } from './quarters';
@@ -550,8 +551,8 @@ export interface CombatantRow extends Stands {
   // What stands before its hit points, each its own number and none of it counted in hp (Pools): the barrier a guard
   // puts up, gone as its next turn comes round and spent before anything else; and temporary hit points, spent last
   // (Stands' barrier and temporary).
-  // Conditions by name: those that hurt, and those that help (a guard, a blessing).
-  statuses: string[]; boons?: string[]; acting: boolean; down: boolean;
+  // What it is under, those that hurt before those that help, each with its glyph, its turns left and its words.
+  statuses: ConditionMark[]; acting: boolean; down: boolean;
   // Beaten in a bout and yielded: a little life left, beaten all the same (Morale.yielded).
   yielded?: true;
   // For a foe: what it means to do this round, and what that will cost whom it is meant for where it lands, in words

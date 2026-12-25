@@ -255,7 +255,7 @@
     --row: min(calc(var(--frame-h) / 5.5), calc((var(--frame-h) - var(--safe-t) - var(--safe-b) - 3px * (var(--n) - 1)) / var(--n)));
     /* The telling's share, all that is left once the hand's four rows, whose turn and the head have theirs above the
        zone's foot (OR-8306); held, so that the rows never move. */
-    --tell-h: clamp(4.5rem, calc(var(--frame-h) - var(--safe-b) - 34.5rem), 20rem);
+    --tell-h: clamp(4.25rem, calc(var(--frame-h) - var(--safe-b) - 34.5rem), 20rem);
     grid-template-rows: auto auto auto var(--tell-h) auto minmax(0, 1fr);
     grid-template-columns: minmax(calc(var(--safe-l) + var(--menu-rows) + 14px), 1fr) minmax(0, 26rem) minmax(0, 26rem)
       calc(var(--safe-r) - 14px); column-gap: 14px; }
@@ -280,15 +280,20 @@
   :root .fight.layout-field > .slot > .turn { grid-row: 5; }
   :root .fight.layout-field > .slot > .moves { grid-row: 6; align-self: stretch; min-height: 0; overflow-y: auto; }
 }
-/* Upright, the two sides beside each other, a card's height by how many stand on the larger. */
-.fight { --row: 96px; }
-.fight:has(.side > .fighter:nth-child(4)) { --row: 72px; }
-.fight:has(.side > .fighter:nth-child(6)) { --row: 60px; }
+/* Upright, the two sides beside each other, a card's height by how many stand on the larger, and how high they then
+   stand together (--sides). */
+@media (max-width: 899px), (orientation: portrait) {
+  .fight:where(.page-frame) { --row: 96px; --sides: 294px; }
+  .fight:where(.page-frame):has(.side > .fighter:nth-child(4)) { --row: 72px; --sides: 372px; }
+  .fight:where(.page-frame):has(.side > .fighter:nth-child(6)) { --row: 60px; --sides: 375px; }
+}
 /* On a phone the cards close set (OR-8306, the lead: "three wolves should not take a third of a phone"): the foes a
-   column of them, four or more two and two, so that six are in view over the hand; the company two and two under them. */
+   column of them, four or more two and two, so that six are in view over the hand; the company two and two under them,
+   lower where there are two rows of them. */
 @media (max-width: 600px), (max-width: 899px) and (orientation: landscape) {
-  .fight, .fight:has(.side > .fighter:nth-child(4)) { --row: 54px; }
-  .fight .side.ours { --row: 40px; }
+  .fight:where(.page-frame), .fight:where(.page-frame):has(.side > .fighter:nth-child(4)) { --row: 54px; }
+  .fight .side.ours:has(> .fighter:nth-child(3)) { --row: 40px; }
+  .fight.threshold .side.ours:has(> .fighter:nth-child(3)) { --row: 44px; }
   .fight :is(.ours:has(> .fighter:nth-child(2)), .foes:has(> .fighter:nth-child(4))) {
     grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 }
@@ -351,14 +356,18 @@
 /* Upright and wider than a phone, the company stands beside the foes, so that the hand's rows have their whole height
    under the telling (at 820 by 1180 the company in a row of its own had left them a scroll, which moved them). */
 @media (min-width: 601px) and (max-width: 899px), (min-width: 601px) and (orientation: portrait) {
-  :root .fight.layout-field:not(.threshold) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  :root .fight.layout-field:not(.threshold) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px;
     grid-template-rows: auto auto minmax(auto, 1fr) minmax(0, auto) auto minmax(0, auto); }
   :root .fight.layout-field:not(.threshold) > .slot > * { grid-column: 1 / -1; }
   :root .fight.layout-field:not(.threshold) > .slot > .law { grid-row: 2; }
   :root .fight.layout-field:not(.threshold) > .slot > .sides { grid-column: 1; grid-row: 3; padding-right: 0;
     grid-template-columns: minmax(0, 1fr); }
-  :root .fight.layout-field:not(.threshold) > .slot > .ours { grid-column: 2; grid-row: 3; align-self: start; margin: 14px var(--safe-r) 0 0; }
+  :root .fight.layout-field:not(.threshold) > .slot > .ours { grid-column: 2; grid-row: 3; align-self: start; margin: 20px var(--safe-r) 0 0; }
+  /* The log a height of its own, by how many stand on a side and never by what it holds: all that is left of the page
+     once its head, the two sides, whose turn and the hand's four rows have theirs, so that no row moves as it is told. */
   :root .fight.layout-field:not(.threshold) > .slot > .telling { grid-row: 4; }
+  :root .fight.layout-field:not(.threshold, .reading) > .slot > .telling > .beat { box-sizing: border-box;
+    height: clamp(46px, calc(var(--frame-h) - var(--safe-t) - var(--safe-b) - var(--sides) - 522px), 20rem); }
   :root .fight.layout-field:not(.threshold) > .slot > .turn { grid-row: 5; }
   :root .fight.layout-field:not(.threshold) > .slot > .moves { grid-row: 6; }
 }
@@ -433,6 +442,8 @@
 .fight.threshold .fighter.acting { box-shadow: none; }
 @media (max-width: 899px), (orientation: portrait) {
   :root .fight.layout-field.threshold > .slot > .moves { margin-top: auto; padding-top: 16px; flex: none; }
+  .fight .turn > .worn-said { right: var(--safe-r); }
+  .fight.threshold > .slot > .worn-room { flex: none; margin: 0 var(--safe-r) 0 var(--safe-l); }
 }
 @media (min-width: 900px) and (orientation: landscape) {
   /* --rows-y: where the fight's rows begin under the zone's head: its head, the telling's heading, the telling, whose
@@ -449,6 +460,8 @@
     box-sizing: border-box; }
   :root .fight.layout-field.threshold > .slot > .side.ours { grid-column: 1; grid-row: 2; align-self: start;
     width: min(24rem, calc(100% - var(--safe-l) - 48px)); margin: 0 0 0 var(--safe-l); padding: 0; }
+  :root .fight.threshold > .slot > .worn-room { grid-column: 1; grid-row: 3; width: min(24rem, calc(100% - var(--safe-l) - 48px));
+    margin: 0 0 0 var(--safe-l); }
   :root .fight.threshold > .slot > .before { grid-column: 2; grid-row: 1 / 3; align-self: end; justify-self: end;
     width: calc(var(--menu-rows) + 36px); max-height: calc(100% - var(--safe-t)); margin: 0 calc(var(--menu-edge) - 18px) 14px 0;
     padding: 16px 18px; background: var(--ground); }

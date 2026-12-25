@@ -1,12 +1,13 @@
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { CombatantRow, MemberRow } from '../../../src/presentation/screen-types';
+import { ConditionMarks } from '../../../src/presentation/condition-marks';
 import { Words } from '../../../src/presentation/words';
 import { Grave } from '../../../src/presentation/grave';
 import type { ZxRow } from './zx-rows';
 import type { Frame } from '../../../src/creation/protocol';
 import { ZxScreen, type ZxGauge, type ZxLine } from './zx-screen';
-import type { ZxFieldParts, ZxFoe } from './zx-field';
+import { ZxField, type ZxFieldParts, type ZxFoe } from './zx-field';
 import { ZxTree } from './zx-tree';
 import { ZxPages } from './zx-pages';
 import { ZxPlay } from './zx-play';
@@ -63,7 +64,8 @@ export class ZxSides {
       coming: combat.ours && !combat.outcome ? (combat.coming ?? []).map(told('coming')) : [],
       log: [...frame.opening.filter(Boolean).map(told('began')),
         ...RoundsTold.lines(combat.exchanges, new Set(combat.allies.map(a => a.id))).map(l => told(l.kind)(l.text)),
-        ...stands.map(told('stands')), ...(combat.after ?? []).map(told('after'))] };
+        ...stands.map(told('stands')), ...ZxSides.under(combat.allies).map(told('worn')),
+        ...(combat.after ?? []).map(told('after'))] };
   }
   // A heavy blow the company took in the last exchange, as the engine says it (struck, heavy): the painting shaken once.
   static shake(frame: Frame): { shake?: string } {
@@ -74,11 +76,21 @@ export class ZxSides {
   static left({ hp, maxHp, barrier = 0, temporary = 0 }: CombatantRow): string {
     return `${hp}/${maxHp}${barrier + temporary ? `+${barrier + temporary}` : ''}`;
   }
+  // What they are under, as the machine writes it: each by its name and how many of their turns it has left.
+  private static worn(f: CombatantRow): string[] {
+    return f.statuses.map(s => ZxPages.plain(ConditionMarks.brief(s)).toLowerCase());
+  }
+  // The company's own, in a line after how the fight stands, where they are in view however many the foes are: their
+  // hurt is the status line's, which has no room for more.
+  private static under(company: readonly CombatantRow[]): string[] {
+    const under = company.filter(a => a.statuses.length).map(a => `${Words.short(a.name)} ${ZxField.marks(ZxSides.worn(a))}`);
+    return under.length ? [`${under.join('; ')}.`] : [];
+  }
   static foe(f: CombatantRow, struck?: ZxFoe['struck']): ZxFoe {
     const down = f.down || f.hp <= 0, sprite = f.face?.medium;
     return { id: f.id, name: ZxPages.plain(Words.upper(f.told ?? f.name)), bar: down ? 0 : f.hp / Math.max(1, f.maxHp),
       value: down ? 'down' : ZxSides.left(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [],
-        ...new Set([...f.statuses, ...f.boons ?? []].map(m => ZxPages.plain(m).toLowerCase()))],
+        ...ZxSides.worn(f)],
       ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
       ...sprite ? { sprite } : {}, ...struck ? { struck } : {} };
   }

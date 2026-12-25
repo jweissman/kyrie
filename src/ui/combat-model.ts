@@ -1,6 +1,6 @@
 import { RuleConstants } from '../ports/rule-constants';
 import { Spellcasting } from '../rules/spellcasting';
-import { MechanicsText } from '../presentation/mechanics-text';
+import { MechanicsText } from '../presentation/mechanics-text'; import { ConditionMarks } from '../presentation/condition-marks';
 import { Narration, type Tidied } from '../presentation/narration';
 import { LineMoments } from '../presentation/line-moments';
 import { Effects } from '../effects';
@@ -226,14 +226,12 @@ export class CombatModel {
   private static row(catalog: ItemCatalog, f: BattleState['combatants'][number], state: BattleState,
     { face, told, yielded }: { face?: Face | undefined; told: ReadonlyMap<string, string>; yielded?: boolean }):
     CombatantRow {
-    const worn = f.statuses.filter(s => !ConditionSense.law(s.id));
     const apart = told.get(f.id);
     return { id: f.id, name: f.name, ...apart && apart !== f.name ? { told: apart } : {},
       line: this.what(catalog, f), hp: f.hp, maxHp: f.maxHp,
       mana: f.mana, maxMana: f.maxMana, ...(f.maxSlots ? { slots: [...f.slots ?? []], maxSlots: [...f.maxSlots] } : {}),
-      // A place's law is everyone's and is told once for the fight, not worn by each.
-      statuses: worn.filter(s => !ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
-      boons: worn.filter(s => ConditionSense.helps(s.id)).map(s => ConditionSense.name(s.id)),
+      // Nothing of the fallen: what they were under is over.
+      statuses: f.hp > 0 ? ConditionMarks.of(f.statuses, Effects.context(f)) : [],
       ...this.stands(f), acting: f.id === state.actor,
       down: f.hp === 0, ...yielded ? { yielded: true as const } : {}, ...face ? { face } : {},
       ...f.team === 'fighters' ? {} : this.reading(f, state, told) };

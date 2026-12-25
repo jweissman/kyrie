@@ -1,4 +1,6 @@
 import { Signs } from '../presentation/signs';
+import { ConditionMarks } from '../presentation/condition-marks';
+import type { Fighter } from '../model';
 import { Typography } from '../presentation/typography';
 import { TerminalColour } from './terminal-colour';
 import type { Instrument } from '../presentation/instruments';
@@ -120,9 +122,10 @@ export class TerminalMenus {
   }
   // The company's state in a fight, in one quiet line each: who, their hurts, what holds them.
   static fighters(state: { combatants: { name: string; hp: number; maxHp: number; team: string;
-    statuses: { id: string }[] }[] }, depth: Parameters<typeof TerminalColour.dim>[1]): string[] {
+    statuses: Fighter['statuses'] }[] }, depth: Parameters<typeof TerminalColour.dim>[1]): string[] {
     return state.combatants.map(f => {
-      const line = `${f.name} ${f.hp}/${f.maxHp}${f.statuses.length ? ` · ${f.statuses.map(s => s.id).join(', ')}` : ''}`;
+      const line = [`${f.name} ${f.hp}/${f.maxHp}`, ConditionMarks.of(f.statuses).map(s => ConditionMarks.signed(s)).join(', ')]
+        .filter(Boolean).join(' · ');
       const placed = f.team === 'fighters' ? line : `  ${line}`;
       return f.hp <= 0 ? TerminalColour.dim(placed, depth) : placed;
     });

@@ -1230,3 +1230,12 @@ Feature: Fights that cost
     Status: closed (25 Dec: the owner's play, "the player card should be the same component as the enemy; there should be
       symmetry", asks/2026-12-25-fight-cards.md, DR-425); FightCard draws both, of one size and face to face on a wide
       screen, and how much a card says goes by its own box, never by whose it is
+
+  @OR-11335 @P2
+  Scenario: A condition is on the card of whoever has it, with the turns it has left
+    Spec: test/small/condition-marks.test.ts
+    In: what someone in a fight is under
+    Test: is drawn on either side's card alike: a glyph each, its turns in a pip, and no pip where it has no count
+    Status: closed (25 Dec: the owner's play, "if you have a condition, it should be right there on your card as a glyph
+      with a pip holding the number of turns", asks/2026-12-25-fight-cards.md, DR-425); the names, the glyphs and the turns
+      are the engine's rows (ConditionMarks), and the Spectrum and the terminal say the same

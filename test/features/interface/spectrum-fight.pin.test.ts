@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 import type { CombatScreen, CombatantRow } from '../../../src/presentation/screen-types';
+import type { ConditionMark } from '../../../src/presentation/condition-marks';
 import { ChoiceList } from '../../../src/presentation/choice-list';
 import { ZxSides } from '../../../web/reader/spectrum/zx-sides';
 import { ZxGrids } from '../../../web/reader/spectrum/zx-grid';
@@ -23,9 +24,13 @@ class Fight {
     return { id, name, line: name, hp, maxHp: 7, mana: 0, maxMana: 0, statuses: [], acting: false, down: false,
       ...extra };
   }
+  // What one is under, as the engine's row has it: its name, and how many of their turns it has left where it counts.
+  static under(name: string, turns?: number): ConditionMark {
+    return { id: name.toLowerCase(), name, glyph: 'ward', ...turns ? { turns } : {}, said: `${name}.` };
+  }
   static screen(exchanges = 2): CombatScreen {
     const foes = [Fight.fighter('rat1', 'the first rat', 7), Fight.fighter('rat2', 'the second rat', 3,
-      { statuses: ['Prone'], boons: ['Guarded'] }), Fight.fighter('rat3', 'the third rat', 0, { down: true })];
+      { statuses: [Fight.under('Prone', 1), Fight.under('Guarded')] }), Fight.fighter('rat3', 'the third rat', 0, { down: true })];
     return { turn: 4, actor: 'wenna', actorName: 'Wenna', whose: 'Your turn', ours: true, outcome: null, round: 2, foes,
       allies: [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14 })], order: ['wenna'], log: [],
       coming: ['The first rat means to bite Wenna.'],
@@ -110,9 +115,9 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     // The foes: the fight's own, in its order, each a name, its numbers, its bar and its conditions; down said so.
     expect([...html.matchAll(/data-foe="([^"]+)"/g)].map(m => m[1])).toEqual(combat.foes.map(f => f.id));
     expect(ZxSides.field(app.state.frame!).foes.map(f => [f.name, f.value, f.marks]))
-      .toEqual([['The first rat', '7/7', []], ['The second rat', '3/7', ['prone', 'guarded']], ['The third rat', 'down', []]]);
+      .toEqual([['The first rat', '7/7', []], ['The second rat', '3/7', ['prone 1', 'guarded']], ['The third rat', 'down', []]]);
     expect(html).toContain('<span class="zx-gauge-bar" aria-hidden="true">███░░░░░</span>'
-      + '<span class="zx-foe-marks">prone, guarded</span>');
+      + '<span class="zx-foe-marks">prone\u00a01, guarded</span>');
     // Under them, what the other side means to do, in its own room, which gives way before the foes do (OR-4284).
     expect(html).toContain('</ul><div class="zx-coming"><p class="zx-line zx-k-coming">The first rat means to bite Wenna.'
       + '</p></div></div></section>');
@@ -127,13 +132,16 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     expect(ZxSides.field(app.state.frame!).log.map(l => [l.text, l.kind])).toEqual([['Rats come at you from the dark.',
       'began'], ['Round one', 'round'], ['Exchange 1: Wenna strikes.', 'blow'], ['Exchange 2: Wenna strikes.', 'latest'],
     ['Your blows barely bite them.', 'stands']]);
+    // And what the company is under, a line after it (OR-11335): the same names and turns as the painted page's cards.
+    combat.allies = [Fight.fighter('wenna', 'Wenna Holt', 12, { statuses: [Fight.under('Bleeding', 3), Fight.under('Blessed', 9)] })];
+    expect(ZxSides.field(app.state.frame!).log.at(-1)).toEqual({ text: 'Wenna Holt bleeding\u00a03, blessed\u00a09.', kind: 'worn' });
     expect(html).toMatch(/data-region="log"[^>]*><div class="zx-region-inner"><div class="zx-log" data-slot="narr/);
   });
   it('says what stands before anyone\'s hit points, a foe\'s guard by name too', () => {
     const combat = Fight.screen();
-    combat.foes = [Fight.fighter('rat1', 'the first rat', 7, { barrier: 5, temporary: 2, boons: ['Haste'] })];
+    combat.foes = [Fight.fighter('rat1', 'the first rat', 7, { barrier: 5, temporary: 2, statuses: [Fight.under('Haste', 3)] })];
     combat.allies = [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14, temporary: 4 })];
-    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.value, f.marks])).toEqual([['7/7+7', ['guard 5', 'haste']]]);
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.value, f.marks])).toEqual([['7/7+7', ['guard 5', 'haste 3']]]);
     expect(Fight.html(combat)).toContain('data-region="status">WENNA HOLT 12/14+4</span>');
   });
   it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
