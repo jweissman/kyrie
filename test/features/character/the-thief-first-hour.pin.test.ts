@@ -28,7 +28,7 @@ describe('Character › The thief\'s first hour', () => {
     t.journey.roll('pass');
     await t.play("Feel along the casket's lid for the catch");
     expect(state(t)).toBe('t__open');
-    expect(t.campaign.history.at(-1)?.response).toContain('a catch no word was needed for');
+    expect(t.campaign.history.at(-1)?.response).toContain('find a catch. It turns');
   });
   it('is breathed on and may not try again when the catch will not turn; a warrior has no such try', async () => {
     const t = await Tiny.start(casket, { party: as('thief'), horizon: ['probing'] });

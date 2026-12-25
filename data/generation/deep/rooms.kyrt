@@ -21,7 +21,7 @@
     Resolve check(actor, lockwork, dc_fair).
     On success { Retract state({id}, sealed). Assert state({id}, open). Assert {id}_picked(). }
     On failure { Assert {id}_picked(). Assert strikes({id}_cold, actor). }
-    Result "Under the lip of the lid your fingers find a catch no word was needed for. It turns over, and the lid swings up on its pivot.".
+    Result "Under the lip of the lid your fingers find a catch. It turns, and the lid swings up.".
     Otherwise "The catch is there, but it will not turn for you. The casket breathes out cold as a well in winter. Its lid stays shut.".
   }
 --- right
@@ -30,7 +30,7 @@
     Requires able(actor) and at(actor, {room}) and state({id}, sealed) and not benighted(actor).
     Time 1.
     On success { Retract state({id}, sealed). Assert state({id}, open). }
-    Result "The word sinks under your finger, and something in the stone turns over; the lid swings up on its pivot.".
+    Result "The word sinks under your finger, and the lid swings up on its pivot.".
   }
 --- wrong
   // A wrong one: it breathes.
