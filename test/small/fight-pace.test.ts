@@ -28,14 +28,18 @@ describe('the fight\'s pace', () => {
     expect(pace(told('rat'))?.map(x => x[0])).toEqual(['fight:auto']);
     expect(pace(told('rat', 'wynn'))?.at(-1)).toEqual(['fight:through', 'fight:through', 'Fight on']);
   });
-  it('stands beside the blow in the hand, one turn left to tactics then among the other moves', () => {
+  // The owner, 24 December: "Why is 'flee' ever ranked above abilities?" (OR-11154): the fighter's own moves by name
+  // under the blow, and the way out of a grave fight last of all.
+  it('stands under the blow and a move of the fighter\'s own, the way out after them all', () => {
     const move = (id: string) => ({ id, label: id, tone: 'ability' as const, command: id });
     const section = (id: string, ids: string[]) => ({ id, title: id, tone: 'ability' as const, glyph: '', choices: ids.map(move) });
     const sections = (pace: string[]) => [section('strike', ['strike']), section('away', ['flee']),
       section('abilities', ['a1']), section('spells', ['s1']), section('other', ['defend']), section('pace', pace)];
     const before = FightHand.of(sections(['fight:auto'])).levels, after = FightHand.of(sections(['fight:auto', 'fight:through'])).levels;
-    expect(before[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'flee', FightHand.kindId('abilities'), FightHand.more]);
-    expect(after[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'fight:through', 'flee', FightHand.more]);
+    expect(before[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 's1', FightHand.more]);
+    expect(before[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual(['flee', FightHand.kindId('other'), 'fight:auto', FightHand.back]);
+    expect(after[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 'fight:through', FightHand.more]);
+    expect(after[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'), 'flee', FightHand.kindId('other'), FightHand.back]);
     expect(after.other![0]!.rows.map(r => r.id)).toEqual(['defend', 'fight:auto', FightHand.back]);
   });
   it('is nothing when it is not the company\'s turn', () => {
