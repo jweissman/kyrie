@@ -111,8 +111,9 @@ Feature: Rows, lenses and the frame
   Scenario: A thing examined is the engine's question, whichever row or likeness it was asked by
     Spec: test/small/thing-focus-one-frame.test.ts
     In: a thing of several acts, looked at
-    Test: is asked in place of the four in the one frame, its acts the rows and Back fourth
-    Status: closed (28 Dec, one-press-1228): the page keeps no thing of its own (AppState.examined and acted, the
+    Test: is asked by the likeness of an animal, its acts the rows
+    Status: closed (28 Dec, one-press-1228; 24 Dec by the clock, a thing at hand is asked nowhere, OR-11130, and what is
+      asked of a likeness or a thing carried stays the engine's): the page keeps no thing of its own (AppState.examined and acted, the
       stage's mode, MenuModel.examined and TalkLines.holds deleted): a row or a likeness asks the session's focus
       (ThingAsked, focus:ask), and every client draws its answer. The lens path into a run of acts is OR-1454's
     When: M22-beta, Instruments
