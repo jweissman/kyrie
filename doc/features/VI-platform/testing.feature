@@ -801,7 +801,10 @@ Feature: Testing instruments
       press a step, a bar said, or a wait said; no round of places walked with nothing changed; the end acknowledged and
       something offered after. The first press where the page leads away from what was taken up is kept | a review the
       owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
-    Status: open (24 Dec)
+    Status: open (24 Dec) · 25 Dec: the two counts are the met census's, aims lost and none held, each by what the page
+      said (scripts/census/met.ts); and PursuitWalk (test/support/pursuit-walk.ts) holds one aim to its end, proved on
+      Wrayford's burial (test/pursuit-wrayford). Left: a favour and a job so walked, and a walk in the census that takes
+      an aim up and holds to it where the page would lead elsewhere
     How: beside the met census (scripts/census/met.ts) on the same honest player, sixteen lives, a count that only falls;
       each kind of loss it finds is a row, OR-11106 first
     When: M22-beta, Instruments
