@@ -2,7 +2,6 @@ import type { Facet, FourWhy, Lens, LensAct, Lensed, Mark, Promoted, Tier, Why }
 import type { Scene } from './scene';
 import type { Choice } from './choice-list'; import { BareWays } from './bare-ways';
 import { Attending } from './attending';
-import { AskedFirst } from './asked-first';
 import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
@@ -86,7 +85,8 @@ export class Promotion {
     helpless: [0, -2], dark: [0, -1], answer: [0, 0], danger: [0, 1], warned: [0, 2], retreat: [0, 4], opened: [0, 5],
     // A ward before the way on comes before the way, and so before the aim's step there (Wards, OR-2662).
     ward: [1, -2], advance: [1, -1], bound: [1, 0], kin: [1, 1], help: [1, 2], about: [1, 2], named: [1, 3],
-    toward: [1, 4], held: [1, 5],
+    // A favour asked by one who goes along: beside the aim followed, after any step it has to take (OR-11135).
+    toward: [1, 4], favour: [1, 4.5], held: [1, 5],
     deeper: [1, 6],
     hungry: [2, 0], hurt: [2, 1], night: [2, 2], exposed: [2, 3],
     companion: [3, -3], spoils: [3, -2], owed: [3, -2], sways: [3, -2],
@@ -424,7 +424,7 @@ export class Promotion {
   static continued(acts: Promoted[]): Promoted[] {
     const next = acts.filter(a => a.aspects.includes('undertaking'))
       .sort((a, b) => this.continuance(a) - this.continuance(b))[0];
-    return AskedFirst.ordered(acts.map(a => {
+    return this.goldFirst(acts.map(a => {
       if (a === next) { return { ...a, continues: true as const }; }
       const rest = Object.fromEntries(Object.entries(a).filter(([k]) => k !== 'continues')) as Promoted;
       if (!a.aspects.includes('undertaking')) { return a.continues ? rest : a; }
@@ -436,6 +436,10 @@ export class Promotion {
       return { ...rest, aspects, ...aspects.length || a.why === 'retreat' ? {} : { weighs: true as const },
         ...inside ? { inside } : {} };
     }));
+  }
+  private static goldFirst(acts: Promoted[]): Promoted[] {
+    const i = acts.findIndex(a => a.continues);
+    return i <= 0 ? acts : [acts[i]!, ...acts.slice(0, i), ...acts.slice(i + 1)];
   }
   // Whether there is room for one more of its kind: never twice the same choice; one for each subject (a danger two,
   // and so may a place with nothing else); two ways; one of the place's own; a way not yet taken only while fewer than
@@ -481,9 +485,7 @@ export class Promotion {
     // while the Guild's bailiffs stood waiting, and a commoner led there was cut down (OR-8125).
     const rouses = s.warned && c.marks.some(m => ['warned', 'fight'].includes(m.kind));
     const whys = c.whys.filter(w => (w !== 'unvisited' || (s.settled || c.whys.includes('entry')) && !s.threat && !s.warned)
-      && !(c.known && w === 'held') && !(rouses && this.tiers[w][0] >= 3)
-      // Nor does a favour asked keep the company from a danger here.
-      && !(w === 'answer' && s.threat && AskedFirst.owed(c)));
+      && !(c.known && w === 'held') && !(rouses && this.tiers[w][0] >= 3));
     if (c.kind === 'wait') { return whys.filter(w => w === 'dark'); }
     // Or for what the aim followed waits on, hidden here (the dead man's box under the door-stone): that had been
     // reckoned the aim's step and then dropped here, and the gold led on into the keep (test/small/gold-thread). Not

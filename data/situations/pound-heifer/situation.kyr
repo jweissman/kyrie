@@ -32,6 +32,14 @@ Module poundheifer "The heifer in the pound" {
     Result "'I never saw her,' says {keeper}, and opens the gate, and looks at the sky until the girl has led her out.".
     Otherwise "'Then what is the wall for?' says {keeper}.".
   }
+  // Begged for and refused, she is had out by night or not at all: and the night is waited for here, so that there is a
+  // next step by day.
+  Action sit_up "Sit up with the girl until {keeper} sleeps" at home {
+    Requires pleaRefused(keeper) and not asleep(keeper) and not heiferOut().
+    Time until hour 21. Interrupted when threatened(actor).
+    On success { Assert asleep(keeper). }
+    Result "The girl counts the bats out loud. She has got to thirty when {keeper}'s chin goes down.".
+  }
   Action unhang "Lift the gate off its pins" at home {
     Requires knows(actor, fine_told) and asleep(keeper) and not heiferOut().
     Time 10 minutes.

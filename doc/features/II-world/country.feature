@@ -480,6 +480,11 @@ Feature: Countries and regions
     In: a picayune
     Test: or by night, with its keeper asleep: a chain on the gate from then on, and the fine dearer
 
+  Scenario: Once the pinder has refused, the night is waited for beside the heifer, so that her aim has a step by day (OR-10482)
+    Spec: test/small/picayunes.test.ts
+    In: a picayune
+    Test: and once he has refused to forgive her, the night is waited for beside her pound
+
   Scenario: A chain added to the land's moves nothing of another's (OR-10482)
     Spec: test/lake-elements.test.ts
     In: the chains the land grows

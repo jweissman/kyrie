@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { RegionFellows } from '../../src/world/region-fellows';
 import { KyrTemplates } from '../../src/world/kyr-template';
+import { Promotion } from '../../src/presentation/promotion';
 import { Tiny } from '../support/tiny';
 
 // A favour (OR-11135; DR-397): somebody who goes with the company asks something of it, wanted by a time, and what is
@@ -58,14 +59,21 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.installed(t)).toEqual(['tfavourroad', 'tfavourtown']);
     expect(Country.led(t)[0]).toMatch(/^Go out and hold the ladder for (Hob Ware|Ansa Pell)$/);
   }, 20_000);
-  it('leads the page as an answer owed, over the aim\'s own way on, and never over a danger here', async () => {
+  it('stands beside the aim\'s own way on, which leads, and under a danger here', async () => {
     const t = (await Country.asked('black-hand')).follow('seen'), asked = ["Hold Hob Ware's arm, and cut out the bite",
       'Tell Hob Ware to put the glove back'];
-    expect(Country.led(t).slice(0, 3)).toEqual([...asked, 'To the mine']);
+    expect(Country.led(t).slice(0, 3)).toEqual(['To the mine', ...asked]);
     expect(t.gold.map(a => a.label)).toEqual(['To the mine']);
     t.journey.put('wolves', 'moor');
     expect(Country.led(t.look())).toEqual(['To the mine', 'Attack the wolves', ...asked]);
   }, 20_000);
+  // Hob had asked for his lamp as Thea was to be asked along (s0's warrior): the aim's own step too, and it leads.
+  it('is ranked after every step an aim has to take, help to be asked among them, and before another aim', () => {
+    const at = (w: keyof typeof Promotion.tiers) => Promotion.tiers[w][0] * 10 + Promotion.tiers[w][1];
+    const steps = ['advance', 'bound', 'kin', 'help', 'about', 'named', 'toward'] as const;
+    expect(steps.filter(w => at(w) >= at('favour'))).toEqual([]);
+    expect(at('favour')).toBeLessThan(at('held'));
+  });
   it('a debt paid is settled on the road; one left has a man with an adze behind it', async () => {
     const paid = await Country.asked('tin-bird');
     expect(paid.journey.latest).toContain('I sold him a tin bird');

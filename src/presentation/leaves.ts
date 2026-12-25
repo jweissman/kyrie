@@ -46,10 +46,10 @@ export class Leaves {
     return [...this.ended(choices, r), ...this.owned(choices, r) ? ['own' as const]
       : choices.some(c => r.schema.get(c.command ?? '') === 'explore') ? ['explore' as const] : []];
   }
-  // An end of a story here, the player's to choose; and first an answer, where one who goes with the company asks it.
+  // An end of a story here, the player's to choose; and first a favour, where one who goes with the company asks it.
   private static ended(choices: Choice[], r: Reading): Why[] {
     const ends = choices.filter(c => r.ends?.has(c.command ?? ''));
-    return !ends.length ? [] : ends.some(c => r.asked?.has(c.command!)) ? ['answer', 'ends'] : ['ends'];
+    return !ends.length ? [] : ends.some(c => r.asked?.has(c.command!)) ? ['favour', 'ends'] : ['ends'];
   }
   // The first act on somebody with nothing to say, and each other that is an end (the heifer's fine paid, or begged off
   // her keeper).
