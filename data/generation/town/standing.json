@@ -41,7 +41,10 @@
     "guardian": { "asked": "{P} asks whether you have eaten", "ask": "'Have you eaten?' says {P}. 'You have come a long way.'", "truly": "Tell {P} how far you have come",
       "heard": "You tell {P} of the road, and the nights on it. 'Then warm yourself by the fire,' says {P}." },
     "rational": { "asked": "{P} asks what you mean to do in {town}", "ask": "'What do you mean to do in {town}?' says {P}. 'Folk do not come here for the thatch.'",
-      "truly": "Tell {P} plainly what you mean to do", "heard": "You tell {P} you mean to go down under the stones, and come back up with what is there. {P} nods slowly. 'Then take light, and plenty of it.'" },
+      "truly": "Tell {P} plainly what you mean to do", "heard": "{P} puts the broom down and listens.",
+      "mean": "You tell {P} you mean to {?why}. {P} nods slowly. 'That is worth the walk,' says {P}. 'Come and tell me how it went.'",
+      "stones": "You tell {P} you mean to go down under the stones, and come back up with what is there. {P} nods slowly. 'Then take light, and plenty of it.'",
+      "unsettled": "You tell {P} you have settled nothing yet. 'Then sit a while,' says {P}. 'There is no hurry here.'" },
     "artisan": { "asked": "{P} asks where you came from", "ask": "'Where did you come from?' says {P}. 'Tell it well.'", "truly": "Tell {P} the road you came by",
       "heard": "You tell {P} of every mile of it, the worst first. {P} laughs in the right places. 'I will tell that one at the fire.'" }
   },

@@ -8,6 +8,9 @@ Module origin "Feverwort" {
   // opening's critique).
   Entity sick: fact "A child has a fever".
   Initially Assert expects(mother, party). Initially Assert knows(party, sick).
+  // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
+  Entity meant: fact "bring feverwort to a sick child". Initially Assert undertakes(party, meant).
+  Rule meant_done when not expects(mother, party) once { Retract undertakes(party, meant). }
   Observe arrival at approach as fixture when true "{scene}".
   Observe errand at approach as feature when watch(clock) < 1 "A child at {home} has had a fever for three days, and nobody there has anything left to treat it. The herb-wife at {sender} has sent you with feverwort. 'Don't dawdle,' she said.".
   Goal false.

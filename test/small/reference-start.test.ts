@@ -3,6 +3,7 @@ import { WorldDrawings } from '../../src/world/world-drawings';
 import { Origins } from '../../src/world/origins';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionGeography } from '../../src/world/region-geography';
+import { RegionUndertown } from '../../src/world/region-undertown';
 import { RegionWriter } from '../../src/world/region-writer';
 import { Terrain } from '../../src/world/land/terrain';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
@@ -24,10 +25,12 @@ describe('the reference game\'s start', () => {
     const offered = Origins.choices(loaded, region, placements, CanonVocabulary.context());
     expect(offered.map(o => o.id).sort()).toEqual(['debt', 'lost', 'map', 'order', 'wager', 'wanderer']);
     // Every reason a life has leads under the stones: the map's cross, the sister, the old writing, the debt's pay.
-    // By the deep place's name under the woods, the old dead or the old workings as it is (OR-1940).
-    for (const o of offered.filter(x => ['map', 'lost', 'order', 'wager'].includes(x.id))) {
+    // By the deep place's name under the woods, the old dead or the old workings as it is (OR-1940); the sister, by the
+    // name of the deep's second door, which she went in by (OR-11565).
+    for (const o of offered.filter(x => ['map', 'order', 'wager'].includes(x.id))) {
       expect([o.id, /under the beeches|the fallen stones/.test(o.choice)]).toEqual([o.id, true]);
     }
+    expect(offered.find(o => o.id === 'lost')!.choice).toContain(RegionUndertown.purpose(region)!.woods!.top);
     const t = town.id, text = RegionWriter.source(region, { size: 1, contacts: [] }, {}, CanonVocabulary.context());
     // Its keeper counts off none of the country's old places, nor tells of the countries beyond.
     expect(text).not.toContain(`Topic ${t}_country_asked `);

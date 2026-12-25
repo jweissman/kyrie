@@ -10,6 +10,13 @@ Module origin "Gone under" {
   // Known from her letter: said where it grounds a question (OR-1680).
   Entity sisters_letter: source "your sister's letter". Initially Assert reveals(sisters_letter, named).
   Initially Assert at(sisters_letter, approach). Initially Assert learnedFrom(party, sisters_letter, named).
+  // Told as had, it is had: in the pack from the first, and read there (DR-045; "You have her last letter" had been said
+  // over a pack with no letter in it: OR-11563). What it says serves the search: the pin to look for, and when.
+  Entity her_words: fact "Your sister writes: 'They swear there is silver down there. I go into {work} tomorrow, with the two of them. Mother's pin is on my cloak. Look for me at summer's end.'".
+  Kind her_letter_kind "a letter from your sister" is document teaching her_words worth 0 weighing 0 described "One sheet, folded small, in your sister's round hand.".
+  Item her_letter is her_letter_kind at approach. Initially Assert handed(her_letter, party).
+  // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
+  Entity meant: fact "find your sister, who went into {work} and did not come out". Initially Assert undertakes(party, meant).
   Observe arrival at approach as fixture when true "{scene}".
   Observe letter at approach as feature when watch(clock) < 1 "Your sister went into {work}, in {where}, with two men who swore there was silver in it. They came back at summer's end without her, and will not say why. You have her last letter, and you have come to look for her.".
   // Someone at home to ask of her, and where to look (Origins.lost): followed, the hook had gone quiet with no one to
@@ -17,24 +24,26 @@ Module origin "Gone under" {
   Entity keeper: group "Whoever keeps the inn".
   // What the keeper tells is a lead to where she went, so that the asking is weighty among everything the keeper could
   // be asked: it had been seventeenth of nineteen (the cold playtest's CO-08; M20's R10-15, R11-02).
-  Entity told_door: fact "Your sister went in at the door of {work}, where the light gives out, and did not come out.".
+  // {mouth}: what the place is gone into by, as it is drawn (a door, the lip of a shaft: OR-11565).
+  Entity told_door: fact "The two men left your sister at {mouth}, going in, and she did not come out.".
   Initially Assert leadsTo(told_door, delving).
   Topic sister with keeper "Ask {keeper} about your sister" when not carries(actor, pin) once {
-    Says "{keeper} is quiet a moment. 'I remember her, laughing about silver with the two of them.' Lower: 'They left her at the door of {work}, where the light gives out.'".
+    Says "{keeper} is quiet a moment. 'I remember her, laughing about silver with the two of them.' Lower: 'They left her at {mouth}, they said, and would not look at me.'".
     On discuss { Assert knows(actor, told_door). }
   }
-  // What is left of her there: found by one who looks, at the door she went in by, where the innkeeper says to look
+  // What is left of her there: found by one who looks, where she went in, where the innkeeper says to look
   // (a lead pays off where it points: "look there, just inside" had sent the cold playtest's searcher in past the
   // door, where nothing was to be found: CO-02).
-  Discovery pin_found "In the dust at the door, where the light gives out, a cloak-pin of twisted copper shines. Your mother gave it to your sister the day she left." { Found by searching delving. }
+  Discovery pin_found "At {mouth} a cloak-pin of twisted copper shines in the dirt. Your mother gave it to your sister the day she left." { Found by searching delving. }
   Item pin "your sister's cloak-pin" is cloak_pin at delving hidden until pin_found.
+  Initially Assert keepsake(pin).
   // (Found for good, whatever becomes of the pin after.)
   Relation signFound(group).
   Objective gone when reasonKnown(party) and not carries(party, pin) and not signFound(party) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with
   // nothing said. The aim asks for a sign of her, which the pin is, not for what became of her, which it does not tell
   // (the second blind playtest, BL-11: seen through "without saying what became of her").
-  Rule pin_taken when carries(party, pin) once says "On the back of the pin are her mark and the day: midsummer. You can take it home to your mother." { Assert signFound(party). }
+  Rule pin_taken when carries(party, pin) once says "On the back of the pin are her mark and the day: midsummer. You can take it home to your mother." { Assert signFound(party). Retract undertakes(party, meant). }
 {then}  Milestone m_pin "found your sister's cloak-pin" worth 100 when carries(party, pin).
   Goal carries(party, pin).
 }

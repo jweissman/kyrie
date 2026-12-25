@@ -34,6 +34,8 @@ export class StandingTown {
       'Person oak_traveller "Thea" at oak_taproom { Role "soldier". Ancestry human. Calling warrior. Peaceable. Pronouns she. }',
       // Asserted by the woods' own talk, where they are (woods.kyrt's `dealer`).
       'Relation oak_wood_bound(group).',
+      // What the stones' own deep is known by, once it is named (the undertown's).
+      'Entity oak_ud_named: fact "Where the old barrow is".',
       'Thing oak_altar "the painted wall of Lugh" at oak_shrine is shrine { }',
       'Initially Assert shrineOf(oak_altar, faith_order). Initially Set offering(oak_altar) to 4.',
       ...['priest', 'merchant'].map(p => `Topic oak_${p}_matter with oak_${p} "Ask {oak_${p}} what the matter is in Oakhythe" `

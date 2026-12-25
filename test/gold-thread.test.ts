@@ -109,7 +109,8 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('a1', { origin: 'order',
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
-    await Played.leg(s, PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c)
+      .find(x => /^Give .* the brothers' letter$/.test(x.choice.name))!.choice.id);
     Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2_hall');
     await Played.leg(s,
@@ -124,7 +125,8 @@ describe('the gold\'s thread', () => {
     const s = await DrawnWorld.start('a1', { origin: 'order',
       party: [{ name: 'B', raceId: 'dwarf', classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign;
-    await Played.leg(s, PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c)
+      .find(x => /^Give .* the brothers' letter$/.test(x.choice.name))!.choice.id);
     Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     GeneratedWorld.put(s, 'w2');
     const next = Narrator.leaf(c, ScreenModel.build(c)).glance!.acts.find(a => a.continues);

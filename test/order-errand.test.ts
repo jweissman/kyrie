@@ -39,7 +39,7 @@ describe('the brothers\' errand', () => {
     const s = await Errand.start(), shrine = s.campaign.world.one('at', 'party')!;
     const priest = shrine.replace(/_shrine$/, '_priest');
     expect(VoiceContext.bond(s.campaign, priest, 'party')).toBe('expected');
-    await Errand.act(s, /the brothers' letter/);
+    await Errand.act(s, /^Give .* the brothers' letter$/);
     expect(VoiceContext.bond(s.campaign, priest, 'party')).toBe('stranger');
     expect(PlayerView.choices(s.campaign).some(c => /^take_lodging\(.*_bed,/.test(c.choice.id))).toBe(true);
     // The way, as it was told: into the wild country and on from landmark to landmark, to where the track starts.

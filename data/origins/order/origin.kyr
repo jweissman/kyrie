@@ -25,6 +25,9 @@ Module origin "The brothers' errand" {
     On success { Assert setDown(actor). }
     Result "You set it down stroke by stroke, the worn places marked as worn.".
   }
+  // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
+  Entity meant: fact "copy the old writing at {work}, for the brothers of your order". Initially Assert undertakes(party, meant).
+  Rule meant_done when copied(party) once { Retract undertakes(party, meant). }
   // The bed the priest gives, once the letter is read: lodging for nothing, for as long as the errand lasts.
   Entity bed: service "the bed in the back". Initially Assert serviceOf(bed, lodging). Initially Set fee(bed) to 0.
   Initially Assert expects(priest, party). Initially Assert knows(party, named).
@@ -36,9 +39,12 @@ Module origin "The brothers' errand" {
   Observe letter at shrine as feature when expects(priest, party) "The brothers of your order have sent you to {homename}, to copy the old writing at {work}. You carry their letter to the {priestly}. It asks for a bed for you, and the way there.".
   // Come in off the road, the town named: the opening had told the letter and never where (its critique).
   Observe arrival at shrine as feature when watch(clock) < 1 "{homename} is smaller than the brothers said. You ask the way to the {priestly}, and go in.".
-  Topic give_letter with priest "Give {priest} the brothers' letter" when expects(priest, actor) once {
+  // Told as carried, it is carried, until it is handed over (DR-045, OR-11563): under a seal, so never read on the way.
+  Kind prior_letter_kind "the brothers' letter" is document worth 0 weighing 0 described "Your order's letter to the {priestly} of {homename}, under the Prior's seal.".
+  Item prior_letter is prior_letter_kind at shrine. Initially Assert handed(prior_letter, party).
+  Topic give_letter with priest "Give {priest} the brothers' letter" when expects(priest, actor) and carries(actor, prior_letter) once {
     Says "'So the Prior sent you: there is a bed in the back,' says {priest}. 'What you want is in {where}. Go in daylight, and take the shrine's rope.'".
-    On discuss { Retract expects(priest, actor). Assert delivered(actor). Assert knows(actor, found). Assert offers(priest, bed).
+    On discuss { Give prior_letter to priest. Retract expects(priest, actor). Assert delivered(actor). Assert knows(actor, found). Assert offers(priest, bed).
       Assert knows(actor, rope_handed). Give shrine_rope to actor. }
   }
   // The old places were not built to be walked into, and the brothers know it: their priest sends a rope with the way

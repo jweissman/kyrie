@@ -15,7 +15,11 @@ Module origin "The wager" {
   Observe arrival at approach as fixture when true "{scene}".
   Observe wager at approach as feature when watch(clock) < 1 "In {home} you bet twelve coin that you would go down into {work} and come out again. A bell has hung inside the door there for a hundred years, and you are to bring it back.".
   Relation wagerPaid(group).
+  // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
+  Entity meant: fact "go down into {work} and bring out the bell that hangs there, for a wager". Initially Assert undertakes(party, meant).
+  Rule meant_done when wagerPaid(party) once { Retract undertakes(party, meant). }
   Item door_bell "the bell from the door" is bell at delving.
+  Initially Assert keepsake(door_bell).
   Observe bell_hangs at delving when at(door_bell, delving) "A small green bell hangs just inside, from a new nail. It has been taken down before, and hung up again.".
   Objective wager_go when reasonKnown(party) and not carries(party, door_bell) and not wagerPaid(party) toward delving "Twelve coin says you will not go down into {work} and bring out the bell that hangs there.".
   Objective wager_back when carries(party, door_bell) and not wagerPaid(party) toward keeper "You have the bell. Take it to {keeper}, who holds the money.".

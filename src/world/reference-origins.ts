@@ -80,14 +80,21 @@ export class ReferenceOrigins {
     // The map marks the stones over the stair; her letter, the other door she went in by, the deep's vent's head in
     // the woods (OR-7353: the two had walked the same way to the same stair). Where the deep has no vent, the stones.
     // The wager's bell hangs at the foot of that stair, the door to it known to all the town.
-    const lost = why === 'lost', work = why === 'map' ? 'the fallen stones' : RegionUndertown.called(region, s);
-    const vent = lost ? RegionUndertown.vent(region, s) : undefined;
-    // Her own place is named with the country it is under ("the old halls under the fen"), which is not said again.
-    const where = lost ? `the country above ${s.name}` : this.where(region, s);
-    return { values: { ...by.approach(region, s), work, where, then: this.then(region, why) },
+    const lost = why === 'lost', vent = lost ? RegionUndertown.vent(region, s) : undefined;
+    const outside = why === 'wager' ? undefined : this.outside(region, s, !!vent);
+    return { values: { ...by.approach(region, s), work: RegionUndertown.called(region, s), where: this.where(region, s),
+      ...outside, then: this.then(region, why) },
       start, imports: { approach, ...why === 'wager' ? this.down(s, 'stair', true)
         : this.down(s, vent ? 'top' : 'stones', false, vent), story: [`region.${s.id}_ud_story`, 'fact'],
         ...why !== 'map' ? { keeper: [`region.${s.id}_innkeeper`, 'group'] as [string, string] } : {} } };
+  }
+  // What a life is sent to in the woods above the deep, by the one name its place is drawn under, and what that is gone
+  // into by, in words that fit it (OR-11565: she had gone into "the old workings", the aim named "the old air shaft",
+  // and her pin lay "at the door" of a shaft that has none): the vent's head, or the fallen stones.
+  private static outside(region: Region, s: Settlement, vent: boolean): Record<'work' | 'mouth' | 'where', string> {
+    const words = vent ? RegionUndertown.purpose(region)?.woods : undefined, where = `${this.wild(region).wild} above ${s.name}`;
+    return words ? { work: words.top, mouth: words.mouth, where }
+      : { work: 'the fallen stones', mouth: 'the gap between the stones', where };
   }
   // What a reason's find opens in the reference country (OR-1505: a find decomposed into understanding, not an end):
   // the dead man's box holds his note of what lies with the old king, the sister's pin her mark and what she went

@@ -16,7 +16,7 @@ describe('the map from inside a site', () => {
       NodeBundleSource.shared);
     // The brothers' letter read: the priestess tells the way to the barrow.
     await Played.leg(s,
-      PlayerView.choices(s.campaign).find(c => /the brothers' letter/.test(c.choice.name))!.choice.id);
+      PlayerView.choices(s.campaign).find(c => /^Give .* the brothers' letter$/.test(c.choice.name))!.choice.id);
     GeneratedWorld.put(s, 'w9');
     const outside = ScreenModel.build(s.campaign).region!.land!.here;
     expect(outside).toBeDefined();

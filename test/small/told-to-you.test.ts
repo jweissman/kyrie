@@ -29,6 +29,19 @@ describe('the one who plays, told in company', () => {
     expect(await done(await company(), `take_item(party,t__pin,pin_kind,${bran},t__yard)`))
       .toEqual(["Bran takes your sister’s cloak pin."]);
   });
+  // Bran carries a pin already, and so would be handed any other: a thing of her own story is hers all the same (a
+  // cold play, 25 December: "Thamior takes your sister's cloak-pin", a pedlar hired that morning; OR-11566).
+  it('picks up what is of her own story herself, whoever else would have been handed it', async () => {
+    const taking = async (more: string) => {
+      const t = await Tiny.start(yard.replace('Goal false.', `${more} Goal false.`),
+        { horizon: ['belongings'], party: ['Sibyl', 'Bran'].map(name => ({ name, raceId: 'human', classId: 'warrior' })) });
+      await t.perform(`take_item(party,t__cup,pin_kind,${bran},t__yard)`);
+      await t.perform(t.screen.things.find(x => x.id === 't__pin')!.acts.find(a => a.command)!.command!);
+      return t.leaf.exchange?.lines.map(l => l.text);
+    };
+    expect(await taking('')).toEqual(["Bran takes your sister’s cloak pin."]);
+    expect(await taking('Initially Assert keepsake(pin).')).toEqual(["You take your sister’s cloak pin."]);
+  });
   it('gives to a companion, and is given to, each by who stands where in the act', async () => {
     const t = await company();
     expect((await done(t, `transfer_item(party,t__party_1__torch,${sibyl},${bran})`))[0]).toBe('You hand a torch to Bran.');

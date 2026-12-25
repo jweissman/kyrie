@@ -7,6 +7,10 @@ Module origin "Coming home" {
   Initially Assert kin(party, wife). Initially Assert kin(party, son). Initially Assert knows(party, missing).
   Entity called_mother: fact "your mother". Entity called_brother: fact "your brother".
   Initially Assert kinship(wife, called_mother). Initially Assert kinship(son, called_brother).
+  Entity father_found: fact "What became of him".
+  // What it has come to do, said as "You mean to…" where someone asks (undertakes: OR-11560), until it is done.
+  Entity meant: fact "find your father, who went out on the road and did not come home". Initially Assert undertakes(party, meant).
+  Rule meant_done when knows(party, father_found) once { Retract undertakes(party, meant). }
   Observe arrival at approach as fixture when true "{scene}".
   Observe letter at approach as feature when watch(clock) < 1 "Your father went out on the road with his cart, and did not come home. Your mother's letter took a week to find you. You have been three years over the hills, working with the droves, and now you have come back.".
   Goal false.

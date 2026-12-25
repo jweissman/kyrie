@@ -20,6 +20,25 @@ const answers = (t: Tiny) => S.labels(t).filter(l => /^(Say|Hold)/.test(l));
 const down = async (t: Tiny, ...there: string[]) => {
   await t.play('?^Take your leave', 'To the green', '>t__oak_ud', ...there, '>t__oak_green');
 };
+// Asked what it means to do, the life says what it has come to do, in the words of its own reason; with none, that it
+// is bound under the stones, where it is; else that nothing is settled (a cold play, 25 December: a life come for its
+// lost sister had told the shrine-keeper that it meant to bring up what lay under the stones; OR-11560).
+describe('a keeper who asks what the company means to do', () => {
+  const told = async (more: string) => {
+    const t = await S.start(S.nature('inventor', 'rational'), l => `${l}\n${more}`);
+    await t.play('?^Talk to Samwise', '^Ask Samwise what the matter is', '^Ask Samwise what the shrine is short of');
+    await t.perform('t__oak_answer_true');
+    return t.leaf.exchange!.lines.map(l => l.text).filter(l => l.startsWith('You tell Samwise'));
+  };
+  it('is told the life\'s own reason; that it is bound below; or that nothing is settled', async () => {
+    const meant = 'Entity meant: fact "pay {oak_merchant} what you owe". Initially Assert undertakes(party, meant).';
+    expect(await told(`${meant} Initially Assert oak_wood_bound(party).`))
+      .toEqual(['You tell Samwise you mean to pay Levan what you owe. Samwise nods slowly.']);
+    expect(await told('Initially Assert oak_wood_bound(party).'))
+      .toEqual(['You tell Samwise you mean to go down under the stones, and come back up with what is there. Samwise nods slowly.']);
+    expect(await told('')).toEqual(['You tell Samwise you have settled nothing yet.']);
+  });
+});
 describe('the one who buys what the wild gives', () => {
   it('says whose mother went alone, asks who goes with the company, and is kept', async () => {
     const t = await bound();
@@ -38,7 +57,12 @@ describe('the one who buys what the wild gives', () => {
     await t.play('^Say you know no one here');
     expect(S.told(t)).toMatch(/'I'm sitting right here,' says Thea from the fire\. 'Ask me\.'/);
     await t.play('^Take your leave', '^Talk to Thea');
-    expect(S.told(t)).not.toMatch(/new face|don.t know you|stranger/i);
+    // Nor one come back to: "'Back again!' says Thamior" was said at the first word to him (cold play, 25 December;
+    // OR-11562).
+    const voiced = () => t.session.campaign.history.at(-1)?.voiced?.map(v => v.id);
+    expect(voiced()).toEqual([expect.stringMatching(/^address\.heard/)]);
+    await t.play('^Take your leave', '^Talk to Thea');
+    expect(voiced()).toEqual([expect.stringMatching(/^address\.again/)]);
     // One who has said already that they would come has nothing to put in.
     const said = await bound('Initially Assert willing(oak_traveller, party).');
     await said.play('^Say you know no one here');

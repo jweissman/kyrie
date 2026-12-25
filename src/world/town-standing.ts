@@ -54,7 +54,7 @@ export class TownStanding {
       ModuleSource.sharing([{ initial: ModuleSource.set('quantity', [`${t}_priest`, 'gold'], 3),
         provenance: { generator: 'town-standing', construct: 'Initially' } }]),
       ...['shrine', 'bell', 'steps', 'asks', 'mother', ...at.traveller ? ['overheard'] : [], 'trader']
-        .flatMap(g => KyrTemplates.group(this.template, g, values, 'town standing'))];
+        .flatMap(g => KyrTemplates.declaredWhere(this.template, g, values, 'town standing'))];
   }
   // A line of the table as Kyr says it, its names put in.
   private static say(line: string, names: Record<string, string>): string {

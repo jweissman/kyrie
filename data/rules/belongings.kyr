@@ -13,6 +13,9 @@ Module belongings "What the company carries" {
   // actor."), from whichever of it carries one, or a particular thing it gives up by its own name ("Spend nan_ribbon
   // from party.": the Lull's friction F5). Each is done once, and forgotten.
   Relation handed(entity, group). Relation usesUp(group, entity).
+  // A thing of the played life's own story, as its origin says (a sister's pin): whoever is there to pick it up, it is
+  // the one who plays who does (Carriers; OR-11566).
+  Relation keepsake(item).
   // A company taken is searched by whoever took it (OR-10876; careful-reader-v3-8, #89-#97: beaten and thrown back in
   // the pit, it had kept its bow, its armour, the iron bar and the sack of silver the whole quarrel was over). Said by a
   // scene, done by the engine and forgotten (Searches), as a thing handed is: frisked, all the company has on it goes to

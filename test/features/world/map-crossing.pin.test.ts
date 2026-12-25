@@ -26,7 +26,8 @@ describe('a way to another hex', () => {
     const c = s.campaign;
     // On the earned stage (OR-1245): the map is hidden while compactification holds (test/small/one-map-row).
     Earned.grant(c);
-    await Played.leg(s, PlayerView.choices(c).find(x => /the brothers' letter/.test(x.choice.name))!.choice.id);
+    await Played.leg(s, PlayerView.choices(c)
+      .find(x => /^Give .* the brothers' letter$/.test(x.choice.name))!.choice.id);
     Pursuit.follow(c, Undertakings.held(c).find(o => Undertakings.errand(c, o))!.id);
     const screen = Itineraries.charted(c, ScreenModel.build(c)), glance = Narrator.leaf(c, screen).glance!;
     const here = c.world.one('at', c.playerActor!)!, rows = Doable.flat(Doable.of(glance, screen));

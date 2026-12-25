@@ -8,7 +8,7 @@ import { Played } from './support/played';
 // A sister gone under can be asked after at home, and what is found of her is said and seen through: followed, the
 // hook had gone quiet at Seolforfyrd with no one to ask (round 6, the register's US-01).
 describe('a sister gone under', () => {
-  it('is asked after at the inn, and her cloak-pin found where the light gives out is told', async () => {
+  it('is asked after at the inn, and her cloak-pin found where she went in is told', async () => {
     const s = await DrawnWorld.start('kahitude', { origin: 'lost', party: [{ name: 'Gunnvor', raceId: 'dwarf',
       classId: 'cleric' }] }, NodeBundleSource.shared);
     const c = s.campaign, walk = async (to: string) => {
@@ -22,7 +22,7 @@ describe('a sister gone under', () => {
     const keeper = [`region__${town}_innkeeper`, `region__${town}_merchant`].find(k => c.world.one('at', k))!;
     await walk(c.world.one('at', keeper)!);
     const asked = await Played.leg(s, choose(/origin__sister/)!);
-    expect(told(asked)).toMatch(/where the light gives out/);
+    expect(told(asked)).toMatch(/They left her at /);
     await walk(c.world.one('at', 'origin__pin')!);
     await Played.perform(s, choose(/^search/)!);
     const xp = () => c.readout.creatures.find(x => c.readout.partyIds.includes(x.id))!.state.experience;

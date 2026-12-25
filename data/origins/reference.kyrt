@@ -47,6 +47,8 @@
   // One aim until the keeper is asked: "Go to {inn}" had been seen through by walking in at the door (OR-310).
   Objective work when reasonKnown(party) and not knows(party, stones) and not genteel(party) toward keeper "Ask at {inn} after the work in {home} that others will not do.".
   Rule work_told when at(party, inn) and not knows(party, stones) and not genteel(party) once says "‘Work?’ says {keeper}. ‘Hiring out pays coppers. The jobs on the tally-board pay better, all of them under {wilds}.’" said by keeper { }
+  // Told where the work is, finding it is done (the origin's meant).
+  Rule meant_done when knows(party, stones) and not genteel(party) once { Retract undertakes(party, meant). }
 // The one who draws the maps of the country, in the reference game's first town (src/world/surveyors.ts places them),
 // found by asking after the map pinned up in Trader 2's house (surveyor_loft, surveyor_sought). They pay for word of the
 // country's sides (the bounds groups below); they sell no map, which comes with the fourth level (DR-409).

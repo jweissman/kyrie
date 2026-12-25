@@ -15,6 +15,9 @@ Module world_people "Company and intention" {
   // The settlement the one who plays grew up in, where its people know them (neighbours, not strangers), and the room
   // that is someone's own, as its door says; and someone they owe money, until it is paid.
   Relation homeOf(group, place). Relation inDebtTo(group, group).
+  // What the one who plays has come to do, in the words that finish "You mean to…": an origin's own, until it is done
+  // (OR-11560: asked, every life had said it was bound under the stones).
+  Relation undertakes(group, entity).
   // What someone is to the one who plays, in the words the page names them by ("your brother"), where the origin says.
   Relation kinship(group, entity).
   // Someone who would join the company, once they are willing, for their hire (which may be nothing); and whoever has

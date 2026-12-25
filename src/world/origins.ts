@@ -299,7 +299,8 @@ export class Origins {
     if (!p || !s) { return undefined; }
     const { start, approach } = this.arriving(region, s);
     return { values: this.approach(region, s), start, imports: { approach, home: [`region.${s.id}`, 'place'],
-      wife: [`${p.instance}.wife`, 'group'], son: [`${p.instance}.son`, 'group'], missing: [`${p.instance}.missing`, 'fact'] } };
+      wife: [`${p.instance}.wife`, 'group'], son: [`${p.instance}.son`, 'group'], missing: [`${p.instance}.missing`, 'fact'],
+      father_found: [`${p.instance}.found_cart`, 'fact'] } };
   }
   private static debt(region: Region): Bound | undefined {
     const s = region.settlements.find(t => t.size === 'town') ?? region.settlements[0];
@@ -441,7 +442,9 @@ export class Origins {
     const seat = work && RegionGeography.seats(region).find(x => x.site === work);
     if (!s || !work || !seat) { return undefined; }
     const { start, approach } = this.arriving(region, s);
-    return { values: { ...this.approach(region, s), work: work.name, where: RegionSites.where(seat, region) }, start,
+    // A work of the makers' is gone into by its door (mouth: elsewhere a shaft's lip, ReferenceOrigins.outside).
+    return { values: { ...this.approach(region, s), work: work.name, mouth: 'the door',
+      where: RegionSites.where(seat, region) }, start,
       imports: { approach, delving: [`region.${work.id}`, 'place'], named: [`region.${work.id}_named`, 'fact'],
         found: [`region.${work.id}_found`, 'fact'] } };
   }
