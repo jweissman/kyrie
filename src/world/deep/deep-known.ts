@@ -9,6 +9,8 @@ import { KyrTemplates } from '../kyr-template';
 // by one as any.
 export interface Through { level: DeepLevel; rooms: DeepRoom[]; ways: DeepLink[] }
 export class DeepKnown {
+  // Whether a way is a level's way through.
+  static crosses(way: string): boolean { return way.endsWith('_through'); }
   static readonly q = JSON.stringify;
   static readonly template = KyrTemplates.parse(text);
   static readonly said = {
@@ -58,7 +60,9 @@ export class DeepKnown {
   private static level(t: Through): string[] {
     const id = `${t.level.id}_through`, known = `${id}_known`, ends = [t.rooms[0]!, t.rooms.at(-1)!];
     const been = t.rooms.map(r => `been(party, ${r.id})`).join(' and ');
-    const clear = [...t.rooms.slice(1, -1).map(r => `not stirs(${r.id}, party)`), ...t.ways.map(w => `not armed(${w.id})`)];
+    // Shut by whoever holds the level's gate as by a band between: the way had led a company at the mouth straight on
+    // to the leader at the shaft, with nothing said of him where it set out.
+    const clear = [...t.rooms.slice(1).map(r => `not stirs(${r.id}, party)`), ...t.ways.map(w => `not armed(${w.id})`)];
     const minutes = t.ways.reduce((n, w) => n + w.minutes, 0);
     return KyrTemplates.group(this.template, 'through', { id, known, been, from: ends[0]!.id, to: ends[1]!.id,
       minutes: String(minutes), clear: clear.join(' and '), said: this.said.known, name: this.said.name,
