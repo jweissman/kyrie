@@ -122,7 +122,7 @@
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
         } },
       { "species": "zombie", "count": 1, "label": "the burned man", "role": "a zombie", "temperament": "territorial" },
-      { "species": "rat/great", "count": 1, "label": "the rat-king", "role": "a great rat", "temperament": "territorial", "variations": ["springing"] }
+      { "species": "rat/dire", "count": 1, "label": "the rat-king", "role": "a great rat", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "heard": "Claws click on the stone in {room}, to and fro, with a great weight on them.", "variations": ["great"] },
@@ -194,7 +194,7 @@
   },
   "camp": {
     "later": "The same party camped here too, further in: a smaller fire, a blanket and an empty water-skin.",
-    "scene": "A party camped here not long ago, in the lee of a slab. Dead ashes lie in a ring of stones, by a bedroll stiff with damp and a pack with its straps cut.",
+    "scene": "A party camped here not long ago, in the lee of a slab. Dead ashes lie in a circle of stones, by a bedroll stiff with damp and a pack with its straps cut.",
     "journal": [
       "A notebook, swollen with damp. 'The portal stone is down and its weight is jammed in the slot. A bar under the weight would free it, Ebbe says. The light comes in through a box over the door at sunrise; we got in that way.'",
       "A notebook, the last pages written small. 'The king's door is sealed with a stone and there are words round it nobody can read. The robbers have dug round it through the ossuary, and they did not come back. In the embalmers' room there is a jar that is warm to the touch.'",

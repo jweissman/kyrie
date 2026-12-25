@@ -33,6 +33,18 @@ describe('a deep site\'s first level', () => {
     });
   }
 });
+// A secure entry (AGENTS.md's starting world): nobody lives where the first level is entered, and no way out of it is
+// trapped. On s0 beetles had it, who felled a lone warrior two times in six, and a snare lay on its one way on.
+describe('a deep site\'s entrance', () => {
+  it('is no one\'s, and no way out of it is trapped', () => {
+    const held = Object.values(DeepPurposes.all).flatMap(purpose => keys.flatMap(key => {
+      const layout = DeepLayouts.make(purpose, 's1_ud', key), door = DeepPacing.order(layout, layout.levels[0]!)[0]!.room.id;
+      return DeepPacing.plan(purpose, layout, key).filter(c => (c.room.id === door && c.dwellers)
+        || [c.trap?.way.a, c.trap?.way.b].includes(door)).map(c => c.room.id);
+    }));
+    expect(held).toEqual([]);
+  });
+});
 // The vent to the hillside is a door like the stair (OR-11107: a lone mage sent to search the old air shaft had climbed
 // down on to great cave spiders on the fifth act of her life).
 describe('a deep site\'s second door', () => {
