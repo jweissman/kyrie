@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Change, type Objective, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
+import { type Change, type Objective, type Operator, EntityIndex, ModuleWriter, ObservationText, type World } from 'kyr-lang';
 import { Outcome } from './outcome';
 import { AimAdvances } from './aim-advances';
 import { PlayerFrame, type FrameRows } from './player-frame';
@@ -26,7 +26,14 @@ export class TalkWeight {
       && leads.has(c.call.args[1] ?? '')));
     // And a thing the company can say only because it learned it, that would move whoever hears it (CL-31: Telling).
     const knowing = Knowing.of(campaign), swaying = rows.filter(r => knowing.sways(r.action));
-    return new Set([...bearing, ...[...joining, ...telling, ...swaying].map(r => r.choice.id), ...sought]);
+    // And news it brings them (DR-416: a trader's word against a witness's had stood under "Something else…").
+    const news = rows.filter(r => this.brings(w, actor, r.action));
+    return new Set([...bearing, ...[...joining, ...telling, ...swaying, ...news].map(r => r.choice.id), ...sought]);
+  }
+  // News brought: something the company knows, told by the act to whoever it is said to (heardOf), who has not heard it.
+  private static brings(w: World, actor: string, act: Operator): boolean {
+    return w.relates('heardOf') && (act.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'heardOf'
+      && c.call.args[0] === act.speaker && w.test(ModuleWriter.call('knows', actor, c.call.args[1]!)) && !w.test(c.call));
   }
   // The questions that make an aim of a lead (see asked), by id: the talk leads with them (TalkFocus).
   static sought(campaign: CampaignView, rows: FrameRows = PlayerFrame.of(campaign).spoken): string[] {

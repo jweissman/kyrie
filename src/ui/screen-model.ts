@@ -191,9 +191,9 @@ export class ScreenModel {
       ...ScreenKnowledge.about(world, names, k.id), text: FictionalTime.prose(k.text), how: [k.source === 'seen' ? 'you saw it' : k.source === 'did' ? 'you did it'
         : k.source === 'found' ? `from ${k.from ?? 'what you found'}`
         : k.source === 'read' ? `as ${k.from ?? 'what is written'} has it`
-        : k.source === 'heard' ? `${k.from ?? 'someone'}${k.from?.includes(', ') ? ',' : ''} told you` : '',
+        : k.source === 'heard' ? `${k.from ?? 'someone'}${k.from?.includes(', ') ? ',' : ''} told you` : '', k.mistaken ? 'and was wrong' : '',
       k.at !== undefined ? FictionalTime.at(k.at) : ''].filter(Boolean).join(', '),
-      kind: k.confirmed ? 'confirmed' as const : k.source === 'heard' || k.source === 'read' ? 'reported' as const
+      kind: k.mistaken ? 'mistaken' as const : k.confirmed ? 'confirmed' as const : k.source === 'heard' || k.source === 'read' ? 'reported' as const
         : k.source ? 'seen' as const : 'known' as const })).filter((k, i, all) => all.findIndex(x => x.text === k.text) === i);
   }
   // The scene's lines: what the place is like (and what is going on in it), and what each person or thing here looks

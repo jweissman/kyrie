@@ -73,6 +73,8 @@ export interface PlayerSnapshot {
   knowledge: { id: string; text: string; source?: 'seen' | 'did' | 'found' | 'heard' | 'read'; from?: string; at?: number;
     // Heard from someone, and since seen or found for itself: a report borne out.
     confirmed?: true;
+    // Heard from someone or read, and told against by something else it knows.
+    mistaken?: true;
     // Taught by a sight of the view (its observation's view sight): it says itself where the place lies and how far.
     placed?: true }[];
   assumptions: { id: string; text: string }[];

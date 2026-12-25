@@ -8,8 +8,9 @@
 //     near: somebody in the town, or nobody
 //     snag: a complication of belonging
 // Each entry is a socket: its name, what it is called until it is filled, and its kind, a person where none is said.
-// `or nobody` may be left empty. `a mark` is a relation of whoever stages it, which it makes so. A brick's socket for
-// another brick is a staging of its own (Stage … of any complication about belonging), at its first place.
+// `an item` is a thing that can be carried. `or nobody` may be left empty. `a mark` is a relation of whoever stages it,
+// which it makes so. A brick's socket for another brick is a staging of its own (Stage … of any complication about
+// belonging), at its first place.
 export interface Socket {
   id: string; name: string; type: string; optional?: true; any?: { order: string; about: string };
 }
@@ -19,7 +20,7 @@ export class SceneSockets {
   static readonly stakes: readonly string[] = ['subsistence', 'safety', 'liberty', 'belonging', 'livelihood',
     'possession', 'passage', 'legitimacy', 'truth', 'preservation', 'transformation', 'discovery'];
   private static readonly kinds: Record<string, string> = { 'a person': 'group', 'a place': 'place', 'a way': 'passage',
-    'a thing': 'thing', 'a mark': 'relation' };
+    'a thing': 'thing', 'an item': 'item', 'a mark': 'relation' };
   // The sockets of a front matter's `bound:` line, in the order written.
   static of(words: string | undefined): Socket[] {
     return [...(words ?? '').matchAll(/([\w-]+)\s*\(([^)]*)\)/g)].map(m => this.socket(m[1]!, m[2]!.trim()));

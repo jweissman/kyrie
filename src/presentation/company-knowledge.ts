@@ -45,6 +45,7 @@ export class CompanyKnowledge {
     const wonders = new Set(this.rows(world, 'wonder').map(r => r.args[1]!));
     const known = this.known(campaign, this.rows(world, 'knows', actor).map(r => r.args[1]!))
       .filter(e => e.name && !spent.has(e.id) && !wonders.has(e.id));
+    const wrong = this.overturned(world, known);
     return known.map(e => {
       const told = this.rows(world, 'toldBy', actor).find(r => r.args[2] === e.id);
       const found = this.rows(world, 'learnedFrom', actor).find(r => r.args[2] === e.id);
@@ -62,9 +63,17 @@ export class CompanyKnowledge {
       return { id: e.id, text: ObservationText.render(e.name, world), ...source ? { source } : {},
         ...told && (seen || found || read || reached.has(e.id) || this.borne(world, actor, e.id))
           ? { confirmed: true as const } : {},
+        ...(source === 'heard' || source === 'read') && wrong.has(e.id) ? { mistaken: true as const } : {},
         ...from ? { from } : {}, ...by ? { at: by.at } : {},
         ...sources.sights.has(e.id) ? { placed: true as const } : {} };
     });
+  }
+  // What the company was told that something else it knows tells against: a report that bears a claim out (belief.kyr:
+  // supports), the claim refuted by a fact it knows as well. The report stands as it was made; it is only known wrong.
+  private static overturned(world: World, known: readonly Entity[]): Set<string> {
+    const held = new Set(known.map(e => e.id));
+    const claims = new Set(this.rows(world, 'refutes').filter(r => held.has(r.args[0]!)).map(r => r.args[1]!));
+    return new Set(this.rows(world, 'supports').filter(r => claims.has(r.args[1]!)).map(r => r.args[0]!));
   }
   // In the order the world holds them, but what is an adventure's own after the country's, each adventure's as it was
   // come to: its head declares some of it from the start (AdventureHeads), before the life that began in the country.

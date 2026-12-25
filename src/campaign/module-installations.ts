@@ -128,10 +128,13 @@ export class ModuleInstallations {
     }
     if (draft.heads) { return; }
     // What a module says of an imported entity by a name of its own (The Patient Star's breath and memories of the
-    // company) resets nothing the campaign had.
+    // company) resets nothing the campaign had; nor does a measure of them and of something it brings (how firmly
+    // somebody a brick is bound to holds a claim of its own).
     const relations = new Map(incoming.relations.map(r => [r.name, r]));
     for (const change of incoming.initial) {
-      const imported = imports.has(change.call.args[0]!), own = change.call.name.startsWith(`${draft.id}__`);
+      const imported = imports.has(change.call.args[0]!), prefix = `${draft.id}__`;
+      const own = change.call.name.startsWith(prefix)
+        || (change.kind === 'set' && change.call.args.slice(1).some(a => a.startsWith(prefix)));
       const relation = imported && !own ? relations.get(change.call.name) : undefined;
       if ((imported && !own && (change.kind !== 'assert' || relation?.exclusive || (relation?.types.length ?? 0) < 2))
         || EngineOwned.initial.has(change.call.name)) {

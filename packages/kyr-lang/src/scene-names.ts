@@ -51,7 +51,8 @@ export class SceneNames {
     // as the world tells it), as the cast is (OR-9160: whom Morrow answers to).
     // A place or a thing it is bound to is one of its sets, or its things.
     for (const { id, name, type } of SceneSockets.of(f.front.bound)) {
-      const to = type === 'group' ? this.cast : type === 'place' ? this.sets : type === 'thing' ? this.things : undefined;
+      const to = type === 'group' ? this.cast : type === 'place' ? this.sets
+        : type === 'thing' || type === 'item' ? this.things : undefined;
       if (to) { this.add(to, id, `{${id}}`, { roles: [name] }); }
     }
     // `things: bellrope (the alarm-bell rope)`: what the script's things are called, as its cast is.
