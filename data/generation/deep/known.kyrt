@@ -8,7 +8,7 @@
   Discovery {level}_known "Level {n}, {name}. {said}{way}".
 --- told
   // Told once, by the light the company first sees the level in, wherever it comes in from above or from outside.
-  Observe {level}_told_{at} at {at} as sign when not knows(party, {level}_known) "{said}" teaches {level}_known.
+  Observe {level}_told_{at} at {at} as sign when not benighted(party) and not knows(party, {level}_known) "{said}" teaches {level}_known.
 --- deeper
   // The makers marked the way down for their own people. The page says it on the way's row (passages.kyr).
   Initially Assert leadsDeeper({at}, {next}).
