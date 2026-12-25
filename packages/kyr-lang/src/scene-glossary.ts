@@ -10,7 +10,8 @@ import type { SceneFile } from './scene-types';
 // its conditions in these words, joined by `and`, `or` and `not`, and a predicate written on a page is an error at its
 // line. A phrase whose condition is facts alone (`the pit is lit: not unlit(pit)`) is also an act: said in
 // parentheses, it makes them so (`(the pit is lit)` retracts unlit(pit)), and a link to a page whose head is that
-// phrase makes it true.
+// phrase makes it true. No phrase is said twice, whatever its capitals and spaces: a second meaning had taken the first
+// one's place, and changed what an act far from it does, with nothing said (OR-11257).
 interface Phrase { words: string; condition: string; line: number }
 export class SceneGlossary {
   // The marker a condition's company stands at until it is lowered for the company or for whoever acts.
@@ -41,14 +42,22 @@ export class SceneGlossary {
       throw new Error(`${this.file}:${line}: ${words}: ${condition} is not a condition: ${Grammars.why(kyr, 'Predicate')}`);
     }
     if (named) {
-      if (named[2] !== SceneGlossary.you || !/\byou\b/.test(kyr) || this.defined.has(named[1]!)) {
-        throw new Error(`${this.file}:${line}: ${words}: a condition defined is of you, once (<name>(you): <condition of you>)`);
+      if (named[2] !== SceneGlossary.you || !/\byou\b/.test(kyr)) {
+        throw new Error(`${this.file}:${line}: ${words}: a condition defined is of you (<name>(you): <condition of you>)`);
       }
+      this.once(this.defined.get(named[1]!), words, line);
       this.defined.set(named[1]!, { words: named[1]!, condition: kyr, line });
       return;
     }
     if (/[()]/.test(words)) { throw new Error(`${this.file}:${line}: ${words}: a phrase is words, or <name>(you)`); }
+    this.once(this.phrases.get(SceneGlossary.key(words)), words, line);
     this.phrases.set(SceneGlossary.key(words), { words, condition: kyr, line });
+  }
+  // Refuses words the glossary holds already, naming the line that says them first.
+  private once(first: Phrase | undefined, words: string, line: number): void {
+    if (!first) { return; }
+    throw new Error(`${this.file}:${line}: ${words}: said already at ${this.file}:${first.line} (${first.words}: `
+      + `${first.condition}): a phrase has one meaning`);
   }
   // The conditions it defines, each the parser's own query of one argument, you (OR-8434).
   queries(): string[] {

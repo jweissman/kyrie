@@ -1339,6 +1339,11 @@ Feature: Authoring forms and their lint
     In: an opening in scene form
     Test: lowers the oubliette's stakes, talk, facts, witnesses, aims and clock from the script alone
 
+  Scenario: A phrase said twice in a script's glossary is refused at its second line, the first named (OR-11257)
+    Spec: test/small/scene-flow.test.ts
+    In: a script's pages, flowing by links, their choices under them, its conditions in words
+    Test: refuses a phrase said twice in a glossary at its second line, and names the first
+
   Scenario: A talk page's line told nowhere, or guarded inside an answer, is refused at its line
     Spec: test/small/scene-traps.test.ts
     In: the scene dialect's traps, at the author's line
