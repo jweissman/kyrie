@@ -2,6 +2,7 @@ import { Planner } from './planner';
 import type { CampaignActor } from './definition';
 import { type Operator, World, Reads, ModuleWriter, WorldReads } from 'kyr-lang';
 import type { Operators } from './operators';
+import type { PendingAction } from './campaign-tick';
 
 export interface GoalAssessment {
   id: string; priority: number; urgent: boolean; applicable: boolean; satisfied: boolean; plan?: string[] | null;
@@ -68,10 +69,14 @@ export class Agency {
       const plan = this.plan(world, actor, operators, { goal, ...waiting ? { waiting } : {} });
       if (state?.waiting && !Object.keys(state.waiting).length) { delete state.waiting; }
       if (plan?.actions.length) {
-        return { goal: goal.id, plan, action: operators.get(plan.actions[0]!)! };
+        return { goal: goal.id, plan, action: operators.found(world, plan.actions[0]!)! };
       }
     }
     return null;
+  }
+  // An act of theirs that takes its time, as it is kept until then: with what its Requires found (Operator.found).
+  static begun(action: Operator, until: number): PendingAction {
+    return { action: action.id, until, ...action.found ? { found: action.found } : {} };
   }
   // Debug explanation: every goal's standing and, for pursuable goals, the plan the next opportunity would find. It
   // only looks: whoever is waiting to try again is waiting, and nothing of the game is written (waiting is read).

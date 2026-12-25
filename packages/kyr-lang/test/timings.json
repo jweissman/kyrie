@@ -45,6 +45,7 @@
     "test/scene-names.test.ts": 1,
     "test/front-matter.test.ts": 12,
     "test/world-alone.test.ts": 6,
-    "test/within-place.test.ts": 1
+    "test/within-place.test.ts": 1,
+    "test/act-finds.test.ts": 60
   }
 }

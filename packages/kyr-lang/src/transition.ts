@@ -5,6 +5,7 @@ import type { Effect } from './parse';
 import { World } from './world';
 import { EntityIndex } from './entity-index';
 import { KyrBound } from './kyr-bound';
+import { ActFinds, type Unclear } from './act-finds';
 
 // Kyr's transition IR, its smallest form
 // (packages/kyr-lang/doc/design/ground-up-kyr.md (archived: docs-prune-2026-12-28), §4, §5 and §19's proving
@@ -88,11 +89,13 @@ export type TransitionPhase = 'ground' | 'require' | 'resolve' | 'plan' | 'admit
 export interface TransitionTrace {
   transition: string; binding: Record<string, string>; phases: TransitionPhase[]; outcome: 'committed' | 'refused';
   means?: string; changes: string[]; events: TransitionEvent[];
+  // Refused at its plan: the ?variable its writes are by that its condition finds more than one answer to (ActFinds).
+  unclear?: Unclear;
 }
 // A command's invocation (Command Kyr's first form, the note's decision 7: it selects and invokes a declared
 // transition, and constructs none): invoke(target).
 export interface Invocation { transition: string; args: Record<string, string> }
-interface Refused { refused: TransitionPhase; phases: readonly TransitionPhase[] }
+interface Refused { refused: TransitionPhase; phases: readonly TransitionPhase[]; unclear?: Unclear }
 export interface Plan { binding: Record<string, string>; changes: Change[]; events: CapabilityResult['events']; means?: string;
   phases: readonly TransitionPhase[] }
 
@@ -230,20 +233,22 @@ export class Transitions {
     return this.run(world, t, invocation.args, context);
   }
   // The lifecycle: ground (each parameter bound, to an entity of its type), require (its condition, read before any
-  // change), resolve (its means), plan (its writes bound, each capability asked for its changes), admit (the World's
-  // own invariants: no count past nothing), commit (one moment: each guard read before any change), emit (its event).
+  // change), resolve (its means), plan (its writes bound, by its parameters and by what its condition finds: ActFinds;
+  // each capability asked for its changes), admit (the World's own invariants: no count past nothing), commit (one
+  // moment: each guard read before any change), emit (its event).
   static run(world: World, t: Transition, args: Record<string, string>, context: TransitionContext = {}):
     { world: World; trace: TransitionTrace } {
     const plan = this.plan(world, t, args, context);
     if ('refused' in plan) {
       return { world, trace: { transition: t.id, binding: args, phases: [...plan.phases], outcome: 'refused',
-        changes: [], events: [] } };
+        changes: [], events: [], ...plan.unclear ? { unclear: plan.unclear } : {} } };
     }
     return this.commit(world, t, plan);
   }
   // An act begun under a watch, ended (§5.4: its commit as its watch ends): its condition was read as it was begun,
   // and is not read again once its time has passed (a wait until first light requires the dark it ends in light); its
-  // means taken by what the watch came to (context.kept), then planned, admitted and committed.
+  // means taken by what the watch came to (context.kept), then planned, admitted and committed. What its condition
+  // found is written in it as it was begun (ActFinds.of), for the same reason.
   static ended(world: World, t: Transition, args: Record<string, string>, context: TransitionContext = {}):
     { world: World; trace: TransitionTrace } {
     return this.run(world, { ...t, requires: Transitions.begun }, args, context);
@@ -278,9 +283,13 @@ export class Transitions {
     if (!world.test(t.requires, binding)) { return Transitions.refused.require; }
     const resolved = this.resolve(world, t.steps, binding, context);
     if (!resolved) { return Transitions.refused.resolve; }
+    const names = ActFinds.written(this.all(t.steps));
+    const { by, unclear } = ActFinds.found(world, t.requires, names, binding);
+    if (!by) { return unclear ? { ...Transitions.refused.plan, unclear } : Transitions.refused.plan; }
+    const own = names.length ? { ...binding, ...by } : binding;
     const changes: Change[] = [], events: CapabilityResult['events'] = [];
     for (const step of resolved.steps) {
-      if (step.kind === 'write') { changes.push(KyrBound.change(step.change, binding)); continue; }
+      if (step.kind === 'write') { changes.push(KyrBound.change(step.change, own)); continue; }
       const result = this.capability(step.capability, context)(world, this.terms(step.args, binding, context));
       changes.push(...result.changes); events.push(...result.events.map(e => ({ ...e, capability: step.capability })));
     }
@@ -290,9 +299,10 @@ export class Transitions {
   }
   // A refusal at each phase, with the phases passed before it; made once, as most bindings an offer tries are refused.
   private static readonly planned: readonly TransitionPhase[] = ['ground', 'require', 'resolve', 'plan', 'admit'];
-  private static readonly refused: Record<'ground' | 'require' | 'resolve' | 'admit', Refused> = {
+  private static readonly refused: Record<Exclude<TransitionPhase, 'commit' | 'emit'>, Refused> = {
     ground: { refused: 'ground', phases: [] }, require: { refused: 'require', phases: ['ground'] },
     resolve: { refused: 'resolve', phases: ['ground', 'require'] },
+    plan: { refused: 'plan', phases: ['ground', 'require', 'resolve'] },
     admit: { refused: 'admit', phases: ['ground', 'require', 'resolve', 'plan'] } };
   private static ground(world: World, t: Transition, args: Record<string, string>): Record<string, string> | undefined {
     const { byId } = EntityIndex.of(world.module.entities);
@@ -319,6 +329,11 @@ export class Transitions {
       means = taken.label; out.push(...inner.steps);
     }
     return { steps: out, ...means ? { means } : {} };
+  }
+  // Every change a plan's steps may write, by whichever means.
+  private static all(steps: readonly Step[]): Change[] {
+    return steps.flatMap(s => s.kind === 'write' ? [s.change] : s.kind === 'choice'
+      ? s.means.flatMap(m => this.all(m.steps)) : []);
   }
   // A plan's steps as the changes they write, where they are writes alone.
   private static changes(steps: readonly Step[]): Change[] | undefined {
