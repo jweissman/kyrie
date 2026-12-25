@@ -52,7 +52,12 @@ unchanged: would a player willingly make a fifth expedition?
 
 1. The fight itself: a barrier told apart from the rest, and what a blow will do said before it is chosen (OR-11181,
    OR-11182, DR-401). A fight from a deck is tried beside it (DR-402).
-2. The old woods worth a walk (OR-11159), and where led lives run out of anything to follow (OR-11106).
-3. Two blind runs on what lands, until three in a row pass (OR-9867).
-4. On the platform, one crossing settled by the engine from its offer to its receipt (OR-8751, DR-398).
-5. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.
+2. The dungeon as a plan, its levels, their purposes, gates and dwellers, that the town reads before a line of it is
+   written (OR-11186, OR-10896, DR-403).
+3. The old woods worth a walk (OR-11159), where led lives run out of anything to follow (OR-11106), and what is done to
+   a thing carried told on the one screen (OR-11185).
+4. Cold plays of the deployed page, one after another, their worst mended first; three blind runs in a row to pass
+   (OR-9867).
+5. On the platform, the two readings that read nothing true mended (OR-8108, OR-11187), then one crossing settled by the
+   engine from its offer to its receipt (OR-8751, DR-398).
+6. The close-out: each of beta's conditions met or not, on what evidence, and gamma's scope.

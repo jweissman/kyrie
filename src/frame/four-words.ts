@@ -61,10 +61,15 @@ export class FourWords {
     const does = Doable.one(g, screen, c.id, a.command).does;
     if (does && c.command === does) { return c; }
     const kid = does ? Attending.all(kids).find(k => k.command === does && !k.children?.length) : undefined;
-    // A thing whose look is no one act of its own is asked in place of the four, in the one frame (OR-8669), never
-    // folded open under its row nor turned to a page of the client's own (the hole's standard: the act the glance
-    // led with, the bronze hand set by the head carried, is none of its rows' commands).
-    return kid ?? (ThingAsked.look.test(c.id) && !c.command ? ThingAsked.looked(c) : c);
+    // A thing of several acts is the one it is led for, else its first (OR-11130), its others rows beside it
+    // (PlaceQuestion): never folded open under its row nor turned to a page of its own (the hole's standard: the act
+    // the glance led with, the bronze hand set by the head carried, is none of its rows' commands).
+    return kid ?? this.first(at, a, c) ?? c;
+  }
+  private static first(at: FourAt, a: Promoted, c: Choice): Choice | undefined {
+    const { glance, screen } = at, scene = at.menu.scene;
+    return glance && screen && scene
+      ? ThingAsked.acts({ screen, leaf: { glance } }, { scene }, c, a.command)[0] : undefined;
   }
   // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
   static title(at: FourAt, a: Promoted, c: Choice): string {
@@ -88,6 +93,8 @@ export class FourWords {
     // A thing that is its one act, as every other row of it says it: named, where the act's words do not (ThingTitle).
     const one = g && screen && ThingAsked.look.test(a.choice) ? Doable.one(g, screen, a.choice, a.command) : undefined;
     if (one?.only) { return one.label; }
+    const first = one && this.first(at, a, this.choice(at, a.choice) ?? c);
+    if (first) { return first.label; }
     if (c.alone) { return c.alone; }
     const subject = a.subject && at.menu.scene?.subjects.find(x => x.id === a.subject);
     if (subject && c.opens === 'look') { return `Look at ${subject.name.replace(/^(The|A|An|Some) /, m => m.toLowerCase())}`; }

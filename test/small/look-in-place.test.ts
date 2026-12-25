@@ -53,19 +53,18 @@ describe('a thing\'s look among the four', () => {
     expect(done.command).toBe(Doable.one(t.glance, t.screen, look.id).does!);
     expect(done.id).not.toBe(look.id);
   });
-  // Where it holds more, it is one row, and pressed it asks the thing's acts in place of the four, in the one frame
-  // (the playtest, 26 November, OR-1295: "Unfolding menus only in a fight"; "Look at the bronze ring" had opened its
-  // acts beneath it; OR-8669: the thing's own page had taken the company out of the resting scene), never done by its
-  // first act.
-  it('is one row where it holds more, which asks its acts in place of the four, never unfolding under it', async () => {
+  // Where it holds more, each act is a row of the scene (OR-11130; "it should all just be options on the one screen"),
+  // the first of them standing for its look, never unfolding under it (the playtest, 26 November, OR-1295: "Unfolding
+  // menus only in a fight"; "Look at the bronze ring" had opened its acts beneath it).
+  it('is its first act where it holds more, never unfolding under it', async () => {
     const t = await Tiny.start(lane), page = Page.of(t), look = GlanceStage.choice(page.app, 't__tablet#look')!;
     expect(look.children).toBeUndefined();
-    const asked = GlanceStage.acted(page.app, led(look.id), look);
-    expect([asked.id, asked.command]).toEqual([look.id, 'focus:ask:t__tablet#look']);
+    const acted = GlanceStage.acted(page.app, led(look.id), look);
+    expect([acted.label, acted.command]).toEqual(['A wax tablet: read the strokes', 'change_thing(t__tablet_read)']);
     const html = renderToStaticMarkup(createElement(GlanceStage.Acts, { app: page.app, draw: Act.draw(page.app),
       acts: [led(look.id)] }));
-    expect(/data-act="t__tablet#look"/.test(html)).toBe(true);
+    expect(html).toContain('read the strokes');
     expect(html).not.toContain('aria-expanded');
-    expect(ThingAsked.asks(asked)).toBe(true);
+    expect(ThingAsked.asks(acted)).toBe(false);
   });
 });

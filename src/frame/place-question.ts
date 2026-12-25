@@ -189,20 +189,25 @@ export class PlaceQuestion {
     const offer = frame.leaf.glance?.offer, menu = frame.menu;
     if (!offer || !menu || frame.combat) { return undefined; }
     const all = [...Attending.all(menu.choices), ...Attending.all(menu.scene.subjects.flatMap(x => x.choices))];
-    const chosen = offer.primary.map(o => ThingAsked.row(frame, menu, this.chosen(frame, all, o), o.command));
+    // A thing of several acts leads with the act it is led for, its others in what places are left (OR-11130).
+    const laid = offer.primary.map(o => ThingAsked.rows(frame, menu, this.chosen(frame, all, o), o.command));
+    const chosen = laid.map(r => r[0]!);
     const led = new Set(chosen.flatMap(c => [c.id, c.command ?? '']));
     // The way the company came takes the fourth place (OR-8724), once, whatever else leads that way (WayBack).
     const came = WayBack.of(frame, menu);
-    const { offered, same } = WayBack.last(frame, chosen, came, c => this.golden(menu, c));
+    const { offered: first, same } = WayBack.last(frame, chosen, came, c => this.golden(menu, c));
     const room = this.room - reserved - (came ? 1 : 0), gold = !!came && this.golden(menu, came);
+    const beside = laid.flatMap(r => r.slice(1)).slice(0, Math.max(0, room - first.length));
+    const offered = [...first, ...beside];
+    beside.forEach(c => led.add(c.id).add(c.command!));
     const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
       .filter(c => !ItemUses.unlit(c.command, frame.screen));
     const far = this.far(frame), spent = new Set(frame.leaf.glance?.spent ?? []);
-    // Each thing there the act it holds, or the row that asks its acts, on whichever page it comes to stand (OR-8049),
+    // Each thing there the act it holds, or each of its acts, on whichever page it comes to stand (OR-8049, OR-11130),
     // and so off the pages where that act is among the four or spent.
     const at = { led, spent, own };
     const kept0 = own.filter(c => !this.had(c, at) && !far.has(c.command ?? c.id) && !this.idle(frame, menu, c, led))
-      .map(c => ThingAsked.row(frame, menu, c)).filter(c => !this.had(c, at));
+      .flatMap(c => ThingAsked.rows(frame, menu, c)).filter(c => !this.had(c, at));
     // With every lens out (OR-8629; the diamond stands where two or more are offered, OR-8296), the four are all the
     // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
     // the rest a lens away; and the aim's next step stands among them (see gilt).
