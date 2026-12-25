@@ -51,7 +51,7 @@
 --- afoot wedding
   // A wedding: the banns and the teasing, then the bower going up, then the day itself, with a toast for a gift given.
   Relation {s}_af_helped(group).
-  Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "A girl with flour on her arms is being teased about the carter's son, and does not seem to mind.".
+  Observe {s}_af_one at {s}_green as sign when watch(clock) < 288 "A girl with flour on her arms is being teased about a carter's son, and does not mind.".
   Observe {s}_af_two at {s}_green as sign when watch(clock) >= 288 and watch(clock) < 576 "Children are weaving a bower of green branches over a door for a wedding at the week's end.".
   Action {s}_af_lend "Give a coin toward the wedding feast" at {s}_green {
     Requires watch(clock) >= 288 and watch(clock) < 576 and not {s}_af_helped(actor) and quantity(actor, gold) >= 1.

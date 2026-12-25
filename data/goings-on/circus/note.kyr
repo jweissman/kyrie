@@ -28,7 +28,7 @@ Module circus "Wapshott's Peregrine Circus" {
     Greets "A smooth, pleasant man in a grey topper, grey gloves and a grey waistcoat, with a face so agreeable you forget it while you are looking at it, lifts his hat to you. 'Slee,' he says. 'Varney Slee. Madame Sallow's man of business. I make things easy, for Madame. Anything at all that you would like made easy, you have only to ask.'".
   }
   Entity slee_named: fact "The man in the grey hat is Varney Slee, Madame Sallow's man of business.".
-  Rule slee_known when addressed(slee, party) and not knows(party, slee_named) says "He is Varney Slee, Madame Sallow's man of business." teaches slee_named { }
+  Rule slee_known when addressed(slee, party) and not knows(party, slee_named) says "The man in the grey hat is Varney Slee, who does Madame Sallow's business." teaches slee_named { }
   Person bombazine "Captain Bombazine" at tober_a {
     Role "the clown of Sallow's Imperial Hippodrome". Ancestry human. Peaceable. Pronouns he. Manner jovial.
     Greets "An enormous clown in a red wig and a uniform with epaulettes the size of dinner plates is practising falling off a stool, loudly. 'CAPTAIN BOMBAZINE!' he shouts, from the ground. 'THE LOUDEST CLOWN IN THE COUNTRY! I don't do silence,' he says, sitting up. 'Silence is for old men who've forgotten the words.' He offers you a hand with a buzzer in it.".

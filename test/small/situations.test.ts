@@ -70,6 +70,28 @@ describe('a Situation of Incidents', () => {
     expect(said).toContain('  gate waits on dog');
     expect(said).toContain('  gate served by unlatch');
   });
+  // By the way it changes it (OR-11256): the gate slammed shut undoes the gate, and waits on nothing; the gate kicked
+  // open waits on the dog, whom the kick wakes; and so does a bone thrown over it, which quietens a hungry dog alone.
+  it('knows an act that serves an incident from one that undoes it, and what may be from what is', async () => {
+    const t = await Tiny.start(yard.replace('of gate resolved', 'of gate after dog resolved')
+      .replace('  Passage out', `  Relation hungry(entity).
+  Action slam(actor: group) "Slam it" { Requires at(actor, yard). On success { Retract open(gate). } }
+  Action kick(actor: group) "Kick it open" { Requires at(actor, yard).
+    On success { Assert open(gate). Retract quiet(dog). } }
+  Action bone(actor: group) "Lift it, a bone thrown" { Requires at(actor, yard).
+    On success { Assert open(gate). If hungry(dog), Assert quiet(dog). } }
+  Action soothe(actor: group) "Lift it, and scratch her ears" { Requires at(actor, yard).
+    On success { Assert open(gate). Assert quiet(dog). } }
+  Passage out`), { horizon: [] });
+    const phases = t.campaign.module.semantic!.find(x => x.kind === 'situation')!.phases;
+    expect(phases.filter(p => p.serves).map(p => [p.id, p.serves])).toEqual([
+      ['gate', ['unlatch', 'kick', 'bone', 'soothe']], ['dog', ['hush', 'bone', 'soothe']]]);
+    const offers = () => ['Slam it', 'Kick it open', 'Lift it, a bone thrown', 'Lift it, and scratch her ears']
+      .map(x => t.journey.offers(x));
+    expect(offers()).toEqual([true, false, false, true]);
+    await t.play('Hush the dog');
+    expect(offers()).toEqual([true, true, true, true]);
+  });
   it('refuses an order that cannot be met, and says where a wait has no act to hold', async () => {
     const after = (from: string, to: string) => yard.replace(`${from} resolved`, `${from} after ${to} resolved`);
     const refused = async (text: string) => Tiny.start(text, { horizon: [] }).then(() => 'made', (e: Error) => e.message);

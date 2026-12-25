@@ -23,6 +23,18 @@ export class FightStakes {
   static breaks(t: Move['targets'][number]): string {
     return t.breaks ? `${Odds.said(t.breaks.odds)} breaks its ${t.breaks.blow}` : '';
   }
+  // What a blow costs whom it falls on, where it lands (HarmAhead): "2 to 9", which a client says as "for 2 to 9".
+  // What stands before their hit points is drawn beside them, and not taken off it.
+  static harm([least, most]: readonly [least: number, most: number]): string {
+    return most <= 0 ? 'nothing' : least >= most ? String(most) : `${least} to ${most}`;
+  }
+  // How likely it lands and what it then costs, as a target's row carries them; and as its note says them.
+  static ahead(t: Move['targets'][number]): { odds?: string; harm?: string } {
+    return { ...t.odds === undefined ? {} : { odds: Odds.said(t.odds) }, ...t.harm ? { harm: this.harm(t.harm) } : {} };
+  }
+  static noted({ odds, harm }: { odds?: string; harm?: string }): (string | undefined)[] {
+    return [odds, harm && `for ${harm}`];
+  }
   // The guard, where it is aimed at the one acting; else the one the tactics would soonest take of those that may break
   // it. Never the plain blow, which stands first already.
   static risen(moves: readonly Move[]): string | undefined {

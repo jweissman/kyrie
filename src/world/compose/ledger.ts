@@ -1,4 +1,5 @@
-import { type Module, type Predicate, World, ModuleWriter } from 'kyr-lang';
+import { type Call, type Module, type Predicate, World, ModuleWriter } from 'kyr-lang';
+import { RegionWays, type WaysKept } from './region-ways';
 
 // Where a commitment came from: the region module it was read from, a kit placement, an author fixing a binding.
 export interface Provenance { by: string; why?: string }
@@ -8,17 +9,29 @@ export interface Commitment { fact: string; args: string[]; value?: number; by: 
 // ever added: once a fact is established, a later placement builds on it or is refused; nothing rewrites it.
 export class Ledger {
   readonly commitments: Commitment[] = [];
+  private readonly regions: RegionWays[] = [];
   private current: World;
-  constructor(readonly vocabulary: Module) { this.current = new World(vocabulary); }
-  // A ledger kept (its commitments, in the order they were made: RegionHeld's keeping on disk) made again: each fact
-  // and measure established as it was, in one pass, none of them asked again (each measure looked for among the
-  // commitments before it had taken twelve seconds for a country's fifteen thousand distances).
-  static restore(vocabulary: Module, commitments: readonly Commitment[]): Ledger {
+  constructor(readonly vocabulary: Module) {
+    this.current = new World({ ...vocabulary, reckoned: this.reckoned.bind(this) });
+  }
+  // The hours between two places of a region read into it, reckoned when they are asked for (RegionWays).
+  private reckoned({ name, args: [from, to] }: Call): number | undefined {
+    if (name !== 'hours' || !from || !to) { return undefined; }
+    for (const r of this.regions) { const hours = r.hours(from, to); if (hours !== undefined) { return hours; } }
+    return undefined;
+  }
+  // A region's ways, by which its hours are reckoned.
+  know(ways: WaysKept): void { this.regions.push(new RegionWays(ways)); }
+  get ways(): WaysKept[] { return this.regions.map(r => r.kept); }
+  // A ledger kept (its commitments, in the order they were made, and the ways of its regions: RegionHeld's keeping on
+  // disk) made again: each fact and measure established as it was, in one pass, none of them asked again.
+  static restore(vocabulary: Module, commitments: readonly Commitment[], ways: readonly WaysKept[] = []): Ledger {
     const ledger = new Ledger(vocabulary);
     ledger.current = ledger.current.apply(commitments.map(c => c.value === undefined
       ? { kind: 'assert' as const, call: ModuleWriter.call(c.fact, ...c.args) }
       : { kind: 'set' as const, call: ModuleWriter.call(c.fact, ...c.args), value: ModuleWriter.number(c.value) }));
     for (const c of commitments) { ledger.commitments.push(c); }
+    for (const w of ways) { ledger.know(w); }
     return ledger;
   }
   get world(): World { return this.current; }
@@ -48,23 +61,6 @@ export class Ledger {
     }
     this.current = this.current.apply([{ kind: 'set', call, value: ModuleWriter.number(value) }]);
     this.commitments.push({ fact, args, value, by });
-  }
-  // Establishes many measures at once (a region's distances), with the same contradiction check as one.
-  measures(values: { fact: string; args: string[]; value: number }[], by: Provenance): void {
-    const known = new Map(this.commitments.filter(c => c.value !== undefined)
-      .map(c => [JSON.stringify([c.fact, ...c.args]), c.value!]));
-    const fresh = values.filter(v => {
-      const was = known.get(JSON.stringify([v.fact, ...v.args]));
-      if (was !== undefined && was !== v.value) {
-        throw new Error(`${v.fact}(${v.args.join(', ')}) is already ${was}, not ${v.value}`);
-      }
-      return was === undefined;
-    });
-    this.current = this.current.apply(fresh.map(v => ({ kind: 'set' as const,
-      call: ModuleWriter.call(v.fact, ...v.args), value: ModuleWriter.number(v.value) })));
-    // One at a time, never spread as arguments: a region's distances run to thousands, past what a browser's worker
-    // takes as the arguments of one call (OR-9640: s0's first country, Maximum call stack size exceeded).
-    for (const v of fresh) { this.commitments.push({ ...v, by }); }
   }
   // The people the ledger knows of, as a list an author reads: each one who practises a craft, what they practise,
   // and the settlement they live in (practises, dwells), in the order they were committed.

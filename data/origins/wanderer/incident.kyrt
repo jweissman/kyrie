@@ -1,9 +1,12 @@
 # incident: what one come over the hills meets on the way in, in the wanderer's module (data/origins/wanderer/origin.kyr's {incident})
 // src/world/origins.ts chooses: the first of the town's troubles that has an arrival (arrivals.json), seen on the way
-// in; having seen it, they know what the trouble is ({!said}, the arrival's words as a Kyr string).
+// in; having seen it, they know what the trouble is ({!said}, the arrival's words as a Kyr string; {!whose}, each one
+// who stops them, by the name the words give).
 --- arrival
   Entity trouble: fact "What is the matter here". Initially Assert knows(party, trouble).
-  Observe incident at approach as feature when watch(clock) < 1 {!said}.
+{!whose}  Observe incident at approach as feature when watch(clock) < 1 {!said}.
+--- whose
+  Entity {id}: group "Who stops you".
 // Come over the hills to no trouble in particular, the first aim is whoever keeps the inn, where work is heard of; asked,
 // they tell of it, if the town has a notice: they send the company to it, and it knows what is on it. Never on the
 // threshold: walking in had seen the aim through (OR-310).

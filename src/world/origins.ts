@@ -281,7 +281,7 @@ export class Origins {
       // then: what a reason's own find opens after it, where a country says (ReferenceOrigins: OR-1505); else nothing.
       homename: s.name, region: region.name, then: '',
       // Where work is heard of, as one come over the hills knows it: at the inn, unless the country says (OR-1688).
-      hear: ' The place to hear of it is the inn.' };
+      hear: ' The inn is the place to ask.' };
   }
   private static way(region: Region): Way {
     return (tables.approach as Record<string, Way>)[region.terrain] ?? tables.approach.forest;
@@ -401,8 +401,13 @@ export class Origins {
       && p.bindings.town === s.id) })).find(x => x.p);
     if (!met) { return this.unhired(region, s, { values, start, imports: { approach } }); }
     const said = JSON.stringify(this.fill(met.a.text, { home: s.name }));
-    return { values: { ...values, incident: this.incident('arrival', { said }) },
-      start, imports: { approach, trouble: [this.fact(met.a.fact, met.p!), 'fact'] } };
+    // Whoever stops them, by name (the fever's {mother}: heard of as "the child's mother" before any child was spoken
+    // of, and met on the green as a stranger with a name: OR-11198).
+    const who = Object.entries(met.a.who ?? {});
+    const whose = who.map(([id]) => this.incident('whose', { id })).join('');
+    return { values: { ...values, incident: this.incident('arrival', { said, whose }) },
+      start, imports: { approach, trouble: [this.fact(met.a.fact, met.p!), 'fact'],
+        ...Object.fromEntries(who.map(([id, own]) => [id, [`${met.p!.instance}.${own}`, 'group'] as [string, string]])) } };
   }
   // Come over the hills to no trouble in particular, the first aim is the inn, where work is heard of (the owner, 7
   // November: every origin leads plainly into its first goal); a town with no inn leaves the road to the player. And

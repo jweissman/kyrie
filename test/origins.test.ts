@@ -91,11 +91,11 @@ describe('an origin', () => {
   }, 60000);
   it('over the hills, arrives as the town\'s own trouble is happening, and so knows of it', async () => {
     const s = await Opening.start('wanderer', 'wren', Opening.fever), first = PlayerView.observe(s.campaign).observations.map(o => o.text);
-    expect(first.some(t => /has anyone on the road herbs\? The child has had a fever/.test(t))).toBe(true);
+    expect(first.some(t => /.Have you any herbs\?. she says\. .My child has had a fever/.test(t))).toBe(true);
     expect(s.campaign.world.test(ModuleWriter.call('knows', 'party', 'fever__sick'))).toBe(true);
     // It is the arrival, and is not there once the company is about its business.
     await Opening.take(s, /^Wait a while$/);
-    expect(PlayerView.observe(s.campaign).observations.some(o => /anyone on the road herbs/.test(o.text))).toBe(false);
+    expect(PlayerView.observe(s.campaign).observations.some(o => /Have you any herbs/.test(o.text))).toBe(false);
   }, 60000);
   // The herb-wife's feverwort is feverwort, not "healing herbs" (NAR-15), and the sick child's mother takes it.
   it('brings the feverwort as itself, and it breaks the fever', async () => {
@@ -145,7 +145,7 @@ describe('an origin', () => {
     expect(family).not.toBe('');
     expect(screen.party.map(m => m.name)).toEqual([`Wenna ${family}`]);
     expect(screen.place.name).toMatch(/^the causeway into /);
-    expect(Narrator.leaf(s.campaign, screen).situation.join(' ')).toContain('Your father went out on the road with the cart');
+    expect(Narrator.leaf(s.campaign, screen).situation.join(' ')).toContain('Your father went out on the road with his cart');
   }, 60000);
   it('makes the drover\'s family the protagonist\'s own', async () => {
     const s = await Opening.start('kin');

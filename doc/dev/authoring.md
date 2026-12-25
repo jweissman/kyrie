@@ -543,6 +543,9 @@ What holds it, in `test/small/`:
   slots and doubled words.
 - `clause-load` and `empty-words` ratchet the first hour's prose (origins, the town, generated places, voice tables):
   it may grow lighter, never heavier.
+- `heard-lint` counts the tellings a listener cannot follow, a person spoken of before anybody has said them (DR-407),
+  and holds every opening at none; `bun scripts/heard-lint.ts --life 30 --world s0 --as human/warrior/Oswin` plays a
+  life and lists its own, with everybody first said by a bare name.
 - `corpus-words` holds the whole corpus's words under the budget (the top of this guide).
 - `colour-grammar` keeps words out of hues.
 - `bin/kyrie scene lint` gives prose advice at the line (`script speech cluster`, `script turn`), and

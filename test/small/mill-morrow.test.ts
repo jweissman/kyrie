@@ -29,7 +29,7 @@ describe('Morrow at the grate', () => {
   it('gives his word, which lets the ladder down, binds Kell, and pays nothing', async () => {
     const t = await MillAlone.lit(), before = paid(t);
     await t.play('Say you paid', 'Take his word');
-    expect(t.journey.latest).not.toMatch(/Not on your own/);
+    expect(t.journey.latest).not.toMatch(/on your own/);
     expect([state(t, 'pitgrate', 'raised'), t.journey.holds('admits', captain, 'party')]).toEqual([true, true]);
     await t.play('To the wheel cellar');
     expect(t.journey.holds('warned', 'oubliette__kell', 'party')).toBe(false);

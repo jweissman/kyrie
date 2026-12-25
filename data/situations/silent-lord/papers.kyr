@@ -49,7 +49,7 @@ Module silent_lord "The silent lord" {
     Change read "Unbuckle the ledger and read it" from shut to read.
   }
   Observe ledger_learned at strongroom of ledger as reading when state(ledger, read) "The steward has been spending the levy to pay the men whose lord the levy is for, and has put every penny in a column." teaches ledger_sold.
-  Observe ledger_hand at strongroom of ledger as reading when state(ledger, read) "He has written it all in the same square, careful hand as the granary board." teaches quirk_tally.
+  Observe ledger_hand at strongroom of ledger as reading when state(ledger, read) "The steward wrote it all in the square, careful hand of the granary board." teaches quirk_tally.
 
   Thing receipt "a factor's receipt spiked on the undercroft desk" at undercroft {
     State spiked "A narrow desk stands against the far wall of the undercroft, with a spike on it, and on the spike a slip of paper.".
@@ -62,8 +62,8 @@ Module silent_lord "The silent lord" {
     State read "Thirty-one names, and against each, a row of marks: paid, paid, paid, and then nothing since midsummer. The marshal has kept the tally in fives and strokes. At the foot, in the same hand: EIGHTY, and under it, struck through twice, NOT ASKED.".
     Change read "Read the pay-roll" from shut to read.
   }
-  Observe roll_learned at armoury of pay_roll as reading when state(pay_roll, read) "He has asked for nothing, and written down to the penny what that has cost." teaches arrears.
-  Observe roll_hand at armoury of pay_roll as reading when state(pay_roll, read) "His tens are drawn in fives and strokes." teaches quirk_roll.
+  Observe roll_learned at armoury of pay_roll as reading when state(pay_roll, read) "The marshal has asked for nothing, and written down to the penny what that cost." teaches arrears.
+  Observe roll_hand at armoury of pay_roll as reading when state(pay_roll, read) "The marshal's tens are in fives and strokes." teaches quirk_roll.
 
   Thing index "the press index" at chancery {
     State shut "A narrow book lies open at the end of the long table, a list of what the press holds, in a quick hand.".

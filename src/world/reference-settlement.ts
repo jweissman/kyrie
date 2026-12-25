@@ -225,7 +225,7 @@ export class ReferenceSettlement {
   static house(s: Settlement): string { return `${s.innkeeper}'s house`; }
   private static oldest(region: Region, s: Settlement): string {
     const family = Communities.plan(region, s).residents[0]?.family;
-    return family ? `The oldest house in ${s.name} is the ${family}s'.` : '';
+    return family ? `The ${family}s are the oldest family in ${s.name}.` : '';
   }
   private static sells(wares: [string, number, number][]): PersonPart[] {
     return wares.map(([what, fee, n]) => ['Sells', what, Herbals.fee(what, fee), n]);

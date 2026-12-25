@@ -448,15 +448,31 @@ Feature: Narration
     In: the serial on the set
     Test: is put on by the act that watches it in Tethys, and by no other
 
-  @OR-11197 @P1 @requirement
+  Scenario: Nobody is spoken of before it has been said who they are
+    Spec: test/small/heard-lint.test.ts
+    In: what the ear cannot follow
+    Test: is in no opening, whichever way a life begins
+
+  @OR-11197
   Scenario: An episode of the TV is one story, and can be followed by listening
+    Spec: test/small/tv-heard.test.ts
+    In: a Kyrie TV line as it is heard
+    Test: keeps one story's acts and tellings, the way in, the way of its aim and the places it passes
     Wanted: An episode opens on its trouble and ends when that is settled. What the player asks and does is said, so that
       an answer has its question ("The lock clicks open" had come from nowhere); a scene that belongs to another story is
       left out; a telling longer than two sentences is heard two at a time. Nothing is made up. Acceptance: somebody who
       only hears the episode can say afterwards who was in it, what was wrong and what was done | the owner, 24 December
       (asks/2026-12-24-tv-shows-the-prose.md): "the big thing is just incoherence"
-    Status: open (24 Dec)
-    When: M22-beta, Game
+    Status: closed (24 Dec, heard-1224): `bun scripts/teleplay.ts --story fever 60 --world kite --as human/warrior/Oswin
+      --out <dir/name>` plays one story of a life from its trouble to its end, and keeps of it what the engine's own ids
+      say is that story's (TvStory); what the player does is said before what comes of it (TvEpisode.did). The first
+      episode is recorded again. A listener who had heard nothing else of the game said who was in it, what was wrong,
+      what was done and how it ended; what puzzled them was mended in the fever's own lines
+
+  Scenario: A telling of the TV is heard two sentences at a time, the same on both clients
+    Spec: test/small/serial-stage.test.ts
+    In: the serial on the set
+    Test: is heard two sentences at a time, whoever speaks standing for all of them, and no speech left open
 
   @OR-8138 @P2 @requirement
   Scenario: A day's reckoning told at rest

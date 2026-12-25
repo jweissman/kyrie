@@ -25,7 +25,7 @@ describe('the runner holds what is said to someone under their talk', () => {
     // Talked to, he is told, not the taproom again, and what can be said to him leads, talk before trade ("Talk to
     // the factor" had told the green whole: cold play 4, CL-49).
     const his = said(await r.ask(JSON.stringify({ act: talk!.id })));
-    expect(his.scene.lines.join(' ')).toMatch(/Nobody goes in the old quarry now,’ says Kynes/);
+    expect(his.scene.lines.join(' ')).toMatch(/The old quarry is full of spiders,’ says Kynes/);
     // (Kynes's word that a lone warrior should take someone, and who, names the taproom: OR-412. Not the room retold.)
     expect(his.scene.lines.join(' ').replace(/Kynes looks you over\..*?take someone with you\.’/, ''))
       .not.toContain('the taproom of the Stone Horn');

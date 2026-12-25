@@ -29,6 +29,8 @@ export interface Choice {
   // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
   // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
   alone?: string; apart?: string;
+  // In a fight, whom it is aimed at: how likely it lands and what it then costs them, in words (FightStakes.ahead).
+  odds?: string; harm?: string;
   // In a fight, what it does to a heavy blow gathered against the company, said on its row (FightStakes).
   // stakeBrief: in few words, for a row with no room for the whole.
   stake?: string; stakeBrief?: string;
@@ -448,15 +450,16 @@ export class ChoiceList {
     // With only one possible target there is nothing to choose: the choice names it and acts at once, in words (an
     // arrow had stood between the two: OR-8547).
     if (a.targets.length === 1) {
-      const t = a.targets[0]!, joined = [this.odds(t.odds), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
-      return { ...base, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
+      const t = a.targets[0]!, ahead = FightStakes.ahead(t);
+      const joined = [...FightStakes.noted(ahead), base.note, t.against, FightStakes.breaks(t)].filter(Boolean).join(' · ');
+      return { ...base, ...ahead, label: `${a.name}: ${RowPerson.aimed(c, t.id) ?? t.name}`, command: `${a.id}>${t.id}`, targets: [t.id], ...joined ? { note: joined } : {} };
     }
     return { ...base, children: a.targets.map(t => {
       const f = fighters.find(x => x.id === t.id);
-      const hp = f && `${f.hp}/${f.maxHp}`;
-      const note = [this.odds(t.odds), FightStakes.breaks(t), hp, ...new Set(f?.statuses ?? []), t.against]
+      const hp = f && `${f.hp}/${f.maxHp}`, ahead = FightStakes.ahead(t);
+      const note = [...FightStakes.noted(ahead), FightStakes.breaks(t), hp, ...new Set(f?.statuses ?? []), t.against]
         .filter(Boolean).join(' · ');
-      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {},
+      return { id: `ability:${a.id}/${t.id}`, label: this.aimed(c, t), tone, command: `${a.id}>${t.id}`, targets: [t.id], ...note ? { note } : {}, ...ahead,
         ...t.breaks ? { stake: FightStakes.breaks(t) } : {} };
     }) };
   }

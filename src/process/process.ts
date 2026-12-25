@@ -24,7 +24,7 @@ export class Process implements ProcessView {
     const { world, module, installations, playerActor, history } = from;
     this.at = { world, module, installations, playerActor, history };
     this.told = history?.length ?? 0;
-    this.waitsOn = new ProcessWaiting(this.at, of);
+    this.waitsOn = new ProcessWaiting(this.at, of, record ? 'up' : 'down');
   }
   get id(): string { return this.record?.id ?? this.of.id; }
   private get own(): SemanticRecord | undefined {

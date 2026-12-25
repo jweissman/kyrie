@@ -21,7 +21,7 @@ describe('the brothers\' letter', () => {
       expect(SettlementWriter.called(region, s)).toBe(role);
       const ir = files['x/origin/origin.kyr.ir.json'];
       const source = ModuleSource.whole(files['x/origin/origin.kyr']!, ir ? JSON.parse(ir) : undefined);
-      expect(source).toContain(`to the ${role} at `);
+      expect(source).toContain(`their letter to the ${role}. `);
       expect(source).toContain(`the way to the ${role}, `);
       expect(Origins.choices([order], region, [], CanonVocabulary.context())[0]!.choice)
         .toContain(`a letter for the ${role}.`);

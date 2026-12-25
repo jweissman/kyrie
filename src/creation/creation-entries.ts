@@ -58,9 +58,10 @@ export class CreationEntries {
   // qualities, its gifts by birth, each by name and what it does, the callings open to it and the ways shut to it; then
   // the reference's facts of the people, its build, ages, country and tongue, beside its words (the table of its names
   // left to the name).
-  // callings: the catalog's, which name the callings open to it and the ways shut to it.
+  // callings: the catalog's, which name the callings open to it and the ways shut to it. Kept for those it was made
+  // with: a world offering fewer had left its shorter list to the next catalog asked.
   static people(a: Catalog['ancestries'][number], callings: Calling[] = []): CreationEntry | undefined {
-    return CreationEntries.once(`ancestry:${a.id}`, () => {
+    return CreationEntries.once(`ancestry:${a.id}:${a.callings.join()}:${callings.map(c => c.id).join()}`, () => {
       const found = a.entry, traits = CharacterFacts.given.ancestries()[a.id]?.traits ?? [];
       if (!found) { return undefined; }
       const ways = callings.flatMap(c => c.specializations);

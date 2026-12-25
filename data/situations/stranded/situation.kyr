@@ -32,11 +32,11 @@ Module stranded "A beast in the race" {
   Place race "the mill-race" is room within town at 3, 1 outdoors.
   Entity bellow: fact "Something big is thrashing in the race down at the mill, and the wheel there has stopped.".
   Passage race_way "the lane down to the mill" is path between green and race taking 10 minutes hidden until bellow.
-  Observe bellow_heard at green as sign by sound when state(beast, wedged) "Down the lane, past the last houses, something big thrashes in the water, and the mill-wheel that should be turning is quiet." teaches bellow.
+  Observe bellow_heard at green as sign by sound when state(beast, wedged) "Down the lane, past the last houses, something big is thrashing in the water by the mill, and the mill-wheel has stopped." teaches bellow.
   // And told where the town's talk is heard, at the house's board (OR-8904): a company that only crossed the green on
   // its way to the deep had heard this among the town's other noises and never come round to it. Heard there, and
   // asked of the house, it is begun from the house as from the green; never led to.
-  Observe bellow_told near house of house as sign by sound when state(beast, wedged) "At the board they are saying that something big has come down the water into the mill-race, and the wheel has stopped." teaches bellow.
+  Observe bellow_told near house of house as sign by sound when state(beast, wedged) "People here are saying that something big has washed down the river into the mill-race, and stopped the wheel." teaches bellow.
   Topic house_ask with house "Ask {house} about the beast in the race" when knows(actor, bellow) and state(beast, wedged) and not knows(actor, fed_known) once {
     Says "'{beast}, wedged under the wheel,' says {house}. 'The miller's boy carries it {fodder}. It wants feeding before it can swim, and the reeve will have it if nobody helps it.'".
     On discuss { Assert knows(actor, fed_known). }

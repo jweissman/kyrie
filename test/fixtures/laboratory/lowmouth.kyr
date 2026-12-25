@@ -303,7 +303,7 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
   Entity low_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Item low_u_raiser_book "a book of the dead" is raiser_book at low_u_ossuary hidden until low_u_book_left.
-  Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "His book lies on the bones." teaches low_u_book_left { }
+  Rule low_u_book_dropped when (low_u_done(low_u_raiser) or not able(low_u_raiser)) and at(party, low_u_ossuary) and not knows(party, low_u_book_left) says "The man with the black candle has left his book on the bones." teaches low_u_book_left { }
   Entity low_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
   Topic low_u_burial_book_asked with low_priest "Ask {low_priest} who keeps copies of the book of the dead" when holding(actor, raiser_book) and not knows(actor, low_u_burial_chapter) once {
     Says "{low_priest} points to a lamp stamped beneath the names. 'A story says the Ninth Lamp copied these books. I have never seen its chapter.'".
@@ -377,7 +377,7 @@ Module lab "The undercroft at Lowmouth" {
   Entity low_u_spiders_eggs: fact "The spiders' mother has hung her eggs at the back of the old workings. Unless they are burned, the spiders will come again.".
   Kind hobb_knife "a bone-handled knife" like dagger worth 2 weighing 1 described "A working man's knife with a bone handle, H burned into it.".
   Topic low_u_spiders_job_ask with low_innkeeper "Ask {low_innkeeper} about the old quarry" when (toldMatter(low_innkeeper, actor) or knows(actor, low_u_notice) or been(actor, low_u_pit)) and not low_u_given(low_u_spiders_job) and not low_u_done(low_u_spiders_job) once {
-    Says "'Nobody goes in the old quarry now,' says {low_innkeeper}. A small key and a phial go down on the counter. 'Twelve coin to whoever burns out the webs: drink the phial when one has you.'".
+    Says "'The old quarry is full of spiders,' says {low_innkeeper}. A small key and a phial go down on the counter. 'I'll pay twelve coin to have them burned out, and the phial is for bites.'".
     On discuss { Assert knows(actor, low_u_spiders_job). Assert low_u_given(low_u_spiders_job). Give quarry_key to actor. Give antidote to actor. Assert keyholder(actor, low_u_adit_lock). }
   }
   Topic low_u_hobb_told with low_u_hobb "Ask Dannel Hobb what he saw in the old quarry" when knows(actor, low_u_spiders_job) and not knows(actor, low_u_spiders_eggs) once {

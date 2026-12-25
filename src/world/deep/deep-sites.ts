@@ -189,8 +189,8 @@ export class DeepSites {
     for (const c of content.filter(x => x.dwellers && !x.dwellers.elite && !x.room.threat
       && ['savage', 'territorial'].includes(x.dwellers.group.temperament))) {
       const id = c.dwellers!.id, level = layout.levels[c.room.level]!.id;
-      lines.push(...this.kyr('wanders', { id, level, says: this.q(`Coming along`
-        + ` ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));
+      lines.push(...this.kyr('wanders', { id, level, says: this.q(`Something is coming`
+        + ` along ${purpose.walks?.[0] ?? 'the passage'} toward you: ${c.dwellers!.group.label}.`) }));
     }
     return lines;
   }

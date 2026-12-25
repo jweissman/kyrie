@@ -79,7 +79,8 @@ describe('the first cold play\'s continuity', () => {
     j.assert('knows', 'party', 'howe__ridge_told');
     await j.play('>region__s4_taproom');
     // The mound is told apart by its side of the country and its land, not by a town (OR-812).
-    expect(j.latest).toMatch(/Dreg has a name for the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of: Black Mound/);
+    expect(j.latest).toMatch(/.Black Mound,. says Dreg\./);
+    expect(j.latest).toMatch(/That is the name of the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of/);
     const named = `${await BoundSite.of('iscoed', 'bound-howe', 'howe')}_named`;
     const howe = PlayerView.observe(j.campaign).knowledge.find(k => k.id === named);
     expect([howe?.source, howe?.from?.split(',')[0]]).toEqual(['heard', 'Dreg']);

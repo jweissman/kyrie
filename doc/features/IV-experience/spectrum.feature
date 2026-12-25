@@ -806,3 +806,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-statbox.pin.test.ts
     In: Interface › The Spectrum's statbox says every name whole
     Test: says each quality short at a desk whose box is too narrow for the names whole
+
+  Scenario: says what stands before anyone's hit points, a foe's guard by name too
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: says what stands before anyone's hit points, a foe's guard by name too

@@ -179,7 +179,7 @@ export class World<D extends WorldDefinition = Module> {
     if (changed !== undefined) { return changed; }
     if (call.name === 'dice' && call.args[0] !== 'clock') { return this.die(call.args[0]!); }
     if (call.name === 'fortune') { return this.fortune(call.args); }
-    return this.measure(call)?.value ?? 0;
+    return this.measure(call)?.value ?? this.module.reckoned?.(call) ?? 0;
   }
   // Each thing's own die for the watch, 1 to 100 (dice(?room)): drawn from the watch's die and the thing's name, so
   // that two rooms, or two people, left to chance in the same watch do not come out alike, and the same watch comes

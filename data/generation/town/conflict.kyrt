@@ -67,7 +67,7 @@
   Observe {t}_seal_proof_c at {t}_manor_muniments when state({t}_manor_deed, read) and knows(party, {t}_rec_c) "A wheel, and no wing. The grant's has both." teaches {t}_forged.
   Entity {t}_forged: fact "The Empire's seal on the grant of the road is a wheel with a wing; the seal on the bailiff's receipts is a wheel only: it is forged.".
   // The clock: what she does when no one stops her.
-  Observe {t}_dues_up at {t}_green when watch(clock) >= 48 and watch(clock) < 120 and not {t}_rooke_end(party) "The bailiff's men have been through again. Five crowns a hearth now.".
+  Observe {t}_dues_up at {t}_green when watch(clock) >= 48 and watch(clock) < 120 and not {t}_rooke_end(party) "The bailiff's men have been round again. Every house must pay five crowns now.".
   Observe {t}_dues_burn at {t}_green when watch(clock) >= 120 and not {t}_rooke_end(party) "The wardens have stopped paying. A hayrick at {bname} has burned in the night, and the bailiff has put up a new notice: SIX CROWNS, AND A FINE FOR THE FIRE.".
   Observe {t}_dues_b at {b}_green when watch(clock) >= 120 and not {t}_rooke_end(party) "A hayrick stands blackened at the edge of the town, and a woman is sweeping the ash from a doorstep into the road without looking up.".
   Relation {t}_rooke_warned(group). Relation {t}_rooke_backed(group).

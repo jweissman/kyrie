@@ -32,7 +32,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch, and sure where it beats it well.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "Black bristles hang in the alder bark at waist height. The boar is big.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Bracken lies pressed flat under the far alders, a bed the boar keeps by day.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between two of them, steps of dressed stone go down into the dark. Cold air comes up them." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} Between two of the stones, cut steps go down into the dark. Cold air comes up the steps." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "On one fallen stone beside the steps, {old} cut a mark: a door, drawn shut." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "On a fallen stone beside the steps, {old} cut a door drawn shut.".
   // The door-stone, the woods' one marvel (OR-1506: the Atlas's violet met above ground, where the first hour had met
@@ -141,7 +141,7 @@
     On discuss { Assert {t}_wood_met(actor). }
   }
   Topic {t}_wood_why_herbs with {dealer} "Say you have come for herbs" answering {t}_wood_why when not been(actor, {w}) {
-    Says "'{herb}, then,' says {{dealer}}. 'Bring me a bunch for a draught. {grows}'".
+    Says "'{herb}, then,' says {{dealer}}. 'Bring me a bunch, and I'll make you a healing draught. {grows}'".
     On discuss { Assert knows(actor, {t}_wood_wort). Assert {t}_wood_steeps(actor). }
   }
   // The herbs' loop (OR-11051, DR-381): a bunch brought to the one who knows herbs is a draught to go down with, for
@@ -154,7 +154,7 @@
   Initially Assert {t}_wood_up({t}_wood).
   // Said by them, not asked of them: a question among a dozen others had been put by no life of a week.
   Rule {t}_wood_morning when been(party, {w}) and untilLight(clock) == 1 and not {t}_wood_due(party) { Assert {t}_wood_due(party). }
-  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and {t}_wood_due(party) and not {t}_wood_steeps(party) "'{herb} closes cuts,' says {{dealer}}. '{grows} Bring me a bunch for a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
+  Event {t}_wood_draught near {dealer} when addressed({dealer}, party) and {t}_wood_due(party) and not {t}_wood_steeps(party) "'{herb} closes cuts,' says {{dealer}}. '{grows} Bring me a bunch, and I'll make you a draught.'" teaches {t}_wood_wort then { Assert {t}_wood_steeps(party). Assert {t}_wood_met(party). }
   Rule {t}_wood_growing when not {t}_wood_up({t}_wood) and untilLight(clock) == 1 and {t}_wood_regrow({t}_wood) > 0 { Decrease {t}_wood_regrow({t}_wood) by 1. }
   Rule {t}_wood_grown when not {t}_wood_up({t}_wood) and {t}_wood_regrow({t}_wood) == 0 and season(clock) != 4 { Assert {t}_wood_up({t}_wood). Assert {t}_wood_grownback({t}_wood). }
   Rule {t}_wood_inhand when {t}_wood_fresh(?c) and holding(?c, herbs) and not {t}_wood_had(?c) { Assert {t}_wood_had(?c). }
@@ -224,7 +224,7 @@
   }
 // What the woods' dealer says of them, as the `dealer` says it.
 --- folk
->> warned: Woundwort sells here, and a boar has the holly.
+>> warned: I buy woundwort. Keep out of the holly: there's a boar.
 >> whither: up to the old woods
 >> eyed: boots
 >> stranger: You're not from here.
@@ -241,7 +241,7 @@
 >> look: See the grey under the leaf?
 >> cures: a wound that won't close
 >> ground: the woods
->> lesson: out past the field wall for an hour: a deer's slot beside a boar's, where a fox lay up, a stem broken a day ago
+>> lesson: out past the field wall for an hour: a deer's track beside a boar's, where a fox slept, a stem broken a day ago
 >> left: the burners left the woods
 >> lamp: My father's lamp is under the bench in the burners' hut. There's a door cut on the stone, he said.
 // The way up to the stones, drawn for each world (FirstDeep.approach, OR-7353: every seed had gone up the same old
@@ -319,7 +319,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "The way down {top} comes out inside, by a crawl of its own." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -436,7 +436,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A gull's wing floats at the pool's edge. The weed under it is torn.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far ledge the pool goes back into the rock, darker than the rest.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, with cut steps falling away into the black. Cold air comes up them, and the sound of the sea." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the sound of the sea." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Salt-worn on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the headland, {old} cut a closed eye in the stone.".
   // The door-stone, the headland's one marvel: it hums under the ear like a struck bell.
@@ -511,7 +511,7 @@
     buyer bound to {dealer}.
   }
 --- coastfolk
->> warned: Bring back scurvy-grass: there's a price for it here. Stay off the ledges by the pool: a conger took a man's arm there last spring.
+>> warned: I buy scurvy-grass. Stay off the ledges by the pool: a conger took a man's arm there last spring.
 >> whither: out to the headland
 >> eyed: hands
 >> stranger: You're no fisher.
@@ -593,7 +593,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "Inside, {top} comes out by its own crawl." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -693,7 +693,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A duck's wing floats among the lily-pads. The pads round it are torn.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Under the far bank the reeds are flattened into a hollow, where a long fish lies up out of the sun.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, with cut steps falling away into the black. Cold air comes up them, and the smell of standing water." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the smell of standing water." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the moss on the stone by the slot is a mark {old} cut there: an eye, closed." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the island in the fen, {old} cut a closed eye in the stone.".
   // The door-stone, the fen's one marvel: it hums under the ear like a struck bell.
@@ -768,7 +768,7 @@
     buyer bound to {dealer}.
   }
 --- marshfolk
->> warned: Bring back bog-myrtle: there's a price for it here. Mind the reed-runs to the mere: a pike took a dog there last summer.
+>> warned: I buy bog-myrtle. Mind the reed-runs to the mere: a pike took a dog there last summer.
 >> whither: out to the fen
 >> eyed: boots
 >> stranger: You're no reed-cutter.
@@ -851,7 +851,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "Inside, {top} comes out by its own crawl." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -952,7 +952,7 @@
   // Told only to a keen eye (OR-4912): noticed against a difficulty by the company's watch.
   Observe {t}_wood_wallow_bristles at {t}_wood_wallow as sign against dc_fair when true "A ewe's fleece lies at the cave mouth, torn into strips.".
   Observe {t}_wood_wallow_bed at {t}_wood_wallow as sign against dc_hard when true "Deep in the cave the floor is scraped into a hollow, lined with bracken, where a great beast lies up.".
-  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, with cut steps falling away into the black. Cold air comes up them, and the smell of wet rock." teaches {t}_wood_door.
+  Observe {t}_wood_stones_scene at {t}_wood_stones as fixture when true "{mound} A slot opens between the two biggest, cut steps falling away into the black. Cold air comes up the steps, and the smell of wet rock." teaches {t}_wood_door.
   Observe {t}_wood_stones_marks at {t}_wood_stones as sign noticed by lore when not knows(party, {t}_wood_mark) "Under the lichen on the stone by the slot is a mark {old} cut there: a spiral, winding in." teaches {t}_wood_mark.
   Entity {t}_wood_mark: fact "Beside the slot on the shoulder of the fell, {old} cut a spiral winding in.".
   // The door-stone, the fell's one marvel: it hums under the ear like a struck bell.
@@ -1027,7 +1027,7 @@
     buyer bound to {dealer}.
   }
 --- mountainfolk
->> warned: Bring back wild thyme: there's a price for it here. Mind the trod under the crag: a bear took a ewe there last summer.
+>> warned: I buy wild thyme. Mind the trod under the crag: a bear took a ewe there last summer.
 >> whither: up the fell
 >> eyed: boots
 >> stranger: You're no shepherd.
@@ -1110,7 +1110,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "Inside, {top} comes out by its own crawl." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).

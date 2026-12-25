@@ -67,6 +67,11 @@ export class CommunityWriter {
     }
     return lines;
   }
+  // Seen before they are spoken to, someone is said by their work beside their name ("Hild the carter is backing a
+  // cart"): a name alone was nobody the ear had met (OR-11198). A line that says it itself is left as it is.
+  private static met(text: string, r: Resident, place: string): string {
+    return this.said(text, /\{name\} the /i.test(text) ? r : { ...r, name: `${r.name} the ${r.work.name}` }, place);
+  }
   private static said(text: string, r: { name: string; pronoun: string }, place: string): string {
     return VoiceWords.render(text.replace(/\{Name\}/g, r.name).replace(/\{place\}/g, place), { pronoun: r.pronoun });
   }
@@ -117,8 +122,8 @@ export class CommunityWriter {
       profession: Overlays.has(r.work.background, 'profession') ? 'yes' : '',
       calling: this.calling(r.work.background), likeness: this.likeness(region, r),
       sells: (r.work.sells ?? []).map(([kind, price, count]) => ` Sells ${kind} for ${price} coin from ${count}.`).join(''),
-      pronoun: r.pronoun, manner: r.manner, seen: this.said(r.seen, r, s.name),
-      tavern: tavern ? this.said(r.tavern, r, s.name) : '',
+      pronoun: r.pronoun, manner: r.manner, seen: this.met(r.seen, r, s.name),
+      tavern: tavern ? this.met(r.tavern, r, s.name) : '',
       about: place && !place.common ? place.name : `${their} work`, talk: this.said(r.talk, r, s.name) };
     return [...this.placedWhere('resident', at), ...this.knowing(region, c, r), ...this.telling(region, c, r),
       ...this.recognising(r), ...this.placedWhere('round', at)];

@@ -24,13 +24,13 @@ Module toll "A toll on the crossing" {
 
   // ── The crossing, and the chain across it ───────────────────────────────────────────────────────────────────────
   Place crossing "the crossing" is room within town at 3, 2 outdoors.
-  Entity shouting: fact "Down at the crossing carters are shouting at somebody over a chain.".
+  Entity shouting: fact "There is a chain across the crossing now, and the carters are shouting about it.".
   Passage crossing_way "the road down to the crossing" is path between green and crossing taking 10 minutes hidden until shouting.
   Observe shouting_heard at green as sign by sound when state(chain, up) "Down the road, where it crosses out of the town, carters are shouting, and a chain clanks." teaches shouting.
   // And told where the town's talk is heard, at the board of the trader the carriers bring to (OR-8904): a company that only crossed the green on
   // its way to the deep had heard this among the town's other noises and never come round to it. Heard there, and
   // asked of the house, it is begun from the house as from the green; never led to.
-  Observe shouting_told near trader of trader as sign by sound when state(chain, up) "At the board a carter is cursing a chain across {ford}." teaches shouting.
+  Observe shouting_told near trader of trader as sign by sound when state(chain, up) "A carter is complaining that there is a chain across {ford} now, and a toll." teaches shouting.
   Topic trader_chain with trader "Ask {trader} about the chain at the crossing" when knows(actor, shouting) and state(chain, up) and not knows(actor, toll_known) once {
     Says "'{tollman} has had the lord's lease of {ford} since the spring,' says {trader}. 'He takes his toll of every cart. My carriers bring {freight}, and they have begun to turn back.'".
     On discuss { Assert knows(actor, toll_known). }

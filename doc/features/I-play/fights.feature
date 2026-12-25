@@ -1082,24 +1082,43 @@ Feature: Fights that cost
     In: Defend
     Test: stands on its holder's row until their next turn, and each blow it takes names it
 
-  @OR-11149 @P1 @requirement
-  Scenario: A barrier is seen on the card as its own bar
-    Wanted: "a very visible shield that absorbs damage": a fighter's barrier drawn as its own bar beside their hit
-      points, and their temporary hit points as another, from CombatantRow.barrier and .temporary | the owner, 24
-      December (asks/2026-12-24-cards-realtime-combat.md, DR-402); split from OR-11181
-    Status: open (24 Dec): the engine gives both numbers
+  @OR-11149 @P1
+  Scenario: A barrier is seen on the card as its own bar, and as a shield with what it will still take
+    Spec: test/small/pools-seen.test.ts
+    In: what stands before anyone's hit points, seen
+    Test: is drawn a shield with what it will still take and a bar of its own, temporary hit points another, and neither where there is none
+    Status: closed (25 Dec: on the page; the owner, 24 December, "a very visible shield that absorbs damage", DR-402)
+
+  Scenario: A guard is seen as the round is played, though it is down again before its holder chooses
+    Spec: test/small/pools-seen.test.ts
+    In: what stands before anyone's hit points, seen
+    Test: is seen as the round is played, though a guard is down again by the time its holder chooses
+
+  Scenario: The Spectrum's fight says what stands before anyone's hit points
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: says what stands before anyone's hit points, a foe's guard by name too
+
+  @OR-11145 @P2 @requirement
+  Scenario: What a foe's blow will do is said wherever what is coming is said in words
+    Wanted: the lines of what is coming (FoeIntents.lines), which the Spectrum, the terminal and the runner say, carry
+      the harm the page's card does (CombatantRow.harm, one projection, DR-005); and the terminal's own fight, which reads
+      the battle itself, says a guard and an act's likely harm | split from OR-11149 and OR-11182
+    Status: open (25 Dec)
     When: M22-beta, Game
 
-  @OR-11182 @P1 @requirement
-  Scenario: What a blow will do, and what a foe means to do, is said before the choice
-    Wanted: "You could get a projection of how much damage an attack is likely to cause". Acceptance: a row that strikes
-      says the harm it will likely do to the foe it is aimed at, as a range and against that foe's own protections; and
-      each foe's card shows the act it has declared, at whom, and when it falls | the owner, 24 December
-      (asks/2026-12-24-cards-realtime-combat.md, DR-402)
-    How: the engine has the range (HarmAhead: targets' harm, the scenario below) and the foe's half already
-      (BattleState.intents, Telegraph; CombatantRow.intent); what is left is the page's
-    Status: open (24 Dec): each target's row carries its harm; the page does not draw it yet
-    When: M22-beta, Game
+  @OR-11182 @P1
+  Scenario: What a blow will do is said before the choice, on its row and on the card it is aimed at
+    Spec: test/small/pools-seen.test.ts
+    In: what a blow will do, said before it is chosen
+    Test: is on each target's row and on its card in words: how likely, and what it then costs
+    Status: closed (25 Dec: the owner, 24 December, "a projection of how much damage an attack is likely to cause",
+      DR-402; before what stands before their hit points, which is drawn beside them, and without a telling blow's more)
+
+  Scenario: What a foe means to do is on its card, with what the blow will cost whom it is meant for
+    Spec: test/small/pools-seen.test.ts
+    In: what a blow will do, said before it is chosen
+    Test: is on a foe's card of the blow it means to strike, as that blow then does
 
   Scenario: What an act will cost the foe it is aimed at is on its row, and is what it then costs
     Spec: test/small/harm-ahead.test.ts

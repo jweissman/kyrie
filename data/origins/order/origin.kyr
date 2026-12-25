@@ -31,11 +31,11 @@ Module origin "The brothers' errand" {
   // Where the writing is, known from the letter: said where it grounds a question (OR-1680).
   Entity brothers_letter: source "the brothers' letter". Initially Assert reveals(brothers_letter, named).
   Initially Assert at(brothers_letter, shrine). Initially Assert learnedFrom(party, brothers_letter, named).
-  Observe letter at shrine as feature when expects(priest, party) "In your coat is a letter from the brothers of your order to the {priestly} at {homename}. It asks a bed for {protagonist}, who reads the old script, and the way to {work}.".
+  Observe letter at shrine as feature when expects(priest, party) "The brothers of your order have sent you to {homename}, to copy the old writing at {work}. You carry their letter to the {priestly}. It asks for a bed for you, and the way there.".
   // Come in off the road, the town named: the opening had told the letter and never where (its critique).
   Observe arrival at shrine as feature when watch(clock) < 1 "{homename} is smaller than the brothers said. You ask the way to the {priestly}, and go in.".
   Topic give_letter with priest "Give {priest} the brothers' letter" when expects(priest, actor) once {
-    Says "{priest} reads it twice by the door. 'The old Prior's hand: there is a bed in the back. {work} is out in {where}; go in daylight, and take the shrine's rope.'".
+    Says "'So the Prior sent you: there is a bed in the back,' says {priest}. 'What you want is in {where}. Go in daylight, and take the shrine's rope.'".
     On discuss { Retract expects(priest, actor). Assert delivered(actor). Assert knows(actor, found). Assert offers(priest, bed).
       Assert knows(actor, rope_handed). Give shrine_rope to actor. }
   }

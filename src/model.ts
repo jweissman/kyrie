@@ -1,5 +1,5 @@
 import type { Guarded } from './rules/defenses';
-import type { Kept } from './rules/pools';
+import type { Kept, Stands } from './rules/pools';
 import type { Companion, ConditionInstance } from './creature';
 export type { Creature } from './creature';
 
@@ -127,6 +127,8 @@ export type CombatEvent = (
   // company's record of what it saw through (SeenThrough) reads it, never the detail's words (AR-05).
   | { type: 'status' | 'remove' | 'revive' | 'gain' | 'learn' | 'summon' | 'dismiss' | 'travel' | 'expire';
     turn: number; actor: string; target: string; detail: string; amount?: number; seen?: string;
+    // laid: what a condition put before its holder's hit points as it was laid (Pools).
+    laid?: Stands;
     clock?: 'owner-turn' | 'world-time' | 'until-removed';
     // item: of a thing taken (a gain of one), the thing's entity, so that what tells it is known by it (OR-8131);
     // milestone: of experience for a milestone achieved, the milestone, so that its line is known to tell it;

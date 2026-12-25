@@ -137,7 +137,7 @@ export class ScenarioWord {
     // fallen walls they speak of is called Fengate": the prose census, 17 November).
     // Once, by the first of them there: two in one room had both said it (Dreg, then Gesk).
     for (const [i, carrier] of at.tellers.entries()) {
-      const said = `{${carrier}} has a name for the ${seen.replace(/^(an?|the) /i, '')} you heard of: ${site.name}.`;
+      const said = `'${site.name},' says {${carrier}}. 'That is the name of the ${seen.replace(/^(an?|the) /i, '')} you heard of.'`;
       const first = at.tellers.slice(0, i).map(t => ` and not together(${t}, party)`).join('');
       at.lines.push(...this.word('names', { fact, i: `${i}`, carrier, local, first, said: q(said) }));
     }

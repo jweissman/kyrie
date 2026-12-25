@@ -124,12 +124,18 @@ export class Travel {
   // the Reedbridge road, had read as if said there (GR-07, S3-0's warrior step 50).
   static way(done: Journeyed): NonNullable<CampaignEvent['way']> {
     return done.legs.flatMap((l, i) => i < done.legs.length - 1
-      ? (l.told ?? []).map(b => ({ text: b.at ? `At ${b.at}: ${b.text}` : b.text, ...b.kept
+      ? (l.told ?? []).map((b, n, all) => ({
+        text: b.at && b.at !== all[n - 1]?.at ? this.placed(b.at, b.text) : b.text, ...b.kept
         ? { kept: true as const } : {}, ...b.consequences ? { consequences: b.consequences } : {} }))
       : this.found(l).map(text => ({ text })));
   }
   // What a leg brought that its own telling does not tell (water gone round): for a telling of every leg's own.
   static found(leg: Journeyed['legs'][number]): string[] { return (leg.told ?? []).filter(b => !b.own).map(b => b.text); }
+  // Where, and what, as one sentence, and where once for all that was said there: "At the landing: Caelynn calls you
+  // over. At the landing: ‘…’" had been a log read aloud (OR-11198).
+  private static placed(at: string, text: string): string {
+    return `At ${at}, ${/^(?:An?|The|You|Your|It|There|In|On) /.test(text) ? text.charAt(0).toLowerCase() + text.slice(1) : text}`;
+  }
   // What a leg's own telling tells that it brought: what ran out on it, then the world's words said on it, then what
   // the engine tells of it (a ration eaten, hunger or weariness come on, a condition gone: ToldConsequences and its
   // lasting), never an update of the log's. A journey told by its last leg alone had eaten two rations of three

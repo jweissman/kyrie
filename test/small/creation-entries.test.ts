@@ -78,6 +78,17 @@ describe('the entry beside a choice', () => {
     expect(card(flow.steps(), 'calling', 'cleric').after).toContain('Its first prayers are its god\'s, chosen next.');
   });
 
+  // An entry is written once for each installation, and was kept by the people alone: whichever catalog asked first, a
+  // world's own with fewer callings, had its list shown by every other.
+  it('says a people\'s callings from the catalog asked, whichever was asked before it', () => {
+    const catalog = Creation.catalog(), callings = catalog.callings.filter(c => c.id === 'warrior');
+    const fewer = { ...catalog, callings, ancestries: catalog.ancestries.map(a => ({ ...a, callings: ['warrior'] })) };
+    const said = (c: typeof catalog) => card(new CreationFlow(setting, c).steps(), 'you', 'human').gives!
+      .find(([k]) => k === 'Callings')![1];
+    expect([said(fewer), said(catalog)]).toEqual(['Warrior', expect.stringContaining('Mage')]);
+    expect(said(fewer)).toBe('Warrior');
+  });
+
   // The purse at setting out (OR-257, the first blind cold play's P56) had 13 coin, where creation had said the bard's
   // "Gold 25" and the inquisitor's "70 gold": the calling's gold is given to no one, and a trade's is paid as coin.
   it('says only the coin a life is given, as the purse counts it', () => {

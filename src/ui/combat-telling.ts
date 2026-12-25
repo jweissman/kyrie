@@ -9,6 +9,8 @@ import type { BattleState, CombatEvent, Fighter } from '../model';
 import { ItemCatalog } from '../item-catalog';
 import { ItemNames, SecondPerson } from 'kyr-lang';
 import { ToldApart } from './told-apart';
+import { PoolsSeen } from './pools-seen';
+import type { Stands } from '../rules/pools';
 
 // One exchange: what was told, the dice behind it, the round it fell in, and who acted (if anyone did); told as one
 // line of its actor's (the owner, 26 November, the combat experiment's legibility: "one line per actor, cause then
@@ -24,9 +26,10 @@ import { ToldApart } from './told-apart';
 // what the flow says of it (told) and the update's own sentences (logged), as they were made (OR-6306, OR-5203).
 // blows: the record of each blow, harm and mending in it (BlowRecords, OR-10210), which its sentences of them, its
 // struck and every sum of the fight are rendered from, never composed apart.
+// stands: what stood before anyone's hit points once it had fallen (PoolsSeen), by fighter.
 export interface Telling { text: string; detail: string; round: number; actor?: string; cause?: string; effect?: string;
   bark?: string; struck?: { id: string; amount: number; hp: number }[]; missed?: string[]; turning?: true;
-  parted?: { told: string; logged: string }; blows?: BlowRecord[] }
+  parted?: { told: string; logged: string }; blows?: BlowRecord[]; stands?: Record<string, Stands> }
 type Of<T extends CombatEvent['type']> = Extract<CombatEvent, { type: T }>;
 type Harm = Extract<CombatEvent, { type: 'damage' | 'heal' }>;
 // A blow as the telling says it: its record (every number it says), and its attack (whose weapon, how it missed).
@@ -48,9 +51,11 @@ export class CombatTelling {
   static since(events: CombatEvent[], from: number, state: BattleState, said?: ReadonlyMap<string, string>): Telling[] {
     const barks = this.barker(state, said), told = new CombatTelling(state, CombatTelling.unlasted(events));
     const records = BlowRecords.of(events), groups = this.groups(events);
-    return groups.map((g, n) => ({ g, n, bark: barks.of(g.events, n) })).filter(({ g }) => g.at >= from)
-      .map(({ g, n, bark }) => this.tell(CombatTelling.recorded(CombatTelling.unheld(g.events), events,
-        records.filter(r => r.at >= g.at && r.at < (groups[n + 1]?.at ?? events.length))), g.round, told, bark))
+    const pools = new PoolsSeen(events, state.combatants);
+    return groups.map((g, n) => ({ g, end: groups[n + 1]?.at ?? events.length, bark: barks.of(g.events, n) }))
+      .filter(({ g }) => g.at >= from)
+      .map(({ g, end, bark }) => ({ ...this.tell(CombatTelling.recorded(CombatTelling.unheld(g.events), events,
+        records.filter(r => r.at >= g.at && r.at < end)), g.round, told, bark), ...pools.before(end) }))
       .filter(t => t.text);
   }
   // A group with its records, each record's harm known by its first event (a blow's own, where no act tells it).

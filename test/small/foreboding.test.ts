@@ -36,7 +36,7 @@ describe('a band that falls on whoever comes in, foreboded', () => {
     for (const place of ['stair', 'passage']) {
       const signs = at(place);
       expect(signs.length).toBe(2);
-      expect(signs.some(l => / as sound /.test(l) && /never drawn in/.test(l))).toBe(true);
+      expect(signs.some(l => / as sound /.test(l) && /never breathes in/.test(l))).toBe(true);
       expect(signs.some(l => /feet that drag/.test(l))).toBe(true);
     }
   });
@@ -44,7 +44,7 @@ describe('a band that falls on whoever comes in, foreboded', () => {
     const t = await Tiny.start(world, { horizon: ['inhabitants', 'canon'],
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
     const r = new Runner(t.session);
-    expect(r.said().scene.lines.join(' ')).toMatch(/never drawn in/);
+    expect(r.said().scene.lines.join(' ')).toMatch(/never breathes in/);
     expect(said(await r.ask(JSON.stringify({ look: true }))).scene.lines.join(' ')).toMatch(/feet that drag/);
     const screen = ScreenModel.build(t.campaign), [ways] = Marks.on(screen, [ChoiceList.ways(screen.exits)]);
     const flat = (cs: Choice[]): Choice[] => cs.flatMap(c => [c, ...flat(c.children ?? [])]);

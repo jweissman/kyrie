@@ -35,7 +35,7 @@ describe('the golden route, after the fourth cold play', () => {
   // Defect 1: the arrival had not said Bran was taken nor that Owain is your cousin, until a look or a follow.
   it('opens on why the company is on the landing, before the place', () => {
     const said = first.scene.lines, place = said.findIndex(l => l.startsWith('the landing at Porthalen'));
-    expect(said.slice(0, place).join(' ')).toMatch(/They counted, and they took Bran\..*Owain is at your elbow, your cousin/);
+    expect(said.slice(0, place).join(' ')).toMatch(/They counted the cattle, and they took Bran\..*Your cousin Owain is at your elbow/);
     expect(said.slice(place).join(' ')).not.toContain('They took Bran');
     expect(said.some(l => l.startsWith('An aim: '))).toBe(true);
   });
@@ -99,7 +99,7 @@ describe('the golden route, after the fourth cold play', () => {
     const owain = /Thirty-six,. says Owain/;
     expect(told[0]!.scene.lines.some(l => owain.test(l))).toBe(true);
     expect(told[1]!.scene.lines.some(l => owain.test(l) || l.startsWith('Patch barks'))).toBe(false);
-    expect(told.filter(s => text(s).includes('does not look pleased')).length).toBeLessThanOrEqual(1);
+    expect(told.filter(s => text(s).includes('over it a moment, breathing hard')).length).toBeLessThanOrEqual(1);
   });
   // CL-45: asking Owain on the landing had made aims of the salt-pans and the sea-gate from signs never said; CL-49:
   // the reeve's own topics had stood in the rest while she was spoken to (the 14th line greets her, the 15th tells her
@@ -151,6 +151,6 @@ describe('the golden route, after the fourth cold play', () => {
   it('says what is heard along a way marked heard, on coming to it', () => {
     const chamber = at('region__w8_barrow_chamber')!;
     expect([...chamber.offer.primary, ...chamber.offer.rest].some(o => o.marks.includes('heard'))).toBe(true);
-    expect(text(at('region__w8_halls_stair_foot'))).toContain('A cold comes out of the hall of the bones');
+    expect(text(at('region__w8_halls_stair_foot'))).toContain('Cold air comes out of the hall of the bones');
   });
 });

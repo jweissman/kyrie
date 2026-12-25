@@ -9,7 +9,7 @@ Module origin "Gone under" {
   Entity sisters_letter: source "your sister's letter". Initially Assert reveals(sisters_letter, named).
   Initially Assert at(sisters_letter, approach). Initially Assert learnedFrom(party, sisters_letter, named).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe letter at approach as feature when watch(clock) < 1 "Her last letter is in your coat, worn through at the folds. She went out to {work}, in {where}, with two men who swore there was silver in it. They came back at summer's end without her, and will not say why.".
+  Observe letter at approach as feature when watch(clock) < 1 "Your sister went into {work}, in {where}, with two men who swore there was silver in it. They came back at summer's end without her, and will not say why. You have her last letter, and you have come to look for her.".
   // Someone at home to ask of her, and where to look (Origins.lost): followed, the hook had gone quiet with no one to
   // ask (round 6, the register's US-01).
   Entity keeper: group "Whoever keeps the inn".
@@ -24,7 +24,7 @@ Module origin "Gone under" {
   // What is left of her there: found by one who looks, at the door she went in by, where the innkeeper says to look
   // (a lead pays off where it points: "look there, just inside" had sent the cold playtest's searcher in past the
   // door, where nothing was to be found: CO-02).
-  Discovery pin_found "In the dust at the door, where the light gives out, a cloak-pin of twisted copper catches it. Your mother gave it to her the day she left." { Found by searching delving. }
+  Discovery pin_found "In the dust at the door, where the light gives out, a cloak-pin of twisted copper shines. Your mother gave it to your sister the day she left." { Found by searching delving. }
   Item pin "your sister's cloak-pin" is cloak_pin at delving hidden until pin_found.
   Objective gone when not carries(party, pin) toward delving "Your sister went into {delving}, out in {where}, and did not come out. Search there for any sign of her.".
   // Found, it is said and seen through, as the dead man's map's cross is: the pin taken up had ended the origin with

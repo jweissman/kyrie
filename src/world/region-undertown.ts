@@ -204,6 +204,8 @@ export class RegionUndertown {
     const history = region.history;
     if (!purpose || !history) { return []; }
     const t = s.id, w = `${t}_ud`, makers = this.makers(region);
+    // What they called themselves is cut over their door; who they were is said by the name the living have for them
+    // ("set in a row once by Terratumulo" was nobody the ear had met: OR-11198).
     const old = makers.self.name ?? makers.epithet, k = history.successors;
     const wooded = ReferenceSettlement.is(region, s), name = this.called(region, s);
     const site: Site = { id: w, kind: purpose.plan.kind, name, hours: 0 };
@@ -223,7 +225,8 @@ export class RegionUndertown {
       .filter(l => !(taken && /^\s*Measure deepWater/.test(ModuleSource.text([l])[0]!)));
     // Under the woods, the way up to the stones drawn for the world, and the deep's second door off it (its vent).
     const beside = DeepSites.beside(plan.purpose, plan.layout);
-    return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old, approach: FirstDeep.approach(region),
+    return [...wooded ? RegionWoods.lines(s, { w, site: site.name, old: makers.epithet,
+      approach: FirstDeep.approach(region),
       archetype: ReferenceSettlement.archetype(region),
       ...beside.vent && purpose.woods ? { vent: beside.vent, words: purpose.woods } : {},
       ...region.calendar ? { sky: RegionWeather.kinds(region, region.calendar) } : {} })
