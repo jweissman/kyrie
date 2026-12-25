@@ -9,7 +9,7 @@ import { BoardLabels } from './board-labels';
 import { BoardLook } from './board-look';
 import { BoardPaths } from './board-paths';
 import { BoardPlaces } from './board-places';
-import { BoardPresses } from './board-presses';
+import { BoardHand } from './board-hand';
 import { BoardTiles } from './board-tiles';
 import { BoardUnder } from './board-under';
 import type { BoardApi, BoardHooks, BoardLand, BoardMark, Courses } from './board-types';
@@ -50,7 +50,6 @@ export class Board implements BoardApi {
   // What the board listens with on its canvas, all stopped at once when it is put away.
   private readonly listening = new AbortController();
   private lost?: ReturnType<typeof setTimeout>;
-  private readonly presses = new BoardPresses();
   // What the arrow keys do over the land, told to whoever reads the page, and shown while the land has the keys.
   private readonly keys = document.createElement('p');
   private dirty = true;
@@ -239,11 +238,14 @@ export class Board implements BoardApi {
   private lay(): void {
     const bound = this.cellOf(this.bound), chosen = this.cellOf(this.chosen);
     // The way a journey would go where the page knows it (its stops), else the shortest over the land known.
-    this.places.way('bound', this.courses.bound ?? this.route(bound), (x, z) => this.drawnAt(x, z), !!this.courses.aimed);
-    this.places.way('chosen', chosen === bound ? [] : this.courses.chosen ?? this.route(chosen), (x, z) => this.drawnAt(x, z));
+    this.places.way('bound', this.over(this.courses.bound ?? this.route(bound)), (x, z) => this.drawnAt(x, z),
+      !!this.courses.aimed);
+    this.places.way('chosen', chosen === bound ? [] : this.over(this.courses.chosen ?? this.route(chosen)),
+      (x, z) => this.drawnAt(x, z));
     // The pennant moved, its shadow cast where it now stands and taken from where it stood.
     this.shade(true); this.dirty = true;
   }
+  private over(cells: number[]): Vector2[] { return cells.map(c => this.grid.centres[c]!); }
   private route(to?: number): number[] {
     const here = this.land.here;
     if (here === undefined || to === undefined || to === here) { return []; }
@@ -325,26 +327,10 @@ export class Board implements BoardApi {
     const c = (hit.object as Mesh).geometry.getAttribute('aCell').getX(hit.face!.a);
     return this.tiles.lift(c) > -1 ? c : undefined;
   }
-  // A tap: on a name or a sign, that place; on the land, the place on the hex (its town before anything else there),
-  // or the hex.
-  private tapped(e: PointerEvent): void {
-    const tap = this.presses.up(e);
-    if (!tap) { return; }
-    const c = tap.id === undefined ? this.under(e) : undefined, id = tap.id ?? this.idAt(c);
-    if (id) { this.hooks.choose(id); }
-  }
   private idAt(c?: number): string | undefined {
     const marks = this.land.marks;
     return c === undefined ? undefined
       : marks.find(m => m.cell === c && m.town)?.id ?? marks.find(m => m.cell === c)?.id ?? `hex:${c}`;
-  }
-  // A touch begun on a name or a sign, handed on to the land, so that it moves the land as a touch anywhere else
-  // would; taken up where it was put down, it chooses that place.
-  private handOn(e: PointerEvent): void {
-    const l = this.labels.of(e.target), el = this.renderer.domElement;
-    if (e.pointerType !== 'touch' || !l) { return; }
-    this.presses.down(e, l.id); el.dispatchEvent(new PointerEvent('pointerdown', e));
-    if (!el.hasPointerCapture(e.pointerId)) { el.setPointerCapture(e.pointerId); }
   }
   // What the pointer is over: its hex ringed, and the name of a place there shown.
   private point(c: number | undefined): void {
@@ -360,30 +346,14 @@ export class Board implements BoardApi {
     this.dirty = true;
   }
   private listen(): void {
-    const el = this.renderer.domElement, names = this.labels.layer, signal = this.listening.signal;
+    const signal = this.listening.signal;
     // A press on the page beside the board (a row, Travel to): see pressing.
     window.addEventListener('pointerdown', this.beside.bind(this), { capture: true, signal });
     window.addEventListener('keydown', this.beside.bind(this), { capture: true, signal });
-    el.addEventListener('pointerdown', e => this.presses.down(e), { signal });
-    el.addEventListener('pointerup', e => this.tapped(e), { signal });
-    el.addEventListener('pointercancel', e => this.presses.cancel(e), { signal });
-    el.addEventListener('pointermove', e => {
-      this.presses.move(e);
-      if (e.pointerType === 'mouse' && !e.buttons) { this.point(this.under(e)); }
-    }, { signal });
-    // The mouse gone off the land: onto a place's name, that place pointed at; anywhere else, nothing.
-    el.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse') { this.point(this.labels.of(e.relatedTarget)?.cell); }
-    }, { signal });
-    names.addEventListener('pointerdown', e => this.handOn(e), { signal });
-    names.addEventListener('pointerover', e => {
-      if (e.pointerType === 'mouse') { this.point(this.labels.of(e.target)?.cell); }
-    }, { signal });
-    names.addEventListener('pointerout', e => {
-      if (e.pointerType === 'mouse' && e.relatedTarget !== el) { this.point(this.labels.of(e.relatedTarget)?.cell); }
-    }, { signal });
+    new BoardHand({ el: this.renderer.domElement, labels: this.labels, signal, under: this.under.bind(this),
+      idAt: this.idAt.bind(this), point: this.point.bind(this), choose: this.hooks.choose });
     this.keep(signal);
-    this.view.controls.addEventListener('change', () => { this.dirty = true; });
+    this.view.moved(() => { this.dirty = true; });
   }
   // The drawing taken away (a tablet short of memory, its page put aside): given back soon, the shadows are cast
   // again and the board drawn again, still or not; not given back, the flat map stands in its place.
