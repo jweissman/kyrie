@@ -28,9 +28,7 @@ Module gaunt "A Winter in Carth" {
     Given faced "Sister Mera rings the vigil-bell once. Three white-road collectors step down from the deadfall, faces pale with ash.".
     Given offer_coin "Offer the worn coin as the penitent’s old due".
     Given coin_taken "The sergeant sees the keeper’s mark. His men leave the walkers to the road.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The levies read the company’s place and let it pass the Cross.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The tally-board gives the levies a reason to go. They take no walker.".
   }
   Action car_local_way "Follow Hern over the old fell path" at cross_road before car_counting_party {

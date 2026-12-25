@@ -17,9 +17,7 @@ Module windfall "Windfall" {
     Given faced "The tide-gate clanks shut. Five orchard tithe-men lift their staves and block the narrow road.".
     Given offer_coin "Offer the blank coin as the old tide-gate toll".
     Given coin_taken "The leader knows the old gate mark. He orders his men away from the orchard rows.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The tithe-men leave the orchard to the company named in the twelfth place.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate makes the tithe-men turn back toward the road.".
   }
   Action wdf_local_way "Set Tamsin’s sack down as the orchard tithe" at road before wdf_counting_party {

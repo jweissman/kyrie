@@ -28,9 +28,7 @@ Module skerrow "The Light on Scarth Holm" {
     Given faced "Sergeant Chale steps across the chalked causeway. His three lantern-rangers fan out behind him to cut off the keepers.".
     Given offer_coin "Offer the old coin as the keeper’s due".
     Given coin_taken "The sergeant knows the notch at its rim. He orders his counters to leave the lamp and its keeper off the levy.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The counters see the twelfth place and leave the keeper to her lamp.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The old slate unsettles the counters. They leave the oil store uncounted.".
   }
   Action skr_local_way "Cross by Seddon’s keeper-line" at shore_road before skr_counting_party {

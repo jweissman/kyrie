@@ -18,9 +18,7 @@ Module longman "The Long Man" {
     Given faced "Surveyor Pel Stour turns the sluice wheel; the gallery takes his four guards in single file.".
     Given offer_coin "Offer the old coin as the mill-keeper’s water mark".
     Given coin_taken "The leader knows the mark from an older sluice book. His men withdraw from the wheel.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The counters see your column and yield the sluice to the company.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate gives the counters a lawful excuse to leave the wheel alone.".
   }
   Action lmn_local_way "Take Dunnet’s marked cart-way past the sluice" at road_end before lmn_counting_party {

@@ -18,9 +18,7 @@ Module tessary "What Tessary Owes" {
     Given faced "Sergeant Ennet Wyle turns the board toward the sleepers. His three spearmen close the causeway one name at a time.".
     Given offer_coin "Offer the old coin as surety for the causeway".
     Given coin_taken "The sergeant accepts the coin as a keeper’s mark. His men leave the sleepers off their roll.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The boardmen recognize the company’s place and let it pass the causeway.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The tally-board gives the boardmen their answer. They leave the sleepers uncounted.".
   }
   Action tso_local_way "Use Nan’s tide-table to cross below Wyle’s board" at causeway_end before tso_counting_party {

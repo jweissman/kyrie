@@ -18,9 +18,7 @@ Module skeel "Fair Weather" {
     Given faced "Jory Bracken draws a salt-stained blade. Four assessors loose the Cawse hounds along the shore road.".
     Given offer_coin "Offer the green coin as the first wreck payment".
     Given coin_taken "The sergeant turns the coin in his glove. It bears an older mark than his slate. He sends his assessors east to check the First Count.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The sergeant recognizes the twelfth place and orders his assessors off the coast road. They go without their slate.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The slate is enough. The assessors leave the survivors off their roll.".
   }
   Action skl_local_way "Throw Jago’s pie to the Cawse hounds" at coast_road before skl_counting_party {

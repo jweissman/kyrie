@@ -17,9 +17,7 @@ Module warmwall "The Warm Wall" {
     Given faced "Steam leaps from the cold wheel. Six ash levies close the gap beneath its iron spokes.".
     Given offer_coin "Offer the old bath coin as a place in the queue".
     Given coin_taken "The sergeant recognizes the spring mark. His men leave the bathers to their turns.".
-    Given show_oath "Show the company’s place on the Ash board".
     Given oath_seen "The levies read the company’s name and let it pass the bath gate.".
-    Given show_tally "Hold up the Ash’s grey tally-board".
     Given tally_seen "The board is enough to send the levies back to the drove road.".
   }
   Action wwl_local_way "Lift the wheelhouse hatch with Nesta’s maul" at road before wwl_counting_party {
