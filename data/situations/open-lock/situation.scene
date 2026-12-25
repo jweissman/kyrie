@@ -18,6 +18,8 @@ facts:
   picked told: {keeper} says a boy had the lock off the pound's gate, and keeps his boots for it.; bears out picked
   mule told: The boy says {keeper} had the lock in {their keeper} hand when the mule was let drink.
   key left: The pound's lock was in the trough with {keeper}'s own key in it, on its red string.; refutes picked
+  boots kept: {keeper} dropped the lock in {their keeper} own trough. The boy has his boots.
+  boots lost: A boy walked home from the pound barefoot.
 ---
 // A thing missing, of the missing bell's kind (DR-416, DR-420): whoever lost it is sure it was taken, and has made
 // somebody pay for it. Given back without a word, sold, or shown for what it is, it is met again a night later.
@@ -93,12 +95,12 @@ EVENT sold once when the lock is sold
 SCENE THE BOOTS at home when you are at the pound
 * when the boy is let off and the boots are on the gate: [id untied]
     *{keeper} unties the boots and stands them on the wall by the boy, the right way round.*
-    (the boots are back)
+    (the boots are back) (the inns hear of boots kept)
 * when {keeper} has slept on it and the boots are back and the lock is back: [id minded]
     BOY (says the boy). I have the gate now, for a coin a week. The key stays round my neck.
 * when {keeper} has slept on it and the boy is blamed and the lock is back: [id walked]
     KEEPER (says {keeper}). His boots fetched four coins. He walked home without them.
-    (the boots are sold) (the boy leaves)
+    (the boots are sold) (the boy leaves) (the inns hear of boots lost)
 * when {keeper} has slept on it and the boy is blamed and the lock is sold: [id bought]
     KEEPER (says {keeper}). {near} sold me my own lock this morning. The boots paid for it.
-    (the boots are sold) (the boy leaves)
+    (the boots are sold) (the boy leaves) (the inns hear of boots lost)

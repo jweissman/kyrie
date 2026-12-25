@@ -21,6 +21,8 @@ class Pound {
   }
   static readonly found = ['Ask the boy about the lock', 'Feel along the bottom of the trough', "the pound's lock"];
   static readonly night = ['To the road', 'Wait until dark', 'Wait until first light', 'To the hut'];
+  // What the inns of the next towns will hear of it, a day after.
+  static abroad(t: Tiny): string[] { return t.world.related('noised').map(r => r.args[0]!); }
   static blamed(t: Tiny): boolean { return t.world.test(ModuleWriter.call('believes', 't__nell', 'tpound__picked')); }
   static async said(t: Tiny, ...steps: string[]): Promise<string> {
     const from = t.journey.taken.length;
@@ -48,6 +50,7 @@ describe('the lock on the pound', () => {
     await t.play(...Pound.found);
     expect(await Pound.said(t, 'Tell Nell Rook whose key')).toMatch(/unties the boots and stands them on the wall/);
     expect(Pound.blamed(t)).toBe(false);
+    expect(Pound.abroad(t)).toEqual(['tpound__boots_kept']);
     expect(await Pound.said(t, 'Hand Nell Rook the lock', ...Pound.night)).toMatch(/'I have the gate now, for a coin a week,'/);
   });
   it('given back without a word, or sold, costs the boy his boots', async () => {
@@ -55,6 +58,7 @@ describe('the lock on the pound', () => {
     await back.play(...Pound.found, 'Give Nell Rook the lock');
     expect(await Pound.said(back, ...Pound.night)).toMatch(/'His boots fetched four coins,' says Nell Rook/);
     expect([back.journey.offers('Talk to the boy'), barefoot.test(back.journey.seen())]).toEqual([false, false]);
+    expect(Pound.abroad(back)).toEqual(['tpound__boots_lost']);
     const sold = await Pound.start();
     await sold.play(...Pound.found, 'To the road', 'Sell Abel Moss the lock');
     expect(await Pound.said(sold, 'Wait until dark', 'Wait until first light', 'To the hut'))
