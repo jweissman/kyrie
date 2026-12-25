@@ -1,5 +1,5 @@
 import { AimAdvances } from './aim-advances';
-import { AimAnswer, type Answer } from './aim-answer';
+import { AimAnswer, type Answer, type Ended } from './aim-answer';
 import { AimAside } from './aim-aside';
 import type { AimCase } from './aim-case';
 import { AimStride } from './aim-stride';
@@ -32,8 +32,8 @@ export class AimGold {
       : { acts: c.acts, continuance: { kind: 'step', witness: gold.choice } };
   }
   // Gold on what is no step of the aim's: taken off, with what its way comes to said (AimStops).
-  static misplaced(c: AimCase): Answer | undefined { return c.gold ? this.off(c, c.stops.said(c.gold)) : undefined; }
-  private static off(c: AimCase, ended?: string): Answer {
+  static misplaced(c: AimCase): Answer | undefined { return c.gold ? this.off(c, c.stops.of(c.gold)) : undefined; }
+  private static off(c: AimCase, ended?: Ended): Answer {
     return { again: { ...c.at, acts: AimAnswer.ungilded(c.acts, c.gold), ...ended ? { ended } : {} } };
   }
   // A way gold by the glance's reading is the step only where it goes on the lead's way, when it goes back to a

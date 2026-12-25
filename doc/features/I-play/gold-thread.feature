@@ -741,6 +741,12 @@ Feature: Aims and the gold thread
     Test: leads to someone it was only told would come, before other work, and says who and where
     Sources: OR-11544
 
+  Scenario: The way to the hands an aim waits on is led from each room on the way out to them
+    Spec: test/small/gold-stops.test.ts
+    In: an aim that has come to a stop
+    Test: leads on to the hands that would do there, from each room on the way
+    Sources: OR-11544
+
   Scenario: An aim set aside because it waited is taken up again first once someone has come along, by the player's own press
     Spec: test/small/aim-again.test.ts
     In: an aim set aside because it waited

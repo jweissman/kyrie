@@ -39,9 +39,10 @@ interface Stepped { here: string; step: string; was?: Done; journey: readonly [s
 interface Gold { from: string; to: string; mark: number; aim: string }
 // Where the page said that the aim followed goes no further (AimContinuity's frontier): what it said, and whether what
 // holds the aim there is beyond the company (held), or nothing was known there to go on by; and what bars its way, if
-// anything does (bar): the thing, where it stands, and whether something could be done to it then (works).
+// anything does (bar): the thing, where it stands, and whether something could be done to it then (works). hands: that
+// more of them would do, whom to ask said already in it (asked) or not (more).
 export interface Bar { thing: string; at: string; works?: true }
-export interface Stop { said: string; held: boolean; bar?: Bar }
+export interface Stop { said: string; held: boolean; bar?: Bar; hands?: 'asked' | 'more' }
 // stops: each by the aim and the place, with how much had been done when the company was last shown it (acted: the mark
 // without the steps that brought only somewhere new, and with each rest, which may put a fight within reach), and how
 // many times running it has come to the same stop there.

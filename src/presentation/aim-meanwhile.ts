@@ -1,7 +1,7 @@
 import { EntityIndex } from 'kyr-lang';
 import { AimBesides } from './aim-besides';
 import { AimCare } from './aim-care';
-import { AimAnswer, type Continuance } from './aim-answer';
+import { AimAnswer, type Aimed, type Ended, type Said } from './aim-answer';
 import type { AimCase } from './aim-case';
 import { AimGrown } from './aim-grown';
 import { CompanyBed } from './company-bed';
@@ -9,7 +9,7 @@ import { CompanySenses } from './company-senses';
 import type { Promoted, Why } from './glance-types';
 import { Guarded } from './guarded';
 import { HeldLead } from './held-lead';
-import { LedAgain, type Stop } from './led-again';
+import { LedAgain } from './led-again';
 import { Outmatched } from './outmatched';
 import { Promotion, type Candidate } from './promotion';
 import { WayPast } from './way-past';
@@ -39,23 +39,16 @@ export class AimMeanwhile {
   // way like any other never taken, with the vault behind the company spent (the first quarter hour).
   private static readonly on = new Set<Why>(['deeper', 'onward', 'leads', 'opened', 'unvisited']);
   private static readonly back = new Set<Why>(['retreat', 'out', 'way']);
-  static led(aim: AimCase, told: { acts: Promoted[]; continuance?: Continuance; stop?: Stop }):
-    { acts: Promoted[]; continuance: Continuance } | undefined {
+  static led(aim: AimCase, told: Aimed): Said | undefined {
     const { campaign, screen } = aim, said = told.continuance?.said;
     if (!said || !(told.stop ?? told.continuance?.need)) { return undefined; }
-    const hand = this.hand(aim);
-    if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
-    // What lies here to be had comes before work elsewhere, or going to whoever would come: a life in the gallery of a
-    // barrow's halls had been led out to ask a question in the town, over a burst coffer's coins at its feet, and came
-    // back by the same rooms for them.
-    const known = this.known(aim);
+    const hands = this.hands(aim, told, { said });
+    if (hands) { return hands; }
     const other = HeldLead.instead(campaign, screen);
-    if (aim.open.some(c => this.lying(c))) {
+    if (this.lying(aim)) {
       const at = other || told.continuance?.kind !== 'frontier' ? undefined : this.home(aim)?.name;
-      const over = known ? `${said} ${known.said}` : at ? this.look(said, at) : said;
-      return { acts: this.first(told.acts), continuance: { ...told.continuance!, said: over } };
+      return this.stays(told, at ? this.look(said, at) : said);
     }
-    if (known) { return this.sent(aim, told, known.step, `${said} ${known.said}`); }
     if (other) {
       return AimAnswer.taking(other, AimBesides.of(told.acts), `${said} There is other work in hand meanwhile.`);
     }
@@ -69,10 +62,26 @@ export class AimMeanwhile {
     if (!home) { return undefined; }
     return this.sent(aim, told, home.step, this.look(said, home.name));
   }
+  // From a room whose way on comes to such a stop, the stop said as it was there: the same hands (OR-11544: told in the
+  // barrow's cross-chamber to ask one at the inn, the way out gold, s0's wizard came into the long passage, nothing
+  // gold there, and went to and fro between the two).
+  static past(aim: AimCase, at: Ended, told: Said): Said { return at.hands ? this.hands(aim, told, at) ?? told : told; }
+  // Someone here, or the way to someone known of; asked: whom to ask is said already.
+  private static hands(aim: AimCase, told: Aimed, { said, hands }: Ended): Said | undefined {
+    const hand = this.hand(aim);
+    if (hand) { return AimGrown.led(told.acts, hand.step, `${said} ${hand.name} might come along.`); }
+    const known = this.known(aim), over = known && hands !== 'asked' ? `${said} ${known.said}` : said;
+    return known && (this.lying(aim) ? this.stays(told, over) : this.sent(aim, told, known.step, over));
+  }
+  // What lies here to be had comes before work elsewhere, or going to whoever would come: a life in the gallery of a
+  // barrow's halls had been led out to ask a question in the town, over a burst coffer's coins at its feet, and came
+  // back by the same rooms for them.
+  private static stays(told: Aimed, said: string): Said {
+    return { acts: this.first(told.acts), continuance: { ...told.continuance ?? { kind: 'frontier' as const }, said } };
+  }
   // The way there gold; or said, and not led, where it is straight back out by the way the gold has just brought the
   // company in (gold-rounds, s7's commoner: into the barrow's forecourt, and back out to the one waiting at the stair).
-  static sent({ campaign, here }: AimCase, told: { acts: Promoted[]; continuance?: Continuance },
-    step: Candidate, said: string): { acts: Promoted[]; continuance: Continuance } {
+  static sent({ campaign, here }: AimCase, told: Aimed, step: Candidate, said: string): Said {
     return LedAgain.of(campaign).back(campaign, here, step.command)
       ? { acts: told.acts, continuance: { kind: 'frontier', said, ...told.continuance?.need ? { need: true } : {} } }
       : AimGrown.led(told.acts, step, said);
@@ -86,8 +95,8 @@ export class AimMeanwhile {
   }
   private static asks(a: Promoted): boolean { return a.marks.some(m => !!m.ask); }
   // A treasure lying here, or loose coin, to be had by one act at no risk (never a buyer's offer, which stands).
-  private static lying(c: Candidate): boolean {
-    return !c.barred && !c.sale && !c.marks.length && c.whys.includes('spoils');
+  private static lying({ open }: AimCase): boolean {
+    return open.some(c => !c.barred && !c.sale && !c.marks.length && c.whys.includes('spoils'));
   }
   // Someone the company stands beside who could go with it, by their talk's row.
   private static hand({ campaign, screen, open }: AimCase): { step: Candidate; name: string } | undefined {

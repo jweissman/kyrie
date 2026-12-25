@@ -2771,7 +2771,7 @@
     "test/small/spell-asked-for.test.ts": 4051,
     "test/small/first-hour-spells.test.ts": 4260,
     "test/small/gold-strides.test.ts": 1800,
-    "test/small/gold-stops.test.ts": 1900,
+    "test/small/gold-stops.test.ts": 2300,
     "test/small/gold-fetched.test.ts": 1700,
     "test/small/gold-homeward.test.ts": 3100,
     "test/small/gold-escort.test.ts": 1900,
@@ -2897,7 +2897,7 @@
     "test/small/agreed-for-a-hire.test.ts": 1300,
     "test/small/people-and-callings.test.ts": 960,
     "test/small/held-walk.test.ts": 4174,
-    "test/small/aim-again.test.ts": 3600,
+    "test/small/aim-again.test.ts": 4800,
     "test/small/bar-said-again.test.ts": 2600,
     "test/small/gold-meanwhile.test.ts": 4200
   }

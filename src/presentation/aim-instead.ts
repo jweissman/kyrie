@@ -32,6 +32,7 @@ export class AimInstead {
   static grown<T extends Aimed>(c: AimCase, told: T): T | Said {
     const { campaign, open } = c, said = told.continuance?.said;
     if (!said || c.bearing.some(x => !x.exit && x.kind !== 'travel')) { return told; }
+    if (told.stop) { told = { ...told, stop: { hands: 'more', ...told.stop } }; }
     // The aim stops here whatever is led meanwhile (told's stop), or its own way comes straight back in.
     if (!CompanyLodging.earned(campaign)) { return { ...told, ...AimMeanwhile.led(c, told) }; }
     if (!CompanyLodging.payable(campaign)) { return told; }
