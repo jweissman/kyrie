@@ -34,7 +34,10 @@ class Answered {
   static readonly settling = 300;
   // The ordinary acts read for the feel of play (OR-5001) after the first: how many, and of what rows (turned to where
   // the rows shown hold none: found).
-  static readonly ways = { n: 10, of: '[data-act^="exit:"]:visible' };
+  // A way back is the last of the four, under a row of its own (WayBack: place:came), where a room has no other.
+  // Never one into the next hex, which opens the map and goes nowhere yet (OR-652): marked as the page is read (found).
+  static readonly ways = { n: 10,
+    of: ':is([data-act^="exit:"]:not([data-act-map]), [data-act="place:came"]):visible' };
   // Of a run of gestures: the acknowledgement (the row drawn taken, or what is under way said) and the settling, each
   // at its median and p95 (nearest below), over how many; and each act's own, with the engine's share of its settling
   // (from the page's perform to its answer, the worker's) and the page's (from the answer to the frame drawn).
@@ -85,11 +88,13 @@ class Answered {
   // a way read. Whether one was found, within a round of the pages.
   static async found(page: Page): Promise<boolean> {
     for (let turn = 0; turn < 8; turn++) {
+      await this.mapped(page);
       if (await page.locator(this.ways.of).count()) { return true; }
       const more = page.locator('[data-act="place:more"]:visible');
       if (!await more.count() && await page.locator('.rail-mark.opens-go').count()) {
         await Rail.open(page, 'go').catch(() => undefined);
         await Answered.idle(page);
+        await this.mapped(page);
         return !!await page.locator(this.ways.of).count();
       }
       if (!await more.count()) { return false; }
@@ -97,6 +102,18 @@ class Answered {
       await Answered.idle(page);
     }
     return !!await page.locator(this.ways.of).count();
+  }
+  // Each way drawn that is a journey over the country, marked so on the page: one the place's own choices do not hold
+  // by a step (go), which are the map's.
+  private static async mapped(page: Page): Promise<void> {
+    await page.evaluate(() => {
+      type Page = { kyrieMono: { inspect(): { choices: { id: string; command?: string }[] } } };
+      const { choices } = (window as unknown as Page).kyrieMono.inspect();
+      const steps = new Set(choices.filter(c => !/^(travel|view):/.test(c.command ?? '')).map(c => c.id));
+      document.querySelectorAll('[data-act^="exit:"]').forEach(e => {
+        e.toggleAttribute('data-act-map', !steps.has(e.getAttribute('data-act')!));
+      });
+    });
   }
   private static at(xs: number[], q: number): number {
     return Math.round([...xs].sort((a, b) => a - b)[Math.floor(q * (xs.length - 1))]! * 10) / 10;

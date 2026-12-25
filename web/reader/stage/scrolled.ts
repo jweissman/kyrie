@@ -141,13 +141,22 @@ export class Scrolled {
     el.style.setProperty('--newest', `${need}px`);
     return need;
   }
-  // How tall the column would stand to show all it holds.
+  // How tall the column would stand to show all it holds, the margins of its first and last lines counted, whichever
+  // element within they are of (a setting's last paragraph: the gate-yard on a phone had stood ten pixels short, its
+  // first line cut under a head never asked to give way).
   static all(el: HTMLElement): number {
     const first = el.firstElementChild, last = el.lastElementChild;
     if (!first || !last) { return 0; }
     const style = getComputedStyle(el);
-    return Math.ceil(last.getBoundingClientRect().bottom + parseFloat(getComputedStyle(last).marginBottom)
-      - first.getBoundingClientRect().top + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    return Math.ceil(last.getBoundingClientRect().bottom + Scrolled.margin(last, 'Bottom')
+      - first.getBoundingClientRect().top + Scrolled.margin(first, 'Top')
+      + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+  }
+  // The margin an element ends (or begins) on: its own, or that of the last (or first) within it, which stands past it.
+  private static margin(el: Element, side: 'Top' | 'Bottom'): number {
+    const own = getComputedStyle(el), px = parseFloat(own[`margin${side}`]) || 0;
+    const within = side === 'Top' ? el.firstElementChild : el.lastElementChild;
+    return within && own.display === 'block' && !parseFloat(own[`padding${side}`]) ? Math.max(px, Scrolled.margin(within, side)) : px;
   }
   // A column whose part must be seen whole (a fight's company, each face with its card): the foot of that part is
   // written on it (--held), for the stage to keep it at least so tall, so that what is under it gives way first and
