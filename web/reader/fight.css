@@ -105,7 +105,7 @@
 /* A round played blow by blow (OR-11158, FightPlay): who strikes leans across to the other side, who is struck is knocked
    back and shakes, harder for a heavy blow, and what it cost rises off their picture. Only what moves is animated, never
    a colour. Each has its second name (again), so that one struck by two blows running starts twice. */
-.fight { --lean: 12px; --knock: 7px; }
+.fight :is(.fighter, .member) { --lean: 12px; --knock: 7px; }
 .fight .member { --lean: -8px; --knock: 5px; }
 .fight .hard { --knock: 13px; }
 .fight :is(.fighter, .member).leans { animation: lean .42s var(--ease); }
