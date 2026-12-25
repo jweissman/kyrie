@@ -78,7 +78,7 @@ Module world_roles "What people are at heart" {
       and at(actor, site) and worthAnHour(actor, site) and not benighted(actor).
     Time 6. Resolve tend(actor). Interrupted when threatened(actor).
     On success { Set hurtsSeen(actor) to watch(clock) + 144. }
-    Result "An hour, and the worst of it is mended.".
+    Result "An hour mends the worst of it.".
   }
   // One who is a supervisor at heart sends a companion back for food when it runs short, wherever a provider would look
   // for it: two days of it, at a shop's price, and the walk is the companion's (OR-11095). Sending for one left waiting
@@ -99,7 +99,7 @@ Module world_roles "What people are at heart" {
       and able(retainer) and at(retainer, left) and distinct(left, site) and not companyFull(actor).
     Time 24. Resolve enlist(retainer, actor).
     On success { Retract waitsHere(retainer, actor). Assert travelsWith(retainer, actor). Retract at(retainer, left). }
-    Result "You send word back, and {retainer} catches you up.".
+    Result "Word goes back, and {retainer} catches you up.".
   }
   // One who is a teacher at heart teaches a companion a skill of their own, an evening's work and once a day, wherever
   // the company may rest; and a keeper who is one teaches a skill of theirs to a company they are warm to (OR-11095).
