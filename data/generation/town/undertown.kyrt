@@ -364,7 +364,7 @@
   Objective {t}_u_runaway_job_found when knows(party, {t}_u_runaway_prints) and not {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job) toward {t}_u_runaway by {t}_u_cellar "A child's bare prints go through the grain. Find who sleeps behind the wall of {{t}_u_cellar}, and come quietly.".
   Objective {t}_u_runaway_job_send when {t}_u_runaway_trusts({t}_u_runaway_job) and not {t}_u_done({t}_u_runaway_job) toward {t}_u_runaway "The girl in {{t}_u_warren} will go where you send her: to {{t}_priest} at the shrine, or up to {{t}_merchant}.".
   Objective {t}_u_runaway_job_owed when {t}_u_given({t}_u_runaway_job) and {t}_u_done({t}_u_runaway_job) and not {t}_u_runaway_lost({t}_u_runaway_job) and not {t}_u_paid({t}_u_runaway_job) toward {t}_merchant "Tell {{t}_merchant} at {{merchantat}} what has been at the grain.".
->> 'Something at the grain in the old corn-store, nights, and the bread off the sill. Ten coin, and a lantern. Ask {{t}_merchant} at {{merchantat}} for the key.'
+>> 'Something is eating the grain in the old corn-store at night. Ten coin, and a lantern. Ask {{t}_merchant} at {{merchantat}} for the key.'
 --- store rats 12
   // The rats: the corn-store is locked and its key is the merchant's, given with the job. A brood in the runs behind
   // the cellar wall, and below them, down their own run into the old drain, the nest and the old buck rat that keeps
@@ -595,7 +595,7 @@
   Entity {t}_u_book_left: fact "The raiser's book of the dead lies on the bones in the ossuary.".
   Entity {t}_u_burial_chapter: fact "The priest remembers stories of a Ninth Lamp chapter. The stories say it carried burial books and forgotten names. No chapter-house or member is known here.".
   Item {t}_u_raiser_book "a book of the dead" is raiser_book at {t}_u_ossuary hidden until {t}_u_book_left.
-  Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "His book lies on the bones." teaches {t}_u_book_left { }
+  Rule {t}_u_book_dropped when ({t}_u_done({t}_u_raiser) or not able({t}_u_raiser)) and at(party, {t}_u_ossuary) and not knows(party, {t}_u_book_left) says "The man with the black candle has left his book on the bones." teaches {t}_u_book_left { }
   Entity {t}_u_dead_read: fact "The marks round the chalk ring are copied badly, from an old book of the dead: the warding line is left out. The dead are held only while the candle burns, and whoever holds them is not safe from them.".
   Topic {t}_u_burial_book_asked with {t}_priest "Ask {{t}_priest} who keeps copies of the book of the dead" when holding(actor, raiser_book) and not knows(actor, {t}_u_burial_chapter) once {
     Says "{{t}_priest} points to a lamp stamped beneath the names. 'A story says the Ninth Lamp copied these books. I have never seen its chapter.'".
@@ -778,7 +778,7 @@
   // With the key, a remedy for the bite: a cave spider's venom stays in the blood after the fight, and a lone first
   // company bitten once had died of it at full health (the builder's descent of 8 November).
   Topic {t}_u_spiders_job_ask with {t}_innkeeper "Ask {{t}_innkeeper} about the old quarry" when (toldMatter({t}_innkeeper, actor) or knows(actor, {t}_u_notice) or been(actor, {t}_u_pit)) and not {t}_u_given({t}_u_spiders_job) and not {t}_u_done({t}_u_spiders_job) once {
-    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. A small key and a phial go down on the counter. 'Twelve coin to whoever burns out the webs: drink the phial when one has you.'".
+    Says "'Nobody goes in the old quarry now,' says {{t}_innkeeper}. A small key and a phial go down on the counter. 'It's full of spiders. I'll pay twelve coin to have them burned out, and the phial is for bites.'".
     On discuss { Assert knows(actor, {t}_u_spiders_job). Assert {t}_u_given({t}_u_spiders_job). Give quarry_key to actor. Give antidote to actor. Assert keyholder(actor, {t}_u_adit_lock). }
   }
   Topic {t}_u_hobb_told with {t}_u_hobb "Ask Dannel Hobb what he saw in the old quarry" when knows(actor, {t}_u_spiders_job) and not knows(actor, {t}_u_spiders_eggs) once {
@@ -1155,7 +1155,7 @@
   }
   Entity {t}_u_hand_horizon: fact "The tinker's daughter says her father carries a lockwrights' ledger. The ledger is not here. She does not know whether he will return.".
   Topic {t}_u_hand_ask with {t}_u_hand "Ask the tinker's daughter why she was left behind" when not willing({t}_u_hand, actor) and not travelsWith({t}_u_hand, actor) once {
-    Says "The lock in her lap clicks open. 'He'll be back at harvest, with the lockwrights' ledger on his cart. One coin.'".
+    Says "'My father went on without me,' she says, and clicks open the lock in her lap. 'He'll be back at harvest. I'll come with you for one coin.'".
     On discuss { Assert willing({t}_u_hand, actor). Assert knows(actor, {t}_u_hand_horizon). Set hire({t}_u_hand) to 1. }
   }
 // Who is on the green is drawn by how the company's life began, where the life has its own people (the difference

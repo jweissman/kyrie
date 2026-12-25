@@ -85,7 +85,7 @@
     On discuss { Assert knows(actor, {site}_named). Assert knows(actor, {site}_found). Assert {t}_tie_asked(party). }
   }
   Topic {t}_tie_heir_ask with {t}_tie_heir "Ask the surveyor's son what he wants with the measure" when not {t}_tie_back(party) once {
-    Says "'To have what was my father's,' says the surveyor's son. 'It is under a stone at {sitename}, in {where}, and a merchant here will say it is theirs.' He smiles with all of his teeth.".
+    Says "'I want my father's measure back,' says the surveyor's son. 'It is under a stone at {sitename}, in {where}, and a merchant here will say it is theirs.' He smiles with all of his teeth.".
     On discuss { Assert knows(actor, {site}_named). }
   }
   Observe {t}_tie_seen at {site} when not holding(party, {t}_tie_kind) and not {t}_tie_done(party) and not {t}_tie_gone(party) "Under a flat stone by the way in lies a dented, brass-bound measure, put there with care.".
@@ -96,7 +96,7 @@
   Rule {t}_tie_goes when not holding(party, {t}_tie_kind) and not {t}_tie_done(party) and not {t}_tie_gone(party) and watch(clock) >= 60 { Assert {t}_tie_gone(party). }
   Rule {t}_tie_takes when {t}_tie_gone(party) and at({t}_tie_token, {site}) { Retract at({t}_tie_token, {site}). }
   Rule {t}_tie_returns when {t}_tie_gone(party) and not {t}_tie_back(party) and watch(clock) >= 130 { Assert {t}_tie_back(party). }
-  Observe {t}_tie_empty at {t}_green when {t}_tie_gone(party) and not {t}_tie_back(party) "The surveyor's son has gone: his mule is not at the rail, and the boy at the stable says he was gone before light, with a spade. The merchant keeps looking up the road with the face of a person doing sums.".
+  Observe {t}_tie_empty at {t}_green when {t}_tie_gone(party) and not {t}_tie_back(party) "The surveyor's son has gone. The boy at the stable says he left before light, with his mule and a spade. The merchant keeps looking up the road with the face of a person doing sums.".
   Observe {t}_tie_weights at {t}_green when {t}_tie_back(party) and not {t}_tie_done(party) and not {t}_tie_lost(party) "The surveyor's son has set out a table at the head of the market with a brass-bound measure on it, filled with water, and a small crowd in front, and a notice in a clerk's hand: HONEST BY THE TOWN'S OWN MEASURE.".
   Topic {t}_tie_buy with {t}_tie_heir "Buy the measure from the surveyor's son" when {t}_tie_back(party) and not {t}_tie_lost(party) and not {t}_tie_done(party) and quantity(party, gold) >= 12 once {
     Says "'Twelve,' says the surveyor's son, and takes the coins as if they were a courtesy. He sets the measure in your hands, its dent rubbed bright with a thumb. 'I shall say it was handsome of me.'".

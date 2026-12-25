@@ -9,7 +9,7 @@ Module origin "A dead man's map" {
   Entity drovers_map: source "the dead man's map". Initially Assert reveals(drovers_map, named).
   Initially Assert at(drovers_map, approach). Initially Assert learnedFrom(party, drovers_map, named).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe map at approach as feature when watch(clock) < 1 "Inside your shirt is the map you won off a drover: greased hide, the hills drawn in soot, and a cross at the door of {work} out in {where}. He laughed when he lost it. In the morning he lay dead in the straw, and nobody at the inn would say of what.".
+  Observe map at approach as feature when watch(clock) < 1 "You won a map at dice from a drover. He laughed when he lost it. In the morning he was dead, and nobody at the inn would say how. The map marks a cross at {work}, in {where}, and you have come to see what is there.".
   // What the cross marks: under the door-stone, for one who looks, a dead man's hoard.
   Discovery cache_found "Under the stone at the door, where the map put its cross, the earth has been dug and filled again. A hand's depth down is a box wrapped in oilcloth." { Found by searching delving. }
   Item cache "the dead man's box" is jeweled_box at delving hidden until cache_found.

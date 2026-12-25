@@ -13,7 +13,7 @@ Module fever "A fever on the green" {
   Person mother "The sick child's mother" at green { Role "the child's mother". Peaceable. Pronouns she. Wants herbs. Wants willow_bark. Wants feverwort. }
   Person sister "The sick child's sister" at green { Role "the child's elder sister". Peaceable. Pronouns she. }
   Observe shutters at green when not dosed(mother) and not mended(mother) and not lost(mother) "The shutters of one house are drawn in daylight, and a woman stands in its door, watching the road.".
-  Observe mended_scene at green when mended(mother) "The shutters of the sick child's house are open, and a child's voice comes out of it, complaining.".
+  Observe mended_scene at green when mended(mother) "The shutters of the sick child's house are open, and you can hear the child inside, complaining.".
   Observe lost_scene at green when lost(mother) "The shutters of the sick child's house stay drawn, and there are flowers on the step.".
   // Willow bark breaks a fever. Where willows grow by the water the country itself says (growing.kyr): bark gathered
   // from any of them will do, as will herbs bought anywhere.

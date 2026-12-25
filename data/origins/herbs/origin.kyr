@@ -9,6 +9,6 @@ Module origin "Feverwort" {
   Entity sick: fact "A child has a fever".
   Initially Assert expects(mother, party). Initially Assert knows(party, sick).
   Observe arrival at approach as fixture when true "{scene}".
-  Observe errand at approach as feature when watch(clock) < 1 "The herb-wife at {sender} wrapped the feverwort in a cloth and put it in your hands. 'The child at {home} has had the fever three days, and they have nothing left there,' she said. 'Don't dawdle.'".
+  Observe errand at approach as feature when watch(clock) < 1 "A child at {home} has had a fever for three days, and nobody there has anything left to treat it. The herb-wife at {sender} has sent you with feverwort. 'Don't dawdle,' she said.".
   Goal false.
 }

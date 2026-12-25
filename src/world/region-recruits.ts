@@ -83,7 +83,9 @@ export class RegionRecruits {
     Object.assign(imports, { keeper: `region.${town.id}_innkeeper`, traveller: `region.${town.id}_traveller`,
       inn: `region.${town.id}_${inn}` });
     // Once they have joined, it is over, and the Notes let it go (FH-25).
-    return [...known, ...this.lines('hiring', { hiring: JSON.stringify(this.table.hiring) })];
+    // The keeper is said to be the keeper: a name alone was nobody the ear had met (OR-11198).
+    return [...known, ...this.lines('hiring', { hiring: JSON.stringify(this.table.hiring
+      .replace('{house}', inn === 'taproom' ? ', who keeps the house,' : '')) })];
   }
   // A group of the template, filled: lines of a module written whole (the arrival's).
   // A group's lines filled: its declarations as values (KyrTemplates.declared, OR-8067), the module's head and its

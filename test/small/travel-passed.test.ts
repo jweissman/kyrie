@@ -10,10 +10,11 @@ describe('a journey told', () => {
     const event = {} as CampaignEvent;
     const done: Journeyed = { arrived: true, legs: [
       { command: 'go(a,b)', said: 'To the woodland', event, told: [{ text: 'A pedlar is coming the other way.', own: true,
-        at: 'woodland south of Reedbridge' }] },
+        at: 'woodland south of Reedbridge' }, { text: 'He waves.', own: true, at: 'woodland south of Reedbridge' }] },
       { command: 'go(b,c)', said: 'To the landing', event, told: [{ text: 'The tide is out.', own: true, at: 'the landing' },
         { text: 'Your torch burns out.' }] }] } as Journeyed;
-    expect(Travel.way(done).map(w => w.text)).toEqual(['At woodland south of Reedbridge: A pedlar is coming the other way.',
+    expect(Travel.way(done).map(w => w.text)).toEqual(['At woodland south of Reedbridge, a pedlar is coming the other way.',
+      'He waves.',
       'Your torch burns out.']);
   });
 });

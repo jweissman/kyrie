@@ -18,10 +18,11 @@ import { TvEpisode } from './tv-episode';
 // <steps>: a cold run's lines.txt (the runner's JSON acts), or plain labels, one a line, as `kyrie play` takes them.
 // Without --out the three are printed one after another.
 // painting: the scene's painting as the page draws it (Scenery.seen); faces: the portraits of those present, by their
-// name in capitals as a speaker is tagged (Kyrie TV, OR-8137: the serial's pictures, read from the screen, none made).
+// name in capitals as a speaker is tagged (Kyrie TV, OR-8137: the serial's pictures, read from the screen, none made);
+// people: those of them who go by a name of their own (scripts/heard-lint.ts asks whether it was said who they are).
 export interface Beat {
   turn: number; chose: string; said: Said; place: string; day: number; talk?: string; fight: boolean;
-  painting?: string; faces?: Record<string, Portrait>; title?: string;
+  painting?: string; faces?: Record<string, Portrait>; people?: string[]; title?: string;
 }
 // What the runner answers, as far as a script reads it: where the page stands, and what it tells of the place.
 type Answer = { moment?: string; led?: string[]; offer?: { primary?: Row[]; rest?: Row[] };
@@ -118,13 +119,14 @@ export class Teleplay {
     return row && JSON.stringify({ act: row.id });
   }
   // The page as it stands: the place, the day, its painting, and who is there with a likeness.
-  private stage(): Pick<Beat, 'place' | 'day' | 'painting' | 'faces'> {
+  private stage(): Pick<Beat, 'place' | 'day' | 'painting' | 'faces' | 'people'> {
     const { j } = this, c = j.session.campaign, place = c.world.one('at', 'party') ?? '';
     const screen = ScreenModel.build(c), painting = Scenery.seen(screen);
     const there = [...screen.people, ...screen.party].flatMap(({ name, portrait }) =>
       portrait ? [[name.split(', ')[0]!.toUpperCase(), portrait] as const] : []);
     return { place: Teleplay.named(j, place) ?? place, day: Math.floor((j.watch() * 10 + 8 * 60) / 1440),
-      faces: Object.fromEntries(there), ...painting ? { painting } : {} };
+      faces: Object.fromEntries(there), ...painting ? { painting } : {},
+      people: screen.people.map(p => p.name.split(', ')[0]!).filter(n => /^(?!The )[A-Z]/.test(n)) };
   }
   private since(from: number, chose: string): Beat[] {
     const { j } = this, stage = this.stage();

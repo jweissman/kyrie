@@ -59,7 +59,7 @@ describe('a drover who did not come home', () => {
     const told = ActionFeedbackView.read(s.campaign, event, before).observations;
     expect(told.filter(t => /ditch-mud/.test(t))).toHaveLength(1);
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text))
-      .toContain('Her coat is stiff with black ditch-mud to the belly.');
+      .toContain('The dog\'s coat is stiff with black ditch-mud to the belly.');
   }, 60000);
   // The follow-up review took the drover's knife, and the road still said it was in his belt.
   it('has his knife in his belt until it is taken', async () => {
@@ -68,9 +68,9 @@ describe('a drover who did not come home', () => {
     await Played.leg(s, 'wait');
     await Town.act(s, /^Search/);
     const seen = () => PlayerView.observe(s.campaign).observations.map(o => o.text);
-    expect(seen()).toContain('His knife is still in his belt.');
+    expect(seen()).toContain('The drover\'s knife is still in his belt.');
     await Town.act(s, /^Collect a drover's knife/);
-    expect(seen()).not.toContain('His knife is still in his belt.');
+    expect(seen()).not.toContain('The drover\'s knife is still in his belt.');
     expect(seen().join(' ')).not.toContain('knife');
   }, 60000);
   // The follow-up review found nothing to do for him but read that he was there. What becomes of him is the
@@ -100,7 +100,7 @@ describe('a drover who did not come home', () => {
     await Town.act(other.s, /^Bury him by the road/);
     expect(PlayerView.observe(other.s.campaign).observations.map(o => o.text))
       .toEqual(expect.arrayContaining([expect.stringContaining('a cairn of ditch-stones'),
-        expect.stringContaining('His knife lies on the cairn')]));
+        expect.stringContaining('The drover\'s knife lies on the cairn')]));
     GeneratedWorld.put(other.s, `${town}_taproom`);
     await Played.leg(other.s, 'wait');
     expect(Town.said(await Town.act(other.s, /what you found on the road$/))).toContain('He would like that');

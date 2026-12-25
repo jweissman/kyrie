@@ -22,8 +22,8 @@ describe('the opening while the world is made', () => {
     const setting = await host.handle({ kind: 'world', seed: 'iscoed', opening: 'none' } as never) as Setting;
     const opening = setting.origins?.find(o => o.id === 'drove')?.opening;
     expect(opening?.title).toBe('Down the drove road');
-    expect(opening?.beats[0]).toBe("Eleven days you have walked Bran ap Ifor's drove down from the fells to sell. The last "
-      + 'mile, in the dark, was the worst.');
+    expect(opening?.beats[0]).toBe("For eleven days you have helped Bran ap Ifor walk his cattle down from the fells to "
+      + 'sell. The last mile, in the dark, was the worst.');
     // Drawn while the world is made: that page, no steps of the engine's.
     const app = { state: { phase: 'loading', leaving: true, approach: 'plate', setting, party: [], origin: 'drove',
       stage: 'Setting out' },

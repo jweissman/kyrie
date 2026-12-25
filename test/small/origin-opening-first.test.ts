@@ -23,6 +23,6 @@ describe('the opening shown while the world is made', () => {
   });
   it('begins where the opening begins, its why, where that is known', () => {
     const lost = Origin.read('lost', { work: 'the barrow', where: 'the old woods', scene: 'The road comes out.' });
-    expect(lost?.beats[0]).toMatch(/^Her last letter is in your coat/);
+    expect(lost?.beats[0]).toMatch(/^Your sister went into the barrow/);
   });
 });

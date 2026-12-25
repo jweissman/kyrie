@@ -89,7 +89,7 @@
   Entity {e}_told: fact "A green lamp used to hang over {name}'s door on the {water}, they say in {town}.".
   Initially Assert leadsTo({e}_told, {hut}).
   Initially Assert bringsUp({innkeeper}, {e}_told).
-  Rule {e}_said when bringingUp(?who, {e}_told) says "'The perch is from the {water},' says {?who}. '{name} is out there alone. A green lamp used to hang over that door, and nobody asks where it went.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} caught this perch out on the {water}, and lives there alone,' says {?who}. 'A green lamp used to hang over that door. It is gone now.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not been(party, {hut}) toward {hut} "Go out to {name} about the green lamp.".
 --- fisherman_story bell
   // From The Still Hours: a cat that came back without its collar, and the one who went after it.

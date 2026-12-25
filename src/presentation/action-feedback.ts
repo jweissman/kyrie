@@ -457,7 +457,11 @@ export class ActionFeedbackView {
     const response = split ? undefined : Days.told(event) ?? Answers.told(event) ?? event.response;
     const answered = response ? `${response}${nothing}` : battleResult ?? (event.result === 'failure'
       ? 'Your attempt did not succeed.' : undefined);
-    const facts = answered === undefined && unsaid.length ? unsaid.map(k => k.text).join(' ') : undefined;
+    // Several things picked up on the way somewhere are noted, not recited where the walk ends: a wolf's killer, wax
+    // under a door, why boats put in and the oldest family had been told in one breath on coming into the first house
+    // (OR-11198). Each is still there to be seen where it was learned.
+    const passed = before.location?.id !== after.location?.id && unsaid.length > 1;
+    const facts = answered === undefined && unsaid.length && !passed ? unsaid.map(k => k.text).join(' ') : undefined;
     const fallback = answered !== undefined || facts !== undefined ? undefined
       : before.location?.id !== after.location?.id ? 'arrival'
       : !combat.length && action.schema === 'wait' ? 'wait' : undefined;

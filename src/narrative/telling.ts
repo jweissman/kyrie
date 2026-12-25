@@ -169,7 +169,7 @@ export class Telling {
     const actor = h.actor ?? '', question = Telling.asks.has(h.kind) && !memory.asking?.has(actor)
       ? RuleWords.asked(campaign, actor) : undefined;
     const context: Record<string, string> = { ...VoiceContext.of(campaign, h, memory.pairs), ...question ? { asking: 'yes' } : {} };
-    const speaking = { actor: this.called(campaign, actor), pronoun: context.pronoun, values: { question: question ?? '' },
+    const speaking = { actor: VoiceContext.introduced(campaign, actor, this.called(campaign, actor), context.moment), pronoun: context.pronoun, values: { question: question ?? '' },
       many: (campaign.readout.inhabitants?.[actor]?.length ?? 1) > 1 };
     // Words said only while something holds (Leaves "…" when …) are not said, nor any others, when they do not; of
     // several, the first that holds (Greets "…" when it is day, Greets "…" when it is night: the Book of Faces'

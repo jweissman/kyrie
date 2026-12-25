@@ -9,14 +9,14 @@ import { DeepMechanisms } from './deep-mechanisms';
 export class DeepSounds {
   static readonly q = JSON.stringify;
   static readonly sounds: Record<string, string> = {
-    savage: 'From {room} comes breathing that stops when you stop.',
+    savage: 'You hear breathing in {room}. It stops when you stop.',
     // Of what falls on whoever comes in, what kind of thing it is can be told from the sound of it (the follow-up
     // review met a banshee as a fight the moment its room was entered, with breathing for its warning).
-    'savage:undead': 'A cold comes out of {room}, and a breath let out and never drawn in.',
+    'savage:undead': 'Cold air comes out of {room}. Something in there breathes out, and never breathes in.',
     'savage:elemental': 'In {room} the air moves like weather, and stops when you stop.',
-    'savage:aberration': 'From {room} comes a slow wet sound that stops when you stop.',
+    'savage:aberration': 'You hear a slow, wet sound in {room}. It stops when you stop.',
     'savage:construct': 'From {room} comes stone grinding on stone, once.',
-    territorial: 'Movement in {room} goes still when you do.',
+    territorial: 'Something is moving in {room}. It stops when you stop.',
     ambush: 'The stone at the way to {room} is slick and smells of sweet rot: a lair, its keeper waiting in there.',
     // What anyone sees at the mouth of a way to where something lies in wait, read for what it is or not: a lone
     // first-level thief had walked into the barrow's ossuary spiders unwarned (PL-07, decision 4: every lethal band is
