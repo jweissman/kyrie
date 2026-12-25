@@ -112,17 +112,19 @@ Module discovery_rules "Reliable discovery and trusted reports" {
   // doors a search had found nothing nearly everywhere, and was offered everywhere (the owner, 6 November).
   Relation searchedAnywhere().
   Action search(actor: group, site: place) "Search {site}" {
-    Description "Go over the whole of the place, once. What it does not find is not there. A search the light gives out on is not made.".
+    Description "Go over the whole of the place, once. A search the light gives out on is not made.".
     Requires able(actor) and at(actor, site) and not benighted(actor) and not searched(actor, site)
       and (indoors(site) or answers(site, rummaging) or searchedAnywhere()).
     Time 2. Resolve rummage(actor). Interrupted when threatened(actor) or benighted(actor).
     On success { Assert searched(actor, site). }
     // Where nothing reads a search of the place, it finds nothing, and says so: twelve of fourteen searches in the
     // boredom census's walks (a cloth-hall, a bakehouse, a byre) ended on the plain words, twenty minutes gone and
-    // nothing said of what came of them (BO-03).
+    // nothing said of what came of them (BO-03). Said of what was found alone, never that nothing is there: a thing may
+    // wait on something else (the silver under the race, the mother candle in her own wax: OR-11205). A place that keeps
+    // one says itself what is in the way, on being searched.
     // The place last, where what its name says of where it lies can trail it ("the Black Rhyne, behind the pens"): put
     // before "with care", it read as a name pasted into the sentence (cold play 4, CL-47's 7).
-    Result "With care, a little at a time, you search {site}. Nothing is hidden here but what you can already see." when
+    Result "With care, a little at a time, you search {site}. You find nothing but what you can already see." when
       not answers(site, rummaging) and not searchedAnywhere().
     Result "With care, a little at a time, you search {site}.".
   }
