@@ -39,8 +39,18 @@ export class DeepParley {
     const spoken = !!g.ancestry || !!(Canon.creature(g.species!) as { tongues?: string[] }).tongues;
     return spoken && ['territorial', 'defensive', 'wary', 'proud'].includes(g.temperament);
   }
+  // What a band is to whoever would deal with it: its sort, and, where it has speech, that it speaks and goes.
   static spoken(b: string, g: DeepGroup): string[] {
-    return this.speaks(g) ? [...g.ancestry ? [] : this.kyr('speaks', { b }), ...this.kyr('goes', { b })] : [];
+    const sort = this.sort(g);
+    return [...sort ? this.kyr('sort', { b, sort }) : [],
+      ...this.speaks(g) ? [...g.ancestry ? [] : this.kyr('speaks', { b }), ...this.kyr('goes', { b })] : []];
+  }
+  // What kind of band it is (OR-11383): folk, the dead or beasts; a thing of ooze, stone or star-iron is none of these,
+  // and no calling has a way with it.
+  static sort(g: DeepGroup): 'folk' | 'dead' | 'beast' | undefined {
+    if (g.ancestry) { return 'folk'; }
+    const { type, kind } = Canon.creature(g.species!) as { type?: string; kind?: string };
+    return type === 'undead' ? 'dead' : kind === 'animal' ? 'beast' : undefined;
   }
   static lines(layout: DeepLayout, content: DeepContent[]): string[] {
     return content.flatMap(c => [...c.dwellers ? this.spoken(c.dwellers.id, c.dwellers.group) : [],

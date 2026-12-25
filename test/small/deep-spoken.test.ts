@@ -19,7 +19,7 @@ const speech = (who: string) => /Ancestry /.test(who)
 
 describe('a band of the deep that has speech', () => {
   it('can be spoken with, and goes once warned off; a beast cannot, nor whatever keeps the bottom', () => {
-    const wrong: string[] = [], met = { speaking: 0, mute: 0 };
+    const wrong: string[] = [], met = { speaking: 0, mute: 0 }, sorts: Record<string, number> = {};
     for (const art of DeepPurposes.order) {
       for (let n = 0; n < 80; n++) {
         const region = { name: `home${n}`, key: `home${n}`, sites: [] } as unknown as Region;
@@ -32,11 +32,16 @@ describe('a band of the deep that has speech', () => {
           const said = /Ancestry /.test(line) || text.includes(`talks(${id})`);
           met[speaks ? 'speaking' : 'mute']++;
           if (speaks ? !said || !goes : goes || text.includes(`talks(${id})`)) { wrong.push(`${art} ${n}: ${id}`); }
+          // What sort of band it is, which a calling's own way past it is by (OR-11383): never said of a keeper.
+          const sort = text.match(new RegExp(`bandSort\\(${id}, sort_(\\w+)\\)`))?.[1];
+          if (sort) { sorts[sort] = (sorts[sort] ?? 0) + 1; }
+          if (keeper ? sort : /Ancestry /.test(line) && sort !== 'folk') { wrong.push(`${art} ${n}: ${id} of ${sort}`); }
         }
       }
     }
     expect(wrong).toEqual([]);
     expect(met.speaking).toBeGreaterThan(300);
     expect(met.mute).toBeGreaterThan(1000);
+    expect(['folk', 'beast', 'dead'].filter(k => (sorts[k] ?? 0) < 100)).toEqual([]);
   }, 30000);
 });

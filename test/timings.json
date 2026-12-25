@@ -2889,6 +2889,7 @@
     "test/small/coordinates-out.test.ts": 1400,
     "test/small/held-then-fought.test.ts": 2300,
     "data/adventures/wrayford/specs": 12400,
-    "test/small/greeted-by-sight.test.ts": 3700
+    "test/small/greeted-by-sight.test.ts": 3700,
+    "test/small/a-callings-way-past.test.ts": 5500
   }
 }

@@ -5,6 +5,9 @@
 --- speaks
   // Any band of a kind with speech and a temper that hears words can be spoken with (data/rules/inhabitants.kyr).
   Initially Assert talks({b}).
+--- sort
+  // What kind of band it is, for a calling's own way past it (inhabitants.kyr, bandSort).
+  Initially Assert bandSort({b}, sort_{sort}).
 --- goes
   // Warned off, it has gone once the company has (inhabitants.kyr, band_quits).
   Initially Assert quitsWarned({b}).

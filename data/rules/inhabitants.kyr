@@ -414,7 +414,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     Requires able(hearers) and talks(hearers)
       and temperament(hearers, ?t) and hears(?t) and not tolerates(hearers, actor) and not assails(hearers, actor)
       and not routed(hearers) and not spokenTo(hearers, actor) and not renounced(actor, deception)
-      and not daresNotLies(actor).
+      and not daresNotLies(actor) and not hasArt(actor, ?own, hearers).
     Resolve check(actor, deception, dc_fair).
     On success {
       Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).
@@ -423,6 +423,125 @@ Module inhabitants "How creatures that live somewhere answer those who come into
     On failure { Assert spokenTo(hearers, actor). Assert assails(hearers, actor). }
     Result "You say you are after the same thing as {hearers}, and are taken at your word.".
     Otherwise "You say you are after the same thing as {hearers}. The lie is seen through.".
+  }
+  // A calling's own way past a band, by the kind of band it is (OR-11383): a table, so that a new way is a row of it and
+  // its words. Whoever of the company is of the calling does it, by the skill the calling has. The band hears one word
+  // or sees one art, never both (spokenTo), and what a calling has for it stands in the lie's place, so that a page
+  // keeps its rows. An art that empties the place sends the band off for good, and what it had lies where it stood
+  // (band_lets_fall); one that ends in peace leaves it there, letting the company be. A bold one that fails is a fight;
+  // the others cost the band's patience, as an asking does. None is of any use on what is far beyond the company.
+  Kind bandart. Kind bandsort. Relation bandSort(group, bandsort).
+  Entity sort_dead: bandsort "the dead". Entity sort_beast: bandsort "beasts". Entity sort_folk: bandsort "folk".
+  Relation artOf(callingkind, bandart, bandsort). Relation artSkill(bandart, capability).
+  Relation artEmpties(bandart). Relation artBold(bandart).
+  Entity art_office: bandart "Say the office for". Initially Assert artSkill(art_office, rites).
+    Initially Assert artOf(calling_cleric, art_office, sort_dead). Initially Assert artEmpties(art_office).
+    Initially Assert artBold(art_office).
+  Entity art_drive: bandart "Drive off". Initially Assert artSkill(art_drive, brawn).
+    Initially Assert artOf(calling_warrior, art_drive, sort_beast). Initially Assert artEmpties(art_drive).
+    Initially Assert artBold(art_drive).
+  Entity art_stone: bandart "Throw a stone past". Initially Assert artSkill(art_stone, stealth).
+    Initially Assert artOf(calling_thief, art_stone, sort_beast). Initially Assert artEmpties(art_stone).
+    Initially Assert artBold(art_stone).
+  Entity art_sign: bandart "Give the thieves' sign to". Initially Assert artSkill(art_sign, deception).
+    Initially Assert artOf(calling_thief, art_sign, sort_folk). Initially Assert artBold(art_sign).
+  Entity art_wonder: bandart "Write a word on the air before". Initially Assert artSkill(art_wonder, lore).
+    Initially Assert artOf(calling_mage, art_wonder, sort_folk).
+    Initially Assert artOf(calling_mage, art_wonder, sort_dead). Initially Assert artEmpties(art_wonder).
+  Entity art_sit: bandart "Sit down before". Initially Assert artSkill(art_sit, insight).
+    Initially Assert artOf(calling_monk, art_sit, sort_folk).
+    Initially Assert artOf(calling_monk, art_sit, sort_beast).
+    Initially Assert artOf(calling_monk, art_sit, sort_dead).
+  Entity art_gentle: bandart "Gentle". Initially Assert artSkill(art_gentle, woodcraft).
+    Initially Assert artOf(calling_ranger, art_gentle, sort_beast).
+  Query farBeyond(g: group, c: group) means memberOf(?f, g)
+    and not (memberOf(?m, c) and awake(?m) and levelOf(?m) + 3 >= levelOf(?f)).
+  Query hasArt(c: group, a: bandart, g: group) means bandSort(g, ?s) and artOf(?k, a, ?s) and memberOf(?m, c)
+    and awake(?m) and hasCalling(?m, ?k) and not farBeyond(g, c).
+  // What the calling notices from next door, by a way that can be seen through, and nobody else does (OR-11385): once a
+  // day, of one band, and its way with that band is the easier for it (artRead).
+  Relation artTell(bandart, bandsort, fact). Relation artRead(group, group). Measure artLooks(group).
+  Entity art_office_seen: fact "Nobody tied the hands of the dead in {?p}, or shut their eyes. They were never finished.".
+    Initially Assert artTell(art_office, sort_dead, art_office_seen).
+  Entity art_drive_seen: fact "The floor of {?p} is clawed, and all one way: backwards. Whatever is in there gives ground.".
+    Initially Assert artTell(art_drive, sort_beast, art_drive_seen).
+  Entity art_stone_seen: fact "Every drip in {?p} is answered by a scrabble. Whatever is in there goes by its ears.".
+    Initially Assert artTell(art_stone, sort_beast, art_stone_seen).
+  Entity art_sign_seen: fact "A mark is cut beside the way to {?p}, two strokes and a hook. It is the trade's, and new.".
+    Initially Assert artTell(art_sign, sort_folk, art_sign_seen).
+  Entity art_wonder_seen: fact "Somebody has chalked a charm against magic beside the way to {?p}, and spelled it wrong.".
+    Initially Assert artTell(art_wonder, sort_folk, art_wonder_seen).
+    Initially Assert artTell(art_wonder, sort_dead, art_wonder_seen).
+  Entity art_sit_seen: fact "The breathing in {?p} is quick and high. Nothing in there has slept.".
+    Initially Assert artTell(art_sit, sort_folk, art_sit_seen).
+    Initially Assert artTell(art_sit, sort_beast, art_sit_seen).
+  Entity art_gentle_seen: fact "There are droppings by the way to {?p}, full of fur. Whatever is in there has eaten today.".
+    Initially Assert artTell(art_gentle, sort_beast, art_gentle_seen).
+  Query bandNextDoor() means company(?c) and at(?c, ?q) and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s).
+  Rule art_noticed when bandNextDoor() and company(?c) and watch(clock) >= artLooks(?c) and at(?c, ?q)
+    and connects(?w, ?q, ?p) and at(?g, ?p) and bandSort(?g, ?s) and able(?g) and visibleTo(?w, ?c) and artTell(?a, ?s, ?f)
+    and hasArt(?c, ?a, ?g) and not tolerates(?g, ?c) and not spokenTo(?g, ?c) and not artRead(?g, ?c) says "{?f}" {
+    Assert artRead(?g, ?c). Set artLooks(?c) to watch(clock) + 144.
+  }
+  // A fair thing to try, easier with what was noticed, and harder with one that outranks everybody in the company.
+  Query outranks(g: group, c: group) means memberOf(?f, g)
+    and not (memberOf(?m, c) and awake(?m) and levelOf(?m) >= levelOf(?f)).
+  Query artAgainst(g: group, c: group, d: difficulty) means
+    (artRead(g, c) and not outranks(g, c) and not distinct(d, dc_easy))
+    or (not artRead(g, c) and outranks(g, c) and not distinct(d, dc_hard))
+    or (artRead(g, c) and outranks(g, c) and not distinct(d, dc_fair))
+    or (not artRead(g, c) and not outranks(g, c) and not distinct(d, dc_fair)).
+  Query barsBy(g: group, c: group) means warned(g, c) or talks(g) and temperament(g, ?t) and hears(?t).
+  Action try_art(actor: group, ownart: bandart, hearers: group, ownskill: capability, artsteep: difficulty, site: place) "{ownart} {hearers}" before hearers {
+    Time 5 minutes.
+    Requires able(hearers) and not tolerates(hearers, actor) and not assails(hearers, actor) and not routed(hearers)
+      and not spokenTo(hearers, actor) and barsBy(hearers, actor) and hasArt(actor, ownart, hearers) and artSkill(ownart, ownskill)
+      and artAgainst(hearers, actor, artsteep).
+    Resolve check(actor, ownskill, artsteep).
+    On success {
+      Assert spokenTo(hearers, actor). Assert tolerates(hearers, actor). Retract warned(hearers, actor).
+      If artEmpties(ownart), Assert warnedOff(hearers, actor).
+      If artEmpties(ownart), Assert shedAt(hearers, site).
+      If artEmpties(ownart), Retract at(hearers, site).
+      If artEmpties(ownart), Assert quit(hearers).
+    }
+    On failure {
+      Assert spokenTo(hearers, actor).
+      If artBold(ownart), Assert assails(hearers, actor).
+      If not artBold(ownart), Assert warned(hearers, actor).
+      If not artBold(ownart), Set patience(hearers) to watch(clock) + 1.
+    }
+    Result "You say it to the last word. Where {hearers} stood there is dust, and it settles." when not distinct(ownart, art_office).
+    Result "Shield arm first, a step at a time, you walk {hearers} out by the far way." when not distinct(ownart, art_drive).
+    Result "The stone goes clattering off down the dark, and {hearers} after it." when not distinct(ownart, art_stone).
+    Result "Two fingers, the left cuff. {hearers} had not looked for one of the trade down here, and the way is yours." when not distinct(ownart, art_sign).
+    Result "It hangs there, burning. By the time it goes out there is nobody left to read it." when not distinct(ownart, art_wonder).
+    Result "You sit until your breath is the slowest thing in the room. After that you are let be." when not distinct(ownart, art_sit).
+    Result "You give your scent, your open hands, and time. {hearers} will know you again." when not distinct(ownart, art_gentle).
+    Otherwise "You say it to the last word, and nobody here is listening." when not distinct(ownart, art_office).
+    Otherwise "You go in shield arm first. It is like leaning on a wall that bites." when not distinct(ownart, art_drive).
+    Otherwise "The stone drops short, at your own feet." when not distinct(ownart, art_stone).
+    Otherwise "Two fingers, the left cuff. It is last year's sign." when not distinct(ownart, art_sign).
+    Otherwise "It goes out like a match in the rain." when not distinct(ownart, art_wonder).
+    Otherwise "You sit, and your knee clicks like a lock." when not distinct(ownart, art_sit).
+    Otherwise "You give your scent, and it is the wrong one today." when not distinct(ownart, art_gentle).
+  }
+  // The dead that fall on whoever comes in hear it from the next room, by a way that can be seen through, one lot of
+  // them to a room (as drawnFirst); and come to whoever has said it badly.
+  Query saysOffice(c: group) means memberOf(?m, c) and hasCalling(?m, calling_cleric) and awake(?m).
+  Query deadAlone(g: group, p: place) means not (at(?o, p) and able(?o) and distinct(?o, g) and bandSort(?o, sort_dead)).
+  Action office_at(actor: group, lurker: group, whence: place, artsteep: difficulty, site: place) "Say the office at the door of {whence}" {
+    Requires able(actor) and company(actor) and saysOffice(actor) and not threatened(actor)
+      and at(actor, site) and connects(?w, site, whence) and visibleTo(?w, actor) and at(lurker, whence) and bandSort(lurker, sort_dead) and temperament(lurker, temper_savage)
+      and able(lurker) and not routed(lurker) and not spokenTo(lurker, actor) and not farBeyond(lurker, actor)
+      and deadAlone(lurker, whence) and artAgainst(lurker, actor, artsteep).
+    Time 5 minutes.
+    Resolve check(actor, rites, artsteep).
+    On success { Assert spokenTo(lurker, actor). Assert shedAt(lurker, whence). Assert warnedOff(lurker, actor).
+      Retract at(lurker, whence). Assert quit(lurker). }
+    On failure { Assert spokenTo(lurker, actor). Assert at(lurker, site). }
+    Result "You say it to the last word. Something in {whence} sits down, and does not get up.".
+    Otherwise "You say it to the last word, and something in {whence} gets up.".
   }
   Rule lie_found_out when deceived(?g, ?c) and not together(?g, ?c) and untilLight(clock) == 1 {
     Retract deceived(?g, ?c). Retract tolerates(?g, ?c). Assert seenThrough(?g, ?c).
