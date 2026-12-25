@@ -243,7 +243,15 @@ Feature: Character creation
     Wanted: A feat or perk chosen at every level (the owner: "you want to know feats and perks are chosen at every
       level as an incentive to level up"): a house rule over the SRD's cadence | the owner, 26 November (composition
       by contrast; doc/design/direction-2026-11-26-composition.md)
-    Status: open (26 Nov)
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A perk at rest
+    Test: asks a perk again at the next level gained, one for every level
+    Status: closed (25 Dec, triage-1225): every level gained gives a perk to choose (Advancement.train,
+      src/rules/advancement.ts, which gives the owner's word of 1 December for it: "at least one perk per level"),
+      asked as the place's four at the sheltered rest after it (OR-8123), and Orsino's feat at every fifth level
+      beside it. The pin takes one member to the second level and the third: a perk is asked at each, the third
+      level's from those not yet taken, and both are theirs after. No tabletop proof came first, as this row's How
+      had it: the rule was asked for outright and built as a rules slice · before: open (26 Nov)
     How: a direction, proved on a tabletop first like the economy (OR-678), then as a rules slice the player meets at
       each level-up
     When: M22-beta, Game

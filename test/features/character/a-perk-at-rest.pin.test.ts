@@ -26,10 +26,10 @@ const life = () => Tiny.start(inn, { horizon: ['care'],
 type Life = Awaited<ReturnType<typeof life>>;
 const store = (t: Life) => (t.campaign as unknown as { creatures: CreatureStore }).creatures;
 const member = (t: Life): Creature => store(t).get(t.campaign.readout.partyIds[0]!);
-// Experience to the second level, as a fight's award would leave it.
-const earned = (t: Life) => {
+// Experience to the second level (or the one said), as a fight's award would leave it.
+const earned = (t: Life, level = 2) => {
   const lease = store(t).acquire([member(t).id]);
-  lease.creatures[0]!.state.experience = Advancement.threshold(2);
+  lease.creatures[0]!.state.experience = Advancement.threshold(level);
   lease.commit(lease.creatures); lease.release();
   return t.look();
 };
@@ -75,6 +75,26 @@ describe('Character › A perk at rest', () => {
     // A weapon's focus: a blow with that kind of weapon lands more often.
     expect(id).toStartWith('focus_');
     expect(hits(member(t), kind)).toBe(before + 1);
+  });
+  // Every level, not the second alone (OR-1083; the owner, 26 November: "you want to know feats and perks are chosen
+  // at every level as an incentive to level up"): the second level's perk taken, the third level asks another, one of
+  // those not yet taken.
+  it('asks a perk again at the next level gained, one for every level', async () => {
+    const t = earned(await life());
+    await t.perform('rest(t__inn)');
+    expect(member(t).state.advances?.perks).toBe(1);
+    const first = perks(t)[0]!.command!, taken = DeclaredChoices.bare(/,([^,)]+)\)$/.exec(first)![1]!);
+    await t.perform(first);
+    expect([member(t).state.advances?.perks, perks(t)]).toEqual([0, []]);
+    earned(t, 3);
+    await t.perform('rest(t__inn)');
+    expect(member(t).base.level).toBe(3);
+    expect(member(t).state.advances?.perks).toBe(1);
+    const again = perks(t).map(o => DeclaredChoices.bare(/,([^,)]+)\)$/.exec(o.command!)![1]!));
+    expect(again.length).toBeGreaterThan(0);
+    expect(again).not.toContain(taken);
+    await t.perform(perks(t)[0]!.command!);
+    expect(member(t).traits).toEqual(expect.arrayContaining([taken, again[0]!]));
   });
 });
 

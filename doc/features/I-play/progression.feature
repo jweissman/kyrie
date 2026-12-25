@@ -21,6 +21,12 @@ Feature: Levels and growth
     Test: takes the perk chosen, the four the place's own again, and the next fight reads it
     Sources: OR-8123
 
+  Scenario: asks a perk again at the next level gained, one for every level
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A perk at rest
+    Test: asks a perk again at the next level gained, one for every level
+    Sources: OR-1083
+
   Scenario: reckons a won fight by the SRD's table, from each creature's challenge and the company's level
     Spec: test/advancement.test.ts
     In: advancement
