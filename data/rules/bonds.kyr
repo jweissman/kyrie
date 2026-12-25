@@ -82,6 +82,10 @@ Module world_bonds "Standing with people, and what each of them values" {
   Query mayAsk(who: group) means watch(clock) >= favourNext(clock) and not askedFavour(who) and alongSince(who) > 0
     and watch(clock) >= alongSince(who) + 6 and joinedAs(?m, who) and awake(?m)
     and travelsWith(who, ?c) and not threatened(?c).
+  // A night slept on it (`{Finnan} sleeps on it`, scene.mercy): what somebody comes to say or do the next day, by
+  // daylight, of what the company did today.
+  Measure sleptOnBy(group).
+  Query hasSleptOn(who: group) means sleptOnBy(who) > 0 and day(clock) >= sleptOnBy(who) and not dark().
   // What each role esteems (eco's sixteen): the guardians what keeps a house going, the artisans what is made and
   // shown, the rationals what is found out and carried through, the idealists what is cared for and held to.
   Initially Assert esteems(role_provider, deed_provision). Initially Assert esteems(role_provider, deed_gift).

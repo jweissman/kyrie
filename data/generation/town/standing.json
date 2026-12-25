@@ -2,7 +2,7 @@
   "about": "What the first town's shrine-keeper says along the path to companionship (data/generation/town/bond.kyrt), in the keeper's own voice: droll where their wit is high, grim where their demeanor is low, plain otherwise (src/world/town-standing.ts). {P} is the keeper, {D} Trader 2, {M} Trader 1; {they}, {them}, {their} and {They} the keeper's pronouns; {town} the town; {called} what its shrine keeps. Each turn within the speech rules: three things or five lines.",
   "voices": {
     "plain": {
-      "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went down under the stones with the keeper before me. It never came up.'",
+      "lacks": "'The thatch lets the rain in, and the lamp has no oil,' says {P}. 'The bell went the night {D}'s mother did. Ask {D} who had it.'",
       "thanks": "{P} puts the coins in the box under {called}. 'That keeps the fire a month. Thank you.'",
       "thatch": "'There is reed cut down by the landing,' says {P}. 'I will have it on in a few hours.'",
       "oil": "{P} fills the lamp and lights it from the fire. 'It has been dark since the frost.'",
@@ -10,10 +10,10 @@
       "rung": "{P} rings the bell over {recipient} and says the god's name. The sound goes out over the green.",
       "warm": "'Come by the fire when you are passing,' says {P}.",
       "trust": "{P} looks at you a long while. 'I would trust you with the shrine's own box.'",
-      "come": "'I have wanted to see under the stones since the bell went down,' says {P}. '{D} will tend the fire. I will come.'"
+      "come": "'I have wanted to see under the stones since {D}'s mother went down,' says {P}. '{D} will tend the fire. I will come.'"
     },
     "droll": {
-      "lacks": "'It is a fine shrine, if you like rain on your head,' says {P}. 'The bell went under the stones with the last keeper, who never came up.'",
+      "lacks": "'It is a fine shrine, if you like rain on your head,' says {P}. 'The bell went the night the last keeper did. Ask {D} who had it.'",
       "thanks": "{P} weighs the coins in one palm. 'The god thanks you. I will spend it.'",
       "thatch": "'Then the god will stay dry,' says {P}. 'There is reed down by the landing. It will be on in a few hours.'",
       "oil": "{P} lights the lamp. 'Now the god can see who comes in.'",
@@ -24,7 +24,7 @@
       "come": "'I would like to see you come back up,' says {P}. '{D} can tend the fire. I will come.'"
     },
     "grim": {
-      "lacks": "'The roof leaks and the lamp is dry,' says {P}. 'The bell went under the stones with the last keeper. Neither came back.'",
+      "lacks": "'The roof leaks and the lamp is dry,' says {P}. 'The bell went the night the last keeper did. Ask {D} who had it.'",
       "thanks": "{P} puts the coins in the box without counting them. 'It will go on oil.'",
       "thatch": "'Reed is cut by the landing,' says {P}. 'It will be on in a few hours.'",
       "oil": "{P} lights the lamp and stands by it a while. 'It has been dark too long.'",
@@ -46,7 +46,7 @@
       "heard": "You tell {P} of every mile of it, the worst first. {P} laughs in the right places. 'I will tell that one at the fire.'" }
   },
   "unheard": "'As you like,' says {P}.",
-  "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. You might have brought it here.'",
+  "sold": "{P} does not look up from the fire. 'I hear the bell is for sale at {M}'s. There is no bed for you here until it hangs.'",
   "trader": {
     "store": "'Rope and lamp oil sell out soonest,' says {M}. 'I order by what comes back down the hill. Nobody tells me what is up there.'",
     "below": "'You have been under the stones,' says {M}, and finds the chalk. 'What did you want most, down there?'",

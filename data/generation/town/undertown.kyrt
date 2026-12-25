@@ -457,7 +457,7 @@
     On discuss { Increase quantity(actor, gold) by 10. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_rest with {t}_merchant "Tell {{t}_merchant} the rats' nest in the drain is cleared" when {t}_u_done({t}_u_rats_job) and {t}_u_nest_cleared({t}_u_rats_job) and {t}_u_halved({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
-    Says "{{t}_merchant} hears about the nest and the old buck rat, and counts out the other four coin, with a lantern and two flasks of oil set on the counter. 'That drain goes under half the town,' says {{t}_merchant}. 'If you're going back down it, go with a light that won't blow out.'".
+    Says "{{t}_merchant} counts out the other four coin, and sets a lantern and two flasks of oil beside them. 'If you're going back down that drain, go with a light that won't blow out.'".
     On discuss { Increase quantity(actor, gold) by 4. Give lantern to actor. Give 2 lamp_oil to actor. Assert {t}_u_paid({t}_u_rats_job). Retract knows(actor, {t}_u_rats_job). Assert grateful({t}_merchant, actor). Set {t}_u_thanked_at({t}_merchant) to watch(clock). }
   }
   Topic {t}_u_rats_job_half with {t}_merchant "Tell {{t}_merchant} the rats under the corn-store are dead" when {t}_u_done({t}_u_rats_job) and not {t}_u_nest_cleared({t}_u_rats_job) and not {t}_u_paid({t}_u_rats_job) once {
@@ -573,7 +573,7 @@
     Time 1.
     Resolve check(actor, rites, dc_fair).
     On success { Assert state({t}_u_candle, snuffed). Retract state({t}_u_candle, alight). Retract at({t}_u_raiser, {t}_u_ossuary). Assert {t}_u_done({t}_u_raiser). }
-    Result "You say the words for the dead that every shrine keeps, slowly, as they are meant to be said. The flame on the black candle leans as if a door had opened somewhere, and goes out. The man in the muddy coat looks at you as if you had struck him. He goes up the stair at a run, and out of {town} before morning. The book he leaves on the bones.".
+    Result "You say the words for the dead that every shrine keeps, slowly. The flame on the black candle leans as if a door had opened somewhere, and goes out. The man in the muddy coat looks at you as if you had struck him. He goes up the stair at a run, and out of {town} before morning. The book he leaves on the bones.".
     Otherwise "The words come, but the black candle's flame does not move. The dead turn their heads toward the sound.".
   }
   // A thief's way (journey 2 of Mission 19, 7 November: the same opening played as a cleric and as a thief, the
@@ -630,7 +630,7 @@
     On discuss { Increase quantity(actor, gold) by 15. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert {t}_u_paid({t}_u_dead_job). Retract knows(actor, {t}_u_dead_job). }
   }
   Topic {t}_u_dead_job_rest with {t}_priest "Tell {{t}_priest} the raiser of the dead is gone" when {t}_u_done({t}_u_dead_job) and {t}_u_done({t}_u_raiser) and {t}_u_halved({t}_u_dead_job) and not {t}_u_paid({t}_u_dead_job) once {
-    Says "{{t}_priest} hears it all with eyes shut, then says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
+    Says "{{t}_priest} says the names of the three in the opened graves. Then the rest of the money, and from the shrine's chest a charm of ashwood and two stoppered bottles. 'The charm is for going among the dead, the bottles for after.'".
     On discuss { Increase quantity(actor, gold) by 5. Give ashwood_charm to actor. Give 2 minor_healing_potion to actor. Assert {t}_u_paid({t}_u_dead_job). Retract knows(actor, {t}_u_dead_job). }
   }
   Topic {t}_u_dead_job_half with {t}_priest "Tell {{t}_priest} the dead under the churchyard are laid" when {t}_u_done({t}_u_dead_job) and not {t}_u_done({t}_u_raiser) and not {t}_u_paid({t}_u_dead_job) once {

@@ -54,7 +54,7 @@ describe('Character › A bond with the keeper', () => {
     expect(s.bonds).toBeUndefined();
     await act('what the matter is');
     await act('what the shrine is short of');
-    expect(told()).toMatch(/The bell went under the stones with the last keeper/);
+    expect(told()).toMatch(/The bell went the night the last keeper did\. Ask Finnan who had it/);
     expect(standing('priest')).toBe(1);
     expect(s.bonds).toEqual([expect.stringMatching(/^Samwise, \w+, a provider at heart: acquainted$/)]);
     // She asks unasked, by her nature (a guardian's: have you eaten?).
@@ -94,7 +94,7 @@ describe('Character › A bond with the keeper', () => {
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_stones'); await to('ud');
     await say('light:region__party_1__torch');
     await say('company/0:Search here');
-    expect(told()).toMatch(/The bottom step rings faintly under your foot\./);
+    expect(told()).toMatch(/The bottom step rocks under your foot\./);
     await act('^Collect a bronze hand-bell');
     // Levan asks what the company wanted most below, and an answer is an account too, which an inventor esteems.
     await to('green'); await to('shop');

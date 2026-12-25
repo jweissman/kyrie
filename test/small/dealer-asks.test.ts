@@ -8,8 +8,8 @@ import type { Settlement } from '../../src/world/region-writer';
 // The first town's people start things, and remember how they came out (OR-10824; OR-149: "people who ask, interrupt,
 // refuse and take initiative"): the one who buys what the wild gives, once the company is bound for the stones, says
 // who went there before it and asks who goes with it; someone at the fire who hears that it knows no one puts in a
-// word; come back up, it is asked after her; carrying her bell, where it lay; and what was done with the bell is read
-// by what they say next. In a fragment (StandingTown), the company already bound there.
+// word; come back up, it is asked after her; and what was done with the bell is read by what they say next (what was
+// said of it before is test/small/missing-bell's). In a fragment (StandingTown), the company already bound there.
 const keeper = S.nature('provider');
 const bound = async (more = '') => {
   const t = await S.start(keeper, l => `${l}\nInitially Assert oak_wood_bound(party).\n${more}`);
@@ -78,19 +78,14 @@ describe('the one who buys what the wild gives', () => {
     expect(t.screen.aims?.find(a => a.followed)?.text).toContain("Take the shrine's bell to Samwise");
     expect(gold()).toEqual(['exit:t__oak_green']);
   });
-  it('asks where the bell was, will not take it, and hears it hung', async () => {
+  it('hears the bell hung', async () => {
     const t = await bound(), before = S.standing(t, 'innkeeper');
     await t.play('^Say you go better alone');
     await down(t, 'Search here', 'Take');
-    await t.play("To Finnan's house", '^Talk to Finnan');
-    expect(S.told(t)).toMatch(/Finnan has seen the bell\. 'Where was it\?'/);
-    expect(answers(t)).toEqual(['Say it lay at the stair under the fallen stones', 'Hold the bell out to Finnan']);
-    await t.play('^Hold the bell out to Finnan');
-    expect(S.told(t)).toMatch(/'No,' says Finnan\. 'Give it to Samwise\. I want to hear it\.'/);
-    await t.play('^Take your leave', 'To the green', 'To the shrine of Lugh', '?^Talk to Samwise',
+    await t.play('To the shrine of Lugh', '?^Talk to Samwise',
       '^Give Samwise the bell from under the stones', '?^Take your leave', 'To the green', "To Finnan's house");
     expect(S.told(t)).toMatch(/'I heard the bell,' says Finnan\. 'I was at the door before I knew why\.'/);
-    expect(S.standing(t, 'innkeeper') - before).toBe(3);
+    expect(S.standing(t, 'innkeeper') - before).toBe(2);
   });
   it('says what it is to see the bell for sale', async () => {
     const t = await bound();
@@ -98,7 +93,7 @@ describe('the one who buys what the wild gives', () => {
     await down(t, 'Search here', 'Take');
     await t.play("To Levan's store", '?^Talk to Levan', '?^Say you wanted more light', 'Sell › A bronze hand-bell',
       '?^Take your leave', 'To the green', "To Finnan's house");
-    expect(S.told(t)).toMatch(/'Levan has my mother's bell on a shelf,' says Finnan\. 'With a price on it\.'/);
+    expect(S.told(t)).toMatch(/'Levan has my mother's bell on a shelf,' says Finnan\. 'The tinker sold it, then\.'/);
   });
 });
 describe('what the store lays in', () => {

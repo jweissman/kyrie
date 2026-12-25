@@ -52,7 +52,7 @@
 --- shrine
   Entity {t}_shrine_lacks: fact "The shrine of {town} is short of thatch, oil for its lamp and the bell for its empty frame.".
   Entity {t}_mother: fact "{{dealer}}'s mother kept the shrine of {town}. She went to the fallen stones alone, and never came back.".
-  Entity {t}_bell_lost: fact "The shrine's bell went down under the fallen stones with the keeper before {{t}_priest}, and did not come up.".
+  Entity {t}_bell_lost: fact "The shrine's bell went the night the keeper before {{t}_priest} did.".
   Relation {t}_shrine_roofed(). Relation {t}_shrine_lamp_lit(). Relation {t}_shrine_bell_hung().
   Relation {t}_lack_told(group). Relation {t}_gave(group). Measure {t}_roof_due(group).
   Observe {t}_drip at {t}_shrine as fixture when not {t}_shrine_roofed() "The thatch lets the rain in, and a bucket stands under the drip." teaches {t}_shrine_lacks.
@@ -87,32 +87,40 @@
 // The bell, under the fallen stones: lying in the dust where the last keeper fell, found by searching there, a find
 // before it is anyone's errand.
 --- bell
-  Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 1 described "A bronze hand-bell, green with damp. Its handle is worn smooth, and its clapper is tied up in a rag.".
-  Discovery {t}_bell_found "In the dust under the bottom step lies a bronze hand-bell, its clapper tied up in a rag." {
-    Found by searching {t}_ud "The bottom step rings faintly under your foot.".
+  Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 1 described "A bronze hand-bell, green with damp, its clapper tied up in a rag.".
+  Discovery {t}_bell_found "The shrine's bell lay under the bottom step." {
+    Found by searching {t}_ud "The bottom step rocks. In the dust under it lies a bronze hand-bell.".
   }
   Item {t}_shrine_bell "a bronze hand-bell" is {t}_bell_kind at {t}_ud hidden until {t}_bell_found.
-  // Old bronze, and worth something to a trader: it can be sold, instead of given back.
-  Initially Assert valuable({t}_bell_kind).
+  // Old bronze, and worth something to a trader: it can be sold, instead of given back. Looked at closely, it says who
+  // took it down.
+  Initially Assert valuable({t}_bell_kind). Initially Assert probeable({t}_shrine_bell). Initially Assert suits({t}_shrine_bell, looking).
+  Initially Assert wontBuy({dealer}, {t}_shrine_bell).
   Topic {t}_bell_back with {t}_priest "Give {{t}_priest} the bell from under the stones" when holding(actor, {t}_bell_kind) once {
     Says {!bell}.
-    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert knows(actor, {t}_bell_lost). Assert knows(actor, {t}_mother). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
+    On discuss { Spend {t}_shrine_bell from actor. Assert {t}_shrine_bell_hung(). Assert keeps({t}_priest, {t}_shrine_bell). Retract refusesService({t}_priest, actor). Assert knows(actor, {t}_bell_lost). Assert knows(actor, {t}_mother). Increase standingWith({t}_priest, actor) by 3. If esteemed({t}_priest, deed_cause), Increase standingWith({t}_priest, actor) by 1. }
   }
   // Sold instead of given back, what the keeper cares about is treated so: their standing falls by two (never below
-  // nothing), and they say so when next the company comes to the shrine. It may yet be bought back and given.
+  // nothing), and they say so when next the company comes to the shrine, and have no bed for it until the bell hangs.
+  // It may yet be bought back and given.
   Relation {t}_bell_sold().
-  Rule {t}_bell_sold_on when keeps(?buyer, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
-  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} said by {t}_priest { }
+  Rule {t}_bell_sold_on when keeps({t}_merchant, {t}_shrine_bell) and not {t}_bell_sold() { Assert {t}_bell_sold(). If standingWith({t}_priest, party) >= 2, Decrease standingWith({t}_priest, party) by 2. If not standingWith({t}_priest, party) >= 2, Set standingWith({t}_priest, party) to 0. }
+  Rule {t}_sold_heard heard at {t}_shrine when {t}_bell_sold() and at(party, {t}_shrine) and at({t}_priest, {t}_shrine) and not {t}_shrine_bell_hung() once says {!sold} said by {t}_priest { Assert refusesService({t}_priest, party). }
   // Its boon: the bell rung over one of the company before they go below, the god's favour asked for nothing, once a
   // day as the observance is (devotion's bless, its blessing).
   Action {t}_rung_over(actor: group, recipient: member, site: place) "Ask {{t}_priest} to ring the bell over {recipient}" {
     Speaker {t}_priest.
-    Description "The keeper rings the shrine's bell over them and asks the god's favour, as an offering would. Once a day.".
+    Description "The god's favour, as an offering would ask it. Once a day.".
     Requires able(actor) and at(actor, site) and at(actor, {t}_shrine) and at({t}_priest, site) and {t}_shrine_bell_hung() and warmTo({t}_priest, actor) and memberOf(recipient, actor) and awake(recipient) and not honored(actor, {t}_altar).
     Time 3.
     Resolve bless({t}_altar, {faith}, recipient).
     On success { Assert honored(actor, {t}_altar). }
     Result {!rung}.
+  }
+// What was said of the bell before it was found, and what is met a night after it is hung, sold or kept
+// (data/situations/missing-bell): no part of the world until the empty frame has been seen, or the bell found.
+  Stage {t}_missing "the missing bell" of missing-bell at {t}_shrine when knows(party, {t}_shrine_lacks) or knows(party, {t}_bell_found) {
+    room bound to {t}_taproom. keeper bound to {t}_priest. teller bound to {dealer}. trader bound to {t}_merchant. bell bound to {t}_shrine_bell.
   }
 // The steps of the keeper's standing, said as they come, and the end of the path: asked along at six.
 --- steps
@@ -142,8 +150,8 @@
 // Trader 2's own trouble (OR-10824): the keeper before this one was their mother, who went to the fallen stones alone
 // with the bell. Told once the company says it is bound there, and asked who goes with it; whoever sits at the fire
 // and hears that it knows no one may put in a word (`overheard`). Come back from under the stones, it is asked after
-// her; carrying her bell, where it lay; and the bell hung, or on sale, they say what that is to them. What the company
-// answered is kept: that it knows of her, what it was told to look for, and their standing with it.
+// her; and the bell hung, they say what that is to them. What the company answered is kept: that it knows of her, and
+// their standing with it.
 --- mother
   Relation {t}_no_one(group). Relation {t}_down_since(group).
   Rule {t}_gone_down when knows(party, {t}_mother) and at(party, {t}_ud) once { Assert {t}_down_since(party). }
@@ -176,19 +184,6 @@
   Topic {t}_saw_not with {dealer} "Say you did not look" answering {t}_saw when true {
     Says "'No,' says {{dealer}}. 'Nor did we.'".
   }
-  Topic {t}_rag with {dealer} "{{dealer}} asks where the bell was" when addressed({dealer}, actor) and knows(actor, {t}_mother) and holding(actor, {t}_bell_kind) once {
-    Says "{{dealer}} has seen the bell. 'Where was it?'".
-  }
-  Topic {t}_rag_where with {dealer} "Say it lay at {{t}_ud}" answering {t}_rag when true {
-    Says "'She tied the clapper so it wouldn't wake us,' says {{dealer}}. 'Let {{t}_priest} hang it.'".
-    On discuss { Increase standingWith({dealer}, actor) by 1. }
-  }
-  Topic {t}_rag_given with {dealer} "Hold the bell out to {{dealer}}" answering {t}_rag when true {
-    Says "'No,' says {{dealer}}. 'Give it to {{t}_priest}. I want to hear it.'".
-    On discuss { Increase standingWith({dealer}, actor) by 1. }
-  }
-  Rule {t}_bell_heard heard at {t}_taproom when {t}_shrine_bell_hung() and knows(party, {t}_mother) and at(party, {t}_taproom) and at({dealer}, {t}_taproom) once says "'I heard the bell,' says {{dealer}}. 'I was at the door before I knew why.'" said by {dealer} { Increase standingWith({dealer}, party) by 2. }
-  Rule {t}_bell_priced heard at {t}_taproom when {t}_bell_sold() and not {t}_shrine_bell_hung() and knows(party, {t}_mother) and at(party, {t}_taproom) and at({dealer}, {t}_taproom) once says "'{{t}_merchant} has my mother's bell on a shelf,' says {{dealer}}. 'With a price on it.'" said by {dealer} { }
 // The one at the fire who would come along, where the town has one: they put in a word of their own.
 --- overheard
   Rule {t}_overheard when {t}_no_one(party) and at(party, {t}_taproom) and at({t}_traveller, {t}_taproom) and alert({t}_traveller) and not willing({t}_traveller, party) and not travelsWith({t}_traveller, party) once says "'I'm sitting right here,' says {{t}_traveller} from the fire. 'Ask me.'" said by {t}_traveller { Assert acquainted({t}_traveller, party). }
