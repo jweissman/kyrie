@@ -29,6 +29,11 @@ Feature: Dungeons and sites
     In: the ways through a floor below the makers' works, on ten seeds
     Test: part before its way down, something told of each before one is taken, and its end shown where it begins
 
+  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written (OR-11186)
+    Spec: test/small/deep-plan.test.ts
+    In: a deep's plan
+    Test: has everyone its lines have, by name, kind, number, rank and room, and nobody else
+
   Scenario: What shapes the first hex and its deep are, read as places and ways, is counted on ten seeds and grows no worse (OR-10896)
     Spec: test/small/place-shapes.test.ts
     In: the first hex and its deep, on ten seeds
@@ -702,18 +707,16 @@ Feature: Dungeons and sites
       beside weighted and exhaustive ones, and a name kept from an earlier draw)
     When: M22-gamma, World
 
-  @OR-11186 @P2 @requirement
-  Scenario: A town offers its dungeon's jobs and counsel from the dungeon's plan, before a line of the dungeon is written
-    Wanted: The notice board, the priest, the merchants and the rival parties read a dungeon's plan: its levels in
-      order, each with its purpose, its landmark, its gate and who lives there, by name, kind, number, rank and room,
-      the wardens, newcomers and later comers among them. Today the board and the priest match patterns in the Kyr
-      lines already written (TownTally.bands, WoodsCounsel.depths), so the town cannot be written before the whole
-      dungeon is, and a line worded otherwise loses a band without a word. Acceptance: no reader of a dungeon outside
-      it takes its written lines; on ten seeds the board's jobs and the priest's counsel come out word for word as
-      they do now; and the town of a country is written with the dungeon's rooms still unwritten | the review the
-      owner passed on, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403)
-    Status: open (24 Dec)
-    How: DeepLayout and DeepPacing.plan are the start; what the later writers add (DeepBelow, DeepTime, DeepGuarded)
-      goes into the plan before it is written out; the levels' purposes, landmarks and gates of OR-10896 are fields
-      of the same plan; today's text is the oracle until the readers have moved
+  @OR-11174 @P2 @requirement
+  Scenario: A town is written while its dungeon's rooms are still unwritten
+    Wanted: The plan of a dungeon is made before a line of it is written, and the board and the priest read the plan
+      (OR-11186), but a country is still written whole: the town waits for every room below it. Acceptance: the town of
+      a country is written, and can be played in, with the dungeon's rooms still unwritten; the rooms are written from
+      the same plan before the company can come to them; ten seeds' countries come out word for word as they do now
+      | split from OR-11186, 24 December (asks/2026-12-24-arch-review-dungeon-plan.md, DR-403)
+    Status: open (24 Dec): DeepSites.plan gives the plan alone, and DeepSites.lines takes it. What still wants the
+      rooms' lines is the assembling of the country's files (RegionUndertown.catacombs, RegionWriter.files), which
+      sets them among the town's
+    How: the lines of a deep as a file of their own, written on a turn after the town's (Turns); the start's own
+      measures (OR-8490) say whether it is worth its cost
     When: M22-beta, World

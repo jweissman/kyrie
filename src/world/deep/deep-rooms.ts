@@ -53,8 +53,12 @@ export class DeepRooms {
     const own = Object.values(purpose?.valuables ?? {}).flat().find(v => v.id === id);
     return own ? own.name : ItemNames.called(Canon.item(id)?.name ?? id.replace(/_/g, ' '));
   }
+  // What a room's dwellers are called, their aspect with them.
+  static label(d: DeepDwellers): string {
+    return d.aspect ? d.group.label.replace(/^the /, `the ${d.aspect} `) : d.group.label;
+  }
   private static dwellers(d: DeepDwellers, room: string): string[] {
-    const q = this.q, g = d.group, label = d.aspect ? g.label.replace(/^the /, `the ${d.aspect} `) : g.label;
+    const q = this.q, g = d.group, label = this.label(d);
     const who = g.species ? `Species ${g.species}.` : `Ancestry ${g.ancestry}. Calling ${g.calling ?? 'warrior'}.`;
     // A party's second kind stands beside the first, and is fought with it (data/rules/inhabitants.kyr, beside).
     const b = d.beside, varied = DeepRooms.varied;
