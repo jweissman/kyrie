@@ -1,5 +1,6 @@
 import { EntityIndex, type Objective } from 'kyr-lang';
 import type { Campaign } from '../campaign/campaign';
+import type { SetAside, Waited } from '../campaign/campaign-types';
 import { Undertakings } from '../presentation/undertakings';
 import { AimAside } from '../presentation/aim-aside';
 import { AimLeading } from '../presentation/aim-lead';
@@ -17,12 +18,23 @@ export class Pursuit {
   static follow(campaign: Campaign, id?: string) {
     const current = campaign.tickState.current;
     if (id && !Undertakings.held(campaign).some(o => o.id === id)) { throw new Error(`No aim ${id} is held`); }
-    // One chosen over another still held sets that one aside, to come back to (OR-179).
-    const was = current.following, held = new Set(Undertakings.held(campaign).map(o => o.id));
-    const aside = [...was?.aside ?? [], ...was?.chosen && was.id !== id && held.has(was.id) ? [was.id] : []]
-      .filter(a => a !== id);
+    // One chosen over another still held sets that one aside, to come back to (OR-179), with what it waits on where it
+    // waits on more than the company is (AimAside.waited, AimAgain); those still to be gone back to stay so.
+    const was = current.following, kept = was ?? current.resume;
+    const held = new Set(Undertakings.held(campaign).map(o => o.id));
+    const left = was?.chosen && was.id !== id && held.has(was.id) ? was.id : undefined;
+    const on = left && id ? AimAside.waited(campaign) : undefined;
+    const aside = this.aside({ aside: [...kept?.aside ?? [], ...left ? [left] : []],
+      waited: { ...kept?.waited, ...on ? { [left!]: on } : {} } }, a => a !== id);
+    delete current.resume;
     if (!id) { delete current.following; return; }
-    current.following = { id, chosen: true, ...aside.length ? { aside } : {} };
+    current.following = { id, chosen: true, ...aside };
+  }
+  // Of the aims set aside, those there are still to go back to, with what each waited on; nothing, where there is none.
+  private static aside({ aside = [], waited = {} }: SetAside, still: (id: string) => boolean): SetAside {
+    const ids = aside.filter(still);
+    const on = Object.entries(waited).filter(([id]) => ids.includes(id));
+    return { ...ids.length ? { aside: ids } : {}, ...on.length ? { waited: Object.fromEntries(on) } : {} };
   }
   // asked: the question put to someone (a topic) the command was, by its id, where it was one.
   static after(campaign: Campaign, before: string[], asked?: string) {
@@ -80,17 +92,17 @@ export class Pursuit {
       // Not in the town whose word to an adventure is held: which of the two is the player's to choose, and the page
       // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
       // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).
-      const aside = (kept?.aside ?? []).filter(a => now.has(a));
+      const aside = this.aside(kept ?? {}, a => now.has(a));
       const next = (part.length === 1 ? part[0] : (come || lone)
         ?? (this.told(campaign, now) ? undefined : Undertakings.opened(campaign, followed, arisen)))
-        ?? (aside.length ? undefined : this.meanwhile(campaign, story, held));
+        ?? (aside.aside ? undefined : this.meanwhile(campaign, story, held));
       // Followed on into its next part, as the player's own choice still; or else back to the aim they last set aside
       // for it, if it is held still (OR-179: the pans' cold boat fetched, the drove's sale Bran waited on, chosen
       // before it, had been left followed by nobody); nothing else is followed for them.
       // Gone back to once the command has ended, where it has a step then (see resume).
       // (Never at an adventure's door: come to where the town's word led, what was set aside is not gone back to.)
-      if (!next) { delete current.following; if (aside.length && !led) { current.resume = aside; } return; }
-      current.following = { id: next.id, chosen: true, ...aside.length ? { aside } : {} };
+      if (!next) { delete current.following; if (aside.aside && !led) { current.resume = aside; } return; }
+      current.following = { id: next.id, chosen: true, ...aside };
     }
   }
   // A story's next part past the edge of the hex, told of and not held before the map is had (Processes.past,
@@ -114,18 +126,22 @@ export class Pursuit {
   // seal, set aside at the landing for the oak because it was beyond the company there, had been taken up again at
   // once, and the walk led away from the Hall). Read from the world (AimAside.stands, OR-8712), never by building the
   // page; and never held aside for the company's own state (dark, someone down, weary), which is what to do first.
+  // None of them open there and then, they are kept, and the first to have a step is gone back to while nothing is
+  // followed: let go for good at the one moment they were asked of, a life's own errand had been lost (OR-11543).
   static resume(campaign: Campaign) {
-    const current = campaign.tickState.current, aside = current.resume;
-    if (!aside) { return; }
-    delete current.resume;
-    if (current.following) { return; }
-    const held = new Set(Undertakings.held(campaign).map(o => o.id)), back = aside.filter(a => held.has(a));
-    const on = [...back].reverse().find(a => this.open(campaign, a)), rest = back.filter(a => a !== on);
-    if (on) { current.following = { id: on, chosen: true, ...rest.length ? { aside: rest } : {} }; }
+    const current = campaign.tickState.current;
+    if (!current.resume || current.following) { return; }
+    const held = new Set(Undertakings.held(campaign).map(o => o.id));
+    const kept = this.aside(current.resume, a => held.has(a));
+    const on = kept.aside?.findLast(a => this.open(campaign, a, kept.waited?.[a]));
+    if (on) { current.following = { id: on, chosen: true, ...this.aside(kept, a => a !== on) }; }
+    if (on || !kept.aside) { delete current.resume; } else { current.resume = kept; }
   }
-  // Whether an aim, were it followed now, stands open to the company where it stands (Undertakings.as).
-  private static open(campaign: Campaign, id: string): boolean {
+  // Whether an aim, were it followed now, stands open to the company where it stands (Undertakings.as), and waits no
+  // more on what it waited on when it was set aside.
+  private static open(campaign: Campaign, id: string, waited?: Waited): boolean {
     const here = Knowing.here(campaign), as = Undertakings.as(campaign, id);
-    return !here || !AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }));
+    return !here || (!AimAside.stands(as, AimLeading.stand(as, { place: { id: here } }))
+      && !AimAside.waits(campaign, id, waited));
   }
 }

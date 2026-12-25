@@ -78,6 +78,11 @@ export class HeldLead {
     const open = (screen.aims ?? []).find(a => !a.followed && !aside.has(a.id) && this.open(campaign, screen, a.id));
     return open && HeldActs.follow({ ...screen, aims: [open] });
   }
+  // The row that takes up one aim held, not followed, that has a step to take now.
+  static taking(campaign: CampaignView, screen: Screen, id: string): Promoted | undefined {
+    const aim = (screen.aims ?? []).find(a => a.id === id && !a.followed);
+    return aim && this.open(campaign, screen, id) ? HeldActs.follow({ ...screen, aims: [aim] }) : undefined;
+  }
   // Whether an aim held, were it followed, has a step the company can take now: somewhere to go or something to do,
   // and nothing beyond it in the way.
   private static open(campaign: CampaignView, screen: Screen, id: string): boolean {

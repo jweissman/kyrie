@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { AimGrown } from '../../src/presentation/aim-grown';
+
+// An aim set aside because it waited on more hands or more seasoning keeps what it waited on, and is come back to when
+// that is so no longer (OR-11543): three led lives of fourteen had come back to the undertaking they chose, one of them
+// with its friend beside it for seventy moves.
+const country = `
+  Place town "Holm" is settlement at 0, 0.
+  Place yard "the yard" is room within town at 0, 0 outdoors.
+  Place smithy "the smithy" is room within town at 1, 1 indoors.
+  Place loft "the smithy's loft" is room within town at 1, 2 indoors.
+  Place barrow "the barrow" is site at 2, 0.
+  Place mouth "the barrow's mouth" is room within barrow at 2, 0 outdoors.
+  Place hall "the hall of bones" is room within barrow at 2, 1 indoors.
+  Place pit "a pit in the hills" is room at 5, 5 outdoors.
+  Passage smithy_door "the smithy door" is door between yard and smithy.
+  Passage ladder "the ladder" is stair between smithy and loft.
+  Passage track "the track to the barrow" is path between yard and mouth.
+  Passage stair "the stair" is path between mouth and hall.
+  Company party "You" of 1 at yard. Initially Set quantity(party, gold) to 5.
+  Person nell "Nell" at smithy { Role "a soldier". Ancestry human. Calling warrior. Level 5. Peaceable. }
+  Initially Set hire(nell) to 4.
+  Topic along with nell "Ask {nell} along" when true once { Says "'Gladly,' says {nell}.". On discuss { Assert willing(nell, actor). } }
+  Person dead "the restless dead" at hall { Role "bones, and awake". Species wolf. Numbers 2. Level 2. Lair hall. }
+  Relation delved(group). Relation heard(group).
+  Action inquire(actor: group, site: place) "Ask in the loft" {
+    Requires able(actor) and at(actor, site) and at(actor, loft) and not heard(actor). On success { Assert heard(actor). } }
+  Action ring(actor: group, site: place) "Ring the smith's bell over them" {
+    Requires able(actor) and at(actor, site) and at(actor, smithy) and at(dead, hall).
+    On success { Retract at(dead, hall). Assert at(dead, pit). } }
+  Objective delve when not delved(party) toward hall "Go down into the barrow.".
+  Objective ask when not heard(party) toward loft "Ask in {loft}.".
+  Goal false.`;
+const start = () => Tiny.start(country, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+  horizon: ['services', 'needs', 'inhabitants', 'bonds'] });
+const gold = (t: Tiny) => t.gold.map(a => a.label), again = 'Resolve to go down into the barrow';
+const waiting = async () => {
+  const t = (await start()).follow('delve');
+  await t.play('To the barrow\'s mouth');
+  expect(t.glance.continuance?.said).toContain(AimGrown.more);
+  t.follow('ask');
+  await t.play('To the yard', 'To the smithy');
+  return t;
+};
+describe('an aim set aside because it waited', () => {
+  it('is taken up again first once someone has come along, by the player\'s own press, and the page says why', async () => {
+    const t = await waiting();
+    expect(gold(t)).toEqual(['To the smithy\'s loft']);
+    await t.play('Ask Nell along');
+    await t.perform('recruit(t__nell)');
+    expect(t.glance.acts.map(a => a.label).slice(0, 2)).toEqual([again, 'To the smithy\'s loft']);
+    expect(gold(t)).toEqual([again]);
+    expect(t.glance.continuance?.said).toBe('There are two of you now: the barrow can be tried again.');
+    expect(t.campaign.following?.id).toBe('t__ask');
+    t.follow('delve');
+    expect([t.campaign.following, gold(t)]).toEqual([{ id: 't__delve', chosen: true, aside: ['t__ask'] }, ['To the yard']]);
+  }, 30000);
+  it('is offered when what held it is gone, as well, and says that', async () => {
+    const t = await waiting();
+    await t.play('Ring the smith\'s bell over them');
+    expect(gold(t)).toEqual([again]);
+    expect(t.glance.continuance?.said)
+      .toBe('What kept you from it is no longer more than the company can take: the barrow can be tried again.');
+  }, 30000);
+  // Asked of where the page said that it waits, never of where the company stands: in a town's taproom the barrow's
+  // crown had seemed to wait on nothing.
+  it('is not gone back to while it waits, when the one taken up meanwhile is done, and is kept for when it does not', async () => {
+    const t = await waiting();
+    await t.play('To the smithy\'s loft');
+    expect(t.campaign.following?.id).toBe('t__ask');
+    await t.play('Ask in the loft');
+    expect(t.campaign.following).toBeUndefined();
+    await t.play('To the smithy', 'Ask Nell along');
+    expect(t.campaign.following).toBeUndefined();
+    await t.perform('recruit(t__nell)');
+    expect(t.campaign.following).toEqual({ id: 't__delve', chosen: true });
+  }, 30000);
+});

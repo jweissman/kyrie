@@ -10,7 +10,7 @@ import type { Stand } from './stand';
 import { Unread } from './unread';
 import { Shut } from './shut';
 import { AimMeans } from './aim-means';
-import { KnownWays } from './known-ways';
+import { KnownWays } from './known-ways'; import { Knowing } from './knowing';
 import { Guarded } from './guarded';
 import { AimGrown } from './aim-grown'; import { CompanyLodging } from './company-lodging';
 import { Outmatched } from './outmatched';
@@ -27,6 +27,7 @@ import { AimStand, type AimWays, type Standing } from './aim-stand';
 import { LedAgain } from './led-again';
 import { Processes } from '../process'; import { FictionalTime } from '../time';
 
+type Waited = NonNullable<NonNullable<CampaignView['following']>['waited']>[string];
 // An aim set aside, from anywhere, while its way is barred by a keeper the company has met there and reckons beyond
 // it, and no help is to be had (the coordinator's call, 24 November, on OR-411 with OR-412): its ways lead no more,
 // the notice or the next true lead takes over, and the need says why it waits. It is not lost: once the company is
@@ -140,9 +141,32 @@ export class AimAside {
   // first, not a step beyond it: the session goes back to a set-aside aim by it (Pursuit.resume), as the page's
   // frontier says it (AimContinuity).
   static stands(campaign: CampaignView, stand: Stand): string | undefined {
-    const lead = AimLeading.of(campaign, stand), at = { place: { id: stand.here } }, next = lead?.next[0];
-    if (!lead || !next) { return undefined; }
-    if (this.help(campaign, stand)) { return undefined; }
+    const lead = AimLeading.of(campaign, stand);
+    return !lead?.next[0] || this.help(campaign, stand) ? undefined : this.against(campaign, stand, lead);
+  }
+  // The same whatever help there is, reckoned from one place wherever the company stands; or the way on of its site
+  // held (held): what an aim set aside is kept by, asked again of the company as it is (AimAgain).
+  static kept(campaign: CampaignView, from: string): string | undefined {
+    const stand = AimLeading.stand(campaign, { place: { id: from } }), lead = AimLeading.of(campaign, stand);
+    return !lead?.next[0] ? undefined : this.against(campaign, stand, lead)
+      ?? (this.held(campaign, lead) ? this.deeper(campaign, stand, lead) : undefined);
+  }
+  // What the aim followed waits on as it is set aside, from here, and how many the company were; none where it stands
+  // open. And whether one set aside waits on it still.
+  static waited(campaign: CampaignView): Waited | undefined {
+    const from = Knowing.here(campaign);
+    return from && this.kept(campaign, from) ? { from, hands: campaign.readout.partyIds.length } : undefined;
+  }
+  static waits(campaign: CampaignView, id: string, was: Waited | undefined): boolean {
+    return !!was && !!this.kept(Undertakings.as(campaign, id), was.from);
+  }
+  // Where the step of the aim followed is, from where the company stands.
+  static whither(campaign: CampaignView): string | undefined {
+    const here = Knowing.here(campaign), next = here && AimLeading.at(campaign, { place: { id: here } })?.next[0];
+    return next ? CompanyRecall.where(campaign, next) : undefined;
+  }
+  private static against(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
+    const at = { place: { id: stand.here } }, next = lead.next[0]!;
     const to = CompanyRecall.where(campaign, next), guard = this.guarded(campaign, stand, lead);
     const route = AimLeading.route(campaign, stand)?.next ?? [];
     const across = KnownWays.unmapped(campaign, stand.here, [to ?? next, ...route]);

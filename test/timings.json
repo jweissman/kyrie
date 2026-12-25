@@ -2896,6 +2896,7 @@
     "test/small/old-ties.test.ts": 2600,
     "test/small/agreed-for-a-hire.test.ts": 1300,
     "test/small/people-and-callings.test.ts": 960,
-    "test/small/held-walk.test.ts": 4174
+    "test/small/held-walk.test.ts": 4174,
+    "test/small/aim-again.test.ts": 3600
   }
 }
