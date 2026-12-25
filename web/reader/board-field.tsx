@@ -1,9 +1,9 @@
-import type { Courses } from './board/board-types';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { RegionChart } from '../../src/presentation/screen-types';
-import type { BoardApi, BoardLand, BoardModule, Dress } from './board/board-types';
+import type { HexDrawn, HexPlace, RegionChart } from '../../src/presentation/screen-types';
+import type { BoardApi, BoardLand, BoardModule, Courses, Dress, Point } from './board/board-types';
 import { HexLand } from './hex-land';
 import { BoardModel } from './board/board-model';
+import { HexSteps } from './board/hex-steps';
 import { PageFrame } from './page-frame';
 
 type Land = NonNullable<RegionChart['land']>;
@@ -63,6 +63,26 @@ export class BoardField {
       known: land.known, here: land.here, marks: [...towns, ...marks], face,
       ...region.terrain ? { terrain: region.terrain } : {} };
   }
+  // The same land framed on one hex of it (DR-313: the hex's view is the world map zoomed in), its places the hex's own
+  // (HexView), each at its point of it, by the world's word for what it is, else by its kind; what is known of the
+  // country about it as the world map has it. Its open country goes by the hex's own name, said once, under it.
+  static near(region: RegionChart, hex: HexDrawn, face?: string): BoardLand {
+    const land = BoardField.land(region, face), cell = hex.cell;
+    const about = HexSteps.about([land.width, land.height], cell, HexSteps.NEAR);
+    const points = Object.fromEntries(hex.places.map(p => [p.id, [p.x - 0.5, p.y - 0.5] as Point]));
+    return { ...land, key: `${land.key}#${cell}`, here: cell,
+      known: [...new Set([cell, ...land.known])].filter(c => about.has(c)),
+      marks: hex.places.filter(p => p.name !== hex.name).map(p => ({ id: p.id, name: p.name, cell, at: points[p.id]!,
+        visited: !!p.been, state: p.been ? 'visited' : 'seen', kind: BoardField.signed(p),
+        ...p.kind === 'town' ? { town: true } : {} })),
+      near: { cell, points, ...hex.places.flatMap(p => p.here ? [{ here: p.id }] : [])[0],
+        ways: hex.ways.map(w => [points[w.from]!, points[w.to]!]) } };
+  }
+  private static readonly signs: Record<HexPlace['kind'], string> = { town: 'town', open: 'place', site: 'ruin',
+    deep: 'cave', way: 'way', edge: 'way' };
+  private static signed(p: HexPlace): string {
+    return p.kind === 'town' || !p.sign ? BoardField.signs[p.kind] : p.sign === 'gate' ? 'way' : p.sign;
+  }
   // Boards replaced, put away and taken off the page.
   private static release(boards: { api: BoardApi; el: HTMLElement }[]): void {
     for (const b of boards) { b.api.dispose(); b.el.remove(); }
@@ -105,6 +125,7 @@ export class BoardField {
   }
   // The board kept in an element of the page, whatever is drawn round it: made of the land once its script is come,
   // updated in place as the land changes, made again where only a new one can draw it, and put away with the element.
+  // The world map's page keeps its own so, and the party's aside the hex's (HexGlance).
   static useKept({ land, same, at, choose, point }: Kept) {
     const host = useRef<HTMLDivElement>(null), board = useRef<BoardApi | undefined>(undefined), pick = useRef(choose);
     // The board as it stood before the land changed under it, kept drawn until the new one is (it had gone black for
@@ -134,7 +155,7 @@ export class BoardField {
           // A board made again (the land changed under it) shows at once what is chosen and where you are bound,
           // and the one it replaces is let go.
           board.current.show(as.chosen, as.bound, as.courses); readied(true);
-          BoardField.last = { api: board.current, land: () => now.current.land };
+          if (!as.land.near) { BoardField.last = { api: board.current, land: () => now.current.land }; }
           BoardField.release(old.current.splice(0));
         } catch (e) {
           // Made again, and why told where it can be read (a land the board could not be made of).

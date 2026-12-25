@@ -69,11 +69,11 @@ export class BoardTiles {
     this.rise = new Float32Array(grid.cells.length).fill(-4);
     this.riseTexture = new DataTexture(this.rise, grid.width, grid.height, RedFormat, FloatType);
     this.riseTexture.needsUpdate = true;
-    const land = this.laid(grid.cells.filter(c => !ground.wet(c)).flatMap(c => this.tile(c)),
+    const land = this.laid(grid.drawn.filter(c => !ground.wet(c)).flatMap(c => this.tile(c)),
       this.risen(new MeshStandardMaterial({ vertexColors: true, roughness: 0.95 })));
-    this.laid(grid.cells.filter(c => ground.wet(c)).map(c => this.side(c, ...this.flat(c))),
+    this.laid(grid.drawn.filter(c => ground.wet(c)).map(c => this.side(c, ...this.flat(c))),
       this.risen(new MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true })));
-    const waters = this.laid(grid.cells.filter(c => ground.wet(c)).map(c => this.cap(c)), this.risenWater(water));
+    const waters = this.laid(grid.drawn.filter(c => ground.wet(c)).map(c => this.cap(c)), this.risenWater(water));
     this.pick = [land, waters].filter((m): m is Mesh => m !== undefined);
     // One white ring on the board, and it means one thing: the hex focused (the owner, 17 November: more than one hex
     // had a white outline). Where you stand is your mark's to say, no ring; under the pointer, a faint dark band, never

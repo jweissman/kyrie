@@ -2,7 +2,7 @@ import {
   ACESFilmicToneMapping, type BufferGeometry, type Intersection, type Material, type Mesh, type Object3D,
   PCFShadowMap, Raycaster, Scene, type ShaderMaterial, SRGBColorSpace, type Texture, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { BoardCamera } from './board-camera';
+import { BoardCamera, type BoardView } from './board-camera';
 import { BoardGround } from './board-ground';
 import { BoardKnowing } from './board-knowing';
 import { BoardLabels } from './board-labels';
@@ -13,6 +13,7 @@ import { BoardHand } from './board-hand';
 import { BoardTiles } from './board-tiles';
 import { BoardUnder } from './board-under';
 import type { BoardApi, BoardHooks, BoardLand, BoardMark, Courses } from './board-types';
+import { BoardNearView } from './board-near';
 import { BoardModel, type BoardDrawn, type BoardState } from './board-model';
 import { BoardLayer } from './board-layer';
 import { HexGrid } from './hex-grid';
@@ -23,7 +24,7 @@ import { HexGrid } from './hex-grid';
 // hex chosen, a place chosen, where you are and where you are bound are what it gives back and shows, where you are
 // bound kept apart from what is only chosen; going anywhere is the page's.
 export class Board implements BoardApi {
-  private readonly renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
   private readonly grid: HexGrid;
   private readonly knowing: BoardKnowing;
@@ -38,7 +39,7 @@ export class Board implements BoardApi {
   private get standing(): Map<number, Object3D[]> { return this.layer.standing; }
   private get models(): Object3D[] { return this.layer.models; }
   private readonly labels: BoardLabels;
-  private readonly view: BoardCamera;
+  private readonly view: BoardView;
   private readonly river: ShaderMaterial;
   private readonly watch: ResizeObserver;
   // When newly known country began to arrive: once the board is made and first drawn, so that neither is counted in
@@ -62,16 +63,18 @@ export class Board implements BoardApi {
   private chosen?: string;
   private bound?: string;
   private courses: Courses = {};
-  private pointed?: number;
+  private pointed?: number | string;
   // What the board draws, as plain data (see BoardModel).
   private state: BoardState;
   static mount(host: HTMLElement, land: BoardLand, hooks: BoardHooks,
     still: boolean): Board { return new Board(host, land, hooks, still); }
   constructor(private readonly host: HTMLElement, private land: BoardLand, private readonly hooks: BoardHooks,
     private readonly still: boolean) {
+    // A hex seen near stays open beside the page, and is drawn seldom.
+    this.renderer = new WebGLRenderer({ antialias: true, powerPreference: land.near ? 'low-power' : 'high-performance' });
     try {
       const towns = land.marks.filter(m => m.town), made = performance.now(); this.state = BoardModel.of(land);
-      this.grid = new HexGrid(land.width, land.height);
+      this.grid = new HexGrid(land.width, land.height, land.near?.cell);
       this.knowing = new BoardKnowing(this.grid, land.known, land.key, land.here);
       if (still) { this.knowing.settle(); }
       this.renderer.setPixelRatio(Math.min(1.5, devicePixelRatio));
@@ -84,9 +87,10 @@ export class Board implements BoardApi {
       this.river = this.look.water();
       this.layer = BoardLayer.now(this.grid, land, this.by()); this.scene.add(this.layer.group); this.layer.show();
       new BoardUnder(this.scene, this.ground);
-      this.labels = new BoardLabels(host, hooks, c => this.heed(c), c => this.up(c));
-      this.view = new BoardCamera(this.renderer.domElement, this.grid.centres[land.here ?? towns[0]?.cell ?? 0]!,
-        still);
+      this.labels = new BoardLabels(host,
+        { hooks, heed: this.heed.bind(this), up: this.up.bind(this), near: !!land.near });
+      this.view = land.near ? new BoardNearView(this.renderer.domElement, this.grid.centres[land.near.cell]!)
+        : new BoardCamera(this.renderer.domElement, this.grid.centres[land.here ?? towns[0]?.cell ?? 0]!, still);
       this.hold();
       this.labels.remember(land.key, land.marks);
       for (const m of land.marks) { this.label(m); }
@@ -113,6 +117,8 @@ export class Board implements BoardApi {
   // reached by Tab.
   private offer(host: HTMLElement): void {
     const el = this.renderer.domElement;
+    // Near, a picture, said by the page it is on: no key moves it.
+    if (this.land.near) { host.append(el); return; }
     el.tabIndex = 0; el.setAttribute('role', 'application'); el.setAttribute('aria-roledescription', 'map');
     el.setAttribute('aria-label', 'The country as far as you know it');
     this.keys.className = 'board-keys'; this.keys.id = 'board-keys'; el.setAttribute('aria-describedby', 'board-keys');
@@ -123,16 +129,16 @@ export class Board implements BoardApi {
   // A place's label: a town by its name, anything else by its sign, over the land where it is, or over the mist.
   private label(m: BoardMark): void {
     // A town or a place on land not known stands over the mist, at no height of the land it stands on.
-    const p = this.grid.centres[m.cell]!, low = !this.knowing.will(m.cell),
+    const p = this.grid.of(m), low = !this.knowing.will(m.cell), k = this.grid.stature,
       at = new Vector3(p.x, low ? BoardUnder.TOP : this.ground.levels[m.cell]!, p.y);
-    if (m.town) { this.labels.town(m, at.setY(at.y + (low ? 0.3 : 0.42))); return; }
-    this.labels.sign(m, at.setY(at.y + (low ? 0.2 : m.kind === 'tower' ? 0.78 : 0.36)));
+    if (m.town) { this.labels.town(m, at.setY(at.y + (low ? 0.3 : 0.42) * k)); return; }
+    this.labels.sign(m, at.setY(at.y + (low ? 0.2 : m.kind === 'tower' ? 0.78 : 0.36) * k));
   }
   // Your mark where your lantern stands (see BoardLayer.lantern), or none.
   private you(): void {
     const lit = this.layer.lantern(this.land.here, this.land.marks), here = this.land.here;
     if (!lit || here === undefined) { this.labels.unhere(); return; }
-    this.labels.here(lit[0], here, this.land.face);
+    this.labels.here(lit[0], here, this.land.face, this.land.near?.here);
   }
   // The land changed under the board in what an update can draw (what is known, where you are, the places known and
   // how): drawn again in place (see BoardModel); false where only a new board can draw it (another country, or its
@@ -213,7 +219,8 @@ export class Board implements BoardApi {
   // are bound has its pennant and the way there instead, so that it is not taken for where you are).
   private rims(): void {
     this.tiles.mark('here', this.land.here);
-    this.tiles.mark('chosen', this.cellOf(this.chosen)); this.tiles.mark('hover', this.pointed);
+    this.tiles.mark('chosen', this.cellOf(this.chosen)); 
+    this.tiles.mark('hover', typeof this.pointed === 'number' ? this.pointed : undefined);
   }
   // The shadows cast again when what casts them has moved: while new country arrives, a few times a second (the
   // things on its hexes rising out of the mist), and once more when it has come.
@@ -236,6 +243,7 @@ export class Board implements BoardApi {
   // if that is elsewhere. Over the country known as it will stand once what is arriving has come: laid at once where
   // all of it already stands, and where any of it is still arriving, only once it has come.
   private lay(): void {
+    if (this.land.near) { this.aimed(); return; }
     const bound = this.cellOf(this.bound), chosen = this.cellOf(this.chosen);
     // The way a journey would go where the page knows it (its stops), else the shortest over the land known.
     this.places.way('bound', this.over(this.courses.bound ?? this.route(bound)), (x, z) => this.drawnAt(x, z),
@@ -245,7 +253,13 @@ export class Board implements BoardApi {
     // The pennant moved, its shadow cast where it now stands and taken from where it stood.
     this.shade(true); this.dirty = true;
   }
-  private over(cells: number[]): Vector2[] { return cells.map(c => this.grid.centres[c]!); }
+  // Of a hex seen near, the pennant alone, where the aim's place is in it.
+  private aimed(): void {
+    const near = this.land.near!, at = near.points[this.bound ?? ''];
+    this.places.way('bound', at ? [this.grid.of({ cell: near.cell, at })] : [], (x, z) => this.drawnAt(x, z), !!this.courses.aimed);
+    this.shade(true); this.dirty = true;
+  }
+  private over(cells: number[]): Vector2[] { return cells.length > 1 ? cells.map(c => this.grid.centres[c]!) : []; }
   private route(to?: number): number[] {
     const here = this.land.here;
     if (here === undefined || to === undefined || to === here) { return []; }
@@ -296,7 +310,7 @@ export class Board implements BoardApi {
     }
   }
   private cellOf(id?: string): number | undefined {
-    if (!id) { return undefined; }
+    if (!id || this.land.near) { return undefined; }
     const hex = /^hex:(\d+)$/.exec(id)?.[1];
     return hex !== undefined ? Number(hex) : this.land.marks.find(m => m.id === id)?.cell;
   }
@@ -309,6 +323,7 @@ export class Board implements BoardApi {
   // not drawn there (a hex sunk out of knowing or glimpsed and lying low, or what stands on one not yet shown) is let
   // through to what is behind it.
   private under(e: PointerEvent): number | undefined {
+    if (this.land.near) { return undefined; }
     const r = this.renderer.domElement.getBoundingClientRect(), ray = new Raycaster();
     ray.setFromCamera(new Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1),
       this.view.camera);
@@ -333,9 +348,11 @@ export class Board implements BoardApi {
       : marks.find(m => m.cell === c && m.town)?.id ?? marks.find(m => m.cell === c)?.id ?? `hex:${c}`;
   }
   // What the pointer is over: its hex ringed, and the name of a place there shown.
-  private point(c: number | undefined): void {
-    if (c === this.pointed) { return; }
-    this.pointed = c; this.tiles.mark('hover', c); this.dirty = true; this.hooks.point?.(this.idAt(c));
+  private point(c?: number, id?: string): void {
+    const near = !!this.land.near, at = near ? id : c;
+    if (at === this.pointed) { return; }
+    this.pointed = at; this.tiles.mark('hover', near ? undefined : c); this.dirty = true;
+    this.hooks.point?.(near ? id : this.idAt(c));
   }
   private hereAt(): Vector2 | undefined {
     return this.land.here === undefined ? undefined : this.grid.centres[this.land.here];
@@ -398,7 +415,8 @@ export class Board implements BoardApi {
     // a hold begun as a place viewed was flown to had waited behind each frame of the flight). A command waited on
     // still draws what moves: a journey's walk is drawn while the page waits on its end.
     const holding = this.pressing();
-    const drifting = !this.still && now - this.active < Board.settles && !this.waiting();
+    // A hex seen near, open beside the page turn after turn, never drifts: drawn when something changes alone.
+    const drifting = !this.still && !this.land.near && now - this.active < Board.settles && !this.waiting();
     if ((this.dirty && !holding) || (drifting && now - this.drawn > 120)) {
       // Each drawing measured, by why (see test/input-answered-browser's TRACE).
       const at = performance.now(), why = this.dirty ? this.renderer.shadowMap.needsUpdate ? 'board:shaded'

@@ -4,12 +4,27 @@ import { MathUtils, PerspectiveCamera, Vector2, Vector3 } from 'three';
 interface Box { x0: number; x1: number; y0: number; y1: number }
 import { MapControls } from 'three/examples/jsm/controls/MapControls.js';
 
+// What the board is looked at through: over the whole country (BoardCamera), or held on one hex of it (BoardNearView).
+export interface BoardView {
+  readonly camera: PerspectiveCamera;
+  readonly distance: number;
+  // Whether it is still moving.
+  step(now: number): boolean;
+  // Told each time it is moved by the player's own hand.
+  moved(then: () => void): void;
+  hold(at: Vector2, reach: number): void;
+  show(p: Vector2, here?: Vector2): void;
+  back(now?: boolean): void;
+  zoom(by: number): void;
+  fit(width: number, height: number): void;
+  dispose(): void;
+}
 // The view over the board: north up and looking well down on the land, as a map is read, over where you are; dragged
 // or touched to move about, pinched or wheeled nearer, tilted and turned by two fingers or the right button (to enjoy
 // the country from low over it); to a place chosen out of view it glides, or for whoever has asked for less motion
 // goes at once. The player's own moving of it, by hand or by the arrow keys, is theirs: a glide under way gives way
 // to it. Taken far from the country known, it is drawn back to it, harder the further it goes.
-export class BoardCamera {
+export class BoardCamera implements BoardView {
   // How far from overhead the view looks (about forty-five degrees), how wide, how far off it stands, and how far
   // beyond where you are it looks, so that you stand a little into the nearer half of it.
   private static readonly TILT = 0.8;
@@ -45,7 +60,6 @@ export class BoardCamera {
     element.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')) { this.stop(); } },
       { signal: this.listening.signal });
   }
-  // Told each time it moves by the player's own hand.
   moved(then: () => void): void { this.controls.addEventListener('change', then); }
   get distance(): number { return this.camera.position.distanceTo(this.controls.target); }
   // Whether the view is still moving (a glide, or the drag's easing out).

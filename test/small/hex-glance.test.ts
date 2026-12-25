@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { PartyAside, type Asided } from '../../src/creation/party-aside';
+import type { HexDrawn, RegionChart } from '../../src/presentation/screen-types';
+import { BoardField } from '../../web/reader/board-field';
+import { BoardModel } from '../../web/reader/board/board-model';
+import { BoardNearView } from '../../web/reader/board/board-near';
+import { HexGrid } from '../../web/reader/board/hex-grid';
+import { HexGlance } from '../../web/reader/hex-glance';
+import type { ReaderApp } from '../../web/reader/reader-app';
+
+// The hex at a glance in the party's aside (OR-11253, OR-9204; DR-313: "the hex view map (one hex zoomed in) should
+// 'just' be the zoomed-in view of the current world map"; DR-409): the world map's own land, the one hex of it framed,
+// with the places HexView has in it for its marks. Hythe, in the middle of seven hexes by seven, its hex's open country
+// about it, a barrow to the east where the aim goes, and a mill the company has not been to.
+const W = 7, cell = 24;
+const region = { areas: [{ id: 'hythe', name: 'Hythe', kind: 'settlement', x: 3, y: 3, visited: true, known: true }], within: {},
+  land: { width: W, height: W, cover: '.'.repeat(W * W), rivers: [[21, 22, 23, 24]], roads: { r: [24, 25, 26] },
+    parts: {}, towns: {}, known: [0, 23, cell, 25], here: cell, marks: [] } } as unknown as RegionChart;
+const fen = 'the fen about Hythe';
+const hex: HexDrawn = { id: 'region:24', name: fen, cell, places: [
+  { id: 'hythe', name: 'Hythe', kind: 'town', x: 0.5, y: 0.5, here: true, been: true },
+  { id: 'fen', name: fen, kind: 'open', x: 0.3, y: 0.5 },
+  { id: 'barrow', name: 'the long mound', kind: 'deep', x: 0.8, y: 0.5, been: true, aim: true, sign: 'barrow' },
+  { id: 'mill', name: 'the mill', kind: 'site', x: 0.5, y: 0.8 }],
+ways: [{ id: 'out', from: 'hythe', to: 'fen', kind: 'path', minutes: 10 },
+  { id: 'on', from: 'fen', to: 'barrow', kind: 'path', minutes: 40 }] };
+const near = (h: HexDrawn = hex) => BoardField.near(region, h, 'you.webp');
+const screen = { party: [], purse: { rations: 1, coin: 1 }, expedition: {}, running: true, elapsed: 0,
+  surfaces: [], region, hex, aims: [], notes: [] };
+const aside = (more: object = {}) => PartyAside.of({ screen: { ...screen, ...more }, leaf: {} } as unknown as Asided);
+const app = { state: { frame: { screen }, options: {} }, menu: { choices: [] },
+  props: { query: new URLSearchParams() } } as unknown as ReaderApp;
+const drawn = (told: boolean, more?: object) => renderToStaticMarkup(createElement(HexGlance.View,
+  { app, hex: aside(more).hex!, told, words: s => s }));
+describe('the hex at a glance', () => {
+  it('is the world map\'s land framed on the one hex, each of its places at its own point of it', () => {
+    const land = near(), whole = BoardField.land(region);
+    expect([land.cover, land.rivers, land.roads, land.width]).toEqual([whole.cover, whole.rivers, whole.roads, W]);
+    expect(land.near).toMatchObject({ cell, here: 'hythe', ways: [[[0, 0], [-0.2, 0]],
+      [[-0.2, 0], [expect.closeTo(0.3, 5), 0]]] });
+    // Its open country goes by the hex's own name, said under it: a point the ways go to, and no sign.
+    expect(land.marks.map(m => [m.name, m.kind, m.state])).toEqual([['Hythe', 'town', 'visited'],
+      ['the long mound', 'barrow', 'visited'], ['the mill', 'ruin', 'seen']]);
+    // The land about it in sight and no more: itself, six, and twelve past them; what is known far off not among it.
+    expect(new HexGrid(W, W, cell).drawn).toHaveLength(19);
+    expect(land.known).toEqual([cell, 23, 25]);
+  });
+  it('is drawn on in place as the company moves about in it and finds more, and made anew for another hex', () => {
+    const at = (h: HexDrawn) => BoardModel.of(near(h)), was = at(hex);
+    const there: HexDrawn = { ...hex, places: hex.places.map(({ here: _, ...p }) =>
+      p.id === 'mill' ? { ...p, here: true, been: true } : p) };
+    expect(BoardModel.change(was, at(there))).toMatchObject({ rebuild: false, laid: false, marks: ['hythe', 'mill'] });
+    const less = { ...hex, places: hex.places.filter(p => p.id !== 'mill') };
+    expect(BoardModel.change(at(less), was)).toMatchObject({ rebuild: false, laid: true });
+    expect(BoardModel.change(was, at({ ...hex, cell: 25 }))).toMatchObject({ rebuild: true });
+  });
+  it('has the whole hex in view in the aside\'s own shape, and is not moved about in', () => {
+    const at = new HexGrid(W, W, cell).centres[cell]!;
+    for (const [w, h] of [[340, 268], [390, 268], [268, 268]]) {
+      const view = new BoardNearView({ clientWidth: w, clientHeight: h } as HTMLElement, at), was = view.distance;
+      for (const i of [0, 1, 2, 3, 4, 5]) {
+        const [x, z] = HexGrid.corner(i, HexGrid.R);
+        const p = view.camera.position.clone().set(at.x + x, 0.1, at.y + z).project(view.camera);
+        expect(Math.max(Math.abs(p.x), Math.abs(p.y))).toBeLessThan(1);
+      }
+      view.zoom(); view.back();
+      expect([view.distance, view.step()]).toEqual([was, false]);
+    }
+  });
+  it('opens the map of the land from its name once it is had, and before then and in the dark is only looked at', () => {
+    expect(aside().hex!.opens).toBeUndefined();
+    expect(aside({ surfaces: ['the_map'] }).hex!.opens).toMatchObject({ label: 'The map of the land', command: 'view:map' });
+    expect(aside({ surfaces: ['the_map'], dark: true }).hex).toMatchObject({ name: 'The fen about Hythe' });
+    expect(aside({ surfaces: ['the_map'], dark: true }).hex!.opens).toBeUndefined();
+  });
+  it('is told in the engine\'s words where it is not drawn, its name first', () => {
+    const line = 'Known hereabouts: Hythe (you are here); the long mound (your aim); the mill';
+    expect(aside().hex!.said).toBe(line);
+    const zx = drawn(true);
+    expect(zx.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()).toBe(`The fen about Hythe ${line}`);
+    expect(zx).not.toContain('<button');
+    expect(drawn(true, { surfaces: ['the_map'] })).toMatch(/<button[^>]*view:map|<button[^>]*aside-map/);
+  });
+  it('has its plates as wide as its signs are held by', () => {
+    const css = readFileSync(join(import.meta.dir, '../../web/reader/aside.css'), 'utf8');
+    expect(css).toMatch(/\.aside-hex \.board-labels \.board-sign i \{ width: 20px; height: 20px; margin: 0; \}/);
+  });
+});

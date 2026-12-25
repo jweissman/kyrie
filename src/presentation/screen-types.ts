@@ -153,12 +153,16 @@ export interface HexPlace {
   id: string; name: string; kind: 'town' | 'open' | 'site' | 'deep' | 'way' | 'edge'; x: number; y: number;
   // Where the company is; been there; where the aim followed goes next.
   here?: true; been?: true; aim?: true;
+  // What it is on the land, by the world's own word (a barrow, a grove, a tower: the chart's), where it has one: the
+  // sign the world map would draw for it.
+  sign?: string;
 }
 // A way between two of them, by its passage: its kind (a path, a road, a stair) and how long it takes; barred: known,
 // and not open to the company now.
 export interface HexWay { id: string; from: string; to: string; kind: string; minutes: number; barred?: true }
 // The hex the company is in, as it knows it: only places it has been to or knows a way to, and the ways it knows.
-export interface HexDrawn { id: string; name: string; places: HexPlace[]; ways: HexWay[] }
+// cell: which of the hexes of its country's land it is, for a map of that land framed on it.
+export interface HexDrawn { id: string; name: string; cell: number; places: HexPlace[]; ways: HexWay[] }
 export interface TargetRow {
   id: string; kind: 'person' | 'creature' | 'animal' | 'thing' | 'feature'; name: string; note?: string; activity?: string;
   // What a thing is known to be for, where it is seen (see ItemKnown): "a polearm, for fighting".

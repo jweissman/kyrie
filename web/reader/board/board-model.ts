@@ -28,13 +28,15 @@ export class BoardModel {
     const shore = [...known].filter(c => BoardModel.edge(land, c) && ['~', 'o'].includes(land.cover[c] ?? '.'))
       .sort((a, b) => a - b);
     const shape = JSON.stringify([land.key, land.width, land.height, land.cover, land.rivers, land.terrain ?? '',
-      land.face ?? '', shore]);
-    const laid = JSON.stringify([land.roads, land.marks.map(m => [m.id, m.cell, m.kind, !!m.town])]);
+      land.face ?? '', shore, land.near?.cell ?? -1]);
+    const laid = JSON.stringify([land.roads, land.marks.map(m => [m.id, m.cell, m.kind, !!m.town, m.at ?? 0]),
+      land.near ? [land.near.points, land.near.ways] : 0]);
     const about = new Set(land.marks.filter(m => m.town)
       .flatMap(m => [m.cell, ...HexSteps.neighbours(land.width, land.height, m.cell)]));
     return { shape, laid, known: [...known].sort((a, b) => a - b),
       ...land.here === undefined ? {} : { here: land.here },
-      marks: Object.fromEntries(land.marks.map(m => [m.id, BoardModel.mark(m, known, land.here)])),
+      marks: Object.fromEntries(land.marks.map(m => [m.id, BoardModel.mark(m, known,
+        land.near ? { id: land.near.here } : { cell: land.here })])),
       towns: [...about].filter(c => known.has(c)).sort((a, b) => a - b) };
   }
   static drawn(land: BoardLand): BoardDrawn {
@@ -50,10 +52,10 @@ export class BoardModel {
     return c < land.width || c >= land.width * (land.height - 1) || c % land.width === 0
       || c % land.width === land.width - 1;
   }
-  // One place as it is drawn.
-  static mark(m: BoardMark, known: Set<number>, here?: number): string {
+  // One place as it is drawn. here: the hex the company is on, or, of a hex seen near, the place of it.
+  static mark(m: BoardMark, known: Set<number>, here: { cell?: number; id?: string }): string {
     return JSON.stringify([m.cell, m.kind, m.name, m.state, m.visited, m.tone ?? '', !!m.companion, known.has(m.cell),
-      m.cell === here]);
+      here.id === undefined ? m.cell === here.cell : m.id === here.id]);
   }
   static change(a: BoardState, b: BoardState): BoardChange {
     if (a.shape !== b.shape) {

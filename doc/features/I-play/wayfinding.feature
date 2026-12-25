@@ -381,9 +381,16 @@ Feature: Wayfinding and bearings
       and with the map had the next hex over is set out for in 30 to 80 minutes across country, 60 to 230 by road
       (measured on s0, 24 December). Whoever has walked to the edge and then has the map is told two different
       sizes of one country. The map's own times are left as they are for now | the lead, 25 December
-    How: one measure of a hex for both, the map's journeys in days with their food said, or the edge nearer; the
-      caravans, letters and pursuits timed by the map's minutes counted first
-    Status: open (25 Dec)
+    How: one measure of a hex for both: the map's journeys in days with their food said, as the edge is, the owner's own
+      measure; or the edge nearer, which is against it. Counted on s0, s1 and a1 (25 December): the map's minutes time
+      some 720 to 770 generated ways a country (650 to 720 steps across country, the middle one an hour or so; 8 to 10
+      stretches of road, the middle one 110 minutes; and the borders, the sites' tracks and the wild country's trails), all from
+      RegionTracts and RegionRoads.minutesPerHour, so that one number and one table lengthen them. The generator's letters,
+      meetings, rovers and beasts read no minutes: they stand on the land's cells. What stands in the way is the authors' clocks,
+      some 440 conditions on the hour (19 files of quittance's, seven of let-one-remember's), set by roads of an hour or
+      two, and the food a company starts with, two rations. So: the authors' hours said by the journey rather than the
+      clock, first; then the number
+    Status: open (25 Dec): counted, not mended
     When: M22-gamma, World
 
   @OR-10939 @P2 @direction
@@ -393,8 +400,8 @@ Feature: Wayfinding and bearings
       map; then the rail needs no marks for finding the way | the owner's play, 28 December (asks/2026-12-23-playtest-you-and-aside.md, DR-382)
     Status: open (28 Dec): the middle map (DR-380) is its next piece. 25 Dec: the hex as the company knows it is an engine
       view (HexView, Screen.hex) that the party's aside holds for every client, read only: its places, the ways between
-      them, where the company is and where the aim goes. To come: the page draws it (OR-11253), and it is one map with
-      the scene and the world map, going drawn on it
+      them, where the company is and where the aim goes; and the page draws it, as the world map zoomed in on it
+      (OR-11261). To come: it is one map with the scene and the world map, scrolled between, going drawn on it
     When: M23-gamma, Game
 
   @OR-11134 @P2 @requirement

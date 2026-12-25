@@ -1,3 +1,4 @@
+import type { Vector2 } from 'three';
 import type { BoardGround } from './board-ground';
 import { Noise } from './noise';
 import type { PathReach } from './path-reach';
@@ -21,10 +22,14 @@ export class BoardFlora {
   private static readonly fields = ['#7b7a44', '#5c6935', '#8b7c4c', '#6d7a3e', '#857245'];
   private readonly towns: Set<number>;
   private readonly roads: Set<number>;
+  // Where the places of a hex seen near stand, each kept clear.
+  private readonly marks: Vector2[];
   constructor(private readonly ground: BoardGround, private readonly keep: { rivers: PathReach; roads: PathReach },
     towns: number[]) {
+    const near = ground.grid.near;
     this.towns = new Set(towns); this.roads = new Set(Object.values(ground.land.roads).flat());
-    for (const c of ground.grid.cells) { this.grow(c); }
+    this.marks = near === undefined ? [] : ground.land.marks.map(m => ground.grid.of(m));
+    for (const c of ground.grid.drawn) { this.grow(c); }
   }
   private grow(c: number): void {
     if (this.ground.land.terrain === 'frost') { this.cold(c); return; }
@@ -134,8 +139,12 @@ export class BoardFlora {
   }
   private many(c: number, [kind, n, spread]: [string, number, number],
     what: (i: number) => [number, string] | undefined): void {
-    for (let i = 0; i < n; i++) { const w = what(i); if (w) { this.put(kind, c,
-      this.around(c, i + kind.length * 13, spread), w); } }
+    // Near, the more of them and the smaller, so that a hex is as full as it was.
+    const most = Math.round(n / this.ground.grid.stature);
+    for (let i = 0; i < most; i++) {
+      const w = what(i);
+      if (w) { this.put(kind, c, this.around(c, i + kind.length * 13, spread), w); }
+    }
   }
   private around(c: number, k: number, spread: number, centre?: [number, number]): [number, number] {
     const p = this.ground.grid.centres[c]!, a = Noise.hash(c * 3 + k, 11) * 6.28,
@@ -146,7 +155,10 @@ export class BoardFlora {
     const p = this.ground.grid.centres[c]!,
       clear = kind === 'wall' || kind === 'hedge' || kind === 'farm' ? 0.08 : 0.06;
     if (this.ground.grid.cellAt(x, z) !== c || this.keep.rivers.near(x, z, clear + 0.03)) { return; }
-    if (this.keep.roads.near(x, z, clear) || this.towns.has(c) && Math.hypot(x - p.x, z - p.y) < 0.33) { return; }
-    this.spots[kind]!.push(Scatter.spot(c, [x, z], s, color));
+    const { stature: small, town } = this.ground.grid;
+    const about = (town < 1 ? 0.5 : 0.33) * town;
+    if (this.keep.roads.near(x, z, clear * small) || this.towns.has(c) && Math.hypot(x - p.x, z - p.y) < about
+      || this.marks.some(m => Math.hypot(x - m.x, z - m.y) < 0.07)) { return; }
+    this.spots[kind]!.push(Scatter.spot(c, [x, z], s * small, color));
   }
 }

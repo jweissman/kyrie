@@ -12,7 +12,16 @@ export interface BoardMark {
   tone?: string; companion?: boolean;
   // How a site of shapes stands, as the world made it (a square tower: LandChart.forms).
   form?: string;
+  // In a hex seen near (BoardNear), where in it the place stands: from its middle, in hexes east and south.
+  at?: Point;
 }
+// A point of a hex, or a way from one point of it to another, in hexes from its middle.
+export type Point = [number, number];
+// One hex of the land seen near (DR-313: the hex's view is the world map zoomed in): the view framed on it and held
+// there, to be looked at and gone nowhere from. points: where each place known in it stands, its open country too,
+// which has no sign of its own (its name is the hex's). here: which of them the company is at. ways: those known
+// between them.
+export interface BoardNear { cell: number; points: Record<string, Point>; here?: string; ways: [Point, Point][] }
 export type Dress = Record<string, { tone?: string; companion?: boolean }>;
 export interface BoardLand {
   // Which country this is, so that what was known the last time it was opened can be told from what is new.
@@ -23,6 +32,7 @@ export interface BoardLand {
   face?: string;
   // The country's terrain (frost, mountain, forest, marsh), which the land's colours and growth answer to.
   terrain?: string;
+  near?: BoardNear;
 }
 // What the board gives back: a hex or a place chosen (and whether by the keys, so that the way there is the next
 // thing they reach), and that it can no longer be drawn, when the browser has taken its drawing away for good.

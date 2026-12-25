@@ -93,7 +93,7 @@ describe('the hex the company is in', () => {
     const t = await start(), was = t.screen;
     await go(t, 'green_out', 't1');
     const now = t.screen, seen = laid(t), shown = PartyAside.of({ screen: seen, leaf: {} });
-    expect(shown.hex).toBe(seen.hex);
+    expect(shown.hex!.drawn).toBe(seen.hex!);
     expect(PartyAside.lines(shown).at(-1)).toMatch(/^Known hereabouts: Hythe; the fen about Hythe \(you are here\); /);
     expect({ ...seen, hex: undefined, chart: undefined }).toEqual({ ...now, hex: undefined, chart: undefined });
     expect(was.exits.some(e => DoableJourneys.beyond(was, { command: e.acts[0]?.command }))).toBe(false);

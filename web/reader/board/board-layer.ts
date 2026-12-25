@@ -91,9 +91,12 @@ export class BoardLayer {
   lantern(here: number | undefined, marks = this.land.marks): [Vector3, number] | undefined {
     if (this.lamp) { this.unstand(this.lamp); this.lamp = undefined; }
     if (here === undefined) { return undefined; }
-    const aside = marks.some(m => m.cell === here) ? 0.28 : 0, lamp = this.lamp = this.places.lantern(here, aside);
+    // Near, at the place of the hex the company is at.
+    const near = this.land.near, at = { cell: here, at: near?.points[near.here ?? ''] };
+    const aside = (marks.some(m => m.cell === here) ? 0.28 : 0) * this.grid.stature ** 2,
+      lamp = this.lamp = this.places.lantern(at, aside);
     this.stage.add(lamp); this.stand(here, lamp);
-    const p = this.grid.centres[here]!;
+    const p = this.grid.of(at);
     return [new Vector3(p.x, this.ground.levels[here]! + 0.03, p.y + aside), aside];
   }
   // The places that have something standing for them.

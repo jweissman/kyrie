@@ -9,8 +9,32 @@ export class HexGrid {
   private static readonly bearings = ['east', 'south-east', 'south', 'south-west', 'west', 'north-west', 'north',
     'north-east'];
   readonly centres: Vector2[];
-  constructor(readonly width: number, readonly height: number) {
+  // The hexes drawn: every one, or, of a hex seen near, it and those about it.
+  readonly drawn: number[];
+  // near: the one hex the view is held on, where it is.
+  constructor(readonly width: number, readonly height: number, readonly near?: number) {
     this.centres = [...Array(width * height).keys()].map(i => this.centre(i));
+    this.drawn = near === undefined ? this.cells : [...HexSteps.about([width, height], near, HexSteps.NEAR)];
+  }
+  // How large what stands on the land is drawn: half again as large as life over the whole country, to be read from the
+  // height of the map; near, small enough for a hex to hold all that is in it.
+  get stature(): number { return this.near === undefined ? 1 : 0.46; }
+  // A town the smaller again, near: what lies a few minutes off stands outside its wall.
+  get town(): number { return this.near === undefined ? 1 : 0.3; }
+  // Whether a hex of a column and a row, on the land or past its edge, is in sight at all.
+  sees(col: number, row: number): boolean {
+    return this.near === undefined
+      || HexGrid.at(col, row).distanceTo(this.centres[this.near]!) < HexSteps.NEAR + 2.5;
+  }
+  // Where the land drawn has its middle, and how far it goes across and down.
+  get room(): { mid: Vector2; across: number; down: number } {
+    const side = 2 * HexSteps.NEAR + 1;
+    if (this.near !== undefined) { return { mid: this.centres[this.near]!, across: side, down: side }; }
+    return { mid: new Vector2(this.across / 2, this.down / 2), across: this.across, down: this.down };
+  }
+  // Where a place stands: at its hex's middle, or, near, at its own point of it.
+  of(m: { cell: number; at?: [number, number] }): Vector2 {
+    return this.centres[m.cell]!.clone().add(new Vector2(...m.at ?? [0, 0]));
   }
   get cells(): number[] { return [...this.centres.keys()]; }
   get across(): number { return this.width + 0.5; }
