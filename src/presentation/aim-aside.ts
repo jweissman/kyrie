@@ -23,6 +23,7 @@ import { CompanySenses } from './company-senses';
 import { VisitedPlaces } from './visited-places';
 import { Itineraries } from './itinerary';
 import { AimDemand } from './aim-demand';
+import { AimHurt } from './aim-hurt';
 import { AimStand, type AimWays, type Standing } from './aim-stand';
 import { LedAgain } from './led-again';
 import { Processes } from '../process';
@@ -195,6 +196,7 @@ export class AimAside {
       case 'across': return this.across(campaign, stand, lead);
       case 'lies': return AimLeading.lies(campaign, stand);
       case 'within': return this.within(campaign, stand, lead);
+      case 'braces': return this.braces(campaign, stand, lead);
       case 'deeper': return this.deeper(campaign, stand, lead);
       default: return this.help(campaign, stand, true);
     }
@@ -292,19 +294,8 @@ export class AimAside {
   // Nor where the step is known to lie further in, by no way from here (beyond), past what is heard to hold the way on:
   // in the keep's gate-passage, the wolves of the bailey heard, nothing at all had been led (OR-10761).
   static spent(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
-    if (!lead.next[0] || !(['toward', 'deeper', 'beyond'].includes(lead.source) || this.within(campaign, stand, lead))) {
-      return undefined;
-    }
-    // Nor where what it waits on lies unfound at the place led to, gone past on the way in (AimLeading.passed): the
-    // site is not spent, it is there (OR-10863: "nothing more of the old woods is open", the way back up to the air
-    // shaft gold beside it).
-    if (Undertakings.waits(campaign).searched.includes(lead.next[0])) { return undefined; }
-    // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
-    const byId = EntityIndex.of(campaign.module.entities).byId, next = lead.next[0];
-    const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
-    if (!site || !AimLeading.goneInto(campaign, site) || !AimLeading.dreadedRest(campaign, stand.here, site)) {
-      return undefined;
-    }
+    const site = this.into(campaign, stand, lead), byId = EntityIndex.of(campaign.module.entities).byId;
+    if (!site || !AimLeading.dreadedRest(campaign, stand.here, site)) { return undefined; }
     // Where a way open from here goes on into a room of it not yet been to, the aim is still set aside (what is left
     // lies past bands beyond the company, and the gold goes home: honest-start's debtor), but never said as "nothing
     // more is open" beside that way, which is untrue (OR-10211; impatient-presser-v3-2, P33/P45).
@@ -312,6 +303,33 @@ export class AimAside {
     const on = stand.ways.some(w => !w.barred && !recall.been(w.to) && SiteOutsides.siteOf(byId, w.to) === site);
     const first = AimGrown.first(CompanyLodging.earned(campaign));
     return on ? AimLeading.past(name, first) : AimLeading.spent(name, first);
+  }
+  // That site, gone into already; none where the step is something known within it.
+  private static into(campaign: CampaignView, stand: Stand, lead: AimLead): string | undefined {
+    const next = lead.next[0];
+    if (!next || !(['toward', 'deeper', 'beyond'].includes(lead.source) || this.within(campaign, stand, lead))) {
+      return undefined;
+    }
+    // Nor where what it waits on lies unfound at the place led to, gone past on the way in (AimLeading.passed): the
+    // site is not spent, it is there (OR-10863: "nothing more of the old woods is open", the way back up to the air
+    // shaft gold beside it).
+    if (Undertakings.waits(campaign).searched.includes(next)) { return undefined; }
+    // Or the step the site's own outside, from the road to it: led there and turned back at it, to and fro (OR-10761).
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const site = SiteOutsides.siteOf(byId, next) ?? SiteOutsides.of(this.world(campaign), byId).get(next);
+    return site && AimLeading.goneInto(campaign, site) ? site : undefined;
+  }
+  // Whether what is left of that site lies only past a fight the one who plays could fall in (AimLeading.restAtRisk).
+  static braces(campaign: CampaignView, stand: Stand, lead: AimLead): boolean {
+    const site = this.into(campaign, stand, lead);
+    return !!site && AimLeading.restAtRisk(campaign, stand.here, site);
+  }
+  // Who of the company needs mending (AimHurt.needing), the aim's own way read for the one who plays.
+  static hurt(campaign: CampaignView, screen: Screen): Set<string> {
+    return AimHurt.needing(campaign.playerActor, screen, () => {
+      const lead = Undertakings.followed(campaign) && AimLeading.at(campaign, screen);
+      return !!lead && this.standing(campaign, screen, lead).braces;
+    });
   }
   static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
     const out = Outmatched.reading(campaign, screen);

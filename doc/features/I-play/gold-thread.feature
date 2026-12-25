@@ -731,6 +731,16 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads to what bars the way to the rest of the site, and to nothing else in its room
 
+  Scenario: What is left of a site past a fight that could fell the one who plays, the hurt rest first and come back whole
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the gold hurt, what is left of a site past a fight that could fell the one who plays
+    Test: leads to a rest first under three quarters, out of the site and not back in, and says why
+
+  Scenario: One hurt so, where a bed is let, is led to it by day, and not out to the site again
+    Spec: test/small/gold-rests-hurt.test.ts
+    In: the gold hurt, what is left of a site past a fight that could fell the one who plays
+    Test: leads to the bed where she stands, and once whole on again
+
   Scenario: The gold leads to a bed first for a friend one blow from falling, and names them
     Spec: test/small/gold-rests-hurt.test.ts
     In: the gold at low health, the way on into somewhere not yet been

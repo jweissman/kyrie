@@ -194,7 +194,17 @@ export class AimLeading {
     const rest = this.restOf(campaign, here, site);
     return !rest.way && rest.shunned > 0;
   }
-  private static restOf(campaign: CampaignView, here: string, site: string): { way?: string[]; shunned: number } {
+  // Whether what is left of the site lies only past a fight the one who plays could fall in: read from within it, from
+  // a room been to where the company is elsewhere, so that it is the same from the shrine in the town, which no known
+  // way joins to it (the first hour's monk had been led to the priest there, and straight back in, unhealed).
+  static restAtRisk(campaign: CampaignView, here: string, site: string): boolean {
+    const byId = EntityIndex.of(campaign.module.entities).byId;
+    const from = SiteOutsides.siteOf(byId, here) === site ? here
+      : [...VisitedPlaces.of(campaign, campaign.playerActor ?? 'party')].find(id => SiteOutsides.siteOf(byId, id) === site);
+    return !!from && !!this.restOf(campaign, from, site).risk;
+  }
+  private static restOf(campaign: CampaignView, here: string, site: string):
+    { way?: string[]; shunned: number; risk?: boolean } {
     const byId = EntityIndex.of(campaign.module.entities).byId, inside = SiteOutsides.siteOf(byId, here) === site;
     const been = VisitedPlaces.of(campaign, campaign.playerActor ?? 'party'), shunned = new Set<string>();
     const shut = new Map<string, string[]>(), risky = new Map<string, string[]>();
@@ -217,7 +227,7 @@ export class AimLeading {
       if (!sealed && !legs.some(id => Guarded.dreading(campaign, id))) { return { way: legs, shunned: shunned.size }; }
       (sealed ? shut : risky).set(room, legs);
     }
-    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size };
+    return { way: [...risky.values(), ...shut.values()][0], shunned: shunned.size, risk: risky.size > 0 };
   }
   // A leg barred where nothing that bars it is there to be worked at.
   private static sealed(campaign: CampaignView, leg: { from: string; to: string }): boolean {
