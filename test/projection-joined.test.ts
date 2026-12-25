@@ -11,8 +11,8 @@ import { MapPlay } from './support/map-play';
 // things, calling or people it declares otherwise; everyone only where it changes what anyone's could turn on. Under
 // the oracle (Projection.oracle) every install is held to every actor projected again, fact for fact and in order
 // (it throws otherwise): every life creation offers on s0 and s4, two on Iscoed and on kite, and a built elf mage on
-// each; and the crossings into the country beyond (s4's southern march-stone) and into a province (Calamy's gate),
-// each of whose installs had projected every actor of the world again (590 on kite's once, eight times over).
+// each; and the crossings into the country beyond (kite's southern march-stone) and into a province (Calamy's gate),
+// each of whose installs had projected every actor of the world again (590 on kite's, eight times over).
 // The actors projected as the game projects them: the oracle's own projection of everyone is not counted.
 const projected = { actors: 0, oracle: false };
 const start = (seed: string, origin: string, raceId = 'human', classId = 'warrior') =>
@@ -23,9 +23,10 @@ describe('a module joined, projected for what it declares', () => {
   const whole = held.whole.bind(Projection);
   beforeAll(() => {
     Projection.oracle = true;
-    CreatureFacts.project = (w, actors, ...rest) => {
-      if (!projected.oracle) { projected.actors += actors.length; }
-      return project(w, actors, ...rest);
+    CreatureFacts.project = (w, actors, store, partly) => {
+      const relieved = partly && 'relieved' in partly ? partly.relieved?.size ?? 0 : 0;
+      if (!projected.oracle) { projected.actors += actors.length - relieved; }
+      return project(w, actors, store, partly);
     };
     held.whole = (...a) => { projected.oracle = true; try { whole(...a); } finally { projected.oracle = false; } };
   });
@@ -43,14 +44,19 @@ describe('a module joined, projected for what it declares', () => {
     }, 120000);
   }
   // Over the march: its eight installs had each projected the world's 590 actors again (4,796 in all, 1.6 s); now
-  // its newcomers and those whose things or facts it touches, fewer than the world holds. On s4 (kite's country
-  // beyond brings a potion of barkskin by its own draw now, OR-11175, for whose one relief everyone is projected).
+  // its newcomers and those whose things or facts it touches, fewer than the world holds. A potion of barkskin in a
+  // hoard beyond relieves anyone: everyone is read for that alone (not under the oracle, which reads all of everyone:
+  // so this crossing is played without it, and held to everyone afresh at its end).
   it('crosses into the country beyond as everyone projected again, projecting fewer than the world holds', async () => {
-    const j = await MapPlay.start('s4', 'debt'), installs = j.campaign.installed.length;
-    projected.actors = 0;
-    expect((await MapPlay.reach(j, 'region__edge_south')).arrived).toBe(true);
+    const j = await MapPlay.start('kite', 'debt'), installs = j.campaign.installed.length;
+    projected.actors = 0; Projection.oracle = false;
+    const reached = await MapPlay.reach(j, 'region__edge_south').finally(() => { Projection.oracle = true; });
+    expect(reached.arrived).toBe(true);
     expect(j.campaign.installed.length - installs).toBeGreaterThan(4);
     expect(projected.actors).toBeLessThan(j.campaign.actors.length);
+    const { definition, creatures } = j.campaign.tickState;
+    const left = Projection.against(j.campaign.world, definition.actors, creatures);
+    expect([left.missing, left.extra]).toEqual([[], []]);
     await j.step('^To the march-stone of ');
     expect(MapPlay.at(j)).toMatch(/^x0y1__/);
   }, 120000);
