@@ -71,12 +71,18 @@ export class ModuleNamespace {
     // A relation or measure imported (KX-03) is the installed one its manifest binds it to; the shared rules' keep
     // their names; the rest are the installation's own.
     this.functions = Object.fromEntries([...instance.module.relations, ...instance.module.measures,
-      ...instance.module.queries].map(f => [f.name, bindings.imports[f.name]
+      ...instance.module.queries].map(f => [f.name, this.bound(f.name)
         ?? (shared.includes(f.name) ? f.name : scope + f.name)]));
-    this.own = new Set(Object.keys(this.functions).filter(n => !shared.includes(n) && !bindings.imports[n]));
+    this.own = new Set(Object.keys(this.functions).filter(n => !shared.includes(n) && !this.bound(n)));
     this.kinds = Object.fromEntries(instance.module.kinds.map(k => [k, rules.kinds.includes(k) ? k : scope + k]));
     for (const id of this.renamed()) { this.entities[id] = scope + id; }
     this.names = { entities: this.entities, functions: this.functions, kinds: this.kinds };
+  }
+  // The installed relation, measure or query an import binds a name to. An import that is somebody or somewhere names
+  // none: a place imported as `home` had made the shared rules' home(group, place) into a relation of that place's
+  // name, and a second module at the same place was refused, its role another of their words (OR-11164).
+  private bound(name: string): string | undefined {
+    return this.entities[name] ? undefined : this.bindings.imports[name];
   }
   // Every name as the installation names it: the act, rule or observation named into it is its original's copy, its
   // check the original's lookups so renamed (CheckedActions.derived, OR-5410).
