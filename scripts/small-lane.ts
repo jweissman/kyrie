@@ -18,8 +18,9 @@ import { TimingsFromCi } from './timings-from-ci';
 
 export interface Lane { run: string[]; left: string[] }
 export class SmallLane {
-  // Milliseconds of the ledger's time, over all the processes together.
-  static readonly budget = 150_000;
+  // Milliseconds of the ledger's time (a CI runner's), over all the processes together: under a minute's wait on the
+  // owner's machine with three heavy runs at once, where the same specs take some three times as long (25 December).
+  static readonly budget = 50_000;
   static readonly processes = 3;
   static specs(): string[] {
     const quarantine = JSON.parse(readFileSync('test/quarantine.json', 'utf8')) as { files: object };
@@ -61,11 +62,15 @@ export class SmallLane {
     }
     return out.map(x => x.sort());
   }
-  // Each spec's time from the runs' reports, over what was kept before: only specs there are, in their order.
+  // Each spec's time from a run's reports, over what was kept before: only specs there are, in their order. A runner is
+  // slower than the last by up to half, so what it read is first brought to the ledger's pace, by the middle one of the
+  // specs both have timed: what then stands dearer is a spec grown dearer.
   static kept(was: Readonly<Record<string, number>>, reports: readonly string[],
     specs: readonly string[]): Record<string, number> {
-    const now = new Map(Object.entries(was));
-    for (const xml of reports) { for (const [file, ms] of TimingsFromCi.times(xml)) { now.set(file, ms); } }
+    const now = new Map(Object.entries(was)), read = reports.flatMap(xml => [...TimingsFromCi.times(xml)]);
+    const paces = read.flatMap(([file, ms]) => ms && was[file]! >= 100 ? [was[file]! / ms] : []).sort((a, b) => a - b);
+    const pace = paces[Math.floor(paces.length / 2)] ?? 1;
+    for (const [file, ms] of read) { now.set(file, Math.round(ms * pace)); }
     return Object.fromEntries(specs.filter(s => now.has(s)).map(s => [s, now.get(s)!]));
   }
   // The whole of them, in the ledger's seconds: a ratchet (ratchets.json: small.whole), so that a dear spec is paid for

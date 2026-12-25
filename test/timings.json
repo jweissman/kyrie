@@ -813,12 +813,11 @@
     "test/long-campaign.test.ts": 20150,
     "test/long-cell-approach.test.ts": 20902,
     "test/long-cell-band.test.ts": 11679,
-    "test/long-cell-gnoll.test.ts": 2554,
+    "test/long-cell.test.ts": 4900,
     "test/long-cell-interruption.test.ts": 4058,
     "test/long-cell-ledger.test.ts": 11145,
     "test/long-cell-music.test.ts": 7977,
     "test/long-cell-play.test.ts": 9904,
-    "test/long-cell-supply.test.ts": 2308,
     "test/long-centipede.test.ts": 505,
     "test/long-convoy-capture.test.ts": 14323,
     "test/long-count.test.ts": 54114,
@@ -2799,6 +2798,6 @@
     "test/small/at-moves.test.ts": 1100,
     "test/small/gold-to-a-building.test.ts": 1200,
     "test/small/small-lane.test.ts": 900,
-    "test/pursuit-wrayford.test.ts": 5600
+    "test/pursuit-walk.test.ts": 5600
   }
 }

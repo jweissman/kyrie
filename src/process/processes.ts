@@ -1,4 +1,4 @@
-import { type Objective, type Operator, ModuleWriter } from 'kyr-lang';
+import { type Objective, type Operator, type World, ModuleWriter } from 'kyr-lang';
 import { ContestedOpening } from './contested-opening';
 import { InstalledBy } from '../installed-by';
 import { Process } from './process';
@@ -38,6 +38,12 @@ export class Processes {
       ModuleWriter.conditionCalls(o.when, c => { known ||= c.name === 'knows' && facts.has(c.args[1]!); return c; });
       return known;
     });
+  }
+  // Where whoever goes along to be taken home lives, who knows the way: a shepherd's son untied in the hobs' pens had
+  // gone with a company twenty acts, its map open, and no page said where to set out for (OR-11106).
+  static homes(world: World, company: string): string[] {
+    return world.relates('home') && world.relates('following') ? world.related('home')
+      .filter(r => world.test(ModuleWriter.call('following', r.args[0]!, company))).map(r => r.args[1]!) : [];
   }
   // Whether an act, as offered, would bring about one end of a situation the company has come to, that has others.
   static ending(campaign: ProcessSource, action: Operator): boolean { return ProcessEnds.ending(campaign, action); }

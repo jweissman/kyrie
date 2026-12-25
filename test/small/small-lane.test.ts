@@ -25,9 +25,13 @@ describe('the small suite within a budget', () => {
       expect(SmallLane.dealt(of, TestFor.warm(), n).flat().sort()).toEqual([...of].sort());
     }
   });
-  it('takes a report over the time kept before, and lets go of a spec that is gone', () => {
-    const xml = `<testsuite name="${a}" file="${a}" time="0.25"></testsuite>`;
-    expect(SmallLane.kept({ ...warm, 'test/small/gone.test.ts': 9 }, [xml], specs)).toEqual({ ...warm, [a]: 250 });
+  it('takes a report over the time kept before, at the pace the ledger was kept at, and lets go of a spec gone', () => {
+    // A runner half as fast, on which one spec has grown dearer and one is new.
+    const read = { [a]: 0.2, [b]: 10, [round]: 0.6, [water]: 0.9, [fresh]: 0.4 };
+    const xml = Object.entries(read).map(([f, t]) => `<testsuite name="${f}" file="${f}" time="${t}"></testsuite>`);
+    expect(SmallLane.kept({ ...warm, 'test/small/gone.test.ts': 9 }, xml, specs))
+      .toEqual({ ...warm, [water]: 450, [fresh]: 200 });
+    expect(SmallLane.kept({}, xml, specs)[a]).toBe(200);
   });
 });
 describe('the ledger the budget is spent by', () => {

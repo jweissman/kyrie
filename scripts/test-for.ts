@@ -5,8 +5,8 @@
 // what is left is said, and is the landing gate's and CI's, which this replaces nothing of.
 //   bun run test:for                       the specs for what differs from origin/main, here and uncommitted
 //   bun run test:for combat                a component's (scripts/components.ts), or a file's
-//   … --budget=90                          seconds of kept time to spend (default 45, in three processes: a wait of
-//                                          under twenty seconds, DR-412; a spec changed always runs)
+//   … --budget=90                          seconds of kept time to spend (default 20, in three processes: a wait of
+//                                          some twenty seconds, DR-412; a spec changed always runs)
 //   … --list                               which, and why, running none
 //   … --times                              the times of the specs that had none kept written to test/timings.json
 import { Glob } from 'bun';
@@ -116,7 +116,7 @@ export class TestFor {
       : this.changed(this.flag(args, 'since') ?? 'origin/main');
     const near = this.near(files, this.specs());
     const kept = { ...this.timings().files, ...this.warm() };
-    const chosen = this.choose(near, kept, Number(this.flag(args, 'budget') ?? 45) * 1000);
+    const chosen = this.choose(near, kept, Number(this.flag(args, 'budget') ?? 20) * 1000);
     if (args.includes('--list')) {
       for (const { spec, near: at, ms } of chosen) { console.log(`${at}\t${(ms / 1000).toFixed(1)} s\t${spec}`); }
     }

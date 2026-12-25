@@ -803,7 +803,7 @@ Feature: Testing instruments
       owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
     Status: open (24 Dec) · 25 Dec: the two counts are the met census's, aims lost and none held, each by what the page
       said (scripts/census/met.ts); and PursuitWalk (test/support/pursuit-walk.ts) holds one aim to its end, proved on
-      Wrayford's burial (test/pursuit-wrayford). Left: a favour and a job so walked, and a walk in the census that takes
+      Wrayford's burial (test/pursuit-walk). Left: a favour and a job so walked, and a walk in the census that takes
       an aim up and holds to it where the page would lead elsewhere
     How: beside the met census (scripts/census/met.ts) on the same honest player, sixteen lives, a count that only falls;
       each kind of loss it finds is a row, OR-11106 first
@@ -835,13 +835,14 @@ Feature: Testing instruments
     In: the small suite within a budget
     Test: runs the cheapest until the budget is spent, and says which are left
     Sources: a review the owner passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)
-    Status: closed (25 Dec, loop-1225): scripts/small-lane.ts spends 150 s of warm time over three processes, always on
+    Status: closed (25 Dec, loop-1225): scripts/small-lane.ts spends 50 s of a CI runner's time over three processes, always on
       what was changed; CI runs every one in two parts and keeps their times
     When: M22-beta, Instruments
 
   @OR-11290 @P2 @requirement
   Scenario: Every small spec runs in two minutes on a quiet machine
-    Wanted: 1,282 files are 1,612 s of warm time over three processes, some nine minutes, against 2 min 21 s on 18 December.
+    Wanted: 1,295 files are 580 s of a CI runner's time, and 1,612 s here on 25 December, some nine minutes over three
+      processes, against 2 min 21 s on 18 December.
       The whole is brought under two minutes by its dearest made cheaper (a hundred files are half of it: the yard of the
       forecasts, the mill, the bar, the duels, the deep country), and never by a spec's claim dropped | a review the owner
       passed on, 25 December (asks/2026-12-25-test-loop.md; DR-412)

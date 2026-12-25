@@ -2118,7 +2118,7 @@ Source: asks/2026-12-24-around-what-matters.md. Adds to: DR-401, DR-403, DR-404,
 
 "Some interesting thoughts on test eng that might help inner loop": a review of test:small, which took 2 min 21 s on 18 December and 4 min 44 s on the 24th. Measured again on the 25th, three warm processes, 1,282 files: 1,374 s of tests; a hundred files are half of it; the 198 files written since the 18th, fifteen in a hundred, are twenty-eight in a hundred of the time. The same tests on the code of the 18th and of the 25th, run by turns: 70 s and 72 s once, 51 s and 60 s once; so a slowing of the code there may be, and it is the smaller part. The rest is specs written since, and several of us at the one machine. The lead's calls, which can be taken back:
 
-- **Between edits, the nearest specs:** `bun run test:for`, 45 s of warm time over three processes. **Before a push, `test:small`,** which spends 150 s of it on the cheapest, and on whatever was changed. **CI runs every one** on every push, as it did.
+- **Between edits, the nearest specs:** `bun run test:for`, 20 s of kept time over three processes. **Before a push, `test:small`,** which spends 50 s of a CI runner's time on the cheapest, six in ten of them, and runs whatever was changed: 47 and 57 s here beside two other heavy runs, where the whole took eight to nine minutes. **CI runs every one** on every push, as it did, in two jobs of two minutes and a half.
 - **What it costs:** a spec left out is red in CI some ten minutes after a push, and no longer before it. A branch that changes what is offered or the rules has a full run before it lands, as before; one that does not may turn main red, and is mended or reverted at once.
 - **A dear spec is paid for:** the whole's warm time is a ratchet (`small.whole`). The dearest are made cheaper next: half the pages a small world builds are read by nobody, a tenth of the whole's time (OR-11291).
 - **Not taken up:** a hundred specs moved out of test/small by hand. The budget sorts them by what they cost today, and nobody has to.
@@ -2139,6 +2139,16 @@ Source: asks/2026-12-25-encyclopedia-anatomy.md. Adds to: DR-316, DR-221, DR-334
 - **Tiny worlds shared:** tried the same night. The load of a small world is kept by its source and each start makes a new source, as the review says; shared, a start takes 1 ms for 60. A quarter of starts are repeats, so it is worth some two parts in a hundred of the suite. It goes in with OR-11291, whose larger part is the page nobody reads.
 - **Held for gamma:** the country's commitments drawn before its writing (OR-11296), a person apart from their body (OR-11297), and a behaviour written once for every town (OR-11298), which is the language's gain as much as the start's. What each costs as the world grows is OR-11195's to read; a long absence caught up by its events is OR-2403's.
 Source: asks/2026-12-25-world-determined.md. Adds to: DR-391, DR-403, DR-408, DR-411. Capability: VI-platform/startup.feature, VI-platform/testing.feature. Rows: OR-11291, OR-11294, OR-11295, OR-11296, OR-11297, OR-11298, OR-11174, OR-11195, OR-8490, OR-2403.
+
+### DR-415 · A person is described by what stands out in them, and the day's needs are met where they arise · 2026-12-25 · active
+
+"The most damning thing is how repetitious the character descriptions are; it may be a sign we need to add additional grades/level to the eco microattributes or else think of other ways to say things." The lead's calls, which can be taken back:
+
+- **Descriptions.** The cause read in the code is the form before the words: PersonaStory tells everybody in the same four sentences, in the same order, with all twenty of their graded words. So the form goes first: a person is told by the three or four things furthest from ordinary in them, in one of several shapes, and by something seen (what they wear, carry or are doing) before anything judged. The full set stays on their sheet. Then the grades: a middle that is not said at all, and finer words at the ends. Measured by how alike two people met in one life are told. Trade-off: a description no longer says everything it knows; the sheet does.
+- **Eating and resting** are offered where they are wanted: hungry or worn, the page's own row does it, wherever it can be done, with no lens to find first. **One's own loft** is slept in from the room it is in.
+- **The hit points' colour** leaves lime for a tone of the page's own, still apart from the payoff's green (the reason lime was asked for on 28 December) and from the aim's gold. Chosen from a sheet of three, looked at.
+- **The wandering** is not a new row. OR-11106 and OR-11116 hold it, the lost intentions first.
+Source: asks/2026-12-25-descriptions-and-daily-needs.md. Adds to: DR-397, DR-411. Capability: I-play/fights.feature. Rows: OR-11310, OR-11311, OR-11312, OR-11313, OR-11106, OR-11116.
 
 ## Done
 

@@ -11,7 +11,8 @@ import { PursuitWalk } from './support/pursuit-walk';
 describe('a traveller led to Wrayford', () => {
   const buried = ['wat', 'dunstan', 'joss'].map(who => ModuleWriter.call('wrayford__buried', `wrayford__${who}_dead`));
   it('is led from the question at the gate to three graves in the Acre', async () => {
-    const { session } = await Journey.start('data/campaigns/the-third-night.campaign.json', 'wray');
+    const { session } = await Journey.start('data/campaigns/the-third-night.campaign.json', 'wray',
+      { pages: 'read' });
     const c = session.campaign;
     // As the world's own company comes there, nobody's child come home (company.kyr).
     const kin = ModuleWriter.call('wrayford__homecomer', 'party');
