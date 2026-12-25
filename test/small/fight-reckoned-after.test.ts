@@ -10,7 +10,8 @@ import type { Battle } from '../../src/battle';
 // ago, where it has moved), never with its trials played out between the blow and the frame (some 85 ms of them had
 // made a blow's p95 355 ms in a1's rats: scripts/performance/fight-engine.ts); they are played after the frame has
 // gone, and the frame sent again where the standing moved. The property is of any act that leaves the fight going: a
-// warrior's guard among six rats, over three seeds (a lone mage's guard among four had been read, and on dice keyed by
+// warrior's turn waited out among six rats, over three seeds (their guard, till its barrier took every bite of that
+// round and the standing never moved, OR-11181; a lone mage's guard among four had been read, and on dice keyed by
 // who draws them, OR-6302, the rats' turns after it ended the fight before any frame of it could answer).
 // Who stands in the fight and how hurt: what its standing is reckoned from.
 const standingOf = (b: Battle) => b.state.combatants.map(f => `${f.id}:${f.hp}`).join(' ');
@@ -29,7 +30,7 @@ describe('a blow in a fight', () => {
       const turn = () => (host as unknown as { turn?: { battle: Battle } }).turn;
       for (let i = 0; i < 200 && !turn(); i++) { await new Promise(r => setTimeout(r, 0)); }
       const b = turn()!.battle, blow = b.legalCommands().find(c => c.actor === b.state.actor
-        && c.ability === 'defend')!;
+        && c.ability === 'wait')!;
       const before = posts.length, calls = reckon.mock.calls.length, standing = standingOf(b);
       await host.handle({ kind: 'fight', choice: `${blow.ability}>${blow.target}` });
       for (let i = 0; i < 200 && posts.length === before; i++) { await Promise.resolve(); }

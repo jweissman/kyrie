@@ -5,12 +5,12 @@
     "bleed": {"name": "Bleeding", "description": "Suffering from a grievous wound.", "lifetime": "encounter", "modifiers": {"onTurnEnd": [{"kind": "damage", "amount": "1d2", "damageType": "bleed"}]}, "trigger": "piercing", "turnedBy": "metal", "saveKind": "bleed", "source": {"orsino": "status:bleed", "fidelity": "adapted", "notes": "Orsino's, but for its armour: metal turns the point (28 December, OR-10499)."}},
     "defending": {
       "name": "Defending",
-      "description": "On guard until its next turn: harder to hit, and a heavy blow gathered against it is turned aside.",
+      "description": "On guard until its next turn: harder to hit, the first of any harm taken on its guard, and a heavy blow gathered against it turned aside.",
       "lifetime": "encounter",
-      "modifiers": { "ac": -2 },
+      "modifiers": { "ac": -2, "barrier": "5 + floor(#level / 4) + #shield" },
       "braces": true,
       "source": { "orsino": "status:defending", "fidelity": "adapted",
-        "notes": "Orsino's, but that it stands until its holder's next turn, as the SRD's total defense does, and turns a heavy blow (28 December, OR-3304)." }
+        "notes": "Orsino's, but that it stands until its holder's next turn, as the SRD's total defense does, and turns a heavy blow (OR-3304), and puts up a barrier: five harm at first level, one more every four levels, and as much again as its shield is worth (24 December, OR-11181, DR-402)." }
     },
     "overreached": {
       "name": "Overreached",
@@ -840,6 +840,36 @@
         "conversion": "srd35-westernesse-v1",
         "fidelity": "adapted",
         "notes": "Greater Invisibility remains after attacks. Kyr's invisibility prevents individual enemy targeting unless the enemy sees invisible; it does not model locating an unseen creature or the SRD's attack bonuses."
+      }
+    },
+    "protected_from_fire": {
+      "name": "Protected from Fire",
+      "description": "Fire is kept off until the ward has taken all it can hold.",
+      "lifetime": "persistent",
+      "modifiers": { "absorbs": { "fire": "min(120, 12 * #castingLevel)" } },
+      "stacking": "source-refresh",
+      "begins": "Water closes over {target} like a second skin, and stays.",
+      "ends": "The last of the water about {target} goes up in steam.",
+      "source": {
+        "kyr": true,
+        "srd35": "spell:protection-from-energy",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD's Protection From Energy, against fire: an absorption of twelve a casting level, 120 at the most, which ends when it is full (Pools; OR-11181). What resistance turns is taken off the fire first, and the absorption meets what is left."
+      }
+    },
+    "stoneskin": {
+      "name": "Stoneskin",
+      "description": "Skin as hard as stone: ten less from each blow of a weapon, but adamantine's.",
+      "lifetime": "encounter",
+      "modifiers": { "reduces": { "amount": 10, "unless": ["adamantine"] } },
+      "begins": "{target}'s skin hardens to stone.",
+      "ends": "{target}'s skin softens.",
+      "source": {
+        "orsino": "status:stoneskin",
+        "srd35": "spell:stoneskin",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's reduction, 10/adamantine, in place of Orsino's three harder to hit (24 December, OR-11181). The SRD ends it once it has kept off ten a casting level: left out, since it is held three turns, not ten minutes a level."
       }
     },
     "fire_resistant": {

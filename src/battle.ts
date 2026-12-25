@@ -426,7 +426,8 @@ export class Battle {
       const actor = this.actor(); this.expressions.keyed(`${this.rounds}:${this.draws.of(actor.id)}`);
       for (const id of Object.keys(actor.cooldowns)) { actor.cooldowns[id] = Math.max(0, actor.cooldowns[id]! - 1); }
       // Its turn has come: what others laid on it tells on it now, and runs down from here.
-      for (const s of actor.statuses) { delete s.waits; }
+      // And a barrier it put up is down (see Pools).
+      for (const s of actor.statuses) { delete s.waits; delete s.barrier; }
       this.standDown(actor);
       this.finishIfEliminated();
       if (this.outcome) { return; }
