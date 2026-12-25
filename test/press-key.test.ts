@@ -13,6 +13,10 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // The walk had come to it by the dead man's tablet, read off the bar; since the tablet is the innkeeper's to hand over
 // to one who has heard of the death (OR-370), the walk looks into the Hall's kitchen first, as a player looking round
 // the Hall does (OR-650: a shut place with nothing found leads nowhere in the site).
+// The grant read, the fifty-six steps are not over: with the gold's strides (OR-11102) the chain is done two steps
+// sooner, and the walk goes on to Highgate and is on the road home at ten at night, where the page leads on home and
+// the walker, who is careful by night (AutoPlayer.careful), waits for first light. That wait is a night's; no other is
+// taken in the whole walk, and none at all before the grant is read.
 describe('the old press key, by the gold', () => {
   it('is fetched by its chain, the rats, the cook, the key, and opens the press-door to the grant', async () => {
     const q = await FirstQuarter.walk('iscoed', 'kin', 'mage', { steps: 56, asked: ['talk_to(region__s1_u_hand)',
@@ -24,6 +28,7 @@ describe('the old press key, by the gold', () => {
       'change_thing(region__s1_manor_deed_read)'].map(at);
     expect(chain.every(i => i >= 0)).toBe(true);
     expect([...chain].sort((a, b) => a - b)).toEqual(chain);
-    expect(done.filter(c => /^(wait|put_item)/.test(c))).toEqual([]);
+    expect(done.slice(0, chain.at(-1)).filter(c => /^wait/.test(c))).toEqual([]);
+    expect(done.filter(c => /^(wait(?!_for_light)|put_item)/.test(c))).toEqual([]);
   }, 600000);
 });
