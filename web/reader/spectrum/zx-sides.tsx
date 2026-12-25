@@ -37,7 +37,7 @@ export class ZxSides {
       // The engine's head first (CombatScreen.head, OR-7457): its sword in a cell of the machine's graphics and the
       // round in words, as the painted page has it; on a phone the head is clipped from its end.
       ...ZxSides.head(combat, frame.screen.place.name),
-      status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : `${a.hp}/${a.maxHp}`}`).join('  '),
+      status: combat.allies.map(a => `${ZxPages.plain(Words.short(a.name)).toUpperCase()} ${a.down ? 'DOWN' : ZxSides.left(a)}`).join('  '),
       ...ZxPlay.picture(frame), diamond: ZxPlay.head(app, frame).diamond, ...turn ? { title: ZxPages.plain(turn) } : {},
       lines: [], rows, lit: 0, field: ZxSides.field(frame), ...ZxSides.shake(frame),
       ...path.length ? { back: () => go(path.slice(0, -1)) } : {},
@@ -70,11 +70,16 @@ export class ZxSides {
     const combat = frame.combat!, last = combat.exchanges.at(-1), ours = new Set(combat.allies.map(a => a.id));
     return last?.struck?.some(s => s.heavy && ours.has(s.id)) ? { shake: `shake:${combat.turn}:${last.n}` } : {};
   }
+  // What is left of someone, and what stands before it to be spent first (CombatantRow.barrier, .temporary): "12/14+5".
+  static left({ hp, maxHp, barrier = 0, temporary = 0 }: CombatantRow): string {
+    return `${hp}/${maxHp}${barrier + temporary ? `+${barrier + temporary}` : ''}`;
+  }
   static foe(f: CombatantRow, struck?: ZxFoe['struck']): ZxFoe {
     const down = f.down || f.hp <= 0, sprite = f.face?.medium;
     return { id: f.id, name: ZxPages.plain(Words.upper(f.name)), bar: down ? 0 : f.hp / Math.max(1, f.maxHp),
-      value: down ? 'down' : `${f.hp}/${f.maxHp}`, marks: [...new Set([...f.statuses, ...f.boons ?? []])]
-        .map(m => ZxPages.plain(m).toLowerCase()), ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
+      value: down ? 'down' : ZxSides.left(f), marks: [...f.barrier && !down ? [`guard ${f.barrier}`] : [],
+        ...new Set([...f.statuses, ...f.boons ?? []].map(m => ZxPages.plain(m).toLowerCase()))],
+      ...down ? { down } : {}, ...f.acting ? { acting: true } : {},
       ...sprite ? { sprite } : {}, ...struck ? { struck } : {} };
   }
   // A sheet read over the scene, its rows the page of its menu the engine gives (SheetMenu, OR-8545), the same the
