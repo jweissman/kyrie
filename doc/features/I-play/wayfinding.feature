@@ -323,6 +323,17 @@ Feature: Wayfinding and bearings
     Status: open (r5, recovered from hex-1210 at 8d117b2d5).
     When: M22-beta, World
 
+  @OR-11254 @P1 @requirement
+  Scenario: The world map is had at level 4, and the hex's edge is walked to and not crossed before it
+    Wanted: "There's basically no way to access world map before level 4? You can manually walk to the edge of the hex --
+      this should take days and many rations -- but you can't cross without world map so all you've done is explore it"
+      | the owner, 24 December (asks/2026-12-24-resting-scene.md; DR-409)
+    Status: open (24 Dec)
+    How: the map earned by the company's level and by nothing else; the edge of the first hex a place come to by days on
+      foot, its cost in food said before it is set out for; no aim offered under level 4 whose next step lies over the
+      edge, measured over the led lives and every adventure's openings before the change lands
+    When: M22-beta, Game
+
   @OR-10939 @P2 @direction
   Scenario: One map by scale, scrolled in and out
     Wanted: The scene, the hex with its places, the hexes about and the region with its kingdoms are one map, each a scroll in

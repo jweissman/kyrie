@@ -8,8 +8,8 @@ import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 // A toast never moves the rows (OR-9681; DR-320, DR-319), full, empty or longer than its line, at a desk and a phone:
-// in a place its line is kept in the head; in a talk over the replies, and there seen, though the page is scrolled to
-// what was said last; on the Spectrum over the rows, in a box that stands on the screen's foot.
+// on the painted page at the top of the window, over nothing said, in a place and in a talk alike (DR-409); on the
+// Spectrum over the rows, in a box that stands on the screen's foot.
 // KYRIE_TOAST_SHOTS: a directory for a picture of each with the long line in it, for looking at.
 class Lines {
   static readonly short = '+14 coin · +22 experience each';

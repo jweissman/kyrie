@@ -19,11 +19,16 @@
 .when .depth-glyph { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
 /* The purse, quiet under where and when (CL-66). */
 .stage-purse { margin: 2px 0 0; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em; color: var(--dim); }
-/* What the last act came to (Stage.Toasts): a line kept under the purse, full or empty, so that nothing moves. */
-.stage-toasts { margin: 2px 0 0; min-height: 1.5em; font: 500 11.5px/1.5 var(--do); letter-spacing: .06em;
-  color: var(--ivory); }
-/* In a talk it is over the replies, two lines kept for it (a phone's width folds a long one), its words by the rows. */
-.talk .answer > .stage-toasts { margin: 0 0 6px; min-height: 3em; display: grid; align-content: end; }
+/* What the last act came to (ToastLine): one line in the strip at the window's top, over the head and the telling and
+   clear of the frame's mark, on the page's own ground; it stays some seconds and fades, and nothing moves by it. */
+.toast-line { position: fixed; z-index: 6; top: max(10px, env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%); width: max-content; max-width: min(34rem, calc(100vw - 112px)); margin: 0;
+  pointer-events: none; }
+.toast-line > span { display: block; box-sizing: border-box; padding: 6px 14px; border-radius: 6px; background: var(--ground);
+  color: var(--ivory); font: 500 13px/1.4 var(--do); text-align: center; text-wrap: balance;
+  animation: toast-gone .7s ease-in 5.5s forwards; }
+@keyframes toast-gone { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .toast-line > span { animation-duration: 1ms; } }
 .stage-aim { margin: 2px 0 0; font: 450 13px/1.45 var(--do); color: var(--dim); max-width: 46ch; }
 .when::before { content: ''; flex: none; width: 20px; height: 2px; margin-right: -2px; background: var(--faint); }
 /* The place's own mark in place of the hour's (see PlaceMark): its kind said in words, and a short neutral dash, dim
@@ -281,9 +286,6 @@
 .act.way .t { font: 400 13px var(--do); color: var(--dim); font-variant-numeric: tabular-nums; }
 .act.way .r { flex-basis: 100%; font: 400 12.5px/1.35 var(--do); color: var(--faint); }
 .act.way.also { min-height: 38px; font-size: 14px; margin: 0 0 0 16px; width: calc(100% - 16px); }
-.way-thing { font: 500 11px/1.3 var(--do); letter-spacing: .14em; text-transform: uppercase; color: var(--ivory);
-  margin: 8px 0 4px 16px; }
-.way-by { font: 400 12.5px/1.3 var(--do); color: var(--faint); padding: 2px 0 0 4px; }
 .ways .options > li.aimed .act.way { border-color: var(--edge-strong); box-shadow: inset 2px 0 0 var(--gold); }
 .ways.about .options { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
 .ways.about .options > li:is(.wide, .whole) { grid-column: 1 / -1; }

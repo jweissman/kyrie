@@ -15,7 +15,7 @@ import type { Leaf } from '../../src/presentation/narrator';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { ActConsequence } from '../../src/record/act-consequence';
 import type { Frame } from '../../src/creation/protocol';
-import { Told } from '../../web/reader/stage/told';
+import { ToastLine } from '../../web/reader/stage/toast-line';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
 
 // What an act came to, reported apart from the story (OR-9681, OR-10396; DR-320): derived once, from the command's
@@ -94,7 +94,7 @@ describe('what an act came to', () => {
       { kind: 'joined', who: 'ama', name: 'Ama', ...engine }, { kind: 'parted', who: 'bryn', name: 'Bryn', ...engine }],
     { combat: [{ type: 'check', turn: 0, actor: 'tam', skill: 'persuasion', rolled: 22, die: 20, difficulty: 13,
       success: true }] }))).toEqual(['coin: −6 coin', 'thing:acquired: Got a lantern', 'experience: +22 experience',
-      'level:tam: You: level 2', 'condition:tam:poisoned: The poison passes out of you', 'joined:ama: Ama joined',
+      'level:tam: You\'ve gained level 2', 'condition:tam:poisoned: The poison passes out of you', 'joined:ama: Ama joined',
       'parted:bryn: Bryn left', 'check:0:0:persuasion: Persuasion 22 against 13, made']);
   });
   it('is one of each kind: things alike counted, experience alike said once, unlike by whom', () => {
@@ -167,7 +167,7 @@ describe('every client', () => {
     // Looked at again, the place is told and the act is not.
     expect(new TerminalScene().lines(t.screen, leaf, 'look').join('\n')).not.toContain(line);
     const frame = { title: 'T', leaf, screen: t.screen, entries: [] } as unknown as Frame;
-    const page = renderToStaticMarkup(createElement(Told.Heading, { frame }));
+    const page = renderToStaticMarkup(createElement(ToastLine.View, { frame }));
     expect(page).toContain(`data-id="toasts" role="status"><span>${line}</span></p>`);
     expect(page.split(line)).toHaveLength(2);
     expect(ZxPlay.toast(frame).toast).toBe(line);
@@ -188,18 +188,19 @@ describe('every client', () => {
 
 describe('a toast', () => {
   const toast = (text: string): Toast => ({ id: 'coin', kind: 'coin', text, of: [] });
-  const frame = (toasts?: Toast[]) => ({ title: 'T', entries: [], leaf: toasts ? { toasts } : {}, screen: { place:
-    { id: 'green', name: 'the green' }, path: [], elapsed: 6, weather: 'fair', purse: { coin: 1, rations: 0, other: [] } },
-  }) as unknown as Frame;
-  const html = (toasts?: Toast[]) => renderToStaticMarkup(createElement(Told.Heading, { frame: frame(toasts) }));
-  it('moves nothing: its line is there with nothing in it, as tall, and all else is as it was', () => {
-    expect(html()).toContain('data-id="toasts" role="status"></p>');
+  const frame = (toasts?: Toast[]) => ({ title: 'T', entries: [], leaf: toasts ? { toasts } : {} }) as unknown as Frame;
+  const html = (toasts?: Toast[]) => renderToStaticMarkup(createElement(ToastLine.View, { frame: frame(toasts) }));
+  // The owner, 24 December (OR-11252): in a line of its own at the window's top, there some seconds and faded.
+  it('moves nothing and fades: out of the page\'s flow, on a ground, neutral, and gone of itself', () => {
+    expect(html()).toBe('<p class="toast-line" data-id="toasts" role="status"></p>');
     expect(html([toast('−6 coin')]).replace('<span>−6 coin</span>', '')).toBe(html());
-    const css = readFileSync('web/reader/stage.css', 'utf8'), rule = /\.stage-toasts \{([^}]*)\}/.exec(css)![1]!;
-    expect(rule).toContain('min-height: 1.5em');
-    // Plain ink, still, and nothing over the words.
-    expect(rule).toContain('color: var(--ivory)');
-    expect(rule).not.toMatch(/animation|transition|position|background/);
+    const css = readFileSync('web/reader/stage.css', 'utf8');
+    const rule = (at: string) => css.split(`${at} {`)[1]!.split('}')[0]!;
+    expect(rule('.toast-line')).toMatch(/position: fixed[^]*pointer-events: none/);
+    expect(rule('.toast-line > span')).toMatch(/background: var\(--ground\);\s*color: var\(--ivory\)/);
+    expect(rule('.toast-line > span')).toMatch(/animation: toast-gone \S+ \S+ \S+ forwards/);
+    // Only its going is moved, and never a colour.
+    expect(/@keyframes toast-gone \{ to \{ ([^}]*) \} \}/.exec(css)![1]).toBe('opacity: 0; visibility: hidden;');
   });
   it('is whole on the Spectrum, in a line of its own over the rows, there with nothing in it', () => {
     expect(ZxPlay.toast(frame()).toast).toBe('');

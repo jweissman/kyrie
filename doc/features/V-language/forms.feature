@@ -1370,3 +1370,36 @@ Feature: Authoring forms and their lint
       done(<act>) in WorldReceipts, settled as the module is made
     When: M22-beta, Instruments
 
+  @OR-11258 @P2 @requirement
+  Scenario: A script's condition is a question, and what a choice changes is said at the choice
+    Wanted: A link to a page writes whatever its condition would take to be true ("-> the pit, lit" lights the pit), so a
+      change to the wording of a condition changes what a choice far from it does. A link writes nothing of itself; the
+      lint names a page that a choice may leave shut and which fact is missing; a script with a glossary may still say a
+      condition straight in Kyr; naming a condition, or taking a name away, leaves the module the same | a review the
+      owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
+    Status: open (24 Dec)
+    How: SceneOptions.leads no longer calls SceneGlossary.makes; the choices of the two openings and the bricks that
+      leaned on it say their change in brackets; each script lowered before and after, the modules compared
+    When: M22-beta, Instruments
+
+  @OR-11259 @P2 @requirement
+  Scenario: Words changed in a script leave its acts who they were
+    Wanted: A choice's id is made of its label, so "Look over the toll-dish" said "Examine the toll-dish" is another act: a
+      receipt, a kept trace or a once that names it is lost. A label changed, a page moved, a phrase added and unused:
+      each leaves every id and every change of the module as it was, or is refused with the id to write | a review the
+      owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
+    Status: open (24 Dec)
+    How: a spec that makes each of those edits to every installed script in memory and compares the modules, the words
+      apart; then an id kept where something reads it
+    When: M22-beta, Instruments
+
+  @OR-11271 @P2 @requirement
+  Scenario: A change has a name of its own, used by an act, a script's choice and a process
+    Wanted: A Query names a question for every reader; a change has no such name outside a script (Mercy's phrases) or a
+      Verb's narrow form. A named change with typed roles, what it needs and what it writes, called alike by a Kyr act, a
+      script's choice, a check's outcome and a process; no loop, no recursion, nothing read that it does not say | a
+      review the owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
+    Status: open (24 Dec)
+    How: a group of the Change values that stand, with parameters, filled as the module is made; proved first on one
+      change three situations write each in its own way
+    When: M22-beta, Instruments
