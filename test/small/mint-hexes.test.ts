@@ -18,13 +18,13 @@ const steps = (t: Tiny) => async (id: string) => {
 const country = async () => {
   const t = await Tiny.start(`
     Place region "Marsh" is region.
-    Place s1 "Larch" is settlement within region at 0, 0.
-    Place s2 "Ford" is settlement within region at 2, 0.
-    Place s1_green "the green" is room within s1 at 0, 0 outdoors.
-    Place s2_green "the ford" is room within s2 at 0, 0 outdoors.
-    Place moor "the moor" is wilderness within region at 1, 0.
-    Place t0 "the marsh" is room within moor at 0, 0 outdoors.
-    Place t1 "the hill" is room within moor at 1, 0 outdoors.
+    Place s1 "Larch" is settlement within region.
+    Place s2 "Ford" is settlement within region.
+    Place s1_green "the green" is room within s1 outdoors.
+    Place s2_green "the ford" is room within s2 outdoors.
+    Place moor "the moor" is wilderness within region.
+    Place t0 "the marsh" is room within moor outdoors.
+    Place t1 "the hill" is room within moor outdoors.
     Passage inroad "the causeway" is path between t0 and s1_green.
     Person s1_merchant "Kat" at s1_green { Role "a seller". }
     Person s1_priest "Ed" at s1_green { Role "a priest". }

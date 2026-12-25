@@ -2297,7 +2297,7 @@ The builder's calls, reversible by table. The old dark draws a warning and a rin
 
 Source: asks/2026-12-25-content-cycles.md.
 
-### DR-421 · A place the dead go to be paid · 2026-12-25 · active
+### DR-430 · A place the dead go to be paid · 2026-12-25 · active
 
 Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
 adventurers of tenth level or higher. The builder's first proposal is [the Mint of the Dead](design/mint-of-the-dead.md).
@@ -2305,9 +2305,9 @@ Give the players leave to turn back, cheat the garrison or lose everything to a 
 The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
 two extra adventurers serving at stations are reversible. The travelling company still holds four.
 
-Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11490, OR-11491, OR-11492.
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11550, OR-11551, OR-11552.
 
-### DR-422 · A Great Work for each school and domain · 2026-12-25 · active
+### DR-431 · A Great Work for each school and domain · 2026-12-25 · active
 
 Each wizard school and cleric domain gets a Great Work. The maker sets the law of the place and the country
 changes its shape. Each has at least thirty rooms with distinct challenges, abundant fights, traps and loot,
@@ -2315,31 +2315,31 @@ and a mix of safe and dangerous caches. The builder's first plans reuse the roya
 the caches are clean. The counts and choice of precincts can change under play. Keep the earlier makers'
 history and the Chandler's Great Work. The first tabletop key and its limits are in [Great Works](design/great-works/README.md).
 
-Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-421. Capability: II-world/deep-sites.feature. Rows: OR-11493.
+Source: asks/2026-12-25-great-works.md. Adds to: DR-201, DR-401, DR-403, DR-430. Capability: II-world/deep-sites.feature. Rows: OR-11553.
 
-### DR-423 · The Mint marches on the towns · 2026-12-25 · active
+### DR-432 · The Mint marches on the towns · 2026-12-25 · active
 
 The first town offers an early road to the Mint. Give the expedition tools, spells and enemies of its own,
 conditional depths and an adversary who can send armies out into the country. Design other enduring seats
 of evil, including a company campus and a civic complex. The builder puts the first alarm at the court so
 that a traveller can hear the warning and go safely home.
 
-Source: asks/2026-12-25-mint-integration.md. Adds to: DR-421, DR-422. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-integration.md. Adds to: DR-430, DR-431. Capability: II-world/deep-sites.feature.
 
-### DR-424 · The Mint hunts the curious · 2026-12-25 · active
+### DR-433 · The Mint hunts the curious · 2026-12-25 · active
 
 Give the company clear warning to keep out. Let the enemy take up an ambush while a marvel, trick,
 puzzle or trap occupies the company. Unusual monsters belong here. The builder puts Explore in the
 undercroft, a draw from all beasts in the menagerie and a hunting pack behind each of four marvels.
 
-Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-423, DR-381. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-432, DR-381. Capability: II-world/deep-sites.feature.
 
-### DR-425 · A great work in each hex, bound to a person · 2026-12-25 · active
+### DR-434 · A great work in each hex, bound to a person · 2026-12-25 · active
 
 The owner asks for several works in one world, ideally one hidden in each hex. Give the antagonist a tie to a
 person of that world and let the tie shape the work. Two works of the same sort should still play differently.
 
-Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-423, DR-424. Capability: II-world/deep-sites.feature.
+Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-432, DR-433. Capability: II-world/deep-sites.feature.
 
 ## Done
 

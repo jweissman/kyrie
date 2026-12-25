@@ -8,9 +8,9 @@ import { Beside } from '../../src/campaign/beside';
 const home = { id: 'town', name: 'Larch' }, other = { id: 'ford', name: 'Ford' };
 export const body = ModuleSource.text(MintSite.lines(home, other)).join('\n');
 export const start = (at = 'town_green', extra = '', site = body) => Tiny.start(`
-  Place town "Larch" is settlement at 0, 0.
-  Place town_green "the green" is room within town at 1, 0 outdoors.
-  Place ford_green "Ford" is room at 2, 0 outdoors.
+  Place town "Larch" is settlement.
+  Place town_green "the green" is room within town outdoors.
+  Place ford_green "Ford" is room outdoors.
   Person town_innkeeper "Jan" at town_green { Role "the innkeeper". }
   Person town_priest "Ed" at town_green { Role "a priest". }
   Person town_merchant "Kat" at town_green { Role "a seller". }
