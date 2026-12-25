@@ -233,28 +233,25 @@ Module circus "Wapshott's Peregrine Circus" {
 
   // ── The bills: Sidney Quirk goes ahead the day before and pastes the town ──────────────────────────────────────
   Thing bill_a "Wapshott's bill" at green_a {
-    State coming "A bill is pasted on the nearest wall, still wet, red and black: WAPSHOTT'S GRAND PEREGRINE CIRCUS & HIPPODRAMA! COMING! TOMORROW, BY TWO O'CLOCK! THE SYLPH OF THE WIRE! THE OX OF ABERNANT! MUMCHANCE THE SILENT! THE BROTHERS QUINCEY! AND BUCEPHALUS! Underneath, smaller: and the Colonel.".
-    State playing "Wapshott's bill on the wall says NOW PLAYING, NIGHTLY AT SEVEN, ADMISSION ONE COIN, CHILDREN AND DOGS HALF, on a strip pasted over the word COMING.".
-    State gone "A faded circus bill is peeling off the wall. Someone has written across it in charcoal: GONE ON TO {town_b}. BACK ROUND IN SIX DAYS.".
-    State defaced "Wapshott's bill on the wall has been pasted over with a clean new one in gold and blue: SALLOW'S IMPERIAL HIPPODROME. THE ONLY CIRCUS WORTH THE NAME. A corner of Wapshott's still sticks out from under it, with half the Colonel's face.".
+    State coming "". State playing "". State gone "". State defaced "".
     Change repaste "Paste a fresh Wapshott's bill over Sallow's" from defaced to playing.
   }
   Thing bill_b "Wapshott's bill" at green_b {
-    State coming "A bill is pasted on the nearest wall, still wet, red and black: WAPSHOTT'S GRAND PEREGRINE CIRCUS & HIPPODRAMA! COMING! TOMORROW, BY TWO O'CLOCK! THE SYLPH OF THE WIRE! THE OX OF ABERNANT! MUMCHANCE THE SILENT! THE BROTHERS QUINCEY! AND BUCEPHALUS! Underneath, smaller: and the Colonel.".
-    State playing "Wapshott's bill on the wall says NOW PLAYING, NIGHTLY AT SEVEN, ADMISSION ONE COIN, CHILDREN AND DOGS HALF, on a strip pasted over the word COMING.".
-    State gone "A faded circus bill is peeling off the wall. Someone has written across it in charcoal: GONE ON TO {town_c}. BACK ROUND IN SIX DAYS.".
-    State old "A faded Wapshott's bill from the last round is peeling off the wall, the Colonel's face half gone. Across it someone has chalked the round: {town_a}, {town_b}, {town_c}, THREE DAYS EACH.".
-    State defaced "Wapshott's bill on the wall has been pasted over with a clean new one in gold and blue: SALLOW'S IMPERIAL HIPPODROME. THE ONLY CIRCUS WORTH THE NAME. A corner of Wapshott's still sticks out from under it, with half the Colonel's face.".
+    State coming "". State playing "". State gone "". State old "". State defaced "".
     Change repaste "Paste a fresh Wapshott's bill over Sallow's" from defaced to playing.
   }
   Thing bill_c "Wapshott's bill" at green_c {
-    State coming "A bill is pasted on the nearest wall, still wet, red and black: WAPSHOTT'S GRAND PEREGRINE CIRCUS & HIPPODRAMA! COMING! TOMORROW, BY TWO O'CLOCK! THE SYLPH OF THE WIRE! THE OX OF ABERNANT! MUMCHANCE THE SILENT! THE BROTHERS QUINCEY! AND BUCEPHALUS! Underneath, smaller: and the Colonel.".
-    State playing "Wapshott's bill on the wall says NOW PLAYING, NIGHTLY AT SEVEN, ADMISSION ONE COIN, CHILDREN AND DOGS HALF, on a strip pasted over the word COMING.".
-    State gone "A faded circus bill is peeling off the wall. Someone has written across it in charcoal: GONE ON TO {town_a}. BACK ROUND IN SIX DAYS.".
-    State old "A faded Wapshott's bill from the last round is peeling off the wall, the Colonel's face half gone. Across it someone has chalked the round: {town_a}, {town_b}, {town_c}, THREE DAYS EACH.".
-    State defaced "Wapshott's bill on the wall has been pasted over with a clean new one in gold and blue: SALLOW'S IMPERIAL HIPPODROME. THE ONLY CIRCUS WORTH THE NAME. A corner of Wapshott's still sticks out from under it, with half the Colonel's face.".
+    State coming "". State playing "". State gone "". State old "". State defaced "".
     Change repaste "Paste a fresh Wapshott's bill over Sallow's" from defaced to playing.
   }
+  // What a bill says, on whichever of the three greens it is pasted: said once for the round.
+  Relation billOnward(thing, place).
+  Initially Assert billOnward(bill_a, town_b). Initially Assert billOnward(bill_b, town_c). Initially Assert billOnward(bill_c, town_a).
+  Observe bill_says_coming near ?b of ?b when state(?b, coming) "A bill is pasted on the nearest wall, still wet, red and black: WAPSHOTT'S GRAND PEREGRINE CIRCUS & HIPPODRAMA! COMING! TOMORROW, BY TWO O'CLOCK! THE SYLPH OF THE WIRE! THE OX OF ABERNANT! MUMCHANCE THE SILENT! THE BROTHERS QUINCEY! AND BUCEPHALUS! Underneath, smaller: and the Colonel.".
+  Observe bill_says_playing near ?b of ?b when state(?b, playing) "Wapshott's bill on the wall says NOW PLAYING, NIGHTLY AT SEVEN, ADMISSION ONE COIN, CHILDREN AND DOGS HALF, on a strip pasted over the word COMING.".
+  Observe bill_says_gone near ?b of ?b when state(?b, gone) and billOnward(?b, ?t) "A faded circus bill is peeling off the wall. Someone has written across it in charcoal: GONE ON TO {?t}. BACK ROUND IN SIX DAYS.".
+  Observe bill_says_old near ?b of ?b when state(?b, old) "A faded Wapshott's bill from the last round is peeling off the wall, the Colonel's face half gone. Across it someone has chalked the round: {town_a}, {town_b}, {town_c}, THREE DAYS EACH.".
+  Observe bill_says_defaced near ?b of ?b when state(?b, defaced) "Wapshott's bill on the wall has been pasted over with a clean new one in gold and blue: SALLOW'S IMPERIAL HIPPODROME. THE ONLY CIRCUS WORTH THE NAME. A corner of Wapshott's still sticks out from under it, with half the Colonel's face.".
   Initially Assert state(bill_a, playing). Initially Assert state(bill_b, old). Initially Assert state(bill_c, old).
   Relation billOf(place, thing).
   Initially Assert billOf(tober_a, bill_a). Initially Assert billOf(tober_b, bill_b). Initially Assert billOf(tober_c, bill_c).
