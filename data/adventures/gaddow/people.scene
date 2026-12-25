@@ -1,0 +1,267 @@
+---
+id: gaddow
+title: The Orchard on the Water
+---
+PERSON perdita: Perdita Quint, at deck
+Role "a pyrotechnist". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman of sixty in a leather coat with burnt cuffs sits very straight by a plank board and does not look up when you step aboard. She is looking at a point a little to one side of you.*
+PERDITA. If you are here to tell me the cut is low, I have been told. Three times, in three voices, and one of them on a horn.
+AGAIN:
+PERDITA. Mind the straw.
+FAREWELL:
+PERDITA. Nobody smokes. Tell them all.
+---
+SCENE perdita-talk with perdita
+> [id p_orchard] [once] Ask Perdita what is in the boat
+PERDITA. A tree. Three hundred and six shells, nine rockets, a trunk of pipes. It took three winters. It blooms for four minutes and it has never been seen.
+*She touches the nearest tub with the flat of her hand, as one pats a horse.*
+PERDITA. I have set off a hundred and forty displays and this is the one I will be remembered for, if anyone remembers me. Be careful where you put your feet.
+(learn orchard_known)
+> [id p_head] [once] Ask Perdita why it must go off at the head basin
+PERDITA. Because the parish pays for the head basin, and the parish is standing there. Because it wants a sky and a sky wants a still pond to hang in. Because a tree wants room.
+*She says the last three words as one speaks of a person.*
+PERDITA. Not in this pound, with a hill in front of it, and four houses looking at it out of their kitchens. A pound is a ditch. I would not fire a tree in a ditch.
+> [id p_water] [once] Ask Perdita about the water
+PERDITA. The Duchess says the mere has one lockful. The flight wants three. I am not a hydrologist. I am told by everybody what is the matter and nobody what is to be done, which is a form of conversation I know. It is called a committee.
+(learn dry_cut)
+> [id p_board] [once] Ask Perdita to show you the fuse-board
+PERDITA. It is in a bad light.
+*She turns her face toward the window. It is a bright morning.*
+(check insight fair)
+*You watch her hands rather than her eyes. She does not look for the board with her eyes. She finds it by its edge, with the back of one hand, and then the slates, one at a time, with her thumb.*
+PERDITA. (beat) Well. You have watched me find a slate. I had it by heart in March. I will not have it by heart on the night, because it is a different board every show and I am sixty-one.
+*She puts both hands in her lap.*
+PERDITA. If it comes to it, you will read it for me. Nobody else is to know. Tolly would tell the horse.
+(learn perdita_sight)
+OTHERWISE:
+*She is very still and says nothing useful. You come away with a feeling that you have asked her something.*
+> [id p_fire_here] [once] [when knows(party, dry_cut) and state(barge, low)] Ask Perdita whether the Orchard could go off here
+PERDITA. In the pound.
+*She is quiet for some time.*
+PERDITA. If it comes to that, the night itself, and the cut will not give, then it is better lit than drowned. A shell that is never fired is a shell that was never made. But you will ask me again at ten o'clock, and not before, and you will not ask me twice.
+---
+PERSON tolly: Tolly Pardew, at deck
+Role "the horse-boy". Ancestry human. Pronouns he. Manner cheerful. Peaceable.
+*A boy of eleven sits on the hatch-coaming with a lamp at his elbow and a hunk of bread in each hand, telling the barge-horse something.*
+TOLLY. It's not aboard. I'm aboard. The lamp is on the hatch. The hatch is not the boat.
+AGAIN:
+TOLLY. Is it ten yet?
+FAREWELL:
+TOLLY. I'll be here. I've the horse.
+---
+SCENE tolly-talk with tolly
+> [id t_lamp] [once] Ask Tolly about the lamp
+TOLLY. Mrs Quint says no flame aboard. Mrs Quint is asleep, nearly. It is a horse-lamp. It is for the horse.
+*The horse is on the towpath, fifteen feet away, in broad daylight.*
+(learn lamp_warned)
+> [id t_lamp_out] [once] [if lamp is lit] [when knows(party, lamp_warned)] Ask Tolly to put the lamp out
+TOLLY (looking at the open hatch, and then at you, and then at the hatch). It's the straw. Isn't it? It's the straw, and the powder, and the lamp.
+*He shuts the glass with a small click and sets the lamp on the towpath, a long way off.*
+TOLLY. I'll tell you something if you don't tell Mrs Quint. I read her letters. I read all of them.
+(lamp is out) (tollyTrust)
+> [id t_notes] [once] Ask Tolly who he carries notes for
+TOLLY. All three. Mr Marrick to the Duchess, the Duchess to Mr Marrick, and Upstairs to anyone she can reach. They don't say hello. They say *pay what you owe* and *answer the horn* and *I did not draw the paddle at three*. Mrs Lowrie owes no one. Mr Marrick has no debts. Upstairs hasn't written a word that wasn't a rebuke since I was six.
+*He eats some bread.*
+TOLLY. They're all the same note, if you ask me. Each is the other one's.
+(learn feud_known)
+> [id t_upstairs] [once] [when knows(party, feud_known)] Ask Tolly how to get Mrs Poll to open her door
+TOLLY. You don't knock. She never hears a knock. You go round the side and stand in the window where she can see you, and then she looks at your mouth, and then she lets you in.
+*He frowns.*
+TOLLY. She says it's the draught.
+> [id t_letters] [once] [if tollyTrust] Ask Tolly what Mrs Poll's notes say
+TOLLY. They're short. She writes *Why did you not answer?* and *I did not hear*, and then she crosses out the second and sends the first. I've got six of the second in my cap. She never sends them.
+*He takes his cap off, and there are six scraps in it, all in the same small stitched hand: I DID NOT HEAR. I DID NOT HEAR. I DID NOT HEAR.*
+TOLLY. I've wondered. She never answers a knock either.
+(learn edda_deaf)
+> [id t_horse] [once] Ask Tolly about the horse
+TOLLY. Canon. He listens to all three of them, which is more than they do. Mr Marrick talks to him about hills, and Mrs Lowrie about ducks, and Upstairs doesn't talk, she looks, and he stops. It's all the same to Canon. He's seen it all before.
+---
+PERSON nell: Nell Lowrie, at duchess
+Role "the keeper of the Duchess". Ancestry human. Pronouns she. Manner acerbic. Peaceable.
+*A woman in a man's coat and a good deal of mud is leaning on a paddle-bar and watching the barge as one watches a neighbour's dog. She does not turn her head until you are close.*
+NELL. If you've come about the Orchard you're the fourth. If you've come about my ducks, you can go back down the road.
+AGAIN:
+NELL. Well?
+FAREWELL:
+NELL. Mind the paddle. It bites.
+---
+SCENE nell-talk with nell
+> [id n_water] [once] Ask Nell how the cut stands
+NELL. The mere's got a lockful. The flight takes three. I'd say it twice, but I've said it to everyone, including the boat. The mere has been going down since August and the Cherrett pockets have been going to weed for thirty years, and there's not a living soul on this cut who could open one.
+*She looks up the hill, and then does not.*
+NELL. Except upstairs, perhaps. And upstairs will not say.
+(learn dry_cut) (learn pocket_idea)
+> [id n_ducks] [once] Ask Nell about the ducks
+NELL. Nineteen. Archbishop, Dean, Prebendary, Canon, Chancellor, the Two Bursars. A mean and spiteful bird, the Dean. They're on the pocket. It's Josiah Cherrett's pond, and it was a pocket when my mother kept the Duchess, and it's been a duck-pond since I was a girl, and the gate is stiff and I don't touch it.
+*She says it as if she has made it a rule.*
+(learn pocket_idea)
+> [id n_upstairs] [once] Ask Nell why she does not speak to the keeper of Old Nan
+NELL. Eleven years. Flood in the mill-race, there was a pound to shift, and I put the horn to my mouth and called Upstairs, one, two, three, and nothing, and so I let the Duchess go and a loaded barge came down on my hand.
+*She holds it up. Two of the fingers are set at the wrong angle.*
+NELL. She answered the flood. She never answered me. Not then, not since. I call her *upstairs* now, because I would not give her the satisfaction of a name.
+(learn feud_known)
+> [id n_tell] [once] [if you know edda_deaf] [unless reconciled] [unless nellSoft] Tell Nell that Edda Poll cannot hear the horn
+*Nell Lowrie does not say anything for some time.*
+NELL. She'd have said.
+*A pause.*
+NELL. She wouldn't have said. She wouldn't, would she.
+*She sets down the bar. She puts the maimed hand over her mouth, and then takes it away and looks at it.*
+NELL. I called her name through that window nine times the winter after. She looked at her kettle. I thought, there's a woman who has never once in her life looked at me. (beat) It was not me. It was the horn.
+(nellSoft) (learn nell_told)
+> [id n_move] [once] [when nellSoft(actor) or reconciled(actor)] [unless ducksMoved] Ask Nell to move the ducks
+NELL. Nineteen bishops. At once.
+*She goes down the path with a bucket, and you hear her calling them by their sees. After a while she comes back, a little out of breath and without any of her anger. The pond is empty.*
+NELL. They'll go to the lock reach. The Dean will complain.
+(ducksMoved)
+> [id n_cross] [once] [when nellCross(actor)] Say sorry to Nell about the ducks
+NELL. You took them off with *bread*.
+*She looks at the nineteen ducks in the lock reach, who look like people who have been to a funeral and enjoyed it.*
+NELL. They'd have gone for a crust from anyone. That's what hurts. (beat) All right. It was the right pond to want. Don't do it again.
+(no longer nellCross)
+> [id n_move_no] [when not nellSoft(actor) and not reconciled(actor) and not ducksMoved(actor)] Ask Nell to move the ducks
+NELL. No. They're on it. It's their pond, and it's my pond, and nobody has ever told me what a lock is supposed to do with a pond. They stay.
+---
+PERSON gil: Gil Marrick, at meg
+Role "the keeper of Long Meg". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A heavy man in a leather apron sits on the lock beam with his heels over the water and a clay pipe in the corner of his mouth, unlit, for the moment, as if it were thinking.*
+GIL. Morning.
+AGAIN:
+GIL. Mm.
+FAREWELL:
+GIL. Mind the hill.
+---
+SCENE gil-talk with gil
+> [id g_upstairs] [once] Ask Gil about the keeper of Old Nan
+GIL. Edda Poll. Seventy-eight. Her father kept Old Nan, and her grandmother cooked for Cherrett's gang. She's the best keeper on the cut and the least bearable.
+*He taps the pipe on the beam.*
+GIL. Eleven years back the mill-race came over, the horn went, and I drew the paddle at the third call. It's what the horn says. Three, you draw. She hadn't answered. Her cellar went, and she said I drew early. I drew at three! The horn doesn't lie. Eleven years, and not a word.
+*He puts the pipe back.*
+GIL. She does answer, mind. When she can see you. She answers the postman. She's never once answered me.
+(learn feud_known)
+> [id g_cherrett] [once] Ask Gil about Josiah Cherrett's pockets
+GIL. There's a side-pond at every lock. They're called pockets. You let the lock empty half into the pond and take it back on the fill, and it saves you a third of your water. Cherrett was stingy about water. Mine's that one, there, in the reeds.
+*He jerks his head at the reed bank, east of the lock.*
+GIL. I've the key on a string in my kitchen. Never used it. My father used it. After that nobody knew the order, and the plan's behind a green door.
+(learn pocket_idea)
+> [id g_key] [once] [if you know plan_known] [when gilSoft(actor) or reconciled(actor)] [unless haveKey] Ask Gil for the pocket-key
+GIL. Take it. It's on the mantel on a string.
+*He gets up. He does not usually get up.*
+GIL. I'll cut the reeds. Don't touch the hasp, it's got teeth.
+(haveKey)
+> [id g_key_no] [once] [unless gilSoft] [unless reconciled] [unless haveKey] Ask Gil for the pocket-key
+GIL. No.
+*He is perfectly polite about it.*
+GIL. A key is a key. It's been in the tin since my father died. I'm not giving it to someone who wants my reeds.
+(check persuasion hard)
+*He looks at you for a long moment.*
+GIL. All right. (beat) Mind the string.
+(haveKey) (gilCross)
+OTHERWISE:
+*He sucks the pipe, which is cold, and says nothing.*
+> [id g_tell] [once] [if you know edda_deaf] [unless reconciled] [unless gilSoft] Tell Gil that Edda Poll cannot hear the horn
+*Gil Marrick takes the pipe out of his mouth.*
+GIL. That's, (beat) that's not so.
+*He is silent for a good while. The hill is silent with him.*
+GIL. Third call. I thought it was spite. Eleven years of horn, and a woman at a table. (beat) Her cellar, though. Her cellar went to the roof, and I said she'd not answered, and she looked at me out of the window, and she was reading me. She was reading me.
+*He knocks the pipe out on the beam.*
+GIL. I'll have to say something. I've no idea what.
+(gilSoft) (learn gil_told)
+---
+PERSON edda: Edda Poll, at nan_kitchen
+Role "the keeper of Old Nan". Ancestry human. Pronouns she. Manner proud. Peaceable.
+*A very upright old woman sits at the table with her hands folded on a slate. She is looking at your mouth, not your eyes.*
+EDDA. Sit where I can see you. I am not being rude. I am being exact.
+AGAIN:
+EDDA. Well? Face me.
+FAREWELL:
+EDDA. Shut the door. The draught.
+---
+SCENE edda-talk with edda
+> [id e_horn] [once] Ask Edda whether she heard the knock
+EDDA. Was there a knock?
+*She waits, watching.*
+EDDA. There was a knock. You are not the first to have knocked, for eleven years, and I have not heard one of them. (beat) It was the flood. Not the water. The noise. By morning the kettle was singing in the next room and I was alone in this one.
+*She says it as one reads a bill.*
+EDDA. A keeper who cannot hear the horn is a keeper with a cousin in Upper Gaddow and a room over a baker's. This lock is the only house I have had. You will tell no one.
+(learn edda_deaf) (eddaConfessed)
+> [id e_cherrett] [once] [if eddaConfessed] Ask Edda about Josiah Cherrett
+EDDA. He was a short man with a long stride and a pencil behind each ear. I was nine. My grandmother cooked for his gang. I peeled forty pounds of onions a day on a bank beside the Wem cut. He told me that a canal was a long argument with the ground, and that the only way to win it was to be exactly right.
+*She smooths the slate.*
+EDDA. His widow writes. Her last said that the Lim cut is a red line on her wall that she will not finish. I have not answered it.
+(learn cherrett_word)
+> [id e_plan] [once] [if eddaConfessed] Ask Edda about the pockets
+EDDA. Josiah's pockets. Yes.
+*She gets up, and goes to the green door, and opens it flat to the wall. On the inside, under three coats of green, are lines and letters, a plan of the flight in a draughtsman's hand, with three squares marked in red.*
+EDDA. He drew it on my grandmother's door because the plan-chest leaked. It is the only copy. The order is the whole of it. You open Meg's first, with the key, for it is the smaller, and then the Duchess's, but not with a duck in it. You never open both on a falling lock. Say it back.
+*You say it back. She makes you say it twice.*
+(learn plan_known) (learn pocket_idea)
+> [id e_secret] [once] [if eddaConfessed] [unless eddaSecret] [unless eddaWilling] Promise Edda that you will tell no one she cannot hear
+EDDA. (beat) That is very quick.
+*She reads your mouth again, slowly, as if there might be something in it.*
+EDDA. It is what I asked for. I am not accustomed to having it.
+*A very small movement of her chin.*
+EDDA. Then I am obliged to you. It is a poor sort of thing to be obliged for.
+(eddaSecret)
+> [id e_ask] [if eddaConfessed] [unless eddaWilling] Ask Edda to tell the others herself
+*Edda is quite still.*
+EDDA. To Gil Marrick. To Nell Lowrie. At my own table.
+*Her hands lie flat on the slate.*
+EDDA. They think I am proud. It is simpler to be thought proud. (beat) I will not say it was a good thing to be thought proud for eleven years.
+(check persuasion fair)
+*She nods once, with great reluctance.*
+EDDA. Tell them to come at two. I will lay three places. I will not do it twice.
+(eddaWilling) (Retract eddaSecret(actor).)
+OTHERWISE:
+*Edda shakes her head, not unkindly.*
+EDDA. Not today.
+> [id e_supper] [once] [when eddaWilling(actor) and not supperSent(actor)] Tell Edda you will carry the notes
+*She writes three, in a hand like a row of stitches, and gives them to you folded small. You take them to Gil's kitchen, and to Nell's, and put them under the door, and they are each answered in four words.*
+EDDA (writing). Do not read them.
+(supperSent)
+---
+PERSON bray: Orrin Bray, at mill
+Role "the miller". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A round man in a floury waistcoat is sitting on the mill-race wall, shelling peas into his hat and watching you come, with great kindness, as one watches a man who is going to want something.*
+ORRIN BRAY. A visitor. Good. I have been out of talk since Tuesday.
+AGAIN:
+ORRIN BRAY. Anything else? There's always something else.
+FAREWELL:
+ORRIN BRAY. Come again. Bring me something to look at.
+---
+SCENE bray-talk with bray
+> [id b_leat] [once] Ask Orrin Bray about the leat
+ORRIN BRAY. It runs from the mere sluice to the pound at Old Nan, through my gate. When it's up, I have the wheel; when it's down, I have my feet up. It's down. It has been down since the corn-dole. I'd lift it for the cut, but I'm a miller. A miller is a man who sells water as flour.
+*He eats a pea.*
+(learn dry_cut)
+> [id b_pay] [once] [when quantity(actor, gold) >= 8] [unless brayDeal] Pay Orrin Bray eight gold for the leat
+*He weighs the coins in his hand, and puts them in his hat with the peas.*
+ORRIN BRAY. A bargain. It's a good leat, isn't it. I'd have taken a loaf.
+(Decrease quantity(actor, gold) by 8.) (brayDeal)
+> [id b_roof] [once] [when knows(party, orchard_known)] [unless brayDeal] Promise Orrin Bray the best place to see the Orchard
+ORRIN BRAY (very slowly). The roof?
+*He looks up at the steps. He looks at the roof. He looks at you.*
+ORRIN BRAY. I've never seen the whole of it. The whole cut. From the mere to the Steps. On a night. I've thought of it, every Wassail since I was a boy. (beat) Done. The gate is yours. If you'd just, (beat) put it where I can see.
+(brayDeal) (brayRoof)
+> [id b_mere] [once] Ask Orrin Bray about the mere
+ORRIN BRAY. A heron. That's the water level. If you see two herons, I'd start worrying.
+---
+PERSON reeve: Ankaret Voss, at head
+Role "the Reeve of Upper Gaddow". Ancestry human. Pronouns she. Manner jovial. Peaceable.
+*A tall woman in a coat with the Wassail ribbon on it is counting cups from a cart, aloud, and has lost her place four times.*
+ANKARET VOSS. If you're from the barge, say so quickly, I've been told there's a barge.
+AGAIN:
+ANKARET VOSS. Forty-one, forty-two. Hold on.
+FAREWELL:
+ANKARET VOSS. Wassail!
+---
+SCENE reeve-talk with reeve
+> [id r_orchard] [once] Ask the Reeve what the parish expects
+ANKARET VOSS. A tree. The woman in Applewhite's wrote it on a card, a tree of fire, over the head basin at midnight. We have stood here every Wassail for thirty years with a bonfire and a song. The song is not as good as the card.
+> [id r_lamps] [once] Ask the Reeve about the lamps on the locks
+ANKARET VOSS. Oh, the lamps. Every Wassail the three keepers set a lamp out, one at each lock, and it's the tradition that they're lit at dusk, together. Nobody remembers why. For eleven years they've been lit one at a time: Marrick's, and then the Duchess's, and Old Nan's last, and some years not at all. We say it's the keepers' business.
+(learn lamps_known)
+> [id r_hands] [once] [when knows(party, dry_cut)] Ask the Reeve for hands to carry the shells
+ANKARET VOSS. Carry them? Up the towpath?
+*She puts down a cup.*
+ANKARET VOSS. We'd have to. I'd have to ask the Society. Forty of them, with barrows. They won't be done pressing before five. (beat) Come at five. Bring the boat.
+(reeveHands)
