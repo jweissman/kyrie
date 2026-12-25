@@ -28,8 +28,9 @@ export interface DeepContent {
 
 // A room as its dwellers are dealt to it: the level's bands and leaders in their turn, how deep it is and how far along
 // (i), whether a band that stands is on the level already, and the leader who holds its gate.
+// met: the kinds the level has already, its holder's first (OR-11178).
 interface Dealt { purpose: DeepPurpose; key: string; room: DeepRoom; groups: DeepGroup[]; elites: DeepGroup[];
-  depth: number; i: number; stood: boolean; holder?: DeepGroup }
+  depth: number; i: number; stood: boolean; holder?: DeepGroup; met: Set<string> }
 
 // How a deep site is paced, as Orsino paced a dungeon (roomSequences, roomOverlays): each level takes a run of room
 // guides by its flavour (standard, dangerous, lucrative, balanced), given out along the level from where it is
@@ -78,6 +79,7 @@ export class DeepPacing {
     // reference game's town sends a new life down into it, and a level of bats, beetles and robbers who all slink off
     // had given it none); the rest come in their drawn turn.
     let stood = false;
+    const met = new Set(held ? [Parties.kind(held.dwellers.group)] : []);
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
     const feet = this.feet(layout, level);
     const hoards = new Set(Object.keys(purpose.roles).filter(r => purpose.roles[r]!.hoard));
@@ -88,9 +90,10 @@ export class DeepPacing {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
         if (!stood && !led) { this.standing(groups); }
-        content.dwellers = this.dealt({ purpose, key, room, groups, elites, depth: level.index, stood,
+        content.dwellers = this.dealt({ purpose, key, room, groups, elites, depth: level.index, stood, met,
           i: feet.has(room.id) ? 0 : i, ...held ? { holder: held.dwellers.group } : {} }, led);
         stood ||= content.dwellers.group.temperament !== 'wary';
+        for (const d of [content.dwellers, content.dwellers.beside]) { if (d) { met.add(Parties.kind(d.group)); } }
       }
       if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
       if (draw.next() < odds.puzzle) { content.riddle = this.riddle(level.index, draw); }
@@ -117,8 +120,10 @@ export class DeepPacing {
     const own = depth === 0 ? DeepCountries.band(drawn, purpose, key)
       : depth === 1 ? DeepCountries.leader(drawn, purpose, key) : drawn;
     if (led && own.group === at.holder) { return this.dealt(at, false); }
-    const met = depth === 0 || own !== drawn ? own : this.composed(own, purpose, key);
-    return !at.stood && met.group.temperament === 'wary' ? own : met;
+    // The first level's own as written, until one of them would come twice.
+    const kept = own !== drawn || (depth === 0 && !at.met.has(Parties.kind(own.group)));
+    const party = kept ? own : this.composed(own, purpose, key, at);
+    return !at.stood && party.group.temperament === 'wary' ? own : party;
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or
@@ -247,9 +252,11 @@ export class DeepPacing {
   // Orsino's challenge for a room: the run's level, one more each level down (as each dungeon of Orsino's module is
   // one more than the last), more a third of the way along, or as its level's shape says (DeepShapes); an elite two
   // higher still, fewer, of a rarer aspect.
-  private static dwellers(at: { room: DeepRoom; groups: DeepGroup[]; depth: number; i: number }, elite: boolean,
+  private static dwellers(at: Pick<Dealt, 'room' | 'groups' | 'depth' | 'i' | 'met'>, elite: boolean,
     draw: Draw): DeepDwellers {
-    const { room, groups, depth, i } = at, group = groups.shift()!;
+    const { room, groups, depth, i, met } = at;
+    // The next in their turn whose kind the level has not had, while there is one.
+    const [group] = groups.splice(Math.max(0, groups.findIndex(g => !met.has(Parties.kind(g)))), 1) as [DeepGroup];
     groups.push(group);
     const level = 1 + depth + (room.threat ?? Math.max(0, Math.round(i / 3) - 1)) + (elite ? 2 : 0);
     const tier = elite ? (depth > 1 ? 'epic' : 'rare') : depth === 0 ? 'common' : depth === 1 ? draw.pick(['common', 'uncommon'])
@@ -267,14 +274,17 @@ export class DeepPacing {
   // of a group of creatures written for it, composed for the room's danger (its
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
-  private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string): DeepDwellers {
+  private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string,
+    { met, depth }: Pick<Dealt, 'met' | 'depth'>): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
     const draw = new Draw(`${key}:${d.id}:party`);
-    if (!purpose.dwellerHabitats?.length || d.group.ancestry || !draw.chance(0.5)) { return d; }
+    if (!purpose.dwellerHabitats?.length || d.group.ancestry) { return d; }
+    // A kind the level has had already always gives way, to kinds it has not (OR-11178).
+    if (!draw.chance(0.5) && !met.has(Parties.kind(d.group))) { return d; }
     // For a company of one, as the written dwellers of these depths were (two ghouls of the second level).
     const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1,
-      ...d.elite ? { most: 3 } : {} });
+      without: [...met], fair: depth === 0, ...d.elite ? { most: 3 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,
       group: { species: m.species, count: m.count, label: m.label, role: m.role, temperament: m.temperament,

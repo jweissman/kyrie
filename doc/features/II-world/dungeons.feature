@@ -75,6 +75,21 @@ Feature: Dungeons and sites
     In: the gate of a makers' level
     Test: is named in the Book with who holds it, and with another way down where the level has one
 
+  Scenario: No level of a deep holds one kind of creature twice, whatever it is called (OR-11178)
+    Spec: test/small/deep-variety.test.ts
+    In: a level of a deep
+    Test: holds no kind of creature twice, whatever it is called
+
+  Scenario: No level of a deep says one scene twice while its rooms have another (OR-11179)
+    Spec: test/small/deep-variety.test.ts
+    In: a level of a deep
+    Test: says no scene twice while its rooms have another
+
+  Scenario: What lies in wait in a deep, or falls on whoever comes in, is told of from the next room (OR-11175)
+    Spec: test/small/deep-plan.test.ts
+    In: a deep's plan
+    Test: has nobody in a room who lies in wait or falls on whoever comes in, but is told of from the next
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
