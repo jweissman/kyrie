@@ -25,29 +25,29 @@ export class DailyNeeds {
   }
   // Whether a row led for a need meets one that is real (hungry, or weary), or is the company's own bed, in its own
   // room: owed a place among the four (Obligations), and never for the night alone, which is no want.
-  // A way or a talk so led is called by the need. By night alone, or hurt, one led for the bed and for nothing the
-  // aim followed asks is called by it too.
-  static wanted(c: Candidate, needs: Needs, purpose: readonly Why[]): Candidate {
+  // A way so led is called by the need: "To the shrine of Lugh, for a bed", its reason beside it saying the bed no
+  // more ("against weariness"). By night alone, or hurt, one led for the bed and for nothing the aim followed asks is
+  // called by it too. A talk is called by it where it is led (asked).
+  static wanted(c: Candidate, needs: Needs & Parameters<typeof CompanyLodging.toBed>[0], purpose: readonly Why[]):
+    Candidate {
     const bed = c.whys.includes('night'), food = c.whys.includes('hungry'), own = c.does === 'sleep_own_room';
     if (!own && !bed && !food && !c.whys.includes('exposed')) { return c; }
-    const real = needs.hungry || needs.weary, goes = ['way', 'travel', 'talk'].includes(c.kind) && (bed || food);
-    const want = !goes || !(real || !c.whys.some(w => purpose.includes(w))) ? undefined
-      : bed ? needs.home && c.kind !== 'talk' ? 'home' : needs.hungry ? 'board' : 'bed' : 'food';
-    return { ...c, ...want ? { want, label: this.said(c.label, want) } : {},
-      ...want ? { notes: { ...c.notes, ...this.once(c, 'night'), ...this.once(c, 'hungry') } } : {},
-      ...real || own ? { need: true as const } : {} };
+    const real = needs.hungry || needs.weary, need = real || own ? { need: true as const } : {};
+    const talk = c.kind === 'talk', goes = ['way', 'travel'].includes(c.kind) && (real || !c.whys.some(w => purpose.includes(w)));
+    if (!(bed || food) || !(talk || goes)) { return { ...c, ...need }; }
+    const want = !bed ? 'food' : needs.home && !talk ? 'home' : needs.hungry ? 'board' : 'bed';
+    if (talk) { return { ...c, want, ...need }; }
+    const beside = CompanyLodging.beside(needs), { night, hungry } = c.notes ?? {};
+    return { ...c, want, label: `${c.label}, for ${this.words[want]}`, ...need,
+      notes: { ...c.notes, ...night ? { night: beside } : {}, ...hungry && bed ? { hungry: beside } : {} } };
   }
-  // The reason beside a row whose label says the bed says it no more: "To the shrine of Lugh, for a bed", "against
-  // weariness".
-  private static once(c: Candidate, why: 'night' | 'hungry'): Candidate['notes'] {
-    const note = c.notes?.[why];
-    return note ? { [why]: note.replace(/^a bed,? /, '') } : {};
-  }
-  // "To the shrine of Lugh, for a bed"; "Talk to Samwise about a bed": still a talk (OR-9890), the bed a row in it.
-  // Said once, of a label that says it already.
-  static said(label: string, want: Want): string {
-    if (this.tail.test(label)) { return label; }
-    return `${label}${/^Talk to /.test(label) ? ' about' : ', for'} ${this.words[want]}`;
+  // A row's words as it is led. "Talk to Samwise about a bed": still a talk (OR-9890), the bed a row in it. Only of one
+  // led for the bed or the food; or, the need real, for anything but a healing: beside someone down the priestess is
+  // gone to for her dressing, and "about a bed" had been said of it (test/small/care-here).
+  static asked(c: Candidate): { label: string; want?: Want } {
+    const { night, hungry, hurt } = c.leaves ?? {}, met = !!c.for && (c.for === night || c.for === hungry);
+    if (!c.want || (c.kind === 'talk' && !met && !(c.need && c.for !== hurt))) { return { label: c.label }; }
+    return { want: c.want, label: c.kind === 'talk' ? `${c.label} about ${this.words[c.want]}` : c.label };
   }
   // The label's need, to be kept where the label is made shorter (RowDepth): what it is led for, and the rest of it.
   static parted(title: string): { head: string; tail: string; alone: string } | undefined {

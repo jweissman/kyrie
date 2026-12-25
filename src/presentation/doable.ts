@@ -10,7 +10,7 @@ import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
 import { QuestionTitle } from './question-title';
-import { ThingTitle } from './thing-title'; import { DailyNeeds } from './daily-needs'; import type { CastSaid } from './spell-words';
+import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
 // offered choice is, what taking it does, and what it opens, read once from the scene the page draws its menu from
@@ -22,11 +22,12 @@ import { ThingTitle } from './thing-title'; import { DailyNeeds } from './daily-
 // which is that thing (its words the thing's own; a client that knows the act's full words says those). says: what
 // opening it reads out, whole, before its rows (a riddle on a door, its rows the answers: Choice.focus, CL-34).
 // called: what a row led for an act within it is called where that act's own words would not do (see called).
+// needed: called by what the company needs (DailyNeeds): still a talk, so whoever does the act by it says the act.
 export interface Row {
   id: string; label: string; does?: string; opens?: Row[]; for?: string; lens?: Lens; led?: true; only?: true;
   // Where doing it takes the company (Act.to), by its action's movement: what a map reads, never the command.
   to?: string; step?: true;
-  says?: string; called?: string; witnesses: Witness[];
+  says?: string; called?: string; needed?: true; witnesses: Witness[];
   // Its words drawn under what holds it, where those are shorter than its own (a topic under its person's talk, "Ask
   // about her work" for "Ask Sabine about her work"; an act under its thing in the pack, "Light" for "Light a torch"):
   // the engine's, so that a client drawing it there says the engine's words, not its own (MT-18).
@@ -370,7 +371,7 @@ export class Doable {
       witnesses, ...at.lens ? { lens: at.lens } : {},
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
       // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
-      ...act?.want && at.led !== false ? { called: DailyNeeds.said(full, act.want) }
+      ...act?.want && at.led !== false ? { called: act.label, needed: true as const }
         : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.

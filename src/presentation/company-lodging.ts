@@ -128,13 +128,16 @@ export class CompanyLodging {
     const w = campaign.world, company = campaign.playerActor ?? 'party';
     return new Set(w.relates('keepsRoom') ? w.related('keepsRoom').filter(r => r.args[0] === company).map(r => r.args[1]!) : []);
   }
-  // What a bed is led for, in its host's talk (abed) and of the way to it (toBed).
+  // What a bed is led for, in its host's talk (abed), of the way to it (toBed), and beside a way whose label says the
+  // bed (beside: DailyNeeds).
   static abed(needs: Abed): string { return this.words[this.reason(needs)].abed; }
   static toBed(needs: Abed): string { return this.words[this.reason(needs)].toBed; }
-  private static readonly words = { night: { abed: 'for the night', toBed: 'a bed for the night' },
-    emptied: { abed: 'until first light', toBed: 'a bed until first light' },
-    weary: { abed: 'a rest for the weary', toBed: 'a bed, against weariness' },
-    grown: { abed: 'to take the level earned', toBed: 'a bed, to take the level earned' } };
+  static beside(needs: Abed): string { return this.words[this.reason(needs)].beside; }
+  private static readonly words = {
+    night: { abed: 'for the night', toBed: 'a bed for the night', beside: 'for the night' },
+    emptied: { abed: 'until first light', toBed: 'a bed until first light', beside: 'until first light' },
+    weary: { abed: 'a rest for the weary', toBed: 'a bed, against weariness', beside: 'against weariness' },
+    grown: { abed: 'to take the level earned', toBed: 'a bed, to take the level earned', beside: 'to take the level earned' } };
   private static reason(needs: Abed): keyof typeof CompanyLodging.words {
     return needs.night ? 'night' : needs.weary || needs.hurt.size ? 'weary' : needs.emptied ? 'emptied' : 'grown';
   }

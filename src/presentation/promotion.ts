@@ -6,7 +6,7 @@ import { Aspects } from './aspects';
 import { Emphasis } from './emphasis';
 import { Obligations, type Weighed } from './obligations';
 import { FourWhys } from './four-why';
-import { LensKept } from './lens-kept'; import type { Want } from './daily-needs';
+import { LensKept } from './lens-kept'; import { DailyNeeds, type Want } from './daily-needs';
 import { MarkedFirst } from './marked-first';
 
 // What a choice is, as far as leading with it goes: talking to someone, an act on someone or something, an attack, a
@@ -40,7 +40,7 @@ export interface Candidate {
   // Done here with nothing new to give, for now (Spent, OR-6700): never led and never filling the four; drawn grey.
   spent?: true;
   // need: it meets a need that is real, or is the company's own bed (DailyNeeds), and is owed a place among the four.
-  // want: what a way or a talk is led for, said in its label.
+  // want: what a way is led for, said in its label, or a talk may be, said in it where it is led for that (asked).
   // Doing it teaches the company something (Choice.teaches): the place's own such act (a notice read) is drawn blue.
   teaches?: boolean; need?: true; want?: Want;
   // Offered by the last act, the company where it was (ActionFeedback.opened): what its telling just pointed to (the
@@ -545,9 +545,9 @@ export class Promotion {
     return { choice: c.choice, ...inside.length ? { inside } : {}, ...c.command ? { command: c.command } : {},
       ...c.for ? { for: c.for } : {},
       ...c.subject ? { subject: c.subject } : {}, ...c.unmet ? { unmet: true as const } : {},
-      ...c.exit ? { exit: c.exit } : {}, label: c.label, why, facets, tier: this.tiers[why][0],
+      ...c.exit ? { exit: c.exit } : {}, ...DailyNeeds.asked(c), why, facets, tier: this.tiers[why][0],
       aspects: Aspects.of(drawn), ...Aspects.weighs(drawn) ? { weighs: true as const } : {},
-      ...c.to ? { to: c.to } : {}, ...c.want ? { want: c.want } : {}, whys: all, ...note ? { note } : {},
+      ...c.to ? { to: c.to } : {}, whys: all, ...note ? { note } : {},
       ...note && Promotion.aimWords.has(note) ? { aimSaid: true as const } : {},
       marks: c.marks,
       ...whys.includes('entry') ? { enters: true as const, afar: true as const } : {},
