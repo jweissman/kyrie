@@ -2,17 +2,17 @@ import { EventDelta } from '../../src/record/event-delta';
 import { CreatureDelta, type Moved } from '../../src/record/creature-delta';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
-import type { ActConsequence } from '../../src/record/act-consequence';
 import type { ExchangeLine } from '../../src/presentation/narrator';
 import { ToldWitness } from '../../src/record/told-witness';
 import { Advancement } from '../../src/rules/advancement';
+import { ModuleWriter } from 'kyr-lang';
 import type { ToldBreach } from './told-contract';
 
 // The telling's contract for what a command did to the company's bodies, read from its delta (CreatureDelta, OR-10221;
 // OR-10210), never from snapshots compared after: each of the company's experience or mana moved has its consequence
 // (BodyConsequences), told by a line drawn that carries it, or by the part's own events (a gain of it, a fight they
-// acted in); a level earned by the experience gained (its threshold crossed) is said in the flow; and the coin moved
-// in the company's purses (creatureGold) is the coin its count was told to move (the purse's consequence). Each in
+// acted in); a level earned by the experience gained (its threshold crossed) is said in the flow; and the coin in the
+// company's purses is the coin its count says it has, which is what is told of it (the purse's consequence). Each in
 // general, by the delta's names, so that a change of any of them with no line is untold, whatever wrote it.
 // And hit points moved (creatureHp, OR-10271; careful-reader-v3-6, P107): each with its consequence, told by a line
 // carrying it whose words say the amount, or by the part's own last blow, heal or return that leaves them where the
@@ -30,7 +30,7 @@ export class BodyContract {
         if (why) { out.push(untold(why)); }
       }
     }
-    out.push(...this.levelled(c, event, lines).map(untold), ...this.coin(event, party).map(untold),
+    out.push(...this.levelled(c, event, lines).map(untold), ...this.coin(c, party).map(untold),
       ...this.health(event, lines, party).map(untold));
     return out;
   }
@@ -73,13 +73,16 @@ export class BodyContract {
         : [];
     });
   }
-  // The coin the company's purses moved, against the coin its count was told to move.
-  static coin(event: CampaignEvent, party: readonly string[]): string[] {
-    const moved = [...CreatureDelta.moved(EventDelta.of(event), 'creatureGold')].filter(([id]) => party.includes(id))
-      .reduce((n, [, m]) => n + m.after - m.before, 0);
-    const told = (event.consequences ?? []).reduce((n, o: ActConsequence) => 'of' in o && /(^|__)gold$/.test(o.of)
-      ? n + (o.kind === 'acquired' ? o.quantity : -o.quantity) : n, 0);
-    return moved === told ? [] : [`the company's purses moved ${moved} coin; its count was told to move ${told}`];
+  // The coin in the company's purses, against the count of it that is told. After the act, not what each moved by: one
+  // who joins has their own put by for them (Membership.enlist) and a spec hands the company coin between two acts, so
+  // that the two had been read as apart where only the act before it, or no act, had moved one of them (25 December:
+  // four hirings for nothing read as fees untold).
+  static coin(c: Campaign, party: readonly string[]): string[] {
+    const { playerActor: company, world } = c;
+    if (!company || !world.measured('quantity').some(m => m.call.args[0] === company && m.call.args[1] === 'gold')) { return []; }
+    const held = c.readout.creatures.filter(k => party.includes(k.id)).reduce((n, k) => n + k.state.gold, 0);
+    const count = world.number(ModuleWriter.call('quantity', company, 'gold'));
+    return held === count ? [] : [`the company's purses hold ${held} coin; its count says ${count}`];
   }
   // The part's own events: after the fights told before it (its prelude's).
   private static part(event: CampaignEvent): CampaignEvent['combat'] {

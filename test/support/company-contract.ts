@@ -6,8 +6,9 @@ import type { ToldBreach } from './told-contract';
 // The telling's contract for who goes with the company (OR-10870; impatient-presser-v3-4, P88: Gilbert Thorne, led out
 // of the old workings, stood on every page to the foot of the stair, and after a flight on none, with no line saying
 // so). Whoever went with it as the turn before ended (travelsWith, or following it from where it stood) goes with it
-// still, or a line drawn says otherwise: one that carries their parting (ActConsequence parted), one made from the act
-// or the rule that wrote it (ExchangeLine.source), or their death. Read from the world, never from the page's people.
+// still, or a line drawn says otherwise: one that carries their parting (ActConsequence parted), the voice's of their
+// parting (CampaignEvent.voiced), one made from the act or the rule that wrote it (ExchangeLine.source), or their
+// death. Read from the world, never from the page's people.
 export class CompanyContract {
   private along?: ReadonlySet<string>;
   turn(c: Campaign, told: readonly ExchangeLine[], act: string): ToldBreach[] {
@@ -31,7 +32,8 @@ export class CompanyContract {
     const wrote = new Set(told.flatMap(l => l.source ? [l.source] : []));
     const moves = (x: { call: { name: string; args: string[] } }) => ['travelsWith', 'following', 'at']
       .includes(x.call.name) && (x.call.args[0] === who || !c.module.entities.some(e => e.id === x.call.args[0]));
-    return told.some(l => l.consequences?.some(o => o.kind === 'parted' && o.who === who))
+    const voiced = (c.history.at(-1)?.voiced ?? []).filter(v => v.kind === 'part' && v.actor === who).map(v => v.text);
+    return told.some(l => voiced.includes(l.text) || l.consequences?.some(o => o.kind === 'parted' && o.who === who))
       || (c.module.rules ?? []).some(r => wrote.has(`rule:${r.id}`) && r.effects.some(moves))
       || c.module.actions.some(a => wrote.has(`act:${a.id}`) && [...a.success, ...a.failure].some(moves));
   }

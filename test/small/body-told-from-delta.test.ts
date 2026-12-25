@@ -18,7 +18,7 @@ import { BodyConsequences } from '../../src/campaign/body-consequences';
 // asks/2026-12-18-structure.md, family 1): experience gained and a level waiting read from creatureXp
 // (BodyConsequences), a ration eaten and coin spent from the world's counts (ActConsequences, OR-9912), each told by
 // construction; and the telling's contract reads each from the delta in general (BodyContract): an experience, mana
-// or coin change with no line is untold.
+// change with no line is untold; and the purses hold what their count says.
 const den = `
   Place lane "the lane" is room at 0, 0 outdoors.
   Place den "the den" is room at 1, 0 outdoors.
@@ -51,23 +51,25 @@ describe('the body told from the command\'s delta', () => {
       'You are ready for level 4, taken at the next sheltered rest.');
     expect(walk.breaches).toEqual([]);
   }, 20000);
-  it('catches experience, mana and coin moved in the delta with no line, and a level unsaid', () => {
-    const c = { readout: { partyIds: ['tam'], creatures: [{ id: 'tam', base: { level: 1 } }] } } as unknown as Campaign;
+  it('catches experience and mana moved in the delta with no line, a level unsaid, and a purse its count is not', () => {
+    const count = { of: 9 }, world = { measured: () => [{ call: { args: ['party', 'gold'] } }], number: () => count.of };
+    const c = { playerActor: 'party', world, readout: { partyIds: ['tam'],
+      creatures: [{ id: 'tam', base: { level: 1 }, state: { gold: 4 } }] } } as unknown as Campaign;
     const next = Advancement.threshold(2);
     const event = { action: 'rest(party)', combat: [], changes: [
       `- creatureXp(tam) = ${next - 10}`, `+ creatureXp(tam) = ${next + 10}`,
-      '- creatureMana(tam) = 2', '+ creatureMana(tam) = 6', '- creatureGold(tam) = 9', '+ creatureGold(tam) = 4'],
+      '- creatureMana(tam) = 2', '+ creatureMana(tam) = 6'],
     consequences: [{ kind: 'mana', who: 'tam', name: 'Tam', amount: 4, left: 6, handled: 'told' }] } as
       unknown as CampaignEvent;
     const untold = (lines: ExchangeLine[]) => BodyContract.breaches(c, event, lines).map(b => b.change);
     expect(untold([])).toEqual([`tam's experience ${next - 10} to ${next + 10}, in the delta, with no consequence`,
       'tam\'s mana 2 to 6, told by no line', 'tam\'s level 2 earned, no line saying it',
-      'the company\'s purses moved -5 coin; its count was told to move 0']);
-    // Told: the mana by its line, the level in the flow, and the coin by the purse's count.
+      'the company\'s purses hold 4 coin; its count says 9']);
+    // Told: the mana by its line, the level in the flow; and the count what the purses hold.
+    count.of = 4;
     const lines = [{ text: 'You recover 4 mana.', kind: 'event', update: true, consequences: event.consequences },
       { text: 'You are ready for level 2, taken at the next sheltered rest.', kind: 'event' }] as ExchangeLine[];
-    (event.consequences ??= []).push({ kind: 'spent', of: 'gold', name: 'coin', quantity: 5, left: 4, handled: 'told' },
-      { kind: 'experience', who: 'tam', name: 'Tam', amount: 20, left: next + 10, handled: 'told' });
+    (event.consequences ??= []).push({ kind: 'experience', who: 'tam', name: 'Tam', amount: 20, left: next + 10, handled: 'told' });
     lines[0]!.consequences = event.consequences;
     expect(untold(lines)).toEqual([]);
   });

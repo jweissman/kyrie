@@ -58,8 +58,11 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_wary_flinch: fact "{?g} slips away from you.".
   Entity temper_words_wary_onslaught: fact "Cornered, {?g} turns on you.".
   Entity temper_words_proud_warning: fact "{?g} looks at you as if you owed it tribute.".
-  Entity temper_words_territorial_withdraw: fact "{?g} gives ground, and goes back where it came from.".
-  Entity temper_words_defensive_withdraw: fact "{?g} backs away from you, into its lair.".
+  // Each that warns has these: a warning closes only on a band with words to come on by (temper_closes), and a proud one
+  // without its own had told a company it would be on it in so many minutes, and never come (OR-11505).
+  Entity temper_words_proud_onslaught: fact "{?g} waits no longer, and comes at you.".
+  Entity temper_words_territorial_withdraw: fact "{?g} gives ground, and goes back.".
+  Entity temper_words_defensive_withdraw: fact "{?g} backs into its lair.".
   Entity temper_words_wary_withdraw: fact "{?g} slips away from you.".
   Entity temper_words_proud_withdraw: fact "{?g} turns its back on you, and stalks off.".
   // The same words for a band of more than one, where they differ.
@@ -75,8 +78,9 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_wary_flinch_many: fact "{?g} slip away from you.".
   Entity temper_words_wary_onslaught_many: fact "Cornered, {?g} turn on you.".
   Entity temper_words_proud_warning_many: fact "{?g} look at you as if you owed them tribute.".
-  Entity temper_words_territorial_withdraw_many: fact "{?g} give ground, and go back where they came from.".
-  Entity temper_words_defensive_withdraw_many: fact "{?g} back away from you, into their lair.".
+  Entity temper_words_proud_onslaught_many: fact "{?g} wait no longer, and come at you.".
+  Entity temper_words_territorial_withdraw_many: fact "{?g} give ground, and go back.".
+  Entity temper_words_defensive_withdraw_many: fact "{?g} back into their lair.".
   Entity temper_words_wary_withdraw_many: fact "{?g} slip away from you.".
   Entity temper_words_proud_withdraw_many: fact "{?g} turn their backs on you, and stalk off.".
   // And for one who is someone, not something (a robbers' captain): not "it", and no he or she.
@@ -85,7 +89,7 @@ Module inhabitants "How creatures that live somewhere answer those who come into
   Entity temper_words_obedient_warning_person: fact "{?g} stands across the way and tells you to go no further.".
   Entity temper_words_obedient_onslaught_person: fact "{?g} comes at you, as ordered.".
   Entity temper_words_proud_warning_person: fact "{?g} looks you up and down, as if you owed a toll.".
-  Entity temper_words_territorial_withdraw_person: fact "{?g} gives ground, and goes back the way they came.".
+  Entity temper_words_territorial_withdraw_person: fact "{?g} gives ground, and goes back.".
   Entity temper_words_proud_withdraw_person: fact "{?g} turns their back on you, and stalks off.".
   // The watch it waits until, once it has warned, before it comes at whoever stays: the rest of this one, however
   // many small things are done in it.
