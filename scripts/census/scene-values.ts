@@ -19,8 +19,9 @@ export class SceneValuesCensus {
     'Relation', 'Measure'];
   // The page declarations counted as fallbacks where they are Kyr: every one the dialect could hand over as values.
   static readonly pages = ['Action', 'Topic', 'Observe', 'Event', 'Rule', 'Place', 'Thing', 'Person'];
+  // In the order of their names, so that a part is the same folders on every machine.
   static dirs(dir = join(this.root, 'data')): string[] {
-    const here = readdirSync(dir), own = here.some(f => SceneModules.is(f)) ? [dir] : [];
+    const here = readdirSync(dir).sort(), own = here.some(f => SceneModules.is(f)) ? [dir] : [];
     return [...own, ...here.flatMap(f => statSync(join(dir, f)).isDirectory() ? this.dirs(join(dir, f)) : [])];
   }
   static count(): { values: Record<string, number>; kyr: Record<string, number>; fallbacks: number; folders: number } {

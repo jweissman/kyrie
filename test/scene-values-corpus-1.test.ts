@@ -12,8 +12,8 @@ describe('the corpus lowered with its values and as their Kyr, part 1 of 4', () 
     expect(d.differ).toEqual([]);
     expect(d.declared).toEqual([]);
     // Every module of its part read, or not read by the canon's vocabulary alone (its own kinds of item, a cast's
-    // trade) whichever way it is lowered.
+    // trade) whichever way it is lowered: twelve of the corpus, dealt to its parts by the folders' names.
     expect(d.same + d.unread).toBeGreaterThan(60);
-    expect(d.unread).toBeLessThan(5);
+    expect(d.unread).toBeLessThanOrEqual(2);
   }, 120000);
 });

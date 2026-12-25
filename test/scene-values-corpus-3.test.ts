@@ -14,6 +14,6 @@ describe('the corpus lowered with its values and as their Kyr, part 3 of 4', () 
     // Every module of its part read, or not read by the canon's vocabulary alone (its own kinds of item, a cast's
     // trade) whichever way it is lowered.
     expect(d.same + d.unread).toBeGreaterThan(60);
-    expect(d.unread).toBeLessThan(5);
+    expect(d.unread).toBeLessThanOrEqual(5);
   }, 120000);
 });
