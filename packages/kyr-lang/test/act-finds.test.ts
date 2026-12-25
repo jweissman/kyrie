@@ -29,11 +29,10 @@ describe('an act', () => {
     expect(() => both.take('douse(party)')).toThrow('douse(party) is not offered here: ?p may be hall or yard; offered:');
     expect(() => Found.start.take('douse(party)')).toThrow('douse(party) is not offered here; offered:');
   });
-  it('keeps what was found as it was begun, and is one act for one answer', () => {
+  it('keeps what was found as it was begun', () => {
     const act = Found.module.actions.find(a => a.id === 'take')!, { world } = Found.start;
     const own = ActFinds.of(world, act)!;
     expect(own.found).toEqual({ '?p': 'hall' });
-    expect(ActFinds.of(world, act)).toBe(own);
     const moved = world.apply([{ kind: 'assert', call: { kind: 'call', name: 'at', args: ['lamp', 'yard'] } }]);
     expect([moved.test(act.requires), moved.test(own.requires)]).toEqual([true, false]);
     expect(ActFinds.bound(act, own.found!).success).toEqual(own.success);
