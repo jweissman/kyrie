@@ -212,3 +212,9 @@ Feature: Creatures with lore
     In: kinds placed in the open country by their records
     Test: the pass-marmot, the ridge-goat and the bone-kite are seen on the heights, and nowhere else
     Sources: OR-11105
+
+  Scenario: an animal added to the records is seen where it wins a stretch, and moves no other sighting
+    Spec: test/small/open-country-kinds.test.ts
+    In: kinds placed in the open country by their records
+    Test: an animal added to the records is seen where it wins a stretch, and moves no other sighting
+    Sources: OR-11105

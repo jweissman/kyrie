@@ -28,7 +28,11 @@ export class RegionAnimals {
     return chosen.sort((a, b) => a - b).flatMap(c => {
       const kinds = RegionEcology.seen(new Set([...RegionGrowth.habitats(region, [c]), ...country]));
       if (!kinds.length) { return []; }
-      const [species, s] = new Draw(`${RegionKey.of(region)}:animal:${c}`).weighted(kinds.map(k => [k, k[1].abundance!] as const));
+      // Each kind by a key of its own (an exponential race, the least wins: OR-10361), so that an animal added to the
+      // records is seen where it wins a stretch, and moves no other sighting.
+      const key = `${RegionKey.of(region)}:animal:${c}`;
+      const [species, s] = kinds.reduce((x, y) =>
+        Draw.race(`${key}:${y[0]}`, y[1].abundance) < Draw.race(`${key}:${x[0]}`, x[1].abundance) ? y : x);
       const name = s.name.toLowerCase(), called = `${/^[aeiou]/.test(name) ? 'an' : 'a'} ${name}`;
       // Said after its name, so not its name again: "a beetle, as big as a hand", where the record's own looks begin
       // "A beetle as big as a hand" (kyrie lint's role: "a beetle, a beetle as big as a hand").
