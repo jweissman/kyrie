@@ -1,0 +1,141 @@
+---
+id: leftoff
+title: A Hill Left Off
+---
+// ── The stile: three people, and a fence between them and one of them ───────────────────────────────────────────
+PERSON cai: Cai Selby, at stile
+Role "a young joiner". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*A young man sits on the grass on the valley side with his back to the stile and a knife in his hand, shaving a curl off a piece of pear. Beside him is a heap of other curls. He is smiling at nothing.*
+CAI SELBY. Evening. Is it evening? I always seem to turn up here about now. I like the stile. Is that odd?
+AGAIN:
+CAI. Hello again.
+FAREWELL:
+CAI. Come by. I am generally here.
+---
+SCENE cai-talk with cai
+> [id cai_why] [once] Ask Cai what he is making
+CAI. A spoon. For my mother. (beat) It is not for my mother. My mother has a spoon. I have made her four.
+*He holds it up and turns it so you see the wren.*
+CAI. I make one a month. I put a wren on it, I do not know why, and I carve letters in the knot, and I forget what they say as soon as I have done. I have given them away to the carter. The carter is very kind about it.
+> [id cai_spoon] [once] Ask Cai if you can see the spoon
+*He gives it to you without looking, the way you hand a thing you already know the weight of.*
+CAI. Read me the letters if you can. I never can.
+*The bowl is no bigger than a thumb. In the knot, in a careful new hand: HETTIE.*
+CAI. Hettie. (beat) That is a pretty word. It means nothing.
+(learn spoon_name) (+1 lo_spoon)
+> [id cai_stile] [once] Ask Cai why he sits at the stile
+CAI. It is a good stile. Every evening about this time I think, I'll just go and see whether—
+*He stops. He looks at the hill, which is in front of him, and which his eyes slide off like water off a roof.*
+CAI. Whether, I suppose. Whether it is a good stile.
+---
+SITUATION cai-mends with cai
+> [id cai_mend] [when knows(party, goose_joke) and knows(party, spoon_name) and holding(actor, lo_spoon) and not caiMended(party)] Put the spoon back in Cai's hand and say what Hettie said
+*You close his fingers on the pearwood. You say the name on the knot, and then, because she said you would need it, you say: the goose still has the gate.*
+*Cai is quiet. He laughs once, as if something had hit him in the back. Then he is looking at the stile, and at the girl on the top bar of it with her arms folded, and his face does a thing that is not at all for strangers.*
+CAI. Hettie. You are on my stile. You have been on my stile.
+(check persuasion fair) (Assert caiMended(party).) (Increase mended(party) by 1.) (-1 lo_spoon)
+OTHERWISE:
+*He smiles, politely, the way he does at the carter. 'It is a funny thing to say,' he says. 'I will think about it.' And does not. Speak it the way she would, with the name and the knot and the gate all in one breath.*
+---
+PERSON hettie: Hettie Morlais, at stile
+Role "a shepherd's daughter". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*A girl of nineteen sits on the top bar of the stile with her arms folded and her boots hooked under the rail. She is looking straight at a young man six feet away. He is looking at a hill.*
+HETTIE MORLAIS. Don't. If you are going to tell me he cannot see me, I know. I have been here three years. He has made me forty spoons.
+AGAIN:
+HETTIE. Is he still there?
+FAREWELL:
+HETTIE. Tell him nothing I would not.
+---
+SCENE hettie-talk with hettie
+> [id hettie_cai] [once] Ask Hettie about the boy
+HETTIE. Cai Selby. Joiner. His father makes coffins and his mother is afraid of geese. I started coming to this stile because I had a feeling about it, and the feeling was him.
+*She watches him shave a curl off the wood.*
+HETTIE. He is not stupid. If he were I would have left off. Every evening he turns to look and every evening his eyes go off. I have tried waving. I have tried a rock.
+> [id hettie_goose] [once] Ask Hettie what you could say that he would know
+*She thinks about it with unexpected savagery.*
+HETTIE. The churchyard gate in Aberdoon, the day of the fair. There was a goose across it, the size of a dog, and it would not let either of us through. We stood there nearly an hour arguing, and both of us got in the end by going round the back of the yew. It was the first thing we ever did together.
+*She almost smiles.*
+HETTIE. Tell him the goose still has the gate. He will laugh. Whatever else you do, make him say it back.
+(learn goose_joke)
+> [id hettie_clerk] [once] [when knows(party, hill_there)] Ask Hettie about the man in the rain-hat
+HETTIE. He has been round that field nine times. He counts my mother's sheep with his lips. I think he can feel us and does not know what it is. I felt sorry for him by Tuesday. It is a terrible thing to think of somebody on the other side of a fence.
+---
+PERSON dunmore: Osric Dunmore, at stile
+Role "the Ash's tally-clerk". Ancestry human. Pronouns he. Manner stoic. Peaceable.
+*A narrow man in a long wet coat and a rain-hat stands very correctly with a grey tally-board under one arm. He is wet to the knee, as if he has been walking in a circle through a field for several days, which he has.*
+OSRIC DUNMORE. Good evening. I wonder if you might be able to help. I am looking for a hill. I am assured that it is here.
+AGAIN:
+DUNMORE. Yes?
+FAREWELL:
+DUNMORE. If you see a hill, I should be obliged.
+---
+SCENE dunmore-talk with dunmore
+> [id dunmore_who] [once] Ask Dunmore what he wants with a hill
+DUNMORE. The Ash is counting the marches. Who lives where. I have a column, and a pencil, and, for this commote, a copy of the walking-sheet made three winters ago that gives forty-one chimneys at a place called Moel Bannow. It is the only thing I have been told to find that I cannot find. I can see a stile.
+*He looks at it with real feeling.*
+DUNMORE. It is a good stile. It goes nowhere.
+> [id dunmore_form] [once] Ask Dunmore what his form asks
+DUNMORE. Chimneys, souls, and a mark against each soul. M for fit to march, F for fit to feed those who march, X for neither. I have not made any marks for Bannow. I wrote M against the young ones, on the copy, on the road, before I had seen anyone. I do not like having done it.
+*He rubs his thumb on the board.*
+DUNMORE. It was not the sort of thing I had pictured myself writing.
+(learn clerk_pencil)
+> [id dunmore_scarf] [once] Ask Dunmore about the scarf
+*It is a long grey scarf, worn the wrong way round with the darned end at his throat. He touches it, surprised.*
+DUNMORE. Mother's. I have always had it. It is my one extravagance. She said to wear it for important work. I had always taken it for a family eccentricity, the stitch, the little doors. She never said where she was from. Nobody asked her.
+*He undoes it.*
+DUNMORE. I would be glad to know. Take it, if you will be going anywhere that might be asked. I would like it back.
+(+1 lo_scarf)
+---
+SITUATION dunmore-mends with dunmore
+> [id dunmore_name] [when knows(party, scarf_stitch) and holding(actor, lo_scarf) and not dunmoreSees(party)] Give Dunmore his scarf and tell him his mother's name
+*'Annis Bannow,' you say. 'She was Hywel's sister. He is ringing for you.'*
+*Dunmore holds the scarf in both hands. He looks at the stile, and past it, up the grey slope, and then at the girl on the top bar of the stile who has been watching him for nine days. He takes off his rain-hat.*
+DUNMORE. Miss. I beg your pardon. I appear to have been standing in front of you.
+HETTIE. Twice a day, Tuesday to Friday.
+(time 2) (Assert dunmoreSees(party).) (-1 lo_scarf)
+> [id dunmore_lie] [once] [when dunmoreSees(party) and not dunmoreLies(party)] Ask Dunmore to write Rushes. Unwalked.
+*He is quiet a while, tapping the board with the pencil.*
+DUNMORE. It is the first lie I have written in nineteen years of the Ash. It is rather short. I think I can manage it. 'Rushes, unwalked. Nothing to count. Dunmore.'
+*He writes it down, and shows it to Hettie, who nods.*
+(Assert dunmoreLies(party).)
+> [id dunmore_way] [once] [when knows(party, bannow_way) and not dunmoreSees(party) and not dunmoreLed(party)] Tell Dunmore how the stile is passed
+*You tell him. Put your hand on the top bar. Moel Bannow, and Crugwen on top. He thanks you with such warmth that you want to take it back. He crosses the stile with his board under his arm, and he is whistling. Hettie, on the top bar, takes her hand from his sleeve a moment too late.*
+HETTIE. What have you done.
+(time 2) (Assert dunmoreLed(party).) (Retract at(dunmore, stile).)
+---
+// ── Crugwen and the bell ────────────────────────────────────────────────────────────────────────────────────────
+SITUATION crugwen-scene at crugwen
+[id crugwen_scene] *Forty-one chimneys round a green, a pond, a hundred sheep standing in the pond for some reason. Everybody has stopped to look at you, kindly, in the way of people who are not used to the thing.*
+[id crugwen_view] [when duskNow()] [as sign] *From the green the valley lies below like something in a dish. At dusk you can see Aberdoon go still, forty people stopping in the middle of what they were doing, and then, a little late and not knowing why, begin again.*
+---
+SITUATION barn-scene at bell_barn
+[id barn_scene] *The bell is the size of a washtub and the colour of a pear. The rope has been worn smooth in one place by the same hand.*
+---
+SITUATION stile-scene at stile
+[id stile_scene] *A stile in a field fence at the foot of a grey hill. The turf beyond it has no path, or any sign of anyone ever crossing.*
+[id stile_gap] [as ambience] *Between the two sides of the fence there is a space of about six feet, in which nobody seems to be.*
+---
+SITUATION green-scene at green
+[id green_scene] *Aberdoon green: a pump, a pond, the chapel, the Two Cups with a sign of two cups painted on it, and a lane going down to the river. A hook by the inn door has a coat-peg beside it that nobody uses.*
+[id green_hook] [as ambience] *Every house has a little more room in it than it needs. A gate left on the latch. A step scrubbed that nobody comes up.*
+---
+SITUATION chapel-scene at chapel
+[id chapel_scene] *A bare chapel. By the door a bell-rope hangs, tied up high with a faded ribbon.*
+---
+SITUATION ring-answer at chapel
+> [id ring_answer] [when knows(party, bell_nine) and duskNow() and not bellAnswered(party)] Untie the ribbon and pull the rope once
+*You pull. The chapel bell speaks, once, flat and loud. Out on the green, Aberdoon, which has been standing quite still, turns its head as one. Somewhere up in the dark a bell, which has been ringing three years for no answer, stops, and then strikes once more.*
+(Assert bellAnswered(party).) (Increase mended(party) by 1.)
+---
+SITUATION chart-scene at chart_room
+[id chart_scene] *A long room over the water, with the river going by under the floor. Pumice, glass-paper, dividers, and a table the size of a door.*
+---
+SITUATION stone-scene at doon_stone
+[id stone_scene] *A big grey stone with a hollow top, standing in the angle of the river, where the commote has beaten its bounds since before there was a commote.*
+---
+SITUATION taproom-scene at taproom
+[id taproom_scene] *A low room, a fire, a long bench by the door. Two cups are set at every table.*
+---
+EVENT bell_strikes heard within doon when duskNow() and bellDay(party) < day(clock)
+*At dusk a bell strikes nine, a long way north. Nine, slowly, with a gap after the ninth. Everyone in Aberdoon stops for the count of it, and nobody could say why.*
+(Set bellDay(party) to day(clock).)

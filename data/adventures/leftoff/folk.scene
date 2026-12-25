@@ -1,0 +1,178 @@
+---
+id: leftoff
+title: A Hill Left Off
+---
+// ── Nest Hobday, who keeps the Two Cups ─────────────────────────────────────────────────────────────────────────
+PERSON nest: Nest Hobday, at taproom
+Role "who keeps the Two Cups". Ancestry human. Profession innkeeper. Pronouns she. Manner jovial. Peaceable.
+Sells rations for 2 coin from 6.
+Offers lodging "the bed over the barrels, warm from the kitchen flue" for 2 coin.
+NEST HOBDAY (already pouring). Sit, sit. Two cups, there you are. Nobody has ever drunk from the second but everybody gets one. My mother did it, and hers.
+AGAIN:
+NEST. More? You look as if you are working something out.
+FAREWELL:
+NEST. Mind the green at dusk. Everybody stops. It is nothing.
+---
+SCENE nest-talk with nest
+> [id nest_town] [once] Ask Nest about Aberdoon
+NEST. Forty houses, a chapel, a stone, and the Sheet. Eluned Pask keeps the Sheet and we keep Eluned, which is harder.
+*She wipes a table that is clean.*
+NEST. Every year on the third dusk of the bounds we walk the edge of the commote with beer, and she reads the Sheet out at the stone, and it is sealed. Nobody's ever missed it. It is how we know where we are.
+(learn bounds_known)
+> [id nest_dusk] [once] Ask Nest why everyone stops at dusk
+NEST. Do they? (beat) They do. Nine beats, and then it is over and we carry on. I thought it was the weather.
+*She looks at her own hand, which has stopped on the cloth, and starts it again.*
+NEST. Odd. I have a feeling I ought to answer.
+> [id nest_cup] [once] Ask Nest who the second cup is for
+NEST. Nobody. It is the custom.
+*She puts a finger on it and takes it off again.*
+NEST. My mother said it was for whoever turned up. Somebody always does. The fairest thing I have ever been told, and I cannot think who told me.
+> [id nest_teg] [once] Ask Nest about the woman on the bench by the door
+NEST (low). Her? She is the egg-wife. Comes every morning, I could not tell you how long. Nice woman. Good eggs. Terribly patient.
+*Nest looks at the bench.*
+NEST. I asked her name this morning and she told me it very politely. I have forgotten it already. Isn't that awful? I have been kind to her three times today.
+---
+SITUATION cup-on-table at taproom
+> [id turn_cup] [when not cupSeen(party)] Turn the second cup over
+*The cup across from Nest's bench is blue, thick, and chipped at the rim. The foot has been scratched with a pin, a long time ago, in letters that have gone brown with tea:*
+*T. FROM N. THE FIRST WINTER.*
+(Assert cupSeen(party).) (learn cup_marked) (+1 lo_cup)
+---
+SITUATION nest-mends with nest
+> [id nest_mend] [when knows(party, cup_marked) and knows(party, teg_sister) and at(teg, site) and holding(actor, lo_cup) and not nestMended(party)] Put the cup in Nest's hand and tell her whose it is
+*Nest takes the cup the way people take a baby they have not been told is theirs. You say the name, and the other name, and the word sister. Nothing happens, for as long as it takes the kettle to turn over.*
+*Then Nest looks at the bench by the door.*
+NEST (not loudly). Teg.
+*On the bench Teg Morlais puts down her basket as if it might break.*
+NEST. Teg. Oh, my girl, I have been pouring you tea for three years and asking who you were.
+(check persuasion fair) (Assert nestMended(party).) (Increase mended(party) by 1.) (-1 lo_cup)
+OTHERWISE:
+*Nest hears you out, and holds the cup, and her face does a great deal and arrives at nothing. 'Don't,' she says, kindly, and gives it back. 'It's like a word on the tip of the tongue. You can only push it away.' Try again, with the thing plainer in your mouth.*
+---
+// ── Teg Morlais, the egg-wife, who comes down every morning in case it has worn off ─────────────────────────────
+PERSON teg: Teg Morlais, at taproom
+Role "an egg-wife of the hill". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+*A broad woman sits on the bench by the door with two baskets in her lap and her coat buttoned wrong. She is watching Nest the way you watch a pot you have given up expecting to boil.*
+TEG MORLAIS. You are not from here. Sit by me a minute. It is a long time since someone said good morning and meant to remember it.
+AGAIN:
+TEG. Still here.
+FAREWELL:
+TEG. Come up and see us. Say the name at the stile.
+---
+SCENE teg-talk with teg
+> [id teg_who] [once] Ask Teg who she is
+TEG. Morlais. Eggs, Crugwen, Bannow top. Twenty-two years of Thursdays down this road with these baskets, and that is my sister, who has not known me for three.
+*She says it flat, as one reads a weight off a scale.*
+(learn teg_sister) (learn hill_there)
+> [id teg_how] [once] [when knows(party, hill_there)] Ask Teg how it began
+TEG. The winter the clerk came. We were on the Sheet, and then one morning we were not, and by spring the carters took the bend without looking up. The first to go was the man who sold us salt. Then Nest. I was in this room. I said Nest, and she smiled, and said, 'Is it Mrs Morlais? Do I know you?'
+*Teg turns a basket round on her knee.*
+TEG. It is not unkindness. She would give me her last egg. It is that there is nothing in her to give it to.
+(learn sheet_scraped)
+> [id teg_why_you] [once] [when knows(party, hill_there)] Ask Teg why you can see her
+TEG. You have never heard of Bannow. A thing can only forget what knew it. You are the one party that it cannot have robbed.
+*She almost smiles.*
+TEG. Which is why I am telling you more in a quarter hour than I have said to anybody since Michaelmas.
+> [id teg_way] [once] [when knows(party, hill_there)] Ask Teg how to get to the hill
+TEG. The stile at the foot of the field path, past the bend. The field path goes round and comes back to the stile, for the valley, and for you, if you do not know. Put your hand on the top bar and say it like you mean to stay: Moel Bannow, and Crugwen on top. Then climb.
+(learn bannow_way)
+> [id teg_hettie] [once] [when knows(party, bannow_way)] Ask Teg about her daughter
+TEG. Hettie. She sits on the top bar of that stile every dusk. She has done for three years. She says it is to keep an eye on the road.
+*She does not finish the thought.*
+TEG. There is a boy on the other side of it. She does not say that either.
+---
+// ── Eluned Pask, who keeps the Sheet ────────────────────────────────────────────────────────────────────────────
+PERSON eluned: Eluned Pask, at chart_room
+Role "the chartwright of the Doon". Ancestry human. Pronouns she. Manner grim. Peaceable.
+*An old woman is bent over a table the size of a door, scraping at something with a bit of pumice and the air of someone who has been doing it, without result, all week. The great Sheet stands on a frame behind her under a cloth.*
+ELUNED PASK. Don't touch the cloth. Don't touch the table. Don't tell me what is wrong with the Sheet. Nothing is wrong with it.
+AGAIN:
+ELUNED. You again.
+FAREWELL:
+ELUNED. Shut the door. The damp is the enemy.
+---
+SCENE eluned-talk with eluned
+> [id eluned_sheet] [once] Ask Eluned about the Sheet
+ELUNED. A walking-sheet. Every field, every ford and stone of the commote, drawn from feet. I draw nothing I have not walked. That is the oath, and it is why the carters trust it, and why when the Sheet says a thing is so, the road finds it so.
+*She taps the cloth.*
+ELUNED. It has held the Doon true for sixty years.
+> [id eluned_hill] [once] [when knows(party, sheet_scraped)] Ask Eluned what became of Bannow
+ELUNED (not looking round). Rushes. Unwalked. It is written on the Sheet and so it is.
+*The pumice goes round and round on one spot.*
+ELUNED. I walked it as a girl. There is a hill. I am telling you there is a hill. I am telling you it is not on the Sheet.
+> [id eluned_pencil] [once] [when knows(party, clerk_pencil)] Tell Eluned you know what the clerk wrote
+*The pumice stops.*
+ELUNED. Fit to march. Beside the young ones, in pencil, on a good clean form. Two hundred and twelve, and he had not even looked up. I stood there with my hand on the Sheet, and I thought, there is a cloth that can be taken away and there is a hill that cannot. And I had a pumice.
+*She sets it down very gently.*
+ELUNED. I did not know it would take the valley with it. A Sheet that is wrong is wrong for everyone. I have been scraping my own table for a week to see if I can feel what I did. Nest Hobday sets out a cup, and I know who for.
+(learn eluned_proof)
+> [id eluned_cord] [once] [when knows(party, cord_known)] Ask Eluned whether a cord could put the hill back
+ELUNED. Hywel's cord. I had forgotten that it exists, and I wrote half the oath. A line walked by someone, knotted, kept. Yes. I could ink from that. I could put every stone back, and the Sheet would hold it, and every clerk with eyes would read it as plainly as I do.
+*She does not say the rest. She does not have to.*
+> [id eluned_reads] [once] [when knows(party, eluned_proof) and mended(party) >= 1 and not elunedReads(party)] Tell Eluned that someone in the valley remembers
+ELUNED. Who.
+*You tell her. She sits for some time.*
+ELUNED. Then it can be done without a pen. A name said aloud on the third dusk, by the one who keeps the Sheet, and answered by those who know it. I do not need to write what is answered. I will read it, and the Ash may read what it likes.
+*She takes the cloth off the Sheet. Where Bannow was, the vellum is bare and pale and a little thin.*
+ELUNED. Bring me as many as you can. A name that nobody answers is only a noise.
+(Assert elunedReads(party).)
+---
+SITUATION ink-hill with eluned
+> [id ink_hill] [when holding(actor, lo_cord) and knows(party, eluned_proof) and not inked(party)] Lay Hywel's cord on the Sheet
+*Eluned walks the cord along the table, knot by knot, with her lips moving. She inks every stone of the bounds of Moel Bannow, and the line of the sheep-track, and forty-one chimneys at Crugwen, small as seeds. As she finishes the last, the room changes: a draught, a smell of cut grass, a bell somewhere very far off, striking.*
+ELUNED (not looking up). There. It is on the Sheet. Anyone can find it now.
+(time 12) (Assert inked(party).) (-1 lo_cord)
+---
+// ── Hywel Morlais, keeper of the bell ───────────────────────────────────────────────────────────────────────────
+PERSON hywel: Hywel Bannow, at bell_barn
+Role "the bell-keeper of Crugwen". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+*An old man sits under a bell hung from a beam, with the rope across his knees, doing nothing at all, extremely carefully.*
+HYWEL BANNOW. A face I have not seen, and I never forget one. Welcome. It is four hundred years since there was nobody to say that to who had not heard it before.
+AGAIN:
+HYWEL. Back. Good.
+FAREWELL:
+HYWEL. Mind the track. It likes people who are going somewhere.
+---
+SCENE hywel-talk with hywel
+> [id hywel_hill] [once] Ask Hywel about the hill
+HYWEL. Forty-one chimneys, nine hundred sheep, one bell. We were never on the Sheet for four hundred years, and nobody minded, because everybody knew us. That is how a place is kept, if it is a good one. It is not by being written down.
+(learn hill_there)
+> [id hywel_bell] [once] Ask Hywel about the bell
+HYWEL. Nine at dusk. A stroke for each of the nine families that came up here in the bad winter, and were fed in Aberdoon till the thaw. And Aberdoon strikes the tenth from the chapel, one stroke on the rope that hangs by the door. That is how we thanked one another. I strike nine every dusk. It has been three years since the answer.
+*He weighs the rope in his hand.*
+HYWEL. I keep on. If I stopped, it would be I who forgot.
+(learn bell_nine)
+> [id hywel_cord_no] [once] [when not knows(party, clerk_pencil) and not hywelTrusts(party)] Ask Hywel for the hill's cord
+HYWEL. The chart-cord? Whom for?
+*You say: the chartwright.*
+HYWEL. The woman who rubbed us out. No.
+(learn cord_known)
+> [id hywel_cord] [once] [when knows(party, clerk_pencil) and not hywelTrusts(party)] Tell Hywel why Eluned scraped the hill, and ask for the cord
+*You tell it. He listens like a man picking stones out of a field.*
+HYWEL. A fool who protects what she is a fool to. Aye. I have been one.
+*He reaches up and takes a cord of undyed wool from a peg and puts it in your hands.*
+HYWEL. I would rather be known by forty neighbours than drawn for one clerk. But it is for the hill to be asked, and nobody has asked, in three years. You are asking. Tell her not to draw the sheep.
+(Assert hywelTrusts(party).) (learn cord_known) (+1 lo_cord)
+> [id hywel_scarf] [once] [if you hold lo_scarf] Show Hywel the scarf
+*Hywel takes it as he would a lamb that has come back with the flock. He runs a thumb along the stitch.*
+HYWEL. That is Annis. That is my sister's, the little doors. She went down the valley at sixteen to be a lady's maid in the city and never wrote, because she could not spell. Whose is it?
+*You tell him.*
+HYWEL. Her boy. Her boy has been walking round the foot of my hill with a board for nine days. And I have been ringing. Tell him the door is on the latch. Tell him he need not count anything. And tell him there is a stitch for the end of a scarf, and he has the wrong one in the wrong place.
+(learn scarf_stitch)
+---
+SITUATION taproom-strangers at taproom
+[id taproom_stranger] [when not nestMended(party)] [as sign] *Nest has asked Teg her name again. Teg has told her it, in the voice of someone laying a card on a table that has already won.*
+[id taproom_sisters] [when nestMended(party)] [as sign] *Nest has pulled the bench up to the fire and put Teg on it, and is not letting her leave. They are not saying much. Teg's coat is buttoned right.*
+---
+SCENE nest-after with nest
+> [id nest_rope] [once] [when nestMended(party)] Ask Nest about the rope at the chapel door
+NEST. Mother tied it up with a ribbon. Said never to cut it, never to pull it, except when the hill rings, at dusk. I took that for a story to keep children out of the chapel.
+*She turns the blue cup over in her hands.*
+NEST. The hill rings. Ten, then, not nine. I will have to be there.
+(learn bell_nine)
+> [id nest_teg_after] [once] [when nestMended(party)] Ask Nest how long it has been
+NEST. Three years of Thursdays. Three years of me saying, how nice to meet you.
+*She puts her hand flat on the table.*
+NEST. She came down every morning. In case. Who does that, for somebody who does not know her?
+*She does not wait for an answer.*
+NEST. Someone who is her sister, that is who.

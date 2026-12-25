@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "A Hill Left Off",
+  "pitch": {
+    "heading": "A Hill Left Off",
+    "text": "What is asked, and why it matters."
+  },
+  "modules": [
+    {
+      "id": "leftoff",
+      "bundle": "../adventures/leftoff/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}
