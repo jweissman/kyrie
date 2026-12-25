@@ -100,6 +100,18 @@ EVENT reckoned_none when reckoningDue(wray) and not sentFor() and not boatCrosse
 *In the morning the reeve's men come to Wain Row looking for Kit Pardoe, and do not find him, and go away again, and the reeve writes in his book that persons unknown took down the dead.*
 (Retract reckoningDue(wray).) (Assert unknownHands(wray).)
 ---
+// Kit held for it is let go where somebody the reeve must believe says that nobody took them: the Abbess, whose they
+// are, or the sergeant who had them in his keeping and was not looking (OR-11583); or whoever did it owns to it.
+SCENE kit-claimed with hulme
+* Show the reeve the Abbess's letter, and ask for Kit [id show_claim; 10 minutes; when kitBlamed(kit) and kitTaken(kit) and abbessClaims(abbess)]
+    *He reads it down to the seal. 'Hers,' he says. 'Then nobody took them from me.' He sends the constable down with the key.*
+    (Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
+---
+SCENE kit-sworn-for with gault
+* Ask Gault to tell the reeve that the ropes rotted [id gault_swears; 10 minutes; when kitBlamed(kit) and kitTaken(kit) and gaultTurned(gault)]
+    *'River damp,' says Gault. 'So I told her, so I'll tell him.' He buckles his belt and goes. Within the hour Kit Pardoe is let out on to the Guildhall step.*
+    (Retract kitBlamed(kit).) (Retract kitTaken(kit).) (Assert at(kit, carters_yards).) (Assert kitStoodDown(kit).) (Increase kitTrust(kit) by 2.)
+---
 SITUATION stop-maudie
 > [id stop_maudie] [if stranger] [if maudieWelcomes] [when at(maudie, site) and (thirdNight() or thirdDay() and hour(clock) >= 18) and stillHanging() and not maudieHeld(maudie)] Stand in Maudie Pardoe's way, and do not move
 *She looks at you as if you were a gate. Then she sits down on the settle with the knife across her knees. 'It's not your business,' she says. 'None of it's your business.' But she does not go.*

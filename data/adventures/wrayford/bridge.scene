@@ -196,6 +196,18 @@ SERGEANT. Midnight, a lad with a letter. Back road to the fells, the cart with t
 SERGEANT. Somebody in this town wanted it done quiet. They all want it done quiet. Then they all come and stand at the gate and look.
 (learn word_came)
 ---
+// Before him, by his leave: talked round, paid, or fought (OR-11581).
+SCENE gault-rail with gault
+* Ask Gault to turn his back while you take them down [id turn_gault; once; persuasion against dc_fair; 5 minutes; when railWatched() and knows(party, third_night_custom); about: You know what Wrayford says of its unburied dead. He may not.]
+    success: *'They go looking, do they,' says Gault. He considers the smallest pair of boots. 'Lads,' he says, 'there's a cart on the north road I don't like.' They all go to the far parapet to look at it.* (Assert gaultTurned(gault).) (Assert riderPeaceBought(riders).) (Assert riderPeace(riders).)
+    failure: *'They stay,' says Gault.* (party to gate_road)
+* Put ten coin in Gault's glove to look the other way [id pay_gault; 1 minute; when railWatched()]
+    *He gives his riders two each and keeps two. 'There's a cart on the north road I don't like,' he tells them. They all go to the far parapet to look at it.*
+    (pay Gault 10 gold) (Assert gaultTurned(gault).) (Assert riderPeaceBought(riders).) (Assert riderPeace(riders).)
+* Cut the three down in front of Gault [id cut_watched; 1 minute; when railWatched(); cost: He will stop you, and his riders with him.]
+    *The knife is through one strand when his hand closes on your wrist. 'I said don't touch,' says Gault. Behind him four men put down their cards.*
+    (no longer gaultLets) (seenAtRail) (Retract peaceable(riders).) (Retract peaceable(gault).) (Assert assails(riders, party).) (Assert ridersRoused(riders).)
+---
 // Whoever is seen at it by an awake rider is seized. The riders take prisoners.
 EVENT seen_at_rail when cutBy(?c) and perceives(riders, ?c) and not seenAtRail(?c) and not riderPeace(riders) and not gaultTurned(gault)
 *A rider is on his feet by the brazier. 'Sergeant! Sergeant, they're at the rail!' Then they are all up, and coming.*

@@ -20,8 +20,9 @@ export class OrsinoWorldBuild {
       { merchantType: { groups: Record<string, { stock: [string, number, number][] }> } };
     const overrides = JSON.parse(await readFile(join(root, 'data/sources/orsino/world-overrides.json'), 'utf8')) as Overrides;
     const catalog = ItemCatalog.canon;
-    const tables = new OrsinoWorld(snapshot.entries, { statuses: new Set(Object.keys(Canon.conditions)),
-      holds: new Set(Object.keys(Canon.conditions).filter(id => Canon.conditions[id]!.modifiers.noActions)),
+    const conditions = Object.entries(Canon.conditions);
+    const tables = new OrsinoWorld(snapshot.entries, { statuses: new Set(conditions.map(([id]) => id)),
+      holds: new Set(conditions.filter(([, c]) => c.modifiers.noActions).map(([id]) => id)),
       abilities: new Set(CanonRuntime.arena().map(ability => ability.id)), damage: new Set(vocabulary.damageTypes),
       items: new Set(catalog.definitions),
       catalog: Object.fromEntries(catalog.definitions.map(id => [id, catalog.definition(id)])) as
