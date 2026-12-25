@@ -68,7 +68,17 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       owner's "rope-works so that I can help you help me", the inner loop of authoring shortened; with the data
       folder's housecleaning and reorganisation (OR-8329, OR-9211) as its ground | the owner, 24 December
       (asks/2026-12-17-encyclopedia-design.md)
-    Status: open (24 Dec)
+    Spec: test/small/author-reread.test.ts
+    In: the page, served by the author's server
+    Test: reads the book again once when the stamp moves, under the new stamp, the page kept but for its book
+    Status: closed (25 Dec, triage-1225): the loop is whole, each step with its spec. Every entry of the books but a
+      ratcheted few knows the file and line it is read from (test/small/book-sources); the line opens in the editor,
+      offered to an author alone (test/small/source-links); the author's server (`bun run author`) builds the books
+      again when a record changes and serves them under a new stamp (test/small/author-serve); and the open page,
+      asking for the stamp twice a second, reads the book again where it stands (test/small/author-reread). Its
+      remainders are rows already: the source marks in the book apart and the Spectrum's leaf, OR-10000; the data
+      folder's housecleaning and reorganisation, named here as the loop's ground, OR-8329 and OR-9211
+      · before: open (24 Dec)
     When: M22-beta, Instruments
 
   @OR-10000 @P3 @requirement
