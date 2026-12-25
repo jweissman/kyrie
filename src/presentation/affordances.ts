@@ -542,7 +542,10 @@ export class Affordances {
       // What the aim waits on, done by the company here (sitting up with the fevered child, a search where what it
       // waits on is hidden): its next step. A search is not the aim's for being made where the aim is: at Seolforfyrd
       // the debt's gold went to "Search", and "nothing is hidden here" (M21's playability list, PL-08).
-      ...c.command && r.advances?.has(c.command) && !r.done.has(c.command) ? ['advance' as const] : [],
+      // Nor a rest with a danger at hand, as the hurt's is not (a ranger at three of nine was led to lie down again by
+      // the mud elementals that had broken the first rest, and neither he nor his friend got up).
+      ...c.command && r.advances?.has(c.command) && !r.done.has(c.command) && !(kind === 'rest' && at.threat)
+        ? ['advance' as const] : [],
       ...this.ownWhy([c], r), ...this.answers(c, at) ? ['danger' as const] : [],
       ...r.schema.get(c.command ?? '') === 'lie_still' ? ['helpless' as const] : []];
     // A light lit in the dark says nothing more: the page says there is no light above it (M19-57).

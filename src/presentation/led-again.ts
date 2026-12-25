@@ -216,6 +216,7 @@ export class LedAgain {
       led?: Map<string, Set<Why>>; aim: string; ends?: Map<string, Stop> }) {
     this.onward(r, at.step && !at.led);
     const here = r.at.get(r.actor), { delta } = at;
+    if (this.stronger(delta, at.company)) { r.stops.forEach((stop, k) => { if (stop.held) { r.stops.delete(k); } }); }
     for (const [aim, stop] of here ? at.ends ?? [] : []) { this.stop(r, `${aim}|${here}`, stop); }
     VisitedPlaces.moves(delta, r.at);
     // A step, or time let pass (a wait, a rest): only what it brought the company is its story, not the world going
@@ -246,6 +247,13 @@ export class LedAgain {
     const was = r.done.get(here)?.get(as[0]);
     this.record(r, here, as, { aim: at.aim, step: at.step && as !== journey });
     if (journey && as !== journey) { r.stepped = { here, step: as[0], ...was ? { was } : {}, journey, aim: at.aim }; }
+  }
+  // Someone come along, or a level gained: what was beyond the company is to be reckoned again, and no stop for it
+  // stands (s7's warrior came to a stop in the barrow alone, "more hands first", got a friend at the stair for it, and
+  // was told there that nothing more of the barrow was open to him, and led up out of it into the woods).
+  private static stronger(delta: WorldDelta, company: Set<string>): boolean {
+    return delta.changes.some(c => c.sign === '+' && company.has(c.args[0]!)
+      && ['memberOf', 'travelsWith', 'creatureLevel'].includes(c.name));
   }
   private static stop(r: Read, at: string, stop: Stop): void {
     const was = r.stops.get(at), same = was?.said === stop.said;

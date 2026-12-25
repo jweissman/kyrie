@@ -99,7 +99,10 @@ describe('gold on through a site\'s rooms been to', () => {
   });
   // The barrow's forecourt had led on by the long passage toward the cross-chamber, beyond the company, and the passage
   // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
-  it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
+  // Nor for one whose fight its own row would ask of again (the last two presses of the walk): s4's warrior went from
+  // the haulage way, beside the shaft bottom, to the winze's foot for the ore bin, and back for the shaft bottom.
+  it.each([['beyond the company', 'bear. Numbers 3'], ['at a risk too', 'goblin. Numbers 2. Level 1']])(
+    'leads on toward no room %s where the one other way on is at a risk, and says so', async (_, pit) => {
     const band = (id: string, at: string, by: string, of: string) => `
   Person ${id} "the ${id}" at ${at} { Role "a band". Species ${of}. Temperament territorial. Lair ${at}. }
   Initially Assert drawable(${id}).
@@ -109,7 +112,7 @@ describe('gold on through a site\'s rooms been to', () => {
   Passage chute "the chute" is shaft between crack and pit.
   Place den "the den" is room within hold at 0, 1 underground.
   Passage gap "the gap" is path between hall and den.
-  ${band('bears', 'pit', 'crack', 'bear. Numbers 3')}
+  ${band('others', 'pit', 'crack', pit)}
   ${band('goblins', 'den', 'hall', 'goblin. Numbers 2. Level 1')}
   Company party`), { horizon: ['probing', 'inhabitants'], party: [{ name: 'Sib', raceId: 'human', classId: 'mage' },
       { name: 'Car', raceId: 'human', classId: 'warrior' }] });

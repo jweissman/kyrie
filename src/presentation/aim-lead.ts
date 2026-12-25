@@ -214,9 +214,13 @@ export class AimLeading {
     // up again for a room it could go to, over and over (owner10's commoner).
     const over = { able: true, barred: true, ...inside ? { area: site } : {} };
     for (let tries = 0; tries < 8; tries++) {
-      const way = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
+      const near = KnownWays.way(campaign, here, id => !been.has(id) && !shunned.has(id) && !shut.has(id)
         && !risky.has(id) && SiteOutsides.siteOf(byId, id) === site && !CompanySenses.heardOnly(campaign, id), over);
-      const room = way?.legs.at(-1)?.to;
+      const room = near?.legs.at(-1)?.to;
+      // Round a way shut, where there is one open: a level's known way, shut since something changed on it, had left
+      // the forecourt with nothing to go on by, the passage beside it open (s0, the repetition census).
+      const round = near?.legs.some(l => this.sealed(campaign, l)) ? KnownWays.way(campaign, here, id => id === room,
+        { ...over, barred: false }) : undefined, way = round ?? near;
       if (!way || !room) { break; }
       if (Guarded.dreaded(campaign, room) || way.legs.slice(0, -1).some(l => Guarded.dreaded(campaign, l.to))) {
         shunned.add(room);
@@ -398,7 +402,16 @@ export class AimLeading {
     // of one (AimMeans.lead), never the ring-room beyond, which nothing here goes on toward (OR-8980: the gold had said
     // nothing bore on the aim at the tower's foot, and wandered).
     const means = exit?.barred ? AimMeans.lead(campaign, def, Processes.of(campaign, def).about) : undefined;
-    return means ?? { aim: def.id, source: near.source, next: [near.p] };
+    return means ?? this.further(campaign, stand, def, near) ?? { aim: def.id, source: near.source, next: [near.p] };
+  }
+  // To be come to further in than any way it knows goes, with every way on from here been along: the rest of the site
+  // first, back through rooms been to (unfinished). For the bottom of the barrow the forecourt had led nothing, two
+  // rooms past the long passage unseen, and a company went in and out of it three times (s0, the repetition census).
+  private static further(campaign: CampaignView, stand: Stand, def: Objective, near: { source: string; p: string }):
+    AimLead | undefined {
+    const recall = CompanyRecall.of(campaign);
+    return near.source === 'beyond' && stand.ways.every(w => w.barred || recall.been(w.to))
+      && !this.way(campaign, stand.here, near.p).length ? this.unfinished(campaign, stand, def.id) : undefined;
   }
   // The site a place is in; or, under the ground with no site over it, the ground under the place it is within: the
   // rooms under a town are one site to what an aim waits on there (the first quarter hour's census, 19 November: the

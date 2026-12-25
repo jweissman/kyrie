@@ -208,7 +208,7 @@ export class Glance {
     const touches = new Map(rows.map(r => [r.choice.id,
       new Set((r.action.success ?? []).flatMap(c => c.call?.args ?? []))]));
     // With an aim followed and the dark ahead, nothing to see by: whoever sells a light is the aim's way.
-    const light = CompanyLight.of(campaign, screen, to => WayPast.first(campaign, here, to));
+    const light = CompanyLight.of(campaign, screen, to => WayPast.light(campaign, here, to));
     const seller = screen.aims?.some(a => a.followed) ? light.sellers : null;
     const named = AimRoute.routed(campaign, screen, this.inside(campaign, screen, this.whereabouts(campaign, screen,
       new Set([...this.named(campaign), ...seller ?? [], ...this.saidHere(campaign, screen)]),

@@ -183,3 +183,45 @@ describe('a company badly hurt, with no aim followed', () => {
     expect(led(t)[0]).toBe('Talk to Branwen');
   }, 30000);
 });
+
+// The aim's way held by what is beyond the company, the ways into what is not yet seen are still led, as for whoever
+// has no aim: s0's warrior, at six of fourteen at the foot of the stair, was led on into the hall of the bones, and all
+// three fell.
+describe('a company badly hurt, its aim held off', () => {
+  const held = workings.replace('  Company party', `
+  Place hall "the troll's hall" is room within dig at 1, 3 underground 1 down.
+  Place vault "the vault" is room within dig at 2, 3 underground 1 down.
+  Place stope "the stope" is room within dig at 0, 4 underground 1 down.
+  Passage arch "the arch" is path between mouth and hall.
+  Passage grille "the grille" is path between hall and vault.
+  Passage drift "the drift" is path between mouth and stope.
+  Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. Temperament territorial. Lair hall. }
+  Objective come when not been(party, vault) toward vault "Come to {vault}.".
+  Company party`).replace('of 1 at yard', 'of 2 at yard');
+  it('is led back toward the bed, not on into what it has not seen', async () => {
+    const t = (await Tiny.start(held, { horizon: ['services', 'needs', 'inhabitants', 'probing'],
+      party: ['Tam', 'Hob'].map(name => ({ name, raceId: 'human' as const, classId: 'warrior' as const })) })).follow('come');
+    for (const to of ['steps,t__stair', 'adit,t__mouth', 'arch,t__hall', 'arch,t__mouth']) { await t.perform(`go(t__${to})`); }
+    const led = () => t.glance.acts.map(a => a.label);
+    expect(t.glance.need?.join()).toContain('the troll is beyond it, and beyond the company as it is');
+    expect(led()).toEqual(['To the stope']);
+    Hurt.to(t, most => Math.floor(most / 2) - 1);
+    expect(led()).toEqual(['Out to the stair under the stones', 'To the stope']);
+  }, 30000);
+});
+
+// Come home hurt to one's own bed, it is the step there: the same warrior was led out of his loft again, twice over, by
+// the way he had come up.
+describe('the hurt in their own room', () => {
+  const way = { choice: 'exit:inn', label: 'To the inn', why: 'advance', marks: [], continues: true };
+  const cands = [{ choice: 'exit:inn', kind: 'way', whys: ['advance'], exit: 'inn' },
+    { choice: 'company/0:Sleep in your own room', command: 'sleep_own_room(party,loft,loft)', kind: 'other',
+      does: 'sleep_own_room', whys: ['night', 'home'], label: 'Sleep in your own room', marks: [] }];
+  const led = (hp: number) => AimHurt.rested('party', { party: [{ ref: 'party', hp, maxHp: 14, name: 'Tam' }], path: [],
+    exits: [{ id: 'inn', visited: true }] } as never, { acts: [way], cands, world: { braces: false } } as never,
+  () => undefined)?.acts[0]?.choice;
+  it('are led to sleep there before they are led out by the way they came', () => {
+    expect(led(6)).toBe('company/0:Sleep in your own room');
+    expect(led(14)).toBeUndefined();
+  });
+});

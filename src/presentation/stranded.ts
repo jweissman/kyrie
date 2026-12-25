@@ -4,6 +4,8 @@ import type { Why } from './glance-types';
 import type { Screen } from './screen-types';
 import { KnownWays } from './known-ways';
 import { Guarded } from './guarded';
+import { Marks } from './marks';
+import { Provocation } from '../process';
 
 // A one-way way (a drop, a chute) is never led into ground the company could not leave with what it has now, unless
 // the aim or a need asks for that very place (OR-8094: owner10's commoner, no aim followed, was led down the mine's ore
@@ -16,21 +18,34 @@ import { Guarded } from './guarded';
 // page said was there, and neither got up.
 // Nor is a company led past whoever holds the way down (barsFrom: a level's gate, OR-11176) back to where it has been,
 // while they could fell it: it came up past them for a bed, and a thief of s0 was led down by them again and up again.
+// Nor over a snare that would fell any of the company who went first (ExitRow.harm, against each one's hit points): a
+// ranger and a monk of s1, each alone, were led over the listening-room's in their first quarter hour, and died of it.
+// Nor to draw another band out with one at hand: at the back-stone, the burned men a few minutes from coming on, a
+// company was led to call up the dead at the stair's foot too, and met both at once (s0, the repetition census).
 export class Stranded {
   // The reasons that are the aim's own or a need's: these lead a drop all the same.
   private static readonly asked = new Set<Why>(['advance', 'bound', 'kin', 'about', 'named', 'toward', 'held', 'help',
     'night', 'retreat']);
   static hold(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate[] {
-    const held = this.held(campaign, screen, cands);
+    const calling = this.calling(screen), held = this.held(campaign, screen, cands)
+      .map((c): Candidate => calling.has(c.does) ? { ...c, held: true, passed: true } : c);
+    const most = Math.max(...screen.party.map(m => m.hp));
+    const fells = new Set(screen.exits.flatMap(e => (e.harm ?? 0) >= most ? [e.id] : []));
     const drops = new Map(screen.exits.filter(e => e.oneWay).map(e => [e.id, e]));
-    if (!drops.size) { return held; }
+    if (!drops.size && !fells.size) { return held; }
     return held.map(c => {
+      const deadly = !!c.risk && !!c.exit && fells.has(c.exit);
+      if (deadly && !c.whys.some(w => this.asked.has(w))) { return { ...c, held: true }; }
       const drop = c.exit ? drops.get(c.exit) : undefined;
       if (!drop || c.held) { return c; }
       const asked = c.whys.some(w => this.asked.has(w) && !(drop.lurks && w === 'held'));
       return !asked && (drop.lurks || !this.leaves(campaign, drop.destination.id, screen.place.id))
         ? { ...c, held: true } : c;
     });
+  }
+  // The acts that would draw another band out onto a company with one at hand already.
+  static calling(screen: Pick<Screen, 'people'>): ReadonlySet<string | undefined> {
+    return screen.people?.some(Marks.threat) ? Provocation.draws : new Set();
   }
   private static held(campaign: CampaignView, screen: Screen, cands: Candidate[]): Candidate[] {
     const here = screen.place.id, keeper = campaign.world.relatedTo('barsFrom', here).map(r => r.args[0]);
