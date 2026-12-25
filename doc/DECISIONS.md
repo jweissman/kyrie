@@ -2399,6 +2399,14 @@ that a traveller can hear the warning and go safely home.
 
 Source: asks/2026-12-25-mint-integration.md. Adds to: DR-442, DR-443. Capability: II-world/deep-sites.feature.
 
+### DR-445 · The Mint hunts the curious · 2026-12-25 · active
+
+Give the company clear warning to keep out. Let the enemy take up an ambush while a marvel, trick,
+puzzle or trap occupies the company. Unusual monsters belong here. The builder puts Explore in the
+undercroft, a draw from all beasts in the menagerie and a hunting pack behind each of four marvels.
+
+Source: asks/2026-12-25-mint-hunts.md. Adds to: DR-444, DR-381. Capability: II-world/deep-sites.feature.
+
 ### DR-449 · An item cycle meets its test in play · 2026-12-25 · active
 
 The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.

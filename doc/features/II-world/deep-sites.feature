@@ -95,3 +95,33 @@ Feature: Deep places with dwellers, change, renewal and repeated expeditions
       See doc/design/great-works/enduring-works.md and asks/2026-12-25-mint-integration.md.
     Status: open (25 Dec)
     When: M22-gamma, World
+
+  Scenario: A marvel buys a hunting pack time to reinforce the next room
+    Spec: test/small/mint-hunts.test.ts
+    In: the Mint hunting pits
+    Test: puts the hunters beside the guard on the second turn and marks the ambush
+    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+
+  Scenario: A broken guard changes the hunters’ tactics
+    Spec: test/small/mint-hunts.test.ts
+    In: the Mint hunting pits
+    Test: cuts off the retreat instead after the guard has broken
+    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+
+  Scenario: The undercroft can be explored one pit at a time
+    Spec: test/small/mint-hunts.test.ts
+    In: the Mint hunting pits
+    Test: spends an hour per stair and keeps each find and its way back
+    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+
+  Scenario: The menagerie can keep any beast
+    Spec: test/small/mint-hunts.test.ts
+    In: the Mint hunting pits
+    Test: deals three different pens by seed from the whole bestiary of beasts
+    Sources: DR-424, asks/2026-12-25-mint-hunts.md
+
+  Scenario: Greed opens every occupied pen
+    Spec: test/small/mint-hunts.test.ts
+    In: the Mint hunting pits
+    Test: unleashes every occupied pen in one fight when the gold comes down
+    Sources: DR-424, asks/2026-12-25-mint-hunts.md

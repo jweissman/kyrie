@@ -234,7 +234,7 @@ export class RegionUndertown {
       : this.vaulted(s, { w, site: site.name }),
       // The measures every deep site declares are the country's already when it has one of its own.
       ...deep,
-      ...wooded ? MintSite.lines(s, MintSite.neighbour(region)) : [],
+      ...wooded ? MintSite.lines(s, MintSite.neighbour(region), RegionKey.town(region, s)) : [],
       // What the shrine-keeper can say of each depth below the first, once the company has been above it.
       ...wooded ? WoodsCounsel.lines({ t, w, priest: `${t}_priest` }, plan, x => DeepSites.defenses(x))
         : [],

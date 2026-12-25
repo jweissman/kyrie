@@ -25,6 +25,41 @@ spikes can vent a frosted coffer after solving the room. The ring helps with the
 There are nine such coffers. The other thirty-two prizes are safe to pick up after the room yields.
 The room itself can still hurt you.
 
+## Hunting by the glass
+
+Each of these rooms has a marvel that takes an hour to pay out. Each also has a hunting tunnel.
+
+| Room | Lure | Hunters | First position |
+| --- | --- | --- | --- |
+| 6 | Watch your own funeral | Aberrations | The ghouls in the thieves’ cut |
+| 9 | Wait for the pearl diver | Elementals | The breathing stair |
+| 19 | Catch the glass boy’s bubble | Constructs | The unsung saint |
+| 27 | Wait for your name on a ring | Dragons | The procession |
+
+At the second ten-minute turn in the room, its hunters take up a position beside the guard. A wrong
+answer springs the room trap and calls them early. If the guard has fallen, fled or moved, the hunters
+take the way the party came in instead, where there is one. If the company goes out another way the pack
+stays in position. On the fifth turn the hunters come through the door. A sharp eye still helps against
+ambush. Spike the shutter before the second turn to take the prize at leisure. The pack remains in its pit.
+
+### Under the sorting loft
+
+Bring light. The sundial floor has four stairs, each found by an hour of **Explore** with daylight left.
+The country fixes their order. Each leads to a different keeper’s puzzle on a balcony, a pit below it and
+a tunnel into the old rooms. Solve the puzzle to pin the shutter upstairs. Get it wrong and take the
+keeper’s trap and the pack together. If the hunters are already out, go down through the empty pit.
+The stairs stay found. Four searches can bring Orra nearly to her first march.
+
+Off the sundial floor, the menagerie holds three different beast kinds drawn from the entire catalog.
+Even livestock fight under the collars. The pens can be entered separately, each with its own prize.
+The gold lion’s weight keeps the gates shut. Pin the three chains with the keeper’s spikes before cutting
+it down, or fight every surviving pack at once.
+
+[The table](../../../data/generation/deep/mint-hunts.json) pairs each marvel with its pit and route.
+[The draws](../../../src/world/deep/mint-hunts.ts) use the region and town key. Creature type and structural
+variation come from the country’s encounter tables. The keepers stock level eleven captives even for a lone
+traveller. The numbers in a pack depend on its measured strength.
+
 ## The war
 
 Crossing the threshold starts all three clocks. The brass hands in the court give the departure times.
