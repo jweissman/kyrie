@@ -299,8 +299,7 @@ describe('the contested opening, the oubliette under the mill', () => {
   // fought and its find taken up, and home. Wenna's line names both from the world's record of the trip, kept and
   // counted; the find goes on the shelf, and the loft points at the level below.
   it('comes home with Wenna to the loft, by what the trip met, and looks to the level below', async () => {
-    const j = await begin('s0'), P = (x: string) => `region__s1_${x}`;
-    const told = () => j.taken.at(-1)?.told ?? '';
+    const j = await begin('s0'), P = (x: string) => `region__s1_${x}`, told = () => j.taken.at(-1)?.told ?? '';
     const n = (x: string) => j.campaign.world.number(ModuleWriter.call(P(x), 'party'));
     await armed(j);
     await j.play(...roundFromBelow);
@@ -311,7 +310,10 @@ describe('the contested opening, the oubliette under the mill', () => {
     expect(j.holds('ownsHome', 'party', P('house'))).toBe(true);
     await j.play('?Take your leave', ...['ud', 'ud_barrow_mouth', 'ud_barrow_passage'].map(x => `>${P(x)}`), '?Light',
       '?Look closely at the glowing rune', '?pole', `>${P('ud_barrow_chamber')}`,
-      `>${P('ud_barrow_back_stone')}`, 'Attack', 'Take', `>${P('room')}`);
+      `>${P('ud_barrow_back_stone')}`);
+    // At a wound's edge: on the SRD's blows (OR-11018) this seed's put down whoever held the torch, the find unseen.
+    Wounded.at(j.campaign, P('ud_barrow_back_stone_dwellers'));
+    await j.play('Attack', 'Take', `>${P('room')}`);
     // Dead, or broken when the first of them fell, as a wary band of beasts is (Morale.wary, 28 December).
     expect(['dead', 'routed'].some(x => j.holds(x, P('ud_barrow_back_stone_dwellers')))).toBe(true);
     expect(j.holds('travelsWith', 'oubliette__wenna', 'party')).toBe(true);
