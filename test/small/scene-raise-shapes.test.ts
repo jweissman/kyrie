@@ -113,6 +113,20 @@ describe('the raise writes what its lowering reads', () => {
     expect(scene).toContain('WARNS:\n*It stamps.*\nPLEADS:\n*It backs away.*');
     expect(lowered(scene)).toContain('Warns "It stamps.".');
   });
+  // The lowering had been said to swap a person's Comes and Pleads, noise in a raised adventure's diff (OR-8057).
+  it('a person\'s sections raised and lowered in the order they were written, whichever it is', () => {
+    const words = { Warns: 'It shows its teeth.', Comes: 'It comes at you.', Pleads: 'It lies down.' };
+    type Section = keyof typeof words;
+    const orders: Section[][] = [['Warns', 'Comes', 'Pleads'], ['Warns', 'Pleads', 'Comes'],
+      ['Comes', 'Pleads', 'Warns'], ['Pleads', 'Comes', 'Warns']];
+    for (const order of orders) {
+      const scene = raised(`  Person dog "a yard dog" at yard {\n    Role "a mastiff". `
+        + `${order.map(o => `${o} "${words[o]}".`).join(' ')} }`);
+      expect(scene.split('\n').filter(l => /^[A-Z]+:$/.test(l))).toEqual(order.map(o => `${o.toUpperCase()}:`));
+      const kyr = lowered(scene).split('\n').map(l => l.trim());
+      expect(kyr.filter(l => /^(Warns|Comes|Pleads) /.test(l))).toEqual(order.map(o => `${o} "${words[o]}".`));
+    }
+  });
   it('a rule whose words hold a brace keeps its condition whole, and its teaching kept Kyr', () => {
     expect(RaisedPages.raise(K.split('Module m "M" {\n  Rule drift when inStacks(party)\n'
       + '    says "You look at {?i}." teaches laws {\n    Assert mutated(?i). }\n}').declarations[0]!, names)).toBeUndefined();
