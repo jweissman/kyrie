@@ -248,3 +248,9 @@ Feature: Creatures with lore
     In: a beast that holds its ground in the open
     Test: the three-horn, the plate-back and the lantern-neck hold the meadows, each alone
     Sources: OR-11105
+
+  Scenario: the shore-brooder holds the sea's shore alone, and the sail-wings by the pair
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: the shore-brooder holds the sea's shore alone, and the sail-wings by the pair
+    Sources: OR-11105

@@ -2701,9 +2701,13 @@
         "base": 0,
         "perLevel": 15
       },
+      "habitats": [
+        "sea"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A colonial flier of the Nesting Cliffs; at dawn the whole colony launches off the updraughts together. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/sail_wing)."
+        "notes": "A colonial flier of the Nesting Cliffs; at dawn the whole colony launches off the updraughts together. Holds its ground on the sea's shore in any country, away from the roads, by its record (RegionAnimals, RegionEcology.holding); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "ridge_goat": {
@@ -3010,9 +3014,13 @@
         "base": 0,
         "perLevel": 15
       },
+      "habitats": [
+        "sea"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "It holds the strand under the cliffs by sitting on it; it does not give chase, and a visitor who goes round loses nothing. No habitats are written, so no generated country draws it into a den: it lives on the Isle of Sarn alone (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait unset; data/paintings/animals.json would take animals/shore_brooder)."
+        "notes": "It holds the strand under the cliffs by sitting on it; it does not give chase, and a visitor who goes round loses nothing. Holds its ground on the sea's shore in any country, away from the roads, by its record (RegionAnimals, RegionEcology.holding); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "kangaroo_rat": {

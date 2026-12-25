@@ -108,4 +108,7 @@ describe('a beast that holds its ground in the open', () => {
   it('the three-horn, the plate-back and the lantern-neck hold the meadows, each alone', () => {
     placed(['three_horn', 'plate_back', 'lantern_neck'], 'meadow', ['k0', 'k2', 'k4', 'k6', 'k7']);
   });
+  it('the shore-brooder holds the sea\'s shore alone, and the sail-wings by the pair', () => {
+    placed(['shore_brooder', 'sail_wing'], 'sea', ['k8', 'k16', 'k28']);
+  });
 });
