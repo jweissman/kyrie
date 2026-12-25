@@ -32,7 +32,7 @@ ways: [{ id: 'out', from: 'hythe', to: 'fen', kind: 'path', minutes: 10 },
   { id: 'on', from: 'fen', to: 'barrow', kind: 'path', minutes: 40 }] };
 const near = (h: HexDrawn = hex) => BoardField.near(region, h, 'you.webp');
 const screen = { party: [], people: [], purse: { rations: 1, coin: 1 }, expedition: {}, running: true, elapsed: 0,
-  surfaces: [], region, hex, aims: [], notes: [] };
+  surfaces: [], region, hex, deadlines: [], aims: [], notes: [] };
 const aside = (more: object = {}) => PartyAside.of({ screen: { ...screen, ...more }, leaf: {} } as unknown as Asided);
 const app = { state: { frame: { screen }, options: {} }, menu: { choices: [] },
   props: { query: new URLSearchParams() } } as unknown as ReaderApp;
