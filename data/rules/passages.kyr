@@ -87,6 +87,9 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // company at the other end of a way barred from one end only (`Thing toll … on ladder from foot`: down is free, and
   // only the way up pays; Behind the Wainscot's F5).
   Relation keyholder(group, entity). Relation barsFrom(entity, place).
+  // And so with whoever holds a way from one end (a level's gate, against going down: OR-11176): a company come up from
+  // below had found the wolf at the shaft's head across the way home, and met its band at the stair's foot.
+  Query behind(a: group, g: group) means barsFrom(g, ?e) and not at(a, ?e).
   Query opens(a: group, o: entity) means keyholder(a, o) or (serves(a, ?m) and keyholder(?m, o))
     or (barsFrom(o, ?e) and not at(a, ?e)).
   Query barredFor(w: passage, a: group) means on(?o, w) and state(?o, ?s) and blocksWhen(?o, ?s) and not opens(a, ?o).
@@ -94,7 +97,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     and at(?g, ?p) and connects(w, ?p, ?q).
   Query obstructed(w: passage) means barred(w) or watched(w).
   Query watchedAgainst(w: passage, a: group) means guards(?g, w) and able(?g) and state(?g, ?t) and blocksWhen(?g, ?t)
-    and at(?g, ?p) and connects(w, ?p, ?q) and not allied(?g, a) and not tolerates(?g, a).
+    and at(?g, ?p) and connects(w, ?p, ?q) and not allied(?g, a) and not tolerates(?g, a) and not behind(a, ?g).
   Query hazardous(w: passage) means on(?h, w) and state(?h, ?s) and harmsWhen(?h, ?s).
   // A place below made sure by the company, a staging point to go down to from above in one act (Descents): a rope left
   // hanging in a shaft, a winding-gear set working (the cold-play review's Wave 2,
@@ -117,7 +120,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     and not onHiddenWay(x, a) and not unseen(x, a).
   Query reaches(a: group, t: entity) means noticed(t, a) and ((at(a, ?p) and at(t, ?p))
     or (at(a, ?q) and on(t, ?w) and connects(?w, ?q, ?r))
-    or (at(a, ?q) and guards(t, ?w) and connects(?w, ?q, ?r) and at(t, ?r))
+    or (at(a, ?q) and guards(t, ?w) and connects(?w, ?q, ?r) and at(t, ?r) and not barsFrom(t, ?r))
     or (at(a, ?h) and inside(t, ?c) and at(?c, ?h) and not shut(?c)) or carries(a, t)).
   Query passable(w: passage, a: group) means visibleTo(w, a) and not barredFor(w, a) and not watchedAgainst(w, a)
     and not hazardous(w) and not unopened(w)
@@ -135,7 +138,7 @@ Module world_passages "Passages, obstacles and the condition of things" {
     Description "One who moves quietly takes the company past. The watcher stays, and will be there on the way back.".
     Requires able(actor) and at(actor, origin) and connects(way, origin, destination) and guards(gatekeeper, way)
       and able(gatekeeper) and state(gatekeeper, ?t) and blocksWhen(gatekeeper, ?t) and not tolerates(gatekeeper, actor)
-      and (at(gatekeeper, origin) or at(gatekeeper, destination))
+      and (at(gatekeeper, origin) or at(gatekeeper, destination)) and not behind(actor, gatekeeper)
       and capable(actor, stealth)
       and visibleTo(way, actor) and not barred(way) and not hazardous(way) and equippedFor(actor, way) and mobile(actor)
       and equippedInto(actor, way, destination).

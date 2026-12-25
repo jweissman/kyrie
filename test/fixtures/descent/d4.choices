@@ -5,6 +5,10 @@
 ^Ask Adrian about the cave that sings
 ^Ask Gareth whether
 ^Ask Gareth to join
+^Buy one ration from Adrian
+^Buy one ration from Adrian
+^Buy one ration from Adrian
+^Buy one ration from Adrian
 ^Buy a torch(?! for)
 ^Buy a torch for Gareth
 ^Take the door of the Silk Ship to the bailey
@@ -15,15 +19,14 @@
 ^Take the passage to the hall of doors
 ^Gather up the coins
 ^Unstrap the notebook and read it
-^Collect a rose-quartz note(?! for)
+^Collect a cantor.s token(?! for)
+^Take silvered bracers out of a rotted pack(?! for)
+^Equip silvered bracers(?! on)
 ^Collect a coil of rope for Gareth
 ^Collect a torch for Gareth
-^Take gloves of dexterity out of a rotted pack(?! for)
-^Equip gloves of dexterity(?! on)
 ^Take the smooth passage to the echoing gallery
 ^Gather up the coins
 ^Take the curving way to the head of the stair
-^Gather up the coins
 ^Take the curving way to the echoing gallery
 ^Take the smooth passage to the hall of doors
 ^Take the passage to the mouth of the hall
@@ -33,7 +36,7 @@
 ^Take Liora's door
 ^Ask Liora what the matter is
 ^Ask Liora what is in the singing halls
-^Sell a rose-quartz note to Liora
+^Sell a cantor's token
 ^Buy a crowbar for Gareth
 ^Buy a ten-foot pole(?! for)
 ^Buy a lantern for Gareth
@@ -44,7 +47,6 @@
 ^Take the ford of the Quickstream|^Take the road to .*Mossrun|^Take .* to the green
 ^Ask Akarn whether
 ^Ask Akarn to join
-^Ask Zharash what the One is|^Ask Zharash
 ^Take the path into Elmgrove to the edge of Elmgrove by Mossrun
 ^Take a carters' track, soft with leaf to the edge of Elmgrove by Streamwatch
 ^Take the track to Speech Hollow
@@ -52,42 +54,63 @@
 ^Take the way in to the mouth of the hall
 ^Take the passage to the hall of doors
 ^Rest and recover at the hall of doors
+^Break the rune.s lines with the right words
+^Take .* to the listening-room
+^Take .* to the hall of doors
 ^Take the smooth passage to the echoing gallery
 ^Take the curving way to the head of the stair
+^Attack the door-dragons
+^Gather up the coins
 ^Lift the settled door off its stone
 ^Take the stair behind the pivot-door
-^Take the smooth passage to the choir
+^Take .* to the choir$
 ^Gather up the coins
-^Unstrap the notebook and read it
-^Gather up what lies here(?!, for)
-^Look closely at the (?:arcane glyph|shimmering glyph)
+^Unstrap the notebook
+^Take a ring of minor strength out of a rotted pack for Akarn
+^Equip a ring of minor strength on Akarn
+^Take a scroll of domination out of a rotted pack(?! for)
+^Break through the rough wall
+^Gather up what lies here
 ^Unsay the glyph
 ^Take .* to the cantors' rooms
-^Take the crack in the unsung stone to the hall of echoes
+^Take .* to the choir
+^Take .* to the tuning-room
+^Attack the
 ^Gather up the coins
-^Take .* to the chorus
-^Press the letter “O”
-^Take a golden idol out of the stone casket for Akarn
-^Take the smooth passage to the long hall
-^Knock it over with the pole
-^Bind your wounds
-^Take the smooth passage to the chorus
+^Take .* to the choir
+^Rest and recover
+^Take .* to the cantors. rooms
+^Take the crack in the unsung stone
+^Gather up the coins
+^See to the company's hurts
+^Collect a choir-master's seal(?! for)
+^Take the passage to the chorus
+^Attack the dread unsung stone
+^Collect a choir-master's seal(?! for)
 ^Take the passage to the hall of echoes
-^Take the crack in the unsung stone to the cantors' rooms
-^Rest and recover at the cantors' rooms
-^Take the crack in the unsung stone to the hall of echoes
-^Take .* to the chorus
+^Take the crack in the unsung stone
+^Rest and recover at the cantors
+^Raise Constitution
+^Have Akarn raise Strength
+^Fill a lantern
+^Take the crack in the unsung stone
+^Take the passage to the chorus
 ^Take the smooth passage to the long hall
+^Attack the forgotten snakes
+^Gather up the coins
+^Knock it over with the pole
 ^Take the passage to the unfinished hall
 ^Collect a dirge bell for Gareth
+^Take .* to the long hall
 ^Equip a dirge bell on Gareth
-^Take the passage to the long hall
 ^Take the passage to the last hall
-^Collect the tuning-stone of the Stone-Singers for Akarn
+^Collect the tuning-stone of the Stone-Singers(?! for)
+^Collect a choir-master's seal(?! for)
+^Collect a huge brilliant-cut tiger eye(?! for)
 ^Take the passage to the long hall
 ^Take the smooth passage to the chorus
 ^Take the passage to the hall of echoes
-^Take the crack in the unsung stone to the cantors' rooms
+^Take the crack in the unsung stone
 ^Take the curving way to the choir
 ^Take the smooth passage to the foot of the stair
 ^Take the stair behind the pivot-door
@@ -95,4 +118,3 @@
 ^Take the smooth passage to the hall of doors
 ^Take the passage to the mouth of the hall
 ^Take the way in to Speech Hollow
-^Wait until first light

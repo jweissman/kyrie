@@ -189,6 +189,8 @@
     Warns "{they} watch{es} you, and will not wait long.".
     Comes "{they} come{s} at you.".
   }
+  // Against whoever would go down: a company come up from below is let into the room, as into any band's.
+  Initially Assert barsFrom({id}, {room}).
 --- beside
   // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
   Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }

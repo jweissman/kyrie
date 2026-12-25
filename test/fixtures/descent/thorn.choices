@@ -23,19 +23,13 @@
 ^Take the way in to the doorway
 ^Take the conduit to the gate-hall
 ^Gather up the coins
-^Collect a silver ladle(?! for)
-^Take the conduit to the master sluice
-^Collect a bronze sluice-key(?! for)
-^Collect a small heart-cut tiger eye(?! for)
+^Collect everything here|^Take the conduit to the master sluice
+^Swing the master sluice-gate across
 ^Take the conduit to the gate-hall
 ^Take the passage to the reading-room
 ^Read the brothers' tablet
-^Collect a brothers' ewer for Arlen
-^Take the passage to the head of the stair
-^Gather up the coins
-^Attack the rats
-^Bind Arlen's wounds
-^Take the passage to the reading-room
+^Collect a brothers' ewer(?! for)
+^Collect a hand mirror(?! for)
 ^Take the passage to the gate-hall
 ^Take the conduit to the doorway
 ^Take the way in to Whitelake
@@ -43,10 +37,8 @@
 ^Take a holloway between banks of root to the edge
 ^Take the path into Ashgrove to the landing
 ^Take Hallon's door
-^Sell a silver ladle to Hallon
-^Take a brothers' ewer from Arlen(?! for)
 ^Sell a brothers' ewer to Hallon
-^Sell a small heart-cut tiger eye
+^Sell a hand mirror
 ^Take Hallon's door
 ^Take the door of the Laughing Flame to the taproom
 ^Take a bed and supper from Cyril
@@ -65,6 +57,8 @@
 ^Ask Yoriel whether
 ^Ask Yoriel to join
 ^Take a place in the hayloft from Adrian
+^Buy a prepared yarrow poultice(?! for)
+^Buy a prepared yarrow poultice(?! for)
 ^Take the road to the road between Swampland and Brooktown
 ^Take the road to the old stones at Swampland
 ^Take the road to the road between Riverview and Swampland
@@ -74,11 +68,13 @@
 ^Fill a lantern from a flask of lamp oil and light it
 ^Take the way in to the doorway
 ^Take the conduit to the gate-hall
+^Attack the eels
 ^Take the passage to the reading-room
+^Attack the bats
 ^Take the passage to the head of the stair
+^Gather up the coins
+^Bind Arlen's wounds
 ^Work the seized gate-wheel free
-^Take the stair behind the bronze gate
-^Take the stair behind the bronze gate to the head
 ^Take the passage to the reading-room
 ^Take the passage to the gate-hall
 ^Take the conduit to the doorway
@@ -96,43 +92,50 @@
 ^Take the conduit to the gate-hall
 ^Take the passage to the reading-room
 ^Take the passage to the head of the stair
+^See to the company's hurts
 ^Take the stair behind the bronze gate
+^Collect a bronze sluice-key(?! for)
+^Collect a small pear-cut carnelian(?! for)
+^Use a prepared yarrow poultice on Yoriel
 ^Take the conduit to the colonnade
-^Attack the fish-folk
-^Rest and recover at the colonnade
 ^Gather up the coins
-^Unstrap the notebook and read it
-^Take a minor potion of healing out of a rotted pack(?! for)
+^Rest and recover at the colonnade
+^Take a ring of strength out of a rotted pack(?! for)
+^Take a scroll of fireball out of a rotted pack(?! for)
+^Equip a ring of strength(?! on)
+^Collect a bronze sluice-key(?! for)
+^Unstrap the notebook
+^Take the walkway to the pipe gallery
+^Attack the otters
+^Collect a golden idol(?! for)
+^Gather up the coins
+^Take the walkway to the end of the gallery
+^Attack the pipe-spider
+^Gather up the coins
+^Tear the bronze plate from the gate
+^Take the walkway to the pipe gallery
+^Take the walkway to the colonnade
+^Rest and recover at the colonnade
+^Take the walkway to the pipe gallery
+^Take the walkway to the end
+^Take the gate of the deep cistern to the landing
+^Fill a lantern from a flask of lamp oil and light it
+^Take the gate of the deep cistern to the end
+^Take the walkway to the pipe gallery
+^Take the walkway to the colonnade
 ^Take the conduit to the great wheel
 ^Drive the bronze pin home
 ^Gather up the coins
-^Collect a hand mirror(?! for)
-^Take the conduit to the colonnade
-^Take the conduit to the foot of the stair
-^Take the stair behind the bronze gate to the head
-^Take the passage to the reading-room
-^Take the passage to the gate-hall
-^Take the conduit to the master sluice
-^Swing the master sluice-gate
-^Take the conduit to the gate-hall
-^Take the passage to the reading-room
-^Take the passage to the head of the stair
-^Take the stair behind the bronze gate
 ^Take the conduit to the colonnade
 ^Rest and recover at the colonnade
 ^Take the walkway to the pipe gallery
-^Bind Arlen's wounds
-^Take the walkway to the colonnade
-^Rest and recover at the colonnade
-^Use a minor potion of healing on Arlen
-^Take the walkway to the pipe gallery
-^Take the magical rune|^Take the passage to the end of the gallery|^Take the walkway to the end
-^Tear the bronze plate from the gate
+^Take the walkway to the end
 ^Take the gate of the deep cistern to the landing
-^Take the walkway to the drowned hall
+^Take .* to the drowned hall
+^Raise Strength
 ^Gather up the coins
 ^Look closely at the uneven flag
 ^Lean on the plate with the pole
-^Take the walkway to the archive|^Take the passage to the archive|^Take .* to the archive
-^Collect the Wardens' oath-tablet for Yoriel
-^Equip the Wardens' oath-tablet on Yoriel
+^Take the conduit to the archive
+^Collect the Wardens' oath-tablet(?! for)
+^Equip the Wardens' oath-tablet(?! on)
