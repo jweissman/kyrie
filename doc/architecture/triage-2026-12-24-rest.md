@@ -1,6 +1,6 @@
-# The triage's other rows (25 December 2026)
+# The triage's other rows (24 December 2026)
 
-The second part of [triage-2026-12-25.md](triage-2026-12-25.md), which says how these were read and what a verdict is
+The second part of [triage-2026-12-24.md](triage-2026-12-24.md), which says how these were read and what a verdict is
 worth: the splits with a larger remainder, the rows not settled from the tree, and the open rows of medium size or more.
 
 ## Splits with a larger remainder (96)

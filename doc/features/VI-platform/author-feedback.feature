@@ -71,7 +71,7 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Spec: test/small/author-reread.test.ts
     In: the page, served by the author's server
     Test: reads the book again once when the stamp moves, under the new stamp, the page kept but for its book
-    Status: closed (25 Dec, triage-1225): the loop is whole, each step with its spec. Every entry of the books but a
+    Status: closed (24 Dec, triage-1224): the loop is whole, each step with its spec. Every entry of the books but a
       ratcheted few knows the file and line it is read from (test/small/book-sources); the line opens in the editor,
       offered to an author alone (test/small/source-links); the author's server (`bun run author`) builds the books
       again when a record changes and serves them under a new stamp (test/small/author-serve); and the open page,

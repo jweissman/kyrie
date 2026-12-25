@@ -38,7 +38,7 @@ Feature: Cost kept to what is needed as a world grows, ages and fills
     Spec: packages/kyr-lang/test/caches.test.ts
     In: caches under one budget
     Test: drops the least lately used entry of any cache when the budget is passed
-    Status: closed (25 Dec, triage-1225): the registry is on main (kyr-lang's Caches and Cache: layer, scope, weight,
+    Status: closed (24 Dec, triage-1224): the registry is on main (kyr-lang's Caches and Cache: layer, scope, weight,
       one budget the host sets, 24 MB for the player and 6 MB for a spec worker), its hits, misses and bytes counted
       per cache and one scope let go alone (packages/kyr-lang/test/caches.test.ts); ParseCache's and ModuleBundle's
       parses, rules joined and situations drawn moved onto it (none saves no time: deleted none); the memos outside it

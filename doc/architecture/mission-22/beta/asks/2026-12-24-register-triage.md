@@ -1,4 +1,4 @@
-# The owner, 25 December 2026: the registers read, and their small rows closed
+# The owner, 24 December 2026: the registers read, and their small rows closed
 
 Said to a cloud builder over one session, after its mend of the documents' dates had landed. Kept as given, in order.
 
@@ -27,7 +27,7 @@ Asked whether the pull request should be watched:
 
 > Please review everything meticulously and rebase onto main
 
-What came of it: [the triage](../../../triage-2026-12-25.md) and [the rest of its
-rows](../../../triage-2026-12-25-rest.md), 44 rows and three scenarios closed, each on a spec run by the builder, six
+What came of it: [the triage](../../../triage-2026-12-24.md) and [the rest of its
+rows](../../../triage-2026-12-24-rest.md), 44 rows and three scenarios closed, each on a spec run by the builder, six
 of them by a small mend, and one defect filed (OR-11240). No decision is numbered for it here: the builder left the
-next number to the lead, who lands it.
+next number to the lead, who lands it. (Read again as it was landed, AP-13 was opened again: 43 rows.)

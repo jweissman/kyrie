@@ -16,12 +16,14 @@ Feature: Traders with real stock, means, tastes and ways to restock
     Spec: test/small/trader-buys-its-trade.test.ts
     In: what a trader buys
     Test: is what is of their own trade: gear to the storekeeper, arms to the smith, neither the other's
-    Status: closed (25 Dec, triage-1225): a trader's page opens on buying, their wares one list, with the turn to
-      selling and Back its own rows after it (TradeQuestion; test/small/trade-question, "lists a long counter as one
-      item, buying first, the turn to selling and Back its own rows, Back last"); and a ware is sold only to one who
-      deals in its trade (data/rules/belongings.kyr, sell_ware), so that in one market a storekeeper is offered the
-      torch, the pole and the candle and a smith the axe and the mail, neither the other's
-      (test/small/trader-buys-its-trade) · before: open (15 Dec)
+    Status: closed (24 Dec, triage-1224): buying and selling are apart, each a list of its own with the turn to the
+      other and Back after it, and buying stands first: asked which, Buy… is the row before Sell…, and the counter opens
+      on buying where neither side is marked above the other (TradeQuestion; test/small/trade-question, "lists a long
+      counter as one item, buying first, the turn to selling and Back its own rows, Back last"). It opens on selling
+      only where a deal marks the sale, the owner's later word (DR-405). A ware is sold only to one who deals in its
+      trade (data/rules/belongings.kyr, sell_ware), so that in one market a storekeeper is offered the torch, the pole
+      and the candle and a smith the axe and the mail, neither the other's (test/small/trader-buys-its-trade) · before:
+      open (15 Dec)
     When: M22-beta, Game
 
   Scenario: A deal is marked from the talk to the sale itself

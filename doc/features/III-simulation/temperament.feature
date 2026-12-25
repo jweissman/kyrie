@@ -66,7 +66,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
     Spec: test/small/generation-setting.test.ts
     In: the persona core, drawn
     Test: derives each of the six from its three terms, within 3 to 18
-    Status: closed (25 Dec, triage-1225): the Deem template `persona` (data/generation) draws a person's 26 graded
+    Status: closed (24 Dec, triage-1224): the Deem template `persona` (data/generation) draws a person's 26 graded
       words and their six as the ruled projection, each score within the reach of its three terms over 300 people
       drawn, the same people from the same seed. The remainder is OR-7420 (I-play/sheet-kinds.feature): creation's
       and the world's people's scores drawn through the projection in place of their own 3d6 (src/ports/persona.ts

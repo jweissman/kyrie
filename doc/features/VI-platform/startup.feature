@@ -967,7 +967,7 @@ Feature: Start-up and loading
     Spec: test/small/begun-drops-foresight.test.ts
     In: a life begun while the title's country is drawn
     Test: has no start assembled for the title's seed once that country comes
-    Status: closed (25 Dec, triage-1225): the host's begin gives up the country being drawn ahead
+    Status: closed (24 Dec, triage-1224): the host's begin gives up the country being drawn ahead
       (EngineForesight.begun), so that a country come during play makes no start ready behind it. The spec begins a
       life while the title's seed is drawn and counts the starts assembled after: the life's own and no other, where
       it counted the title's too before the mend. The starts themselves are not dropped as EngineForesight.drop drops

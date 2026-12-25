@@ -589,7 +589,7 @@ Feature: Testing instruments
     Spec: test/small/ratchet-census.test.ts
     In: the ratchet census
     Test: finds every ratchet a spec holds as a constant, none with its pattern gone
-    Status: closed (25 Dec, triage-1225): the census is written and read again whenever asked
+    Status: closed (24 Dec, triage-1224): the census is written and read again whenever asked
       (scripts/ratchet-census.ts: every family of ratchets.json with its ratchets not at zero and their sum, and the
       ratchets a spec holds as a constant), its account of the cost of zero for each at
       doc/architecture/mission-22/beta/ratchet-census-2026-12-10.md (archived: docs-prune-2026-12-28). The count at
