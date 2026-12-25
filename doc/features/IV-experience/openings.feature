@@ -1035,7 +1035,14 @@ Feature: Openings
   @OR-8533 @P2 @requirement
   Scenario: Who stays with the company after the pit stays for a reason
     Wanted: Freed, the other prisoners stay with the company for no reason the story gives (Wenna "to watch that face"). Acceptance: each who stays says why, by what the life did and where the story goes next (the road Morrow's riders took); one with no reason stays home | the owner, 13 December, night (asks/2026-12-13-oubliette-sense.md (archived: docs-decisions-2026-12-28))
-    Status: open (13 Dec)
+    Spec: test/small/mill-stays.test.ts
+    In: who stays with the company once the mill is won
+    Test: has Wenna say the road the riders took as her reason, and Aled stay by his mill
+    Status: closed (25 Dec, triage-1225): Morrow beaten and his riders gone over the ford, Wenna gives her reason at
+      the release, pointing forward ("They rode for {town}. I'm coming.", data/openings/oubliette/opening.scene), and
+      goes on with the company; Aled, with no such reason, cuts the noose down and stays by his mill, of the company
+      no longer. "To watch that face" is in the tree nowhere. Wenna and Aled are the two the opening frees
+      · before: open (13 Dec)
     How: Wenna's line at the release given her own reason, pointing forward; Aled at his mill as now
     When: M22-beta, Game
 
