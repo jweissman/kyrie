@@ -89,7 +89,7 @@
 --- bell
   Kind {t}_bell_kind "the shrine's bell" is gear worth 6 weighing 1 described "A bronze hand-bell, green with damp, its clapper tied up in a rag.".
   Discovery {t}_bell_found "The shrine's bell lay under the bottom step." {
-    Found by searching {t}_ud "The bottom step rocks. In the dust under it lies a bronze hand-bell.".
+    Found by searching {t}_ud "The bottom step rocks. Under it lies a bronze hand-bell.".
   }
   Item {t}_shrine_bell "a bronze hand-bell" is {t}_bell_kind at {t}_ud hidden until {t}_bell_found.
   // Old bronze, and worth something to a trader: it can be sold, instead of given back. Looked at closely, it says who

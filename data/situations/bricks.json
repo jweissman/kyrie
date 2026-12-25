@@ -4,7 +4,7 @@
     "discriminator": "stakes",
     "groups": {
       "livelihood": ["false-tokens", "toll-dish"],
-      "legitimacy": ["false-tokens"]
+      "legitimacy": ["false-tokens", "open-lock"]
     }
   },
   "complication": {
@@ -13,6 +13,7 @@
     "groups": {
       "belonging": ["own-kin", { "brick": "dark-lamp", "on": ["town"] }],
       "livelihood": [{ "brick": "tin-bird", "on": ["road"] }],
+      "truth": ["missing-bell"],
       "safety": [
         { "brick": "black-hand", "on": ["indoors"] },
         { "brick": "dark-lamp", "on": ["town"] }

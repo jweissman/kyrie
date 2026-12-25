@@ -94,7 +94,7 @@ describe('Character › A bond with the keeper', () => {
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_stones'); await to('ud');
     await say('light:region__party_1__torch');
     await say('company/0:Search here');
-    expect(told()).toMatch(/The bottom step rocks under your foot\./);
+    expect(told()).toMatch(/The bottom step rocks\. Under it lies a bronze hand-bell\./);
     await act('^Collect a bronze hand-bell');
     // Levan asks what the company wanted most below, and an answer is an account too, which an inventor esteems.
     await to('green'); await to('shop');

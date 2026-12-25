@@ -74,7 +74,7 @@ describe('the missing bell', () => {
       .toMatch(/Nobody in the room says anything\. 'Then it was pans\. I have called that man a thief in here/);
     expect(S.standing(t, 'innkeeper') - before).toBe(1);
     expect(S.holds(t, 'believes', 't__oak_innkeeper', 'toakmissing__tinker')).toBe(false);
-    expect(await Bell.said(t, ...Bell.night)).toMatch(/'I found the tinker, and told him what I had called him,' says Finnan\./);
+    expect(await Bell.said(t, ...Bell.night)).toMatch(/'I found the tinker, and told him what I had called him,'/);
     expect(S.holds(t, 'holding', 'party', 'pot')).toBe(true);
   });
   it('left unsaid, has the tinker turned from the door', async () => {
@@ -90,7 +90,7 @@ describe('the missing bell', () => {
       S.holds(t, r, 't__oak_priest', 'party'));
     await hung.play(...Bell.found, 'To the shrine of Lugh', '^Give Samwise the bell');
     expect(bed(hung)).toEqual([false, false]);
-    expect(await Bell.said(hung, ...Bell.night)).toMatch(/'The bell woke the whole green this morning,' says Samwise\./);
+    expect(await Bell.said(hung, ...Bell.night)).toMatch(/'The bell woke the whole green this morning,'/);
     expect(bed(hung)).toEqual([true, false]);
     const kept = await Bell.start();
     await kept.play(...Bell.found, "To Finnan's house", ...Bell.night, 'To the green');

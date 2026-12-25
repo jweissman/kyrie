@@ -97,7 +97,7 @@ describe('the path to companionship with the first town', () => {
     // Not to be seen until the stair's foot is searched.
     expect(S.labels(t).some(l => /hand-bell/.test(l))).toBe(false);
     await t.play('Search here');
-    expect(S.told(t)).toMatch(/In the dust under the bottom step lies a bronze hand-bell/);
+    expect(S.told(t)).toMatch(/The bottom step rocks\. Under it lies a bronze hand-bell/);
     await t.play('Take', '>t__oak_green', 'To the shrine of Lugh', '?^Talk to Samwise');
     // Recognized without being asked after: a find, before it is an errand.
     await t.play('^Give Samwise the bell from under the stones');
