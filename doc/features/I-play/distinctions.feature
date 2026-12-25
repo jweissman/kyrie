@@ -57,7 +57,7 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
   Scenario: Somebody in the first town knew whoever has come, by what they did before, and wants one thing of them (OR-11387)
     Spec: test/small/old-ties.test.ts
     In: somebody who knew you
-    Test: is warm from the first, says how, and wants one thing, by what was done before
+    Test: says how they knew whoever has come, and wants one thing, by what was done before
 
   Scenario: Two lives of one country part ways in their first hour, and the count of what differs only rises (OR-11388)
     Spec: test/features/character/two-lives-one-country.pin.test.ts

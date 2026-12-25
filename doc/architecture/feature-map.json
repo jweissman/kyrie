@@ -563,7 +563,10 @@
       {
        "id": "distinctions",
        "title": "Ancestry, upbringing, background, education, calling and variation as real, overlapping distinctions",
-       "feature": "creation"
+       "feature": "creation",
+       "pins": [
+        "Character › Two lives of one country"
+       ]
       },
       {
        "id": "sheet-kinds",

@@ -39,11 +39,11 @@ describe('somebody who knew you', () => {
       .toBe('You and {keeper} kept the same altar as novices.');
     expect([...new Set(Tie.backgrounds.map(([, o]) => o.kind))].sort()).toEqual(Object.keys(OldTies.wants).sort());
   });
-  it('is warm from the first, says how, and wants one thing, by what was done before', async () => {
+  it('says how they knew whoever has come, and wants one thing, by what was done before', async () => {
     const soldier = await Tie.of('soldier'), scribe = await Tie.of('scribe');
     expect(Tie.told(soldier)).toBe('Finnan served in the same company as you. ‘Two men come for money today. They say it is for the lamps.’');
     expect(Tie.told(scribe)).toContain('‘This came wrapped round a cheese. Can you read it?’');
-    expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([3, true]);
+    expect([Tie.standing(soldier), Tie.row(soldier, 'tie_help(') !== '']).toEqual([0, true]);
     expect(JSON.stringify(soldier.leaf)).toMatch(/Be there when the two men come · [\w ]+ · one try/);
   });
   it('remembers what was done for them, and what was not', async () => {
@@ -54,9 +54,9 @@ describe('somebody who knew you', () => {
       ends.set(Tie.grateful(t), Tie.standing(t));
       expect(Tie.row(t, 'tie_help(')).toBe('');
     }
-    expect(Object.fromEntries(ends)).toEqual({ true: 5, false: 3 });
+    expect(Object.fromEntries(ends)).toEqual({ true: 3, false: 1 });
     const late = await Tie.of('soldier');
     for (let n = 0; n < 26; n++) { await late.perform('wait_hour'); }
-    expect([Tie.standing(late), Tie.row(late, 'tie_help(')]).toEqual([2, '']);
+    expect([Tie.standing(late), Tie.row(late, 'tie_help(')]).toEqual([0, '']);
   }, 20000);
 });
