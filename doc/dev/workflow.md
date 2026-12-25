@@ -184,7 +184,13 @@ Builders dispatch `ci.yml` only.
 | 2 | `quality` (the experience gate); `quantity` (the world gate); `paintings`, `starts` and `earnings` (quantity groups of their own); `met` (the census of led lives, below); `honesty` (every mark led with, pressed and held to its promise, in three parts); `kyr-lint` over every campaign and three drawn worlds, and the reference interpreter beside the runtime |
 | 3 (evidence) | `play`: autoplay and the experiential matrix |
 | 4 | `long` (long descents); `browser` (the browser lane in 6 shards); `webkit` (the first hour in WebKit); `tour` (the reference hour, evidence) |
-| outside the funnel | `start-shield` (the badge of the start's time); `loops` ([five-loops.ts](../../scripts/five-loops.ts), the five colours over a week; only where `only` names it); `health` (the health page and the exit page, committed to main as health.json, health.md and STATUS.md's head). Windows, never gates. |
+| outside the funnel | `start-shield` (the badge of the start's time); `health` (the health page and the exit page, committed to main as health.json, health.md and STATUS.md's head). Windows, never gates. |
+
+What nobody runs every night is not here but in [on-demand.yml](../../.github/workflows/on-demand.yml), a reading asked
+for on any branch and holding nothing (`gh workflow run on-demand.yml --ref <branch> -f reading=watched`): `watched`,
+every press the specs make held to the telling's contract and the breaches summed
+([watched.ts](../../scripts/watched.ts)), and `loops`, the five colours over a week
+([five-loops.ts](../../scripts/five-loops.ts)).
 
 The `funnel` job reads every stage and is red if any of its jobs is not green, but for the evidence. Every job runs
 whatever the others do. Other scheduled workflows are [soak.yml](../../.github/workflows/soak.yml) (every six hours:

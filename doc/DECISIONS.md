@@ -2259,6 +2259,18 @@ Source: asks/2026-12-25-coordinates.md. Adds to: DR-133, DR-315. Capability: non
 
 Source: asks/2026-12-25-choice-kept.md. Adds to: DR-420, DR-414, DR-352. Capability: VI-platform/testing.feature, I-play/gold-thread.feature. Rows: OR-11282, OR-11283, OR-11106, OR-11288, OR-11295, OR-11174, OR-11180.
 
+### DR-428 · What cold play is answered by: the whole fault, the second homecoming, the second expedition, and a run after every landing · 2026-12-25 · active
+
+"I think I agree with this approach for thinking about cold play responses". Of the 27 rounds scored, trust and agency never read above 1 of 4, and coming home read 0.3; the beginning, the wonder and the place read 2.7. The order:
+
+- **The whole fault, not each case.** "maybe there's some way to instrument the test runner _globally_ to assert certain invariants … it shouldn't _halt_ the test run just observe for now": the telling's contract is held at every press any spec makes, and summed (test/support/watched.ts). A person, a thing or an aim that was on the last page and is gone is accounted for in words (OR-11382). It gates nothing until what it finds has been read.
+- **The second homecoming buys or opens something the first could not,** seen and wanted early; the purse's own reading is 69 in a hundred against 75.
+- **The second expedition is not the first:** another place, other foes and finds, and who the character is.
+- **Cold play after every landing,** and the score is not looked at until three runs in a row pass.
+- **A night's workflow holds what a night runs;** a reading asked for by name is on-demand.yml's ("we don't pollute `nightly` actions").
+
+Trade-off: no places and no prose are added to raise a score, for they are its strongest side. Source: the owner, 25 December (asks/2026-12-25-watch-every-press.md). Adds to: DR-404, DR-395, DR-427. Capability: VI-platform/testing.feature. Rows: OR-11382, OR-9867.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
