@@ -17,7 +17,12 @@ import { NoviceViability } from '../scripts/novice-viability';
 // at once, while the pack it leads waited. It waits with them now (data/situations/den/extras.kyr).
 // Thirty trials a band, not ten (OR-6302's keyed dice): over ten, a band she wins seven times in ten reads as hers for
 // the taking one time in three, and the fifth's ceiling read 16 of 64; over thirty, 8 of 56 (won 44% both ways).
-const trials = 30, all = Number.MAX_SAFE_INTEGER;
+// And a hundred and twenty, not thirty, since 24 December: over thirty, how many carefully fell for each who fell
+// standing scatters by 0.016, and read 0.724 of the main line and 0.752 with foes' blows landing as the SRD says and
+// toughness no armour (OR-11018, OR-11016), against the 0.75 held below. Over a hundred and twenty it is 3739 of 5191
+// (0.720) and 3834 of 5158 (0.743), a scatter of 0.008 on each: running saves her a little less often than it did, and
+// still in many.
+const trials = 120, all = Number.MAX_SAFE_INTEGER;
 const kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard || b.shut;
 const sum = (xs: Banded[], k: 'won' | 'fled' | 'beaten' | 'fell' | 'trials') => xs.reduce((n, b) => n + b[k], 0);

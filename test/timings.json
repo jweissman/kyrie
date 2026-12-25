@@ -799,7 +799,7 @@
     "test/lint-roles-climbs.test.ts": 1236,
     "test/local-isolation.test.ts": 1054,
     "test/lodger-found.test.ts": 15248,
-    "test/lone-thief-bands.test.ts": 55506,
+    "test/lone-thief-bands.test.ts": 190000,
     "test/long-aftermath.test.ts": 18160,
     "test/long-arena-care.test.ts": 2225,
     "test/long-arena-field-fight.test.ts": 8175,
