@@ -120,11 +120,11 @@ Module skeel "Fair Weather" {
 
   // ── Ways by boat: Jinny Rowse's lugger, the Patience, from the quay, while there is water in the harbour ─────────
   Passage holm_boat "the Patience, to the Holm" is ferry between quay and holm_shore taking 30 minutes
-    opening when boatsRun() and passage(party) "Jinny Rowse's Patience comes and goes round high water, while there is water at the quay, for whoever has paid her for the day.".
+    opening when boatsRun() and passage(party) "Jinny Rowse's Patience sails round high water, for whoever has paid her for the day.".
   Passage skerry_boat "the Patience, to the Skerry" is ferry between quay and skerry_landing taking 45 minutes
-    opening when boatsRun() and passage(party) "Jinny Rowse's Patience comes and goes round high water, while there is water at the quay, for whoever has paid her for the day.".
+    opening when boatsRun() and passage(party) "Jinny Rowse's Patience sails round high water, for whoever has paid her for the day.".
   Passage inish_boat "the Patience, to Inish Gall" is ferry between quay and inish_strand taking 1 hour
-    opening when boatsRun() and passage(party) "Jinny Rowse's Patience comes and goes round high water, while there is water at the quay, for whoever has paid her for the day.".
+    opening when boatsRun() and passage(party) "Jinny Rowse's Patience sails round high water, for whoever has paid her for the day.".
   // Ewan's coracle, from the Holm strand to the Skerry, for those he will take.
   Passage coracle "Ewan Marrock's coracle" is ferry between holm_shore and skerry_landing taking 20 minutes
     opening when not lowWater() and ewanRows(party) "Ewan Marrock's coracle is a black hide bowl on the Skerry rocks, a mile off. It does not come for anyone he has not asked.".

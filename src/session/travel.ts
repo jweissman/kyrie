@@ -17,7 +17,9 @@ import { ToldConsequences } from '../presentation/told-consequences';
 // passed: what came on a leg that asked nothing of the player and so did not stop it, in the words a stop would
 // have said. told: what the leg brought, one line each, in order (a light run out, words said in passing, water gone
 // round); own, where the leg's own telling tells it.
+// to: where it was bound, come to or not.
 export interface Journeyed {
+  to: string;
   legs: { command: string; said: string; event: CampaignEvent; passed?: string; told?: Brought[] }[];
   arrived: boolean; stopped?: string;
 }
@@ -56,7 +58,7 @@ export class Travel {
     try { return await this.went(t, destination); } finally { this.going.delete(t.campaign); }
   }
   private static async went(t: Traveller, destination: string): Promise<Journeyed> {
-    const done: Journeyed = { legs: [], arrived: false };
+    const done: Journeyed = { to: destination, legs: [], arrived: false };
     let legs: Leg[] = [];
     for (let guard = 0; guard < 120; guard++) {
       const plan = legs.length ? undefined : this.laid(t.campaign, destination);

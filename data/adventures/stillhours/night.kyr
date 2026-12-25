@@ -97,7 +97,7 @@ Module stillhours "The Still Hours" {
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract at(actor, notler_step). Assert at(actor, fender_step). }
     On failure { Retract at(actor, notler_step). Assert at(actor, fender_step). Assert strikes(bough, party). }
-    Grave "Out in the Way you may not stop, or turn back, or hurry. You will go east at the wood's own pace until you come to the next step.".
+    Grave "Out in the Way you may not stop, or turn back, or hurry.".
     Result "You step off the doorstep on the far side of a trunk, and put your hands in your pockets, and walk. It is the hardest thing you have ever done slowly. The trunks go round you like water round a person wading the same way. After an hour a lit doorway comes up on the left, and you step out of the Way on to the warm flags of a bakehouse.".
     Otherwise "You hurry, once, at the third trunk. Every trunk within reach leans in. A bough finds you, and lets go, and you are on the bakehouse step on your hands and knees, with an hour gone, and no idea how.".
   }
@@ -107,7 +107,7 @@ Module stillhours "The Still Hours" {
     Resolve check(actor, wayfinding, dc_fair).
     On success { Retract at(actor, fender_step). Assert at(actor, hollow_step). }
     On failure { Retract at(actor, fender_step). Assert at(actor, hollow_step). Assert strikes(bough, party). }
-    Grave "Out in the Way you may not stop, or turn back, or hurry. You will go east at the wood's own pace until you come to the next step.".
+    Grave "Out in the Way you may not stop, or turn back, or hurry.".
     Result "The Way east of the bakehouse is darker and the trunks are older. You walk at the pace of the Sellow, with your hands in your pockets, for rather more than an hour. Somewhere ahead, quite small, is a scrubbed white doorstep.".
     Otherwise "You hurry, once, at a root, and a bough finds you and lets go. You come out at the Hollow's step on your hands and knees.".
   }

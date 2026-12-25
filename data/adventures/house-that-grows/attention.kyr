@@ -33,7 +33,7 @@ Module hhg "The House That Grows" {
   // Into a room the house has in both its bodies, the door opens on whichever copy is less watched: the near one, or the
   // far one, where the light is wrong.
   Action back_through(actor: group, way: passage, origin: place, there: place) "Close your eyes and back through {way}" {
-    Description "Turn your back on the door, shut your eyes, and step back through when you hear it give. You will not see where it opens until you are there.".
+    Description "You will not see where it opens until you are there.".
     Requires able(actor) and company(actor) and at(actor, origin) and dreamDoor(way) and connects(way, origin, there) and visibleTo(way, actor)
       and not eyesOn(origin) and not sitting(actor) and mobile(actor)
       and ((not held(there) and not copyOf(there, ?any)) or (copyOf(there, ?far) and nearLess(there, ?far))).
@@ -41,7 +41,7 @@ Module hhg "The House That Grows" {
     Result "Behind you the glass sighs. You step back through it with your eyes shut, and open them.".
   }
   Action back_through_far(actor: group, way: passage, origin: place, there: place, far: place) "Close your eyes and back through {way}" {
-    Description "Turn your back on the door, shut your eyes, and step back through when you hear it give. You will not see where it opens until you are there.".
+    Description "You will not see where it opens until you are there.".
     Requires able(actor) and company(actor) and at(actor, origin) and dreamDoor(way) and connects(way, origin, there) and visibleTo(way, actor)
       and not eyesOn(origin) and not sitting(actor) and copyOf(there, far) and not held(far) and not nearLess(there, far)
       and mobile(actor).
