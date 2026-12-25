@@ -1,5 +1,7 @@
 import type { Species } from '../rules/catalog-schema';
 import { Abilities } from '../ports/abilities';
+import { Canon } from '../canon/canon';
+import { Defenses } from '../rules/defenses';
 import { Bestiary } from '../ports/bestiary';
 import { CreatureVariants, type Variation } from '../creature-variants';
 import { HandbookText } from './text';
@@ -10,6 +12,15 @@ import { HandbookText } from './text';
 export class CreatureKin {
   static parts(s: Species): [string, string][] {
     return [...this.kinds(s), ...this.shared(s)];
+  }
+  // What every kind of harm does to it, its own and what its nature gives it (the dead and radiance, mist and force):
+  // a page says both in its one line, the traits it links saying only what they are (OR-11411).
+  static borne(s: Species): Record<string, number> {
+    const out = { ...Defenses.fractions(s.defenses) };
+    for (const r of (s.traits ?? []).map(t => Canon.traits[Canon.resolve('traits', t)]?.modifiers?.resistances ?? {})) {
+      for (const [type, by] of Object.entries(r)) { out[type] = (out[type] ?? 0) + by; }
+    }
+    return Object.fromEntries(Object.entries(out).filter(([, by]) => by));
   }
   // The kinds altered from it (the dog from the hound). Its kinds' powers are told in its body, never linked (OR-7785).
   static refs(id: string): string[] {

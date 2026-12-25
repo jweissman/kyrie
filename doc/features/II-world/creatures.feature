@@ -201,3 +201,8 @@ Feature: Creatures with lore
     Spec: test/small/by-its-body.test.ts
     In: a beast's body, and the harm it is the worse for
     Test: a first-level caster's least spell of the kind does more than their weapon or fist to the kind it answers
+
+  Scenario: What a placed kind is the worse for is told in the first frame, on the spell's row and on its page
+    Spec: test/small/weakness-told.test.ts
+    In: what a foe is the worse for, told
+    Test: is said on its page in the book: its own and its nature's in one line, its material's among its kinds
