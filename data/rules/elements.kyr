@@ -3,7 +3,7 @@ Module world_elements "Fire, frost and other elements let loose in a place" {
   Entity fire: element "fire". Entity cold: element "frost". Entity lightning: element "lightning".
   Entity acid: element "acid". Entity poison: element "poison". Entity necrotic: element "blight".
   Entity radiant: element "radiance". Entity force: element "force". Entity sonic: element "thunder".
-  Entity psychic: element "dread". Entity positive_energy: element "positive energy".
+  Entity psychic: element "dread". Entity positive_energy: element "healing".
   Relation exposedTo(place, element).
   // What an element does to a thing it reaches, as a try (data/rules/probing.kyr): fire puts it to the flame. Whatever
   // lets fire loose, a torch held to it, a firebomb, a spell, is the same try, and its author answers the try, never

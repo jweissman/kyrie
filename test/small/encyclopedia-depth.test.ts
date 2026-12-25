@@ -89,7 +89,7 @@ describe('the encyclopedia gives every part of Imbar a useful account', () => {
     expect(first?.[1]).toContain('magic.html?entry=ability-firebolt');
     expect(first?.[2]).toContain('magic.html?entry=ability-cure');
     expect([...(first?.[3] ?? '').matchAll(/\?entry=([^"]+)/g)].map(match => match[1]))
-      .toEqual(['ability-charm', 'ability-cure']);
+      .toEqual(['ability-charm', 'ability-cure', 'ability-detect-secret-doors', 'ability-silent-image']);
     const cells = [...grid.matchAll(/<td>([^]*?)<\/td>/g)].map(cell =>
       [...cell[0].matchAll(/href="magic\.html\?entry=([^"]+)"/g)].map(link => link[1]));
     expect(new Set(cells.flat()).size).toBeGreaterThan(10);

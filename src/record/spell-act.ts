@@ -38,7 +38,7 @@ export class SpellActs {
       ...[...casts].flatMap(([act, a]) => by.has(act) ? [] : [a])];
   }
   // An act with a spell cast for it. What a spell tries comes off: a check of the skill it does without is not made,
-  // nor one of a skill the act would take in its place (a hand for locks, or an eye for hidden catches).
+  // nor one of a skill the act would take in its place (a hand for locks, or catch-finding).
   static of(act: Operator, cast: Cast): SpellAct {
     const { resolve, ...rest } = act, { ability, caster, skill, tried } = cast, made = resolve?.args[1];
     const answered = !!tried && resolve?.name === 'check'
