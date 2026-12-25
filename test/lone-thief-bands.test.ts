@@ -25,6 +25,9 @@ import { NoviceViability } from '../scripts/novice-viability';
 // 25 December, once beasts and chiefs gather their blows (OR-11142): 3822 of 5088 (0.751) by running at half her hit
 // points alone, which a leap for 11 to 26 at her seven never leaves her at. Its card says so a turn ahead, and a
 // careful player runs from it: 3427 of 5088 (0.674).
+// The same day, three easy bands more in the country and no beast gathering at prey as small as she is (HeavyBlow
+// .worthwhile): standing she wins 5165 of 10440 (0.495), where packs that gathered at her had it at 0.506, over the
+// half held below; carefully 3568 fall for 5275 (0.676).
 const trials = 120, all = Number.MAX_SAFE_INTEGER;
 const kills = (b: Banded) => b.fell * 10 >= b.trials * 3;
 const warned = (b: Banded) => b.meeting !== 'at once' || b.signed || b.heard || b.shut;
