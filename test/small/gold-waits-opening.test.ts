@@ -53,6 +53,17 @@ describe('an aim whose place opens only at its hour', () => {
     expect((await followed(t)).slice(0, 3)).toEqual(['To the inn', 'To the sands\' edge',
       'Sit on the wall until the ebb']);
   }, 30000);
+  // And at Sixways, where the aim is to ask the innkeeper what the valley is like, and the valley's opening would end
+  // it too: she is asked, and the week is not sat out at the stone first.
+  it('asks whoever its author names before it waits for the hour that would meet it too', async () => {
+    const t = await noon('inn, hild', shore.replace('  Objective cross when not landed(party)', `
+      Person hild "Hild" at inn { Role "an innkeeper". Ancestry human. Peaceable. }
+      Entity isle_told: fact "the isle is dry at the ebb".
+      Topic hild_isle with hild "Ask Hild about the isle" when true once { Says "'Dry at the ebb,' says Hild.". On discuss { Assert knows(actor, isle_told). } }
+      Objective cross when not (hour(clock) >= 4 and hour(clock) < 10) and not knows(party, isle_told)`));
+    expect((await followed(t)).slice(0, 2)).toEqual(['To the inn', 'Talk to Hild']);
+    expect(t.where()).toBe('t__inn');
+  }, 30000);
   it('says what keeps its way shut, in the way\'s own words, where nothing there waits it out', async () => {
     const t = await noon('isle', shore.replace(/ {2}Action ebb[^}]*}\n/, ''));
     expect(await followed(t)).toEqual(['To the sands\' edge']);

@@ -50,13 +50,12 @@ Module lull "The Lull" {
     Says "Haskett takes the purse and weighs it, and looks at you. 'Unspent,' he says. 'In my experience that means somebody had a better idea.' He puts it back in the strongbox. 'I hope it was a good one. I hope it costs me a great deal of money.'".
     On discuss { Spend purse_kind from actor. Assert at(wages, limbo). Assert wagesReturned(haskett). }
   }
-  Relation wagesReturned(group).
+  Relation wagesReturned(group). Relation clubDisbanded(group).
   // Talking Corin out of it.
   Topic corin_calloff with corin "Ask Corin Lindsell to call off the Working Day" when lullOpen() and workingNamed(corin) and corinClockHeld(corin) and not tobiasLovePath(tobias) and not clubDisbanded(club) once {
     Says "Corin looks at the little clock in her hands, ticking. 'It held,' she says. 'I made a thing that held. In here.' She is quiet. 'I could stay. I could make things.' She puts the clock to her ear. 'Grandad's not coming down. Without him it's just us, working, and laughing, and it won't do anything.' She stands up. 'All right. Not this Lullday.' She looks at the Mill. 'Not never. Not this Lullday.'".
     On discuss { Assert clubDisbanded(club). }
   }
-  Relation clubDisbanded(group).
   // ── Who will come down to the Green ───────────────────────────────────────────────────────────────────────────────
   // Each Hand on the Working Day either means it or does not; the Lull ends only if one of those who asked for it comes.
   Relation joins(group). Relation means(group).
