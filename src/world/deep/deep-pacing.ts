@@ -1,7 +1,7 @@
 import world from '../../../data/generation/scenes/orsino-world.json';
 import { Draw } from '../land/draw';
 import { CreatureVariants } from '../../creature-variants';
-import { Parties } from '../parties';
+import { Parties, type Living } from '../parties';
 import { RegionMarvels, type Trap } from '../region-marvels';
 import type { DungeonTables } from '../../registry/orsino-world';
 import { DeepCountries } from './deep-country';
@@ -28,9 +28,9 @@ export interface DeepContent {
 
 // A room as its dwellers are dealt to it: the level's bands and leaders in their turn, how deep it is and how far along
 // (i), whether a band that stands is on the level already, and the leader who holds its gate.
-// met: the kinds the level has already, its holder's first (OR-11178).
+// met: the kinds the level has already, its holder's first (OR-11178). living: the canon's kinds of its habitats.
 interface Dealt { purpose: DeepPurpose; key: string; room: DeepRoom; groups: DeepGroup[]; elites: DeepGroup[];
-  depth: number; i: number; stood: boolean; holder?: DeepGroup; met: Set<string> }
+  depth: number; i: number; stood: boolean; holder?: DeepGroup; met: Set<string>; living: Living }
 
 // How a deep site is paced, as Orsino paced a dungeon (roomSequences, roomOverlays): each level takes a run of room
 // guides by its flavour (standard, dangerous, lucrative, balanced), given out along the level from where it is
@@ -60,11 +60,13 @@ export class DeepPacing {
   // much by one mail shirt a band carried (test/features/world/the-first-level-pays).
   static readonly deeper = 20;
   static plan(purpose: DeepPurpose, layout: DeepLayout, key: string): DeepContent[] {
-    return layout.levels.flatMap(level => this.level({ purpose, layout, level, key }, new Draw(`${key}:pace:${level.index}`)));
+    const living = Parties.eligible(purpose.dwellerHabitats ?? []);
+    return layout.levels.flatMap(level =>
+      this.level({ purpose, layout, level, key, living }, new Draw(`${key}:pace:${level.index}`)));
   }
-  private static level(at: { purpose: DeepPurpose; layout: DeepLayout; level: DeepLevel; key: string },
+  private static level(at: { purpose: DeepPurpose; layout: DeepLayout; level: DeepLevel; key: string; living: Living },
     draw: Draw): DeepContent[] {
-    const { purpose, layout, level, key } = at, order = this.order(layout, level);
+    const { purpose, layout, level, key, living } = at, order = this.order(layout, level);
     const sequence = draw.pick(this.tables.sequences[draw.pick(this.flavors)]!);
     const groups = draw.shuffle(this.groups(purpose.dwellers, level.index));
     const held = DeepGates.of(purpose, layout, level, key);
@@ -80,22 +82,28 @@ export class DeepPacing {
     // had given it none); the rest come in their drawn turn.
     let stood = false;
     const met = new Set(held ? [Parties.kind(held.dwellers.group)] : []);
+    // The first level's entrance is no one's, and no way out of it is trapped: a secure entry, where a company comes
+    // in, makes camp and comes back to (AGENTS.md's starting world). On s0 beetles had it, and a snare its only way on.
+    const door = level.index === 0 ? order[0]?.room.id : undefined;
     const path = level.index === 0 ? this.way(layout, level, order[0]?.room.id) : new Set<string>();
     const feet = this.feet(layout, level);
     const hoards = new Set(Object.keys(purpose.roles).filter(r => purpose.roles[r]!.hoard));
     const drawn = order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
       const content: DeepContent = { room, guide }, led = !!odds.challenging;
-      if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
+      if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)
+        && room.id !== door) {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
         if (!stood && !led) { this.standing(groups); }
-        content.dwellers = this.dealt({ purpose, key, room, groups, elites, depth: level.index, stood, met,
+        content.dwellers = this.dealt({ purpose, key, room, groups, elites, depth: level.index, stood, met, living,
           i: feet.has(room.id) ? 0 : i, ...held ? { holder: held.dwellers.group } : {} }, led);
         stood ||= content.dwellers.group.temperament !== 'wary';
         for (const d of [content.dwellers, content.dwellers.beside]) { if (d) { met.add(Parties.kind(d.group)); } }
       }
-      if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
+      if (way && !way.between && draw.next() < odds.trap && way.a !== door && way.b !== door) {
+        content.trap = this.trap(way, level.index, draw, laid);
+      }
       if (draw.next() < odds.puzzle) { content.riddle = this.riddle(level.index, draw); }
       if (draw.next() < odds.wonder) { content.wonder = draw.pick(this.wonders(purpose)); }
       content.treasure = this.treasure({ purpose, depth: level.index, key: `${key}:${room.id}` }, odds.treasure, draw);
@@ -275,7 +283,7 @@ export class DeepPacing {
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
   private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string,
-    { met, depth }: Pick<Dealt, 'met' | 'depth'>): DeepDwellers {
+    { met, depth, living }: Pick<Dealt, 'met' | 'depth' | 'living'>): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
     const draw = new Draw(`${key}:${d.id}:party`);
@@ -283,7 +291,7 @@ export class DeepPacing {
     // A kind the level has had already always gives way, to kinds it has not (OR-11178).
     if (!draw.chance(0.5) && !met.has(Parties.kind(d.group))) { return d; }
     // For a company of one, as the written dwellers of these depths were (two ghouls of the second level).
-    const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1,
+    const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1, living,
       without: [...met], fair: depth === 0, ...d.elite ? { most: 3 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,

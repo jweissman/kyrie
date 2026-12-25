@@ -180,8 +180,8 @@
     "below": "'Into the singing?' says {keeper}. A long look at you. 'They say you come out of there hearing it for a month. Eat on the house tonight, and tell me if you do.'", "home": "'You went down past the stair and came back up, and with that.' {keeper} flicks the stone with a nail, and it gives no note at all. 'Nobody has done that in my time. You eat and sleep on the house tonight, and tell me how it was down there.'"
   },
   "camp": {
-    "later": "The same party camped here too, further down: the ring of stones again, smaller, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
-    "scene": "A party camped here not long ago, against the smooth wall: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
+    "later": "The same party camped here too, further down: the circle of stones again, smaller, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
+    "scene": "A party camped here not long ago, against the smooth wall: a circle of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
     "journal": [
       "A notebook, swollen with damp. 'The door across the stair is down on its pivot and will not turn. A bar under its edge might lift it. The gallery hums. Oda says it is only the wind in the shaft. It is not only the wind.'",
       "A notebook, the last pages written small. 'Below the choir there is a round door with no handle and a line cut over it. Oda thinks it is a note, and that the door would open to it. There is a crack in the cantors' room that goes down, steep, and air comes up it. We would want the rope.'",

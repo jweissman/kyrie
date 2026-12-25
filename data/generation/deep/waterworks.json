@@ -203,8 +203,8 @@
     "below": "'Into the Wardens' galleries?' says {keeper}. The jug stops halfway to the cup. 'Nobody's been dry down there in a hundred years. Sit by the fire, on the house, and dry out.'", "home": "'The Wardens' glass.' {keeper} holds it up to the window, and the whole room is in it, small and very clear. 'Your beds are on the house tonight, and your supper, and I want to hear all of it.'"
   },
   "camp": {
-    "later": "The same party camped here too, further down: the ring of stones again, on the one dry ledge, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
-    "scene": "A party camped here not long ago, on the one dry step: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
+    "later": "The same party camped here too, further down: the circle of stones again, on the one dry ledge, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
+    "scene": "A party camped here not long ago, on the one dry step: a circle of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
     "journal": [
       "A notebook, swollen with damp. 'The gate across the stair is down and its wheel is green with verdigris. A bar would start it, Ebbe says. There is a pipe in the gate-hall you could go down feet first, if you did not mind not coming back up it.'",
       "A notebook, the last pages written small. 'The gate of the deep cistern is sealed and there are words round it. The master sluice up top turns the springs, and the great wheel's rods go down into the cistern: Edda thinks one would empty the other.'",
