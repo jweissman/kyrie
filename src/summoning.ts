@@ -1,3 +1,5 @@
+import { Lasting } from './rules/lasting';
+import { Effecting } from './rules/effecting';
 import { ItemCatalog } from './item-catalog';
 import { Bestiary } from './ports/bestiary';
 import { RuleConstants } from './ports/rule-constants';
@@ -40,6 +42,9 @@ export class Summoning {
   }
   static call(effect: Summon, owner: Fighter, context: EffectContext) {
     const expressions = context.expressions!;
+    const rounds = effect.duration === undefined ? undefined : Lasting.laid(effect.duration, expressions,
+      Effecting.given.context(owner, context.castingLevel));
+    if (rounds === 0) { return; }
     const count = effect.amount ? Math.max(0, expressions.amount(effect.amount, Summoning.values(owner))) : 1;
     for (let i = 0; i < count; i++) {
       const pool = Summoning.pool(effect, owner);
@@ -55,7 +60,8 @@ export class Summoning {
       const kept = companion && !standing ? owner.companion : undefined;
       const species = kept?.raceId ?? drawn, id = Summoning.fresh(context);
       const made = Summoning.made(species, id, owner, { context, level: effect.level });
-      const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id };
+      const creature = { ...made, ...kept ? { name: kept.name } : {}, summoner: owner.id,
+        ...rounds ? { summonedRounds: rounds } : {} };
       if (companion && !owner.companion) { owner.companion = { raceId: species, name: made.name }; }
       context.fighters.push(creature);
       context.events.push({ type: 'summon', turn: context.turn, actor: owner.id, target: id, detail: creature.name });
@@ -83,7 +89,7 @@ export class Summoning {
     // One creature named by itself is that creature, wherever the fight is.
     if (!here || (!effect.from && !effect.byAncestry)) { return called; }
     const animals = called.every(id => Bestiary.isSpecies(id) && Bestiary.creature(id).kind === 'animal');
-    const wild = animals ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
+    const wild = animals && !effect.duration ? Bestiary.catalogued.filter(id => Bestiary.creature(id).kind === 'animal' && Summoning.lives(id, here)
       && Bestiary.temperament(id) !== 'tame' && !Bestiary.creature(id).variantOf) : [];
     const local = [...new Set([...called.filter(id => Summoning.lives(id, here)), ...wild])];
     return local.length ? local : called;
@@ -97,6 +103,14 @@ export class Summoning {
     if (environment === 'urban') { return 'settlement'; }
     return Object.entries(Bestiary.habitats).find(([id, h]) => id === environment || h.terrains?.includes(environment)
       || h.sites?.includes(environment))?.[0];
+  }
+  // Summons enter the next initiative roll. A one-round ally gets that round in full.
+  static tick(context: EffectContext) {
+    for (const f of [...context.fighters]) {
+      if (f.summonedRounds === undefined || !f.summoner || f.hp <= 0 || f.summonedRounds-- > 0) { continue; }
+      context.fighters.splice(context.fighters.indexOf(f), 1);
+      context.events.push({ type: 'dismiss', turn: context.turn, actor: f.summoner, target: f.id, detail: f.name });
+    }
   }
   // Past the limit the oldest go back whence they came, and leave the fight.
   static trim(owner: Fighter, context: EffectContext) {

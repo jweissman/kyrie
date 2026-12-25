@@ -27,7 +27,8 @@ describe('every catalog ability as an effect sentence', () => {
     // 625 with ten spells for each arcane school.
     // 805 with ten prayers for each domain.
     // 809 with the four mass inflictions.
-    expect(census.total).toBe(809);
+    // 866 including 21 new list entries and 36 overrides of Orsino spells.
+    expect(census.total).toBe(866);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

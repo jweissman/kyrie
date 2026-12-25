@@ -6,9 +6,17 @@ import { Lasting } from './lasting';
 // shaken for whoever saves). The lesser hold is laid by AbilityUse.effectOn, never on whoever is proof against it.
 export class SaveOutcome {
   static validate(effect: Effect) {
+    for (const amount of [...('amount' in effect ? [effect.amount] : []),
+      ...('survive' in effect ? [effect.survive] : []), ...(effect.save ? [effect.save.difficulty] : [])]) {
+      if (!amount || (amount.kind !== 'literal' && amount.kind !== 'deem')
+        || (amount.kind === 'literal' && (!Number.isSafeInteger(amount.value) || amount.value < 0))
+        || (amount.kind === 'deem' && (typeof amount.expression !== 'string' || !amount.expression.trim()))) {
+        throw new Error('Invalid typed effect amount');
+      }
+    }
     const harms = effect.kind === 'damage' || effect.kind === 'drain';
     if (effect.onResist && !harms
-      && !((effect.kind === 'apply' || effect.kind === 'remove') && effect.onResist === 'negate')) {
+      && !((effect.kind === 'apply' || effect.kind === 'remove' || effect.kind === 'kill') && effect.onResist === 'negate')) {
       throw new Error('Only damage halves on a resisted spell');
     }
     const save = effect.save;

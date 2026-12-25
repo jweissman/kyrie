@@ -1,3 +1,4 @@
+import { ApparentTime } from './apparent-time';
 import type { ArenaAbility } from 'kyr-lang';
 import type { ItemCatalog } from './item-catalog';
 import type { Command, Fighter } from './model';
@@ -27,6 +28,10 @@ export class FightOptions {
   // compelled ability; a taunted one must target its taunter.
   usable(actor: Fighter, at: Standing): ArenaAbility[] {
     // Orsino's pcTurn also offers every player-side combatant Wait and Flee.
+    if (ApparentTime.held(actor)) {
+      return this.kit.listed([...new Set([...actor.abilities, 'wait'])]).filter(a =>
+        FightOptions.ready(actor, a, at.fighters) && ApparentTime.allows(a, actor, actor));
+    }
     const known = [...actor.abilities, FightOptions.armed(actor),
       ...actor.team === 'fighters' ? ['wait', 'flee', ...Parley.heard(at.catalog, at.fighters, at.departed, at.bout)
         ? [Parley.id] : []] : []];
@@ -40,7 +45,8 @@ export class FightOptions {
   // Its plain blow, by the weapon in hand.
   private static armed(actor: Fighter): string { return actor.equipment?.weapon?.missile ? 'ranged' : 'melee'; }
   private static ready(actor: Fighter, a: ArenaAbility, fighters: Fighter[]): boolean {
-    return !a.world && !(actor.cooldowns[a.id] ?? 0) && Spellcasting.affordable(actor, a)
+    return !a.world && Spellcasting.affordable(actor, a)
+      && !(actor.summoner && a.effects.some(e => e.kind === 'summon' || e.kind === 'travel'))
       // One of a band gathers a heavy blow at a time (HeavyBlow), so that there is one thing coming to answer.
       && !(a.windup && !actor.windup && fighters.some(f => f.windup && f.hp > 0 && f.team === actor.team))
       && (!Summoning.calls(a) || Summoning.mayCall(actor, fighters))
@@ -73,12 +79,21 @@ export class FightOptions {
     // One who can do nothing it would (charmed by the only foe there is, and set to charge at it) lets its turn go.
     return forced.length ? forced : commands.length ? commands : [{ actor: actor.id, ability: 'wait', target: actor.id }];
   }
-  // Where an ability can be aimed, of those its effects reach (Targeting.aimed). An area is aimed at a place a foe
-  // stands in, by the first foe there (see Positions).
-  private static held(ability: ArenaAbility, actor: Fighter, fighters: Fighter[],
-    aimed: readonly Fighter[] = Positions.aims(actor, fighters, ability)): readonly Fighter[] {
-    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? aimed
-      : aimed.filter(t => FightOptions.open(t, ability)), fighters);
+  // Where an ability can be aimed. reached: whom each kind of target comes to for this actor as the fight stands,
+  // worked out once for all it could do (none, for one ability alone).
+  private static aimed(ability: ArenaAbility, actor: Fighter, fighters: Fighter[], reached?: Reached): Fighter[] {
+    const selected = ability.effects.filter(effect => Targeting.selected(effect.target));
+    // Whom each effect reaches, of the kind it needs (see Targeting.reach).
+    const reach = Targeting.reach(ability.effects, actor, fighters, reached);
+    if (!reach) { return []; }
+    // An area is aimed at a place a foe stands in, by the first foe there (see Positions).
+    const targets = selected.length ? fighters.filter(t => selected.every(e => reach.get(e)!.has(t.id)))
+      : Positions.aims(actor, fighters, ability);
+    if (ApparentTime.held(actor)) { return targets.filter(t => ApparentTime.allows(ability, actor, t)); }
+    const channel = actor.channel;
+    if (channel?.spell === ability.id) { return targets.filter(t => !channel.targets.includes(t.id)); }
+    return HitDicePool.aims(ability, actor, FightOptions.placed(actor, ability) ? targets
+      : targets.filter(t => FightOptions.open(t, ability)), fighters);
   }
   // Whether a command is among those its actor could give now, read of that command alone where nothing the actor is
   // under turns what it could do on the rest (compelled to one act, or taunted onto one foe): true says it is one of

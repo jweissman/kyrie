@@ -217,7 +217,14 @@ describe('SRD fidelity rows', () => {
       'inflict_light_wounds_mass', 'inflict_minor_wounds', 'inflict_moderate_wounds', 'inflict_moderate_wounds_mass',
       'inflict_serious_wounds', 'inflict_serious_wounds_mass', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
-      'wail_of_the_banshee_death', 'weakness']);
+      'wail_of_the_banshee_death', 'weakness',
+      'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',
+      'hold_person_mass', 'implosion', 'phantasmal_killer', 'shapechange', 'spellturning', 'stoneskin',
+      'summon_monster', 'summon_monster_divine', 'summon_monster_ii', 'summon_monster_ii_divine',
+      'summon_monster_iii', 'summon_monster_iii_divine', 'summon_monster_iv', 'summon_monster_iv_divine',
+      'summon_monster_ix', 'summon_monster_ix_divine', 'summon_monster_v', 'summon_monster_v_divine',
+      'summon_monster_vi', 'summon_monster_vi_divine', 'summon_monster_vii', 'summon_monster_vii_divine',
+      'summon_monster_viii', 'summon_monster_viii_divine', 'time_stop', 'weird'].sort());
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',
       identity: 'unassessed' });
     expect(SpellFidelity.row('fireball', 'fireball').grades).toEqual({ structural: 'pass', resolution: 'pass',

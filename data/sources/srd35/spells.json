@@ -3906,11 +3906,11 @@
    "levels": {
     "Sor/Wiz": 6
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "10 ft.",
+   "targets": "10-ft.-radius spherical emanation, centered on you",
+   "duration": "1 round/level (D)",
+   "save": "None",
+   "sr": "No",
    "attack": "none"
   },
   "globe-of-invulnerability-lesser": {
@@ -6309,11 +6309,11 @@
    "levels": {
     "Clr": 6
    },
-   "range": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
    "targets": "One or two called elementals or outsiders, totaling no more than 12 HD, which cannot be more than 30 ft. apart when they appear",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "duration": "Instantaneous",
+   "save": "None",
+   "sr": "No",
    "attack": "none"
   },
   "planar-ally-greater": {
@@ -6325,11 +6325,11 @@
    "levels": {
     "Clr": 8
    },
-   "range": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
    "targets": "Up to three called elementals or outsiders, totaling no more than 18 HD, no two of which can be more than 30 ft. apart when they appear.",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "duration": "Instantaneous",
+   "save": "None",
+   "sr": "No",
    "attack": "none"
   },
   "planar-ally-lesser": {
@@ -6357,11 +6357,11 @@
    "levels": {
     "Sor/Wiz": 6
    },
-   "range": "",
+   "range": "Close (25 ft. + 5 ft./2 levels); see text",
    "targets": "Up to three elementals or outsiders, totaling no more than 12 HD, no two of which can be more than 30 ft. apart when they appear",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "duration": "Instantaneous",
+   "save": "Will negates",
+   "sr": "No and Yes; see text",
    "attack": "none"
   },
   "planar-binding-greater": {
@@ -6373,11 +6373,11 @@
    "levels": {
     "Sor/Wiz": 8
    },
-   "range": "",
+   "range": "Close (25 ft. + 5 ft./2 levels); see text",
    "targets": "Up to three elementals or outsiders, totaling no more than 18 HD, no two of which can be more than 30 ft. apart when they appear.",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "duration": "Instantaneous",
+   "save": "Will negates",
+   "sr": "No and Yes; see text",
    "attack": "none"
   },
   "planar-binding-lesser": {
@@ -7281,11 +7281,11 @@
     "Clr": 4,
     "Pal": 4
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Touch",
+   "targets": "Creature touched",
+   "duration": "Instantaneous",
+   "save": "Will negates (harmless)",
+   "sr": "Yes (harmless)",
    "attack": "none"
   },
   "restoration-greater": {
@@ -7295,11 +7295,11 @@
    "levels": {
     "Clr": 7
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Touch",
+   "targets": "Creature touched",
+   "duration": "Instantaneous",
+   "save": "Will negates (harmless)",
+   "sr": "Yes (harmless)",
    "attack": "none"
   },
   "restoration-lesser": {

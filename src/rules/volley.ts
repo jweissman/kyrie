@@ -7,7 +7,7 @@ import type { Fighter } from '../model';
 // count, or aimed at many, is one application as before.
 export class Volley {
   static of(effect: Effect): boolean {
-    return effect.kind === 'damage' && effect.target === 'enemy' && !!effect.count;
+    return effect.kind === 'damage' && (effect.target === 'enemy' || effect.target === 'self') && !!effect.count;
   }
   // Who each blow of the volley falls on, as they are about to be dealt: the chosen foe, or the next standing.
   static next(chosen: Fighter, fighters: Fighter[]): Fighter | undefined {

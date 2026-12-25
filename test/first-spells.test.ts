@@ -40,8 +40,9 @@ describe('the spells shown at creation', () => {
       // A cycle's dice are read as a random's (Prismatic Spray, on the evoker's card since SRD case 35).
       const effects = Content.abilities.find(a => a.id === s.id)!.effects
         .flatMap(e => e.kind === 'random' || e.kind === 'cycle' ? e.effects : [e]);
-      const rolled = effects.flatMap(e => 'amount' in e && e.amount
-        ? [MechanicsText.amount(e.amount, SpellLines.actor)] : []).join(' ').replace(/\s+/g, '');
+      const rolled = effects.flatMap(e => [
+        ...'amount' in e && e.amount ? [MechanicsText.amount(e.amount, SpellLines.actor)] : [],
+        ...e.kind === 'apply' ? [MechanicsText.duration(e.duration, e.clock)] : []]).join(' ').replace(/\s+/g, '');
       for (const die of `${s.line} ${s.does}`.match(/\d+d\d+/g) ?? []) {
         expect([s.id, rolled]).toEqual([s.id, expect.stringContaining(die)]);
       }

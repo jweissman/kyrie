@@ -29,7 +29,7 @@ export class WorldStart {
     { name: 'Elen', raceId: 'elf', classId: 'ranger', backgroundId: 'hunter' },
     { name: 'Bran', raceId: 'human', classId: 'warrior', backgroundId: 'locksmith', traits: ['toughness'] },
     { name: 'Dori', raceId: 'dwarf', classId: 'cleric', backgroundId: 'medic', traits: ['vitalist'],
-      spells: ['cure', 'bless', 'anoint', 'prayer', 'cure_moderate', 'cure_serious'] }];
+      spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'] }];
   static async begun(base: BundleSource, origin: Parameters<typeof Origins.write>[0] | undefined,
     opening: string | undefined, at: At): Promise<Told | undefined> {
     const stock = opening ? await StockOpenings.load(base, opening) : undefined;

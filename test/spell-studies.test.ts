@@ -1,0 +1,201 @@
+import { describe, expect, it } from 'bun:test';
+import { Battle, type Fighter } from '../src/arena';
+import { Content } from '../src/content';
+import { Canon } from '../src/canon/canon';
+import { ItemCatalog } from '../src/item-catalog';
+import { AbilityUse } from '../src/ability-use';
+import { Effects, type EffectContext } from '../src/effects';
+import { Expressions } from '../src/rules/expressions';
+import { Advancement } from '../src/rules/advancement';
+import { Creation } from '../src/rules/creation';
+import { SpellFidelity } from '../src/cli/srd-spell-fidelity';
+import { Summoning } from '../src/summoning';
+import studies from '../data/catalog/spell-studies.json';
+
+const content = new Content('the last lesson');
+const lookup = (id: string) => Content.ability(id)!;
+const adept = (abilities: string[], level = 17): Fighter => {
+  const slots = Array<number>(9).fill(2), known = slots.map(() => ['open', 'open']);
+  return { ...content.character('mage', 'mage', 'fighters'), abilities, level, dexterity: 90, intelligence: 22,
+    hp: 200, maxHp: 200, maxSlots: [...slots], slots, prepared: structuredClone(known), ready: known };
+};
+const foe = (id = 'foe', wisdom = 1, constitution = 1): Fighter => ({
+  ...content.character('warrior', id, 'goblins'), level: 1, hp: 300, maxHp: 300, wisdom, constitution,
+  dexterity: 1, abilities: ['wait'] });
+const trial = (mage: Fighter, enemies: Fighter[], seed = 'hall') => {
+  const context: EffectContext = { actor: mage, fighters: [mage, ...enemies], turn: 1, events: [],
+    content, abilities: Content.abilities.map(a => a.id), retreat: false, location: null };
+  const cast = (spell: string, target = 'mage') =>
+    AbilityUse.perform(lookup(spell), target, new Expressions(seed), context);
+  return { cast, context };
+};
+
+describe('specialist studies', () => {
+  it('teaches three playable source spells per rank in every school and domain', () => {
+    const seen = new Set<string>();
+    for (const calling of ['mage', 'cleric']) {
+      for (const way of Canon.classes[calling]!.specializations!) {
+        const access = Canon.traits[way]!.spellAccess!, key = access.school ?? access.domain!;
+        if (key === 'all') { continue; }
+        const tiers = studies[key as keyof typeof studies];
+        expect(tiers, way).toHaveLength(10);
+        seen.add(key);
+        const student = content.createCreature(ItemCatalog.canon, way, {
+          raceId: 'human', classId: calling, traits: [way], level: 17 });
+        student.state.advances = { spells: 1, qualities: 0 };
+        const available = new Set([...student.base.abilities, ...student.state.learnedAbilities,
+          ...Advancement.learnable(student)]);
+        for (const [level, ids] of tiers.entries()) {
+          expect(new Set(ids).size, key).toBe(3);
+          expect(new Set(ids.map(id => lookup(id).name)).size, key).toBe(3);
+          const book = Creation.spellbook(access.tradition, level, key);
+          for (const id of ids) {
+            const a = Canon.abilities[id]!;
+            expect(book, key).toContain(id);
+            expect(available.has(id), way + ' ' + id).toBe(true);
+            expect(!!(a.source?.orsino || SpellFidelity.map[id]) && lookup(id).effects.length > 0, id).toBe(true);
+          }
+        }
+      }
+    }
+    expect(seen.size).toBe(26);
+  });
+});
+
+describe('high magic and its lesser forms', () => {
+  it('allows one private action for Borrowed Moment and 1d4+1 for Time Stop without touching a foe', () => {
+    for (const id of ['quicksilver_soles', 'time_stop']) {
+      const mage = adept([id, 'armor', 'magic_missile', 'wait']);
+      const b = new Battle({ id, combatants: [mage, foe()], abilities: Content.abilities }, 'hourglass', 60);
+      const action = (name: string) => b.legalCommands().find(c => c.ability === name && c.target === 'mage')!;
+      const cast = b.step(action(id));
+      const grant = cast.flatMap(e => e.type === 'status' && e.detail === 'timestopped' ? [e.amount!] : [])[0]!;
+      expect(grant).toBeGreaterThanOrEqual(id === 'time_stop' ? 2 : 1);
+      expect(grant).toBeLessThanOrEqual(id === 'time_stop' ? 5 : 1);
+      for (let j = 0; j < grant; j++) {
+        expect(b.state.actor).toBe('mage');
+        expect(b.legalCommands().some(c => c.target !== 'mage' || c.ability === id)).toBe(false);
+        b.step(action(j ? 'wait' : 'armor'));
+      }
+      expect(b.state.actor).toBe('foe');
+      expect(b.state.combatants[0]!.statuses.some(s => s.id === 'timestopped')).toBe(false);
+    }
+  });
+  it('turns whole targeted spells up to the ward’s reserve, never an area or touch', () => {
+    for (const [id, low, high] of [['spellcatchers_knot', 1, 1], ['spellturning', 7, 10],
+      ['perfect_turning', 15, 15], ['shadow_form', 6, 6]] as const) {
+      const mage = adept([id]), enemy = { ...adept(['magic_missile']), team: 'goblins' as const, id: 'foe' };
+      const { cast, context } = trial(mage, [enemy]);
+      cast(id);
+      const ward = mage.statuses.find(s => Canon.conditions[s.id]?.turnSpells)!;
+      const reserve = ward.amount!;
+      expect(reserve).toBeGreaterThanOrEqual(low);
+      expect(reserve).toBeLessThanOrEqual(high);
+      context.actor = enemy;
+      cast('shocking_grasp', 'mage');
+      cast('fireball', 'mage');
+      expect(ward.amount).toBe(reserve);
+      const before = mage.hp, caster = enemy.hp;
+      enemy.ready![0] = ['magic_missile'];
+      enemy.slots![0] = 1;
+      cast('magic_missile', 'mage');
+      expect(mage.hp).toBe(before);
+      expect(caster - enemy.hp).toBeGreaterThanOrEqual(10);
+      expect(context.events.filter(e => e.type === 'damage' && e.target === enemy.id)).toHaveLength(5);
+      expect(ward.amount).toBe(reserve - 1);
+      expect(mage.statuses.includes(ward)).toBe(reserve > 1);
+    }
+  });
+  it('sustains Implosion against four different bodies for one slot, until the caster breaks off', () => {
+    const mage = adept(['implosion', 'wait']);
+    mage.ready![8] = ['implosion'];
+    mage.slots![8] = 1;
+    const victims = [foe('a', 1, 100), foe('b'), foe('c'), foe('d'), foe('e')];
+    const { cast } = trial(mage, victims);
+    cast('implosion', 'a');
+    expect(victims[0]!.hp).toBe(300);
+    expect(mage.ready![8]).toEqual([]);
+    expect(() => cast('implosion', 'a')).toThrow('Already targeted');
+    for (const v of victims.slice(1, 4)) { cast('implosion', v.id); expect(v.hp).toBe(0); }
+    expect(() => cast('implosion', 'e')).toThrow('No ready slot');
+    const priest = adept(['implosion', 'wait']), play = trial(priest, [foe('a'), foe('b')]);
+    play.cast('implosion', 'a');
+    expect(priest.channel?.remaining).toBe(3);
+    play.cast('wait');
+    expect(priest.channel).toBeUndefined();
+    play.cast('implosion', 'b');
+    expect(priest.ready![8]).toEqual([]);
+  });
+  it('asks each victim to disbelieve before testing Fortitude against the phantasm', () => {
+    for (const spell of ['weird', 'phantasmal_killer']) {
+      const victims = [foe('safe', 100), foe('hurt', 1, 100), foe('lost')];
+      const { cast, context } = trial(adept([spell]), victims);
+      if (spell === 'weird') { cast(spell); }
+      else {
+        for (const v of victims) { context.free = true; cast(spell, v.id); }
+      }
+      const saves = (id: string) => context.events.flatMap(e => e.type === 'save' && e.target === id ? [e.kind] : []);
+      expect(saves('safe')).toEqual(['will']);
+      expect(saves('hurt')).toEqual(['will', 'fortitude']);
+      expect(victims[0]!.hp).toBe(300);
+      expect(victims[1]!.hp).toBeGreaterThanOrEqual(282);
+      expect(victims[1]!.hp).toBeLessThanOrEqual(297);
+      expect(victims[1]!.statuses.some(s => s.id === 'stun')).toBe(spell === 'weird');
+      expect(victims[2]!.hp).toBe(0);
+    }
+  });
+  it('limits the lesser hold to one foe for one round and lets every held creature save again', () => {
+    for (const id of ['knotted_shadow', 'hold_person_arcane', 'hold_monster', 'hold_monster_law',
+      'hold_person_mass', 'hold_monster_mass']) {
+      const victims = [foe(), foe('other')], { cast } = trial(adept([id]), victims);
+      cast(id, id.endsWith('_mass') ? 'mage' : 'foe');
+      const held = victims.flatMap(f => f.statuses.filter(s => s.id === 'paralyzed'));
+      expect(held, id).toHaveLength(id.endsWith('_mass') ? 2 : 1);
+      expect(held[0]!.remaining).toBe(id === 'knotted_shadow' ? 1 : 17);
+      expect(held[0]!.again?.kind).toBe('will');
+    }
+  });
+  it('spends Stoneskin only against physical harm stopped, including a short final reduction', () => {
+    const mage = adept(['stoneskin']), { cast, context } = trial(mage, [foe()]);
+    context.castingLevel = 17;
+    cast('stoneskin');
+    const skin = mage.statuses.find(s => s.id === 'stoneskin')!;
+    expect(skin).toMatchObject({ remaining: 17, clock: 'world-time', amount: 150 });
+    const strike = (amount: number, tags?: string[]) =>
+      Effects.damage(mage, { type: 'slashing', amount, tags }, context);
+    strike(8, ['adamantine']);
+    expect(skin.amount).toBe(150);
+    strike(7);
+    expect(skin.amount).toBe(143);
+    for (let j = 0; j < 14; j++) { strike(10); }
+    expect(skin.amount).toBe(3);
+    strike(10);
+    expect(mage.hp).toBe(185);
+    expect(mage.statuses).not.toContain(skin);
+  });
+  it('grants a dragon’s hide, strength, flight and fire resistance for ten minutes a level', () => {
+    const mage = adept(['shapechange']), strength = Effects.scores(mage).strength;
+    trial(mage, [foe()]).cast('shapechange');
+    expect(Effects.scores(mage).strength).toBe(strength + 12);
+    expect(Effects.modifiers(mage).hide).toBe(8);
+    expect(Effects.modifiers(mage).resistances?.fire).toBe(1);
+    expect(mage.statuses.find(s => s.id === 'flight')!.remaining).toBe(1700);
+  });
+  it('calls one bounded ally on both lists and dismisses it after the last full round', () => {
+    const spells = Object.entries(SpellFidelity.map).filter(([, k]) => k.startsWith('summon-monster-'));
+    expect(spells).toHaveLength(18);
+    for (const [id] of spells) {
+      const level = lookup(id).spell!.level, mage = adept([id], level * 2 - 1);
+      const { cast, context } = trial(mage, [foe()]);
+      cast(id);
+      const ally = context.fighters.find(f => f.summoner === mage.id)!;
+      expect(ally.level).toBe(mage.level);
+      expect(ally.team).toBe(mage.team);
+      for (let i = 0; i < mage.level; i++) { Summoning.tick(context); }
+      expect(context.fighters).toContain(ally);
+      Summoning.tick(context);
+      expect(context.fighters).not.toContain(ally);
+      expect(context.events.at(-1)).toMatchObject({ type: 'dismiss', target: ally.id });
+    }
+  });
+});

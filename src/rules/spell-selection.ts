@@ -9,17 +9,21 @@ export interface SpellPlan {
 
 // Orsino's pickInitialSpells (CharacterRecord): a specialist knows every cantrip of its school or domain, then picks
 // three first-level, two second-level and one third-level spell of its tradition; the first pick at each level must
-// lie within the school or domain. Only spells Kyr executes are offered. Where a school or domain has no executable
+// lie within the school or domain or be its first study. Only playable spells are offered. With no executable
 // spell at a level, the restricted pick opens to the whole tradition (a Kyr fallback, reported in the coverage notes).
 export class SpellSelection {
   static plan(spec: Trait): SpellPlan {
     const access = spec.spellAccess!;
     // Orsino's generalist has the school "all": every spell of the tradition is within it.
     const restriction = access.school === 'all' ? undefined : access.school ?? access.domain;
-    return { cantrips: Creation.spellbook(access.tradition, 0, restriction),
+    return { cantrips: Creation.spellbook(access.tradition, 0, restriction, true),
       levels: Object.entries(Creation.picks).map(([level, count]) => {
         const l = Number(level), open = Creation.spellbook(access.tradition, l);
-        const restricted = Creation.spellbook(access.tradition, l, restriction);
+        // A school can teach a signature spell from another school (Mage Armor for abjurers).
+        // Keep the other two for later study. A new life still starts with its own cantrips.
+        const restricted = Creation.spellbook(access.tradition, l, restriction, true);
+        const first = Abilities.study(restriction, l)[0];
+        if (first && open.includes(first) && !restricted.includes(first)) { restricted.push(first); }
         return { level: l, count: Math.min(count, open.length), open,
           restricted: restricted.length ? restricted : open };
       }) };

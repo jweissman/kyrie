@@ -1,3 +1,4 @@
+import studies from '../../data/catalog/spell-studies.json';
 import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
 import type { BodyKind } from '../ports/bodies';
@@ -328,6 +329,7 @@ export class Canon {
   static conditionExact(id: string): Condition | undefined { return this.conditions[id]; }
   static conditionKey(id: string): string { return this.resolve('conditions', id); }
   // An ability by its id, and all of them: the rules' port (src/ports/abilities.ts).
+  static study(way: string, level: number) { return (studies as Record<string, string[][]>)[way]?.[level] ?? []; }
   static abilityOf(id: string): Ability | undefined { return this.abilities[id]; }
   static allAbilities(): [string, Ability][] { return Object.entries(this.abilities); }
   // A trait, a calling, by its id, and each table: the rules' ports (src/ports/traits.ts, src/ports/callings.ts).
@@ -426,7 +428,8 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   belief: { domain: Canon.domainOf.bind(Canon) },
   vocabulary: { context: Canon.vocabulary.bind(Canon) },
   catalog: FantasyCatalog.domain,
-  abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon) },
+  abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon),
+    study: Canon.study.bind(Canon) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },
   effects: { element: Canon.elementOf.bind(Canon), lower: Canon.lowerAbility.bind(Canon), verb: FantasyVerbs.resolve },

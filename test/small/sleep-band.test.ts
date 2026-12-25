@@ -33,7 +33,7 @@ const run = (who: 'rats' | 'dead') => `
 // An enchanter of the fifth level, who knows Sleep (a first-level spell since srd-proving-cases.md case 14), and an
 // evoker of the same level, who does not.
 const enchanter: CreatureGenerationContext = { name: 'Ysabel', raceId: 'human', classId: 'mage', level: 5,
-  traits: ['enchanter'], spells: ['magic_missile', 'sleep', 'charm', 'psionic_blast', 'slow', 'deep_slumber'] };
+  traits: ['enchanter'], spells: ['magic_missile', 'sleep', 'charm', 'psionic_blast', 'blur', 'deep_slumber'] };
 const evoker: CreatureGenerationContext = { name: 'Aud', raceId: 'human', classId: 'mage', level: 5 };
 // The SRD's Sleep (case 14) is saved against at 11 + the casting score's modifier + half the casting level: on the
 // seed 'lull' all three rats fail it (test/sleep holds a save that succeeds, and the four Hit Dice).

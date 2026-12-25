@@ -16,7 +16,7 @@ const glade = `
   Initially Set quantity(party, rations) to 4.
   Goal false.`;
 const two = (cleric: boolean) => [{ name: 'Brokk', raceId: 'dwarf' as const, classId: 'warrior' as const },
-  cleric ? { name: 'Aud', raceId: 'human' as const, classId: 'cleric' as const, level: 7, traits: ['vitalist'] }
+  cleric ? { name: 'Aud', raceId: 'human' as const, classId: 'cleric' as const, level: 9, traits: ['vitalist'] }
     : { name: 'Warren', raceId: 'human' as const, classId: 'warrior' as const }];
 // Brokk down (senseless) or dead; Aud, where she comes, with Raise Dead prepared.
 const fallen = async (o: { slain?: boolean; cleric?: boolean; seed?: string }) => {
@@ -28,7 +28,7 @@ const fallen = async (o: { slain?: boolean; cleric?: boolean; seed?: string }) =
     b.state.hp = 0;
     if (o.slain) { b.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' }); }
     if (o.cleric) {
-      a.state.learnedAbilities.push('raise_dead'); a.state.ready![3] = ['raise_dead']; a.state.prepared![3] = ['raise_dead'];
+      a.state.learnedAbilities.push('raise_dead'); a.state.ready![4] = ['raise_dead']; a.state.prepared![4] = ['raise_dead'];
     }
     lease.commit(lease.creatures);
   } finally { lease.release(); }

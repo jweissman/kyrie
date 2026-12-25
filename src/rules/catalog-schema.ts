@@ -45,6 +45,8 @@ export interface Condition {
   guard?: true;
   // Its holder is braced until their own next turn: a heavy blow gathered against them is turned (HeavyBlow).
   braces?: true;
+  // Personal actions while the initiative order stands still, or a reserve of spell levels to turn.
+  privateTime?: true; turnSpells?: true;
   // What each point of the amount it was laid with adds (see ConditionAmount: Ray of Enfeeblement's Strength −1).
   perAmount?: Modifiers;
   // Levels taken (energy drain): its holder stands as many levels lower as it counts, until it is lifted.
@@ -131,7 +133,7 @@ export interface Ability {
   // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
   // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; like?: string; secret?: true };
+    resistance?: boolean; sustain?: number; like?: string; secret?: true };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.

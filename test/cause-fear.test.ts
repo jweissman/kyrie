@@ -7,7 +7,7 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Cause Fear, the SRD's (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28), case 20),
 // and the partial save it runs by
-// (a save's lesser hold): one foe of five Hit Dice or fewer afraid three rounds, or one round if it saves. This spec is
+// (a save's lesser hold): one foe of five Hit Dice or fewer afraid 1d4 rounds, or one round if it saves. This spec is
 // its play-identity test.
 const c = new Content('dread');
 const fear = Content.abilities.find(a => a.id === 'terror')!;
@@ -72,7 +72,8 @@ describe('Cause Fear, by the SRD\'s numbers', () => {
       const b = battle(seed), roll = save(b.step({ actor: 'cleric', ability: 'terror', target: 'g5' }));
       expect(roll?.type === 'save' && [roll.kind, roll.difficulty]).toEqual(['fear', 14]);
       const saved = roll?.type === 'save' && roll.success;
-      expect(afraid(b)).toBe(saved ? 1 : 3);
+      expect(afraid(b)).toBeGreaterThanOrEqual(1);
+      expect(afraid(b)).toBeLessThanOrEqual(saved ? 1 : 4);
       seen[saved ? 'saved' : 'failed']++;
     }
     expect(seen.failed * seen.saved).toBeGreaterThan(0);

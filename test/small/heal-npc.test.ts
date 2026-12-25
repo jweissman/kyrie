@@ -24,7 +24,7 @@ const scene = `
 
 const cleric: CreatureGenerationContext = {
   name: 'Aud', raceId: 'human', classId: 'cleric', level: 2, traits: ['vitalist'],
-  spells: ['cure', 'bless', 'anoint', 'prayer', 'cure_moderate', 'cure_serious'],
+  spells: ['cure', 'bless', 'anoint', 'owls_wisdom', 'cure_moderate', 'cure_serious'],
 };
 
 describe('casting a healing spell on another person', () => {

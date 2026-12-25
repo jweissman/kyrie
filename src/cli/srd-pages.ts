@@ -155,7 +155,7 @@ export class SrdPages {
     for (let pass = 0; pass < 4; pass++) {
       for (const [, s] of spells) {
         // Prose puts Mass first. The heading puts it last, after a comma.
-        const from = s.like ? named.get(s.like) ?? named.get(s.like.replace(/^mass (.+)$/, '$1, mass')) : undefined;
+        const from = s.like ? named.get(s.like) ?? named.get(s.like.replace(/^(mass|lesser|greater) (.+)$/, '$2, $1')) : undefined;
         for (const f of fields.filter(f => from && !s[f])) { s[f] = from![f]; }
         if (s.damage && from?.attack === 'melee touch' && s.range === 'Touch'
           && /creature/i.test(s.targets) && s.attack === 'none') {

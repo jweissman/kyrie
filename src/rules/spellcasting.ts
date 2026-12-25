@@ -8,7 +8,7 @@ import { DailyUses, type Daily } from './daily-uses';
 // What a caster carries for spells: slots by spell level, the spell prepared in each, and which are still ready.
 // innate: a creature's own powers by its kind (a ghoul's paralysing touch, a vampire's drain), cast without slots.
 interface Caster { slots?: number[]; mana: number; prepared?: string[][]; ready?: string[][]; innate?: string[];
-  level?: number; daily?: Daily }
+  level?: number; daily?: Daily; channel?: { spell: string; remaining: number } }
 interface Spell { id?: string; cost?: number; spell?: { level: number }; uses?: number }
 
 // Spellcasting by slots, as the SRD has it. A caster has slots for each spell level, from its class table and level.
@@ -89,11 +89,13 @@ export class Spellcasting {
   }
   // How many casts of a spell the ready slots allow: those of its level or higher.
   static casts(caster: Caster, ability: Spell): number {
+    if (caster.channel && caster.channel.spell === ability.id) { return caster.channel.remaining; }
     return (caster.ready ?? []).slice((ability.spell?.level ?? 1) - 1).reduce((n, r) => n + r.length, 0);
   }
   // Whether it can be used now: what it costs is there, and what it can do only so often a day is not used up (an
   // innate spell draws on its kind's spells a day: see DailyUses).
   static affordable(caster: Caster, ability: Spell): boolean {
+    if (caster.channel && caster.channel.spell === ability.id) { return true; }
     if (!DailyUses.ready(caster, ability)) { return false; }
     if (ability.spell && caster.innate?.includes(ability.id ?? '')) { return true; }
     if (ability.spell) { return !this.needsSlot(ability) || this.slotFor(caster, ability) !== undefined; }

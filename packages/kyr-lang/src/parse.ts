@@ -34,13 +34,13 @@ type EffectBody =
     target: Target; amount?: Amount; dispellable?: boolean }
   // pattern: Orsino's removeStatus, a case-insensitive pattern over condition names ("hidden|invisible", ".*").
   | { kind: 'remove'; status: string; target: Target; pattern?: string; dispel?: true }
-  | { kind: 'kill'; target: Target }
+  | { kind: 'kill'; target: Target; survive?: Amount; stun?: string }
   | { kind: 'gain'; amount: Amount; resource: Resource; target: Target }
   | { kind: 'learn'; ability: string; target: Target }
   // Orsino's summon: amount creatures (one when unstated) of the named species, or drawn from those `from` names, or
   // from the summoner's ancestry's companions; made at a level (first when unstated). The summoner owns them.
   | { kind: 'summon'; creature: string; target: Target; from?: string[]; byAncestry?: Record<string, string[]>;
-    amount?: Amount; level?: number }
+    amount?: Amount; level?: number; duration?: number | Amount }
   | { kind: 'travel'; location: string; target: 'self' }
   // A verb of the kernel's (data/rules/probing.kyr: burning, opening, lighting…) tried on what it is aimed at, or on
   // the place ("Try opening on it.", "Try lighting here."): declared by the fantasy rules (data/rules/fantasy.kyr),
@@ -72,7 +72,7 @@ export interface ArenaAbility {
   description?: string;
   // A spell spends a slot and is gated by its level; a technique with a level is gated the same way.
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
-  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; resistance?: boolean };
+  spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string; sustain?: number; resistance?: boolean };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

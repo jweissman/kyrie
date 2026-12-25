@@ -6,8 +6,8 @@ import type { CombatEvent, Fighter } from '../src/model';
 
 // Ghoul Touch by the SRD's numbers (doc/architecture/mission-22/srd-proving-cases.md (archived: docs-prune-2026-12-28),
 // case 36), Orsino's Paralyzing
-// Touch: second level, necromancy, one humanoid a melee touch lands on (case 35's touch), paralysed six rounds (the
-// SRD's 1d6+2, its mean rounded up) unless a Fortitude save at case 7's difficulty negates it. Its play-identity test.
+// Touch: second level, necromancy, one humanoid a melee touch lands on (case 35's touch), paralysed for
+// 1d6+2 rounds unless a Fortitude save at case 7's difficulty negates it. Its play-identity test.
 const c = new Content('ghoul-touch');
 const touch = Content.abilities.find(a => a.id === 'paralyzing_touch')!;
 const hardy = (f: Fighter, level = 3): Fighter => ({ ...f, level, hp: 300, maxHp: 300 });
@@ -27,17 +27,17 @@ const cast = (seed: string, foe: Fighter) => {
 };
 const of = (events: CombatEvent[], type: 'attack' | 'save' | 'status') => events.filter(e => e.type === type);
 describe('Ghoul Touch, by the SRD\'s numbers', () => {
-  it('is a second-level necromancy on one humanoid, six rounds, a Fortitude save at the SRD\'s difficulty', () => {
+  it('is a second-level necromancy on one humanoid, 1d6+2 rounds, a Fortitude save at the SRD\'s difficulty', () => {
     const e = touch.effects[0]!;
     expect(touch.spell).toEqual({ tradition: 'arcane', level: 2, school: 'necromancy', resistance: true });
     expect([e.kind, e.target, e.targetTrait, e.touch, e.save?.kind]).toEqual(['apply', 'enemy', 'humanoid', 'melee',
       'fortitude']);
-    expect(e.kind === 'apply' && e.duration).toBe(6);
+    expect(e.kind === 'apply' && e.duration).toEqual({ kind: 'deem', expression: '1d6 + 2' });
     const d = e.save!.difficulty;
     expect(Amounts.mean(d.kind === 'deem' ? d.expression : '', { castingLevel: 3, castingScore: 16, bonusSpellDC: 0 }))
-      .toBe(16);
+      .toBe(15);
   });
-  it('touches first: a miss lays nothing and asks no save; a hit is saved against, and held for six rounds', () => {
+  it('touches first: a miss lays nothing and asks no save; a hit is saved against, and held for 1d6+2 rounds', () => {
     const outcomes = new Set<string>();
     for (const seed of ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p']) {
       const { b, events } = cast(seed, hardy(c.character('warrior', 'g1', 'goblins'), 1));
@@ -50,9 +50,10 @@ describe('Ghoul Touch, by the SRD\'s numbers', () => {
         continue;
       }
       const [save] = saves;
-      expect(save).toMatchObject({ kind: 'fortitude', stat: 'constitution', difficulty: 16 });
+      expect(save).toMatchObject({ kind: 'fortitude', stat: 'constitution', difficulty: 15 });
       const laid = held.flatMap(e => e.type === 'status' && e.detail === 'paralyzed' ? [e.amount] : []);
-      expect(laid).toEqual(save?.type === 'save' && save.success ? [] : [6]);
+      expect(laid).toHaveLength(save?.type === 'save' && save.success ? 0 : 1);
+      for (const n of laid) { expect(n!).toBeGreaterThanOrEqual(3); expect(n!).toBeLessThanOrEqual(8); }
       expect(b.state.combatants.find(f => f.id === 'g1')!.statuses.some(s => s.id === 'paralyzed')).toBe(laid.length > 0);
       outcomes.add(save?.type === 'save' && save.success ? 'saved' : 'held');
     }

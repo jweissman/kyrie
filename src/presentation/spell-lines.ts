@@ -51,6 +51,9 @@ export class SpellLines {
     weakened: 'weakness', fatigued: 'weariness', slow: 'slowness', polymorphed: 'a changed shape' };
   private static readonly numbers = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
   static of(spell: ArenaAbility, whole = false): string {
+    if (spell.description && (spell.spell?.sustain || spell.effects.some(e => e.kind === 'kill' && e.survive))) {
+      return spell.description.replace(/[.]$/, '');
+    }
     const harms: Effect[] = spell.effects.filter(e => e.kind === 'damage' || e.kind === 'drain');
     const laid = spell.effects.filter((e): e is Laid => e.kind === 'apply');
     const rest = spell.effects.filter(e => !harms.includes(e) && e.kind !== 'apply');
@@ -75,6 +78,9 @@ export class SpellLines {
   // The rules behind the line: what each condition laid does, and the save that resists the spell, if one does.
   static rules(spell: ArenaAbility): string[] {
     const laid = [...new Set(spell.effects.flatMap(e => e.kind === 'apply' ? [e.status] : []))];
+    if (spell.resist && spell.effects.some(e => e.kind === 'kill' && e.survive)) {
+      return ['A Will save dispels the vision. Only a failed save calls for Fortitude.'];
+    }
     const save = spell.effects.find(e => e.save)?.save ?? spell.resist;
     return [...laid.map(id => MechanicsText.condition(id, this.actor)).filter((c): c is string => !!c),
       ...save ? [`${this.upper(MechanicsText.save(save, this.actor))}.`] : []];

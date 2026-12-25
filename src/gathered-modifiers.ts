@@ -73,9 +73,12 @@ export class GatheredModifiers {
   }
   private static gather(fighter: Fighter): Modifiers {
     const conditions = [...new Set(fighter.statuses.map(s => s.id))].map(id => {
-      const statuses = Content.statuses, condition = statuses[id];
-      if (!condition || !Object.hasOwn(statuses, id)) { throw new Error(`Unknown status ${id}`); }
-      return condition.modifiers;
+      const condition = Content.statuses[id];
+      if (!condition || !Object.hasOwn(Content.statuses, id)) { throw new Error(`Unknown status ${id}`); }
+      const reduction = condition.modifiers.reduces;
+      const left = reduction && fighter.statuses.find(s => s.id === id)?.amount;
+      return reduction && left !== undefined && left < reduction.amount
+        ? { ...condition.modifiers, reduces: { ...reduction, amount: left } } : condition.modifiers;
     });
     // What a condition laid with an amount adds for it (see ConditionAmount).
     const counted = fighter.statuses.filter(s => s.amount)

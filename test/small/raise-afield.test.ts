@@ -12,18 +12,19 @@ import type { CreatureStore } from '../../src/creature-store';
 const glade = `
   Place glade "the glade" is room outdoors.
   Company party "You" of 2 at glade.`;
-const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'cleric' as const, level: 7, traits: ['vitalist'] },
+const party = [{ name: 'Aud', raceId: 'human' as const, classId: 'cleric' as const, level: 9, traits: ['vitalist'] },
   { name: 'Wat', raceId: 'human' as const, classId: 'warrior' as const, level: 3 }];
-// Wat dead where he fell; Aud, a vitalist of the seventh level, with Raise Dead in her fourth-level slot, or not.
-const dead = async (prepared: boolean) => {
-  const t = await Tiny.start(glade, { horizon: ['services'], party });
+// Wat dead where he fell; Aud, a vitalist of the ninth level, with Raise Dead in her fifth-level slot, or not.
+const dead = async (prepared: boolean, level = 9) => {
+  const t = await Tiny.start(glade, { horizon: ['services'], party: [{ ...party[0]!, level }, party[1]!] });
   const store = (t.campaign as unknown as { creatures: CreatureStore }).creatures;
   const ids = ['Aud', 'Wat'].map(n => t.campaign.readout.creatures.find(c => c.name === n)!.id);
   const lease = store.acquire(ids);
   try {
     const [a, w] = lease.creatures as [typeof lease.creatures[0], typeof lease.creatures[0]];
-    if (prepared) {
-      a.state.learnedAbilities.push('raise_dead'); a.state.ready![3] = ['raise_dead']; a.state.prepared![3] = ['raise_dead'];
+    if (prepared) { a.state.learnedAbilities.push('raise_dead'); }
+    if (prepared && level >= 9) {
+      a.state.ready![4] = ['raise_dead']; a.state.prepared![4] = ['raise_dead'];
     }
     w.state.hp = 0; w.state.conditions.push({ id: 'slain', remaining: 1, clock: 'until-removed' });
     lease.commit(lease.creatures);
@@ -37,6 +38,7 @@ const wat = (t: Tiny) => t.campaign.readout.creatures.find(c => c.name === 'Wat'
 describe('a party cleric\'s Raise Dead between fights', () => {
   it('is offered on the dead, and nothing that only heals is', async () => {
     expect(on(await dead(true), 'Wat').map(c => c.name)).toEqual(['Use Raise Dead on Wat']);
+    expect(on(await dead(true, 8), 'Wat')).toEqual([]);
     expect(on(await dead(false), 'Wat')).toEqual([]);
   });
   it('spends the slot and brings the dead back with the spell\'s share of their health', async () => {
@@ -45,7 +47,7 @@ describe('a party cleric\'s Raise Dead between fights', () => {
     expect(t.campaign.events.at(-1)!.combat.some(e => e.type === 'revive' && e.target === wat(t).id)).toBe(true);
     expect(wat(t).state.hp).toBe(Math.floor(most / 2));
     expect(wat(t).state.conditions.some(s => s.id === 'slain')).toBe(false);
-    expect(t.campaign.readout.creatures.find(c => c.name === 'Aud')!.state.ready![3]).toEqual([]);
+    expect(t.campaign.readout.creatures.find(c => c.name === 'Aud')!.state.ready![4]).toEqual([]);
     expect(on(t, 'Wat').some(c => /Raise Dead/.test(c.name))).toBe(false);
   });
 });
