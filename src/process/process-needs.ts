@@ -15,7 +15,7 @@ export class ProcessNeeds {
     return ProcessMemo.of(module, `waits|${id}`, () => this.read(module, when, way));
   }
   private static read(module: Module, when: Predicate, way: Way): Waited {
-    const wanted = Bearing.asked(when, way, this.namedConditions(module)), toward = new Map<Wanted, Wanted[]>();
+    const wanted = this.asked(module, when, way), toward = new Map<Wanted, Wanted[]>();
     // An aim that may end in more ways than one may end badly, and which is which is not said: what would bring one of
     // its ends about by a rule is waited on either way (the votes that carry the sale of a plot, and those against).
     const sure = way === 'up' || new Set(wanted.filter(w => w.way === 'up').map(w => w.name)).size < 2;
@@ -48,6 +48,15 @@ export class ProcessNeeds {
     }
     const calls = [...wanted, ...toward.keys()].filter(c => !['at', 'quantity'].includes(c.name));
     return { calls, toward };
+  }
+  // Its own condition, the conditions it names read through. But an aim's guard is left by its name: a condition asked
+  // beside something still to be done (`drained(party) and not lifted(grate)`) says when the aim holds, not what it is
+  // for. The guard undone, the aim is gone and nothing is done, so that is no step: the mill's grating to be lifted,
+  // the gold had gone to paying Morrow off (OR-11288).
+  private static asked(module: Module, when: Predicate, way: Way): Wanted[] {
+    const named = this.namedConditions(module), parts = this.conjuncts(when);
+    const guarded = way === 'down' && parts.some(p => p.kind === 'not');
+    return parts.flatMap(p => Bearing.asked(p, way, guarded && p.kind !== 'not' ? [] : named));
   }
   // The conditions its module names, read through to what they say (OR-11288). Not one that looks for whoever or
   // whatever answers (a potion in anybody's pack: memberOf(?m, party)), of which anyone who joined and anything taken
