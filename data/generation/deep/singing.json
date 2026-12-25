@@ -12,10 +12,14 @@
     "ground": ["fell", "heath", "wood"],
     "danger": 1
   },
+  "deeper": "The humming in the stone is louder toward {to}.",
   "levels": [
     {
       "id": "porch",
       "names": ["the porch", "the outer halls"],
+      "purpose": "The Stone-Singers let strangers in this far and no further.",
+      "landmark": { "at": "doors", "seen": "Every slab in the hall of doors still swings at a push." },
+      "gate": "the pivot-door",
       "spine": ["mouth", "doors", "gallery", "stair_head"],
       "branches": [
         { "at": "doors", "roles": ["listening", "?dormitory"] },
@@ -26,6 +30,9 @@
     {
       "id": "choir",
       "names": ["the choir", "the singing halls"],
+      "purpose": "From here the Stone-Singers sang the rock into halls, and used no chisel.",
+      "landmark": { "at": "choir_hall", "seen": "Their choir would hold a whole town, standing." },
+      "gate": "the singing door",
       "round": { "from": "stair_foot", "to": "tuning", "kind": "crawl", "minutes": 30, "names": ["a narrow passage round behind the choir"] },
       "spine": ["stair_foot", "choir_hall", "tuning", "deep_door"],
       "branches": [
@@ -37,6 +44,9 @@
     {
       "id": "still",
       "names": ["the still halls", "where the song stopped"],
+      "purpose": "The song failed down here, and the singers went into the stone with it.",
+      "landmark": { "at": "chorus", "seen": "They stand in the chorus with their mouths open, every one of them stone." },
+      "gate": "the split in the unfinished wall",
       "spine": ["landing", "chorus", "nave", "heart"],
       "branches": [
         { "at": "chorus", "roles": ["echoes"] },
@@ -54,25 +64,25 @@
   ],
   "roles": {
     "mouth": { "lit": true, "names": ["the mouth of the hall"], "scenes": ["Inside the mouth the rock is as smooth as without, the floor worn into a shallow trough by feet. The air coming out of the hill is cool and has no smell. Somewhere far in, something is humming."] },
-    "doors": { "names": ["the hall of doors"], "scenes": ["A long hall with doors along both sides, each a single slab of the hill's stone. They stand open or shut on pivots still true. Your footsteps come back to you a little higher than you made them."] },
+    "doors": { "names": ["the hall of doors"], "scenes": ["A long hall with doors along both sides, each a single slab of the hill's stone. They stand open or shut on pivots still true."] },
     "listening": { "names": ["the listening-room"], "scenes": ["A round room with a bench cut round its wall and a hollow in its floor like a bowl. Speak, and the room gives it back to you from behind your head, softly, a moment late."],
       "hears": { "thing": "the bowl in the floor", "heard": "With your ear to the bowl the whole of the upper hall is in it, small and near: water dripping somewhere, the low hum of the hill, your own breath coming back to you.", "carried": "Out of the bowl, as if at your shoulder: {sound}, in {room}." } },
     "dormitory": { "names": ["the sleepers' hall"], "scenes": ["A hall of shelves cut into the rock for beds, each hollowed to the shape of a sleeper."] },
-    "gallery": { "names": ["the echoing gallery"], "scenes": ["A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed. There is a hum in the stone here, very low, that may only be the blood in your ears."] },
+    "gallery": { "names": ["the echoing gallery"], "scenes": ["A gallery that bends, and bends again, so that what you say runs on ahead of you round the corners and comes back changed. There is a hum in the stone here, very low."] },
     "vent": { "names": ["the sounding-shaft"], "scenes": ["A shaft goes up out of the gallery's roof, smooth as a flute, and the wind across its top far above makes it sing one long note, over and over. Grey daylight comes down it."] },
     "stair_head": { "names": ["the head of the stair"], "scenes": ["The gallery ends at a stair going down into the hill. A stone door stands closed across it on its pivot, its edge sunk a finger's breadth into the floor."] },
     "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down into a hall so high your light does not find its roof. The sound of your steps goes up into it and does not come back."] },
-    "choir_hall": { "names": ["the choir"], "scenes": ["Tiers of stone rise round three sides of the hall like the inside of a bowl, worn smooth where people stood. The fourth wall is cut with lines that are not letters but music, kept the only way the Stone-Singers kept anything."] },
-    "cantors": { "names": ["the cantors' rooms"], "scenes": ["Small rooms off the choir, with hearths cut in their walls and stone shelves. On the shelves are a bowl, a reed, and the shape of a flute in the dust. In one hearth, purple stone catches your light."], "finds": [{ "cue": "purple stone catches your light", "found": "In the cold hearth lies a bell cut out of one amethyst, its clapper amethyst too.", "valuable": "amethyst_bell" }] },
+    "choir_hall": { "names": ["the choir"], "scenes": ["Tiers of stone rise round three sides of the hall like the inside of a bowl, worn smooth where people stood. The fourth wall is cut with lines that are not letters but music."] },
+    "cantors": { "names": ["the cantors' rooms"], "scenes": ["Small rooms off the choir, with hearths cut in their walls and stone shelves. In one hearth, purple stone catches your light."], "finds": [{ "cue": "purple stone catches your light", "found": "In the cold hearth lies a bell cut out of one amethyst, its clapper amethyst too.", "valuable": "amethyst_bell" }] },
     "school": { "names": ["the singing-school"], "scenes": ["A room of benches facing a wall cut with the same few lines again and again, smaller and smaller, the way a child copies a letter until it is right."] },
     "tuning": { "names": ["the tuning-room"], "scenes": ["A narrow room hung with stones on stone chains, each cut hollow. Touch one, and its note goes on after your hand has left it. Among them hangs a cord of green and black stone."], "finds": [{ "cue": "a cord of green and black stone", "found": "Among the hanging stones, three pipes of green and black tourmaline hang joined on a cord.", "valuable": "tourmaline_pipes" }] },
     "vault": { "names": ["the singers' store"], "scenes": ["A store behind the tuning-room, cut whole like everything here, with niches round the walls and in some of them what the singers kept for best."] },
     "deep_door": { "names": ["the door of the still halls"], "scenes": ["The choir narrows to a door: a round slab of stone without handle or hinge, filling its doorway like a coin in a slot. A single line is cut in the stone above it."] },
     "landing": { "names": ["the landing"], "scenes": ["Beyond the door the air is still, and the floor goes down by low broad steps. There is no echo at all."] },
-    "chorus": { "names": ["the chorus"], "scenes": ["The hall is full of people standing with their mouths open on a note, every one of them stone. They are the Stone-Singers, as many as the choir above would hold. Their faces are not afraid."] },
+    "chorus": { "names": ["the chorus"], "scenes": ["The hall is full of people standing with their mouths open on a note, every one of them stone. Their faces are not afraid."] },
     "echoes": { "names": ["the hall of echoes"], "scenes": ["A hall where every sound you make comes back, and goes on coming back, fainter, long after you have stopped, until you are not sure which of the voices is yours."] },
-    "nave": { "names": ["the long hall"], "scenes": ["A hall that goes on down by long shallow steps, further than your light. Its walls are sung into faces, the same face again and again, each a little less finished than the last, until at the far end they are only the swell of the stone where a face would have been."] },
-    "unfinished": { "names": ["the unfinished hall"], "scenes": ["Here the halls stop being halls. The rock is sung half smooth, then rough, then raw, in ridges like a wave that set before it could break, and the floor is deep in a grey dust that was stone."] },
+    "nave": { "names": ["the long hall"], "scenes": ["A hall that goes on down by long shallow steps, further than your light. Its walls are sung into faces, each a little less finished than the last, until at the far end there are none."] },
+    "unfinished": { "names": ["the unfinished hall"], "scenes": ["Here the halls stop being halls. The rock is sung half smooth, then rough, then raw, and the floor is deep in a grey dust that was stone."] },
     "heart": { "names": ["the last hall"], "scenes": ["At the bottom of the still halls is a round hall, with a single stone set at its centre on a stone stem. The stone is humming, low and steady: the last note the Stone-Singers held."] },
     "root": { "names": ["the root of the hill"], "scenes": ["Behind the last hall the cut stone gives out into the hill's own rock, cracked and raw. The crack goes a long way down, its edges pushed outward."] }
   },
@@ -120,7 +130,7 @@
     "fears": "knell",
     "words": {
       "Warns": "Behind the humming stone the wall of the last hall stands up out of itself and is a figure, as tall as the hall, made of every singer at once; it opens a mouth that is all their mouths, and the note gets louder.",
-      "Flinches": "You ring the dirge bell over the singers in their stone, as they rang it over their dead. The Unsung stops; the note in it falters, and it goes back from you into the root of the hill, as the dead go when they have been sent."
+      "Flinches": "You ring the dirge bell over the singers in their stone, as they rang it over their dead. The Unsung stops; the note in it falters, and it goes back from you into the root of the hill."
     }
   },
   "bane": {
@@ -171,7 +181,7 @@
     "scene": "A party camped here not long ago, against the smooth wall: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
     "journal": [
       "A notebook, swollen with damp. 'The door across the stair is down on its pivot and will not turn. A bar under its edge might lift it. The gallery hums. Oda says it is only the wind in the shaft. It is not only the wind.'",
-      "A notebook, the last pages written small. 'Below the choir there is a round door with no handle and a line cut over it that is not writing. Oda thinks it is a note, and that the door would open to it, for someone who could read it. There is a crack in the cantors' room that goes down, steep, and air comes up it. We would want the rope.'",
+      "A notebook, the last pages written small. 'Below the choir there is a round door with no handle and a line cut over it. Oda thinks it is a note, and that the door would open to it. There is a crack in the cantors' room that goes down, steep, and air comes up it. We would want the rope.'",
       "A notebook, the last page hardly legible. 'They are all down there, the singers, standing, in stone. Oda went past them to the last hall. The stone in there stood up.'",
       "A notebook with one line in it: 'it is singing them'."
     ]
