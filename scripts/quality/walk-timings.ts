@@ -293,7 +293,13 @@ export class WalkTimings {
       if (!to) { break; }
       frame = await host.handle({ kind: 'travel', destination: to }) as Frame;
     }
-    const sorted = this.sorted(legs);
+    return this.paged(legs);
+  }
+  // No leg walked is not measured, never 0 ms: a measure that read nothing had held, and would have been kept as a
+  // baseline of 0 that any later leg failed (OR-8108).
+  static paged(legs: number[]): Pick<Record<Walked, Reading>, 'page' | 'page95'> {
+    const sorted = this.sorted(legs), none = { value: null, note: 'not measured: the walk took no leg on the page' };
+    if (!sorted.length) { return { page: none, page95: none }; }
     return { page: { value: this.tenth(this.at(sorted, 0.5)), note: `over ${legs.length} of the page's legs` },
       page95: { value: this.tenth(this.at(sorted, 0.95)), note: `the slowest ${this.tenth(sorted.at(-1) ?? 0)} ms` } };
   }
