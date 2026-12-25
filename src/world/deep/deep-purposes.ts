@@ -21,6 +21,8 @@ export interface DeepRole {
   // What a scene promises (a bead or two among the bones), found by searching a room drawn with that scene: its cue
   // in the scene, what searching finds, and the site's valuable it is.
   finds?: DeepFind[];
+  // Made to keep things of worth in: it holds what its level has most of (DeepPlacement.hoarded).
+  hoard?: true;
 }
 export interface DeepFind { cue: string; found: string; valuable: string }
 export interface DeepHearing { thing: string; heard: string; carried: string }

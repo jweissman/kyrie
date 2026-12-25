@@ -30,6 +30,26 @@ export class DeepPlacement {
     const room = c.dwellers!.elite ? this.end(layout, t.room) : t.room.y !== 1;
     return t !== c && room && !this.misplaced(layout, t.dwellers, c.room) && !t.dwellers?.elite;
   }
+  // A room its makers kept things of worth in holds what the level has most of (OR-11173): what was drawn for it
+  // changes rooms with the level's fullest, the coin with the rest, so that the level holds what it held. Never a
+  // camp's: what the earlier party had with them is theirs.
+  static hoarded(contents: DeepContent[], hoards: ReadonlySet<string>): DeepContent[] {
+    for (const c of contents.filter(x => hoards.has(x.room.role) && !x.special)) {
+      const full = contents.filter(x => !hoards.has(x.room.role) && !x.special)
+        .reduce<DeepContent | undefined>((best, x) => this.held(x) > this.held(best) ? x : best, undefined);
+      if (!full || this.held(full) <= this.held(c)) { continue; }
+      [c.guide, full.guide, c.treasure, full.treasure] = [full.guide, c.guide, full.treasure, c.treasure];
+    }
+    return contents;
+  }
+  // How much lies in a room: its things, then its coin where its guide lays any.
+  private static held(c: DeepContent | undefined): number {
+    if (!c?.treasure) { return 0; }
+    return 100 * (c.treasure.items.length + (c.treasure.stones?.length ?? 0))
+      + (this.coined.has(c.guide) ? c.treasure.coin : 0);
+  }
+  // The guides whose rooms have coin lying in them.
+  static readonly coined: ReadonlySet<string> = new Set(['treasure', 'elite', 'special', 'mob']);
   // Two rooms change who lives in them; each band is named for the room it is now in.
   static swap(a: DeepContent, b: DeepContent) {
     const [da, db] = [a.dwellers, b.dwellers];

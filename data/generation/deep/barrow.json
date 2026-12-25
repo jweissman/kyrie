@@ -81,7 +81,7 @@
     "well": { "names": ["the well of offerings"], "scenes": ["A shaft drops through the floor inside a kerb worn smooth by hands. Far down, a white heap catches your light."] },
     "kings_door": { "names": ["the king's door"], "scenes": ["The gallery ends at a door of two carved posts and a lintel, each one stone. Between them is a black opening as tall as a man."] },
     "antechamber": { "names": ["the antechamber"], "scenes": ["Beyond the door the chalk gives way to dark rock. The small chamber is empty but for a stone bench, the floor before it worn by knees."] },
-    "treasury": { "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
+    "treasury": { "hoard": true, "names": ["the king's treasury"], "scenes": ["A low room of stone shelves, most of them bare. A rotted sack, a pick and a man's bones lie where the robbers' tunnel comes through the wall."] },
     "guard_room": { "names": ["the guard-chamber"], "scenes": ["A long low chamber before the king's grave. The king's guard were laid in their arms on the benches down both walls."] },
     "heart": { "names": ["the king's hall"], "scenes": ["The first king's grave is a ring of standing stones under the rock. On a stone bier in the ring lies a cloak gone to dust in the shape of a body."] },
     "deep_grave": { "names": ["the deep grave"], "scenes": ["Behind the ring a smooth-sided pit goes down into the rock. It smells of turned earth."] }
