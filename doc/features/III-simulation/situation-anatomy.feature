@@ -88,6 +88,11 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     In: a companion asks a favour of the company
     Test: leaves the shared rules their words, whatever its sockets are called
 
+  Scenario: What a companion asks is answered wherever they go, and leads before a rest that would outlast it (OR-11494)
+    Spec: test/small/favours.test.ts
+    In: a companion asks a favour of the company
+    Test: is answered wherever whoever asked it is, and leads once a rest would outlast its hour
+
   Scenario: A brick distilled from an adventure is heard of in a generated country, come to, and ended (OR-11111)
     Spec: test/wild-meetings.test.ts
     In: somebody living by a lake

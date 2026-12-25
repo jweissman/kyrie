@@ -29,6 +29,8 @@ THE FAVOUR: The hand in the glove (at home)
 ---
 SCENE THE ASKING at home
 [as sound] [when it is new] *{asker} pulls off a glove. The hand is black to the wrist. 'Something bit me in the dark, before I met you,' {they asker} says. 'I thought it would stop. In eight hours it will be at the shoulder. It has to be cut out, and somebody has to hold the arm.'*
+---
+SCENE THE ANSWER with asker
 * Hold {asker}'s arm, and cut out the bite [mending against the rot 12; when nobody has answered; 20 minutes]
     success: *Under the skin is a tooth as long as a nail. What runs after it is black, and then it is red.* (the bite is out) ({asker} is obliged to you)
     failure: *Two fingers go with it before the blood runs red. {asker} makes no sound until it is done.* (the bite is out) (the fingers are gone) ({asker} is obliged to you)

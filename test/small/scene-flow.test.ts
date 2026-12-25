@@ -87,6 +87,25 @@ describe('a script\'s pages, flowing by links, their choices under them, its con
     await t.play('Climb to the ledge');
     expect(t.journey.offers('Look down')).toBe(true);
   });
+  // OR-11494: a choice had to be at a place, so one a companion waits on an answer to could be made in one room alone.
+  it('stands with somebody named, where they are or wherever they go with the company, at no place of its own', async () => {
+    const page = (where: string) => `SCENE THE ANSWER ${where}\n* Give Hob your hand [when not Hob has seen you]\n    *He takes it.* (Hob has seen you)\n`;
+    expect(() => lowered(page('when the cave is dark'))).toThrow('its choices are at no place, and with nobody');
+    const kyr = lowered(page('with hob')).modules[0]!.kyr, along = world.replace('Goal false.', `
+      Place moor "the moor" is room at 1, 0 outdoors. Passage moor_path "the moor path" is path between mouth and moor taking 5 minutes.
+      Action come(actor: group) "Ask Hob along" { Requires able(actor) and at(actor, moor) and at(hob, mouth).
+        On success { Retract at(hob, mouth). Assert travelsWith(hob, actor). } }
+      Goal false.`);
+    const t = await Tiny.start(`${kyr.trimEnd().slice(0, -1)}${along}\n}\n`, { pages: true, horizon: ['people'] });
+    const there = () => t.journey.offers('Give Hob your hand');
+    expect(there()).toBe(true);
+    await t.play('To the moor');
+    expect(there()).toBe(false);
+    await t.play('Ask Hob along');
+    expect(there()).toBe(true);
+    await t.play('Give Hob your hand');
+    expect([there(), t.journey.holds('cave__seen', 'party')]).toEqual([false, true]);
+  });
   // DR-410, OR-11258: `-> the cave, lit` had written whatever the page's condition took to be true.
   it('writes nothing for a link to a page that says when it stands, and names the page a choice may leave shut', () => {
     const mute = body.replace(' (the cave is lit) ->', ' ->'), more = (text: string, also: string) =>

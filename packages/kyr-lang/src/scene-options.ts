@@ -57,14 +57,16 @@ export class SceneOptions {
   }
   static lower(page: ScenePage, within: PageWhere): void {
     const head = SceneHeads.read(page, within.front, within), id = SceneNames.ident(page.id);
-    const at: PageWhere = { ...within, page: id, here: head.at };
+    const at: PageWhere = { ...within, page: id, here: head.at ?? (head.with && 'site') };
     // Its prose before its first bullet, told where it holds.
     const first = page.beats.findIndex(b => b.kind === 'option');
     ScenePages.observes({ ...page, beats: first < 0 ? page.beats : page.beats.slice(0, first) }, head, at);
-    // A page of beats alone may be at no place: they are played wherever the company is (AS THE DAY GOES ON).
+    // A page of beats alone may be at no place: they are played wherever the company is (AS THE DAY GOES ON). So may
+    // one held with somebody (SCENE … with <who>): its choices stand where they are, or go with the company.
     const choices = this.options(page).some(o => !/^when\s/.test(o.option.label));
-    if (!head.at && choices) {
-      throw new Error(`${at.file}:${page.line}: ${page.id}: its choices are at no place (SCENE ${page.id} at <place>)`);
+    if (!head.at && !head.with && choices) {
+      throw new Error(`${at.file}:${page.line}: ${page.id}: its choices are at no place, and with nobody `
+        + `(SCENE ${page.id} at <place>, or with <who>)`);
     }
     for (const [i, { option, beats }] of this.options(page).entries()) {
       const trigger = /^when\s+(.+?):?$/.exec(option.label);
@@ -235,7 +237,8 @@ export class SceneOptions {
     const failure = r.resolve ? [...spends, ...worse.statements, ...other] : [];
     const h: Head = { ...head, when: [...head.when, ...r.when], after: [...head.after], said: [...head.said ?? [],
       ...r.said ?? []] };
-    const requires = ['able(actor)', `at(actor, ${head.at})`, ...ScenePages.conditions(h, actor, 'actor'),
+    const where = head.at ? [`at(actor, ${head.at})`] : ['at(actor, site)', `(at(${head.with}, site) or travelsWith(${head.with}, actor))`];
+    const requires = ['able(actor)', ...where, ...ScenePages.conditions(h, actor, 'actor'),
       ...acts.needs, ...r.risk ? SceneRisks.requires(r.risk) : []];
     const id = r.id ?? this.named(option, beats, at, by.row), label = `${option.label}${by.row ?? ''}`;
     const parts = [...new Set([...acts.parts, ...worse.parts, ...r.watch ? [SceneValues.watchful] : []])];
@@ -248,7 +251,7 @@ export class SceneOptions {
     const known = { who: 'actor', held: requires };
     SceneLinks.shut(to.link, at, { ...known, line: to.line, made: won_ });
     if (or) { SceneLinks.shut(or.link, at, { ...known, line: or.line, made: lost_ }); }
-    ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once,
+    ScenePages.emit(at, option.line, SceneValues.action({ id, once: r.once, ...head.at ? {} : { site: true },
       label: r.risk ? SceneRisks.label(label, r.risk) : label, ...r.risk ? { member: r.risk.member } : {},
       requires, parts, success, failure, ...r.speaker ? { speaker: r.speaker } : {},
       ...r.about ? { about: r.about } : {},

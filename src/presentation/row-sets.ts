@@ -20,6 +20,7 @@ export class RowSets {
       ends: this.which(rows, r => Processes.ending(world, r.action)),
       // Of those, what answers one who goes with the company and has asked it (a favour).
       asked: this.which(rows, r => Processes.asked(world, r.action)),
+      owed: this.which(rows, r => Processes.owed(world, r.action)),
       // The acts that would bar a way (a wall built back up across the stair).
       bars: this.which(rows, r => WayBars.bars(world, r.action)),
       // The acts that write only that they were tried (listening, touching): what comes of one is what it tells.
