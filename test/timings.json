@@ -2801,6 +2801,7 @@
     "test/pursuit-walk.test.ts": 5600,
     "test/small/gold-rests-grown.test.ts": 6200,
     "test/small/fight-fates.test.ts": 3300,
-    "test/small/spectrum-answer.test.ts": 883
+    "test/small/spectrum-answer.test.ts": 883,
+    "test/small/spectrum-said.test.ts": 1149
   }
 }

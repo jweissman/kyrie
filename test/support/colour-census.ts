@@ -120,7 +120,8 @@ export class ColourCensus {
       const set = [...src.matchAll(new RegExp(`'--([\\w-]+)'\\s*:\\s*${value}`, 'g')),
         ...src.matchAll(new RegExp(`setProperty\\('--([\\w-]+)',\\s*${value}`, 'g'))];
       for (const [, name, value] of set) {
-        if (!/url\(|(?:px|%|deg|s)`/.test(value!)) { out.add(name!); }
+        // A length, a time, a picture or a count (how many lines a line has room for: SaidRoom) is no colour.
+        if (!/url\(|(?:px|%|deg|s)`|^String\(/.test(value!)) { out.add(name!); }
       }
     }
     return out;

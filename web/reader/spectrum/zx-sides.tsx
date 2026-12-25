@@ -94,7 +94,7 @@ export class ZxSides {
       diamond: ZxPlay.head(app, frame).diamond, title: ZxPages.plain(page?.ask ?? m?.name ?? ''),
       lines: first && m ? [...ZxSides.who(m), ...ZxSides.bonds(frame.screen)] : ZxSides.read(app, s.view === 'company' ? m : undefined),
       gauges: first && m ? ZxSides.stats(m) : [], rows, ...fixed ? { fixed } : {}, lit: 0, ...rail.length ? { rail } : {},
-      back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
+      ...ZxPlay.asked(frame), back: app.back, ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} }} />;
   }
   private static readonly named: Record<string, string> = { journal: 'YOUR NOTES', story: 'THE LOG' };
   // What a page of a sheet says: the engine's words of it; the log's, the last of what was told.
@@ -108,8 +108,9 @@ export class ZxSides {
   static readonly last = 6;
   // A row of a sheet's menu as the machine draws it: its words, what is said of it in the line under the rows.
   private static row(app: ReaderApp, c: Choice): ZxRow {
-    const asks = Grave.armed(c, app.state.frame?.question) ?? c.note;
-    return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(c), ...asks ? { say: ZxPages.plain(asks) } : {},
+    const note = c.note ? ZxPages.plain(c.note) : undefined, asks = !!Grave.armed(c, app.state.frame?.question);
+    return { id: c.id, label: ZxPages.plain(c.label), go: () => app.choose(c),
+      ...asks ? { say: ZxPlay.again, ...note ? { kept: note } : {} } : note ? { say: note } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {} };
   }
   // Who they are, in the statbox's words: what they are and how they are, and how far to the next level. Their first

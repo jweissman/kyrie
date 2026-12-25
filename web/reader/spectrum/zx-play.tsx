@@ -29,18 +29,29 @@ import { ZxTold } from './zx-told';
 export class ZxPlay {
   // A row of the engine's question, as the Spectrum draws it.
   static row(app: ReaderApp, c: Choice, at: { marks?: Record<string, Leaf[]>; depths: Depths }): ZxRow {
-    const words = ZxRows.words(c.id, ZxPages.plain(c.label), at.depths);
+    const { label, ...line } = ZxPlay.plainly(ZxRows.words(c.id, ZxPages.plain(c.label), at.depths, c.note));
     const mark = Fold.mark(at.marks?.[c.id] ?? [], Guidance.shown(app)), tone = ZxRows.tone(mark);
-    const said = Grave.armed(c, app.state.frame?.question);
+    // Chosen once, it asks to be chosen again; what it asks is said whole with the scene (ZxParts.asked).
+    const asks = !!Grave.armed(c, app.state.frame?.question);
     // The act just done, offered again: held to be done again, as the engine asks (Frame.repeat, OR-2226), its words
     // under the row's in place of an aside, as the painted page says them; a press of it alone reads it.
     const repeat = Presses.again(app.state.frame?.repeat, c.command);
-    return { id: c.id, label: words.label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
+    return { id: c.id, label, go: repeat ? () => app.choose(c, true) : () => app.choose(c),
       ...tone ? { tone } : {}, ...mark?.tones ? { tones: mark.tones } : {},
       ...repeat ? { press: repeat.press, aside: ZxPages.plain(repeat.press.take) } : {},
       ...c.disabled ? { shut: ZxPages.plain(c.disabled) } : {}, ...c.spent ? { spent: true } : {},
-      ...said ? { say: ZxPages.plain(said) }
-        : words.say ? { say: ZxPages.plain(words.say) } : c.note ? { say: ZxPages.plain(c.note) } : {} };
+      ...asks ? { say: ZxPlay.again, ...line.say ? { kept: line.say } : {} } : line };
+  }
+  private static plainly(row: Pick<ZxRow, 'label' | 'say' | 'more'>): Pick<ZxRow, 'label' | 'say' | 'more'> {
+    return { label: row.label, ...row.say ? { say: ZxPages.plain(row.say) } : {},
+      ...row.more ? { more: ZxPages.plain(row.more) } : {} };
+  }
+  // What its row says then, the rest said with the scene.
+  static readonly again = `${Grave.again}.`;
+  // What a grave act chosen once asks before it is done, whole (Question.armed), for every page that has such rows.
+  static asked(frame: Frame): Pick<ZxParts, 'asked'> {
+    const armed = frame.question?.armed;
+    return armed ? { asked: ZxPages.plain(armed.said) } : {};
   }
   // Where, and the diamond: the pips of the lenses it folds, as the engine says them (RailMarks.diamond, OR-9215), one ink.
   static head(app: ReaderApp, frame: Frame): Pick<ZxParts, 'head' | 'diamond'> {
@@ -73,6 +84,7 @@ export class ZxPlay {
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
+      ...ZxPlay.asked(frame),
       lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
@@ -122,7 +134,7 @@ export class ZxPlay {
     const depths = (t as { depths?: Depths }).depths;
     const lines = ZxPlay.said(t.lines, ZxPlay.heard);
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
-      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), title: ZxPages.plain(subject.name),
+      ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
       lines, rows: t.rows.map(c => ZxPlay.row(app, c, { marks: t.marks, depths })), paged: true, lit: 0, back: app.back,
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };

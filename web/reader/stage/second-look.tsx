@@ -1,10 +1,12 @@
-import { useEffect, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 import { Typography } from '../../../src/presentation/typography';
 import { SecondLooks } from '../second-looks';
 import { KeyLabels } from '../key-labels';
 import { Guidance } from '../guidance';
+import { SaidRoom } from '../said-room';
+import { RowDepths } from './row-depths';
 
 // A row's second look on a touch screen (OR-2270; the owner, 28 November: a tap reads, a long press commits): what a
 // hand hovering reads on its words' title (what its title says beyond its intent where that is drawn, and why it bears
@@ -16,7 +18,8 @@ import { Guidance } from '../guidance';
 // does nothing else; a second tap, or a tap anywhere else, closes it. A row the engine holds ('press') is read at a press
 // as creation's are (Press, OR-1975). The diamond's why (Rail.why) is opened the same way by a tap on the diamond.
 // Where it is shown (the Spectrum's lesson for the painted page, OR-2557): in one line of fixed height under the rows,
-// two lines and no more, reserved whether or not anything is open, so that nothing moves when a look is. Only what a
+// two lines or what the page's rows cost and risk takes at its tallest (SaidRoom), reserved whether or not anything is
+// open, so that nothing moves when a look is. Only what a
 // finger opened is drawn there, on the rows' own glass: what the row under a mouse is for had stood there unasked, bare
 // on the painting, and on the aim's row said the aim again (the owner, 24 December, OR-11251). A reader of the page has
 // it in the row's own description. Never under the row, which had moved the rows under it.
@@ -50,11 +53,24 @@ export class SecondLook {
     return RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
   }
   // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's, or the diamond's); empty, it
-  // keeps its height all the same.
+  // keeps its height all the same: two lines, or what the place's or the talk's rows cost and risk takes at its tallest,
+  // which is never cut (SaidRoom, OR-11206).
   static Line({ app }: { app: ReaderApp }) {
-    const on = app.state.frame;
+    const on = app.state.frame, at = useRef<HTMLLIElement>(null);
+    SaidRoom.useLines(at);
     const open = useSyncExternalStore(SecondLook.looks.subscribe, () => SecondLook.looks.said(on), () => undefined);
-    return <li className="look-line" data-look-line="" aria-live="polite">{open && <SecondLook.Said lines={open} />}</li>;
+    return <li className="look-line" data-look-line="" aria-live="polite" ref={at}>
+      <SaidRoom.View said={SecondLook.room(app)} className="look-room" />
+      {open && <SecondLook.Said lines={open} />}</li>;
+  }
+  // What the rows of the question asked cost and risk, each as its look says it, first.
+  static room(app: ReaderApp): string[] {
+    const q = app.state.frame?.question, asked = q?.talk ?? q?.place, gilded = Guidance.shown(app);
+    const costs = (asked?.rows ?? []).flatMap(c => {
+      const d = asked?.depths?.[c.id];
+      return d ? [RowDepth.weighed(d, RowDepths.words(d, () => d.title), { gilded }).costs] : [];
+    });
+    return [...new Set(costs.filter(c => c.length).map(c => Typography.curl(SecondLook.sentence(c))))];
   }
   // The lines said as one passage, each a sentence.
   static sentence(lines: readonly string[]): string {

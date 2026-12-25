@@ -17,21 +17,23 @@ export class ZxTold {
   static readonly kinds: ReadonlySet<string> = new Set(['scene', 'talk', 'trade']);
   static use(at: RefObject<HTMLElement | null>, parts: ZxParts, busy: boolean) {
     HeldPlace.use(at, busy);
-    const key = `${busy}:${parts.lines.map(l => l.text).join('\n')}`;
-    Scrolled.useEnd(at, key, ZxTold.kinds.has(parts.kind) && !busy);
+    const key = `${busy}:${parts.lines.map(l => l.text).join('\n')}:${parts.asked ?? ''}`;
+    Scrolled.useEnd(at, key, (ZxTold.kinds.has(parts.kind) || !!parts.asked) && !busy);
     Scrolled.useCue(at, key);
   }
   // The lines in order, those of the answer held together: all of them where none is marked, a place come to and only
   // told of being the whole of what the press came to, read from its own first line.
-  static Lines({ parts }: { parts: Pick<ZxParts, 'kind' | 'lines'> }) {
-    const { lines } = parts, marked = lines.some(l => l.now);
+  // Where a grave act chosen once asks before it is done, that is the answer, last of all (OR-11206).
+  static Lines({ parts }: { parts: Pick<ZxParts, 'kind' | 'lines' | 'asked'> }) {
+    const lines = parts.asked ? [...parts.lines.map(l => ({ ...l, now: undefined })),
+      { text: parts.asked, kind: 'asked', now: true }] : parts.lines, marked = lines.some(l => l.now);
     if (!marked && !ZxTold.kinds.has(parts.kind)) { return <>{lines.map(ZxTold.line)}</>; }
     const from = marked ? lines.findIndex(l => l.now) : 0, to = marked ? lines.findLastIndex(l => l.now) + 1 : lines.length;
     return <>{lines.slice(0, from).map(ZxTold.line)}
       <div className="zx-now">{lines.slice(from, to).map(ZxTold.line)}</div>
       {lines.slice(to).map(ZxTold.line)}</>;
   }
-  private static line(this: void, l: ZxLine, i: number) {
+  private static line(this: void, l: Omit<ZxLine, 'now'>, i: number) {
     return <p key={i} className={`zx-line${l.kind ? ` zx-k-${l.kind}` : ''}`}>
       {l.sure && <span className="sure-mark zx-sure" role="img" aria-label="sure" />}{l.text}</p>;
   }

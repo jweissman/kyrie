@@ -80,7 +80,7 @@
 /* Its box's words stand on the box's foot, so that what is left of its last cell is over them, and no row stirs. */
 .zx-box:has(.zx-toast) { display: flex; flex-direction: column; justify-content: flex-end; }
 .zx-box:has(.zx-toast) > .zx-inner { flex: none; }
-.zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation { color: var(--zx-bright); }
+.zx-line.zx-k-goal, .zx-line.zx-k-speech, .zx-line.zx-k-revelation, .zx-line.zx-k-asked { color: var(--zx-bright); }
 .zx-line.zx-k-line, .zx-line.zx-k-how, .zx-line.zx-k-you, .zx-line.zx-k-presence, .zx-line.zx-k-buys,
 .zx-line.zx-k-short { color: var(--zx-dim); }
 .zx-line.zx-k-error::before { content: '! '; }
@@ -216,9 +216,15 @@
 :root[data-held] #page.zx .zx-row:not([data-committed]) .row-mark.zx-bar.tone-green { background: #00D700; }
 :root[data-held] #page.zx .zx-row:not([data-committed]) .row-mark.zx-bar.tone-blue { background: #00D7D7; }
 :root[data-held] #page.zx .zx-row:not([data-committed]) .row-mark.zx-bar.tone-violet { background: #D700D7; }
-/* The line that says what the lit row is: a height reserved, two lines, never more (OR-2550). */
-.zx-said { flex: none; margin: 0; height: 2.5em; overflow: hidden; line-height: 1.25; color: var(--zx-dim);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+/* The line that says what the lit row is (ZxSaid): its room reserved, two lines or what the page's rows cost and risk
+   takes at its tallest (each laid unseen in the one cell, its words no text of the page's), the same whichever is lit
+   (OR-2550, OR-11206); what is said over it, in whole lines. */
+.zx-said { flex: none; position: relative; display: grid; margin: 0; min-height: 2.5em; line-height: 1.25;
+  color: var(--zx-dim); }
+.zx-said-room { grid-area: 1 / 1; min-width: 0; visibility: hidden; font: inherit; overflow-wrap: anywhere; }
+.zx-said-room::before { content: attr(data-said); }
+.zx-said-now { position: absolute; inset: 0; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box;
+  -webkit-box-orient: vertical; -webkit-line-clamp: var(--said-lines, 2); line-clamp: var(--said-lines, 2); }
 /* The keys: each a key and what it does, kept whole, on as many lines as the width needs (never cut at the right). */
 .zx-foot { flex: none; margin: 0; min-height: 1em; color: var(--zx-dim); display: flex; flex-wrap: wrap;
   column-gap: 2ch; row-gap: 0.25em; }
