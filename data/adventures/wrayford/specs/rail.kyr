@@ -1,0 +1,80 @@
+// The three on the gatehouse rail, taken down with the sergeant there (impatient-presser-v3-6, P88 to P123: OR-11581 to
+// OR-11585). He had stood at the player's shoulder and said nothing; the reeve's men had found the three in the same
+// minute, told three times over; nobody in the city looked at a man carried through it dead; and Kit Pardoe, held for
+// it, could not be answered for.
+Module wrayford_rail "The Third Night: the three on the rail" {
+  Opening up {
+    Play "To Northgate", "To the Market Cross", "To the Bridge End", "Ask Sergeant Gault to let you up".
+  }
+  Opening cut {
+    Play "To Northgate", "To the Market Cross", "To the Bridge End", "Ask Sergeant Gault to let you up",
+      "Put ten coin in Gault's glove", "Cut the three down from the rail".
+  }
+  // Left on the leads by day, and the reeve must have somebody for it the morning after.
+  Opening morning {
+    Play "To Northgate", "To the Market Cross", "To the Bridge End", "Ask Sergeant Gault to let you up",
+      "Put ten coin in Gault's glove", "Cut the three down from the rail",
+      "Out to the Bridge End", "Wait until dark", "Make camp", "=142".
+  }
+
+  Spec by_his_leave "are not cut down before the sergeant but by his leave, and he knows of it after" seed wray from up {
+    Expect no choice "Cut the three down from the rail".
+    Expect choice "Cut the three down in front of Gault".
+    Play "Put ten coin in Gault's glove", "Cut the three down from the rail", "Talk to Sergeant Gault".
+    Expect told "River damp".
+    Expect at(wat_dead, gate_leads).
+  }
+  Spec never_as_before "are gone from what he says, once they are down" seed wray from cut {
+    Play "Talk to Sergeant Gault".
+    Expect not told "They stay where they are".
+  }
+  Spec fought_over "are fought over where he is not talked round" seed wray from up {
+    Play "Cut the three down in front of Gault".
+    Expect told "his hand closes on your wrist".
+    Expect stillHanging() and seenAtRail(party).
+  }
+  Spec found_after "are found where they were left once the company has gone, and told of once" seed wray from cut {
+    Play "Take up Joss Wilder", "Out to the Bridge End", "Set Joss Wilder down".
+    Expect at(joss_dead, gate_road).
+    Play "To the Market Cross".
+    Expect at(joss_dead, reeve_yard) and at(wat_dead, gate_leads).
+    Expect told once "the reeve's men have found the dead".
+  }
+  Spec looked_at "are looked at when they are carried through the city by day" seed wray from cut {
+    Play "Take up Wat Pardoe", "Out to the Bridge End".
+    Expect following(bramble, party).
+    Play "To Bridge Street".
+    Expect told "He writes it in his day-book".
+    Expect inDaybook(party) and not kitTaken(kit).
+  }
+  Spec read_at_dawn "are in the day-book the reeve reads in the morning, and he sends for the one it names" seed wray from cut {
+    Play "Take up Wat Pardoe", "Out to the Bridge End", "To Bridge Street", "Set Wat Pardoe down", "Wait until dark",
+      "Make camp", "=142".
+    Expect heldInCellar(party) and not kitBlamed(kit).
+  }
+  Spec borne_not_lying "are never told as lying where they are carried" seed wray from cut {
+    Play "Take up Wat Pardoe".
+    Mark page.
+    Play "Out to the Bridge End", "To Bridge Street".
+    Expect not told since "Wat Pardoe lies".
+  }
+  // He had dug the graves, and was asked why he would not dig (P103 to P115).
+  Spec sexton_at_work "find the sexton at his work, who has nothing more to say of refusing it" seed wray from cut {
+    Play "Take up Wat Pardoe", "Out to the Bridge End", "To Bridge Street", "To Overbridge Street", "Into Saint Wade",
+      "Out to Wade", "Set Wat Pardoe down", "Talk to Corbin".
+    Expect told "wet clay on his spade".
+    Expect no choice "Ask Corbin why he will not dig".
+    Expect choice "Lay Wat Pardoe in the earth".
+  }
+
+  // Kit Pardoe held for it (P123): "the best consequence in the game", and nothing had offered to answer it.
+  Spec sworn_for "are answered for by the sergeant's word, and Kit is let out" seed wray from morning {
+    Expect kitTaken(kit) and kitBlamed(kit).
+    Play "Into the gatehouse", "Ask Gault to tell the reeve that the ropes rotted".
+    Expect not kitTaken(kit) and not kitBlamed(kit) and not heldInCellar(party).
+  }
+  Spec owned_to "are answered for by owning to it before the reeve, in Kit's place" seed wray from morning {
+    Play "To the Market Cross", "Into the Guildhall", "=151", "Tell the reeve it was you".
+    Expect not kitTaken(kit) and not kitBlamed(kit) and heldInCellar(party).
+  }
+}

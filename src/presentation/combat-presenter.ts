@@ -229,7 +229,7 @@ export class CombatPresenter {
   private static lostTo({ held, left }: { held?: string; left?: number }): string {
     if (!held) { return ''; }
     const name = Conditions.name(held).toLowerCase();
-    return left === 0 ? ` this turn: ${name}` : `: ${name}${left ? `, and for ${left} more turn${left === 1 ? '' : 's'}` : ''}`;
+    return left === 0 ? ` this turn: ${name}` : `: ${name}${left ? `, ${left} more turn${left === 1 ? '' : 's'}` : ''}`;
   }
   // Whom a heavy blow is gathered at; a call, at nobody (Summoning.calls).
   private static poised(event: { actor: string; target: string }, target: string): string {

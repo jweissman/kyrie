@@ -2367,7 +2367,7 @@
     "test/the-moment.test.ts": 871,
     "test/the-slack.test.ts": 176898,
     "test/the-third-night-legend.test.ts": 30486,
-    "test/the-third-night-small.test.ts": 32908,
+    "test/the-third-night-small.test.ts": 35400,
     "test/the-third-night-voices.test.ts": 15053,
     "test/the-third-night-wander.test.ts": 39145,
     "test/the-third-night.test.ts": 133983,
@@ -2888,6 +2888,6 @@
     "test/small/plan-layout.test.ts": 1000,
     "test/small/coordinates-out.test.ts": 1400,
     "test/small/held-then-fought.test.ts": 2300,
-    "test/small/dead-at-the-rail.test.ts": 8200
+    "data/adventures/wrayford/specs": 12400
   }
 }
