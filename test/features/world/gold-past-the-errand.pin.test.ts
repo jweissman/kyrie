@@ -40,7 +40,7 @@ describe('World › Gold past the errand', () => {
     expect(jar(f)?.followed).toBe(true);
     expect(walked.filter(w => w.endsWith('nothing gold'))).toEqual([]);
     expect(there(f)).toBe(true);
-    // Re-pinned 28 December (OR-11102): every place on the way has been walked, so the gold is the one walk through
+    // Re-pinned 24 December (OR-11102): every place on the way has been walked, so the gold is the one walk through
     // them, where it had been four or more ways a step at a time.
     expect(walked).toEqual([expect.stringMatching(/: To the fallen stones under the beeches$/)]);
   }, 120000);
