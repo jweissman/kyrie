@@ -217,21 +217,24 @@
   Topic {t}_iv_crowbar with {t}_iv "Ask Isaure Venn what she thinks of forcing the press" when travelsWith({t}_iv, party) and state({t}_manor_press, broken) once {
     Says "Isaure Venn has the face of a person offered a cake with a hair in it. 'It can be done,' she says carefully. 'I would rather you did not do it twice: the paper is older than the door.'".
   }
---- isaure road 1 if station
+--- isaure
   Person {t}_iv "Isaure Venn" at {t}_taproom {
     Role "a scholar of the old script, who has been turned back from the hill twice". Ancestry human. Calling mage. Background scholar. Level 1. Peaceable. Manner cheerful. Pronouns she.
     Greets "A young woman with ink on both cuffs rises from a table covered with paper, knocks over a candle, catches it, and says, 'You look as if you can read or, failing that, walk. Which?'".
     Greets again "'Still the same page,' says Isaure Venn, and holds it up. 'It has not got any shorter.'" when {t}_iv_asked(party) and not travelsWith({t}_iv, party).
     Joins "Isaure Venn gathers half her papers and leaves the rest. 'The trunk can follow,' she says. 'Where first?'".
     Leaves "Isaure Venn smiles, a little crookedly. 'I shall be at the table by the window,' she says. 'It has an excellent light for being wrong in.'" to {t}_taproom.
+--- isaure if station
     Remarks at {station}_hall "Isaure Venn stops dead in the doorway of the posting-hall. 'A painted road, on a wall,' she says. 'I have read of them, in a footnote that said none survived.' Beside a grey blank on it is written THE WORKS. 'I want it more than anything.'".
     Remarks at {station}_office "Isaure Venn sits down on the floor of the stationmaster's office with her back to the pigeonholes. 'Somebody *filed* it,' she says. 'All of it. Do you know how rare that is?'".
     Remarks at {station}_roof "Isaure Venn looks along the ruled line of the road to where it bends. 'Nine miles straight, and then that,' she says. 'Somebody ordered it, and nobody wrote down why.'".
+--- isaure
     Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly, as if not to wake anyone: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
     Remarks at {t}_manor_muniments "Isaure Venn walks the room with her hands behind her back, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
     Remarks at {t}_stones_under "Isaure Venn takes a breath. 'Four notes,' she says. 'My teacher copied them into a margin, and never knew where from.'".
     Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
   }
+--- isaure if station
   Topic {t}_iv_stay with {t}_iv "Ask Isaure Venn if she would rather stay and copy the stage" when travelsWith({t}_iv, party) and at(party, {station}_office) once {
     Says "'Stay here?' says Isaure Venn, gone pale. 'I should like to more than anything, but I will not let it be the last of me. Come back, and bring me the Works.'".
     On discuss { Retract travelsWith({t}_iv, party). Assert {t}_iv_stays(party). }
@@ -245,18 +248,6 @@
   }
   Observe {t}_iv_stay_seen at {station}_office when {t}_iv_stays(party) and at({t}_iv, {station}_office) "Isaure Venn sits at the stationmaster's desk with her back to the door, copying, in a hand that gets smaller by the hour, with a lantern, three pots of ink, and the look of a person who has been given the key to the house she was born in.".
   Observe {t}_iv_letter at {t}_taproom when {t}_iv_stays(party) "A letter in a good, small, hurried hand is pinned to the taproom's board, addressed to everyone who went with her: IT IS ALL HERE. DO NOT COME BACK WITHOUT THE WORKS. P.S. SEND PAPER.".
---- isaure plain 1 unless station
-  Person {t}_iv "Isaure Venn" at {t}_taproom {
-    Role "a scholar of the old script, who has been turned back from the hill twice". Ancestry human. Calling mage. Background scholar. Level 1. Peaceable. Manner cheerful. Pronouns she.
-    Greets "A young woman with ink on both cuffs rises from a table covered with paper, knocks over a candle, catches it, and says, 'You look as if you can read or, failing that, walk. Which?'".
-    Greets again "'Still the same page,' says Isaure Venn, and holds it up. 'It has not got any shorter.'" when {t}_iv_asked(party) and not travelsWith({t}_iv, party).
-    Joins "Isaure Venn gathers half her papers and leaves the rest. 'The trunk can follow,' she says. 'Where first?'".
-    Leaves "Isaure Venn smiles, a little crookedly. 'I shall be at the table by the window,' she says. 'It has an excellent light for being wrong in.'" to {t}_taproom.
-    Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly, as if not to wake anyone: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
-    Remarks at {t}_manor_muniments "Isaure Venn walks the room with her hands behind her back, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
-    Remarks at {t}_stones_under "Isaure Venn takes a breath. 'Four notes,' she says. 'My teacher copied them into a margin, and never knew where from.'".
-    Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
-  }
 --- anselm road 1 if station
   Topic {t}_anselm_lady with {t}_anselm "Tell {{t}_anselm} about the Lady of Wayfarers at the posting-house" when knows(party, {station}_wayfarer) once {
     Says "{{t}_anselm} is silent a long time. 'Waved on, not worshipped: then what is the rest of our faith *for*? I shall go and see whether she waves at me.'".
