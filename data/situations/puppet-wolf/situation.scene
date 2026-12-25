@@ -7,14 +7,14 @@ rules: core
 unclocked: the show is packed up at dark
 bound:
   home: the green, a place
-flags: warned, howled, missed, away
+flags: shouted, howled, missed, away
 ---
 // A pleasure (OR-11379): a puppet show that answers back. The next show has the company in it.
 ## Glossary
-the wolf is behind the pig: not warned(you) and not howled(you) and not missed(you)
-you warned the pig: warned(you)
+the wolf is behind the pig: not shouted(you) and not howled(you) and not missed(you)
+you warned the pig: shouted(you)
 you howled: howled(you)
-the show is over: warned(you) or howled(you)
+the show is over: shouted(you) or howled(you)
 you have been away: away(you)
 ---
 SCENE THE BOOTH at home when not dark()

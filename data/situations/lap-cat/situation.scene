@@ -7,15 +7,15 @@ rules: core
 unclocked: the cat is there at every hour, and has nowhere to be
 bound:
   home: the room, a place
-flags: slept, put, beside, away
+flags: slept, put, satby, away
 ---
 // A pleasure (OR-11379): a cat chooses the company. One of the catfolk is not sat on, but sat beside.
 ## Glossary
-the cat is looking: not slept(you) and not put(you) and not beside(you)
+the cat is looking: not slept(you) and not put(you) and not satby(you)
 it slept on you: slept(you)
 you put it down: put(you)
-it sat by you: beside(you)
-it is settled: slept(you) or put(you) or beside(you)
+it sat by you: satby(you)
+it is settled: slept(you) or put(you) or satby(you)
 one of you is of its kind: memberOf(?m, you) and hasAncestry(?m, ancestry_catfolk)
 you have been away: away(you)
 ---

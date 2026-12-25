@@ -933,3 +933,13 @@ Feature: Narration
       other scenes of the library have still to be read for it
     How: SceneBudget.compose takes the features in the place's order; the ones a drawn row belongs to would go first
     When: M22-beta, Game
+
+  @OR-11515 @P3 @requirement
+  Scenario: What the company did a thing for is told, though something else is newly seen
+    Wanted: Lying back to watch the sky is told by the stars that are out (NightSkies). Where the rain stops in that half
+      hour and an old woman comes out on the green with a spyglass, she is told and the stars are not: the act's own line
+      is what the turn's three sentences leave out. The act's line should be kept, and what is newly seen follow it |
+      pleasure-1225, 25 December (OR-11379), from test/night-sky on iscoed
+    Status: open (25 Dec): the line is in the event (voiced sky.clear.sign.2) and in no telling
+    How: the act's own voiced line counted with its result, before a feature of the place newly seen
+    When: M22-beta, Game

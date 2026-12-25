@@ -7,7 +7,7 @@ rules: core
 unclocked: the old man plays one move a day, and is in no hurry
 bound:
   home: the room, a place
-flags: took, gapped, night, morning, won, stuck, away
+flags: took, gapped, night, morning, jumped, stuck, away
 ---
 // A pleasure (OR-11379): draughts at one move a day, beans against buttons, so that the game is come back to.
 ## Glossary
@@ -17,10 +17,10 @@ you closed the gap: gapped(you)
 you have moved: took(you) or gapped(you)
 he has slept on it: morning(you)
 a night has gone: night(you)
-you won: won(you)
+you won: jumped(you)
 nobody can move: stuck(you)
-the game is on: not won(you) and not stuck(you)
-the game is over: won(you) or stuck(you)
+the game is on: not jumped(you) and not stuck(you)
+the game is over: jumped(you) or stuck(you)
 you have been away: away(you)
 ---
 SCENE THE BOARD at home when not dark()
@@ -31,7 +31,7 @@ SCENE THE BOARD at home when not dark()
 * Take the bean he has left out for you [when it is your first move; 10 minutes]
     *He takes two buttons for it, and says how sorry he is. 'Come back tomorrow.'*
     (you took his bean)
-* Leave his bean alone, and close the gap in your buttons [when it is your first move; 10 minutes]
+* Close the gap in your buttons, and take nothing [when it is your first move; 10 minutes]
     *He looks for the gap. 'Hm,' he says. 'Come back tomorrow.'*
     (you closed the gap)
 * Jump three of his beans, one after another [when you took his bean and he has slept on it and the game is on; 10 minutes]

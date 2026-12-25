@@ -36,7 +36,9 @@ describe('the night sky, watched', () => {
     expect(text(said(await r.ask(JSON.stringify({ act: watch }))))).toMatch(/rain|Rain/);
     // Clear: the sign named exactly where the sky instrument names it (only one who reads the stars can), and one's
     // own sign as the instrument says it; the telling and the instrument the page shows never disagree.
+    // (Whoever comes out on the green under a clear sky has come out first, and is told then: OR-11379, OR-11515.)
     sky('clear');
+    said(await r.ask('{"act":"wait"}'));
     const screen = ScreenModel.build(c);
     const night = NightSky.of(c, { place: screen.place.id, daylight: screen.expedition.daylight })!;
     const told = text(said(await r.ask(JSON.stringify({ act: watch }))));

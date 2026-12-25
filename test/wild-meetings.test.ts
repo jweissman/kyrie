@@ -91,7 +91,8 @@ class Wild {
     if (!knows()) { await t.play('==day 3 12:00'); }
     expect([knows(), go().join(' ').includes(who)]).toEqual([true, true]);
     expect(t.latest).toContain(near);
-    expect(EventDelta.of(s.campaign.history.at(-1)!).installed ?? []).toEqual([]);
+    // (A small pleasure of the town may have come in, where they are told: OR-11379.)
+    expect((EventDelta.of(s.campaign.history.at(-1)!).installed ?? []).filter(x => x.endsWith(story))).toEqual([]);
     GeneratedWorld.put(s, RegionTracts.id(cell));
     await t.play('Wait a while', ways[0]!);
     // The story is no part of the world until they come to it, and the command that comes there says it came in.
