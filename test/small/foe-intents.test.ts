@@ -37,6 +37,14 @@ describe("the other side's intents", () => {
     if (pending.length === 2) { expect(lines[0]).toMatch(/^The first rat and the second rat scurry at Wenna/); }
     if (pending.length === 1) { expect(lines[0]).toMatch(/^The (first|second) rat darts at Wenna's ankles/); }
   });
+  it('name those called alike once, however many of them come on together', () => {
+    const battle = fight(['rat', 'rat', 'rat', 'rat']), alike = new Map([['w', 'Wenna'], ['f3', 'the old rat']]);
+    for (const id of ['f0', 'f1', 'f2']) { alike.set(id, 'the rat'); }
+    for (const id of battle.state.order ?? []) { expect(id === 'w' || !!battle.state.intents?.[id]).toBe(true); }
+    const lines = FoeIntents.lines(battle, alike);
+    expect(lines.join(' ')).toMatch(/^The rats/);
+    expect(lines.join(' ')).not.toMatch(/the rat,|rat and the rat/i);
+  });
   it('say when a blow could bring one of the company down', () => {
     const lines = FoeIntents.lines(fight(['bear'], 'mage'), new Map([['w', 'Iselde'], ['f0', 'the bear']]));
     expect(lines.join(' ')).toMatch(/The bear .*Iselde.* could bring Iselde down\./);
