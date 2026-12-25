@@ -225,6 +225,12 @@ export class CombatPresenter {
     return by ? `${actor} turns on ${by}, and the ${blow} it was gathering is lost.`
       : `${actor} loses the ${blow} ${actor === SecondPerson.mark ? 'you were' : 'it was'} gathering.`;
   }
+  // What a turn is lost to, and for how long yet.
+  private static lostTo({ held, left }: { held?: string; left?: number }): string {
+    if (!held) { return ''; }
+    const name = Conditions.name(held).toLowerCase();
+    return left === 0 ? ` this turn: ${name}` : `: ${name}${left ? `, and for ${left} more turn${left === 1 ? '' : 's'}` : ''}`;
+  }
   // Whom a heavy blow is gathered at; a call, at nobody (Summoning.calls).
   private static poised(event: { actor: string; target: string }, target: string): string {
     return event.actor === event.target ? '' : `, ready to strike ${target} next turn`;
@@ -255,7 +261,7 @@ export class CombatPresenter {
       case 'resist': return this.resisted(event, actor, target, dice);
       case 'windup': return `${actor} ${event.detail}${this.poised(event, target)}.`;
       case 'interrupt': return this.lost(event.detail.toLowerCase(), actor, event.by && this.called(state, event.by));
-      case 'skip': return `${actor} cannot act.`;
+      case 'skip': return `${actor} cannot act${this.lostTo(event)}.`;
       case 'random': return `${actor} is not in ${SecondPerson.whose(actor)} right mind, and does whatever comes first.`;
       case 'attack': return `${actor} ${event.success ? event.critical ? 'critically hits' : 'hits' : event.evaded
         ? 'is evaded by' : 'misses'} ${target}${dice ? ` (rolled ${event.die}, needed ${event.need})` : ''}.`;
