@@ -246,7 +246,7 @@ Feature: Character creation
     Spec: test/features/character/a-perk-at-rest.pin.test.ts
     In: Character › A perk at rest
     Test: asks a perk again at the next level gained, one for every level
-    Status: closed (25 Dec, triage-1225): every level gained gives a perk to choose (Advancement.train,
+    Status: closed (24 Dec, triage-1224): every level gained gives a perk to choose (Advancement.train,
       src/rules/advancement.ts, which gives the owner's word of 1 December for it: "at least one perk per level"),
       asked as the place's four at the sheltered rest after it (OR-8123), and Orsino's feat at every fifth level
       beside it. The pin takes one member to the second level and the third: a perk is asked at each, the third

@@ -91,7 +91,7 @@ Feature: Openings
     Spec: test/place-names.test.ts
     In: the first country and its first town are named in Common
     Test: over a pool of worlds, of every folk
-    Status: closed (25 Dec, triage-1225): the rule decided with T24-20 is built. A maker's work is called first by its
+    Status: closed (24 Dec, triage-1224): the rule decided with T24-20 is built. A maker's work is called first by its
       name in Common, its old name told only at the place it is learned (src/world/old-places.ts; test/old-names, over
       ten countries, a case for each seed), and a human country's own name is Common (T24-26, closed on
       test/place-names) · before: open, a decision for the owner, decided by the lead on 14 Nov
@@ -1044,7 +1044,7 @@ Feature: Openings
     Spec: test/small/mill-stays.test.ts
     In: who stays with the company once the mill is won
     Test: has Wenna say the road the riders took as her reason, and Aled stay by his mill
-    Status: closed (25 Dec, triage-1225): Morrow beaten and his riders gone over the ford, Wenna gives her reason at
+    Status: closed (24 Dec, triage-1224): Morrow beaten and his riders gone over the ford, Wenna gives her reason at
       the release, pointing forward ("They rode for {town}. I'm coming.", data/openings/oubliette/opening.scene), and
       goes on with the company; Aled, with no such reason, cuts the noose down and stays by his mill, of the company
       no longer. "To watch that face" is in the tree nowhere. Wenna and Aled are the two the opening frees

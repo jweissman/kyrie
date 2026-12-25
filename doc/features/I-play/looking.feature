@@ -35,11 +35,16 @@ Feature: Looking, searching and reading a place
     Spec: test/small/exploring.test.ts
     In: the wild beside the first town
     Test: has something come of the first three explorings in every kind of country
-    Status: closed (25 Dec, triage-1225): Explore is an act of its own (data/rules/exploring.kyr, OR-8560, DR-381)
-      beside look_closely (probing.kyr), examine and search (discovery.kyr): an hour off the tracks, from which a
-      place or someone who goes about there comes, a danger among them once the company is fit to meet one, in a
-      town's wild with no dungeon and no undertaking. It has no `Interrupted when` clause: its risk is whoever comes
-      on the company · before: open (19 Nov, re-checked)
+    Status: closed (24 Dec, triage-1224), clause by clause. Four acts, each its own: Look (look_closely, probing.kyr;
+      test/small/look-closely-says), Examine (examine, discovery.kyr; test/darkness), Search (search, discovery.kyr:
+      twenty minutes gone over a place, broken off by a threat or by the light giving out, the second held by
+      test/interrupted-search) and Explore (explore, data/rules/exploring.kyr, OR-8560, DR-381: an hour off the tracks).
+      Something worth doing with no dungeon and no undertaking: Explore in the first town's wild, where each of the
+      first three tries comes on a place or on someone who goes about there, a danger among them once the company is fit
+      to meet one. The four promoted, and the rest through the lenses: test/small/offer-four, test/small/lenses. What it
+      does not reach is its own rows: a draw at any place, keyed by the place, the day and the try, a few times a day
+      (OR-1201), and more to come on once the deck is dealt (OR-10971). Explore is not broken off midway: its risk is whoever comes on the
+      company · before: open (19 Nov, re-checked)
     How: as it stood on 19 November: discovery.kyr has look_closely, examine (a witness) and search (a place); no
       sustained Explore act with a risk of interruption exists, and no row tests something worth doing in an ordinary
       scene without a dungeon or an undertaking
@@ -64,8 +69,8 @@ Feature: Looking, searching and reading a place
       treatment
     Status: open (19 Nov, re-checked)
     How: no Kyr fixture or terminal walk yet proves repeat exploration, persistent discovery, conditional encounters
-      or skill-sensitive observation; it waits on RI-02's sustained Explore, which does not exist (discovery.kyr:
-      look_closely, examine, search only)
+      or skill-sensitive observation together; it waited on RI-02's Explore, which is there now, its finds each kept
+      once come on (OR-8560; test/small/exploring, on a fragment)
     When: M21, playability
 
   @OR-1201 @P2 @requirement

@@ -61,7 +61,7 @@ Feature: Levels and growth
     Spec: test/features/character/a-perk-at-rest.pin.test.ts
     In: Character › A trait's perk
     Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked
-    Status: closed (25 Dec, triage-1225): the capability's one pin is met, as the scenario above this one names it. A
+    Status: closed (24 Dec, triage-1224): the capability's one pin is met, as the scenario above this one names it. A
       level gained at a rest asks a perk; Back Way taken, a way to slip past to the loft is offered where none stood
       before, and is walked · before: open (24 Nov)
     How: as it stood on 24 November: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or
