@@ -2297,6 +2297,16 @@ The builder's calls, reversible by table. The old dark draws a warning and a rin
 
 Source: asks/2026-12-25-content-cycles.md.
 
+### DR-421 · A place the dead go to be paid · 2026-12-25 · active
+
+Design a place worse than the deeps, with evil felt at a distance and explicit advice to bring four to six
+adventurers of tenth level or higher. The builder's first proposal is [the Mint of the Dead](design/mint-of-the-dead.md).
+Give the players leave to turn back, cheat the garrison or lose everything to a device they could have tested.
+The fortress, tomb and tower are possible shapes. Try one circuit on paper first. The choice of Mint and the
+two extra adventurers serving at stations are reversible. The travelling company still holds four.
+
+Source: asks/2026-12-25-ultradungeon.md. Adds to: DR-258, DR-401, DR-403. Capability: II-world/deep-sites.feature. Rows: OR-11490, OR-11491, OR-11492.
+
 ## Done
 
 Met and closed; kept as one line each for the record.
