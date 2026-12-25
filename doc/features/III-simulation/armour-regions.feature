@@ -10,7 +10,7 @@ Feature: Armour that guards its parts of the body or its kinds of harm
       that no steel keeps out and whose grip is worst on a man who cannot swim in iron. The armour she trusted is the
       wrong armour here; the company that read the sluice's dead beforehand came in leather and rope. Armour guards
       what it guards, against the kinds of harm it was made for | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, B (the owner's encounters))
+      (asks/2026-12-16-archaeology.md, B (the owner's encounters))
     How: harm typed by kind and armour by what it covers and resists (SRD's touch attacks and armour check penalty,
       the condition ladders of OR-8346)
     Status: open (21 Dec): recorded, not activated; in no slice or queue

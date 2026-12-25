@@ -13,7 +13,7 @@ import { FightChange } from '../../src/fight-change';
 import type { Battle } from '../../src/battle';
 import type { Command } from '../../src/model';
 
-// A creature's state in the command's delta and under a version of its own (OR-10214; asks/2026-12-26-structure.md,
+// A creature's state in the command's delta and under a version of its own (OR-10214; asks/2026-12-18-structure.md,
 // family 1): every write to a creature moves its version and no other's, and a command's delta holds what it changed
 // of the creatures whose version moved, as values beside the world's (CreatureDelta), its history's text written from
 // it as the world's is.

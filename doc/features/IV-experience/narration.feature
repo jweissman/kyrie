@@ -409,7 +409,7 @@ Feature: Narration
       that only rises, from the oubliette's 17% and the home loop's 13% | the owner, 6 December (the radio test)
       Archaeology (21 Dec, K06): the ratchet one measure among several: runs compared by listening, for melodrama,
       specificity, pacing, stakes, exposition, personality and emotional variety, so that a run mechanically sound and
-      artistically lifeless is recognised | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md,
+      artistically lifeless is recognised | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md,
       K06).
     Status: open (7 Dec)
     When: M22-beta, Game
@@ -426,7 +426,7 @@ Feature: Narration
       doc/design/assessment-2026-12-09-campaign-structure.md (archived: docs-prune-2026-12-28), addendum)
       Archaeology (21 Dec, K01): a trace is not a drama: the authoritative event trace kept apart from choosing
       scenes, finding transitions, staging participants and writing the dialogue that expresses their intentions | the
-      owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, K01).
+      owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, K01).
     Status: closed (28 Dec): `bun scripts/teleplay.ts --curious 14 --world kite --as human/warrior/Oswin --out <dir/name>`
       plays a life through its first town and writes its three scripts and its episode, which the game's own player shows (DR-393): paintings,
       portraits, each speaker's lines, the browser's voice (scripts/tv/stage.html; DR-392).
@@ -468,7 +468,7 @@ Feature: Narration
       stay reachable apart from it (the journal, the sheet). Narration is left to the fiction: an author writes no "you
       pay 3 coin". Acceptance: a coin spent, a thing taken, a check rolled and a fact learnt in one walk each produce
       one toast from the receipt alone, the same on every client, no author line naming the mechanic; the rows'
-      positions unmoved (OR-9680) | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      positions unmoved (OR-9680) | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: closed (28 Dec, toasts-1228): one derivation and one wording for every client from the closed result (Toasts,
       Leaf.toasts), merged by kind, a journey's legs together; a bracketed line in the terminal and the runner, a line
       kept in the page's head (in a talk, over the replies) and one over the Spectrum's rows, no row moved by it
@@ -519,7 +519,7 @@ Feature: Narration
       (OR-9505, OR-9912, OR-9913), never composed apart and compared after: a blow told is a change of hit points or
       a miss; a summary's "without a wound" is false while a wound is in the delta; a heal, a level, a ration eaten
       in the delta told by construction; a shown log is append-only | the owner, 26 December
-      (asks/2026-12-26-structure.md, family 1; impatient-presser v3-1 P17, P42, P125, P134, P141)
+      (asks/2026-12-18-structure.md, family 1; impatient-presser v3-1 P17, P42, P125, P134, P141)
     Spec: test/small/blow-record.test.ts
     In: each blow told from its record
     Test: finds each fighter as the blow before left them, and says only what its record holds
@@ -592,7 +592,7 @@ Feature: Narration
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
     Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
-    Sources: the owner, 26 December (asks/2026-12-26-structure.md, family 2); impatient-presser v3-1 P34-P84, P54-P62,
+    Sources: the owner, 26 December (asks/2026-12-18-structure.md, family 2); impatient-presser v3-1 P34-P84, P54-P62,
       P72; impatient-presser v3-2 P33/P45-P46, P46/P78/P121, P76-P77, P85/P116; careful-reader v3-6 P30, P50-P76
     Status: closed (26 Dec, reckon-1226). One reckoning per band, keyed by what it depends on (DangerSense: the row,
       the glance's "A fight:", the banner's reading (there) and the gold's (beyond) read one forecast; a failed word
@@ -685,7 +685,7 @@ Feature: Narration
     Wanted: At the one lifecycle (PlaySession.command): an offered act yields a nonempty world delta or a told
       refusal with its reason, held as a diagnostic the walks fail on; an event told carries an identity (the
       beginning of OR-9742's lineage) and is never told again as new | the owner, 26 December
-      (asks/2026-12-26-structure.md, family 3; careful-reader v3-5 P102, P106)
+      (asks/2026-12-18-structure.md, family 3; careful-reader v3-5 P102, P106)
     Status: closed (26 Dec, close2-1226): at the one lifecycle an act that wrote, said and perceived nothing is
       marked on its receipt (InertAct, run5pit-1226) and the told walk counts it (inert); an event told again in its
       first words while it is the same occurrence breaks it (retold, by the rule's identity kept in the history).
@@ -700,7 +700,7 @@ Feature: Narration
     Wanted: What the world keeps (29 November) as a contract: a place or a lead named in a told line is reachable by
       a row or the aim, a time told ("in a few minutes") is a scheduled event that happens, a clue's means (a bar
       under the axle) is a capability the world reads (OR-9741); otherwise the line is not said | the owner, 26
-      December (asks/2026-12-26-structure.md, family 4; careful-reader v3-5 P114-P119, impatient-presser v3-1
+      December (asks/2026-12-18-structure.md, family 4; careful-reader v3-5 P114-P119, impatient-presser v3-1
       P68-P85, P145)
     Status: closed (26 Dec, close2-1226): a place named in a told line is kept with the history as a lead the rows
       lead on to (ToldNames, LeadsOn, run5pit-1226), one no known way reaches a breach of the told walk; a told time
@@ -752,7 +752,7 @@ Feature: Narration
       authored process (its lineage), or returns a typed refusal with its reason; a narration string by itself does
       not count. Begun as a census of the offered acts whose only effect is words, held by a ratchet that only
       falls, before the lifecycle refuses them; each found made to do what it says, or kept as declared flavour
-      where the doctrine wants it | the owner's architecture review of 26 December (asks/2026-12-26-arch-review.md,
+      where the doctrine wants it | the owner's architecture review of 26 December (asks/2026-12-18-arch-review.md,
       §2.2)
     Status: open. In r5, committed receipts distinguish words alone from words with only clock bookkeeping.
       The continuity walks report occurrences by walk and installed act in the quality log. The Honoria fragment
@@ -786,7 +786,7 @@ Feature: Narration
       and named (command-result.ts:62–74) nor onto the returned event by the coordinator (command-coordinator.ts:111,
       112, 137, 143, 151); its receipt, digest, projection and telling read from that one value; every appended entry
       frozen, a later write failing | the architecture review the owner adopted, 28 December
-      (asks/2026-12-28-arch-review-streams.md, "The most important architectural seam"); OR-10210's remainder beyond
+      (asks/2026-12-21-arch-review-streams.md, "The most important architectural seam"); OR-10210's remainder beyond
       the fight
     How: in order, each landable alone: a ledger of commands and parts beside the record, rebuilt on restore and kept
       in the checkpoint (moves no byte); receipts by ordinal and part; parts held until the command closes; the telling
@@ -840,7 +840,7 @@ Feature: Narration
     Wanted: No telling outside speech names the one who plays or says whose their things are as though they were another
       ("Sibyl takes your sister's cloak-pin", of Sibyl's own sister): each is made of who acts, what they do, to whom and
       whose, and worded in one place, with a count of the tellings still turned after they are written, which only falls |
-      the owner's play, 28 December (asks/2026-12-28-playtest-you-and-aside.md, DR-383)
+      the owner's play, 28 December (asks/2026-12-23-playtest-you-and-aside.md, DR-383)
     Status: closed (28 Dec, you-1228) · measured: over the continuity census's six walks and lives, 3,124 lines told,
       202 named the one who plays before and none after; 12 were turned after they were written, and none is
       (SecondPerson.turn is gone). Whoever words a telling puts a mark where the one who plays stands, by their id, and

@@ -665,7 +665,7 @@ Feature: The Spectrum: the player descaled, a rendering option
       mountain's terrain) | atmosphere-1129, 29 November
       Archaeology (21 Dec, J10): and a richer musical vocabulary: recurring motifs, places, occasions and dangers told
       apart, arrangements that belong to the world | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, J10).
+      (asks/2026-12-16-archaeology.md, J10).
     Status: open
     How: the engine should type a place's kind and its people for every client (a field on the place, not its words);
       Moods.place then reads the field

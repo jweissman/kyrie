@@ -10,7 +10,7 @@ Feature: Divination under the same rules of knowing as any inquiry
       which water, nor whether he will be alive tomorrow, and she will not cast again for a week. It is enough to turn
       the search to the river and not the moor, and the company still has to find him. A divination has a scope, a
       resolution and a reliability, and leaves what it cannot reach uncertain | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, C12)
+      (asks/2026-12-16-archaeology.md, C12)
     How: each extraordinary sense declared with scope, resolution, reliability and limits under the same rules of
       knowing as any inquiry (III truth-and-knowledge); its result a claim with its source
     Status: open (21 Dec): recorded, not activated; in no slice or queue

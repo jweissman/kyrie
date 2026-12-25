@@ -14,7 +14,7 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
       the country the life begins in. Preserves the civilizational atlas's rows (OR-450, OR-453, OR-454) rather than a
       parallel plan. Acceptance: two lives of one ancestry born to different places differ by their demonym, household
       and allegiance, and the world answers each differently in its first hour | the owner, 23 December
-      (asks/2026-12-23-design-threads.md)
+      (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the origins (data/origins) and standings (OR-3989) extended; the demonym read from the biome census's
       correspondences (OR-453); a letter home (the Fun Friday pin) already writes to the character's own people by

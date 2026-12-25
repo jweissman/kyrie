@@ -19,7 +19,7 @@ Feature: Threads tying a town to its country
       Archaeology (21 Dec, H10, P07): the chains longer (mountains give minerals, minerals industries, industries
       occupations and wealth, wealth institutions and their tensions, institutions people and situations); and two
       situations authored apart, placed in one region, share its things, people, places, rumours and institutions
-      without losing their distinct meanings | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md,
+      without losing their distinct meanings | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md,
       H10, P07).
     Status: open · progress (28 Dec): what a wild chain grows is heard of. Each of the six stories is asked about in
       the nearest town within eight hexes, of the one its trouble touches (the merchant of the mill, the priest of the

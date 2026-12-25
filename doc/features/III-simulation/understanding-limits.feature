@@ -10,7 +10,7 @@ Feature: Listeners who understand only what their tongues, wits and knowledge al
       Merrow teaches three signs: water, gave, low. On the way back the lintel reads, in part, 'gave the low houses to
       the water', and the charter in the Hall that everyone thought a curse reads as a gift. Each sign learnt changes
       what every inscription already seen can say | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, C10)
+      (asks/2026-12-16-archaeology.md, C10)
     How: a language as a vocabulary a character holds by sign or concept, inscriptions as texts read through it,
       partial readings kept and revised (III telling-and-writing, revised-understanding)
     Status: open (21 Dec): recorded, not activated; in no slice or queue

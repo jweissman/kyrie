@@ -75,7 +75,7 @@ export interface CommandResolution {
   world: Change[]; events: CombatEvent[];
 }
 // What a command was within what its authors wrote (OR-9742; the owner's architecture review of 24 December,
-// asks/2026-12-24-arch-review.md): who it bound; the incidents of a Situation it was found to serve (Phase.serves: it
+// asks/2026-12-17-arch-review.md): who it bound; the incidents of a Situation it was found to serve (Phase.serves: it
 // writes what their resolution reads, OR-9506); those it resolved; and each declaration whose phase it moved, from and
 // to. Kept in the history by stable identities alone (a record's id, its phases' and incidents' authored ids), so that
 // one causal spine runs from the Kyr to the command and on into the history; where each was written is resolved against

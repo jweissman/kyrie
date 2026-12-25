@@ -1,6 +1,6 @@
 # The test monolith: the hundred slowest, and the first cut (OR-9510)
 
-The owner, 21 December (asks/2026-12-21-gamma-prep.md, the second message): "if we isolate/lower/cheapen tests to the
+The owner, 21 December (asks/2026-12-16-gamma-prep.md, the second message): "if we isolate/lower/cheapen tests to the
 appropriate layer (without making them vacuous), as well as pruning back full-world tests so they are very few and
 journey-oriented, we could save so much time. If there were clear kyr-runtime and kyr-player targets I think a lot of
 tests could move there. Adventure specific tests could be colocated there. We need to break apart the testing

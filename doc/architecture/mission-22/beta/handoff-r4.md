@@ -24,11 +24,11 @@ half-done, and what to watch out for.
 
 ## The owner's standing instructions from the last days (all saved verbatim in asks/)
 
-- **2026-12-26-structure.md:** structure first. A cold-run failure is mended by the invariant behind it, never as a
+- **2026-12-18-structure.md:** structure first. A cold-run failure is mended by the invariant behind it, never as a
   case.
-- **2026-12-26-arch-review.md:** adopted as the sequence. Finish "one command, one truth", then incremental
+- **2026-12-18-arch-review.md:** adopted as the sequence. Finish "one command, one truth", then incremental
   projection from the delta, then one scenario authored whole. Package extraction is held behind the review's gate.
-- **2026-12-26-close-r4.md:** no more cold runs this round. Close against §11.
+- **2026-12-18-close-r4.md:** no more cold runs this round. Close against §11.
 - **The latest, 26 December evening:** **one agent, single file, on maturity work.** No parallel builders. The reason
   is the next section.
 

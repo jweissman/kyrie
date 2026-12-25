@@ -10,7 +10,7 @@ Feature: Companions given bounded orders, who refuse the unreasonable
       He keeps it: he braces it when the dead push, calls out when it starts to give, and falls back to the company
       when it breaks, all without being asked each round. Told to hold it to the death, he refuses; that is not an
       order he takes from someone he met a month ago | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, B (the owner's encounters))
+      (asks/2026-12-16-archaeology.md, B (the owner's encounters))
     How: a bounded standing order as a companion's policy read by the fight's clock (OR-8489's automations), with a
       refusal grounded in the bond and the order's cost
     Status: open (21 Dec): recorded, not activated; in no slice or queue

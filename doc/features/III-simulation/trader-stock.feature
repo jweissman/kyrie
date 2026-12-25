@@ -20,6 +20,6 @@ Feature: Traders with real stock, means, tastes and ways to restock
   Scenario: A trader asks buying or selling before the wares
     Wanted: A trader asks buying or selling before the wares: taking up trade opens on the one question (buying,
       selling), and only then the store's list, so that a life knows which it is doing; today it opens on the wares to
-      buy, a long list with nothing said | The owner's playtest, 24 December (asks/2026-12-24-playtest.md)
+      buy, a long list with nothing said | The owner's playtest, 24 December (asks/2026-12-17-playtest.md)
     Status: open (24 Dec)
     When: M22-beta, Game

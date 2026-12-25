@@ -1352,7 +1352,7 @@ Feature: Adventures and their endings
       owner, 6 December
       Archaeology (21 Dec, A10): each episodic grammar distinctly structured (a treasure hunt, a rescue, an
       investigation, a romantic intrigue, horror, a tournament, a disaster, a siege), never one generic quest template
-      given different nouns | the owner's archaeology, 21 December (asks/2026-12-21-archaeology.md, A10).
+      given different nouns | the owner's archaeology, 21 December (asks/2026-12-16-archaeology.md, A10).
     Status: open (7 Dec, register-1207)
     How: after the contested opening
     When: M23, World

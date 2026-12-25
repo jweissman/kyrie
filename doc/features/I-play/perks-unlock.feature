@@ -13,7 +13,7 @@ Feature: Perks that make possible what was impossible
       (doc/design/direction-2026-12-01-perks.md (archived: docs-prune-2026-12-28))
       Archaeology (21 Dec, D05): a minor perk may grow into an extraordinary one by use, training or achievement, its
       growth opening another domain of action rather than raising the same modifier | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, D05).
+      December (asks/2026-12-16-archaeology.md, D05).
     Status: open (1 Dec)
     How: after OR-1083; acceptance: a fragment's level-up offers a perk of its tier and the sheet holds it; the perk-
       map census reads the records
@@ -99,7 +99,7 @@ Feature: Perks that make possible what was impossible
     In: a perk for a trait
     Test: is one for each of the persona's twenty-six words, and each gives something to do or to notice
     Sources: DR-394; the owner, 28 December ("give a perk for each personality trait in the big eco matrix",
-      asks/2026-12-28-perk-for-each-trait.md). Read from the condition a perk is offered on (data/rules/perks.mercy);
+      asks/2026-12-24-perk-for-each-trait.md). Read from the condition a perk is offered on (data/rules/perks.mercy);
       thirteen by a skill or a check, nine by a rule of the world that asks who holds it (core.kyr's holdsPerk), four by
       a technique granted or a one thrown again (OR-11094)
 
@@ -180,7 +180,7 @@ Feature: Perks that make possible what was impossible
       Howdy, Sheriff | the owner, 1 December (owner-perks-1201)
       Archaeology (21 Dec, D09): a profession (smith, interpreter, scribe, physician, farmer) holds a rich set of acts
       of its own, apart from the heroic calling, never only an introductory backstory | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, D09).
+      December (asks/2026-12-16-archaeology.md, D09).
     Status: open (1 Dec)
     How: each written in data/rules/perks.mercy, `for each` a domain where it repeats (a profession kind, a school);
       the census's ratchet (ratchets.json) raised with each wave

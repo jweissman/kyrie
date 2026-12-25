@@ -10,7 +10,7 @@ Feature: Tools that change what can be done, how well and how fast
       or makes do with changes the odds and the cost
       Archaeology (21 Dec, E09): and its converse: a better implement raises a process's feasibility or yield, so
       improving a region's tools is a career with visible consequences downstream | the owner's archaeology, 21
-      December (asks/2026-12-21-archaeology.md, E09).
+      December (asks/2026-12-16-archaeology.md, E09).
     Status: open (29 Nov)
     How: a stand-in for a tool chosen from what is carried, by its properties (III materials,
       capability-manipulation), at a worse chance or a cost

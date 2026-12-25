@@ -287,7 +287,7 @@ Feature: Generation and tables
       Archaeology (21 Dec, P12): the languages intelligible on their own: Kyr, Mercy, Deem and the script dialect each
       with clear responsibilities, a stated semantic correspondence, tested documentation and diagnostic boundaries;
       four mutually dependent textual formats are not yet four adequately isolated languages | the owner's
-      archaeology, 21 December (asks/2026-12-21-archaeology.md, P12).
+      archaeology, 21 December (asks/2026-12-16-archaeology.md, P12).
     Status: open (28 Nov)
     How: a direction; its first slice the kyr-lang package and the grammars base first (OR-2156), then the reference
       interpreter differential-tested against Kyrie's runtime, the door and the manual. Advanced (29 Nov,
@@ -676,7 +676,7 @@ Feature: Generation and tables
       imported." Acceptance: the census says for each definition how it enters the world, why it is selected or
       excluded, which ordinary actions reach it and whether its effects were exercised; variation measured across seeds
       and builds; a development sampling policy that favours underexercised content without distorting the ordinary
-      game's distributions | the owner, 23 December (asks/2026-12-23-design-threads.md)
+      game's distributions | the owner, 23 December (asks/2026-12-17-design-threads.md)
     Status: open (23 Dec)
     How: the catalogue of authorable types (OR-9514) its rows; the SRD fidelity census and the generation census its
       first two levels; the visual atlas (OR-454) the paintings' column

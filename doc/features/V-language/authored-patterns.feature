@@ -78,7 +78,7 @@ Feature: Generated stories that play authored patterns with local people, places
       of each kind (an incident opened, a talk choice, an incident resolved, the situation's turn or end), from whose
       command result inspect answers where it was authored, which situation or incident it served, who was bound, what
       changed, which phase advanced and what was told | the owner's architecture review, 24 December
-      (asks/2026-12-24-arch-review.md)
+      (asks/2026-12-17-arch-review.md)
     Status: closed (26 Dec, lineage-1226): CommandLineage on each history entry (bound, served, resolved, advanced;
       each act serving an incident named in its phase, OR-9506 widened from the waiting incidents to all), read back
       by `kyrie inspect --why command` with the act's and the situation's places in the Kyr; 0.2 ms a command over
@@ -108,7 +108,7 @@ Feature: Generated stories that play authored patterns with local people, places
       explicit, its acts typed with typed refusals, its lineage in the history, its telling from the delta, `inspect
       --why command` answering each command at its script line (OR-10215), and no private latch or word inference
       left in its path (OR-9547); a census of what in its path still falls short, falling to zero | the owner's
-      architecture review of 26 December (asks/2026-12-26-arch-review.md, §4)
+      architecture review of 26 December (asks/2026-12-18-arch-review.md, §4)
     Status: open (r5, CI 50699158898 and 50711439636). bun scripts/opening-spine.ts finds script lines for all 46 acts
       including 13 repeat questions and all eight incidents. The heap reads the gear left there. Control of
       the yard resolves the captain, with the outcomes still remembered separately. All eight incidents now resolve

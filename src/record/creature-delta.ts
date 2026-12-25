@@ -2,7 +2,7 @@ import { Delta, type Changed, type WorldDelta } from 'kyr-lang';
 import type { Creature } from '../creature';
 import type { CreatureStore } from '../creature-store';
 
-// What a command changed of its creatures, as values beside the world's (OR-10214; asks/2026-12-26-structure.md,
+// What a command changed of its creatures, as values beside the world's (OR-10214; asks/2026-12-18-structure.md,
 // family 1): a creature's state lives in its store (CreatureStore), not among the world's facts, and had stood
 // outside the command's delta, so that a fight's hit points were nowhere in what the fight did. Joined into the
 // command's delta where it is made (Campaign.complete, CommandResult.act), read from the creatures whose version

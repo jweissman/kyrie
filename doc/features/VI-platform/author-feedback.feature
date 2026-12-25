@@ -18,7 +18,7 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Spec: test/small/book-sources.test.ts
     In: where each entry of the books is read from
     Test: knows the file and line of every entry but a few, and the few only fall
-    Sources: the owner, 24 Dec (asks/2026-12-24-encyclopedia-design.md): "the encyclopedia itself can take you to the
+    Sources: the owner, 24 Dec (asks/2026-12-17-encyclopedia-design.md): "the encyclopedia itself can take you to the
       line it's referencing so you can edit it and hot-reload … give me a rope-works"; OR-9994
     Note: the census of entries without a source is held by ratchets.json's book-sources.untraced (43 of 2366 on
       24 December), which only falls
@@ -54,7 +54,7 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
       measured, per exercise: native files touched, Kyr lines written, forms used, time from edit to a passing check
       and the papercuts met, as the first authoring exercise (18 December) measured the herb-dealer's boar: no native
       change, fifteen lines, four minutes, four papercuts | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, P14)
+      (asks/2026-12-16-archaeology.md, P14)
     How: recorded, not activated
       (doc/architecture/mission-22/beta/archaeology-reconciliation.md (archived: docs-prune-2026-12-28), P14): the
       exercise
@@ -67,7 +67,7 @@ Feature: Fast feedback while shaping content: a change seen in motion at once
     Wanted: From an encyclopedia entry to the line of data or script it is read from, edited and reloaded at once: the
       owner's "rope-works so that I can help you help me", the inner loop of authoring shortened; with the data
       folder's housecleaning and reorganisation (OR-8329, OR-9211) as its ground | the owner, 24 December
-      (asks/2026-12-24-encyclopedia-design.md)
+      (asks/2026-12-17-encyclopedia-design.md)
     Status: open (24 Dec)
     When: M22-beta, Instruments
 

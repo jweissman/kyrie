@@ -10,7 +10,7 @@ Feature: Workshops with equipment, room, hands and access
       and nothing she knows can be done with her hands alone. In the first town the forge is the blacksmith's, and she
       must rent its hours, buy the charcoal and bring her own bar. A trade is practised with its tools, its materials,
       its place and its knowledge, not by its name | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, E03)
+      (asks/2026-12-16-archaeology.md, E03)
     How: a process requiring a place with equipment, materials and a technique, each a world fact (III workshops,
       techniques, processing-stages)
     Status: open (21 Dec): recorded, not activated; in no slice or queue

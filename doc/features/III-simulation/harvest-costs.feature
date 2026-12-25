@@ -11,7 +11,7 @@ Feature: Taking from the land that changes what is left
       first warm rain. The company sells it by the armful all spring. By autumn the banks are bare, the dealer's price
       has doubled, and next year there is less. What lives somewhere lives there for a reason the naturalist can
       learn, and taking from the land changes what is left | the owner's archaeology, 21 December
-      (asks/2026-12-21-archaeology.md, G06, G08)
+      (asks/2026-12-16-archaeology.md, G06, G08)
     How: plants and beasts placed by terrain and climate with stocks that regrow (III plant-life, populations,
       specimens), extraction drawing them down
     Status: open (21 Dec): recorded, not activated; in no slice or queue

@@ -15,7 +15,7 @@ import type { Command } from '../../src/model';
 import { BodyConsequences } from '../../src/campaign/body-consequences';
 
 // What a command did to the company's bodies is told from its delta (OR-10210's first step; the owner's
-// asks/2026-12-26-structure.md, family 1): experience gained and a level waiting read from creatureXp
+// asks/2026-12-18-structure.md, family 1): experience gained and a level waiting read from creatureXp
 // (BodyConsequences), a ration eaten and coin spent from the world's counts (ActConsequences, OR-9912), each told by
 // construction; and the telling's contract reads each from the delta in general (BodyContract): an experience, mana
 // or coin change with no line is untold.
