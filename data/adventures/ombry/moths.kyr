@@ -21,50 +21,29 @@ Module ombry "When the Moths Are Late" {
   Rule light_turns at ledge when moonWindow() and flight() == 0 and capable(party, light) and shied() == 0
     says "Your light runs along the slate. The nearest moths flinch from it. A score of them lift, go over the ridge, and do not come back." { Set shied() to 1. Set calm() to 1. }
   // ── The answer ───────────────────────────────────────────────────────────────────────────────────────────────────
-  Action sing_climb(actor: group, site: place) "Answer them with your voice: a climb that hangs" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor).
+  // The three shapes an answer can take, each by its number (rightAnswer), as it is sung and as the bowl rings it.
+  Measure shapeOf(fact). Relation answerSaid(fact, fact, fact).
+  Entity a_climb: fact "a climb that hangs". Initially Set shapeOf(a_climb) to 1.
+  Entity a_fall: fact "a fall that stops short". Initially Set shapeOf(a_fall) to 2.
+  Entity a_held: fact "one note, held". Initially Set shapeOf(a_held) to 3.
+  Entity climb_sung: fact "send the line up the scarp". Entity climb_rung: fact "a line that climbs, and hangs".
+  Entity fall_sung: fact "let the line fall, and stop". Entity fall_rung: fact "a line that falls, and stops".
+  Entity held_sung: fact "hold one note out into the dark, still". Entity held_rung: fact "one clean note, and goes on ringing".
+  Initially Assert answerSaid(a_climb, climb_sung, climb_rung). Initially Assert answerSaid(a_fall, fall_sung, fall_rung). Initially Assert answerSaid(a_held, held_sung, held_rung).
+  Action sing(actor: group, site: place, shape: fact, voiced: fact) "Answer them with your voice: {shape}" {
+    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor) and answerSaid(shape, voiced, ?rings).
     Time 2.
     Resolve check(actor, performance, dc_fair).
-    On success { Set given() to 1. Set singer() to 1. Set harp() to 0. }
+    On success { Set given() to shapeOf(shape). Set singer() to 1. Set harp() to 0. }
     On failure { Set given() to 9. Set singer() to 1. }
-    Result "You sit on the Caller's stool, breathe, and send the line up the scarp.".
+    Result "You sit on the Caller's stool, breathe, and {voiced}.".
     Otherwise "You sit on the Caller's stool and sing. Your voice goes up the scarp thin and wrong.".
   }
-  Action sing_fall(actor: group, site: place) "Answer them with your voice: a fall that stops short" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor).
+  Action ring_harp(actor: group, site: place, shape: fact, ringing: fact) "Answer them on the glass harp: {shape}" {
+    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor) and holding(actor, harp_kind) and state(harp, mended) and answerSaid(shape, ?sings, ringing).
     Time 2.
-    Resolve check(actor, performance, dc_fair).
-    On success { Set given() to 2. Set singer() to 1. Set harp() to 0. }
-    On failure { Set given() to 9. Set singer() to 1. }
-    Result "You sit on the Caller's stool, breathe, and let the line fall, and stop.".
-    Otherwise "You sit on the Caller's stool and sing. Your voice goes up the scarp thin and wrong.".
-  }
-  Action sing_held(actor: group, site: place) "Answer them with your voice: one note, held" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor).
-    Time 2.
-    Resolve check(actor, performance, dc_fair).
-    On success { Set given() to 3. Set singer() to 1. Set harp() to 0. }
-    On failure { Set given() to 9. Set singer() to 1. }
-    Result "You sit on the Caller's stool, breathe, and hold one note out into the dark, still.".
-    Otherwise "You sit on the Caller's stool and sing. Your voice goes up the scarp thin and wrong.".
-  }
-  Action harp_climb(actor: group, site: place) "Answer them on the glass harp: a climb that hangs" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor) and holding(actor, harp_kind) and state(harp, mended).
-    Time 2.
-    On success { Set given() to 1. Set singer() to 1. Set harp() to 1. }
-    Result "You draw a wet finger round the rim. The bowl rings a line that climbs, and hangs.".
-  }
-  Action harp_fall(actor: group, site: place) "Answer them on the glass harp: a fall that stops short" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor) and holding(actor, harp_kind) and state(harp, mended).
-    Time 2.
-    On success { Set given() to 2. Set singer() to 1. Set harp() to 1. }
-    Result "You draw a wet finger round the rim. The bowl rings a line that falls, and stops.".
-  }
-  Action harp_held(actor: group, site: place) "Answer them on the glass harp: one note, held" {
-    Requires able(actor) and at(actor, site) and at(actor, calling) and flight() == 0 and given() == 0 and heardAny(actor) and holding(actor, harp_kind) and state(harp, mended).
-    Time 2.
-    On success { Set given() to 3. Set singer() to 1. Set harp() to 1. }
-    Result "You draw a wet finger round the rim. The bowl rings one clean note, and goes on ringing.".
+    On success { Set given() to shapeOf(shape). Set singer() to 1. Set harp() to 1. }
+    Result "You draw a wet finger round the rim. The bowl rings {ringing}.".
   }
   Rule right_hesper at calling when answering() and rightAnswer() and villageDark() and singer() == 2
     says "Hesper lets the line out like a held breath. It is not her mother's, nor quite hers. For a long moment, nothing. Then one light on the ridge goes out, then another, and the whole edge of the scarp lifts like a turning page." { Set flight() to 1. Set given() to 0. }
