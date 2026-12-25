@@ -159,9 +159,14 @@ export class AimAside {
   // Nothing here known to hold what the aim waits on, said by the site here or a way on goes into; or, the way on held
   // by dwellers the company reckons could end it, that (OR-10378: at the back-stone, the bone hounds at the stair's
   // foot, the barrow had been "still to be explored").
+  // held: the way on of a site that goes in among such dwellers.
+  static held(campaign: CampaignView, lead: AimLead): string | undefined {
+    const on = lead.source === 'deeper' ? lead.next[0] : undefined;
+    return on && Guarded.hostile(campaign, on) ? on : undefined;
+  }
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
-    const byId = EntityIndex.of(campaign.module.entities).byId, on = lead.source === 'deeper' ? lead.next[0]! : undefined;
-    if (on && Guarded.hostile(campaign, on)) {
+    const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead);
+    if (on) {
       return AimLeading.held(byId.get(on)?.name ?? on, AimGrown.first(CompanyLodging.earned(campaign)));
     }
     const site = [stand.here, ...stand.ways.map(w => w.to)].flatMap(id => Spatial.ancestry(byId, id))

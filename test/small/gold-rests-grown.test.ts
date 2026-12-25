@@ -86,5 +86,41 @@ describe('a level earned and not yet taken', () => {
     expect(wants()).toEndWith(AimGrown.more);
     Grown.earned(t);
     expect(wants()).toEndWith('a night under a roof first, for you are ready for level 2.');
+    // And from that page on the gold goes to the night, what was said still said, till the level is taken (OR-11106).
+    const gold = () => t.gold.map(a => a.label), said = 'a night under a roof first, for you are ready for level 2.';
+    expect([gold(), t.glance.continuance?.said?.endsWith(said)]).toEqual([['Enter Holm'], true]);
+    await t.play('To the yard');
+    expect(gold()).toEqual(['To the inn']);
+    await t.play('To the inn');
+    await t.perform(t.gold[0]!.for!);
+    expect(t.screen.party[0]!.toward).toMatchObject({ level: 3, ready: false });
+    expect(wants() ?? AimGrown.more).toEndWith(AimGrown.more);
+  }, 30000);
+  // A step of the aim's own in the room stood in is done before the way home; and no way home goes in among a band that
+  // could end the company.
+  const beyond = town.replace('Goal false.', `Person dead "the restless dead" at hall { Role "bones, and awake".
+      Species wolf. Numbers 4. Level 4. Lair hall. }
+    Relation rolled(group).
+    Action roll(actor: group, to: place) "Roll a stone down into {to}" {
+      Requires able(actor) and at(actor, mouth) and not rolled(actor) and at(dead, to). On success { Assert rolled(actor). } }
+    Goal false.`).replace('toward mouth', 'toward hall');
+  it('leaves a step of the aim in the room first, and is led home once it is done', async () => {
+    const t = Grown.earned(await Grown.at('delve', beyond));
+    await t.play('>t__mouth');
+    expect(t.gold).toEqual([]);
+    expect(t.glance.acts.map(a => a.label)).toContain('Roll a stone down into the hall of bones');
+    await t.play('Roll a stone down into the hall of bones');
+    expect(t.gold.map(a => a.label)).toEqual(['Enter Holm']);
+  }, 30000);
+  it('is never led home in among a band that could end the company', async () => {
+    const t = Grown.earned(await Grown.at('delve', beyond.replace('Relation rolled', `Person rook "Captain Rook" at yard {
+      Role "a sell-sword". Ancestry human. Calling warrior. Level 8. Temperament territorial. Lair yard. }
+      Relation rolled`).replace('of 1 at yard', 'of 1 at mouth')));
+    expect(t.gold.map(a => a.label)).toEqual([]);
+  }, 30000);
+  it('is not led to a night it has no coin for', async () => {
+    const t = Grown.earned(await Grown.at('delve', beyond.replace('to 5.', 'to 0.')));
+    await t.play('>t__mouth', 'Roll a stone down into the hall of bones');
+    expect(t.gold.map(a => a.label)).toEqual([]);
   }, 30000);
 });
