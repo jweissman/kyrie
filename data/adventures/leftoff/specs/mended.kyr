@@ -13,10 +13,11 @@ Module leftoff_mended "A Hill Left Off, mended at integration" {
     Expect choice "Ask Nest how long it has been".
   }
 
-  Spec ayes "at the reading only those who remember say aye" seed leftoff from arrive {
+  Spec ayes "at the reading only those who remember say aye, before what comes of it is told" seed leftoff from arrive {
     Roll pass.
     Play nest, reads, "=until boundsOn()".
     Expect told "Nest Hobday says aye".
+    Expect not reached(by_heart).
   }
 
   Spec no_hettie "at the reading no one takes Hettie by the hand who has not her name back" seed leftoff from arrive {
@@ -27,7 +28,7 @@ Module leftoff_mended "A Hill Left Off, mended at integration" {
 
   Spec met_counting "the clerk led up the hill is met there, counting, and takes back his scarf" seed leftoff from arrive {
     Roll pass.
-    Play nest, ">stile", "Ask Dunmore what he wants with a hill", "Ask Dunmore about the scarf", "Tell Dunmore how the stile is passed", ">crugwen".
+    Play nest, ">stile", "Ask Dunmore what he wants with a hill", "Ask Dunmore about the scarf", "Tell Dunmore how to pass the stile", ">crugwen".
     Expect at(dunmore, crugwen).
     Play "Ask Dunmore how far he has got", ">bell_barn", "Show Hywel the scarf", ">crugwen", "Give Dunmore his scarf".
     Expect not holding(party, lo_scarf) and not dunmoreSees(party).

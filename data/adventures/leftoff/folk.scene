@@ -52,7 +52,7 @@ OTHERWISE:
 ---
 // ── Teg Morlais, the egg-wife, who comes down every morning in case it has worn off ─────────────────────────────
 PERSON teg: Teg Morlais, at taproom
-Role "an egg-wife of the hill". Ancestry human. Pronouns she. Manner stoic. Peaceable.
+Role "an egg-wife of the hill". Ancestry human. Pronouns she. Manner stoic. Peaceable. Likeness "sitting-woman".
 *A broad woman sits on the bench by the door with two baskets in her lap and her coat buttoned wrong. She is watching Nest the way you watch a pot you have given up expecting to boil.*
 TEG MORLAIS. You are not from here. Sit by me a minute. It is a long time since someone said good morning and meant to remember it.
 AGAIN:
@@ -110,7 +110,7 @@ ELUNED. I did not know it would take the valley with it. A Sheet that is wrong i
 > [id eluned_cord] [once] [when knows(party, cord_known) and not boundsDone(party)] Ask Eluned whether a cord could put the hill back
 ELUNED. Hywel's cord. I had forgotten that it exists, and I wrote half the oath. A line walked by someone, knotted, kept. Yes. I could ink from that. I could put every stone back, and the Sheet would hold it, and every clerk with eyes would read it as plainly as I do.
 *She does not say the rest. She does not have to.*
-> [id eluned_reads] [once] [when knows(party, eluned_proof) and (nestMended(party) or caiMended(party)) and not elunedReads(party) and not boundsDone(party)] Tell Eluned that someone in the valley remembers
+> [id eluned_reads] [once] [when knows(party, eluned_proof) and (nestMended(party) or caiMended(party)) and not elunedReads(party) and not boundsDone(party)] Tell Eluned someone remembers
 ELUNED. Who.
 *You tell her. She sits for some time.*
 ELUNED. Then it can be done without a pen. A name said aloud on the third dusk, by the one who keeps the Sheet, and answered by those who know it. I do not need to write what is answered. I will read it, and the Ash may read what it likes.
@@ -126,7 +126,7 @@ ELUNED (not looking up). There. It is on the Sheet. Anyone can find it now.
 ---
 // ── Hywel Morlais, keeper of the bell ───────────────────────────────────────────────────────────────────────────
 PERSON hywel: Hywel Bannow, at bell_barn
-Role "the bell-keeper of Crugwen". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+Role "the bell-keeper of Crugwen". Ancestry human. Pronouns he. Manner jovial. Peaceable. Likeness "sitting-tinker".
 *An old man sits under a bell hung from a beam, with the rope across his knees, doing nothing at all, extremely carefully.*
 HYWEL BANNOW. A face I have not seen, and I never forget one. Welcome. I have not had anyone new to say that to in three years.
 AGAIN:

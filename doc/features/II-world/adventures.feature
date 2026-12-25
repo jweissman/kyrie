@@ -984,9 +984,9 @@ Feature: Adventures and their endings
     Spec: data/adventures/leftoff/specs/mended.kyr
     Test: those given a name back talk as those who have it
 
-  Scenario: at the reading only those who remember say aye
+  Scenario: at the reading only those who remember say aye, before what comes of it is told
     Spec: data/adventures/leftoff/specs/mended.kyr
-    Test: at the reading only those who remember say aye
+    Test: at the reading only those who remember say aye, before what comes of it is told
 
   Scenario: the clerk led up the hill is met there, counting, and takes back his scarf
     Spec: data/adventures/leftoff/specs/mended.kyr
