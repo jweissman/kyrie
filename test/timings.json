@@ -2768,6 +2768,7 @@
     "test/small/trouble-brought-up.test.ts": 2600,
     "test/small/story-ends.test.ts": 6100,
     "test/small/talk-lens-put-away.test.ts": 520,
-    "test/small/begun-drops-foresight.test.ts": 520
+    "test/small/begun-drops-foresight.test.ts": 520,
+    "test/small/mill-stays.test.ts": 3500
   }
 }
