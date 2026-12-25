@@ -9,6 +9,7 @@ import { StagedSituations } from '../../src/campaign/staged-situations';
 import { KyrLint } from '../../src/cli/kyr-lint';
 import { ElementDeclarations } from '../../src/world/element-declarations';
 import { ElementLowering } from '../../src/world/element-lowering';
+import { ElementTemplate } from '../../src/world/element-template';
 import { RegionElements } from '../../src/world/region-elements';
 
 // The land's chains read as data (OR-10460): what their author writes wrong, a hole, a role or a spawn, is refused at
@@ -23,7 +24,7 @@ class Chain {
 >> spawns hut 70
 --- hut
   // A comment, which keeps its line.
-  Place {e} "the hut on the {water}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the hut on the {water}" is room within {within} outdoors.
   Observe {e}_scene at {e} as fixture when true "A hut.".
 >> spawns fisher 80
 >> sign camp
@@ -45,6 +46,14 @@ class Chain {
   static read(text: string): string {
     try { RegionElements.read(text); return 'read'; } catch (error) { return (error as Error).message; }
   }
+  // The same, where the land gives a number too.
+  static numbered(from: string, to: string): string {
+    try {
+      ElementTemplate.read(this.text.replace(from, to), { file: RegionElements.file, grounds: ['lake'], stages: {},
+        holes: { within: 'id', far: 'number' }, person: { name: 'text', folk: 'word', he: 'word' }, near: {} });
+      return 'read';
+    } catch (error) { return (error as Error).message; }
+  }
   static at(line: number, words: string): string { return `data/generation/wild/chains.kyrt:${line}: ${words}`; }
 }
 
@@ -52,19 +61,18 @@ describe('a chain of elements read as data', () => {
   it('has kinds, odds, signs and stories, and what each declares', () => {
     const t = RegionElements.read(Chain.text), [hut] = t.of('hut'), [story] = t.stories('fisher');
     expect(hut).toMatchObject({ is: 'place', sign: 'camp', spawns: [{ kind: 'fisher', odds: 80 }] });
-    expect(hut!.declares[0]!.says).toEqual({ is: 'place', id: '{e}', name: 'the hut on the {water}', within: '{within}',
-      at: [{ hole: 'x' }, { hole: 'y' }] });
+    expect(hut!.declares[0]!.says).toEqual({ is: 'place', id: '{e}', name: 'the hut on the {water}', within: '{within}' });
     expect(t.of('fisher')[0]).toMatchObject({ is: 'person', storied: 75 });
     expect(story!.declares[0]!.says).toEqual({ is: 'staging', id: '{e}_lamp', title: 'the lamp', situation: 'lent-lamp',
       at: '{hut}', roles: { keeper: '{e}', water: '{hut}' } });
   });
   it('refuses a hole of no such name, or where its type cannot go', () => {
-    const holes = '{e}, {lake}, {hut}, {water}, {x}, {y}, {within}, {name}, {folk}, {he}, '
+    const holes = '{e}, {lake}, {hut}, {water}, {within}, {name}, {folk}, {he}, '
       + '{innkeeper}, {merchant}, {priest}, {town}';
     expect(Chain.said('the {water}', 'the {watr}')).toBe(Chain.at(9, `{watr} is no hole of a hut: it has ${holes}`));
     expect(Chain.said('within {within}', 'within {water}')).toBe(Chain.at(9, '{water} is words, which go in a string'));
     expect(Chain.said('the {water}', 'the {e}')).toBe(Chain.at(9, '{e} is an id, which nobody is told: a string has words'));
-    expect(Chain.said('{e}_scene', '{e}_{x}')).toBe(Chain.at(10, '{x} is a number, which is no part of a name'));
+    expect(Chain.numbered('{e}_scene', '{e}_{far}')).toBe(Chain.at(10, '{far} is a number, which is no part of a name'));
     expect(Chain.said('{within}', '{!within}')).toContain(Chain.at(9, '{!within} puts Kyr in as it is'));
     expect(Chain.said('"A hut."', '"A hut of {name}."')).toBe(Chain.at(10, '{name} is a person\'s, and a hut is none'));
     expect(Chain.said('water bound to {hut}', 'water bound to {lake}'))
@@ -117,7 +125,7 @@ describe('a chain of elements read as data', () => {
   it('takes a chain\'s root, its ground and what the ground\'s name is called from the file, and refuses each at its line', () => {
     // Another chain beside the first, on another ground, its name another hole: no word of either is the engine's.
     const camp = `--- fold
-  Place {e} "a fold on {moor}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "a fold on {moor}" is room within {within} outdoors.
 >> stands heath 40 moor
 `;
     const both = RegionElements.read(Chain.text + camp);
@@ -151,7 +159,7 @@ describe('a chain of elements read as data', () => {
   it('refuses what is no Kyr where it stops, in its author\'s words, and more than an element declares', () => {
     const stopped = Chain.said('is room within', 'room within');
     expect(stopped).toStartWith('data/generation/wild/chains.kyrt:9:38: ');
-    expect(stopped).toContain('Place {e} "the hut on the {water}" room within {within} at {x}, {y}');
+    expect(stopped).toContain('Place {e} "the hut on the {water}" room within {within} outdoors');
     expect(Chain.said('is room within', 'is cave within')).toContain(Chain.at(9, 'more is said of this place than'));
     expect(Chain.said('Observe {e}_scene', 'Observe hut_scene'))
       .toBe(Chain.at(10, 'every hut would declare hut_scene: its name holds {e}'));

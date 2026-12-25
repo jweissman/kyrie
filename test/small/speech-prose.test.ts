@@ -45,7 +45,7 @@ describe('the prose rules on dialogue', () => {
     expect(SpeechCorpus.told('>> advice: Go up by the field path and keep to the old ride'))
       .toEqual(["'Go up by the field path and keep to the old ride'"]);
     expect(SpeechCorpus.told(">> 'RATS in the old corn-store, a nest of them.'")).toEqual(["'RATS in the old corn-store, a nest of them.'"]);
-    for (const flag of ['>> lead', '>> from: burners', '>> topx: 2', '>> practises {t}_hesper tinkering']) {
+    for (const flag of ['>> lead', '>> from: burners', '>> stands lake 100 water', '>> practises {t}_hesper tinkering']) {
       expect(SpeechCorpus.told(flag), flag).toEqual([]);
     }
     expect(lines.some(l => l.file === 'data/generation/town/undertown.kyrt' && l.text.startsWith("'RATS"))).toBe(true);

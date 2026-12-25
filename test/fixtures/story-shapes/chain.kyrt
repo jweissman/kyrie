@@ -2,16 +2,16 @@
 // A Kyr template (src/world/kyr-template.ts) read as a generative chain by test/support/assembly-chain.ts, for
 // test/small/story-shapes-chain.test.ts alone; installed in no world. Each group is a kind of element. One option of
 // a kind is drawn for each element of that kind, keyed by the element's own id (never by the order of anything), and
-// written with {e} its id, {x} its column, {name} a name drawn for it, and each
-// ancestor's id under the ancestor's kind ({lake}, {hut}). A ">> spawns <kind> <percent>" line says what the element
-// may grow, each drawn by its own key; ">> picayunes" says the element draws a row of picayunes.kyrt's group of its
-// kind. A kind that is a place writes {e} as a place; a person stands in an ancestor ({hut}).
+// written with {e} its id, {name} a name drawn for it, and each ancestor's id under the ancestor's kind ({lake},
+// {hut}). A ">> spawns <kind> <percent>" line says what the element may grow, each drawn by its own key; ">>
+// picayunes" says the element draws a row of picayunes.kyrt's group of its kind. A kind that is a place writes {e} as a
+// place; a person stands in an ancestor ({hut}).
 --- lake
-  Place {e} "{name}" is room at {x}, 0 outdoors.
+  Place {e} "{name}" is room outdoors.
 >> spawns hut 70
 >> spawns reeds 50
 --- hut
-  Place {e} "the fishing hut on {name}" is room at {x}, 0.
+  Place {e} "the fishing hut on {name}" is room.
   Passage {e}_shore "the shore path" is path between {lake} and {e} taking 10 minutes.
 >> spawns fisherman 80
 --- reeds

@@ -1,6 +1,6 @@
 # settlement: a generated country's town, its heart, its inn, its shrine and its shop (src/world/settlement-writer.ts)
 // A Kyr template (see src/world/kyr-template.ts); the names, made in the writer from the foundings' tables and the
-// town's people, go in as Kyr strings ({!name}, {!heart}...). For the town {t}: `town` the settlement at {x}, {y}, its
+// town's people, go in as Kyr strings ({!name}, {!heart}...). For the town {t}: `town` the settlement, its
 // size ({size}) and its heart; `shop` the merchant's shop and its door; `why` why the place is there ({!why}), which
 // goes in the company's notes on first seeing it; `inn` the house where travellers sleep ({!house}), its room and its
 // door onto the heart; `shrine` the shrine and its doorway; `tower` the shrine's tower {v}, to climb, and `down` its
@@ -9,28 +9,28 @@
 // `seen` it told by what stands there ({text}), and its past ({past}) in the company's notes on seeing it. What the
 // innkeeper tells of the country round (src/world/region-rumours.ts): `told` that it was asked, of {name}; `asked`
 // the asking of {keeper}, the places counted off ({named}), and what the company knows of them after ({!known}).
-// Its traders' houses (src/world/region-shops.ts, general-stores.ts, outfitters.ts): `trader` {id}, {room}, at {x},
-// {y} off the green, its door, and its keeper {keeper}, {name}, of {ancestry}, {role}, with a likeness ({!likeness})
+// Its traders' houses (src/world/region-shops.ts, general-stores.ts, outfitters.ts): `trader` {id}, {room}
+// off the green, its door, and its keeper {keeper}, {name}, of {ancestry}, {role}, with a likeness ({!likeness})
 // and what they sell ({!sells}); what a dealer buys with, their {purse} ({!deals}: what they deal in); and the house as
 // it is seen ({scene}).
 // And `trade`, where roads come into it: while anyone tolls one ({!tolled}, any of them tolled) the inn's meal is
 // dearer ({dear}) and is not made good; when they are open ({!open}), and the farms have not been robbed, it is
 // {price} again and the inn restocks a sack a day up to {stock}; and they grumble at {at} while it is tolled.
 --- town
-  Place {t} {!name} is settlement within region at {x}, {y}.
+  Place {t} {!name} is settlement within region.
   Initially Assert townSize({t}, size_{size}).
-  Place {t}_green {!heart} is room within {t} at 1, 1.
+  Place {t}_green {!heart} is room within {t}.
 --- shop
-  Place {t}_shop {!name} is room within {t} at 2, 1.
+  Place {t}_shop {!name} is room within {t}.
   Passage {t}_shop_door {!door} is door between {t}_shop and {t}_green.
 --- why
   Entity {t}_why: fact {!why}.
 --- inn
   Place {t}_inn {!house} is building within {t}.
-  Place {t}_taproom {!room} is room within {t}_inn at 1, 0.
+  Place {t}_taproom {!room} is room within {t}_inn.
   Passage {t}_inn_door {!door} is door between {t}_taproom and {t}_green.
 --- shrine
-  Place {t}_shrine {!room} is room within {t} at 0, 1.
+  Place {t}_shrine {!room} is room within {t}.
   Passage {t}_shrine_door {!door} is doorway between {t}_shrine and {t}_green.
 --- tower
   Thing {v} {!name} at {t}_shrine is scenery {
@@ -41,7 +41,7 @@
 --- down
   Rule {v}_down when state({v}, above) and not at(party, {t}_shrine) { Assert state({v}, below). }
 --- trader house
-  Place {id} "{room}" is room within {t} at {x}, {y} indoors.
+  Place {id} "{room}" is room within {t} indoors.
   Passage {id}_door "{name}'s door" is door between {id} and {t}_green.
   Person {keeper} "{name}" at {id} { Role "{role}". Ancestry {ancestry}.{!likeness} Peaceable. Pronouns {pronoun}. Manner {manner}. {!sells} }
 --- trader purse if purse

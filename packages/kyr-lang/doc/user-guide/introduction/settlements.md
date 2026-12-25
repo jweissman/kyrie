@@ -20,7 +20,7 @@ to that town's own parts. The quarrel over the boundary stones is the model:
 
 The module declares stand-ins for what it imports (`Place town "The town" is settlement.`, `Entity keeper: group "The
 innkeeper".`) and adds its own places *within* the imported town (`Place garden "the inn's back garden" is room
-within town at 1, 2.`), its own facts, topics and discoveries about the people it was given
+within town.`), its own facts, topics and discoveries about the people it was given
 (`data/goings-on/quarrel/situation.kyr`). It never declares the town again: the town and its keeper are the world's.
 `settlement` may be `any`, `largest`, `along:`, `near:` or `toward:` (`src/world/scenario-towns.ts:52`); a town must
 have the parts the module imports. Two modules in one generated town are proven by `test/two-modules-one-town.test.ts`

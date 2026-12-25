@@ -292,8 +292,8 @@
 // beside: what an hour's exploring comes on in the wild beside a first town (OR-8560, DR-381; data/rules/exploring.kyr;
 // src/world/region-explore.ts). First the lands each archetype's wild has; how the deep under it is spoken of; then,
 // written for each find: a place's way ({t} the town; {p} the place, {place} its name, {f} the fact of its way; {hub}
-// the known place it goes from, {n} minutes off; {x}, {y} on the town's plan; {turn} its turn), and the ways walked to
-// get to that hub, known with it; one who goes about there; a danger.
+// the known place it goes from, {n} minutes off; {turn} its turn), and the ways walked to get to that hub,
+// known with it; one who goes about there; a danger.
 --- beside woods
 >> wood meadow any
 --- beside coast
@@ -311,7 +311,7 @@
   Initially Assert exploredFrom({t}_wood_ride, {t}_wood_ride, {t}_wood).
   Initially Assert exploredFrom({t}_wood_burners, {t}_wood_burners, {t}_wood).
 --- beside way
-  Place {p} "{place}" is room within {t}_wood at {x}, {y} outdoors.
+  Place {p} "{place}" is room within {t}_wood outdoors.
   Entity {f}: fact "{{p}} is off {{hub}}.".
   Passage {p}_way "the way you found" is path between {hub} and {p} taking {!n} minutes hidden until {f}.
   Initially Assert offTrack({t}_wood, {f}). Initially Set exploreTurn({f}) to {turn}.

@@ -3,7 +3,7 @@ import { DeclarationParses, Diagnostics, Grammars, ModuleParser, ParseCache, typ
 import { ElementDeclarations, type Hole, type HoledLine, type HoleType } from './element-declarations';
 import { WrittenKyr } from './written-kyr';
 
-// Kyr an author writes with typed holes ("{e}_scene", "{water}" in a string, "at {x}, {y}"), read once into the
+// Kyr an author writes with typed holes ("{e}_scene", "{water}" in a string, "within {town}"), read once into the
 // fields the parser makes of it, each hole kept where its value goes. What a hole may be is said by its type
 // (HoleType), and a hole of no such name, or where its type cannot go, is refused at its own line, as is Kyr that does
 // not read: each before any world is drawn. (ElementLowering makes the elements' declarations of the fields.)

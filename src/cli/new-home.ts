@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // What a part needs of the adventure it goes into: its module's id and title, the place it is put beside (where the
-// company begins, unless it says), what that place is within, and where on the grid the next place along stands.
+// company begins, unless it says), and what that place is within.
 export interface Home { adventure: string; module: string; title: string; dir: string; from: string; parent: string;
-  spot: [number, number]; sources: string[] }
+  sources: string[] }
 // A part's files, by path, the file the module names among its sources, what to do next, and the steps its test
 // plays and what the page tells at the last of them.
 export interface Part { files: Record<string, string>; source: string; next: string; steps: string[]; told: string }
@@ -19,14 +19,12 @@ export class Adventures {
     const sources = [manifest.source].flat(), text = sources.map(s => readFileSync(join(root, dir, s), 'utf8')).join('\n');
     const head = /Module (\w+) ("(?:[^"\\]|\\.)*")/.exec(text);
     const start = from ?? /Company \w+ "[^"]*" of \d+ at (\w+)/.exec(text)?.[1];
-    const room = start && new RegExp(`Place ${start} "[^"]*" is room within (\\w+) at (-?\\d+), (-?\\d+)`).exec(text);
+    const room = start && new RegExp(`Place ${start} "[^"]*" is room within (\\w+)`).exec(text);
     if (!head || !start || !room) {
-      throw new Error(`${dir}: say which place it goes beside (--from <place>): a room within a settlement or wild country, at a spot on its grid`);
+      throw new Error(`${dir}: say which place it goes beside (--from <place>): a room within a settlement or wild country`);
     }
-    const parent = room[1]!, row = Number(room[3]);
-    const xs = [...text.matchAll(new RegExp(`is room within ${parent} at (-?\\d+), ${row}\\b`, 'g'))].map(m => Number(m[1]));
-    return { adventure, module: head[1]!, title: JSON.parse(head[2]!) as string, dir, from: start, parent,
-      spot: [Math.max(...xs) + 1, row], sources };
+    return { adventure, module: head[1]!, title: JSON.parse(head[2]!) as string, dir, from: start, parent: room[1]!,
+      sources };
   }
   static manifest(root: string, dir: string): { source: string | string[] } & Record<string, unknown> {
     return JSON.parse(readFileSync(join(root, dir, 'module.json'), 'utf8')) as { source: string | string[] };

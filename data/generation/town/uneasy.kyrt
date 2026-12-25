@@ -45,7 +45,7 @@
   Topic {t}_ant_hunt with {t}_ant_oswy "Ask Oswy Hart what he hunts" when {t}_ant_asked(actor) once {
     Says "'Elk!' says Oswy Hart. 'A bull up the ride, with a rack like a hay-rake. Come by at dawn tomorrow, and I'll not bring the head home.'".
   }
-  Place {t}_ant_upstairs "the bare room over the taproom" is room within {t} at 1, 0 indoors.
+  Place {t}_ant_upstairs "the bare room over the taproom" is room within {t} indoors.
   Passage {t}_ant_stair "the stair behind the settle" is stair between {t}_taproom and {t}_ant_upstairs hidden until {t}_ant_room_known.
   Person {t}_ant_bet "Bet Hart" at {t}_ant_upstairs {
     Role "Oswy Hart's wife, small and sharp, with a broom". Ancestry human. Level 1. Peaceable. Manner acerbic. Pronouns she.
@@ -160,7 +160,7 @@
     Greets "'I'm the wolf-killer now,' says Wat. 'Garrick says anybody can be, if they practise.'" when {t}_th_owned({t}_th_garrick).
   }  Initially Assert believes({t}_th_wat, {t}_th_hero). Initially Set conviction({t}_th_wat, {t}_th_hero) to 2.
 
-  Place {t}_th_hollow "the wolf hollow" is room within {t}_wood at 1, 3 outdoors.
+  Place {t}_th_hollow "the wolf hollow" is room within {t}_wood outdoors.
   Passage {t}_th_hollow_way "the sheep-track into the hollow" is path between {t}_wood_edge and {t}_th_hollow taking 20 minutes hidden until {t}_th_wolves_known.
   Observe {t}_th_hollow_scene at {t}_th_hollow as fixture when true "A dip of bracken under a rock, gnawed bones in it, and a smell like wet dog.".
   // One, since it springs (HeavyBlow, OR-11142): two of them beat a thief and a monk of the first level one time in
@@ -223,7 +223,7 @@
   Relation {t}_wk_asked(group). Relation {t}_wk_hot(group). Relation {t}_wk_scraped(group). Relation {t}_wk_clean(group).
   Entity {t}_wk_seen: fact "Warm wax is running out under a narrow door off the green.".
   Observe {t}_wk_trickle at {t}_green as sign when not {t}_wk_clean(party) "Under a narrow door across the way a white tongue of wax has run out over the step and set." teaches {t}_wk_seen.
-  Place {t}_wk_shop "the Wizard of the Wicks' shop" is room within {t} at 2, 0 indoors.
+  Place {t}_wk_shop "the Wizard of the Wicks' shop" is room within {t} indoors.
   Passage {t}_wk_door "the narrow door with wax under it" is door between {t}_green and {t}_wk_shop hidden until {t}_wk_seen.
   Observe {t}_wk_flood at {t}_wk_shop as fixture when not {t}_wk_clean(party) "Wax spills from every cabinet, warm and slow. On the shelves candles burn as tall as a child, and taller than yesterday.".
   Observe {t}_wk_after at {t}_wk_shop as fixture when {t}_wk_clean(party) "The boards are scraped bare. One candle burns on the counter, the height it was this morning.".
@@ -285,7 +285,7 @@
     Says "'The lodger's, gone under the stones since spring,' says {{t}_innkeeper}. 'Open his trunk, and half of it is yours.'".
     On discuss { Assert {t}_lg_asked(actor). Assert knows(actor, {t}_lg_told). }
   }
-  Place {t}_lg_room "the lodger's room under the eaves" is room within {t} at 1, 0 indoors.
+  Place {t}_lg_room "the lodger's room under the eaves" is room within {t} indoors.
   Passage {t}_lg_stair "the steep stair behind the boots" is stair between {t}_taproom and {t}_lg_room hidden until {t}_lg_told.
   Observe {t}_lg_room_scene at {t}_lg_room as fixture when true "A cot and a candle-end on a saucer. A map of {wild} is pinned over the bed, three crosses on it in ink.".
   Thing {t}_lg_trunk "the lodger's trunk" at {t}_lg_room {
@@ -318,7 +318,7 @@
     Says "'After the bell at the fold!' says Elspie. 'Bring her back, and you'll have cheese.'".
     On discuss { Assert {t}_gt_asked(actor). Assert knows(actor, {t}_gt_way). }
   }
-  Place {t}_gt_fold "the old fold" is room within {t}_wood at 1, 3 outdoors.
+  Place {t}_gt_fold "the old fold" is room within {t}_wood outdoors.
   Passage {t}_gt_fold_way "the path out to the old fold" is path between {t}_wood_edge and {t}_gt_fold taking 20 minutes hidden until {t}_gt_way.
   Observe {t}_gt_fold_scene at {t}_gt_fold as fixture when true "A ring of tumbled wall stands on a rise, nettles inside it. A sheep-bell hangs from the gatepost, green with age.".
   Observe {t}_gt_bell at {t}_gt_fold as ambience by sound when true "The bell on the gatepost rings once. There is no wind.".
@@ -346,7 +346,7 @@
   Relation {t}_ck_asked(group).
   Entity {t}_ck_heard: fact "A shop off the green has been shut since the winter, but it is ticking.".
   Observe {t}_ck_ticking at {t}_green as sign by sound when not state({t}_ck_clock, hung) "Across the way a shuttered shop is ticking." teaches {t}_ck_heard.
-  Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} at 0, 0 indoors.
+  Place {t}_ck_shop "the clockmaker's shuttered shop" is room within {t} indoors.
   Passage {t}_ck_door "the shuttered door" is door between {t}_green and {t}_ck_shop hidden until {t}_ck_heard.
   Observe {t}_ck_shop_scene at {t}_ck_shop as fixture when true "Clocks cover every wall, all stopped but one. On the bench a great clock lies open, its wheels in rows on a cloth.".
   Person {t}_ck_ada "Ada Tench" at {t}_ck_shop {

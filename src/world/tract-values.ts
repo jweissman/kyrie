@@ -15,13 +15,13 @@ export class TractValues {
       ticks: Math.max(1, Math.ceil(minutes / 10)), ...minutes < 10 ? { minutes } : {} }, kyr,
     this.provenance('Passage'));
   }
-  // `Place <id> "<name>" is room within <parent> at <x>, <y> outdoors[ seen as "<alias>" until <fact>].`, the
+  // `Place <id> "<name>" is room within <parent> outdoors[ seen as "<alias>" until <fact>].`, the
   // parser's field for it (a stretch and how it is told until its name is known: RegionTracts.alias).
-  static stretch({ id, name, parent, at: [x, y], alias }: { id: string; name: string; parent: string;
-    at: [number, number]; alias?: { name: string; until: string } }): string {
-    const kyr = `  Place ${id} ${JSON.stringify(name)} is room within ${parent} at ${x}, ${y} outdoors`
+  static stretch({ id, name, parent, alias }: { id: string; name: string; parent: string;
+    alias?: { name: string; until: string } }): string {
+    const kyr = `  Place ${id} ${JSON.stringify(name)} is room within ${parent} outdoors`
       + `${alias ? ` seen as ${JSON.stringify(alias.name)} until ${alias.until}` : ''}.`;
-    const value: Entity = { id, name, type: 'place', space: { kind: 'room', parent, grid: [x, y], shelter: 'outdoors' },
+    const value: Entity = { id, name, type: 'place', space: { kind: 'room', parent, shelter: 'outdoors' },
       ...alias ? { alias } : {} };
     return ModuleSource.field({ field: 'place', value }, kyr, this.provenance('Place'));
   }

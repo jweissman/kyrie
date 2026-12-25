@@ -11,15 +11,15 @@ const rook = (at: string) => `Person rook "Captain Rook, a sell-sword" at ${at} 
   Calling warrior. Level 8. Temperament territorial. Lair ${at}. }`;
 const cellars = ({ keeper = true, round = false, bed = false, hounds = false } = {}) => `
   Place town "Hythe" is settlement.
-  Place green "the green" is room within town at 0, 0 outdoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
-  Place cellar "the cellar" is room at 2, 0 underground 1 down.
-  Place vault "the vault" is room at 3, 0 underground 1 down.
+  Place green "the green" is room within town outdoors.
+  Place yard "the yard" is room outdoors.
+  Place cellar "the cellar" is room underground 1 down.
+  Place vault "the vault" is room underground 1 down.
   Passage road "the ford road" is road between green and yard taking 10 minutes.
   Passage steps "the stone steps" is path between yard and cellar.
   Passage arch "the low arch" is path between cellar and vault.
   ${bed ? 'Initially Assert restful(cellar).' : ''}
-  ${round ? `Place culvert "the culvert" is room at 3, 1 underground 1 down.
+  ${round ? `Place culvert "the culvert" is room underground 1 down.
   Passage grate "the grate" is path between culvert and green.
   Passage gap "the gap" is path between vault and culvert.` : ''}
   ${keeper ? rook('yard') : ''}
@@ -29,12 +29,12 @@ const cellars = ({ keeper = true, round = false, bed = false, hounds = false } =
   Initially Set quantity(party, rations) to 6.`;
 const workings = `
   Place vale "the vale" is region.
-  Place mere "Mere" is settlement within vale at 0, 0.
-  Place green "the green" is room within mere at 0, 0 outdoors.
-  Place adit "the adit" is room within mere at 0, 1 underground 1 down.
-  Place drain "the old drain" is room within mere at 1, 1 underground 1 down.
-  Place runs "the rat-runs" is room within mere at 2, 1 underground 1 down.
-  Place nest "the nest" is room within mere at 3, 1 underground 1 down.
+  Place mere "Mere" is settlement within vale.
+  Place green "the green" is room within mere outdoors.
+  Place adit "the adit" is room within mere underground 1 down.
+  Place drain "the old drain" is room within mere underground 1 down.
+  Place runs "the rat-runs" is room within mere underground 1 down.
+  Place nest "the nest" is room within mere underground 1 down.
   Passage mouth "the adit mouth" is stair between green and adit.
   Passage cut "the cut" is passage between adit and drain.
   Passage gap "the gap" is passage between drain and runs.
@@ -126,8 +126,8 @@ describe('the one way home past a band the company met there', () => {
     const pike = `Person pike "Captain Pike" at cellar { Role "a reaver". Ancestry human. Calling warrior. Level 8.
       Temperament territorial. Lair cellar. Warns "Captain Pike looks at you, and at the steps.". }
       Initially Assert drawable(rook).`;
-    const works = cellars().replace('  Place cellar', '  Place works "the works" is site at 2, 0.\n  Place cellar')
-      .replaceAll(/is room at ([23], 0) underground/g, 'is room within works at $1 underground');
+    const works = cellars().replace('  Place cellar', '  Place works "the works" is site.\n  Place cellar')
+      .replaceAll('is room underground', 'is room within works underground');
     const t = Below.hurt(await Below.under(`${works} ${pike}`, 'yard', 'cellar', 'vault', 'cellar'));
     expect(t.screen.warned?.by).toBe('Captain Pike');
     expect(Below.led(t)).toEqual(['Out to the yard']);
@@ -144,7 +144,7 @@ describe('the one way home past a band the company met there', () => {
   // where the goblins were, and from there back, round and round (AimContinuity.guarded, OR-10852).
   it('is what leads where the aim is home and the only other way been by goes in among another band', async () => {
     const pass = `${rook('cellar')}
-      Place pass "the ore pass" is room at 3, 1 underground 1 down.
+      Place pass "the ore pass" is room underground 1 down.
       Passage chute "a chute" is path between pass and vault.
       Person crow "the crow-master" at pass { Role "a reaver". Ancestry human. Calling warrior. Level 8.
         Temperament territorial. Lair pass. }

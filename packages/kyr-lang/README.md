@@ -68,8 +68,8 @@ again with `bun packages/kyr-lang/scripts/grammar-recipes.ts`; test/grammar-reci
 import { ModuleParser, ModuleCompiler, World } from 'kyr-lang';
 
 const module = ModuleParser.parse(`Module door "A door" {
-  Place hall "the hall" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place hall "the hall" is room indoors.
+  Place yard "the yard" is room outdoors.
   Goal false.
 }`);
 module.entities.map(e => e.id);   // ['hall', 'yard']

@@ -1,8 +1,8 @@
 // A stuck door forced by a check: an act that may not come off, its outcome drawn by the dice (KyrDice), its On success
 // or its On failure made. Read and run by the reference interpreter alone (bin/kyrie kyr run).
 Module stuck "A stuck door" {
-  Place hall "the hall" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place hall "the hall" is room indoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at hall.
   Kind capability. Kind difficulty. Entity brawn: capability "Brawn". Entity dc_hard: difficulty "hard".
   Relation stuck(group). Relation out(group). Measure bruises(group).

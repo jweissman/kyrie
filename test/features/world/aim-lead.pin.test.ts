@@ -14,17 +14,17 @@ const start: typeof Tiny.start = (kyr, options = {}) => Tiny.start(kyr, { horizo
 // town is the one the aim's words tell of him ("Find Ianto, the fuel boatman at Reedbridge"), never where the world
 // has him unseen (OR-880, OR-950).
 const country = (opts: { far?: boolean; told?: boolean; here?: boolean } = {}) => `
-  Place hythe "Hythe" is settlement at 0, 0.
-  Place green "the green at Hythe" is room within hythe at 0, 0 outdoors.
-  Place taproom "the taproom of the Stone Horn" is room within hythe at 1, 0 indoors.
-  Place back "the back room" is room within hythe at 2, 0 indoors.
+  Place hythe "Hythe" is settlement.
+  Place green "the green at Hythe" is room within hythe outdoors.
+  Place taproom "the taproom of the Stone Horn" is room within hythe indoors.
+  Place back "the back room" is room within hythe indoors.
   Passage door "the inn door" is door between green and taproom.
   Passage back_door "the back door" is door between taproom and back.
-  Place reed "Reedbridge" is settlement at 6, 0.
-  Place quay "the quay at Reedbridge" is room within reed at 0, 0 outdoors.
-  Place boathouse "the boathouse" is room within reed at 1, 0 indoors.
+  Place reed "Reedbridge" is settlement.
+  Place quay "the quay at Reedbridge" is room within reed outdoors.
+  Place boathouse "the boathouse" is room within reed indoors.
   Passage boat_door "the boathouse door" is door between quay and boathouse.
-  ${opts.far ? `Place lane "the drove lane" is room at 3, 0 outdoors.
+  ${opts.far ? `Place lane "the drove lane" is room outdoors.
   Passage lane_way "the lane" is path between green and lane taking 1 hours.
   Passage reed_way "the way to Reedbridge" is path between lane and quay taking 1 hours.`
     : 'Passage reed_way "the way to Reedbridge" is road between green and quay taking 2 hours.'}
@@ -76,11 +76,11 @@ describe('World › An aim led from inside', () => {
 // hand), the step is the nearest place the company knows where it would; the walk out there is gold; and at
 // night there, the wait for first light.
 const halls = `
-  Place moor "the moor" is wilderness at 0, 0.
-  Place mouth "the barrow's mouth" is room within moor at 0, 0 outdoors.
-  Place barrow "the barrow" is site within moor at 1, 0.
-  Place passage "the long passage" is room within barrow at 0, 0 indoors.
-  Place hall "the king's hall" is room within barrow at 1, 0 indoors.
+  Place moor "the moor" is wilderness.
+  Place mouth "the barrow's mouth" is room within moor outdoors.
+  Place barrow "the barrow" is site within moor.
+  Place passage "the long passage" is room within barrow indoors.
+  Place hall "the king's hall" is room within barrow indoors.
   Passage door "the stone door" is door between mouth and passage.
   Passage arch "the low arch" is doorway between passage and hall.
   Company party "You" of 1 at mouth.
@@ -114,13 +114,13 @@ describe('World › An aim that comes true outside', () => {
 // stair down opens only while its wheel is turned. Following only the gold, the company never stands twice in one
 // place under one lead, and comes by the wheel's act down into the vault within a dozen moves.
 const winch = `
-  Place hill "the hill" is wilderness at 0, 0.
-  Place hold "the old hold" is site within hill at 1, 0.
-  Place chamber "the chamber" is room within hold at 0, 0 indoors.
-  Place left "the left recess" is room within hold at 0, 1 indoors.
-  Place right "the right recess" is room within hold at 0, 2 indoors.
-  Place back "the back room" is room within hold at 1, 0 indoors.
-  Place below "the vault below" is room within hold at 1, 1 indoors.
+  Place hill "the hill" is wilderness.
+  Place hold "the old hold" is site within hill.
+  Place chamber "the chamber" is room within hold indoors.
+  Place left "the left recess" is room within hold indoors.
+  Place right "the right recess" is room within hold indoors.
+  Place back "the back room" is room within hold indoors.
+  Place below "the vault below" is room within hold indoors.
   Passage left_way "the left opening" is doorway between chamber and left.
   Passage right_way "the right opening" is doorway between chamber and right.
   Passage back_way "the back opening" is doorway between chamber and back.
@@ -156,10 +156,10 @@ describe('World › The gold never goes round', () => {
 // lies on another level of the site, and a room of it is known, the way there is the step, the back room, in gold,
 // never a recess not yet seen.
 const levels = winch
-  .replace('Place chamber "the chamber" is room within hold at 0, 0 indoors.',
+  .replace('Place chamber "the chamber" is room within hold indoors.',
     'Place upper "the upper halls" is level within hold. Place lower "the lower halls" is level within hold.\n'
-    + '  Place chamber "the chamber" is room within upper at 0, 0 indoors.')
-  .replace(/is room within hold at (\d), (\d) indoors\.\n {2}Place right/, 'is room within upper at $1, $2 indoors.\n  Place right')
+    + '  Place chamber "the chamber" is room within upper indoors.')
+  .replace('is room within hold indoors.\n  Place right', 'is room within upper indoors.\n  Place right')
   .replace('Place right "the right recess" is room within hold', 'Place right "the right recess" is room within upper')
   .replace('Place back "the back room" is room within hold', 'Place back "the back room" is room within upper')
   .replace('Place below "the vault below" is room within hold', 'Place below "the vault below" is room within lower')

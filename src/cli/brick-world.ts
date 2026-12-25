@@ -23,8 +23,8 @@ export class BrickWorld {
   static of(more: string, people = 2): string {
     const who = this.people.slice(0, Math.max(2, people)).map(([id, name, role, pronoun], i) =>
       `Person ${id} "${name}" at ${this.places[i % 2]!} { Role "${role}". Peaceable. Pronouns ${pronoun}. }`);
-    return `Place hut "the hut" is room at 1, 0 outdoors.
-  Place road "the road" is room at 0, 0 outdoors.
+    return `Place hut "the hut" is room outdoors.
+  Place road "the road" is room outdoors.
   Passage road_way "the road" is path between hut and road taking 5 minutes.
   ${who.join('\n  ')}
   Company party "You" of 1 at hut.

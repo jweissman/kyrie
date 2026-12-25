@@ -101,7 +101,7 @@ horizon, it installs only the kernel of the shared rules and the packages you na
 fails.
 
 ```ts
-const t = await Tiny.start(`Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.`);
+const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.`);
 const h = await Tiny.start(kyr, { horizon: ['needs'] });   // the kernel, food and sleep, nothing else
 ```
 

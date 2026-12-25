@@ -20,7 +20,7 @@ const door = ['Pick up the key', 'Unlock the door', 'Open the door', 'Go out int
 // What the reference does not execute of the door, said by check and run alike (KyrCoverage): the places' kinds and the
 // company's size are the host's; an act's watch is its transition's (lang5-1201: Takes, the host's clock reading it).
 const hosts = 'not executed by the reference, the host\'s: Module.budget, PlaceDefinition.kind, '
-  + 'PlaceDefinition.grid, PlaceDefinition.shelter, CompanyDeclaration.size';
+  + 'PlaceDefinition.shelter, CompanyDeclaration.size';
 // A world's facts and measures of the module's own (its relations and measures, and where its entities are), as the
 // reference writes them; a host's ids under its prefix (door__, and door__own_ where its kernel has the name) read so.
 const own = (m: Module, world: World, prefix = '') => {

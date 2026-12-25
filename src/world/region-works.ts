@@ -81,7 +81,7 @@ export class RegionWorks {
       [`fate${'ab'[Math.max(0, Histories.arts[makers.art]?.fates.indexOf(makers.fate) ?? 0)]}`]: 'yes' };
     const zone = site.zone, twin = region.sites.find(s => s !== site && s.work?.plan === work.plan);
     return { w: site.id, name: site.name, old: work.old.name, oldup: work.old.name.toUpperCase(), gloss: work.old.gloss,
-      land: zone ?? `${site.id}_land`, x: String(zone ? site.part ?? 0 : 1), y: String(zone ? 3 : 2),
+      land: zone ?? `${site.id}_land`,
       epithet: makers.epithet, craft: makers.craft, belief: makers.belief, fate: makers.fate,
       successors: history.successors.name, deity: region.deity, bound: this.bound(region, site),
       ...facts, ...this.kingdom(history), ...this.treasure(work), ...this.tellers(region, site),

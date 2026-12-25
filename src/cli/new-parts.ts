@@ -7,10 +7,10 @@ export class Parts {
   // A scene of its own beside where the company begins: what is seen coming in, a thing to look at closely and to
   // change, and something that happens, once, when it is changed.
   static scene(home: Home, id: string): Part {
-    const q = JSON.stringify, [x, y] = home.spot, stone = `${id}_stone`, told = 'Somewhere behind you, a door bangs shut.';
+    const q = JSON.stringify, stone = `${id}_stone`, told = 'Somewhere behind you, a door bangs shut.';
     const kyr = Adventures.file(home, `The ${id}: a scene of its own beside ${home.from}. Play it: bin/kyrie play scene ${id}`
       + ` --in ${home.adventure}`, [
-      `  Place ${id} ${q(`the ${id}`)} is room within ${home.parent} at ${x}, ${y} outdoors.`,
+      `  Place ${id} ${q(`the ${id}`)} is room within ${home.parent} outdoors.`,
       `  Passage ${id}_way ${q(`the way to the ${id}`)} is path between ${home.from} and ${id} taking 5 minutes.`,
       `  Observe ${id}_scene at ${id} when true "What the company sees as it comes in, in a sentence or two.".`,
       `  Thing ${stone} "the holed stone" at ${id} {`, '    Tries looking.',

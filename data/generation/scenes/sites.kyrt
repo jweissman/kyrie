@@ -9,11 +9,11 @@
 // searching {room}; `hint` what is noticed there before anyone searches; `letters` a name cut over its door; `old`
 // what its makers called it, {!before} what must be known first.
 --- zone
-  Place {id} {!name} is room within {zone} at {x}, {y} seen as {!seen} until {id}_named.
+  Place {id} {!name} is room within {zone} seen as {!seen} until {id}_named.
   Passage {id}_track {!track} is track between {from} and {id} taking 1 hour{!hidden}.
 --- wild
-  Place {land} {!where} is wilderness within region at {x}, {y} seen as {!country} until {town}_why.
-  Place {id} {!name} is room within {land} at 1, 1 seen as {!seen} until {id}_named.
+  Place {land} {!where} is wilderness within region seen as {!country} until {town}_why.
+  Place {id} {!name} is room within {land} seen as {!seen} until {id}_named.
   Passage {id}_track {!track} is track between {from} and {id} taking {!taking}{!hidden}.
 --- named
   Discovery {id}_named {!told}.

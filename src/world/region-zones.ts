@@ -145,12 +145,11 @@ export class RegionZones {
   }
   private static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
   private static zone(zone: Wilds, region: Region): string[] {
-    const q = JSON.stringify, [x, y] = RegionGeography.spot(region, zone.centres[0]!), name = zone.naming.name;
+    const q = JSON.stringify, name = zone.naming.name;
     const marks = this.landmarks(region, zone), z = zone.id;
-    const lines = this.wild('zone', { z, name: q(name), x: `${x}`, y: `${y}` });
+    const lines = this.wild('zone', { z, name: q(name) });
     for (const l of marks) {
-      const [lx, ly] = RegionGeography.spot(region, l.cell);
-      lines.push(...this.wild('landmark', { z, l: l.id, name: q(l.name), x: `${lx}`, y: `${ly}`,
+      lines.push(...this.wild('landmark', { z, l: l.id, name: q(l.name),
         seen: this.unnamed(region, zone, l), scene: q(l.scene) }),
       ...l.ambience ? this.wild('life', { l: l.id, life: q(l.ambience) }) : [],
         ...l.view ? this.view(zone, l) : [], ...(l.things ?? []).flatMap(t => Features.lines(`${l.id}_${t.id}`, l.id, t)));

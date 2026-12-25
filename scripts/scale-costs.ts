@@ -20,8 +20,8 @@ interface Median {
   size: number; facts: number; ms: Record<string, number>; heapMB: number; load: number[]; runs: number;
 }
 const cellar = `
-  Place cellar "the cellar" is room at 0, 0.
-  Place stair "the stair" is room at 0, 1.
+  Place cellar "the cellar" is room.
+  Place stair "the stair" is room.
   Passage steps "the steps" is path between cellar and stair.
   Thing barrel "a barrel" at cellar { State full "The barrel is full.". Change tap "Tap the barrel" from full to full. }
   Thing shelf "a shelf of jars" at cellar { }
@@ -34,7 +34,7 @@ export class ScaleCosts {
   static elsewhere(rooms: number): string {
     const lines: string[] = [];
     for (let i = 0; i < rooms; i++) {
-      lines.push(`Place far${i} "a far room ${i}" is room at ${10 + i}, 50.`,
+      lines.push(`Place far${i} "a far room ${i}" is room.`,
         `Thing far${i}a "a stone ${i}" at far${i} { }`, `Thing far${i}b "a jar ${i}" at far${i} { }`);
       if (i) { lines.push(`Passage farway${i} "a far way ${i}" is path between far${i - 1} and far${i}.`); }
     }

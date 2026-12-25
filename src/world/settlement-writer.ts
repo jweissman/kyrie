@@ -1,7 +1,6 @@
 import { ModuleSource, type Change, type PersonPart, type Predicate } from './kyr-values';
 import { GenerationSetting } from '../canon/generation-setting';
 import { Livelihoods } from './livelihoods';
-import { RegionGeography } from './region-geography';
 import { RegionFaith, type Cult } from './region-faith';
 import { RegionRecruits } from './region-recruits';
 import { SettlementScenes } from './settlement-scenes';
@@ -81,10 +80,10 @@ export class SettlementWriter {
   static lines(s: Settlement, i: number, region: Region): string[] {
     // The reference game's settlement: three working places, and nothing besides (see ReferenceSettlement).
     if (ReferenceSettlement.is(region, s)) { return ReferenceSettlement.lines(s, i, region); }
-    const q = this.q, [x, y] = RegionGeography.town(region, i), cult = RegionFaith.cults(region)[i]!;
+    const q = this.q, cult = RegionFaith.cults(region)[i]!;
     const f = Foundings.of(region, i), has = this.rooms(region, s);
     return [
-      ...this.group('town', { t: s.id, name: q(s.name), x: `${x}`, y: `${y}`, size: s.size, heart: q(f.heart) }),
+      ...this.group('town', { t: s.id, name: q(s.name), size: s.size, heart: q(f.heart) }),
       ...has.taproom ? this.keeping(s, f) : [],
       ...has.shrine ? this.holy(s, f, cult) : [],
       ...has.shop ? [...this.group('shop', { t: s.id, name: q(`${s.merchant}'s ${this.trade(s).shop}`),

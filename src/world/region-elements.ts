@@ -48,7 +48,7 @@ export class RegionElements {
   // The file's text read, or another's in its place (a chain, a kind, an option or a story added).
   static read(written: string, file = this.file): ElementTemplate {
     return ElementTemplate.read(written, { file, grounds: ['lake', 'river', ...Object.keys(Zones.kinds)],
-      holes: { x: 'number', y: 'number', within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
+      holes: { within: 'id' }, person: { name: 'text', folk: 'word', he: 'word' },
       near: this.near, stages: picayunes.stages as Stages });
   }
   // The town that knows of an element, its people, each of whom may bring it up, and its name: the nearest within a
@@ -97,8 +97,8 @@ export class RegionElements {
     const [end] = this.ranked(key, ends, e => `${e.story.kind}:${e.story.name}`);
     if (!end) { return []; }
     const { on, named, home } = end.root.stands, water = on === 'lake' || on === 'river', out: Element[] = [];
-    let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town!.cell!, values: { x: 3, y: 2,
-      within: `${town!.id}_wood`, [named]: `${town!.name} ${home}` },
+    let at: Omit<Sprung, 'id' | 'kind'> = { root: end.root.kind, cell: town!.cell!,
+      values: { within: `${town!.id}_wood`, [named]: `${town!.name} ${home}` },
     home: { town: town!, name: `${water ? 'the ' : ''}${town!.name} ${home}` } };
     for (const kind of end.path) {
       const element = this.drawn(region, { ...at, id: `${out.at(-1)?.id ?? 'home'}_${kind}`, kind }, by)!;
@@ -142,8 +142,7 @@ export class RegionElements {
   }
   // Where on the land a chain stands, which all that grows in it is told by.
   private static at(region: Region, cell: number): Values {
-    const [x, y] = RegionGeography.spot(region, cell);
-    return { x, y, within: this.within(region, cell) };
+    return { within: this.within(region, cell) };
   }
   // The cells that can be walked to from the country's towns with nothing built on them (free), and those its roads
   // cross.

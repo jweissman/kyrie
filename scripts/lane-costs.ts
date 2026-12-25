@@ -23,7 +23,7 @@ const fragment = `Module a "A" {
   Action go(g: group, p: place, q: place) "Go to {q}" { Requires at(g, p) and near(p, q). On success { Assert at(g, q). } }
   Goal at(party, yard).
 }`;
-const world = `Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.`;
+const world = `Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.`;
 
 export class LaneCosts {
   // One unit of a rung's work.

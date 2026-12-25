@@ -15,8 +15,8 @@ function crossing(): string {
   const places = terrainIds.map((terrain, index) => ({ id: `terrain_${index}`, terrain,
     name: `the ${terrain === 'archipelago' ? 'island chain' : terrain}` }));
   const all = [...places, { id: 'floating_city', terrain: 'sky', name: 'Aeral, the floating city' }];
-  const declarations = all.map((place, index) =>
-    `Place ${place.id} "${place.name}" is ${place.id === 'floating_city' ? 'settlement' : 'room'} ${place.id === 'floating_city' ? 'elsewhere' : `at ${index}, 0 outdoors`}.`).join('\n');
+  const declarations = all.map(place =>
+    `Place ${place.id} "${place.name}" is ${place.id === 'floating_city' ? 'settlement elsewhere' : 'room outdoors'}.`).join('\n');
   const facts = all.map(place => `Initially Assert terrain(${place.id}, ${place.terrain}).`).join('\n');
   const passages = all.slice(1).map((place, index) =>
     `Passage leg_${index + 1} "the ${index === all.length - 2 ? 'ascent to Aeral' : `road beyond the ${all[index]!.terrain}`}" `
@@ -39,7 +39,7 @@ function crossing(): string {
 }
 
 const social = (facts: string[] = ['seal_oath', 'cargo_ledger', 'tide_marks'], size = 3) => `
-  Place hall "the tidal court" is room at 0, 0 indoors.
+  Place hall "the tidal court" is room indoors.
   Company party "You" of ${size} at hall.
   Person keeper "the harbour keeper" at hall {
     Role "keeper of the tide-gate". Ancestry human. Peaceable. Pronouns they.
@@ -130,7 +130,7 @@ describe('Gamma unusual situations', () => {
 
   it('gathers thoughts, foresees a deduction and learns it in the same command', async () => {
     const t = await start(`
-      Place study "the chart-room" is room at 0, 0 indoors.
+      Place study "the chart-room" is room indoors.
       Company party "You" of 1 at study.
       Discovery clay "The broken jars carry the orchard's green clay.".
       Discovery tide "That clay appeared at the lower quay only on the two low tides.".

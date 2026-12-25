@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 // asked for (the import is measured), and is then run (the run is measured). The ones that start a session build
 // what a client is handed too: the screen, and what is told and led with.
 interface Started { campaign: unknown }
-const tiny = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+const tiny = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
 const roads = `Module roads "Roads" {
   Kind group. Kind place. Relation at(group, place) exclusive. Relation route(place, place).
   Entity a: group "A". Entity x: place "X". Entity y: place "Y".

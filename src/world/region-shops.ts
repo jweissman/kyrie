@@ -122,7 +122,7 @@ export class RegionShops {
       + (RegionShops.families[at.kind] === 'remedies' ? ` ${Herbals.buys().map(([what, fee]) => `Buys ${what} for ${fee} coin.`).join(' ')}` : '');
     const likeness = CommunityWriter.likenessOf(region, { pronoun, painting: k.painting, id: keeper,
       said: { role: k.role, folk: ancestry } });
-    return RegionShops.trader({ t: s.id, id, room, x: '3', y: `${1 + at.n}`, keeper, name, role: k.role, ancestry,
+    return RegionShops.trader({ t: s.id, id, room, keeper, name, role: k.role, ancestry,
       likeness, pronoun, manner: draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells, purse: '300',
       deals: RegionShops.dealsIn(keeper, RegionShops.families[at.kind]), scene: k.scene }, 'shops');
   }

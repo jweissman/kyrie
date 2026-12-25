@@ -106,7 +106,7 @@ describe('a level come to for the first time', () => {
     Place hill "the hillside" is room at 0, 0 outdoors.
     Place pit "the Pit" is site at 1, 0.
     Place top "the workings" is level within pit. Place low "the deep" is level within pit.
-    ${layout.levels.flatMap(l => l.rooms.map((r, i) => `Place ${r.id} "${r.name}" is room within ${l.id} at ${i}, 0 underground.
+    ${layout.levels.flatMap(l => l.rooms.map(r => `Place ${r.id} "${r.name}" is room within ${l.id} underground.
     Observe ${r.id}_scene at ${r.id} when true "Bare rock.".`)).join('\n    ')}
     Passage way_in "the way in" is path between hill and mouth.
     ${layout.links.map(l => `Passage ${l.id} "${l.name}" is ${l.kind} between ${l.a} and ${l.b}.`).join('\n    ')}

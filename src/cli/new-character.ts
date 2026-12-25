@@ -90,8 +90,8 @@ export class Characters {
   // Someone between the company and the way on: they warn, they can be talked round by one who can talk, and slipped
   // past by one who moves quietly; and they can be fought.
   private static antagonist(home: Home, id: string, name: string): string[] {
-    const [x, y] = home.spot, yard = `${id}_yard`, gate = `${id}_gate`;
-    return [`  Place ${yard} "the yard beyond the gate" is room within ${home.parent} at ${x}, ${y} outdoors.`,
+    const yard = `${id}_yard`, gate = `${id}_gate`;
+    return [`  Place ${yard} "the yard beyond the gate" is room within ${home.parent} outdoors.`,
       `  Passage ${gate} "the barred gate" is path between ${home.from} and ${yard} taking 5 minutes.`,
       `  Observe ${yard}_scene at ${yard} when true "A yard of beaten earth beyond the gate, and nobody in it.".`,
       `  Person ${id} ${JSON.stringify(name)} at ${home.from} {`,

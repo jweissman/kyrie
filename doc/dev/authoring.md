@@ -125,16 +125,20 @@ them. From `bin/kyrie new site`'s scaffold (`src/cli/new-site.ts`):
 
 ```kyr
 Place march "the country it is in" is region.
-Place hollow "Hollow Hill" is site within march at 0, 0.
-Place mouth "the mouth of Hollow Hill" is room within hollow at 0, 0.
+Place hollow "Hollow Hill" is site within march.
+Place mouth "the mouth of Hollow Hill" is room within hollow.
 Place below "Hollow Hill below" is level within hollow.
-Place hall "the hall below" is room within below at 0, 1.
+Place hall "the hall below" is room within below.
 Passage track "the track to Hollow Hill" is path between approach and mouth taking 30 minutes.
 Passage steps "the steps down" is stair between mouth and hall.
 ```
 
 A rule that every way in a kind of place keeps (a climb that needs a rope, a drop nobody climbs back up) is said once,
 in a Passage's own words: `Entity sheer: law "the hanging links" needing rope.`, `Initially Assert law(ledge, sheer).`
+
+Say what each place is within, which ways join them, and how deep it lies; never where it is on the map. The map is
+worked out from those (`src/topology/plan-layout.ts`; DR-426), and `at x, y` is refused. An adventure written
+with them is put right by `bun scripts/coordinates-out.ts --write data/adventures/<it>`.
 
 Name a place as what it is ("the taproom", "the crypt"): its painting is chosen from those words (§9).
 

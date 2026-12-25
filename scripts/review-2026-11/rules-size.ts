@@ -24,7 +24,7 @@ const vocabulary = CanonVocabulary.context();
 const rules = (ModuleBundle as unknown as { shared(c: typeof vocabulary, f: typeof files): Module })
   .shared(vocabulary, files);
 const tiny = ModuleParser.parseWithin(vocabulary,
-  'Module t "T" { Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard. }');
+  'Module t "T" { Place yard "the yard" is room outdoors. Company party "You" of 1 at yard. }');
 console.log(`rules: ${files.length} files, ${(files.reduce((n, f) => n + f.text.length, 0) / 1024).toFixed(0)} KB of Kyr; `
   + `${rules.actions.length} actions, ${rules.relations.length} relations, ${rules.entities.length} entities, `
   + `${rules.initial.length} initial facts, ${(rules.rules ?? []).length} rules; `

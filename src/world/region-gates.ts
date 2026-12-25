@@ -22,19 +22,18 @@ export class RegionGates {
       ...RegionBorders.words(`${Provinces.room(p.country)}_beyond`, Provinces.country(p.country).after)]);
   }
   private static gate(region: Region, p: Province): string[] {
-    const q = JSON.stringify, id = Provinces.room(p.country), [x, y] = RegionGeography.spot(region, p.gate.cell);
+    const q = JSON.stringify, id = Provinces.room(p.country);
     const from = RegionBorders.from(region, p.gate.seat, p.gate.road), country = Provinces.country(p.country);
     const seen = country.skyline ? ` Ahead, ${country.skyline}.` : '';
     const minutes = Math.max(30, p.gate.road.hours * RegionRoads.minutesPerHour), green = `${from.id}_green`;
     const land = { id: `${id}_land`, name: `the edge of ${p.name}`, type: 'place',
-      space: { kind: 'wilderness', parent: 'region', grid: [x, y] } };
-    const into = { id, name: `the way into ${p.name}`, type: 'place', space: { kind: 'room', parent: `${id}_land`,
-      grid: [0, 0] } };
+      space: { kind: 'wilderness', parent: 'region' } };
+    const into = { id, name: `the way into ${p.name}`, type: 'place', space: { kind: 'room', parent: `${id}_land` } };
     // Each the parser's field or element for its line, its line beside it (ModuleSource; OR-8360).
     return [ModuleSource.field({ field: 'place', value: land as Entity },
-      `  Place ${land.id} ${q(land.name)} is wilderness within region at ${x}, ${y}.`, this.provenance('Place')),
+      `  Place ${land.id} ${q(land.name)} is wilderness within region.`, this.provenance('Place')),
     ModuleSource.field({ field: 'place', value: into as Entity },
-      `  Place ${id} ${q(into.name)} is room within ${land.id} at 0, 0.`, this.provenance('Place')),
+      `  Place ${id} ${q(into.name)} is room within ${land.id}.`, this.provenance('Place')),
     // (A road takes its whole watches: none under ten minutes.)
     ModuleSource.passage({ id: `${id}_road`, name: `the road to ${p.name}`, sides: [green, id], oneWay: false,
       kind: 'road', ticks: Math.max(1, Math.ceil(minutes / 10)) }, `  Passage ${id}_road ${q(`the road to ${p.name}`)}`

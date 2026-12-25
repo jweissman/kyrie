@@ -161,10 +161,10 @@ direction, which holds from one mission to the next. How far each has come is in
 
     ```kyrt
     --- lake
-      Place {e} "{name}" is room at {x}, 0 outdoors.
+      Place {e} "{name}" is room outdoors.
     >> spawns hut 70
     --- hut
-      Place {e} "the fishing hut on {name}" is room at {x}, 0.
+      Place {e} "the fishing hut on {name}" is room.
     >> spawns fisherman 80
     --- fisherman widowed 2
       Person {e} "{name}" at {hut} { Role "a fisherman mending nets". Peaceable. }

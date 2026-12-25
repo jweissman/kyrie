@@ -12,10 +12,10 @@
   Observe {w}_crag_seen at {w} when true "A doorway opens in the face of a crag, round-headed and smooth as poured wax, with no mark of a tool anywhere on it. Wind across it makes a low note that comes and goes.".
   Observe {w}_cut at {w} when true "Over the doorway, letters flow into the stone rather than being cut in it, in the old script: {oldup}." teaches {w}_named.
 --- base
-  Place {w}_site "{name}" is site within {land} at {x}, {y}.
-  Place {w}_porch "the smooth porch" is room within {w}_site at 0, 0 outdoors.
-  Place {w}_hall "the round hall" is room within {w}_site at 1, 0 underground.
-  Place {w}_inner "the silent hall" is room within {w}_site at 2, 0 underground.
+  Place {w}_site "{name}" is site within {land}.
+  Place {w}_porch "the smooth porch" is room within {w}_site outdoors.
+  Place {w}_hall "the round hall" is room within {w}_site underground.
+  Place {w}_inner "the silent hall" is room within {w}_site underground.
   Passage {w}_in "the smooth doorway" is doorway between {w} and {w}_porch.
   Initially Assert unlit({w}_hall). Initially Assert unlit({w}_inner).
   Passage {w}_through "the round arch" is arch between {w}_porch and {w}_hall.

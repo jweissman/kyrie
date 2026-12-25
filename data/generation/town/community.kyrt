@@ -1,7 +1,7 @@
 # community: a community's places and people, written as Kyr (src/world/community/community-writer.ts)
 // A Kyr template (see src/world/kyr-template.ts); the names and what is seen, made in the writer from the community's
 // tables, go in as Kyr strings ({!name}, {!way}, {!scene}...). For the town {t}: `houses` where its people are at night
-// ({!name}); `workplace` each workplace {w} off the green, at {x}, {y}{!indoors}, its {kind} from the green ({time}: a
+// ({!name}); `workplace` each workplace {w} off the green{!indoors}, its {kind} from the green ({time}: a
 // path out of doors, a short walk's two minutes, where it had been walked as a watch: OR-8151); and at a
 // founding's own place, `below` the stair down to what lies under it ({b}{!under}), and `view` the climb to its top
 // ({v}), to see the country from.
@@ -17,7 +17,7 @@
 --- houses
   Place {t}_houses {!name} is room within {t} indoors.
 --- workplace
-  Place {w} {!name} is room within {t} at {x}, {y}{!indoors}.
+  Place {w} {!name} is room within {t}{!indoors}.
   Passage {w}_way {!way} is {kind} between {t}_green and {w}{time}.
   Observe {w}_scene at {w} as fixture when true {!scene}.
 --- street

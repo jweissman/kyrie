@@ -37,7 +37,7 @@ export class RegionExplore {
       // A field is at the wood's edge; the rest is off its ride or its clearing.
       const hub = find.meeting.group === 'meadow' ? 'edge' : draw.pick(['ride', 'burners']);
       const at = { ...values, m, p, place: find.place, r: `${p}_known`, f: `${p}_known`, tract: p,
-        hub: `${t}_wood_${hub}`, n: draw.pick(['10', '15', '20']), x: `${3 + Math.floor(i / 3)}`, y: `${i % 3}` };
+        hub: `${t}_wood_${hub}`, n: draw.pick(['10', '15', '20']) };
       return [...this.written('way', at), ...KyrTemplates.declared(find.meeting.lines, at, 'explore'),
         ...this.written(hub, at), ...perilous ? this.written('danger', at) : []];
     })];

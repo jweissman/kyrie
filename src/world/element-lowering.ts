@@ -4,7 +4,7 @@ import { ElementDeclarations, type Being, type ElementDeclaration, type HoledLin
 import { HoledKyr, type HoledField } from './holed-kyr';
 
 // What the parser's fields for the chain's constructs say, each where its own field has it.
-interface Fielded { id: string; name: string; space: { parent: string; grid: [Numeral, Numeral] };
+interface Fielded { id: string; name: string; space: { parent: string };
   sides: [string, string]; minutes: Numeral; place: string; aspect: string; text: string; role: string; raceId: string;
   backgroundId: string; manner?: { text: string }[]; speaker: string; report: string; title: string; of: string;
   at: string; when?: object; bindings: Record<string, string>; type: string; toward: string[];
@@ -25,7 +25,7 @@ export class ElementLowering {
       return { line: f.line, says, lines: f.lines, holes: f.holes };
     });
   }
-  private static readonly shapes = 'a Place (a room within, at, outdoors), a Passage (a path, taking minutes), an '
+  private static readonly shapes = 'a Place (a room within, outdoors), a Passage (a path, taking minutes), an '
     + 'Observe (when true), a Person (Role, Ancestry, Background, Peaceable, Pronouns, Manner), a Topic (when, once, '
     + 'that Says), a fact, an Initially Assert leadsTo or bringsUp of one, a Rule '
     + '(when it is brought up, that says and teaches it), an Objective (when, toward) or a Stage';
@@ -46,7 +46,7 @@ export class ElementLowering {
   private static lowered(d: ElementDeclaration): [string, object] {
     switch (d.is) {
       case 'place': return ['place', { id: d.id, name: d.name, type: 'place',
-        space: { kind: 'room', parent: d.within, grid: d.at, shelter: 'outdoors' } }];
+        space: { kind: 'room', parent: d.within, shelter: 'outdoors' } }];
       case 'way': return ['passage', { id: d.id, name: d.name, sides: d.between, oneWay: false, kind: 'path',
         ticks: Math.max(1, Math.ceil(Number(d.minutes) / 10)), minutes: d.minutes }];
       case 'sight': return ['observation', { id: d.id, place: d.place, when: { kind: 'boolean', value: true },
@@ -81,7 +81,7 @@ export class ElementLowering {
     const v = value as Fielded, { id, name } = v;
     const [pronouns, manner] = (v.manner ?? []).map(m => m.text.replace(/^\w+?_/, '')) as [string, string];
     switch (field) {
-      case 'place': return { is: 'place', id, name, within: v.space.parent, at: v.space.grid };
+      case 'place': return { is: 'place', id, name, within: v.space.parent };
       case 'passage': return { is: 'way', id, name, between: v.sides, minutes: v.minutes };
       case 'observation': return { is: 'sight', id, place: v.place, as: v.aspect, text: v.text };
       case 'person': return { is: 'person', id, name, at: v.place, role: v.role, folk: v.raceId,

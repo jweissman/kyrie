@@ -29,12 +29,11 @@ export class MillAlone {
     return Tiny.start(this.placed(filled, manifest), { horizon: ['inhabitants', 'probing', 'belongings', 'bonds'], seed,
       party: [OpeningHeld.taken(life)] });
   }
-  // Where each of its rooms stands, under a roof, a hill or the sky as its manifest says: the script says how they
-  // join, a drawn country where. The road below it is the country's.
+  // Each of its rooms under a roof, a hill or the sky, as its manifest says. The road below it is the country's.
   private static placed(text: string, { rooms }: OpeningManifest): string {
     const all: Pick<OpeningManifest['rooms'][number], 'id' | 'under' | 'indoors'>[] = [...rooms, { id: 'road' }];
-    return all.reduce((t, r, x) => t.replace(new RegExp(`(Place ${r.id} "[^"]+" is room)\\.`),
-      `$1 at ${x}, 0 ${r.under ? 'underground' : r.indoors ? 'indoors' : 'outdoors'}.`), text);
+    return all.reduce((t, r) => t.replace(new RegExp(`(Place ${r.id} "[^"]+" is room)\\.`),
+      `$1 ${r.under ? 'underground' : r.indoors ? 'indoors' : 'outdoors'}.`), text);
   }
   // Lit at the first match, the draught behind it: Morrow come to the grate, the race full, and Kell with the key.
   static async lit(life?: MillLife): Promise<Tiny> {

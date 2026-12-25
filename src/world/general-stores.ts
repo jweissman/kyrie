@@ -103,8 +103,7 @@ export class GeneralStores {
       said: { role: k.role, folk: s.folk ?? region.ancestry } });
     const sells = this.shelves(region, at.i, at.kind).map(([what, fee, n]) => `Sells ${what} for ${fee} coin from ${n}.`)
       .join(' ');
-    return RegionShops.trader({ t: s.id, id, room: k.room.replace('{keeper}', at.name), x: '4',
-      y: `${this.kinds(region, at.i).indexOf(at.kind)}`, keeper, name: at.name, role: k.role,
+    return RegionShops.trader({ t: s.id, id, room: k.room.replace('{keeper}', at.name), keeper, name: at.name, role: k.role,
       ancestry: s.folk ?? region.ancestry, likeness, pronoun: at.pronoun,
       manner: at.draw.pick(['proud', 'cheerful', 'acerbic', 'stoic', 'jovial']), sells, purse: `${purse}`,
       deals: RegionShops.dealsIn(keeper, 'general'), scene: k.scene }, 'stores');

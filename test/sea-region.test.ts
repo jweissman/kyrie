@@ -6,10 +6,9 @@ import { Tiny } from './support/tiny';
 // A sea region (the owner's brief for regions: a sea of ocean tiles with far-flung islands, and a few terrains that
 // no generator draws): opt-in, by an authored region saying `terrain(region, archipelago)`. Nothing else is drawn
 // differently, so no world already played changes.
-const places = [[0, 0], [2, 0], [0, 1], [3, 2], [1, 3], [5, 1]];
-async function chart(terrain: string | undefined, seed: string, at = places, more = '') {
-  const body = at.map(([x, y], i) => `Place i${i} "Isle ${i}" is ${i % 2 ? 'wilderness' : 'settlement'} within reach at ${x}, ${y}.`)
-    .join('\n');
+const places = [0, 1, 2, 3, 4, 5];
+async function chart(terrain: string | undefined, seed: string, more = '') {
+  const body = places.map(i => `Place i${i} "Isle ${i}" is ${i % 2 ? 'wilderness' : 'settlement'} within reach.`).join('\n');
   const kyr = `Module p "Sea" { Place reach "The Reach" is region.
       ${terrain ? `Initially Assert terrain(reach, ${terrain}).` : ''}
       ${body}
@@ -17,7 +16,7 @@ async function chart(terrain: string | undefined, seed: string, at = places, mor
       Place deck "the deck" is room within i1 at 0, 0. Company party "You" of 1 at deck. }`;
   const s = (await Tiny.start(kyr, { seed, horizon: [] })).session;
   const module = s.campaign.world.module, region = module.entities.find(e => e.id.endsWith('reach'))!.id;
-  return { land: AuthoredLand.of(module, region)!, ids: places.map((_, i) => module.entities.find(e => e.id.endsWith(`i${i}`))!.id) };
+  return { land: AuthoredLand.of(module, region)!, ids: places.map(i => module.entities.find(e => e.id.endsWith(`i${i}`))!.id) };
 }
 // The islands: land cells joined by a hex or square step, as cell sets.
 function islands(c: { width: number; height: number; cover: string }): number[][] {
@@ -71,7 +70,7 @@ describe('a sea region', () => {
       Initially Assert landform(i0, land_sea). Initially Assert landform(i2, land_sea).
       Initially Assert landform(i3, land_reef).`;
     for (const seed of ['a', 'b']) {
-      const { land, ids } = await chart('archipelago', seed, places, more), W = land.width;
+      const { land, ids } = await chart('archipelago', seed, more), W = land.width;
       for (const i of [0, 2]) { expect(land.blocks![ids[i]!]!.every(c => land.cover[c] === '~')).toBe(true); }
       const reef = land.places[ids[3]!]!;
       expect(land.cover[reef]).toBe('~');

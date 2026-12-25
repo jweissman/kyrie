@@ -157,16 +157,15 @@ export class RegionSites {
     const zone = RegionGeography.atlas(region).zones.find(z => z.id === site.zone), { where, hidden } = at;
     if (zone) {
       const from = RegionZones.room(zone, site.part ?? 0);
-      const [x, y] = seat.spot;
-      return this.group('zone', { id, name: q(site.name), zone: zone.id, x: `${x}`, y: `${y}`, seen: q(seen), from,
+      return this.group('zone', { id, name: q(site.name), zone: zone.id, seen: q(seen), from,
         track: q(`the track to {${id}}`), hidden: hidden ? ` hidden until ${id}_found` : '' });
     }
-    const [x, y] = seat.spot, start = this.start(seat, region);
+    const start = this.start(seat, region);
     // Known by the town it lies from only once that town is seen (OR-812): till then by its side of the country ("the
     // south-eastern fen"), or, in the middle of it, by what stands there.
     const country = RegionGeography.country[region.terrain] ?? 'country', side = this.side(seat, region);
     const land = side === 'here' ? `the ${country} about ${seen}` : `the ${side}ern ${country}`;
-    return this.group('wild', { id, land: seat.land, where: q(where), x: `${x}`, y: `${y}`, country: q(land),
+    return this.group('wild', { id, land: seat.land, where: q(where), country: q(land),
       town: seat.town.id, name: q(site.name), seen: q(seen), track: q(`the track to {${id}}`), from: start.from,
       taking: RegionRoads.time(start.minutes), hidden: hidden ? ` hidden until ${id}_found` : '' });
   }

@@ -18,8 +18,8 @@ import { Glanced } from '../support/glanced';
 const rooms = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
 const lane = `
   Place lane "the lane" is room at 0, 0 outdoors.
-  ${rooms.map((id, i) => `
-  Place ${id} "the ${id} yard" is room at ${i + 1}, 1 outdoors.
+  ${rooms.map(id => `
+  Place ${id} "the ${id} yard" is room outdoors.
   Passage to_${id} "the way to the ${id} yard" is path between lane and ${id}.
   Thing tablet_${id} "a wax tablet, ${id}" at lane {
     State shut "A wax tablet lies on the step.".

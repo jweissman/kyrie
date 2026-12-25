@@ -21,10 +21,10 @@ export class RegionRoads {
     return RegionGeography.roads(region).flatMap(r => this.road(r, region));
   }
   private static road(road: Road, region: Region): string[] {
-    const q = JSON.stringify, { from, to, land, way, form } = road, [x, y] = road.spot, n = this.names(road, region);
+    const q = JSON.stringify, { from, to, land, way, form } = road, n = this.names(road, region);
     const [out, on] = this.halves(road, region);
     const seen = this.unnamed(road, region, n);
-    const lines = [...this.section('places', { land, country: q(n.land), x: `${x}`, y: `${y}`, seenland: seen.land,
+    const lines = [...this.section('places', { land, country: q(n.land), seenland: seen.land,
       way, called: q(n.way), seenway: seen.way }), ...seen.lines,
     ...this.section('ways', { from: from.id, to: to.id, way, out: q(n.out), outtime: out, onward: q(n.on), kind: n.kind,
       ontime: on, scene: q(`${n.scene} ${RegionEcology.sign(this.habitat(road, region), way)}`.trim()) })];

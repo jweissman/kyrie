@@ -20,12 +20,12 @@ import { ModuleSource } from 'kyr-lang';
 // Calder, past Ashby by the salt road, which Odo can tell of.
 const reedlands = `
   Place shire "the Reedlands" is region.
-  Place hythe "Hythe" is settlement within shire at 0, 0.
-  Place green "the green" is room within hythe at 0, 0 outdoors.
-  Place ashby "Ashby" is settlement within shire at 2, 0.
-  Place cross "Ashby cross" is room within ashby at 0, 0 outdoors.
-  Place calder "Calder" is settlement within shire at 4, 0.
-  Place quay "Calder quay" is room within calder at 0, 0 outdoors.
+  Place hythe "Hythe" is settlement within shire.
+  Place green "the green" is room within hythe outdoors.
+  Place ashby "Ashby" is settlement within shire.
+  Place cross "Ashby cross" is room within ashby outdoors.
+  Place calder "Calder" is settlement within shire.
+  Place quay "Calder quay" is room within calder outdoors.
   Passage fen_road "the fen road" is road between green and cross taking 2 hours.
   Passage salt_road "the salt road" is road between cross and quay taking 3 hours.
   Person reeve "Odo" at green { Role "the reeve of Hythe". Ancestry human. Peaceable. Pronouns he. }
@@ -85,7 +85,7 @@ describe('a road between two towns', () => {
     for (const seed of ['iscoed', 'a1']) {
       const region = WorldAssembler.region(seed, [0, 0]), kyr = RegionRoads.lines(region).join('\n');
       for (const r of RegionGeography.roads(region).filter(x => !x.form)) {
-        const room = new RegExp(`Place ${r.way} "[^"]*" is room within ${r.land} at 1, 1 seen as "([^"]*)" until ${r.way}_named\\.`)
+        const room = new RegExp(`Place ${r.way} "[^"]*" is room within ${r.land} seen as "([^"]*)" until ${r.way}_named\\.`)
           .exec(kyr);
         expect([r.way, room?.[1]]).toEqual([r.way, expect.stringMatching(seen)]);
         expect(kyr).toContain(`Observe ${r.way}_named_stone at ${r.way} as reading`);
@@ -106,7 +106,7 @@ describe('a road between two towns', () => {
       const region = WorldAssembler.region(seed, [0, 0]), kyr = RegionRoads.lines(region).join('\n');
       const towns = region.settlements.map(t => t.name);
       for (const r of RegionGeography.roads(region).filter(x => x.form)) {
-        const room = new RegExp(`Place ${r.way} "([^"]*)" is room within ${r.land} at 1, 1 seen as "([^"]*)" until`).exec(kyr);
+        const room = new RegExp(`Place ${r.way} "([^"]*)" is room within ${r.land} seen as "([^"]*)" until`).exec(kyr);
         if (!room) { continue; }
         expect([r.way, room[2]]).toEqual([r.way, expect.stringContaining(r.form!.name)]);
         expect(towns.filter(t => room[2]!.includes(t)).map(t => [r.way, t])).toEqual([]);

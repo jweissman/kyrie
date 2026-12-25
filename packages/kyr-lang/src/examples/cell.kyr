@@ -2,8 +2,8 @@
 // the straw, and the door's hinges creak: opened dry, they are heard on the stair, and the gaoler comes before
 // anyone is out. Read and run by the reference interpreter alone (bin/kyrie kyr check, run).
 Module cell "Out of the cell" {
-  Place cell "the cell" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place cell "the cell" is room indoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at cell.
   Kind thing.
   Entity key: thing "an iron key".

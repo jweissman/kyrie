@@ -7,7 +7,7 @@ import { DrawnWorld } from '../../src/composition/drawn-world';
 import { SingleModule } from '../../src/campaign/single-module';
 
 export class ReviewScales {
-  static readonly tiny = 'Place yard "the yard" is room at 0, 0 outdoors. Company party "You" of 1 at yard.';
+  static readonly tiny = 'Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.';
   static async start(scale: string, seed = 'a1'): Promise<PlaySession> {
     if (scale === 'tiny') {
       const { source, campaign } = SingleModule.source(ReviewScales.tiny);

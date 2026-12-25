@@ -9,7 +9,7 @@ class Written {
   static readonly text = `# inn: a template
 // {nobody} reads this.
 --- room
-  Place {t}_room {!name} is room within {t} at {x}, {y} outdoors{!seen}.
+  Place {t}_room {!name} is room within {t} outdoors{!seen}.
 >> not Kyr at all: "
   Observe {t}_fire at {t}_room when {!dark}not {t}_lit() "A fire, in {town}.".
 --- keeper lean 2

@@ -12,7 +12,7 @@ Module origin "Your aunt's weir" {
   Kind lease_kind "Tegwen's lease" is document teaching lease worth 0 weighing 1 described "A strip of parchment, much folded, in the reeve's clerk's hand: the eel-weir at the second bend below the sea-gate, with its stakes, wattles and traps, to Tegwen and her heirs, at five coin the quarter. Under it, in your aunt's careful capitals: TO GO TO MY SISTER'S CHILD.".
   Kind eel_kind "a creel of eels" is treasure worth 3 weighing 4 described "A wicker creel, wet and heavy and moving.".
   Item lease_scroll is lease_kind at hamletgreen.
-  Place weir "Tegwen's eel-weir" is room within hamlet at 2, 1.
+  Place weir "Tegwen's eel-weir" is room within hamlet.
   Passage weir_path "the path down to the weir" is passage between hamletgreen and weir.
   Person nest "Nest" at hamletgreen { Role "the eel-wife of {hamlet}, who was your aunt's neighbour". Pronouns she. Peaceable. Manner acerbic.
     // Turned to after the gate is shut, she is not "Still here. I suppose that's something." (cold play 5's 7).

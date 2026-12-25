@@ -10,7 +10,7 @@ import { OverlayBundleSource } from '../../src/campaign/overlay-bundle-source';
 // are stagings of library situations (picayunes.kyrt). Every draw is keyed by the element's own id, which is its
 // parent's and its kind's: so a spawn, a row or a kind added anywhere moves no other element's draws. Test-only: what
 // the findings (doc/architecture/mission-22/beta/story-shapes-findings.md) ask the world assembler to own.
-export interface Element { id: string; kind: string; option: string; section: KyrSection; column: number;
+export interface Element { id: string; kind: string; option: string; section: KyrSection;
   values: Record<string, string>; parent?: Element }
 
 export class AssemblyChain {
@@ -37,7 +37,7 @@ export class AssemblyChain {
   grow(seed: string, kind: string, id = kind): Element[] {
     const grown: Element[] = [];
     const visit = (kind: string, id: string, parent?: Element) => {
-      const element = this.drawn(seed, { kind, id, column: grown.length }, parent);
+      const element = this.drawn(seed, { kind, id }, parent);
       if (!element) { return; }
       grown.push(element);
       for (const said of element.section.said) {
@@ -65,7 +65,7 @@ export class AssemblyChain {
     const rows = this.picayunes.sections.filter(s => s.group === e.kind);
     return rows.length ? new Draw(`${seed}:${e.id}:picayune`).weighted(rows.map(r => [r, r.weight] as const)) : undefined;
   }
-  private drawn(seed: string, { kind, id, column }: { kind: string; id: string; column: number }, parent?: Element):
+  private drawn(seed: string, { kind, id }: { kind: string; id: string }, parent?: Element):
     Element | undefined {
     const options = this.chain.sections.filter(s => s.group === kind);
     if (!options.length) { return undefined; }
@@ -73,9 +73,9 @@ export class AssemblyChain {
     const section = options.length === 1 ? options[0]! : draw.weighted(options.map(o => [o, o.weight] as const));
     const name = this.name(seed, kind, id) ?? parent?.values.name ?? kind;
     const she = new Draw(`${seed}:${id}:pronoun`).chance(0.5);
-    const values: Record<string, string> = { ...parent?.values, [kind]: id, e: id, x: String(column), name,
+    const values: Record<string, string> = { ...parent?.values, [kind]: id, e: id, name,
       he: she ? 'she' : 'he' };
-    return { id, kind, option: section.option, section, column, values, ...parent ? { parent } : {} };
+    return { id, kind, option: section.option, section, values, ...parent ? { parent } : {} };
   }
   private name(seed: string, kind: string, id: string): string | undefined {
     const names = AssemblyChain.names[kind];

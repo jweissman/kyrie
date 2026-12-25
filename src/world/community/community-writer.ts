@@ -32,19 +32,14 @@ export class CommunityWriter {
   private static placed(group: string, values: Record<string, string>): string[] {
     return KyrTemplates.group(this.places, group, values, 'community');
   }
-  // Where the workplaces stand about the green: the spots of its grid the green, inn, shrine and shop leave free.
-  static readonly spots: [number, number][] = [[0, 0], [2, 0], [0, 2], [1, 2], [2, 2]];
   static lines(region: Region, c: Community): string[] {
     const s = c.settlement, q = this.q;
     return [
       ...this.placed('houses', { t: s.id, name: q(`the houses of ${s.name}`) }),
-      ...c.workplaces.flatMap((w, i) => {
-        const [x, y] = this.spots[i] ?? [3, i];
-        return [...this.placed('workplace', { t: s.id, w: w.id, name: q(w.name), x: `${x}`, y: `${y}`,
-          indoors: w.indoors ? ' indoors' : '', way: q(w.indoors ? `the door of ${w.name}` : `the way to ${w.name}`),
-          kind: w.indoors ? 'door' : 'path', time: w.indoors ? '' : ' taking 2 minutes', scene: q(w.scene) }),
-        ...w.place ? this.depth(s.id, w) : []];
-      }),
+      ...c.workplaces.flatMap(w => [...this.placed('workplace', { t: s.id, w: w.id, name: q(w.name),
+        indoors: w.indoors ? ' indoors' : '', way: q(w.indoors ? `the door of ${w.name}` : `the way to ${w.name}`),
+        kind: w.indoors ? 'door' : 'path', time: w.indoors ? '' : ' taking 2 minutes', scene: q(w.scene) }),
+      ...w.place ? this.depth(s.id, w) : []]),
       ...c.residents.flatMap(r => this.resident(region, c, r)),
       ...c.animals.filter(a => a.at).flatMap(a => this.animal(a)),
       ...this.concern(region, c),

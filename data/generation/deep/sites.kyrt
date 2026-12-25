@@ -12,7 +12,7 @@
   // What the keeper cannot bear, where it is like a catalog thing: {!grants} and {!worn} as Kyr, or nothing.
   Kind {kind} {!name} like {base} described {!text}{!grants}{!worn}.
 --- site
-  Place {site}_site {!name} is site within {land} at {x}, {y}.
+  Place {site}_site {!name} is site within {land}.
   Observe {site}_outside at {site} when true {!outside} teaches {site}_named.
 --- marks
   // The makers' marks at the way in, read with lore: what they did and held, which is their history.
@@ -28,7 +28,7 @@
   // A room as it looks: {!air} "outdoors" or "underground", a word of Kyr's put in as it is (as a way's kind is, and
   // its minutes, which the parser counts in watches), so that the rest is filled as values; {!seen} when it is seen
   // (a drowned level's once the water is down, and only then).
-  Place {room} {!name} is room within {level} at {x}, {y} {!air}.
+  Place {room} {!name} is room within {level} {!air}.
   Observe {room}_scene at {room} when {!seen} {!scene}.
 --- dark
   // How an unlit room is told in the pitch dark, where its sight is not (doc/design/direction-2026-11-29-senses.md (archived: docs-prune-2026-12-28)).

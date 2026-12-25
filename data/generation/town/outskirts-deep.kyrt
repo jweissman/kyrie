@@ -13,9 +13,9 @@
 // A quarrel over the road-wood joins them all, and an Imperial grant (the road is no one's, and must be kept) settles it.
 --- base
   // ---- The Hall, below stairs: a kitchen, a cellar, and the papers.
-  Place {t}_manor_kitchen "the Hall kitchen" is room within {t}_manor at 0, 1 indoors.
-  Place {t}_manor_cellar "the Hall cellar" is room within {t}_manor at 0, 2 underground.
-  Place {t}_manor_muniments "the muniment room" is room within {t}_manor at 1, 2 indoors.
+  Place {t}_manor_kitchen "the Hall kitchen" is room within {t}_manor indoors.
+  Place {t}_manor_cellar "the Hall cellar" is room within {t}_manor underground.
+  Place {t}_manor_muniments "the muniment room" is room within {t}_manor indoors.
   Passage {t}_manor_kdoor "the kitchen door" is door between {t}_manor_front and {t}_manor_kitchen.
   Passage {t}_manor_cellar_steps "the cellar steps" is steps between {t}_manor_kitchen and {t}_manor_cellar.
   Passage {t}_manor_pressdoor "the press-door in the library" is door between {t}_manor_library and {t}_manor_muniments.
@@ -93,7 +93,7 @@
   }
   Passage {t}_stones_tunnel "the old passage under the hill" is crawl between {t}_manor_cellar and {t}_stones_under taking 20 minutes hidden until {t}_tunnel_found.
   // ---- The old stones, below the dome.
-  Place {t}_stones_under "the undercroft below the dome" is room within {t}_stones at 2, 1 underground.
+  Place {t}_stones_under "the undercroft below the dome" is room within {t}_stones underground.
   Initially Assert unlit({t}_stones_under).
   Observe {t}_stones_under_scene at {t}_stones_under when true "A round chamber under the dome, cut in the rock. Niches ring the wall, each the length of a body, each with a lamp-hollow at its head. The air is stale but clean. A bronze chime as long as a man's arm hangs from the roof by a chain, and sways in the draught from the tunnel.".
   Discovery {t}_slab_found "One slab among the low graves of the dome has been moved, and moved back: its edge is rubbed pale, and a thumb's width of black shows." {

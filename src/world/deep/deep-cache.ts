@@ -4,7 +4,7 @@ import { Draw } from '../land/draw';
 import { DeepHistory } from './deep-history';
 import { DeepRooms } from './deep-rooms';
 import { Stones } from './stones';
-import type { DeepLayout, DeepRoom } from './deep-layout';
+import type { DeepLayout } from './deep-layout';
 import type { DeepPurpose } from './deep-purposes';
 
 // The words a purpose gives its walled-up cache (data/generation/deep/<art>.json, cache): the room it is off, what
@@ -23,9 +23,9 @@ export class DeepCache {
     const words = (purpose as DeepPurpose & { cache?: CacheWords }).cache;
     const room = words && layout.levels[1]?.rooms.find(r => r.role === words.role);
     if (!words || !room) { return []; }
-    const level = layout.levels[1]!, id = `${room.id}_cache`, [x, y] = this.free(level.rooms, room);
+    const level = layout.levels[1]!, id = `${room.id}_cache`;
     const filled = Object.fromEntries(Object.entries(words).map(([k, v]) => [k, DeepHistory.fill(v, at.values)]));
-    return [...DeepRooms.section('cache', { ...filled, id, room: room.id, level: level.id, x: String(x), y: String(y) }),
+    return [...DeepRooms.section('cache', { ...filled, id, room: room.id, level: level.id }),
       ...this.kept(purpose, `${at.key}:cache`).map((kind, n) =>
         ModuleSource.item({ generator: 'deep-cache', construct: 'Item' }, { id: `${id}_kept${n}`,
           name: DeepRooms.called(kind, purpose), kind, place: `${id}_chamber` }))];
@@ -41,14 +41,5 @@ export class DeepCache {
   }
   private static of(kinds: string[], categories: string[]): string[] {
     return kinds.filter(k => categories.includes(Canon.item(k)?.category ?? ''));
-  }
-  // The chamber's cell: the nearest the room's own not taken by another room of its level.
-  private static free(rooms: DeepRoom[], room: DeepRoom): [number, number] {
-    const taken = new Set(rooms.map(r => `${r.x},${r.y}`));
-    const near: [number, number][] = [[0, -1], [0, 1], [1, -1], [-1, 1], [1, 1], [-1, -1], [0, -2], [0, 2]];
-    for (const [dx, dy] of near) {
-      if (!taken.has(`${room.x + dx},${room.y + dy}`)) { return [room.x + dx, room.y + dy]; }
-    }
-    return [room.x, room.y + 3];
   }
 }

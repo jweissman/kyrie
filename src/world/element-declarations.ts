@@ -15,8 +15,8 @@ export type Numeral = number | { hole: string };
 // What an element is to what names it.
 export type Being = 'place' | 'person';
 
-// A place under the sky, within a stretch of country, where it stands on the land.
-export interface PlaceDeclared { is: 'place'; id: string; name: string; within: string; at: [Numeral, Numeral] }
+// A place under the sky, within a stretch of country.
+export interface PlaceDeclared { is: 'place'; id: string; name: string; within: string }
 // A path between two places, walked in so many minutes.
 export interface WayDeclared { is: 'way'; id: string; name: string; between: [string, string]; minutes: Numeral }
 // What is seen at a place whenever it is looked at: a fixture of it, or a feature.

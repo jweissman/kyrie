@@ -77,7 +77,7 @@ describe('the coast\'s first town, over a pool of seeds', () => {
     for (const { seed, text, t } of drawn) {
       const has = (re: string) => new RegExp(re).test(text);
       expect([seed, has(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`),
-        has(`Place ${t}_wood "the headland above .*" is site within ${t} `),
+        has(`Place ${t}_wood "the headland above .*" is site within ${t}\\.`),
         has(`Passage ${t}_wood_path .* between ${t}_green and ${t}_wood_edge`),
         has(`Place ${t}_wood_stones "the fallen stones on the headland" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
@@ -121,7 +121,7 @@ describe('the marsh\'s first town, over a pool of seeds', () => {
     for (const { seed, text, t } of drawn) {
       const has = (re: string) => new RegExp(re).test(text);
       expect([seed, has(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`),
-        has(`Place ${t}_wood "the fen beyond .*" is site within ${t} `),
+        has(`Place ${t}_wood "the fen beyond .*" is site within ${t}\\.`),
         has(`Place ${t}_wood_stones "the fallen stones on the island" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
         has(`Objective ${t}_wood_below when .* toward ${t}_ud `),
@@ -166,7 +166,7 @@ describe('the mountain\'s first town, over a pool of seeds', () => {
     for (const { seed, text, t } of drawn) {
       const has = (re: string) => new RegExp(re).test(text);
       expect([seed, has(`Observe ${t}_wood_above at ${t}_green .* teaches ${t}_wood_seen`),
-        has(`Place ${t}_wood "the fell above .*" is site within ${t} `),
+        has(`Place ${t}_wood "the fell above .*" is site within ${t}\\.`),
         has(`Place ${t}_wood_stones "the fallen stones on the shoulder of the fell" is room within ${t}_wood `),
         has(`Passage ${t}_wood_down .* between ${t}_wood_stones and ${t}_ud hidden until ${t}_wood_door`),
         has(`Objective ${t}_wood_below when .* toward ${t}_ud `),

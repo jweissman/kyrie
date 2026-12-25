@@ -5,14 +5,14 @@
 // is; {river} the river's name, {pass} the pass's. Change a hazard, a state or the words here; nothing in the engine
 // needs to change.
 // The road itself, written for every road of a generated country: `places` its stretch of country {land} (named
-// {!country}, at {x}, {y}) and its way {way} ({!called}), each {!seenland} and {!seenway} seen by its axis and ground
+// {!country}) and its way {way} ({!called}), each {!seenland} and {!seenway} seen by its axis and ground
 // until its milestone is read, where its name names a town; `named` that milestone, the fact {fact} ({!runs}) that
 // leads to both towns {from} and {to}, over once both are visited; `ways` the passage out to it from {from} ({!out},
 // taking {!outtime}) and on from it to {to} ({!onward}, a {kind}, taking {!ontime}), and its look ({!scene}); `form`
 // the lie of its land ({form}).
 --- places
-  Place {land} {!country} is wilderness within region at {x}, {y}{!seenland}.
-  Place {way} {!called} is room within {land} at 1, 1{!seenway}.
+  Place {land} {!country} is wilderness within region{!seenland}.
+  Place {way} {!called} is room within {land}{!seenway}.
 --- named
   Entity {fact}: fact {!runs}.
   Initially Assert leadsTo({fact}, {from}). Initially Assert leadsTo({fact}, {to}).

@@ -78,11 +78,10 @@ export class RegionTracts {
     return KyrTemplates.group(this.template, group, values, 'tracts');
   }
   static lines(region: Region): string[] {
-    const atlas = RegionGeography.atlas(region), W = atlas.land.width, q = JSON.stringify;
-    const cells = new Set(this.cells(region)), centre = [...cells][Math.floor(cells.size / 2)] ?? 0;
+    const atlas = RegionGeography.atlas(region), q = JSON.stringify, cells = new Set(this.cells(region));
     const zoneOf = new Map(atlas.zones.flatMap(z => z.parts.flat().map(c => [c, z.id] as [number, string])));
-    return [...this.group('open', { open: this.open, name: q(`the open country of ${region.name}`), x: `${centre % W}`,
-      y: `${Math.floor(centre / W)}` }), ...this.surveying(region),
+    return [...this.group('open', { open: this.open, name: q(`the open country of ${region.name}`) }),
+    ...this.surveying(region),
     ...[...cells].flatMap(c => this.stretch(region, c, { parent: zoneOf.get(c) ?? this.open, cells })),
     ...this.links(region, cells), ...this.sightings(region)];
   }
@@ -90,7 +89,7 @@ export class RegionTracts {
   private static stretch(region: Region, c: number, at: { parent: string; cells: Set<number> }): string[] {
     const land = RegionGeography.atlas(region).land, id = this.id(c);
     return [TractValues.stretch({ id, name: this.name(region, c), parent: at.parent,
-      at: [c % land.width, Math.floor(c / land.width)], alias: this.alias(region, c) }), TractValues.fact('tract', id),
+      alias: this.alias(region, c) }), TractValues.fact('tract', id),
     TractValues.seen(`${id}_scene`, id, { aspect: 'fixture', text: this.told(region, c) }),
     ...this.neighbours(c, land.width, land.height).filter(m => m > c && at.cells.has(m)).map(n => TractValues.way(
       `tw${c}_${n}`, 'the way across country', [id, this.id(n)], this.minutes(region, c, n)))];

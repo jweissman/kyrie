@@ -15,7 +15,7 @@ class Scale {
       `data/rules/${name}.kyr`, await Bun.file(`data/rules/${name}.kyr`).text()])));
   }
   static site(places: number, items: number, company: number): string {
-    const rooms = Array.from({ length: places }, (_, i) => `  Place r${i} "Room ${i}" is room within keep at ${i}, 0.`);
+    const rooms = Array.from({ length: places }, (_, i) => `  Place r${i} "Room ${i}" is room within keep.`);
     const ways = Array.from({ length: places - 1 }, (_, i) => `  Passage w${i} "Door ${i}" is door between r${i} and r${i + 1}.`);
     const loot = Array.from({ length: items }, (_, i) => `  Item i${i} "a dagger" is dagger at r${i % places}.`);
     return [`Module keep "Keep" {`, `  Place keep "The keep" is site.`, ...rooms, ...ways, ...loot,

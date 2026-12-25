@@ -63,7 +63,7 @@ export class DeepSites {
     const outside = (at.wooded ? purpose.wooded ?? purpose.outside : at.buried ? purpose.under ?? purpose.outside
       : purpose.outside).replaceAll('{oldup}', values.oldup!);
     yield [...this.kyr('water', {}), ...this.kinds(purpose, DeepHistory.kinds(after)),
-      ...this.kyr('site', { site: site.id, name: this.q(values.name!), land: values.land!, x: values.x!, y: values.y!,
+      ...this.kyr('site', { site: site.id, name: this.q(values.name!), land: values.land!,
         outside: this.q(outside) }), ...this.marks(site.id, purpose, values),
       ...this.places(layout, purpose, at.buried ? { purpose, town: at.buried, wooded: !!at.wooded } : undefined),
       ...this.ways(layout, handled), ...DeepKnown.lines(layout),
@@ -141,8 +141,8 @@ export class DeepSites {
     buried?: { purpose: DeepPurpose; town: string; wooded?: boolean }): string[] {
     const q = this.q, site = layout.site;
     return layout.levels.flatMap(level => [...this.kyr('level', { level: level.id, name: q(level.name), site }),
-      ...level.rooms.flatMap(r => [...this.kyr('room', { room: r.id, name: q(r.name), level: level.id, x: String(r.x),
-        y: String(r.y), air: r.open && !buried ? 'outdoors' : 'underground',
+      ...level.rooms.flatMap(r => [...this.kyr('room', { room: r.id, name: q(r.name), level: level.id,
+        air: r.open && !buried ? 'outdoors' : 'underground',
         seen: level.flooded ? `deepWater(${level.id}) == 0` : 'true', scene: q(this.scene(r, buried)) }),
       ...r.lit ? [] : [...this.kyr('unlit', { room: r.id }), ...this.dark(purpose, r)]])]);
   }

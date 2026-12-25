@@ -12,10 +12,10 @@ export class Sites {
       '  Entity party: group "Your company".',
       '  Place march "the country it is in" is region.',
       '  Place approach "where the way to it starts" is room.',
-      `  Place ${id} ${q(name)} is site within march at 0, 0.`,
-      `  Place mouth ${q(`the mouth of ${name}`)} is room within ${id} at 0, 0.`,
+      `  Place ${id} ${q(name)} is site within march.`,
+      `  Place mouth ${q(`the mouth of ${name}`)} is room within ${id}.`,
       `  Place below ${q(`${name} below`)} is level within ${id}.`,
-      '  Place hall "the hall below" is room within below at 0, 1.',
+      '  Place hall "the hall below" is room within below.',
       '  // Initially Assert unlit(hall). makes it dark: the company needs a light to see, or to go on.',
       `  Passage track ${q(`the track to ${name}`)} is path between approach and mouth taking 30 minutes.`,
       '  Passage steps "the steps down" is stair between mouth and hall.',
@@ -27,8 +27,8 @@ export class Sites {
       '  Goal false.', '}', ''].join('\n');
     const region = ['Module country "A country to put it in" {', '  Description "A probe country for the site.".',
       '  Place land "the country" is region within imbar.',
-      '  Place town "the town" is settlement within land at 0, 0.',
-      '  Place road "the road out of town" is room within town at 0, 0 outdoors.',
+      '  Place town "the town" is settlement within land.',
+      '  Place road "the road out of town" is room within town outdoors.',
       '  Company party "Your company" of 1 at road.', '  Goal false.', '}', ''].join('\n');
     return {
       [`data/sites/${id}/site.kyr`]: site,

@@ -77,8 +77,8 @@
   // back for (the sites commission, item 1): its cue is in the room's look ({cue}), told only in the light and only to
   // whoever is there, and nothing of it is offered until the cue has been seen. Found by searching the room, by reading
   // the mark cut in the newer stone (lore, a while, and it may not come), or by levering the stones out (strength or a
-  // crowbar, an hour, and it is heard). {id} is the cache's id, {room} the room, {level} its level, {x}, {y} where the
-  // chamber lies on the level's grid; the words are the purpose's own (data/generation/deep/<art>.json, cache).
+  // crowbar, an hour, and it is heard). {id} is the cache's id, {room} the room, {level} its level;
+  // the words are the purpose's own (data/generation/deep/<art>.json, cache).
   Discovery {id}_noticed "{cue}".
   Relation {id}_tried().
   Observe {id}_cue at {room} when not knows(party, {id}_found) "{cue}" teaches {id}_noticed.
@@ -103,7 +103,7 @@
     On success { Assert knows(actor, {id}_found). }
     Result "{force}".
   }
-  Place {id}_chamber "{chambername}" is room within {level} at {x}, {y} underground.
+  Place {id}_chamber "{chambername}" is room within {level} underground.
   Initially Assert unlit({id}_chamber).
   Observe {id}_chamber_scene at {id}_chamber when true "{chamber}".
   Passage {id}_way "{way}" is crawl between {room} and {id}_chamber taking 2 minutes hidden until {id}_found.

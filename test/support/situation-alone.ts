@@ -23,7 +23,7 @@ export class SituationAlone {
       const mine = [...rooms].filter(r => this.town(r) === town);
       if (!mine.length) { continue; }
       lines.push(`Place ${town} "${name}" is settlement.`);
-      mine.forEach((r, i) => lines.push(`Place ${r} "the ${r.replace(/^(first|far)_/, '')}" is room within ${town} at ${i}, 0${
+      mine.forEach(r => lines.push(`Place ${r} "the ${r.replace(/^(first|far)_/, '')}" is room within ${town}${
         /green$/.test(r) ? ' outdoors' : ''}.`));
     }
     const people: [RegExp, string, string][] = [[/keeper$/, 'taproom', 'who keeps the inn'], [/priest$/, 'shrine', 'the priest'],

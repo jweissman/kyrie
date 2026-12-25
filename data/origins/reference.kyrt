@@ -85,14 +85,13 @@
 // past, and no two said alike). A side is two days out: a day's walk to a place to sleep in the open, and a day on to
 // where the town's land stops. `bounds` is the whole of it, once; then for each side `bounds_side`, and one
 // `bounds_lie` of the land that begins past it, which names the place to sleep and says the edge. {t} is the town's id
-// and {town} its name; {b} the side's id, {side} which way it lies, {from} the open country about the town; {hx}, {hy},
-// {ex}, {ey} where its two places stand from there; {mapper} the surveyor, who pays for word of it, and {name} their
-// name.
+// and {town} its name; {b} the side's id, {side} which way it lies, {from} the open country about the town;
+// {mapper} the surveyor, who pays for word of it, and {name} their name.
 --- bounds
-  Place {t}_bounds "the bounds of {town}" is site within region at {x}, {y}.
+  Place {t}_bounds "the bounds of {town}" is site within region.
 --- bounds_side
-  Place {b}_half "{half}" is room within {t}_bounds at {hx}, {hy} outdoors.
-  Place {b} "the {side} bounds of {town}" is room within {t}_bounds at {ex}, {ey} outdoors.
+  Place {b}_half "{half}" is room within {t}_bounds outdoors.
+  Place {b} "the {side} bounds of {town}" is room within {t}_bounds outdoors.
   Passage {b}_out "the walk {side}" is path between {from} and {b}_half taking 10 hours running {side}.
   Passage {b}_on "the walk {side}" is path between {b}_half and {b} taking 10 hours running {side}.
   Initially Assert edgeward({b}_out, {b}). Initially Assert edgeward({b}_on, {b}).

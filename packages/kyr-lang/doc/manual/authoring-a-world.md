@@ -28,30 +28,31 @@ A level of a town or of the hills, not of a building or a site, is a terrace: op
 rest of the town ("To the quay", not "Into the Dyers' Terrace"), and joined to the terrace above by a stair
 (`test/fixtures/probes/terraces`).
 
-The `at x, y` numbers are a room's cell on the map of its area. For an area, they are its position on the region
-map. Rooms of different areas never share a map, so you can number each area from zero.
+A Place never says where on the map it is. The map is worked out from what each place is within, the ways between
+them and how deep they lie: two rooms a door joins stand beside each other, and the foot of a stair stands below its
+head. The order the lines are written in makes no difference.
 
 ```kyr
 Module thornmere "Thornmere" {
   Description "A lake village, the reed shore beyond it, and a drowned chapel on the far side of the ford.".
 
   Place mere "The Thornmere country" is region.
-  Place village "Thornmere" is settlement within mere at 0, 0.
-  Place shore "The reed shore" is wilderness within mere at 1, 0.
-  Place chapel_site "The drowned chapel" is site within mere at 2, 0.
+  Place village "Thornmere" is settlement within mere.
+  Place shore "The reed shore" is wilderness within mere.
+  Place chapel_site "The drowned chapel" is site within mere.
   Place inn "The Heron" is building within village.
   Place chandlery "Osk's chandlery" is building within village.
   Place crypt "The crypt" is level within chapel_site.
 
-  Place green "the village green" is room within village at 1, 1.
-  Place taproom "the Heron's taproom" is room within inn at 1, 0.
-  Place counter "Osk's counter" is room within chandlery at 2, 1.
-  Place cottage "the reed-cutter's cottage" is room within village at 0, 1.
-  Place strand "the lake strand" is room within shore at 0, 0.
-  Place porch "the chapel porch" is room within chapel_site at 0, 0.
-  Place nave "the flooded nave" is room within chapel_site at 1, 0.
-  Place stair_foot "the foot of the crypt stair" is room within crypt at 1, 1.
-  Place ossuary "the ossuary" is room within crypt at 2, 1.
+  Place green "the village green" is room within village.
+  Place taproom "the Heron's taproom" is room within inn.
+  Place counter "Osk's counter" is room within chandlery.
+  Place cottage "the reed-cutter's cottage" is room within village.
+  Place strand "the lake strand" is room within shore.
+  Place porch "the chapel porch" is room within chapel_site.
+  Place nave "the flooded nave" is room within chapel_site.
+  Place stair_foot "the foot of the crypt stair" is room within crypt.
+  Place ossuary "the ossuary" is room within crypt.
 ```
 
 ## 2. Passages: how places connect
@@ -68,6 +69,10 @@ kind (a Change too, and either of two:
 to whelm`) or from it (`needing rope from brink`): a company comes up the stairs out of the Whelm without what it needed
 to go down them, and the map draws one way (`test/fixtures/probes/one-way-need`; the Grand Tour's W2 wrote each such
 way as two one-way passages, and a rule to lift a company that could not climb out).
+
+A way whose own name says a side may say it to the map as well (`Passage clear_north "the long slope north" is path
+between clear and field running north`): its second place is then drawn on that side of its first, where that can be
+had. It changes nothing else, and no way needs it.
 
 What is true of every way in a kind of place is said once, by a law, in the words a passage says it of itself, and
 holds in each way with an end in a place the law is asserted of, or anywhere within it, whichever of the module's
@@ -1974,7 +1979,7 @@ reckoned: from the open air, or from a place whose depth is said, one more for e
 where a crawl or a culvert goes down, which the reckoning cannot know.
 
 ```text
-  Place mill_nest "the nest" is room within mill at 0, 6 underground 2 down.
+  Place mill_nest "the nest" is room within mill underground 2 down.
 ```
 
 ### A place out of the world
@@ -1985,7 +1990,7 @@ on the region and its areas; rooms within inherit it.
 
 ```text
   Place commonplace "the Commonplace" is region elsewhere.
-  Place near_stacks "the Near Stacks" is wilderness within commonplace at 1, 0 elsewhere.
+  Place near_stacks "the Near Stacks" is wilderness within commonplace elsewhere.
 ```
 
 ### Weariness

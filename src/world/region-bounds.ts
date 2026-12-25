@@ -24,19 +24,13 @@ export class RegionBounds {
   static lines(region: Region, s: Settlement): string[] {
     const t = s.id, sides = this.sides(region, s);
     if (!sides.length) { return []; }
-    const [x, y] = RegionGeography.spot(region, s.cell!), from = RegionTracts.id(s.cell!), town = s.name;
+    const from = RegionTracts.id(s.cell!), town = s.name;
     const mapper = Surveyors.id(s), { name } = Surveyors.named(region, s);
-    return [...this.written('bounds', { t, town, x: `${x}`, y: `${y}`, from }), ...sides.flatMap(at => {
+    return [...this.written('bounds', { t, town, from }), ...sides.flatMap(at => {
       const b = `${t}_bounds_${at.side.replace('-', '_')}`, { lie } = at;
-      const values = { t, town, b, side: at.side, from, mapper, name, ...this.spots(at), ...this.said(lie) };
+      const values = { t, town, b, side: at.side, from, mapper, name, ...this.said(lie) };
       return [...this.written('bounds_side', values), ...KyrTemplates.declared(lie.lines, values, 'bounds lie')];
     })];
-  }
-  // Where a side's two places stand, a day's walk apart on the way it lies, the town's open country the middle of it.
-  private static readonly day = 10;
-  private static spots(at: BoundSide): Record<string, string> {
-    const [hx, hy, ex, ey] = [1, 2].flatMap(days => at.step.map(d => `${Math.round((2 + d * days) * this.day)}`));
-    return { hx: hx!, hy: hy!, ex: ex!, ey: ey! };
   }
   // The sides walked out to: those the land goes on past, in an order drawn by the country's seed, one of each land
   // before two of any, and no more of a land than its author has words for, so that no two are said alike.

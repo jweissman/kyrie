@@ -8,12 +8,12 @@
   Entity astronomy: capability "Astronomy".
   // The Hall: the house of whoever holds the land round the town now, at the top of an avenue from the town's heart.
   // Lived in, and safe; its household's things are theirs.
-  Place {t}_manor "{town} Hall" is site within {t} at 5, 0.
-  Place {t}_manor_front "the forecourt of {town} Hall" is room within {t}_manor at 1, 1 outdoors.
-  Place {t}_manor_hall "the great hall" is room within {t}_manor at 1, 0 indoors.
-  Place {t}_manor_loggia "the loggia" is room within {t}_manor at 2, 0 indoors.
-  Place {t}_manor_library "the library" is room within {t}_manor at 0, 0 indoors.
-  Place {t}_manor_garden "the walled garden" is room within {t}_manor at 2, 1 outdoors.
+  Place {t}_manor "{town} Hall" is site within {t}.
+  Place {t}_manor_front "the forecourt of {town} Hall" is room within {t}_manor outdoors.
+  Place {t}_manor_hall "the great hall" is room within {t}_manor indoors.
+  Place {t}_manor_loggia "the loggia" is room within {t}_manor indoors.
+  Place {t}_manor_library "the library" is room within {t}_manor indoors.
+  Place {t}_manor_garden "the walled garden" is room within {t}_manor outdoors.
   Passage {t}_manor_avenue "the avenue up to {town} Hall" is path between {t}_green and {t}_manor_front taking 8 minutes.
   Passage {t}_manor_door "the Hall's front door" is door between {t}_manor_front and {t}_manor_hall.
   Passage {t}_manor_arches "the arches into the loggia" is arch between {t}_manor_hall and {t}_manor_loggia.
@@ -67,11 +67,11 @@
 
   // The old stones: the first makers' ruin on the hill above the town, up a path from its heart. A view, a hall with
   // their writing in it, a dome where the lights are after dark, and a tree the folk still tie rags to.
-  Place {t}_stones "the old stones above {town}" is site within {t} at 6, 0.
-  Place {t}_stones_top "the hill-path to the old stones" is room within {t}_stones at 1, 1 outdoors.
-  Place {t}_stones_hall "the judgement hall" is room within {t}_stones at 1, 0 outdoors.
-  Place {t}_stones_dome "the dome" is room within {t}_stones at 2, 0 indoors.
-  Place {t}_stones_tree "the old tree" is room within {t}_stones at 0, 1 outdoors.
+  Place {t}_stones "the old stones above {town}" is site within {t}.
+  Place {t}_stones_top "the hill-path to the old stones" is room within {t}_stones outdoors.
+  Place {t}_stones_hall "the judgement hall" is room within {t}_stones outdoors.
+  Place {t}_stones_dome "the dome" is room within {t}_stones indoors.
+  Place {t}_stones_tree "the old tree" is room within {t}_stones outdoors.
   Passage {t}_stones_way "the path up the hill to the old stones" is path between {t}_green and {t}_stones_top taking 20 minutes.
   Passage {t}_stones_up "broken steps up into the roofless hall" is steps between {t}_stones_top and {t}_stones_hall.
   Passage {t}_stones_arch "the great arch of the dome" is arch between {t}_stones_hall and {t}_stones_dome.

@@ -135,19 +135,15 @@ export class ReferenceSettlement {
   static lines(s: Settlement, i: number, region: Region): string[] {
     const t = s.id, cult = RegionFaith.cults(region)[i]!, f = Foundings.of(region, i);
     return [
-      ModuleSource.place(this.placed, { id: t, name: s.name, kind: 'settlement', parent: 'region',
-        grid: RegionGeography.town(region, i) }),
+      ModuleSource.place(this.placed, { id: t, name: s.name, kind: 'settlement', parent: 'region' }),
       ModuleSource.asserted(this.provenance, 'townSize', t, `size_${s.size}`),
-      ModuleSource.place(this.placed, { id: `${t}_green`, name: f.heart, kind: 'room', parent: t,
-        grid: [1, 1] }),
-      ModuleSource.place(this.placed, { id: `${t}_shop`, name: `${s.merchant}'s store`, kind: 'room', parent: t,
-        grid: [2, 1] }),
+      ModuleSource.place(this.placed, { id: `${t}_green`, name: f.heart, kind: 'room', parent: t }),
+      ModuleSource.place(this.placed, { id: `${t}_shop`, name: `${s.merchant}'s store`, kind: 'room', parent: t }),
       ModuleSource.door(this.placed, { id: `${t}_shop_door`, name: `${s.merchant}'s door`, kind: 'door',
         sides: [`${t}_shop`, `${t}_green`] }),
       SettlementWriter.observe(`${t}_shop_scene`, `${t}_shop`, { aspect: 'fixture', when: 'true',
         text: this.archetype(region).words.shop }),
-      ModuleSource.place(this.placed, { id: `${t}_taproom`, name: this.house(s), kind: 'room', parent: t,
-        grid: [1, 0] }),
+      ModuleSource.place(this.placed, { id: `${t}_taproom`, name: this.house(s), kind: 'room', parent: t }),
       ModuleSource.door(this.placed, { id: `${t}_inn_door`, name: `${s.innkeeper}'s door`, kind: 'door',
         sides: [`${t}_taproom`, `${t}_green`] }),
       SettlementWriter.observe(`${t}_tap`, `${t}_taproom`, { aspect: 'fixture', when: 'true',
@@ -155,8 +151,7 @@ export class ReferenceSettlement {
       // Whose the house and the store are, as their doors say.
       ...[['innkeeper', 'taproom'], ['merchant', 'shop']].map(([who, room]) =>
         ModuleSource.asserted(this.provenance, 'homeOf', `${t}_${who}`, `${t}_${room}`)),
-      ModuleSource.place(this.placed, { id: `${t}_shrine`, name: `the shrine of ${cult.name}`, kind: 'room', parent: t,
-        grid: [0, 1] }),
+      ModuleSource.place(this.placed, { id: `${t}_shrine`, name: `the shrine of ${cult.name}`, kind: 'room', parent: t }),
       ModuleSource.door(this.placed, { id: `${t}_shrine_door`, name: 'the shrine\'s doorway', kind: 'doorway',
         sides: [`${t}_shrine`, `${t}_green`] }),
       ModuleSource.asserted(this.provenance, 'restful', `${t}_shrine`),

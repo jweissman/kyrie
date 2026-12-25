@@ -44,7 +44,7 @@ export interface WorkPlan {
 //   @names water/keep, deep/pool
 //   @danger 1
 //   --- base
-//     Place {w}_stair "the long stair" is room within {w}_site at 1, 0.
+//     Place {w}_stair "the long stair" is room within {w}_site.
 //   --- present frogs 2
 //     Person {w}_frogs "frogs as big as dogs" at {w}_hall { Species frog. Numbers 3. }
 //   --- present empty 1

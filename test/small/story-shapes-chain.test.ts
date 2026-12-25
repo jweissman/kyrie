@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { AssemblyChain, type Element } from '../support/assembly-chain';
 import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
+import { ScreenViews } from '../../src/presentation/screen-views';
 import { WhyProcess } from '../../src/cli/why-process';
 
 // A prototype of the owner's moves (c) and (d) together (28 December; doc/architecture/mission-22/beta/
@@ -62,8 +63,11 @@ describe('a generative chain with picayunes attached by element kind', () => {
     const seed = seeds.find(lamped)!, grown = chain.grow(seed, 'lake');
     const lake = grown[0]!.values.name!, man = grown.find(e => e.kind === 'fisherman')!.values.name!;
     const t = await Tiny.start(chain.kyr(seed, grown), { horizon: [], base, seed });
-    // Found: the hut is a way from the lake, and the ring is seen there.
+    // Found: the hut is a way from the lake, and the ring is seen there. The two stand beside each other on the map,
+    // though neither says where it is (OR-9202).
     await t.play(`To the fishing hut on ${lake}`);
+    const { places, edges } = ScreenViews.drawn(t.campaign, t.screen).chart!, a = places[0]!, b = places[1]!;
+    expect([places.length, edges.length, Math.abs(a.x - b.x) + Math.abs(a.y - b.y)]).toEqual([2, 1, 1]);
     expect(t.journey.seen()).toContain('an iron ring as wide as a dinner plate');
     await t.play(`Talk to ${man}`, `Ask ${man} about the empty ring`);
     expect(t.journey.latest).toContain(`The lamp from ${man}'s ring was lost off ${lake}`);

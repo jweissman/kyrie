@@ -256,7 +256,7 @@ describe('the chains the land grows', () => {
   });
   it('are added to by writing one, on another ground, with nothing else touched', () => {
     const more = RegionElements.read(`${text}--- fold
-  Place {e} "the stone fold on {moor}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the stone fold on {moor}" is room within {within} outdoors.
 >> stands heath 60 moor
 >> spawns shepherd 90
 >> sign ruin
@@ -275,7 +275,7 @@ describe('the chains the land grows', () => {
       const kyr = ModuleSource.text(RegionElements.lines(region, more)).join('\n');
       for (const e of own.filter(x => x.kind === 'fold')) {
         const on = heaths.find(z => z.cells.includes(e.cell))!;
-        expect(kyr).toContain(`Place ${e.id} "the stone fold on ${on.naming.name}" is room within ${on.id} at`);
+        expect(kyr).toContain(`Place ${e.id} "the stone fold on ${on.naming.name}" is room within ${on.id} outdoors.`);
         expect(RegionElements.views(region, more).at(-1)).toContainEqual({ id: e.id, room: e.id, cell: e.cell,
           afar: 'a ring of stone' });
         folds++;

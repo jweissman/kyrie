@@ -2,7 +2,7 @@
 // If is read as the act begins, before any of its changes (the tin lamp is not yet lit, so no five); a rule fires once
 // for each binding of its ?variables (each lamp glows); a query is a condition named; the goal is a condition.
 Module lamps "Two lamps" {
-  Place hall "the hall" is room at 0, 0 indoors.
+  Place hall "the hall" is room indoors.
   Company party "You" of 1 at hall.
   Kind thing.
   Entity brass: thing "the brass lamp".

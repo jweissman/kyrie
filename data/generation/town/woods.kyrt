@@ -9,11 +9,11 @@
 // never found by circling). What is under it, and what the old ones cut there, is still found out by asking. Every way in the woods takes time,
 // and the woods are dark at night; there is a beast in them that will fight for its ground. Nothing here is an errand.
 --- base
-  Place {t}_wood "the old woods above {town}" is site within {t} at 0, 4.
-  Place {t}_wood_edge "the edge of the old woods" is room within {t}_wood at 1, 2 outdoors.
-  Place {t}_wood_ride "the old ride" is room within {t}_wood at 1, 1 outdoors.
-  Place {t}_wood_burners "the charcoal-burners' clearing" is room within {t}_wood at 2, 1 outdoors.
-  Place {t}_wood_wallow "the boar's wallow" is room within {t}_wood at 0, 1 outdoors.
+  Place {t}_wood "the old woods above {town}" is site within {t}.
+  Place {t}_wood_edge "the edge of the old woods" is room within {t}_wood outdoors.
+  Place {t}_wood_ride "the old ride" is room within {t}_wood outdoors.
+  Place {t}_wood_burners "the charcoal-burners' clearing" is room within {t}_wood outdoors.
+  Place {t}_wood_wallow "the boar's wallow" is room within {t}_wood outdoors.
   Passage {t}_wood_path "the path up into the old woods" is path between {t}_green and {t}_wood_edge taking 15 minutes.
   Passage {t}_wood_into "the old ride under the trees" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the burners' track" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
@@ -258,9 +258,7 @@
 >> slope: The slope goes up to them where the beeches start.
 >> route: the ride, then the slope up to the stones where the beeches start
 >> from: burners
->> topx: 2
->> topy: 0
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 1, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the slope up to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   // The stones are in sight from the ride by day: grey shapes up the slope under the beeches, a deer-path going up.
@@ -276,9 +274,7 @@
 >> slope: A deer-path goes up to them from the clearing, into the beeches.
 >> route: the ride to the burners' clearing, then the deer-path up into the beeches
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 2, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the deer-path up under the beeches" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The stones are in sight from the burners' clearing by day, up the deer-path; from the ride the holly hides them.
   Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Past the cold hearths a deer-path climbs into beeches. Grey stones lie in a broken row up there among them." teaches {t}_wood_stones_known.
@@ -293,9 +289,7 @@
 >> slope: It goes straight up to them, between its banks.
 >> route: the hollow way, straight up between its banks
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood at 0, 2 outdoors.
+  Place {t}_wood_stones "the fallen stones under the beeches" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the hollow way up under the beeches" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   // The hollow way is in sight from the woods' edge by day, and the stones at its head; nothing of them from the ride.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A hollow way goes off up the hill, sunk deep between banks of beech roots. At its head grey stones lie in a broken row." teaches {t}_wood_stones_known.
@@ -312,7 +306,7 @@
 // words are the deep's (DeepPurpose.woods): {top} its name, {topscene}, {topsign}, {slip} the way down it. Written
 // only where the deep has a vent.
 --- top
-  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Place {t}_wood_top "{top}" is room within {t}_wood outdoors.
   Passage {t}_wood_topway "a deer-track through the bracken" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
   Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
   Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
@@ -333,7 +327,7 @@
 --- stair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
+  Place {w} "the stair under the fallen stones" is room within {t} underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   // Beheld only by a light: in the pitch dark the ledge is heard, not seen (the narration's senses, 29 November).
@@ -413,11 +407,11 @@
 // headland takes time, the cliff is dark at night, and there is a beast in the pool that will fight for it. Nothing
 // here is an errand.
 --- coastbase
-  Place {t}_wood "the headland above {town}" is site within {t} at 0, 4.
-  Place {t}_wood_edge "the foot of the headland" is room within {t}_wood at 1, 2 outdoors.
-  Place {t}_wood_ride "the cliff path" is room within {t}_wood at 1, 1 outdoors.
-  Place {t}_wood_burners "the old salt-pans in the cove" is room within {t}_wood at 2, 1 outdoors.
-  Place {t}_wood_wallow "the conger's ledge under the cliff" is room within {t}_wood at 0, 1 outdoors.
+  Place {t}_wood "the headland above {town}" is site within {t}.
+  Place {t}_wood_edge "the foot of the headland" is room within {t}_wood outdoors.
+  Place {t}_wood_ride "the cliff path" is room within {t}_wood outdoors.
+  Place {t}_wood_burners "the old salt-pans in the cove" is room within {t}_wood outdoors.
+  Place {t}_wood_wallow "the conger's ledge under the cliff" is room within {t}_wood outdoors.
   Passage {t}_wood_path "the strand out to the headland" is path between {t}_green and {t}_wood_edge taking 15 minutes.
   Passage {t}_wood_into "the cliff path up the headland" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the steps down to the cove" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
@@ -541,9 +535,7 @@
 >> slope: The path goes along the cliff-top to them.
 >> route: the strand, then the cliff path along the top to the stones
 >> from: burners
->> topx: 2
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 1, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the cliff-top out to the stones" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Out along the cliff-top grey stones lie in a broken row, black against the sea." teaches {t}_wood_stones_known.
@@ -558,9 +550,7 @@
 >> slope: A goat-track goes up to them from the cove; at low tide the strand under the cliff is quicker.
 >> route: the cliff path to the salt-boilers' cove, then the goat-track up the headland
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 2, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the goat-track up from the cove" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The tide's way: the strand under the cliff, from the foot of the headland to the cove, dry only at low water.
   Passage {t}_wood_tideway "the strand under the cliff" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The tide is in: the sea fills the strand under the cliff to the rocks.".
@@ -576,9 +566,7 @@
 >> slope: It goes straight up to them, between its walls.
 >> route: the gully, straight up from the strand between its walls
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood at 0, 2 outdoors.
+  Place {t}_wood_stones "the fallen stones on the headland" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the gully up the headland" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A gully cuts up into the headland, its walls white with gulls. Grey stones lie broken along the top where it ends." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones lie on the headland, at the head of the gully from the strand.".
@@ -586,7 +574,7 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
 // The deep's second door: its vent's head on the headland, as in the woods (woods.kyrt's `top`).
 --- coasttop
-  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Place {t}_wood_top "{top}" is room within {t}_wood outdoors.
   Passage {t}_wood_topway "a sheep-track along the cliff" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
   Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
   Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
@@ -602,7 +590,7 @@
 --- coaststair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
+  Place {w} "the stair under the fallen stones" is room within {t} underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
@@ -670,11 +658,11 @@
 // stands there. What is under it is still found out by asking. Every way in the fen takes time, the causeway is lost at
 // night, and there is a beast in the mere that will fight for it. Nothing here is an errand.
 --- marshbase
-  Place {t}_wood "the fen beyond {town}" is site within {t} at 0, 4.
-  Place {t}_wood_edge "the end of the causeway" is room within {t}_wood at 1, 2 outdoors.
-  Place {t}_wood_ride "the causeway" is room within {t}_wood at 1, 1 outdoors.
-  Place {t}_wood_burners "the reed-cutters' staithe" is room within {t}_wood at 2, 1 outdoors.
-  Place {t}_wood_wallow "the black mere in the reeds" is room within {t}_wood at 0, 1 outdoors.
+  Place {t}_wood "the fen beyond {town}" is site within {t}.
+  Place {t}_wood_edge "the end of the causeway" is room within {t}_wood outdoors.
+  Place {t}_wood_ride "the causeway" is room within {t}_wood outdoors.
+  Place {t}_wood_burners "the reed-cutters' staithe" is room within {t}_wood outdoors.
+  Place {t}_wood_wallow "the black mere in the reeds" is room within {t}_wood outdoors.
   Passage {t}_wood_path "the boardwalk out of the town" is path between {t}_green and {t}_wood_edge taking 15 minutes.
   Passage {t}_wood_into "the causeway into the fen" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the cut through the reeds to the staithe" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
@@ -799,9 +787,7 @@
 >> slope: The causeway runs straight out to the island.
 >> route: the boardwalk, then the causeway out to the island
 >> from: burners
->> topx: 2
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 1, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the reed-runs up from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the causeway out to the island" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the causeway ends, an island stands up out of the reeds, grey stones in a broken row along its back." teaches {t}_wood_stones_known.
@@ -816,9 +802,7 @@
 >> slope: The reed-runs go round to them from the staithe. By daylight a punt is quicker.
 >> route: the causeway to the reed-cutters' staithe, then the runs round to the island
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 2, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the reed-runs round from the staithe" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   // The punt's way: poled over the open water from the end of the causeway to the staithe, only by daylight.
   Passage {t}_wood_tideway "the punt across the open water" is path between {t}_wood_edge and {t}_wood_burners taking 15 minutes opening when hour(clock) >= 8 and hour(clock) < 16 "The light is going: nobody poles across the open water after dark.".
@@ -834,9 +818,7 @@
 >> slope: It goes straight out to them, above the reeds.
 >> route: the dyke, straight out from the end of the boards
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood at 0, 2 outdoors.
+  Place {t}_wood_stones "the fallen stones on the island" is room within {t}_wood outdoors.
   Passage {t}_wood_hollow "the dyke out into the fen" is path between {t}_wood_edge and {t}_wood_stones taking 40 minutes.
   Observe {t}_wood_edge_stones at {t}_wood_edge as fixture when not dark() "A dyke goes off along the edge of the reeds, grassed over. Far along it an island stands up, grey stones broken along its back." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones lie on the island in the fen, at the end of the dyke.".
@@ -844,7 +826,7 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_hollow).
 // The deep's second door: its vent's head in the fen, as in the woods (woods.kyrt's `top`).
 --- marshtop
-  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Place {t}_wood_top "{top}" is room within {t}_wood outdoors.
   Passage {t}_wood_topway "an otter's run through the reeds" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
   Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
   Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
@@ -860,7 +842,7 @@
 --- marshstair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
+  Place {w} "the stair under the fallen stones" is room within {t} underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }
@@ -929,11 +911,11 @@
 // stands there. What is under it is still found out by asking. Every way on the fell takes time, the scree is lost in
 // the dark, and there is a beast in the crag that will fight for its cave. Nothing here is an errand.
 --- mountainbase
-  Place {t}_wood "the fell above {town}" is site within {t} at 0, 4.
-  Place {t}_wood_edge "the head of the lane" is room within {t}_wood at 1, 2 outdoors.
-  Place {t}_wood_ride "the drove-way" is room within {t}_wood at 1, 1 outdoors.
-  Place {t}_wood_burners "the slate quarry" is room within {t}_wood at 2, 1 outdoors.
-  Place {t}_wood_wallow "the cave under the crag" is room within {t}_wood at 0, 1 outdoors.
+  Place {t}_wood "the fell above {town}" is site within {t}.
+  Place {t}_wood_edge "the head of the lane" is room within {t}_wood outdoors.
+  Place {t}_wood_ride "the drove-way" is room within {t}_wood outdoors.
+  Place {t}_wood_burners "the slate quarry" is room within {t}_wood outdoors.
+  Place {t}_wood_wallow "the cave under the crag" is room within {t}_wood outdoors.
   Passage {t}_wood_path "the lane up out of the town" is path between {t}_green and {t}_wood_edge taking 15 minutes.
   Passage {t}_wood_into "the drove-way up the fell" is path between {t}_wood_edge and {t}_wood_ride taking 30 minutes.
   Passage {t}_wood_burnway "the quarrymen's track" is path between {t}_wood_ride and {t}_wood_burners taking 20 minutes.
@@ -1057,9 +1039,7 @@
 >> slope: The drove-way goes up to the shoulder of the fell, and the stones are on it.
 >> route: the lane, then the drove-way up to the shoulder of the fell
 >> from: burners
->> topx: 2
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood at 1, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the cutting up from the quarry" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Passage {t}_wood_slope "the drove-way up to the shoulder" is path between {t}_wood_ride and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_ride_stones at {t}_wood_ride as fixture when not dark() "Where the drove-way tops the rise, the shoulder of the fell stands against the sky. Grey stones lie broken along it." teaches {t}_wood_stones_known.
@@ -1074,9 +1054,7 @@
 >> slope: A cutting goes on up from the quarry floor to them.
 >> route: the drove-way to the slate quarry, then the cutting up to the shoulder
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood at 2, 0 outdoors.
+  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   Passage {t}_wood_beeches "the cutting up from the quarry" is path between {t}_wood_burners and {t}_wood_stones taking 30 minutes.
   Observe {t}_wood_burners_stones at {t}_wood_burners as fixture when not dark() "Above the quarry face the shoulder of the fell stands against the sky. Grey stones lie in a broken row along it." teaches {t}_wood_stones_known.
   Discovery {t}_wood_stones_known "The old stones stand on the shoulder of the fell, up the cutting from the slate quarry.".
@@ -1090,9 +1068,7 @@
 >> slope: It climbs straight up to them, beside the water.
 >> route: the gill, straight up from the head of the lane
 >> from: ride
->> topx: 1
->> topy: 0
-  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood at 0, 2 outdoors.
+  Place {t}_wood_stones "the fallen stones on the shoulder of the fell" is room within {t}_wood outdoors.
   // The gill's way: a scramble up beside the falling water, only by daylight.
   Passage {t}_wood_hollow "the gill beside the falling water" is climb between {t}_wood_edge and {t}_wood_stones taking 40 minutes opening when hour(clock) >= 6 and hour(clock) < 18 "The light is going: nobody climbs the gill in the dark.".
   Passage {t}_wood_slope "the long way round by the drove-way" is path between {t}_wood_ride and {t}_wood_stones taking 45 minutes.
@@ -1103,7 +1079,7 @@
   Initially Assert leadsVia({t}_wood_stones_known, {t}_wood_slope).
 // The deep's second door: its vent's head on the fell, as in the woods (woods.kyrt's `top`).
 --- mountaintop
-  Place {t}_wood_top "{top}" is room within {t}_wood at {topx}, {topy} outdoors.
+  Place {t}_wood_top "{top}" is room within {t}_wood outdoors.
   Passage {t}_wood_topway "a sheep-trod across the scree" is path between {t}_wood_{from} and {t}_wood_top taking 20 minutes hidden until {t}_wood_top_known.
   Passage {t}_wood_slip "{slip}" is climb between {t}_wood_top and {vent} taking 6 minutes hidden until {t}_wood_top_known.
   Observe {t}_wood_top_scene at {t}_wood_top as fixture when true "{topscene}".
@@ -1119,7 +1095,7 @@
 --- mountainstair
   Discovery {w}_named {!named}.
   Entity {w}_found: fact {!found}.
-  Place {w} "the stair under the fallen stones" is room within {t} at 1, 7 underground 1 down.
+  Place {w} "the stair under the fallen stones" is room within {t} underground 1 down.
   Initially Assert unlit({w}).
   Relation {w}_beheld(group).
   Rule {w}_awe heard at {w} when at(party, {w}) and not {w}_beheld(party) and not benighted(party) says {!awe} { Assert {w}_beheld(party). }

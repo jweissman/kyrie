@@ -27,7 +27,7 @@ links: [{ id: 'cage', a: 'head', b: 'foot', kind: 'shaft', name: 'the cage', min
 const world = (layout: DeepLayout, art: string, extra: string) => `
   Place b "the way in" is site.
 ${layout.levels.map(l => `  Place ${l.id} "${l.name}" is level within b.\n${l.rooms.map(r => `  Place ${r.id} "${r.name}"`
-    + ` is room within ${l.id} at ${r.x}, 1 underground.`).join('\n')}`).join('\n')}
+    + ` is room within ${l.id} underground.`).join('\n')}`).join('\n')}
   Passage b_in "the way in" is tunnel between b and mouth taking 2 minutes.
 ${extra}
   Item coil "a coil of rope" is rope at foot.

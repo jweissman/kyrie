@@ -14,8 +14,8 @@
 //   >> afar <words>                      how it looks across the open country
 //   >> storied <percent>                 how often it has a story of its own, one of its kind's (<kind>_story)
 // The first place of a chain is what the open country leads into; every other needs a Passage. Its Kyr has the holes {e},
-// the element's id; each ancestor's, under its kind ({lakeside}, {hut}); {within}, {x} and {y}, where on the land it
-// stands; its ground's name; and for a person {name}, {folk} and {he}, the name one of their own people's, borne by
+// the element's id; each ancestor's, under its kind ({lakeside}, {hut}); {within}, the country it stands in;
+// its ground's name; and for a person {name}, {folk} and {he}, the name one of their own people's, borne by
 // nobody else in the country. Each hole has a type (an id, a number, a word, words in a string) and is read with it.
 //
 // A story (picayunes: the owner, 28 December, move (c)) is a staging of a situation of the library, its roles bound to
@@ -47,13 +47,13 @@
 --- lakeside
   // The shore that can be walked: what a story binds the water to (dived from, searched along), never the fen or the
   // wood its stretch of country is.
-  Place {e} "the lakeside of the {water}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the lakeside of the {water}" is room within {within} outdoors.
   Observe {e}_scene at {e} as fixture when true "The {water} lies open here past a strip of stones, and the ground is firm to the edge.".
 >> spawns hut 70
 >> spawns reeds 50
 >> sign tarn
 --- hut
-  Place {e} "the fishing-hut on the {water}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the fishing-hut on the {water}" is room within {within} outdoors.
   Passage {e}_way "the path along the shore" is path between {lakeside} and {e} taking 5 minutes.
   Observe {e}_scene at {e} as fixture when true "A low hut stands with its back to the wind, and a flat boat lies keel up beside the door.".
 >> spawns fisherman 80
@@ -130,7 +130,7 @@
 //
 // A mill on a river, and its miller (OR-10482): the second chain, added here and in data alone.
 --- mill
-  Place {e} "the mill on the {water}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the mill on the {water}" is room within {within} outdoors.
   Observe {e}_scene at {e} as fixture when true "A small mill stands over its race, with a worn stone set by the door.".
 >> stands river 30 water
 >> home Water
@@ -157,7 +157,7 @@
 //
 // A turf-hut on a fen, and who cuts there (OR-10482): the third chain.
 --- turfhut
-  Place {e} "the turf-hut on {fen}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the turf-hut on {fen}" is room within {within} outdoors.
   Observe {e}_scene at {e} as fixture when true "A hut of cut turf stands on the firm ground, with peat stacked along its wall to dry.".
 >> stands fen 60 fen
 >> home Moss
@@ -184,7 +184,7 @@
 //
 // A pinfold on a heath, and its pinder (OR-10482): a pen for strays, let out again for a fine.
 --- pinfold
-  Place {e} "the pinfold on {heath}" is room within {within} at {x}, {y} outdoors.
+  Place {e} "the pinfold on {heath}" is room within {within} outdoors.
   Observe {e}_scene at {e} as fixture when true "Four stone walls stand in the heather, with a gate and no roof. A board says STRAYS KEPT HERE.".
 >> stands heath 60 heath
 >> home Field

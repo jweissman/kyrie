@@ -16,9 +16,9 @@ import making from '../../data/origins/making.json';
 export class LookbookRows {
   static readonly file = 'web/lookbook/rows.generated.json';
   static readonly fragment = `
-  Place green "the green" is room at 0, 0 outdoors.
-  Place smithy "the smithy" is room at 1, 0 indoors.
-  Place barrow "the barrow" is room at 0, 1 outdoors.
+  Place green "the green" is room outdoors.
+  Place smithy "the smithy" is room indoors.
+  Place barrow "the barrow" is room outdoors.
   Passage door "the smithy door" is doorway between green and smithy.
   Passage lane "the north lane" is path between green and barrow.
   Company party "You" of 1 at green.

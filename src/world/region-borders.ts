@@ -46,7 +46,7 @@ export class RegionBorders {
     return region.settlements.find(s => s.cell === road.cells[0]) ?? region.settlements[seat]!;
   }
   private static border(b: Border, region: Region, mark: string): string[] {
-    const q = JSON.stringify, id = this.room(b), [x, y] = RegionGeography.spot(region, b.cell);
+    const q = JSON.stringify, id = this.room(b);
     const from = this.from(region, b.seat, b.road), beyond = region.beyond?.[b.side];
     if (beyond?.sea) { return this.shore(b, region, beyond.name); }
     const land = beyond && `${beyond.name}, ${RegionGeography.terrain(beyond.terrain)} country`;
@@ -57,16 +57,16 @@ export class RegionBorders {
     // goes (a generated neighbour's had been "the eastern edge of Acornweald", and a lead to Thrume, by Highfells,
     // "Set out for the southern edge of Acornweald": the navigation review); the country's edge where none is known.
     const edge = beyond ? `the march-stone of ${beyond.name}` : `the ${b.side}ern edge of ${region.name}`;
-    return [...this.edge(b, { id, x: `${x}`, y: `${y}`, from: from.id, country: q(`the ${b.side}ern marches of ${region.name}`),
+    return [...this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern marches of ${region.name}`),
       called: q(edge), road: q(`the old road ${b.side}`), seen: q(`${mark}${there}`) }),
       ...this.rumour({ room: this.room(b), way: `the road ${b.side}`, seat: b.seat }, beyond, region)];
   }
   // Where the road comes down to a great sea (see WorldShape): the shore, named for the sea and seen from it, and no
   // road over; the sea is crossed by ship, not on foot (the march toward it is not a march: see Frontier.closed).
   private static shore(b: Border, region: Region, sea: string): string[] {
-    const q = JSON.stringify, id = this.room(b), [x, y] = RegionGeography.spot(region, b.cell), at = borders.shore;
+    const q = JSON.stringify, id = this.room(b), at = borders.shore;
     const from = this.from(region, b.seat, b.road), seen = new Draw(`${RegionKey.of(region)}:shore:${b.side}`).pick(at.seen);
-    return this.edge(b, { id, x: `${x}`, y: `${y}`, from: from.id, country: q(`the ${b.side}ern shore of ${region.name}`),
+    return this.edge(b, { id, from: from.id, country: q(`the ${b.side}ern shore of ${region.name}`),
       called: q(this.said(at.room, region, sea)), road: q(at.road.replaceAll('{side}', b.side)),
       seen: q(this.said(seen, region, sea)) });
   }

@@ -24,8 +24,8 @@ gives the company a choice, and the world a way to answer a wrong one.
 A module says what there is: places, the company, the things, and the words for what can be so of them.
 
 ```kyr
-  Place cell "the cell" is room at 0, 0 indoors.
-  Place yard "the yard" is room at 1, 0 outdoors.
+  Place cell "the cell" is room indoors.
+  Place yard "the yard" is room outdoors.
   Company party "You" of 1 at cell.
   Kind thing.
   Entity key: thing "an iron key".

@@ -212,7 +212,7 @@ export class RegionUndertown {
     // Under the old woods, the makers' marks at its door, read, tell who they were (the brothers' errand there).
     const marked: Record<string, string> = wooded ? { makersfact: `history_${makers.art}`, craft: makers.craft,
       belief: makers.belief, heard: `knows(actor, ${t}_wood_door)` } : {};
-    const values = { w, name: site.name, old, oldup: old.toUpperCase(), land: t, x: '1', y: '8', kingdom: k.name,
+    const values = { w, name: site.name, old, oldup: old.toUpperCase(), land: t, kingdom: k.name,
       ...marked,
       kingdomup: k.name.toUpperCase(), kingdomkind: k.kind, fallen: k.fallen, fate: makers.fate, town: t,
       townname: s.name,
