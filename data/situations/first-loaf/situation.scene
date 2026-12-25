@@ -1,0 +1,31 @@
+---
+id: first-loaf
+title: The first loaf
+order: complication
+stakes: livelihood
+rules: core
+bound:
+  home: the green, a place
+flags: plait, hedgehog, away
+---
+// A pleasure (OR-11379): a loaf shaped at a bakehouse door before the town is up, and eaten hot. The shape is kept.
+## Glossary
+she is short of a hand: not plait(you) and not hedgehog(you)
+you made a plait: plait(you)
+you made a hedgehog: hedgehog(you)
+it is baked: plait(you) or hedgehog(you)
+you have been away: away(you)
+---
+SCENE THE BAKEHOUSE DOOR at home
+[as feature] [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10] *The top half of the bakehouse door is open, and the heat comes out over the bottom half. The baker has nobody to help her this morning. She drops a lump of dough in front of you. 'Make that into something.'*
+[as feature] [when you made a plait and you have been away and not dark()] *There is one plait among the round loaves on the baker's board. A woman asks for it before she has said good day.*
+[as feature] [when you made a hedgehog and you have been away and not dark()] *There are nine hedgehogs on the baker's board, and four children with their chins on the edge of it.*
+* Plait the dough in three [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10; 30 minutes]
+    *She bakes it with the rest and hands it out to you on a cloth. You burn your fingers on it, and then your tongue. There is none left to take away.*
+    (you made a plait)
+* Give the dough a snout, and snip it into spines [when she is short of a hand and hour(clock) >= 4 and hour(clock) < 10; 30 minutes]
+    *It comes out with its spines brown and one of them black. You eat the black one first. The baker looks at what is left. 'Has that got eyes?' she says. You give it currants.*
+    (you made a hedgehog)
+---
+EVENT gone when it is baked and not at(you, home) and not away(you)
+(you have been away)

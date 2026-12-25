@@ -1,0 +1,32 @@
+---
+id: brown-dog
+title: The dog who comes along
+order: complication
+stakes: belonging
+rules: core
+unclocked: the dog walks the same way every day
+bound:
+  home: the way, a place
+flags: threw, talked, away
+---
+// A pleasure (OR-11379): a dog that walks a stretch of the way with whoever is on it, and knows them again.
+## Glossary
+it falls in with you: not threw(you) and not talked(you)
+you threw a stick: threw(you)
+you talked to it: talked(you)
+it has gone home: threw(you) or talked(you)
+you have been away: away(you)
+---
+SCENE THE DOG at home when not dark()
+[as feature] [when it falls in with you] *A brown dog gets up from under the hedge and walks with you. It belongs to nobody you can see.*
+[as feature] [when you threw a stick and you have been away] *The brown dog is sitting in the middle of the way with a stick across its feet. It is the same stick.*
+[as feature] [when you talked to it and you have been away] *The brown dog gets up from under the hedge and comes along on your left, where it was before.*
+* Throw a stick for the brown dog [when it falls in with you; 10 minutes]
+    *It goes off after the stick, and comes back with a much better one. You throw that. It will not hear of any other after it.*
+    (you threw a stick)
+* Tell the brown dog about your day [when it falls in with you; 20 minutes]
+    *It is a good listener. At the last gate it sits down. That is as far as it goes. It watches you to the bend.*
+    (you talked to it)
+---
+EVENT gone when it has gone home and not at(you, home) and not away(you)
+(you have been away)

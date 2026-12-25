@@ -1,0 +1,32 @@
+---
+id: stone-for-somebody
+title: A stone for somebody
+order: complication
+stakes: preservation
+rules: core
+unclocked: the stones have been put here for longer than anybody has counted
+bound:
+  home: the place, a place
+flags: named, silent, away
+---
+// A pleasure of another kind (OR-11379): somebody dead remembered, by a stone on a heap and no more than that.
+## Glossary
+you have put none: not named(you) and not silent(you)
+you said the name: named(you)
+you said nothing: silent(you)
+your stone is there: named(you) or silent(you)
+you have been away: away(you)
+---
+SCENE THE HEAP at home
+[as feature] [when you have put none] *There is a heap of stones here, waist high, of every colour that the country has. People carry them up one at a time. Each is for somebody.*
+[as feature] [when you said the name and you have been away] *Your stone is where you put it. Somebody has set a small white one against it, so that it cannot roll.*
+[as feature] [when you said nothing and you have been away] *Your stone is where you put it. There is a new one on the heap beside it, still wet from the river.*
+* Put a stone on the heap, and say the name [when you have put none; 10 minutes]
+    *You have not said it aloud for a long time. It sounds the same as it did. You say it once more, because nobody is there to mind.*
+    (you said the name)
+* Put a stone on the heap, and say nothing [when you have put none; 10 minutes]
+    *You take trouble over which one. It is warm from your hand when you set it down. You stay until it is cold.*
+    (you said nothing)
+---
+EVENT gone when your stone is there and not at(you, home) and not away(you)
+(you have been away)

@@ -1,0 +1,40 @@
+---
+id: guest-book
+title: The guest book
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the room, a place
+flags: opened, road, owl, night, answered
+---
+// A pleasure (OR-11379): the inn's guest book, read, written in, and written under by the next strangers.
+## Glossary
+the book is shut: not opened(you)
+you have read it: opened(you)
+you have still to write: not road(you) and not owl(you)
+you wrote of the road: road(you)
+you wrote of the owl: owl(you)
+you have written: road(you) or owl(you)
+a night has gone: night(you)
+somebody has answered: answered(you)
+---
+SCENE THE BOOK at home
+[as feature] [when the book is shut] *A guest book lies on the table by the stairs, with a pencil tied to it. The last line in it says: 'Bed good. Owl bad.'*
+[as feature] [when somebody has answered and you wrote of the road] *Under your line in the guest book somebody has written in brown ink: 'That hill! I sat down on it too.'*
+[as feature] [when somebody has answered and you wrote of the owl] *Under your line about the owl one hand has written 'So did I', and another, 'Traitors'.*
+* Read back through the guest book [when the book is shut; 10 minutes]
+    *Nine people have written about the owl, and one has drawn it. A bride has put the date and nothing else. Forty pages on, the same hand has put another date, and 'Still'.*
+    (you have read it)
+* Write about the road you came by [when you have read it and you have still to write; 10 minutes]
+    *You write about the last hill, and how the roofs looked from the top of it. It takes two lines more than you meant.*
+    (you wrote of the road)
+* Write that you liked the owl [when you have read it and you have still to write]
+    *'Liked the owl,' you write. You draw a line under it, so that there can be no mistake.*
+    (you wrote of the owl)
+---
+EVENT bed when you have written and dark() and not night(you)
+(a night has gone)
+---
+EVENT up when a night has gone and not dark() and not answered(you)
+(somebody has answered)

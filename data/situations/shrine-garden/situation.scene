@@ -1,0 +1,56 @@
+---
+id: shrine-garden
+title: The garden behind the shrine
+order: complication
+stakes: preservation
+rules: core
+bound:
+  home: the shrine, a place
+  keeper: whoever keeps it
+flags: walked, planted, night, cracked, nightb, up, nightc, climbing
+---
+// A pleasure (OR-11379; OR-9273's second): a walk in the keeper's garden, and a bean that grows by the days.
+## Glossary
+{keeper} is here: at(keeper, home) and alert(keeper)
+you have not been through: not walked(you) and not planted(you)
+you have walked there: walked(you)
+no bean is in: not planted(you)
+your bean is in: planted(you)
+one night has gone: night(you)
+the ground has cracked: cracked(you)
+two nights have gone: nightb(you)
+your bean is up: up(you)
+three nights have gone: nightc(you)
+your bean is climbing: climbing(you)
+---
+SCENE THE GREEN DOOR at home
+[as feature] [when you have not been through and {keeper} is here and not dark()] *A green door stands open behind the altar, with a garden on the other side of it. 'Go through,' says {keeper}. 'It's only beans.'*
+[as feature] [when you have walked there and no bean is in and not dark()] *The green door is open. A towel has been hung on a nail beside it, low down, for people's feet.*
+[as feature] [when your bean is in and not cracked(you) and not dark()] *Through the green door you can see a stick with nothing at the foot of it. That is your bean.*
+[as feature] [when the ground has cracked and not up(you) and not dark()] *Through the green door you can see your stick. There is a crack in the ground at the foot of it, as fine as a hair.*
+[as feature] [when your bean is up and not climbing(you) and not dark()] *Through the green door you can see your bean. It has a crooked neck, and it is wearing its skin for a hat.*
+[as feature] [when your bean is climbing and not dark()] *Through the green door you can see your bean. It has two leaves, and it has found the stick.*
+* Walk down the garden in your bare feet [when not walked(you) and {keeper} is here and not dark(); 20 minutes]
+    *You carry your boots. The path is camomile, wet, and smells of apples where you tread on it. There is a bench at the bottom. You cannot hear the town from it.*
+    (you have walked there)
+* Ask {keeper} for a bean, and plant it [when no bean is in and {keeper} is here and not dark(); 10 minutes]
+    *{keeper} gives you one out of a jar, speckled like an egg, and a stick to go with it. You push it in as far as your first knuckle.*
+    (your bean is in)
+---
+EVENT first when your bean is in and dark() and not night(you)
+(one night has gone)
+---
+EVENT cracks when one night has gone and not dark() and not cracked(you)
+(the ground has cracked)
+---
+EVENT second when the ground has cracked and dark() and not nightb(you)
+(two nights have gone)
+---
+EVENT sprouts when two nights have gone and not dark() and not up(you)
+(your bean is up)
+---
+EVENT third when your bean is up and dark() and not nightc(you)
+(three nights have gone)
+---
+EVENT climbs when three nights have gone and not dark() and not climbing(you)
+(your bean is climbing)

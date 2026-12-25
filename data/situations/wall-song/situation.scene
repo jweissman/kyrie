@@ -1,0 +1,43 @@
+---
+id: wall-song
+title: The song through the wall
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the room, a place
+flags: listened, funny, soft, away
+---
+// A pleasure (OR-11379; OR-9273's first): a song heard through the inn wall, short of a line, and whatever line the
+// company gives it is sung there afterwards.
+## Glossary
+she wants a line: not listened(you) and not funny(you) and not soft(you)
+you listened: listened(you)
+she has the button: funny(you)
+she has the boats: soft(you)
+you have been away: away(you)
+you have only just sung: not away(you)
+---
+SCENE THE WALL at home when dark()
+[as sound] [when she wants a line] *Somebody behind the wall is singing a child to sleep. She has four lines of the song. She gets to the end of the fourth, stops, and goes back to the first.*
+[as sound] [when she has the button and you have been away] *Behind the wall the song goes all the way to the end now. 'And the moon has lost her button.' The child laughs in the same place every night.*
+[as sound] [when she has the boats and you have been away] *Behind the wall the song goes all the way to the end now. 'And the boats are home by morning.' After that there is no sound at all.*
+[as sound] [when you listened and you have been away] *Behind the wall the song goes all the way to the end now. She has found a line for it by herself. It is about a goat.*
+* Sing through the wall: 'And the moon has lost her button' [when she wants a line; 10 minutes]
+    *The singing stops. A child laughs out loud. Then she sings all five lines, twice, and knocks on the boards to thank you.*
+    (she has the button)
+* Sing through the wall: 'And the boats are home by morning' [when she wants a line; 10 minutes]
+    *The singing stops. After a while she tries the five lines together, very low. She gets to the end, and there is only breathing.*
+    (she has the boats)
+* Sit with your back to the wall and listen [when she wants a line; 20 minutes]
+    *She sings the four lines eleven times. Each time it is slower. The last time she forgets the words and hums.*
+    (you listened)
+---
+EVENT gone when not at(you, home) and she has the button and you have only just sung
+(you have been away)
+---
+EVENT left when not at(you, home) and she has the boats and you have only just sung
+(you have been away)
+---
+EVENT heard when not at(you, home) and you listened and you have only just sung
+(you have been away)

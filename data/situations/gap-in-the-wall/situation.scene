@@ -1,0 +1,36 @@
+---
+id: gap-in-the-wall
+title: The gap in the wall
+order: complication
+stakes: preservation
+rules: core
+unclocked: the wall stands as soon as it is built, and for good
+bound:
+  home: the way, a place
+flags: long, hearted, away
+---
+// A pleasure (OR-11379; OR-3986's build a wall): a gap in a field wall closed with an old man, and the wall stands.
+## Glossary
+the wall is down: not long(you) and not hearted(you)
+you set the long stone: long(you)
+you packed the middle: hearted(you)
+the wall is up: long(you) or hearted(you)
+one of you is a dwarf: memberOf(?m, you) and hasAncestry(?m, ancestry_dwarf)
+you have been away: away(you)
+---
+SCENE THE GAP at home when not dark()
+[as feature] [when the wall is down] *A field wall is down, and an old man is putting it up again. He has laid the stones out on the grass by size. 'Pick one,' he says to you. 'Not that one.'*
+[as feature] [when you set the long stone and you have been away] *The field wall stands straight, with the sheep on the right side of it. You would know your stone in the dark.*
+[as feature] [when you packed the middle and you have been away] *A wren goes into the field wall, and out again a yard further on. She likes the middle of it.*
+* Find him a long stone, to tie the two faces together [when the wall is down and not one of you is a dwarf; 30 minutes]
+    *You bring him four, and he shakes his head at four. The fifth goes in with a sound like a door shutting. He lets you put in the one above it.*
+    (you set the long stone)
+* Put your hand on the right stone [when the wall is down and one of you is a dwarf; 30 minutes]
+    *It goes in first time. So does the next. After the sixth the old man sits down on the grass, takes off his hat, and watches.*
+    (you set the long stone)
+* Pack the middle with small stones [when the wall is down; 30 minutes]
+    *Nobody will ever see them. The old man gets down on his knees to show you how each one holds the next. 'That's the wall,' he says. 'The outside is only its coat.'*
+    (you packed the middle)
+---
+EVENT gone when the wall is up and not at(you, home) and not away(you)
+(you have been away)

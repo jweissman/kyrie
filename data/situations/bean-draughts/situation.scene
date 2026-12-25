@@ -1,0 +1,50 @@
+---
+id: bean-draughts
+title: One move a day
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the room, a place
+flags: took, gapped, night, morning, won, stuck, away
+---
+// A pleasure (OR-11379): draughts at one move a day, beans against buttons, so that the game is come back to.
+## Glossary
+it is your first move: not took(you) and not gapped(you)
+you took his bean: took(you)
+you closed the gap: gapped(you)
+you have moved: took(you) or gapped(you)
+he has slept on it: morning(you)
+a night has gone: night(you)
+you won: won(you)
+nobody can move: stuck(you)
+the game is on: not won(you) and not stuck(you)
+the game is over: won(you) or stuck(you)
+you have been away: away(you)
+---
+SCENE THE BOARD at home when not dark()
+[as feature] [when it is your first move] *An old man in the window has a draughts board, with beans for one side and buttons for the other. 'I play one move a day,' he says. 'Nobody ever stays long enough. You're buttons.'*
+[as feature] [when he has slept on it and the game is on] *The old man has the board out before you are through the door. He has moved a bean. 'I thought of it in bed,' he says.*
+[as feature] [when you won and you have been away] *The old man has a new stranger at the board. 'Ask that one what I did with my bean,' he says, and points at you.*
+[as feature] [when nobody can move and you have been away] *Your game is on the shelf over the window, every bean and button where it stuck. The old man plays strangers on another board.*
+* Take the bean he has left out for you [when it is your first move; 10 minutes]
+    *He takes two buttons for it, and says how sorry he is. 'Come back tomorrow.'*
+    (you took his bean)
+* Leave his bean alone, and close the gap in your buttons [when it is your first move; 10 minutes]
+    *He looks for the gap. 'Hm,' he says. 'Come back tomorrow.'*
+    (you closed the gap)
+* Jump three of his beans, one after another [when you took his bean and he has slept on it and the game is on; 10 minutes]
+    *Click, click, click. He counts them into your hand. 'I saw that at four this morning,' he says. 'I nearly came and told you.'*
+    (you won)
+* Move the last button that can move [when you closed the gap and he has slept on it and the game is on; 10 minutes]
+    *Now nothing on the board can go anywhere. He tries each bean with his finger, to be sure. 'Nobody has done that to me since my brother,' he says, and shakes your hand.*
+    (nobody can move)
+---
+EVENT bed when you have moved and dark() and not night(you)
+(a night has gone)
+---
+EVENT up when a night has gone and not dark() and not morning(you)
+(he has slept on it)
+---
+EVENT gone when the game is over and not at(you, home) and not away(you)
+(you have been away)

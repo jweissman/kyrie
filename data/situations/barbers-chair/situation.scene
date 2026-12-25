@@ -1,0 +1,45 @@
+---
+id: barbers-chair
+title: The barber's chair
+order: complication
+stakes: belonging
+rules: core
+unclocked: the barber sits out on any fair day
+bound:
+  home: the green, a place
+flags: cut, combed, preened, oiled, away
+---
+// A pleasure (OR-11379): a chair in the open air, and a barber who has a different thing to do for each of the peoples.
+## Glossary
+the chair is empty: not cut(you) and not combed(you) and not preened(you) and not oiled(you)
+your hair is cut: cut(you)
+your fur is combed: combed(you)
+your feathers lie flat: preened(you)
+your scales shine: oiled(you)
+he is done: cut(you) or combed(you) or preened(you) or oiled(you)
+one of you is furred: memberOf(?m, you) and hasAncestry(?m, ancestry_catfolk)
+one of you is feathered: memberOf(?m, you) and hasAncestry(?m, ancestry_birdfolk)
+one of you is scaled: memberOf(?m, you) and hasAncestry(?m, ancestry_lizardfolk)
+you have been away: away(you)
+---
+SCENE THE CHAIR at home when not dark()
+[as feature] [when the chair is empty] *A barber has put his chair out in the middle of the green, for the light. He looks at your head as a mason looks at a wall.*
+[as feature] [when your hair is cut and you have been away] *The barber leans out of his chair as you go by, to see the back of your head. He is pleased with it.*
+[as feature] [when your fur is combed and you have been away] *Sparrows are building under the eaves by the barber's door. The nest is the colour of your fur.*
+[as feature] [when your feathers lie flat and you have been away] *The barber has a long feather in his hat. He takes the hat off to you, and puts it on again carefully.*
+[as feature] [when your scales shine and you have been away] *There is a new bottle on the barber's tray. The label says SCALES, and somebody has drawn you on it.*
+* Sit down in the barber's chair [when the chair is empty and not one of you is furred and not one of you is feathered and not one of you is scaled; 20 minutes]
+    *His hands are cold and quick. He tells you about his sister's goose, and at the best part he stops with the razor in the air. Then he holds up a tin lid for you to see yourself in. You look rested.*
+    (your hair is cut)
+* Sit down, and let him put the razor away [when the chair is empty and one of you is furred; 20 minutes]
+    *He gets out a brush. Your eyes close. When you open them there is a heap of fur on the grass, and a sparrow is taking some of it away.*
+    (your fur is combed)
+* Sit down, and spread your wings for him [when the chair is empty and one of you is feathered; 20 minutes]
+    *He lays every feather flat with a wet thumb, and counts them under his breath. One comes out in his hand. He asks if he may keep it.*
+    (your feathers lie flat)
+* Sit down, and see what he does about scales [when the chair is empty and one of you is scaled; 20 minutes]
+    *He thinks for a while, and goes for the lamp oil. He does you scale by scale with a corner of his apron. 'You're the first today who hasn't bled,' he says.*
+    (your scales shine)
+---
+EVENT gone when he is done and not at(you, home) and not away(you)
+(you have been away)

@@ -1,0 +1,38 @@
+---
+id: wedding-barley
+title: The wedding on the green
+order: complication
+stakes: belonging
+rules: core
+bound:
+  home: the green, a place
+flags: threw, held, passed, night, morning
+---
+// A pleasure (OR-11379): a wedding going by, joined for a minute. The barley thrown comes up between the stones.
+## Glossary
+they are coming: not threw(you) and not held(you) and not passed(you)
+you threw your barley: threw(you)
+you held the ribbon: held(you)
+they have gone by: threw(you) or held(you) or passed(you)
+a night has gone: night(you)
+it is the day after: morning(you)
+---
+SCENE THE WEDDING at home when not dark()
+[as feature] [when they are coming] *A wedding comes across the green behind two fiddles. Everybody has a pocketful of barley. A girl gives you half of hers and does not ask who you are.*
+[as feature] [when it is the day after and not held(you)] *There is barley between all the stones of the green. The sparrows have been at it since it was light, and have brought their friends.*
+[as feature] [when it is the day after and you held the ribbon] *The small boy has the ribbon round his hat. 'You can't go by,' he tells you. He thinks about it. 'You can.'*
+* Throw your barley at the bride and groom [when they are coming]
+    *You get the groom in the ear. The bride laughs so much that she has to hold on to him. The fiddles do not miss a note.*
+    (you threw your barley)
+* Hold a ribbon across the path with a small boy [when they are coming; 10 minutes]
+    *They have to kiss to get by. They do it twice. The boy looks at his feet until it is over, and lets go of his end too soon.*
+    (you held the ribbon)
+---
+EVENT by when they are coming and (dark() or not at(you, home))
+(passed)
+---
+EVENT bed when they have gone by and dark() and not night(you)
+(a night has gone)
+---
+EVENT up when a night has gone and not dark() and not morning(you)
+(it is the day after)

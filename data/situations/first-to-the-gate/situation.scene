@@ -1,0 +1,39 @@
+---
+id: first-to-the-gate
+title: First to the gate
+order: complication
+stakes: belonging
+rules: core
+unclocked: a race is run and over in ten minutes
+bound:
+  home: the way, a place
+  friend: somebody who goes with you
+flags: lost, cheated, walked, away
+---
+// A pleasure (OR-11379): somebody who goes with the company starts running, and says why afterwards.
+## Glossary
+{friend} is off: not lost(you) and not cheated(you) and not walked(you)
+{friend} won: lost(you)
+you went over the field: cheated(you)
+you walked: walked(you)
+it is run: lost(you) or cheated(you) or walked(you)
+{friend} is with you: travelsWith(friend, you)
+you have been away: away(you)
+---
+SCENE THE GATE at home when not dark()
+[as feature] [when {friend} is off and {friend} is with you] *'See that gate?' says {friend}, and starts to run.*
+[as feature] [when {friend} won and {friend} is with you and you have been away] *{friend} pats the gate as you go by. 'Mine,' says {friend}.*
+[as feature] [when you went over the field and {friend} is with you and you have been away] *{friend} stops at the gate, looks at the corner of the field, and looks at you.*
+[as feature] [when you walked and {friend} is with you and you have been away] *{friend} walks past the gate beside you, very slowly, with great dignity.*
+* Run after {friend} [when {friend} is off and {friend} is with you; 10 minutes]
+    *You lose by the length of a cow. {friend} is sitting on the top bar when you get there, and is trying not to be heard breathing.*
+    ({friend} won)
+* Cut across the corner of the field [when {friend} is off and {friend} is with you; 10 minutes]
+    *You are sitting on the gate when {friend} gets there, with mud to the knees. 'Best of three,' says {friend}.*
+    (you went over the field)
+* Walk, and let {friend} win [when {friend} is off and {friend} is with you; 10 minutes]
+    *{friend} touches the gate, and runs all the way back to tell you who won.*
+    (you walked)
+---
+EVENT gone when it is run and not at(you, home) and not away(you)
+(you have been away)
