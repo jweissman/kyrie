@@ -32,10 +32,17 @@ Feature: Looking, searching and reading a place
     Wanted: Look, Examine, Search and sustained Explore as distinct acts in the existing vocabulary; something worth
       doing in an ordinary scene without a dungeon or a golden undertaking; the four promoted kept, further
       exploration through lenses and expanded acts
-    Status: open (19 Nov, re-checked)
-    How: discovery.kyr has look_closely, examine (a witness) and search (a place); no sustained Explore act with a
-      risk of interruption exists, and no row tests something worth doing in an ordinary scene without a dungeon or an
-      undertaking
+    Spec: test/small/exploring.test.ts
+    In: the wild beside the first town
+    Test: has something come of the first three explorings in every kind of country
+    Status: closed (25 Dec, triage-1225): Explore is an act of its own (data/rules/exploring.kyr, OR-8560, DR-381)
+      beside look_closely (probing.kyr), examine and search (discovery.kyr): an hour off the tracks, from which a
+      place or someone who goes about there comes, a danger among them once the company is fit to meet one, in a
+      town's wild with no dungeon and no undertaking. It has no `Interrupted when` clause: its risk is whoever comes
+      on the company · before: open (19 Nov, re-checked)
+    How: as it stood on 19 November: discovery.kyr has look_closely, examine (a witness) and search (a place); no
+      sustained Explore act with a risk of interruption exists, and no row tests something worth doing in an ordinary
+      scene without a dungeon or an undertaking
     When: M21, playability
 
   @RI-03 @P1 @requirement

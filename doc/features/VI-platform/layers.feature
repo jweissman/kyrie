@@ -178,9 +178,17 @@ Feature: Architecture and layers
       importing only from those beneath it. An import lint with today's violations counted as a baseline and no new
       one allowed; each fixed a maturity step with its reason (first: CreationFlow out of web/engine into the player
       layer, src/cli importing it from there; the setting's months and signs given as data)
-    Status: open (20 Nov)
-    How: the ratchet built (19 Nov): scripts/layers.ts places every file of src and web/engine on its unit (Kyr the
-      language, the runtime, the generic player, the setting; the clients over them) and lists every import that goes
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: gain no import that goes the wrong way
+    Status: closed (25 Dec, triage-1225): scripts/layers.ts places every file of packages/kyr-lang/src, src and
+      web/engine on its unit and counts 0 imports that go the wrong way, of the 257 first counted; the spec fails on a
+      new one, and holds each unit to those beneath it. The first steps named are in: CreationFlow is the player's
+      (src/creation/creation-flow.ts), and the setting's months and signs are given as data
+      (test/small/setting-installed, test/small/sky-given) · before: open (20 Nov)
+    How: as it stood on 20 November: the ratchet built (19 Nov): scripts/layers.ts places every file of src and
+      web/engine on its unit (Kyr the language, the runtime, the generic player, the setting; the clients over them) and
+      lists every import that goes
       the wrong way, now an import made only for what loading it does too;
       doc/architecture/mission-22/layers-baseline.json keeps them, and test/small/layers fails on a new one or on one
       gone the baseline still lists. Fixed: Words, the player's own wording, out of web/reader into src/presentation
