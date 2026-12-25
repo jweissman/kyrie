@@ -3,6 +3,7 @@ import '../page-boot';
 import { useLayoutEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { LookbookRowSet } from './lookbook-app';
+import { Hands } from './hands';
 import { Specimens } from './specimens';
 import type { Specimen } from './specimen';
 import { LookbookRegions } from './regions';
@@ -19,6 +20,7 @@ class SpecimenMain {
     try { sessionStorage.setItem('kyrie.ident', '1'); } catch { /* no storage: the mark plays */ }
     document.documentElement.dataset.specimen = at.id;
     document.documentElement.dataset.dress = at.dress;
+    Hands.dress(document.documentElement, at.hand);
     const draw = s?.draw[at.dress];
     if (!s || !draw) { el.textContent = s?.apart?.[at.dress] ?? 'No such specimen.'; return; }
     const node = draw(rows as unknown as LookbookRowSet, { ...at.variant ? { variant: at.variant } : {},

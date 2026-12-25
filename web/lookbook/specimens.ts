@@ -12,10 +12,14 @@ export class Specimens {
   static href(s: Specimen, dress: Dress, variant?: string, outline = false): string {
     return `lookbook/specimen.html#${[s.id, dress, variant ?? '-', ...outline ? ['outline'] : []].join('/')}`;
   }
-  static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean } {
-    const [id = '', dress = 'mono', variant = '-', outline] = hash.replace(/^#/, '').split('/');
+  // The same on the painted page with the Atlas's colours in another hand (Hands, the sheet of colours).
+  static handed(s: Specimen, hand: string, variant?: string): string {
+    return `${Specimens.href(s, 'mono', variant)}/-/${hand}`;
+  }
+  static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string } {
+    const [id = '', dress = 'mono', variant = '-', outline, hand] = hash.replace(/^#/, '').split('/');
     return { id, dress: dress === 'spec' ? 'spec' : 'mono', ...variant !== '-' ? { variant } : {},
-      outline: outline === 'outline' };
+      outline: outline === 'outline', ...hand ? { hand } : {} };
   }
   // Each page a specimen is drawn in: its variants, or itself.
   static pages(s: Specimen): (string | undefined)[] { return s.variants?.map(v => v.id) ?? [undefined]; }

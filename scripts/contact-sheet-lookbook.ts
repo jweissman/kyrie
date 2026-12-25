@@ -3,7 +3,7 @@
 // faces and paintings beside it, as the published site has them), served, and pictured at a desk's 1280×800 and a
 // phone's 390×844, a screen at a time from its top to its foot (a whole-page capture does not draw the specimens'
 // frames: each is a page of its own), so that every frame and element in it is looked at as it is drawn.
-//   bun scripts/contact-sheet-lookbook.ts [--out dir] [--sizes 1280x800,390x844]
+//   bun scripts/contact-sheet-lookbook.ts [--out dir] [--sizes 1280x800,390x844] [--pages colours.html]
 // Needs a Playwright Chromium (KYRIE_CHROMIUM may name it) and, on this machine, LD_LIBRARY_PATH for NSS.
 import { cp, mkdir, mkdtemp, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -30,13 +30,14 @@ export class LookbookSheets {
   static async main(args: string[]): Promise<number> {
     const out = resolve(LookbookSheets.option(args, 'out', 'out/lookbook-sheets'));
     const sizes = LookbookSheets.option(args, 'sizes', '1280x800,390x844').split(',').map(s => s.split('x').map(Number));
+    const pages = LookbookSheets.option(args, 'pages', 'index.html,colours.html,feature-map.html').split(',');
     await mkdir(out, { recursive: true });
     const site = await LookbookSheets.site();
     const server = Bun.serve({ port: 0, fetch: LookbookSheets.serve.bind(LookbookSheets, site) });
     const browser = await MonoBrowser.launch(), shots: string[] = [], said: string[] = [];
     try {
       for (const [width, height] of sizes) {
-        for (const page of ['index.html', 'feature-map.html']) {
+        for (const page of pages) {
           shots.push(...await LookbookSheets.walk(browser, { url: `http://localhost:${server.port}/lookbook/${page}`,
             width: width!, height: height!, out, name: `${page.replace('.html', '')}-${width}`, said }));
         }
