@@ -24,10 +24,10 @@ Feature: Each calling with something of its own
     In: Character › Each calling's first hour
     Test: as a monk: down under the stones, in flurries and kicks, three of four standing
 
-  Scenario: as a ranger: down under the stones, three of four standing
+  Scenario: as a ranger: down under the stones, two of four standing
     Spec: test/features/character/first-hour.pin.test.ts
     In: Character › Each calling's first hour
-    Test: as a ranger: down under the stones, three of four standing
+    Test: as a ranger: down under the stones, two of four standing
 
   Scenario: opens the barrow's riddle casket by its catch, a thief's one try, without the answer
     Spec: test/features/character/the-thief-first-hour.pin.test.ts

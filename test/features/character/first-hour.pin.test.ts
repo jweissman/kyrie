@@ -20,9 +20,12 @@ import { FirstHour } from '../../support/first-hour';
 // the oubliette's fights behind it, and on s0 two robbers at the back-stone fell either of them. Over twenty-four led
 // lives as many fall as before (four; five without the new beginnings), another here and another there: that any fall
 // is OR-11007's, and the one allowed here comes down to none with it.
+// The ranger is allowed two since 25 December (DR-424): a fight that should be won now leads, so a life at the first
+// level fights more of them, and of fourteen led lives five fell in forty moves where about two had (s0 and s4 of these
+// four), each in one fight reckoned at 96 in a hundred or better, or in the band that came at its noise (OR-11339).
 const made = (calling: string, moves: number, failing = false, seed?: string) =>
   FirstHour.walk(calling, moves, failing, seed);
-const countries = ['s0', 's1', 's4', 's7'], falls = 1;
+const countries = ['s0', 's1', 's4', 's7'], falls = 1, rangersFall = 2;
 const walked = async (calling: string, moves: number, failing = false) => {
   const lives: [string, Awaited<ReturnType<typeof made>>][] = [];
   for (const seed of countries) { lives.push([seed, await made(calling, moves, failing, seed)]); }
@@ -85,9 +88,9 @@ describe('Character › Each calling\'s first hour', () => {
     expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
   }, 240000);
   // The ranger, offered since the owner's six figures (29 November), as far as the thief.
-  it('as a ranger: down under the stones, three of four standing', async () => {
+  it('as a ranger: down under the stones, two of four standing', async () => {
     const lives = await walked('ranger', 40);
     for (const [, h] of lives) { found(h); }
-    expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(falls);
+    expect(fallen(lives).length, `fallen: ${fallen(lives).join(', ')}`).toBeLessThanOrEqual(rangersFall);
   }, 240000);
 });

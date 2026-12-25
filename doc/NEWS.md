@@ -55,9 +55,11 @@ unchanged: would a player willingly make a fifth expedition?
   by shape (OR-10951).
 - **A fight's page:** the hand leads with the fighter's own moves and the way out stands below them (OR-11154); a round
   is seen blow by blow (OR-11158); every act on a thing is a row on the scene, never behind a question (OR-11130).
-- **What a life is after:** of sixteen lives led by the page alone, none runs out of things to do now, where six of them
-  had; six moves in a hundred have no aim held, where 24 had (OR-11106). Wrayford's burial is led from the gate to three
-  graves (OR-11287), and the board chalks no job below a way still lost (OR-11286).
+- **What a life is after:** of sixteen lives led by the page alone two run out of things to do in a hundred moves, where
+  six had; six moves in a hundred have no aim held, where 24 had (OR-11106). Wrayford's burial is led from the gate to
+  three graves (OR-11287), and the board chalks no job below a way still lost (OR-11286).
+- **Fights first:** a fight that should be won is led to before the aim's way goes on past it (OR-11334, DR-424). The
+  undercroft's story goes on from the shrine: the rats go in and out by some way of their own.
 - **Before a fight, a bed:** a level earned, a hurt or a night told of leads home first, and the first page after a
   fight says who is down (OR-11141, OR-11200).
 - **What a press will do** is said whole before it, and a held choice is taken by a second press (OR-11206, OR-11208).
@@ -80,6 +82,8 @@ unchanged: would a player willingly make a fifth expedition?
 - **For authors:** what an act's Requires finds is written in its changes (OR-11240), a brick is played by itself
   (OR-10365), and words changed in a script leave its acts who they were (OR-11259).
 - **The books:** every entry is set in one order, its seen line in italics, its figures in one block (DR-413, PR #101).
+- **The specs:** those that walk several lives had each life's forecasts letting go another's, a core at full load to the
+  end of the process; each game keeps its own now (OR-11338).
 - **The register:** every open defect and 380 wanted scenarios read against the tree, and what was already done closed
   on the spec that proves it (PR #100).
 - **Checking here:** `bun run test:small` runs what was changed and the cheapest of the rest, under a minute where it

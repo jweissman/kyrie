@@ -2225,6 +2225,7 @@ Now that the page nearly always knows the aim's next step, that step went by the
 - **The fight leads, and the gold stands next to it,** where the first led row is a way on or an act in place for the aim and a band here should be beaten without asking. A talk still comes before a fight.
 - **A company whose aim waits goes on first** to a way not yet taken, by a snare to be looked at too, where nothing there is beyond it; and home only when there is none. A drop it could not come back by is no such way.
 Trade-off: an aim is reached some moves later, and with fewer hit points. Kinds fought were 33 with the first of the two.
+The price, read on fourteen led rangers of forty moves each: five fell, where about two had. Three of the five fights, fought thirty times each on other dice, were won 89 times in 90, so it is the number of them that tells; the ranger's first hour is held at two of four standing until OR-11007 brings it down.
 Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds to: DR-397, DR-423. Capability: I-play/fights.feature, I-play/gold-thread.feature. Rows: OR-11334, OR-11106.
 
 ### DR-425 · In a fight both sides wear one card, and a condition is on it · 2026-12-25 · active
@@ -2235,6 +2236,16 @@ Source: the led lives' reading, 25 December (scripts/census/met-night.ts). Adds 
 - **A condition is a glyph with its turns left in a pip,** its name and what it does where it is pointed at or held; one with no count has no pip.
 - **The exchange of sides is a trial** in the lookbook, looked at beside what stands (DR-378 has a fight's orders at the left). Trade-off: the hand stays where it is learnt until the pictures say otherwise.
 Source: asks/2026-12-25-fight-cards.md. Adds to: DR-378, DR-422. Capability: I-play/fights.feature. Rows: OR-11335, OR-11336, OR-11337.
+
+### DR-426 · The language takes no coordinate from an author · 2026-12-25 · active
+
+"I thought we got rid of those and it was all topology." DR-133 and DR-315 had ruled it, and nothing had refused one since. The lead's calls, which can be taken back:
+
+- **An author says what is within what, which ways join them, and how deep they lie;** where a room stands on a chart is worked out from those, in one place, the same however the lines are ordered.
+- **The grammar refuses `at x, y` in an authored file,** saying what to write; the data, the books and the scaffold lose theirs in the same change.
+- **A way whose name says a side** ("the north lane") may say so to the chart, and need not.
+Trade-off: a chart's shape is no longer the author's to draw.
+Source: asks/2026-12-25-coordinates.md. Adds to: DR-133, DR-315. Capability: none (buglist: authoring). Rows: OR-9202.
 
 ## Done
 
