@@ -125,8 +125,17 @@ export class EconomyLoop {
   }
   static every(xs: number[]): string { return xs.filter((_, i) => i % 10 === 0).join(' '); }
   static name(k: string): string { return k.replace(/^.*__/, ''); }
+  // One life's five expeditions played twice, taking on the Company's old hand once the purse holds her price, and
+  // never (test/worth-saving-for, a process to a life).
+  static async hire(seed: string): Promise<{ hired: Return[]; alone: Return[] }> {
+    const hired = (await this.trips(seed, 5)).returns;
+    QuantityStaging.enlists = false;
+    const alone = (await this.trips(seed, 5).finally(() => { QuantityStaging.enlists = true; })).returns;
+    return { hired, alone };
+  }
   static async main(argv: string[]): Promise<number> {
     if (argv.includes('--lean')) { QuantityStaging.provision = 0; }
+    if (argv[0] === '--hire') { console.log(`hire: ${JSON.stringify(await this.hire(argv[1]!))}`); return 0; }
     const { returns, wares } = await this.trips();
     console.log(`wares (${wares.length} kinds): ${wares.map(([k, p]) => `${this.name(k)} ${p}`).join(', ')}`);
     for (const r of returns) {

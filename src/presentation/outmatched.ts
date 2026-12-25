@@ -77,15 +77,17 @@ export class Outmatched {
       ? this.helper(campaign) : o && this.beside(campaign, here);
     return help ? { help } : {};
   }
-  // Or whoever stands here and would go along, where one alone is about to go into a site not yet been in: asked
-  // before, and not after. Four led lives of sixteen had gone down past the one waiting at the stair, met wolves at
-  // the adit's mouth, come straight back up and asked (OR-11319).
+  // Or whoever stands here and would go along, where one alone stands at the way into a site not yet been in, which
+  // the aim goes into: asked before, and not after. Four led lives of sixteen had gone down past the one waiting at the
+  // stair, met wolves at the adit's mouth, come straight back up and asked (OR-11319). At the way in alone: said in a
+  // taproom, of a town across the country, it held the setting out up.
   static beside(campaign: CampaignView, here: string): Help | undefined {
     if (!this.alone(campaign)) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
-    if (!site || site === SiteOutsides.siteOf(byId, here) || AimLeading.goneInto(campaign, site)) { return undefined; }
+    if (!site || AimLeading.goneInto(campaign, site) || !SiteOutsides.joins(campaign.world, byId)
+      .some(([room, out]) => out === here && SiteOutsides.siteOf(byId, room) === site)) { return undefined; }
     const help = this.helper(campaign);
     return help?.at === here ? { ...help, before: true } : undefined;
   }

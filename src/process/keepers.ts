@@ -1,7 +1,8 @@
-import { DeclaredReads, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
+import { DeclaredReads, type Observation, type Operator, ModuleLine, ModuleWriter } from 'kyr-lang';
 import { Nearby } from '../campaign/nearby';
 import type { CampaignView } from '../campaign-view';
 import { ProcessMemo } from './process-memo';
+import { ProcessNeeds } from './process-needs';
 import type { ProcessSource } from './process-view';
 
 // Who keeps a place against the company, and what answers them (OR-10487): the bands standing able there, those that
@@ -30,6 +31,12 @@ export class Keepers {
     const w = campaign.world;
     return !w.relates('temperament') ? [] : this.bands(campaign, place)
       .filter(g => w.test(ModuleWriter.call('temperament', g, 'temper_savage')));
+  }
+  // Whether what a line tells is there for as long as some band is, which lets nobody be (the husks in a web, spoor at
+  // the mouth of a way): it warns of them, whatever sense its author declared, by its condition and never by its words.
+  static warns({ world: w }: Pick<CampaignView, 'world'>, { when }: Pick<Observation, 'when'>): boolean {
+    return ProcessNeeds.atoms(when).some(p => p.name === 'able' && w.test(p)
+      && !(w.relates('peaceable') && w.test({ ...p, name: 'peaceable' })));
   }
   // Whether an act of the author's names one, in what it asks or does (as Engaged knows an act that answers a threat),
   // and the company knows what that act asks it to know: the keeper of the vault's rite of the door, read in the book
