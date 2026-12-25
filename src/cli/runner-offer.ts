@@ -111,10 +111,12 @@ export class RunnerOffer {
   }
   // A row led with: as what it is led for, as an opener with its rows, or as the act it does.
   // One opening the map at where it goes (Row.chart) is the offer's journey there, by the map's id.
+  // A talk called by a need is, done here at one press, the act: "Talk to Samwise about a bed" had paid for the pallet
+  // (OR-9890: a talk opened pays nothing).
   private static row(r: Row, at: At,
     entry: Glanced | undefined = at.entries.get(r.id) ?? at.entries.get(`travel:${r.chart}`)): Offered[] {
     if (r.for && !this.thing(r) && at.names.has(r.for)) {
-      return [this.made(r.id, r.called ?? at.names.get(r.for)!, entry, { does: r.for })];
+      return [this.made(r.id, (r.needed ? undefined : r.called) ?? at.names.get(r.for)!, entry, { does: r.for })];
     }
     if (!r.opens) { return [this.one(r, at, entry, entry)].flatMap(o => o ?? []); }
     const opens = this.leaves(r).flatMap(k => this.one(k, at, undefined, entry) ?? []);

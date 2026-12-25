@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { MenuTree } from '../../src/frame/menu-tree';
 import { RowDepth } from '../../src/frame/row-depth';
 import { TradeUse } from '../../src/frame/trade-use';
+import { Runner } from '../../src/cli/runner';
 import { Obligations, type Weighed } from '../../src/presentation/obligations';
 import type { Candidate } from '../../src/presentation/promotion';
 import type { Why } from '../../src/presentation/glance-types';
@@ -60,7 +61,7 @@ describe('a need, answered on the page', () => {
     expect(rows(t)[0]).toBe('Talk to Levan about food');
     expect(had(t, /merchant/).label).toBe('Buy a ration');
     // Among many wares it is the act still, never the counter's own row for it ("A ration").
-    expect(TradeUse.bought({ id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
+    expect(TradeUse.bought({ list: 'Buy' }, { id: 'r', label: 'A ration', tone: 'thing' }).label).toBe('Buy a ration');
     await t.perform(had(t, /merchant/).command!);
     expect(JSON.stringify(t.leaf)).toContain('You are no longer hungry.');
     expect(rows(t).filter(r => needs.test(r))).toEqual([]);
@@ -90,6 +91,15 @@ describe('a need, answered on the page', () => {
     const said = MenuTree.question(frame(t), { kind: 'talk', page: 0, with: t.screen.people.find(p => /priest/.test(p.id))!.id,
       trading: false }).talk!.rows.map(r => r.label);
     expect(said).toEqual(['Tell', 'Say you would rather not say', 'Work for Samwise for your keep', 'Take your leave']);
+  });
+  it('is a talk on the page, which pays nothing, and the act itself in the runner, called so', async () => {
+    const t = await start(weary);
+    await t.play('^To the shrine');
+    expect(rows(t)[0]).toBe('Talk to Samwise about a bed');
+    // The runner's row, done at one press, had the talk's words and paid for the pallet (OR-9890).
+    const row = new Runner(t.session).said().offer.primary.find(o => o.id === 't__n_priest#talk')!;
+    expect(row.label).toMatch(/^Take a pallet/);
+    expect(row.does).toMatch(/^take_lodging\(/);
   });
   it('is a camp in the open, and for a hungry company the way back to the town', async () => {
     const worn = await start(weary);

@@ -49,7 +49,7 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
   }, 30000);
   it('leads to a bed first under half, says why, and keeps its contract', async () => {
     const t = Hurt.to(await Hurt.delving(), most => Math.floor(most / 2) - 1);
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain(AimHurt.said);
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     await t.play('To the inn');
@@ -68,7 +68,7 @@ describe('the gold at low health, the way on into somewhere not yet been', () =>
   // of the bones (OR-11106). A friend only wounded is no stop: one blow from falling, they are.
   it('leads to a bed first for a friend one blow from falling, and names them; not for one with a wound', async () => {
     const t = Hurt.to(await Hurt.delving('Hob'), () => 1, 1);
-    expect(t.gold.map(a => a.label)).toEqual(['To the inn']);
+    expect(t.gold.map(a => a.label)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain('Hob is hurt: rest before you go on into what you have not seen.');
     expect(GoldBreach.of(t.campaign, t.glance, t.screen)).toBeUndefined();
     const wounded = Hurt.to(await Hurt.delving('Hob'), most => Math.ceil(most / 2), 1);
@@ -180,6 +180,6 @@ describe('a company badly hurt, with no aim followed', () => {
   }, 30000);
   it('is led at the bed to whoever gives it, before the shops not yet seen', async () => {
     const t = Hurt.to(await walked('go(t__inn_door,t__inn)'), low);
-    expect(led(t)[0]).toBe('Talk to Branwen');
+    expect(led(t)[0]).toBe('Talk to Branwen about a bed');
   }, 30000);
 });
