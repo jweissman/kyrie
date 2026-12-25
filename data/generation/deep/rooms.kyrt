@@ -202,7 +202,7 @@
   Thing {id} {!label} at {room} {
     State primed {!seen}.
     State made_safe "{called} lies in two halves with its fuse beside it.".
-    State gone_off "The floor is black where {the} went off, and there is stone all over it.".
+    State gone_off "The floor is black where {the} went off.".
   }
   Action {id}_draw(actor: group) "Draw the fuse of {the}" {
     Description "A slip sets it off in your hands.".
