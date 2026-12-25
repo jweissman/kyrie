@@ -60,6 +60,22 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
       (OR-9689)
     When: M22-beta, World
 
+  @OR-11303 @P3 @requirement
+  Scenario: Three shapes from A Hill Left Off written as bricks: the go-between, the name given back, the reading
+    Wanted: Three situations of A Hill Left Off (data/adventures/leftoff) are whole without its hill, and are named here
+      to be written as bricks. The go-between (a situation of belonging; stile.scene): two people who cannot see or
+      hear one another, and a company who can, and carries what each says; its sockets the two, the place between them,
+      and why neither hears (a quarrel, a curse, a law, a wall). The name given back (a complication of belonging;
+      folk.scene, the cup and the spoon): a thing kept by somebody who does not know why, its owner near by, and the
+      two brought together by what is written on it; its sockets the keeper, the owner and the thing. The reading (a
+      frame of legitimacy; bounds.scene): a record read aloud at a set hour, sealed after it, and an ending by who
+      answers; its sockets the reader, the place, the hour, and complications that each win or lose a voice. Acceptance:
+      each a `.scene` of the library, met in a generated country by a led life, the adventure's words fewer by what was
+      distilled | A Hill Left Off, integrated 25 December
+    Status: open (25 Dec)
+    How: DR-396; bricks as OR-11104's, the reading's voices drawn as its complications (own-kin's socket)
+    When: M22-beta, World
+
   @OR-11110
   Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
     Spec: test/small/bricks.test.ts

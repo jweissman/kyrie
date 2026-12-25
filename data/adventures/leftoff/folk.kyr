@@ -25,6 +25,11 @@ Module leftoff "A Hill Left Off" {
   Kind lo_scarf "Dunmore's scarf" is gear worth 0 weighing 1 described "Grey wool, in a stitch like a row of small doors. The ends have been darned many times by someone who loved darning.".
   Kind lo_cord "the Bannow cord" is gear worth 0 weighing 1 described "A cord of undyed wool as long as a field, knotted at uneven spaces. Each knot has a different shape. Somebody has walked every one.".
 
+  // What the company might go after; none is one of the ways the reading may go, which stand as they are (OR-11112).
+  Objective up_the_hill when knows(party, bannow_way) and not been(party, crugwen) and not boundsDone(party) toward crugwen by stile "Say the hill's name at the stile, and go up to Crugwen.".
+  Objective whose_cup when knows(party, teg_sister) and knows(party, cup_marked) and not nestMended(party) and not boundsDone(party) toward nest by taproom "Tell Nest Hobday whose the second cup is.".
+  Objective at_the_stone when knows(party, bounds_known) and not boundsDone(party) toward doon_stone "Be at the Doon stone at the third dusk, when the Sheet is read.".
+
   Milestone m_nest "gave Nest Hobday her sister's name" worth 100 when nestMended(party).
   Milestone m_cai "gave Cai Selby back the girl he carved" worth 100 when caiMended(party).
   Milestone m_bell "answered Bannow's bell" worth 100 when bellAnswered(party).
@@ -34,4 +39,11 @@ Module leftoff "A Hill Left Off" {
 
   Query duskNow() means hour(clock) >= 19 and hour(clock) < 22.
   Query boundsOn() means day(clock) >= 3 and hour(clock) >= 20.
+  // Once the Sheet is sealed: whether the Ash has the hill's count, whether the valley answers the bell, and whether the
+  // hill is off for good, whoever had been given a name back.
+  Query clerkCounts() means dunmoreLed(party) or (dunmoreSees(party) and not dunmoreLies(party)).
+  Query valleyAnswers() means boundsDone(party) and (inked(party) or clerkCounts() or (elunedReads(party) and mended(party) >= 2)).
+  Query hillLost() means boundsDone(party) and not elunedReads(party) and not inked(party) and not clerkCounts().
+  Query nestKnows() means (nestMended(party) and not hillLost()) or valleyAnswers().
+  Query caiKnows() means (caiMended(party) and not hillLost()) or valleyAnswers().
 }

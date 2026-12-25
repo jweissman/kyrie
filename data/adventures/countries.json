@@ -709,9 +709,9 @@
    "herald": {
     "scenario": "factors.scenario.json",
     "exports": [
-    "cavel",
-    "bell_borrowing",
-    "bell_road"
+     "cavel",
+     "bell_borrowing",
+     "bell_road"
     ]
    },
    "covers": [
@@ -2118,6 +2118,55 @@
     "ask": "priest",
     "about": "the bell-mark rubbing",
     "says": "'Bell Landing, on the alder way east,' says {who}. 'Mara Venn has gone there to name every piece of a bell her priory lent.'"
+   }
+  },
+  {
+   "id": "leftoff",
+   "province": true,
+   "late": true,
+   "bundle": "leftoff/placed.json",
+   "entry": "road",
+   "marker": "dunmore",
+   "side": "west",
+   "beside": [
+    "hills",
+    "mountain",
+    "forest",
+    "marsh",
+    "frost",
+    "desert"
+   ],
+   "covers": [
+    "heath",
+    "fell",
+    "meadow"
+   ],
+   "name": "the Doon commote",
+   "topic": "Aberdoon, where two cups are set at every table and one is never drunk from",
+   "terrain": "hills",
+   "rumour": "'West on the Doon there is Aberdoon,' says {keeper}. 'They set two cups for everybody there, and never drink from the second. Nest Hobday keeps the inn, and she could not tell me why. The road past it bends wide round a hill that is on no map.' {keeper} shrugs. 'Word from Dun Rì is that the succession is open, and the Ash is counting who can march.'",
+   "heard": "West on the Doon lies Aberdoon, where two cups are set at every table and a bell is heard at dusk from a hill that is on no map. The Rì's succession is open, and a clerk of the Ash has gone up there to count.",
+   "skyline": "a grey grass hill with chimney smoke over it, and a road that bends wide to keep off it",
+   "far": "a road bends wide round a hill that nobody can remember",
+   "after": {
+    "talk": "The carters down from the Doon say Aberdoon has beaten its bounds, and that the whole town answers a bell at dusk now. They stop their carts to hear it.",
+    "told": "{keeper} hears you out about the hill, the two sisters and the clerk in his mother's scarf. 'Three years,' {keeper} says. 'And she came down every morning in case.' {keeper} takes a second cup off the shelf, looks at it, and sets it by the first.",
+    "by": {
+     "counted": {
+      "talk": "The carters down from the Doon say there is a hill there with forty-one chimneys that no one had marked before, and an Ash tally-board on its green.",
+      "told": "{keeper} hears you out about the hill, and the clerk who went up it with his board. 'Two hundred and twelve,' {keeper} says. 'So it is on every list now.' {keeper} wipes the same place on the bar twice. 'Well. They can be written to, at least.'"
+     },
+     "lost": {
+      "talk": "The carters down from the Doon say Aberdoon has beaten its bounds, and nothing came of it. The road still bends.",
+      "told": "{keeper} hears you out about the hill, and asks you the name of it again. You say it. {keeper} nods, and a little later asks you again."
+     }
+    }
+   },
+   "lead": {
+    "seen": "A carter on {heart} is giving away pearwood spoons. Each has a wren on the handle, and HETTIE cut in the knot under it.",
+    "ask": "merchant",
+    "about": "the pearwood spoons",
+    "says": "'Aberdoon spoons,' says {who}. 'A young joiner there carves one a month, and swears he knows no Hettie. They set two cups for everybody, too, and never drink from the second.'"
    }
   }
  ]
