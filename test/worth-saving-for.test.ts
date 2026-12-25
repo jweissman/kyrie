@@ -10,13 +10,13 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // next, which then spends more than a third of what it brought home. And over the lives together she is worth it: with
 // her the trips after bring home more, and the company falls on no more of them.
 // Together, not each: what two or three trips bring home is one life's dice. The lives read are the first three of the
-// seeds in order whose purse holds her price within four returns, and whose trips are the same until then with her and
-// without: s1, s5 and s9. (Read on 25 December, the content flow's things and loadouts in the hoards: s4's purse comes
-// to 297. Of twenty-one lives five hold to that, with her against alone: s1 29 coin against 10, s9 198 against 273, s14
-// 172 against 105, s15 123 against 214, and s5, whose third trip brings 326. Over the eight that buy her at all it is
-// 1,591 against 1,016.) About five minutes: CI's suite and the night's.
+// seeds in order whose purse holds her price within four returns: s1, s2 and s3 (s0's never does). The life without her
+// takes on the traveller at the house as the other does, where it is turned back (QuantityHands): with the levels held
+// (OR-11176) more are turned back, and a life kept from him too was another life before her price was reached. (Read on
+// 25 December, coin the trips after bring home with her against without: s1 415 against 103, s2 49 against 35, s3 0
+// against 176.) About five minutes: CI's suite and the night's.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
-const price = 300, seeds = ['s1', 's5', 's9'];
+const price = 300, seeds = ['s1', 's2', 's3'];
 type Trips = Awaited<ReturnType<typeof EconomyLoop.trips>>;
 const played = new Map<string, Promise<[Trips, Trips]>>();
 const play = async (seed: string): Promise<[Trips, Trips]> => {
@@ -44,7 +44,7 @@ const savedFor = (seed: string, a: Trips['returns'], b: Trips['returns']): numbe
   expect([seed, a.slice(0, k).map(r => r.coin)]).toEqual([seed, b.slice(0, k).map(r => r.coin)]);
   // Bought at the next: her hire paid. Not read against the trip she is bought on: a third of a rich trip says nothing
   // of whether she was worth saving for.
-  expect([seed, a[k + 1]!.spent.hand, b[k + 1]!.spent.hand ?? 0]).toEqual([seed, price, 0]);
+  expect([seed, a[k + 1]!.spent.hand! >= price, (b[k + 1]!.spent.hand ?? 0) < price]).toEqual([seed, true, true]);
   return k + 1;
 };
 describe('something in the first town worth saving for', () => {

@@ -17,9 +17,10 @@ export class QuantityHands {
     if (avoided > 0 && ['nothing on', 'beyond'].includes(turned)) { this.refused.add(s); } else { this.refused.delete(s); }
   }
   // At the house, whoever is there for hire asked whether they would come, and taken on at their price: one a time.
-  // None where the company is kept to itself (QuantityStaging.enlists).
+  // With the Company's old hand or without her (QuantityStaging.enlists): a life read against the same without her is
+  // to differ by her alone.
   static async take(s: PlaySession, d: Stager): Promise<void> {
-    if (!QuantityStaging.enlists || !this.refused.has(s) || !this.waiting(s).length) { return; }
+    if (!this.refused.has(s) || !this.waiting(s).length) { return; }
     await d.walk(s, this.house);
     for (const hand of this.waiting(s)) {
       for (const row of [`${hand}_brings`, `recruit(${hand})`]) {
