@@ -9,7 +9,8 @@ import { ZxScreen, type ZxParts } from '../../web/reader/spectrum/zx-screen';
 // frame by frame): the act's words stand in the lines' place, one line, never after them (set after them the box of
 // words had grown a line and the rows moved under the hand); and the status line's place name, longer than its line,
 // ends in an ellipsis rather than mid-word (OR-7268, the blind cold play of 2 December: "The stair under the
-// fallen s"); and the console line's clock never runs into the way out beside it (OR-8694).
+// fallen s"); and the console line's clock never runs into the way out beside it, and a row's long label wraps
+// within the row (OR-8694).
 class Busy {
   static readonly css = readFileSync(join(import.meta.dir, '../../web/reader/spectrum.css'), 'utf8')
     .replace(/\/\*[\s\S]*?\*\//g, '');
@@ -38,5 +39,18 @@ describe('the Spectrum while a press is answered', () => {
   it('keeps the console line and the way out apart at every width', () => {
     expect(Busy.css).toMatch(/\.zx-console-line \{[^}]*text-overflow: ellipsis/);
     expect(Busy.css).toMatch(/\.zx-game \{[^}]*margin-left: 2ch/);
+  });
+  // OR-8694: a label too long for its row wraps within the row. Its words are one cell of the row's grid, a cell that
+  // may shrink below its words and breaks them anywhere, so the row grows downward and nothing of it is set after the
+  // list; the row is drawn once, its label whole in it.
+  it('wraps a label too long for its row within the row, drawn once and whole', () => {
+    const label = 'Resolve to find out why the survey outpost on Tethys IV went silent';
+    const html = Busy.html({ rows: [{ id: 'aim', label, go: () => undefined }] });
+    expect(html.match(/class="zx-row[ "]/g)).toHaveLength(1);
+    expect(html.split(label)).toHaveLength(2);
+    expect(html).toMatch(new RegExp(`data-row="aim"[^>]*>.*<span class="zx-words">${label}</span>`));
+    expect(Busy.css).toMatch(/\.zx-row \{[^}]*grid-template-columns: 1ch minmax\(0, 1fr\) auto/);
+    expect(Busy.css).toMatch(/\.zx-words \{[^}]*min-width: 0[^}]*overflow-wrap: anywhere/);
+    expect(Busy.css).not.toMatch(/\.zx-words \{[^}]*(nowrap|overflow: hidden)/);
   });
 });
