@@ -4,7 +4,6 @@ title: Fireflies
 order: complication
 stakes: discovery
 rules: core
-unclocked: they are lit every night
 bound:
   home: the place, a place
 flags: stood, answered, away

@@ -15,7 +15,8 @@ describe('a town\'s green', () => {
     expect(late.rows).toEqual([]);
   });
   it('has a barber who has never been beaten by a head', async () => {
-    const said: Record<string, [RegExp, RegExp]> = { human: [/his sister's goose/, /pleased with the back of your head/],
+    const said: Record<string, [RegExp, RegExp]> = {
+      human: [/his sister's goose/, /pleased with the back of your head/],
       catfolk: [/heap of fur/, /nest is the colour of your fur/], birdfolk: [/may keep it/, /long feather in his hat/],
       lizardfolk: [/who hasn't bled/, /drawn you on the label/] };
     for (const ancestry of Object.keys(said)) {

@@ -4,6 +4,7 @@ title: Shadows on the wall
 order: complication
 stakes: belonging
 rules: core
+unclocked: a light and a wall are there on any night
 bound:
   home: the place, a place
   friend: somebody who goes with you

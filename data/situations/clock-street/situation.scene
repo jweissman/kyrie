@@ -4,6 +4,7 @@ title: The clock with a street on it
 order: complication
 stakes: preservation
 rules: core
+unclocked: the last door is carved in one night, whoever is to live in it
 bound:
   home: the shop, a place
   keeper: whoever keeps it

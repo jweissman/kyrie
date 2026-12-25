@@ -4,6 +4,7 @@ title: The guest book
 order: complication
 stakes: belonging
 rules: core
+unclocked: an answer is written overnight, by whoever sleeps there next
 bound:
   home: the room, a place
 flags: opened, road, owl, night, answered

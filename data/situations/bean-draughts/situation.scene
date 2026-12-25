@@ -4,6 +4,7 @@ title: One move a day
 order: complication
 stakes: belonging
 rules: core
+unclocked: the old man plays one move a day, and is in no hurry
 bound:
   home: the room, a place
 flags: took, gapped, night, morning, won, stuck, away

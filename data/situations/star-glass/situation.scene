@@ -4,6 +4,7 @@ title: The old woman's spyglass
 order: complication
 stakes: discovery
 rules: core
+unclocked: the star is on the map by the morning after it is named
 bound:
   home: the green, a place
 flags: looked, mother, pan, morning
