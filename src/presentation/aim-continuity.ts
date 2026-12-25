@@ -504,8 +504,7 @@ export class AimContinuity {
   // been exploration alone, PL-23, the debt's gold walked into an empty spy-crack: the frontier still says that nothing
   // within is known to hold it).
   private static inward(campaign: CampaignView, screen: Screen,
-    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[]; world: AimStand }):
-    { acts: Promoted[]; continuance: Continuance } {
+    at: { acts: Promoted[]; eligible: Candidate[]; lead: AimLead; cands: Candidate[]; world: AimStand }): Said {
     const said = at.world.deeper, unlit = CompanyLight.of(campaign, screen).dark;
     const to = new Map(screen.exits.map(e => [e.id, e])), next = at.lead.next[0];
     const into = at.eligible.filter(c => !!c.exit && c.kind === 'way' && !to.get(c.exit)?.visited
@@ -518,7 +517,8 @@ export class AimContinuity {
     if (!way && unlit && !!next && unlit.has(next)) { return this.unseeing(campaign, at); }
     if (!way) {
       const risky = AimAside.risked(at.cands, this.grave, c => to.get(c.exit ?? '')?.destination.id === next);
-      return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said } };
+      return { acts: at.acts, continuance: { kind: 'frontier', said: risky ?? said },
+        ...risky ? { stop: { said: risky, held: true } } : {} };
     }
     return this.gilded(at.acts.map(a => AimBesides.plain(a)), way, said);
   }
@@ -538,8 +538,11 @@ export class AimContinuity {
     // saw past a danger).
     // The lead's own step back through a room been to, where it reads the rest of the site (AimLeading.rest).
     const led = next && recall.been(next) ? next : undefined;
+    // Never toward one that reading passes by (Guarded.dreaded): the forecourt had led on to the long passage for the
+    // cross-chamber past it, and the passage back for the robbers' camp (s7's commoner, round four times).
     const first = led ?? KnownWays.first(campaign, screen.place.id, id => !recall.been(id) && !grave.has(id)
-      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id), { able: true });
+      && SiteOutsides.siteOf(byId, id) === site && !Guarded.beyond(campaign, id) && !Guarded.dreaded(campaign, id),
+    { able: true });
     // Unless it is the only way there is (the robbers' camp, a dead end): back out of it is no round. Nor is the
     // lead's own step, the rest of the site the same from wherever in it the company stands.
     const only = screen.exits.filter(e => !e.blocked).length === 1;
