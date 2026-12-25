@@ -273,7 +273,7 @@ export class CharacterSheets {
   // Bushweald play met under nothing but the calling's "Prayers that heal and protect".
   private static specialty(c: Creature): Pick<CharacterSheet, 'specialty'> {
     const t = (c.traits ?? []).map(id => Traits.table()[Identities.given.resolve('traits', id)]).find(x => x?.spellAccess);
-    const access = t?.spellAccess, of = access?.domain ?? access?.school;
+    const access = t?.spellAccess, of = access?.domain ?? access?.school ?? access?.focus?.toLowerCase();
     return t && access && of && of !== 'all' ? { specialty: { name: t.name, about: t.description ?? '', of,
       prayers: access.tradition === 'divine' } } : {};
   }

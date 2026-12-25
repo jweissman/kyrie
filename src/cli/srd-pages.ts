@@ -12,7 +12,8 @@ export interface Monster {
   resistance: Record<string, number>; immunity: string[]; sr?: number; regeneration?: number; fastHealing?: number;
 }
 export interface Spell {
-  name: string; school: string; descriptors: string[]; levels: Record<string, number>; range: string;
+  name: string; school: string; subschool?: string;
+  descriptors: string[]; levels: Record<string, number>; range: string;
   targets: string; duration: string; save: string; sr: string;
   // The spell its page says it functions like, while the pages are read (see SrdPages.inherit).
   like?: string;
@@ -117,7 +118,9 @@ export class SrdPages {
       if (!level) { return []; }
       const head = ps[0]!, school = head.match(/^([A-Za-z]+)/)?.[1]?.toLowerCase() ?? '';
       const body = ps.filter(p => !/^[A-Z][a-zA-Z ]+:/.test(p)).join(' ');
-      const spell: Spell = { name, school, descriptors: [...head.matchAll(/\[([^\]]+)\]/g)].flatMap(m => m[1]!
+      const subschool = head.match(/^\w+\s+\(([a-z]+)\)/i)?.[1]?.toLowerCase();
+      const spell: Spell = { name, school, ...subschool ? { subschool } : {},
+        descriptors: [...head.matchAll(/\[([^\]]+)\]/g)].flatMap(m => m[1]!
         .split(/,\s*/).map(x => x.toLowerCase())), levels: Object.fromEntries([...level.matchAll(/([A-Za-z/]+) (\d)/g)]
         .map(m => [m[1]!, Number(m[2])])), range: SrdPages.said(ps, 'Range'),
         targets: SrdPages.said(ps, 'Target') || SrdPages.said(ps, 'Targets') || SrdPages.said(ps, 'Area') || SrdPages.said(ps, 'Effect') || SrdPages.said(ps, 'Target or Targets'),

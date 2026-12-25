@@ -27,7 +27,8 @@ type EffectBody =
   // Energy drain (the old games' wight and wraith): levels taken from the one touched, held down until a restoration
   // lifts them (see LevelDrain).
   | { kind: 'enervate'; amount: Amount; target: Target }
-  | { kind: 'defend' | 'flee'; target: 'self' }
+  | { kind: 'defend'; target: 'self' }
+  | { kind: 'flee'; target: 'self'; certain?: true }
   // duration: turns, or an expression its caster's values settle as it is laid (see Lasting).
   // amount: what it is laid with, thrown by its caster's values (see ConditionAmount).
   | { kind: 'apply'; status: string; duration: number | Amount; clock?: 'owner-turn' | 'world-time' | 'until-removed';

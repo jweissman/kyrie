@@ -141,13 +141,15 @@ export class Creation {
     const named = (t?.name ?? id).replace(/ Specialist$/, ''), domain = access?.domain && Creation.upper(access.domain);
     const of = Canon.classes[Canon.resolve('classes', calling)], callingName = (of?.name ?? calling).toLowerCase();
     const picks = access ? FirstSpells.picks(id, own) : [];
-    const way = { name: domain || named, text: CardLines.sentences[id] ?? t?.description ?? '',
-      line: CardLines.line(id), of: access?.domain ?? access?.school ?? t?.discipline ?? '',
+    const way = { name: access?.focus ?? (domain || named), text: CardLines.sentences[id] ?? t?.description ?? '',
+      ...access?.subschool ? { minor: true as const, mastery: Content.ability(access.lessons![9]!)!.name } : {},
+      line: access?.focus ? named : CardLines.line(id),
+      of: access?.domain ?? access?.school ?? access?.focus?.toLowerCase() ?? t?.discipline ?? '',
       rules: [...CardLines.plain([...MechanicsText.modifiers(t?.modifiers ?? {}), ...(t?.perks ?? [])
         // What a gift gives beside its modifiers (Toughness's hit points, a wise eye's searching).
         .filter(p => p.bonuses).map(p => PerkText.of({ ...p, modifiers: {} }).replace(`${p.name}: `, '').replace(/\.$/, ''))]),
       ...this.powers(t)] };
-    const who = domain ? { title: named, who: `${callingName} of ${domain}` }
+    const who = access?.focus ? { title: named, who: named.toLowerCase() } : domain ? { title: named, who: `${callingName} of ${domain}` }
       : access || t?.discipline ? { title: Creation.upper(id), who: id }
         : { who: `${callingName}, ${CardLines.manners[id] ?? named.toLowerCase()}` };
     // A way that is a difficult choice, by its calling's word for it (the mage's necromancy, the cleric's darkness).

@@ -8,6 +8,7 @@ import { Effects, type EffectContext } from './effects';
 import { Targeting } from './rules/targeting';
 import { Positions } from './rules/positions';
 import { HitDicePool } from './rules/hit-dice-pool';
+import { Lasting } from './rules/lasting';
 import { Chain } from './rules/chain';
 import { Touch } from './rules/touch';
 import { SpellResistance } from './rules/spell-resistance';
@@ -265,10 +266,15 @@ export class AbilityUse {
     const thrown = 'amount' in effect && effect.kind !== 'summon' && effect.kind !== 'apply';
     // Never less than nothing (Expressions.harm): a cure by one of little Wisdom had thrown mid-fight (OR-10530).
     const roll = thrown ? Math.floor(expressions.harm(effect.amount, values) * harder) : 0;
-    let amount = Chain.amount(effect, roll, target, context);
-    const rolled = amount;
+    const rolled = Chain.amount(effect, roll, target, context);
+    let amount = rolled, landed = effect;
     if (options.resisted && effect.onResist) {
       if (effect.onResist === 'negate') { return false; }
+      if (effect.kind === 'apply') {
+        const duration = Math.floor(Lasting.laid(effect.duration, expressions, values) / 2);
+        if (!duration) { return false; }
+        landed = { ...effect, duration };
+      }
       amount = Math.floor(amount / 2); took = 'partial';
     }
     if (effect.save) {
@@ -286,7 +292,7 @@ export class AbilityUse {
     const effectContext = sourceBound && actor && !context.source ? { ...context,
       source: { id: `${actor.id}:${options.ability ?? 'hook'}`, kind: 'ability' as const } } : context;
     const start = context.events.length;
-    Effects.apply(effect, target, amount, effectContext);
+    Effects.apply(landed, target, amount, effectContext);
     ShakingOff.mark(effect, target, actor, { expressions, castingLevel: context.castingLevel });
     // Orsino's onHeal: the healer's own statuses answer its healing (a healer marked for judgment burns).
     if (effect.kind === 'heal' && actor) { AbilityUse.hooks(actor, 'onHeal', target, context); }

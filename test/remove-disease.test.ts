@@ -21,7 +21,7 @@ const cleric = (): Fighter => ({ ...hardy(c.character('cleric', 'cleric', 'fight
   maxSlots: [0, 0, 1], slots: [0, 0, 1], prepared: [[], [], ['cure_disease']], ready: [[], [], ['cure_disease']] });
 describe('Remove Disease, by the SRD\'s resolution', () => {
   it('is a third-level conjuration of Life on the caster or one ally', () => {
-    expect(spell.spell).toEqual({ tradition: 'divine', level: 3, domain: 'life', school: 'conjuration' });
+    expect(spell.spell).toEqual({ subschool: 'healing', tradition: 'divine', level: 3, domain: 'life', school: 'conjuration' });
     expect(spell.effects.map(e => [e.kind, e.target])).toEqual([['remove', 'ally']]);
   });
   it('ends every disease on a companion in a fight, the Diseased and the Infected, and nothing else', () => {

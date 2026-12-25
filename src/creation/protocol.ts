@@ -117,7 +117,8 @@ export interface Catalog {
   // trade one who comes with only their trade has, until they choose another.
   // mystical: an arcane caster's calling, whose life may draw a card of the Major Arcana (CardDraw).
   callings: { id: string; name: string; text: string; line: string; trade?: string; mystical?: true;
-    specializations: { id: string; name: string; title?: string; who?: string; text?: string; line?: string;
+    specializations: { id: string; name: string; title?: string; minor?: true; mastery?: string; who?: string;
+      text?: string; line?: string;
       of?: string; rules?: string[]; spells?: FirstSpell[]; picks?: string[]; difficult?: string;
       // The first-level spells chosen among: how many, those of the way one must be, and all that are open.
       first?: { count: number; school: string[]; open: FirstSpell[] }; entry?: CatalogEntry }[];

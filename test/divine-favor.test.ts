@@ -27,7 +27,7 @@ describe('Divine Favor, by the SRD\'s resolution', () => {
     const b = battle(), favor = Content.abilities.find(a => a.id === 'divine_favor')!;
     expect(b.legalCommands().filter(x => x.ability === 'divine_favor').map(x => x.target ?? 'cleric'))
       .toEqual(['cleric']);
-    expect(favor.spell).toEqual({ tradition: 'divine', level: 1, domain: 'war', school: 'evocation' });
+    expect(favor.spell).toEqual({ subschool: 'enhancement', tradition: 'divine', level: 1, domain: 'war', school: 'evocation' });
   });
   it('blesses the caster for ten rounds, and lays nothing keen', () => {
     // Laid for ten rounds, as its event says: the step may run on into the next round, which ticks it down (the

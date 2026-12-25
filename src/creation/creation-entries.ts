@@ -25,7 +25,9 @@ type Row = NonNullable<CreationEntry['groups']>[number]['rows'][number];
 export class CreationEntries {
   // A way as the reference has it (the spells one who takes it sets out knowing listed under it: CreationSpells.shown).
   static way(t: Catalog['callings'][number]['specializations'][number]): CreationEntry {
-    return { facts: t.entry?.facts ?? [], rules: t.rules?.length ? t.rules : t.entry?.rules ?? [] };
+    const facts: [string, string][] = t.title && t.first ? [['Title', t.title]] : [];
+    const details: [string, string][] = t.mastery ? [['Ninth level', t.mastery]] : t.entry?.facts ?? [];
+    return { facts: [...facts, ...details], rules: t.rules?.length ? t.rules : t.entry?.rules ?? [] };
   }
   // How many of a calling's levels its card says the later gifts of: the first five, as its page had set them out.
   static readonly soon = 5;

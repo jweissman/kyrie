@@ -27,7 +27,8 @@ describe('the families of spells', () => {
   it('read a ladder from its cantrip to its summit, a hole with its reason', () => {
     const lines = Families.ladder('sound', map.sound!);
     expect(lines[0]).toStartWith('Sound (sound): summit Wail of the Banshee; ');
-    expect(lines.some(l => l.startsWith('  4  GAP The SRD\'s Shout') && l.endsWith('(spell:shout)'))).toBe(true);
+    expect(lines.some(l => l.startsWith('  0  GAP The SRD\'s Ghost Sound') && l.endsWith('(spell:ghost-sound)'))).toBe(true);
+    expect(lines).toEqual(expect.arrayContaining(['  4  Shout', '  8  Greater Shout']));
     expect(Families.ladder('oneiromancy', map.oneiromancy!)[0]).toContain('summit not written');
   });
   // Oneiromancy written down as the lights were (OR-9691: "its ladder from cantrip to Wish"): the page's table is the
@@ -42,12 +43,12 @@ describe('the families of spells', () => {
   });
   it('see a fault put in: a spell there is not, a wrong level, a spell twice, a hole unexplained, a ladder that falls', () => {
     expect(broken(m => { m.lights!.rungs[0]!.spell = 'no_such_light'; })).toEqual(['lights: no_such_light is no playable spell of the catalog']);
-    expect(broken(m => { m.sound!.rungs[1]!.level = 0; })).toEqual(['sound: thunderclap is of level 1, not 0']);
+    expect(broken(m => { m.sound!.rungs[2]!.level = 0; })).toEqual(['sound: thunderclap is of level 1, not 0']);
     expect(broken(m => { m.dominion!.rungs[0] = { level: 0, spell: 'daze' }; })).toEqual(['dominion: daze stands in oneiromancy too']);
     expect(broken(m => { delete m.fire!.rungs[5]!.gap; })).toEqual(['fire: an empty rung at level 4 gives no reason']);
     expect(broken(m => { m.cures!.rungs.reverse(); }).some(p => p.includes('does not rise'))).toBe(true);
     expect(broken(m => { m.cures!.summit = 'cure'; })).toEqual(['cures: its last rung is not its summit']);
-    expect(broken(m => { m.sound!.rungs[5]!.srd35 = 'spell:bellow'; })).toEqual(['sound: spell:bellow is not in the SRD\'s spells']);
+    expect(broken(m => { m.sound!.rungs[0]!.srd35 = 'spell:bellow'; })).toEqual(['sound: spell:bellow is not in the SRD\'s spells']);
     expect(broken(m => { m.oneiromancy!.also!.push({ kind: 'perk', id: 'no_such_perk' }); })).toEqual(['oneiromancy: no perk no_such_perk']);
     // A spell Kyr cannot run is no rung: Mind Reading, which the foresight ladder leaves a gap for.
     expect(broken(m => { m.foresight!.rungs[4] = { level: 3, spell: 'mind_reading' }; }))

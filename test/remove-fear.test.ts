@@ -26,7 +26,7 @@ describe('Remove Fear, by the SRD\'s numbers', () => {
     const b = battle(), spell = Content.abilities.find(a => a.id === 'remove_fear')!;
     expect(b.legalCommands().filter(x => x.ability === 'remove_fear').map(x => x.target).sort())
       .toEqual(['cleric', 'warrior']);
-    expect(spell.spell).toEqual({ tradition: 'divine', level: 1, domain: 'life', school: 'abjuration' });
+    expect(spell.spell).toEqual({ subschool: 'healing', tradition: 'divine', level: 1, domain: 'life', school: 'abjuration' });
   });
   it('ends the fear on the companion and leaves them +4 against fear for a hundred rounds, the slot spent once', () => {
     const b = battle(), warrior = () => b.state.combatants.find(f => f.id === 'warrior')!;

@@ -316,7 +316,7 @@ export class Effects {
       // by what it had no turn to back away from (PT-10).
       case 'flee': {
         const odds = Flight.roll(context.tries ?? 0);
-        const dice = !context.sure && odds ? context.expressions : undefined;
+        const dice = !effect.certain && !context.sure && odds ? context.expressions : undefined;
         const away = !dice || dice.number(odds!.die) <= odds!.atMost;
         context.retreat = away;
         context.events.push({ type: 'flee', turn: context.turn, actor: Effects.sourceId(context), success: away });

@@ -92,7 +92,7 @@ export class FirstHand {
     if (e.kind !== 'apply' || !['self', 'ally', 'allies', 'party'].includes(e.target)) { return false; }
     const m = Content.statuses[e.status]?.modifiers;
     return !!m && ((m.ac ?? 0) < 0 || (m.force ?? 0) > 0 || (m.evasion ?? 0) > 0 || !!m.tempHp
-      || !!m.barrier || !!m.absorbs || !!m.reduces);
+      || !!m.concealment || !!m.barrier || !!m.absorbs || !!m.reduces);
   }
   private static *hands(open: readonly string[], count: number, required?: readonly string[],
     start = 0): Generator<string[]> {

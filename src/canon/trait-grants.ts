@@ -51,7 +51,9 @@ export class TraitGrants {
     if (specializations.length > 1) { throw new Error(`${creature.id}: choose one specialization`); }
     if (choices.length && !specializations.length) {
       const allowed = choices.filter(id => !Canon.ancestries[creature.raceId]?.forbiddenTraits?.includes(id));
-      ids.push(chooser.pick(allowed));
+      // A focused course is chosen explicitly. The eight schools keep their original seeded draw.
+      const ordinary = allowed.filter(id => !Canon.traits[id]?.spellAccess?.subschool);
+      ids.push(chooser.pick(ordinary.length ? ordinary : allowed));
     }
     return ids;
   }

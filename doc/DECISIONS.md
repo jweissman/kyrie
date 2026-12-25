@@ -2380,6 +2380,13 @@ borrowed from other lists separately. Use the same rule for the lesser and great
 time, targets or the strength of spell it can meet.
 Source: asks/2026-12-25-spell-studies.md. Adds to: DR-438, DR-439. Capability: I-play/spellcasting.feature.
 
+### DR-441 · Minor schools · 2026-12-25 · active
+
+Offer minor schools from the mage's page of arts at first level. Choosing a focus gives the mage a title.
+Keep a subschool on each spell, using the SRD heading where given. A subject can run across the major schools.
+Build each course out from a signature spell, with a playable lesson from cantrip to ninth level.
+Source: asks/2026-12-25-minor-schools.md. Adds to: DR-440. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

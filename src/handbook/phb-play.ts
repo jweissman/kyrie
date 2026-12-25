@@ -97,6 +97,7 @@ export class PlayChapters {
     ];
     return { id: `ability:${id}`, title: a.name, status, facts,
       kind: `${level ? `level ${level}` : 'cantrip'} ${a.spell!.tradition} spell${a.spell!.school ? `, ${a.spell!.school}` : ''}`
+        + `${a.spell!.subschool ? `, ${a.spell!.subschool}` : ''}`
         + `${a.spell!.domain ? `, ${a.spell!.domain} domain` : ''}`,
       ...mechanics ? { rules: [mechanics] } : {}, ...a.description ? { seen: [a.description] } : {},
       notes: [...HandbookStatus.notes(a), ...status === 'unreachable' ? [`No calling has a slot of level ${level} yet.`] : []] };

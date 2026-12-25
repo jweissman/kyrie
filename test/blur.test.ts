@@ -23,7 +23,7 @@ const battle = (seed: string) => {
 };
 describe('Blur, by the SRD\'s numbers', () => {
   it('is a second-level illusion on the caster or a companion, a minute a casting level', () => {
-    expect(blur.spell).toEqual({ tradition: 'arcane', level: 2, school: 'illusion' });
+    expect(blur.spell).toEqual({ subschool: 'glamer', tradition: 'arcane', level: 2, school: 'illusion' });
     expect(blur.effects).toEqual([{ kind: 'apply', status: 'concealed', target: 'ally',
       duration: { kind: 'deem', expression: '10 * #castingLevel' } }]);
     const b = battle('a');
@@ -53,7 +53,7 @@ describe('SRD concealment spells', () => {
     }
     const one = (id: string) => b.state.combatants.find(f => f.id === id)!;
     const displacement = Content.abilities.find(ability => ability.id === 'displacement')!;
-    expect(displacement.spell).toEqual({ tradition: 'arcane', level: 3, school: 'illusion' });
+    expect(displacement.spell).toEqual({ subschool: 'glamer', tradition: 'arcane', level: 3, school: 'illusion' });
     expect(b.legalCommands().filter(command => command.ability === 'displacement').map(command => command.target).sort())
       .toEqual(['mage', 'w']);
     const foe = Effects.combatant(one('g1'));

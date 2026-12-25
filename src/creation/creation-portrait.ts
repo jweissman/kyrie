@@ -56,7 +56,7 @@ export class CreationPortrait {
   static readonly phases: { id: string; label: string; steps: CreationStepId[] }[] = [
     { id: 'who', label: 'Who', steps: ['presenting', 'you', 'sign'] },
     { id: 'standing', label: 'Standing', steps: ['standing'] },
-    { id: 'calling', label: 'Calling', steps: ['calling', 'specialty'] },
+    { id: 'calling', label: 'Calling', steps: ['calling', 'specialty', 'minor'] },
     { id: 'before', label: 'Before', steps: ['before', 'trade'] },
     { id: 'name', label: 'Name', steps: ['name'] }, { id: 'perk', label: 'Perk', steps: ['perk'] }];
   private static named(id: string): string {

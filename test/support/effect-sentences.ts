@@ -57,7 +57,7 @@ export class EffectSentences {
       case 'damage': return { sentence: `Deal ${a(e.amount)} ${e.damageType} damage to ${e.target}` };
       case 'heal': return { sentence: `Heal ${a(e.amount)} health to ${e.target}` };
       case 'defend': return { sentence: 'Defend' };
-      case 'flee': return { sentence: 'Flee' };
+      case 'flee': return e.certain ? { lacks: 'flee.certain' } : { sentence: 'Flee' };
       case 'apply': return this.apply(e);
       case 'remove': return e.pattern === undefined ? { sentence: `Remove ${e.status} from ${e.target}` }
         : e.status !== '' || !/^[^"\\|()[\]*+?.^$]+(\|[^"\\|()[\]*+?.^$]+)*$/.test(e.pattern) ? { lacks: 'remove.pattern' }

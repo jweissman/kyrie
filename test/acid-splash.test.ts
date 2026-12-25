@@ -31,11 +31,16 @@ describe('Acid Splash', () => {
     const shown = Creation.catalog().callings.find(c => c.id === 'mage')!.specializations.find(s => s.id === 'conjurer')!;
     expect(shown.spells!.find(s => s.id === 'acid_splash')).toMatchObject({ name: 'Acid Splash', level: 0 });
     expect(SpellSelection.plan(conjurer).cantrips).toContain('acid_splash');
-    const prepared = SpellSelection.prepare(conjurer, 1, SpellSelection.ranked('srd-world-sample'));
+    const rank = SpellSelection.ranked('srd-world-sample');
+    const prepared = SpellSelection.prepare(conjurer, 1, options => {
+      expect(options.every(id => Canon.abilities[id]?.spell?.level === 1)).toBe(true);
+      return rank(options);
+    });
     expect(prepared).toContain('acid_splash');
-    expect(prepared.filter(id => Canon.abilities[id]?.spell?.level !== 0)).toEqual(['summon_vermin']);
+    expect(prepared.filter(id => Canon.abilities[id]?.spell?.level !== 0))
+      .toEqual(['summon_monster', 'armor', 'short_step']);
     expect(Content.abilities.find(a => a.id === 'acid_splash')!.spell)
-      .toEqual({ tradition: 'arcane', level: 0, school: 'conjuration' });
+      .toEqual({ subschool: 'creation', tradition: 'arcane', level: 0, school: 'conjuration' });
   });
   it('reaches the hostile mage placed in the generated first-town undercroft', async () => {
     const t = await Tiny.start(Laboratory.text(), { seed: 'a' });

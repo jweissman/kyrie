@@ -31,7 +31,7 @@ const images = (b: Battle) => b.state.combatants.find(f => f.id === 'mage')!.sta
   .find(s => s.id === 'mirror_images')?.images ?? 0;
 describe('Mirror Image, by the SRD\'s numbers', () => {
   it('is a second-level illusion on the caster: 1d4 images and one each three casting levels, to eight', () => {
-    expect(spell.spell).toEqual({ tradition: 'arcane', level: 2, school: 'illusion' });
+    expect(spell.spell).toEqual({ subschool: 'figment', tradition: 'arcane', level: 2, school: 'illusion' });
     expect(spell.effects).toEqual([{ kind: 'apply', status: 'mirror_images',
       duration: { kind: 'deem', expression: '10 * #castingLevel' }, target: 'self' }]);
     const dice = Content.statuses.mirror_images!.modifiers.images!, e = new Expressions('images');

@@ -68,7 +68,7 @@ export class ContactSheets {
     ['hole', SheetOpenings.walkHole], ['ravine', SheetOpenings.walkRavine], ['coast', SheetOpenings.walkCoast],
     ['oubliette', SheetOpenings.walkOubliette], ['collect', SheetOpenings.walkCollect], ['callings', SheetCallings.walk],
     ['standings', SheetStandings.walk], ['wayout', SheetWayOut.walk], ['aside', SheetAside.walk], ['ballback', SheetBallBack.walk], ['backstage', SheetBackstage.walk],
-    ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['encyclopedia', SheetEncyclopedia.walk],
+    ['sure', SheetSure.walk], ['classes', SheetClasses.walk], ['schools', SheetClasses.schools], ['encyclopedia', SheetEncyclopedia.walk],
     ['character', SheetCharacter.walk], ['sky', SheetSky.walk], ['dark', SheetDark.walk],
     ['lake', SheetLake.walk], ['herbs', SheetHerbs.walk], ['differs', SheetDiffers.walk]];
   // --core: the core pages alone, each at its full resolution, at a desk's, an upright tablet's and a phone's size, for

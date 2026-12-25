@@ -64,7 +64,7 @@ describe('Protection from Evil, by the SRD\'s numbers', () => {
     expect(b.legalCommands().filter(x => x.ability === 'protection_from_evil').map(x => x.target).sort())
       .toEqual(['cleric', 'warrior']);
     expect([ward.spell, ward.effects.map(e => [e.kind, e.target])]).toEqual([
-      { tradition: 'divine', level: 1, domain: 'law', school: 'abjuration' }, [['apply', 'ally']]]);
+      { subschool: 'warding', tradition: 'divine', level: 1, domain: 'law', school: 'abjuration' }, [['apply', 'ally']]]);
   });
   it('wards the companion a minute a level (thirty rounds at the third): two harder to hit, +2 to every save, proof against charm, not fear', () => {
     const b = battle(), before = ac(b, 'warrior');

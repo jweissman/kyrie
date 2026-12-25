@@ -32,11 +32,13 @@ export class FirstSpells {
     for (const l of plan.levels) {
       const school = l.restricted.filter(p => !own.includes(p)), rest = l.open.filter(p => !own.includes(p));
       if (l.level === 1) {
-        const known = [...plan.cantrips, ...own], from = { open: rest, school: l.restricted, count: l.count,
-          skills: this.skills(id) };
+        const known = [...plan.cantrips, ...own], lesson = this.trait(id).spellAccess!.lessons?.[1];
+        const from = { open: rest, school: lesson ? [lesson] : l.restricted, count: l.count, skills: this.skills(id) };
         for (const pick of FirstHand.of(from, known, id)) { out.push(pick); }
         continue;
       }
+      const lesson = this.trait(id).spellAccess!.lessons?.[l.level];
+      if (lesson && school.includes(lesson)) { out.push(lesson); }
       for (const pool of [school.length ? school : l.restricted, rest]) {
         while (out.filter(p => l.open.includes(p)).length < l.count) {
           const next = this.rank(pool.filter(p => !out.includes(p)), out, id)[0];

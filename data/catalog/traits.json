@@ -1,6 +1,54 @@
 {
   "about": "Traits: permanent grants. Orsino traits are generated into data/catalog/orsino/traits.json with their categories: lineage (given at birth by an ancestry), nature, affinity, character, feat, party and specialization (a school or domain with spell access). This file holds Kyr's own traits and adaptations.",
   "traits": {
+    "illuminationist": {
+      "name": "Illuminationist",
+      "category": "specialization",
+      "description": "A lantern can lead a friend home or draw a guard down the wrong stair. Learn to dazzle a sentry, expose a hidden foe and turn night into day.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "light", "focus": "Light", "lessons": ["dancing_lights", "candle_edge", "cause_blindness", "daylight_arcane", "the_red_thread", "revelation", "true_sight", "prismatic_spray", "white_noon", "rampart_of_glass"]},
+      "source": {"kyr": true}
+    },
+    "acoustician": {
+      "name": "Acoustician",
+      "category": "specialization",
+      "description": "A glass chime finds an ear in the dark. Learn to silence a rival and to break a line of soldiers with a single shout.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "sound", "focus": "Sound", "lessons": ["glass_chime", "thunderclap", "shatter", "sound_lance", "shout", "the_last_heartbeat", "quieten", "the_iron_choir", "greater_shout", "wail_of_the_banshee"]},
+      "source": {"kyr": true}
+    },
+    "gatekeeper": {
+      "name": "Gatekeeper",
+      "category": "specialization",
+      "description": "First learn to step out of a snare. Later you can take a whole company out of a losing fight or strand a foe in a maze.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "teleportation", "focus": "Teleportation", "lessons": ["minor_ward", "short_step", "knock", "displacement", "dimension_door", "second_watch", "the_long_stride", "plane_shift", "maze", "the_siege_door"]},
+      "source": {"kyr": true}
+    },
+    "summoner": {
+      "name": "Summoner",
+      "category": "specialization",
+      "description": "Call a beast to hold the stair while the wounded get away. In time a titan may answer you.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "summoning", "focus": "Summoning", "lessons": ["animate_animal", "summon_monster", "summon_monster_ii", "summon_monster_iii", "summon_monster_iv", "summon_monster_v", "summon_monster_vi", "summon_monster_vii", "summon_monster_viii", "summon_monster_ix"]},
+      "source": {"kyr": true}
+    },
+    "chronomancer": {
+      "name": "Chronomancer",
+      "category": "specialization",
+      "description": "Steal a moment to raise a ward before the blade falls. Learn to hurry a friend, trap a foe in a loop and stop time.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "time", "focus": "Time", "lessons": ["count_the_teeth", "quicksilver_soles", "the_readers_margin", "haste", "foretelling", "the_last_heartbeat", "scent_of_iron", "delayed_blast_fireball", "the_stolen_minute", "time_stop"]},
+      "source": {"kyr": true}
+    },
+    "oneiromancer": {
+      "name": "Oneiromancer",
+      "category": "specialization",
+      "description": "Put a watchman to sleep without drawing blood. Enter a waking mind and give its worst fear a face.",
+      "modifiers": {},
+      "spellAccess": {"tradition": "arcane", "subschool": "dream", "focus": "Dreams", "lessons": ["daze", "sleep", "mirror_image", "deep_slumber", "phantasmal_killer", "the_red_rehearsal", "portrait_gallery", "insanity", "mind_blank", "weird"]},
+      "source": {"kyr": true}
+    },
     "temple_scribe": {
       "name": "Temple scribe", "category": "specialization",
       "description": "You keep the temple archives. You can read a dead language and follow the cut of a key.",

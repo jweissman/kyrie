@@ -219,6 +219,7 @@ describe('SRD fidelity rows', () => {
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness',
       'hold_monster', 'hold_monster_law', 'hold_monster_mass', 'hold_person_arcane',
+      'daylight_arcane', 'dimension_door', 'greater_shout', 'shout',
       'hold_person_mass', 'implosion', 'phantasmal_killer', 'shapechange', 'spellturning', 'stoneskin',
       'summon_monster', 'summon_monster_divine', 'summon_monster_ii', 'summon_monster_ii_divine',
       'summon_monster_iii', 'summon_monster_iii_divine', 'summon_monster_iv', 'summon_monster_iv_divine',
