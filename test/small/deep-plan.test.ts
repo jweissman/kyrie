@@ -38,6 +38,25 @@ describe('a deep\'s plan', () => {
     }
     expect(bands).toBeGreaterThan(400);
   });
+  // Placement's rule (test/placed-told), of every deep and not one country's: a lurker beside bats that only slink off
+  // had been told by nothing (OR-11175's worlds drew one in a1).
+  it('has nobody in a room who lies in wait or falls on whoever comes in, but is told of from the next', () => {
+    let second = 0;
+    for (const art of DeepPurposes.order) {
+      for (let n = 0; n < 12; n++) {
+        const region = { name: `told${n}`, key: `told${n}`, sites: [] } as unknown as Region;
+        const at = { purpose: DeepPurposes.of(art)!, wooded: true }, plan = DeepSites.plan(region, site, at);
+        const text = ModuleSource.text(DeepSites.lines(region, site, { ...at, values, rivals: false, plan })).join('\n');
+        const met = plan.content.flatMap(c => c.dwellers ? [c.dwellers] : []);
+        for (const d of met.flatMap(x => x.beside ? [x, x.beside] : [x])) {
+          if (!['ambush', 'savage'].includes(d.group.temperament)) { continue; }
+          expect([d.id, new RegExp(`Observe ${d.id}_(seen|heard)_`).test(text)]).toEqual([d.id, true]);
+          second += d.id.endsWith('_beside') ? 1 : 0;
+        }
+      }
+    }
+    expect(second).toBeGreaterThan(5);
+  });
   it('is made without a line written, its levels with what they were for, their landmark and their gate', () => {
     const region = { name: 'plan0', key: 'plan0', sites: [] } as unknown as Region;
     const { layout, bands } = DeepSites.plan(region, site, { purpose: DeepPurposes.of('bone')!, wooded: true });
