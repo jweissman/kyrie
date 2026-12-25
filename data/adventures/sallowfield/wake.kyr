@@ -7,7 +7,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     Result "You go. It is a road, and it goes on, and you go on it.".
   }
   // The reeve's part of it, and then Nan Ashworth's and Crowther's, each an aim in turn (aims.scene).
-  Objective ob_news when watch(clock) < 120 and not knowsNumbers(party) and not knows(party, reeve_would_pay) toward green by east_road "A company of unpaid soldiers has been seen on the east road. The reeve, Nan Ashworth and Crowther the shepherd each know a different part.".
+  Objective ob_news when watch(clock) < 120 and not knowsNumbers(party) and not knows(party, reeve_would_pay) toward green by east_road "A company of unpaid soldiers has been seen on the east road. Ask the reeve, on the green.".
   Objective ob_watch when watch(clock) < 78 and not watchedFord() toward ford_stones "His riders will come to the ford at dusk. What they find there will be told.".
   Objective ob_works when not planned(party) and not barricadeUp(party) and not bridgeCut(party) toward stansfield "There are two days. A wall, a cut, a flood and a drill each take hours the others need.".
   // While he waits there and no longer (wyre_leaves): a commoner of s7 had been led to the stone after he had gone.
