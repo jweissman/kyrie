@@ -59,10 +59,9 @@ Module lull "The Lull" {
   Action lie_open(actor: group, site: place) "Lie down where you are with your hands open, palms up, as the strikers did" {
     Description "Whatever works the Mill does not touch the resting. Or so Hob Linsey says.".
     Requires able(actor) and company(actor) and at(actor, site) and inSixnight() and knows(actor, open_hands) and (warned(hands, actor) or warned(overseer, actor) or assails(overseer, actor)) and not atLoom(actor).
-    On success { Retract warned(hands, actor). Retract warned(overseer, actor). Retract assails(overseer, actor). Retract assails(hands, actor). Assert tolerates(hands, actor). Assert tolerates(overseer, actor). Assert restingBefore(actor). }
+    On success { Retract warned(hands, actor). Retract warned(overseer, actor). Retract assails(overseer, actor). Retract assails(hands, actor). Assert tolerates(hands, actor). Assert tolerates(overseer, actor). }
     Result "You lie down on the boards with your hands open, palms up, and the noise of the looms goes on over you. Something tall comes and stands over you, and looks, if it is looking, a long time. Then it goes away. When you get up, nothing turns toward you. You are, as far as the Mill is concerned, on strike.".
   }
-  Relation restingBefore(group).
   Discovery wove_shift "You worked the six days at a loom of the Wrought Mill in the dark, beside the Hands, and came out on the Lull's morning with a bolt of grey cloth that you wove.".
   // The Overseer, in the bell loft, over the pay-chest.
   Species overseer_kind "a tall shape of iron and lint" like golem temperament territorial described "Taller than a door, a coat of grey lint over a frame of iron, a hand like a bell-clapper, and where the face should be a bailiff's iron hat with nothing under it.".

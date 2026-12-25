@@ -19,6 +19,8 @@ import { Processes } from '../process';
 // deadly), for a company going alone (OR-64, the owner, 17 November: "way too easy for a starting mage to die …
 // the initial quest-giver could hint 'you need to get some friends'"). Its giver says so as it is given, pointing to
 // someone who could go with the company, where they are.
+// Someone to take along, and where they are; before: they stand by where one alone would go in.
+export interface Help { who: string; at: string; before?: true }
 export class Outmatched {
   static readonly beyond = new Set(['grave', 'deadly']);
   // The first band the aim names, or that stands where it names, which the company reckons beyond it; none for a
@@ -65,11 +67,11 @@ export class Outmatched {
   }
   // Whoever would go along, and where, while the aim followed leads into a fight the company reckons beyond it alone:
   // the place then leads with the help as it leads with the aim (OR-64; see Affordances' help).
-  static reading(campaign: CampaignView, screen: Screen): { help?: { who: string; at: string } } {
+  static reading(campaign: CampaignView, screen: Screen): { help?: Help } {
     return screen.aims?.some(a => a.followed) ? this.needed(campaign, screen.place.id) : {};
   }
   // The same of the aim followed from where the company stands, read from the world alone (AimAside.stands).
-  static needed(campaign: CampaignView, here: string): { help?: { who: string; at: string } } {
+  static needed(campaign: CampaignView, here: string): { help?: Help } {
     const o = Undertakings.followed(campaign);
     const help = o && (this.band(campaign, o) || this.culmination(campaign, o) || this.spent(campaign, here))
       ? this.helper(campaign) : o && this.beside(campaign, here);
@@ -78,14 +80,14 @@ export class Outmatched {
   // Or whoever stands here and would go along, where one alone is about to go into a site not yet been in: asked
   // before, and not after. Four led lives of sixteen had gone down past the one waiting at the stair, met wolves at
   // the adit's mouth, come straight back up and asked (OR-11319).
-  static beside(campaign: CampaignView, here: string): { who: string; at: string } | undefined {
+  static beside(campaign: CampaignView, here: string): Help | undefined {
     if (!this.alone(campaign)) { return undefined; }
     const byId = EntityIndex.of(campaign.module.entities).byId;
     const lead = AimLeading.at(campaign, { place: { id: here } }), next = lead?.next[0];
     const site = next && lead.source === 'toward' ? SiteOutsides.siteOf(byId, next) : undefined;
     if (!site || site === SiteOutsides.siteOf(byId, here) || AimLeading.goneInto(campaign, site)) { return undefined; }
     const help = this.helper(campaign);
-    return help?.at === here ? help : undefined;
+    return help?.at === here ? { ...help, before: true } : undefined;
   }
   // Or the fight the aim builds toward, beyond the company as it stands, however many it is: the core of a situation
   // its author declared, open still, of which the aim is a step (its installation's), a band whom the company has not
@@ -116,6 +118,11 @@ export class Outmatched {
     if (!lead || !next || !['toward', 'deeper', 'here'].includes(lead.source)) { return false; }
     const site = SiteOutsides.siteOf(EntityIndex.of(campaign.module.entities).byId, next);
     return !!site && AimLeading.goneInto(campaign, site) && !AimLeading.rest(campaign, here, site);
+  }
+  // Why the help leads, and whom to ask: before one goes in alone (before: beside), else for the fight beyond them.
+  static need(campaign: CampaignView, { who, before }: Help): string {
+    return `${before ? 'Before you go in alone' : `Your aim's fight is beyond ${this.alone(campaign) ? 'you alone'
+      : 'the company as it is'}`}${before ? ', ' : ': '}${this.asked(campaign, who)}`;
   }
   // Who to take along, and where, said as a need ("ask Arlen, at the taproom of the Laughing Flame, to go with you"):
   // where the company knows them to be (OR-881).

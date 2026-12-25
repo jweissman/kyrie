@@ -106,15 +106,14 @@ Module lull "The Lull" {
   }
   Discovery chair_ravels "Abel Rooke's wedding chair for Wenna Spurling has come apart at sunset in the Lull three times, in front of the whole town.".
   // A run with the cart: work that holds, because it is done in the world.
-  Relation carted(group). Measure runs(group).
+  Relation cartedToday(group). Measure runs(group).
   Action cart_run(actor: group, site: place) "Take a load to the mill towns with Abel Rooke, for four coin" before abel {
     Description "Out along the march road and back: most of a day.".
     Requires not lullday() and not dark() and hour(clock) <= 10 and not cartedToday(actor).
     Time 54.
-    On success { Increase quantity(actor, gold) by 4. Assert cartedToday(actor). Increase runs(actor) by 1. Assert carted(actor). }
+    On success { Increase quantity(actor, gold) by 4. Assert cartedToday(actor). Increase runs(actor) by 1. }
     Result "You load bales and barrels with Abel in the yard, and walk beside the cart behind Dulcie all day along the march road to the mill towns and back, while Abel talks: about Dulcie, about the road, about the price of hay and the way the light goes on the downs in the evening, and about Wenna, and then about the road again. He pays you at the yard gate. The money stays in your hand. It is the most ordinary thing in the world.".
   }
-  Relation cartedToday(group).
   Discovery simeon_banned "Simeon Eddowes was put out of the Lull by the Rest-wardens twenty years ago, his time, for ruling that a wage paid in love is not a wage. The wardens will turn him back at the Tump.".
   Discovery simeon_doctrine "Simeon Eddowes holds that the Lull's law is love: what is done for love holds, and what is not comes undone, wages or no wages.".
   Relation simeonToldHester(group).
@@ -122,6 +121,5 @@ Module lull "The Lull" {
   Kind pasty_kind "a Sixways pasty" is gear worth 1 weighing 0 described "A big pasty, still warm, crimped along the top, with N.F. pricked into the crust.".
   Kind lull_ribbon "a ribbon of Nan's" is gear worth 1 weighing 0 described "A length of bright red ribbon, the kind a Lull child ties to the Strike Post.".
   Initially Assert serves(gurney, nan).
-  Discovery lull_inside "In the Lull, what is done for its own sake lasts, and what is done for pay has come apart by dark. The valley shuts at midnight: a night in there is a week out here.".
   Discovery nan_hours "Quick Nan goes into the Lull at six on Lullday mornings and sells on the Green, and is back out over the Tump by four, before sunset.".
 }

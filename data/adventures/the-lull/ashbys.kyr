@@ -76,7 +76,7 @@ Module lull "The Lull" {
     On discuss { Assert tobiasConfessed(tobias). Assert knows(actor, tobias_inside). Increase tobiasTrust(tobias) by 1. }
   }
   Relation tobiasConfessed(group).
-  Discovery tobias_inside "Tobias Lindsell was not a striker. On the seventh day he was inside the Mill working at a loom for a shilling, for his mother's physic, when the strikers barred the doors; he climbed out of the window last. His name is not on the beam. He fears the week's return because he knows what he would do for wages.".
+  Discovery tobias_inside "Tobias Lindsell was no striker. When the strikers barred the doors on the seventh day he was inside the Mill, working for a shilling for his mother's physic, and climbed out of the window last. His name is not on the beam. He fears the week's return because he knows what he would do for wages.".
   Topic tobias_how_died with tobias "Ask Tobias Lindsell how Hester died" when lullOpen() and hesterDead(hester) and diedBy(hester, tobias) and tobiasTrust(tobias) >= 1 and not tobiasToldDeath(tobias) {
     Says "Tobias looks at the chair by the bed, and then at you. 'She asked me,' he says. 'Every day for a month. And on the night you were here she asked me again, and I said yes.' He holds his hands out in front of him and looks at them as if they belonged to someone in the street. 'I held the pillow. I meant it. That's the thing about this place: I meant it, and it held.' He puts the hands away. 'They think the wasting took her. Let them.'".
     On discuss { Assert tobiasToldDeath(tobias). Assert knows(actor, tobias_killed). }

@@ -108,7 +108,7 @@ describe('how the aim followed goes on', () => {
       Thing lock "the gate-ward's door" on stair {
         State shut blocking "The gate-ward's door is shut.".
         State open "The gate-ward's door stands open.".
-        Change pick "Pick the lock" from shut to open needing lockwork.
+        Change force "Put a shoulder to the door" from shut to open.
       }
       Company party "You" of 1 at road.
       Relation cut(place).
