@@ -12,11 +12,12 @@ import { Journey } from '../../src/session/journey';
 // character had never heard of). A fresh life in a seed's world, begun as creation begins one (its country's
 // opening), and everyone in the opening's rooms and the first town, each spoken with where they stand, the company
 // put there and nothing done: what can be said to them, as the conversation holds it (TalkFocus.simple), not what is
-// had of them for coin or work, nor a fight's.
+// had of them for coin or work, nor a fight's; nor what is shown a keeper of their own house by a calling that sees it
+// (show_wrong, OR-11385), which asks nothing and stands on what is before the company's eyes.
 // grounds: each question's words, and how the company knows enough to ask it where its row says (TopicGrounds).
 export interface Asked { who: string; name: string; place: string; questions: string[]; grounds: [string, string?][] }
 export class FirstQuestions {
-  static readonly trade = /^(buy|haggle|attack|talk_round|face_down)/;
+  static readonly trade = /^(buy|haggle|attack|talk_round|face_down|show_wrong)/;
   static async life(seed: string): Promise<PlaySession> {
     const opening = StockOpenings.chosen(seed);
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', seed, '--as', 'human/warrior/Wenna',
