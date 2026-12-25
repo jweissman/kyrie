@@ -10,9 +10,14 @@ import { Typography } from './typography';
 import { Charge } from './charge';
 import { PlayerView } from './player-view';
 import { CompanyRecall } from './company-recall';
+import { CompanySenses } from './company-senses';
 import type { Arrival, Glance } from './glance-types';
+import { SceneBudget } from './scene-budget';
 
 type Line = { id: string; text: string };
+// What a place newly lit is told by (LitPlace).
+export interface Lighting { here: string; module: Module; defs: Map<string, Observation>; traps: Map<string, boolean>;
+  recall: CompanyRecall; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'] }
 // lived: who the life is of, read whether or not its words are said (Lines.life is what is said).
 export interface Lines { sight?: Glance['sight']; life?: Glance['life']; contents?: Glance['contents']; changed: string[];
   pointed: Set<string>; lived?: string }
@@ -29,7 +34,8 @@ export class GlanceLines {
   // apart: what an opening told just before (Telling.apart), said again in no line here; where it met someone on the
   // road, what lies about them is its telling's, and no list of what is here follows it (OR-1687).
   static of(campaign: CampaignView, screen: Screen, at: { arrival: Arrival; recall: CompanyRecall; kept: Line[];
-    changed: string[]; delta?: WorldDelta; apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
+    changed: string[]; gone?: string[]; delta?: WorldDelta;
+    apart?: { texts: ReadonlySet<string>; met: boolean } }): Lines {
     const defs = this.defs(campaign.module), present = this.present(screen);
     // The place's own; else, where no line is its own (an opening's, an origin's), one set at it about nothing.
     // At the opening, only the company's charge (see Charge): the rest of the place is the second turn's.
@@ -50,7 +56,9 @@ export class GlanceLines {
     const passing = new Set(screen.observed.filter(o => ['weather', 'ambience'].includes(this.def(defs, o.id)?.aspect ?? ''))
       .map(o => Typography.curl(FictionalTime.prose(o.text))));
     const back = ['return', 'resume'].includes(at.arrival);
-    const told = back ? [...new Set([...at.changed, ...this.left(campaign, screen, defs)])] : [];
+    const waits = this.waiting(screen, defs, [sight?.text, life?.text, ...at.gone ?? []]);
+    const told = back ? [...new Set([...at.changed.filter(t => !waits.has(t)),
+      ...this.left(campaign, screen, defs)])] : [];
     const changed = told.map(t => Typography.curl(t))
       .filter(t => t !== sight?.text && !passing.has(t) && !life?.text.includes(t)).slice(0, 2);
     // What the lines told now name, of someone here or of the place (the taproom a dog lies at the door of).
@@ -59,6 +67,17 @@ export class GlanceLines {
       ? this.contents(campaign, screen, { defs, told: [sight?.id, life?.id, life?.subject], charge }) : undefined;
     return { ...sight ? { sight } : {}, ...said ? { life: said } : {}, ...contents ? { contents } : {}, changed,
       pointed, ...life?.subject ? { lived: life.subject } : {} };
+  }
+  // Come back to, where the place, its life and what was heard on coming have had their three sentences (SceneBudget),
+  // a further word of the place's own that has come to hold since (the card saying the loft is to let, over the
+  // keeper's news and his word of who is not up from below) waits for a look. Never a clue, nor a thing changed: those
+  // are told.
+  private static waiting(screen: Screen, defs: Map<string, Observation>, told: (string | undefined)[]): Set<string> {
+    if (told.reduce((n, t) => n + (t ? SceneBudget.count(t) : 0), 0) < SceneBudget.sentences) { return new Set(); }
+    return new Set(screen.observed.filter(o => {
+      const def = this.def(defs, o.id), aspect = def?.aspect ?? 'fixture';
+      return !!def && !def.about && !SceneBudget.bears({ ...def, aspect }) && SceneBudget.standing.has(aspect);
+    }).map(o => FictionalTime.prose(o.text)));
   }
   // The lines as the glance says them.
   static said({ sight, life, contents, changed }: Lines): Pick<Glance, 'sight' | 'life' | 'contents' | 'changed'> {
@@ -71,7 +90,7 @@ export class GlanceLines {
   // first word of either (cold play 4, CL-42). Not what is for sale, someone's, inside something, or a way's own
   // works (a portal stone's counterweight, said with the way), nor what is told already.
   static readonly listed = 3;
-  private static contents(campaign: CampaignView, screen: Screen, at: { defs: Map<string, Observation>;
+  static contents(campaign: CampaignView, screen: Screen, at: { defs: Map<string, Observation>;
     told: (string | undefined)[]; charge?: Charge }): Glance['contents'] {
     const byId = EntityIndex.of(campaign.module.entities).byId, works = WayBars.works(campaign.module);
     const lined = new Set(screen.observed.flatMap(o => {
@@ -88,6 +107,13 @@ export class GlanceLines {
     const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0]!;
     return { text: this.curl(`You see ${list}.`), subjects: ranked.map(t => t.id) };
   }
+  // The reading a place newly lit is told by, where the act told lit it.
+  static lighting(campaign: CampaignView, screen: Screen, told?: { feedback: { lit?: true } }): Lighting | undefined {
+    if (!told?.feedback.lit) { return undefined; }
+    return { here: screen.place.id, module: campaign.module, defs: CompanySenses.observations(campaign),
+      traps: CompanySenses.traps(campaign), recall: CompanyRecall.of(campaign),
+      contents: this.contents.bind(this, campaign, screen) };
+  }
   // What the company itself left changed here (a chest it opened), as it stands now: come back to, the place had been
   // told by its first sentence only, and what was done in it went unsaid (Quittance's QTC-10). By the world's record
   // of who changed what (changedBy), and the line's own subject, never the words.
@@ -101,11 +127,14 @@ export class GlanceLines {
     // Nor what was only read or looked at (a receipt, a body under a cloth: something read in it is a reading of it),
     // which had been read out again on coming back to the landing (cold play 6, CL-55).
     const read = new Set([...defs.values()].filter(d => d.aspect === 'reading' && d.about).map(d => d.about!));
+    // Nor a trap dealt with, which is no news to who dealt with it: "The tripwire is made safe." had been told at each
+    // end of its way and in each room beside it, four times in one first hour.
+    const traps = CompanySenses.traps(campaign);
     // Said on one return, it is not news on the next (OR-5444: the king's door "stands open" at every return to the
     // antechamber, nine times in a walk).
     const recall = CompanyRecall.of(campaign);
     return screen.observed.filter(o => changed.has(this.def(defs, o.id)?.about ?? '')
-      && !along.has(this.def(defs, o.id)?.about ?? '') && !read.has(this.def(defs, o.id)?.about ?? '')
+      && ![along, read, traps].some(s => s.has(this.def(defs, o.id)?.about ?? ''))
       && !recall.cameTo(screen.place.id, o.text)).map(o => FictionalTime.prose(o.text));
   }
   // The place's lead line: in the dark, the dark, unless something here is heard or felt, which is told alone (the
@@ -166,8 +195,10 @@ export class GlanceLines {
     const people = screen.people.filter(p => !p.companion && !p.state), first = !['return', 'resume'].includes(at.arrival);
     const threat = people.find(p => p.reckoning);
     if (threat) {
-      return { text: this.curl(threat.says?.[0] ?? this.here(threat, at.warned.has(threat.id))), subject: threat.id,
-        danger: true };
+      // Its looks the first time it is met; after that it is known, and is only said to be here.
+      const met = at.arrival !== 'opening' && !!at.recall.sawAt(threat.id);
+      return { text: this.curl(threat.says?.[0] ?? this.here(threat, { warned: at.warned.has(threat.id), met })),
+        subject: threat.id, danger: true };
     }
     const warner = screen.warned && people.find(p => p.id === screen.warned!.id);
     if (warner) { return { text: this.curl(warner.says?.[0] ?? this.here(warner)), subject: warner.id }; }
@@ -204,7 +235,10 @@ export class GlanceLines {
   // company, and a fight opened on their hit points (cold play 4, CL-42). One whose warning has just been told (the
   // king sitting up on his bier) is said by its looks alone, not labelled before it ("The king under the mound is
   // here: a mummy.": CL-44).
-  private static here(row: TargetRow, warned = false): string {
+  // met: seen before, its looks known: "Each is a decaying body with vacant eyes and stiff movements." had followed
+  // the mound's dead into every room they were met in.
+  private static here(row: TargetRow, { warned = false, met = false }: { warned?: boolean; met?: boolean } = {}):
+    string {
     const name = row.name.split(', ')[0]!, kind = row.kind === 'person' ? undefined : row.entry?.name.toLowerCase();
     // By the kind's last word, one or many of it ("the wolves" says wolf, and is not told "wolfs").
     const last = kind?.split(' ').at(-1), lower = name.toLowerCase();
@@ -214,7 +248,7 @@ export class GlanceLines {
     // Its looks by their first clause (the owner, 29 November: "a screen shouldn't give you that much at once"; "each
     // a long-legged rough-coated hound, grey-brindled, deep in the chest, with a long jaw" had been four clauses of
     // one arrival); the rest is its card's.
-    const first = row.entry?.looks && Sentences.split(row.entry.looks)[0];
+    const first = !met && row.entry?.looks && Sentences.split(row.entry.looks)[0];
     const looks = first && `${this.clause(first, last).replace(/[.!?]$/, '')}.`;
     if (!looks) { return `${called}${what}.`; }
     const like = `${looks.charAt(0).toLowerCase()}${looks.slice(1)}`;

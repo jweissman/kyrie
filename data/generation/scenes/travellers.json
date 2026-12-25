@@ -77,5 +77,5 @@
   },
   "passing": "Passing through, like everyone.",
   "hire": "At the inn at {town}, {one} is looking for work, and would come with you for a few coins and their keep; the inns of {country}'s other towns have others.",
-  "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work, and would go with you for a few coins and a bed.'"
+  "hiring": "{keeper}{house} points out {traveller}. 'That one is looking for work: a few coins and a bed.'"
 }

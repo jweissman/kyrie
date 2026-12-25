@@ -57,7 +57,7 @@ const road = () => `
     State hurt "His leg is tied up in a shirt.". State bandaged "His leg is bandaged.". }
   Initially Assert suits(brother, treating).
   Relation answered(). Relation paid().
-  Action see_leg(actor: group, site: place) "See to his leg first" { Speaker sister.
+  Action see_leg(actor: group, site: place) "Tend his leg first" { Speaker sister.
     Requires at(actor, site) and at(sister, site) and not answered(). Resolve check(actor, mending, dc_formidable).
     On success { Assert answered(). Assert paid(). Assert state(brother, bandaged). Retract suits(brother, treating). }
     On failure { Assert answered(). }
@@ -116,7 +116,7 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
   it('a mage raises Mage Armor before the way down, and is led on with it standing', async () => {
     const t = await as('mage', 'abjurer');
     t.look();
-    expect(t.glance.acts[0]!.label).toBe('Raise Mage Armor');
+    expect(t.glance.acts[0]!.label).toBe('Cast Mage Armor');
     await t.perform(t.glance.acts[0]!.command!);
     t.look();
     expect(t.glance.acts.some(a => /Mage Armor/.test(a.label))).toBe(false);
@@ -135,9 +135,9 @@ describe('a first-level caster\'s own spells, in a first hour', () => {
       Passage level "the level" is path between hall and stope. Passage stair "the stair" is stair between hall and foot.
       Company party "You" of ${of} at fell. Goal false.`);
     await t.perform('go(t__mouth,t__hall)');
-    expect([t.glance.acts[0]!.label, t.glance.onward!.length]).toEqual(['Raise Mage Armor', 3]);
+    expect([t.glance.acts[0]!.label, t.glance.onward!.length]).toEqual(['Cast Mage Armor', 3]);
     const page = WaysShown.page(t)!;
-    expect([page.rows[0]!.label, page.rows.at(-1)!.label]).toEqual(['Raise Mage Armor', 'Back to the fell']);
+    expect([page.rows[0]!.label, page.rows.at(-1)!.label]).toEqual(['Cast Mage Armor', 'Back to the fell']);
     expect([page.rows.length, WaysShown.lost(t)]).toEqual([PlaceQuestion.room, []]);
   });
   it('no mage is given for a first spell what a mage can do already', () => {

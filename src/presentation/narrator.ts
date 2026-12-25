@@ -20,7 +20,7 @@ import { Succession } from './succession'; import { Readings } from './readings'
 import { Compass } from './compass'; import { Noted, type Note } from './noted';
 import { Likenesses } from './likenesses'; import { LensSubjects } from './lens-subjects';
 import { ToldOnce } from './told-once'; import { FightFates } from './fight-fates'; import { Toasts, type Toast } from './toasts'; import { CompanyRecall } from './company-recall';
-import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced';
+import { Glance } from './glance'; import { LedPages } from './led-pages'; import { PlayerRevision } from './player-revision'; import { Grounds } from './grounds'; import { CompanySenses } from './company-senses'; import { Instruments } from './instruments'; import { Introduced } from './introduced'; import { LitPlace } from './lit-place';
 import { SceneBudget } from './scene-budget'; import { Voice } from '../narrative/voice';
 import { GlanceLines } from './glance-lines'; import { AskedAbout } from './asked-about';
 import { TaughtSigns } from './taught-signs'; import { Charge } from './charge'; import { ShutWays } from './shut-ways'; import { InstalledBy } from '../installed-by';
@@ -123,7 +123,7 @@ export class Narrator {
     const { defs, shelter, known, kept, exchange } = this.came(campaign, screen, told, opening);
     // What has changed since the company was last here is told under that, not twice.
     const changed = known && told?.moved ? screen.fresh : [];
-    const echoed = new Set((exchange?.lines ?? []).map(l => l.text));
+    const echoed = new Set(LitPlace.told(GlanceLines.lighting(campaign, screen, told), exchange).map(l => l.text));
     // Nor is what it told again by another name, now that what it taught names it (a doorway seen from a tower, known
     // then for the ruin it is).
     const toldAs = new Set((told?.event.perceptions ?? [])
@@ -179,8 +179,8 @@ export class Narrator {
       ...seen.roll && presence.includes(seen.roll) ? { roll: seen.roll } : {},
     });
     // And, as an aim followed is seen through, what pulls next (see Succession, PL-06).
-    const glance = Costs.time('glance', () => Glance.of(campaign, screen, told,
-      { kept, known, changed: fresh, opened: !!opening, ...opening ? { apart: this.apart(screen, opening) } : {} }));
+    const glance = Costs.time('glance', () => Glance.of(campaign, screen, told, { kept,
+      known, changed: fresh, gone, opened: !!opening, ...opening ? { apart: this.apart(screen, opening) } : {} }));
     const whole = { ...ToldOnce.changed(glance, leaf), ...Succession.next(campaign, screen, told),
       ...Compass.of(campaign, screen, glance) };
     return LedPages.with({ ...Introduced.said(leaf, glance, screen), ...Toasts.on(campaign, told?.event, leaf),
@@ -191,8 +191,8 @@ export class Narrator {
   // journey's leg passed, told by what came of it alone (see passed).
   private static came(campaign: CampaignView, screen: Pick<Screen, 'place' | 'observed'>, told?: Told, opening?: Opening) {
     const defs = this.defs(campaign), shelter = PlaceShelter.of(campaign, screen.place.id);
-    const delta = told && campaign.changed(told.event);
-    const seenBefore = this.seenBefore(campaign), turned = this.skyTurned(delta);
+    const delta = told && campaign.changed(told.event), turned = this.skyTurned(delta);
+    const seenBefore = this.seenBefore(campaign);
     const known = [...seenBefore].some(id => Narrator.def(defs, id)?.place === screen.place.id);
     // The sky is told when the company comes out under it (from indoors, or at the start), or when it turns; walking on
     // from one place to the next under the same sky, it is not told again.

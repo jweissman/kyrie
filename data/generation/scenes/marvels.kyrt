@@ -38,7 +38,7 @@
     State primed dangerous {!sign}.
     State sprung "The {mechanism} has gone off, and is spent.".
     State made_safe "The {mechanism} is made safe.".
-    State drawn "The {mechanism} has been set off from a pole's length away, and is spent.".
+    State drawn "The {mechanism} is spent.".
 --- way
     Change {change} {!label} from primed to {to} needing {needing} after learning {id}_known.
 --- sprung

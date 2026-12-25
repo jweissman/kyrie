@@ -3,6 +3,7 @@ import type { ActionFeedback } from './action-feedback';
 import type { ExchangeLine } from './narrator';
 import type { PlayerSnapshot } from './player-view';
 import { FictionalTime } from '../time';
+import { AimSaid } from './aim-said';
 
 // The aim followed, met by the act just done: said to be met, and what the company follows now in its place, said
 // with it (OR-10865). The sister's pin taken up had said "She went down for the heart of the vein", and the page went
@@ -17,7 +18,8 @@ export class AimMet {
       return {};
     }
     const on = now.find(o => o.id === after.followed)?.text;
-    return { met: on ? { on: FictionalTime.prose(on) } : {} };
+    // By its first clause: the whole of it is the Book's, and the party's aside's.
+    return { met: on ? { on: `${AimSaid.title(FictionalTime.prose(on))}.` } : {} };
   }
   static lines({ met }: Pick<ActionFeedback, 'met'>): ExchangeLine[] {
     return met ? [{ text: `Your aim is met.${met.on ? ` Your aim now: ${met.on}` : ''}`, kind: 'change' }] : [];

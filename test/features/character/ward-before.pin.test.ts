@@ -20,11 +20,11 @@ const labels = (t: Tiny) => { t.look(); return t.glance.acts.map(a => a.label); 
 describe('Character › A ward raised before going on', () => {
   it('leads a seer\'s ward before the way down into a level not seen, and the way once it is raised', async () => {
     const t = await Tiny.start(world, { party: as('mystic', ['seer']), horizon: ['care'] });
-    expect(labels(t)[0]).toBe('Raise Inertial Armour');
+    expect(labels(t)[0]).toBe('Cast Inertial Armour');
     expect(t.glance.acts[0]!.command).toBe('field_spell(t__member_party_1,inertial_armor,t__member_party_1)');
     await t.perform(t.glance.acts[0]!.command!);
     // Warded, nothing more is raised: the way down is led.
-    expect(labels(t).some(l => /raise/.test(l))).toBe(false);
+    expect(labels(t).some(l => /cast/i.test(l))).toBe(false);
     expect(t.glance.acts.some(a => a.command?.startsWith('go(t__stair,'))).toBe(true);
   });
   it('leads no ward where nothing new lies on the way, nor for a calling without one', async () => {

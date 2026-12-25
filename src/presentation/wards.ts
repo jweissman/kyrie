@@ -20,14 +20,15 @@ export class Wards {
       return technique && recipient && Tending.ward(technique) && !bears(recipient) ? { ...a, ward: true } : a;
     });
   }
-  // The company's own choice to raise it, on the one who plays, where a way on goes into what a ward is for.
+  // The company's own choice to raise it, on the one who plays, where a way on goes into what a ward is for: said as
+  // any spell's is ("Cast Light"), never by a verb of its own for the same act.
   static choices(screen: Screen): Choice[] {
     const you = screen.party[0];
     if (!you?.ref || !this.ahead(screen)) { return []; }
     return screen.party.flatMap(m => m.acts.filter(a => a.ward && !a.disabled).flatMap((a): Choice[] => {
       const [, technique, recipient] = this.parts(a), name = technique && Tending.ward(technique);
       if (recipient !== you.ref || !name || !a.command) { return []; }
-      return [{ id: `ward:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `raise ${name}${m.id === you.id ? '' : ' on you'}`),
+      return [{ id: `ward:${m.id}:${a.key}`, label: RowPerson.does(screen, m, `cast ${name}${m.id === you.id ? '' : ' on you'}`),
         tone: 'spell', command: a.command, ...a.about ? { about: a.about } : {} }];
     })).filter((c, n, all) => all.findIndex(o => o.label === c.label) === n).slice(0, 1);
   }

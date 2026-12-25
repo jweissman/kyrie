@@ -28,17 +28,21 @@ export class Narration {
   static tidied<L extends Tidied & { kind: string }>(lines: L[], fight: boolean): L[] {
     return this.told(lines, fight ? lines.length : 0, l => l.kind !== 'fight') as L[];
   }
-  // Who fell, each once, at their first fall; several of one name counted, by the fall's event (fell), never its words.
+  // Who fell, and which foes got away, each once, at the first; several of one name counted, by the event (fell, fled),
+  // never its words ("The beetle gets away." had been told twice over).
   private static fallen(lines: Tidied[]): Tidied[] {
-    const falls = new Map<string, number>();
-    for (const l of lines) { if (l.fell) { falls.set(l.fell, (falls.get(l.fell) ?? 0) + 1); } }
-    const said = new Set<string>();
+    return this.counted(this.counted(lines, 'fell', 'fall'), 'fled', 'get away');
+  }
+  private static counted(lines: Tidied[], by: 'fell' | 'fled', what: string): Tidied[] {
+    const all = new Map<string, number>(), said = new Set<string>();
+    for (const l of lines) { if (l[by]) { all.set(l[by], (all.get(l[by]) ?? 0) + 1); } }
     return lines.flatMap(l => {
-      if (!l.fell) { return [l]; }
-      if (said.has(l.fell)) { return []; }
-      said.add(l.fell);
-      const k = falls.get(l.fell)!;
-      return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(l.fell)))} fall.`))];
+      const who = l[by];
+      if (!who) { return [l]; }
+      if (said.has(who)) { return []; }
+      said.add(who);
+      const k = all.get(who)!;
+      return k === 1 ? [l] : [this.made(this.other(`${Words.upper(Words.many(k, Words.bare(who)))} ${what}.`))];
     });
   }
   // A fight won with every one of the other side fallen, all alike, says it once, at its end (FightEnd.felled): "The
