@@ -531,6 +531,12 @@ Feature: Aims and the gold thread
     In: an aim met
     Test: is said to be met alone where it opened none, and no other is followed for the player
 
+  Scenario: An aim to find something out, or to meet someone, is said to be met where it led, and lapses where the same is learned elsewhere
+    Spec: test/small/aim-met-said.test.ts
+    In: an aim met
+    Test: is said to be met by what is found out where it led, and lapses where the same is learned elsewhere
+    Sources: OR-11508
+
   Scenario: claims no seasoning nor want of a healer the world does not bear out, back at the shrine
     Spec: test/features/world/gold-to-help.pin.test.ts
     In: World › The banner said true, back at the shrine

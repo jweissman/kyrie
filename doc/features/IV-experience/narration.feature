@@ -10,6 +10,12 @@ Feature: Narration
     Test: is told in one sentence, however many go, and once
     Sources: OR-11382
 
+  Scenario: A thing taken off while the company waits is said to be taken, and where, if it knows the place
+    Spec: test/small/gone-off.test.ts
+    In: whoever goes off while the company stays
+    Test: is a thing taken off, where it is a thing
+    Sources: OR-11382
+
   Scenario: Narration that names nothing is found
     Spec: test/small/empty-words.test.ts
     In: empty words

@@ -228,6 +228,8 @@ Milestone vigil_milestone "sat up with Hesper through the dark" worth 60 when ke
   each time it holds; ambience is told the first time.
 - `Objective` is an aim the company is told it might pursue (`toward <place or person>` gives it a lead). Condition
   aims on what the company *knows*, never on what happened out of its sight.
+  An aim that waits on `not knows(party, x)` is said to be met when x is learned where the aim leads. Where learning
+  it puts the aim aside instead (a bounty on one who turns out to guard the valley), name that by a `Query` of its own.
 - `Query` names a condition for reuse. `Milestone` gives a peaceful solution its experience; lint advises one when a
   module rewards only fighting.
 - Endings (`Ending id "Title" when … "…"`), chapters, `Promise`, `Occasion`, `Route` and the rest are in the manual's

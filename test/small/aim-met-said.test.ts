@@ -96,6 +96,17 @@ describe('an aim met', () => {
       handled: 'covered', witness: 'at:t__foot' }], ['Your aim is met.']]);
     expect(await walk('at(party, top)')).toEqual([[], []]);
   });
+  // Or by finding out what it was to find out, or meeting whom it was to meet, where it led (OR-11508; the observer, 25
+  // December: "Ask at Finnan's house after the work" was asked, and the aim was on no page after, with no word of it).
+  it('is said to be met by what is found out where it led, and lapses where the same is learned elsewhere', async () => {
+    const read = async (toward: string): Promise<unknown[]> => {
+      const t = await taken(shaft.replace('not carries(party, pin) toward top', `not knows(party, story) toward ${toward}`));
+      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => l.slice(0, 16))];
+    };
+    const met = [{ kind: 'aim', aim: 't__gone', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
+    expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met.']],
+      [met, ['Your aim is met.']], [[], []]]);
+  });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
     expect(told(await taken(shaft.replace(/ {2}Milestone.*\n/, ''))).filter(l => l.startsWith('Your aim is met'))).toEqual([]);

@@ -64,5 +64,7 @@ Module thrume "Thrume" {
   Item hush_pebble "a grey humming pebble" is hush_stone at lantern_front hidden until quietly_emptied.
   Discovery col_gone "Col Dunmore, sixteen, started sleeping at the Red Lantern after his father died in the Number Four, and has not come home in three nights.".
   Objective find_col when knows(party, col_gone) and not freed(col) "Hesper Dunmore's son Col did not come home from the Red Lantern.".
-  Objective lay_thane when knows(party, bounty_known) and not knows(party, thrume_known) toward morrach "The Margravine will pay a lordship for Thane Mórrach's head.".
+  // What Thrume is, once known, puts the bounty aside; it does not earn it.
+  Query thrumeKnown() means knows(party, thrume_known).
+  Objective lay_thane when knows(party, bounty_known) and not thrumeKnown() toward morrach "The Margravine will pay a lordship for Thane Mórrach's head.".
 }

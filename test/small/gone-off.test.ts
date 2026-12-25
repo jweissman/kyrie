@@ -25,6 +25,13 @@ describe('whoever goes off while the company stays', () => {
     await t.play('Wait a while');
     expect(told(t)).toEqual([]);
   }, 20000);
+  // The offal cart at Wrayford, and the two dead laid in it (the observer, 25 December, 6 of 12 in 4,584 presses).
+  it('is a thing taken off, where it is a thing', async () => {
+    const t = await world(`Rule leave when watch(clock) >= 1 and at(cart, yard) { Assert at(cart, barn). ${off('kit')} }`,
+      'Item cart "the offal cart" is cloak_pin at yard.');
+    await t.play('Wait a while');
+    expect(told(t)).toEqual(['Kit goes off; the offal cart is taken off.']);
+  }, 20000);
   it('is said to go somewhere only where the company knows the place', async () => {
     const t = await world(`Rule leave when watch(clock) >= 1 and at(kit, yard) { ${off('kit')} }`,
       'Initially Assert been(party, barn).');

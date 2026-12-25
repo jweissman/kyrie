@@ -160,12 +160,20 @@ export class ToldConsequences {
       ...parted.length ? [`${Words.listed(parted)} ${parted.length === 1 ? 'leaves' : 'leave'} you`] : [], ...behind, ...out];
   }
   // Gone off while the company stayed (OR-11382), by where they go: three by name, or two and the others, as of a
-  // market emptying at dusk.
+  // market emptying at dusk. A thing does not go: it is taken.
   private static off(left: readonly ActConsequence[]): string[] {
-    const by = new Map<string, string[]>();
-    for (const c of left) { if (c.kind === 'gone-off') { by.set(c.place ?? '', [...by.get(c.place ?? '') ?? [], c.name]); } }
-    return [...by].map(([place, names]) => `${Words.listed(names.length > 3 ? [...names.slice(0, 2), 'the others'] : names)} ${
-      names.length > 1 || Counted.several(names[0]!) ? 'go' : 'goes'} off${place ? ` to ${place}` : ''}`);
+    const gone = left.flatMap(c => c.kind === 'gone-off' ? [c] : []);
+    return [...this.offTo(gone.filter(c => !c.thing), { one: 'goes', more: 'go' }),
+      ...this.offTo(gone.filter(c => c.thing).map(c => ({ ...c, name: Words.definite(c.name) })),
+        { one: 'is taken', more: 'are taken' })];
+  }
+  private static offTo(gone: readonly { name: string; place?: string }[],
+    verb: { one: string; more: string }): string[] {
+    return [...Map.groupBy(gone, c => c.place ?? '')].map(([place, all]) => {
+      const names = all.map(c => c.name);
+      return `${Words.listed(names.length > 3 ? [...names.slice(0, 2), 'the others'] : names)} ${
+        names.length > 1 || Counted.several(names[0]!) ? verb.more : verb.one} off${place ? ` to ${place}` : ''}`;
+    });
   }
   // A spell or art no line said was learned, by whoever has it now: "you learn Meteor Swarm" (OR-8575).
   private static learned(campaign: CampaignView, left: readonly ActConsequence[], solo: boolean): string[] {

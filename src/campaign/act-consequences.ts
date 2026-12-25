@@ -41,7 +41,7 @@ export class ActConsequences {
       ...this.learned(changes, members, after, { combat, said, words }),
       ...RegardConsequences.of(delta, company, { before, after, done: act.regarded }),
       ...this.moved(changes, company), ...this.ended(combat),
-      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals })];
+      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals, id: act.id })];
   }
   static covered<C extends ActConsequence>(c: C, witness: Witness): C { return { ...c, handled: 'covered', witness }; }
   // Things in the order they were given, where a gain says so (the lantern, then the flasks: "You take a lantern and

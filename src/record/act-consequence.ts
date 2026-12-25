@@ -10,8 +10,8 @@ import type { Witness } from './told-witness';
 // - joined, parted: someone come into the company or gone (travelsWith, the act's own write, of whoever joined it;
 //   memberOf, of a member's body, where nothing of theirs travelling says it already); parted too, whoever follows it
 //   (following) and is not where it is now, with where they are (place, as it is called: OR-10870);
-// - gone-off: someone else who stood where the company stays, gone somewhere else (place, where the company knows it:
-//   GoneOff, OR-11382);
+// - gone-off: someone else who stood where the company stays, or a thing, gone somewhere else (place, where the company
+//   knows it: GoneOff, OR-11382);
 // - led-out: whoever follows it, come up with it out of the deep into the open air (lame: on a bad leg; LedOut);
 // - condition: a condition come on one of the company, or gone: weariness and hunger, the company's, from the world;
 //   the rest, a creature's (a torch's light, a fever), read as experience is (BodyConsequences);
@@ -21,7 +21,8 @@ import type { Witness } from './told-witness';
 //   own words naming it say it already;
 // - moved: the company come somewhere (at);
 // - fight-ended: a fight over, and how (its end event);
-// - aim: an aim the act met, with the place, the milestone or the module it was met by (AimsConcluded, OR-11280);
+// - aim: an aim the act met, with the place, the milestone, the module, or what was found out or whom it met, that it
+//   was met by (AimsConcluded, OR-11280, OR-11508);
 // - experience, mana: one of the company's risen or fallen (amount, signed), and a level earned by it, not yet taken
 //   (level-ready), or one taken (level): read from what the command changed of its creatures (BodyConsequences,
 //   OR-10210), by its creature;
@@ -43,7 +44,7 @@ export type ActConsequence = (
   | { kind: 'put-by'; thing: string; name: string; by: string }
   | { kind: 'joined' | 'parted'; who: string; name: string; place?: string }
   | { kind: 'led-out'; who: string; name: string; lame?: true }
-  | { kind: 'gone-off'; who: string; name: string; place?: string }
+  | { kind: 'gone-off'; who: string; name: string; thing?: true; place?: string }
   | { kind: 'opened'; way: string; name: string; through?: string[] }
   | { kind: 'condition'; who: string; name?: string; condition: string; gained: boolean }
   | { kind: 'learned'; who: string; what: string; name?: string; owner?: string }

@@ -5,24 +5,35 @@ import type { Witness } from '../record/told-witness';
 
 // Something the act brought to its end: the place come to for the first time, the milestone, or the module seen
 // through (by), what of the record says so (witness), and what it turns on (reads: conditions, a denial after "!").
-interface Reason { by: string; witness: Witness; reads: ReadonlySet<string> }
-export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[];
+// there: it meets only an aim that led to where it was done.
+interface Reason { by: string; witness: Witness; reads: ReadonlySet<string>; there?: true }
+// id: the act's command, which names what it was done to.
+export interface Concluding { delta: WorldDelta; combat: readonly CombatEvent[]; id?: string;
   goals?: readonly { id: string; goal: Predicate }[] }
 
 // The aims an act met, and why (OR-11280, OR-11209). Any aim gone in the same act as any milestone's experience had
 // been said met, so that one that lapsed as another story was seen through would be; and one met by arriving, which
 // earns nothing, never was. An act meets an aim that it ends by bringing to its end the very thing the aim waits on:
 // the first coming to a place it holds until the company has been to, or a milestone or a module's goal, its
-// experience the company's, that turns on what the aim turned on.
+// experience the company's, that turns on what the aim turned on; or, where the aim led (toward), what it was to find
+// out or whom it was to meet (OR-11508: "Ask at Finnan's house after the work", asked, was on no page after, with no
+// word). The same learned anywhere else leaves the aim to lapse: nobody asked on the lane after all.
 export class AimsConcluded {
   static of(company: string, before: World, after: World, act: Concluding): ActConsequence[] {
     const reasons = this.reasons(company, before, after, act);
     if (!reasons.length) { return []; }
     return (after.module.objectives ?? []).flatMap(o => {
-      const waits = this.waits(o), why = reasons.find(r => [...r.reads].some(x => waits.has(x)));
+      const waits = this.waits(o), why = reasons.find(r => [...r.reads].some(x => waits.has(x))
+        && (!r.there || this.led(o, company, after, act.id)));
       return why && before.test(o.when) && !after.test(o.when) ? [{ kind: 'aim' as const, aim: o.id, by: why.by,
         handled: 'covered' as const, witness: why.witness }] : [];
     });
+  }
+  // Whether the aim led to where the company stands, or to someone or something there, or to what the act was done to.
+  private static led(o: Objective, company: string, world: World, id = ''): boolean {
+    const on = /\((.*)\)/.exec(id)?.[1]?.split(',') ?? [];
+    const here = world.relates('at') ? world.one('at', company) : undefined;
+    return (o.toward ?? []).some(to => on.includes(to) || (!!here && (to === here || world.one('at', to) === here)));
   }
   private static reasons(company: string, before: World, after: World, { delta, combat, goals }: Concluding): Reason[] {
     const gains = combat.flatMap(e => e.type === 'gain' && (e.milestone ?? e.seen) !== undefined ? [e] : []);
@@ -34,7 +45,15 @@ export class AimsConcluded {
     });
     return [...Delta.facts(delta, 'been').filter(([who]) => who === company)
       .map(([, place]) => ({ by: place!, witness: `at:${place!}` as const, reads: new Set([`!been(${company},${place!})`]) })),
+    ...Delta.facts(delta, 'knows').filter(([who]) => who === company)
+      .map(([, what]) => this.found(`knows(${company},${what!})`, what!)),
+    ...Delta.facts(delta, 'acquainted').filter(([, whom]) => whom === company)
+      .map(([who]) => this.found(`acquainted(${who!},${company})`, who!)),
     ...earned];
+  }
+  // Found out, or met: the journal has it.
+  private static found(fact: string, by: string): Reason {
+    return { by, witness: `note:${by}`, reads: new Set([`!${fact}`]), there: true };
   }
   // What a milestone's own rule asks, and the milestone itself.
   private static asks(world: World, id: string): Predicate {
