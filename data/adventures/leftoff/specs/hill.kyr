@@ -22,25 +22,25 @@ Module leftoff_hill "A Hill Left Off, its ways and its endings" {
     Roll pass.
     Play nest, stile, eluned.
     Expect elunedReads(party).
-    Play "=until boundsOn()".
+    Play "=until sheetSealed()".
     Expect reached(hill_kept).
   }
 
   Spec thin "the answer is thin if only one remembers" seed leftoff from arrive {
     Roll pass.
-    Play nest, reads, "=until boundsOn()".
+    Play nest, reads, "=until sheetSealed()".
     Expect reached(by_heart).
   }
 
   Spec rubbed "the hill is rubbed out if nothing is done" seed leftoff from arrive {
-    Play "=until boundsOn()".
+    Play "=until sheetSealed()".
     Expect reached(rubbed_out).
   }
 
   Spec clerk_up "Dunmore, told how the stile is passed, goes up with his board: two hundred and twelve" seed leftoff
     from arrive {
     Roll pass.
-    Play nest, stile, eluned, ">stile", "Tell Dunmore how the stile is passed", "=until boundsOn()".
+    Play nest, stile, eluned, ">stile", "Tell Dunmore how to pass the stile", "=until sheetSealed()".
     Expect reached(counted) and not reached(hill_kept).
   }
 
@@ -49,13 +49,13 @@ Module leftoff_hill "A Hill Left Off, its ways and its endings" {
     Roll pass.
     Play nest, stile, eluned, scarf.
     Expect dunmoreSees(party).
-    Play "Ask Hettie what she makes of the clerk now", "Ask Dunmore to write Rushes", "=until boundsOn()".
+    Play "Ask Hettie what she makes of the clerk now", "Ask Dunmore to write Rushes", "=until sheetSealed()".
     Expect dunmoreLies(party) and reached(hill_kept).
   }
 
   Spec clerk_true "Dunmore, turned and not asked, writes down what he sees" seed leftoff from arrive {
     Roll pass.
-    Play nest, stile, eluned, scarf, "=until boundsOn()".
+    Play nest, stile, eluned, scarf, "=until sheetSealed()".
     Expect reached(counted).
   }
 
@@ -63,7 +63,7 @@ Module leftoff_hill "A Hill Left Off, its ways and its endings" {
     Roll pass.
     Play nest, stile, cord.
     Expect inked(party).
-    Play "=until boundsOn()".
+    Play "=until sheetSealed()".
     Expect reached(inked).
   }
 

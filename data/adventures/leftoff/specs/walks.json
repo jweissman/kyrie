@@ -27,7 +27,7 @@
     "Ask Eluned about the Sheet",
     "Ask Eluned what became",
     "Tell Eluned you know what the clerk wrote",
-    "Tell Eluned that someone in the valley remembers"
+    "Tell Eluned someone remembers"
   ],
   "scarf": [
     ">stile",
@@ -62,6 +62,6 @@
     "Ask Eluned about the Sheet",
     "Ask Eluned what became",
     "Tell Eluned you know what the clerk wrote",
-    "Tell Eluned that someone in the valley remembers"
+    "Tell Eluned someone remembers"
   ]
 }

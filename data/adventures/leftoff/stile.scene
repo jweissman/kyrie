@@ -4,7 +4,7 @@ title: A Hill Left Off
 ---
 // ── The stile: three people, and a fence between them and one of them ───────────────────────────────────────────
 PERSON cai: Cai Selby, at stile
-Role "a young joiner". Ancestry human. Pronouns he. Manner jovial. Peaceable.
+Role "a young joiner". Ancestry human. Pronouns he. Manner jovial. Peaceable. Likeness "sitting-reader".
 *A young man sits on the grass on the valley side with his back to the stile and a knife in his hand, shaving a curl off a piece of pear. Beside him is a heap of other curls. He is smiling at nothing.*
 CAI SELBY. Evening. Is it evening? I always seem to turn up here about now. I like the stile. Is that odd?
 AGAIN:
@@ -112,7 +112,7 @@ HETTIE. Twice a day, Tuesday to Friday.
 DUNMORE. It is the first lie I have written in nineteen years of the Ash. It is rather short. I think I can manage it. 'Rushes, unwalked. Nothing to count. Dunmore.'
 *He writes it down, and shows it to Hettie, who nods.*
 (Assert dunmoreLies(party).)
-> [id dunmore_way] [once] [when knows(party, bannow_way) and not dunmoreSees(party) and not dunmoreLed(party) and not boundsDone(party)] Tell Dunmore how the stile is passed
+> [id dunmore_way] [once] [when knows(party, bannow_way) and not dunmoreSees(party) and not dunmoreLed(party) and not boundsDone(party)] Tell Dunmore how to pass the stile
 *You tell him. Put your hand on the top bar. Moel Bannow, and Crugwen on top. He thanks you with such warmth that you want to take it back. He crosses the stile with his board under his arm, and he is whistling. Hettie, on the top bar, takes her hand from his sleeve a moment too late.*
 HETTIE. What have you done.
 (time 2) (Assert dunmoreLed(party).) (Retract at(dunmore, stile).) (Assert at(dunmore, crugwen).)

@@ -6,7 +6,7 @@ CHAPTER ch_cups: Two Cups when within(party, aberdoon)
 *Aberdoon sets two cups at every table, and does not know why. In three days it will beat its bounds.*
 ---
 CHAPTER ch_hill: Crugwen when within(party, bannow_land)
-*Forty-one chimneys, and a bell that nobody answers.*
+*A village on a hill, and a bell that nobody answers.*
 ---
 CHAPTER ch_bounds: The Bounds when boundsOn() and within(party, doon)
 *The commote has come out to the Doon stone with its beer.*
@@ -40,7 +40,7 @@ EVENT bounds_inked heard within doon when boundsDone(party) and inked(party) and
 (Assert fateTold(eluned).)
 ---
 EVENT bounds_bare heard within doon when boundsDone(party) and not elunedReads(party) and not inked(party) and not fateTold(eluned)
-*'Rushes,' reads Eluned Pask. 'Unwalked.' Her voice does not shake until the last word. The valley says aye, as it always has, to the end of the line, and the Sheet is sealed with wax. Up on the hill a bell strikes nine. Nobody at the stone looks round.*
+*'Rushes,' reads Eluned Pask. 'Unwalked.' Her voice does not shake until the last word. The valley says aye, as it always has, to the end of the line. Up on the hill a bell strikes nine. Nobody at the stone looks round.*
 (Assert fateTold(eluned).)
 ---
 EVENT fate_dunmore_lies heard within doon when boundsDone(party) and dunmoreLies(party) and not fateTold(dunmore)
@@ -55,17 +55,17 @@ EVENT fate_dunmore_led heard within doon when boundsDone(party) and dunmoreLed(p
 *On the hill road a clerk's lantern goes up between the forty-one chimneys of Crugwen, one house after another, and does not come down till morning.*
 (Assert fateTold(dunmore).)
 ---
-ENDING counted: Two Hundred and Twelve when boundsDone(party) and clerkCounts()
+ENDING counted: Two Hundred and Twelve when sheetSealed() and clerkCounts()
 *The Ash's tally-board is on the green at Crugwen by the end of the month, with a new stone under it. Nobody is taken. That is the whole of what can be said for it: nobody is taken, for now, and every young man on the hill knows to a day how long. Hywel Bannow rings nine at dusk, and the valley answers, because the Ash has put the hill back on every road, and the Sheet has no secrets from a clerk. Hettie keeps the stile. It is a perfectly ordinary stile.*
 ---
-ENDING inked: The Hill on the Sheet when boundsDone(party) and inked(party) and not clerkCounts()
+ENDING inked: The Hill on the Sheet when sheetSealed() and inked(party) and not clerkCounts()
 *Bannow is on the Doon Sheet again, in ink, and the carters take the road up to Crugwen by the first frost. Nest closes the Two Cups for a week and does not say why. The valley knows the hill as it knows the weather. Dunmore writes nine souls and a dog, and the Ash does not come, then. Eluned Pask walks the whole of Bannow the following spring, with a stick, to see that it was drawn right. It was. She says nothing about the sheep.*
 ---
-ENDING hill_kept: The Hill Answers when boundsDone(party) and elunedReads(party) and mended(party) >= 2 and not inked(party) and not clerkCounts()
+ENDING hill_kept: The Hill Answers when sheetSealed() and elunedReads(party) and mended(party) >= 2 and not inked(party) and not clerkCounts()
 *The Sheet is sealed with Bannow bare, and kept by neighbours. Nobody has to draw what everyone knows. At dusk the next day the chapel rope is pulled once, by Nest Hobday, who has never in her life been late for a stroke, and the hill answers it, and the green sits down on the grass to listen. The Ash comes in spring and reads Rushes, unwalked, on a clean Sheet, and a joiner's wife asks it politely whether it would like to come in for a cup. There are two cups. There always were.*
 ---
-ENDING by_heart: A Hill by Heart when boundsDone(party) and elunedReads(party) and mended(party) < 2 and not inked(party) and not clerkCounts()
+ENDING by_heart: A Hill by Heart when sheetSealed() and elunedReads(party) and mended(party) < 2 and not inked(party) and not clerkCounts()
 *Eluned reads the name, and a few answer, and the rest hold their cups and do not. It is not nothing. Two or three people in Aberdoon know where they are going when the bell strikes, and go there, and come down again. The hill is half a hill: remembered by a few, found by fewer, loved. The Sheet says Rushes. At dusk one or two people on the green stop for the count of nine, and know why, and say nothing. It is a very small mercy, and it is not even on the Sheet.*
 ---
-ENDING rubbed_out: Rushes, Unwalked when boundsDone(party) and not elunedReads(party) and not inked(party) and not clerkCounts()
+ENDING rubbed_out: Rushes, Unwalked when sheetSealed() and not elunedReads(party) and not inked(party) and not clerkCounts()
 *The Sheet is sealed with wax. The road bends round the rise as before. In Crugwen Hywel Bannow strikes nine, and then, because he has never stopped, a tenth, for the answer. Teg Morlais sits on a bench by a door and a woman gives her tea and asks her name. You are the only people in the world who know where the hill is, and you are the only people who ever will, and you walk on in the morning with the thing in your head like a stone in a boot. Nobody in Aberdoon can tell you why the road is so wide.*
