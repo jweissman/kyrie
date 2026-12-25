@@ -58,8 +58,14 @@ Feature: Levels and growth
     Wanted: Levels and growth: the capability as its pins hold it (a level gained opens a way to talk, climb, decipher
       or slip past that was shut before) | the feature map, 24 Nov (doc/architecture/feature-map.md: a capability
       pinned that no request asked for)
-    Status: open (24 Nov)
-    How: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or slip past that was shut before
+    Spec: test/features/character/a-perk-at-rest.pin.test.ts
+    In: Character › A trait's perk
+    Test: is theirs once taken: what it lets them do is the company's to do, and no more is asked
+    Status: closed (25 Dec, triage-1225): the capability's one pin is met, as the scenario above this one names it. A
+      level gained at a rest asks a perk; Back Way taken, a way to slip past to the loft is offered where none stood
+      before, and is walked · before: open (24 Nov)
+    How: as it stood on 24 November: 0 of 1 pins met; open: a level gained opens a way to talk, climb, decipher or
+      slip past that was shut before
     When: M22-beta, feature map
 
   @OR-6079 @P3 @direction
