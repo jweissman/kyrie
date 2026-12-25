@@ -8,8 +8,10 @@ Module world_needs "Food and sleep" {
   Relation sleeps(group). Relation weary(group).
   Measure lastSlept(group).
   Goal false.
+  // A ration cooked in a pot goes further: it keeps a company that carries one four hours longer (a rest's too: care.kyr).
   Rule meal when eats(?g) and watch(clock) >= nextMeal(?g) and quantity(?g, rations) >= 1 {
     Decrease quantity(?g, rations) by 1. Increase nextMeal(?g) by 144. Retract hungry(?g).
+    If servesAs(?k, cooking) and holding(?g, ?k), Increase nextMeal(?g) by 24.
   }
   // A hungry company fights weary, as a sleepless one does (see Environment.weary).
   Rule hunger when eats(?g) and watch(clock) >= nextMeal(?g) and quantity(?g, rations) < 1 and not hungry(?g) {

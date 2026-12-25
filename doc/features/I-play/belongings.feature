@@ -513,6 +513,12 @@ Feature: Belongings with a history
     Test: taken up, eases a company its load had slowed
     Sources: OR-9862 (the owner, 17 December: "all items should use usable and useful")
 
+  Scenario: A ration cooked in a pot lasts four hours longer
+    Spec: test/small/gear-carries.test.ts
+    In: a pot
+    Test: makes a ration last four hours longer, at the day's meal and at a rest's
+    Sources: OR-9860 (the owner, 24 December: defined, usable, aligned, placed, useful, integrated)
+
   Scenario: Caltrops scattered under a foe slow it, and a net cast over one entangles it
     Spec: test/small/gear-thrown.test.ts
     In: gear used against a foe
