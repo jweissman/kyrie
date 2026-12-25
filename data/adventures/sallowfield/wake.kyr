@@ -9,7 +9,8 @@ Module sallowfield "Three Nights at Sallowfield" {
   Objective ob_news when watch(clock) < 120 and not knowsNumbers(party) toward crowther, ashworth "A company of unpaid soldiers has been seen on the east road. Crowther the shepherd, Nan Ashworth and the reeve each know a different part.".
   Objective ob_watch when watch(clock) < 78 and not watchedFord() toward ford_stones "His riders will come to the ford at dusk. What they find there will be told.".
   Objective ob_works when not planned(party) and not barricadeUp(party) and not bridgeCut(party) toward stansfield "There are two days. A wall, a cut, a flood and a drill each take hours the others need.".
-  Objective ob_parley when parleyHeld(party) and not wyreMet(party) toward parley_stone "A white rag on a lance, by the standing stone.".
+  // While he waits there and no longer (wyre_leaves): a commoner of s7 had been led to the stone after he had gone.
+  Objective ob_parley when parleyHeld(party) and not wyreMet(party) and watch(clock) < assaultAt(wyre) - 36 toward parley_stone "A white rag on a lance, by the standing stone.".
   Objective ob_night when battleOn() and not dawned(party) toward ford_stones "It is dark. They are coming.".
   Milestone m_scout "caught the boy in the reeds" worth 150 when heldScout(lowes).
   Milestone m_lowes_runner "gave the scout a job worth trusting" worth 180 when lowesRunner(party).

@@ -73,8 +73,8 @@ describe('World › An aim led from inside', () => {
 
 // What the aim waits on comes true outside (CL-65, the barrow's crown: held in the halls, the aim had said the barrow
 // was still to be explored): where a rule makes it so by the company standing somewhere (in daylight, the crown in
-// hand), the step is the nearest place the company knows where it would; the first of the ways there is gold, room by
-// room; and at night there, the wait for first light.
+// hand), the step is the nearest place the company knows where it would; the walk out there is gold; and at
+// night there, the wait for first light.
 const halls = `
   Place moor "the moor" is wilderness at 0, 0.
   Place mouth "the barrow's mouth" is room within moor at 0, 0 outdoors.
@@ -92,13 +92,12 @@ const halls = `
   Objective bring when not raised() "Bring the king's crown up into the daylight.".
   Goal false.`;
 describe('World › An aim that comes true outside', () => {
-  it('leads out room by room to where it would, the crown in hand, and is done there', async () => {
+  // In one walk, the rooms between been through already (OR-11318).
+  it('leads out in one walk to where it would, the crown in hand, and is done there', async () => {
     const t = await Lead.held();
     expect(t.glance.lead).toMatchObject({ source: 'placed', next: ['t__mouth'] });
-    expect(Lead.gold(t)).toEqual(['go(t__arch,t__passage)']);
-    await t.perform('go(t__arch,t__passage)');
-    expect(Lead.gold(t)).toEqual(['go(t__door,t__mouth)']);
-    await t.perform('go(t__door,t__mouth)');
+    expect(Lead.gold(t)).toEqual(['travel:t__mouth']);
+    await t.perform('travel:t__mouth');
     expect(t.journey.holds('raised')).toBe(true);
   });
   it('waits for the day where only the night stands in its way', async () => {

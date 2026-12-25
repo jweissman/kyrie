@@ -33,7 +33,7 @@
     },
     "packages/kyr-lang": {
       "name": "kyr-lang",
-      "version": "0.10.0",
+      "version": "0.12.0",
       "dependencies": {
         "deem": "git+https://github.com:443/jweissman/deem.git#12cebde050de752ab484f1d84055c7a54d63a38a",
         "ohm-js": "^17.5.0",

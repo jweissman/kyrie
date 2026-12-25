@@ -13,6 +13,7 @@ export class PlacePages {
   // company came, place:came, an act that moves it, never pressed in seeking).
   static readonly back = '[data-choice="place:back"]';
   static readonly backable = PlacePages.back;
+  static readonly came = 'place:came';
   // The person lens (OR-8198), the company's own page, given from the first page.
   static readonly self = '[data-choice="place:self"]';
   static readonly kind = '[data-choice^="place:kind:"]';

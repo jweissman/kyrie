@@ -171,6 +171,11 @@ export class MonoDriver {
     const raised = `${sheet} ${choice} >> visible=true >> nth=0`, shown = `.intentions ${choice} >> visible=true >> nth=0`;
     const has = async (s: string) => (await this.page.locator(s).count()) > 0;
     if (await has(raised)) { await this.click(raised); return; }
+    // The way the company came is the last of the four, under a row of its own (WayBack: place:came), by the same act.
+    const { choices, asked } = await this.inspect(), does = choices[index]?.command;
+    if (does && !await has(shown) && asked?.some(c => c.id === PlacePages.came && c.command === does)) {
+      await this.pressAsked(PlacePages.came); return;
+    }
     // In a conversation, what is not among the few things salient is under Something else.
     for (let pages = 0; pages < 12 && !await has(shown) && await has('[data-action="more-talk"]'); pages++) {
       await this.click('[data-action="more-talk"]');

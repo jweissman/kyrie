@@ -201,10 +201,10 @@ Feature: Aims and the gold thread
     In: World › An aim led from inside
     Test: leads no way out of its own town for one in a room of it not yet been to
 
-  Scenario: leads out room by room to where it would, the crown in hand, and is done there
+  Scenario: leads out in one walk to where it would, the crown in hand, and is done there
     Spec: test/features/world/aim-lead.pin.test.ts
     In: World › An aim that comes true outside
-    Test: leads out room by room to where it would, the crown in hand, and is done there
+    Test: leads out in one walk to where it would, the crown in hand, and is done there
 
   Scenario: waits for the day where only the night stands in its way
     Spec: test/features/world/aim-lead.pin.test.ts
@@ -435,10 +435,10 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads from a room whose every way has been along on toward a room not yet been to
 
-  Scenario: leads out of a dead end by the one way there is
+  Scenario: leads out of a dead end by the one way there is, as far as the rest of the site begins
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
-    Test: leads out of a dead end by the one way there is
+    Test: leads out of a dead end by the one way there is, as far as the rest of the site begins
 
   Scenario: leads one alone back to Alma by gold where nothing more of the deep is open to her
     Spec: test/features/world/gold-to-help.pin.test.ts

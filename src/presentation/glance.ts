@@ -432,7 +432,8 @@ export class Glance {
     const on = LeadsOn.of(campaign, screen, { ways: KnownWays.unseen, named: aims.named, inward });
     // And no way back out of a site beside it (OR-8094: at the fallen stones the way out up the ride had gone round to
     // the green, which led back down to them toward the workings unseen).
-    for (const id of on.on?.size ? [...inward] : []) { if (!on.on!.has(id.slice(1)) && id[0] === '^') { inward.delete(id); } }
+    // Nor the first step of a walk led on past it (`~`): one thread, the walk's (OR-11318).
+    for (const id of on.on?.size ? [...inward] : []) { if (!on.on!.has(id.slice(1)) && '~^'.includes(id[0]!)) { inward.delete(id); } }
     // And the way to each place the company was told of and has not been (LeadsOn.told, OR-10202): the words said it
     // is there, so the way there leads on.
     const told = LeadsOn.told(campaign, screen);

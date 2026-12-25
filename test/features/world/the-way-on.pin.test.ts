@@ -85,8 +85,8 @@ describe('World › The way on', () => {
       party: [{ name: 'Odile', raceId: 'human', classId: 'warrior' }] });
     await t.play('>t__hall', '>t__gallery', '>t__hall', '>t__recess');
     expect(Guarded.dreaded(t.campaign, 't__den')).toBe(true);
-    const back = rows(t).find(o => o.choice.endsWith('t__hall'))!;
-    expect(marked(t)).toEqual([back.label]);
-    expect(t.glance.acts.find(a => a.choice === back.choice)?.note).toBe('on toward the vault');
+    // In one walk, through the hall it has been in to the gallery the vault lies beyond (OR-11318): no other row leads.
+    expect(marked(t)).toEqual(['To the gallery']);
+    expect(t.glance.acts.map(a => [a.label, a.why, a.note])).toEqual([['To the gallery', 'leads', 'on toward the vault']]);
   });
 });

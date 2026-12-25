@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from './support/tiny';
+import { MenuTree } from '../src/frame/menu-tree';
+import { PlaceQuestion } from '../src/frame/place-question';
+import type { Frame } from '../src/creation/protocol';
 import { Undertakings } from '../src/presentation/undertakings';
 
 // Each probe on the kernel and the packages it reads (OR-407).
@@ -103,6 +106,26 @@ describe('what pulls after an aim', () => {
     await t.perform('change_thing(t__well_clean)');
     expect(t.glance.next).toMatchObject({ kind: 'lead', text: 'A green light burns at night in the lone tower.',
       command: 'travel:t__tower' });
+  });
+  // The page had drawn it as a button of its own beside a full four (OR-11320: b2's walk, in the browser).
+  it('has the act that takes it up among the page\'s four, never as a fifth', async () => {
+    const things = ['cart', 'trough', 'gate', 'post'].map(n => `Thing ${n} "the ${n}" at yard {
+      State whole "The ${n} is whole.". State shaken "The ${n} is shaken.". Change shaken "Shake the ${n}" from whole to shaken. }`);
+    // The tower two rooms off, in the same town: a walk about it, and so on no page of the place's own.
+    const town = lead.replace('Place yard "the yard" is room at 0, 0 outdoors.', `Place hythe "Hythe" is settlement.
+      Place yard "the yard" is room within hythe at 0, 0 outdoors. Place lane "the lane" is room within hythe at 1, 0 outdoors.`)
+      .replace('is room at 3, 0 outdoors', 'is room within hythe at 3, 0 outdoors')
+      .replace('is path between yard and tower.', `is path between lane and tower.
+      Passage gap "the gap" is path between yard and lane.`);
+    const t = await start(town.replace('Goal false.', `${things.join('\n')}\n  Goal false.`));
+    t.follow('well');
+    await t.perform('go(t__gap,t__lane)');
+    await t.perform('go(t__gap,t__yard)');
+    await t.perform('change_thing(t__well_clean)');
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const rows = PlaceQuestion.of({ ...frame, menu: MenuTree.kept(frame) })!.rows.map(r => r.label);
+    expect(rows).toHaveLength(4);
+    expect(rows).toContain(t.glance.next!.label!);
   });
   it('says nothing while the aim followed is held', async () => {
     const t = await start(two);

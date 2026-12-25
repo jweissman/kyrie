@@ -56,7 +56,9 @@ export class LeadsOn {
     // past the gate-hall's eels a hurt mage had fled, and up again, round and round).
     // Nor into the dark with nothing to see by (a lone warrior's candle had burned out in the ore pass: the gold led
     // out to the adit's mouth, and there the page led on into the dark again, five times over: the led lives' reading).
-    const held = (rest.length && !rest.includes(choice ?? '')) || on.some(p => Guarded.dreaded(campaign, p))
+    // (A walk is the way it begins by: the page had marked nothing in a recess, the walk on past the hall being no exit
+    // of it, OR-11318.)
+    const held = (rest.length && !rest.includes(first?.id ?? '')) || on.some(p => Guarded.dreaded(campaign, p))
       || !!CompanyLight.of(campaign, screen).dark?.has(on[0]!)
       // Nor past a place whose own page said that what the aim waits on past it is beyond the company
       // (LedAgain.stopped).

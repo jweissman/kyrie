@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
-import { SheetCamera } from '../scripts/contact-sheet-camera';
+import { SheetCamera, type SheetMiss } from '../scripts/contact-sheet-camera';
 import { SheetHour } from '../scripts/contact-sheet-hour';
 
 // The fight's hand has room for its rows (OR-8306; the lead, 13 December: "on a phone the fight offers one move whole,
@@ -40,18 +40,18 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the fight\'s hand has room for its 
       const { page, driver: d, errors } = await MonoBrowser.page(browser, { width, height },
         { site, query: '?world=a1&origin=lost' });
       page.setDefaultTimeout(30000);
-      const seen: number[] = [];
+      const seen: number[] = [], misses: SheetMiss[] = [];
       // The camera of the sheets' walk, the rows counted when the fight is pictured (and its pictures kept apart).
       const cam = new (class extends SheetCamera {
         override async shot(name: string, caption: string): Promise<void> {
           if (name === 'fight') { await d.settle(); await page.waitForTimeout(600); seen.push(await whole(page), await rows(page)); }
           return super.shot(name, caption);
         }
-      })(page, d, { out: site, size: `${width}x${height}`, walk: 'hand', shots: [], misses: [] });
+      })(page, d, { out: site, size: `${width}x${height}`, walk: 'hand', shots: [], misses });
       const hour = new SheetHour(page, d, cam);
       await hour.opening();
       await hour.fight();
-      expect(seen.length).toBe(2);
+      expect(seen.length, misses.map(m => `${m.step}: ${m.why.slice(0, 600)}`).join('\n')).toBe(2);
       expect(seen[0]).toBeGreaterThanOrEqual(Math.min(least, seen[1]!));
       expect(errors).toEqual([]);
       await page.close();

@@ -15,6 +15,7 @@ import { QuestionPages, type Group, type Page } from './question-pages';
 import { DangerRows } from './danger-rows';
 import { WayBack } from './way-back';
 import { OnwardRows, type Laid } from './onward-rows';
+import { Pulled } from './pulled';
 import { SpeechOwed } from '../presentation/speech-owed';
 import { Doable } from '../presentation/doable';
 import { ThingAsked } from './thing-asked';
@@ -218,8 +219,9 @@ export class PlaceQuestion {
     // first page holds: no page turned on from it (doc/design/menu-items.md rule 4, "The default view has no More…"),
     // the rest a lens away; and the aim's next step stands among them (see gilt).
     const lensed = Object.keys(frame.leaf.glance?.lenses ?? {}).length > 1;
-    const gilt = this.gilt(menu, { four: offered.slice(0, room),
+    const laying = this.gilt(menu, { four: offered.slice(0, room),
       bumped: offered.slice(room), kept: kept0, promoted: Math.min(room, same) }, lensed && !gold, room);
+    const gilt = Pulled.placed(frame, all, laying, { room, stays: laying.four.filter(c => this.stays(menu, c)) });
     const out = frame.leaf.glance?.compass?.out?.command;
     const ranked = lensed && out !== came?.command ? OnwardRows.out(gilt, out, c => this.golden(menu, c)) : gilt;
     const danger = DangerRows.laid(frame, menu, ranked, { room, came,

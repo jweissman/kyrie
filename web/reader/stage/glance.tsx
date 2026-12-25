@@ -174,7 +174,7 @@ export class GlanceStage {
         {Typography.curl(Words.upper(p.text))}</p>;
       case 'changed': return <Told.Changed lines={p.lines} />;
       case 'asked': return s.pending ? null : <Told.Asked text={p.text} />;
-      case 'next': return !s.pending && g.next ? <NextPull.View app={app} next={g.next} /> : null;
+      case 'next': return !s.pending && g.next ? <NextPull.View next={g.next} /> : null;
       default: return null;
     }
   }
@@ -339,8 +339,8 @@ export class GlanceStage {
     // the engine's note (a camp "until morning", a rest until the hour it ends), said before it is chosen, at one press
     // (OR-185: nothing held; the hold had been the only sign of its cost).
     // Its words on one line, as the engine says (OR-8558: RowDepth.line), what it is done by beside them.
-    const [going, how] = Words.going(RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice],
-      () => a.label));
+    const words = RowDepths.words(app.state.frame?.question?.lenses?.[lens]?.depths?.[a.choice], () => a.label);
+    const [going, how] = Words.going(words);
     const spends = lens === 'time' && c?.note && !going.toLowerCase().includes(c.note.toLowerCase()) ? c.note : '';
     const risks = [how ?? '', spends, c?.cast?.said, ...(c?.marks ?? []).map(m => Words.upper(m.said))].filter(Boolean).join(' · ');
     if (c && draw.index.has(c.id)) {
@@ -356,10 +356,10 @@ export class GlanceStage {
     const cast = own.cast && !a.disabled ? { aside: Typography.curl(own.cast.said), brief: own.cast.brief } : {};
     // One that asks before it is done is drawn as every act is, saying what it asks once chosen (OR-2821).
     if (!a.disabled && !own.disabled && Act.asks(own)) {
-      return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(a.label)} {...mark} {...cast} />;
+      return <ChoiceRow.Act choice={own} draw={draw} label={Typography.curl(words)} {...mark} {...cast} />;
     }
     return <ChoiceRow.Button className={a.disabled ? 'shut' : ''} data={{ choice: a.choice }} act={a.choice} {...mark}
-      onClick={() => { if (!a.disabled && !own.disabled) { app.choose(own); } }} label={Typography.curl(a.label)}
+      onClick={() => { if (!a.disabled && !own.disabled) { app.choose(own); } }} label={Typography.curl(words)}
       {...own.emblem ? { glyph: own.emblem } : {}} {...a.disabled ? { aside: Typography.curl(a.disabled) } : cast} />;
   }
   // A notice put up here and not yet read, met on the scene itself (M19-86: the notice that sets a town's jobs had been

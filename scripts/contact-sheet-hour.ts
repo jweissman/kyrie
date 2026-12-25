@@ -128,10 +128,22 @@ export class SheetHour {
       }
       const led = (await d.inspect()).glance?.acts.find(a => SheetHour.leads.includes(a.why)
         && !this.visited.has(a.choice) && offered.some(c => c.id === a.choice));
-      if (led) { this.visited.add(led.choice); await d.pick(c => c.id === led.choice, led.choice); continue; }
+      if (led) {
+        this.visited.add(led.choice);
+        await d.pick(c => c.id === led.choice, led.choice);
+        await this.setOut();
+        continue;
+      }
       await this.onward();
     }
     throw new Error('no fight within a score of steps');
+  }
+  // A journey led to is the map's, opened on where it goes (view:map): set out on, as a player does who asked for it.
+  private async setOut(): Promise<void> {
+    const { page, d } = this, go = '.plan [data-action="set-out"]';
+    if (!await page.locator('.field-land.board').count()) { return; }
+    await page.waitForSelector('.field-land.board[data-board="ready"]', { timeout: 180000 });
+    if (await page.locator(go).count()) { await MonoDriver.press(page, go); await d.settle(); }
   }
   // Someone on offer who keeps a stall, talked with until the talk offers their goods: each person on offer in turn
   // (five at most, none twice), the talk's pages turned for its trade; where no one here keeps one, the first way on,
