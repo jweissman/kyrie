@@ -25,9 +25,11 @@ export class SimplicityCensus {
   static readonly callings = ['warrior', 'mage', 'monk', 'thief'];
   static readonly moves = 40;
   // A row's verb: its first word as the player reads it, after whose it is where it says ("Wenna Hale: light a
-  // torch"); a way's, whatever its words ("Down to the cellar", "To the landing"), is going.
-  static verb(row: Pick<Choice, 'label' | 'tone'>): string | undefined {
+  // torch"); a way's, whatever its words ("Down to the cellar", "To the landing"), is going. One of the company
+  // tended by the one way there is says it after whom ("Tend Hob: bind the wounds"), and is tending (Tending).
+  static verb(row: Pick<Choice, 'id' | 'label' | 'tone'>): string | undefined {
     if (row.tone === 'way') { return 'go'; }
+    if (/^mend:/.test(row.id) && row.label.includes(': ')) { return 'tend'; }
     const said = Typography.plain(row.label).trim().replace(/^[^:]{1,40}:\s+/, '');
     return /^[A-Za-z][a-z'’-]*/.exec(said)?.[0]?.toLowerCase();
   }
