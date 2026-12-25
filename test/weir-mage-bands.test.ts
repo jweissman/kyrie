@@ -56,10 +56,11 @@ describe('the weir life\'s mage against every band of her first hour', () => {
   it('wins the undertown with Gesk that she loses alone, and is still beyond the howe\'s worst', () => {
     const won = (xs: Banded[]) => xs.filter(b => b.won * 10 >= b.trials * 8).length;
     const under = (xs: Banded[]) => xs.filter(b => b.minutes <= 61);
-    // But the hollow-stalker, which she can beat by guarding against its leap and striking it as it lands (28 December:
-    // OR-11030); it is still told as a fight that could be lost, as it is to one who only strikes.
-    expect(under(alone).find(b => b.name === 'the hollow-stalker')?.said).toBe('grave');
-    expect(won(under(alone).filter(b => b.name !== 'the hollow-stalker'))).toBeLessThanOrEqual(2);
+    // What she could beat by guarding against its leap (the hollow-stalker: OR-11030) is told all the same as a fight
+    // that could be lost, as it is to one who only strikes; whether one is in reach is the world's draw (OR-11175).
+    const leaps = (b: Banded) => b.name === 'the hollow-stalker';
+    expect(under(alone).filter(b => leaps(b) && b.said !== 'grave')).toEqual([]);
+    expect(won(under(alone).filter(b => !leaps(b)))).toBeLessThanOrEqual(2);
     expect(won(under(hired))).toBeGreaterThanOrEqual(15);
     for (const n of ['Wulfric Reed-Walker', 'the king\'s sworn', 'the household of the king']) {
       expect([n, hired.find(b => b.name === n)?.said]).toEqual([n, 'deadly']);

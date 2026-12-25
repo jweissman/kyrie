@@ -8,6 +8,7 @@ import { TalkWay } from '../../support/talk-way';
 import { RunnerFind } from '../../support/runner-find';
 import { Gauntlet } from '../../support/gauntlet';
 import { Beside } from '../../../src/campaign/beside';
+import type { Campaign } from '../../../src/campaign/campaign';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The reference loop (the owner, 25 November:
 // doc/design/direction-2026-11-25-reference-game.md §1, "one tiny settlement → one nearby wilderness → discoverable
@@ -29,6 +30,20 @@ type Row = { id: string; label: string; opens?: Row[] };
 const flat = (rs: Row[]): Row[] => rs.flatMap(r => [r, ...flat(r.opens ?? [])]);
 const rows = (s: Said): Row[] => flat([...s.offer?.primary ?? [], ...s.offer?.rest ?? [],
   ...Object.values(s.offer?.lenses ?? {}).flat()] as Row[]);
+class Newcomers {
+  // Of a hundred fights of whoever stands where the company does against it, by the game's own tactics, those it wins.
+  static beaten(c: Campaign): number {
+    const read = c.readout, here = c.world.one('at', 'party'), standing = (g: string) => c.world.one('at', g) === here
+      && c.world.test({ kind: 'call', name: 'able', args: [g] } as never);
+    const foes = Object.keys(read.inhabitants).filter(standing)
+      .flatMap(g => Beside.members(c.world, read.inhabitants, g)).filter(id => !read.partyIds.includes(id))
+      .map(id => read.creatures.find(x => x.id === id)!);
+    const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
+    expect(foes.length).toBeGreaterThan(0);
+    return Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, foes,
+      `newcomers-${i}`))).filter(f => f.won).length;
+  }
+}
 describe('World › The reference loop', () => {
   it('trades with both traders, finds the way down in the old woods, descends, retreats, recovers, sells and descends again', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 's0', '--as', 'human/warrior/Wenna',
@@ -51,24 +66,23 @@ describe('World › The reference loop', () => {
       const asked = FavourAsked.answer(rows(s));
       if (asked) { await say(asked.id); moves--; }
     };
-    const to = (place: string) => say(`exit:${P(place)}`);
-    // What someone of the company fights in or with is never sold by the walk: its sale is asked about first (OR-2660:
-    // Thea's battleaxe and scale mail had gone to the store for rope, and she fought the newcomers with her fists).
-    const kept = (o?: Row & { marks?: string[] }) => {
-      if (o && /^Sell /.test(o.label) && o.marks?.includes('grave')) { throw new Error(`${o.label}: someone would go without it`); }
+    // The way itself, where who is heard in there could be drawn out besides.
+    const to = (place: string) => {
+      const way = `exit:${P(place)}`;
+      return say(rows(s).some(x => x.id === `${way}/0:Go`) ? `${way}/0:Go` : way);
     };
     const act = async (words: string) => {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
       s = way.said;
-      kept(found);
+      RunnerFind.unsold(found);
       if (!found) { throw new Error(`${words} at ${at()} not among ways ${rows(s).filter(x => /^(exit|travel)/.test(x.id)).map(x => x.id).join(' ')}; ${rows(s).map(x => x.label).join(' | ')}`); }
       await say(found.id);
     };
     const maybe = async (words: string) => {
       const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
       s = way.said;
-      kept(found);
+      RunnerFind.unsold(found);
       if (found) { await say(found.id); }
       return !!found;
     };
@@ -76,11 +90,14 @@ describe('World › The reference loop', () => {
     const lit = async () => {
       if (/pitch dark|gutters out|burns down/.test(s.scene.lines.join(' '))) { await maybe('light a torch|light a candle'); }
     };
-    // The first level's way to its back-stone: the rune on it read and sprung with the pole, the first time.
-    const down = async () => {
-      await to('ud_barrow_mouth'); await to('ud_barrow_passage'); await lit();
-      await maybe('^Look closely at the glowing rune'); await maybe('pole'); await lit();
-      await to('ud_barrow_chamber'); await lit(); await to('ud_barrow_back_stone'); await lit();
+    // The first level's way to its back-stone: whatever snare is on it read and sprung with the pole, the first time.
+    // Or as far on it as till says; on from there.
+    const down = async (till = () => false) => {
+      for (const room of ['mouth', 'passage', 'chamber', 'back_stone'].map(x => `ud_barrow_${x}`)) {
+        if (till()) { return; }
+        if (rows(s).some(x => x.id.startsWith(`exit:${P(room)}`))) { await to(room); await lit(); }
+        if (room.endsWith('passage')) { await maybe(RunnerFind.snare); await maybe('pole'); await lit(); }
+      }
     };
     const dealer = c.module.entities.find(e => e.id === P('innkeeper'))!.name.split(', ')[0]!;
     // The store's wares are bought within its keeper's talk (OR-801: a trader's wares are the trader's), opened by
@@ -125,7 +142,8 @@ describe('World › The reference loop', () => {
     expect(s.scene.lines.join(' ')).toMatch(/older than the woods above it/);
     // The ledge: what the last party left. Then the first level, and what holds it.
     await act('^Search here'); await act('^Collect a hooded lantern');
-    await down(); await act('^Attack the');
+    await down(); await act('^Attack the'); await lit();
+    for (let i = 0; i < 3 && await maybe('^Attack the'); i++) { await lit(); }
     expect(rows(s).some(x => /^Attack the/.test(x.label))).toBe(false);
     // Retreat: out, the whole way, as one act; then the shrine, to rest.
     await act(`^Out to ${c.module.entities.find(e => e.id === P('green'))!.name}`);
@@ -139,13 +157,12 @@ describe('World › The reference loop', () => {
     await to('green'); await to('taproom'); await talk(dealer); await act('^Sell healing herbs');
     expect(coin()).toBeGreaterThan(before);
     // The second trip prepared for: the shrine-keeper, asked what lies past the first level, says what the second
-    // wants (bones turn a blade; the wrapped dead burn: WoodsCounsel, from what lives there), and the store sells it.
+    // wants (bones turn a blade: WoodsCounsel, from what lives there), and the store sells it.
     const priest = c.module.entities.find(e => e.id === P('priest'))!.name.split(', ')[0]!;
     const heart = c.module.entities.find(e => e.id === P('green'))!.name;
     await to('green'); await to('shrine'); await talk(priest); await act('what lies past the passage-grave');
-    // In either order (the halls' dwellers as drawn since OR-1234).
+    // (Whatever else is laid there is counselled too: the wrapped dead's fire, where the world has drawn any.)
     expect(s.scene.lines.join(' ')).toContain('a club');
-    expect(s.scene.lines.join(' ')).toContain('Take fire');
     await to('green'); await store(); await act('^Buy a club'); await act('^Buy an oil firebomb');
     // And food to go down with (each descent eats a ration: OR-5442), the hooded lantern found at the stair sold.
     await act('^Sell a hooded lantern'); await act('^Buy one ration');
@@ -166,7 +183,11 @@ describe('World › The reference loop', () => {
     if (rows(s).some(x => /^Wait until dark/.test(x.label))) { await act('^Wait until dark'); }
     await act('^Wait until first light');
     await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
-    await act('^Light a torch'); await to('ud'); moves = 0; await down();
+    // Which of the level's rooms they moved into is the level's draw: they are met there, on the way to the back-stone.
+    await act('^Light a torch'); await to('ud'); moves = 0;
+    const come = P('ud_barrow_newcomers');
+    await down(() => c.world.one('at', come) === at());
+    expect(c.world.one('at', come)).toBe(at()!);
     expect(s.scene.lines.join(' ')).toMatch(/whoever lives here came after you went/);
     expect(rows(s).some(x => /^Attack /.test(x.label))).toBe(true);
     // Past the newcomers, and down: the second level, deeper than the first trip, and its bone hounds met.
@@ -175,17 +196,9 @@ describe('World › The reference loop', () => {
     // stands, by the game's own tactics, it wins at least four in five. Two gnoll warriors had beaten Wenna and Thea,
     // whole, 43 times in 100 on the dice keyed by who draws them (56 on the old stream), so the walk had passed on its
     // one fight's luck; the barrow's incomers are diggers now (data/generation/deep/barrow.json: 100 of 100).
-    const read = c.readout, here = at(), standing = (g: string) => c.world.one('at', g) === here
-      && c.world.test({ kind: 'call', name: 'able', args: [g] } as never);
-    const foes = Object.keys(read.inhabitants).filter(standing)
-      .flatMap(g => Beside.members(c.world, read.inhabitants, g)).filter(id => !read.partyIds.includes(id))
-      .map(id => read.creatures.find(x => x.id === id)!);
-    const us = read.partyIds.map(id => read.creatures.find(x => x.id === id)!).filter(x => x.state.hp > 0);
-    expect(foes.length).toBeGreaterThan(0);
-    const beaten = Array.from({ length: 100 }, (_, i) => Gauntlet.fought(Gauntlet.between(c.catalog, us, foes,
-      `newcomers-${i}`))).filter(f => f.won).length;
-    expect(beaten).toBeGreaterThanOrEqual(80);
-    await act('^Attack '); await lit(); await act('^Lever the jammed counterweight'); await lit(); await act('^Down to');
+    expect(Newcomers.beaten(c)).toBeGreaterThanOrEqual(80);
+    await act('^Attack '); await lit(); if (at() !== P('ud_barrow_back_stone')) { await down(); }
+    await act('^Lever the jammed counterweight'); await lit(); await act('^Down to');
     await lit();
     expect(at()).toMatch(new RegExp(`^${P('ud_halls')}_`));
     // From the ledge to the halls, the second trip: every room of the first level again, and the stair.
@@ -198,7 +211,7 @@ describe('World › The reference loop', () => {
     // Home with nothing left to eat (each descent eats a ration: OR-5442), the keep worked for, a night on the house.
     await to('shrine'); await act('^Work for .* keep|^Rest six hours');
     await talk(priest); await act('what lies past the halls');
-    expect(s.scene.lines.join(' ')).toMatch(/Take fire/);
+    expect(s.scene.lines.join(' ')).toMatch(/\bTake \w+/);
     // The third trip: through the halls to the king's door, and down into the third level.
     // The rope first, the purse all but empty (the halls bring nothing home to sell): the other pole pays for it, the
     // rune long sprung, and Thea's scale mail is hers to fight in.
@@ -216,15 +229,33 @@ describe('World › The reference loop', () => {
     expect(at()).toBe(P('ud_halls_stair_foot'));
     expect(moves).toBeLessThan(walked);
     await maybe('^Attack '); await lit();
-    for (const room of ['ud_halls_bone_hall', 'ud_halls_gallery', 'ud_halls_kings_door']) {
-      const way = rows(s).find(x => x.id === `exit:${P(room)}` || x.id === `exit:${P(room)}/0:Go`);
-      // A way refused while something here still bars it is fought for first (the halls' dead come at you).
-      const went = way && await r.ask(JSON.stringify({ act: way.id }));
-      if (went && 'error' in went) { await maybe('^Attack '); await to(room); } else if (went) { s = went as Said; }
-      for (let i = 0; i < 40 && s.moment === 'fight' && !s.end; i++) {
-        s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+    const door = async () => {
+      for (const room of ['ud_halls_bone_hall', 'ud_halls_gallery', 'ud_halls_kings_door']) {
+        const on = () => rows(s).find(x => x.id === `exit:${P(room)}` || x.id === `exit:${P(room)}/0:Go`);
+        // Whatever snare is across it looked at, then set off or gone by, as on the first level.
+        if (!on()) { await maybe(RunnerFind.snare); await maybe('pole'); await lit(); }
+        const way = on() ?? rows(s).find(x => x.id.startsWith(`exit:${P(room)}/0:Risk`));
+        // A way refused while something here still bars it is fought for first (the halls' dead come at you).
+        const went = way && await r.ask(JSON.stringify({ act: way.id }));
+        if (went && 'error' in went) { await maybe('^Attack '); await to(room); } else if (went) { s = went as Said; }
+        for (let i = 0; i < 40 && s.moment === 'fight' && !s.end; i++) {
+          s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
+        }
+        await lit(); await maybe('^Attack '); await lit();
       }
-      await lit(); await maybe('^Attack '); await lit();
+    };
+    await door();
+    // Whoever holds the king's door costs a company of two dear: home again to mend, and back to the door they held.
+    if (ScreenModel.build(c).party.some(m => m.hp * 2 < m.maxHp)) {
+      await act(`^Out to ${heart}`); await maybe('^Tend .*: bind the wounds'); await to('shrine');
+      await act('^Work for .* keep|^Rest six hours'); await maybe('^Take a pallet'); await to('green'); await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
+      await act('^Light a ');
+      // The journey stops where someone has moved in since the night before: dealt with, and on room by room.
+      await say(`travel:${P('ud_halls_stair_foot')}`); await lit();
+      if (at() !== P('ud_halls_stair_foot')) {
+        await maybe('^Attack '); await lit(); await down(); await act('^Down to'); await lit();
+      }
+      await door();
     }
     // The king's door sealed with a stone, broken; and down.
     if (!await maybe('^Down to')) { await act('Break the seal-stone'); await lit(); await maybe('^Down to'); }
@@ -234,10 +265,13 @@ describe('World › The reference loop', () => {
     await act("^Climb the king's chimney and leave a rope");
     // Seen hanging by a light (a torch gone out as the rope went up had left it unknown).
     await lit();
-    await act(`^Out to ${heart}`);
-    await to('wood_edge'); await to('wood_ride'); await to('wood_burners'); await to('wood_stones');
-    await act('^Light a torch');
+    // (Whoever has come in at the stair's foot meanwhile stops them on the way, and does not bar it.)
+    await act(`^Out to ${heart}`); if (at() !== P('green')) { await act('^Up to'); await act(`^Out to ${heart}`); }
+    for (const x of at() === P('green') ? ['edge', 'ride', 'burners', 'stones'] : []) { await to(`wood_${x}`); }
+    await maybe('^Light a ');
+    // In one act, its legs walked, or stopped once by them, and on by the rope in one more.
     moves = 0; await say(`travel:${P('ud_grave_antechamber')}`);
-    expect([at(), moves]).toEqual([P('ud_grave_antechamber'), 1]);
+    if (at() === P('ud_halls_stair_foot')) { await to('ud_grave_antechamber'); }
+    expect([at(), moves < 3]).toEqual([P('ud_grave_antechamber'), true]);
   }, 600000);
 });

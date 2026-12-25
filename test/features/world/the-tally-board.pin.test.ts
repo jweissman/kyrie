@@ -9,6 +9,7 @@ import { ItemKnown } from '../../../src/presentation/item-known';
 import { KnownNames } from '../../../src/presentation/known-names';
 import { TradeModel } from '../../../src/presentation/trade-model';
 import { Knowing } from '../../../src/presentation/knowing';
+import { DeepKnown } from '../../../src/world/deep/deep-known';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The tally-board (the owner, 29 November,
 // evening: "some kind of reliable quest-giver in town, some kind of institutions you can get involved with, a clearer
@@ -42,7 +43,11 @@ describe('World › The tally-board', () => {
         s = await r.ask(JSON.stringify({ act: RunnerFight.through })) as Said;
       }
     };
-    const to = (place: string) => say(`exit:${P(place)}`);
+    // The way itself, where who is heard in there could be drawn out besides.
+    const to = (place: string) => {
+      const way = `exit:${P(place)}`;
+      return say(rows(s).some(x => x.id === `${way}/0:Go`) ? `${way}/0:Go` : way);
+    };
     const act = async (words: string) => {
       const way = await TalkWay.find(r, s, x => new RegExp(words, 'i').test(x.label)), found = way.o;
       s = way.said;
@@ -80,9 +85,24 @@ describe('World › The tally-board', () => {
       if (first) { await act('^Wait an hour'); first = false; }
       await maybe('^Light a torch'); await to('ud'); await lit();
     };
+    // The rooms of the first level from one of them to the one the job's words name, each a step from the last.
+    const ways = (from: string, said: string): string[] => {
+      const words = said.replaceAll('’', "'"), named = (id: string) => words.includes(c.module.entities.find(e => e.id === id)?.name ?? '?');
+      const paths = [[P(from)]], been = new Set(paths[0]);
+      for (const path of paths) {
+        if (named(path.at(-1)!)) { return path.slice(1).map(id => id.slice(P('').length)); }
+        for (const [way, a, b] of c.world.related('connects').map(r => r.args)) {
+          if (a !== path.at(-1) || !b!.startsWith(P('ud_barrow_')) || been.has(b!) || DeepKnown.crosses(way!)) { continue; }
+          been.add(b!); paths.push([...path, b!]);
+        }
+      }
+      throw new Error(`No room of the first level is named by ${said}`);
+    };
     const back = async () => {
       if (!await maybe('^Hide in the cleft|^Wait until first light')) { /* nothing hunts the way out */ }
-      await act(`^Out to ${heart}`); await to('taproom');
+      // Whoever stops the company on its way out is fought, and it goes on.
+      for (let i = 0; i < 6 && at() !== P('green'); i++) { if (!await maybe(`^Out to ${heart}`)) { await act('^Attack '); await lit(); } }
+      await to('taproom');
     };
     await to('green');
     // The store: torches for the dark, as any company buys them.
@@ -107,9 +127,10 @@ describe('World › The tally-board', () => {
       await ledge();
       if (/lamp/.test(said)) { await act("^Fill and light the Company's lamp"); }
       else {
-        await to('ud_barrow_mouth'); await to('ud_barrow_passage'); await lit();
-        await maybe('^Look closely at the glowing rune'); await maybe('pole'); await lit();
-        await to('ud_barrow_chamber'); await lit(); await to('ud_barrow_back_stone'); await lit();
+        // To the room the job names, by the level's own ways, whatever snare is on them sprung with the pole.
+        for (const room of ['ud_barrow_mouth', ...ways('ud_barrow_mouth', said)]) {
+          await maybe(RunnerFind.snare); await maybe('pole'); await lit(); await to(room); await lit();
+        }
         if (/put down/i.test(said) || !foundBy(k)) { await maybe('^Attack the'); await lit(); }
         // (The search, as the aim's step, is called by the aim's words: "Search the back-stone".)
         if (/tally-stick/.test(said)) { await act('^Search (here|the )'); await act('tally-stick'); }

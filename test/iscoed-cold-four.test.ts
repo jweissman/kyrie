@@ -153,8 +153,9 @@ describe('the golden route, after the fourth cold play', () => {
   });
   // CL-48's 21: a room marked heard, and what is heard from it held for a look; it is said on coming.
   it('says what is heard along a way marked heard, on coming to it', () => {
-    const foot = at('region__w8_halls_stair_foot')!;
-    const way = [...foot.offer.primary, ...foot.offer.rest].find(o => o.marks.includes('heard'))!;
-    expect(text(foot)).toContain(way.label.replace(/^To /, 'out of '));
+    const chamber = at('region__w8_barrow_chamber')!;
+    expect([...chamber.offer.primary, ...chamber.offer.rest].some(o => o.marks.includes('heard'))).toBe(true);
+    // Whichever sound it is, by who is in there (DeepSounds: the world's own draw, OR-11175).
+    expect(text(at('region__w8_halls_stair_foot'))).toMatch(/(Something is moving in|Cold air comes out of|From) the hall of the bones/);
   });
 });

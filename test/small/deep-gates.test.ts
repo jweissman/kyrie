@@ -55,6 +55,18 @@ describe('the gate of a makers\' level', () => {
       }
     }
   });
+  // Whoever is at the foot of the first way down is met by a company come down as it stands (the restless dead of s0's
+  // halls, two of the second level, felled a warrior and her friend come down unhurt).
+  it('leaves at the foot of the first way down no more than two', () => {
+    let kept = 0;
+    for (const { layout, plan } of makers.flatMap(drawn)) {
+      const foot = plan.content.find(c => c.room.id === layout.levels[1]!.rooms[0]!.id)!.dwellers;
+      if (!foot || foot.holds) { continue; }
+      expect([foot.id, foot.group.count <= 2]).toEqual([foot.id, true]);
+      kept++;
+    }
+    expect(kept).toBeGreaterThan(20);
+  });
   it('shuts the known way through its level while who holds it is there', () => {
     let ways = 0;
     for (const { layout } of makers.flatMap(drawn)) {

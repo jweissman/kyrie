@@ -2847,6 +2847,13 @@
     "test/small/find-in-a-box.test.ts": 1700,
     "test/small/first-folk.test.ts": 1800,
     "test/small/own-bed.test.ts": 1700,
-    "test/small/needs-answered.test.ts": 2100
+    "test/small/needs-answered.test.ts": 2100,
+    "test/small/deep-gates.test.ts": 4200,
+    "test/small/deep-plan.test.ts": 1800,
+    "test/small/deep-told.test.ts": 2500,
+    "test/small/deep-variety.test.ts": 1400,
+    "test/small/deep-worlds-apart.test.ts": 1200,
+    "test/small/led-beside-danger.test.ts": 800,
+    "test/small/site-rest-led.test.ts": 1000
   }
 }

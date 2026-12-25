@@ -8,6 +8,7 @@ import { ItemNames, ModuleWriter, type Change } from 'kyr-lang';
 import { Voice } from '../src/narrative/voice';
 import { Played } from './support/played';
 import traffic from '../data/generation/scenes/traffic.json';
+import { LooseCoin } from './support/loose-coin';
 
 // People and things as the company would speak of them, found playing thorn with a ranger. The widow who sits on her
 // step is "the woman in black" in every choice, as she is on the page, not a name nobody has told the company. A
@@ -73,7 +74,7 @@ describe('as the company would tell it', () => {
     expect(Thorn.names(s).filter(n => /^(Push and pull at|Listen at|Pry at) the seal/.test(n))).toEqual([]);
     Thorn.put(s, 'w8_gatehouse_gate_hall');
     await Played.leg(s, PlayerView.choices(s.campaign).find(c => c.choice.name === 'Gather up the coins')!.choice.id);
-    expect(Thorn.names(s)).not.toContain('Look closely at scattered coins');
+    expect(Thorn.names(s).filter(n => n.startsWith('Look closely') && LooseCoin.named.test(n))).toEqual([]);
     // A goat on a road, whoever's and wherever the country's people put it.
     const goat = s.campaign.module.entities.find(e => /_goat$/.test(e.id) && e.type === 'group')!;
     Thorn.put(s, s.campaign.world.one('at', goat.id)!.replace(/^region__/, ''));

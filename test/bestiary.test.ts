@@ -129,8 +129,11 @@ describe('the bestiary', () => {
     }
     expect(besides).toBeGreaterThan(0);
     const beyondWritten = [...met.keys()].filter(k => !written.has(k));
-    expect(met.size).toBeGreaterThan(15);
-    expect(beyondWritten.length).toBeGreaterThan(8);
+    // Forty-six kinds in the four countries, twenty or more in each (25 December: every level's gate is held by one of
+    // its own leaders and each world's draws are its own, OR-11175, OR-11176); fewer of them beyond what the purposes
+    // write for themselves, who write more.
+    expect(met.size).toBeGreaterThan(30);
+    expect(beyondWritten.length).toBeGreaterThan(5);
   }, 600000);
   it('meets the kinds of a variation written into variations.json alone, with no record (a new element)', () => {
     (CreatureVariants.variations as Record<string, unknown>).moss_element = { axis: 'element', word: 'moss',
