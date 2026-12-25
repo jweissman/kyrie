@@ -16,6 +16,8 @@ export class Oklab {
     const [p, q] = [Oklab.of(a), Oklab.of(b)];
     return Math.hypot(...p.map((x, i) => x - q[i]!));
   }
+  // How much colour is in it: how far from the grey of its own lightness.
+  static chroma(hex: string): number { return Math.hypot(...Oklab.of(hex).slice(1)); }
   static contrast(a: string, b: string): number {
     const [p, q] = [a, b].map(h => SheetContrast.luminance(...Oklab.rgb(h))) as [number, number];
     return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05);

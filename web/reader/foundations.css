@@ -51,10 +51,12 @@
   --touch: rgba(236, 230, 217, .62); --touch-glow: rgba(236, 230, 217, .07);
   --ember: #FF6B45; --ember-glow: rgba(255, 107, 69, .14); --verdigris: #5FD3B6; --azure: #79AEF7; --violet: #B49CFF;
   --life: #79D58F;
-  /* Hit points left, the page over (the owner, 28 December: "a specific lime that is visually distinct from atlas
-     payoff/green indicator"): the ring about a likeness and the character's bar, never an opportunity's nor a word's.
-     Experience, where it is measured, is the ink's white. */
-  --hp: #B0EC30;
+  /* Hit points left, the page over: the ring about a likeness and the character's bar, never an opportunity's nor a
+     word's. A lichen green: the lime asked for so as to stand apart from the payoff's green (DR-389) was "out of
+     place" (the owner, 25 December, OR-11313), and this is that lime with half its colour gone, as far from the
+     payoff's green, the gold and danger's ember as they are from one another. Experience is the ink's white, which a
+     bone tone would have been taken for. */
+  --hp: #9DB05E;
   /* A shade of a tone, for one mark alone (the Atlas's Shade: data/rules/atlas.mercy): knowledge's blue, deep, beside a
      line the company knows for sure (the owner, 1 December: "some things will be 'deep' blue — a sure thing"). */
   --shade-deep-blue: #3366E6;
