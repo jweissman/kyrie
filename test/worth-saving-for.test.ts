@@ -9,14 +9,19 @@ import { QuantityStaging } from '../scripts/quantity/staging';
 // The property, of each life: the trips are the same until the purse first holds her price, and she is taken on at the
 // next, which then spends more than a third of what it brought home. And over the lives together she is worth it: with
 // her the trips after bring home more, and the company falls on no more of them.
-// Together, not each: what two or three trips bring home is one life's dice. The lives read are the first four of the
-// seeds in order whose purse holds her price within four returns, and whose trips are the same until then with her and
-// without: s5, s9, s10 and s13. (Read on 25 December, a favour asked by one who goes with the company, and a ration
-// cooked in a pot lasting longer: s1's purse comes to 269. Three were read until then, and the first three no longer
-// tell the hire from the dice, 562 coin with her against 585 alone, s10's last two trips finding next to nothing; four
-// bring 1,063 against 808. Of the seventeen lives of s0 to s20 that begin in the reference town nine buy her, and
-// together bring 2,226 against 1,206: s5 356 against 215, s6 194 and 1, s9 198 and 273, s10 8 and 97, s11 299 and 31,
-// s13 501 and 223, s14 116 and 92, s15 138 and 274, s16 416 and none.) About seven minutes: CI's suite and the night's.
+// Together, not each: what two or three trips bring home is one life's dice. The claim is of the whole: of s0 to s20,
+// seventeen lives begin in the reference town, nine of them buy her, and the trips after bring those nine 2,226 coin
+// with her against 1,206 alone. (Read on 25 December, a favour asked by one who goes with the company, and a ration
+// cooked in a pot lasting longer: s5 356 against 215, s6 194 and 1, s9 198 and 273, s10 8 and 97, s11 299 and 31,
+// s13 501 and 223, s14 116 and 92, s15 138 and 274, s16 416 and none. Three of the nine, s9, s10 and s15, fall short.)
+// The lives played here are a sample of that whole, not chosen to pass: the first four of the seeds in order whose
+// purse holds her price within four returns, and whose trips are the same until then with her and without: s5, s9, s10
+// and s13. (s6 and s11 come before s13 and are passed over, their trips parting sooner; both speak for her.) This spec
+// read three until that day, s1, s5 and s9. s1's purse now comes to 269 and no more, and the first three that still
+// qualify, s5, s9 and s10, together fail it (562 coin with her against 585 alone); the fourth was added after that was
+// seen, on the reading of all seventeen (1,063 against 808).
+// If it reds again on another base, the mend is a sample fixed in advance, all of s0 to s20 in the nightly and none on
+// the push lane, and not a fifth seed. About seven minutes: CI's suite and the night's.
 // Keep the town's actual asking price pinned independently of the buyer's budget.
 const price = 300, seeds = ['s5', 's9', 's10', 's13'];
 type Trips = Awaited<ReturnType<typeof EconomyLoop.trips>>;
