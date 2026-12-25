@@ -173,10 +173,14 @@ import kept from '../ratchets.json';
 // asked and gives nothing, 2,391 -> 2,392 and 1,944 -> 1,945, against main's 2,457 and 2,012, and one more is grounded
 // whole, 700 -> 701, against main's 769; the rest the same.
 // favours-1224 (OR-11135): whoever goes with the walk asks a favour of it where the boat is poled back, a line of the
-// walk more answers it, and what comes of it is met on the way home, a turn later in the day (held 584 -> 595: ten of
-// the eleven the time a thing lingers). It is the walk's first story to come in on the way, and every act is grounded
-// once more over a module joined, none of its groundings kept: groundings 2,392 -> 2,741, nothing 1,945 -> 2,261, whole
-// 701 -> 752; rules 3,622 -> 3,675, some hundred of them once more each.
+// walk more answers it, and what comes of it is met on the way home, a turn later in the day. It is the walk's first
+// story to come in on the way, and every act had been grounded once more over the module joined, none of its groundings
+// kept: groundings 2,392 -> 2,741. What a schema grounded to is carried now to a module joined from its own
+// (KeptGroundings, OR-11167), and no act reads there what it had read: 2,741 -> 2,443, nothing 1,984, whole 721, each
+// under main's 2,457, 2,012 and 769. The rules solved are 3,675 and those that hold 595, over main's 3,645 and 584: the
+// walk has changed, not what the engine asks of it. The same walk with the favour withheld (its stagings, its rule
+// goes_along and the line that answers it) solves 3,622 and holds 584, its groundings 2,392 (25 December; the lead's
+// ruling, the favour kept in the walk).
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each
