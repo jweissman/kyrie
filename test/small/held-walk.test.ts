@@ -1,0 +1,103 @@
+import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import { TownTally, type TallyKind } from '../../src/world/town-tally';
+import { PlayerView } from '../../src/presentation/player-view';
+import { Pursuit } from '../../src/session/pursuit';
+import { Crossings } from '../support/crossings';
+import { HeldWalk } from '../support/held-walk';
+import { HonestPlayer } from '../support/honest-player';
+import { TallyTown as T } from '../support/tally-town';
+import { Tiny } from '../support/tiny';
+import { Undertaken } from '../support/undertaken';
+
+// The instrument that holds to one undertaking (OR-11282) and tells a coming back from a wandering back (OR-11283), on
+// the town's tally-board in small (TallyTown): what it records as work is taken, what it says each press gave toward
+// that, and the first press that gave nothing. What it reads of whole lives is the census's, not a spec's.
+class Board {
+  // A town by the kind of its first job: a mark to chalk, or a lost tally-hand's stick to bring back.
+  static key(kind: TallyKind): string {
+    return Array.from({ length: 80 }, (_, i) => `k${i}`).find(k => TownTally.jobs(T.town(k))[0]!.kind === kind)!;
+  }
+  static readonly matter = '?^Ask Finnan what the matter is';
+  static async taken(kind: TallyKind): Promise<{ t: Tiny; player: HonestPlayer; work: Undertaken }> {
+    const t = await T.start(this.key(kind), 30);
+    await t.play(this.matter);
+    const player = new HonestPlayer(t.session);
+    const ask = PlayerView.choices(t.campaign).find(r => r.choice.name === 'Ask Finnan what work there is')!;
+    return { t, player, work: (await Undertaken.by(player.glanced, ask.choice.id))! };
+  }
+}
+
+describe('an undertaking held to from the page', () => {
+  it('is known by who gave it, what was promised and what ends it, and is led every press of the way to its pay', async () => {
+    const { t, player, work } = await Board.taken('mark'), paid = ModuleWriter.call('t__oak_paid', 't__oak_job1');
+    expect([work.kind, work.of, work.over]).toEqual(['job', 't__oak_innkeeper', false]);
+    expect(work.promised).toMatch(/mark in the/);
+    const walk = await HeldWalk.of(player, work, 40);
+    expect([walk.stopped, walk.lost, walk.untrue]).toEqual([undefined, undefined, undefined]);
+    expect([work.over, t.world.test(paid)]).toEqual([true, true]);
+    expect(new Set(walk.presses.map(p => p.kept))).toEqual(new Set(['step']));
+  }, 20_000);
+  // A job asked for is not followed over a story's aim the player follows (gold-follows-the-job), and its gold is that
+  // aim's: PursuitWalk, which takes any gold, reads such a walk as never lost.
+  it('is lost at the first press whose gold is another aim\'s, with the place, the rows and why', async () => {
+    const t = await T.start(Board.key('mark'), 30, ['Objective vigil when not been(party, oak_shrine) toward oak_shrine "Sit the vigil at the shrine.".']);
+    await t.play(Board.matter);
+    Pursuit.follow(t.campaign, 't__vigil');
+    const player = new HonestPlayer(t.session);
+    const ask = PlayerView.choices(t.campaign).find(r => r.choice.name === 'Ask Finnan what work there is')!;
+    const work = (await Undertaken.by(player.glanced, ask.choice.id))!, walk = await HeldWalk.of(player, work, 1);
+    expect(player.glanced.glance.acts.some(a => a.continues)).toBe(true);
+    expect(walk.lost).toMatchObject({ n: 0, place: 't__oak_taproom', follows: 't__vigil',
+      by: 'held, in the Notes alone; the page follows t__vigil' });
+    expect(walk.lost!.rows).toContain('*To the green');
+  }, 20_000);
+  it('tells a wait and a bar, each with its reason, from words that say only that nothing goes on', () => {
+    const kept = (said: string) => Undertaken.told(said).kept;
+    expect(kept('Your aim waits for its day, tomorrow.')).toBe('wait');
+    expect(kept('Your aim waits: The old stones: the wolves are beyond it, and beyond the company as it is; more hands, or more seasoning, first.')).toBe('bar');
+    expect(kept('The way toward Coldfountain is known, but nothing here goes on along it now.')).toBe('nothing');
+    expect(Undertaken.told('Words nobody has listed.').by).toMatch(/^said, and unlisted/);
+  });
+});
+
+// A favour is no aim (ProcessAsks): answered, its answer done, and what comes of it hours after.
+describe('a favour answered', () => {
+  const town = `Place green "the green" is room at 1, 0 outdoors.
+    Place moor "the moor" is room at 2, 0 outdoors.
+    Passage lane "the lane" is path between green and moor taking 10 minutes.
+    Person hob "Hob Ware" at green { Role "a drover". Ancestry human. Calling warrior. Level 2. Peaceable. Pronouns he. }
+    Company party "You" of 1 at green. Initially Set quantity(party, gold) to 9.
+    Action take(actor: group, who: group) "Take {who} on" { Requires able(actor) and at(actor, green) and at(who, green)
+        and distinct(actor, who) and not travelsWith(who, actor). Time 1 minute.
+      Resolve enlist(who, actor). On success { Assert travelsWith(who, actor). Retract at(who, green). } }
+    Stage favour "a favour" of tin-bird at ?here when travelsWith(?who, party)
+      and at(party, ?here) and hasStopped(party) and mayAsk(?who) { asker bound to ?who. }`;
+  it('is of whoever asked it, and over once what was to come of it has come', async () => {
+    const t = await Tiny.start(town, { horizon: ['bonds', 'conflict', 'inhabitants', 'belongings', 'care', 'probing'], seed: 'a' });
+    await t.play('Take Hob Ware on', 'Wait an hour', 'To the moor', 'Wait an hour');
+    const player = new HonestPlayer(t.session), rows = PlayerView.choices(t.campaign);
+    const pay = rows.find(r => /^Add six coins/.test(r.choice.name))!;
+    const favour = (await Undertaken.by(player.glanced, pay.choice.id))!;
+    expect([favour.kind, favour.of, favour.over]).toEqual(['favour', 't__hob', false]);
+    expect(favour.promised).toStartWith('Add six coins to Hob Ware\'s four');
+    for (let hours = 0; hours < 6 && !favour.over; hours++) { await t.play('Wait an hour'); }
+    expect(favour.over).toBe(true);
+  }, 20_000);
+});
+
+describe('a place come to again', () => {
+  it('is ground lost empty-handed, and none carrying what was asked for', async () => {
+    const { t } = await Board.taken('lost'), walk = new Crossings(t.session), ledge = 't__oak_ud';
+    const go = async (...steps: string[]) => { for (const s of steps) { await t.play(s); walk.after(false); } };
+    const down = '^Down to the stair under the fallen stones$', up = '^(To|Back to|Up to|Out to) the green$';
+    await go('^To the green$', down, up, down);
+    expect(walk.all.filter(x => x.place === ledge).map(x => [x.as, x.with])).toEqual([['empty', []]]);
+    const rooms = ['oak_ud_a', 'oak_ud_b', 'oak_ud_c'], on = rooms.slice(0, rooms.indexOf(TownTally.jobs(T.town(Board.key('lost')))[0]!.room) + 1);
+    const way = (id: string) => `^(To|Down to|Up to|Back to|Out to|In to|On to|Into) ${T.names[id]}$`;
+    await go('?^a torch: Light', ...on.map(way), '^Search here', 'tally-stick', ...on.slice(0, -1).reverse().map(way), way('oak_ud'));
+    const back = walk.all.filter(x => x.place === ledge).at(-1)!;
+    expect([back.as, back.with.some(x => x.includes('ownedItem(t__oak_job1_stick'))]).toEqual(['got', true]);
+    expect(walk.empty.map(x => x.place)).toEqual(['t__oak_green', ledge]);
+  }, 20_000);
+});

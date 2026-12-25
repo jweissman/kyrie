@@ -13,6 +13,7 @@ import { ScreenModel } from '../../src/ui/screen-model';
 import { ActionFeedbackView } from '../../src/presentation/action-feedback';
 import { Narrator, type Leaf } from '../../src/presentation/narrator';
 import type { Screen } from '../../src/presentation/screen-types';
+import type { Promoted } from '../../src/presentation/glance-types';
 import type { CampaignEvent } from '../../src/record';
 import { Walked } from './walked';
 import { Played } from './played';
@@ -31,6 +32,10 @@ export class HonestPlayer {
   // the pause after a journey (see step) tells over it.
   reads = false;
   arrived?: { screen: Screen; leaf: Leaf } | undefined;
+  // One who holds to what they undertook (HeldWalk): of the rows the page leads with, theirs, after whatever is urgent;
+  // none, and the page's own lead is taken.
+  static readonly urgent: ReadonlySet<Promoted['why']> = new Set(['helpless', 'dark', 'answer', 'danger', 'warned']);
+  holds?: (acts: readonly Promoted[]) => Promoted | undefined;
   // passes: the rows this player leaves be, by their choice (an aim offered that they would rather not take up).
   // nth: which they take where the page leads with several ends of a story and with none of them first (OR-11112),
   // or with several answers to one who asks.
@@ -40,7 +45,8 @@ export class HonestPlayer {
   get glanced(): Glanced { return this.g; }
   private get lead() {
     const acts = this.g.glance.acts.filter(a => !this.passes?.test(a.choice));
-    const why = acts[0]?.why;
+    const why = acts[0]?.why, held = why && HonestPlayer.urgent.has(why) ? undefined : this.holds?.(acts);
+    if (held) { return held; }
     return why === 'ends' || why === 'answer' || why === 'favour' ? this.taken(acts.filter(a => a.why === why)) : acts[0];
   }
   private taken<T>(ways: readonly T[]): T | undefined { return ways[this.nth % ways.length]; }
