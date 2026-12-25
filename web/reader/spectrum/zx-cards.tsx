@@ -53,7 +53,7 @@ export class ZxCards {
     // The hand's moves are the engine's four while it is dealt (Offers.moves, OR-6160), drawn as the place's question.
     const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
       depths }));
-    const lines: ZxLine[] = [...scene.lines.slice(-1), { text: ZxCards.tricks(table), kind: 'tricks' },
+    const lines: ZxLine[] = [...ZxCards.said(scene.lines), { text: ZxCards.tricks(table), kind: 'tricks' },
       { text: ZxCards.leaders(table), kind: 'leaders' }];
     const unpictured = { ...scene };
     delete unpictured.picture;
@@ -64,6 +64,12 @@ export class ZxCards {
         : `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;
   }
+  // What was said last: all that the last press came to, else the place's last line (OR-11572: the dealer's own words,
+  // which say what is staked and how it is played, had been said over by how the cards lie).
+  static said(lines: readonly ZxLine[]): ZxLine[] {
+    const now = lines.filter(l => l.now);
+    return now.length ? now : lines.slice(-1);
+  }
   // The tricks as pips: two to win, filled for each taken.
   static tricks(t: CardTable): string {
     const pips = (n: number) => `${'■'.repeat(Math.min(2, n))}${'□'.repeat(Math.max(0, 2 - n))}`;
@@ -71,7 +77,7 @@ export class ZxCards {
   }
   static leaders(t: CardTable): string {
     const her = faces.major.find(m => m.id === t.theirs)?.name, yours = ZxCards.name(t.yours);
-    return [her ? `Her leader: ${her}.` : '', yours ? `Yours: ${yours}.` : 'You lead with no card.'].filter(Boolean).join(' ');
+    return [her ? `Her leader: ${her}.` : '', yours ? `Yours: ${yours}.` : 'You have no leader.'].filter(Boolean).join(' ');
   }
   static name(id?: string): string | undefined {
     if (!id) { return undefined; }

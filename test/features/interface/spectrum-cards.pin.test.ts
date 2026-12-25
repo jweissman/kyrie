@@ -37,7 +37,10 @@ describe('Interface › The cards in the Spectrum', () => {
     expect(ZxCards.face('winter')).toEqual({ kind: 'black', at: 0, sheet: 'winter' });
     expect(ZxCards.tricks(table)).toBe('YOU ■□   HER □□');
     expect(ZxCards.leaders(table)).toBe('Her leader: the Magician. Yours: the Masked Heart.');
-    expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You lead with no card.');
+    expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You have no leader.');
+    // The dealer's words stand over how the cards lie, and until something is said the cards alone do (OR-11572).
+    expect(ZxCards.said([{ text: 'A fire burns.' }, { text: 'I cheat.', now: true }, { text: 'Two hands lie dealt.' }]).map(l => l.text)).toEqual(['I cheat.']);
+    expect(ZxCards.said([{ text: 'A fire burns.' }, { text: 'Two hands lie dealt.' }]).map(l => l.text)).toEqual(['Two hands lie dealt.']);
     const html = renderToStaticMarkup(createElement(ZxCards.Spread, { cards: ZxCards.table(table), label: 'the table' }));
     expect(html).toContain('data-region="cards"');
     expect(html).toContain('data-cards="4"');
