@@ -21,8 +21,9 @@ export interface CallingWay { id: string; name: string; line: string }
 // should be deeper; it should resemble an SRD statbox and definition, which would easily be a page of content. It
 // doesn't need to recap common abilities. We should write sociological commentary for the professions"; OR-2513). Its
 // statbox from the catalog as the engine plays it: the hit die, the qualities it leans on and the six it adds to, its
-// saves as those qualities make them, its armour and weapons, what it carries and the coin it brings (none: a life's
-// purse is the life's, OR-257), what it casts with, the skills it brings and those it can take up; its levels from the
+// saves as those qualities make them, its armour and weapons, what it carries (nothing of coin: a calling brings
+// none, and a line saying so on every calling was a non-fact, the owner, 25 December; OR-11473), what it casts with,
+// the skills it brings and those it can take up; its levels from the
 // first to the twentieth (OR-9720; or as far as it is built: the mystic's three), what each brings and what is taken;
 // its definition and its place among folk, each written for it (data/catalog/classes.json); and its ways. What every
 // calling has alike (Defend; a hit die and a quality point at every level; a save as a d20 and its quality) is not
@@ -72,7 +73,7 @@ export class CallingPage {
       ['Armour', CallingPage.wears(c, name)],
       ['Weapons', `${CallingPage.wields(c)}; sets out with a ${CallingPage.either(c.weapons.map(name))}`],
       ['Carries', gear.length ? HandbookText.capital(gear.join(', ')) : 'Nothing of its own'],
-      ['Coin', 'None: a life\'s purse is the life\'s, not the calling\'s'], ...casts,
+      ...casts,
       ...skills.length ? [['Skills', skills.join(', ')] as [string, string]] : [],
       ...learns.length ? [['Can learn', HandbookText.capital(learns.join(', '))] as [string, string]] : []];
   }
