@@ -31,7 +31,7 @@
       ],
       "purpose": "The Delvers dragged their star-iron out to daylight along this level.",
       "landmark": { "at": "shaft_head", "seen": "At the shaft head a wheel taller than a man stands over the drop." },
-      "gate": "the winding wheel",
+      "gate": "the winding wheel", "holders": ["the goblin chief", "the grey wolf", "the timber-beetle"],
       "spine": [
         "mouth",
         "adit",
@@ -87,7 +87,7 @@
       ],
       "purpose": "The Delvers loaded their ore here, and ate here between shifts.",
       "landmark": { "at": "hall", "seen": "Each of them cut a name and a star in the wall of their hall." },
-      "gate": "the walled stair",
+      "gate": "the walled stair", "holders": ["the shift-boss", "the pale pack", "the old hauler"],
       "round": { "from": "shaft_bottom", "to": "hall", "kind": "crawl", "minutes": 30, "names": ["an old heading, half fallen in"] },
       "spine": [
         "shaft_bottom",
@@ -138,7 +138,7 @@
       ],
       "purpose": "The Delvers smelted their iron here until the water came up.",
       "landmark": { "at": "furnace", "seen": "Their furnace stands taller than a house." },
-      "gate": "the rough cut",
+      "gate": "the rough cut", "holders": ["the overseer"],
       "flooded": true,
       "spine": [
         "stair_foot",
@@ -171,7 +171,7 @@
       ],
       "purpose": "The Delvers broke through here into a cave older than their mine, and fled.",
       "landmark": { "at": "heart", "seen": "At its heart hums a lump of star-iron as big as a cart." },
-      "gate": "the crack the firing opened",
+      "gate": "the crack the firing opened", "holders": ["the vein's warden"],
       "spine": [
         "breach",
         "vault",
@@ -877,9 +877,11 @@
           "count": 1,
           "label": "the goblin chief",
           "role": "the biggest of the goblins, in a Delver's iron helm too big for him",
-          "temperament": "territorial",
+          "temperament": "territorial", "heard": "A goblin gives orders in {room}, in a voice too big for him.",
           "variations": ["heavy_handed"]
-        }
+        },
+        { "species": "wolf/grey", "count": 1, "label": "the grey wolf", "role": "a wolf", "temperament": "territorial", "variations": ["springing"] },
+        { "species": "beetle/fire", "count": 1, "label": "the timber-beetle", "role": "a fire beetle", "temperament": "territorial" }
       ]
     },
     {
@@ -890,7 +892,7 @@
           "count": 1,
           "label": "the shift-boss",
           "role": "a shadow that still walks the haulage, calling the shifts",
-          "temperament": "territorial"
+          "temperament": "territorial", "heard": "A voice with no breath in it calls the shift in {room}.", "variations": ["grasping"]
         },
         {
           "species": "hound/cave",
@@ -898,7 +900,8 @@
           "label": "the pale pack",
           "role": "the biggest of the cave hounds, and their leader",
           "temperament": "territorial"
-        }
+        },
+        { "species": "automaton", "count": 1, "label": "the old hauler", "role": "an automaton", "temperament": "obedient", "variations": ["heavy_handed"] }
       ]
     },
     {
@@ -909,7 +912,7 @@
           "count": 1,
           "label": "the overseer",
           "role": "the last overseer of the mine, who will not stop counting",
-          "temperament": "territorial"
+          "temperament": "territorial", "heard": "A dry voice counts in {room}, and skips no number."
         },
         {
           "species": "elemental/steam_element",
@@ -928,7 +931,7 @@
           "count": 1,
           "label": "the vein's warden",
           "role": "rock that has learned to stand up",
-          "temperament": "territorial"
+          "temperament": "territorial", "heard": "Rock grinds on rock in {room}, one slow step and then another.", "variations": ["heavy_handed"]
         },
         {
           "species": "ifrit",

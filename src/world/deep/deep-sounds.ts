@@ -65,9 +65,10 @@ export class DeepSounds {
   }
   // The band heard, or its sign seen, from each of the places beside its room; drawn: it can be drawn out though it
   // only keeps its ground (a work's dwellers: RegionDwellers).
+  // One with a sound of its own (`heard`) is known by that.
   static beside(band: Band, next: string[], drawn = false): string[] {
     const { id, room, temperament, elite } = band, kindly = `${temperament}:${band.kind ?? ''}`;
-    const said = this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)];
+    const said = band.heard ?? this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)];
     const by = !elite && temperament === 'ambush' ? ' as sign noticed by woodcraft' : '';
     const falls = !!said && (elite || temperament === 'savage');
     const lurks = by ? this.kyr('lurks', { id, room }) : [];
@@ -103,4 +104,4 @@ export class DeepSounds {
   }
 }
 export interface Band { id: string; room: string; temperament: string; elite?: boolean; person?: boolean;
-  kind?: string }
+  kind?: string; heard?: string }

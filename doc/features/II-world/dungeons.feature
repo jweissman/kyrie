@@ -60,6 +60,21 @@ Feature: Dungeons and sites
     In: a room its makers kept things of worth in
     Test: holds what its level has most of, and no room of the level but a camp holds more
 
+  Scenario: The way down of each makers' level is held by a leader of its own, who gathers a blow in sight (OR-11176)
+    Spec: test/small/deep-gates.test.ts
+    In: the gate of a makers' level
+    Test: is held by one of them in every deep, always as itself and at its post, with no fight more on the level
+
+  Scenario: Who holds a makers' level's way down differs from world to world, never one kind twice in a deep (OR-11176)
+    Spec: test/small/deep-gates.test.ts
+    In: the gate of a makers' level
+    Test: is held by any of them, from world to world, and never by one kind at two gates of a deep
+
+  Scenario: The Book says who holds the way down of a makers' level, and another way down where it has one (OR-11176)
+    Spec: test/small/deep-gates.test.ts
+    In: the gate of a makers' level
+    Test: is named in the Book with who holds it, and with another way down where the level has one
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
@@ -657,7 +672,7 @@ Feature: Dungeons and sites
   Scenario: The first dungeon's first level holds a cache in every start
     Spec: test/small/deep-guarded.test.ts
     In: the first dungeon's bosses and their caches
-    Test: gives the strongest band of a first or second level short of a cache the stones that make one
+    Test: gives the leader who holds the gate of a first or second level short of a cache the stones that make one
     Status: closed (19 Dec, vary8-1219): on each of a first dungeon's first two levels (the deep under the woods and
       the one under the town) whose rolled treasure comes to less than a cache at a dealer's, the strongest band drawn
       there keeps the stones that make it one and not much over (DeepGuarded): each is Orsino's gemstone rolled on

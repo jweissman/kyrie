@@ -1,6 +1,9 @@
 import text from '../../../data/generation/deep/known.kyrt' with { type: 'text' };
 import { KyrTemplates } from '../kyr-template';
+import { DeepGates } from './deep-gates';
 import type { DeepLayout, DeepLevel, MeantLevel } from './deep-layout';
+import { DeepParley } from './deep-parley';
+import type { DeepPlan } from './deep-plan';
 
 // Each level says what it is (OR-11171; the owner, 24 December: "it doesn't seem to really have clear levels or some
 // internal topology that's comprehensible"), from the level's own record (MeantLevel). On first coming to it the
@@ -9,15 +12,26 @@ import type { DeepLayout, DeepLevel, MeantLevel } from './deep-layout';
 // way goes deeper (OR-11172). The levels drawn as shapes tell theirs by what is heard down each way (DeepForks).
 export class DeepTold {
   static readonly template = KyrTemplates.parse(text);
-  static lines(layout: DeepLayout<MeantLevel>, deeper: string): string[] {
+  static lines(plan: DeepPlan): string[] {
+    const { layout, purpose } = plan;
     return layout.levels.flatMap(level =>
-      [...this.level(layout, level), ...level.shape ? [] : this.signs(layout, level, deeper)]);
+      [...this.level(plan, level), ...level.shape ? [] : this.signs(layout, level, purpose.deeper)]);
   }
-  private static level(layout: DeepLayout, level: MeantLevel): string[] {
-    const said = `${level.purpose} ${level.landmark.seen}`, down = this.down(layout, level);
+  private static level(plan: DeepPlan, level: MeantLevel): string[] {
+    const said = `${level.purpose} ${level.landmark.seen}`;
     return [...this.kyr('known', { level: level.id, n: String(level.index + 1), name: level.name, said,
-      way: down ? ` The way down: ${level.gate}.` : '' }),
-      ...this.arrivals(layout, level).flatMap(at => this.kyr('told', { level: level.id, at, said }))];
+      way: this.way(plan, level) }),
+      ...this.arrivals(plan.layout, level).flatMap(at => this.kyr('told', { level: level.id, at, said }))];
+  }
+  // What the Book says of the way down: what bars it, who holds it, and a way round them, where the level has another
+  // that nobody has to tell the company of.
+  private static way({ layout, content, bands }: DeepPlan, level: MeantLevel): string {
+    const [gate, ...more] = DeepGates.downs(layout, level);
+    const hidden = new Set(DeepParley.ways(layout, content).map(l => l.id));
+    if (!gate) { return ''; }
+    const holder = bands.find(b => b.keeps && b.room === gate.a), round = more.find(l => !hidden.has(l.id));
+    const held = holder ? `, and ${holder.name} ${holder.count > 1 ? 'hold' : 'holds'} it` : '';
+    return ` The way down: ${level.gate}${held}.${round ? ` Another way down: ${round.name}.` : ''}`;
   }
   // Where a company first stands on a level: at the foot of each way down to it, and at each way in from outside.
   static arrivals(layout: DeepLayout, level: DeepLevel): string[] {
@@ -25,12 +39,6 @@ export class DeepTold {
     const outside = level.index === 0 ? [level.rooms[0]!, ...level.rooms.filter(r => r.role === 'vent')] : [];
     return [...new Set([...outside.map(r => r.id),
       ...layout.links.filter(l => l.between && ids.has(l.b) && !ids.has(l.a)).map(l => l.b)])];
-  }
-  // The room a level's first way down leaves from: the one its gate bars. None at the bottom, which has only ways up.
-  static down(layout: DeepLayout, level: DeepLevel): string | undefined {
-    const here = new Set(level.rooms.map(r => r.id));
-    const lower = new Set(layout.levels.filter(l => l.index > level.index).flatMap(l => l.rooms.map(r => r.id)));
-    return layout.links.find(l => l.between && here.has(l.a) && lower.has(l.b))?.a;
   }
   // Each room where the ways of a level part, coming from any way in to it, and the room beside it that is next on the
   // way down; not the room the way down itself leaves from.
@@ -49,7 +57,7 @@ export class DeepTold {
   // Each room's next on the way down, by the fewest rooms between and the level's plain ways (nothing to be worked, no
   // gear wanted, never the longer way round), from the way down outward; none for the room it leaves from.
   static nearer(layout: DeepLayout, level: DeepLevel): Map<string, string> {
-    const next = new Map<string, string>(), exit = this.down(layout, level), queue = exit ? [exit] : [];
+    const next = new Map<string, string>(), exit = DeepGates.gate(layout, level), queue = exit ? [exit] : [];
     for (let here = queue.shift(); here; here = queue.shift()) {
       for (const { id } of level.rooms) {
         if (id === exit || next.has(id) || !this.beside(layout, level, id, true).includes(here)) { continue; }
@@ -66,7 +74,7 @@ export class DeepTold {
       .flatMap(l => l.a === at ? [l.b] : l.b === at && !l.oneWay ? [l.a] : []))];
   }
   private static signs(layout: DeepLayout, level: MeantLevel, deeper: string): string[] {
-    const exit = this.down(layout, level);
+    const exit = DeepGates.gate(layout, level);
     return [...this.partings(layout, level)].flatMap(([at, next]) => {
       const to = next === exit ? `{${next}} and the way down` : `{${next}}, the way to ${level.gate}`;
       return this.kyr('deeper', { at, next, sign: JSON.stringify(deeper.replace('{to}', to)) });

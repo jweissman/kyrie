@@ -9,19 +9,27 @@ import type { DeepGroup, DeepPurpose } from './deep-purposes';
 import type { DeepLayout, DeepLevel, DeepLink, DeepRoom } from './deep-layout';
 import { Stones, type DeepStone } from './stones';
 import { DeepPlacement } from './deep-placement';
+import { DeepGates } from './deep-gates';
 import { Challenge } from '../challenge';
 
 // Who is met in a room: a group of a depth's dwellers, at a level, perhaps with an aspect; an elite is fewer and
 // stronger.
 export interface DeepDwellers { id: string; group: DeepGroup; level: number; aspect?: string; elite?: boolean;
   // A party's second kind, beside the first (see Parties); and a party beyond the room's danger.
-  beside?: { id: string; group: DeepGroup; level: number }; overwhelming?: boolean }
+  beside?: { id: string; group: DeepGroup; level: number }; overwhelming?: boolean;
+  // The level's own leader, who holds its gate (DeepGates).
+  holds?: true }
 // What a room holds, by its place in its level's run (Orsino's room guide: entrance, mob, trap, treasure, elite…).
 export interface DeepContent {
   room: DeepRoom; guide: string; dwellers?: DeepDwellers; trap?: { way: DeepLink; trap: Trap; key: string };
   treasure?: { items: string[]; coin: number; stones?: DeepStone[] };
   riddle?: string; wonder?: string; special?: boolean;
 }
+
+// A room as its dwellers are dealt to it: the level's bands and leaders in their turn, how deep it is and how far along
+// (i), whether a band that stands is on the level already, and the leader who holds its gate.
+interface Dealt { purpose: DeepPurpose; key: string; room: DeepRoom; groups: DeepGroup[]; elites: DeepGroup[];
+  depth: number; i: number; stood: boolean; holder?: DeepGroup }
 
 // How a deep site is paced, as Orsino paced a dungeon (roomSequences, roomOverlays): each level takes a run of room
 // guides by its flavour (standard, dangerous, lucrative, balanced), given out along the level from where it is
@@ -58,7 +66,10 @@ export class DeepPacing {
     const { purpose, layout, level, key } = at, order = this.order(layout, level);
     const sequence = draw.pick(this.tables.sequences[draw.pick(this.flavors)]!);
     const groups = draw.shuffle(this.groups(purpose.dwellers, level.index));
-    const elites = draw.shuffle(this.groups(purpose.elites ?? purpose.dwellers, level.index));
+    const held = DeepGates.of(purpose, layout, level, key);
+    // The leader who holds the level's gate leads nowhere else on it (see dealt).
+    const leaders = draw.shuffle(this.groups(purpose.elites ?? purpose.dwellers, level.index));
+    const others = leaders.filter(g => g !== held?.dwellers.group), elites = others.length ? others : leaders;
     // The keeper's rooms are its own: nothing else lives where it does, or where it goes to ground; nor in a level's
     // warden's den (DeepBelow).
     const spec = purpose.levels[level.index];
@@ -72,24 +83,13 @@ export class DeepPacing {
     const hoards = new Set(Object.keys(purpose.roles).filter(r => purpose.roles[r]!.hoard));
     const drawn = order.map(({ room, way }, i) => {
       const guide = i === 0 ? 'entrance' : sequence[i % sequence.length]!, odds = this.tables.overlays[guide]!;
-      const content: DeepContent = { room, guide };
+      const content: DeepContent = { room, guide }, led = !!odds.challenging;
       if (draw.next() < Math.max(odds.encounter, this.fights[guide] ?? 0) && groups.length && !kept.has(room.role)) {
         // Drawn by the room (stable identity), so that a fight placed or not leaves the level's traps, riddles and
         // treasure as they were: more fights are not more coin.
-        if (!stood && !odds.challenging) { this.standing(groups); }
-        content.dwellers = this.dwellers({ room, groups: odds.challenging ? elites : groups, depth: level.index,
-          i: feet.has(room.id) ? 0 : i }, !!odds.challenging, new Draw(`${key}:${room.id}:dwellers`));
-        // The first level under a country it was not written for: the country's own band, by the room (DeepCountries).
-        if (level.index === 0) { content.dwellers = DeepCountries.band(content.dwellers, purpose, key); }
-        const own = content.dwellers;
-        // Below the first level, a party of the canon's creatures in place of the deep's own; but a leader of the
-        // second level the country's own, one time in two, as the deep's leader drawn (DeepCountries.leader, OR-8901).
-        if (level.index > 0) {
-          const led = level.index === 1 ? DeepCountries.leader(content.dwellers, purpose, key) : content.dwellers;
-          content.dwellers = led !== content.dwellers ? led : this.composed(content.dwellers, purpose, key);
-        }
-        // A party that would slink off never takes the place of the first that stands.
-        if (!stood && content.dwellers.group.temperament === 'wary') { content.dwellers = own; }
+        if (!stood && !led) { this.standing(groups); }
+        content.dwellers = this.dealt({ purpose, key, room, groups, elites, depth: level.index, stood,
+          i: feet.has(room.id) ? 0 : i, ...held ? { holder: held.dwellers.group } : {} }, led);
         stood ||= content.dwellers.group.temperament !== 'wary';
       }
       if (way && !way.between && draw.next() < odds.trap) { content.trap = this.trap(way, level.index, draw, laid); }
@@ -99,10 +99,26 @@ export class DeepPacing {
       if (guide === 'special') { content.special = true; }
       return content;
     });
-    // Who lives where, settled; then what lies where; then a riddle and a trap, where the level is sure of them.
+    // Who lives where, settled, and the level's gate held; then what lies where; then a riddle and a trap, where the
+    // level is sure of them.
     const lived = this.doored(this.secured(DeepPlacement.settled(drawn, layout, level), path), layout, kept);
-    return this.assured(spec, DeepPlacement.hoarded(lived, hoards), { depth: level.index,
+    const guarded = held ? DeepGates.held(lived, held) : lived;
+    return this.assured(spec, DeepPlacement.hoarded(guarded, hoards), { depth: level.index,
       draw: new Draw(`${key}:${level.id}:assured`), kept, order, laid });
+  }
+  // Whoever is dealt to a room: the deep's own, or on the first level under a country it was not written for the
+  // country's band, by the room (DeepCountries); on the second, for a leader, the country's one time in two (OR-8901);
+  // and below the first, a party of the canon's creatures in place of the deep's own (composed), but never one that
+  // would slink off in place of the level's first that stands. A room dealt the leader who holds the level's gate
+  // (DeepGates) has one of the level's bands instead: they are at their post.
+  private static dealt(at: Dealt, led: boolean): DeepDwellers {
+    const { purpose, key, room, depth } = at;
+    const drawn = this.dwellers({ ...at, groups: led ? at.elites : at.groups }, led, new Draw(`${key}:${room.id}:dwellers`));
+    const own = depth === 0 ? DeepCountries.band(drawn, purpose, key)
+      : depth === 1 ? DeepCountries.leader(drawn, purpose, key) : drawn;
+    if (led && own.group === at.holder) { return this.dealt(at, false); }
+    const met = depth === 0 || own !== drawn ? own : this.composed(own, purpose, key);
+    return !at.stood && met.group.temperament === 'wary' ? own : met;
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or

@@ -31,8 +31,8 @@ export interface DeepHearing { thing: string; heard: string; carried: string }
 export interface DeepLevelSpec {
   id: string; names: string[]; spine: string[]; flooded?: boolean;
   // What the level was for; the one thing to be seen on it, in a room (at, its role) it always has; and what bars the
-  // way down from it (OR-11171).
-  purpose: string; landmark: { at: string; seen: string }; gate: string;
+  // way down from it (OR-11171), and which of the purpose's own leaders may hold that gate, by label (DeepGates).
+  purpose: string; landmark: { at: string; seen: string }; gate: string; holders?: string[];
   // Drawn as a shape (DeepShapes): its spine the arrival, the first and second beats and the worst, and these the rooms
   // off the short way (aside, and one of side's), with what its long ways and the rest are called.
   shaped?: { aside: string; side: string[]; long: string[]; walks: string[] };
@@ -64,6 +64,8 @@ export interface DeepGroup {
   // Whether newcomers of it would rather bargain than fight a company that outmatches them (DeepTime, OR-8103): by
   // default those of a people, who talk.
   bargains?: boolean;
+  // How it is heard from the next room, where it has a sound of its own (DeepSounds' otherwise); {room}, where it is.
+  heard?: string;
 }
 import type { Alteration } from './deep-history';
 import type { Parley } from './deep-parley';
