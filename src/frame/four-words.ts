@@ -78,6 +78,8 @@ export class FourWords {
   }
   // As the player would say it: "Make much of the grey dog", "Look at the fresh ruts".
   static title(at: FourAt, a: Promoted, c: Choice): string {
+    // Led for what the company needs, it says the need (DailyNeeds).
+    if (a.want) { return a.label; }
     // Someone not yet met, led for a question: talking to them, the question after it (see Doable.called, CL-45), in
     // the engine's title for it where it has one (QuestionTitle: "Carlin: whether she would come along", OR-802; the
     // page had drawn its own long words for it, the parity measure's "page words", OR-960).

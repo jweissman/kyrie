@@ -59,6 +59,8 @@ export class KnownCountry {
     return w.relates('fallen') && w.related('fallen').some(f => w.test(ModuleWriter.call('memberOf', f.args[0]!,
       this.actor)) && !this.holds('slain', f.args[0]!) && !this.holds('woundsBound', f.args[0]!));
   }
+  // Whether the company is hungry (needs.kyr): its journeys lay the way back to where it is fed (DailyNeeds).
+  get hungry(): boolean { return this.holds('hungry', this.actor); }
   private holds(relation: string, who: string): boolean {
     return this.world.relates(relation) && this.world.test(ModuleWriter.call(relation, who));
   }

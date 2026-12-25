@@ -10,7 +10,7 @@ import { DoableJourneys } from './doable-journeys';
 import { Engaged } from './engaged';
 import { Leaving } from './leaving';
 import { QuestionTitle } from './question-title';
-import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
+import { ThingTitle } from './thing-title'; import { DailyNeeds } from './daily-needs'; import type { CastSaid } from './spell-words';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
 // offered choice is, what taking it does, and what it opens, read once from the scene the page draws its menu from
@@ -369,7 +369,9 @@ export class Doable {
     const base = { id, label: full, ...short ? { short } : {},
       witnesses, ...at.lens ? { lens: at.lens } : {},
       ...at.led ? { led: true as const } : {}, ...led && at.led !== false && !inner?.decides ? { for: led } : {},
-      ...asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
+      // One led for what the company needs says the need, a talk still a talk (DailyNeeds, OR-11311).
+      ...act?.want && at.led !== false ? { called: DailyNeeds.said(full, act.want) }
+        : asked ? { called: this.titled(c?.alone || (c?.label ?? label), asked, !!act?.unmet) } : {},
       ...c?.disabled ? { shut: c.disabled } : {}, ...c?.note ? { note: c.note } : {},
       // Its cast is said however the offer names the row: by the act's own command too, beside the act by hand.
       ...under?.cast ? { cast: under.cast, ...under.note ? { note: under.note } : {} } : {},

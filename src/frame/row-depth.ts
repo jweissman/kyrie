@@ -1,6 +1,7 @@
 import type { Aspect, Signal, Source } from '../presentation/glance-types';
 import type { Leaf } from '../presentation/fold';
 import { Emphasis } from '../presentation/emphasis';
+import { DailyNeeds } from '../presentation/daily-needs';
 import { Presses, type Press } from '../presentation/press';
 
 // A row's three depths (the owner, 28 November, OR-2223: "favor just printing out the high-level intent for actions if
@@ -120,10 +121,17 @@ export class RowDepth {
   // without whom it is given to (as the asking is: "Help take the old pump apart"), one sat with or come from by
   // the first of their names ("from Morwen Ashlock": "from Morwen"), and a road named by the places it is between.
   // And a thing named before its one act (DR-389, ThingTitle), kept by a shorter name where the act goes with that.
-  private static readonly steps = ['noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded', 'nameless', 'named',
-    'firsted', 'between', 'told', 'measured', 'quartered'] as const;
+  // And a row led for what the company needs keeps the need, its place made shorter ("To the loft, for your own bed"),
+  // or gone: "Go for a bed" (DailyNeeds, OR-11311).
+  private static readonly steps = ['wanted', 'noted', 'dashed', 'bearing', 'thing', 'asked', 'clause', 'anded',
+    'nameless', 'named', 'firsted', 'between', 'told', 'measured', 'quartered'] as const;
   private static step(step: (typeof RowDepth.steps)[number], t: string): string | undefined {
     return step === 'noted' ? t.split(' · ')[0] : step === 'clause' ? t.split(/[,;] /)[0] : this[step](t);
+  }
+  private static wanted(t: string): string | undefined {
+    const led = DailyNeeds.parted(t), room = led ? this.width - led.tail.length : 0;
+    const head = led && this.intent(led.head, room);
+    return led && head && (head.length <= room ? `${head}${led.tail}` : led.alone);
   }
   // "South-east: open fields south-east of Brookfield" as "South-east: open fields": a bearing and what lies on it,
   // to its first phrase of place.
