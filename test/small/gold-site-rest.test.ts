@@ -65,6 +65,21 @@ describe('gold on through a site\'s rooms been to', () => {
       expect(golden(await at(chute, ''))).toEqual([expect.stringMatching(/pit/)]);
     }
   });
+  // A map's cross at the fallen stones, searched and nothing there: the rest of the woods had led out to their edge,
+  // and the edge back to the stones, the place the aim names, seven times over (OR-11102, tazegoze's cleric).
+  it('leads out of the room the aim names toward the rest of the site once, not back to it and out again', async () => {
+    const t = await Tiny.start(hold().replace('  Goal false.', `  Relation found(entity).
+  Objective cross when not found(jar) toward hall "The map marks the hall. Search there.".
+  Goal false.`).replace('toward jar', 'toward hall'), { horizon: ['probing'] });
+    await t.follow('cross').play('To the hall', 'To the passage', 'To the hall');
+    const ways: string[] = [];
+    for (let n = 0, to = t.gold[0]?.command; n < 6 && to; n++, to = t.gold[0]?.command) {
+      ways.push(to);
+      await t.perform(to);
+    }
+    expect(ways).toEqual([...new Set(ways)]);
+    expect(t.glance.continuance?.kind).toBe('frontier');
+  });
   // The barrow's forecourt had led on by the long passage toward the cross-chamber, beyond the company, and the passage
   // back for the robbers' camp, a fight either of two could fall in, round (OR-11102, s7's commoner).
   it('leads on toward no room beyond the company where the one other way on is at a risk, and says so', async () => {
