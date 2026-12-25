@@ -3,6 +3,7 @@ import { KyrTemplates } from './kyr-template';
 import { Draw } from './land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep/deep-layout';
 import { TownReturn } from './town-return';
+import type { DeepBand, DeepPlan } from './deep/deep-plan';
 
 // The town's tally-board and its Company (data/generation/town/notice.kyrt's tally groups;
 // doc/design/direction-2026-11-29-anchors.md (archived: docs-prune-2026-12-28);
@@ -13,7 +14,7 @@ import { TownReturn } from './town-return';
 // rooms and bands, each job a level on from the last and paying as the economy feels it. When the drawn jobs are
 // done, the standing bounty stays: the board is never empty.
 export type TallyKind = 'lamp' | 'mark' | 'slay' | 'lost';
-export interface TallyBand { id: string; name: string; room: string; level: number; rank: number; species?: string }
+export type TallyBand = Omit<DeepBand, 'count'>;
 export interface TallyJob { id: string; kind: TallyKind | 'warden'; level: number; tier: number; pay: number;
   room: string; band?: TallyBand; lost?: string }
 export interface TallyTown {
@@ -23,7 +24,7 @@ export interface TallyTown {
   // Who keeps the board and where; the shrine-keeper and the store's keeper, by id and by name.
   keeper: string; keeperName: string; house: string; priest: string; priestName: string; merchant: string;
   merchantName: string;
-  // The ledge at the foot of the stair down (its lamp), the deep's layout, and the bands written in it.
+  // The ledge at the foot of the stair down (its lamp), the deep's layout, and the bands that live in it.
   ledge: string; layout: DeepLayout; bands: TallyBand[];
   // Tally-hands' names for the lost, drawn apart from the country's people: one for each job of the kind.
   lost: string[];
@@ -45,26 +46,10 @@ export class TownTally {
   static readonly warden = 150;
   static readonly q = JSON.stringify;
   static company(key: string): string { return new Draw(`${key}:company`).pick(this.companies); }
-  // The bands of a deep site as its lines write them, each at its level (by the room it is at, or the level's
-  // workings beyond): the dwellers, the newcomers, the wardens and the keeper; never a device.
-  static bands(deep: string[], layout: DeepLayout): TallyBand[] {
-    const level = new Map<string, number>();
-    for (const l of layout.levels) {
-      level.set(`${l.id}_beyond`, l.index); level.set(`${l.id}_hoard`, l.index);
-      for (const r of l.rooms) { level.set(r.id, l.index); }
-    }
-    const out: TallyBand[] = [];
-    for (const line of deep.join('\n').split('\n')) {
-      const m = /^\s*Person (\S+) "([^"]+)" at (\S+) \{/.exec(line);
-      if (!m || /_device\d*$/.test(m[1]!) || / Device /.test(line) || / Peaceable\./.test(line)) { continue; }
-      const at = level.get(m[3]!) ?? (/_below_hoard$/.test(m[3]!) ? layout.levels.length - 1 : undefined);
-      const rank = Number(/ Level (\d+)\./.exec(line)?.[1] ?? 1) * 10 + Number(/ Numbers (\d+)\./.exec(line)?.[1] ?? 1);
-      const species = / Species ([\w/]+)\./.exec(line)?.[1];
-      if (at !== undefined) {
-        out.push({ id: m[1]!, name: m[2]!, room: m[3]!, level: at, rank, ...species ? { species } : {} });
-      }
-    }
-    return out;
+  // The bands of a deep site as its plan has them (DeepPlans), each at its level: the dwellers, the newcomers, the
+  // wardens and the keeper; ranked by their own level, then by how many they are.
+  static bands(plan: Pick<DeepPlan, 'bands'>): TallyBand[] {
+    return plan.bands.map(({ count, rank, ...b }) => ({ ...b, rank: rank * 10 + count }));
   }
   // The jobs drawn for a town: three on the first level (each a different kind), two on the second, one on the third,
   // and the warden of the bottom; each tier the rank it asks (the first three open to anyone).
@@ -99,7 +84,7 @@ export class TownTally {
     if (o.kind === 'slay') {
       // Of the level's own dwellers, the lesser half (a first job's band had been the robbers' captain, a fourth-level
       // warrior): what a company of the tier's rank can be sent against.
-      const bands = at.bands.filter(b => b.level === o.level.index && !/_newcomers/.test(b.id))
+      const bands = at.bands.filter(b => b.level === o.level.index && !b.beyond)
         .sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : 1));
       const band = bands.length ? o.draw.pick(bands.slice(0, Math.max(1, Math.ceil(bands.length / 2)))) : undefined;
       return band ? { ...base, room: band.room, band } : { ...base, kind: 'mark', room: this.far(rooms).id };

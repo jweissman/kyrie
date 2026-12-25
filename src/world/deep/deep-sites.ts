@@ -9,7 +9,8 @@ import { DeepKnown } from './deep-known';
 import { DeepLoosed } from './deep-loosed';
 import { DeepParley } from './deep-parley';
 import { DeepShortcuts } from './deep-shortcuts';
-import { DeepPacing, type DeepContent } from './deep-pacing';
+import { DeepPlans, type DeepPlan } from './deep-plan';
+import type { DeepContent } from './deep-pacing';
 import { DeepRooms } from './deep-rooms';
 import { DeepTime } from './deep-time';
 import { DeepHistory } from './deep-history';
@@ -52,10 +53,9 @@ export class DeepSites {
   static lines(...a: Parameters<typeof DeepSites.written>): string[] { return Turns.lines(this.written(...a)); }
   // The same, left between its ways, its rooms and what befell them (Turns: RegionWorks.written).
   static *written(region: Region, site: Site,
-    at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean }):
-    Generator<string[], void> {
-    const { purpose, layout, key } = this.laid(region, site, at), values = at.values;
-    const content = DeepPacing.plan(purpose, layout, key);
+    at: { purpose: DeepPurpose; values: Record<string, string>; rivals?: boolean; buried?: string; wooded?: boolean;
+      plan?: DeepPlan }): Generator<string[], void> {
+    const { purpose, layout, key, content } = at.plan ?? this.plan(region, site, at), values = at.values;
     const handled = this.handled(layout, content), order = DeepOrder.lines(layout, content, { purpose, key });
     // What the kingdom after the makers did with it, and what its fall left there.
     const after = [...purpose.after?.[values.kingdomkind!] ?? [], ...purpose.fallen?.[values.fallen!] ?? []];
@@ -76,7 +76,7 @@ export class DeepSites {
       ...this.ore(purpose, layout), ...this.rest(purpose, layout, content), ...DeepSounds.listening(layout),
       ...DeepHistory.finds(layout, purpose), ...DeepCache.lines(layout, purpose, { values, key }), ...order];
     yield [...this.heard(layout, content),
-      ...DeepTime.lines(purpose, layout, content, { key, waves: at.wooded ? DeepTime.waves : 1 }),
+      ...DeepTime.lines(purpose, layout, content, { key, waves: this.waves(at) }),
       ...DeepParley.lines(layout, content),
       ...DeepLoosed.lines(layout, content, purpose.mechanisms.seal),
       ...DeepHistory.lines(layout, after, values),
@@ -106,6 +106,12 @@ export class DeepSites {
     const key = `${RegionKey.of(region)}:${site.id}:deep`, purpose = at.wooded ? DeepBelow.extend(at.purpose, key) : at.purpose;
     return { purpose, layout: DeepLayouts.make(purpose, site.id, key), key };
   }
+  // The site as a plan, before a line of it is written (DR-403): what the town reads, and what its lines come from.
+  static plan(region: Region, site: Site, at: { purpose: DeepPurpose; wooded?: boolean }): DeepPlan {
+    return DeepPlans.of(this.laid(region, site, at), { waves: this.waves(at), below: !!at.wooded });
+  }
+  // How many bands come in on each level, one after another: the first dungeon's go on coming.
+  private static waves(at: { wooded?: boolean }): number { return at.wooded ? DeepTime.waves : 1; }
   // What a template written beside a deep site may name of it (OR-2134): what it is and its purpose's art, as values
   // its sections may be written for ("--- light if barrow", "if bone"), and the first room of each of its roles by the
   // role's name, run together (the barrow's light-box {vent}, its stair's foot {stairfoot}), so that what it writes is
@@ -214,11 +220,8 @@ export class DeepSites {
   // comes at once, in its own words or its kind's. The king had let his crown be lifted from his head, said "In a few
   // minutes it will be on you", and never came (cold play 4, CL-44; cold play 2, CL-10).
   private static keeper(purpose: DeepPurpose, layout: DeepLayout): string[] {
-    const hearts = layout.levels.flatMap(l => l.rooms).filter(r => r.role === 'heart');
-    const bottom = layout.levels[hearts[0]?.level ?? layout.levels.length - 1]!.rooms;
-    const heart = bottom.find(r => r.role === 'heart') ?? bottom.at(-1)!;
-    const q = this.q, k = purpose.keeper, id = `${layout.site}_keeper`, words = Object.entries(k.words ?? {})
-      .map(([w, text]) => ` ${w} ${q(text)}.`).join('');
+    const { id, heart, bottom } = DeepPlans.kept(layout), q = this.q, k = purpose.keeper;
+    const words = Object.entries(k.words ?? {}).map(([w, text]) => ` ${w} ${q(text)}.`).join('');
     const refuge = bottom.find(r => r.role === k.refuge);
     const shrinks = refuge && k.fears ? ` Refuge ${refuge.id}. Fears ${k.fears}.` : '';
     const varied = (k.variations ?? []).map(v => ` Variant ${v}.`).join('');

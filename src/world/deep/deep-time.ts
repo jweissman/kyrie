@@ -16,7 +16,7 @@ import { DeepCarried } from './deep-carried';
 interface Succession { id: string; beyond: string; level: string; gone: string; room: string; n: number;
   first: boolean }
 // A band of newcomers: its id, its kind, the rank it comes in at, and the band it follows (none for the first).
-interface Wave { id: string; group: DeepGroup; rank: number; after?: string }
+export interface Wave { id: string; group: DeepGroup; rank: number; after?: string }
 
 // What a deep site does while the company is away. Its levels are not emptied for good: on each, bands from deeper
 // in wait beyond the workings, one after another. The first dawn after the company has killed a room's dwellers and
@@ -35,14 +35,23 @@ export class DeepTime {
     string[] {
     const { key, waves = 1 } = at;
     return layout.levels.flatMap(level => {
-      const held = content.filter(c => c.dwellers && !c.dwellers.elite && c.room.level === level.index);
-      const pool = purpose.dwellers.find(d => d.depth === level.index)?.groups ?? [];
-      if (!held.length || !pool.length) { return []; }
-      const beyond = `${level.id}_beyond`;
-      return [...this.kyr('beyond', { beyond, level: level.id }),
-        ...this.drawn({ purpose, level, content, key, pool }, waves).flatMap(wave =>
-          this.wave(wave, { layout, level, beyond, held, purpose, key }))];
+      const held = this.held(level, content), beyond = this.beyond(level);
+      const coming = this.coming(purpose, level, content, { key, waves });
+      return coming.length ? [...this.kyr('beyond', { beyond, level: level.id }),
+        ...coming.flatMap(wave => this.wave(wave, { layout, level, beyond, held, purpose, key }))] : [];
     });
+  }
+  // The workings beyond a level, where its newcomers wait.
+  static beyond(level: DeepLevel): string { return `${level.id}_beyond`; }
+  private static held(level: DeepLevel, content: DeepContent[]): DeepContent[] {
+    return content.filter(c => c.dwellers && !c.dwellers.elite && c.room.level === level.index);
+  }
+  // Who comes in on a level, in turn: none where nobody it could follow lives, or where its purpose has no kinds.
+  static coming(purpose: DeepPurpose, level: DeepLevel, content: DeepContent[], at: { key: string; waves: number }):
+    Wave[] {
+    const pool = purpose.dwellers.find(d => d.depth === level.index)?.groups ?? [];
+    return this.held(level, content).length && pool.length
+      ? this.drawn({ purpose, level, content, key: at.key, pool }, at.waves) : [];
   }
   // Newcomers are of a kind not already on the level, nor one come before them: not a second band of bats, where
   // the depth has others. To the way in, the first are those the purpose says come in from outside (a pack of gnolls
