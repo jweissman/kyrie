@@ -82,8 +82,11 @@ export class RowDepth {
       .filter(w => drawn === undefined || !this.repeats(drawn, w.said));
     const beyond = depth.says && drawn !== undefined && drawn !== depth.title ? [depth.says] : [];
     const own = [...beyond, ...why.filter(w => w.danger).map(w => w.said)];
-    const noted = note && !own.some(l => l.includes(note)) && !this.repeats([drawn ?? '', ...own].join(' '), note);
-    return { costs: noted ? [note, ...own] : own, rest: why.filter(w => !w.danger).map(w => w.said) };
+    // Nor is a note a colour's why says after it ("seen for yourself · To learn: seen for yourself": OR-11586).
+    const rest = why.filter(w => !w.danger).map(w => w.said);
+    const noted = note && !own.some(l => l.includes(note)) && !rest.some(l => l.endsWith(`: ${note}`))
+      && !this.repeats([drawn ?? '', ...own].join(' '), note);
+    return { costs: noted ? [note, ...own] : own, rest };
   }
   // What the title says beyond its intent, where the intent is its head: the phrases cut from it ("for Wenna",
   // "· likely · one try", "Wenna goes first"), and nothing where they would say its words again.

@@ -204,6 +204,7 @@
   Thing {id} {!label} at {room} {
     State primed {!seen}.
     State made_safe "{called} lies in two halves with its fuse beside it.".
+    State going_off "The stone has knocked the fuse.".
     State gone_off "The floor is black where {the} went off.".
   }
   Action {id}_draw(actor: group) "Draw the fuse of {the}" {
@@ -221,9 +222,13 @@
     Description "Stones thrown from outside the room set it off, and hurt no one.".
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
     Time 1.
-    On success { Assert state({id}, gone_off). }
+    On success { Assert state({id}, going_off). }
     Result "You go back out and throw stones until one hits it.".
   }
+  // Whoever else is in the room is caught in it, and the page says so (OR-11587: rats beside it had not stirred).
+  Rule {id}_caught when state({id}, going_off) and at(?g, {room}) and able(?g) and not company(?g)
+    says "It goes off among {?g}." { Assert strikes({id}_blast, ?g). Assert state({id}, gone_off). }
+  Rule {id}_alone when state({id}, going_off) and not (at(?g, {room}) and able(?g) and not company(?g)) { Assert state({id}, gone_off). }
 --- vessel
   Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".
   Thing {id} {!label} at {room} {

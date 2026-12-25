@@ -69,4 +69,15 @@ describe('a device a site sets in a room', () => {
     expect(acts(t).filter(a => /fuse|Pelt the/.test(a))).toEqual([]);
     expect(walk.breaches).toEqual([]);
   });
+  // The air shaft's rats, beside it, had neither been hurt nor told of (impatient-presser-v3-6, P33: OR-11587).
+  it('and catches whoever is in the room with it, told on the page', async () => {
+    const rats = 'Person rats "the rats" at hall { Role "a brown rat". Species wolf. Numbers 3. Level 1. Lair hall. }';
+    const t = await Tiny.start(room(charge).replace('  Goal false.', `  ${rats}\n  Goal false.`),
+      { horizon: ['conflict', 'probing', 'inhabitants'], party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }], pages: true });
+    const pack = () => t.campaign.readout.creatures.slice(1).reduce((n, c) => n + c.state.hp, 0), was = pack();
+    const own = hp(t);
+    await new ToldWalk(t.journey).played('Set the blasting charge off from outside the room');
+    expect(t.journey.page).toContain('It goes off among the rats.');
+    expect([state(t, 'gone_off'), pack() < was, hp(t)]).toEqual([true, true, own]);
+  });
 });

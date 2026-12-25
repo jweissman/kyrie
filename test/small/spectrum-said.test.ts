@@ -44,6 +44,11 @@ describe('what a press costs, risks or asks, in the Spectrum', () => {
     expect(row.more).toBe('Your aim: the wolves stand in its way');
     expect(ZxRows.said(row)).toBe(`${row.say} · ${row.more}`);
   });
+  it('is never the colour\'s own why said twice (seen for yourself: OR-11586)', () => {
+    const said = 'seen for yourself', asks = 'Ask whose boots stand there';
+    const row = ZxRows.words('t', asks, { t: { intent: asks, title: asks, why: [Said.why('knowledge', said)] } }, said);
+    expect(ZxRows.said(row)).toBe('To learn: seen for yourself');
+  });
   it('has its room under the rows whichever row is lit, a held row\'s asking and all, and is never cut there', () => {
     const card = { id: 'card', label: 'The Wick', say: 'Gift: you never grow weary. Price: no candle lit is ever yours.',
       press: Presses.hold('Keep this card'), go: () => undefined };
