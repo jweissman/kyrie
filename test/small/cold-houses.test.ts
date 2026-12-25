@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'bun:test';
+import { ModuleWriter } from 'kyr-lang';
+import { ColdHouses } from '../../src/world/cold-houses';
+import { ModuleSource } from '../../src/world/kyr-values';
+import { TownNatures } from '../../src/world/town-natures';
+import { RefusalReading } from '../../src/presentation/refusal-reading';
+import { Tiny } from '../support/tiny';
+
+// Whoever keeps an inn or a shop and will not deal with a company for what it is (OR-11386): said as it comes in, the
+// reason given on what is refused, and mended by coin, by work, or by what that calling notices in the house.
+class Cold {
+  static async at(role: string, nature: string, of: { classId?: string; gold?: number; more?: string } = {}):
+    Promise<Tiny> {
+    const talk = role === 'innkeeper' ? 'inn_talk' : 'shop_talk';
+    const rules = ModuleSource.text(ModuleSource.written(() => ColdHouses.write(role, nature, { k: 'finnan', room: 'house' })));
+    const t = await Tiny.start(`
+      Place lane "the lane" is room at 0, 0 outdoors.
+      Place house "the house" is room at 1, 0 indoors.
+      Passage door "the door" is doorway between lane and house taking 1 minute.
+      Company party "You" of 1 at lane.
+      Person finnan "Finnan" at house { Role "a keeper". Peaceable. Pronouns he. Sells lamp_oil for 1 coin from 6.
+        Offers lodging "a bed" for 1 coin. }
+      Initially Assert hearsTalk(finnan, lane, ${talk}). Initially Set quantity(party, gold) to ${of.gold ?? 9}. ${of.more ?? ''}
+      ${rules.join('\n')}
+      Goal false.`, { horizon: ['roles', 'station'],
+      party: [{ name: 'Averil', raceId: 'human', classId: of.classId ?? 'thief', level: 1 }] });
+    await t.perform(this.row(t, 'go(')!);
+    return t;
+  }
+  static row(t: Tiny, act: string): string | undefined {
+    return t.session.campaign.offered().find(o => o.id.startsWith(act))?.id;
+  }
+  static served(t: Tiny): boolean { return !!this.row(t, 'take_lodging('); }
+  static holds(t: Tiny, name: string): boolean { return t.world.test(ModuleWriter.call(name, 't__finnan', 'party')); }
+  // Who is turned away, of the six callings and the two stations, by one row.
+  static async turned(role: string, nature: string): Promise<string[]> {
+    const out: string[] = [];
+    for (const classId of ['warrior', 'mage', 'thief', 'cleric', 'monk', 'ranger']) {
+      if (this.holds(await this.at(role, nature, { classId }), 'refusesService')) { out.push(classId); }
+    }
+    for (const station of ['commoner', 'aristocrat']) {
+      const more = `Initially Assert stationOf(party, station_${station}).`;
+      const classId = out.includes('thief') ? 'mage' : 'thief';
+      if (this.holds(await this.at(role, nature, { classId, more }), 'refusesService')) { out.push(station); }
+    }
+    return out;
+  }
+}
+describe('a house that is cold to what somebody is', () => {
+  it('serves nobody of that calling, with why, and everybody else', async () => {
+    const thief = await Cold.at('innkeeper', 'guardian'), mage = await Cold.at('innkeeper', 'guardian', { classId: 'mage' });
+    expect([Cold.served(thief), Cold.served(mage)]).toEqual([false, true]);
+    const why = 'The last thief under Finnan\'s roof left by the window, with the spoons.';
+    const refused = RefusalReading.read(thief.session.campaign);
+    expect(refused.length).toBeGreaterThan(0);
+    expect(new Set(refused.map(r => RefusalReading.why(thief.session.campaign, r)))).toEqual(new Set([why]));
+    expect(Cold.row(mage, 'pay_last(')).toBeUndefined();
+  });
+  it('is brought round by coin, by work, or by what the calling notices there, and stays so', async () => {
+    for (const act of ['pay_last(', 'carry_water(', 'show_wrong(']) {
+      const t = await Cold.at('innkeeper', 'guardian');
+      await t.perform(Cold.row(t, act)!);
+      expect([act, Cold.holds(t, 'refusesService'), Cold.holds(t, 'acquainted')]).toEqual([act, false, true]);
+      await t.perform(Cold.row(t, 'go(')!);
+      await t.perform(Cold.row(t, 'go(')!);
+      expect([act, Cold.holds(t, 'refusesService'), !!Cold.row(t, 'pay_last(')]).toEqual([act, false, false]);
+    }
+    const poor = await Cold.at('innkeeper', 'guardian', { gold: 2 });
+    expect([!!Cold.row(poor, 'pay_last('), !!Cold.row(poor, 'carry_water(')]).toEqual([false, true]);
+  });
+  it('was never cold to somebody it knows, nor turns away a company that has been turned away elsewhere', async () => {
+    for (const more of ['acquainted(finnan, party)', 'turnedAway(party)']) {
+      const t = await Cold.at('innkeeper', 'guardian', { more: `Initially Assert ${more}.` });
+      expect([more, Cold.holds(t, 'refusesService')]).toEqual([more, false]);
+    }
+  });
+  it('is met by every calling and both stations, in some towns and not in most', async () => {
+    const met: Record<string, number> = {}, towns = 400;
+    for (const [role, natures] of Object.entries({ innkeeper: ['guardian', 'artisan', 'idealist', 'rational'],
+      merchant: ['guardian', 'artisan', 'rational', 'idealist'] })) {
+      const drawn = Array.from({ length: towns }, (_, i) => TownNatures.of(`town${i}_${role}:nature`, role).nature);
+      for (const nature of natures) {
+        for (const who of await Cold.turned(role, nature)) {
+          met[who] = (met[who] ?? 0) + drawn.filter(n => n === nature).length / towns;
+        }
+      }
+    }
+    expect(Object.keys(met).sort()).toEqual(['aristocrat', 'cleric', 'commoner', 'mage', 'monk', 'ranger', 'thief', 'warrior']);
+    expect(Object.entries(met).filter(([, share]) => share < 0.05 || share > 0.6)).toEqual([]);
+  }, 30000);
+});

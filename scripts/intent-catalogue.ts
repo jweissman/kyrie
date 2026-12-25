@@ -25,7 +25,7 @@ export class IntentCatalogue {
     movement: ['go', 'arrive', 'depart', 'slip_past', 'steal_by', 'plane_shift'],
     social: ['talk_to', 'ask', 'tell', 'hear_word_of', 'talk_round', 'pass_off', 'sing_supper', 'pay_tribute',
       'make_offering', 'keep_as_kin', 'haggle', 'haggle_wares', 'read_feeling', 'pay_way', 'smooth_over', 'show_wrong',
-      'play_to_room', 'offer_help', 'take_put_by'],
+      'pay_last', 'carry_water', 'play_to_room', 'offer_help', 'take_put_by'],
     manipulation: ['take_item', 'take_pile', 'take_from', 'take_out', 'put_item', 'put_in', 'give', 'give_back', 'give_valuable',
       'transfer_item', 'equip_item', 'unequip_item', 'use_item', 'eat_item', 'draw_out', 'rouse', 'light', 'light_item', 'light_lamp',
       'douse_light', 'push', 'burn', 'loose_at', 'destroy_source', 'bury_companion', 'raise_quality', 'change_thing'],

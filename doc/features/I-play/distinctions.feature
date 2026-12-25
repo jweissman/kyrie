@@ -48,3 +48,8 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/small/noticed-by-a-calling.test.ts
     In: what a calling notices
     Test: is one thing wrong in one kind of house, shown to its keeper for what that house gives
+
+  Scenario: Somebody will not deal with a company for what it is, and says why, and can be brought round (OR-11386)
+    Spec: test/small/cold-houses.test.ts
+    In: a house that is cold to what somebody is
+    Test: serves nobody of that calling, with why, and everybody else

@@ -1,5 +1,5 @@
 import type { CampaignView } from '../campaign-view';
-import { type Operator, type Predicate, ModuleWriter, EntityIndex } from 'kyr-lang';
+import { type Operator, type Predicate, ModuleWriter, EntityIndex, ObservationText } from 'kyr-lang';
 import type { PublicChoice } from './action-presentation';
 import { PlayerView } from './player-view';
 import { PlayerRevision } from './player-revision';
@@ -60,7 +60,7 @@ export class RefusalReading {
   // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
   // "Mother Jago will not serve you."
   static why(campaign: CampaignView, r: Refused): string {
-    if (r.reason) { return r.reason; }
+    if (r.reason) { return ObservationText.render(r.reason, campaign.world); }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = (EntityIndex.of(campaign.module.entities).byId.get(r.host)?.name ?? r.host).split(', ')[0]!;
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;

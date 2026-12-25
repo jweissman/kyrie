@@ -4,6 +4,7 @@ import { Livelihoods } from './livelihoods';
 import { RegionFaith, type Cult } from './region-faith';
 import { RegionRecruits } from './region-recruits';
 import { SettlementScenes } from './settlement-scenes';
+import { ColdHouses } from './cold-houses';
 import { Communities } from './community/community';
 import { CommunityWriter } from './community/community-writer';
 import { Foundings, type Founding } from './founding';
@@ -95,7 +96,7 @@ export class SettlementWriter {
       ...this.priest(s, f, region),
       ...this.merchant(s, f, region),
       ...TownMatters.withFirstWords(s, i || region.at?.some(n => n) ? RegionNews.own(region, s) : undefined),
-      ...TownMerchant.lines(s, true),
+      ...TownMerchant.lines(s, true), ...ColdHouses.lines(region, s),
       ...RegionRecruits.traveller(s, i, region, has.taproom ? `${s.id}_taproom` : `${s.id}_green`),
       this.observe(`${s.id}_day`, `${s.id}_green`, { aspect: 'fixture', when: 'not dark()',
         text: SettlementScenes.green(region, i, cult.name), teaches: `${s.id}_why` }),

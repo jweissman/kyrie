@@ -19,6 +19,7 @@ import { LifeOffers, type LifeOffered } from './life-offers';
 import neighbours from '../../data/generation/town/neighbours.kyrt' with { type: 'text' };
 import { KyrTemplates, type KyrSection } from './kyr-template';
 import { RegionKey } from './region-key';
+import { ColdHouses } from './cold-houses';
 import { TownStanding } from './town-standing';
 import { Surveyors } from './surveyors';
 import { SettlementArchetypes, type SettlementArchetype } from './settlement-archetypes';
@@ -166,7 +167,7 @@ export class ReferenceSettlement {
       ModuleSource.entity(this.placed, `${t}_why`, 'fact', `${f.why} ${this.oldest(region, s)}`.trim()),
       ...RegionFaith.lines(s, cult, `${t}_shrine`),
       // A path to companionship with the town's people, proved on its shrine's keeper (OR-2520).
-      ...TownStanding.lines(region, s, f, cult),
+      ...TownStanding.lines(region, s, f, cult), ...ColdHouses.lines(region, s),
       // And one table, at the fire in Trader 2's house: the arcana's card game (OR-2582; doc/design/
       // arcana-2026-11-29.md).
       ...ReferenceSettlement.table(t),
