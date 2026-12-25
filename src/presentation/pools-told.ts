@@ -18,16 +18,18 @@ export class PoolsTold {
     return way && formula.replace(way, words!);
   }
   private static pool(amount: (formula: string) => string, named: boolean, text: string): string {
-    return /^\d+$/.test(text) ? text : (named ? undefined : this.grown(text)) ?? amount(text);
+    return Number.isFinite(Number(text)) ? text : (named ? undefined : this.grown(text)) ?? amount(text);
   }
   // Each pool by what its formula comes to for whoever is named, else by how it grows; and a reduction laid beside
   // them, by what passes it.
   static laid(m: Modifiers, amount: (formula: string) => string, named: boolean): string[] {
     const pool = this.pool.bind(this, amount, named);
-    const past = m.reduces?.unless?.length ? `, but from ${m.reduces.unless.join(' or ')}` : '';
     return [...m.barrier ? [`a guard that takes the first ${pool(m.barrier)} harm`] : [],
       ...Object.entries(m.absorbs ?? {}).map(([type, text]) => `the next ${pool(text)} ${type} harm kept off`),
       ...m.tempHp ? [`${pool(String(m.tempHp))} more hit points (spent first)`] : [],
-      ...m.reduces ? [`${m.reduces.amount} less harm from each blow of a weapon${past}`] : []];
+      ...m.reduces ? [this.reduced(m.reduces, ' from each blow of a weapon')] : []];
+  }
+  static reduced({ amount, unless }: NonNullable<Modifiers['reduces']>, from = ''): string {
+    return `${amount} less harm${from}${unless?.length ? `, but from ${unless.join(' or ')}` : ''}`;
   }
 }

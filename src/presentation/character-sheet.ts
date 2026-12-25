@@ -19,6 +19,7 @@ import type { CampaignView } from '../campaign-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Openings } from './openings';
 import { MechanicsText } from './mechanics-text';
+import { PoolsTold } from './pools-told';
 import { SkyGifts } from '../rules/sky-gifts';
 import { PerkText } from './perk-text';
 import { QualityWords } from './quality-words';
@@ -319,6 +320,8 @@ export class CharacterSheets {
       ...m.bonusHealing ? [{ label: 'Healing', value: `${m.bonusHealing} more hit points restored` }] : [],
       ...m.evasion ? [{ label: 'To evade', value: m.evasion > 0 ? `${20 - m.evasion} or more avoids a hit`
         : `no hit is avoided (${this.signed(m.evasion)})` }] : [],
+      // A skin of stone (OR-11181): what each blow is less by, and what passes it.
+      ...m.reduces ? [{ label: 'Off each blow', value: PoolsTold.reduced(m.reduces) }] : [],
       ...Object.keys(m.resist ?? {}).length ? [{ label: 'Turns aside', value: Object.entries(m.resist!)
         .map(([kind, amount]) => `${amount} ${this.harm(kind)} damage per hit`).join(', ') }] : [],
       // A luck with the dice: a halfling's, or a perk's (OR-11094).
