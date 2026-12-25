@@ -76,9 +76,9 @@ export class ProcessActs {
   // A thing taken is what is waited on only where the process names that thing: an aim that reads whatever is carried
   // (the debt, worth selling or not) was advanced by every flower gathered on a green.
   // Nor is what is waited on through a rule's pattern of unknowns alone (inside(?x, ?y), read by the debt's
-  // worthSelling): every flower gathered had matched it.
+  // worthSelling): every flower gathered had matched it. A fact of nobody in particular (`settled()`) names itself.
   private static match(c: { call: Call; thing?: string }, x: Call): boolean {
-    if (!x.args.some(a => !a.startsWith('?'))) { return false; }
+    if (x.args.length && x.args.every(a => a.startsWith('?'))) { return false; }
     return c.thing ? x.name === c.call.name && x.args.at(-1) === c.thing : ProcessNeeds.meets(c.call, x);
   }
   // What an act brings about: its own changes, and what its resolution makes so. A thing taken is carried, which its
