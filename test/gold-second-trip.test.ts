@@ -8,11 +8,14 @@ import { FirstQuarter } from '../scripts/first-quarter';
 // From the one to the other and back is what is held, by whatever name the landing goes (Oakhythe's had been looked
 // for, and s0's is Streamhold's): the edge twice with an errand in the town between is no such round (25 December: a
 // journey home halted at the edge, the robbers' spoils sold at the store, and out by the edge again to the pinfold).
+// The town's end is the landing or the inn (25 December, OR-11544): the company's fight in the barrow beyond it, the
+// gold goes home to whoever there would come along, straight to Finnan's house, and no more by the landing for whatever
+// else is there.
 describe('the gold on a second trip out', () => {
   it('goes from the landing on into the old woods and down, never back and forth between the edge and the landing', async () => {
     const q = await FirstQuarter.walk('s0', 'debt', 'warrior', 56);
     const places = q.steps.map(x => x.place), seq = places.filter((p, i) => i === 0 || p !== places[i - 1]);
-    const ends = [/^the edge of the old woods$/, /^the landing at /];
+    const ends = [/^the edge of the old woods$/, /^(the landing at |Finnan's house$)/];
     const end = (p: string) => ends.findIndex(e => e.test(p));
     const bounce = seq.filter((p, i) => i >= 2 && p === seq[i - 2] && end(p) >= 0 && end(seq[i - 1]!) === 1 - end(p));
     expect(seq.some(p => end(p) === 0) && seq.some(p => end(p) === 1)).toBe(true);
