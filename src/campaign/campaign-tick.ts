@@ -193,9 +193,8 @@ export class CampaignTick {
   static waitsOnCompany(module: Module, rule: WorldRule): boolean { return this.asksCompany(module, rule.when); }
   // The same of any condition (a pursuit's, a goal's: see PendingPlacements.unfit).
   static asksCompany(module: Module, when: Predicate): boolean {
-    return KeyedReads.of(module, when).some(k => {
-      const { name, at, arg } = KeyedReads.apart(k);
-      return at === 0 ? arg === 'party' : this.company.has(name);
+    return KeyedReads.asks(module, when, 'party') || KeyedReads.of(module, when).some(k => {
+      const { name, at } = KeyedReads.apart(k); return at !== 0 && this.company.has(name);
     }) || this.stands(when) || this.conjuncts(when).some(c => c.args.includes('party'));
   }
   private static stands(p: Predicate): boolean {

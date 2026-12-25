@@ -44,6 +44,16 @@ export class KeyedReads {
     this.keys(module, part, keys);
     return [...keys].sort();
   }
+  // Whether a part of a condition asks anything of one thing given, at its first place, however it is filed (exact).
+  static asks(module: WorldDefinition, part: Part, who: string): boolean {
+    switch (part.kind) {
+      case 'call': return part.args[0] === who && this.stored(module, part.name);
+      case 'not': return this.asks(module, part.value, who);
+      case 'and': case 'or': case 'compare': case 'arith':
+        return this.asks(module, part.left, who) || this.asks(module, part.right, who);
+      default: return part.kind === 'count' && this.asks(module, part.of, who);
+    }
+  }
   private static readonly drawn = new Set(['dice', 'fortune', 'within']);
   private static keys(module: WorldDefinition, part: Part, keys: Set<string>) {
     if (part.kind === 'call' && this.stored(module, part.name)) {
