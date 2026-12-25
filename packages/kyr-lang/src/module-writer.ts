@@ -11,7 +11,10 @@ export class ModuleWriter {
       return `${value.op}(${ModuleWriter.value(value.left)}, ${ModuleWriter.value(value.right)})`;
     }
     if (value.kind === 'arith') { return `(${ModuleWriter.value(value.left)} ${value.op} ${ModuleWriter.value(value.right)})`; }
-    return value.kind === 'number' ? String(value.value) : `(${value.expression})`;
+    // A number below nothing has no figure in Kyr: it is written as what is taken from nothing, which reads again
+    // to the same number (`Set storey(x) to -1` could not be read; OR-10486).
+    if (value.kind === 'number') { return value.value < 0 ? `(0 - ${-value.value})` : String(value.value); }
+    return `(${value.expression})`;
   }
   // A query as its declaration says it.
   static query(query: Module['queries'][number]): string {
