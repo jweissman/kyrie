@@ -2529,6 +2529,50 @@
         "notes": "A herd animal of the open fern plain, wary and quick; it kicks only when it cannot run. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/stilt_runner)."
       }
     },
+    "plesiosaur": {
+      "name": "Plesiosaur",
+      "type": "beast",
+      "kind": "animal",
+      "description": "A great swimming reptile of deep, still water, that lies on the bottom and strikes upward the length of its neck.",
+      "looks": "A grey back like an upturned boat, four paddles longer than oars, and a neck as long as all the rest, ending in a small flat head full of needle teeth.",
+      "statistics": {
+        "attributes": {
+          "strength": 26,
+          "dexterity": 14,
+          "constitution": 22,
+          "intelligence": 2,
+          "wisdom": 13,
+          "charisma": 9
+        },
+        "hitDice": "10d8+66",
+        "primary": "strength",
+        "weapon": "bite",
+        "hide": 3,
+        "attacks": [
+          "bite"
+        ],
+        "strikes": [
+          {
+            "attackBonus": 13,
+            "damageBonus": 12
+          }
+        ]
+      },
+      "abilities": [],
+      "traits": [],
+      "temperament": "ambush",
+      "worth": {
+        "base": 0,
+        "perLevel": 30
+      },
+      "source": {
+        "kyr": true,
+        "fidelity": "adapted",
+        "srd35": "monster:elasmosaurus",
+        "conversion": "srd35-westernesse-v1",
+        "notes": "The SRD elasmosaurus: its 10d8+66 Hit Dice (111), its scores, its bite at +13. No habitats are written for it: it lies in the black water under the works (data/generation/deep/below.json), where the tables put it. Its painting is not yet made."
+      }
+    },
     "three_horn": {
       "name": "Three-horn",
       "type": "beast",

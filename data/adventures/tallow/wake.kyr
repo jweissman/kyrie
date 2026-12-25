@@ -13,6 +13,6 @@ Module tallow "Tallow Deep" {
   Milestone m_gear "stood in the Gear-Hall, and was not stopped" worth 250 when been(party, gear_hall) and tolerates(custodians, party).
   Milestone m_dial "stood in the Dial" worth 400 when been(party, dial_room).
   Milestone m_dead "laid the Company's dead" worth 150 when laid(party).
-  Milestone m_slump "fed what lives in the Cistern Hall" worth 100 when tolerates(slump, party).
+  Milestone m_mud "fed what lives in the Cistern Hall" worth 100 when tolerates(mud, party).
   Milestone m_bore "learned what hangs in the Bore" worth 150 when knows(party, bore_known).
 }

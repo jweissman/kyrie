@@ -1447,8 +1447,8 @@ Feature: Architecture and layers
   @OR-8687 @P1 @requirement
   Scenario: The runtime core holds no adventure's own material
     Wanted: "a 'cleanse' of the runtime core of adventure material before we start lifting/extracting": a census of
-      adventure-proper names in the core's catalog, rules and generation (the Tide-Caller in data/catalog/monsters.json,
-      challenge.json and the deep's generators; the deep's tables' named people, the scholar Isaure Venn among them),
+      adventure-proper names in the core's catalog, rules and generation (the deep's tables' named people, the scholar
+      Isaure Venn among them),
       each moved to the adventure that owns it or named generically (the dinosaurs and beasts kept, by generic names),
       held by a ratchet that only falls; the encyclopedia still showing everything every installed adventure brings,
       Tethys's books wholly unlike Westernesse's | the owner, 17 December (asks/2026-12-17-cleanse-title.md (archived: docs-decisions-2026-12-28))

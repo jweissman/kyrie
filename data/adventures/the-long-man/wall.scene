@@ -21,7 +21,7 @@ MENDED. The bronze shutter is closed across the crack, every socket of its wheel
 Change heave "Heave the shutter's wheel round and close it" from fitted to mended needing brawn.
 ---
 PERSON wet: the Wet, at leak
-Role "a heaving mass of wet clay". Species slump. Level 5. Temperament territorial.
+Role "a heaving mass of wet clay". Species mud_elemental. Level 5. Temperament territorial.
 WARNS:
 *At the far end of the wet gallery the floor heaves, and a shape stands up out of the clay, streaming, as tall as a door.*
 COMES:

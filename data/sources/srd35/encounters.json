@@ -333,7 +333,7 @@
   {
    "group": "s1_ud_haulage_chute_foot_dwellers",
    "kinds": [
-    "slump"
+    "elemental/mud_element"
    ]
   },
   {
@@ -620,9 +620,9 @@
    ]
   },
   {
-   "group": "arcology__slump",
+   "group": "arcology__mud",
    "kinds": [
-    "slump"
+    "elemental/mud_element"
    ]
   },
   {
@@ -834,10 +834,10 @@
   "spirit": 16,
   "beetle": 15,
   "bat": 14,
+  "elemental/mud_element": 14,
   "hound/cave": 12,
   "hook_claw": 12,
   "bomb": 12,
-  "slump": 10,
   "boar": 9,
   "person:half_orc": 9,
   "person:goblin": 9,
@@ -870,7 +870,6 @@
   "bear": 5,
   "elemental/earth_element": 4,
   "snake": 4,
-  "elemental/mud_element": 4,
   "elemental/water_element": 4,
   "banshee": 4,
   "elemental/ice_element": 4,

@@ -39,11 +39,11 @@ describe('the odds of a blow, and what a fight says', () => {
     expect(ChoiceList.odds(0.98)).toBe('almost always');
   });
   it('lets a creature with two actions a turn and only its weapon strike twice', () => {
-    const slump = { ...Bout.foe('slump', 4), id: 'slump', abilities: [] };
-    const battle = Bout.battle([slump, { ...Bout.warrior('w'), hp: 200, maxHp: 200 }], 'twice');
-    for (let i = 0; i < 20 && battle.state.actor !== 'slump'; i++) { battle.step(battle.chosen()); }
-    const blows = [battle.step(battle.chosen()), battle.state.actor === 'slump' ? battle.step(battle.chosen()) : []]
-      .flat().filter(e => e.type === 'attack' && e.actor === 'slump');
+    const owlbear = { ...Bout.foe('owlbear', 4), id: 'owlbear', abilities: [] };
+    const battle = Bout.battle([owlbear, { ...Bout.warrior('w'), hp: 200, maxHp: 200 }], 'twice');
+    for (let i = 0; i < 20 && battle.state.actor !== 'owlbear'; i++) { battle.step(battle.chosen()); }
+    const blows = [battle.step(battle.chosen()), battle.state.actor === 'owlbear' ? battle.step(battle.chosen()) : []]
+      .flat().filter(e => e.type === 'attack' && e.actor === 'owlbear');
     expect(blows.length).toBe(2);
   });
   it('says what a save held against', () => {

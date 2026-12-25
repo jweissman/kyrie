@@ -78,7 +78,12 @@ Feature: Creatures with lore
       reconceptualize as a plesiosaur perhaps": a pass over the bestiary for creatures no one could picture, each cut
       or given a body and a place (the Tide-caller, "a thing that lives in the sea … and calls, in the voices of the
       drowned", as a plesiosaur that hunts by mimicry), the encyclopedia's pages and the corpus's uses kept true | the owner, 15 December, evening (asks/2026-12-15-pages-creatures-compactification.md (archived: docs-decisions-2026-12-28))
-    Status: open (15 Dec)
+    Status: open (15 Dec). 24 December, asked again ("Can we please get rid of the tide-caller _everywhere_? … The
+      tide-caller is just weird and not even in a fun pulpy way"; asks/2026-12-24-crunch-dungeons-active-fights.md): it is gone from the
+      catalogue, the summoning spells, the deep's tables and the paintings; a plesiosaur of the SRD's numbers (its
+      elasmosaurus) leads the sunk halls in its place; and the slump is the mud elemental, a variation of the Elemental
+      like every other, slow and heavy, under its own painting. Left: the pass over the rest ("a lot of these custom
+      creatures are a mess"), each of Kyr's own kinds pictured in a line or cut, and more of the SRD's dinosaurs
     When: M22-beta, World
 
   @OR-9724 @P2 @requirement
