@@ -74,7 +74,9 @@ export class Operators {
   // Of every schema, only those that read what was written since asked again (see KeptGroundings.all).
   applicable(world: World, actor?: string, only?: ReadonlySet<string>): Operator[] {
     if (!only) { return this.legal(world, actor, this.performed(actor)); }
-    return this.performed(actor, only)
+    // One shut for the actor is passed over, as legal passes it: it grounds to nothing, and is asked nothing.
+    const closed = actor === undefined ? undefined : this.closed(world, actor);
+    return this.performed(actor, only).filter(s => !closed?.(s))
       .flatMap(s => this.groundings.of(world, s, actor, this.schemaOps.bind(this, world, s, actor)));
   }
   // Of the world played in, those of these schemas alone that applicable(world, actor) would give, in its order: asked
@@ -134,9 +136,13 @@ export class Operators {
     Operator[] {
     const ground = this.grounding.bind(this, world, actor);
     if (actor === undefined) { return this.groundings.all(world, actor, schemas, { ground, ...only ? { only } : {} }); }
+    return this.groundings.all(world, actor, schemas, { ground, closed: this.closed(world, actor),
+      ...only ? { only } : {} });
+  }
+  // Which schemas are shut for the actor where it stands (see shut), who is with it found once for them all.
+  private closed(world: World, actor: string): (schema: Operator) => boolean {
     const here = world.declares('at') ? world.one('at', actor) : undefined;
-    const closed = this.shut.bind(this, world, actor, { present: PresenceGate.with(world, actor), here });
-    return this.groundings.all(world, actor, schemas, { ground, closed, ...only ? { only } : {} });
+    return this.shut.bind(this, world, actor, { present: PresenceGate.with(world, actor), here });
   }
   // What one schema grounds to (kept from world to world: see KeptGroundings).
   private readonly groundings: KeptGroundings;

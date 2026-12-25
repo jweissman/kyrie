@@ -32,8 +32,9 @@ export class CoinReading {
     const priced = this.priced(campaign.module.actions, schemas);
     if (!actor || !priced.size || !world.module.measures.some(m => m.name === 'quantity')) { return []; }
     const have = world.number(ModuleWriter.call('quantity', actor, 'gold'));
+    // The same purse supposed whatever it holds, so that a coin spent asks no price again.
     const rich = world.apply([{ kind: 'set', call: ModuleWriter.call('quantity', actor, 'gold'),
-      value: { kind: 'number', value: have + 100000 } }]);
+      value: { kind: 'number', value: CoinReading.enough + (have < CoinReading.enough ? 0 : have) } }]);
     const legal = new Set(PlayerRevision.of(campaign).offered.map(a => a.id));
     const opened = campaign.operators.applicable(rich, actor, priced).filter(op => !legal.has(op.id));
     // As the page would offer them: of what the company sees, named as it would name them (the architecture review's
@@ -43,6 +44,8 @@ export class CoinReading {
         .map(p => world.number(p.right))) }));
     return short;
   }
+  // A purse that any price is met from.
+  private static readonly enough = 100000;
   // The actions with a price, found once for a module's actions (again where they grow), not for every page.
   private static readonly pricing = new WeakMap<readonly Operator[], { length: number; priced: Operator[] }>();
   private static priced(actions: readonly Operator[], schemas?: ReadonlySet<string>): Set<string> {

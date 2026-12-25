@@ -7,17 +7,23 @@ import { ComputedRelations, EntityIndex, FactJoin, QueryIndex, QueryProposals, W
 // parameters left open: a buyer at the site, a guard on a way), split by what it asks of the place the actor stands at
 // (at(actor, site), and every fact that names the site) and what it asks apart from it.
 // Asked in turn: the facts of named things alone (a matter raised, a door standing: one key each, seldom written), then
-// what else is closed, then the facts apart from the place, then every fact the place first.
+// what else is closed, then the facts apart from the place, then every fact the place first. Facts that share no open
+// name are parts of their own (FactJoin.of), and so is each thing closed: where one is unmet, what it read is all that
+// is noted. A room of the company's own (at(actor, ?room), keepsRoom(actor, ?room)) had been asked after the place it
+// stands at, joined to it by nothing, and every move asked it again of a company that keeps none.
 // And what it asks a query to propose of the actor (reaches(actor, opponent): someone the company reaches), each
 // proposal (QueryProposals, a superset of the query's answers) tried against every part of the precondition that asks
 // only of the actor and what the query proposes (able(opponent), distinct(actor, opponent), reaches(actor, opponent),
-// not peaceable(opponent)): where none holds of any, no act of the schema does (OR-1700).
-interface Proposing { query: Query; args: string[]; open: { name: string; type: string }[]; tests: Predicate[] }
+// not peaceable(opponent)), its facts first, then those it must find from there (joins: a change of the thing reached
+// that uses something up), then the rest: where none holds of any, no act of the schema does (OR-1700).
+interface Proposing { query: Query; args: string[]; open: { name: string; type: string }[]; facts: Predicate[];
+  joins?: JoinedFacts; tests: Predicate[] }
 // And what it asks of the actor and the place it stands at alone, and is no plain fact (not indoors(site), a pile lying
 // there): tried of that place once the rest is met, before the schema is grounded there.
 interface Standing { site: string; tests: Predicate[] }
-// Each part with its facts, where it is facts alone (asked by FactJoin, in the order that costs least), else none.
-interface Asks { parts: Predicate[]; facts: (JoinedFacts | undefined)[]; proposing: Proposing[]; standing?: Standing }
+// Each part: facts alone (asked by FactJoin, in the order that costs least), or something closed.
+type Part = { facts: JoinedFacts } | { closed: Predicate };
+interface Asks { parts: Part[]; proposing: Proposing[]; standing?: Standing }
 
 // Whether a schema's every need can be met in a world, asked before it is grounded: where one is not, it grounds to
 // nothing, and what was read to find so is all its grounding read (see KeptGroundings). A schema that needs the
@@ -35,9 +41,9 @@ export class SchemaAsks {
   static met(world: World, schema: Operator, actor?: string): boolean {
     const asks = this.of(world, schema, actor !== undefined);
     const bound: Record<string, string> = actor !== undefined ? { actor } : {};
-    for (let i = 0; i < asks.parts.length; i++) {
-      const part = asks.parts[i]!, facts = asks.facts[i];
-      const met = WorldReads.required(() => facts ? FactJoin.holds(world, facts, bound) : world.test(part, bound));
+    for (const part of asks.parts) {
+      const met = WorldReads.required(() => 'facts' in part ? FactJoin.holds(world, part.facts, bound)
+        : world.test(part.closed, bound));
       if (!met) { return false; }
     }
     const { standing } = asks;
@@ -64,7 +70,8 @@ export class SchemaAsks {
         if (value === undefined || (type !== 'entity' && byId.get(value)?.type !== type)) { return false; }
         bound[name] = value;
       }
-      return need.tests.every(t => world.test(t, bound));
+      return need.facts.every(t => world.test(t, bound))
+        && (!need.joins || FactJoin.holds(world, need.joins, bound)) && need.tests.every(t => world.test(t, bound));
     });
   }
   // What a grounding gives, read apart from any reading under way (KYRIE_CHECK_GATES: a schema found unmet grounded
@@ -95,13 +102,15 @@ export class SchemaAsks {
     // What stands there before where the actor does, so that a move elsewhere, which leaves the one, wakes nothing.
     const [moving, standing] = [true, false].map(m => here.filter(f => f.args.includes('actor') === m));
     const place = here.length ? this.ordered([...standing!, ...moving!, ...others]) : [];
-    const asked: [Predicate | undefined, JoinedFacts | undefined][] = [[this.joined(named), FactJoin.of(named)],
-      [this.joined(closed), undefined], [this.joined(apart), FactJoin.of(apart)], [this.joined(place),
-        FactJoin.of(place)]];
-    const kept = asked.filter((a): a is [Predicate, JoinedFacts | undefined] => !!a[0]);
-    return { parts: kept.map(a => a[0]), facts: kept.map(a => a[1]),
-      proposing: bound ? this.proposing(world, schema) : [],
+    // Of the place, only what asks of it: the rest has been asked by then.
+    const parts: Part[] = [...this.each(named), ...closed.map(c => ({ closed: c })), ...this.each(apart),
+      ...this.each(place).filter(p => p.facts.parts[0]!.some(f => here.includes(f)))];
+    return { parts, proposing: bound ? this.proposing(world, schema) : [],
       ...this.standing(world, schema, open, [...sites].map(a => a.replace('?$', ''))) };
+  }
+  // The facts parted by the names they share, each part asked by itself.
+  private static each(facts: Call[]): { facts: JoinedFacts }[] {
+    return FactJoin.of(facts).parts.map(part => ({ facts: { parts: [part] } }));
   }
   // What is asked of the place alone, where the actor is asked to stand at one place and no more.
   private static standing(world: World, schema: Operator, open: Set<string>, [site, ...more]: string[]):
@@ -126,21 +135,38 @@ export class SchemaAsks {
       const open = [...new Set(part.args.filter(a => a !== 'actor' && parameters.has(a)))];
       if (!open.length) { continue; }
       out.push({ query, args: part.args.map(a => open.includes(a) ? `?${a}` : a),
-        open: open.map(name => ({ name, type: parameters.get(name)! })), tests: this.tests(world, conjuncts, open,
-          parameters) });
+        open: open.map(name => ({ name, type: parameters.get(name)! })),
+        ...this.tests(world, conjuncts, open, parameters), ...this.joins(world, conjuncts, open, parameters) });
     }
     return out;
+  }
+  // The facts that ask of what the query proposes and of parameters it leaves open, and those they lead to: joined
+  // from each proposal (a brazier reached is changed by what nothing spends). None of the actor's own, which change
+  // with every step and are asked of the actor in the first place.
+  private static joins(world: World, conjuncts: Predicate[], open: string[], parameters: Map<string, string>):
+    Pick<Proposing, 'joins'> {
+    const facts = conjuncts.filter((c): c is Call => this.fact(world, c)).filter(f => !f.args.includes('actor'))
+      .map(f => ({ ...f, args: f.args.map(a => parameters.has(a) && !open.includes(a) ? `?$${a}` : a) }));
+    const known = new Set(open), led: Call[] = [];
+    for (let i = 0; i < facts.length; i++) {
+      const next = facts.find(f => !led.includes(f) && f.args.some(a => a.startsWith('?'))
+        && f.args.some(a => known.has(a)));
+      if (!next) { break; }
+      led.push(next);
+      for (const a of next.args) { if (a.startsWith('?')) { known.add(a); } }
+    }
+    return led.length ? { joins: FactJoin.of(led) } : {};
   }
   // The parts tried against each proposal: those that ask of what the query proposes, the facts first and the rest
   // after. Not those asking only of the actor and things named: the closed part, asked and found to hold before any
   // proposal is tried (see met), they had been asked again of each, the dark and what the company is equipped with
   // read again for every thing it reaches (OR-9100).
-  private static tests(world: World, conjuncts: Predicate[], open: string[], parameters: Map<string, string>)
-    : Predicate[] {
+  private static tests(world: World, conjuncts: Predicate[], open: string[], parameters: Map<string, string>):
+    Pick<Proposing, 'facts' | 'tests'> {
     const asked = new Set(['actor', ...open]);
     const tests = conjuncts.filter(c => this.names(c).every(n => asked.has(n) || !parameters.has(n))
       && this.names(c).some(n => asked.has(n) && n !== 'actor' || n.startsWith('?')));
-    return [...tests.filter(c => this.fact(world, c)), ...tests.filter(c => !this.fact(world, c))];
+    return { facts: tests.filter(c => this.fact(world, c)), tests: tests.filter(c => !this.fact(world, c)) };
   }
   private static fact(world: World, c: Predicate): boolean {
     return c.kind === 'call' && world.relates(c.name) && !ComputedRelations.has(c.name);
@@ -168,10 +194,6 @@ export class SchemaAsks {
   }
   private static known(f: Call, bound: Set<string>): number {
     return f.args.filter(a => !a.startsWith('?') || bound.has(a)).length;
-  }
-  private static joined(parts: Predicate[]): Predicate | undefined {
-    return parts.reduceRight<Predicate | undefined>((right, left) => right ? { kind: 'and', left, right } : left,
-      undefined);
   }
   private static conjuncts(p: Predicate): Predicate[] {
     return p.kind === 'and' ? [...this.conjuncts(p.left), ...this.conjuncts(p.right)] : [p];
