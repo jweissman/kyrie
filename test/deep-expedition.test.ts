@@ -11,6 +11,7 @@ import { ModuleWriter } from 'kyr-lang';
 import type { Region } from '../src/world/region-writer';
 import { Played } from './support/played';
 import { Wounded } from './support/wounded';
+import { LooseCoin } from './support/loose-coin';
 
 // The deep site a Delver country has, played as a player plays it, by the words on the page: heard of at the home
 // inn, walked to by the way that was told, gone into by torchlight; the clock kept to the minute; its dwellers met
@@ -84,9 +85,8 @@ describe('a deep site, from the inn', () => {
     // world's own draw, OR-11175) is looked at, or prodded from a pace off.
     const names = Delve.names(s);
     expect(names).toContain('Gather up the coins');
-    expect(names).not.toContain('Look closely at scattered coins');
-    const tried = /^(Prod|Pry at|Hold a flame to|Push and pull at|Listen at) scattered coins/;
-    expect(names.filter(n => tried.test(n))).toEqual([]);
+    const tried = /^(Look closely at|Prod|Pry at|Hold a flame to|Push and pull at|Listen at) /;
+    expect(names.filter(n => tried.test(n) && LooseCoin.named.test(n))).toEqual([]);
     // Called as it is seen until it is understood (CB-19's UNT-109).
     const snare = names.flatMap(n => /^Prod (the .+) with the pole$/.exec(n)?.[1] ?? [])[0]!;
     expect(names).toContain(`Look closely at ${snare}`);

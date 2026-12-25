@@ -60,9 +60,12 @@ beforeAll(async () => {
 }, 600_000);
 describe('a return to the first town', () => {
   it('changes the next departure, every one of four, and names how', () => {
+    // A company that falls has no next departure: s0's, on its fourth expedition, in the long gallery of the second
+    // level (25 December, the levels held at their gates: OR-11176; seven more of the reference seeds make all five).
+    expect(lives.map(l => l.trips.length >= 4)).toEqual(lives.map(() => true));
+    expect(Math.max(...lives.map(l => l.trips.length))).toBe(5);
     for (const l of lives) {
-      expect([l.seed, l.trips.length]).toEqual([l.seed, 5]);
-      for (let k = 1; k < 5; k++) {
+      for (let k = 1; k < l.trips.length; k++) {
         const kinds = differs(l.departures[k - 1]!, l.departures[k]!, l.trips[k]!, l.trips[k - 1]!);
         expect([l.seed, k, kinds.length > 0]).toEqual([l.seed, k, true]);
       }

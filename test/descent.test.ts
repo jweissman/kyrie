@@ -25,30 +25,22 @@ import { Played } from './support/played';
 // rotted pack and a pile now, the chorus's casket asks another word, and its unsung stone and barricade come at the
 // company as the casket is opened.) In a1, the king-barrow Stonemound by a warrior and a healer in one expedition, made
 // ready first: a glossary of the old script bought in the town, then over the toll-bridge for a pole and a lantern and
-// a scholar, the outer barrow's dead fought, its counterweight levered free, the tripwire at the stair's foot and the
-// switch on the way to the embalmers sprung with the pole, the jar of the embalmers' daylight carried before them so
-// the king goes back from it, and the crown of the first king brought out at first light. (Re-recorded 28 November: two
-// expeditions had come back to gnolls moved in where the outer barrow's dead fell, the deep renewed, OR-1622, and a
-// first-level company of three falls to them; the treasures are Deem's rolls now, a ring and a cabochon at the
-// forecourt where an arm-ring and an idol were, and its traps a wire and a switch.) They take some minutes, so they are
-// opt-in: KYRIE_LONG=1. A change that moves what the world offers (a new trap, a fight that goes otherwise) will stop
-// one where its record no longer holds; the record is then played on from there. (Thorn's second expedition rests and
-// lights its torch at the colonnade, where it hears the drowned at the great wheel, and leaves the wheel to them:
-// walked into in the dark, unheard, they fell on it, a fight a ranger and a cleric of the first level win three times
-// in five, which the record had won by a draw the wound rule turned over.) (The heartland's settlements and land took
-// Common names after these were kept, and their choices were renamed with them, Merscheald to Misthythe, Murkstede to
-// Lowmouth, Muntheald to Rainmeet, the Deopex to the Deepwater, Eikwudu to Oakhurst: the world otherwise the same.)
-// (The king-barrow's riddle casket at the king's door became the sites commission's order chest, 16 Nov, d7a68cb3: the
-// word pressed and the idol taken from the casket were dropped from a1's record.) (Since a road's hexes are timed along
-// it from its way room (OR-35), thorn's toll is kept on another road than the one to Merscstede, the hours from its
-// market being what they are, and the record pays no toll there.) (Since one flame is held at a time (CL-38, 18 Nov: a
-// torch lit puts out the lamp that burned beside it), wren's torch burns out at the ore bin and a candle is lit there
-// before the star-iron is collected.) (Half the star-iron lies in the mine since OR-323, 24 November: wren's record
-// collects and sells the lumps there are, sixteen steps fewer, and the heart comes up as before.) (Since OR-423, 25
-// November, a town's particular rumours are told only to a company that has asked what the matter is there: each record
-// asks its innkeeper first, and the merchant before what he is asked of the deep site.) (Since what a country holds is
-// drawn by key, OR-10361, a1's first town has another trouble than the quarrel over the stones: six steps that found
-// and returned them are out of its record, which goes on to the crown as before.)
+// a scholar, the outer barrow's bands fought, and its counterweight levered free among the dead who hold the stair,
+// down to the foot of the first king's halls. (Cut there on 25 December: its rooms drawn with their world, OR-11175,
+// and each level held, OR-11176, hounds of bone keep its gallery and two dead of the mound its king's door, past three
+// of the first level; the jar carried before them, and the crown given up to it, are test/barrow-walked's.) They take
+// some minutes, so they are opt-in: KYRIE_LONG=1. A change that moves what the world offers (a new trap, a fight that
+// goes otherwise) will stop one where its record no longer holds; the record is then played on from there. (Thorn's
+// second expedition rests and lights its torch at the colonnade, where it hears the drowned at the great wheel, and
+// leaves the wheel to them: walked into in the dark, unheard, they fell on it, a fight a ranger and a cleric of the
+// first level win three times in five, which the record had won by a draw the wound rule turned over.) (Since a road's
+// hexes are timed along it from its way room (OR-35), thorn's toll is kept on another road than the one to Merscstede,
+// the hours from its market being what they are, and the record pays no toll there.) (Since one flame is held at a time
+// (CL-38, 18 Nov: a torch lit puts out the lamp that burned beside it), wren's torch burns out at the ore bin and a
+// candle is lit there before the star-iron is collected.) (Half the star-iron lies in the mine since OR-323, 24
+// November: wren's record collects and sells the lumps there are, sixteen steps fewer, and the heart comes up as
+// before.) (Since OR-423, 25 November, a town's particular rumours are told only to a company that has asked what the
+// matter is there: each record asks its innkeeper first, and the merchant before what he is asked of the deep site.)
 class Descent {
   static choices(seed: string): string[] {
     return readFileSync(new URL(`./fixtures/descent/${seed}.choices`, import.meta.url), 'utf8').split('\n').filter(Boolean);
@@ -115,9 +107,10 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
     expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);
     expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Gareth', 'Akarn']);
   }, 900000);
-  it('brings the crown of the first king out of the barrow, with the embalmers\' daylight carried before it', async () => {
-    const s = await Descent.play('a1', 'warrior');
-    expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);
+  it('comes down past the dead who hold the king-barrow\'s stair, their scholar bound up at its foot', async () => {
+    const s = await Descent.play('a1', 'warrior'), w = s.campaign.world;
+    expect(w.one('at', 'party')).toBe('region__w8_halls_stair_foot');
+    expect(w.test(ModuleWriter.call('dead', 'region__w8_barrow_back_stone_dwellers'))).toBe(true);
     expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Cyril', 'Aghavan']);
   }, 900000);
 });
