@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { ModuleWriter } from 'kyr-lang';
 import { Tiny } from '../support/tiny';
+import type { CreatureStore } from '../../src/creature-store';
 
 // A room seen again by a light lit where one had gone out is recalled, not told again whole (OR-8570): Wenna's
 // torch lit in the bone hall (the mage's first hour) told the hall, its casket and riddle, the spent switch, the
@@ -48,20 +49,25 @@ describe('a room first seen by a light lit in it', () => {
 });
 // And what warns of a band is told, whatever else waits for a look: a candle lit in the old quarry's adit had shown the
 // company the gallery and the stones over it, and not the husks hung in the web ahead (test/placements-a1).
+const slay = (t: Tiny, id: string) => {
+  const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire([id]);
+  try { lease.creatures[0]!.state.hp = 0; lease.commit(lease.creatures); } finally { lease.release(); }
+};
 describe('a room lit where a band has left its signs', () => {
   it('tells what warns of them while they live, and nothing of it once they are dead', async () => {
-    const spun = (more = '') => vault.replace('  Goal false.', `  Place loft "the loft" is room at 2, 0 indoors.
+    const spun = vault.replace('  Goal false.', `  Place loft "the loft" is room at 2, 0 indoors.
       Person spiders "the spiders" at loft { Role "a brood". Level 6. Species troll. }
       Observe husks at vault when able(spiders) "Husks hang in the web ahead. Something here takes prey that big.".
-      ${more} Goal false.`);
-    const lit = async (more?: string) => {
-      const t = await Tiny.start(spun(more), { horizon: ['belongings', 'conflict'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+      Goal false.`);
+    const lit = async (dead: boolean) => {
+      const t = await Tiny.start(spun, { horizon: ['belongings', 'conflict'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+      if (dead) { t.campaign.readout.inhabitants['t__spiders']!.forEach(id => slay(t, id)); t.look(); }
       await t.perform('go(t__door,t__vault)');
       await t.perform('light_item(t__party_1__torch)');
       return told(t).join(' ');
     };
-    expect(await lit()).toContain('Husks hang in the web ahead. Something here takes prey that big.');
-    expect(await lit('Initially Assert dead(spiders).')).not.toContain('Husks');
+    expect(await lit(false)).toContain('Husks hang in the web ahead. Something here takes prey that big.');
+    expect(await lit(true)).not.toContain('Husks');
   });
 });
 describe('a room seen again by a light lit again', () => {
