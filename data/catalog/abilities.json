@@ -637,6 +637,32 @@
         "notes": "The SRD's Deep Slumber: Sleep at third level, holding ten Hit Dice in a burst for a minute per caster level. The sleep save uses the SRD difficulty plus half the casting level. As with Sleep, nearest-first ties and helpless sleepers are not represented."
       }
     },
+    "whim": {
+      "name": "Whim",
+      "kind": "spell",
+      "description": "A small wish, answered by chance: you cast on one foe one of six cantrips you need not have learned, a ray of frost, a flare, a gust, a whip of thorns, a curse or a drain of life. One a night: it comes back with a night's sleep and with no shorter rest.",
+      "effects": [
+        {
+          "kind": "random",
+          "target": "enemy",
+          "effects": [
+            { "kind": "cast", "ability": "ray_of_frost", "target": "enemy" },
+            { "kind": "cast", "ability": "flare", "target": "enemy" },
+            { "kind": "cast", "ability": "gust", "target": "enemy" },
+            { "kind": "cast", "ability": "thorn_whip", "target": "enemy" },
+            { "kind": "cast", "ability": "curse", "target": "enemy" },
+            { "kind": "cast", "ability": "minor_life_drain", "target": "enemy" }
+          ]
+        }
+      ],
+      "uses": 1,
+      "recharges": "night",
+      "spell": { "tradition": "arcane", "level": 0, "school": "illusion", "secret": true },
+      "source": {
+        "kyr": true,
+        "notes": "Oneiromancy's first wish (the owner, 25 December: \"'whims' -- tiny limited wishes -- as early capabilities\"; OR-9691; doc/design/oneiromancy-2026-12-25.md). The SRD's Wish duplicates a spell of the eighth level or lower and Limited Wish one of the sixth; a whim is the same reach at the bottom of the ladder, a cantrip the caster need not know, of either tradition (two arcane, four divine), cast at no cost by the rules' own cast. It is drawn (random), not chosen: nothing in a fight's rows chooses among spells not known, and the choosing is the summit's. Of the illusion school, as the SRD's Dream is, and its shadow spells that copy the spells of other schools (the SRD's Wish is universal, a school the catalog has not). One use, given back by a night and by no shorter rest (recharges: night). Secret: in no spellbook, so no draw, creation pick, level's choice or foe's preparation takes it; a grant gives it."
+      }
+    },
     "chain_lightning": {
       "name": "Chain Lightning",
       "kind": "spell",

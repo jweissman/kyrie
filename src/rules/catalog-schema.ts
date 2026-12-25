@@ -124,8 +124,10 @@ export interface Ability {
   // resistance: it allows spell resistance (the SRD's "Spell Resistance: Yes", not harmless: see SpellResistance).
   // like: the spell this one is but another naming of (Protection from Law, of Protection from Evil): a first hand is
   // offered the one (FirstSpells.plan).
+  // secret: it is in no spellbook of its tradition (Creation.spellbook), so nothing draws, picks, prepares or learns
+  // it by its level; it is had only where something gives it (a perk's grant, a lesson, a thing): a family's own.
   spell?: { tradition: 'arcane' | 'divine'; level: number; school?: string; domain?: string; subschool?: string;
-    resistance?: boolean; like?: string };
+    resistance?: boolean; like?: string; secret?: true };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.

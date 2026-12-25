@@ -700,6 +700,21 @@ Feature: Spellcasting
     In: the families of spells
     Test: hold oneiromancy's written ladder to the map, a row a rung from its cantrip to Wish
 
+  Scenario: Whim casts on a foe a cantrip its caster never learned, drawn by the cast
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: casts on the foe it is aimed at a cantrip its caster never learned, drawn by the cast
+
+  Scenario: Whim is one a night: six hours' rest does not give it back, and a night does
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: is one a night: spent, it is refused; six hours' rest does not give it back, and a night does
+
+  Scenario: A secret spell is in no spellbook: no draw, pick or foe's preparation takes it
+    Spec: test/small/whim.test.ts
+    In: Whim
+    Test: is in no spellbook, so no draw, pick or foe's preparation takes it; without the word it would be in each
+
   @OR-9691 @P2 @direction
   Scenario: Spells as traditions: families worked backward from their summits
     Wanted: "Generalize the successful design method of the December 12 light and sonic magic commissions (OR-8334–8338,

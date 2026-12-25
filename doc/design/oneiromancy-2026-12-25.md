@@ -53,7 +53,7 @@ other outcome. That is noted here and not designed.
 | Level | Rung | The owner's step | In play |
 |---|---|---|---|
 | 0 | Daze (the SRD's) | attention | written: a humanoid of four Hit Dice or fewer loses its next turn |
-| 0 | **Whim** | whims | not written |
+| 0 | **Whim** | whims | written: a cantrip never learned falls on a foe, drawn by the cast; one a night |
 | 0 | **Telling Dream** | dream-divination | not written |
 | 1 | Sleep (the SRD's) | sleep | written: four Hit Dice asleep, the least first; a blow wakes a sleeper |
 | 2 | Daze Monster (the SRD's) | attention | not written; the rules carry it (Daze on any living mind of six Hit Dice) |
