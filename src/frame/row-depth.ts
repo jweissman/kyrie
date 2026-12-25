@@ -135,10 +135,11 @@ export class RowDepth {
   }
   private static readonly bearings = new RegExp(' (?=(?:about|of|by|beyond|near|round|past'
     + '|(?:north|south|east|west)(?:-(?:east|west))?) )');
-  // "Sit down across from Morwen and let her deal you in" as "Sit down across from Morwen": the first of two acts.
+  // "Sit down across from Morwen and let her deal you in" as "Sit down across from Morwen": the first of two acts,
+  // without the comma they were joined by.
   private static anded(t: string): string | undefined {
     const m = / and (?=(?:let|say|ask|tell|take|go|come|see|wait|bring|give|try|make|keep|get|show|watch) )/.exec(t);
-    return m ? t.slice(0, m.index) : undefined;
+    return m ? t.slice(0, m.index).replace(/[,;]$/, '') : undefined;
   }
   // "from Morwen Ashlock" as "from Morwen": one sat with or come from by the first of their names.
   // Only where that brings it within the width: else the name stays whole.
