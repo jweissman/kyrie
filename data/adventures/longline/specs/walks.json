@@ -1,0 +1,77 @@
+{
+  "arrive": [
+    ">green"
+  ],
+  "rags": [
+    "Ask Merrin about the kite on the trestles",
+    "Ask Pim for ribbons",
+    ">slip",
+    "Put your weight on the winch",
+    "Ask Brune about Dame Hale",
+    ">green",
+    "Tell Hale that Ottoline was right",
+    ">loft",
+    "Bend the tail"
+  ],
+  "line": [
+    ">reel_house",
+    "Ask Corvin who is at the other end",
+    ">green",
+    "Ask Merrin who ought to ride",
+    "Offer to fly the little Errand"
+  ],
+  "girl": [
+    ">reel_house",
+    "Tell Corvin what you saw",
+    "Ask Corvin what could bring",
+    ">green",
+    "Tell Merrin about the other kite"
+  ],
+  "word": [
+    ">launch",
+    "Wait at the reel-post",
+    "Send word up the line that Ottoline is dead",
+    "Take the bunk",
+    ">launch",
+    "Take the reply",
+    ">reel_house",
+    "Read Aldith's reply"
+  ],
+  "lie": [
+    ">launch",
+    "Wait at the reel-post",
+    "Send word up the line that Ottoline is poorly",
+    "Take the bunk"
+  ],
+  "silence": [
+    ">slip",
+    "Wait until dark",
+    "Take a hammock"
+  ],
+  "ysolt": [
+    ">loft",
+    "Ask Ysolt what she is doing here",
+    "Ask Ysolt about the day she left",
+    "Ask Ysolt whether she could fly"
+  ],
+  "carry": [
+    ">loft",
+    "Carry the Widow up"
+  ],
+  "bait": [
+    "Wait on the turf",
+    "Lay the fish-heads"
+  ],
+  "turn": [
+    "Wait at the reel-post"
+  ],
+  "rags_refused": [
+    "Ask Merrin about the kite on the trestles",
+    "Ask Pim for ribbons",
+    ">slip",
+    "Put your weight on the winch",
+    "Ask Brune about Dame Hale",
+    ">green",
+    "Tell Hale that Ottoline was right"
+  ]
+}

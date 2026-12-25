@@ -964,6 +964,11 @@ Feature: Adventures and their endings
     In: World › The town leads on
     Test: leads a life from the first town into leftoff by its sign on the green
 
+  Scenario: leads a life from the first town into longline by its sign on the green
+    Spec: test/features/world/the-town-leads-on.pin.test.ts
+    In: World › The town leads on
+    Test: leads a life from the first town into longline by its sign on the green
+
   Scenario: the hill is kept: two remember, Eluned reads the name, the valley answers
     Spec: data/adventures/leftoff/specs/hill.kyr
     Test: the hill is kept: two remember, Eluned reads the name, the valley answers
@@ -999,6 +1004,70 @@ Feature: Adventures and their endings
   Scenario: Nest, her sister known to her again, will take the second cup to Dun Rì
     Spec: data/adventures/leftoff/specs/mended.kyr
     Test: Nest, her sister known to her again, will take the second cup to Dun Rì
+
+  Scenario: a child, a harbour-master and a widow each give a rag, and the tail is bent on
+    Spec: data/adventures/longline/specs/tail.kyr
+    Test: a child, a harbour-master and a widow each give a rag, and the tail is bent on
+
+  Scenario: a winch that slips still earns its rag, and Dame Hale, who refused, gives hers once she hears that the slip never blamed her
+    Spec: data/adventures/longline/specs/tail.kyr
+    Test: a winch that slips still earns its rag, and Dame Hale, who refused, gives hers once she hears that the slip never blamed her
+
+  Scenario: Ysolt's silk is paid for with Ottoline's pattern, and Merrin keeps her off the Widow until she signs whose it is
+    Spec: data/adventures/longline/specs/tail.kyr
+    Test: Ysolt's silk is paid for with Ottoline's pattern, and Merrin keeps her off the Widow until she signs whose it is
+
+  Scenario: from the rags to the word up the line, the first day has something to do until the wind turns
+    Spec: data/adventures/longline/specs/tail.kyr
+    Test: from the rags to the word up the line, the first day has something to do until the wind turns
+
+  Scenario: told the truth, Aldith lights a fire, and Merrin rides to it
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: told the truth, Aldith lights a fire, and Merrin rides to it
+
+  Scenario: nobody rides, and the woman on the Anvil has the line
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: nobody rides, and the woman on the Anvil has the line
+
+  Scenario: nothing is sent, and the Widow goes out into a dusk with no fire in it
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: nothing is sent, and the Widow goes out into a dusk with no fire in it
+
+  Scenario: told a kind lie, Aldith crosses in a coracle, hears it on the slip, and lets the line go herself
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: told a kind lie, Aldith crosses in a coracle, hears it on the slip, and lets the line go herself
+
+  Scenario: a rider goes up with the Bonxie not kept busy, and comes down in the Quern
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: a rider goes up with the Bonxie not kept busy, and comes down in the Quern
+
+  Scenario: Brune, asked to stand off at slack water, has the rider out of the Quern
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: Brune, asked to stand off at slack water, has the rider out of the Quern
+
+  Scenario: Merrin's Gull keeps the Bonxie busy, and leaves the harness to Corvin
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: Merrin's Gull keeps the Bonxie busy, and leaves the harness to Corvin
+
+  Scenario: Ysolt's lesson puts you in the harness
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: Ysolt's lesson puts you in the harness
+
+  Scenario: a rider comes down on the Anvil with nothing sent, and no fire to come down by
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: a rider comes down on the Anvil with nothing sent, and no fire to come down by
+
+  Scenario: a lift called wrong costs the hour and not the turn
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: a lift called wrong costs the hour and not the turn
+
+  Scenario: told by one who does not know which flies better, Merrin has Ysolt show her, and Ysolt rides
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: told by one who does not know which flies better, Merrin has Ysolt show her, and Ysolt rides
+
+  Scenario: the turn comes and goes with the Widow on the ground
+    Spec: data/adventures/longline/specs/turn.kyr
+    Test: the turn comes and goes with the Widow on the ground
 
   Scenario: enters and ends every adventure the census does not name, and still finds each it names as it was
     Spec: test/adventures-played-census-1.test.ts
@@ -1143,6 +1212,25 @@ Feature: Adventures and their endings
       it went
     How: a dusk each day at which somebody mended slips, or somebody not yet met is lost, unless what was mended is said
       again (the shape of OR-11303's name given back); a canon fact as Sallowfield's (data/imbar/events.kyr)
+    When: M22-beta, World
+
+  @OR-11363 @P3 @requirement
+  Scenario: The Long Line's thin parts: its loft and reel house unpainted, and its kite heard of nowhere but the inns
+    Wanted: The Long Line's thin parts. The sail-loft and the reel house have no painting, nor a kind one is chosen
+      by. What became of the Widow is told at the country's inns and nowhere else: no fact of the canon holds it, so
+      nobody at Dun Rì but Ysolt Kestrow can speak of it. The fire Aldith lights is seen from the Launch alone. Its
+      pages have not been looked at at 1280 and 390, and no person has played it | its friction.md (f88b99b9f7,
+      adventure/long-line-kite), integrated 25 December
+    Status: open (25 Dec): mended at integration: it was in no country, and is a province now, north, on heath, fell
+      or meadow, led to from the first town by a carter's kite; its two days are counted from the company's coming,
+      where they had been the world's first two; the first day has something to do until the wind turns (the rags, the
+      Errand, Corvin, the word up the line), and one press waits for the wind; a try that fails has another way on;
+      Merrin keeps Ysolt off the Widow while the bridle's drawing has no name on it, and signed for, it is no longer
+      held against her; Dame Hale, once her veil is on the tail, comes up and calls the wind, which makes the lift
+      easier; the morning after can be walked about in, and the Anvil landed on; a company that was away hears what it
+      missed; the journeys nobody had tried (you ride, Corvin rides, the decoy, no word sent) are its specs
+    How: two interiors painted; a canon fact as Sallowfield's (data/imbar/events.kyr); the fire seen from the slip and
+      the green
     When: M22-beta, World
 
   @OR-11309 @P2 @requirement

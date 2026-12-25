@@ -17,16 +17,17 @@ PIM. Four hundred and thirteen. Somebody tied one.
 FAREWELL:
 PIM. Walk round the pole sunwise. It's better.
 ---
-SCENE pim-pole
+SCENE pim-pole with pim
 > [once] Ask Pim whose ribbons they are
 PIM. Everybody's. You tie one when you get your first kite and you leave it till it rots. Mine's the green one. Ottoline Pennow gave me the kite. She said I flew it like a damp towel.
 *He swings.*
 PIM. Then she gave me another one.
+(learn pim_kite)
 ---
-SITUATION pim-doing with pim
-> [id pim_ribbons] [once] [when not ribbonsTaken(party)] Ask Pim for ribbons for the Widow's tail
+SITUATION pim-doing with pim when not ended()
+> [id pim_ribbons] [when not ribbonsGiven(party) and not tailBent(party)] Ask Pim for ribbons for the Widow's tail
 PIM (slowly right way up). All of them?
 *He looks at the pole, and then at you, and then up. It is a weighty thing to decide.*
 PIM. One off every child. I'll ask. If I tie the first knot on the tail, they'll all say yes.
 *He is as good as his word: a dozen ribbons from a dozen children, in a clutch, smelling of toffee.*
-(10 minutes) (Increase tail(widow) by 1.) (Assert ribbonsTaken(party).)
+(10 minutes) (Increase tail(widow) by 1.) (ribbonsGiven)

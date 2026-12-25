@@ -1,4 +1,9 @@
 Module longline "The Long Line" {
   // The country beyond a march of a generated world: the company that comes in by the road is the world's own.
   Entity party: group "Your company".
+  // What is said of Skelling Head in the country behind it: old news once the Widow has gone out, and by which way.
+  Entity word: fact "What is said of Skelling Head in the country behind it.".
+  Entity word_over: fact "That somebody rode a kite over the Quern.".
+  Entity word_ashore: fact "That Aldith Voss has come off the Anvil.".
+  Entity word_dropped: fact "That Ottoline Pennow's kite never flew.".
 }

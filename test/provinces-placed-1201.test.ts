@@ -190,9 +190,9 @@ describe('The provinces placed after the first country filled (OR-5910)', () => 
       const roads = new Set(atlas.ways.flatMap(w => w.cells));
       const late = (region.provinces ?? []).filter(x => Countries.provinces.find(c => c.id === x.country)!.late);
       // Borrowed Bell joined the late provinces with the corpus raised (abc097a41: countries.json marks it late); and
-      // A Hill Left Off on 25 December.
+      // A Hill Left Off and The Long Line on 25 December.
       expect(late.map(p => p.country))
-        .toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl', 'borrowedbell', 'leftoff']);
+        .toEqual(['glassfall', 'haywad', 'candlewing', 'whaleface', 'skirl', 'borrowedbell', 'leftoff', 'longline']);
       for (const p of late) {
         expect(Terrain.distance(atlas.land, town.cell!, p.gate.cell)).toBeGreaterThanOrEqual(Provinces.apart);
         expect(roads.has(p.gate.cell)).toBe(false);

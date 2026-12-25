@@ -10,25 +10,25 @@ manner: proud
 peaceable: yes
 persona: wit 4, resolve 4
 ---
-*A girl sits on the foot of the Tail Pole with a kite across her knees, mending a spar with thread and her teeth. She does not look up until you are close enough to be rude.*
-MERRIN (without stopping). Funeral's tomorrow, at the dusk turn. Wake's at the Reel and Anchor and it's paid for. If you're after kites, the shop's shut.
+*A girl sits with a kite across her knees, mending a spar with thread and her teeth. She does not look up until you are close enough to be rude.*
+MERRIN (without stopping). If you're after kites, the shop's shut.
 AGAIN:
 MERRIN (looking up, this time). You again.
 FAREWELL:
 MERRIN (to the spar). Mind the pole. Pim has a theory about it.
 ---
-SCENE merrin-widow
+SCENE merrin-widow with merrin when not ended()
 > [once] Ask Merrin about the kite on the trestles
-MERRIN. The Widow. It's the only one Gran ever built that lifts a person. She'd built three before and she'd flown none of them, she said she'd sooner be right than airborne.
+MERRIN. The Widow. She finished the bridle on Sunday, and the tail's undone. It wants three rags at the least, from people Gran did a kindness, and a stranger to beg them.
 *She bites the thread.*
-MERRIN. She finished the bridle on Sunday. The tail's undone. She wanted the tail done last, and she wanted it done by everybody.
+MERRIN. That's the custom. Try Pim. Try Brune, down at the slip. Try Dame Hale, if you're brave. That's the fourth Gran built that lifts a person, and she'd flown none of them. She said she'd sooner be right than airborne.
 (learn tail_known)
 > [once] Ask Merrin what her grandmother asked for
 MERRIN (flat, fast, like a thing learned). To be flown out on the Widow at the dusk turn, with the line let go at the end. That's all. That's the whole of the will. Corvin says it means the line paid out to the end of the drum, and then the drum let go, and he's wrong, he's always wrong about the sentences.
 *She turns the spar over.*
 MERRIN. I think it means somebody rides.
-(learn widow_wish)
-> [once] [if you know widow_wish] Ask Merrin who ought to ride
+(learn will_known)
+> [once] Ask Merrin who ought to ride
 MERRIN. Me.
 *She says it before you've finished.*
 MERRIN. I weigh seven stone. I've flown the Gull and the Drover and the big diamond off the north rock in a gale. Corvin says no. Corvin says no to rain.
@@ -38,38 +38,56 @@ MERRIN (shrugs, hard). She said that's when the wind turns and a person ought to
 *Her hands stop on the spar.*
 MERRIN. I've thought about that. A lot, lately. She never said what she was sending.
 (learn merrin_unknown)
-> [once] [if you know line_known] Tell Merrin about the other kite
+> [once] [if you know line_known] [when not merrinKnows(party)] Tell Merrin about the other kite
 *Merrin listens with her whole face. You tell it as plainly as you can: the brown kite, the paper on the line, the rock.*
 MERRIN (very quietly). Thirty-one years.
 *She puts the kite down on the turf, carefully, like something asleep.*
 MERRIN. I was in that loft every day. I thought I was the only one she told things to.
-(learn merrin_knows)
-(Assert merrinKnows(party).)
-> [id merrin_decoy] [once] [if you know bonxie_known] [when merrinTaught(party) and not decoyFlying(party)] Ask Merrin to fly her gull-decoy off the south edge at dusk
-MERRIN (grinning for the first time). The Gull? He hates the Gull. He stoops at it every August, it's the only fight he's ever won.
-*She goes and gets it from the rafters: a grey kite shaped like a fat bird, with a yellow eye.*
-MERRIN. South edge at dusk. I'll bring a flask and a bad attitude.
-(Assert decoyFlying(party).)
-> [id merrin_leave] [once] [if you know ysolt_left] [if ysolt is at loft] [when not merrinLeave(party)] Ask Merrin what she thinks of Ysolt Kestrow flying the Widow
+(merrinKnows)
+> [once] [if you know first_paper] Ask Merrin about a wrong stitch
+MERRIN. There's one in every kite she made. Left wing, by the spar. She did it on purpose: she said a kite with nothing wrong with it only belongs to the shop.
+(learn stitch_known)
+> [id merrin_leave] [once] [if you know ysolt_left] Ask Merrin what she thinks of Ysolt Kestrow flying the Widow
 MERRIN (immediately). No.
 *Then, because you wait:*
-MERRIN. She left. She took Gran's drawing and left, and Gran said her name once in my hearing in twenty years, and she said it like a person closing a drawer.
+MERRIN. She left. She took Gran's drawing and left, and Gran said her name once in my hearing, and she said it like a person closing a drawer.
 *She picks at the thread.*
 MERRIN. She's also the best man-kite hand on the coast, and I'm not stupid.
 (learn merrin_ysolt)
 ---
-SITUATION merrin-doing with merrin
-> [id merrin_lesson] [once] [when not merrinTaught(party)] Offer to fly the little Errand kite with Merrin, and watch how she does it
-*She is suspicious for a minute and a half and then she is not. She flies the Errand off the green in a wind you would swear was too light, climbs it in steps, parks it, makes it dance on a slack line and brings it down without a bounce.*
+SITUATION merrin-doing with merrin when not ended()
+> [id merrin_lesson] [when not flownWith(party)] Offer to fly the little Errand kite with Merrin, and watch how she does it
+*She is suspicious for a minute and a half and then she is not. She flies the Errand off the green in a wind you would swear was too light, climbs it in steps, parks it, makes it dance on a slack line and brings it down without a bounce. Then you fly it, and she tells you when to give line.*
 MERRIN. See. Seven stone. And I never let go.
-*You have not seen anyone fly a kite like it. You have not seen a kite behave like that.*
-(an hour) (Assert merrinTaught(party).) (learn merrin_skill)
-> [id merrin_give_leave] [once] [if you know merrin_ysolt] [when not merrinLeave(party)] Tell Merrin that Gran would have chosen the best flyer, and that is not the same as the best-loved
+(an hour) (flownWith) (learn merrin_skill)
+> [id merrin_paper] [when paperAsked(party) and not paperRead(party) and merrinKnows(party)] Ask Merrin to get the last paper from Corvin
+*She goes up to the reel house by herself, and comes back with it.*
+MERRIN. He said I could have asked him any day these ten years, if I'd known there was anything to ask.
+(40 minutes) (paperRead) (learn first_paper)
+> [id merrin_give_leave] [if you know merrin_ysolt] [when not merrinLeave(party) and not showMe(party)] Tell Merrin that Gran would have chosen the best flyer, and that is not the same as the best-loved
 *It takes her a long time. She does not like it. She is fifteen, and she is not stupid.*
 MERRIN. If she's better, she should. If she's not better, if she's even level, it's me.
 *She looks you in the eye.*
 MERRIN. You'll tell me which. Honestly. Not to be kind.
-(Assert merrinLeave(party).) (check insight fair) (10 minutes)
+(10 minutes) (check insight fair) (merrinLeave)
 OTHERWISE:
-MERRIN. You don't know who's better. You've just said it because it sounded wise.
+MERRIN. You don't know who's better. You've just said it because it sounded wise. Let her show me.
 *She goes back to the spar.*
+(showMe)
+> [id merrin_shown] [when showMe(party) and not merrinLeave(party)] Have Merrin and Ysolt fly the Errand turn about
+*Merrin flies it well. Ysolt flies it with one hand, talking to Pim.*
+MERRIN (after a while). All right. She can have the harness.
+(an hour) (merrinLeave)
+> [id merrin_decoy] [if you know bonxie_known] [when flownWith(party) and not birdBusy()] Ask Merrin to fly her gull-decoy off the south edge at dusk, and leave the harness to somebody else
+MERRIN. The Gull? He hates the Gull. He stoops at it every August, it's the only fight he's ever won.
+*Then she sees what it means, and looks at the Launch for a while.*
+MERRIN. South edge at dusk. I'll bring a flask and a bad attitude.
+(decoyFlying)
+---
+SCENE merrin-after with merrin when homeAgain(party)
+> [once] [when not aldithAcross()] Ask Merrin what she will do now
+MERRIN. Write to the Anvil, every dusk. I don't know what Gran used to say, so I'm starting with the weather.
+(merrinWrites)
+> [once] [when aldithAcross()] Ask Merrin how she gets on with Aldith
+MERRIN. She counts my stitches. She says there's nothing wrong with them, as if that was what was wrong with them.
+(learn stitch_known)

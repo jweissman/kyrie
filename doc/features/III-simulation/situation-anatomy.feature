@@ -76,6 +76,24 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; bricks as OR-11104's, the reading's voices drawn as its complications (own-kin's socket)
     When: M22-beta, World
 
+  @OR-11364 @P3 @requirement
+  Scenario: Two shapes from The Long Line written as bricks: letters on a clock, and the last request
+    Wanted: Two situations of The Long Line (data/adventures/longline) are whole without its kite, and are named here
+      to be written as bricks. Letters on a clock (a situation of belonging; site.scene, the Launch): two people who
+      have never met but by what is carried between them, on a thing that goes out at one hour and comes back at
+      another; one of them is dead, and the company has the next letter to write: the truth, a kindness, or none. Its
+      sockets are the two, what carries the letters (a kite, a river, a carrier's dog), the clock it keeps (the wind,
+      the tide, a market day), and what the one at the far end does on each answer, which is seen from the near end.
+      The go-between of OR-11303 differs in that the company itself carries each word, at any hour. The last request
+      (a situation of legitimacy; endings.scene): something the dead asked for, by a set hour, that several people
+      could carry out and one of them forbids; its sockets the request, its hour, those who might, each with what has
+      to be true first, and what goes wrong if nobody has seen to it. Acceptance: each a `.scene` of the library, met
+      in a generated country by a led life, the adventure's words fewer by what was distilled | The Long Line,
+      integrated 25 December
+    Status: open (25 Dec)
+    How: DR-396; bricks as OR-11104's; who carries it out drawn as complications (own-kin's socket)
+    When: M22-beta, World
+
   @OR-11110
   Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
     Spec: test/small/bricks.test.ts

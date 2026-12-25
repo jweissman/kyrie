@@ -1,0 +1,96 @@
+// The dusk turn: what was sent up the line, who is in the harness, and what comes of it.
+Module longline_turn "The Long Line, the turn" {
+  Spec merrin "told the truth, Aldith lights a fire, and Merrin rides to it" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, ">slip", "Ask Brune for fish-heads", word, carry, bait, turn.
+    Expect told "a fire".
+    Play "Buckle Merrin".
+    Expect reached(landed_merrin) and at(merrin, ledge).
+  }
+
+  Spec empty "nobody rides, and the woman on the Anvil has the line" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, word, carry, turn, "Let the Widow go out empty".
+    Expect reached(alone_lit).
+  }
+
+  Spec dark "nothing is sent, and the Widow goes out into a dusk with no fire in it" seed longline from arrive {
+    Roll pass.
+    Play rags, silence, carry, turn, "Let the Widow go out empty".
+    Expect reached(alone_dark).
+  }
+
+  Spec ashore "told a kind lie, Aldith crosses in a coracle, hears it on the slip, and lets the line go herself" seed longline from
+    arrive {
+    Roll pass.
+    Play rags, line, lie, carry, turn.
+    Expect no choice "Let the Widow go out empty".
+    Play ">slip", "Tell Aldith how it was", ">launch".
+    Expect no choice "Buckle Merrin".
+    Play "Give Aldith the line".
+    Expect reached(alone_ashore).
+  }
+
+  Spec torn "a rider goes up with the Bonxie not kept busy, and comes down in the Quern" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, word, carry, turn, "Buckle Merrin".
+    Expect reached(torn_reel).
+  }
+
+  Spec skiff "Brune, asked to stand off at slack water, has the rider out of the Quern" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, ">slip", "Ask Brune about the Quern", "Ask Brune to stand off", word, carry, turn, "Buckle Merrin".
+    Expect reached(torn_boat).
+  }
+
+  Spec decoy "Merrin's Gull keeps the Bonxie busy, and leaves the harness to Corvin" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, "Ask Merrin to fly her gull-decoy", word, carry, turn.
+    Expect no choice "Buckle Merrin".
+    Play "Ask Corvin to ride her himself".
+    Expect reached(landed_corvin).
+  }
+
+  Spec yours "Ysolt's lesson puts you in the harness" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, ysolt, "Ask Ysolt to teach you", ">slip", "Ask Brune for fish-heads", word, carry, bait, turn.
+    Play "Take the harness yourself".
+    Expect reached(landed_you) and at(party, ledge).
+  }
+
+  Spec unannounced "a rider comes down on the Anvil with nothing sent, and no fire to come down by" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, ysolt, "Ask Ysolt to teach you", ">slip", "Ask Brune for fish-heads", silence, carry, bait, turn.
+    Play "Take the harness yourself".
+    Expect reached(landed_dark).
+  }
+
+  Spec thrown "a lift called wrong costs the hour and not the turn" seed longline from arrive {
+    Roll pass.
+    Play rags, line, girl, ysolt, "Ask Ysolt to teach you", ">slip", "Ask Brune for fish-heads", word, carry, bait, turn.
+    Roll fail.
+    Play "Take the harness yourself".
+    Expect not launched(party) and hour(clock) == 19.
+    Roll pass.
+    Play "Take the harness yourself".
+    Expect reached(landed_you).
+  }
+
+  Spec shown "told by one who does not know which flies better, Merrin has Ysolt show her, and Ysolt rides" seed longline from arrive {
+    Roll pass.
+    Play rags, line, ">loft", "Ask Ysolt what she is doing here", "Ask Ysolt about the day she left", ">green", "Ask Merrin what she thinks of Ysolt".
+    Roll fail.
+    Play "Tell Merrin that Gran would have chosen".
+    Expect not merrinLeave(party).
+    Play "Have Merrin and Ysolt fly".
+    Expect merrinLeave(party).
+    Roll pass.
+    Play ">reel_house", "Ask Corvin what could bring", ">slip", "Ask Brune for fish-heads", word, carry, bait, turn, "Ask Ysolt to take the harness".
+    Expect reached(landed_ysolt).
+  }
+
+  Spec slack "the turn comes and goes with the Widow on the ground" seed longline from arrive {
+    Play silence, "=until ended()".
+    Expect reached(slack).
+  }
+}
