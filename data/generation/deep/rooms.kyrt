@@ -181,6 +181,14 @@
   // Whoever lives in a room ({room}): {!who} their kind or their people and calling; {!aspect} and {!varied} as Kyr,
   // or nothing.
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!aspect}{!varied} Lair {room}. }
+--- holder
+  // Whoever holds a level's way down (DeepGates): nobody goes by them on it ({!guards}) while they stand. One whose
+  // state is written has no words but its own (CreatureFacts.temperament): its temper's, here.
+  Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
+    State {id}_holding blocking "{they} stand{s} across the way.".
+    Warns "{they} watch{es} you, and will not wait long.".
+    Comes "{they} come{s} at you.".
+  }
 --- beside
   // A party's second kind stands beside the first ({by}), and is fought with it (data/rules/inhabitants.kyr, beside).
   Person {id} {!label} at {room} { Role {!role}. Species {species}. Numbers {count}. Level {level}.{!varied} Lair {room}. }
@@ -210,7 +218,7 @@
     Requires able(actor) and at(actor, {room}) and state({id}, primed) and not benighted(actor).
     Time 1.
     On success { Assert state({id}, gone_off). }
-    Result "You go back out and throw stones until one hits it. When the dust has come down you go in again.".
+    Result "You go back out and throw stones until one hits it.".
   }
 --- vessel
   Hazard {id}_drain "the cold of the vessel" means "Deal ({harm}) necrotic damage to ally unless constitution save against (12).".

@@ -29,7 +29,8 @@ export class DeepTold {
     const [gate, ...more] = DeepGates.downs(layout, level);
     const hidden = new Set(DeepParley.ways(layout, content).map(l => l.id));
     if (!gate) { return ''; }
-    const holder = bands.find(b => b.keeps && b.room === gate.a), round = more.find(l => !hidden.has(l.id));
+    const holder = bands.find(b => b.keeps && b.room === gate.a);
+    const round = more.find(l => !hidden.has(l.id) && l.a !== gate.a);
     const held = holder ? `, and ${holder.name} ${holder.count > 1 ? 'hold' : 'holds'} it` : '';
     return ` The way down: ${level.gate}${held}.${round ? ` Another way down: ${round.name}.` : ''}`;
   }

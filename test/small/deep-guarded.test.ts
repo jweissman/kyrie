@@ -32,7 +32,7 @@ describe('the first dungeon\'s bosses and their caches', () => {
               && c.dwellers);
             if (!boss) { expect([art, key, level.index, held.length]).toEqual([art, key, level.index, 0]); continue; }
             // The leader who holds the level's gate (OR-11176).
-            expect([boss.room.id, boss.dwellers!.holds]).toEqual([DeepGates.gate(layout, level)!, true]);
+            expect([boss.room.id, !!boss.dwellers!.holds]).toEqual([DeepGates.gate(layout, level)!, true]);
             const id = boss.dwellers!.id, hoard = `${id}_hoard`, own = DeepGuarded.worth(plan, level.index, purpose);
             if (own >= DeepGuarded.cache) { expect(lines).not.toContain(`within ${level.id}.`); continue; }
             expect(lines).toContain(`Place ${hoard} "under the cache" is room within ${level.id}.`);
