@@ -184,6 +184,9 @@ import kept from '../ratchets.json';
 // purse supposed full is the same purse after every coin. Groundings 2,442 -> 2,362, giving nothing 1,983 -> 1,905,
 // whole 721 -> 616. Whether the company stands by a landmark is asked of no variable by those who remark on it
 // (fellows.kyrt): rules solved 3,674 -> 3,525. Each under what it was before the favour (2,391, 1,944, 701, 3,645).
+// Later the same day a fact of the company asked for whole is filed by its other end (KeyedReads.exact): rules solved
+// 3,525 -> 3,499, the parts of them asked again 6,723 -> 4,817. The traveller at the house may be paid with six coins
+// more, one act more that is asked and gives nothing: groundings 2,363 and nothing 1,906, both under main's.
 // The rules that hold are the walk's own, 584 -> 595: `lingers` 10 more, `goes_along` 2, the favour's 3, the pump's 3
 // and the evening's 2, and the howe's weather 9 fewer, the hour a turn later.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
