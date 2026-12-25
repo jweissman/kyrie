@@ -48,6 +48,7 @@ describe('a row\'s intent', () => {
     const cases: [string, string][] = [
       ['Pole Ianto\'s fuel boat down the cut to Porthalen · likely · one try', 'Pole Ianto\'s fuel boat'],
       ['Accuse the customs clerk before the reeve, and show her the count', 'Accuse the customs clerk'],
+      ['Tell Hywel why Eluned scraped the hill, and ask for the cord', 'Tell why Eluned scraped the hill'],
       ['Look out over the country, as far as the weather lets you', 'Look out over the country'],
       ['Talk to Dai Probert — tell Dai you will get him out', 'Tell Dai you will get him out'],
       ['Feel along the wall in the dark — Wenna goes first', 'Feel along the wall in the dark'],
