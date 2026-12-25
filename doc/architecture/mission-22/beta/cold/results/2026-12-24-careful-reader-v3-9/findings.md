@@ -29,7 +29,7 @@ place of my purpose." Wanting to go on was 9 from P27 to P105, and 4 from P130.
 2. **On a phone the line pressed for is not drawn (P127, P145).** Myriil's answer, and "You lift the latch. Nobody calls
    out.", are in the page and not on the screen, over a third of a page of black. The painting and the older lines should
    give way first. New: OR-11203; OR-10892, closed on 28 December, made a line "whole or not at all", and this is the
-   second half of it.
+   page alone).
 3. **The search lies (P69).** Twenty minutes in the wheel-pit: "Nothing is hidden here but what you can already see." Forty
    years of silver are under its loose flag. It should say that the race covers the floor. New: OR-11205.
 4. **People are mute at the moments that matter (P39, P109, P117, P122, P130).** "'You gave him your word. On our

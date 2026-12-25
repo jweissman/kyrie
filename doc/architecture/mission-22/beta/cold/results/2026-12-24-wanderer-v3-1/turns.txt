@@ -1,0 +1,361 @@
+> look
+> shot
+> press Westernesse
+> look
+> shot
+> press Westernesse, the serial
+> shot
+> look
+> look
+> shot
+> look
+> key Escape
+> shot
+> press The encyclopedia
+> look
+> shot
+> press #4
+> look
+> shot
+> press The Bestiary
+> key Escape
+> shot
+> press New Game
+> shot
+> press Create a character
+> shot
+> press Neither
+> press More
+> shot
+> look
+> press The Lantern
+> look
+> press More
+> look
+> hold The Fox
+> look
+> press Prince
+> look
+> hold Commoner
+> look
+> press The first card
+> shot
+> press The second card
+> look
+> press The third card
+> look
+> hold Aphrodite
+> shot
+> hold Fenn
+> look
+> press Keen-eyed
+> shot
+> press Keen-eyed
+> look
+> look
+> hold Keen-eyed
+> look
+> shot
+> press More
+> look
+> key o
+> look
+> press Set out into Greengrove
+> look
+> shot
+> press Go on
+> look
+> shot
+> press Go on
+> look
+> shot
+> press See to his leg
+> look
+> shot
+> press Go on
+> look
+> shot
+> press Yourself
+> look
+> shot
+> press Your character
+> look
+> shot
+> press What Fenn carries
+> look
+> shot
+> press An aphrodite
+> look
+> shot
+> press See the whole picture
+> shot
+> shot
+> key Escape
+> look
+> key Escape
+> look
+> press Something else
+> look
+> press What you mean to do
+> shot
+> key Escape
+> look
+> key Escape
+> look
+> key Escape
+> look
+> press #2
+> look
+> press To the market-place
+> look
+> shot
+> press Ways
+> look
+> press Next page
+> look
+> press To the Wizard of the Wicks
+> look
+> shot
+> press Talk to the Wizard
+> look
+> shot
+> press Ask about the wax
+> look
+> press Ask about his name
+> look
+> press Offer a hand
+> look
+> shot
+> press Something else
+> look
+> press Something else
+> look
+> shot
+> press Trade
+> look
+> shot
+> press Buy a candle
+> look
+> press Back
+> look
+> press Take your leave
+> look
+> shot
+> press Stoke the stove
+> look
+> shot
+> press Scrape the soft wax
+> look
+> shot
+> press Search the cabinets
+> look
+> shot
+> press Ways
+> look
+> press People
+> look
+> press Search here
+> look
+> press Ways
+> look
+> press People
+> look
+> press Talk to the Wizard
+> look
+> press Take your leave
+> look
+> press Ways
+> look
+> press People
+> look
+> press Search the cabinets
+> look
+> press #4
+> look
+> press Your character
+> look
+> press What Fenn carries
+> look
+> press Wick
+> look
+> press More
+> look
+> press #1
+> look
+> shot
+> press Equip
+> look
+> press See the whole picture
+> shot
+> key Escape
+> look
+> key Escape
+> look
+> press Back to the scene
+> look
+> press Back to the market-place
+> look
+> shot
+> press To Arannis
+> look
+> shot
+> press Ask about your sister
+> look
+> shot
+> press Say you are going up to the old stones
+> look
+> press Ask whose boots
+> look
+> shot
+> press Ask who drew the map
+> look
+> press Say you know no one here
+> look
+> press Ask what the old folk
+> look
+> press Take your leave
+> look
+> press Ways
+> look
+> shot
+> press To the lodger's room
+> look
+> shot
+> press Next page
+> look
+> press Things
+> look
+> press Search here
+> look
+> press ◆
+> look
+> shot
+> press Next page
+> look
+> press Force the lodger
+> look
+> shot
+> press Ways
+> look
+> press #5
+> look
+> press Wait and watch
+> look
+> press Ways
+> look
+> press Force the lodger
+> look
+> shot
+> press Ways
+> look
+> press The party and your aim
+> look
+> shot
+> press The crystal ball
+> look
+> shot
+> press Back
+> look
+> press #6
+> look
+> press Your aim
+> look
+> shot
+> press Something else
+> look
+> press What you mean to do
+> look
+> press Follow Find the noon
+> look
+> shot
+> key Escape
+> look
+> key Escape
+> look
+> press Back to the scene
+> look
+> press #2
+> look
+> press #4
+> look
+> press #4
+> look
+> press Back to Arannis
+> look
+> press Talk to the woodcutter
+> look
+> shot
+> press Ask the woodcutter to join
+> look
+> press Take your leave
+> look
+> shot
+> press Watch Garrick
+> look
+> press Garrick Thorne: his hand
+> look
+> shot
+> press Ask about the children
+> look
+> press Ask why he will not
+> look
+> press Take your leave
+> look
+> press Ways
+> look
+> press #4
+> look
+> press To the market-place
+> look
+> press Into the old woods
+> look
+> shot
+> press To the wolf hollow
+> look
+> shot
+> press Out to the market-place
+> look
+> press Ways
+> look
+> press To Arannis
+> look
+> press Next page
+> look
+> press To Arannis
+> look
+> press Ask whether he would come
+> look
+> press Take your leave
+> look
+> press To the wolf hollow
+> look
+> shot
+> press Attack the wolves
+> look
+> shot
+> press Attack the wolves
+> look
+> shot
+> press More
+> look
+> key o
+> look
+> press The Fair Face
+> look
+> press Grey wolf 1
+> look
+> shot
+> press Fist
+> look
+> press Grey wolf 1
+> look
+> shot
+> press Flee
+> look
+> shot
+> press Flee
+> look
+> shot
+> press Go on
+> look
+> shot
