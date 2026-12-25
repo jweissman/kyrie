@@ -178,7 +178,9 @@ export class TalkQuestion {
     const tail = trades && !leads;
     const later = [...order, ...tail ? ['trade' as const] : []];
     const waits = focused.answers.length > 0 && room === 1 && later.length > 1;
-    const promised = waits ? spread.filter(c => hues(c).length).slice(0, 1) : [];
+    // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
+    // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…).
+    const promised = waits ? [...spread.filter(c => hues(c).length), ...care].slice(0, 1) : [];
     const paged = spent ? this.rested(later, room, focus.page) : waits ? this.waiting(later, promised, focus.page)
       : this.paged(spread, tail, room, focus.page), answers = waits && paged.at ? [] : focused.answers;
     const trade = { sales, services, wares, short: counter?.short ?? [] };
