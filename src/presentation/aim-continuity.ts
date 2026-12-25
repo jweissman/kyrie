@@ -63,7 +63,7 @@ export class AimContinuity {
   // lead is had (AimKindle).
   static of(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     return AimKindle.led(campaign, screen, at) || this.aimed(campaign, screen,
-      SnareRound.unstayed(screen, at, Guarded.hostile.bind(Guarded, campaign)));
+      SnareRound.unstayed(screen, at, Guarded.besets.bind(Guarded, campaign)));
   }
   private static aimed(campaign: CampaignView, screen: Screen, at: Led): Aimed {
     const { acts, cands } = at, lead = AimLeading.at(campaign, screen);

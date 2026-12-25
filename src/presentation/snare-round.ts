@@ -9,15 +9,16 @@ export class SnareRound {
   private static readonly crossing: ReadonlySet<string> = new Set(['go', 'risk']);
   // Whether it is done at a way and does not go by it: a look at the snare there, the pole.
   static at(c: Candidate): boolean { return !!c.exit && !!c.command && !this.crossing.has(c.does ?? ''); }
-  // With a band standing by that has not warned and would fall on whoever stays, a fight the company would not likely
-  // win (hostile: Guarded's), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push
-  // a switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125).
+  // With a band standing by that falls on whoever stays without a warning, a fight the company would not likely win
+  // (besets: Guarded's), nothing is led that is done at a snare: the way out is. A mage of s4 had been led to push a
+  // switch in with the ghouls of the next room come in beside her, and they fell on her (OR-8125). Beside a wary band
+  // the snare is still seen to (the adit's goblins, on the way to the pump-room: OR-7767).
   static unstayed<T extends { cands: Candidate[]; acts: Promoted[] }>(screen: Screen, at: T,
-    hostile: (place: string) => boolean): T {
-    if (screen.warned || !hostile(screen.place.id)) { return at; }
+    besets: (place: string) => boolean): T {
+    if (screen.warned || !besets(screen.place.id)) { return at; }
     const stays = new Set(at.cands.filter(c => this.at(c)).map(c => c.choice));
-    const kept = (x: { choice: string }) => !stays.has(x.choice);
-    return { ...at, cands: at.cands.filter(kept), acts: at.acts.filter(kept) };
+    return { ...at, cands: at.cands.filter(c => !stays.has(c.choice)),
+      acts: at.acts.filter(a => !stays.has(a.choice)) };
   }
   // On the way on into a room not been to, and nothing else leading there (OR-7363: at the foot of the singing halls'
   // stair, the carved wall on the way to the choir, nothing was gold, and the way on was the risk alone, red, or a look
