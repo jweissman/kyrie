@@ -37,7 +37,8 @@ export class Depth {
     return Spatial.ancestry(entities, id).find(e => e.space?.kind === 'level');
   }
   // Each site's levels under the ground, numbered from the top, in the order the module lists them (a later level is
-  // deeper, as the ways between them are said: Passages.deeper); a keep's floors above the ground are not counted.
+  // deeper, as the ways between them are said: Passages.deeper); a keep's floors above the ground are not counted, nor
+  // the one level under a house, which is its cellar (OR-11170).
   private static numbered(module: Module): Map<string, number> {
     const kept = this.kept(module);
     if (kept.numbers) { return kept.numbers; }
@@ -45,12 +46,15 @@ export class Depth {
     for (const e of module.entities) {
       if (e.space?.shelter === 'underground') { below.add(this.within(byId, e.id)?.id ?? ''); }
     }
-    const sites = new Map<string | undefined, number>();
+    const sites = new Map<string, string[]>();
     for (const e of module.entities) {
       if (e.space?.kind !== 'level' || !below.has(e.id)) { continue; }
-      const n = (sites.get(e.space.parent) ?? 0) + 1;
-      sites.set(e.space.parent, n);
-      numbers.set(e.id, n);
+      const site = e.space.parent ?? '';
+      sites.set(site, [...sites.get(site) ?? [], e.id]);
+    }
+    for (const [site, levels] of sites) {
+      if (levels.length === 1 && byId.get(site)?.space?.kind === 'building') { continue; }
+      levels.forEach((id, i) => numbers.set(id, i + 1));
     }
     kept.numbers = numbers;
     return numbers;
