@@ -20,8 +20,7 @@ Module leftoff "A Hill Left Off" {
   Relation nestMended(group). Relation caiMended(group). Relation bellAnswered(group). Measure mended(group).
   Relation inked(group). Relation elunedReads(group). Relation dunmoreSees(group). Relation dunmoreLed(group).
   Relation dunmoreLies(group). Relation boundsDone(group). Relation fateTold(entity).
-  Relation bellToldDay(group). Measure bellDay(group).
-  Relation hywelTrusts(group). Relation cupSeen(group).
+  Measure bellDay(group). Relation cupSeen(group).
 
   Kind lo_cup "the second cup" is gear worth 0 weighing 1 described "A blue cup with a chip in the rim, glazed thick, the glaze run in one tear down the side. The foot is scratched.".
   Kind lo_spoon "Cai's love-spoon" is gear worth 0 weighing 1 described "Pearwood, the bowl no bigger than a thumb. A wren on the handle, a knot under it, and letters worked into the knot: HETTIE.".
