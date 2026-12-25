@@ -21,6 +21,7 @@ class SpecimenMain {
     document.documentElement.dataset.specimen = at.id;
     document.documentElement.dataset.dress = at.dress;
     Hands.dress(document.documentElement, at.hand);
+    if (at.exchanged) { document.documentElement.dataset.sides = 'exchanged'; }
     const draw = s?.draw[at.dress];
     if (!s || !draw) { el.textContent = s?.apart?.[at.dress] ?? 'No such specimen.'; return; }
     const node = draw(rows as unknown as LookbookRowSet, { ...at.variant ? { variant: at.variant } : {},

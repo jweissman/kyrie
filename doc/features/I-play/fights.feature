@@ -1239,3 +1239,12 @@ Feature: Fights that cost
     Status: closed (25 Dec: the owner's play, "if you have a condition, it should be right there on your card as a glyph
       with a pip holding the number of turns", asks/2026-12-25-fight-cards.md, DR-425); the names, the glyphs and the turns
       are the engine's rows (ConditionMarks), and the Spectrum and the terminal say the same
+
+  @OR-11337 @P3
+  Scenario: The resting scene's menu on the left and a fight's on the right, tried beside what stands
+    Spec: test/small/lookbook.test.ts
+    In: the lookbook
+    Test: shows the resting scene and a fight with their sides exchanged, and the game has no switch for it
+    Status: closed (25 Dec: the owner's play, "we could experiment with the opposite flow (normal resting scene menu on the
+      left, and combat's on the rhs)", asks/2026-12-25-fight-cards.md, DR-425); the trial is lookbook/sides.html, both
+      dresses of both pages at a desk's width, and the game is as it was until the owner has chosen from it

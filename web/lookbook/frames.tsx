@@ -26,6 +26,11 @@ export class Frames {
       about: 'The one spoken with, their likeness large and what is said beside it; a speech said in turns, the rest '
         + 'asked for by "Ask them to go on", the first row; taking one\'s leave the last.',
       draw: Frames.variant((r, v) => ({ frame: v === 'met' ? r.frames.met : r.frames.told })) },
+    { id: 'fight', kind: 'frame', title: 'A fight',
+      about: 'The orders and what is told in one column, the two sides beside them: whoever is in the fight by the one '
+        + 'card, friend or foe (their likeness, their name, what a foe means to do, how hurt they are), and on it what '
+        + 'they are under, each condition a glyph with the turns it has left in a pip.',
+      draw: Frames.page(r => ({ frame: r.frames.fight })) },
     { id: 'book', kind: 'frame', title: 'The character (the statbox)',
       about: 'The backstage\'s one page, the character: the painted page\'s sheet on the folio; the Spectrum\'s statbox, '
         + 'each quality a bar and a score.',

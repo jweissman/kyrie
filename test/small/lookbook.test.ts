@@ -47,6 +47,22 @@ describe('the lookbook', () => {
     // Each specimen drawn by at least one client.
     expect(Specimens.all.filter(s => !s.draw.mono && !s.draw.spec).map(s => s.id)).toEqual([]);
   });
+  // The sides exchanged (OR-11337, DR-425; the owner, 25 December): a trial for the eye, and no switch of the game's
+  // (DR-234). Both dresses of both pages are on one page of the lookbook; no sheet or script of the game's names it.
+  it('shows the resting scene and a fight with their sides exchanged, and the game has no switch for it', () => {
+    const page = LookbookSite.sides();
+    for (const id of ['scene', 'fight']) {
+      const s = Specimens.find(id)!;
+      expect(page).toContain(`src="${Specimens.href(s, 'mono')}"`);
+      expect(page).toContain(`src="${Specimens.exchanged(s)}"`);
+      expect(Specimens.read(Specimens.exchanged(s).split('#')[1]!).exchanged).toBe(true);
+      expect(Specimens.read(Specimens.href(s, 'mono').split('#')[1]!).exchanged).toBeUndefined();
+    }
+    const game = ['web/reader', 'web/compositions', 'src'].flatMap(dir =>
+      [...new Bun.Glob('**/*.{ts,tsx,css}').scanSync(join(root, dir))].map(f => join(dir, f)));
+    expect(game.length).toBeGreaterThan(100);
+    expect(game.filter(f => /data-sides|dataset\.sides/.test(read(f)))).toEqual([]);
+  });
   it('counts what does not go through the one frame, and the count only falls', () => {
     const found = FrameCensus.divergences(), kept = FrameCensus.kept();
     expect(found.length, 'a page made outside the frame, or drawn by one client alone, is new: draw it by '

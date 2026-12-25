@@ -31,7 +31,8 @@ export class LookbookPage {
           See also <a href="lookbook/feature-map.html">the feature map</a> and <a href="handbook/index.html">the handbooks</a>.</p>
         <LookbookPage.Frame scene={scene} />
         <LookbookPage.Census facts={facts} />
-        <section id="frames"><h2>The frames</h2>{frames.map(s => <LookbookPage.Screens key={s.id} specimen={s} />)}</section>
+        <section id="frames"><h2>The frames</h2><p>The resting scene and a fight with their sides exchanged, a trial, are on
+          <a href="lookbook/sides.html"> a page of their own</a>.</p>{frames.map(s => <LookbookPage.Screens key={s.id} specimen={s} />)}</section>
         <section id="elements"><h2>The elements</h2>{elements.map(s => <LookbookPage.Element key={s.id} specimen={s} />)}
         </section>
         <LookbookPage.Palette grammar={facts.grammar} />

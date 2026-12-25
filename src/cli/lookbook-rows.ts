@@ -36,11 +36,21 @@ export class LookbookRows {
     Says "'The forge has been cold a week,' says Wenna.".
   }
   Goal false.`;
+  // A fight, in a world of its own: two of a company against three wolves, one of the company bitten and bleeding, one
+  // hidden, and a wolf blinded by the first act.
+  static readonly brawl = `
+  Place yard "the yard" is room at 0, 0 outdoors.
+  Place byre "the byre" is room at 1, 0 indoors.
+  Passage door "the byre door" is doorway between yard and byre.
+  Company party "You" of 2 at yard.
+  Person wolves "the wolves" at yard { Role "wolves come down from the hill". Species wolf. Numbers 3. Level 1. Lair yard. }
+  Goal false.`;
   static async make(): Promise<LookbookRowSet> {
-    return { frames: await LookbookRows.frames(), making: LookbookRows.making() };
+    const frames = { ...await LookbookRows.frames(), fight: await LookbookRows.fight() };
+    return { frames, making: LookbookRows.making() };
   }
   // The scene at rest; its aim followed; Wenna turned to; and asked about the road, a turn of hers owed.
-  static async frames(): Promise<LookbookRowSet['frames']> {
+  static async frames(): Promise<Omit<LookbookRowSet['frames'], 'fight'>> {
     const { source, campaign } = SingleModule.source(LookbookRows.fragment,
       { party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior', level: 4 }] });
     const session = await PlaySession.start(campaign, 'lookbook', source);
@@ -49,6 +59,35 @@ export class LookbookRows {
     const followed = await LookbookRows.perform(host, 'follow:t__barrow_seen');
     const met = await LookbookRows.perform(host, 'talk_to(t__wenna)');
     return { scene, followed, met, told: await LookbookRows.perform(host, 't__road') };
+  }
+  // The fight past its threshold, on a turn of the company's: fought on by the company's own tactics, but that whoever
+  // can play a trick plays it on the second wolf, until a wolf is under something. A fight's act is answered only when
+  // the fight is over, so each of its frames is taken as the page is sent it.
+  static async fight(): Promise<Frame> {
+    const { source, campaign } = SingleModule.source(LookbookRows.brawl, { party: [
+      { name: 'Wenna', raceId: 'human', classId: 'cleric', level: 2 },
+      { name: 'Odo', raceId: 'human', classId: 'thief', level: 2 }] });
+    const session = await PlaySession.start(campaign, 'lookbook', source), told: Frame[] = [];
+    const host = new EngineHost(m => { if (m.kind === 'frame') { told.push(m.frame); } });
+    host.adopt(session);
+    void host.handle({ kind: 'perform', command: 'attack(t__wolves)' });
+    let frame = await LookbookRows.turn(told, 0);
+    for (let n = 0; n < 8 && !frame.combat!.foes.some(f => f.statuses.length); n++) {
+      const from = told.length, second = frame.combat!.foes[1]!.id;
+      const trick = frame.combat!.abilities.some(a => a.id === 'dirty_trick' && a.targets.some(t => t.id === second));
+      void host.handle({ kind: 'fight', ...trick ? { choice: `dirty_trick>${second}` } : {} });
+      frame = await LookbookRows.turn(told, from);
+    }
+    return LookbookRows.kept(frame);
+  }
+  // The next of the frames told after these that waits on the company, or that ends the fight.
+  private static async turn(told: readonly Frame[], from: number): Promise<Frame> {
+    for (let i = 0; i < 4000; i++) {
+      const frame = told.slice(from).findLast(f => f.combat?.ours || f.combat?.outcome);
+      if (frame) { return frame; }
+      await new Promise(done => { setTimeout(done, 1); });
+    }
+    throw new Error('The lookbook\'s fight came to no turn of the company\'s');
   }
   static async perform(host: EngineHost, command: string): Promise<Frame> {
     return LookbookRows.kept(await host.handle({ kind: 'perform', command }) as Frame);

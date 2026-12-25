@@ -121,3 +121,31 @@ html[data-specimen] .lookbook-figures small { font: var(--type-note); color: var
 .colours .lb-written li { display: inline-flex; align-items: center; gap: 7px; color: var(--dim); font-size: 13px; }
 .colours .lb-written i { width: 22px; height: 22px; border-radius: 2px; outline: 1px solid var(--edge-strong); }
 @media (max-width: 899px) { .colours .lb-worn { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- The sides exchanged, a trial (OR-11337, DR-425): the resting scene's menu at the left and a fight's at the right,
+   on a desk's screen. Here alone: a specimen's page asks for it (specimen-main.tsx), and the game never reads this
+   sheet. Each rule turns one of the game's own over, and adds nothing. ---- */
+.lookbook.sides .lb-screen { max-width: 1280px; margin: 0 0 28px; }
+.lookbook.sides figcaption { margin: 18px 0 8px; color: var(--dim); font-size: 15px; }
+.lookbook.sides figcaption b { font-weight: 500; color: var(--ivory); }
+@media (min-width: 900px) and (orientation: landscape) {
+  /* A place at rest: the panel at the left, its name and who is here on the painting's side of it. */
+  :root[data-sides="exchanged"] .shell.scene-full .world-page.scale-scene .world-body > .focus { right: auto; left: var(--safe-x); }
+  :root[data-sides="exchanged"] .shell.scene-full .world-page.scale-scene > .world-bar .title-block {
+    margin-left: calc(var(--panel-w) + 32px); }
+  :root[data-sides="exchanged"] .shell.scene-full .world-page.scale-scene .surface .portraits {
+    left: calc(var(--panel-w) + var(--safe-x) + 32px); right: var(--safe-x); }
+  :root[data-sides="exchanged"] .shell.scene-full .scene-rail { right: auto; left: var(--safe-x); }
+  /* A fight: the foes at the left edge, the company beside its orders, the orders where a place's menu had stood. */
+  :root[data-sides="exchanged"] .fight.layout-field.fight:not(.threshold) {
+    grid-template-columns: calc(var(--safe-l) - 14px) minmax(0, 26rem) minmax(0, 26rem)
+      minmax(calc(var(--menu-rows) + var(--menu-edge) + 14px), 1fr); }
+  :root[data-sides="exchanged"] .fight.layout-field:not(.threshold) .sides > .field.field { grid-column: 2; }
+  :root[data-sides="exchanged"] .fight.layout-field:not(.threshold) > .slot > .side.ours { grid-column: 3; }
+  :root[data-sides="exchanged"] .fight.layout-field:not(.threshold) > .slot > :is(.status, .law, .turn, .moves) {
+    grid-column: 4; justify-self: end; box-sizing: border-box; width: calc(var(--menu-rows) + var(--menu-edge));
+    padding-left: 0; padding-right: var(--menu-edge); }
+  :root[data-sides="exchanged"] .fight.layout-field:not(.threshold) .telling > :is(.telling-head, .beat) { grid-column: 4;
+    justify-self: end; margin-left: 0; margin-right: var(--menu-edge); }
+  :root[data-sides="exchanged"] .fight .turn > .worn-said { left: 0; right: var(--menu-edge); }
+}

@@ -5,9 +5,10 @@ import type { CreationState } from '../engine/engine-creation';
 
 // The lookbook's rows (OR-543): what the engine answered to its one fixed fragment (src/cli/lookbook-rows.ts), kept as
 // web/lookbook/rows.generated.json: the frames of a scene, the same with its aim followed, a conversation begun and
-// the same with a turn owed, and a life being made (its setting, its state at two steps, the catalog it reads).
+// the same with a turn owed, a fight in its second round, and a life being made (its setting, its state at two steps,
+// the catalog it reads).
 export interface LookbookRowSet {
-  frames: Record<'scene' | 'followed' | 'met' | 'told', Frame>;
+  frames: Record<'scene' | 'followed' | 'met' | 'told' | 'fight', Frame>;
   making: { setting: Setting; catalog: Catalog; steps: Record<'people' | 'calling', CreationState> };
 }
 // Which client draws it: the painted page (mono, web/reader) or the Spectrum (spec, web/reader/spectrum).

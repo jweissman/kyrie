@@ -5,6 +5,8 @@ import { Elements } from './elements';
 
 // Every specimen of the lookbook, the frames then the elements, and where each is drawn: its page (specimen.html) by
 // its id, the client and the variant, in the address's hash (#scene/mono, #rows/spec/held), and outlined where asked.
+// Two trials are drawn over a page's own dress, here and nowhere in the game: the Atlas's colours in another hand
+// (Hands), and the page with its sides exchanged (SidesPage).
 export class Specimens {
   static readonly all: Specimen[] = [...Frames.all, ...Elements.all];
   static readonly dresses: Dress[] = ['mono', 'spec'];
@@ -16,10 +18,13 @@ export class Specimens {
   static handed(s: Specimen, hand: string, variant?: string): string {
     return `${Specimens.href(s, 'mono', variant)}/-/${hand}`;
   }
-  static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string } {
-    const [id = '', dress = 'mono', variant = '-', outline, hand] = hash.replace(/^#/, '').split('/');
+  // The same on the painted page with its menu on the other side (the sides' trial).
+  static exchanged(s: Specimen): string { return `${Specimens.href(s, 'mono')}/-/-/exchanged`; }
+  static read(hash: string): { id: string; dress: Dress; variant?: string; outline: boolean; hand?: string;
+    exchanged?: true } {
+    const [id = '', dress = 'mono', variant = '-', outline, hand = '-', sides] = hash.replace(/^#/, '').split('/');
     return { id, dress: dress === 'spec' ? 'spec' : 'mono', ...variant !== '-' ? { variant } : {},
-      outline: outline === 'outline', ...hand ? { hand } : {} };
+      outline: outline === 'outline', ...hand !== '-' ? { hand } : {}, ...sides === 'exchanged' ? { exchanged: true } : {} };
   }
   // Each page a specimen is drawn in: its variants, or itself.
   static pages(s: Specimen): (string | undefined)[] { return s.variants?.map(v => v.id) ?? [undefined]; }
