@@ -50,5 +50,6 @@ describe('what bars the way on', () => {
     expect(line([])).toBe(`<p class="need" data-id="need">Hungry. No light. ${door}.</p>`);
     expect(line([{ kind: 'dark', text: 'It is dark here.' }])).toBe(`<p class="need" data-id="need">Hungry. ${door}.</p>`);
     expect(line([{ kind: 'place', lines: ['A door of stone stands closed.'] }], [door])).toBe('');
+    expect(line([{ kind: 'place', lines: ['You fall asleep.'] }], ['Hild: asleep'])).toContain('Hild: asleep');
   });
 });
