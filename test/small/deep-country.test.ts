@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Canon } from '../../src/canon/canon';
 import { Challenge } from '../../src/world/challenge';
+import { Parties } from '../../src/world/parties';
 import { DeepCountries } from '../../src/world/deep/deep-country';
 import world from '../../data/generation/scenes/orsino-world.json';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
@@ -51,7 +52,8 @@ describe('the first dungeon\'s own country', () => {
         const before = was[n]!;
         // Each room's trap, riddle, wonder and treasure as they were; as many fights, and no fewer leaders, each the
         // deep's own or the country's (a band that falls on whoever comes in may stand elsewhere: DeepPacing.secured).
-        // The deep's one leader of the level holds its gate, so the country's stands where a band would (OR-11176).
+        // The deep's one leader of the level holds its gate, so the country's stands where a band would (OR-11176);
+        // and where a kind would have come twice, one of the habitat the level has nowhere else (OR-11178).
         expect(level.map(c => [c.room.id, c.trap?.key, c.riddle, c.wonder, c.treasure]))
           .toEqual(before.map(c => [c.room.id, c.trap?.key, c.riddle, c.wonder, c.treasure]));
         const leaders = (l: typeof level) => l.filter(c => c.dwellers?.elite).length;
@@ -59,7 +61,8 @@ describe('the first dungeon\'s own country', () => {
         expect(leaders(level)).toBeGreaterThanOrEqual(leaders(before));
         for (const c of level.filter(x => x.dwellers)) {
           const { group, elite } = c.dwellers!, country = (elite ? leads : own).marsh!.includes(group);
-          expect([kind(group), written.includes(group) || country]).toEqual([kind(group), true]);
+          const same = level.filter(x => x.dwellers && Parties.kind(x.dwellers.group) === Parties.kind(group));
+          expect([kind(group), written.includes(group) || country || same.length === 1]).toEqual([kind(group), true]);
           if (country) { if (elite) { led++; } else { bands++; } }
         }
       });

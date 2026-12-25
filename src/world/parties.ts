@@ -27,7 +27,14 @@ export class Parties {
   // The kinds whose records say they live in any of these habitats, by how common they are (one that does not say, as
   // common as any): none tame, none a device, none met only with what it requires (an elemental, but not the
   // elemental bare).
-  static eligible(habitats: readonly string[]): [string, number][] {
+  static eligible(habitats: readonly string[]): readonly (readonly [string, number])[] {
+    // Once for a set of habitats, while no module installs a kind of its own.
+    const at = `${Canon.installed.size}:${habitats.join()}`, known = this.living.get(at) ?? this.lived(habitats);
+    this.living.set(at, known);
+    return known;
+  }
+  private static readonly living = new Map<string, readonly (readonly [string, number])[]>();
+  private static lived(habitats: readonly string[]): [string, number][] {
     return this.kinds().map(id => [id, Canon.creature(id)] as const)
       .filter(([id, s]) => s.habitats?.some(h => habitats.includes(h)) && Canon.temperament(id) !== 'tame')
       .map(([id, s]) => [id, this.common(id, s.abundance)]);
@@ -52,14 +59,25 @@ export class Parties {
       return of.length ? of.map(v => `${id}/${v}`) : CreatureVariants.wantingSpecies(species) ? [] : [id];
     });
   }
+  // The kind of a band, whatever breed it is of: a mound's zombie is a zombie, but a thing always made of something
+  // (an elemental, a golem) is a kind for each it is made of; and a people by their calling.
+  static kind(g: { species?: string; ancestry?: string; calling?: string; variations?: string[] }): string {
+    if (!g.species) { return `${g.ancestry}/${g.calling}`; }
+    const [base, ...of] = g.species.split('/'), made = CreatureVariants.structuralsFor(Canon.creature(base!));
+    return [base!, ...[...of, ...g.variations ?? []].filter(v => made.includes(v))].join('/');
+  }
   // Orsino's budget was twice the room's challenge for a party of four; a company here is often one, a lone life and a
   // fellow or two, and the budget is that share of it (company, 4 if unsaid).
-  static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number }):
-    Party | undefined {
-    const budget = 2 * at.challenge * (at.company ?? 4) / 4, kinds = this.eligible(at.habitats), draw = at.draw;
+  // without: the kinds a place has already, whatever breed (Parties.kind). fair: none beyond the budget, and
+  // none that lies in wait or falls on whoever comes in.
+  static compose(at: { habitats: readonly string[]; challenge: number; draw: Draw; most?: number; company?: number;
+    without?: string[]; fair?: boolean }): Party | undefined {
+    const budget = 2 * at.challenge * (at.company ?? 4) / 4, draw = at.draw;
+    const kinds = this.eligible(at.habitats).filter(([species]) => !at.without?.includes(this.kind({ species }))
+      && !(at.fair && ['ambush', 'savage'].includes(Canon.temperament(species) ?? '')));
     const within = kinds.filter(([id]) => Challenge.of(id) <= budget);
     const beyond = kinds.filter(([id]) => Challenge.of(id) > budget && Challenge.of(id) <= budget * 4);
-    if (beyond.length && draw.chance(this.overwhelming)) {
+    if (!at.fair && beyond.length && draw.chance(this.overwhelming)) {
       return { members: [this.member(draw.weighted(beyond), 1, 1)], overwhelming: true };
     }
     if (!within.length) { return undefined; }
