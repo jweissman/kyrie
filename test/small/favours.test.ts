@@ -66,7 +66,8 @@ describe('a companion asks a favour of the company', () => {
     expect(Country.led(t).slice(0, 3)).toEqual(['To the mine', ...asked]);
     expect(t.gold.map(a => a.label)).toEqual(['To the mine']);
     t.journey.put('wolves', 'moor');
-    expect(Country.led(t.look())).toEqual(['To the mine', 'Attack the wolves', ...asked]);
+    // A fight that should be won before the aim's way past it (DR-424).
+    expect(Country.led(t.look())).toEqual(['Attack the wolves', 'To the mine', ...asked]);
   }, 20_000);
   // Hob had asked for his lamp as Thea was to be asked along (s0's warrior): the aim's own step too, and it leads.
   it('is ranked after every step an aim has to take, help to be asked among them, and before another aim', () => {
