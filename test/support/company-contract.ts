@@ -1,14 +1,16 @@
 import { ModuleWriter, type World } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { ExchangeLine } from '../../src/presentation/narrator';
+import { ProcessNeeds } from '../../src/process/process-needs';
 import type { ToldBreach } from './told-contract';
 
 // The telling's contract for who goes with the company (OR-10870; impatient-presser-v3-4, P88: Gilbert Thorne, led out
 // of the old workings, stood on every page to the foot of the stair, and after a flight on none, with no line saying
 // so). Whoever went with it as the turn before ended (travelsWith, or following it from where it stood) goes with it
 // still, or a line drawn says otherwise: one that carries their parting (ActConsequence parted), the voice's of their
-// parting (CampaignEvent.voiced), one made from the act or the rule that wrote it (ExchangeLine.source), or their
-// death. Read from the world, never from the page's people.
+// parting (CampaignEvent.voiced), one made from the act or the rule that wrote it (ExchangeLine.source), or from a rule
+// that waits on their coming home (a boy brought back, and his mother taking him in), or their death. Read from the
+// world, never from the page's people.
 export class CompanyContract {
   private along?: ReadonlySet<string>;
   turn(c: Campaign, told: readonly ExchangeLine[], act: string): ToldBreach[] {
@@ -34,7 +36,8 @@ export class CompanyContract {
       .includes(x.call.name) && (x.call.args[0] === who || !c.module.entities.some(e => e.id === x.call.args[0]));
     const voiced = (c.history.at(-1)?.voiced ?? []).filter(v => v.kind === 'part' && v.actor === who).map(v => v.text);
     return told.some(l => voiced.includes(l.text) || l.consequences?.some(o => o.kind === 'parted' && o.who === who))
-      || (c.module.rules ?? []).some(r => wrote.has(`rule:${r.id}`) && r.effects.some(moves))
+      || (c.module.rules ?? []).some(r => wrote.has(`rule:${r.id}`) && (r.effects.some(moves)
+        || ProcessNeeds.reads(r.when).some(x => x.name === 'cameHome' && x.args[0] === who)))
       || c.module.actions.some(a => wrote.has(`act:${a.id}`) && [...a.success, ...a.failure].some(moves));
   }
 }

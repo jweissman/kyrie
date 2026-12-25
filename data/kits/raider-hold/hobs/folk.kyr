@@ -127,7 +127,7 @@ Module hob_folk "Hobs" {
     "{captive}, the shepherd's son you untied in the hobs' pens, wants taking home to {steading}.".
   Initially Assert home(captive, town). Initially Set thanks(captive) to 8.
   Rule boy_home heard near captive when cameHome(captive) and not freed(captive)
-    says "{captive}'s mother sees him from a doorway and comes running with her apron over her mouth." {
+    says "{captive}'s mother comes running from a doorway, her apron over her mouth, and takes him in." {
     Assert freed(captive).
   }
   Relation freed(group).

@@ -73,7 +73,7 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
     expect(Walk.told(j)).toContain('will not take your money tonight');
 
     await Walk.setOut(j, 'region__s4_green');
-    expect(j.page).toContain('mother sees him from a doorway and comes running');
+    expect(j.page).toContain('mother comes running from a doorway, her apron over her mouth, and takes him in');
     expect(Walk.aims(j).join(' ')).not.toContain('shepherd\'s son');
   }, 300000);
 });

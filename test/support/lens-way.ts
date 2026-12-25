@@ -53,8 +53,10 @@ export class LensWay {
   }
   // An act that takes the company out of where it stands: a way, a journey, or an act whose action moves it. Never a
   // trying of a shut one (a hasp wrenched, a gangplank pushed at): it is about a way out and is none, and nine in ten
-  // of the observer's first seven thousand breaches had been that (run 51837760375, OR-11382).
+  // of the observer's first seven thousand breaches had been that (run 51837760375, OR-11382). Nor a look at what
+  // stands in one ("Into the smooth porch — look at the speaking door").
   private static moves(a: Promoted, acts: ReadonlyMap<string, Act>): boolean {
-    return a.command ? /^(go|enter)\(|^travel:/.test(a.command) || !!acts.get(a.command)?.moves : !!a.exit;
+    return a.command ? /^(go|enter)\(|^travel:/.test(a.command) || !!acts.get(a.command)?.moves
+      : !!a.exit && a.exit === a.choice;
   }
 }
