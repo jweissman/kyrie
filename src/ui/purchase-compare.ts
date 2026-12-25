@@ -1,6 +1,8 @@
 import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import type { World } from 'kyr-lang';
 import type { Names } from '../presentation/known-names';
+import type { GroupingContext } from '../presentation/grouping-types';
+import { Words } from '../presentation/words';
 import { WeaponMeasure } from '../presentation/weapon-measure';
 import type { Creature } from '../creature';
 
@@ -29,6 +31,13 @@ export class PurchaseCompare {
     const yours = this.yours(names.get(worn) ?? had.name.toLowerCase());
     const near = Math.abs(mine - theirs) <= 0.05 * Math.max(mine, theirs);
     return near ? `as good as ${yours}` : mine > theirs ? `better than ${yours}` : `worse than ${yours}`;
+  }
+  // What putting on a thing carried takes off, said by the row that would (OR-11207): "Equip in place of Aphrodite".
+  static instead({ catalog, names, holder }: Pick<GroupingContext, 'catalog' | 'names' | 'holder'>, id: string): string {
+    const pack = holder?.(id)?.state.inventory ?? [], tool = pack.find(i => i.id === id);
+    const off = tool ? catalog.displaced(pack, tool) : [];
+    return off.length ? ` in place of ${Words.listed(off.map(o => Words.definite(names.get(o.id)
+      ?? catalog.get(o.definition).name)))}` : '';
   }
   // A thing worn, as the comparison names it: "your" once, a thing of the company's own named "your shortbow" already
   // (careful-reader-v3-4, P113: "as good as your your shortbow", OR-10161).

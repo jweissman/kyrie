@@ -115,7 +115,7 @@ export class ChoiceGrouping {
     use_item: { slot: 'item', param: 'dose', path: ['Use on', '{recipient}'], yours: ['Use on {self}'], lone: ['Use'] },
     light_item: { slot: 'item', param: 'dose', path: ['Light'] },
     read_item: { slot: 'item', param: 'page', path: ['Read'] },
-    equip_item: { slot: 'item', param: 'tool', path: ['Equip'] },
+    equip_item: { slot: 'item', param: 'tool', path: ['Equip{instead}'] },
     unequip_item: { slot: 'item', param: 'tool', path: ['Remove'] },
     transfer_item: { slot: 'item', param: 'cargo', path: ['Give to', '{recipient}'], yours: ['Take it from {carrier}'] },
     put_item: { slot: 'item', param: 'cargo', path: ['Set down here'] },
@@ -424,6 +424,7 @@ export class ChoiceGrouping {
       key === 'hirefee' ? ` — ${data.context.fees?.get(`hire:${data.b.recruit}`) ?? 0} coin`.replace(/^ — 0 coin$/, '') :
       key === 'them' || key === 'their' ? PronounWords.of(data.context.world, data.b.companion, key) :
       key === 'versus' ? PurchaseCompare.said(this.compared(data)) :
+      key === 'instead' ? PurchaseCompare.instead(data.context, data.b.tool ?? '') :
         data.context.names.get(data.b[key] ?? key) ?? data.b[key] ?? key);
   }
   // What a thing for sale is beside what its buyer has on (PurchaseCompare.of), as a field of its own (Act.versus).

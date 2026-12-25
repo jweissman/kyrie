@@ -6,7 +6,7 @@ import type { Ancestry, HookKey, Hooks, ItemKind, Species, Statistics } from './
 import { Creatures } from './ports/creatures';
 import type { Defense } from './rules/defenses';
 import { StatExpressions } from './rules/stat-expressions';
-import { parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
+import { ItemNames, parseAbility, type ArenaAbility, type Effect, type KindsMade } from 'kyr-lang';
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
@@ -292,8 +292,21 @@ export class CatalogContext {
   static wielded(raceId: string | undefined, kind: string): string { return CatalogPort.domain.wielded(raceId, kind); }
   // What a dealer in rare things buys: a wonder, or a thing of a rare make (dagger/ironglass).
   static wonder(id: string): boolean { return CatalogPort.domain.isWonder(id); }
+  // A thing as it is called: a card of the arcana by its own name, as its face has it (Aphrodite, Winter; the pack had
+  // "an aphrodite", OR-11207), and anything else as its kind is ("a longsword").
+  static called({ name, charm }: Pick<ItemDefinition, 'name' | 'charm'>, own = name): string {
+    return charm ? name : ItemNames.shown(own, name);
+  }
   // How many things a slot holds at once: a ring to each hand, one of anything else (the item audit's G10).
   static holds(slot: string): number { return slot === 'ring' ? 2 : 1; }
+  // What has to come off for a thing to be put on: the first worn in its slot, where the slot holds no more
+  // (Items.equip; and the row that says so before it is pressed, OR-11207).
+  displaced(inventory: readonly ItemInstance[], item: Pick<ItemInstance, 'id' | 'definition'>): ItemInstance[] {
+    const { slot } = this.get(item.definition);
+    if (!slot) { return []; }
+    const worn = inventory.filter(o => o.id !== item.id && o.equipped && this.get(o.definition).slot === slot);
+    return worn.slice(0, Math.max(0, worn.length - CatalogContext.holds(slot) + 1));
+  }
   // The slots things are worn in, as the body bears them, head to foot and left to right (the character page's body
   // plan, doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28) §2 C), each as often as it holds
   // (two rings); the book a reader
