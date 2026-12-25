@@ -46,7 +46,7 @@ YSOLT. I said I'd sign.
 (patternSigned)
 ---
 SCENE ysolt-wardens
-> [once] [if you know ysolt_offer] Ask Ysolt who is paying the wardens
+> [id seat_reflection] [once] [if you know ysolt_offer] Ask Ysolt who is paying the wardens
 YSOLT (less lightly). The Ash is. Forty kites, and every warden I've asked first heard of it from me. If they'd like to see the order at Dun Rì, I've kept it.
 (learn seat_witness)
 ---
