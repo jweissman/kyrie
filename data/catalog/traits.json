@@ -213,6 +213,13 @@
         "notes": "Kyr's own, for what goes in a shell (the beetle, the turtle, the bone scuttler, the mud skimmer): half again of acid, the SRD's vulnerability. The shell turns no blow here; only the weakness is laid."
       }
     },
+    "open_mind": {
+      "name": "Open mind",
+      "category": "nature",
+      "description": "It keeps a way into every mind nearby. Pain travels back along the same path. Psychic attacks do half again as much harm.",
+      "modifiers": {"resistances": {"psychic": -0.5}},
+      "source": {"kyr": true, "notes": "A hazard of the Mind Destroyer’s constant reach into other minds."}
+    },
     "sound_sighted": {
       "name": "Sound-sighted",
       "category": "nature",

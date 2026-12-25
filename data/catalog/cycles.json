@@ -82,6 +82,46 @@
         "water": ["crystal_element", "ice_element", "jewel_element", "water_element"]
       }
     },
+    "abjuration_ladder": {
+      "name": "Abjuration in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Break compulsions, shelter a companion or turn an attacker’s own blow against it.",
+      "members": {"0": "dry_thread", "1": "bell_wax", "2": "copper_spindle", "3": "the_broken_gag", "4": "arrow_cloister", "5": "the_unbinding_knot", "6": "mirror_toll", "7": "the_sealed_crypt", "8": "sanctuary_of_ash", "9": "rampart_of_glass"}
+    },
+    "conjuration_ladder": {
+      "name": "Conjuration in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Bring the weather indoors and call a garrison through a door in the air.",
+      "members": {"0": "bucket_of_rain", "1": "lampwrights_thumb", "2": "borrowed_stair", "3": "loose_keystone", "4": "silken_updraft", "5": "second_watch", "6": "rain_of_verdigris", "7": "the_drowned_stair", "8": "the_glass_regiment", "9": "the_siege_door"}
+    },
+    "divination_ladder": {
+      "name": "Divination in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Read the lock, the ambush and the moment to strike.",
+      "members": {"0": "count_the_teeth", "1": "find_the_seam", "2": "the_readers_margin", "3": "read_the_wrist", "4": "the_red_thread", "5": "the_last_heartbeat", "6": "scent_of_iron", "7": "witness_glass", "8": "the_missing_stroke", "9": "chorus_of_knives"}
+    },
+    "enchantment_ladder": {
+      "name": "Enchantment in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Rally friends and turn enemies into guests, then subjects.",
+      "members": {"0": "pocket_hymn", "1": "red_wager", "2": "needle_thread", "3": "recall_the_watchword", "4": "the_last_ration", "5": "stay_for_supper", "6": "names_on_the_standard", "7": "the_bad_news", "8": "the_unbroken_ring", "9": "surrender_the_crown"}
+    },
+    "evocation_ladder": {
+      "name": "Evocation in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Aim sound through a door or risk the whole company in a burst of fire.",
+      "members": {"0": "glass_chime", "1": "candle_edge", "2": "bell_of_brass", "3": "storm_mantle", "4": "cold_rivet", "5": "the_furnace_door", "6": "salt_rain", "7": "the_iron_choir", "8": "white_noon", "9": "the_fallen_firmament"}
+    },
+    "illusion_ladder": {
+      "name": "Illusion in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Offer a false target, steal a voice or hide a company in plain sight.",
+      "members": {"0": "borrowed_jeers", "1": "crooked_stair", "2": "empty_coat", "3": "wax_choir", "4": "paper_legion", "5": "the_red_rehearsal", "6": "portrait_gallery", "7": "sheltering_fresco", "8": "the_stolen_minute", "9": "the_empty_hall"}
+    },
+    "necromancy_ladder": {
+      "name": "Necromancy in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Borrow life, call the hungry dead and buy a second chance at a price.",
+      "members": {"0": "coffin_nail", "1": "borrowed_pulse", "2": "winding_sheet", "3": "last_confession", "4": "wake_feast", "5": "the_pale_procession", "6": "the_worms_census", "7": "inheritance_of_ash", "8": "the_last_office", "9": "grave_tithe"}
+    },
+    "transmutation_ladder": {
+      "name": "Transmutation in the dungeon", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
+      "about": "Change the body, its armour and the ground under its feet.",
+      "members": {"0": "copper_clot", "1": "quicksilver_soles", "2": "soft_rivets", "3": "knotted_shadow", "4": "the_bellfounders_hand", "5": "glass_marrow", "6": "the_long_stride", "7": "mercury_flood", "8": "the_iron_orchard", "9": "a_second_pair_of_arms"}
+    },
     "light_ladder": {
       "name": "The Light domain's ladder", "kind": "spell", "axis": "level", "of": "ability", "by": "level",
       "about": "The spells a cleric of Light has by the domain alone, one rung a spell level.",

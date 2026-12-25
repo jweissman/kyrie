@@ -4,6 +4,21 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Each arcane school has a complete cycle from cantrip to ninth level
+    Spec: test/small/arcane-schools.test.ts
+    In: eight arcane schools in the dungeon
+    Test: offers each school its own ten spells from cantrip to ninth level
+
+  Scenario: Every spell in the eight cycles can be cast with the slots a mage earns
+    Spec: test/small/arcane-schools.test.ts
+    In: eight arcane schools in the dungeon
+    Test: casts every rung through a legal command and spends only its own slot
+
+  Scenario: A life drain heals only the harm left after the save
+    Spec: test/small/arcane-schools.test.ts
+    In: eight arcane schools in the dungeon
+    Test: heals the caster only for the harm left after a successful save against drain
+
   Scenario: An evoker can learn and cast Gravity Press
     Spec: test/spellcasting.test.ts
     In: Gravity Press, a Kyr evocation

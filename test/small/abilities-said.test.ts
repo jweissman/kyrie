@@ -24,7 +24,8 @@ describe('every catalog ability as an effect sentence', () => {
     // the three calls: Call for Help, Call the Pack, Call the Wolves (OR-11142).
     // 543 with the distinct arcane Summon Elemental.
     // 545 with First Light and Winter Toll.
-    expect(census.total).toBe(545);
+    // 625 with ten spells for each arcane school.
+    expect(census.total).toBe(625);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

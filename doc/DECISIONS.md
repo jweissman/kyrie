@@ -2341,6 +2341,13 @@ person of that world and let the tie shape the work. Two works of the same sort 
 
 Source: asks/2026-12-25-mint-hexes.md. Adds to: DR-432, DR-433. Capability: II-world/deep-sites.feature.
 
+### DR-435 · A spell of each level in each arcane school · 2026-12-25 · active
+
+"Let's focus on arcane spells" and "a spell of each level". Each school has a cycle from cantrip to ninth level.
+These are Kyr spells. The trade-off is breadth in the dungeon while the inherited spells keep their own fidelity
+judgments. Each spell must be available to its school and castable from a legal command with the right cost.
+Source: asks/2026-12-25-arcane-schools.md. Adds to: DR-325, DR-022. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

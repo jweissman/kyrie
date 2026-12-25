@@ -27,9 +27,10 @@ const world = `
   Event glass_breaks at cellar when tried(glass, shattering) and state(glass, whole) "The carboy bursts." then { Assert state(glass, broken). }
   Company party "You" of 1 at cellar.
   Goal false.`;
-const start = async (spell: string) => {
+const start = async (spell: string, evoker = false) => {
   const t = await Tiny.start(world, { horizon: ['elements', 'inhabitants', 'canon'],
-    party: [{ name: 'Aud', raceId: 'human', classId: 'mage', level: 5 }] as never });
+    party: [{ name: 'Aud', raceId: 'human', classId: 'mage', ...evoker ? { traits: ['evoker'] } : { level: 5 } }] as never });
+  if (evoker) { return t.perform('wait'); }
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['t__party_1']);
   try {
     const own = lease.creatures[0]!;
@@ -50,6 +51,12 @@ describe('sound is heard beyond its place', () => {
     expect(JSON.stringify(t.leaf)).toContain('The sound carries.');
     // Rung and gone: the next sound is heard afresh.
     expect(loud(t)).toBe(false);
+  });
+  it('lets an evoker shatter the glass with a cantrip at the cost of drawing the dogs', async () => {
+    const t = await start('glass_chime', true);
+    await cast(t, 'glass_chime');
+    expect([t.where('dogs'), t.where('owls'), t.world.one('state', 't__glass')])
+      .toEqual(['t__cellar', 't__loft', 't__broken']);
   });
   it('brings them to Shatter, which harms no one: its try is thunder\'s, let loose where it is cast', async () => {
     const t = await start('shatter');
