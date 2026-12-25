@@ -117,14 +117,16 @@ describe('the hex the company is in', () => {
   it('is sent the page only while its aside is open, after the frame, and never in it or in the press that opens it', async () => {
     const t = await start(), sent: Extract<Message, { kind: 'hex' }>[] = [];
     const host = new EngineHost(m => { if (m.kind === 'hex') { sent.push(m); } });
-    // Each thing asked of it, and how many times the hex had been sent as it was answered, and once it was let be.
-    const asked = async (ask: () => unknown) => {
+    // Each thing asked of it, and how many times the hex had been sent as it was answered, and once it was let be:
+    // until as many have come as are to (a slow runner had not laid one in 30 ms), and a moment for one too many.
+    const asked = async (ask: () => unknown, due = 0) => {
       const value = await ask(), then = sent.length;
+      for (let ms = 0; sent.length < due && ms < 3000; ms += 10) { await Bun.sleep(10); }
       await Bun.sleep(30);
       return { value, sent: [then, sent.length] };
     };
-    const walk = async (way: string, to: string) => {
-      const done = await asked(() => host.handle({ kind: 'perform', command: `go(t__${way},t__${to})` }));
+    const walk = async (way: string, to: string, due: number) => {
+      const command = `go(t__${way},t__${to})`, done = await asked(() => host.handle({ kind: 'perform', command }), due);
       return { ...done, screen: (done.value as Frame).screen };
     };
     // The hex, as the view has it of the screen that frame was told with.
@@ -133,19 +135,19 @@ describe('the hex the company is in', () => {
     const first = await asked(() => host.adopt(t.session)), { screen } = first.value as Frame;
     expect(screen.hex).toBeUndefined();
     expect(first.sent).toEqual([0, 0]);
-    expect(await asked(() => host.handle({ kind: 'hex', open: true }))).toEqual({ value: null, sent: [0, 1] });
+    expect(await asked(() => host.handle({ kind: 'hex', open: true }), 1)).toEqual({ value: null, sent: [0, 1] });
     expect(sent[0]).toEqual(as(screen));
     expect(sent[0]!.hex!.places.find(p => p.here)!.id).toBe('t__hythe');
-    const out = await walk('green_out', 't1');
+    const out = await walk('green_out', 't1', 2);
     expect(out.screen.hex).toBeUndefined();
     expect(out.sent).toEqual([1, 2]);
     expect(sent[1]).toEqual(as(out.screen));
     expect(sent[1]!.hex!.places.find(p => p.here)!.id).toBe('t__t1');
     // Put away, it is laid no more; opened again, it is sent as it now is.
     await asked(() => host.handle({ kind: 'hex', open: false }));
-    const back = await walk('green_out', 'green');
+    const back = await walk('green_out', 'green', 2);
     expect(back.sent).toEqual([2, 2]);
-    await asked(() => host.handle({ kind: 'hex', open: true }));
+    await asked(() => host.handle({ kind: 'hex', open: true }), 3);
     expect(sent.at(-1)).toEqual(as(back.screen));
     await host.letGo();
   });

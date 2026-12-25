@@ -1,4 +1,4 @@
-import { EntityIndex, ModuleWriter, type World } from 'kyr-lang';
+import { EntityIndex, ModuleWriter, type Predicate, type World } from 'kyr-lang';
 import type { Campaign } from '../../src/campaign/campaign';
 import type { ActConsequence } from '../../src/record/act-consequence';
 import type { ExchangeLine } from '../../src/presentation/narrator';
@@ -14,7 +14,9 @@ import type { ToldBreach } from './told-contract';
 // - one that the world has elsewhere, or nowhere: gone, and no line drawn accounts for it (unsaid). A line does that is
 //   made from an act or a rule that writes of it (ExchangeLine.source), that carries a consequence of it, or that names
 //   it; and so does the act itself, where it is what the company acted on;
-// - an aim held on the page before and on none after, with no consequence that says it is met and no line of its own.
+// - an aim held on the page before and on none after, with no consequence that says it is met and no line of its own,
+//   ended by something no line drawn is made from: what the act itself did to what the aim waits on, its own telling
+//   says (the grating lifted, a price heard and refused), as a rule's line says what its rule did (the bolt drawn).
 export class GoneContract {
   private last?: Screen;
   before(screen: Screen): void { this.last = screen; }
@@ -44,8 +46,24 @@ export class GoneContract {
     const held = new Set((now.aims ?? []).flatMap(a => [a.id, ...a.folds ?? []])), args = this.args(c);
     const met = new Set((c.history.at(-1)?.consequences ?? []).flatMap(o => o.kind === 'aim' ? [o.aim] : []));
     return (was.aims ?? []).filter(a => a.followed && !held.has(a.id) && !met.has(a.id) && !args.has(a.id))
+      .filter(a => !this.done(c, a.id, told))
       .filter(a => !told.some(l => this.names(l.text, a.text)))
       .map(a => `the aim followed, ${a.id} ("${a.text}"), is held no longer, unsaid`);
+  }
+  // Whether the act just taken, or a rule whose line is drawn, writes what the aim waits on.
+  private done(c: Campaign, aim: string, told: readonly ExchangeLine[]): boolean {
+    const act = /^\w+/.exec(c.history.at(-1)?.action ?? '')?.[0], entities = EntityIndex.of(c.module.entities).byId;
+    const rules = (c.module.rules ?? []).filter(r => told.some(l => l.source === `rule:${r.id}`));
+    const writes = [...rules.flatMap(r => r.effects),
+      ...c.module.actions.filter(a => a.id === act).flatMap(a => [...a.success, ...a.failure])];
+    const waits = (c.module.objectives ?? []).filter(o => o.id === aim).flatMap(o => this.calls(o.when));
+    // (A state written takes the place of the one before it, whichever that was.)
+    return waits.some(w => writes.some(({ call }) => call.name === w.name
+      && call.args.every((x, i) => !entities.has(x) || x === w.args[i] || (i > 0 && call.name === 'state'))));
+  }
+  private calls(p: Predicate): { name: string; args: string[] }[] {
+    return p.kind === 'and' || p.kind === 'or' ? [...this.calls(p.left), ...this.calls(p.right)]
+      : p.kind === 'not' ? this.calls(p.value) : p.kind === 'call' ? [p] : [];
   }
   // Whatever the act just taken was done to, or with.
   private args(c: Campaign): Set<string> {
