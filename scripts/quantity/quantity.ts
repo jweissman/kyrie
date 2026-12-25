@@ -8,7 +8,8 @@
 // dungeon, and what authored content no world reaches. Each composes the instruments that already read it
 // (doc/architecture/quantity.md).
 //   bun scripts/quantity/quantity.ts [--update | --rebase]
-//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts,starts,budget,differs]
+//     [--only walks,delve,expeditions,callings,leads,origins,countries,stranded,paintings,economy,texts,starts,
+//      budget,differs]
 //     [--seeds iscoed,a1,thorn] [--lives 100] [--starts 100]
 // --lives: how many of the named worlds the paintings group begins a life in (QuantityPainted.lives by default).
 // --starts: how many new lives the starts group begins and samples (QuantityStarts.starts by default).

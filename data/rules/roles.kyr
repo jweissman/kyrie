@@ -164,9 +164,9 @@ Module world_roles "What people are at heart" {
   Rule help_told when takenUp(?g, ?c) and firstWord(?g, ?w) and not toldMatter(?g, ?c) says "{?w}" {
     Assert toldMatter(?g, ?c).
   }
-  // Whoever will not deal with a company for what the one who leads it is (soured: data/generation/town/cold.kyrt,
-  // OR-11386) is brought round by coin, by an afternoon's work, or by what a calling notices in the house (show_wrong);
-  // a debt or a quarrel is not. Once brought round, they stay so.
+  // Whoever will not deal with a company for what the one who leads it is (soured: cold_sours in
+  // data/generation/town/settlement.kyrt, OR-11386) is brought round by coin, by an afternoon's work, or by what a
+  // calling notices in the house (show_wrong); a debt or a quarrel is not. Once brought round, they stay so.
   Relation soured(group, group). Relation sweetened(group, group). Relation turnedAway(group).
   Rule brought_round when sweetened(?g, ?c) and soured(?g, ?c) {
     Retract soured(?g, ?c). Retract refusesService(?g, ?c). Assert acquainted(?g, ?c).

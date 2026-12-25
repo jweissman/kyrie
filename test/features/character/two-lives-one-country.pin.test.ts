@@ -39,7 +39,9 @@ class Life {
   // Whoever is there is spoken to, and what they say of it; and left.
   talks(who: string): Promise<string> { return this.does(`talk_to(region__s1_${who})`); }
   async leaves(): Promise<void> { await this.g.perform(this.id('take_leave(')); }
-  holds(name: string, ...args: string[]): boolean { return this.s.campaign.world.test(ModuleWriter.call(name, ...args)); }
+  holds(name: string, ...args: string[]): boolean {
+    return this.s.campaign.world.test(ModuleWriter.call(name, ...args));
+  }
 }
 describe('Character › Two lives of one country', () => {
   let thief: Life, mage: Life;
@@ -93,7 +95,8 @@ describe('Character › Two lives of one country', () => {
       await life.does('try_art(');
       life.s.campaign.forced = undefined;
     }
-    expect(ways).toEqual([expect.stringMatching(/^Give the thieves' sign to .+ · /), expect.stringMatching(/^Write a word on the air before .+ · /)]);
+    expect(ways.map(w => w.split(' · ')[0]))
+      .toEqual(['Give the thieves\' sign to the robbers\' captain', 'Write a word on the air before the robbers\' captain']);
     expect([thief, mage].map(l => [l.holds('tolerates', band, 'party'), l.holds('at', band, room)])).toEqual([[true, true], [true, false]]);
   }, 120000);
 });

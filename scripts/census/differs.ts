@@ -168,8 +168,8 @@ export class Differs {
     }
     return shares;
   }
-  // What the world gate holds (scripts/quantity, `differs`): of two countries, how many things of each kind the page has
-  // for a life of another calling or birth that it has not for the common run, on the mean of those lives. Eight of
+  // What the world gate holds (scripts/quantity, `differs`): of two countries, how many things of each kind the page
+  // has for a life of another calling or birth that it has not for the common run, on the mean of those lives. Eight of
   // them, for the gate's time.
   static readonly countries = ['s0', 's4'];
   static readonly apart = ['mage', 'thief', 'cleric', 'monk', 'ranger', 'commoner', 'aristocrat', 'scribe'];
@@ -178,12 +178,14 @@ export class Differs {
     for (const seed of this.countries) { shares.push(...await this.country(seed, lives)); }
     return shares;
   }
+  private static mean(of: readonly Share[], kind: Kind): number {
+    return of.reduce((n, s) => n + s.only[kind].length, 0) / of.length;
+  }
   static answered(of: readonly Share[] | undefined): { value: number | null; note: string } {
     if (!of?.length) { return { value: null, note: 'not read' }; }
-    const mean = (kind: Kind) => of.reduce((n, s) => n + s.only[kind].length, 0) / of.length;
     const kinds: Kind[] = ['offers', 'told', 'greetings'];
-    return { value: Math.floor(kinds.reduce((n, k) => n + mean(k), 0)), note: `of ${of.length} lives: ${kinds
-      .map(k => `${k} ${mean(k).toFixed(1)}`).join(', ')}; past a band ${mean('past').toFixed(1)}` };
+    return { value: Math.floor(kinds.reduce((n, k) => n + this.mean(of, k), 0)), note: `of ${of.length} lives: ${kinds
+      .map(k => `${k} ${this.mean(of, k).toFixed(1)}`).join(', ')}; past a band ${this.mean(of, 'past').toFixed(1)}` };
   }
   // The share of a kind over so many readings, all their rooms taken together.
   static share(of: readonly Share[], kind: Kind | 'numbers'): number {

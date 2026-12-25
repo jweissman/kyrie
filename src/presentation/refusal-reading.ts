@@ -52,7 +52,7 @@ export class RefusalReading {
     const refused = PlayerView.offer(campaign, opened).flatMap(row => {
       const host = this.hosts(row.action.requires).find(h => refusing.has(h));
       const reason = host && RefusalReasons.known(world, reasons, host, actor);
-      return host ? [{ ...row, host, ...reason ? { reason } : {} }] : [];
+      return host ? [{ ...row, host, ...reason ? { reason: ObservationText.render(reason, world) } : {} }] : [];
     });
     return refused;
   }
@@ -60,7 +60,7 @@ export class RefusalReading {
   // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
   // "Mother Jago will not serve you."
   static why(campaign: CampaignView, r: Refused): string {
-    if (r.reason) { return ObservationText.render(r.reason, campaign.world); }
+    if (r.reason) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = (EntityIndex.of(campaign.module.entities).byId.get(r.host)?.name ?? r.host).split(', ')[0]!;
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;

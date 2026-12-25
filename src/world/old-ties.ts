@@ -1,4 +1,4 @@
-import text from '../../data/career/old-ties.kyrt' with { type: 'text' };
+import text from '../../data/career/first-aims.kyrt' with { type: 'text' };
 import table from '../../data/career/old-ties.json';
 import { Overlays } from '../overlays';
 import { KyrTemplates } from './kyr-template';
@@ -11,7 +11,7 @@ interface Want { want: string; act: string; skill: string; well: string }
 // Somebody in the town a life begins in who knew the one who lives it, by what they did before (OR-11387; the owner, 25
 // December: "having that difference make a difference in the world"): a background's own old acquaintance, which only a
 // company with no origin had been given (WorldAssembler.contacts), and what is wanted of them there. Its words are the
-// background's and data/career/old-ties.json's, its Kyr data/career/old-ties.kyrt's.
+// background's and data/career/old-ties.json's, its Kyr data/career/first-aims.kyrt's.
 export class OldTies {
   static readonly id = 'acquaintance';
   private static readonly template = KyrTemplates.parse(text);
@@ -35,7 +35,7 @@ export class OldTies {
   }
   static write(contact: string, want: Want): string {
     const said = JSON.stringify;
-    return KyrTemplates.written(this.template, 'body', { skill: want.skill, act: said(want.act), well: said(want.well),
+    return KyrTemplates.written(this.template, 'acquaintance', { skill: want.skill, act: said(want.act), well: said(want.well),
       ill: said(table.ill), met: said(`${this.toYou(contact)} '${want.want}'`) });
   }
   // A background's line of its two acquaintances, said to the one of them who has come: of {member}, always the "them"

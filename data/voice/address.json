@@ -809,7 +809,7 @@
     { "id": "address.inn.mage", "when": { "moment": "first", "calling": "mage", "house": "inn" }, "speech": true, "text": "{Actor} [see|sees] the ink on your fingers. ‘No spells in the taproom. I’ve just had the ceiling done.’" },
     { "id": "address.shop.mage", "when": { "moment": "first", "calling": "mage", "house": "shop" }, "speech": true, "text": "‘If it hums, it stays outside,’ [say|says] {actor}, with an eye on your pack." },
     { "id": "address.shrine.mage", "when": { "moment": "first", "calling": "mage", "house": "shrine" }, "speech": true, "text": "‘You ask the world, and I ask the god,’ [say|says] {actor}. ‘Some days we’re told the same.’" },
-    { "id": "address.first.mage", "when": { "moment": "first", "calling": "mage" }, "speech": true, "text": "‘You’ll be one who reads,’ [say|says] {actor}, as if you were very tall." },
+    { "id": "address.first.mage", "when": { "moment": "first", "calling": "mage" }, "speech": true, "text": "‘You’ll be one who reads,’ [say|says] {actor}, and [stand|stands] up straighter." },
     { "id": "address.again.mage", "when": { "moment": "again", "calling": "mage" }, "speech": true, "text": "‘Here’s the reader,’ [say|says] {actor}, to nobody." },
     { "id": "address.inn.thief", "when": { "moment": "first", "calling": "thief", "house": "inn" }, "text": "{Actor} [watch|watches] your hands, not your face, and [shut|shuts] the cash-box." },
     { "id": "address.shop.thief", "when": { "moment": "first", "calling": "thief", "house": "shop" }, "speech": true, "text": "{Actor} [come|comes] round to your side of the counter. ‘I’ll stand here while you look.’" },
