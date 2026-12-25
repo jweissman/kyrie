@@ -64,7 +64,7 @@ export class Items {
       if (!creature.state.hp || !item) { throw new Error('Item is not owned by a living wearer'); }
       const definition = store.catalog.get(item.definition);
       if (!definition.slot) { throw new Error('Item cannot be equipped'); }
-      if (!Creation.canEquip(store.catalog, creature.classId, item.definition)) {
+      if (!Creation.canEquip(store.catalog, creature, item.definition)) {
         throw new Error(`${creature.name} is not proficient with ${definition.name}`);
       }
       // As many to a slot as it holds (a ring to each hand: the item audit's G10), the first worn taken off for more.

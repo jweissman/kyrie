@@ -178,7 +178,7 @@ export class Creation {
     return ItemCatalog.canon.definitions.map(id => [id, ItemCatalog.canon.definition(id)!] as const)
       .filter(([id, i]) => i.weapon && !i.weapon.natural && i.slot === 'weapon'
       && (own.includes(id) || (/^weapon:/.test(i.source.orsino ?? '')
-        && RulesCreation.canEquip(ItemCatalog.canon, calling, id))))
+        && RulesCreation.canEquip(ItemCatalog.canon, { classId: calling }, id))))
       .map(([id, i]) => ({ id, name: i.name, damage: i.weapon!.damage, type: i.weapon!.type, kind: i.weapon!.kind ?? '',
         weight: i.weapon!.weight ?? '', missile: i.weapon!.missile === true, ...i.weapon!.intercept ? { intercept: true } : {},
         ...own.includes(id) ? { own: true } : {}, value: i.value ?? 0 }));
@@ -229,7 +229,7 @@ export class Creation {
     // a calling's wear.
     const worn = ItemCatalog.canon.definitions.map(id => [id, ItemCatalog.canon.definition(id)!] as const)
       .filter(([id, i]) => i.armor && i.slot === 'body' && !i.modifiers && !i.hooks
-      && RulesCreation.canEquip(ItemCatalog.canon, calling, id))
+      && RulesCreation.canEquip(ItemCatalog.canon, { classId: calling }, id))
       .map(([, i]) => i.name.toLowerCase());
     return worn.length ? worn.join(', ') : 'no armour';
   }

@@ -42,7 +42,7 @@ export class StateKinds {
   private static changed(catalog: ItemCatalog, wearer: Creature, item: NonNullable<Creature['state']['inventory']>[number],
     kind: string) {
     const { charges, equipped, ...rest } = item, was = catalog.get(item.definition), is = catalog.get(kind);
-    const worn = equipped && is.slot === was.slot && Creation.canEquip(catalog, wearer.classId, kind);
+    const worn = equipped && is.slot === was.slot && Creation.canEquip(catalog, wearer, kind);
     return { ...rest, definition: kind, ...worn ? { equipped } : {},
       ...is.charges && charges !== undefined ? { charges: Math.min(charges, is.charges) } : {} };
   }
