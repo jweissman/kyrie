@@ -141,10 +141,12 @@ export class GoldRounds {
   }
   // An aim across the hex followed with no map carried (OR-8852): the opening walked by the page's leads, then told of
   // the first work whose site lies across the hex from there (a harness's reach), its aim followed by the page's leads
-  // for up to sixty moves (forty, before there was a day's exploring by the town), until the map is had and a journey
-  // set out on (see test/gold-rounds-b). Or, till 'in', for
-  // up to a hundred and sixty, until the company stands within the work (its _floor, whatever its way in wants,
-  // OR-8980); within: the move it came there, or -1; far: whether what keeps it was said before (OR-10761).
+  // for up to eighty moves (forty, before there was a day's exploring by the town; sixty, before a company benighted
+  // with no coin was led to work for its keep and sleep, OR-11311: s1's commoner had set out at dusk into the night,
+  // and goes over the woods by day first now, setting out at the seventy-third), until the map is had and a journey
+  // set out on (see test/gold-rounds-b). Or, till 'in', for up to a hundred and sixty, until the company
+  // stands within the work (its _floor, whatever its way in wants, OR-8980); within: the move it came there, or -1;
+  // far: whether what keeps it was said before (OR-10761).
   static async mapless(life: Life, till: 'set' | 'in' = 'set'): Promise<{ work: string; mapped: number; set: boolean;
     within: number; far: boolean; breaches: string[]; log: string[] }> {
     const { host } = await this.begun(life), s = host.played!, c = s.campaign;
@@ -166,7 +168,7 @@ export class GoldRounds {
     await h.glanced.perform(`follow:${work}`);
     const breaches: string[] = [], frontiers: (string | undefined)[] = [], marks: number[] = [];
     let mapped = -1, set = false, within = -1;
-    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 60;
+    const inside = work.replace(/_sought$/, '_floor'), most = till === 'in' ? 160 : 80;
     for (let n = 0; n < most && c.running && !(till === 'in' ? within >= 0 : set); n++) {
       const g = h.glanced.glance, k = g.continuance;
       const broke = this.breach(c, g, h.glanced.screen);
