@@ -685,6 +685,11 @@ Feature: Aims and the gold thread
     In: gold on through a site's rooms been to
     Test: leads on toward no room beyond the company where the one other way on is at a risk, and says so
 
+  Scenario: The gold leads out of the room the aim names toward the rest of the site once, not back to it and out again
+    Spec: test/small/gold-site-rest.test.ts
+    In: gold on through a site's rooms been to
+    Test: leads out of the room the aim names toward the rest of the site once, not back to it and out again
+
   Scenario: The gold leads to what bars the way to the rest of the site, and to nothing else in its room
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
@@ -698,11 +703,11 @@ Feature: Aims and the gold thread
   @OR-11156 @P2 @requirement
   Scenario: Someone who would go along is asked before a site known to be more than one alone can take
     Wanted: One alone is led in past whoever stands at a site's door and would go along, and finds out inside that they need them. Asked always, before any site not yet walked, it cost more lives than it helped: s4's hero mage went in with one friend and fell at 57, where alone and with care they reach Wrayford; the mage's first hour fell at 25 to the bone hounds with Hob along. Wanted: the asking comes first where the site is known, from what has been heard or seen of it, to be more than one alone can take, and the page says from what
-    Status: open (28 Dec): tried as a rule and taken out (rounds-1228); acceptance: s4's and s0's lives all still enter an adventure, and the first-hour lives still stand
+    Status: open (24 Dec): tried as a rule and taken out (rounds-1228); acceptance: s4's and s0's lives all still enter an adventure, and the first-hour lives still stand
     When: M22-beta, Game
 
   @OR-11157 @P2 @requirement
   Scenario: Below, the only way out held by what is beyond the company, the gold does not go round
     Wanted: The aim is home, the one way out held by a band the company cannot take, and the page leads from room to room and back between things to look at (s4's hero mage, three in the company: the stope, the shaft head and the ore pass, 12 of 40 moves, each led toward the smith at Lakeland and back from the goblins at the drift). A stop that stands as long as its keeper does was tried: 40 moves back of 120 in place of 42, and Wrayford reached 13 acts later. Wanted: once what is here has been done, the page leads to what would change it, a rest, another way out, or the held way itself with its odds said
-    Status: open (28 Dec): acceptance: of 120 moves of that life, no room led to a third time with nothing new in it
+    Status: open (24 Dec): acceptance: of 120 moves of that life, no room led to a third time with nothing new in it
     When: M22-beta, Game
