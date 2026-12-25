@@ -12,10 +12,14 @@
     "ground": ["heath", "fell", "wood", "meadow"],
     "danger": 1
   },
+  "deeper": "A line of bronze in the floor runs on to {to}.",
   "levels": [
     {
       "id": "gatehouse",
       "names": ["the gatehouse", "the upper works"],
+      "purpose": "From here the Water-Wardens opened and shut every spring for miles.",
+      "landmark": { "at": "still_room", "seen": "They sat round a basin in the reading-room and read the future in it." },
+      "gate": "the bronze gate",
       "spine": ["mouth", "gate_hall", "still_room", "stair_head"],
       "branches": [
         { "at": "gate_hall", "roles": ["race_head", "?store"] },
@@ -26,6 +30,9 @@
     {
       "id": "galleries",
       "names": ["the cistern galleries", "the galleries of the springs"],
+      "purpose": "The valley's water was stored here, black and deep, between rows of pillars.",
+      "landmark": { "at": "pump", "seen": "The great wheel that pumped it is as tall as two houses." },
+      "gate": "the sealed gate",
       "round": { "from": "stair_foot", "to": "pipe_gallery", "kind": "culvert", "minutes": 30, "names": ["a dry conduit behind the walkway"] },
       "spine": ["stair_foot", "colonnade", "pipe_gallery", "deep_gate"],
       "branches": [
@@ -39,6 +46,9 @@
     {
       "id": "cistern",
       "names": ["the deep cistern", "the drowned cistern"],
+      "purpose": "The Wardens sealed their deepest cistern and let it drown.",
+      "landmark": { "at": "drowned_hall", "seen": "Its pillars stand furred in white lime, like a wood in frost." },
+      "gate": "the steps in the cistern wall",
       "flooded": true,
       "spine": ["landing", "drowned_hall", "archive"],
       "branches": [
@@ -49,6 +59,9 @@
     {
       "id": "still",
       "names": ["the still water", "under the cisterns"],
+      "purpose": "The Wardens kept one pool down here that they were afraid to drain.",
+      "landmark": { "at": "heart", "seen": "Your light lies on top of it and does not go in." },
+      "gate": "the fall at the causeway's end",
       "spine": ["shore", "heart"],
       "branches": [
         { "at": "heart", "roles": ["source"] },
@@ -73,12 +86,12 @@
     "vent": { "names": ["the overflow"], "scenes": ["A culvert where the water ran off when the cisterns were full. The low tunnel of fitted stone, floored with silt, goes up toward a grey light."] },
     "stair_head": { "names": ["the head of the stair"], "scenes": ["The hall narrows to a stair going down between two deep slots, where a gate runs. Beside the stair stands a bronze wheel as tall as a man."] },
     "stair_foot": { "names": ["the foot of the stair"], "scenes": ["The stair comes down onto a stone walkway along a cistern. Black water lies a hand below its edge, and rows of pillars stand up out of it into the dark. Silver glints on a hook on the first pillar."], "finds": [{ "cue": "Silver glints on a hook", "found": "On its hook hangs a long silver ladle for drawing still water to read, its bowl worn thin.", "valuable": "silver_ladle" }] },
-    "colonnade": { "names": ["the colonnade"], "scenes": ["A forest of pillars stands in the water, carved at the top like the heads of reeds. Walkways run between them a hand above the surface. Your light goes off across the water and does not reach the other side. On one walkway lies a bronze head off a staff."], "finds": [{ "cue": "a bronze head off a staff", "found": "On the walkway lies the bronze head of a Warden's staff, cast as a wave breaking.", "valuable": "staff_head" }] },
-    "pipe_gallery": { "names": ["the pipe gallery"], "scenes": ["Lead pipes run along both walls of this gallery in bundles as thick as a man. Each is stamped with the Wardens' mark and a number, and goes away into the hill. Where two bundles part, a white bead shows in a pool of drip."], "finds": [{ "cue": "a white bead", "found": "In the pool of drip under the pipes lies a cave pearl, round and white and cold.", "valuable": "cave_pearl" }] },
-    "wardens_hall": { "names": ["the wardens' hall"], "scenes": ["A dry hall over the cisterns, with a hearth and stone benches, where the Wardens on watch slept and ate. A chart of the springs is cut in the wall, every spring a circle, every gate a line across a channel. Under one bench a dish of silver catches your light."], "finds": [{ "cue": "a dish of silver", "found": "Under the bench lies a shallow basin of silver, the springs of the valley cut round its rim, each named.", "valuable": "silver_basin" }] },
+    "colonnade": { "names": ["the colonnade"], "scenes": ["A forest of pillars stands in the water, carved at the top like the heads of reeds. Walkways run between them a hand above the surface. On one walkway lies a bronze head off a staff."], "finds": [{ "cue": "a bronze head off a staff", "found": "On the walkway lies the bronze head of a Warden's staff, cast as a wave breaking.", "valuable": "staff_head" }] },
+    "pipe_gallery": { "names": ["the pipe gallery"], "scenes": ["Lead pipes run along both walls of this gallery in bundles as thick as a man. Where two bundles part, a white bead shows in a pool of drip."], "finds": [{ "cue": "a white bead", "found": "In the pool of drip under the pipes lies a cave pearl, round and white and cold.", "valuable": "cave_pearl" }] },
+    "wardens_hall": { "names": ["the wardens' hall"], "scenes": ["A dry hall over the cisterns, with a hearth and stone benches, where the Wardens on watch slept and ate. Under one bench a dish of silver catches your light."], "finds": [{ "cue": "a dish of silver", "found": "Under the bench lies a shallow basin of silver, the springs of the valley cut round its rim, each named.", "valuable": "silver_basin" }] },
     "pump": { "names": ["the great wheel"], "scenes": ["A wheel as tall as two houses stands in a pit, under a race that brings water onto its paddles. Bronze pump-rods run from its axle down into the deep cistern. A ball of clear crystal is caught in the paddles."], "finds": [{ "cue": "A ball of clear crystal", "found": "Wedged between two paddles is a sphere of clear crystal, light as a bubble: a Wardens' float.", "valuable": "crystal_float" }] },
     "cell": { "names": ["a warden's cell"], "scenes": ["A cell with a stone bed and a stone shelf. On the shelf is a little dish, worn smooth, for still water to be read in alone."] },
-    "deep_gate": { "names": ["the end of the gallery"], "scenes": ["The gallery ends at a gate of two limestone posts and a lintel cut with the Wardens' mark. Beyond its black opening is the hush of a great deal of still water. A bronze key as long as a forearm lies on the sill."], "finds": [{ "cue": "A bronze key as long as a forearm", "found": "On the sill lies a bronze sluice-key as long as your forearm, that wound one of the great gates.", "valuable": "sluice_key" }] },
+    "deep_gate": { "names": ["the end of the gallery"], "scenes": ["The gallery ends at a gate of two limestone posts and a lintel cut with the Wardens' mark. A bronze key as long as a forearm lies on the sill."], "finds": [{ "cue": "A bronze key as long as a forearm", "found": "On the sill lies a bronze sluice-key as long as your forearm, that wound one of the great gates.", "valuable": "sluice_key" }] },
     "landing": { "names": ["the landing"], "scenes": ["A stone landing at the head of steps going down into the deep cistern. A pillar beside it is marked every hand's breadth, where the Wardens read the level."] },
     "drowned_hall": { "names": ["the drowned hall"], "scenes": ["In this hall of the deep cistern the water stood longest. Its pillars are furred with lime, the floor is a white crust, and the walkways have fallen in places."] },
     "vault": { "names": ["the wardens' vault"], "scenes": ["A vault off the drowned hall, its bronze door sealed with wax against the water. Inside are shelves, and what the Wardens kept dry."] },
@@ -86,7 +99,7 @@
     "shore": { "names": ["the shore"], "scenes": ["At the bottom of the steps a strip of white stone runs along water that does not move at all. Not a ripple shows, though water runs everywhere above."] },
     "causeway": { "names": ["the causeway"], "scenes": ["A causeway of fitted stone runs out across the still water toward the heart of the works. The water on either side is black, and nothing in it moves."] },
     "heart": { "names": ["the still water"], "scenes": ["A pool as wide as a hall lies under the hill, perfectly still, and your light does not go into it but lies on top of it. In the middle of the pool, on a pillar a hand under the surface, there is something that glints."] },
-    "source": { "names": ["the source"], "scenes": ["Behind the pool the rock opens on a crack. Water wells up through it from far below, without a sound or a ripple. The air in the crack is warm."] }
+    "source": { "names": ["the source"], "scenes": ["Behind the pool the rock opens on a crack. Water wells up through it from far below, without a sound or a ripple."] }
   },
   "dwellerHabitats": ["cave", "lake", "river", "fen"],
   "incomers": [{ "ancestry": "gnoll", "calling": "commoner", "count": 2, "label": "the gnolls", "role": "a pack of gnolls come in from outside to den in the dry galleries", "temperament": "territorial", "variations": ["heavy_handed"] }],
@@ -183,14 +196,14 @@
   "hook": {
     "topic": "the old cisterns",
     "trade": { "topic": "what is down in the cisterns", "says": "turns a bronze key over in the light. 'Bring me what the Wardens left and I will pay what it is worth.'", "shown": "What you brought up out of {name} hangs behind {merchant}'s counter on a hook, still wet-looking, where buyers can see it." },
-    "below": "'Into the Wardens' galleries?' says {keeper}. The jug stops halfway to the cup. 'Nobody's been dry down there in a hundred years. Sit by the fire, on the house, and dry out.'", "home": "'The Wardens' glass.' {keeper} holds it up to the window, and the whole room is in it, small and very clear. 'They say the Wardens saw the floods coming in that. Your beds are on the house tonight, and your supper, and I want to hear all of it.'"
+    "below": "'Into the Wardens' galleries?' says {keeper}. The jug stops halfway to the cup. 'Nobody's been dry down there in a hundred years. Sit by the fire, on the house, and dry out.'", "home": "'The Wardens' glass.' {keeper} holds it up to the window, and the whole room is in it, small and very clear. 'Your beds are on the house tonight, and your supper, and I want to hear all of it.'"
   },
   "camp": {
     "later": "The same party camped here too, further down: the ring of stones again, on the one dry ledge, and less left beside it than above, a blanket and an empty water-skin, as if they were travelling lighter by now.",
     "scene": "A party camped here not long ago, on the one dry step: a ring of stones round dead ashes, a bedroll stiff with damp. A pack lies with its straps cut, and nobody came back for it.",
     "journal": [
       "A notebook, swollen with damp. 'The gate across the stair is down and its wheel is green with verdigris. A bar would start it, Ebbe says. There is a pipe in the gate-hall you could go down feet first, if you did not mind not coming back up it.'",
-      "A notebook, the last pages written small. 'The gate of the deep cistern is sealed and there are words round it. Below it the cistern is full to the steps. The master sluice up top turns the springs, and the great wheel's rods go down into the cistern: Edda thinks one would empty the other, given time.'",
+      "A notebook, the last pages written small. 'The gate of the deep cistern is sealed and there are words round it. The master sluice up top turns the springs, and the great wheel's rods go down into the cistern: Edda thinks one would empty the other.'",
       "A notebook, the last page hardly legible. 'There is an archive past the drowned hall, and steps down the wall to a shore. Brann went down the steps. The water did not move when he went in.'",
       "A notebook with one line in it, written by someone lying down: 'it is reading me'."
     ]

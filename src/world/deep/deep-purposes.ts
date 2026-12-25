@@ -28,6 +28,9 @@ export interface DeepHearing { thing: string; heard: string; carried: string }
 // through it; a flooded level stands under water until something drains it.
 export interface DeepLevelSpec {
   id: string; names: string[]; spine: string[]; flooded?: boolean;
+  // What the level was for; the one thing to be seen on it, in a room (at, its role) it always has; and what bars the
+  // way down from it (OR-11171).
+  purpose: string; landmark: { at: string; seen: string }; gate: string;
   // Drawn as a shape (DeepShapes): its spine the arrival, the first and second beats and the worst, and these the rooms
   // off the short way (aside, and one of side's), with what its long ways and the rest are called.
   shaped?: { aside: string; side: string[]; long: string[]; walks: string[] };
@@ -118,6 +121,8 @@ export interface DeepPurpose {
   hook: { topic: string; trade?: { topic: string; says: string; brought?: { ask: string; says: string };
     shown?: string }; home?: string; below?: string };
   levels: DeepLevelSpec[]; connectors: DeepConnector[]; roles: Record<string, DeepRole>;
+  // The makers' sign for the way down, cut or laid where the ways of a level part; {to}, where it points (DeepTold).
+  deeper: string;
   // The way down from a room of its bottom level into the old dark below it, where the site is the reference game's
   // (DeepBelow).
   below?: { from: string; kind: string; minutes: number; names: string[] };
