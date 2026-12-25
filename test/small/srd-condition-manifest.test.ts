@@ -11,8 +11,9 @@ describe('Conflict › Fights that cost', () => {
     expect(entries.every(entry => entry.difference.length > 0)).toBe(true);
     // Sixty-four since Divine Power has a condition of its own (OR-10411); eighty-two with the SRD's breadth of spells;
     // eighty-eight with the guard that turns a heavy blow, and what it leaves its striker (OR-3304); ninety-one
-    // with what Obscuring Mist, Silent Image and Enlarge Person lay (OR-11120).
-    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(91);
+    // with what Obscuring Mist, Silent Image and Enlarge Person lay (OR-11120); ninety-three with the SRD's ward
+    // against fire and its skin of stone (OR-11181).
+    expect(locals.filter(entry => entry.catalog === 'hand')).toHaveLength(93);
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'dazed'))
       .toMatchObject({ srd: [{ id: 'dazed', grade: 'faithful' }] });
     expect(locals.find(entry => entry.catalog === 'hand' && entry.id === 'srd_shaken'))
