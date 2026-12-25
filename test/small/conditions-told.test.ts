@@ -27,6 +27,10 @@ describe('a condition told', () => {
       .filter(when => !CombatPresenter.told(id, when)).map(when => `${id} ${when}`));
     expect(unsaid).toEqual([]);
   });
+  // Days in the coming on, it was first named on the character's own page (impatient-presser-v3-6, P127: OR-11592).
+  it('names a sickness where it is caught, not when it is felt', () => {
+    expect(CombatPresenter.told('filth_fever', 'begins')).toMatch(/filth fever is coming on/);
+  });
   it('is the voice table\'s where the condition says nothing of its own', () => {
     expect(CombatPresenter.told('inspired', 'begins')).toBe('{target}\'s blood is up.');
     expect(CombatPresenter.told('migraine', 'ends')).toBe('{target}\'s head clears.');

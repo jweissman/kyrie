@@ -12,7 +12,7 @@
   // temper_yields; OR-8103): what they say, putting down their arms, their things and their purse (sheds), which lie in
   // the room, no coin handed over in words (DR-045). Asked to go, they go back beyond the workings.
   Initially Assert bargains({id}).
-  Entity {id}_plea: fact "'No fight,' says the biggest of {label}. 'You pass.'".
+  Entity {id}_plea: fact "The biggest of {label} eyes what you carry and lays down a spear. 'No fight. You pass.'".
   Initially Assert plea({id}, {id}_plea).
   Topic {id}_tells with {id} "Ask {label} to go" when tolerates({id}, actor) once {
     Says "'We go.'".
@@ -30,5 +30,5 @@
   Rule {rule} when {!when} and at({id}, {beyond}) and untilLight(clock) == 1 and not (at(party, ?p) and deepLevelOf(?p, {level})) { Retract at({id}, {beyond}). Assert at({id}, {!to}). Assert deepHeld({id}, {!to}). Set deepMoved({id}) to day(clock). }
 --- succession
   Observe {seen}_routed at {room} when routed({gone}) and not dead({gone}) and at({id}, {room}) "{routed}".
-  Observe {id}_settled_{room} at {room} when dugIn({id}) and at({id}, {room}) and able({id}) "{settled}".
+  Observe {id}_settled_{room} at {room} when dugIn({id}) and at({id}, {room}) and able({id}) and not yielded({id}, party) "{settled}".
   Observe {seen} at {room} when dead({gone}) and at({id}, {room}) "{picked}".

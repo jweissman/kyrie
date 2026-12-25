@@ -6,7 +6,7 @@ Module wrayford "The Third Night" {
   Relation heardSong(group).
   // ── Voices, by calling ──────────────────────────────────────────────────────────────────────────────────────────
   Rule voice_sky at drove_road when capable(party, woodcraft) and at(party, drove_road) and not heardSky(party)
-    says "The one of you who reads the country stands in the stirrups of nothing, one hand up, as the drovers do to find the wind. 'Swallows down on the river at eight in the morning, and the fell-tops sharp as a knife,' they say. 'It is fair now. It will not be fair on the third day. Whatever is going to be done at Wrayford had better be done before the sky changes its mind.'" {
+    says "The one of you who reads the country stands in the stirrups of nothing, one hand up, as the drovers do to find the wind. 'Swallows down on the river, and the fell-tops sharp as a knife,' they say. 'It is fair now. It will not be fair on the third day. Whatever is going to be done at Wrayford had better be done before the sky changes its mind.'" {
     Assert heardSky(party).
   }
   Rule voice_office at wades_acre when capable(party, rites) and at(party, wades_acre) and not heardOffice(party)

@@ -1208,7 +1208,7 @@
       "lifetime": "persistent",
       "modifiers": {},
       "saveKind": "disease",
-      "begins": "The bite on {target} is hot and angry at the edges.",
+      "begins": "The bite on {target} is hot and angry at the edges: filth fever is coming on.",
       "ends": "The fever comes on {target}.",
       "hooks": {
         "onExpire": [{ "kind": "apply", "status": "fevered", "duration": 144, "clock": "world-time", "amount": { "kind": "deem", "expression": "1d3" }, "target": "self" }]

@@ -40,9 +40,9 @@ const made = async (act: string) => {
   throw new Error(`${act} never came off`);
 };
 // Newcomers who would rather bargain, as the deep's are written (data/generation/deep/time.kyrt), come to yield.
-const yielding = async () => {
+const yielding = async (also = '') => {
   const t = await start('l0', KyrTemplates.group(DeepTime.template, 'bargain',
-    { id: 'gang', label: 'the gang', beyond: 'beyond' }, 'deep leaves').join('\n'));
+    { id: 'gang', label: 'the gang', beyond: 'beyond' }, 'deep leaves').join('\n') + also);
   await t.perform('wait_hour');
   expect(t.world.test({ kind: 'call', name: 'yielded', args: ['t__gang', 'party'] })).toBe(true);
   return t;
@@ -87,6 +87,17 @@ describe('what a band of the deep leaves where it was', () => {
     expect(at(t, 'beyond')).toEqual([]);
     expect(at(t, 'den')).toContain(purse);
     expect(arms(t).length).toBeGreaterThan(0);
+  }, 60000);
+  // P137 to P141: let by, and told on the next page that "they do not wait to warn" (OR-11591).
+  it('and it says why it lets the company by, and is not told after as one that falls on whoever comes', async () => {
+    const said = { seen: 'gang_seen', room: 'den', gone: 'gang', id: 'gang', routed: '-', picked: '-',
+      settled: 'They do not wait to warn.' };
+    const t = await yielding(`\n${KyrTemplates.group(DeepTime.template, 'succession', said, 'deep leaves').join('\n')}
+  Initially Assert dugIn(gang).`);
+    expect(JSON.stringify(t.leaf)).toContain('eyes what you carry and lays down a spear');
+    await t.perform('go(t__arch,t__hall)');
+    await t.perform('go(t__arch,t__den)');
+    expect(JSON.stringify(t.leaf)).not.toContain('They do not wait to warn');
   }, 60000);
   it('stays where it is as a band that has yielded goes when asked, handing over no coin', async () => {
     const t = await yielding(), left = at(t, 'den'), gold = () => t.world.number(ModuleWriter.call('quantity', 'party', 'gold'));

@@ -18,7 +18,7 @@ describe('The Third Night: the company speaks', () => {
   it('a ranger reads the sky from the drove road on the first morning, and the swallows are there for anyone', async () => {
     const g = await Wrayford.start();
     await g.play('Wait a while');
-    expect(g.page).toMatch(/Swallows down on the river at eight in the morning/);
+    expect(g.page).toMatch(/Swallows down on the river, and the fell-tops/);
     expect(g.page).toMatch(/skimming it so low their wings wet/);
     expect(g.holds('heardSky', 'party')).toBe(true);
   }, 120000);
