@@ -534,6 +534,9 @@ mission-22/beta/cold (doc/architecture/mission-22/beta/cold/README.md (archived:
   ```
 
   The page is drawn painted unless `--render spectrum` is given, though the Spectrum is the page's own default.
+  `--at https://jweissman.github.io/kyrie/` plays the deployed site in place of a build: from its front page, in its own
+  default dress, its revision read from its `version.json` into `about.txt`. Ended by `quit`, a session leaves
+  `transcript.json`, the life's seed and commands.
 
   [blind-page.ts](../../scripts/cold-play/blind-page.ts) builds the page and serves it over http as Pages does. It
   waits on `in.txt`. The agent gets the folder alone and plays only through `play.sh look | press <words> | hold
