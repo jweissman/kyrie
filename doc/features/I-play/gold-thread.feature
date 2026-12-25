@@ -540,10 +540,6 @@ Feature: Aims and the gold thread
     Spec: test/features/world/gold-to-help.pin.test.ts
     Test: marks Look by what it opens, not by the gold row the four already draw
 
-  Scenario: says the way the aim goes on by, and nothing where none of the ways from here is it
-    Spec: test/features/world/gold-to-help.pin.test.ts
-    Test: says the way the aim goes on by, and nothing where none of the ways from here is it
-
   @OR-11150 @P1 @defect
   Scenario: With nothing to see by, the gold goes out toward a light, and no row leads back into the dark
     Spec: test/small/dark-ahead.test.ts

@@ -9,7 +9,6 @@ import { Component, type ReactNode } from 'react';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Catalog, CompanyView, Entry, Frame, Member, Message, Setting } from '../../src/creation/protocol';
 import { EngineClient } from './engine-client';
-import { SecondLook } from './stage/second-look';
 import { ZxAttention } from './spectrum/zx-attention';
 import { JourneyCourse } from './journey-course';
 import { MenuModel, type Menu, type Travel, type View } from '../../src/frame/menu-model';
@@ -193,8 +192,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
   override componentDidMount() {
     window.addEventListener('keydown', this.keys.press);
     this.engine.watchdog.onStall = stalled => { this.setState({ stalled }); };
-    // The row the hand considers told to the session's attention, and drawn from it (OR-8430).
-    SecondLook.considered.tell = ZxAttention.tell = this.engine.request.bind(this.engine);
+    // The row the Spectrum lights told to the session's attention, and drawn from it (OR-8430).
+    ZxAttention.tell = this.engine.request.bind(this.engine);
     // A press taken once, on the screen it was made on (IG-17, IG-18).
     // The screen a press is taken on: the frame, or the phase before one; a page of the opening is a screen of its own
     // (they share one frame).

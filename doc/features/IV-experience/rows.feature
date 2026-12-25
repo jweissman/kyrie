@@ -460,6 +460,18 @@ Feature: Rows, lenses and the frame
       seller as the threshold's needs say one), the page drawing it, Told.unlit gone
     When: M22-beta, Game
 
+  @OR-11253 @P1 @requirement
+  Scenario: The compass and the map stand in the aside, and only a lens of the rail changes the four
+    Wanted: "The compass and the world map should go to the aside ... they should not be construed or considered or
+      constructed as lenses ... Unless they're literally lenses in the Rail they shouldn't alter the top four" | the
+      owner, 24 December (asks/2026-12-24-resting-scene.md; DR-409)
+    Status: open (24 Dec)
+    How: the rail's marks lenses alone; the ways not among the four a lens folded in the diamond, so that every open way
+      is reached with no more presses than by the compass; the aside's page (PartyAside) holding where the company is,
+      the hex's own map (HexView, OR-10939) and, where it is had, the world map; opening one changes no row of the
+      place's question; the same in the Spectrum and the terminal
+    When: M22-beta, Game
+
   @OR-1884 @P2 @requirement
   Scenario: The compass as an instrument of its own
     Wanted: The compass as an instrument of its own: today it is the places lens's mark (its rows the ways out and
@@ -497,10 +509,10 @@ Feature: Rows, lenses and the frame
     In: Interface › The Spectrum's lessons on the painted page
     Test: lays the place at rest on its whole painting, its words on solid ground
 
-  Scenario: says a considered row's second look in one reserved line of fixed height, never under the row
+  Scenario: says a row's second look, once asked for, in one reserved line of fixed height, never under the row
     Spec: test/features/interface/mono-lessons.pin.test.ts
     In: Interface › The Spectrum's lessons on the painted page
-    Test: says a considered row's second look in one reserved line of fixed height, never under the row
+    Test: says a row's second look, once asked for, in one reserved line of fixed height, never under the row
 
   Scenario: draws every element by the game's own component, by import
     Spec: test/small/lookbook.test.ts
@@ -732,22 +744,23 @@ Feature: Rows, lenses and the frame
     When: M22-beta, Instruments
 
   @OR-8430 @P2 @requirement
-  Scenario: The page's considered row is the attention the session holds
+  Scenario: The row a client lights is the attention the session holds
     Spec: test/set-out-origin.test.ts
     In: a life set out from Play
-    Test: holds the page's considered row in the session, as the hand tells it
+    Test: holds the row a client lights in the session, as the client tells it
     Sources: OR-7613's second client (the coordinator's round 25, 10 December)
     Status: closed (10 Dec, considering-1210): the page tells the engine each row the hand or the keys come to and the
       rows offered (a request of its own, attention: answered at once, nothing of the world or of what is reckoned ahead
       touched; SessionAttention.hosted), and draws the second look's line from what the session answers
       (Considering: only each row's words kept, by the screen they are said on); a row taken (perform) lets it go. No
-      frame carries it, so no kept trace reads it. The Spectrum's lit row is the rest of OR-7613
+      frame carries it, so no kept trace reads it. The Spectrum's lit row is the rest of OR-7613. Since 24 December the
+      painted page tells none: it says nothing of the row a mouse rests on (DR-409)
     When: M22-beta, Instruments
 
   @OR-8431 @P2 @requirement
   Scenario: The Spectrum's lit row is the attention the session holds, a key drawn within its frame
     Spec: test/small/three-attentions.test.ts
-    In: the three clients' attention
+    In: the clients' attention
     Test: is one state the session holds, the same events from each for the same walk
     Sources: OR-7613's third client (the coordinator's round 26, 10 December)
     Status: closed (10 Dec, lit-1210): the Spectrum lights a row at once, by its keys or the hand, and tells the session
@@ -761,7 +774,7 @@ Feature: Rows, lenses and the frame
   @OR-7613 @P2 @requirement
   Scenario: The engine holds the attention every client draws
     Spec: test/small/three-attentions.test.ts
-    In: the three clients' attention
+    In: the clients' attention
     Test: is one state the session holds, the same events from each for the same walk
     Sources: split from OR-7201 (gate 0 of the language track, 5 December)
     Status: closed (10 Dec, lit-1210): the session holds the attention (SessionAttention: the one machine, Attention,
@@ -1059,7 +1072,7 @@ Feature: Rows, lenses and the frame
     Test: is drawn by the page with its title and why on a second look
     Status: closed (13 Dec): a row's second look said by the page's own look line (SecondLook, data-look-line) and, for a
       reader that reads aloud, as the label's aria-description; never a title on a row (the browser's hover text); the
-      look line reads it from aria-description; look-held-browser green
+      label's aria-description; since 24 December the page draws a look only where a finger opened it (DR-409)
     When: M22-beta, Game
 
   @OR-8379 @P2 @defect

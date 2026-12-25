@@ -1,10 +1,8 @@
-import { useEffect, useSyncExternalStore, type FocusEvent, type MouseEvent, type PointerEvent, type ReactNode }
-  from 'react';
+import { useEffect, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from '../reader-app';
 import { RowDepth, type Depth } from '../../../src/frame/row-depth';
 import { Typography } from '../../../src/presentation/typography';
 import { SecondLooks } from '../second-looks';
-import { Considering } from '../considering';
 import { KeyLabels } from '../key-labels';
 import { Guidance } from '../guidance';
 
@@ -18,13 +16,13 @@ import { Guidance } from '../guidance';
 // does nothing else; a second tap, or a tap anywhere else, closes it. A row the engine holds ('press') is read at a press
 // as creation's are (Press, OR-1975). The diamond's why (Rail.why) is opened the same way by a tap on the diamond.
 // Where it is shown (the Spectrum's lesson for the painted page, OR-2557): in one line of fixed height under the rows,
-// two lines and no more, reserved whether or not anything is considered, so that nothing moves when a row is: the look
-// a finger opened, else the look of the row a mouse or the keys consider now. Never under the row, which had moved the
-// rows under it.
+// two lines and no more, reserved whether or not anything is open, so that nothing moves when a look is. Only what a
+// finger opened is drawn there, on the rows' own glass: what the row under a mouse is for had stood there unasked, bare
+// on the painting, and on the aim's row said the aim again (the owner, 24 December, OR-11251). A reader of the page has
+// it in the row's own description. Never under the row, which had moved the rows under it.
 export interface Looked { look?: string; more?: ReactNode }
 export class SecondLook {
   static readonly looks = new SecondLooks();
-  static readonly considered = new Considering();
   static readonly rail = 'rail';
   // The row whose look stands open on the frame drawn.
   static use(app: ReaderApp): string | undefined {
@@ -51,49 +49,13 @@ export class SecondLook {
   static railWhy(app: ReaderApp): string[] {
     return RowDepth.look({ why: app.state.frame?.leaf.glance?.rail?.why ?? [] }, undefined, Guidance.shown(app));
   }
-  // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's, or the diamond's), else what
-  // the row a mouse or the keys consider says; empty, it keeps its height all the same.
+  // The reserved line under a menu's rows (OR-2557): the look a finger opened (a row's, or the diamond's); empty, it
+  // keeps its height all the same.
   static Line({ app }: { app: ReaderApp }) {
     const on = app.state.frame;
     const open = useSyncExternalStore(SecondLook.looks.subscribe, () => SecondLook.looks.said(on), () => undefined);
-    const considered = useSyncExternalStore(SecondLook.considered.subscribe, () => SecondLook.considered.now(on),
-      () => undefined);
-    const lines = open ?? (considered ? considered.split('\n') : []);
-    return <li className="look-line" data-look-line="" aria-live="polite">
-      {open ? <SecondLook.Said lines={lines} /> : lines.length > 0 && <p className="look-considered">
-        {Typography.curl(SecondLook.sentence(lines))}</p>}</li>;
+    return <li className="look-line" data-look-line="" aria-live="polite">{open && <SecondLook.Said lines={open} />}</li>;
   }
-  // The rows' own events that say which row is considered (spread on the list that holds them): the pointer over a
-  // row, or the keys' focus on it. While a press is answered the stage takes no pointer (row.css), so nothing else is
-  // attended until the next screen. The pointer gone from the list leaves the line as it
-  // was (Considering: attention is kept until it goes elsewhere, OR-7182), and a hand that has not moved since the
-  // screen changed considers nothing it rests on (PressGuard: the browser tells of the row that came under it).
-  // On the screen drawn, which a new one clears.
-  static considering(app: ReaderApp) {
-    const on = app.state.frame;
-    return {
-      onPointerOver: (e: PointerEvent<HTMLElement>) => {
-        if (document.documentElement.dataset.still === undefined) { SecondLook.consider(e.target, e.currentTarget, on); }
-      },
-      onFocus: (e: FocusEvent<HTMLElement>) => { SecondLook.consider(e.target, e.currentTarget, on); },
-      onPointerLeave: () => { SecondLook.considered.set(undefined, on); } };
-  }
-  // A row's look as its words' title holds it (ChoiceRow.Parts); a pointer between rows leaves the line as it was.
-  private static consider(target: EventTarget, list: HTMLElement, on: unknown) {
-    const row = SecondLook.row(target, list);
-    if (!row) { return; }
-    SecondLook.considered.set(row.querySelector('.row-label')?.getAttribute('aria-description') ?? '', on, SecondLook.id(row),
-      SecondLook.offered(list));
-  }
-  private static row(target: EventTarget, list: HTMLElement): Element | undefined {
-    const row = (target as Element).closest?.('.choice-row');
-    return row && list.contains(row) ? row : undefined;
-  }
-  // A row's identity, the engine's act where it has one, else its words.
-  private static id(row: Element): string {
-    return row.getAttribute('data-act') ?? row.querySelector('.row-label')?.textContent ?? '';
-  }
-  private static offered(list: HTMLElement): string[] { return [...list.querySelectorAll('.choice-row')].map(SecondLook.id); }
   // The lines said as one passage, each a sentence.
   static sentence(lines: readonly string[]): string {
     return lines.map(l => (/[.!?…:]$/.test(l) ? l : `${l}.`)).join(' ');

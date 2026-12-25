@@ -153,9 +153,8 @@ export interface LensAct { choice: string; label: string; command?: string; subj
 // kept: what the resting scene led with that will not wait or carries the aim on, and that this lens does not draw (the
 // badger's Attack under Look, the windlass's fresh try under Talk): kept above it, as the four drew it, so that opening
 // a lens never puts it a lens away (OR-240). Its rows take places of the four; it is no part of the lens's mark.
-// said: what the lens says it shows as it opens (the places lens, the compass's: its bearing, OR-10307).
 export interface Lensed { promoted: Promoted[]; rest: LensAct[]; leaves?: Record<string, LensAct[]>;
-  subjects?: Record<string, { name: string; seen?: string[] }>; aspects: Aspect[]; kept?: Promoted[]; said?: string }
+  subjects?: Record<string, { name: string; seen?: string[] }>; aspects: Aspect[]; kept?: Promoted[] }
 // A route the compass gives (see Compass): where it comes to, the ways in order, the time, the command that walks it
 // (travel:<place>, leg by leg; or the one way's own), and what bars it, if anything.
 // secured: a way out that sets out from a place below the company made sure, by rooms it has been in (Descents.up):

@@ -76,7 +76,6 @@ export class GlanceStage {
         <div className="do-col" data-region="do">
           <div className="do-list">
             {!apart && <GlanceStage.Aim app={app} said={g.aim} />}
-            {g.need && <p className="need" data-id="need">{g.need.map(n => <span key={n}>{Typography.curl(n)}</span>)}</p>}
             {/* Mission 21's attention composition: the lens chosen on the rail (its icons, never words: the owner, 13
                 November) promotes its kind of act into the one menu, in place of the place's own few (see Attention). */}
             {apart && Look.is('attend') && Attention.lens(app) !== 'here' ? <Attention.Menu app={app} draw={draw} />
@@ -143,7 +142,19 @@ export class GlanceStage {
     return <div className="told-col" data-region="told" ref={col} {...PageFrame.slot('narrative')}>
       {working && <Told.Working pending={{ ...s.pending!, stage: s.stage }} />}
       {shown.map((p, i) => <GlanceStage.Part key={i} app={app} part={p} glance={g} ready={ready} />)}
+      {!working && !brief && <GlanceStage.Need need={g.need} told={shown} />}
     </div>;
+  }
+  // What the company wants for, or what bars its way on ("The stair behind the pivot-door: a door of stone stands
+  // closed"), the last thing told, in the telling's own hand. It had stood over the rows in small capitals on the bare
+  // painting (the owner, 24 December, OR-11255). Said once: never the light where the dark's own line says there is
+  // none, nor a bar in the words the place has just told it in.
+  static Need({ need = [], told = [] }: { need?: readonly string[]; told?: readonly ToldPart[] }) {
+    const dark = told.some(p => p.kind === 'dark');
+    const lines = told.flatMap((p): readonly (string | { text: string })[] => 'lines' in p ? p.lines : []);
+    const heard = lines.map(l => typeof l === 'string' ? l : l.text).join(' ');
+    const said = need.filter(n => !(dark && n === 'No light') && !heard.includes(n.slice(n.indexOf(': ') + 2)));
+    return said.length ? <p className="need" data-id="need">{Typography.curl(SecondLook.sentence(said))}</p> : null;
   }
   // One part of what is told at rest, drawn as it is.
   static Part({ app, part: p, glance: g, ready }: { app: ReaderApp; part: ToldPart; glance: Glance; ready?: string }) {
@@ -235,8 +246,7 @@ export class GlanceStage {
   static Paged({ app, draw, rows, controls }: { app: ReaderApp; draw: Draw; rows: Choice[]; controls: Choice[] }) {
     const open = SecondLook.use(app), place = app.state.frame?.question?.place, groups = place?.groups ?? [];
     // An opener's focus asked in place of the four (OR-1301): what it reads out whole, above its rows.
-    return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now"
-      {...SecondLook.considering(app)}>
+    return <ol {...PageFrame.slot('menu')} className="led asked-page" aria-label="What you could do now">
       {place?.says && <li className="focus-said" data-question="says"><Told.Said text={place.says} /></li>}
       {rows.map((r, i) => [...groups.filter(g => g.at === i).map(g =>
         <li key={`heading:${g.label}`} className="asked-heading" data-question="heading" aria-hidden="true">{g.label}</li>),
@@ -278,8 +288,6 @@ export class GlanceStage {
     const seen = [...new Set(promoted.flatMap(p => p.subject && lensed.subjects?.[p.subject]?.seen ? [p.subject] : []))]
       .map(id => ({ id, lines: lensed.subjects![id]!.seen!.filter(l => !said.has(l)) })).filter(x => x.lines.length);
     return <div {...PageFrame.slot('menu')} className={`lens lens-${lens}`} data-lens={lens}>
-      {/* What the lens says it shows as it opens (the compass's bearing: Lensed.said, OR-10307). */}
-      {lensed.said && <p className="seen lens-said">{Typography.curl(lensed.said)}</p>}
       {seen.map(x => <div key={x.id} className="lens-seen" data-subject={x.id}>
         {x.lines.map((p, i) => <p key={i} className="seen">{Typography.curl(p)}</p>)}</div>)}
       <GlanceStage.Acts app={app} draw={draw} acts={[...kept, ...promoted]} line={false} />
@@ -565,7 +573,7 @@ export class GlanceStage {
     const open = SecondLook.use(app);
     if (!shown.length && !after.length) { return null; }
     return (
-      <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now" {...SecondLook.considering(app)}>
+      <ol {...PageFrame.slot('menu')} className="led" aria-label="What you could do now">
         {shown.map(({ a, c }, i) => {
         // What it is to the company, drawn by the page's one table of tones (see Emphasis), and said in words; the aim's
         // gold and words only on the one choice that carries it on, where the page shows the way (see Guidance).

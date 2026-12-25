@@ -82,10 +82,7 @@ export class TalkStage {
         header={<TalkStage.Speaker app={app} name={name!} role={role.join(' · ')}>
           <Stage.When frame={frame} extra={frame.screen.place.name} /></TalkStage.Speaker>}
         narrative={<TalkStage.Lines lines={q.lines} pending={s.pending?.said} ready={Moments.ready(frame.screen)} app={app} />}
-        menu={<div className="answer" {...SecondLook.considering(app)}>
-            {/* Over the replies, not under the name: the page is brought to what was said last, the head off its top on a
-                phone, and most coin changes hands in talk (OR-9681). */}
-            <Stage.Toasts frame={frame} />
+        menu={<div className="answer">
             <div className="choosing">
               {q.trading ? <TalkStage.Trading app={app} q={q} draw={draw} /> : <>
                 {who.recruit && <TalkStage.Recruit recruit={who.recruit} coin={frame.screen.purse.coin} />}

@@ -1620,3 +1620,14 @@ Feature: Adventures and their endings
     Spec: test/small/heads-file.test.ts
     In: the heads kept for a tree
     Test: are the same to one process however the tree changes under it, and none of another process's tree
+
+  @OR-11284 @P2 @requirement
+  Scenario: The bell carried up has a purpose, and a second and a third expedition come of it
+    Wanted: The wager's bell is paid for and done with. It had hung there to warn of something: rung on the counter, an old
+      delver knows it. To hang it again, to stop the way it watched, to learn what it meant or to keep the coin are four
+      things that differ in the world after; and by the third time down somebody else has been, and the town says what the
+      first two came to | a review the owner passed on, 24 December (asks/2026-12-24-around-what-matters.md; DR-411)
+    Status: open (24 Dec)
+    How: from the bricks (DR-396), the bell's place in the dungeon's plan, a companion's favour where one goes along
+      (OR-11135); then the same forms on the toll-dish
+    When: M22-beta, World

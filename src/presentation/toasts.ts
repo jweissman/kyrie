@@ -98,7 +98,14 @@ export class Toasts {
     });
     return [...measured, ...of.flatMap((c): Toast[] => c.kind === 'level' || c.kind === 'level-ready'
       ? [{ id: `${c.kind}:${c.who}`, kind: 'growth', of: [c],
-        text: `${this.whom(party, c)}: ${c.kind === 'level' ? 'level' : 'ready for level'} ${c.level}` }] : [])];
+        text: this.risen(party, c) }] : [])];
+  }
+  // A level gained, or one to be taken up, as it would be said of them.
+  private static risen(party: readonly string[], c: { kind: 'level' | 'level-ready'; who: string; name: string;
+    level: number }): string {
+    const you = c.who === party[0];
+    return c.kind === 'level' ? `${you ? 'You\'ve' : `${c.name} has`} gained level ${c.level}`
+      : `${you ? 'You\'re' : `${c.name} is`} ready for level ${c.level}`;
   }
   // The one who plays is said "You", anyone else by name.
   private static whom(party: readonly string[], c: { who: string; name: string }): string {

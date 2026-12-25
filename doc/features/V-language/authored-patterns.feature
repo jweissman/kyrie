@@ -219,7 +219,8 @@ Feature: Generated stories that play authored patterns with local people, places
     Wanted: A standalone .scene's `company:` front matter makes no company for `scene play` ("No player view"), and
       a scene declares a relation only through the undocumented `flags:`; the `script clauses` advice fires on
       Stakes lines written in the dialect's own syntax | the authoring guide's walk-through, 28 December
-      (doc/dev/authoring.md; gamma's evidence)
+      (doc/dev/authoring.md; gamma's evidence); and a brick with sockets plays alone, on a small world made for them (the
+      toll-dish stops there too: asks/2026-12-24-language-review.md, DR-410)
     Status: open (28 Dec)
     When: M22-beta, r5
 
@@ -277,4 +278,13 @@ Feature: Generated stories that play authored patterns with local people, places
     Status: closed (28 Dec, parser-1228): kyr-lang 0.7.0. ModuleParser is eleven members, each a way to read Kyr; the
       actions are ModuleGrammar's, which the package does not export. The table the declarations are lowered by is
       built on first use, as the grammar's is: read as the file loaded, it had held by the order files were met in
+    When: M22-beta, Instruments
+
+  @OR-11272 @P2 @requirement
+  Scenario: A brick's socket takes a condition, a change or an outcome of its host
+    Wanted: A socket is filled by a person, a place or a mark the brick writes. It should also take a condition of the
+      host's to read, a change the host allows, and give an outcome the host may wait on, each by its kind, so that a
+      brick is written with no knowledge of its host's facts | a review the owner passed on, 24 December (asks/2026-12-24-language-review.md; DR-410)
+    Status: open (24 Dec)
+    How: SceneSockets' kinds widened; proved on own-kin inside false-tokens, whose mark says an outcome today
     When: M22-beta, Instruments

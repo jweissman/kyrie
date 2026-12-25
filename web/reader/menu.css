@@ -146,16 +146,14 @@
 :root :is(.shell, .aside, .world-page, .talk, .fight, .field-map) .choice-row.choice-row:has(> .row-more:active):not([data-taken]) {
   background-color: transparent; }
 /* The reserved line under the rows (the Spectrum's lesson, OR-2557): one height, two lines of the aside's type, held
-   whether or not a row is considered, so that nothing moves when one is; what it says, the look a finger opened or the
-   considered row's, plain words in the meta ink, cut at two lines, never grown. */
-:root .look-line { list-style: none; box-sizing: border-box; height: calc(2.8em + 8px);
-  margin: 2px 0 0; padding: 4px 14px 4px 22px; overflow: hidden; font: var(--t-aside); line-height: 1.4;
-  color: var(--text-meta, var(--dim)); }
-:root .look-line > :is(p, .second-look) { margin: 0; padding: 0; background: none; border-radius: 0; font: inherit;
-  line-height: inherit; color: inherit; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
-  overflow: hidden; text-wrap: pretty; }
-:root .look-line > .second-look { color: var(--ivory); }
-:root .look-line > .second-look > p { margin: 0; display: inline; }
+   whether or not a look is open, so that nothing moves when one is. Empty it draws nothing; a look a finger opened
+   stands on the rows' own glass, never bare on the painting (OR-11251), cut at two lines, never grown. */
+:root .look-line { list-style: none; box-sizing: border-box; height: calc(2.8em + 16px); margin: 2px 0 0; padding: 0;
+  overflow: hidden; font: var(--t-aside); line-height: 1.4; }
+:root .look-line > .second-look { width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0; padding: 6px 12px;
+  border-radius: 6px; background: rgba(12, 13, 17, .84); font: inherit; line-height: inherit; color: var(--ivory); }
+:root .look-line > .second-look > p { margin: 0; display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2; overflow: hidden; text-wrap: pretty; }
 /* Taking one's leave, quieter than what can be said. */
 :root .talk .dialogue .leave .choice-row.choice-row { color: var(--dim); }
 :root .talk .dialogue .choosing:not(:has(button)) + .leave .choice-row.choice-row { color: var(--ivory); }
@@ -216,9 +214,8 @@ ol.led > li { list-style: none; min-width: 0; }
    the rows' dark glass: on the painting itself they had been all but unseen against a sky (OR-10665). */
 ol.led > li.asked-heading { margin: 10px 0 0; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--dim); width: fit-content; padding: 2px 10px; border-radius: 6px; background: rgba(12, 13, 17, .84); }
-/* What a lens says it shows (Lensed.said: the compass's bearing) and what is seen of what its acts are done to, on the
-   same glass for the same reason (OR-10666). */
-.glance .lens > :is(.lens-said, .lens-seen) { width: fit-content; padding: 6px 12px; border-radius: 6px;
+/* What is seen of what a lens's acts are done to, on the same glass for the same reason (OR-10666). */
+.glance .lens > .lens-seen { width: fit-content; padding: 6px 12px; border-radius: 6px;
   background: rgba(12, 13, 17, .84); }
 ol.led > li.asked-heading:first-child { margin-top: 0; }
 /* The one distance above them too (OR-505): a margin of their own had stood Ways › 10 px under the fourth row (OR-8745). */

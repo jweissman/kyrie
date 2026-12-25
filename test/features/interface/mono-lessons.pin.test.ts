@@ -7,7 +7,6 @@ import '../../support/tiny';
 import { ChoiceRow } from '../../../web/reader/stage/choice-row';
 import { Notices } from '../../../web/reader/notices';
 import { SecondLook } from '../../../web/reader/stage/second-look';
-import { Considering } from '../../../web/reader/considering';
 import { RowDepth } from '../../../src/frame/row-depth';
 import { Depth } from '../../../src/presentation/depth';
 import type { ReaderApp } from '../../../web/reader/reader-app';
@@ -49,22 +48,19 @@ describe('Interface › The Spectrum\'s lessons on the painted page', () => {
     expect(rule('rest.css', '.world-body > .surface::after')).toMatch(/content:\s*none/);
     expect(rule('rest.css', '.scene-surface:not(.unlit) .scene-view .scenery::after')).toMatch(/content:\s*none/);
   });
-  it('says a considered row\'s second look in one reserved line of fixed height, never under the row', () => {
+  it('says a row\'s second look, once asked for, in one reserved line of fixed height, never under the row', () => {
     const depth = RowDepth.of('Ask Eamon for news of the beeches beyond the mill-race');
     const seen = SecondLook.parts(undefined, {}, 'row', { depth, drawn: depth.intent });
     expect(Object.keys(seen).sort()).toEqual(['look', 'more']);
-    // The line stands whether or not anything is considered, and its height is its own.
+    // The line stands whether or not a look is open, and its height is its own; what is open stands on the rows' glass.
     expect(renderToStaticMarkup(createElement(SecondLook.Line, { app }))).toBe(
       '<li class="look-line" data-look-line="" aria-live="polite"></li>');
     const line = rule('menu.css', ':root .look-line');
-    expect(line).toMatch(/(?:^|;)\s*height:\s*calc\(2\.8em \+ 8px\)/);
+    expect(line).toMatch(/(?:^|;)\s*height:\s*calc\(2\.8em \+ 16px\)/);
     expect(line).toMatch(/overflow:\s*hidden/);
-    // What is considered is the screen's it was considered on: a new screen clears it.
-    const considering = new Considering(), screen = {};
-    considering.set('Ask Eamon for any news', screen);
-    expect(considering.now(screen)).toBe('Ask Eamon for any news');
-    expect(considering.now({})).toBeUndefined();
+    expect(rule('menu.css', ':root .look-line > .second-look')).toMatch(/background:\s*rgba\(12, 13, 17, \.84\)/);
     // A finger's look, opened with its words, is said in the line.
+    const screen = {};
     SecondLook.looks.toggle('row', screen, [depth.title]);
     expect(SecondLook.looks.said(screen)).toEqual([depth.title]);
     SecondLook.looks.elsewhere();
