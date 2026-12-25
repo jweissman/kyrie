@@ -5,7 +5,7 @@
       "scenario": "fever",
       "fact": "fever.sick",
       "who": { "mother": "mother" },
-      "text": "A woman comes out of the first house and stops you. 'Have you any herbs?' she says. 'My child has had a fever for three days, and the herb-wife has nothing left.' She is {mother}."
+      "text": "A woman comes out of the first house and stops you. 'Have you any herbs?' she says. 'My child has had a fever for three days, and I cannot leave her to look for any.' She is {mother}."
     },
     {
       "scenario": "brood-hollow",
@@ -15,12 +15,12 @@
     {
       "scenario": "quarrel",
       "fact": "quarrel.feud",
-      "text": "A man stops you at the edge of {home} and points to a row of white stones at the bottom of the inn's garden. 'Those mark where the innkeeper's land ends and the merchant's begins,' he says. 'They were moved a stride in the night, and the two have not spoken since.'"
+      "text": "A man stops you at the edge of {home}. He points to a row of white stones at the bottom of the inn's garden. 'Those mark where the innkeeper's land ends and the merchant's begins,' he says. 'They were moved a stride in the night, and the two have not spoken since.'"
     },
     {
       "scenario": "oldcoin",
       "fact": "oldcoin.coin_talk",
-      "text": "A carter on the way in stops you to show you a gold coin, worn thin and stamped with a king you have never heard of. 'I was paid in these again in {home},' the carter says. 'It is good gold, and nobody there will say whose it was.'"
+      "text": "A carter stops you on the way in and shows you a gold coin. It is worn thin, and stamped with a king you have never heard of. 'I was paid in these again in {home},' the carter says. 'It is good gold, and nobody there will say whose it was.'"
     }
   ]
 }

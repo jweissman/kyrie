@@ -319,7 +319,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way in, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -593,7 +593,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way in, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -851,7 +851,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way in, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).
@@ -1110,7 +1110,7 @@
   Discovery {t}_wood_top_known "{topknown}" {
     Found by searching {t}_wood_{from} "{topsign}".
   }
-  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way in, by {top}." teaches {vent}_found { }
+  Rule {t}_wood_top_inside when knows(party, {t}_wood_top_known) and not knows(party, {vent}_found) says "There is a second way into {site}, by {top}." teaches {vent}_found { }
   Initially Assert leadsTo({t}_wood_top_known, {t}_wood_top).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_path). Initially Assert leadsVia({t}_wood_top_known, {t}_wood_into).
   Initially Assert leadsVia({t}_wood_top_known, {t}_wood_topway).

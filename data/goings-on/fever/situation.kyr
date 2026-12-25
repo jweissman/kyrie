@@ -35,7 +35,7 @@ Module fever "A fever on the green" {
   // does. She has not slept in three days. Somebody must keep the cups: the company, sitting with the child, or the
   // sister, if she is asked; or nobody, and the mother falls asleep in her chair, the fever comes back, and the herbs
   // are spent (the feverwort errand had been over the moment the cloth changed hands: Mission 17's M17-21).
-  Rule dosed_by heard near mother when keeps(mother, ?i) and not dosed(mother) and not mended(mother) and not lost(mother) says "{mother} takes the herbs inside and puts the kettle on. 'A cup every hour till it breaks,' she says. 'That is how the herb-wife always had it. And it gets worse before it breaks.'" said by mother { Assert dosed(mother). Assert brought(mother). Set dosedAt(mother) to watch(clock). }
+  Rule dosed_by heard near mother when keeps(mother, ?i) and not dosed(mother) and not mended(mother) and not lost(mother) says "{mother} takes the herbs inside and puts the kettle on. 'A cup every hour until the fever breaks,' she says. 'It gets worse before it breaks, and I have not slept for three days.'" said by mother { Assert dosed(mother). Assert brought(mother). Set dosedAt(mother) to watch(clock). }
   Observe weary at green when dosed(mother) and not mended(mother) and not lost(mother) "The shutters are still drawn. Inside, {mother} is counting the hours aloud so as not to fall asleep in her chair.".
   Topic mother_dosed with mother "Ask {mother} how the child is" when dosed(mother) and not mended(mother) and not lost(mother) once {
     Says "'Hotter,' says {mother}. 'The herb-wife said it would be: a cup every hour, and the worst before it breaks.' She has not sat down. 'I have not slept since it started. If I sit down now I will not get up again.'".
@@ -45,7 +45,7 @@ Module fever "A fever on the green" {
       and not helping(sister).
     Time 480 minutes.
     On success { Assert nursed(mother). Assert mended(mother). Set mendedOn(mother) to day(clock). Assert stale(sick). Assert stale(bark_lore). Assert grateful(mother, party). Assert grateful(sister, party). }
-    Result "You sit by the bed with the cup and a candle, and {mother} sleeps in her chair for the first time in three days. The worst of it comes as the herb-wife said it would: the child cries out at nothing and burns to the touch, and will not drink, and then drinks. A long while after, her hand goes cool in yours, and she sleeps properly.".
+    Result "You sit by the bed with the cup and a candle, and {mother} sleeps in her chair for the first time in three days. The worst of it comes, as she said it would. The child cries out at nothing and burns to the touch, and will not drink, and then drinks. A long while after, her hand goes cool in yours, and she sleeps properly.".
   }
   // The herbs spent and the fever back, she wants herbs again, and says so to whoever brought the first.
   Topic mother_again with mother "Ask {mother} how the child is" when brought(mother) and not dosed(mother) and not mended(mother) and not lost(mother) once {
@@ -71,7 +71,7 @@ Module fever "A fever on the green" {
     Says "'She sat up this morning and asked for bread,' says {mother}. 'Bread.' She takes your hand in both of hers, and does not say anything else, and does not need to.".
   }
   Topic sister_thanks with sister "Speak with {sister}" when mended(mother) and not offered(sister) once {
-    Says "'She is eating,' says {sister}, as if she does not believe it. 'You went when nobody else would. If you are going on, I will come. I can pull my weight.'".
+    Says "{sister} is the child's elder sister. 'She is eating,' she says. 'You went when nobody else would. If you are going on, I will come. I can pull my weight.'".
     On discuss { Assert offered(sister). Assert willing(sister, actor). }
   }
   Topic sister_lost with sister "Speak with {sister}" when lost(mother) once only {

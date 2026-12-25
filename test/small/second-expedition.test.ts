@@ -25,7 +25,7 @@ describe('the second expedition', () => {
     // Come home, though not yet met: what the town gives of the country round is seen from now (OR-8125).
     expect([T.n(t, 't__oak_deepest', 'party') >= 1, T.holds(t, 't__oak_hail', 'party')]).toEqual([true, false]);
     await go(t, 'oak_taproom');
-    expect(T.told(t)).toMatch(/'Wenna, back up from the first level,' says Finnan\./);
+    expect(T.told(t)).toMatch(/'You are back, Wenna,' says Finnan\./);
     expect(T.told(t)).toMatch(/'Swein Pendle's party went down the stair three days ago, and is not up\.'/);
     expect(T.told(t)).toMatch(/Your way down to the far room is chalked on it/);
     // Made sure (data/rules/passages.kyr's secured): gone down to from the town in one act (Descents; CI's walk).

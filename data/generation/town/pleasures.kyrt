@@ -11,7 +11,7 @@
   Thing {s}_pl_pump "the stiff pump" at {s}_green {
     State stiff "A woman has the cap off the pump and is swearing at it, quietly. 'Hold this,' she says, and holds out the rod.".
     State held "You hold the rod. She scrapes old leather off the bucket and cuts a new cup from her apron's hem. 'Now tallow,' she says.".
-    State greased "She works the tallow in with her thumbs. You drop the rod back down the pipe. She nods at the handle: 'You try.'".
+    State greased "The woman works in the tallow with her thumbs. You drop the rod back down the pipe. She nods at the handle: 'You try.'".
     State drawing "You work the handle. It coughs, then gulps. Water comes, brown and then clear, so cold it aches. She drinks from her hands and laughs.".
     Change hold "Hold the pump rod for her" from stiff to held.
     Change grease "Help her work tallow into the new leather" from held to greased.
@@ -38,7 +38,7 @@
   // Playing cards (#40): a hand on a doorstep with an old woman who cheats.
   Thing {s}_pl_cards "the cards on the doorstep" at {s}_green {
     State patience "On a doorstep an old woman lays out patience. She cheats, slowly, with great care.".
-    State dealt "She sweeps the cards up and deals two hands. 'Buttons,' she says. 'I don't play for coin.'".
+    State dealt "The old woman sweeps up the cards and deals two hands. 'Buttons,' she says. 'I don't play for coin.'".
     State beaten "Kings and knaves go back and forth. Then she turns two queens and laughs like a gate. She gives your buttons back.".
     State won "This time the cards come your way. You take her ace with a knave. She looks at it a long while. 'Tomorrow,' she says.".
     Change sit "Sit down to a hand of cards" from patience to dealt.
@@ -104,7 +104,7 @@
   Thing {s}_pl_bench "the bench by the well" at {s}_green {
     State full "Two women sit on the bench by the well, shelling peas into a bowl. There is room at the end.".
     State shelling "You sit, and one of them tips half the peas into your lap without a word. You shell.".
-    State heard "They talk about a roof, a wedding and a pig that got loose. You learn who is not speaking to whom. The bowl fills.".
+    State heard "The women talk about a roof, a wedding and a loose pig. You learn who is not speaking to whom. The bowl fills.".
     Change sit "Sit on the end of the bench" from full to shelling.
     Change listen "Shell peas and listen" from shelling to heard.
   }
@@ -128,7 +128,7 @@
   Thing {s}_pl_needle "the old man's needle" at {s}_green {
     State squinting "An old man on a doorstep holds a needle up to the light, and misses the eye again.".
     State threaded "You thread it for him. He says nothing, and starts on a torn sleeve.".
-    State mended "He bites off the thread and holds the sleeve up. 'There,' he says. 'Good as it was, nearly.'".
+    State mended "The old man bites off the thread and holds up the sleeve. 'There,' he says. 'Good as it was, nearly.'".
     Change thread "Thread the old man's needle for him" from squinting to threaded.
     Change watch "Watch him sew" from threaded to mended.
   }
@@ -151,7 +151,7 @@
   // Playing games (#129): a hopscotch chalked on the stones.
   Thing {s}_pl_hop "the hopscotch on the stones" at {s}_green {
     State chalked "A hopscotch is chalked on the stones. Two girls take turns, and argue over every line.".
-    State hopped "They let you have a turn. You get to seven before your foot comes down on a line.".
+    State hopped "The girls give you a turn. You get to seven before your foot comes down on a line.".
     State won "On the second turn you hop to ten and back. The girls clap, and then rub out the lines and draw them harder.".
     Change hop "Take a turn at the hopscotch" from chalked to hopped.
     Change again "Try the hopscotch again" from hopped to won.
@@ -226,7 +226,7 @@
   // Playing games (#129): conkers, with a boy who has never lost.
   Thing {s}_pl_conkers "the boy's conker" at {s}_green {
     State swinging "A boy swings a conker on a string. He says it has never lost.".
-    State lent "He lends you one on a string. It is soft, and he is sorry for you.".
+    State lent "The boy lends you one on a string. It is soft, and he pities you.".
     State struck "You swing. His conker splits in two. He looks at it for a long time, and then laughs.".
     Change borrow "Take a conker from him" from swinging to lent.
     Change strike "Strike his conker" from lent to struck.
