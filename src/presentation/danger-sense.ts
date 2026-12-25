@@ -11,7 +11,7 @@ import { FightOdds } from './fight-odds';
 import { ReckonSample } from './reckon-sample'; import { PlainBlows } from './plain-blows';
 import { Rehearsed, type Trial } from './rehearsed';
 import { ForecastKeys, type ForecastKey } from './forecast-key';
-import { ForecastScopes, type Scope } from './forecast-scope';
+import { ForecastScopes, type Scope, type WrittenForecast } from './forecast-scope';
 import { ForecastCause } from './forecast-cause';
 import { Engagement } from '../campaign/engagement';
 import type { Encounter } from '../campaign/encounters';
@@ -193,7 +193,7 @@ export class DangerSense {
   // again from each room it was asked in).
   private static setup(campaign: CampaignView, group: string): Sides | undefined {
     const read = campaign.readout;
-    this.scopes.within(JSON.stringify([campaign.module.id, read.seed]), ForecastKeys.rules(campaign.catalog));
+    this.within(campaign);
     // And those who would come to stand beside it were the company there (ArrivingBeside: OR-7763).
     const coming = ArrivingBeside.of(campaign, group).flatMap(g => read.inhabitants[g] ?? []);
     const foes = this.standing(campaign, [...Beside.members(campaign.world, read.inhabitants, group), ...coming]);
@@ -227,6 +227,16 @@ export class DangerSense {
   // The forecasts kept for the game reckoned now, and beside it (ForecastScopes).
   private static readonly scopes = new ForecastScopes();
   private static get scope(): Scope { return this.scopes.now; }
+  private static within(campaign: CampaignView): number {
+    const rules = ForecastKeys.rules(campaign.catalog);
+    this.scopes.within(JSON.stringify([campaign.module.id, campaign.readout.seed]), rules);
+    return rules;
+  }
+  // What is reckoned of this game's fights, to be kept with it; and what was kept, given back as it is taken up.
+  static written(campaign: CampaignView): WrittenForecast[] { this.within(campaign); return this.scopes.written(); }
+  static given(campaign: CampaignView, kept: readonly WrittenForecast[]): void {
+    this.scopes.given(kept, this.within(campaign));
+  }
   // Every forecast let go, as a host starting over would (and a spec, to make one afresh beside the one kept).
   static forget(): void { this.scopes.forget(); }
   // What the company reckoned of a fight before it began, by who would be in it and how each stands: a fight joined

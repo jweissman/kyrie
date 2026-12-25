@@ -3,6 +3,7 @@ import type { CreatureStore } from '../creature-store';
 import type { Reckoning, Sides } from './danger-sense';
 import type { Memo } from './forecast-cause';
 import { ForecastKept } from './forecast-kept';
+import { ForecastKeys } from './forecast-key';
 import type { Trial } from './rehearsed';
 
 // What one game's forecasts keep (OR-7320): made afresh when another game is reckoned (another world, or another life:
@@ -15,6 +16,8 @@ export interface Scope { owner?: string; game?: string; reckoned: ForecastKept<R
   under: ForecastKept<Trial[]>; tried: ForecastKept<Trial>; foreseen: Map<string, Reckoning>;
   braced: ForecastKept<Sides>; causes: Map<string, Memo>;
   last?: { seen: string; catalog: ItemCatalog; store: CreatureStore } }
+// A forecast written out to be kept with its game (a world made ahead: StartSnapshots), its whole key with it.
+export interface WrittenForecast { canon: string; value: Reckoning }
 // The forecasts kept for the game reckoned now, and for the last few reckoned beside it, each its own and never read in
 // another. Two games open in one process, each reckoning ahead while its player reads, had each let go what the other
 // had just played, and neither was ever done: a core at full load until the process ended (OR-11338, the specs that
@@ -32,6 +35,16 @@ export class ForecastScopes {
     this.now = Object.assign(kept, { game, foreseen, causes: was.game === game ? was.causes : causes });
     this.games.delete(owner); this.games.set(owner, kept);
     if (this.games.size > ForecastScopes.open) { this.games.delete(this.games.keys().next().value!); }
+  }
+  // What is reckoned of the fights of the game reckoned now, to be kept with it; and given back to it, in whatever
+  // process it is taken up: the same fights by the same rules, which number them for themselves (the caller answers
+  // for the rules being the same: StartSnapshots, by the content its key carries).
+  written(): WrittenForecast[] { return this.now.reckoned.all(); }
+  given(kept: readonly WrittenForecast[], rules: number): void {
+    for (const { canon, value } of kept) {
+      const key = ForecastKeys.read(canon, rules);
+      this.now.reckoned.set(ForecastKeys.id(key), ForecastKeys.canonical(key), value);
+    }
   }
   forget(): void { this.games.clear(); this.now = ForecastScopes.fresh(); }
   private static fresh(owner?: string): Scope {

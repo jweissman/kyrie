@@ -13,6 +13,9 @@ import { ParseRecord } from '../src/cli/parse-record';
 import { join } from 'node:path';
 import { StartSnapshotFiles } from '../src/cli/start-snapshot-files';
 import { StartSnapshots } from '../src/session/start-snapshots';
+import { MenuTree } from '../src/frame/menu-tree';
+import { Narrator } from '../src/presentation/narrator';
+import { ScreenModel } from '../src/ui/screen-model';
 import { FreshSeeds } from '../src/world/fresh-seeds';
 import { Creation } from '../web/engine/creation';
 import { EngineAhead } from '../web/engine/engine-ahead';
@@ -73,6 +76,9 @@ export class SiteSnapshots {
     // What the world holds only through a first frame, which here is told ahead, taken up now by the step every client
     // takes before the first command (PlaySession.soon): the same game, its first press not waiting on it (OR-7110).
     await session.soon();
+    // And its first screen told once, of a copy, so that the fights it warns of are reckoned and kept with it.
+    const beside = session.copy().campaign, screen = ScreenModel.build(beside);
+    MenuTree.of({ screen, leaf: Narrator.leaf(beside, screen) });
     const key = (await StartSnapshots.keep(EngineAhead.ask(EngineStarts.key(r)), session, store))!;
     return { setting: settingKey, starts: [key], ...countries.length ? { countries } : {} };
   }

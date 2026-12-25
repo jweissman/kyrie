@@ -9,6 +9,9 @@ import { Runner } from '../../src/cli/runner';
 import { Journey } from '../../src/session/journey';
 import { PlaySession } from '../../src/session/play-session';
 import { Digest } from '../../src/session/digest';
+import { PresentationResources } from '../../src/ports/presentation-resources';
+import { DangerSense } from '../../src/presentation/danger-sense';
+import { ScreenModel } from '../../src/ui/screen-model';
 import { StartSnapshots, type SnapshotStore } from '../../src/session/start-snapshots';
 
 // A start made ahead and taken up (StartSnapshots, OR-2710), on the ford road's small campaign: what the mechanism
@@ -27,6 +30,12 @@ const party = [{ name: 'Wenna', raceId: 'human', classId: 'warrior' },
 const begun = () => PlaySession.start('test/fixtures/ford-road/campaign.json', 'snapshot', NodeBundleSource.shared,
   party);
 const ask = ['ford-road', party];
+// The first screen, and how a fight with each of the world's others would go.
+const warned = ({ campaign }: PlaySession) => {
+  const { inhabitants, partyIds } = campaign.readout;
+  const others = Object.entries(inhabitants).filter(([, who]) => !partyIds.some(id => who.includes(id)));
+  return [ScreenModel.build(campaign).prose, others.map(([band]) => DangerSense.reckon(campaign, band)?.text)];
+};
 // A few turns played by what each offers first (its first choice not a way out), each turn's page and digest.
 async function played(session: PlaySession): Promise<string[]> {
   const j = Journey.of(session), out: string[] = [JSON.stringify(new Runner(session).said())];
@@ -96,6 +105,24 @@ describe('a start made ahead', () => {
     const turns = await played(taken!);
     expect(turns).toHaveLength(5);
     expect(turns).toEqual(await played(await begun()));
+  }, 30000);
+  // OR-11262: the fights its first screen warns of were fought out by trial again as each was taken up, 0.4 s of a
+  // first screen, and who hangs in which painting worked out again, 0.2 s.
+  it('brings with it the fights already reckoned and who hangs in which painting', async () => {
+    const store = new Memory(), made = await begun(), sittings = PresentationResources.sittings();
+    DangerSense.forget();
+    const screen = JSON.stringify(warned(made.copy()));
+    expect(DangerSense.written(made.campaign)).not.toBeEmpty();
+    const key = (await StartSnapshots.keep(ask, made, store))!, hung = sittings.written(made.campaign);
+    DangerSense.forget();
+    const played = DangerSense.played, taken = (await StartSnapshots.take(ask, store))!;
+    expect(JSON.stringify(warned(taken))).toBe(screen);
+    expect(DangerSense.played).toBe(played);
+    expect(sittings.written(taken.campaign)).toEqual(hung);
+    // Read as kept, not worked out again: hung otherwise in the snapshot, someone hangs so in the game.
+    const kept = JSON.parse(store.kept.get(key)!) as object, someone = made.campaign.module.entities[0]!.id;
+    store.kept.set(key, JSON.stringify({ ...kept, paintings: [[someone, 'as-kept']] }));
+    expect(sittings.of((await StartSnapshots.take(ask, store))!.campaign, someone)).toBe('as-kept');
   }, 30000);
   it('is no start for other content, another ask, or a snapshot that will not read', async () => {
     const store = new Memory(), made = await begun();

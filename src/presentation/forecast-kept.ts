@@ -16,4 +16,6 @@ export class ForecastKept<T> {
     return value;
   }
   delete(id: string): void { this.kept.delete(id); }
+  // Everything kept, the oldest first, each with its whole key.
+  all(): { canon: string; value: T }[] { return [...this.kept.values()]; }
 }

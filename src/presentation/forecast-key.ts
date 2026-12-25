@@ -42,6 +42,11 @@ export class ForecastKeys {
   static canonical(key: ForecastKey): string {
     return JSON.stringify([key.seed, key.place, key.kit, key.rules]);
   }
+  // The key as it was written out whole, its rules numbered as this process numbers them (a key kept by another).
+  static read(canon: string, rules: number): ForecastKey {
+    const [seed, place, kit] = JSON.parse(canon) as [string, string, string];
+    return { seed, place, kit, rules };
+  }
   // A short, stable name for the key (53 bits, cyrb53): what its forecast and its trials are kept by. A kept forecast
   // is read only where its whole key is the same (ForecastKept): two keys of one name are never taken for each other.
   static id(key: ForecastKey): string {

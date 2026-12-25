@@ -3,7 +3,7 @@ import { BandFaces } from './band-faces';
 import { Likeness, type Asked } from './likeness';
 import { Sitters } from './sitters';
 import { CompanyPortraits } from './company-portraits';
-import type { Peopled } from '../ports/presentation-resources';
+import type { Hung, Peopled } from '../ports/presentation-resources';
 
 type Creature = Peopled['readout']['creatures'][number];
 // What painting the world's people goes by (Sittings.sitting): who is given what, and in what country, so far.
@@ -55,6 +55,15 @@ export class Sittings {
     const { module } = campaign, at = this.begun(campaign);
     // Left where someone asked meanwhile (sat, which finished it), or where the world has grown.
     while (!at.done && campaign.module === module) { if (!this.step(at)) { yield; } }
+  }
+  // Everyone's painting as worked out for the world as it stands, to be kept with it; and those kept, hung again in the
+  // same world without being worked out (StartSnapshots: a sixth of a second of a first screen, OR-11262).
+  static written(campaign: Peopled): Hung {
+    return Array.from(this.whole(this.sat(campaign)).chosen, ([id, painting]) => [id, painting ?? null] as const);
+  }
+  static given(campaign: Peopled, hung: Hung): void {
+    const chosen = new Map(hung.map(([id, painting]) => [id, painting ?? undefined]));
+    this.cast.set(campaign.module, { done: { chosen, asked: new Map() }, work: this.sitting(campaign) });
   }
   private static begun(campaign: Peopled) {
     const at = this.cast.get(campaign.module) ?? { work: this.sitting(campaign) };

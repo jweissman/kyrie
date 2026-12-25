@@ -46,6 +46,8 @@ export interface Peopled {
   // The placements that may wait, each with its modules (PendingPlacements).
   readonly waits: readonly { id: string; modules: string[] }[] | undefined;
 }
+// Everyone's painting, written out: each person's id, and their painting's or none.
+export type Hung = readonly (readonly [string, string | null])[];
 export interface SittingResources {
   painted(campaign: Peopled, id: string): boolean;
   of(campaign: Peopled, id: string): string | undefined;
@@ -53,6 +55,10 @@ export interface SittingResources {
   band(campaign: Peopled, id: string, called?: string): ReadonlyMap<string, string>;
   // Everyone of the world as it stands given their painting, ahead of the first page to show anyone: a few at a step.
   ready(campaign: Peopled): Iterable<void>;
+  // Everyone's as worked out for the world as it stands, to be kept with it (a world made ahead); and those kept, given
+  // back to that world without being worked out again.
+  written(campaign: Peopled): Hung;
+  given(campaign: Peopled, hung: Hung): void;
 }
 export interface ItemPlateResources {
   of(world: World, item: string, catalog: ItemCatalog): Portrait | undefined;
@@ -112,6 +118,8 @@ export class PresentationResources {
   // No one is painted.
   private static unready(): Iterable<void> { return []; }
   private static noSitting(): string | undefined { return undefined; }
+  private static noneHung(): Hung { return []; }
+  private static unhung(): void { /* no one is painted */ }
   private static noBand(): ReadonlyMap<string, string> { return new Map(); }
   private static noItem(): Portrait | undefined { return undefined; }
   private static noKind(): Portrait | undefined { return undefined; }
@@ -147,7 +155,8 @@ export class PresentationResources {
       likeness: { ids: this.ids, src: this.noSrc, portrait: this.noPortrait },
       companyPortraits: { said: this.noSaid, member: this.noMember },
       creaturePortraits: { face: this.noFace, of: this.noCreature },
-      sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready },
+      sittings: { painted: this.unpainted, of: this.noSitting, band: this.noBand, ready: this.unready,
+        written: this.noneHung, given: this.unhung },
       itemPlates: { of: this.noItem, kind: this.noKind },
       scenery: { views: {}, within: {}, approaches: {}, winter: [], spring: [], summer: [], autumn: [], winterOpen: [],
         places: {}, kinds: [], generic: [] },
