@@ -130,7 +130,7 @@ const slips = (t: Tiny) => page(t).rows.filter(r => r.command?.startsWith('slip_
 
 describe('Character › A trait\'s perk', () => {
   it('is offered by the word on its taker\'s page, which the page says, first of the level\'s perks', async () => {
-    const crafty = page(await rested({ cunning: 5 })), devout = page(await rested({ faith: 4 }));
+    const crafty = page(await rested({ cunning: 5 })), devout = page(await rested({ faith: 5 }));
     expect(crafty.asked).toEqual(['Being crafty, you could take Back Way: you can lead the company quietly past a '
       + 'watcher, with no fight and no bargain.']);
     expect(crafty.rows[0]!.label).toBe('Take Back Way · skilled in stealth');

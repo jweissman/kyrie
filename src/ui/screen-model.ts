@@ -109,7 +109,7 @@ export class ScreenModel {
     const rows = WaresStacked.of(view.present.map(p => ({ ...this.target(p, grouped, world, { dark, campaign }),
       ...this.marks(p.id, { along, stakes, owed, asked }), ...FightHelp.reckoning(campaign, p.id, grouped.targets),
       ...scene.says.has(p.id) ? { says: scene.says.get(p.id)! } : {},
-      ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? []) })));
+      ...CharacterSheets.recruit(campaign, p.id, grouped.targets.get(p.id) ?? [], p.name) })));
     // What is drawn beside the rows, in four parts where it has always been laid, or none of it (see rows).
     const [held, kept, charted, journeys] = bare ? [{}, {}, {}, {}] : ScreenBeside.of({ campaign, view, frame, world,
       entities, names, here, visited, knowledge: this.knowledge.bind(this), formations: this.formations.bind(this) });

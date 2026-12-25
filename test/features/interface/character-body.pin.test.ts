@@ -47,7 +47,7 @@ describe('Interface › The character and the body', () => {
     const sheet = (await mage()).screen.party[0]!.sheet!, faculties = Object.values(QualityWords.faculty);
     expect(PersonaStory.said.filter(w => faculties.includes(w))).toEqual([]);
     const words = new Set(Object.values(QualityWords.scales).flat());
-    expect(sheet.persona!.split(/[^\w-]+/).filter(w => words.has(w))).toEqual([]);
+    expect(sheet.persona!.words.flatMap(q => q.words).filter(w => words.has(w))).toEqual([]);
   });
   it('says the armour class a fight reads, and the armour worn by its name', async () => {
     const t = await mage(), m = t.screen.party[0]!, c = t.campaign.readout.creatures.find(x => x.id === m.id)!;

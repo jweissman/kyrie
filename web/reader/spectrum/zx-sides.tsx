@@ -125,11 +125,13 @@ export class ZxSides {
     return [{ text: ZxPages.plain([m.line, ...m.conditions].join(', ')), kind: 'who' },
       ...m.progress ? [{ text: ZxPages.plain(m.progress), kind: 'line' as const }] : []];
   }
-  // The skills, each with its check, and the difficulty their spells are resisted at, as the sheet says them (OR-6304,
-  // slice 2), over the acts and the qualities to be read.
+  // Who they are (the painted page's telling: PersonaStory), the skills, each with its check, and the difficulty their
+  // spells are resisted at, as the sheet says them (OR-6304, slice 2), over the acts and the qualities to be read.
   static known(m: MemberRow): ZxLine[] {
     const skills = m.sheet?.skills.filter(k => !k.means) ?? [], dc = m.sheet?.spellcasting?.dc;
-    return [...skills.length ? [{ text: ZxPages.plain(`Knows ${skills.map(k => `${k.name.toLowerCase()}${
+    const told = m.sheet?.persona?.told;
+    return [...told ? [{ text: ZxPages.plain(told), kind: 'line' as const }] : [],
+    ...skills.length ? [{ text: ZxPages.plain(`Knows ${skills.map(k => `${k.name.toLowerCase()}${
       k.check === undefined ? '' : ` ${k.check >= 0 ? '+' : '−'}${Math.abs(k.check)}`}`).join(', ')}.`), kind: 'line' as const }] : [],
     ...dc !== undefined ? [{ text: ZxPages.plain(`Spells resisted at DC ${dc}.`), kind: 'line' as const }] : []];
   }

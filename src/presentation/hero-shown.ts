@@ -3,7 +3,6 @@ import type { MemberRow } from './screen-types';
 import { CharacterSheets, type CharacterSheet, type QualityRow } from './character-sheet';
 import type { Face, Portrait } from '../ports/presentation-resources';
 import { MechanicsText } from './mechanics-text';
-import { Sentences } from './sentences';
 import { Words } from './words';
 import { Counted } from '../counted';
 
@@ -31,7 +30,7 @@ export interface HeroShown {
   name: string; line: string;
   // The painting, and where their face is in it (a percentage across and down).
   likeness?: { src: string; across: number; down: number; credit?: string };
-  // What they are like, in a sentence.
+  // What they are like, in a sentence (PersonaShown.like).
   told?: string;
   bars: HeroBar[]; figures: HeroFact[]; made: HeroPart[];
   // The spells they know, under their word, so many of them, and how many more there are ("two more").
@@ -50,7 +49,7 @@ export class Heroes {
   static readonly top = 20;
   static readonly middling = 10;
   static of(who: HeroWho, sheet: CharacterSheet): HeroShown {
-    const likeness = this.likeness(who), told = sheet.persona && Sentences.split(sheet.persona)[0];
+    const likeness = this.likeness(who), told = sheet.persona?.like;
     return { name: who.name, line: `${Words.upper(who.line)}, level ${who.level}`, ...likeness ? { likeness } : {},
       ...told ? { told } : {}, ...this.known(sheet),
       bars: sheet.qualities.map(q => this.bar(q)), figures: this.figures(who, sheet),

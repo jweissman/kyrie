@@ -12,13 +12,12 @@ const deem = (...args: string[]) => execFileSync(join(root, 'node_modules/.bin/d
   [...args, '--settingDir', root, '--scenario', 'generation'], { cwd: root, encoding: 'utf8' });
 const words = (JSON.parse(readFileSync(join(root, 'data/generation/tables/persona.json'), 'utf8')) as {
   personaWords: { groups: Record<string, string[]> } }).personaWords.groups;
-// A word's term: its tier's least and most (the first 1, the second 2 or 3, the third 4 or 5, the fourth 6).
-const span = [[1, 1], [2, 3], [4, 5], [6, 6]] as const;
+// A word's term: its place on its scale of six, which says its value exactly.
 type Person = Record<'physical' | 'social' | 'mental' | 'spiritual', Record<string, string>> & {
   srd: Record<string, number>; temperament: string; role: string };
 const term = (p: Person, a: string) => {
   const word = p.physical[a] ?? p.social[a] ?? p.mental[a] ?? p.spiritual[a];
-  return span[words[a]!.indexOf(word!)]!;
+  return words[a]!.indexOf(word!) + 1;
 };
 describe('the generation setting, as the Deem CLI reads it', () => {
   it('holds the gem tables the catalog makes, written again by scripts/generation-stones.ts --write', () => {
@@ -44,26 +43,22 @@ describe('the persona core, drawn', () => {
     }
     expect(new Set(people.map(p => p.role)).size).toBeGreaterThan(8);
   }, 30000);
-  it('derives each of the six from its three terms, within 3 to 18', () => {
-    const sum = (p: Person, ...as: string[]) => as.map(a => term(p, a));
+  it('derives each of the six from its three terms, each word saying its value', () => {
     for (const p of people) {
-      const within = (score: number, terms: (readonly [number, number])[]) => {
-        expect(score).toBeGreaterThanOrEqual(terms.reduce((t, x) => t + x[0], 0));
-        expect(score).toBeLessThanOrEqual(terms.reduce((t, x) => t + x[1], 0));
-      };
-      const higher = (a: string, b: string) => [Math.max(term(p, a)[0], term(p, b)[0]),
-        Math.max(term(p, a)[1], term(p, b)[1])] as const;
-      const lower = (a: string, b: string) => [Math.min(term(p, a)[0], term(p, b)[0]),
-        Math.min(term(p, a)[1], term(p, b)[1])] as const;
-      within(p.srd.strength!, sum(p, 'brawn', 'valor', 'integrity'));
-      within(p.srd.dexterity!, sum(p, 'agility', 'sophistication', 'guile'));
-      within(p.srd.constitution!, sum(p, 'vigor', 'verve', 'resolve'));
-      within(p.srd.intelligence!, [...sum(p, 'acuity', 'education'), higher('gravity', 'cunning')]);
-      within(p.srd.wisdom!, sum(p, 'worldliness', 'philosophy', 'empathy'));
-      const mean = [Math.floor((term(p, 'verve')[0] + term(p, 'cunning')[0]) / 2),
-        Math.floor((term(p, 'verve')[1] + term(p, 'cunning')[1]) / 2)] as const;
-      within(p.srd.charisma!, [mean, lower('presence', 'warmth'), higher('beauty', 'sway')]);
+      const of = (a: string) => term(p, a), sum = (...as: string[]) => as.reduce((n, a) => n + of(a), 0);
+      expect(p.srd).toEqual({ strength: sum('brawn', 'valor', 'integrity'),
+        dexterity: sum('agility', 'sophistication', 'guile'), constitution: sum('vigor', 'verve', 'resolve'),
+        intelligence: sum('acuity', 'education') + Math.max(of('gravity'), of('cunning')),
+        wisdom: sum('worldliness', 'philosophy', 'empathy'), charisma: Math.floor(sum('verve', 'cunning') / 2)
+          + Math.min(of('presence'), of('warmth')) + Math.max(of('beauty'), of('sway')) });
     }
+  }, 30000);
+  // A lookup takes a draw even where it has one answer, and the role is drawn after the words: a word said without its
+  // lookup had moved two people in five to another role, and so what they can do and how a life among them goes
+  // (OR-11310). However a word is said, these stay.
+  it('gives each the role they had, however their words are said', () => {
+    expect(people.slice(0, 12).map(p => p.role)).toEqual(['performer', 'fieldmarshal', 'persuader', 'architect',
+      'inventor', 'provider', 'architect', 'mastermind', 'architect', 'counselor', 'healer', 'provider']);
   }, 30000);
   it('is the same people from the same seed', () => {
     expect(deem('g', 'persona', '--seed', 'persona-pin')).toBe(deem('g', 'persona', '--seed', 'persona-pin'));

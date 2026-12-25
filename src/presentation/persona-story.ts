@@ -1,65 +1,105 @@
 import { VoiceWords } from 'kyr-lang';
-import { Persona } from '../ports/persona';
-import { Roles } from '../ports/roles';
-import { Traits } from '../ports/traits';
-import { MechanicsText } from './mechanics-text';
+import { Persona, type Quarter } from '../ports/persona';
+import { QualityWords } from './quality-words';
+import { Words } from './words';
 
-// Who somebody is, told as a short story of their graded words (the owner, 28 December: "turn the attributes into a
-// little story", asks/2026-12-22-sheet-encyclopedia-loops.md): how they appear, how they stand in the world, their mind
-// and their nature. Each word is well said or ill of somebody (data/generation/tables/persona.json's personaFeeling),
-// and two that agree are joined by "and", two that do not by "but" or "though". It says every word it is given, once.
-export interface Told { name: string; pronouns?: string; words: Record<string, string>; well: Record<string, boolean>;
-  role?: string }
+// Who somebody is, told by what stands out in them (DR-415; the owner, 25 December: "The most damning thing is how
+// repetitious the character descriptions are"): first something seen (what they were before, what they wear, what they
+// carry), then the three of their graded words farthest from the middle of their scales, each by a thing they do
+// (data/generation/tables/persona.json's personaTelling), never by its word. A word at the middle is not told: every
+// word they have stands on their sheet (words). The sentences are drawn from several shapes, and what is told of a
+// word from several lines, by who they are (DR-013), so that somebody is told the same wherever they are met and two
+// people of one life seldom alike: bun scripts/people-told.ts measures it.
+// What of them can be seen: a trade they had, by its name; the armour worn and the weapon in hand, by theirs; and
+// their people and calling ("dwarf warrior"), told where there is none of the rest, unless it is nothing to tell (a
+// human of no calling): then that they go unarmed.
+export interface Seen { trade?: string; worn?: string; hand?: string; kind?: string }
+// told: the whole of it, for their page; like: what they are like in a sentence, where what is seen of them stands
+// beside it already; words: every graded word they have, by its quarter.
+export interface PersonaShown { told: string; like: string; words: { quarter: string; words: string[] }[] }
+interface Trait { word: string; well: boolean; does: string }
+
 export class PersonaStory {
-  // The words of a nature told together at the end, the good before the bad.
-  static readonly nature = ['empathy', 'integrity', 'beauty', 'warmth', 'resolve', 'philosophy', 'faith', 'demeanor',
-    'justice'] as const;
-  static readonly said = ['vigor', 'cunning', 'guile', 'wealth', 'sophistication', 'worldliness', 'sway', 'education',
-    'disposition', 'valor', 'wit', ...this.nature] as const;
-  // Somebody's story from their words' values (Persona.unpack's, as the world holds them).
-  // role: the one they have at heart, told last, with what it lets them do.
-  static of(name: string, pronouns: string | undefined, held: Record<string, number>, role?: string): string {
-    const words = Object.fromEntries(this.said.map(a => [a, Persona.word(a, held[a]!)]));
-    return this.told({ name, ...pronouns ? { pronouns } : {}, words,
-      well: Object.fromEntries(this.said.map(a => [a, Persona.well(a, held[a]!)])), ...role ? { role } : {} });
+  // Every word but those that grade a quality's own faculty, which the quality's word says (OR-7999).
+  static get said(): string[] {
+    const faculties: string[] = Object.values(QualityWords.faculty);
+    return Persona.order.filter(a => !faculties.includes(a));
   }
-  static told(t: Told): string {
-    const text = [this.appearance(t), this.standing(t), this.mind(t), this.character(t),
-      ...t.role ? [this.heart(t.role)] : []].join(' ');
-    return VoiceWords.render(text, { actor: t.name, pronoun: t.pronouns ?? 'they' });
+  // The company's wealth and sway are its coin and its station (PersonaFacts), the same for each of them: they tell
+  // nobody from another, and would tell them anew with every sale.
+  private static readonly shared = ['wealth', 'sway'];
+  static readonly most = 3;
+  // What they are like in a sentence, by how many of their words stand out (a rare life has fewer than two).
+  private static readonly like = ['', '{Actor} {1}.', '{Actor} {1}, {and 2} {they} {2}.',
+    '{Actor} {1}, {and 2} {they} {2}.'];
+  private static readonly quarters: Record<Quarter, string> = { physical: 'Body', social: 'Standing', mental: 'Mind',
+    spiritual: 'Nature' };
+  // Somebody's telling from their words' values (Persona.unpack's, as the world holds them).
+  static of(name: string, pronouns: string | undefined, held: Record<string, number>, seen: Seen): PersonaShown {
+    const key = this.said.filter(a => !this.shared.includes(a)).map(a => held[a]).join('');
+    const traits = this.standing(held, key);
+    const who = { actor: name, pronoun: pronouns ?? 'they', many: false, values: this.facts(seen) };
+    const first = this.drawn(this.openings(seen, traits.length > 0), `${key}:seen`)!;
+    // The shapes for the traits the first sentence leaves to tell: all of them, or all but the first.
+    const left = '123'.slice(first.includes('{1}') ? 1 : 0, traits.length);
+    const rest = left && this.drawn(Persona.of.told[left]!, `${key}:told`)!;
+    const [told, like] = [[first, rest].filter(Boolean).join(' '), this.like[traits.length] || first]
+      .map(text => VoiceWords.render(this.filled(text, traits), who));
+    return { told: told!, like: like!, words: this.words(held) };
   }
-  private static join(t: Told, a: string, b: string): string { return t.well[a] === t.well[b] ? 'and' : 'but'; }
-  private static appearance(t: Told): string {
-    const w = t.words;
-    return `{Actor} appears ${w.vigor} ${this.join(t, 'vigor', 'cunning')} {they} [are|is] ${w.cunning}; `
-      + `{their} manner is ${w.guile}.`;
+  // The three farthest from the middle, one before another as far by a keyed draw; those well said of them together,
+  // so that a telling turns on a "but" once at most.
+  private static standing(held: Record<string, number>, key: string): Trait[] {
+    const far = this.farthest(held, key).slice(0, this.most).map((word): Trait => ({ word,
+      well: Persona.well(word, held[word]!),
+      does: this.drawn(Persona.of.telling[`${word}+${Persona.grade(held[word]!)}`]!, `${key}:${word}:does`)! }));
+    const first = far[0]?.well;
+    return [...far.filter(t => t.well === first), ...far.filter(t => t.well !== first)];
   }
-  // Two words told after a third, that bears them out or is borne against: ": savvy and wise", ", but savvy and wise".
-  private static after(t: Told, [first, a, b]: [string, string, string], they = ''): string {
-    const against = t.well[a] === t.well[b] && t.well[a] !== t.well[first];
-    return `${against ? ', but ' : ': '}${they}${t.words[a]} ${this.join(t, a, b)} ${t.words[b]}`;
+  // The words told of somebody, the farthest from the middle first; none at the middle itself.
+  static farthest(held: Record<string, number>, key: string): string[] {
+    return this.said.filter(a => !this.shared.includes(a))
+      .map(a => ({ a, far: Math.abs(Persona.grade(held[a]!) - 3.5), roll: this.roll(`${key}:${a}`) }))
+      .filter(x => x.far > 1).sort((x, y) => y.far - x.far || x.roll - y.roll).map(x => x.a);
   }
-  private static standing(t: Told): string {
-    const pair = this.after(t, ['wealth', 'sophistication', 'worldliness']);
-    // A "though" after a "but" is one turn too many: their clan is told apart.
-    const clan = pair.includes('but ') ? ';' : t.well.sway === t.well.wealth ? ', and' : ', though';
-    return `{They} [are|is] ${t.words.wealth}${pair}${clan} {their} clan is ${t.words.sway}.`;
+  private static words(held: Record<string, number>): PersonaShown['words'] {
+    const { said } = this;
+    return Persona.quarters.map(q => ({ quarter: this.quarters[q],
+      words: Persona.of.quarters[q].filter(a => said.includes(a)).map(a => Persona.word(a, held[a]!)) }));
   }
-  private static mind(t: Told): string {
-    const mood = this.after(t, ['education', 'disposition', 'valor'], '{they} [are|is] ');
-    return `{Their} mind is ${t.words.education}${mood}.`;
+  // The first sentences that say what can be seen of them; their people and calling, or that they go unarmed, only
+  // where nothing else can. One that goes on to a trait is for those who have any.
+  private static openings(seen: Seen, any: boolean): string[] {
+    const { kind, bare, ...more } = Persona.of.seen;
+    const all = Object.entries(more).filter(([needs]) => needs.split('+').every(n => seen[n as keyof Seen]))
+      .flatMap(([, lines]) => lines);
+    return (all.length ? all : [...seen.kind ? kind! : [], ...bare!]).filter(l => any || !l.includes('{1}'));
   }
-  private static character(t: Told): string {
-    const good = this.nature.filter(a => t.well[a]), bad = this.nature.filter(a => !t.well[a]);
-    const lists = [good, bad].filter(l => l.length).map(l => this.list(l.map(a => t.words[a]!)));
-    return `{Their} personality is ${t.words.wit}; {they} can be ${lists.join(', but also ')}.`;
+  private static facts(seen: Seen): Record<string, string> {
+    const { trade, worn, hand, kind } = seen;
+    return { ...kind ? { kind: Words.article(kind) } : {}, ...trade ? { trade: Words.article(trade) } : {},
+      ...worn ? { coat: worn } : {},
+      ...hand ? { hand: Words.article(hand), arm: hand } : {} };
   }
-  // Their role at heart, and what its perk lets them do, by the perk's own sentence ("You can …").
-  private static heart(role: string): string {
-    const named = Roles.named(role), lets = Traits.of(Roles.perk(role) ?? '')?.description?.replace(/^You /, ', and ');
-    return `At heart {they} [are|is] ${MechanicsText.an(named)}${lets ?? '.'}`;
+  // The traits set into a shape: {1} what the first has them do; {and 2} the word that joins the second to the first,
+  // "and" where both are well said of them or both ill, else "but"; {Turn 3} a sentence of the third's own, begun with
+  // "But" where it goes against the second.
+  private static filled(text: string, traits: Trait[]): string {
+    return text.replace(/\{(?:(and|Turn) )?([123])\}/g, (_, join: string | undefined, n: string) => {
+      const at = Number(n) - 1;
+      if (!join) { return traits[at]!.does; }
+      const agrees = traits[at]!.well === traits[at - 1]!.well;
+      return join === 'and' ? agrees ? 'and' : 'but' : agrees ? '{They}' : 'But {they}';
+    });
   }
-  private static list(words: string[]): string {
-    return words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)!}`;
+  // One of several by a key (DR-013): the same key draws the same.
+  private static drawn(from: readonly string[], key: string): string | undefined {
+    return from[Math.floor(this.roll(key) * from.length)];
+  }
+  private static roll(key: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < key.length; i++) { h = Math.imul(h ^ key.charCodeAt(i), 16777619); }
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
   }
 }

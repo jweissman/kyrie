@@ -71,21 +71,37 @@ Feature: Skills as competence, abilities as interventions, perks as exceptional 
     In: a person's persona
     Test: is drawn by the person template, keyed by who they are, beside the qualities and name drawn as before
 
-  Scenario: a member's persona is held by the world and told as a story, each word of its own scale once, none with a figure
+  Scenario: a member's persona is held by the world and told, every word of theirs on the page once by its quarter
     Spec: test/small/persona-kept.test.ts
     In: a person's persona
-    Test: is held by the world and told as a story, each word of its own scale once, none with a figure
+    Test: is held by the world and told, every word of theirs on the page once by its quarter, none with a figure
 
   @OR-10495 @P2 @requirement
-  Scenario: a member's story joins what is well said of them to what is ill by a turn, and says every word once
+  Scenario: what is told of a member joins what is well said of them to what is ill by a turn, once at most
     Spec: test/small/persona-story.test.ts
-    In: somebody told by their graded words
-    Test: turns on a but or a though only where one word is well said and the other ill
+    In: somebody told by what stands out in them
+    Test: turns once at most, and only where one thing is well said of them and the next ill
     Wanted: The sheet's graded words told as a little story in place of four lists, each word judged well or ill so that
       the sentences can turn on it | the owner, 28 December (asks/2026-12-22-sheet-encyclopedia-loops.md)
     Status: closed (28 Dec): PersonaStory, from personaFeeling beside the words; every word said once, the pronouns the
-      world's; "manner" said where the owner's example says "form", since a transparent form is see-through
+      world's; "manner" said where the owner's example says "form", since a transparent form is see-through. Told
+      otherwise since 25 Dec (DR-415): three things that stand out in place of every word, the words under them
     When: M22-beta, Game
+
+  Scenario: somebody is told by the three words farthest from the middle, each by a thing they do, and no word at the middle
+    Spec: test/small/persona-story.test.ts
+    In: somebody told by what stands out in them
+    Test: tells the three words farthest from the middle by a thing they do, an end before the rest, and no other
+
+  Scenario: something seen of somebody (what they were, wear or carry) is told before anything judged
+    Spec: test/small/persona-story.test.ts
+    In: somebody told by what stands out in them
+    Test: says something seen of them first, and only what can be seen
+
+  Scenario: two people of one life are told unlike each other
+    Spec: test/small/persona-story.test.ts
+    In: somebody told by what stands out in them
+    Test: is told unlike the others of one life
 
   Scenario: a member's persona is the same on replay, and kept and opened again
     Spec: test/small/persona-kept.test.ts

@@ -85,6 +85,11 @@ export class CharacterPage {
   static Born({ born: b }: { born: NonNullable<CharacterSheet['born']> }) {
     return <p className="born"><b>Born under {b.sign.replace(/^The /, 'the ')}.</b> {Typography.curl(b.gifts.join(' '))}</p>;
   }
+  // What they are at heart, and what it lets them do, of whoever's page it is: "A provider at heart. Can find …".
+  static Heart({ heart: h }: { heart: NonNullable<CharacterSheet['heart']> }) {
+    return <p className="born"><b>{Words.upper(Words.article(h.name))} at heart.</b> {Typography.curl((h.line ?? '')
+      .replace(/^You can /, 'Can '))}</p>;
+  }
   // A level's development: what it is, and each way of spending it with what it would change (the head of E, the
   // build, lifted above what they do: the one thing on the page to decide, chosen from the frame's menu).
   static Development({ member: m }: { member: MemberRow }) {
@@ -135,14 +140,14 @@ export class CharacterPage {
       </div>
     );
   }
-  // The build, as far as the sheet holds it now: how far the next level is (a measure) and what it will bring, and the
-  // sign they were born under with its gifts. Its later parts (three levels ahead, perks, legends, the book's open
+  // The build, as far as the sheet holds it now: how far the next level is (a measure) and what it will bring, the sign
+  // they were born under with its gifts, and what they are at heart. Its later parts (three levels ahead, perks, legends, the book's open
   // places) are the design's later slices.
   static Build({ member: m }: { member: MemberRow }) {
     const [got, of] = m.toward && !m.toward.ready ? [m.toward.have, m.toward.need] : [m.experience, 0];
     const brings = m.toward && !m.toward.ready ? m.next?.length ? `Level ${m.toward.level} brings ${m.next.join(', ')}.`
       : undefined : m.progress && !m.development ? `${m.progress}.` : undefined;
-    if (!of && !brings && !m.sheet?.born) { return null; }
+    if (!of && !brings && !m.sheet?.born && !m.sheet?.heart) { return null; }
     return (
       <section className="build" aria-label="The build">
         {of > 0 && <p className="gauge"><span className="label">To level {m.level + 1}</span><span className="of">
@@ -150,6 +155,7 @@ export class CharacterPage {
             style={{ width: `${Math.min(100, (got / of) * 100)}%` }} /></span></p>}
         {brings && <p className="progress">{Typography.curl(brings)}</p>}
         {m.sheet?.born && <CharacterPage.Born born={m.sheet.born} />}
+        {m.sheet?.heart && <CharacterPage.Heart heart={m.sheet.heart} />}
       </section>
     );
   }
@@ -185,11 +191,14 @@ export class CharacterPage {
       <ul className="saves">{saves.map(b => <li key={b.short ?? b.label}><span className="line">{b.line ?? b.label}</span>
         {b.against && <small>{Typography.curl(`vs ${b.against}`)}</small>}</li>)}</ul></section>;
   }
-  // Who they are: the story of their graded words as the world holds them (CharacterSheet.persona).
+  // Who they are: told by what stands out in them, and under it every graded word they have, by its quarter, small
+  // (CharacterSheet.persona).
   static Persona({ member: m }: { member: MemberRow }) {
     const told = m.sheet?.persona;
     return told ? <section className="persona" aria-label="Who they are"><h3>Who they are</h3>
-      <p>{Typography.curl(told)}</p></section> : null;
+      <p>{Typography.curl(told.told)}</p>
+      <dl className="graded">{told.words.map(q => <div key={q.quarter}><dt>{q.quarter}</dt>
+        <dd>{q.words.join(', ')}</dd></div>)}</dl></section> : null;
   }
   // What the blow's line and the body already say, not said again in the Fighting column.
   static readonly banded: ReadonlySet<string> = new Set(['Hit points', 'Strikes with', 'To land a blow', 'To act first',
@@ -204,14 +213,16 @@ export class CharacterPage {
         <dt>{b.label}</dt><dd>{Typography.curl(b.value)}</dd></div>)}</dl>
     </section>;
   }
-  // Where they stand in the world, as far as the sheet holds it now: what they were before (the background), the
-  // company's bonds (the book's fifth tier: BondsShown, each by name, word and step), and the company's goals while no
-  // scribe keeps a journal. Station, distinctions and the name heard are the design's later slices.
+  // Where they stand in the world, as far as the sheet holds it now: what they were before (the background), where
+  // what is told of who they are does not say it already; the company's bonds (the book's fifth tier: BondsShown, each
+  // by name, word and step); and the company's goals while no scribe keeps a journal. Station, distinctions and the
+  // name heard are the design's later slices.
   static Stands({ app, member: m, screen }: { app: ReaderApp; member: MemberRow; screen: Screen }) {
     const bonds = screen.bonds ?? [], goals = !Surfaces.has(screen, 'the_journal');
-    if (!m.background && !bonds.length && !goals) { return null; }
+    const was = m.background?.toLowerCase(), once = was && !m.sheet?.persona?.told.toLowerCase().includes(was);
+    if (!once && !bonds.length && !goals) { return null; }
     return <section className="stands" aria-label="Where they stand in the world">
-      {m.background && <p className="once">{Typography.curl(`Once ${Words.article(m.background.toLowerCase())}.`)}</p>}
+      {once && <p className="once">{Typography.curl(`Once ${Words.article(was)}.`)}</p>}
       {bonds.length > 0 && <section className="bonds"><h3>Bonds</h3><p className="skill-line">{bonds.map((b, i) =>
         <span key={b.id}>{i > 0 && ' · '}{Typography.curl(b.line)}</span>)}</p></section>}
       {goals && <CompanyGoals.View frame={app.state.frame!} />}

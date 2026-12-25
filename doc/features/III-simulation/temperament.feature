@@ -65,7 +65,7 @@ Feature: Temperament in how a person acts and speaks, never in what an act means
       beauty and sway | the owner, 3 December (ruled)
     Spec: test/small/generation-setting.test.ts
     In: the persona core, drawn
-    Test: derives each of the six from its three terms, within 3 to 18
+    Test: derives each of the six from its three terms, each word saying its value
     Status: closed (24 Dec, triage-1224): the Deem template `persona` (data/generation) draws a person's 26 graded
       words and their six as the ruled projection, each score within the reach of its three terms over 300 people
       drawn, the same people from the same seed. The remainder is OR-7420 (I-play/sheet-kinds.feature): creation's

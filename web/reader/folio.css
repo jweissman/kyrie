@@ -227,9 +227,13 @@
 :root [data-theme="folio"] .character .saves li { display: grid; gap: 0; padding: 4px 0; border-top: 1px solid var(--hair); }
 :root [data-theme="folio"] .character .saves .line { font: 500 var(--fs-body)/1.35 var(--do); color: var(--ink); font-variant-numeric: tabular-nums; }
 :root [data-theme="folio"] .character .saves small { font: 400 var(--fs-caption)/1.4 var(--do); color: var(--dim); }
-/* Who they are: their story at the column's foot. */
+/* Who they are at the column's foot: what stands out in them, and every graded word of theirs small under it. */
 :root [data-theme="folio"] .character .persona { margin-top: 6px; }
 :root [data-theme="folio"] .character .persona p { margin: 2px 0 0; font: 400 var(--fs-body)/1.5 var(--told); color: var(--ink); }
+:root [data-theme="folio"] .character .persona .graded { margin: 8px 0 0; display: grid; gap: 2px; font: 400 var(--fs-caption)/1.45 var(--do); color: var(--dim); }
+:root [data-theme="folio"] .character .persona .graded > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0 8px; }
+:root [data-theme="folio"] .character .persona .graded dt { font-weight: 500; }
+:root [data-theme="folio"] .character .persona .graded dd { margin: 0; }
 /* B, what they do; E, the build; C, what they carry; D, where they stand. */
 :root [data-theme="folio"] .character :is(.progress, .development) { font-size: var(--fs-body); }
 /* What they do (slice 2): each act a line, its name, its kind small, its dice, its figures quiet after;

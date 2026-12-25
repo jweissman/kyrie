@@ -9,13 +9,13 @@ import { QualityWords } from '../../src/presentation/quality-words';
 import { PersonaFacts } from '../../src/campaign/persona-facts';
 import { Content } from '../../src/content';
 import { ItemCatalog } from '../../src/item-catalog';
-import { PersonaStory } from '../../src/presentation/persona-story';
+import { PersonaStory, type PersonaShown } from '../../src/presentation/persona-story';
 
 // Who each of the company is (eco's persona; the owner, 3 and 4 December): drawn by the person template, the one way a
 // person is made, keyed by their own identity, kept on their record and held by the world (core.kyr's persona), and
-// shown on their page in four quarters of words, never a word with its figure, nor a word for a quality's faculty
-// (OR-7999). Their wealth is the company's coin and their sway its station, where the world holds one. The SRD six and
-// names are drawn as before (OR-7420 derives them).
+// shown on their page in four quarters of words under what is told of them (PersonaStory), never a word with its
+// figure, nor a word for a quality's faculty (OR-7999). Their wealth is the company's coin and their sway its
+// station, where the world holds one. The SRD six and names are drawn as before (OR-7420 derives them).
 const place = (of: number, station = '') => `
   Place yard "the yard" is room at 0, 0 outdoors.
   Company party "You" of ${of} at yard.${station ? `\n  Initially Assert stationOf(party, ${station}).` : ''}
@@ -25,7 +25,7 @@ const words = (JSON.parse(readFileSync(table, 'utf8')) as {
   personaWords: { groups: Record<string, string[]> } }).personaWords.groups;
 const sheets = (t: Tiny | PlaySession) => {
   const screen = t instanceof Tiny ? t.screen : ScreenModel.build(t.campaign);
-  return screen.party.map(m => (m as { sheet?: { persona?: string } }).sheet?.persona);
+  return screen.party.map(m => (m as { sheet?: { persona?: PersonaShown } }).sheet?.persona);
 };
 const members = (s: PlaySession) => s.campaign.readout.creatures
   .filter(c => s.campaign.readout.partyIds.includes(c.id));
@@ -54,22 +54,22 @@ describe('a person\'s persona', () => {
       .toEqual(Object.entries(drawn).filter(([w]) => !['wit', 'demeanor'].includes(w)));
     expect(() => made({ wiit: 6 })).toThrow('No persona word wiit');
   });
-  it('is held by the world and told as a story, each word of its own scale once, none with a figure', async () => {
+  it('is held by the world and told, every word of theirs on the page once by its quarter, none with a figure', async () => {
     const t = await Tiny.start(place(3), { horizon: [], party: [['Ada', 'warrior'], ['Bel', 'mage'], ['Cor', 'cleric']]
       .map(([name, classId]) => ({ name, raceId: 'human', classId })) });
     const shown = sheets(t);
-    expect(shown.map(told => /^\w+/.exec(told!)![0])).toEqual(['Ada', 'Bel', 'Cor']);
+    expect(shown.map(p => /^\w+/.exec(p!.like)![0])).toEqual(['Ada', 'Bel', 'Cor']);
+    expect(shown[0]!.words.map(q => q.quarter)).toEqual(['Body', 'Standing', 'Mind', 'Nature']);
     // Every word but those that grade a quality's own faculty, which the quality's word says (OR-7999).
     const faculties = Object.values(QualityWords.faculty);
-    expect([...PersonaStory.said].map(String).sort())
+    expect([...PersonaStory.said].sort())
       .toEqual(Object.keys(words).filter(w => !faculties.includes(w)).sort());
     // Each word the page says is the world's fact of them.
     const ref = t.campaign.module.entities.find(e => e.creatureId === t.screen.party[0]!.id)!.id;
-    for (const a of PersonaStory.said) {
-      const held = t.world.number({ kind: 'call', name: 'persona', args: [ref, `persona_${a}`] });
-      expect(shown[0]).toContain(Persona.word(a, held));
-    }
-    expect(shown.join(' ')).not.toMatch(/\d|\{|\[|undefined/);
+    const held = PersonaStory.said.map(a =>
+      Persona.word(a, t.world.number({ kind: 'call', name: 'persona', args: [ref, `persona_${a}`] })));
+    expect(shown[0]!.words.flatMap(q => q.words).sort()).toEqual(held.sort());
+    expect(shown.map(p => `${p!.told} ${p!.like}`).join(' ')).not.toMatch(/\d|\{|\[|undefined/);
   });
   it('is the same on replay, and kept and opened again', async () => {
     const t = await Tiny.start(place(1), { horizon: [] }), replay = await Tiny.start(place(1), { horizon: [] });
@@ -82,8 +82,9 @@ describe('a person\'s persona', () => {
   });
   it('says the company\'s wealth by its coin, and its sway by its station', async () => {
     const t = await Tiny.start(place(1, 'station_aristocrat'), { horizon: ['station'] }), c = members(t.session)[0]!;
-    expect(sheets(t)[0]).toContain(` ${Persona.word('wealth', PersonaFacts.wealth(c.state.gold))}`);
-    expect(sheets(t)[0]).toContain('clan is influential.');
+    const standing = sheets(t)[0]!.words.find(q => q.quarter === 'Standing')!.words;
+    expect(standing).toContain(Persona.word('wealth', PersonaFacts.wealth(c.state.gold)));
+    expect(standing).toContain('influential');
     expect([0, 7, 8, 59, 60, 2000].map(n => PersonaFacts.wealth(n))).toEqual([1, 1, 2, 2, 3, 6]);
   });
 });

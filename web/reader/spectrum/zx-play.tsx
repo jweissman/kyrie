@@ -1,3 +1,4 @@
+import { RecruitSaid } from '../../../src/presentation/recruit-said';
 import type { ReaderApp } from '../reader-app';
 import type { Choice } from '../../../src/presentation/choice-list';
 import type { Frame } from '../../../src/creation/protocol';
@@ -127,12 +128,14 @@ export class ZxPlay {
       default: return [];
     }
   }
-  // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines; the
-  // talk's question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
+  // Someone talked with: their likeness where they have one, else the place's; the exchange's last lines, and under
+  // them, of one who would join, who they are and what they ask (RecruitSaid, as the terminal says it); the talk's
+  // question (TalkQuestion: an answer owed, what can be said, Trade, the leave).
   static talk(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, subject = t.talk.subject, face = subject.portrait;
     const depths = (t as { depths?: Depths }).depths;
-    const lines = ZxPlay.said(t.lines, ZxPlay.heard);
+    const joins = subject.recruit && RecruitSaid.line(subject.name, subject.recruit, frame.screen.purse.coin);
+    const lines = [...ZxPlay.said(t.lines, ZxPlay.heard), ...joins ? [{ text: ZxPages.plain(joins), kind: 'line' }] : []];
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.asked(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),

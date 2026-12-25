@@ -2,14 +2,18 @@ import type { DeemValue } from 'deem';
 
 // A person's persona (eco's, the owner, 3 December; memory reference-eco-person): twenty-six graded words in four
 // quarters (physical, social, mental, spiritual), each drawn from 1 to 6 (the ends one in fifty), said by its own scale
-// of four words (data/generation/tables/persona.json: 1 the first, 2-3 the second, 4-5 the third, 6 the fourth). Drawn
+// of six words (data/generation/tables/persona.json: eco's four at 1, 2, 5 and 6, and two between them; four words for
+// six values had given ninety-eight people in a hundred one of the same two: OR-11310, DR-415). Drawn
 // by the generation setting's `person` template, the one way a person is made (the owner, 4 December), keyed by the
 // person's own stable identity (see Content.created), and kept on their record as twenty-six digits in the template's
 // order: what the world says of them (CreatureFacts' persona measure) and what their page shows (CharacterSheets) read
 // it. The SRD six are not derived from it yet (OR-7420).
 export type Quarter = 'physical' | 'social' | 'mental' | 'spiritual';
+// telling: what somebody does who is at a value of a word, by both ("cunning+5"); seen and told: the sentences they are
+// told in (PersonaStory).
 export interface PersonaScale { words: Record<string, string[]>; well: Record<string, boolean[]>;
-  tiers: Record<string, number>; quarters: Record<Quarter, string[]> }
+  tiers: Record<string, number>; quarters: Record<Quarter, string[]>; telling: Record<string, string[]>;
+  seen: Record<string, string[]>; told: Record<string, string[]> }
 export class Persona {
   static readonly quarters: readonly Quarter[] = ['physical', 'social', 'mental', 'spiritual'];
   private static scale?: PersonaScale;
@@ -20,7 +24,10 @@ export class Persona {
       [...String(template[q]).matchAll(/(?:\{|, )(\w+): /g)].map(m => m[1]!)])) as Record<Quarter, string[]>;
     this.scale = { words: this.groups(tables, 'personaWords') as Record<string, string[]>,
       well: this.groups(tables, 'personaFeeling') as Record<string, boolean[]>,
-      tiers: this.groups(tables, 'personaTier') as Record<string, number>, quarters };
+      tiers: this.groups(tables, 'personaTier') as Record<string, number>, quarters,
+      telling: this.groups(tables, 'personaTelling') as Record<string, string[]>,
+      seen: this.groups(tables, 'personaSeen') as Record<string, string[]>,
+      told: this.groups(tables, 'personaTold') as Record<string, string[]> };
   }
   private static groups(tables: Record<string, unknown>, name: string): Record<string, unknown> {
     return (tables[name] as { groups: Record<string, unknown> }).groups;
@@ -58,11 +65,11 @@ export class Persona {
     return Object.fromEntries(this.order.map((a, i) => [a, Number(packed[i])]));
   }
   // The word a value says on its word's own scale.
-  static word(attribute: string, value: number): string { return this.of.words[attribute]![this.step(value)]!; }
+  static word(attribute: string, value: number): string { return this.of.words[attribute]![this.grade(value) - 1]!; }
   // Whether that word is well said of somebody, or ill (personaFeeling).
-  static well(attribute: string, value: number): boolean { return this.of.well[attribute]![this.step(value)]!; }
-  // Where a value stands on its scale of four words, from nought: the upper half its third word and its fourth.
-  static step(value: number): number {
-    return this.of.tiers[String(Math.min(6, Math.max(1, Math.round(value))))]!;
-  }
+  static well(attribute: string, value: number): boolean { return this.of.well[attribute]![this.grade(value) - 1]!; }
+  // Where a value stands of eco's four grades, from nought, which a perk is asked by (TraitPerks): the upper half its
+  // third and its fourth.
+  static step(value: number): number { return this.of.tiers[String(this.grade(value))]!; }
+  static grade(value: number): number { return Math.min(6, Math.max(1, Math.round(value))); }
 }

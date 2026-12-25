@@ -35,6 +35,13 @@ export class SheetCharacter {
       await d.key('c'); await d.key('i');
     });
     await cam.step('thing', `The character on the Spectrum, ${caption}: one thing of it`, () => d.key('Enter'));
+    await cam.step('read', `The character on the Spectrum, ${caption}: who they are, over their acts and qualities`,
+      async () => {
+        await d.key('Escape'); await d.key('Escape');
+        const read = page.locator('.zx-rows [data-row="read"]');
+        if (!await read.count()) { await page.locator('.zx-rows [data-row="else"]').click(); }
+        await read.click();
+      });
     await page.close();
   }
   // The frame's menu beside the page (SheetMenu, OR-8545): what they carry, where they carry anything, else the acts
@@ -91,6 +98,11 @@ export class SheetCharacter {
       // What they do (section B, slice 2), scrolled to its head: on a phone it follows the body, below the first view.
       await cam.step('does', `The character, ${company.caption}: what they do`, async () => {
         await page.evaluate(() => document.querySelector('.character .does')?.scrollIntoView({ block: 'start' }));
+        await d.settle();
+      });
+      // Who they are, under their saves: what is told of them, and every graded word they have (DR-415).
+      await cam.step('who', `The character, ${company.caption}: who they are`, async () => {
+        await page.evaluate(() => document.querySelector('.character .persona')?.scrollIntoView({ block: 'center' }));
         await d.settle();
       });
       // What they carry (section C, slice 4), its foot in view: the body plan's lower slots, the pack and the load.

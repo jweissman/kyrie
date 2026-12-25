@@ -21,10 +21,12 @@ export class RecruitSaid {
       `armour class ${b.armour}${b.worn ? `, ${b.worn}` : ''}`,
       `${b.hp < b.maxHp ? `${b.hp} of ` : ''}${b.maxHp} hit points`].join(' · ');
   }
-  // "Carlin would join the company: a human ranger of level 1, asking 6 coin. Can shoot, call animal companion."
+  // "Carlin would join the company: a human ranger of level 1, asking 6 coin. Can shoot, call animal companion. Carlin
+  // walks toward the noise, but he pays his debts a little late."
   static line(name: string, r: Recruit, coin: number): string {
     const can = r.techniques.length ? ` Can ${r.techniques.map(t => t.name.toLowerCase()).join(', ')}.` : '';
     // By their name alone, as the page's talk heads them ("Wenna", not "Wenna, a girl with a bow").
-    return `${name.split(', ')[0]} would join the company: ${this.summary(r, coin)}.${can}`;
+    const like = r.sheet.persona ? ` ${r.sheet.persona.like}` : '';
+    return `${name.split(', ')[0]} would join the company: ${this.summary(r, coin)}.${can}${like}`;
   }
 }

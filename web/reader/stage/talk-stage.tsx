@@ -272,6 +272,7 @@ export class TalkStage {
     return (
       <section className="recruit" aria-label="What they would bring">
         <p className="summary">{Typography.curl(Words.upper(RecruitSaid.summary(r, coin)))}</p>
+        {r.sheet.persona && <p className="like">{Typography.curl(r.sheet.persona.like)}</p>}
         <p className="bearing">{Typography.curl(RecruitSaid.fight(r) ?? '')}</p>
         {(r.sheet.skills.length > 0 || r.techniques.length > 0) && <p className="skills-line">{Typography.curl([
           r.sheet.skills.some(s => !s.means)

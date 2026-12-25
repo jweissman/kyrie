@@ -1,40 +1,81 @@
 import { describe, expect, it } from 'bun:test';
-import { PersonaStory, type Told } from '../../src/presentation/persona-story';
+import { VoiceWords } from 'kyr-lang';
+import { PersonaStory, type Seen } from '../../src/presentation/persona-story';
+import { CharacterSheets } from '../../src/presentation/character-sheet';
 import { Persona } from '../../src/ports/persona';
 import { Content } from '../../src/content';
+import { ItemCatalog } from '../../src/item-catalog';
+import { PeopleTold } from '../../scripts/people-told';
 
-// The owner's own example (28 December, asks/2026-12-22-sheet-encyclopedia-loops.md), word for word but for "form",
-// said "manner" here so that a transparent one is not see-through.
-const tilda: Told = { name: 'Tilda', pronouns: 'she', words: { vigor: 'flourishing', cunning: 'crafty',
-  guile: 'beguiling', wealth: 'well-off', sophistication: 'savvy', worldliness: 'well-informed', sway: 'marginal',
-  education: 'tutored', disposition: 'hopeful', valor: 'bold', wit: 'sardonic', empathy: 'benevolent',
-  integrity: 'sound', beauty: 'radiant', warmth: 'affable', resolve: 'relentless', philosophy: 'narrow',
-  faith: 'devout', demeanor: 'proud', justice: 'severe' }, well: {} };
-const ill = ['crafty', 'marginal', 'sardonic', 'relentless', 'narrow', 'proud', 'severe'];
-const judged = (t: Told, bad: string[]): Told => ({ ...t,
-  well: Object.fromEntries(Object.entries(t.words).map(([a, w]) => [a, !bad.includes(w)])) });
+// Who somebody is, told by what stands out in them (DR-415; the owner, 25 December: "The most damning thing is how
+// repetitious the character descriptions are"; OR-11310): something seen first, then what three of their words have
+// them do, none of them a word at the middle; every word they have kept beside it, for their sheet.
+const plain = (): Record<string, number> => Object.fromEntries(Persona.order.map((a, i) => [a, 3 + i % 2]));
+const seen: Seen = { trade: 'thatcher', worn: 'ring mail', hand: 'axe', kind: 'dwarf warrior' };
+const told = (words: Record<string, number>, at = seen, name = 'Tilda', pronouns = 'she') =>
+  PersonaStory.of(name, pronouns, { ...plain(), ...words }, at);
+const callings = ['warrior', 'thief', 'mage', 'cleric', 'ranger', 'bard'];
+// Eight people of each of twelve countries, each told as their page tells them.
+const people = () => Array.from({ length: 12 }, (_, s) => Array.from({ length: 8 }, (_x, i) => {
+  const c = new Content(`s${s}`).createCreature(ItemCatalog.canon, `p${i}`,
+    { raceId: 'human', classId: callings[(i * 5 + s) % 6]!, ...i % 3 ? { backgroundId: i % 2 ? 'sage' : 'acolyte' } : {} });
+  return { name: c.name, told: CharacterSheets.told(ItemCatalog.canon, c, Persona.unpack(c.persona!),
+    { pronouns: ['she', 'he', 'they'][i % 3]! }).told };
+}));
 
-describe('somebody told by their graded words', () => {
-  it('turns on a but or a though only where one word is well said and the other ill', () => {
-    expect(PersonaStory.told(judged(tilda, ill))).toBe('Tilda appears flourishing but she is crafty; her manner is '
-      + 'beguiling. She is well-off: savvy and well-informed, though her clan is marginal. Her mind is tutored: she is '
-      + 'hopeful and bold. Her personality is sardonic; she can be benevolent, sound, radiant, affable and devout, but '
-      + 'also relentless, narrow, proud and severe.');
-    const poor = judged({ ...tilda, pronouns: 'they', words: { ...tilda.words, vigor: 'unwell', wealth: 'impoverished',
-      education: 'unlettered' } }, [...ill, 'unwell', 'impoverished', 'unlettered']);
-    expect(PersonaStory.told(poor)).toStartWith('Tilda appears unwell and they are crafty; their manner is beguiling. '
-      + 'They are impoverished, but savvy and well-informed; their clan is marginal. Their mind is unlettered, but they '
-      + 'are hopeful and bold.');
-    expect(PersonaStory.told(judged(tilda, []))).toEndWith('radiant, affable, relentless, narrow, devout, proud and severe.');
+describe('somebody told by what stands out in them', () => {
+  const lives = people();
+  it('tells the three words farthest from the middle by a thing they do, an end before the rest, and no other', () => {
+    const words = { valor: 1, faith: 6, wit: 5, wealth: 1, sway: 6 }, t = told(words).told;
+    const lines = (a: string, v: number) => Persona.of.telling[`${a}+${v}`]!
+      .map(l => VoiceWords.render(l, { actor: 'Tilda', pronoun: 'she' }));
+    for (const [a, v] of [['valor', 1], ['faith', 6], ['wit', 5]] as const) {
+      expect(lines(a, v).some(l => t.includes(l))).toBe(true);
+    }
+    expect(PersonaStory.farthest({ ...plain(), ...words }, 'k').slice(0, 2).sort()).toEqual(['faith', 'valor']);
+    expect(PersonaStory.farthest({ ...plain(), ...words }, 'k')).toHaveLength(3);
   });
-  it('ends on the role they have at heart, and what it lets them do', () => {
-    expect(PersonaStory.told({ ...judged(tilda, ill), role: 'provider' })).toEndWith('proud and severe. At heart she is a '
-      + 'provider, and can find the company a day\'s food outside a town, once a day.');
-    expect(PersonaStory.told({ ...judged(tilda, ill), role: 'inventor' })).toEndWith('At heart she is an inventor.');
+  it('says something seen of them first, and only what can be seen', () => {
+    const of = (at: Seen) => told({ valor: 5, wit: 2, faith: 5 }, at).told.split('. ')[0]!;
+    expect(of(seen)).toMatch(/thatcher|ring mail|axe/);
+    expect(of({ kind: 'dwarf warrior', hand: 'axe' })).toMatch(/\baxe\b/);
+    expect(of({ kind: 'elf mage' })).toMatch(/elf mage|unarmed|plain clothes|no weapon/);
+    expect(of({})).toMatch(/unarmed|plain clothes|no weapon/);
   });
-  it('has every word of every scale judged, well or ill', () => {
-    new Content('judged');
-    expect(Object.fromEntries(Object.entries(Persona.of.well).map(([a, w]) => [a, w.length])))
-      .toEqual(Object.fromEntries(Object.entries(Persona.of.words).map(([a, w]) => [a, w.length])));
+  it('turns once at most, and only where one thing is well said of them and the next ill', () => {
+    expect(told({ valor: 5, faith: 2 }).like).toMatch(/^Tilda .+, and she /);
+    expect(told({ valor: 5, demeanor: 1 }).like).toMatch(/^Tilda .+, but she /);
+    for (const p of lives.flat()) { expect(p.told.match(/\bbut\b/gi)?.length ?? 0).toBeLessThanOrEqual(1); }
+  });
+  it('is the same whatever they are called, and agrees with who they are', () => {
+    const words = { valor: 5, resolve: 2, integrity: 6 }, tilda = told(words).told;
+    expect(told(words, seen, 'Bram').told).toBe(tilda.replaceAll('Tilda', 'Bram'));
+    expect(told({ valor: 1, vigor: 5 }, seen, 'Tilda', 'they').like)
+      .toMatch(/^Tilda jumps at a dropped spoon, but they (wake|walk|shrug) /);
+    const plainer: Record<string, number>[] = [{}, { valor: 5 }, { valor: 5, wit: 2 }];
+    for (const few of plainer) {
+      const p = told(few);
+      expect(`${p.told} ${p.like}`).not.toMatch(/undefined|\{|\[/);
+      expect(p.like).toStartWith('Tilda ');
+    }
+  });
+  it('is told unlike the others of one life', () => {
+    const all = lives.map(l => PeopleTold.alike(l)), mean = (of: 'words' | 'sentences') =>
+      all.reduce((n, a) => n + a[of], 0) / all.length;
+    // The four fixed sentences had shared 0.42 of their words, and more than half of their sentences were built alike.
+    expect(mean('words')).toBeLessThan(0.16);
+    expect(mean('sentences')).toBeLessThan(0.12);
+  });
+  it('has every scale of six words, no word on two, each judged, and a line for each end of every word it tells', () => {
+    const scales = Object.entries(Persona.of.words), words = scales.flatMap(([, w]) => w);
+    expect(scales.map(([a, w]) => [a, w.length, Persona.of.well[a]!.length])).toEqual(scales.map(([a]) => [a, 6, 6]));
+    expect(new Set(words).size).toBe(words.length);
+    const wanted = PersonaStory.said.filter(a => !['wealth', 'sway'].includes(a)).flatMap(a => [1, 2, 5, 6].map(v => `${a}+${v}`));
+    expect(Object.keys(Persona.of.telling).sort()).toEqual(wanted.sort());
+    // Each line is a verb that agrees with who does it, or one that never changes; no word of a scale judges them.
+    for (const l of Object.values(Persona.of.telling).flat()) {
+      expect(l).toMatch(/^(?:(?:still|never) )?\[\w+\|\w+\] |^(?:can|cannot|will|would) /);
+      expect(words.filter(w => new RegExp(`\\b${w}\\b`).test(l)).map(w => `${w}: ${l}`)).toEqual([]);
+    }
   });
 });

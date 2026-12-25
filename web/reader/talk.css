@@ -109,6 +109,7 @@
 .recruit { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--edge-strong);
   box-shadow: inset 2px 0 0 var(--edge-strong); }
 .recruit .summary { margin: 0 0 4px; font: 500 15px var(--do); color: var(--ivory); }
+.recruit .like { margin: 4px 0; font: 400 15px/1.45 var(--told); color: var(--ivory); }
 .recruit .bearing, .recruit .skills-line { margin: 4px 0; color: var(--dim); font: 400 14px/1.45 var(--do); }
 
 .close { all: unset; cursor: pointer; position: absolute; top: var(--safe-y, var(--safe-t));

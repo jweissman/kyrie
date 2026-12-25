@@ -41,196 +41,417 @@
    "6": 3
   }
  },
+ "personaGrade": {
+  "discriminator": "value",
+  "groups": {
+   "1": 0,
+   "2": 1,
+   "3": 2,
+   "4": 3,
+   "5": 4,
+   "6": 5
+  }
+ },
  "personaWords": {
   "discriminator": "attribute",
   "groups": {
-   "verve": [
-    "languorous",
-    "vigorous",
-    "impetuous",
-    "ferocious"
-   ],
-   "brawn": [
-    "weak",
-    "robust",
-    "mighty",
-    "indomitable"
-   ],
-   "cunning": [
-    "foolish",
-    "sly",
-    "crafty",
-    "manipulative"
-   ],
-   "agility": [
-    "clumsy",
-    "nimble",
-    "spry",
-    "balletic"
-   ],
-   "guile": [
-    "transparent",
-    "convincing",
-    "beguiling",
-    "insidious"
-   ],
-   "vigor": [
-    "dying",
-    "unwell",
-    "flourishing",
-    "triumphant"
-   ],
-   "wealth": [
-    "impoverished",
-    "well-off",
-    "luxuriant",
-    "decadent"
-   ],
-   "sophistication": [
-    "unpretentious",
-    "savvy",
-    "urbane",
-    "sleek"
-   ],
-   "sway": [
-    "inconsequential",
-    "marginal",
-    "influential",
-    "sovereign"
-   ],
-   "worldliness": [
-    "clueless",
-    "well-informed",
-    "wise",
-    "prescient"
-   ],
-   "acuity": [
-    "dense",
-    "intuitive",
-    "incisive",
-    "brilliant"
-   ],
-   "gravity": [
-    "superficial",
-    "substantial",
-    "profound",
-    "inscrutable"
-   ],
-   "education": [
-    "unlettered",
-    "literate",
-    "tutored",
-    "well-read"
-   ],
-   "disposition": [
-    "dismal",
-    "hopeful",
-    "propitious",
-    "roseate"
-   ],
-   "valor": [
-    "timid",
-    "bold",
-    "courageous",
-    "fearless"
-   ],
-   "presence": [
-    "bland",
-    "charismatic",
-    "captivating",
-    "magnetic"
-   ],
-   "wit": [
-    "grim",
-    "droll",
-    "sardonic",
-    "acerbic"
-   ],
-   "empathy": [
-    "sadistic",
-    "generous",
-    "benevolent",
-    "selfless"
-   ],
-   "integrity": [
-    "uncertain",
-    "sound",
-    "solid",
-    "incorruptible"
-   ],
-   "beauty": [
-    "ugly",
-    "fair",
-    "radiant",
-    "resplendent"
-   ],
-   "warmth": [
-    "repulsive",
-    "inoffensive",
-    "affable",
-    "likeable"
-   ],
-   "resolve": [
-    "vacillating",
-    "steadfast",
-    "intrepid",
-    "relentless"
-   ],
-   "philosophy": [
-    "naive",
-    "narrow",
-    "contemplative",
-    "enlightened"
-   ],
-   "faith": [
-    "materialistic",
-    "spiritual",
-    "devout",
-    "militant"
-   ],
-   "demeanor": [
-    "arrogant",
-    "proud",
-    "humble",
-    "serene"
-   ],
-   "justice": [
-    "arbitrary",
-    "severe",
-    "harsh",
-    "firm"
-   ]
+   "verve": ["languorous", "vigorous", "brisk", "spirited", "impetuous", "ferocious"],
+   "brawn": ["weak", "robust", "sturdy", "strong", "mighty", "indomitable"],
+   "cunning": ["foolish", "sly", "canny", "shrewd", "crafty", "manipulative"],
+   "agility": ["clumsy", "nimble", "quick", "limber", "spry", "balletic"],
+   "guile": ["transparent", "convincing", "plausible", "persuasive", "beguiling", "insidious"],
+   "vigor": ["dying", "unwell", "hale", "hearty", "flourishing", "triumphant"],
+   "wealth": ["impoverished", "comfortable", "well-off", "affluent", "luxuriant", "decadent"],
+   "sophistication": ["unpretentious", "savvy", "polished", "refined", "urbane", "sleek"],
+   "sway": ["inconsequential", "marginal", "known", "influential", "powerful", "sovereign"],
+   "worldliness": ["clueless", "well-informed", "travelled", "knowing", "wise", "prescient"],
+   "acuity": ["dense", "intuitive", "quick-witted", "sharp", "incisive", "brilliant"],
+   "gravity": ["superficial", "substantial", "serious", "weighty", "profound", "inscrutable"],
+   "education": ["unlettered", "literate", "schooled", "lettered", "tutored", "well-read"],
+   "disposition": ["dismal", "hopeful", "cheerful", "sanguine", "propitious", "roseate"],
+   "valor": ["timid", "bold", "steady", "brave", "courageous", "fearless"],
+   "presence": ["bland", "charismatic", "engaging", "striking", "captivating", "magnetic"],
+   "wit": ["grim", "droll", "dry", "wry", "sardonic", "acerbic"],
+   "empathy": ["sadistic", "generous", "kind", "compassionate", "benevolent", "selfless"],
+   "integrity": ["uncertain", "sound", "honest", "upright", "solid", "incorruptible"],
+   "beauty": ["ugly", "fair", "comely", "handsome", "radiant", "resplendent"],
+   "warmth": ["repulsive", "inoffensive", "pleasant", "friendly", "affable", "likeable"],
+   "resolve": ["vacillating", "steadfast", "determined", "dogged", "intrepid", "relentless"],
+   "philosophy": ["naive", "narrow", "practical", "thoughtful", "contemplative", "enlightened"],
+   "faith": ["materialistic", "spiritual", "observant", "pious", "devout", "militant"],
+   "demeanor": ["arrogant", "proud", "composed", "modest", "humble", "serene"],
+   "justice": ["arbitrary", "severe", "strict", "even-handed", "harsh", "firm"]
   }
  },
  "personaFeeling": {
   "discriminator": "attribute",
   "groups": {
-   "verve": [false, true, false, false],
-   "brawn": [false, true, true, true],
-   "cunning": [false, false, false, false],
-   "agility": [false, true, true, true],
-   "guile": [true, true, true, false],
-   "vigor": [false, false, true, true],
-   "wealth": [false, true, true, false],
-   "sophistication": [true, true, true, true],
-   "sway": [false, false, true, true],
-   "worldliness": [false, true, true, true],
-   "acuity": [false, true, true, true],
-   "gravity": [false, true, true, false],
-   "education": [false, true, true, true],
-   "disposition": [false, true, true, true],
-   "valor": [false, true, true, true],
-   "presence": [false, true, true, true],
-   "wit": [false, true, false, false],
-   "empathy": [false, true, true, true],
-   "integrity": [false, true, true, true],
-   "beauty": [false, true, true, true],
-   "warmth": [false, true, true, true],
-   "resolve": [false, true, true, false],
-   "philosophy": [false, false, true, true],
-   "faith": [false, true, true, false],
-   "demeanor": [false, false, true, true],
-   "justice": [false, false, false, true]
+   "verve": [false, true, true, true, false, false],
+   "brawn": [false, true, true, true, true, true],
+   "cunning": [false, false, true, true, false, false],
+   "agility": [false, true, true, true, true, true],
+   "guile": [true, true, true, true, true, false],
+   "vigor": [false, false, true, true, true, true],
+   "wealth": [false, true, true, true, true, false],
+   "sophistication": [true, true, true, true, true, true],
+   "sway": [false, false, true, true, true, true],
+   "worldliness": [false, true, true, true, true, true],
+   "acuity": [false, true, true, true, true, true],
+   "gravity": [false, true, true, true, true, false],
+   "education": [false, true, true, true, true, true],
+   "disposition": [false, true, true, true, true, true],
+   "valor": [false, true, true, true, true, true],
+   "presence": [false, true, true, true, true, true],
+   "wit": [false, true, true, true, false, false],
+   "empathy": [false, true, true, true, true, true],
+   "integrity": [false, true, true, true, true, true],
+   "beauty": [false, true, true, true, true, true],
+   "warmth": [false, true, true, true, true, true],
+   "resolve": [false, true, true, true, true, false],
+   "philosophy": [false, false, true, true, true, true],
+   "faith": [false, true, true, true, true, false],
+   "demeanor": [false, false, true, true, true, true],
+   "justice": [false, false, true, true, false, true]
+  }
+ },
+ "personaTelling": {
+  "discriminator": "attribute+value",
+  "groups": {
+   "vigor+1": ["[grow|grows] thinner every month and [speak|speaks] of next year"],
+   "vigor+2": [
+    "[cough|coughs] at night and [blame|blames] the damp",
+    "[sit|sits] down at every halt and [get|gets] up last",
+    "[tire|tires] before the rest and [say|says] nothing of it",
+    "[wrap|wraps] up warm at midsummer",
+    "[eat|eats] little and [leave|leaves] the crusts"
+   ],
+   "vigor+5": [
+    "[wake|wakes] before the rest and [want|wants] breakfast",
+    "[walk|walks] all day with breath left over to sing",
+    "[shrug|shrugs] off a fever in an afternoon",
+    "[eat|eats] for two and [show|shows] none of it",
+    "[swim|swims] in cold rivers for pleasure"
+   ],
+   "vigor+6": ["[have|has] not been ill a day in {their} life"],
+   "cunning+1": ["[believe|believes] the last thing {they} [were|was] told"],
+   "cunning+2": [
+    "[lose|loses] small wagers on purpose",
+    "[let|lets] other people think the plan was theirs",
+    "[know|knows] the back way out of most inns",
+    "[pay|pays] with the worst coin first",
+    "[listen|listens] at doors and [admit|admits] it"
+   ],
+   "cunning+5": [
+    "[have|has] a second plan ready before the first is tried",
+    "[count|counts] the doors of any room on entering it",
+    "[ask|asks] three easy questions to get the hard one answered",
+    "[leave|leaves] a false trail from habit",
+    "[let|lets] a cheat win twice before the third game"
+   ],
+   "cunning+6": ["can set two friends at odds over one supper"],
+   "guile+1": ["[blush|blushes] at every lie and [tell|tells] few"],
+   "guile+2": [
+    "[tell|tells] a tale well enough that few people check it",
+    "can pass for a local in any crowd",
+    "[lie|lies] seldom and never twice about the same thing",
+    "[keep|keeps] a straight face at cards",
+    "can weep when it helps"
+   ],
+   "guile+5": [
+    "[flatter|flatters] everyone and [mean|means] about half of it",
+    "can have a favour out of most people by the second cup",
+    "[talk|talks] {their} way past gatekeepers",
+    "[find|finds] the one thing each person likes to hear",
+    "can sell a man his own hat"
+   ],
+   "guile+6": ["[plant|plants] a doubt and [wait|waits] for it to grow"],
+   "sophistication+1": ["[eat|eats] with a knife and [see|sees] no need of a fork"],
+   "sophistication+2": [
+    "[know|knows] good cloth from bad by the feel",
+    "can pick the good inn out of a street of them",
+    "[haggle|haggles] politely and [pay|pays] less than most",
+    "[order|orders] the second cheapest wine",
+    "[dress|dresses] a little better than the company"
+   ],
+   "sophistication+5": [
+    "[know|knows] three ways to greet a magistrate",
+    "[keep|keeps] clean boots on a muddy road",
+    "can talk about wine for an hour",
+    "[fold|folds] {their} clothes in any camp",
+    "[remember|remembers] the right title for everyone"
+   ],
+   "sophistication+6": ["[look|looks] freshly dressed after a week on the road"],
+   "worldliness+1": ["cannot find north on a clear day"],
+   "worldliness+2": [
+    "[have|has] the news of a town before {their} bags are down",
+    "[know|knows] the price of salt three towns away",
+    "can name most rulers and the faults of several",
+    "[read|reads] a road by its ruts",
+    "[carry|carries] a map of the inns in {their} head"
+   ],
+   "worldliness+5": [
+    "[give|gives] good advice and seldom [take|takes] it",
+    "[see|sees] most trouble coming and [name|names] it early",
+    "[wait|waits] a night before any large decision",
+    "can tell a bad bargain from across the street",
+    "[say|says] little of the places left behind"
+   ],
+   "worldliness+6": ["[call|calls] the weather a day ahead and [are|is] right"],
+   "education+1": ["[sign|signs] with a mark and [make|makes] no excuse for it"],
+   "education+2": [
+    "[read|reads] slowly and [remember|remembers] all of it",
+    "[do|does] sums on {their} fingers and [get|gets] them right",
+    "[read|reads] every notice on every post",
+    "[write|writes] {their} name in a large round hand",
+    "[count|counts] under {their} breath"
+   ],
+   "education+5": [
+    "[correct|corrects] other people's spelling",
+    "still [quote|quotes] {their} old tutor",
+    "[argue|argues] with books out loud",
+    "[know|knows] the dates of old wars",
+    "[use|uses] the long word where a short one would do"
+   ],
+   "education+6": ["[have|has] read every book in reach twice"],
+   "disposition+1": ["[expect|expects] the worst and [pack|packs] for it"],
+   "disposition+2": [
+    "[save|saves] a little for better times",
+    "[say|says] tomorrow will be better and half [believe|believes] it",
+    "[look|looks] for blue sky on the wettest day",
+    "[expect|expects] a letter that has not come yet",
+    "[keep|keeps] half of every loaf for tomorrow"
+   ],
+   "disposition+5": [
+    "[whistle|whistles] on the way to bad news",
+    "[wake|wakes] up sure that the day will go well",
+    "[find|finds] the good side of a broken bridge",
+    "[sing|sings] in the rain and out of tune",
+    "[count|counts] a near miss as good luck"
+   ],
+   "disposition+6": ["[have|has] yet to meet a storm that was not clearing"],
+   "valor+1": ["[jump|jumps] at a dropped spoon"],
+   "valor+2": [
+    "[step|steps] forward first and [think|thinks] second",
+    "[take|takes] most dares and [regret|regrets] a few",
+    "[speak|speaks] up to people twice {their} size",
+    "[climb|climbs] up for a better look",
+    "[laugh|laughs] at a threat and [leave|leaves] soon after"
+   ],
+   "valor+5": [
+    "[walk|walks] toward the noise",
+    "[go|goes] in first and [come|comes] out last",
+    "[hold|holds] {their} ground after others have run",
+    "[volunteer|volunteers] before the task is named",
+    "[stay|stays] calm with a knife at {their} throat"
+   ],
+   "valor+6": ["[sleep|sleeps] soundly the night before a fight"],
+   "wit+1": ["[have|has] not laughed in company for years"],
+   "wit+2": [
+    "can keep one joke going for three days",
+    "[give|gives] a solemn speech over a lost button",
+    "[tell|tells] long stories with a short sting in the tail",
+    "[give|gives] each blister a name",
+    "[tell|tells] the joke again for latecomers"
+   ],
+   "wit+5": [
+    "[find|finds] other people's plans very funny",
+    "[praise|praises] bad cooking so that the cook remembers it",
+    "[have|has] a rude name for every great man",
+    "[agree|agrees] with fools at great length",
+    "[smile|smiles] only when things go wrong"
+   ],
+   "wit+6": ["can end a friendship in one sentence"],
+   "empathy+1": ["[enjoy|enjoys] a flogging and [stay|stays] to the end"],
+   "empathy+2": [
+    "[share|shares] {their} supper with any dog that asks",
+    "[lend|lends] money and [forget|forgets] to ask for it back",
+    "[buy|buys] the second round as well as the first",
+    "[leave|leaves] crumbs out for the birds",
+    "[take|takes] the heavier pack on a bad day"
+   ],
+   "empathy+5": [
+    "[sit|sits] up with the sick all night",
+    "[remember|remembers] the names of other people's children",
+    "[stop|stops] for anyone in trouble on the road",
+    "[listen|listens] to the whole of a sad story",
+    "[give|gives] up the seat by the fire"
+   ],
+   "empathy+6": ["[give|gives] away the last of anything"],
+   "integrity+1": ["[keep|keeps] a promise while it is easy"],
+   "integrity+2": [
+    "[pay|pays] {their} debts a little late",
+    "[own|owns] up to a mistake before it is found",
+    "[hand|hands] back the change when it is too much",
+    "[return|returns] borrowed tools sharpened",
+    "[admit|admits] to the last slice of pie"
+   ],
+   "integrity+5": [
+    "[keep|keeps] {their} word when it costs {them}",
+    "[turn|turns] down easy money and [sleep|sleeps] well",
+    "[say|says] the same thing to a lord as to a groom",
+    "[count|counts] out the shares where all can see",
+    "[refuse|refuses] any gift that looks like a bribe"
+   ],
+   "integrity+6": ["cannot be bought at any price"],
+   "beauty+1": ["[have|has] a face that stops children playing"],
+   "beauty+2": [
+    "[have|has] an open face and good teeth",
+    "[look|looks] well in plain clothes",
+    "[get|gets] a second glance from most people",
+    "[have|has] a smile that makes up for the rest",
+    "[walk|walks] well and [stand|stands] straight"
+   ],
+   "beauty+5": [
+    "[turn|turns] heads in the street and [pretend|pretends] not to notice",
+    "[get|gets] the good seat at an inn without asking",
+    "[light|lights] up a dull room and [know|knows] it",
+    "[draw|draws] a crowd by standing still",
+    "[have|has] doors held open and [expect|expects] it"
+   ],
+   "beauty+6": ["[make|makes] people lose the thread of their sentence"],
+   "warmth+1": ["[clear|clears] a bench by sitting down on it"],
+   "warmth+2": [
+    "[nod|nods] to everyone and [stop|stops] for few",
+    "[let|lets] other people do the talking",
+    "[give|gives] nobody cause to complain",
+    "[speak|speaks] when spoken to",
+    "[remember|remembers] faces but not names"
+   ],
+   "warmth+5": [
+    "[know|knows] the whole inn by name before supper",
+    "[make|makes] friends while waiting in line",
+    "[talk|talks] to strangers at every halt",
+    "[laugh|laughs] at other people's jokes",
+    "[put|puts] a new arrival at ease in a minute"
+   ],
+   "warmth+6": ["[leave|leaves] friends behind in every town"],
+   "resolve+1": ["[change|changes] {their} mind twice before breakfast"],
+   "resolve+2": [
+    "[finish|finishes] any job {they} [begin|begins]",
+    "will wait all day at the place agreed",
+    "[hold|holds] one opinion for years at a time",
+    "[mend|mends] things that others throw away",
+    "[set|sets] a slow pace and [keep|keeps] it till dark"
+   ],
+   "resolve+5": [
+    "[prefer|prefers] the hard road to the long one",
+    "[go|goes] on after the path gives out",
+    "[take|takes] a shut door for an invitation",
+    "[try|tries] the same lock until it gives",
+    "[get|gets] up again after every fall"
+   ],
+   "resolve+6": ["[go|goes] on long after sense says to stop"],
+   "philosophy+1": ["[think|thinks] every quarrel is a misunderstanding"],
+   "philosophy+2": [
+    "[have|has] {their} father's opinion on most subjects",
+    "[distrust|distrusts] all food from over the hills",
+    "[hold|holds] that there is one right way to lay a fire",
+    "[trust|trusts] the old way because it is old",
+    "[dislike|dislikes] any dish with a new name"
+   ],
+   "philosophy+5": [
+    "[stop|stops] on bridges to think",
+    "[ask|asks] large questions at breakfast",
+    "will argue either side of a matter to test it",
+    "[watch|watches] a fire long after the talk has ended",
+    "[change|changes] {their} mind when given a reason"
+   ],
+   "philosophy+6": ["[have|has] made {their} peace with most things"],
+   "faith+1": ["[believe|believes] in coin and in nothing else"],
+   "faith+2": [
+    "[leave|leaves] a pebble at every wayside shrine",
+    "[feel|feels] watched over in old woods",
+    "will not whistle in a graveyard",
+    "[touch|touches] wood before a journey",
+    "[thank|thanks] the river after crossing it"
+   ],
+   "faith+5": [
+    "[say|says] a prayer over every meal",
+    "[keep|keeps] every fast day and [mention|mentions] it",
+    "[kneel|kneels] night and morning in any mud",
+    "[sing|sings] the old hymns while walking",
+    "[ask|asks] a blessing on every new pair of boots"
+   ],
+   "faith+6": ["[try|tries] to convert everyone {they} [meet|meets]"],
+   "demeanor+1": ["[expect|expects] other people to step aside"],
+   "demeanor+2": [
+    "[tell|tells] {their} best story twice in an evening",
+    "[take|takes] advice badly and [use|uses] it later",
+    "cannot bear to be helped over a stile",
+    "[mention|mentions] {their} family within the hour",
+    "[refuse|refuses] help with a heavy door"
+   ],
+   "demeanor+5": [
+    "[take|takes] the worst bed without being asked",
+    "[give|gives] the credit to the rest",
+    "[leave|leaves] {their} own part out of the story",
+    "[thank|thanks] the boy who holds the horse",
+    "[call|calls] a good blow luck"
+   ],
+   "demeanor+6": ["never [raise|raises] {their} voice"],
+   "justice+1": ["[judge|judges] a quarrel by {their} own mood"],
+   "justice+2": [
+    "[hold|holds] a child and a thief to the same rule",
+    "[forget|forgets] no wrong, however small",
+    "would fine {their} own mother",
+    "[want|wants] the rule read out again",
+    "[report|reports] {their} friends first"
+   ],
+   "justice+5": [
+    "[want|wants] every thief punished, hungry or not",
+    "[give|gives] one warning and no second",
+    "[leave|leaves] mercy for afterwards",
+    "[pay|pays] back one blow with exactly one",
+    "[hear|hears] an excuse out and [punish|punishes] it anyway"
+   ],
+   "justice+6": ["[settle|settles] a quarrel so that it stays settled"]
+  }
+ },
+ "personaSeen": {
+  "discriminator": "seen",
+  "groups": {
+   "trade": [
+    "{Actor} was {trade} before this.",
+    "Once {trade}, {actor} {1}.",
+    "{Actor}, once {trade}, {1}.",
+    "{Actor} has the hands of {trade}."
+   ],
+   "worn": [
+    "{Actor} goes about in {their} {coat}.",
+    "{Actor} wears {their} {coat} in all weathers.",
+    "{Actor} has mended {their} {coat} more than once."
+   ],
+   "hand": [
+    "{Actor} keeps {hand} close.",
+    "{Actor} is seldom far from {their} {arm}.",
+    "{Actor} sleeps with {hand} in reach."
+   ],
+   "worn+hand": ["{Actor} wears {their} {coat} and carries {hand}.", "{Actor} cleans {their} {arm} before {their} {coat}."],
+   "trade+hand": ["{Actor}, once {trade}, now carries {hand}.", "{Actor} was {trade} and has taken up {hand}."],
+   "trade+worn": ["{Actor}, once {trade}, now goes about in {their} {coat}."],
+   "kind": ["{Actor} is {kind}.", "{Actor} is {kind} and goes unarmed."],
+   "bare": [
+    "{Actor} goes unarmed.",
+    "{Actor} wears plain clothes.",
+    "{Actor} carries no weapon.",
+    "{Actor}, in plain clothes, {1}.",
+    "Unarmed and in plain clothes, {actor} {1}."
+   ]
+  }
+ },
+ "personaTold": {
+  "discriminator": "traits",
+  "groups": {
+   "123": [
+    "{They} {1}. {They} {2}, {and 3} {3}.",
+    "{They} {1}, {and 2} {2}. {They} {3}.",
+    "{They} {1}, {and 2} {2}. {Turn 3} {3}.",
+    "{They} {1}; {they} {2}, {and 3} {3}."
+   ],
+   "23": ["{They} {2}, {and 3} {3}.", "{They} {2}. {Turn 3} {3}."],
+   "12": ["{They} {1}, {and 2} {2}.", "{They} {1}. {Turn 2} {2}."],
+   "2": ["{They} {2}."],
+   "1": ["{They} {1}."]
   }
  },
  "personaTemperament": {

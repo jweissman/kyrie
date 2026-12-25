@@ -3,6 +3,7 @@ import { Callings } from '../ports/callings';
 import { Traits } from '../ports/traits';
 import { CharacterFacts } from '../rules/character-facts';
 import { Identities } from '../rules/identities';
+import { BackgroundCatalog } from '../rules/background-catalog';
 import type { ItemCatalog } from '../item-catalog';
 import { Content } from '../content';
 import { CombatProjection } from '../combat-projection';
@@ -26,7 +27,7 @@ import { QualityWords } from './quality-words';
 import { SettingPort } from '../ports/setting-port';
 import { Persona } from '../ports/persona';
 import { Roles } from '../ports/roles';
-import { PersonaStory } from './persona-story';
+import { PersonaStory, type PersonaShown } from './persona-story';
 import { CampaignReading } from './campaign-reading';
 import { CompanySenses } from './company-senses';
 import { BattleLines, type BattleLine } from './battle-line';
@@ -87,10 +88,10 @@ export interface CharacterSheet {
   // The perks their levels gave them, each by its name and what it lets them do (OR-11094): one a rule goes by is in no
   // figure of theirs, and once taken had been said nowhere again.
   perks?: { name: string; lets: string }[];
-  // Who they are, told as a story of eco's graded words (PersonaStory), as the world holds them (core.kyr's persona),
-  // never a figure; a quality's own faculty (the brawn of strength, the acuity of intelligence) is said once, by the
-  // quality's word, not again here (OR-7999).
-  persona?: string;
+  // Who they are, told by what stands out in them (PersonaStory, DR-415), and every graded word of eco's they have, as
+  // the world holds them (core.kyr's persona), never a figure; a quality's own faculty (the brawn of strength, the
+  // acuity of intelligence) is said once, by the quality's word, not again here (OR-7999).
+  persona?: PersonaShown;
 }
 // One way to spend a level's development, with what it would change, worked out by doing it to a copy.
 export interface DevelopmentOption {
@@ -137,19 +138,34 @@ export class CharacterSheets {
     const development = this.development(catalog, c, {
       ...at, ...developing ? { opens: Openings.of(campaign) } : {}, named,
       why: asleep ? `Not while ${c.name} sleeps` : 'Not just now' });
-    const persona = at.ref ? this.persona(campaign, at.ref, c) : undefined;
     const kept = this.sheet(catalog, c), sheet = { ...kept, worn: WornSlots.lit(kept.worn, c, !!at.unlit) };
+    const persona = at.ref ? this.persona(campaign, at.ref, c) : undefined;
     return { sheet: persona ? { ...sheet, persona } : sheet, ...development ? { development } : {} };
   }
-  // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), told as their
-  // story (PersonaStory), never its figures: doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28).
-  // None where the world holds none of it. The words that grade a quality's faculty
-  // (QualityWords.faculty: intellect, might) are left to the quality's own word, which the sheet says from the score
-  // the rules read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
-  static persona(campaign: CampaignView, ref: string, c: Creature): string | undefined {
+  // A member's persona as the world holds it (the company's own knowledge of itself: CompanySenses), told by what
+  // stands out in them (PersonaStory), never its figures. None where the world holds none of it. The words that grade
+  // a quality's faculty (QualityWords.faculty: intellect, might) are left to the quality's own word, which the sheet
+  // says from the score the rules read (the cold rounds' "INTELLIGENCE dense" beside "Mental incisive": OR-7999).
+  static persona(campaign: CampaignView, ref: string, c: Creature): PersonaShown | undefined {
     const held = CompanySenses.persona(campaign, ref, Persona.order);
-    if (!held) { return undefined; }
-    return PersonaStory.of(c.name, CampaignReading.pronoun(campaign, ref), held, c.role);
+    return held && this.told(campaign.catalog, c, held, { pronouns: CampaignReading.pronoun(campaign, ref) });
+  }
+  // Somebody told, wherever they are met (a member's page, a life being made, one who would join the company): by the
+  // trade they had, the armour and the weapon they are seen with, and their persona's words.
+  static told(catalog: ItemCatalog, c: Creature, held: Record<string, number>,
+    who: { pronouns?: string | undefined; name?: string }): PersonaShown {
+    const trade = CharacterFacts.given.backgrounds()[c.backgroundId ?? ''], { worn } = this.sheet(catalog, c);
+    const [armour, hand] = ['body', 'weapon'].map(s => worn.find(w => w.slot === s)?.item?.name.toLowerCase());
+    // A human of no calling is as most people are: nothing to tell.
+    const kind = this.kind(catalog, c).replace(/ ?commoner$/, '');
+    return PersonaStory.of(who.name ?? c.name, who.pronouns, held, { ...kind !== 'human' ? { kind } : {},
+      ...trade ? { trade: BackgroundCatalog.called(trade, who.pronouns).toLowerCase() } : {},
+      ...armour && armour !== 'clothing' ? { worn: armour } : {}, ...hand ? { hand } : {} });
+  }
+  // Their people and their calling: "elf mage".
+  private static kind(catalog: ItemCatalog, c: Creature): string {
+    return `${Content.race(catalog, c.raceId)?.name ?? c.raceId} ${Content.classes[c.classId ?? '']?.name ?? ''}`
+      .trim().toLowerCase();
   }
   // The module's skills, found once for its entities (again where they grow), not by going through every entity for
   // every member's sheet on every page (OR-863).
@@ -164,20 +180,22 @@ export class CharacterSheets {
     { length: number; ids: ReadonlySet<string> }>();
   // Someone the company could ask to join, seen before it asks: the cold playtest could not see what a recruit could
   // do until they had joined, and paid for it.
-  static recruit(campaign: CampaignView, group: string, acts: { command?: string; children?: unknown[] }[]):
-    { recruit?: Recruit } {
+  // called: as the page calls them, whose name may not be known yet.
+  static recruit(campaign: CampaignView, group: string, acts: { command?: string; children?: unknown[] }[],
+    called?: string): { recruit?: Recruit } {
     if (!this.asks(acts)) { return {}; }
     const id = campaign.readout.inhabitants[group]?.[0], c = campaign.readout.creatures.find(x => x.id === id);
     if (!c) { return {}; }
     const hire = this.hire(campaign, group);
-    const line = `${Content.race(campaign.catalog, c.raceId)?.name ?? c.raceId} `
-      + `${Content.classes[c.classId ?? '']?.name ?? ''}`;
+    const sheet = this.sheet(campaign.catalog, c);
+    const persona = c.persona ? this.told(campaign.catalog, c, Persona.unpack(c.persona),
+      { name: (called ?? c.name).split(', ')[0]!, pronouns: CampaignReading.pronoun(campaign, group) }) : undefined;
     const techniques = [...c.base.abilities ?? [], ...Roles.grants(c.role)]
       .map(a => Content.abilities.find(x => x.id === a)).filter(a => !!a)
       .map(a => ({ name: a.name, text: MechanicsText.full(a, { ...Object.fromEntries(CreatureSchema.attributes
         .map(q => [q, c.base[q]])), level: c.base.level, bonusSpellDC: 0 }) }));
-    return { recruit: { line: line.trim().toLowerCase(), level: c.base.level, hp: c.state.hp, maxHp: c.base.maxHp, hire,
-      sheet: this.sheet(campaign.catalog, c), techniques } };
+    return { recruit: { line: this.kind(campaign.catalog, c), level: c.base.level, hp: c.state.hp,
+      maxHp: c.base.maxHp, hire, sheet: persona ? { ...sheet, persona } : sheet, techniques } };
   }
   // Whether among what can be done with someone is asking them to join.
   // What someone who would join asks to be paid for it (none where no one asks).
