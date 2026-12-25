@@ -69,8 +69,9 @@ describe('a technique\'s card says what it does', () => {
       .toMatch(/^heal yourself for 1d10 \+ 4 \(5–14\) · once, until a rest$/);
     expect(Rested.card(battle, 'sweep')?.note).toMatch(/prone for a turn.* · again after 3 turns$/);
     expect(Rested.card(battle, 'cleave')?.note).toMatch(/a killing blow carries on to another · again after 3 turns$/);
-    // A plain blow is told by its odds alone; running by its odds, and that it ends the fight for all.
-    expect(Rested.card(battle, 'melee')?.note).toMatch(/^\d in \d+$|^almost (always|never)$/);
+    // A plain blow is told by its odds and what it costs where it lands (OR-11182); running by its odds, and that it
+    // ends the fight for all.
+    expect(Rested.card(battle, 'melee')?.note).toMatch(/^(\d in \d+|almost (always|never)) · for \d+( to \d+)?$/);
     expect(Rested.card(battle, 'flee')?.note).toBe('1 in 2 · ends the fight for all');
   });
 });
