@@ -25,13 +25,13 @@ Module sallowfield "Three Nights at Sallowfield" {
     Requires holding(actor, shovel) and not pitsDug(party) and not sluiceOpen(party).
     Time 84.
     On success { Assert pitsDug(party). Increase defence(ford_stones) by 3. Increase defence(mill_yard) by 3. Increase defence(bridge) by 1. }
-    Result "You dig until your hands blister and then you dig on. The pits are a yard deep, a yard wide, laid out in a staggered line from the hedge to the ford, and the hurdles lie over them as naturally as a hurdle can. The villagers who watch say nothing. A horse would not see them either.".
+    Result "You dig until your hands blister, and dig on. The pits are a yard deep and a yard wide, in a staggered line from the hedge to the ford, with hurdles over them. The villagers watch and say nothing. A horse would not see them.".
   }
   Action spoil_grain "Foul the tithe grain with brine and lamp oil" at granary {
     Requires not grainSpoiled(party) and holding(actor, lamp_oil) and knows(actor, reeve_would_pay).
     Time 6.
     On success { Spend lamp_oil from actor. Assert grainSpoiled(party). Assert winterShort(party). }
-    Result "The oil goes on the sacks in a black stain and the brine from the pickle-tubs after it, and by the end the granary stinks of salt and lamp. Tib Elland watches from the door with his tally-sticks hanging and says, 'That was the winter.'".
+    Result "The oil goes on the sacks in a black stain and the brine from the pickle-tubs after it, and the granary stinks of salt and lamp. Tib Elland watches from the door with his tally-sticks hanging and says, 'That was the winter.'".
   }
   Action drill_levy "Drill the levy on the green with staves" at green {
     Requires not drilledTwo(party) and watch(clock) < 330.
@@ -39,7 +39,7 @@ Module sallowfield "Three Nights at Sallowfield" {
     Resolve check(actor, intimidation, dc_fair).
     On success { Increase drillBonus(party) by 1. Assert drilledOne(party). }
     On failure { Assert drilledOne(party). }
-    Result "You make them walk in a line and then in two lines, and carry staves, and strike at a post and at each other. By the third hour there are forty of the sixty on the green who know which way to point. Hob Wadsworth is now good at the part where you shout.".
+    Result "You make them walk in a line and then in two lines, and carry staves, and strike at a post and at each other. By the third hour forty of the sixty know which way to point. Hob Wadsworth is now good at the part where you shout.".
     Otherwise "It is not a success. The line wanders, and a goose gets in it, and Hob Wadsworth makes a speech.".
   }
   Action evacuate_the_helpless "Take the old, the sick and the children up to the high fold" at green {

@@ -13,5 +13,5 @@ the company has been to the Ploughshare: been(party, taproom)
 the company has been to the fold: been(party, fold)
 ---
 ## Aims
-ob_news_nan: The reeve has said his part. Nan Ashworth, at the Ploughshare, has fed an army before and never been paid for it.; when the soldiers have yet to come and the reeve has said his part and not the company has been to the Ploughshare; toward the taproom
-ob_news_crowther: Crowther the shepherd watches the Scar road from the high fold. Hear what Crowther has seen of the soldiers.; when the soldiers have yet to come and the reeve has said his part and the company has been to the Ploughshare and not the company has been to the fold; toward the fold
+ob_news_nan: Hear Nan Ashworth, at the Ploughshare. She has fed an army, unpaid.; when the soldiers have yet to come and the reeve has said his part and not the company has been to the Ploughshare; toward the taproom
+ob_news_crowther: Hear Crowther the shepherd, at the high fold. He watches the Scar road.; when the soldiers have yet to come and the reeve has said his part and the company has been to the Ploughshare and not the company has been to the fold; toward the fold
