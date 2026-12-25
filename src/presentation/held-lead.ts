@@ -10,8 +10,8 @@ import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
 import { Processes } from '../process';
 import { Stories } from './stories';
-import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
-import { Undertakings } from './undertakings';
+import { Passages } from './passages'; import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
+import { RegionIds } from '../region-ids'; import { Undertakings } from './undertakings';
 
 // How the aim followed goes on from here, and whether one of the company is down.
 type Waiting = { s: { down?: boolean }; continuance?: Continuance | undefined };
@@ -70,13 +70,24 @@ export class HeldLead {
     return !followed || !waits || (!none && this.open(campaign, screen, followed.id)) ? undefined
       : this.instead(campaign, screen, none);
   }
-  // The first of the others held that has a step to take now, as the row that takes it up.
+  // The first of the others held that has a step to take now, as the row that takes it up: one of this town or its
+  // country before any that leads out of it (away). A company told at the barrow that it wanted more hands had been
+  // sent first of all to ask after the Lull, a day and a world off (OR-11544).
   static instead(campaign: CampaignView, screen: Screen, any = false): Promoted | undefined {
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
     const aside = new Set(any ? [] : campaign.following?.aside);
-    const open = (screen.aims ?? []).find(a => !a.followed && !aside.has(a.id) && this.open(campaign, screen, a.id));
-    return open && HeldActs.follow({ ...screen, aims: [open] });
+    const others = (screen.aims ?? []).filter(a => !a.followed && !aside.has(a.id));
+    const away = new Set(others.filter(a => this.away(campaign, screen.place.id, a.id)));
+    const aim = [...others.filter(a => !away.has(a)), ...away].find(a => this.open(campaign, screen, a.id));
+    return aim && HeldActs.follow({ ...screen, aims: [aim] });
+  }
+  // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
+  // edge of the hex.
+  private static away(campaign: CampaignView, here: string, id: string): boolean {
+    const story = RegionIds.leadTo(id) ?? RegionIds.onward(id) ?? Stories.of(campaign, id)?.id;
+    const to = AimAside.whither(Undertakings.as(campaign, id));
+    return story !== Stories.at(campaign, here) || (!!to && Passages.leaves(campaign.module, here, [to]));
   }
   // The row that takes up one aim held, not followed, that has a step to take now.
   static taking(campaign: CampaignView, screen: Screen, id: string): Promoted | undefined {

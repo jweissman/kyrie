@@ -65,6 +65,26 @@ describe('an aim beyond the company as it stands', () => {
     t.follow('ask');
     expect(gold(t)).toEqual(['Enter Holm']);
   }, 30000);
+  // Other work near before far (OR-11544): told at the barrow that it wants more hands, a company had been sent first
+  // of all to ask after the Lull. The yard and all about it are in one hex here, a mill in the next, the map had.
+  it('leads to work in this country before work that leads out of it, whichever was held first', async () => {
+    const lands = country.replace('Place town "Holm" is settlement at 0, 0.', `Place region "the Fells" is region.
+      Place t0 "the fell" is wilderness within region at 0, 0. Place t1 "the far fell" is wilderness within region at 1, 0.
+      Place town "Holm" is settlement within region at 0, 0.
+      Place farm "Farmill" is settlement within region at 1, 0. Place mill "the mill" is room within farm at 0, 0 outdoors.
+      Passage out "the town's end" is path between yard and t0. Passage over "the fell road" is path between t0 and t1.
+      Passage up "the mill lane" is path between t1 and mill.`)
+      .replace('is site at 2, 0', 'is site within region at 0, 0');
+    const far = 'Objective mill when not heard(party) toward mill "Ask at {mill}.".';
+    const led = async (more: string) => {
+      const t = await Tiny.start(lands.replace('Goal false.', `${more} Goal false.`), { party: [{ name: 'Tam', raceId: 'human',
+        classId: 'warrior' }], horizon: ['services', 'needs', 'inhabitants', 'bonds'], earned: true,
+        chart: { width: 2, height: 1, cover: '..', rivers: [], roads: {}, parts: {}, places: { t0: 0, t1: 1, town: 0, barrow: 0, farm: 1 } } });
+      return gold(await t.follow('delve').play('To the barrow\'s mouth').then(() => t));
+    };
+    expect(await led(`${far} ${ask}`)).toEqual(['Resolve to ask at the smithy']);
+    expect(await led(far)).toEqual(['Resolve to ask at the mill']);
+  }, 30000);
   // Told from the first who is looking for work and where (tellsWhere), the company is led to them before any other
   // work (OR-11544): fourteen led lives of twenty had set the undertaking they had chosen aside instead.
   it('leads to someone it was only told would come, before other work, and says who and where', async () => {
