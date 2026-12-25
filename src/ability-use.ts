@@ -98,10 +98,31 @@ export class AbilityUse {
     return !effect.when || expressions.condition(effect.when,
       actor ? Effects.context(actor, context.castingLevel) : context.values ?? {});
   }
+  private static spend(actor: Fighter, ability: ArenaAbility) {
+    Spellcasting.spend(actor, ability);
+    // Not again this turn, or for its cooldown after; but a weapon strikes as often as its bearer has actions.
+    if (ability.cooldown || !AbilityUse.weapon.includes(ability.id)) {
+      // A creature's innate spell, with no slot to spend, rests twice its level in turns before it is cast again.
+      const rests = ability.spell && actor.innate?.includes(ability.id) ? ability.spell.level * 2 : 0;
+      actor.cooldowns[ability.id] = Math.max(ability.cooldown ?? 0, rests) + 1;
+    }
+  }
+  private static woundTargets(effects: Effect[], context: EffectContext): EffectContext {
+    const actor = context.actor, fighters = context.recipients ?? context.fighters;
+    if (!actor || effects[0]!.target === 'enemy') { return context; }
+    const limit = Effects.context(actor, context.castingLevel).castingLevel!;
+    const eligible = new Set(effects.flatMap(e => Targeting.candidates(e.target, actor, fighters)
+      .filter(f => Targeting.eligible(e, f))));
+    return { ...context, recipients: fighters.filter(f => eligible.has(f)).slice(0, limit) };
+  }
   // Ability.perform: pay, give each target of an offensive spell its resist save, then resolve the effects in order;
   // the first effect that succeeds on no target ends the ability (a missed attack, a saved debuff).
   static perform(ability: ArenaAbility, chosenId: string, expressions: Expressions, context: EffectContext) {
     AbilityUse.validate(ability, context);
+    // Split audiences share a single spell and slot. A touch selects one branch. A mass casting has one
+    // allowance of creatures across both sides, in encounter order, before any save or resistance roll.
+    const split = Targeting.wounds(ability.effects);
+    if (split) { context = AbilityUse.woundTargets(ability.effects, context); }
     const actor = context.actor, outer = context.drawn, aimed = context.aim, area = actor && Positions.area(ability);
     const priorSpell = context.spell, priorCastId = context.spellCastId;
     const laid = context.applies, resisting = context.resisting; context.applies = AbilityUse.lays(ability.effects);
@@ -112,10 +133,9 @@ export class AbilityUse {
     const effects = !ability.effects.some(e => e.when) ? ability.effects
       : ability.effects.filter(effect => AbilityUse.conditionMet(effect, actor, context, expressions));
     // An ability with no effects (Orsino's wait), or whose conditions all fail, resolves without touching anyone.
-    const first = effects[0] && AbilityUse.targets(effects[0], targetId, expressions, context);
-    if (first && effects.every((e, i) => !(i ? AbilityUse.targets(e, targetId, expressions, context) : first).length
-      && !AbilityUse.aimless.has(e.kind))) { throw new Error('No eligible ability target'); }
-    if (actor && !context.free) { AbilityUse.pay(actor, ability); }
+    if (effects.length && effects.every(e => !AbilityUse.targets(e, targetId, expressions, context).length
+      && !['defend', 'flee', 'travel'].includes(e.kind))) { throw new Error('No eligible ability target'); }
+    if (actor && !context.free) { AbilityUse.spend(actor, ability); }
     context.spell = !!ability.spell;
     context.spellCastId = ability.spell
       ? `${priorCastId ?? context.turn}:${actor?.id ?? context.source?.id ?? 'source'}:${ability.id}:${context.events.length}`
@@ -146,7 +166,7 @@ export class AbilityUse {
       // What follows a blow that missed is not done, unless it is a blow of the body's own (a bite after the blade:
       // the SRD's full attack, each blow its own roll).
       const next = effects[i + 1];
-      if (!success && !this.independent(effect, next)) { break; }
+      if (!success && !split && !this.independent(effect, next)) { break; }
     }
     if (applied) { PerkTriggers.after(ability, actor, alive, context); }
     context.spell = priorSpell; context.spellCastId = priorCastId;

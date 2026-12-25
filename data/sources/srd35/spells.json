@@ -1161,7 +1161,7 @@
    "attack": "melee touch",
    "damage": {
     "dice": "1d6",
-    "type": "untyped"
+    "type": "negative"
    }
   },
   "circle-of-death": {
@@ -1758,11 +1758,11 @@
     "Drd": 9,
     "Healing": 8
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half (harmless) or Will half; see text",
+   "sr": "Yes (harmless) or Yes; see text",
    "attack": "none",
    "heal": {
     "dice": "4d8",
@@ -1860,11 +1860,11 @@
     "Clr": 6,
     "Drd": 7
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half (harmless) or Will half; see text",
+   "sr": "Yes (harmless) or Yes; see text",
    "attack": "none",
    "heal": {
     "dice": "2d8",
@@ -1902,11 +1902,11 @@
     "Clr": 7,
     "Drd": 8
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half (harmless) or Will half; see text",
+   "sr": "Yes (harmless) or Yes; see text",
    "attack": "none",
    "heal": {
     "dice": "3d8",
@@ -4699,10 +4699,10 @@
    "duration": "Instantaneous",
    "save": "Will half",
    "sr": "Yes",
-   "attack": "none",
+   "attack": "melee touch",
    "damage": {
     "dice": "4d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 20"
    }
   },
@@ -4713,15 +4713,15 @@
    "levels": {
     "Clr": 8
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half",
+   "sr": "Yes",
    "attack": "none",
    "damage": {
     "dice": "4d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 40"
    }
   },
@@ -4741,7 +4741,7 @@
    "attack": "melee touch",
    "damage": {
     "dice": "1d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 5"
    }
   },
@@ -4761,7 +4761,7 @@
    "attack": "none",
    "damage": {
     "dice": "1d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 25"
    }
   },
@@ -4777,7 +4777,11 @@
    "duration": "Instantaneous",
    "save": "Will negates",
    "sr": "Yes",
-   "attack": "none"
+   "attack": "melee touch",
+   "damage": {
+    "dice": "1",
+    "type": "negative"
+   }
   },
   "inflict-moderate-wounds": {
    "name": "Inflict Moderate Wounds",
@@ -4791,10 +4795,10 @@
    "duration": "Instantaneous",
    "save": "Will half",
    "sr": "Yes",
-   "attack": "none",
+   "attack": "melee touch",
    "damage": {
     "dice": "2d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 10"
    }
   },
@@ -4805,15 +4809,15 @@
    "levels": {
     "Clr": 6
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half",
+   "sr": "Yes",
    "attack": "none",
    "damage": {
     "dice": "2d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 30"
    }
   },
@@ -4829,10 +4833,10 @@
    "duration": "Instantaneous",
    "save": "Will half",
    "sr": "Yes",
-   "attack": "none",
+   "attack": "melee touch",
    "damage": {
     "dice": "3d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 15"
    }
   },
@@ -4843,15 +4847,15 @@
    "levels": {
     "Clr": 7
    },
-   "range": "",
-   "targets": "",
-   "duration": "",
-   "save": "",
-   "sr": "",
+   "range": "Close (25 ft. + 5 ft./2 levels)",
+   "targets": "One creature/level, no two of which can be more than 30 ft. apart",
+   "duration": "Instantaneous",
+   "save": "Will half",
+   "sr": "Yes",
    "attack": "none",
    "damage": {
     "dice": "3d8",
-    "type": "untyped",
+    "type": "negative",
     "plus": "level, maximum 35"
    }
   },

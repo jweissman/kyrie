@@ -54,6 +54,6 @@ export class SpellResolution {
     if (/line/.test(t)) { return 'line'; }
     if (/spread|burst|radius|emanation|cylinder|cloud/.test(t)) { return 'burst'; }
     if (/primary target/.test(t)) { return 'chain'; }
-    return /up to|or more|creatures|rays/.test(t) ? 'several' : 'one';
+    return /up to|or more|creatures|creature\/level|rays/.test(t) ? 'several' : 'one';
   }
 }

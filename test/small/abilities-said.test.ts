@@ -26,7 +26,8 @@ describe('every catalog ability as an effect sentence', () => {
     // 545 with First Light and Winter Toll.
     // 625 with ten spells for each arcane school.
     // 805 with ten prayers for each domain.
-    expect(census.total).toBe(805);
+    // 809 with the four mass inflictions.
+    expect(census.total).toBe(809);
     expect(census.equal).toBeGreaterThanOrEqual(329);
   });
   it('never prints a sentence that fails to parse or comes back different', () => {

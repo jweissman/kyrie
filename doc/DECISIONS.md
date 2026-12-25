@@ -2444,6 +2444,13 @@ The trade-off is a shorter name on the page and less certainty for a caster, esp
 See [the comparison](architecture/mission-22/beta/spell-levels.md).
 Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-447, DR-448. Capability: I-play/spellcasting.feature.
 
+### DR-451 · Migrate spell families before inventing more · 2026-12-25 · active
+
+While SRD alignment remains open, start with the concordance. Prefer completing a family, correcting an inherited
+spell or clearing a rule that blocks several spells. Pair new invention with progress on migration. Count the spells
+that resolve by the SRD and those proved in play separately. A new name earns neither.
+Source: asks/2026-12-25-spell-migration.md. Adds to: DR-022, DR-168, DR-450. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -333,6 +333,10 @@
   "inflict_moderate_wounds": "inflict-moderate-wounds",
   "inflict_serious_wounds": "inflict-serious-wounds",
   "inflict_critical_wounds": "inflict-critical-wounds",
+  "inflict_light_wounds_mass": "inflict-light-wounds-mass",
+  "inflict_moderate_wounds_mass": "inflict-moderate-wounds-mass",
+  "inflict_serious_wounds_mass": "inflict-serious-wounds-mass",
+  "inflict_critical_wounds_mass": "inflict-critical-wounds-mass",
   "invisibility_greater": "invisibility-greater",
   "curse": "bestow-curse",
   "dancing_lights": "dancing-lights",
@@ -503,6 +507,15 @@
   "invisibility_greater": "test/reflection-and-invisibility.test.ts",
   "remove_blindness_deafness": "test/spellcasting.test.ts",
   "chain_lightning": "test/chain-lightning.test.ts",
+  "inflict_minor_wounds": "test/inflict-wounds.test.ts",
+  "inflict_light_wounds": "test/inflict-wounds.test.ts",
+  "inflict_moderate_wounds": "test/inflict-wounds.test.ts",
+  "inflict_serious_wounds": "test/inflict-wounds.test.ts",
+  "inflict_critical_wounds": "test/inflict-wounds.test.ts",
+  "inflict_light_wounds_mass": "test/inflict-wounds.test.ts",
+  "inflict_moderate_wounds_mass": "test/inflict-wounds.test.ts",
+  "inflict_serious_wounds_mass": "test/inflict-wounds.test.ts",
+  "inflict_critical_wounds_mass": "test/inflict-wounds.test.ts",
   "cure": "test/cure-wounds.test.ts",
   "cure_moderate": "test/cure-wounds.test.ts",
   "cure_serious": "test/cure-wounds.test.ts",
@@ -594,6 +607,18 @@
   "fireball": {
    "dc": "the SRD's and half the casting level, a Westernesse save adding the saver's whole level (srd-proving-cases.md, case 7)"
   },
+  "inflict_light_wounds_mass": {
+   "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
+  },
+  "inflict_moderate_wounds_mass": {
+   "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
+  },
+  "inflict_serious_wounds_mass": {
+   "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
+  },
+  "inflict_critical_wounds_mass": {
+   "target": "Kyr takes living foes and undead allies in encounter order within the caster level cap. There is no thirty-foot spacing check."
+  },
   "cure": {
    "save": "harmless: Kyr's cure mends the living alone, whom the SRD's save does not touch; the save is an undead's against its harm, omitted (srd-proving-cases.md, case 16)",
    "dc": "harmless: none is made by the living (srd-proving-cases.md, case 16)"
@@ -617,15 +642,18 @@
   },
   "cure_moderate_mass": {
    "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+   "save": "Willing allies accept the cure. Damage to undead is omitted.",
+   "dc": "Willing allies make no save."
   },
   "cure_serious_mass": {
    "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+   "save": "Willing allies accept the cure. Damage to undead is omitted.",
+   "dc": "Willing allies make no save."
   },
   "cure_critical_mass": {
    "target": "the SRD's one creature per caster level; Kyr heals every ally in the encounter without a range or count limit",
-   "duration": "the mass cure is instantaneous; its extracted row has no duration header"
+   "save": "Willing allies accept the cure. Damage to undead is omitted.",
+   "dc": "Willing allies make no save."
   },
     "mass_heal": {
      "dice": "the SRD's ten hit points per caster level, capped at 250; the extracted Heal, Mass row does not carry its healing expression",

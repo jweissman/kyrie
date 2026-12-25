@@ -154,8 +154,14 @@ export class SrdPages {
     const fields = ['range', 'targets', 'duration', 'save', 'sr'] as const;
     for (let pass = 0; pass < 4; pass++) {
       for (const [, s] of spells) {
-        const from = s.like ? named.get(s.like) : undefined;
+        // Prose puts Mass first. The heading puts it last, after a comma.
+        const from = s.like ? named.get(s.like) ?? named.get(s.like.replace(/^mass (.+)$/, '$1, mass')) : undefined;
         for (const f of fields.filter(f => from && !s[f])) { s[f] = from![f]; }
+        if (s.damage && from?.attack === 'melee touch' && s.range === 'Touch'
+          && /creature/i.test(s.targets) && s.attack === 'none') {
+          s.attack = from.attack;
+        }
+        if (from?.damage?.type === 'negative' && s.damage?.type === 'untyped') { s.damage.type = 'negative'; }
       }
     }
     return spells.map(([id, { like: _like, ...s }]) => [id, s]);
@@ -174,12 +180,14 @@ export class SrdPages {
     return ps.find(p => p.startsWith(`${label}:`))?.slice(label.length + 1).trim() ?? '';
   }
   static harm(body: string, descriptors: string[]): Pick<Spell, 'damage' | 'heal'> {
+    if (/you deal 1 point of damage/i.test(body)) { return { damage: { dice: '1', type: 'untyped' } }; }
     const per = '(?: ?\\+ ?1 point per caster level \\(maximum \\+(\\d+)\\))?';
     const h = body.match(new RegExp(`cures? (\\d+d\\d+)(?:\\+(\\d+))? points of damage${per}`));
     const d = body.match(new RegExp('(\\d+d\\d+)(?: ?\\+ ?(\\d+))?(?: points?)?(?: of)? ?([a-z]+)? damage'
       + `(?: per (?:caster )?level| per two caster levels)?${per}(?:[^.(]*?\\(maximum (\\d+d\\d+)\\))?`));
     const types = ['fire', 'cold', 'electricity', 'acid', 'sonic', 'force', 'negative', 'positive'];
-    const said = d?.[3] && types.includes(d[3]) ? d[3] : descriptors.find(x => types.includes(x)) ?? 'untyped';
+    const energy = /negative energy (?:that deals|spreads out)/i.test(body) ? 'negative' : 'untyped';
+    const said = d?.[3] && types.includes(d[3]) ? d[3] : descriptors.find(x => types.includes(x)) ?? energy;
     const levelled = d?.[0].replace(/ ?\+ ?1 point per caster level.*$/, '').match(/ per (caster )?level| per two caster levels/)?.[0];
     if (h) { return { heal: { dice: h[1]! + (h[2] ? `+${h[2]}` : ''), ...h[3] ? { plus: `level, maximum ${h[3]}` } : {} } }; }
     return d ? { damage: { dice: d[1]! + (d[2] ? `+${d[2]}` : ''), type: said,

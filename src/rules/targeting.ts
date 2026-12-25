@@ -35,19 +35,24 @@ export class Targeting {
     const its = Effecting.given.modifiers(f);
     return !its.untargetable && !(target === 'enemy' && !own.seeInvisible && its.invisible);
   }
-  private static readonly hostile: ReadonlySet<Target> = new Set(['enemy', 'enemies', 'random enemy', 'random enemies']);
-  // The kind each of an ability's effects needs of whom it falls on, where every one of them needs one (charm on
-  // people, turn undead on the dead).
-  private static kinds(effects: Effects): boolean { return effects.every(effect => effect.targetTrait); }
-  // Whom an ability can be aimed at: each its aimed effects could all fall on, of the kind they need when the whole
-  // ability needs one; none if any of its effects reaches no one, when the ability is not offered at all. undefined
-  // where it is aimed at nobody (Positions.aims).
+  // Negative energy can hurt a living foe or mend an undead ally. Either audience suffices.
+  static wounds(effects: readonly Effect[]): boolean {
+    const [harm, cure] = effects;
+    return effects.length === 2 && harm?.kind === 'damage' && harm.damageType === 'necrotic'
+      && cure?.kind === 'heal'
+      && harm.targetTrait === 'living' && cure.targetTrait === 'undead'
+      && ((harm.target === 'enemy' && cure.target === 'ally')
+        || (harm.target === 'enemies' && cure.target === 'allies'));
+  }
+  // Whom each of an ability's effects can be aimed at, of the kind it needs when the whole ability needs one (charm on
+  // people, turn undead on the dead), by id; none if any reaches no one, when the ability is not offered at all.
   // Reckoned once an ability: it had been reckoned again for every fighter weighed as a target, most of the time a
   // forecast's trials spent (OR-114). known: whom each kind of target comes to for this actor as the fight stands,
   // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
     known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
     const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait);
+    const either = Targeting.wounds(effects);
     const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
       let whom = known.get(effect.target);
@@ -57,26 +62,16 @@ export class Targeting {
       }
       const ids = !kind ? whom.ids
         : new Set(whom.all.filter(f => Targeting.matches(effect, f)).map(f => f.id));
-      if (!ids.size) { return undefined; }
+      if (!ids.size && !either) { return undefined; }
       reach.set(effect, ids);
     }
-    return aimed;
-  }
-  // Whether one in particular is among them, read of that one alone: a fight asks it of every blow meant after every
-  // act, and had worked out whom each could be aimed at to answer it. undefined where it is aimed at nobody.
-  static aimable(effects: Effects, actor: Fighter, target: Fighter, fighters: Fighter[]): boolean | undefined {
-    const by = { actor, own: Effecting.given.modifiers(actor), kind: Targeting.kinds(effects) };
-    let aimed: true | undefined;
-    for (const effect of effects) {
-      if (Targeting.selected(effect.target)) {
-        if (!Targeting.falls(effect, target, by)) { return false; }
-        aimed = true;
-      } else if (!fighters.some(f => Targeting.falls(effect, f, by))) { return false; }
+    if (either) {
+      const ids = new Set([...reach.values()].flatMap(set => [...set]));
+      if (!ids.size) { return undefined; }
+      // Aimed spells ask for one id shared by all their effects. Only the matching effect lands.
+      for (const effect of effects) { reach.set(effect, ids); }
     }
-    return aimed;
-  }
-  private static falls(effect: Effect, f: Fighter, by: { actor: Fighter; own: Modifiers; kind: boolean }): boolean {
-    return Targeting.comes(effect.target, by.actor, f, by.own) && (!by.kind || Targeting.bears(f, effect.targetTrait!));
+    return reach;
   }
   // Whether a creature is of the kind an effect wants (the SRD's "one animal", "one humanoid", "undead"): a trait it
   // bears, or its body's kind or type (a wolf is an animal and a beast, though no trait says so: Orsino's Hold Animal
@@ -85,7 +80,9 @@ export class Targeting {
     const alignment = FighterBody.alignment(f);
     if (alignment === trait || alignment?.split(' ').includes(trait)) { return true; }
     const body = FighterBody.of(f);
-    if (trait === 'living') { return !body || !['undead', 'construct'].includes(body.type ?? ''); }
+    if (trait === 'living') {
+      return !f.traits?.includes('undead') && !['undead', 'construct'].includes(body?.type ?? '');
+    }
     if (f.traits?.includes(trait)) { return true; }
     return !!body && (body.kind === trait || body.type === trait);
   }
@@ -96,6 +93,8 @@ export class Targeting {
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
   private static matches(effect: Effect, fighter: Fighter): boolean {
+    // A mass infliction reserves its limited places for creatures it can help or hurt.
+    if (effect.kind === 'heal' && effect.targetTrait === 'undead' && fighter.hp >= fighter.maxHp) { return false; }
     return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
       && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
   }

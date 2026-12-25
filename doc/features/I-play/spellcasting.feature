@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: A cleric can use negative energy against the living or to mend the undead
+    Spec: test/inflict-wounds.test.ts
+    In: Inflict Wounds
+    Test: touches a living foe before its Will save and mends a risen ally without attacking
+
+  Scenario: A mass infliction has one limit across both sides of a fight
+    Spec: test/inflict-wounds.test.ts
+    In: Inflict Wounds
+    Test: shares one mass casting between living foes and undead allies up to the caster level
+
   Scenario: Spells of each school and domain are compared with SRD spells available at that level
     Spec: test/small/spell-levels.test.ts
     In: Kyr spells beside their SRD peers

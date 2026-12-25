@@ -1,5 +1,6 @@
 import type { Area, ArenaAbility, Effect } from 'kyr-lang';
 import { Positions } from '../rules/positions';
+import { Targeting } from '../rules/targeting';
 
 // The targets and saves of an ability belong to the whole sequence of effects.
 export class EffectSummary {
@@ -25,6 +26,13 @@ export class EffectSummary {
   static of(ability: ArenaAbility, render: (effect: Effect, target: boolean | string) => string): string {
     // Enemies drawn at random are drawn once: a later effect falls on the same ones; one enemy or ally, named once, is
     // "it" after.
+    if (Targeting.wounds(ability.effects)) {
+      const [harm, cure] = ability.effects, mass = harm!.target === 'enemies';
+      const hurt = render({ ...harm!, targetTrait: undefined, touch: undefined },
+        mass ? 'living enemies' : 'a living enemy on a melee touch');
+      const heal = render({ ...cure!, targetTrait: undefined }, mass ? 'undead allies' : 'an undead ally');
+      return mass ? `${hurt} and ${heal}, up to one creature per caster level in encounter order` : `${hurt} or ${heal}`;
+    }
     const area = Positions.area(ability), shared = this.shared(ability);
     const parts = ability.effects.map((e, i) => {
       const before = ability.effects.slice(0, i).some(p => p.target === e.target);
