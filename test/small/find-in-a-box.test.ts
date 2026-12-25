@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+import { MenuTree } from '../../src/frame/menu-tree';
+import { PlaceQuestion } from '../../src/frame/place-question';
+import type { Frame } from '../../src/creation/protocol';
+
+// A wonder told of as found has its row on that page, in the green (OR-11202; the impatient presser of 24 December,
+// impatient-presser-v3-5, P57 to P60: "In the rotted pack: gloves of dexterity", and four rows of ways, coins and
+// "People ›". The gloves' row was on the sixth page, after a row for each thing carried that could be put in the pack,
+// and the player and the judge both took it that no row took them up).
+const winze = `
+  Place head "the winze head" is room at 0, 0 indoors.
+  Place foot "the winze foot" is room at 1, 0 indoors.
+  Place crossing "the crossing" is room at 0, 1 indoors.
+  Place vent "the vent" is room at 1, 1 indoors.
+  Passage winze "the winze" is path between head and foot.
+  Passage drift "the drift" is path between head and crossing.
+  Passage rungs "the rungs" is path between head and vent.
+  Company party "You" of 1 at crossing.
+  Person lau "Laucian" at head { Role "a delver". Ancestry human. Peaceable. }
+  Topic asked with lau "Ask Laucian who went down" when at(actor, head) once { Says "'Four of us,' says Laucian.". }
+  Thing pack "a rotted pack" at head { State full "The straps have rotted through.". }
+  Initially Assert receptacle(pack).
+  Item found "gloves of dexterity" is gloves_of_dexterity nowhere. Initially Assert inside(found, pack).
+  Item coil "a coil of rope" is rope at head.
+  Goal false.`;
+const at = async () => {
+  const t = await Tiny.start(winze, { party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }], pages: true,
+    horizon: ['belongings', 'probing'] });
+  await t.play('To the winze head');
+  const page = (n: number) => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
+    { kind: 'place', page: n }).place!;
+  const first = page(0);
+  return { t, first, rest: Array.from({ length: (first.page.own ?? first.page.of) - 1 }, (_, i) => page(i + 1)) };
+};
+describe('a wonder in a box here', () => {
+  it('has its row on the first page, in the colour of a find', async () => {
+    const { first } = await at(), row = first.rows.find(r => /gloves of dexterity/.test(r.label));
+    expect(row?.label).toBe('Take gloves of dexterity out of a rotted pack');
+    expect((first.marks[row!.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects))).toContain('payoff');
+  });
+  it('is never behind a row for putting things in, and the pages after are turned to by all they hold', async () => {
+    const { first, rest } = await at(), rows = rest.flatMap(p => p.rows.slice(0, -1)), last = rows.findLastIndex(r =>
+      r.tone === 'thing' && r.does !== 'put_in'), put = rows.findIndex(r => r.does === 'put_in');
+    expect(put).toBeGreaterThan(last);
+    const kinds = [...new Set(rest.flatMap(p => (p.groups ?? []).map(g => g.label.split(' ')[0]!.toLowerCase())))];
+    expect(kinds.length).toBeGreaterThan(1);
+    const turn = PlaceQuestion.drawn(first).find(r => r.id === PlaceQuestion.more)!.label;
+    expect(kinds.filter(k => !turn.toLowerCase().includes(k))).toEqual([]);
+    // Nor does the way the company came stand on them again: it is the fourth of the four.
+    expect(rows.map(r => r.command)).not.toContain(first.back?.command);
+  });
+});

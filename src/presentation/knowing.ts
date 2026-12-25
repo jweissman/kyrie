@@ -198,7 +198,6 @@ export class Knowing {
       return kind && w.one('at', who) === at && w.test(call('able', who)) ? [{ who, service, kind }] : [];
     });
   }
-  // Whether a thing lying here is spoils to the company: of a valuable kind, and no one else's.
   // Whether a thing lies loose where the company stands, to be gathered up with the rest of what lies there (the
   // rules' loose: seen, no one's, not for sale, not in an unfriendly keeper's lair; OR-1870's pile).
   static loose(campaign: CampaignView, item: string): boolean {
@@ -211,13 +210,16 @@ export class Knowing {
     const w = campaign.world;
     return w.relates('wearing') && !!w.one('wearing', item);
   }
+  // Whether a thing lying here is spoils to the company: a find (Valuable.find), and no one else's.
   static spoils(campaign: CampaignView, item: string): boolean {
     const w = campaign.world;
-    return Knowing.valuable(w, item) && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');
+    return Knowing.find(w, item) && !Knowing.theirs(w, item, campaign.playerActor ?? 'party');
   }
   // Whether something is a treasure (its kind valuable, by the catalog: see Overlays.declareWorth). An engine reading,
   // read through this door by the screen too (ui/treasure).
   static valuable(w: World, id: string): boolean { return Valuable.is(w, id); }
+  // Whether it is a treasure or a wonder, where it lies (OR-11202).
+  static find(w: World, id: string): boolean { return Valuable.find(w, id); }
   // Whose a thing is, when it is someone's other than the company's: theirs, not spoils to be led to (the page led with
   // the hobs' rings in their own store after "Don't touch nothing", and brought the raiders down on a lone newcomer:
   // register M19-233).

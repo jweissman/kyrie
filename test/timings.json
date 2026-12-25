@@ -2804,6 +2804,7 @@
     "test/small/spectrum-answer.test.ts": 883,
     "test/small/spectrum-said.test.ts": 1149,
     "test/small/press-twice.test.ts": 1167,
-    "test/small/reason-told.test.ts": 1409
+    "test/small/reason-told.test.ts": 1409,
+    "test/small/find-in-a-box.test.ts": 1700
   }
 }
