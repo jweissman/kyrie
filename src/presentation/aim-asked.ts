@@ -1,0 +1,24 @@
+import type { Asking } from '../process';
+import { AimBesides } from './aim-besides';
+import type { Continuance } from './aim-continuity';
+import type { Promoted } from './glance-types';
+import { Promotion, type Candidate } from './promotion';
+
+// What one who goes with the company has asked, against the step the page leads with (OR-11494). A step that would run
+// past the hour it is wanted by does not lead before it is answered: a life led by the page, asked to have a bite cut
+// out within eight hours, was led on for two of them and then to a rest of six, and whoever had asked died of it while
+// the company slept. Till then the answers are no row of the page's own away from where they were asked (Leaves).
+export class AimAsked {
+  static before<T extends { acts: Promoted[]; continuance?: Continuance }>(
+    asks: ReadonlyMap<string, Asking> | undefined, cands: readonly Candidate[], led: T): T {
+    const first = led.acts.find(a => a.continues) ?? led.acts[0], takes = cands.find(c => c.choice === first?.choice);
+    const late = !asks?.size || !takes?.minutes ? []
+      : cands.filter(c => !c.barred && (asks.get(c.command ?? '')?.left ?? Infinity) < takes.minutes!);
+    if (!late.length) { return led; }
+    const rest = AimBesides.of(led.acts).filter(a => !late.some(c => c.choice === a.choice));
+    const [answer, ...others] = late, plain = others.map(c => AimBesides.plain(Promotion.gild(c)));
+    return { ...led, acts: Promotion.continued([Promotion.gild(answer!), ...plain, ...rest].slice(0, Promotion.all)),
+      continuance: { kind: 'gilded', witness: answer!.choice, need: true, said: this.said } };
+  }
+  private static readonly said = 'What is asked of you will not wait that long.';
+}
