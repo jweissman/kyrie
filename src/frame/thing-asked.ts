@@ -2,9 +2,10 @@ import type { Choice } from '../presentation/choice-list';
 import type { Frame } from '../creation/protocol';
 import { Attending } from '../presentation/attending';
 import { Doable } from '../presentation/doable';
+import { ThingTitle } from '../presentation/thing-title';
 import type { MenuNode } from './menu-tree';
 
-type At = Pick<Frame, 'screen' | 'leaf'>;
+type At = Pick<Frame, 'screen'> & { leaf: Pick<Frame['leaf'], 'glance'> };
 type Scened = Pick<MenuNode, 'scene'>;
 // A thing at hand as a row of any menu: the one act it holds, done at one press; or, where it holds more, the
 // engine's focus on it (focus:ask, the session's own, no time), which asks its acts in place of the four in the one
@@ -39,6 +40,28 @@ export class ThingAsked {
   static pressed(frame: At & { question?: { resting?: Scened } }, c: Choice): Choice {
     const menu = frame.question?.resting;
     return menu && !c.command && this.look.test(c.id) ? this.row(frame, menu, c) : c;
+  }
+  // What is done to a thing of several acts, each act a row of the scene in its words standing alone (OR-11130; the
+  // owner, 28 December: "it should all just be options on the one screen"), the one it is led for first, then the
+  // scene's order, a bare closer look last. None for what holds one act (row), a riddle, whose words are asked under
+  // what it reads out (Choice.focus), or anything but a thing's look.
+  static acts(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
+    const g = frame.leaf.glance;
+    if (c.command || c.focus || !g || !this.look.test(c.id)) { return []; }
+    const kids = c.children ?? this.opener(menu, c.id)?.children ?? [];
+    const all = Attending.all(kids).filter(k => k.command && !k.children?.length);
+    const row = Doable.one(g, frame.screen, c.id, command);
+    if (row.only) { return []; }
+    const thing = menu.scene.subjects.find(x => x.choices.some(k => k.id === c.id))?.name;
+    const led = [row.for, command].find(x => all.some(k => k.command === x));
+    const first = all.filter(k => k.command === led), others = all.filter(k => k.command !== led);
+    return [...first, ...others.filter(k => k.does !== 'look_closely'), ...others.filter(k => k.does === 'look_closely')]
+      .map(k => ({ ...k, label: thing ? ThingTitle.of(thing, k.alone ?? k.label) : k.alone ?? k.label }));
+  }
+  // What the scene draws for a row of it: each act of a thing of several, else the one row (row).
+  static rows(frame: At, menu: Scened, c: Choice, command?: string): Choice[] {
+    const acts = this.acts(frame, menu, c, command);
+    return acts.length ? acts : [this.row(frame, menu, c, command)];
   }
   // A row of the scene as it is offered (command: the act the glance leads it for, where it leads it). A thing at hand
   // that holds one act is that act, in its words and by its command, as the page draws it (Doable's only: "Lead the

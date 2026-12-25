@@ -9,7 +9,6 @@ import type { Frame } from '../../src/creation/protocol';
 import type { Promoted } from '../../src/presentation/glance-types';
 import { PlaceQuestion } from '../../src/frame/place-question';
 import { ThingAsked } from '../../src/frame/thing-asked';
-import { MenuModel } from '../../src/frame/menu-model';
 import { PageCensus } from '../support/page-census';
 import { WorldStage } from '../../web/reader/stage/world-stage';
 import { ZxPlay } from '../../web/reader/spectrum/zx-play';
@@ -17,12 +16,11 @@ import { ReaderApp } from '../../web/reader/reader-app';
 import type { Focus } from '../../src/session/focus';
 import type { Choice } from '../../src/presentation/choice-list';
 
-// Focus stays in the one frame (the owner's play, 16 December, OR-8669: "Still seeing violations of 'one resting
-// scene' requirement with focus taking me out (looking at cards in this case) … we should only draw a single template
-// and let the engine fill it in"). A thing of several acts is the engine's focus, asked in place of the four by its
-// row (focus:ask, the session's own, no time), its acts the rows of the place's question with Back fourth and what it
-// is said above them, drawn in the resting scene. The page's own thing page is gone with what it kept (DR-389): a
-// likeness asks the same focus, and the way back from it is Escape's.
+// A thing's acts are rows of the one scene (the owner's play, 16 December, OR-8669: "Still seeing violations of 'one
+// resting scene' requirement with focus taking me out (looking at cards in this case)"; and 24 December, OR-11130:
+// "Again it should all just be options on the one screen"): no row of the scene asks what is to be done to a thing.
+// What still asks is its likeness, pressed: the engine's focus (focus:ask, the session's own, no time), its acts the
+// rows of the place's question with Back fourth and what it is said above them, drawn in the resting scene.
 const table = `
   Place parlour "the parlour" is room at 0, 0.
   Company party "You" of 1 at parlour.
@@ -35,62 +33,46 @@ const framed = (t: Tiny, focus = t.session.focus) => {
   return frame;
 };
 describe('a thing of several acts, looked at', () => {
-  it('opens a find in the same frame on either side of More (OR-10346)', async () => {
-    const t = await Chests.begin();
-    for (const wood of ['elm', 'pine']) {
-      if (wood === 'pine') { await Chests.press(t, PlaceQuestion.more); }
-      const frame = await Chests.press(t, `t__${wood}#look`);
-      expect(frame.question.place?.says).toBe(`The ${wood} lid is shut.`);
-      expect(frame.question.place?.rows.map(r => r.label)).toEqual([
-        `Lift the ${wood} lid`, `Knock on the ${wood} lid`, 'Back']);
+  it('is each of its acts on the one scene, on either side of More (OR-11130, OR-10346)', async () => {
+    const t = await Chests.begin(), pages: string[][] = [];
+    for (let at = 0; at < 6; at++) {
+      const frame = Chests.frame(t), q = frame.question.place!;
       expect(PageCensus.html(frame)).toContain('data-mode="explore"');
-      await Chests.press(t, PlaceQuestion.back);
+      expect(q.rows.filter(r => ThingAsked.asks(r)).map(r => r.label)).toEqual([]);
+      pages.push(q.rows.map(r => r.label));
+      if (at + 1 >= q.page.own!) { break; }
+      await Chests.press(t, PlaceQuestion.more);
+    }
+    for (const wood of ['elm', 'pine']) {
+      expect(pages.flat()).toEqual(expect.arrayContaining([`Lift the ${wood} lid`, `Knock on the ${wood} lid`]));
     }
   });
-  it('is asked in place of the four in the one frame, its acts the rows and Back fourth', async () => {
+  it('is asked nowhere: its acts are rows of the four, the one it is led for first, each done at one press', async () => {
     const t = await Tiny.start(table, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     const frame = framed(t), menu = QuestionMenu.drawn(frame, 'here', []);
     const look = t.glance.offer!.primary.find(o => o.choice === 't__cards#look')!;
     expect(look).toBeDefined();
-    // The row the four draw for it asks the engine's focus, and the page performs it.
     const row = FourWords.taken({ glance: t.glance, screen: t.screen, menu }, look as unknown as Promoted)!;
-    expect(row.command).toBe('focus:ask:t__cards#look');
-    expect(row.children).toBeUndefined();
-    expect(ThingAsked.asks(row)).toBe(true);
-    // The place's question leads with the same row.
-    const four = frame.question!.place!.rows.find(r => r.id === 't__cards#look')!;
-    expect(four.command).toBe('focus:ask:t__cards#look');
-    // And the menu's own choice for it, as the keys press it by its id (the hole's standard on its contact sheet had
-    // been turned to a page of the page's own this way), is done by that row.
-    const keyed = MenuModel.lead(menu, 't__cards#look')!;
-    expect(ThingAsked.pressed(frame, keyed).command).toBe('focus:ask:t__cards#look');
-    await t.perform(row.command!);
-    expect(t.session.focus).toEqual({ kind: 'place', asking: 't__cards#look' });
-    const asked = framed(t.look()).question!.place!;
-    expect(asked.says).toBe('The cards lie dealt.');
-    expect(asked.rows.map(r => r.label)).toEqual(['Turn a card', 'Gather the cards', 'Back']);
-    expect(asked.rows.at(-1)!.command).toBe('focus:place');
-    // Drawn in the resting scene's frame: the explore stage, its rows the question's, the thing said above them.
-    const html = PageCensus.html(framed(t));
-    expect(html).toContain('data-mode="explore"');
-    expect(html).toContain('The cards lie dealt.');
-    expect(html).toContain('data-question="says"');
-    expect(PageCensus.page(framed(t)).phantoms).toEqual([]);
-    // An act done, the four again.
-    await t.perform(asked.rows[0]!.command!);
+    expect(row.command).toBe('change_thing(t__cards_turn)');
+    const rows = frame.question!.place!.rows;
+    expect(rows.slice(0, 2).map(r => [r.label, r.command])).toEqual([['Turn a card', 'change_thing(t__cards_turn)'],
+      ['Gather the cards', 'change_thing(t__cards_gather)']]);
+    expect(rows.filter(r => ThingAsked.asks(r))).toEqual([]);
+    expect(PageCensus.page(frame).phantoms).toEqual([]);
+    await t.perform(rows[0]!.command!);
     expect(t.session.focus).toEqual({ kind: 'place' });
   }, 60000);
   // The hole's standard in the page (its contact sheet, exit2-1221): the glance led its look with an act none of its
   // rows does by that command (the bronze hand set with the head carried), and the four's row had fallen back to the
-  // look with no command, which the page turned to a page of its own.
-  it('is asked in place of the four where the act the glance leads with is none of its rows', async () => {
+  // look with no command, which the page turned to a page of its own. Its first act stands there.
+  it('is its first act where the act the glance leads with is none of its rows', async () => {
     const t = await Tiny.start(table, { horizon: ['probing'], party: [{ name: 'Wynn', raceId: 'human', classId: 'warrior' }] });
     const frame = framed(t), menu = QuestionMenu.drawn(frame, 'here', []);
     const look = t.glance.offer!.primary.find(o => o.choice === 't__cards#look')! as unknown as Promoted;
     const one = spyOn(Doable, 'one').mockReturnValue({ does: 'set_hand(party,t__cards,t__head)' } as never);
     try {
       expect(FourWords.taken({ glance: t.glance, screen: t.screen, menu }, look)!.command)
-        .toBe('focus:ask:t__cards#look');
+        .toBe('change_thing(t__cards_turn)');
     } finally { one.mockRestore(); }
   }, 60000);
   // An animal's likeness opened a page of the page's own (its acts are rows of the scene, and no row looks at it).
