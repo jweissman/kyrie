@@ -5,7 +5,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { Digest } from '../src/session/digest';
 import { Costs } from '../src/costs';
 import { Heard } from './support/heard';
-import { Charted } from './support/charted';
+import { Itineraries } from '../src/presentation/itinerary';
 
 // A journey's leg told by its receipt, its frame built only where the journey ends (AX-05; platform-separation.md,
 // the trust thread's second step), against the journey as it was, every leg's frame built whole (EngineHost.wholeLegs,
@@ -33,7 +33,7 @@ class Both {
     });
     host.wholeLegs = whole;
     await host.handle({ kind: 'begin', campaign: 'world', seed: 'kite', origin: 'wanderer', party });
-    // On the earned stage (OR-1245): the places set out for are the map's (Charted.frame).
+    // On the earned stage (OR-1245): the places set out for are the map's (charted).
     const frame = await host.handle({ kind: 'earn' }) as Frame;
     // Told of every town, as the milestones tell them: the journeys are the matter here, not how the company hears of
     // where they go (the map draws what the company knows since OR-810, and a fresh wanderer's offered few).
@@ -48,6 +48,9 @@ class Both {
     return JSON.stringify((host as unknown as { log: unknown[] }).log);
   }
   static campaign(host: EngineHost) { return (host as unknown as { session: PlaySession }).session.campaign; }
+  // The map's chart, read at once and not asked of the host: asked of one of the two, it was given a turn the other was
+  // not, and took up what its world held back a journey sooner (EngineTakeUp).
+  static charted(host: EngineHost, frame: Frame) { return Itineraries.charted(this.campaign(host), frame.screen); }
   // The frame as the page is given it, but for how long its parts took to build.
   static shown(frame: Frame): string { return JSON.stringify({ ...frame, timing: undefined }); }
   // Where a journey from here sets out for: the way held, gone on with; else one of the places the map offers (its
@@ -57,8 +60,8 @@ class Both {
   // country is made apart from who comes, where one module whole had held them among the country's. Picked by that
   // order, the journeys had encoded the entanglement itself (seam-1130: the same places offered, four listed later,
   // and the journeys met nothing but arrivals); picked by id, the journeys are those main took, stop for stop.
-  static async whither(host: EngineHost, frame: Frame, n: number): Promise<string | undefined> {
-    const { screen } = await Charted.frame(host, frame);
+  static whither(host: EngineHost, frame: Frame, n: number): string | undefined {
+    const screen = Both.charted(host, frame);
     // The country's own places, not the provinces' ways in (region__gate_…), as the companion's journeys below: every
     // adventure placed adds a way in, and had moved which place every eleventh was (integrate3-1201).
     const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
@@ -74,7 +77,7 @@ describe('a journey told leg by leg from its receipts', () => {
     const stops = new Set<string>(), screens = { whole: 0, told: 0 };
     let [a, b] = [whole.frame, told.frame], legs = 0, held = 0;
     for (let n = 0; n < 36 && a.screen.running; n++) {
-      const to = await Both.whither(whole.host, a, n);
+      const to = Both.whither(whole.host, a, n);
       if (!to) { break; }
       if (a.bound) { held++; }
       const before = Costs.mark();
@@ -118,7 +121,7 @@ describe('a journey told leg by leg from its receipts', () => {
     for (let n = 0; n < 45 && a.screen.running; n++) {
       // Nor a grown story's (region__lk…), offered once somebody has brought its trouble up as the company went by
       // (OR-11113), which moved every seventeenth.
-      const { screen } = await Charted.frame(whole.host, a);
+      const screen = Both.charted(whole.host, a);
       const offered = [...screen.roads ?? [], ...screen.destinations ?? [], ...screen.mapped ?? []]
         .filter(p => !/^region__(?:gate_|lk)/.test(p.id));
       const to = a.bound?.id ?? offered[(n * 17) % Math.max(1, offered.length)]?.id;
