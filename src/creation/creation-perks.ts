@@ -35,7 +35,7 @@ export class CreationPerks {
   static step(perks: Catalog['perks']): CreationStep {
     return { id: 'perk', ask: 'Choose your perk', present: 'rows', emblems: true,
       cards: perks.map(x => ({ id: x.id, name: x.name, line: x.line, say: this.said(x),
-        emblem: this.emblems[x.id] ?? x.id, ...x.gives ? { aside: x.gives } : {} })) };
+        emblem: x.emblem ?? this.emblems[x.id] ?? x.id, ...x.gives ? { aside: x.gives } : {} })) };
   }
   // The one a life begun at once is given, by its name, so the same life is given the same.
   // Among those offered (all five, unless the setting narrows them: CreationOffers).

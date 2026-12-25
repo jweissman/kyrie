@@ -155,7 +155,7 @@ export interface Catalog {
   // lot: a loadout (Loadouts), of which one is drawn for a life and asked beside the gifts: simple, where a calling
   // that wears cloth alone may draw it.
   perks: { id: string; name: string; line: string; family: string; buys?: string; gives?: string;
-    difficult?: string; begins?: string; lot?: 'simple' | 'any' }[];
+    difficult?: string; begins?: string; lot?: 'simple' | 'any'; emblem?: string }[];
   // The black cards a life may begin with (the arcana), each by its name, what it is in a line, its gift, its battle
   // technique, its price and its perk in plain words (Charm.told), and its face, a cell of the cards' sheet.
   // A card of the Major Arcana besides (arcanum): its numeral, its face (a painting of the corpus and the card's crop

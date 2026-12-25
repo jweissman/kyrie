@@ -10,6 +10,7 @@ import { CreationLots } from '../../src/creation/creation-lots';
 import type { Setting } from '../../src/creation/protocol';
 import { Loadouts } from '../../src/rules/loadouts';
 import { Traits } from '../../src/ports/traits';
+import { Emblems } from '../../src/presentation/emblems';
 
 // The loadouts (the owner, 25 December; DR-415): a life's starting equipment as a perk, each named, one drawn for a
 // life by lot; a calling that wears cloth alone always draws simple gear.
@@ -100,6 +101,13 @@ describe('a loadout at creation', () => {
     const row = perkStep(flow).cards.find(c => c.id === drawn[0])!;
     expect([row.name, !!row.aside, (row.say ?? '').includes('You begin with')]).toEqual([Traits.of(drawn[0]!)!.name, true, true]);
     expect(lots).not.toContain(flow.member.perk ?? '');
+  });
+  it('has an emblem the page draws, whichever is drawn: a ward for simple gear, a shield for the rest', () => {
+    const rows = Creation.catalog().perks.filter(p => p.lot);
+    expect(rows.filter(p => !Emblems.has(p.emblem ?? '')).map(p => p.id)).toEqual([]);
+    expect([...new Set(rows.map(p => `${p.lot} ${p.emblem}`))].sort()).toEqual(['any life_arms', 'simple ward']);
+    const card = perkStep(new CreationFlow(setting, Creation.catalog())).cards.find(c => lots.includes(c.id))!;
+    expect(Emblems.has(card.emblem ?? '')).toBe(true);
   });
   it('is the life\'s own: another name draws again, and a mage who took one holds a simple one', () => {
     const flow = new CreationFlow(setting, Creation.catalog()), c = Creation.catalog();

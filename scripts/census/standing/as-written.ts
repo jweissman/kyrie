@@ -39,16 +39,18 @@ export class AsWritten {
   // A declaration read alone; nothing (null) for one that tells and changes nothing.
   private static readonly read = new Map<string, Read | null | undefined>();
   private static declaration(text: string, items: Set<string>): Read | null | undefined {
-    const placed = /^Item (\w+) "(?:[^"\\]|\\.)*" is \S+ at \w+/.exec(text);
+    const placed = /^Item (\w+) (?:"(?:[^"\\]|\\.)*"|\S) is \S+ at \w+/.exec(text);
     if (placed) { items.add(placed[1]!); }
     if (!this.read.has(text)) { this.read.set(text, this.alone(text)); }
     return this.read.get(text);
   }
   private static alone(text: string): Read | null | undefined {
     if (/^(?:Kind|Hazard|Species|People|Calling|Spec|Opening)\b/.test(text)) { return null; }
-    const item = /^Item (\w+) ("(?:[^"\\]|\\.)*") is \S+/.exec(text);
-    if (item) {
-      return this.parsed(`Entity ${item[1]}: item ${item[2]}.`);
+    // A thing whose name a template puts in whole ({!name}) is a thing still, named by what stands for a name.
+    // (The one mark that stands alone where a name is asked is the hole.)
+    const item = /^Item (\w+) ("(?:[^"\\]|\\.)*"|\S) is \S+/.exec(text);
+    if (item && (item[2] === this.hole || item[2]!.startsWith('"'))) {
+      return this.parsed(`Entity ${item[1]}: item ${item[2] === this.hole ? '"@"' : item[2]}.`);
     }
     for (const put of text.includes(this.hole) ? this.tries : ['']) {
       const kyr = text.replace(new RegExp(this.hole, 'g'), (_, at: number) => this.asks(text.slice(0, at)) ?? put);
