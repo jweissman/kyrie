@@ -35,6 +35,9 @@ export class RegionIds {
     const id = /^p(\w+?)__/.exec(place)?.[1];
     return id && `${this.region}__${this.way(id)}`;
   }
+  // A province's place by its adventure's own id for it (plongline__launch is longline__launch, as played alone); any
+  // other id as it is.
+  static own(place: string): string { return this.wayTo(place) ? place.slice(this.install('').length) : place; }
   // The adventure an aim of the town's leads to, by its installation: whoever knows of it to be asked (…_asking), then
   // the way into it to be gone to (…_aim), as RegionGates.leads writes them. None for any other aim.
   static leadTo(aim: string): string | undefined {

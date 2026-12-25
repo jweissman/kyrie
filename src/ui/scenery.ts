@@ -1,5 +1,6 @@
 import { PresentationResources, type SceneryTable } from '../ports/presentation-resources';
 import type { Screen } from '../presentation/screen-types';
+import { RegionIds } from '../region-ids';
 import { SceneKinds, type Named } from './scene-kinds';
 import { Fits } from './fits';
 import { Commissioned } from './commissioned';
@@ -63,7 +64,7 @@ export class Scenery {
   // longline__launch): every painting an adventure was given had been shown where it is played alone, and in no
   // generated world (OR-11362).
   static authored(screen: Screen): string | undefined {
-    const id = screen.place.id, own = this.places[id] ?? this.places[id.replace(/^p(?=[a-z]+__)/, '')]
+    const id = screen.place.id, own = this.places[id] ?? this.places[RegionIds.own(id)]
       ?? this.places[id.replace(/^region__s\d+_([a-z]+)_(\w+)$/, '$1__$2')];
     const season = /; (\w+)$/.exec(screen.date?.long ?? '')?.[1];
     return this.seasonal([own ?? []].flat(), season).find(p => Fits.fits(screen, p));
