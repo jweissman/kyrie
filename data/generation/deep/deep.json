@@ -583,8 +583,7 @@
           "count": 1,
           "label": "the old wolf",
           "role": "a gaunt grey wolf that has made the old workings its den",
-          "temperament": "territorial",
-          "variations": ["elder"]
+          "temperament": "territorial"
         }
       ]
     },
