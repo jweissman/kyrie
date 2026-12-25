@@ -3,6 +3,7 @@ import type { Campaign } from '../../src/campaign/campaign';
 import type { CampaignEvent } from '../../src/record/command-event';
 import type { ExchangeLine } from '../../src/presentation/narrator';
 import { FightChange } from '../../src/fight-change';
+import type { CombatEvent } from '../../src/model';
 import type { ToldBreach } from './told-contract';
 
 // The telling's contract for what a fight and the body do (OR-10180..OR-10185, the impatient presser's run of 26
@@ -21,12 +22,19 @@ export class ToldFight {
       ...this.updated(lines).map(change => ({ kind: 'untold' as const, act, change, telling }))];
     return out;
   }
-  // Won without a wound, said where the record has one of the company wounded.
+  // Won without a wound, said where the record has one of the company wounded in that fight: of two in one command, a
+  // first that hurt nobody is said so, whatever the second did (25 December: two wolves felled unhurt, then a spider).
   static unhurt(c: Campaign, event: CampaignEvent, telling: readonly string[]): string[] {
-    const ours = c.readout.partyIds;
-    if (!FightChange.wounded(event.combat, ours)) { return []; }
-    const said = event.combat.some(e => e.type === 'end' && e.unhurt) || telling.some(t => /without a wound/.test(t));
-    return said ? ['the fight said won without a wound; the record has the company wounded'] : [];
+    const ours = c.readout.partyIds, fights: CombatEvent[][] = [[]];
+    for (const e of event.combat) {
+      fights.at(-1)!.push(e);
+      if (e.type === 'end') { fights.push([]); }
+    }
+    const whole = (f: CombatEvent[]) => f.some(e => e.type === 'end' && e.unhurt);
+    const told = telling.some(t => /without a wound/.test(t)) && !fights.some(whole);
+    const lies = fights.some(f => whole(f) && FightChange.wounded(f, ours))
+      || (told && FightChange.wounded(event.combat, ours));
+    return lies ? ['the fight said won without a wound; the record has the company wounded'] : [];
   }
   // An onslaught told, by one neither fought in the turn nor standing where the company does after it.
   static charged(c: Campaign, event: CampaignEvent, telling: readonly string[]): string[] {
