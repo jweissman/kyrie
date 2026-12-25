@@ -207,8 +207,8 @@ export class ChoiceList {
   }
   private static way(e: ExitRow, label: string): Choice[] {
     const about = this.wayAbout(e), id = e.id, minutes = ChoiceKind.longest(e.acts);
-    // Where the company has not been is on the map; the note is how long the way takes.
-    const note = minutes > 10 ? this.minutes(minutes) : '';
+    // Where the company has not been is on the map; the note is which way goes deeper, and how long the way takes.
+    const note = [e.deeper ? ChoiceList.deeper : '', minutes > 10 ? this.minutes(minutes) : ''].filter(Boolean).join(' · ');
     const barred: Choice = { id, label, tone: 'way', disabled: e.blocked ?? 'Not possible from here right now.', about,
       note: 'barred', does: 'go' };
     if (!e.acts.length) { return [barred]; }
@@ -252,11 +252,15 @@ export class ChoiceList {
         : `${label} — ${c.label.charAt(0).toLowerCase()}${c.label.slice(1)}`;
       const blind = ChoiceTries.risky(a)
         && ChoiceKind.leaves([a]).some(k => (k.targets ?? []).some(t => unlooked.has(t)));
+      // Gone by, or risked, which goes by it.
+      const through = !!e.deeper && (going || ChoiceTries.risky(a));
       return { ...c, label: how, ...going ? {} : { apart: c.label }, about: c.about ?? about,
-        ...blind ? { note: [c.note, ChoiceList.unexamined].filter(Boolean).join(' · ') } : {} };
+        ...blind || through ? { note: [through ? ChoiceList.deeper : '', c.note, blind ? ChoiceList.unexamined : '']
+          .filter(Boolean).join(' · ') } : {} };
     });
   }
   static readonly unexamined = 'not looked at closely';
+  static readonly deeper = 'the way deeper';
   // Whether an act at a way is going by it: its action moves the company (Act.moves), never its label's word.
   private static moves(a: Act): boolean { return !!a.moves; }
   // A place whose name says where it is ("among the trees of Beorquudu", "under the bridge") is gone to without a

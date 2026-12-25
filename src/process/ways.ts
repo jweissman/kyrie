@@ -30,11 +30,18 @@ export class Ways {
   // (lurks(band, place): the ambush's sign, DeepSounds), and light here to see the sign by; never in the dark. A
   // journey reads the mark, and stops at such a way's mouth (Travel), from here, never from a page built for it.
   static lurking(w: World, actor: string, here: string, there: string): boolean {
-    if (!w.relates('lurks')) { return false; }
-    const dark = QueryIndex.of(w.module, 'benighted') ? w.test(ModuleWriter.call('benighted', actor))
-      : w.test(ModuleWriter.call('unlit', here));
-    return !dark && w.related('lurks').some(r => r.args[1] === there && w.one('at', r.args[0]!) === there
+    return w.relates('lurks') && !this.unseen(w, actor, here) && w.related('lurks').some(r => r.args[1] === there && w.one('at', r.args[0]!) === there
       && w.test(ModuleWriter.call('able', r.args[0]!)));
+  }
+  // Whether a sign where the company stands shows a way to lead deeper (leadsDeeper: DeepTold's), with light to see it.
+  static deeper(w: World, actor: string, here: string, there: string): boolean {
+    return w.relates('leadsDeeper') && w.related('leadsDeeper', here).some(r => r.args[1] === there)
+      && !this.unseen(w, actor, here);
+  }
+  // Whether it is too dark for the company to see a sign where it stands.
+  private static unseen(w: World, actor: string, here: string): boolean {
+    return QueryIndex.of(w.module, 'benighted') ? w.test(ModuleWriter.call('benighted', actor))
+      : w.test(ModuleWriter.call('unlit', here));
   }
   // dark: whether the company is in the dark where it stands, where the asker has read it already (see ChartModel),
   // so that the ways read do not read it again: else read here.

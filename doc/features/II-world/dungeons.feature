@@ -39,6 +39,21 @@ Feature: Dungeons and sites
     In: the first hex and its deep, on ten seeds
     Test: have no more dead ends, nor more ground walked twice, nor fewer ways round than kept
 
+  Scenario: Each level of a deep says what it was for and the one thing to be seen there, once, and the Book keeps it (OR-11171)
+    Spec: test/small/deep-told.test.ts
+    In: a level come to for the first time
+    Test: says what it was for and what is there, once, and marks the way deeper where the ways part
+
+  Scenario: Every level of every deep has its purpose, its landmark and its gate, told wherever it is come in to (OR-11171)
+    Spec: test/small/deep-told.test.ts
+    In: what a level of a deep site says of itself
+    Test: is told wherever the company comes in to it, and kept in the Book
+
+  Scenario: Where the ways of a makers' level part, their sign shows which goes deeper, and its row says so (OR-11172)
+    Spec: test/small/deep-told.test.ts
+    In: what a level of a deep site says of itself
+    Test: shows which way goes deeper at every parting of the makers' levels, and following it comes to the way down
+
   Scenario: is walked by the offered rows alone, out and back twice, and the town answers
     Spec: test/features/world/the-loop-under-porthalen.pin.test.ts
     In: the reference journey under Porthalen
