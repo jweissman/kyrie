@@ -5,7 +5,7 @@ sprint, and the large initiatives, each in a few lines. `scripts/support status`
 from the tree. What is true of the product is [STATUS.md](STATUS.md); what is ruled is
 [DECISIONS.md](DECISIONS.md).*
 
-**As of 24 December 2026.**
+**As of 25 December 2026.**
 
 ## The mission: M22 beta, being closed out
 
@@ -38,6 +38,19 @@ unchanged: would a player willingly make a fifth expedition?
 - **Going round:** the page leads round less: a stop is kept for each aim, and a site is led through once (OR-11102).
 - **Exploring:** Explore draws a place or someone, never a blank (OR-8560); the floors below the makers' works are drawn
   by shape (OR-10951).
+- **A fight's page:** the hand leads with the fighter's own moves and the way out stands below them (OR-11154); a round
+  is seen blow by blow (OR-11158); every act on a thing is a row on the scene, never behind a question (OR-11130).
+- **What a life is after:** of sixteen lives led by the page alone, none runs out of things to do now, where six of them
+  had; six moves in a hundred have no aim held, where 24 had (OR-11106). Wrayford's burial is led from the gate to three
+  graves (OR-11287), and the board chalks no job below a way still lost (OR-11286).
+- **Before a fight, a bed:** a level earned, a hurt or a night told of leads home first, and the first page after a
+  fight says who is down (OR-11141, OR-11200).
+- **What a press will do** is said whole before it, and a held choice is taken by a second press (OR-11206, OR-11208).
+- **The books:** every entry is set in one order, its seen line in italics, its figures in one block (DR-413, PR #101).
+- **The register:** every open defect and 380 wanted scenarios read against the tree, and what was already done closed
+  on the spec that proves it (PR #100).
+- **Checking here:** `bun run test:small` runs what was changed and the cheapest of the rest, under a minute where it
+  had grown to nine; every one runs in CI (DR-412).
 - **For authors:** r5's seven gaps closed: undertakings, stories drawn and begun in play, chains of generated things
   written as data, conditions as roles, mistakes told at their lines.
 - **The platform:** the ways, the record of a command and the time a game keeps are each out of the campaign, beneath
@@ -49,19 +62,19 @@ unchanged: would a player willingly make a fifth expedition?
 
 ## Next to land
 
-- **The fight's hand** leads with the fighter's own moves, and the way out stands below them (OR-11154). The tide-caller
-  is gone, the slump is the mud elemental, and a plesiosaur has the sunk halls (OR-8656).
-- **A fight's round is seen blow by blow** (OR-11158): each one leans to their blow, the struck are thrown back, what it
-  cost rises off them and their bar falls then; any press goes straight on.
-- **Each level of a dungeon** says its number truly, what it is for and which way leads down (OR-11155, DR-401).
-- **Every act on a thing** is a row on the scene, never behind a question of its own (OR-11130).
-- **On branches of their own:** story bricks with sockets (OR-11104), roles that come of who a person is (OR-11095),
-  spells the world answers (OR-11101), fewer walks led round again (OR-11102).
+- **The fight page:** a guard and what is lent drawn apart from hit points, at whom a foe's blow is aimed and for how
+  much, and what a blow will do said before it is chosen (OR-11149, OR-11182).
+- **People described by what stands out in them,** in more than one shape (OR-11310, DR-415).
+- **Eating, resting and one's own bed** where they are wanted (OR-11311, OR-11312), and hit points in a quieter tone
+  (OR-11313).
+- **The hill left off,** a small adventure of the owner's; favours asked by those who go along
+  (OR-11135); a dungeon's gates; the hex's map at a glance (OR-11253).
+- **The first hour as it is heard,** and nine more of the cold plays' faults.
 
 ## After that
 
-1. The fight itself: a barrier told apart from the rest, and what a blow will do said before it is chosen (OR-11181,
-   OR-11182, DR-401). A fight from a deck is tried beside it (DR-402).
+1. The search below ground: the lead turns back on itself in a dungeon, which is most of what reads as wandering
+   (OR-11106).
 2. The dungeon as a plan, its levels, their purposes, gates and dwellers, that the town reads before a line of it is
    written (OR-11186, OR-10896, DR-403).
 3. Where led lives run out of anything to follow (OR-11106), and what is done to a thing carried told on the one screen
