@@ -26,6 +26,8 @@ unchanged: would a player willingly make a fifth expedition?
   programme on the title page and the set at Tethys.
 - **Where a life runs out:** a deep's way down is marked, Explore leads on at a store and between two bands, and a phone
   fight's last row stands clear of the page's foot (OR-11106, OR-11132).
+- **Trading:** a deal keeps its colour from the place to the sale itself, Trade opens on the side the deal is on, and
+  with no deal in it a trader asks which side first (DR-405).
 - **Exploring:** Explore draws a place or someone, never a blank (OR-8560); the floors below the makers' works are drawn
   by shape (OR-10951).
 - **For authors:** r5's seven gaps closed: undertakings, stories drawn and begun in play, chains of generated things

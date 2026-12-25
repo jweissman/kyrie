@@ -5,6 +5,7 @@ import type { Module, Operator } from 'kyr-lang';
 import { Acts } from '../process';
 import { AimLeads } from './aim-leads';
 import { CompanyRecall } from './company-recall';
+import { Deals } from './deals';
 import { GlanceLines } from './glance-lines';
 import { Presence } from './presence';
 
@@ -22,7 +23,7 @@ import { Presence } from './presence';
 // test/small/arrival-attention's matrix and the golden walk's (ArrivalAttention.checking).
 export class AttentionReads {
   private static readonly fixing = new WeakMap<Module, ReadonlySet<string>>();
-  private static readonly payoffs = ['sell_valuable', 'train_member', 'learn_spell', 'take_item', 'take_out'];
+  private static readonly payoffs = [...Deals.schemas, 'train_member', 'learn_spell', 'take_item', 'take_out'];
   // The schemas to ground for the attention here, but for whoever could be fought (on, once attack's rows are in).
   static schemas(campaign: CampaignView, signs: readonly string[]): Set<string> {
     const families = campaign.operators.families, marvels = families.marvels(campaign);

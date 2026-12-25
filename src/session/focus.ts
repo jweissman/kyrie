@@ -20,10 +20,11 @@ import type { Told as Opened } from '../presentation/prologue';
 // opened (at the place): what a new game's opening told, gone on from into the first place (its beats), which the place
 // does not tell again (SceneTold, OR-2413); kept across its pages, let go by anything done. The first goal is never the
 // opening's (OR-5140), so the place says it.
+// asks (trading): whether to buy or to sell is asked first (DR-268, TradeQuestion.asked); its page is then the side.
 // asking (at the place): an opener with a focus asked in place of the four (OR-1301: the speaking door's riddle, its
 // words the rows), by its row's id; set by focus:ask:<id>, let go by anything done or focus:place.
 export type Focus = { kind: 'place'; page?: number; owed?: Owed; armed?: string; opened?: Opening; asking?: string }
-  | { kind: 'talk'; with: string; page: number; trading: boolean; owed?: Owed; armed?: string }
+  | { kind: 'talk'; with: string; page: number; trading: boolean; asks?: true; owed?: Owed; armed?: string }
   | { kind: 'opening'; told: Opened; page: number; answered?: boolean; owed?: Owed; armed?: string };
 export interface Opening { beats: string[] }
 // The conversation under way while the focus is talk: with whom, since when (the elapsed turn it opened at) and at
@@ -40,7 +41,7 @@ export interface Conversation {
 // The session's commands of focus, which change no world fact and take no watch, kept as steps of the transcript so
 // that a replay reaches the same focus (as follow: is).
 export type FocusCommand = { kind: 'place' } | { kind: 'talk'; with: string } | { kind: 'page'; page: number }
-  | { kind: 'trade'; open: boolean } | { kind: 'on' } | { kind: 'arm'; command: string }
+  | { kind: 'trade'; open: boolean; page?: number; asks?: true } | { kind: 'on' } | { kind: 'arm'; command: string }
   | { kind: 'opening'; page: number } | { kind: 'ask'; id: string };
 
 export class Focusing {
@@ -58,13 +59,22 @@ export class Focusing {
     delete out.armed;
     return out;
   }
+  // A talk whose question of buying or selling is answered, or let go.
+  private static answered(focus: Extract<Focus, { kind: 'talk' }>): Extract<Focus, { kind: 'talk' }> {
+    const out = { ...focus };
+    delete out.asks;
+    return out;
+  }
+  // Trade taken up: at the first side (on), at what they would buy (sell), or on which of the two first (ask); let go.
+  private static readonly trades: Readonly<Record<string, { open: boolean; page?: number; asks?: true }>> = {
+    on: { open: true }, sell: { open: true, page: 1 }, ask: { open: true, asks: true }, off: { open: false } };
   static parse(command: string): FocusCommand | undefined {
     const [kind, arg] = command.slice(this.prefix.length).split(/:(.*)/s);
     if (kind === 'place') { return { kind: 'place' }; }
     if (kind === 'on' && arg === undefined) { return { kind: 'on' }; }
     if (kind === 'talk' && arg) { return { kind: 'talk', with: arg }; }
     if (kind === 'page' && /^\d+$/.test(arg ?? '')) { return { kind: 'page', page: Number(arg) }; }
-    if (kind === 'trade' && (arg === 'on' || arg === 'off')) { return { kind: 'trade', open: arg === 'on' }; }
+    if (kind === 'trade' && arg && this.trades[arg]) { return { kind: 'trade', ...this.trades[arg] }; }
     if (kind === 'arm' && arg && !this.is(arg)) { return { kind: 'arm', command: arg }; }
     if (kind === 'opening' && /^\d+$/.test(arg ?? '')) { return { kind: 'opening', page: Number(arg) }; }
     if (kind === 'ask' && arg) { return { kind: 'ask', id: arg }; }
@@ -160,7 +170,7 @@ export class Focusing {
       // Turned to again: on what is said to them, the first page.
       if (focus.kind === 'talk' && focus.with === c.with) {
         const kept = at.conversation ? { conversation: at.conversation } : {};
-        return { focus: { ...focus, page: 0, trading: false }, ...kept };
+        return { focus: { ...this.answered(focus), page: 0, trading: false }, ...kept };
       }
       const now = campaign.elapsed;
       return { focus: { kind: 'talk', with: c.with, page: 0, trading: false }, conversation: { with: c.with, since: now,
@@ -178,7 +188,9 @@ export class Focusing {
     }
     if (c.kind === 'ask') { throw new Error('A focus is asked only at the place'); }
     if (focus.kind !== 'talk' || c.kind === 'on') { throw new Error('Trade is turned to only in a talk'); }
-    return { focus: c.kind === 'page' ? { ...focus, page: c.page } : { ...focus, trading: c.open, page: 0 },
-      ...at.conversation ? { conversation: at.conversation } : {} };
+    const answered = this.answered(focus);
+    return { focus: c.kind === 'page' ? { ...answered, page: c.page }
+      : { ...answered, trading: c.open, page: c.page ?? 0, ...c.asks ? { asks: true as const } : {} },
+    ...at.conversation ? { conversation: at.conversation } : {} };
   }
 }

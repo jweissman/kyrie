@@ -4,6 +4,7 @@ import { EntityIndex } from 'kyr-lang';
 import { PlayerFrame, type FrameRow } from './player-frame';
 import { AimLeads } from './aim-leads';
 import { Companions } from './companions';
+import { Deals } from './deals';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
 import { GlanceLines } from './glance-lines';
@@ -124,7 +125,8 @@ export class ArrivalAttention {
   // A treasure lying here to take up, not someone's; something of the company's to sell; a lesson to be had.
   private static payoff(campaign: CampaignView, r: FrameRow, frame: Rows): boolean {
     const schema = r.action.schema ?? r.action.id;
-    if (['sell_valuable', 'train_member', 'learn_spell'].includes(schema)) { return true; }
+    if (['train_member', 'learn_spell'].includes(schema)) { return true; }
+    if (Deals.is(campaign.world, schema, frame.bound.get(r.choice.id)?.[0])) { return true; }
     const item = /^(take_item|take_out)\(/.test(r.choice.id) ? frame.bound.get(r.choice.id)?.[0] : undefined;
     return !!item && Knowing.spoils(campaign, item);
   }
