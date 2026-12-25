@@ -129,6 +129,13 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
     ['Your blows barely bite them.', 'stands']]);
     expect(html).toMatch(/data-region="log"[^>]*><div class="zx-region-inner"><div class="zx-log" data-slot="narr/);
   });
+  it('says what stands before anyone\'s hit points, a foe\'s guard by name too', () => {
+    const combat = Fight.screen();
+    combat.foes = [Fight.fighter('rat1', 'the first rat', 7, { barrier: 5, temporary: 2, boons: ['Haste'] })];
+    combat.allies = [Fight.fighter('wenna', 'Wenna Holt', 12, { maxHp: 14, temporary: 4 })];
+    expect(ZxSides.field(Fight.app(combat).state.frame!).foes.map(f => [f.value, f.marks])).toEqual([['7/7+7', ['guard 5', 'haste']]]);
+    expect(Fight.html(combat)).toContain('data-region="status">WENNA HOLT 12/14+4</span>');
+  });
   it('lights the foe the lit row is aimed at, as the engine\'s row names it', () => {
     const combat = Fight.screen(), app = Fight.app(combat);
     // Strike opened: whom, each target row naming the foe it is aimed at (Choice.targets, the engine's).
