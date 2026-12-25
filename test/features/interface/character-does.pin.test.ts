@@ -85,4 +85,14 @@ describe('Interface › What they do', () => {
     }
     expect(html).not.toMatch(/style="[^"]*color/);
   });
+  // Round 9 could not tell a prepared spell from one only known (OR-6194).
+  it('names the spell prepared in each slot beside its circle', async () => {
+    const t = await life('mage', 'elf'), m = t.screen.party[0]! as MemberRow;
+    const slots = m.sheet!.spellcasting!.levels[0]!.slots;
+    const html = renderToStaticMarkup(createElement(CharacterDoes.View, { member: m }));
+    expect(slots.map(s => !!s.name)).toEqual(slots.map(() => true));
+    expect(slots.length).toBeGreaterThan(0);
+    const named = [...html.matchAll(/class="prepared-name">([^<]*)</g)].map(x => x[1]);
+    expect(named.slice(0, slots.length)).toEqual(slots.map(s => `${s.name}${s.ready ? '' : ', spent'}`));
+  });
 });

@@ -68,6 +68,12 @@ Feature: The Book that grows to hold skills, abilities, perks, knowledge, a comp
     Sources: OR-8189 (slice 2 of doc/design/character-page-2026-12-11.md (archived: docs-prune-2026-12-28): what they
       do)
 
+  Scenario: names the spell prepared in each slot beside its circle
+    Spec: test/features/interface/character-does.pin.test.ts
+    In: Interface › What they do
+    Test: names the spell prepared in each slot beside its circle
+    Sources: OR-6194
+
   Scenario: draws a cell for every slot the catalog wears a thing in, in the body's order, a ring to each hand
     Spec: test/features/interface/character-carries.pin.test.ts
     In: Interface › What they carry
