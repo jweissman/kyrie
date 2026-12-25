@@ -110,7 +110,7 @@ describe('the old stones, below the dome', () => {
     expect(Placed.holds(j, 'region__s1_bell_cast', 'party')).toBe(true);
     await j.play('Wait a while');
     const rung = await j.play('Ring the new bell');
-    expect(rung + await j.play('Wait a while')).toMatch(/brick falling out of a wall/);
+    expect(rung + await j.play('Wait a while')).toMatch(/a brick falls out of a wall/);
     expect(Placed.holds(j, 'knows', 'party', r('s1_tunnel_found'))).toBe(true);
   }, 240000);
 });

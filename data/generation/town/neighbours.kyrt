@@ -40,11 +40,11 @@
   }
   Person {t}_anselm "Brother Anselm Tarr" at {t}_shrine {
     Role "the priest's acolyte, who has read everything the shrine owns and wants to know what it leaves out". Ancestry human. Calling cleric. Level 1. Peaceable. Manner compassionate. Pronouns he.
-    Greets "A lean young man in a grey habit looks up from the lamp he is trimming, unsmiling. 'You are not here to pray,' says Brother Anselm Tarr. 'Good. I have run out of things to say to people who are.'".
-    Remarks at {t}_stones_tree "Brother Anselm Tarr touches one of the rags on the old tree, very gently, with two fingers. 'They are not asking for anything,' he says. 'That is what I cannot get over. Every other offering I know of is a bargain.'".
+    Greets "A lean young man in a grey habit looks up from his lamp. 'You are not here to pray,' says Brother Anselm Tarr. 'Good. I have run out of things to say to people who are.'".
+    Remarks at {t}_stones_tree "Brother Anselm Tarr touches one of the rags on the old tree with two fingers. 'They are not asking for anything,' he says. 'Every other offering I know of is a bargain.'".
     Remarks at {t}_stones_under "Brother Anselm Tarr stops at the foot of the slab stair and takes his hand from the wall. 'These were somebody's dead,' he says. 'Whoever they were, I will not have it said that I walked through them like a street.'".
-    Remarks at {t}_manor_kitchen "Brother Anselm Tarr is given a bowl by the cook before he has said a word, and looks at it as if it were a miracle. 'Mistress Pennick,' he says. 'I have been told you are a heretic.' 'Eat,' says Orla Pennick.".
-    Joins "Brother Anselm Tarr banks the lamp, takes the grey cloak off its nail and does not look back at the shrine. 'I shall be back before the oil is,' he says. 'Or I shall write to say why.'".
+    Remarks at {t}_manor_kitchen "The cook gives Brother Anselm Tarr a bowl before he has said a word. 'Mistress Pennick,' he says. 'I have been told you are a heretic.' 'Eat,' says Orla Pennick.".
+    Joins "Brother Anselm Tarr banks the lamp and takes the grey cloak off its nail. 'I shall be back before the oil is,' he says. 'Or I shall write to say why.'".
     Leaves "Brother Anselm Tarr stands a moment with his eyes shut. 'I have to go and be wrong at somebody who can correct me,' he says. 'The shrine. I will keep your coin in it.'" to {t}_shrine.
   }
   Observe {t}_anselm_seen at {t}_shrine when at({t}_anselm, {t}_shrine) "Under the lamp at the back, a young acolyte in a grey habit is copying the offering-book's yearly sums onto a slate.".
@@ -58,7 +58,7 @@
     // What she keeps of the company: the bell, or the asking.
     Greets "'It rang,' says Hesper Lowe, before you have said anything." when {t}_bell_cast(party).
     Greets "'Found me a pattern?' says Hesper Lowe." when {t}_hesper_told(party).
-    Greets "A girl in a leather apron, with soot to the elbows and a roll of paper under her arm, looks you up and down. 'Can you carry? Can you keep quiet? Can you stand still while somebody takes a measurement?'".
+    Greets "A girl in a leather apron, soot to her elbows, looks you up and down. 'Can you carry? Can you keep quiet?'".
   }
   // Hesper Lowe mends things: the assembler knows her for one who practises tinkering in this town, so that the tinker
   // kit binds her and makes nobody up for it here (data/kits/tinker/resident: the old pump on the green, which she has
@@ -84,7 +84,7 @@
     State down "The fiddle is lighter than it looks. One string has gone, and the three left are slack as wet washing. There is a little cake of rosin in its belly, rattling.".
     State tuned "You turn the pegs a hair at a time. Each one creaks and slips, then holds. Now the three strings sound against each other, and nearly agree.".
     State halting "You saw out a tune. It comes out as a goose would sing it. The cat gets up and leaves the room. An old drover at the fire laughs into his cup, not unkindly.".
-    State played "Slower, this time, and you stop listening to your hands. The tune comes in pieces. Then it comes whole, four bars and round again. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
+    State played "Slower, this time. The tune comes in pieces, and then whole, four bars and round again. An old drover at the fire knows it and begins to hum. The second time round you play the wrong note in the same place, and it starts to sound like yours.".
     Change unhang "Take the fiddle down from over the settle" from hung to down.
     Change tune "Tune the fiddle" from down to tuned.
     Change attempt "Try a tune on the fiddle" from tuned to halting.
@@ -108,7 +108,7 @@
     Time 3.
     Resolve check(actor, stealth, dc_fair).
     On success { Assert {t}_fox_seen(actor). }
-    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank. She stands and looks straight at you, and decides you are a stone. Three cubs tumble out behind her. They fight over a feather until one of them rolls down the bank. The vixen yawns. When the light goes they go in one by one, the last one looking back.".
+    Result "You sit so long your legs go to sleep. Then a vixen comes out of the bank, looks straight at you, and decides you are a stone. Three cubs tumble out behind her and fight over a feather. When the light goes they go in one by one, the last one looking back.".
     Otherwise "A blackbird finds you first. It says so, loudly and over and over. Nothing comes out of the bank. Another time, perhaps.".
   }
   Observe {t}_fox_after at {t}_stones_top when {t}_fox_seen(party) "The cubs' run through the bracken is beaten flat. A grey feather lies on the path where they fought over it.".
@@ -117,8 +117,8 @@
     On discuss { Assert {t}_hesper_told(party). }
   }
   Thing {t}_chime_wax "the wax for a bell-maker" at {t}_stones_under {
-    State plain "At the lip of the bronze chime the dust is smooth, as if a thing had been set against it and taken away: nobody has ever pressed anything to it. A bell-wright, you think, would give a good deal to know the shape of that lip.".
-    State taken "A thumb-thick strip of wax lies in your hands, pressed to the lip of the chime and drawn away, with the shape of the bronze in it, as true as a bell-wright could ask. The girl at the landing who wants to cast a bell, Hesper Lowe, has been asking everyone for exactly this.".
+    State plain "The dust is smooth at the lip of the bronze chime. A bell-wright, you think, would give a good deal to know its shape.".
+    State taken "The strip of wax in your hands has the shape of the chime's lip in it, true enough for a bell-wright. Hesper Lowe, who wants to cast a bell, has been asking everyone for this.".
     Change take "Press a strip of soft wax to the chime's lip, and draw it away" from plain to taken.
   }
   Topic {t}_hesper_wax with {t}_hesper "Show Hesper Lowe the wax from the chime" when state({t}_chime_wax, taken) and not {t}_bell_cast(party) once {
@@ -132,14 +132,14 @@
     Change ring "Ring the new bell" from hung to rung.
   }
   Rule {t}_bell_hung when {t}_bell_cast(party) and not at({t}_new_bell, {t}_green) { Assert at({t}_new_bell, {t}_green). }
-  Rule {t}_bell_answered when state({t}_new_bell, rung) and not knows(party, {t}_tunnel_found) says "The four notes go out over the roofs, and from the direction of the Hall, faint and late, something answers with one: and then, in the Hall's cellar, the sound of a brick falling out of a wall." teaches {t}_tunnel_found { }
-  Observe {t}_bell_new at {t}_green when {t}_bell_cast(party) "A new bell hangs over the well, small and dark and a little crooked in the hanging, and when the wind moves it, it does not clang. It says four notes, three down and one up, and the children have started to hum them.".
+  Rule {t}_bell_answered when state({t}_new_bell, rung) and not knows(party, {t}_tunnel_found) says "The four notes go out over the roofs. From the Hall, faint and late, something answers with one. Then a brick falls out of a wall in the Hall's cellar." teaches {t}_tunnel_found { }
+  Observe {t}_bell_new at {t}_green when {t}_bell_cast(party) "A new bell hangs over the well, small and dark and a little crooked. When the wind moves it, it says four notes, three down and one up. The children hum them.".
   Topic {t}_anselm_wax with {t}_anselm "Tell {{t}_anselm} you took a wax from the chime" when state({t}_chime_wax, taken) once {
     Says "{{t}_anselm} goes quite still. 'You took a pattern off the dead's own bell, for a girl who means to ring it in a market. I do not know if that is theft or remembering.'".
     On discuss { Assert {t}_an_insists(party). }
   }
   // The fifteenth spoon: the Hall's steward has counted fourteen for eleven years.
-  Kind {t}_spoon_kind "a Hall spoon" is treasure worth 2 weighing 1 described "A silver spoon with the arms of the house on the handle, left in a ring of dust before a niche in the dark: somebody paid a fair price for a cup, in the only coin he had.".
+  Kind {t}_spoon_kind "a Hall spoon" is treasure worth 2 weighing 1 described "A silver spoon with the arms of the house on the handle lies in a ring of dust before a niche. Somebody paid for a cup in the only coin he had.".
   Item {t}_spoon "a Hall spoon" is {t}_spoon_kind at {t}_stones_under hidden until {t}_spoon_found.
   Discovery {t}_spoon_found "Under the dust at the foot of the lowest niche, where the cup stood, lies a silver spoon with the Hall's arms on it." { Found by searching {t}_stones_under "In the ring of dust where the cup stood, a thumb's depth down, something silver.". }
   Topic {t}_steward_spoon with {t}_manor_steward "Show {{t}_manor_steward} the spoon from the undercroft" when holding(party, {t}_spoon_kind) and not {t}_spoon_told(party) once {
@@ -183,7 +183,7 @@
   // ---- The family answers, some days after a quarrel is settled: a letter, and a door left open in the capital.
   Measure {t}_settled(group). Relation {t}_stamped(group). Relation {t}_family_wrote(group).
   Rule {t}_stamp when {t}_roadwood_shared(party) and not {t}_stamped(party) { Set {t}_settled(party) to watch(clock). Assert {t}_stamped(party). }
-  Rule {t}_answer heard at {t}_green when {t}_stamped(party) and watch(clock) >= {t}_settled(party) + 48 and not {t}_family_wrote(party) says "A rider in the Hall's colours comes up the avenue at a walk and goes in by the front door; and a little after the steward comes out onto the step, reading, and does not go in again until she has finished." { Assert {t}_family_wrote(party). }
+  Rule {t}_answer heard at {t}_green when {t}_stamped(party) and watch(clock) >= {t}_settled(party) + 48 and not {t}_family_wrote(party) says "A rider in the Hall's colours comes up the avenue and goes in by the front door. A little after, the steward stands on the step, reading." { Assert {t}_family_wrote(party). }
   Topic {t}_steward_letter with {t}_manor_steward "Ask {{t}_manor_steward} what the family wrote" when {t}_family_wrote(party) once {
     Says "'The family agrees to the grant and the licence,' says {{t}_manor_steward}. 'They ask who read the old paper, and I have told them nothing yet. Say the word, or do not.'".
     On discuss { Assert knows(actor, {t}_court_invite). }
@@ -215,7 +215,7 @@
     Says "'It is a *writ of keeping*,' says Isaure Venn, and has to sit down. 'They did not own the road: they *kept* it, for whoever comes next. I would rather the Works were not a story.'".
   }
   Topic {t}_iv_crowbar with {t}_iv "Ask Isaure Venn what she thinks of forcing the press" when travelsWith({t}_iv, party) and state({t}_manor_press, broken) once {
-    Says "Isaure Venn has the face of a person offered a cake with a hair in it. 'It can be done,' she says carefully. 'I would rather you did not do it twice: the paper is older than the door.'".
+    Says "'It can be done,' says Isaure Venn, carefully. 'I would rather you did not do it twice: the paper is older than the door.'".
   }
 --- isaure
   Person {t}_iv "Isaure Venn" at {t}_taproom {
@@ -225,12 +225,12 @@
     Joins "Isaure Venn gathers half her papers and leaves the rest. 'The trunk can follow,' she says. 'Where first?'".
     Leaves "Isaure Venn smiles, a little crookedly. 'I shall be at the table by the window,' she says. 'It has an excellent light for being wrong in.'" to {t}_taproom.
 --- isaure if station
-    Remarks at {station}_hall "Isaure Venn stops dead in the doorway of the posting-hall. 'A painted road, on a wall,' she says. 'I have read of them, in a footnote that said none survived.' Beside a grey blank on it is written THE WORKS. 'I want it more than anything.'".
+    Remarks at {station}_hall "Isaure Venn stops dead in the doorway of the posting-hall. 'A painted road, on a wall,' she says. 'A footnote said none survived.' Beside a grey blank on it is written THE WORKS. 'I want it more than anything.'".
     Remarks at {station}_office "Isaure Venn sits down on the floor of the stationmaster's office with her back to the pigeonholes. 'Somebody *filed* it,' she says. 'All of it. Do you know how rare that is?'".
     Remarks at {station}_roof "Isaure Venn looks along the ruled line of the road to where it bends. 'Nine miles straight, and then that,' she says. 'Somebody ordered it, and nobody wrote down why.'".
 --- isaure
-    Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly, as if not to wake anyone: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
-    Remarks at {t}_manor_muniments "Isaure Venn walks the room with her hands behind her back, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
+    Remarks at {t}_stones_hall "Isaure Venn reads the letters on the dais aloud, softly: the judgement-seat, the judges' names, and beneath, scored out hard, a word she cannot read. 'Somebody did not want this remembered,' she says.".
+    Remarks at {t}_manor_muniments "Isaure Venn walks the room, reading the tags on the chests. 'Forty years, and the damp has not got in,' she says. 'I should like to know whom to thank.'".
     Remarks at {t}_stones_under "Isaure Venn takes a breath. 'Four notes,' she says. 'My teacher copied them into a margin, and never knew where from.'".
     Remarks at {t}_manor_kitchen "Isaure Venn is given a heel of bread by Orla Pennick, and a look that goes through her. 'You,' says Orla Pennick, 'read.' 'Yes,' says Isaure Venn. 'Good. The steward does not. She counts.'".
   }
@@ -246,8 +246,8 @@
     Says "Isaure Venn puts the pen down. 'The Works are not in the day-book, nor on the map. Take me where the paper stops.'".
     On discuss { Assert willing({t}_iv, actor). Set hire({t}_iv) to 0. Retract {t}_iv_stays(party). }
   }
-  Observe {t}_iv_stay_seen at {station}_office when {t}_iv_stays(party) and at({t}_iv, {station}_office) "Isaure Venn sits at the stationmaster's desk with her back to the door, copying, in a hand that gets smaller by the hour, with a lantern, three pots of ink, and the look of a person who has been given the key to the house she was born in.".
-  Observe {t}_iv_letter at {t}_taproom when {t}_iv_stays(party) "A letter in a good, small, hurried hand is pinned to the taproom's board, addressed to everyone who went with her: IT IS ALL HERE. DO NOT COME BACK WITHOUT THE WORKS. P.S. SEND PAPER.".
+  Observe {t}_iv_stay_seen at {station}_office when {t}_iv_stays(party) and at({t}_iv, {station}_office) "Isaure Venn sits copying at the stationmaster's desk, with a lantern and three pots of ink. Her hand gets smaller by the hour.".
+  Observe {t}_iv_letter at {t}_taproom when {t}_iv_stays(party) "A letter in a small, hurried hand is pinned to the taproom's board, to everyone who went with her: IT IS ALL HERE. DO NOT COME BACK WITHOUT THE WORKS. P.S. SEND PAPER.".
 --- anselm road 1 if station
   Topic {t}_anselm_lady with {t}_anselm "Tell {{t}_anselm} about the Lady of Wayfarers at the posting-house" when knows(party, {station}_wayfarer) once {
     Says "{{t}_anselm} is silent a long time. 'Waved on, not worshipped: then what is the rest of our faith *for*? I shall go and see whether she waves at me.'".
@@ -281,7 +281,7 @@
     State shut "A wax tablet in a wooden case lies behind the bar where the innkeeper put it, its wax scratched with strokes in rows, marks beside them in the wardens' hand.".
   }
   Topic {t}_keeper_tablet with {t}_innkeeper "Ask {{t}_innkeeper} to let you see the dead man's tablet" when knows(party, {t}_death_sober) or knows(party, {t}_death_bruise) once only {
-    Says "{{t}_innkeeper} sets the wax tablet on the bar: rows of notches, so many oaks felled in the road-wood and carried by night to a buyer. At the head of each row is the same pierced circle, the merchant's trade-mark.".
+    Says "{{t}_innkeeper} sets the wax tablet on the bar. Each notch is an oak felled in the road-wood. At the head of each row is a pierced circle, the merchant's trade-mark.".
     On discuss { Assert knows(actor, {t}_death_oak_fact). }
   }
   Entity {t}_death_oak_fact: fact "Joss Hatherly's wax tablet records oak felled by night in the road-wood and sold under the merchant's pierced-circle mark: somebody was cutting behind the chain, and selling.".
@@ -302,14 +302,14 @@
     On discuss { Assert {t}_death_oak(party). Assert {t}_death_told(party). Increase quantity(actor, gold) by 15. }
   }
   Observe {t}_death_after_accident at {t}_shrine when {t}_death_accident(party) "The man is buried: a small grey stone in the churchyard, a daughter at the head of it, and nobody saying anything.".
-  Observe {t}_death_after_oak at {t}_green when {t}_death_oak(party) "The merchant's shutters were down at noon, and nobody has been in or out of the back. The reeve sits on the well-curb with a hazel stick across his knees, and does not look at the shop.".
+  Observe {t}_death_after_oak at {t}_green when {t}_death_oak(party) "The merchant's shutters were down at noon. The reeve sits on the well-curb with a hazel stick across his knees, and does not look at the shop.".
 --- death none 1
 --- friction
   Topic {t}_anselm_cup with {t}_anselm "Ask {{t}_anselm} about the bronze cup" when travelsWith({t}_anselm, party) and holding(party, {t}_stones_cup_kind) once {
     Says "{{t}_anselm} has not taken his eyes from your pack since the undercroft. 'You will put it back,' he says. It is not quite a question.".
     On discuss { Assert {t}_an_insists(party). }
   }
-  Observe {t}_anselm_relief at {t}_stones_under when state({t}_stones_niche, restored) and travelsWith({t}_anselm, party) "Brother Anselm Tarr lets out a breath you did not know he was holding. He does not say anything. He sets his hand flat on the stone beside the niche, once, and takes it away.".
+  Observe {t}_anselm_relief at {t}_stones_under when state({t}_stones_niche, restored) and travelsWith({t}_anselm, party) "Brother Anselm Tarr lets out a breath. He sets his hand flat on the stone beside the niche, once, and takes it away.".
 --- table
   // The window table, where Morwen Ashlock deals Fog, the one card game (the arcana's first table): written for every
   // town with the neighbours' inn, and for the reference town at the fire in Trader 2's house (ReferenceSettlement.table).
@@ -365,7 +365,7 @@
     On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Set {t}_eye(actor) to dice({t}_morwen). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. She looks at you a long while. 'I don't know that face.'" when leads(actor, masked_heart).
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. Her thumb taps the pack twice, as it did before the queen came up last time." when {t}_tell_seen(actor).
-    Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. 'Best of three tricks. I cheat. Catch me at it, and the trick is yours. If I catch you, you drink somewhere else.'".
+    Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. 'Win, and you take both. Best of three tricks. I cheat. Catch me at it, and the trick is yours. If I catch you, you drink somewhere else.'".
   }
   // Her tell (Fun Friday, 24 December: a second sitting with something new, archaeology I06): one who has sat a hand
   // out has seen her thumb tap the pack before the queen comes up from the bottom. At the next sitting her hands are
@@ -436,7 +436,7 @@
     On success { Assert {t}_cards_slipped(actor). Increase tricksMine({t}_cards) by 1. }
     On failure { Increase tricksHers({t}_cards) by 1. }
     Result "The knave goes down from your sleeve without a sound. She watches it go and says nothing, and the trick is yours.".
-    Otherwise "Morwen Ashlock's finger comes down on the back of your hand, and stops. She is looking at the card at your throat, the Bride. She takes her finger away. She takes the trick instead, and says nothing.".
+    Otherwise "Morwen Ashlock's finger comes down on the back of your hand, and stops. She is looking at the Bride at your throat. She takes the trick instead, and says nothing.".
   }
   Action {t}_cards_lay(actor: group, site: place) "Lay your cards down, and let her have the penny" {
     Requires able(actor) and at(actor, site) and engaged_in(actor, {t}_cards) and not leads(actor, the_fool).

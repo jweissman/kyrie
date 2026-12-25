@@ -160,7 +160,7 @@ export class SheetMenu {
   // The page asked for, a door by its name alone wherever it is folded (Something else…); one no longer there (the
   // thing on it given away, the last development spent), the nearest over it that is.
   private static found(pages: Map<string, Omit<SheetPage, 'rail'>>, page = '', rail: Choice[]): SheetPage | undefined {
-    const door = pages.has(page) || !page ? page : [...pages.keys()].find(id => id.endsWith(`>${page}`)) ?? page;
+    const door = pages.has(page) || !page ? page : [...pages.keys()].find(id => id.split('>').at(-1) === page) ?? page;
     for (let id = door; ; id = id.includes('>') ? id.slice(0, id.lastIndexOf('>')) : '') {
       const at = pages.get(id);
       if (at || !id) { return at && { ...at, rail }; }

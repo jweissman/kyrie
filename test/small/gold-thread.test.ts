@@ -57,7 +57,7 @@ describe('the gold\'s thread, in miniature', () => {
   // By the origin's own lines: the box sold, the stones on its lid "real enough to sell", had set the search going
   // again, and tazegoze's cleric was led back to the stones and out of them for days (test/gold-rounds-c).
   it('is done for good, the box sold after', async () => {
-    const own = origin.match(/^ {2}(Relation|Objective|Rule) .*$/gm)!.join('\n').replaceAll('{delving}', '{door}')
+    const own = origin.match(/^ {2}(Relation|Objective|Rule|Entity meant:) .*$/gm)!.join('\n').replaceAll('{delving}', '{door}')
       .replaceAll('delving', 'door').replace('{where}', 'the moor');
     const world = murkweard.replace(/^ {2}Objective .*$/m, () => own).replace('  Goal false.', `
   Person levan "Levan" at door { Role "a storekeeper". Ancestry human. Peaceable. }
