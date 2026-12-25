@@ -4,6 +4,7 @@ import { Canon } from '../../src/canon/canon';
 import { CreatureVariants } from '../../src/creature-variants';
 import { DeepBelow } from '../../src/world/deep/deep-below';
 import { DeepGates } from '../../src/world/deep/deep-gates';
+import { DeepKnown } from '../../src/world/deep/deep-known';
 import { DeepLayouts } from '../../src/world/deep/deep-layout';
 import { DeepPlans } from '../../src/world/deep/deep-plan';
 import { DeepPurposes, type DeepGroup, type DeepPurpose } from '../../src/world/deep/deep-purposes';
@@ -52,6 +53,20 @@ describe('the gate of a makers\' level', () => {
         }
       }
     }
+  });
+  it('shuts the known way through its level while who holds it is there', () => {
+    let ways = 0;
+    for (const { layout } of makers.flatMap(drawn)) {
+      for (const level of layout.levels) {
+        const t = DeepKnown.through(layout, level), gate = DeepGates.gate(layout, level);
+        if (!t || !gate) { continue; }
+        const way = DeepKnown.lines({ ...layout, levels: [level] }).map(l => DeclaredLines.text(l))
+          .find(l => DeepKnown.crosses(/Passage (\S+)/.exec(l)?.[1] ?? ''))!;
+        expect([level.id, way.includes(`not stirs(${gate}, party)`)]).toEqual([level.id, true]);
+        ways++;
+      }
+    }
+    expect(ways).toBeGreaterThan(100);
   });
   it('is held by any of them, from world to world, and never by one kind at two gates of a deep', () => {
     for (const written of makers) {

@@ -31,7 +31,7 @@
       ],
       "purpose": "The Delvers dragged their star-iron out to daylight along this level.",
       "landmark": { "at": "shaft_head", "seen": "At the shaft head a wheel taller than a man stands over the drop." },
-      "gate": "the winding wheel", "holders": ["the goblin chief", "the grey wolf", "the timber-beetles"],
+      "gate": "the winding wheel", "holders": ["the goblin chief", "the grey wolf", "the grey render"],
       "spine": [
         "mouth",
         "adit",
@@ -881,7 +881,7 @@
           "variations": ["heavy_handed"]
         },
         { "species": "wolf/grey", "count": 1, "label": "the grey wolf", "role": "a wolf", "temperament": "territorial", "variations": ["springing"] },
-        { "species": "beetle/fire", "count": 3, "label": "the timber-beetles", "role": "three fire beetles", "temperament": "territorial" }
+        { "species": "grey_render", "count": 1, "label": "the grey render", "role": "a grey render", "temperament": "territorial", "variations": ["springing"] }
       ]
     },
     {

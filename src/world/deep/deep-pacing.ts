@@ -125,13 +125,16 @@ export class DeepPacing {
   private static dealt(at: Dealt, led: boolean): DeepDwellers {
     const { purpose, key, room, depth } = at;
     const drawn = this.dwellers({ ...at, groups: led ? at.elites : at.groups }, led, new Draw(`${key}:${room.id}:dwellers`));
-    const own = depth === 0 ? DeepCountries.band(drawn, purpose, key)
+    const theirs = depth === 0 ? DeepCountries.band(drawn, purpose, key)
       : depth === 1 ? DeepCountries.leader(drawn, purpose, key) : drawn;
+    const own = at.met.has(Parties.kind(theirs.group)) ? drawn : theirs;
     if (led && own.group === at.holder) { return this.dealt(at, false); }
     // The first level's own as written, until one of them would come twice.
     const kept = own !== drawn || (depth === 0 && !at.met.has(Parties.kind(own.group)));
     const party = kept ? own : this.composed(own, purpose, key, at);
-    return !at.stood && party.group.temperament === 'wary' ? own : party;
+    if (at.stood || party.group.temperament !== 'wary') { return party; }
+    // Its own, unless the level has had them: then these stand.
+    return at.met.has(Parties.kind(own.group)) ? { ...party, group: { ...party.group, temperament: 'defensive' } } : own;
   }
   // A level below the makers' works is sure of a riddle and a trap (the owner's play of 5 December: every floor with
   // its puzzle and its trap): where its run drew none, the first room past where it is entered that is no keeper's or
@@ -283,16 +286,19 @@ export class DeepPacing {
   // level as Orsino's challenge): the bestiary met in the deep, not only what the purpose names.
   // Drawn by the room apart from the rest of its level, so what else the level holds is as it was.
   private static composed(d: DeepDwellers, purpose: DeepPurpose, key: string,
-    { met, depth, living }: Pick<Dealt, 'met' | 'depth' | 'living'>): DeepDwellers {
+    { met, depth, living, i }: Pick<Dealt, 'met' | 'depth' | 'living' | 'i'>): DeepDwellers {
     // The site's own people (its goblins, its tomb-robbers) are its faction, with their own words; only its creatures
     // give way to a party of the canon.
     const draw = new Draw(`${key}:${d.id}:party`);
     if (!purpose.dwellerHabitats?.length || d.group.ancestry) { return d; }
     // A kind the level has had already always gives way, to kinds it has not (OR-11178).
     if (!draw.chance(0.5) && !met.has(Parties.kind(d.group))) { return d; }
-    // For a company of one, as the written dwellers of these depths were (two ghouls of the second level).
-    const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company: 1, living,
-      without: [...met], fair: depth === 0, ...d.elite ? { most: 3 } : {} });
+    // For a company of two below the first level, as the bands written there are (three ghouls on the second); for one
+    // alone at the foot of a way down, two at most, and of a leader's, whose level is two higher already; between, on
+    // the first.
+    const company = i === 0 || d.elite ? 1 : depth === 0 ? 1.5 : 2;
+    const party = Parties.compose({ habitats: purpose.dwellerHabitats, challenge: d.level, draw, company, living,
+      without: [...met], fair: depth === 0, ...d.elite ? { most: 3 } : i === 0 ? { most: 2 } : {} });
     if (!party) { return d; }
     const [first, second] = party.members.map(({ level, variations, ...m }) => ({ level,
       group: { species: m.species, count: m.count, label: m.label, role: m.role, temperament: m.temperament,

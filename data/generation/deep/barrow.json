@@ -19,7 +19,7 @@
       "names": ["the passage-grave", "under the mound"],
       "purpose": "The Barrow-Kin burned their first dead and walled the ashes in here.",
       "landmark": { "at": "chamber", "seen": "The cross-chamber's roof steps up to one great capstone, black with old smoke." },
-      "gate": "the portal stone", "holders": ["the robbers' captain", "the burned men", "the great rats"],
+      "gate": "the portal stone", "holders": ["the robbers' captain", "the burned men", "the grave-spiders"],
       "spine": ["mouth", "passage", "chamber", "back_stone"],
       "branches": [
         { "at": "chamber", "roles": ["recess", "recess"] },
@@ -93,7 +93,7 @@
       { "species": "rat/midden", "count": 3, "label": "the rats", "role": "rats that live on what the mound gives up", "temperament": "wary" },
       { "species": "bat", "count": 4, "label": "the bats", "role": "bats that roost in the passage roof", "temperament": "wary" },
       { "ancestry": "human", "calling": "thief", "count": 3, "label": "the grave-robbers", "role": "grave-robbers working the passage-grave", "temperament": "wary" },
-      { "species": "beetle", "count": 3, "label": "the beetles", "role": "beetles as big as a hand, among the bones", "temperament": "wary" },
+      { "species": "beetle/fire", "count": 2, "label": "the beetles", "role": "fire-beetles as big as a cat, among the bones", "temperament": "territorial" },
       { "species": "zombie", "count": 2, "label": "the dead of the mound", "role": "the barrow's dead, risen and going nowhere", "temperament": "savage" }
     ] },
     { "depth": 1, "groups": [
@@ -122,7 +122,7 @@
           "known": "The captain is waiting, sword out. A night was long enough to think over what you said you were after."
         } },
       { "species": "zombie", "count": 2, "label": "the burned men", "role": "two zombies", "temperament": "territorial" },
-      { "species": "rat/dire", "count": 3, "label": "the great rats", "role": "three great rats", "temperament": "territorial", "variations": ["springing"] }
+      { "species": "spider", "count": 2, "label": "the grave-spiders", "role": "two spiders", "temperament": "territorial", "variations": ["springing"] }
     ] },
     { "depth": 1, "groups": [
       { "species": "hound/skeletal", "count": 1, "label": "the great hound", "role": "the king's own hound, knitted of bones bigger than a horse's", "temperament": "territorial", "heard": "Claws click on the stone in {room}, to and fro, with a great weight on them.", "variations": ["great"] },
