@@ -16,7 +16,7 @@ export class InventoryMwe {
     { name: 'Iseut', raceId: 'human', classId: 'mage', gear: ['amulet_of_health', 'cloak_of_protection'] }];
   private constructor(readonly t: Awaited<ReturnType<typeof Tiny.start>>) {}
   static async start(company: object[] = this.company): Promise<InventoryMwe> {
-    return new InventoryMwe(await Tiny.start(this.yard, { horizon: ['belongings'], party: company }));
+    return new InventoryMwe(await Tiny.start(this.yard.replace('of 2', `of ${company.length}`), { horizon: ['belongings'], party: company }));
   }
   member(name: string): MemberRow {
     const m = this.t.screen.party.find(p => p.name === name);
@@ -38,6 +38,8 @@ export class InventoryMwe {
     return this.t.screen.items.filter(i => i.owner === id && thing.test(i.name))
       .flatMap(i => i.acts.flatMap(a => a.command ? [{ command: a.command, label: a.label }] : []));
   }
+  // What the last move came to, as the page tells it.
+  told(): string[] { return this.t.leaf.exchange?.lines.map(l => l.text) ?? []; }
   // A move made as the page makes it, and the company read again.
   async make(move: Move | undefined): Promise<void> {
     if (!move) { throw new Error('No such move offered'); }

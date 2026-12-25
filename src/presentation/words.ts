@@ -27,6 +27,8 @@ export class Words {
   // A noun's plural, as Counted makes it (wolf, wolves).
   static plural(noun: string): string { return Counted.plural(noun); }
   static upper(s: string): string { return s.charAt(0).toUpperCase() + s.slice(1); }
+  // One's own thing, spoken of again: "the longsword" of "a longsword"; a name of its own as it is ("Aphrodite").
+  static definite(name: string): string { return name.replace(/^(a|an|some) /i, 'the '); }
   // "Bask", "Bask and Mik", "Bask, Mik and Ulf".
   static listed(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`; }
   // The sky as the hour has it: a sunny sky at night is a clear one ("Night, sunny" over Tatharimlad: play 9).

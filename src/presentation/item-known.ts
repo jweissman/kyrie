@@ -1,4 +1,4 @@
-import type { ItemCatalog } from '../item-catalog';
+import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import { Conditions as ConditionSense } from '../ports/conditions';
 
 // What a thing is known to be for, from the catalog's own facts (a weapon's kind, a tool's trade, what a use does,
@@ -23,6 +23,14 @@ export class ItemKnown {
       return 'worn for its virtue';
     }
     return item.category === 'treasure' ? 'treasure, for selling' : undefined;
+  }
+  // A thing as its page describes it; and a black card, which is a bargain, with what it gives and what it takes,
+  // which hold while it is carried, worn or not (OR-11207: they were said at the making of a life and never again, and
+  // a card taken off went on taking its price with nothing to say so).
+  static described({ description = '', charm }: Pick<ItemDefinition, 'description' | 'charm'>): string {
+    const told = charm?.black ? charm.told : undefined;
+    return told ? `${description} What it gives, worn or only carried: ${told.perk} What it takes: ${
+      told.price.join(' ')} Both end once it is given away or put down.` : description;
   }
   private static used(catalog: ItemCatalog, kind: string): string | undefined {
     const use = catalog.use(kind);

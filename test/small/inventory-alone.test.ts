@@ -35,4 +35,26 @@ describe('the inventory alone', () => {
     expect(m.carried('Averil')).toContain('a ring of minor protection');
     expect(m.moves('Averil', /minor protection/).map(x => x.label)).toContain('Equip');
   });
+  // The wanderer of 24 December (wanderer-v3-1, P77 to P80): the Wick put on took off Aphrodite, the card her life had
+  // been made with, and nothing on any page said so (OR-11207).
+  it('says what a thing would take off before it is put on, and what it took off after', async () => {
+    const m = await InventoryMwe.start([{ name: 'Averil', raceId: 'human', classId: 'warrior',
+      gear: ['aphrodite', 'the_wick', 'ring_of_minor_protection'] }]);
+    const wick = m.moves('Averil', /Wick/).find(x => x.command.startsWith('equip_item'));
+    expect([m.worn('Averil').charm, wick?.label]).toEqual(['Aphrodite', 'Equip in place of Aphrodite']);
+    await m.make(wick);
+    expect([m.worn('Averil').charm, m.carried('Averil').includes('Aphrodite')]).toEqual(['the Wick', true]);
+    expect(m.told()).toEqual(['You ready the Wick.', 'Aphrodite goes back into the pack.']);
+    await m.make(m.moves('Averil', /Wick/).find(x => x.label === 'Remove'));
+    expect(m.told().join(' ')).not.toContain('back into the pack');
+    // Nothing worn there: nothing to say.
+    expect(m.moves('Averil', /Aphrodite/).map(x => x.label)).toContain('Equip');
+  });
+  it('says on a card what it gives and what it takes, worn or only carried', async () => {
+    const m = await InventoryMwe.start([{ name: 'Averil', raceId: 'human', classId: 'warrior', gear: ['aphrodite'] }]);
+    const said = m.t.screen.items.find(i => i.kind === 'aphrodite')?.description;
+    expect(said).toContain('What it gives, worn or only carried: No one you have met stays angry');
+    expect(said).toContain('What it takes: She is jealous');
+    expect(said).toContain('Both end once it is given away or put down.');
+  });
 });

@@ -31,7 +31,8 @@ export class CharacterPage {
     const carried = frame.question?.books?.company[m.id]?.sections.find(s => s.id === `pack:${m.id}`);
     return (
       <article className="character" data-region="party" aria-label={`${m.name}: character`}>
-        {exchange?.act && CharacterPage.grows.has(exchange.act) && <Told.Happened exchange={exchange} />}
+        {/* A thing put on told too: it may take another off (OR-11207). */}
+        {exchange?.act && (exchange.act === 'equip_item' || CharacterPage.grows.has(exchange.act)) && <Told.Happened exchange={exchange} />}
         <div className="sheet-frame">
           <div className="col one">
             <section className="body" aria-label="The character and the body">
