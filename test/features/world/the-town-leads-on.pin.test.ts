@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'bun:test';
 import { TownLeadWalk } from '../../support/town-lead-walk';
 import type { TwoExpeditions } from '../../support/two-expeditions';
+import { Typography } from '../../../src/presentation/typography';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The town leads on: each adventure integrated
 // on 1, 2 and 25 December (integrate3-1201, integrate4-1201, beyond2-1201, integrate-1202, leftoff-1225) reached from
@@ -51,6 +52,18 @@ describe('World › The town leads on', () => {
     expect(r.w.campaign.installed).toContain(`p${country}`);
     // The gold went on at every act taken in it (GoldPath, OR-5903).
     expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
+    // Nor does it end on the bare track (OR-11209): the aim met by arriving is said to be met, with the one it leads
+    // on into, whose gold goes on, act by act, to the first of the country's people.
+    expect(r.w.steps.at(-1)!.told.join(' ')).toContain(
+      `Your aim is met. Your aim now: ${Typography.curl(r.w.s.aim!)}`);
+    const folk = () => r.w.world.related('at').some(a => a.args[1] === r.w.at() && a.args[0]!.startsWith(`p${country}__`)
+      && r.w.campaign.module.actions.some(o => o.speaker === a.args[0]));
+    for (let i = 0; i < 6 && !folk(); i++) {
+      const gold = r.w.rows().find(x => x.aspects.includes('undertaking'));
+      expect(gold, `${r.w.at()}: ${r.w.s.aim}: ${r.w.rows().map(x => x.label).join(' | ')}`).toBeDefined();
+      await r.w.say(gold!.id, gold!.label);
+    }
+    expect([r.w.at()!.startsWith(`p${country}__`), folk()]).toEqual([true, true]);
   };
   it.each([["dryfleet"], ["rejoinder"], ["stillhours"], ["winnard"], ["latethunder"], ["ridgerace"],
     ["lowlight"], ["glassfall"], ["haywad"], ["candlewing"], ["whaleface"],

@@ -2844,6 +2844,7 @@
     "test/small/known-on-return.test.ts": 1500,
     "test/small/hex-glance.test.ts": 26,
     "test/small/reason-told.test.ts": 1409,
-    "test/small/find-in-a-box.test.ts": 1700
+    "test/small/find-in-a-box.test.ts": 1700,
+    "test/small/first-folk.test.ts": 1800
   }
 }

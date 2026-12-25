@@ -1,10 +1,16 @@
 # march: the road across the march between two countries' march-stones, or on from a province's way in into it (src/world/frontier.ts)
 // A Kyr template (see src/world/kyr-template.ts), a whole module: `road` the module {id}, {title} the road's name as a
-// title, {name} as it is said, taking {!time} to walk, {way} if in alone.
+// title, {name} as it is said, taking {!time} to walk, {way} if in alone. Into an adventure with no aim of its own at
+// its door, the company is led on to the first of its people ({onward} the country: FirstFolk, OR-11209).
 --- road
 Module {id} "{title}" {
-  Place here "Where the road leaves" is room.
-  Place there "Where the road comes in" is room.
+  Place here "Here" is room.
+  Place there "There" is room.
   Passage march "{name}" is road between here and there{way} taking {!time}.
+--- road if onward
+  Entity party: group "Your company".
+  Place first "On" is room.
+  Objective onward when not been(party, first) toward first "Go on into {onward}, to {first}.".
+--- road
   Goal false.
 }

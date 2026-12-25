@@ -13,6 +13,7 @@ import { WorldShape } from './world-shape';
 import { RegionWriter, type Region } from './region-writer';
 import { Countries, type Country } from './countries';
 import { Provinces } from './provinces';
+import { FirstFolk } from './first-folk';
 import { CityResidents } from './city-residents';
 import { Renewal } from './renewal';
 import { Sittings } from '../paintings/sittings';
@@ -164,10 +165,12 @@ export class Frontier {
     const place = way === within && campaign.installations.find(i => i.id === install)?.exports.region;
     const cell = place ? HexBoundary.cell(campaign.module, here) : undefined;
     const anchor = place && cell !== undefined ? { land: `${RegionWriter.id}__region`, place, cell } : undefined;
+    const entry = campaign.installations.find(i => i.id === install)?.exports[country.entry];
+    const first = entry && FirstFolk.of(campaign, install, entry);
     await campaign.install({ id: way.link, ...anchor ? { anchor } : {}, bundle: `${way.link}/module.json`, imports: {
-      here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` } },
-    new OverlayBundleSource(this.base, this.road(way.link, `the road on into ${country.name}`, '1 hour',
-      both && way === gate)));
+      here: `${RegionWriter.id}.${way.room}`, there: `${install}.${country.entry}` }, ...first ? { filled: { first } } : {} },
+    new OverlayBundleSource(this.base, this.road(way.link, { name: `the road on into ${country.name}`, time: '1 hour',
+      ...both && way === gate ? { way: ' one way' } : {}, ...first ? { onward: country.name } : {} })));
     if (both && way === within) { this.inward(campaign, gate.link, `${RegionWriter.id}__${gate.room}`, `${install}__${country.entry}`); }
   }
   // The road from a gate joined before, made one way in: its way back out from the entry let go.
@@ -319,12 +322,13 @@ export class Frontier {
   static generated(scenario: string): boolean { return /(^|\/)world-[^/]*\.campaign\.json$/.test(scenario); }
   // The road across the march between two regions' march-stones; or on from a province's way in into it: the
   // author's, in data/generation/wild/march.kyrt.
-  private road(id: string, name = 'the road across the march', time = '2 hours', inward = false): Record<string, string> {
-    const source = KyrTemplates.fill(KyrTemplates.met(Frontier.march, 'road', {}),
-      { id, title: name.replace(/^the /, 'The '), name, time, way: inward ? ' one way' : '' });
+  private road(id: string, as: { name: string; time: string; way?: string; onward?: string }
+  = { name: 'the road across the march', time: '2 hours' }): Record<string, string> {
+    const values = { id, title: as.name.replace(/^the /, 'The '), way: '', ...as }, place = { type: 'place' };
     return { [`${id}/module.json`]: JSON.stringify({ version: 1, source: 'link.kyr', rules: ['world'],
-      imports: ['here', 'there'], roles: { here: { type: 'place' }, there: { type: 'place' } } }),
-    [`${id}/link.kyr`]: source.join('\n') };
+      imports: ['here', 'there', ...as.onward ? ['first'] : []], ...as.onward ? { globals: ['party'] } : {},
+      roles: { here: place, there: place, ...as.onward ? { first: place } : {} } }),
+    [`${id}/link.kyr`]: KyrTemplates.fill(KyrTemplates.met(Frontier.march, 'road', values), values).join('\n') };
   }
   // The scenarios the world's first country places, which a country beyond does not repeat: decided as the world was
   // drawn, never by which countries beyond the company came to first (OR-1745: a country beyond had left out what the
