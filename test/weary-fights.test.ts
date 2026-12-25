@@ -29,6 +29,17 @@ class Weary {
       party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }], standing: [] });
     return PlaySession.start(w.path, 'wren', w.source);
   }
+  // The rooms of the two bands of the mine's first level nearest where the company stands, the weaker first, less
+  // whoever holds its way down: who has which room is the world's own draw (OR-11175).
+  static peopled(s: PlaySession): string[] {
+    const world = s.campaign.world, { inhabitants, creatures } = s.campaign.readout;
+    const legs = (room: string) => { try { return GeneratedWorld.path(s, room).length; } catch { return Infinity; } };
+    const hearts = (room: string) => creatures.filter(c => inhabitants[`region__${room}_dwellers`]!.includes(c.id))
+      .reduce((n, c) => n + c.base.maxHp, 0);
+    return world.related('at').filter(r => /^region__w9_adit_/.test(r.args[1]!) && r.args[0] === `${r.args[1]}_dwellers`
+      && !world.related('barsFrom', r.args[0]!).length).map(r => r.args[1]!.replace(/^region__/, ''))
+      .toSorted((a, b) => legs(a) - legs(b)).slice(0, 2).toSorted((a, b) => hearts(a) - hearts(b));
+  }
   static attack(s: PlaySession): string {
     return PlayerView.choices(s.campaign).find(c => /^attack\(/.test(c.choice.id))!.choice.id;
   }
@@ -57,17 +68,18 @@ describe('a weary company\'s fights', () => {
     expect(store.get('wenna').state.conditions).toEqual([{ id: 'weary', remaining: 6, clock: 'world-time', source: 'x' }]);
     expect(HeldConditions.release(store)).toBe(false);
   });
-  // The owner's two ways in: a weary company fights in a cave gallery, goes on by the offered ways into the next, and
+  // The owner's two ways in: a weary company fights in a cave gallery, goes on by the offered ways to another, and
   // fights there; and the game is the same kept, opened again, and played again from its commands.
-  it('fights in one cave gallery, walks on into the next, and fights again, kept and replayed alike', async () => {
+  it('fights in one cave gallery, walks on to another, and fights again, kept and replayed alike', async () => {
     const s = await Weary.start();
     for (const wait of ['wait_for_dark', 'wait_watch']) { await Played.leg(s, wait); }
     expect(s.campaign.world.test(ModuleWriter.call('weary', 'party'))).toBe(true);
-    await GeneratedWorld.travel(s, 'w9_adit_adit');
+    const [first, next] = Weary.peopled(s);
+    await GeneratedWorld.travel(s, first!);
     await Played.leg(s, Weary.attack(s));
     expect(Weary.party(s).filter(id => id === 'weary')).toEqual([]);
     await Played.leg(s, 'light_item(region__party_1__torch)');
-    await GeneratedWorld.travel(s, 'w9_adit_crossing');
+    await GeneratedWorld.travel(s, next!);
     const second = await Played.leg(s, Weary.attack(s));
     expect(second.combat.some(e => e.type === 'end')).toBe(true);
     expect(PlaySession.resume(s.checkpoint()).canonical()).toBe(s.canonical());

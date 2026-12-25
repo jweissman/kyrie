@@ -30,7 +30,7 @@ export class ChoiceFight {
     }
     // A failure that comes to a fight is the band falling on the company, reckoned as it would (assault): the row's
     // attack is the other question, the page's "A fight:" (OR-10211).
-    const after = failing && reckon(failing.band, true);
+    const after = failing && ChoiceFight.fallen(failing.band, reckon);
     if (!after || !ChoiceFight.asks(after)) { return undefined; }
     // Said as the other fight it is, beside the attack's: theirs, begun by them on the company (impatient-presser-v3-3,
     // P92: "Should be won" on the attack and "A hard fight … you could fall" on the word, read as one fight reckoned
@@ -38,6 +38,14 @@ export class ChoiceFight {
     const chance = ChoiceList.chances[after.danger];
     return { ...after, failed: true, text: `${failing.now ? ChoiceFight.falls : `${ChoiceFight.falls.slice(0, -1)
     }, unless you go at once.`} ${chance.charAt(0).toUpperCase()}${chance.slice(1)}: ${after.text}` };
+  }
+  // A band that falls on the company first is no kinder a fight than the same one struck at: where the two readings lie
+  // either side of a line, the worse is said of both (goblins "more than you can take" on the attack, and "could be
+  // lost" on the word that would set them on it).
+  private static fallen(band: string, reckon: (group: string, assault?: boolean) => Reckoned | undefined):
+    Reckoned | undefined {
+    const on = reckon(band, true), struck = on && reckon(band), order = ForecastCause.order;
+    return struck && order.indexOf(struck.danger) > order.indexOf(on.danger) ? struck : on;
   }
   // A band known to be where a way goes: named where it was seen there, else said as heard (WayPast). By the one
   // question of going in, as the heard band's is (arrival), so that it changes only with the world, and says why.

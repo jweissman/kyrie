@@ -117,6 +117,14 @@ describe('a value the engine made, read as the value, never back from its words'
     expect(heard([0.75, 1])).toBe('By the sound of it, you would likely beat what is in there, but you could fall.');
     expect(heard([0.6, 0.75])).toBe('By the sound of it, you could beat what is in there, but it could go against you.');
   });
+  // A band's word failed sets it on the company, which is no kinder a fight than striking first (OR-11176: a stope's
+  // goblins could be lost to on the word, and were more than could be taken on the attack beside it).
+  it('reckons a failed word\'s fight no kinder than the same band struck at', () => {
+    const said = (on: string, struck: string) => ChoiceFight.of({ id: 'talk_round', schema: 'talk_round' } as never,
+      { failing: { band: 'band', now: true } }, (_, assault) => ({ danger: assault ? on : struck, text: '' }) as never)?.danger;
+    expect([said('grave', 'deadly'), said('deadly', 'grave'), said('fair', 'grave'), said('fair', 'hard')])
+      .toEqual(['deadly', 'deadly', 'grave', undefined]);
+  });
   it('counts identical wares on a shelf as they are stacked', () => {
     const ware = (name: string, note?: string) => ({ id: name, name, kind: 'thing', ...note ? { note } : {} }) as
       unknown as TargetRow;

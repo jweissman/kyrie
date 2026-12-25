@@ -791,10 +791,10 @@ Feature: Fights that cost
     In: Conflict › One fact, one reckoning
     Test: never says nothing more is open where a way on into the workings is offered
 
-  Scenario: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+  Scenario: says why a band's forecast changed, on every surface that names them, from one reckoning
     Spec: test/features/conflict/fights-foretold.pin.test.ts
     In: Conflict › One fact, one reckoning
-    Test: says why the goblins' forecast changed, on every surface that names them, from one reckoning
+    Test: says why a band's forecast changed, on every surface that names them, from one reckoning
 
   Scenario: says why, where a light lit changes what is heard beyond the crossing
     Spec: test/features/conflict/fights-foretold.pin.test.ts

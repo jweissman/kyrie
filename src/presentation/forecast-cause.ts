@@ -74,7 +74,7 @@ export class ForecastCause {
   private static way(from: string, to: string): Way {
     return Math.sign(this.order.indexOf(from) - this.order.indexOf(to)) as Way;
   }
-  private static readonly order = ['slight', 'fair', 'hard', 'grave', 'deadly'];
+  static readonly order: readonly string[] = ['slight', 'fair', 'hard', 'grave', 'deadly'];
   // The text a reckoning says with its cause: "Now that you have a light, it is no match for you." (A failed word's row
   // says its own words before it: ChoiceFight.)
   static told(text: string, cause: string): string {
