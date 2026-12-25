@@ -57,14 +57,14 @@ export class VoiceContext {
   private static readonly houses: Record<string, string> = { inn_talk: 'inn', shop_talk: 'shop', shrine_talk: 'shrine' };
   private static seen(campaign: CampaignView, actor: string, company: string): Record<string, string> {
     if (this.bond(campaign, actor, company) !== 'stranger') { return {}; }
-    const { creatures, partyIds, inhabitants } = campaign.readout;
-    const race = (id?: string) => creatures.find(c => c.id === id)?.raceId, people = race(inhabitants?.[actor]?.[0]);
-    const calling = creatures.find(c => c.id === partyIds[0])?.classId;
+    const { creatures, partyIds, inhabitants } = campaign.readout, them = inhabitants?.[actor]?.[0];
+    const people = creatures.find(c => c.id === them)?.raceId, us = creatures.filter(c => partyIds.includes(c.id));
+    const calling = us.find(c => c.id === partyIds[0])?.classId;
     const station = this.given(campaign, 'stationOf', company)?.replace('station_', '');
     const house = this.houses[this.given(campaign, 'hearsTalk', actor, 2) ?? ''];
     return { ...calling ? { calling } : {}, ...house ? { house } : {},
       ...station && station !== 'hero' ? { station: station === 'prince' ? 'aristocrat' : station } : {},
-      ...people && people !== 'human' && partyIds.some(id => race(id) === people) ? { people: 'own' } : {} };
+      ...people && people !== 'human' && us.some(c => c.raceId === people) ? { people: 'own' } : {} };
   }
   // Whether they go with the company (one of it, or led by it), and whether they are free to move: held by someone
   // (bound), or lame (hobbled: a broken leg). Wenna, waist-deep behind the grille, had nodded "and works on until you

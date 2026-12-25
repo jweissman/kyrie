@@ -47,15 +47,14 @@ export class Differs {
   static temper(role: string, said: Record<string, number> = {}): Partial<Member> {
     return { role, persona: { ...Object.fromEntries(Persona.order.map((w, i) => [w, 3 + i % 2])), ...said } };
   }
+  private static born(step: string, id: string): Life { return { of: 'birth', name: id, steps: [[step, id]] }; }
   static lives(): Life[] {
-    const calling = (id: string): Life => ({ of: 'calling', name: id, steps: [['calling', id]] });
-    const people = (id: string): Life => ({ of: 'people', name: id, made: { raceId: id } });
-    const born = (step: string, id: string): Life => ({ of: 'birth', name: id, steps: [[step, id]] });
     return [...['Osbert', 'Tolly'].map((name): Life => ({ of: 'control', name, made: { name } })),
-      ...['elf', 'dwarf', 'lizardfolk', 'catfolk'].map(people),
-      ...['mage', 'thief', 'cleric', 'monk', 'ranger'].map(calling),
-      born('standing', 'commoner'), born('standing', 'aristocrat'), born('origin', 'kin'), born('origin', 'lost'),
-      born('trade', 'scribe'), born('trade', 'sailor'), { of: 'birth', name: 'the Hart', made: { sign: 'sign_hart' } },
+      ...['elf', 'dwarf', 'lizardfolk', 'catfolk'].map((id): Life => ({ of: 'people', name: id, made: { raceId: id } })),
+      ...['mage', 'thief', 'cleric', 'monk', 'ranger']
+        .map((id): Life => ({ of: 'calling', name: id, steps: [['calling', id]] })),
+      this.born('standing', 'commoner'), this.born('standing', 'aristocrat'), this.born('origin', 'kin'), this.born('origin', 'lost'),
+      this.born('trade', 'scribe'), this.born('trade', 'sailor'), { of: 'birth', name: 'the Hart', made: { sign: 'sign_hart' } },
       { of: 'temper', name: 'champion', made: this.temper('champion', { valor: 6, justice: 6, warmth: 5, wit: 1 }) },
       { of: 'temper', name: 'performer', made: this.temper('performer', { wit: 6, beauty: 6, gravity: 1, valor: 2 }) },
       { of: 'temper', name: 'crafter', made: this.temper('crafter', { warmth: 1, sophistication: 1, resolve: 6 }) }];
@@ -78,9 +77,9 @@ export class Differs {
   // The rooms every life of the country is stood in: the first town's own, its woods' and the first of its deep's.
   static rooms(s: PlaySession, deep = 8): string[] {
     const ids = s.campaign.module.entities.filter(e => e.type === 'place' && e.space).map(e => e.id);
-    const of = (pattern: RegExp) => ids.filter(id => pattern.test(id));
-    return [...of(/^region__s1_(green|taproom|shop|shrine|approach|hearth|store)$/), ...of(/^region__s1_wood_[a-z]+$/),
-      ...of(/^region__s1_ud$/), ...of(/^region__s1_ud_[a-z]+_[a-z_]+$/).slice(0, deep)];
+    const near = [/^region__s1_(green|taproom|shop|shrine|approach|hearth|store)$/, /^region__s1_wood_[a-z]+$/,
+      /^region__s1_ud$/].flatMap(pattern => ids.filter(id => pattern.test(id)));
+    return [...near, ...ids.filter(id => /^region__s1_ud_[a-z]+_[a-z_]+$/.test(id)).slice(0, deep)];
   }
   static plain(words: string, name: string): string {
     return words.replaceAll(name, '*').replace(/ · .*$/, '').replace(/\d+/g, '#').trim();
@@ -104,13 +103,10 @@ export class Differs {
     const c = g.campaign;
     const had: Had = { offers: new Set(), told: new Set(), greetings: new Set(), aims: new Set(), past: new Set(),
       numbers: new Map() };
-    const told = (lines: readonly string[]) => { for (const l of this.sentences(lines, name)) { had.told.add(l); } };
-    const page = () => {
-      told([...g.leaf.situation, ...g.leaf.presence, ...g.leaf.changed]);
-      for (const a of g.screen.aims ?? []) { had.aims.add(this.plain(a.text, name)); }
-      this.offered(g, had, name);
-    };
-    page();
+    const told = [...g.leaf.situation, ...g.leaf.presence, ...g.leaf.changed];
+    for (const l of this.sentences(told, name)) { had.told.add(l); }
+    for (const a of g.screen.aims ?? []) { had.aims.add(this.plain(a.text, name)); }
+    this.offered(g, had, name);
     for (const p of this.foes(g).size ? [] : g.screen.people.filter(x => x.kind === 'person')) {
       const talk = PlayerFrame.of(c).rows.find(r => r.choice.id === `talk_to(${p.id})`);
       if (!talk) { continue; }
@@ -122,9 +118,10 @@ export class Differs {
   }
   // Who bars the room: not of a peaceable kind, not tame, and not letting the company be already.
   private static foes(g: Glanced): Set<string> {
-    const holds = (name: string, ...of: string[]) => g.campaign.world.test(ModuleWriter.call(name, ...of));
-    return new Set(g.screen.people.map(p => p.id).filter(p => !holds('peaceable', p) && !holds('tolerates', p, 'party')
-      && !holds('temperament', p, 'temper_tame')));
+    const world = g.campaign.world;
+    return new Set(g.screen.people.map(p => p.id).filter(p => !world.test(ModuleWriter.call('peaceable', p))
+      && !world.test(ModuleWriter.call('tolerates', p, 'party'))
+      && !world.test(ModuleWriter.call('temperament', p, 'temper_tame'))));
   }
   // What the page offers where it stands, and of it what is put to whatever bars the room.
   private static offered(g: Glanced, had: Had, name: string): void {
@@ -176,16 +173,20 @@ export class Differs {
     const [apart, all] = of.reduce(([a, n], s) => [a + s.shares[kind][0], n + s.shares[kind][1]], [0, 0]);
     return all ? apart / all : 0;
   }
+  private static readonly columns = [...this.kinds, 'numbers'] as const;
+  private static row(name: string, cells: readonly string[]): string {
+    return name.padEnd(24) + cells.map(x => x.padStart(10)).join('');
+  }
+  private static shared(name: string, of: readonly Share[]): string {
+    return this.row(name, this.columns.map(k => `${(100 * this.share(of, k)).toFixed(1)}%`));
+  }
   static table(shares: readonly Share[]): string[] {
-    const kinds = [...this.kinds, 'numbers'] as const, pad = (x: string) => x.padStart(10);
-    const row = (name: string, of: Share[]) => name.padEnd(24)
-      + kinds.map(k => pad(`${(100 * this.share(of, k)).toFixed(1)}%`)).join('');
-    return [''.padEnd(24) + kinds.map(pad).join(''), ...this.dimensions.flatMap(d => {
+    return [this.row('', this.columns), ...this.dimensions.flatMap(d => {
       const of = shares.filter(s => s.of === d);
       const lives = [...new Set(of.map(s => s.life))];
-      return of.length ? [row(d, of), ...lives.map(l => row(`  ${l}`, of.filter(s => s.life === l)))] : [];
-    }), 'things compared a life'.padEnd(24) + kinds.map(k => pad((shares.reduce((n, s) => n + s.shares[k][1], 0)
-      / shares.length).toFixed(1))).join('')];
+      return of.length ? [this.shared(d, of), ...lives.map(l => this.shared(`  ${l}`, of.filter(s => s.life === l)))] : [];
+    }), this.row('things compared a life', this.columns.map(k => (shares.reduce((n, s) => n + s.shares[k][1], 0)
+      / shares.length).toFixed(1)))];
   }
   static async main(args: string[]): Promise<void> {
     const seeds = args.filter(a => !a.startsWith('--')), kept = args.find(a => a.startsWith('--from='))?.slice(7);

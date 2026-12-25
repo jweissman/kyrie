@@ -210,9 +210,9 @@ export class Telling {
     // Of many, only what can be said of many, and of one nothing said of one of them (see Voice.fits); of a beast,
     // nothing it would have to say (Fair Weather's 4: a dog that followed a second time said "'For a while, then.'").
     const beast = !!VoiceContext.species(campaign, actor ?? '');
-    const fits = (l: VoiceLine) => Voice.fits(l, speaking.many, beast);
-    const line = h.kind === 'address' ? this.address(Voice.tiers(h.kind, context).flat().filter(fits), actor, memory)
-      : this.choose(Voice.fitting(h.kind, context).filter(fits), memory.key, memory.used);
+    const lines = (h.kind === 'address' ? Voice.tiers(h.kind, context).flat() : Voice.fitting(h.kind, context))
+      .filter(l => Voice.fits(l, speaking.many, beast));
+    const line = h.kind === 'address' ? this.address(lines, actor, memory) : this.choose(lines, memory.key, memory.used);
     if (!line && h.kind === 'address') {
       return { id: 'own-again', kind: h.kind, actor, text: Voice.render(Telling.turns, speaking) };
     }
