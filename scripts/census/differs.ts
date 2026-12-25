@@ -26,7 +26,7 @@ import { GeneratedWorld } from '../../test/support/generated';
 // The control is the same life by other names: what differs there is the reading's noise, not a difference. Every room
 // is lit for every life (granted), and none is born under a sign but the one read for it, since whom a life meets on
 // its way in is drawn by lot with its sign (Origins.meeting), and a lot is no answer to who somebody is.
-//   bun scripts/census/differs.ts [--show=calling] [--json] [--from=<kept json>] [s0 s1 s4 …]
+//   bun scripts/census/differs.ts [--show=calling] [--of=calling,birth] [--json] [--from=<kept json>] [s0 s1 s4 …]
 export type Dimension = 'control' | 'people' | 'calling' | 'birth' | 'temper';
 export type Kind = 'offers' | 'told' | 'greetings' | 'aims' | 'past';
 export interface Life { of: Dimension; name: string; steps?: [string, string][]; made?: Partial<Member> }
@@ -37,9 +37,9 @@ export interface Share { of: Dimension; life: string; seed: string; shares: Reco
 export class Differs {
   static readonly kinds: Kind[] = ['offers', 'told', 'greetings', 'aims', 'past'];
   static readonly dimensions: Dimension[] = ['control', 'people', 'calling', 'birth', 'temper'];
-  // A leave taken, and what is carried sold: neither is the world's answer to who somebody is. What is done with what
-  // is worn or known is offered in every room alike, and is left out by that (own).
-  static readonly carried = /^(take_leave|sell_\w+)\(/;
+  // A leave taken, and what is carried sold or put by: neither is the world's answer to who somebody is. What is done
+  // with what is worn or known is offered in every room alike, and is left out by that (own).
+  static readonly carried = /^(take_leave|sell_\w+|put_in)\(/;
   static readonly barring =
     /^(attack|talk_round|pay_way|dare|face_down|pass_off|pay_tribute|steal_by|draw_out|rouse|risk)\(/;
   static readonly origin = 'wanderer';
@@ -189,8 +189,10 @@ export class Differs {
   }
   static async main(args: string[]): Promise<void> {
     const seeds = args.filter(a => !a.startsWith('--')), kept = args.find(a => a.startsWith('--from='))?.slice(7);
+    const of = args.find(a => a.startsWith('--of='))?.slice(5).split(',');
+    const lives = this.lives().filter(l => !of || of.includes(l.of));
     const shares = kept ? JSON.parse(readFileSync(kept, 'utf8')) as Share[] : [];
-    for (const seed of seeds.length || kept ? seeds : ['s0']) { shares.push(...await this.country(seed)); }
+    for (const seed of seeds.length || kept ? seeds : ['s0']) { shares.push(...await this.country(seed, lives)); }
     if (args.includes('--json')) { console.log(JSON.stringify(shares)); return; }
     console.log(this.table(shares).join('\n'));
     const show = args.find(a => a.startsWith('--show='))?.slice(7);

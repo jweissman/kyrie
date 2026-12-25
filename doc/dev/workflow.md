@@ -208,7 +208,7 @@ does not meet either. The stages before a life can meet it are read without a wo
 | `test/adventures-entered.test.ts` | on each reference seed a warrior, a thief, a mage and a commoner, each to be in an adventure within 120 moves; it prints the furthest step each reached | `adventure-census.<seed>.entered`, which only rises (`bun scripts/adventure-census.ts` says where each adventure lies) |
 | `bun scripts/census/met-night.ts` (the night's `met`) | sixteen lives, four countries by four callings: the foes, things, sites and spells met, the walking, and the lives that ran out of anything to do or fell; it names what is placed and never met | `met.*`, within a tenth |
 | `bun scripts/census/met.ts [--moves=n] [--callings=…] [seed…]` | the same, for the seeds and callings you name | nothing: a reading |
-| `bun scripts/census/differs.ts [--show=calling] [--json] [seed…]` | what difference it makes who somebody is (OR-11380): lives one thing apart in people, calling, birth or temper stood in the same rooms, and the share of the offers, words, greetings, aims and ways past a danger that one has and the other has not | nothing: a reading |
+| `bun scripts/census/differs.ts [--show=calling] [--of=calling,birth] [--json] [seed…]` | what difference it makes who somebody is (OR-11380): lives one thing apart in people, calling, birth or temper stood in the same rooms, and the share of the offers, words, greetings, aims and ways past a danger that one has and the other has not | nothing: a reading |
 
 ### The browser and images lanes
 
