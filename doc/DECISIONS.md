@@ -2435,6 +2435,15 @@ The builder's calls, reversible by table. The old dark draws a warning and a rin
 
 Source: asks/2026-12-25-content-cycles.md.
 
+### DR-450 · Compare Kyr spells with the SRD at the first slot · 2026-12-25 · active
+
+Name a spell for its effect or the thing it calls. Keep the image in the account. For the schools and domains,
+compare the cost of each effect with a spell a caster of that level can already cast. One save can halve a blow and
+prevent its other effect, even the loss of a ward. Keep the spell's id. A Kyr spell stays Kyr's in the concordance.
+The trade-off is a shorter name on the page and less certainty for a caster, especially against a group.
+See [the comparison](architecture/mission-22/beta/spell-levels.md).
+Source: asks/2026-12-25-spell-levels.md. Adds to: DR-022, DR-447, DR-448. Capability: I-play/spellcasting.feature.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

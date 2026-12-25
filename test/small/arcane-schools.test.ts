@@ -26,14 +26,14 @@ const trained = new Map(ladders.map(({ school, spells }) => {
   }
   return [school, CombatProjection.fighter(ItemCatalog.canon, pupil, 'fighters')];
 }));
-const cast = (id: string, fortitude = 10) => {
+const cast = (id: string, fortitude = 10, wisdom = 10) => {
   const wizard = trained.get(Canon.abilities[id]!.spell!.school!)!, slots = [...wizard.slots!];
   const mage = { ...structuredClone(wizard), intelligence: 24, dexterity: 50, hp: 100, maxHp: 900 };
   const ally = { ...warrior, hp: id === 'the_last_office' ? 0 : 500, maxHp: 500,
     statuses: ['burning', 'bleed', 'bleeding', 'drenched', 'charmed', 'dominated']
       .map(status => ({ id: status, remaining: 5 })) };
   const foes = ['one', 'two', 'three', 'four'].map(name => ({ ...warrior, id: name, team: 'goblins' as const,
-    constitution: fortitude, hp: 500, maxHp: 500 }));
+    constitution: fortitude, wisdom, hp: 500, maxHp: 500 }));
   const b = new Battle({ id, combatants: [mage, ally, ...foes], abilities: Content.abilities }, id, 50);
   for (let i = 0; i < 12 && b.state.actor !== mage.id; i++) { b.step(b.chosen()); }
   const options = b.legalCommands().filter(x => x.ability === id);
@@ -71,6 +71,31 @@ describe('eight arcane schools in the dungeon', () => {
       }
     }
   });
+  it('halves Ice Spike and prevents freezing with the same Fortitude save', () => {
+    const { events, held } = cast('cold_rivet', 100);
+    const saves = events.filter(e => e.type === 'save' && e.kind === 'fortitude');
+    const hit = events.find(e => e.type === 'damage' && e.damageType === 'cold');
+    expect(saves).toHaveLength(1);
+    if (hit?.type !== 'damage') { throw new Error('Ice Spike did no harm'); }
+    expect(hit.modifiers?.halfSave).toBe(true);
+    expect(hit.amount).toBe(Math.floor(hit.rolled / 2));
+    expect(held(hit.target)).not.toContain('frozen');
+    const failed = cast('cold_rivet', 1);
+    expect(failed.held('one')).toContain('frozen');
+  });
+  it('leaves a foe in control after a successful save against Compel Fealty', () => {
+    const { events, held } = cast('surrender_the_crown', 10, 100);
+    expect(events.some(e => e.type === 'save' && e.kind === 'charm' && e.success)).toBe(true);
+    expect(held('one')).not.toContain('dominated');
+    expect(cast('surrender_the_crown', 10, 1).held('one')).toContain('dominated');
+  });
+  it('limits Lesser False Life to a short reserve for the caster', () => {
+    const { member, held } = cast('borrowed_pulse');
+    const pulse = member('mage').statuses.find(s => s.id === 'lesser_false_life');
+    expect(pulse?.tempHp).toBeGreaterThanOrEqual(2);
+    expect(pulse?.tempHp).toBeLessThanOrEqual(5);
+    expect(held('guard')).not.toContain('lesser_false_life');
+  });
   it('keeps the company behind the fire ward and catches it in the blast', () => {
     const { held, events } = cast('the_furnace_door');
     for (const id of ['mage', 'guard']) {
@@ -96,7 +121,7 @@ describe('eight arcane schools in the dungeon', () => {
   });
   it('calls a regiment, raises the dead and limits the choir to three different foes', () => {
     const calls = cast('the_glass_regiment').fighters.filter(f => f.summoner === 'mage');
-    expect(calls.map(f => [f.level, f.team])).toEqual(Array(3).fill([12, 'fighters']));
+    expect(calls.map(f => [f.level, f.team])).toEqual(Array(3).fill([10, 'fighters']));
     const risen = cast('the_last_office').member('guard');
     expect(risen.hp).toBe(425);
     expect(risen.traits).toContain('undead');

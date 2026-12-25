@@ -987,6 +987,15 @@
         "notes": "The 3.5 SRD's Inertial Armor (psion 1, OR-2440): a +4 armour bonus of force, as Mage Armor's (mage_armored), not added to worn armour; an hour a level in the SRD, an hour here, and kept beyond a fight (persistent), so that it is raised before one."
       }
     },
+    "lesser_false_life": {
+      "name": "Lesser False Life",
+      "description": "A brief reserve of 1d4+1 temporary hit points.",
+      "lifetime": "encounter",
+      "modifiers": { "tempHp": "1d4+1" },
+      "begins": "A second pulse beats in {target}’s wrist.",
+      "ends": "{target}’s second pulse fades.",
+      "source": { "kyr": true }
+    },
     "forewarned": {
       "name": "Forewarned",
       "description": "A blow is seen a moment before it falls: one harder to hit, and a point better at every save.",

@@ -10,8 +10,8 @@ import { Content } from '../content';
 import { DreamText } from './dream-text';
 import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
-import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
-import { Positions } from '../rules/positions';
+import type { Amount, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
+import { EffectSummary } from './effect-summary';
 import { PoolsTold } from './pools-told';
 import type { Modifiers } from '../rules/modifiers';
 import type { Hooks } from '../rules/catalog-schema';
@@ -48,15 +48,7 @@ export class MechanicsText {
   // save against 19" and costs in brackets mid-sentence): what it does, then what each condition it gives does, then
   // what kind of spell it is, what it takes and when it can be used again.
   static ability(ability: ArenaAbility, actor?: Record<string, number>, told?: Told): AbilityText {
-    // Enemies drawn at random are drawn once: a later effect falls on the same ones; one enemy or ally, named once, is
-    // "it" after.
-    const area = Positions.area(ability);
-    const parts = ability.effects.map((e, i) => {
-      const before = ability.effects.slice(0, i).some(p => p.target === e.target);
-      return this.effect(e, actor, area && Positions.spread(e) ? before ? 'each caught' : MechanicsText.areas[area]
-        : e.target === 'random enemies' ? before
-          : before && e.target === 'enemy' ? 'it' : before && e.target === 'ally' ? 'that ally' : false, told);
-    });
+    const text = EffectSummary.of(ability, (effect, target) => this.effect(effect, actor, target, told));
     const elsewhere = told?.elsewhere ?? {}, level = ability.spell?.level ?? 0;
     const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? DreamText.cantrip(ability) : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
@@ -70,17 +62,11 @@ export class MechanicsText {
     const spell = !ability.spell || elsewhere.kind ? [] : ability.spell.level ? [`${an} ${kind} spell of the ${Spellcasting.ordinal(level)} level.`]
       : [];
     // A power whose doing is the world's says what it is for (Empathy: "The feeling under what someone says").
-    const summary = parts.length ? `${this.capitalize(parts.join('; '))}.` : ability.description ?? ability.name;
+    const summary = text ? `${this.capitalize(text)}.` : ability.description ?? ability.name;
     return { summary, details: [...details, ...spell, ...costs] };
   }
   // The pool an ability's cost is paid from, in the psion's word (the engine's mana: Spellcasting.points).
   static points(n: number): string { return `${n} power ${n === 1 ? 'point' : 'points'}`; }
-  // Whom an area catches where it is aimed (see Positions).
-  static readonly areas: Record<Area, string> = {
-    burst: 'everyone but you where it bursts, friend or foe',
-    cone: 'everyone between you and where it is aimed, friend or foe',
-    line: 'the one it is aimed at, and the first in each place its line crosses before and beyond, friend or foe',
-  };
   private static times(uses: number): string { return uses === 1 ? 'once' : uses === 2 ? 'twice' : `${uses} times`; }
   // Whether what is spent of it comes back with any rest, as its author says (Second Wind).
   private static rested(ability: ArenaAbility): boolean {
@@ -96,6 +82,9 @@ export class MechanicsText {
   // 3 turns · again after 3 turns", "heal yourself for 1d10 + 1 (2–11) · again after 3 turns". The cards had said
   // only a blow's odds, alike for Strike, Cleave and Sweep, and nothing at all of Second Wind (the OWN-28 diagnosis).
   static gist(ability: ArenaAbility, actor?: Record<string, number>): string {
+    if (EffectSummary.shared(ability)) {
+      return [this.ability(ability, actor).summary, this.waits(ability)].filter(Boolean).join(' · ');
+    }
     const struck = ability.effects.some(e => e.kind === 'attack');
     const parts = ability.effects.filter(e => e.kind !== 'attack' || e.spillover).map(e => e.kind === 'attack'
       ? 'a killing blow carries on to another' : this.effect(e, actor, struck && e.target === 'enemy' ? 'it' : false));

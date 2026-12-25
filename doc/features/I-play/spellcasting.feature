@@ -4,6 +4,16 @@
 # (doc/architecture/registers.md). Run: bun scripts/features.ts run <this file's name>.
 Feature: Spellcasting
 
+  Scenario: Spells of each school and domain are compared with SRD spells available at that level
+    Spec: test/small/spell-levels.test.ts
+    In: Kyr spells beside their SRD peers
+    Test: keeps direct harm within reach of a spell already available at the same slot
+
+  Scenario: One save protects a foe from the ice and its hold
+    Spec: test/small/arcane-schools.test.ts
+    In: eight arcane schools in the dungeon
+    Test: halves Ice Spike and prevents freezing with the same Fortitude save
+
   Scenario: All the domains of the gods have a way and a full cycle of prayers
     Spec: test/small/divine-domains.test.ts
     In: prayers of the eighteen domains

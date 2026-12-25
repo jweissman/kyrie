@@ -31,7 +31,7 @@
   "book-repetition.gods": {"direction":"min","value":3},
   "book-repetition.lands": {"direction":"min","value":54},
   "book-repetition.lives": {"direction":"min","value":6},
-  "book-repetition.magic": {"direction":"min","value":143},
+  "book-repetition.magic": {"direction":"min","value":137},
   "book-repetition.peoples": {"direction":"min","value":20},
   "book-repetition.perks": {"direction":"min","value":44},
   "book-repetition.plants": {"direction":"min","value":24},

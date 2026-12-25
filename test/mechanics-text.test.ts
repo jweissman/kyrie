@@ -24,6 +24,15 @@ describe('ability text comes from the typed mechanics', () => {
       + '(1 more every 4 levels, and what a shield is worth) harm.');
     expect(MechanicsText.condition('blessed')).toBe('Blessed: +1 to hit, +1 damage.');
   });
+  it('explains the single save against a spell with several effects', () => {
+    const spike = ability('cold_rivet');
+    const line = MechanicsText.ability(spike).summary;
+    expect(line).toContain('one Fortitude save halves the damage and prevents the other effects');
+    expect(line).not.toContain('if resisted');
+    expect(MechanicsText.gist(spike)).toBe(line);
+    expect(MechanicsText.full(ability('white_noon'))).toContain('one Reflex save halves both amounts');
+    expect(MechanicsText.full(ability('shadowfire'))).toContain('one Magic save halves each amount');
+  });
   it('states the conditions a damage type sets off', () => {
     expect(MechanicsText.full(ability('breathe_fire'))).toContain('may leave whoever it hurts burning: a Constitution save against 15 avoids it');
     expect(MechanicsText.full(ability('breathe_fire'))).toContain('Burning: takes 1d3 (1–3) fire damage each turn.');

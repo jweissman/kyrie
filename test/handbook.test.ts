@@ -18,6 +18,12 @@ const index = handbooks.index();
 const coverage = handbooks.coverage();
 
 describe('the handbooks', () => {
+  it('shows the attack and save of the selected branch of a spell', () => {
+    const facts = (id: string) => Object.fromEntries(PlayChapters.spell(id, 9).facts!);
+    expect(facts('loaded_copper')['Touch attack']).toBe('Ranged');
+    expect(facts('the_spilled_vat')['Saving throw']).toContain('Reflex');
+    expect(facts('the_heretics_wheel')['Saving throw']).toContain('Reflex');
+  });
   it('builds the handbook and coverage from the current definitions', async () => {
     const out = mkdtempSync(join(tmpdir(), 'kyrie-handbook-'));
     try {

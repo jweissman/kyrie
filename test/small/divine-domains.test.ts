@@ -36,13 +36,14 @@ const trained = (way: string, prayers: string[]) => {
   return priest;
 };
 const priests = new Map(orders.map(({ domain, way, prayers }) => [domain, trained(way, prayers)]));
-const cast = (id: string) => {
+const cast = (id: string, wisdom = 10, wards: string[] = []) => {
   const domain = Canon.abilities[id]!.spell!.domain!;
   const priest = CombatProjection.fighter(catalog, priests.get(domain)!, 'fighters');
   const slots = [...priest.slots!];
   const actor = { ...priest, wisdom: 24, dexterity: 60, hp: 200, maxHp: 800 };
   const ally = { ...content.character('warrior', 'ally', 'fighters'), maxHp: 500, hp: 100 };
-  const enemy = { ...content.character('warrior', 'foe', 'goblins'), hp: 500, maxHp: 500 };
+  const enemy = { ...content.character('warrior', 'foe', 'goblins'), hp: 500, maxHp: 500, wisdom,
+    statuses: wards.map(status => ({ id: status, remaining: 5 })) };
   const b = new Battle({ id, combatants: [actor, ally, enemy], abilities: Content.abilities }, id, 40);
   for (let i = 0; i < 12 && b.state.actor !== actor.id; i++) { b.step(b.chosen()); }
   const commands = b.legalCommands().filter(c => c.ability === id);
@@ -101,6 +102,15 @@ describe('prayers of the eighteen domains', () => {
     const healed = outside('life', 'bitter_milk', ['centipede_venom', 'numbed']);
     expect(healed.conditions).toEqual([]);
     expect(healed.hp).toBeGreaterThan(1);
+  });
+  it('keeps all three wards on a successful Will save and strips them on failure', () => {
+    const wards = ['minor_warded', 'warded', 'major_warded'];
+    for (const wisdom of [1, 100]) {
+      const { events, fighters } = cast('the_counterseal', wisdom, wards);
+      const foe = fighters.find(f => f.id === 'foe')!;
+      expect(events.filter(e => e.type === 'save' && e.kind === 'will')).toHaveLength(1);
+      expect(foe.statuses.filter(s => wards.includes(s.id)).map(s => s.id)).toEqual(wisdom === 1 ? [] : wards);
+    }
   });
   it('wards the company before the thunder strikes both sides', () => {
     const { events } = cast('judgment_of_the_peaks');
