@@ -39,7 +39,7 @@ export class RegionWays {
     const least = new Map<number, number>(), hours = new Map<string, number>();
     this.graph.reach(this.ofPlace.get(to) ?? [], (room, ticks) => { least.set(room, ticks); });
     for (const [place, rooms] of this.ofPlace) {
-      const near = Math.min(...rooms.map(r => least.get(r) ?? Infinity));
+      const near = rooms.reduce((m, r) => Math.min(m, least.get(r) ?? Infinity), Infinity);
       if (near < Infinity) { hours.set(place, Math.ceil(near / 6)); }
     }
     this.to.set(to, hours);
