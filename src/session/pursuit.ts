@@ -72,7 +72,11 @@ export class Pursuit {
       // journey was toward it, and an aim set aside before had been gone back to at its door.
       // Or the one aim that what it taught opened (OR-10865: the sister's pin found, and what she went down for told by
       // it, the aim to bring that up lay unfollowed among the town's, and the gold stopped for ten presses).
-      const led = RegionIds.leadTo(followed), come = led && arisen.find(o => Undertakings.story(o.id) === led);
+      // Or, where it has none that leads, the road in's, to the first of its people (FirstFolk, OR-11209); and from
+      // them, the adventure's own that waited meanwhile.
+      const on = RegionIds.onward(followed), led = RegionIds.leadTo(followed) ?? on;
+      const come = led && (arisen.find(o => RegionIds.onward(o.id) === led)
+        ?? (on ? held : arisen).find(o => Undertakings.story(o.id) === led));
       // Not in the town whose word to an adventure is held: which of the two is the player's to choose, and the page
       // offers the word first (Undertakings.rank). Her errand done at the shrine, a mage of four hit points had been
       // sent on so for the bane the writing told of, back down the barrow, and died there (OR-8125).

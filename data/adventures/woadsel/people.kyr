@@ -20,7 +20,7 @@ Module woadsel "The Blue Hour at Woadsel" {
   Milestone ms_faces "understood what she lacks" worth 80 when knows(party, f_faces).
   Milestone ms_aubrey "got Aubrey Madder to say it" worth 40 when wdAubreyOut(party).
   Milestone ms_pane "made the pane that shares the hour" worth 50 when holding(party, pane_kind) or wdSplitYes(party).
-  Objective find_light when not knows(party, f_mirrors) toward ridge by ladder "Find where Woadsel's blue hour has gone: the Ridge across the vale, where something winks at dusk".
+  Objective find_light when not knows(party, f_mirrors) toward ridge by stair "Find where Woadsel's blue hour has gone: the Ridge across the vale, where something winks at dusk".
   Entity seat_witness: fact "Ludo Greaves will tell Dun Rì that a crown is for standing in front of people, not for taking the light to them.".
   Initially Assert established(seat_witness).
 }
