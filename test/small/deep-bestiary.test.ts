@@ -12,13 +12,13 @@ import { DeepPurposes } from '../../src/world/deep/deep-purposes';
 // challenge, and it fielded 49. The old dark below the makers' works is counted since 24 December, and it fields 54,
 // the tide-caller and the slump gone (OR-8656). Placed rose from 101 as kinds with no ground written were given one
 // (OR-11105): the Hesper Fells' three on the heights, 104; the lost country's five small beasts in the woods, on the
-// meadows and by the sea, 109.
+// meadows and by the sea, 109; the three that hold the meadows, 112.
 const fielded = QuantityBestiary.fielded(), placed = QuantityBestiary.placed();
 
 describe('the bestiary the world fields', () => {
-  it('the deep fields at least 54 kinds, and some placement 109, of the catalog', () => {
+  it('the deep fields at least 54 kinds, and some placement 112, of the catalog', () => {
     expect(fielded.size).toBeGreaterThanOrEqual(54);
-    expect(placed.size).toBeGreaterThanOrEqual(109);
+    expect(placed.size).toBeGreaterThanOrEqual(112);
     expect(Canon.catalogued.length).toBeGreaterThanOrEqual(placed.size);
   });
   it('every kind a deep table writes is a kind of the bestiary, measured, and not tame', () => {

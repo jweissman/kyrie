@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test';
 import { ModuleSource, ModuleWriter } from 'kyr-lang';
 import { Canon } from '../../src/canon/canon';
+import { Challenge } from '../../src/world/challenge';
 import type { Species } from '../../src/rules/catalog-schema';
 import { KyrTemplates } from '../../src/world/kyr-template';
 import { Terrain } from '../../src/world/land/terrain';
@@ -9,6 +10,7 @@ import { RegionEcology } from '../../src/world/region-ecology';
 import { RegionGeography } from '../../src/world/region-geography';
 import { RegionGrowth } from '../../src/world/region-growth';
 import { WorldAssembler } from '../../src/world/world-assembler';
+import { BestiaryTool } from '../../src/cli/bestiary-tool';
 import { Tiny } from '../support/tiny';
 
 // A beast that holds its ground, on ground where nothing gives it a den (OR-11105). A kind that meets a company in
@@ -89,5 +91,21 @@ describe('a beast that holds its ground in the open', () => {
     await t.perform('go(t__slope,t__stones)');
     expect([t.world.one('at', 'party'), t.world.test(ModuleWriter.call('warned', 't__beast', 'party'))])
       .toEqual(['t__stones', false]);
+  });
+  // The kinds placed so, each by its record's own words: how many stand, and that one who stands up to them at the
+  // first level wins at least as often as not (BestiaryTool.won: the challenge measure's twelve fights).
+  const placed = (kinds: readonly string[], ground: string, countries: readonly string[]) => {
+    const here = RegionEcology.holding(new Set([ground])).map(([id]) => id);
+    expect(kinds.filter(k => !here.includes(k))).toEqual([]);
+    expect(RegionEcology.seen(new Set([ground])).map(([id]) => id).filter(id => kinds.includes(id))).toEqual([]);
+    const held = countries.map(drawn).flatMap(c => c.held);
+    for (const kind of kinds) {
+      const own = held.filter(l => l.includes(`Species ${kind}.`)), pair = own.some(l => l.includes('Numbers 2.'));
+      expect([kind, own.length > 0, pair]).toEqual([kind, true, Challenge.of(kind) < 0.5]);
+      expect([kind, BestiaryTool.won(kind, 1, { warrior: 1, foes: pair ? 2 : 1 }) >= 0.5]).toEqual([kind, true]);
+    }
+  };
+  it('the three-horn, the plate-back and the lantern-neck hold the meadows, each alone', () => {
+    placed(['three_horn', 'plate_back', 'lantern_neck'], 'meadow', ['k0', 'k2', 'k4', 'k6', 'k7']);
   });
 });

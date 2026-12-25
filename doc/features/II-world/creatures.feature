@@ -242,3 +242,9 @@ Feature: Creatures with lore
     In: a beast that holds its ground in the open
     Test: warns a company that comes on it, in its temper's plain words, and lets go one that goes on
     Sources: OR-11105
+
+  Scenario: the three-horn, the plate-back and the lantern-neck hold the meadows, each alone
+    Spec: test/small/holding-ground.test.ts
+    In: a beast that holds its ground in the open
+    Test: the three-horn, the plate-back and the lantern-neck hold the meadows, each alone
+    Sources: OR-11105

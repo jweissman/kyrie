@@ -2607,9 +2607,13 @@
         "base": 0,
         "perLevel": 10
       },
+      "habitats": [
+        "meadow"
+      ],
+      "abundance": 2,
       "source": {
         "kyr": true,
-        "notes": "A herd beast: grazes, and charges what comes between it and its calf. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/three_horn)."
+        "notes": "A herd beast: grazes, and charges what comes between it and its calf. Holds its ground on the meadows of any country, away from the roads, by its record (RegionAnimals, RegionEcology.holding); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "lantern_neck": {
@@ -2635,9 +2639,13 @@
         "base": 0,
         "perLevel": 20
       },
+      "habitats": [
+        "meadow"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A browser the size of a house, indifferent to people, dangerous only by being where it is: it does not hunt, flee or defend, and a stride of it is a calamity. No habitats are written for it, so no generated country draws it into a den: it lives on the Isle of Sarn alone (Wapshott's Fourth Act, doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait left unset; data/paintings/animals.json would take animals/lantern_neck)."
+        "notes": "A browser the size of a house, indifferent to people, dangerous only by being where it is: it does not hunt, flee or defend, and a stride of it is a calamity. Holds its ground on the meadows of any country, away from the roads, by its record (RegionAnimals, RegionEcology.holding); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "tyrant": {
@@ -2877,9 +2885,13 @@
         "base": 0,
         "perLevel": 12
       },
+      "habitats": [
+        "meadow"
+      ],
+      "abundance": 1,
       "source": {
         "kyr": true,
-        "notes": "A slow animal that sleeps in rings at dusk; the island's hunters walk round a ring of them. No habitats are written, so no generated country draws it into a den: it lives on the Isle of Sarn alone (doc/adventures/anthology/the-fourth-act.md (archived: docs-prune-2026-12-28)). Its painting is not yet made (portrait unset; data/paintings/animals.json would take animals/plate_back)."
+        "notes": "A slow animal that sleeps in rings at dusk; the island's hunters walk round a ring of them. Holds its ground on the meadows of any country, away from the roads, by its record (RegionAnimals, RegionEcology.holding); first written for the Isle of Sarn (data/goings-on/circus)."
       }
     },
     "mud_skimmer": {
