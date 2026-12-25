@@ -2,6 +2,8 @@ import { Spatial, type Entity, type World, EntityIndex, ObservationText } from '
 import type { Plan, Screen } from '../presentation/screen-types';
 import type { CompanyRecall } from '../presentation/company-recall';
 import { KeptParts } from '../presentation/kept-parts';
+import { PlanLayout } from '../topology/plan-layout';
+import { PlanPlaces } from '../topology/plan-places';
 
 type Cell = Plan['cells'][number];
 // What of the screen a plan is drawn from: where the company stands, the ways out it knows and its walks about the
@@ -10,16 +12,19 @@ interface Seen { here: string; exits: string[]; around: string[]; visited: Set<s
 
 // The plan of the town or the building the company is in, above ground (the owner, 3 November: a town read like a
 // wiki, its way list thirty-three long, and nothing said where anything lay; NVR-20, a plan of every structure;
-// OWN-81, the navigation census's blocker). Each of its places is a cell on its grid: a room of the town where its
-// grid sets it, a building one cell (gone into by its door), and, inside a building, its rooms and the doors out. Two
-// set on one cell, and one set nowhere, are moved to the nearest free cell beside a place they lead to. Only places
+// OWN-81, the navigation census's blocker). Each of its places is a cell where the plan of the whole of it sets it
+// (PlanPlaces): a room of the town, a building one cell (gone into by its door), and, inside a building, its rooms; the
+// doors out are set on free cells beside the places they lead from. Only places
 // the company has been to, or has a way to from here, are drawn; the screen already knows which (its exits and its
 // walks about the town), so nothing is routed here.
 export class TownPlan {
   // The building each building's cell stands for.
   private stands = new Map<Cell, string>();
   private lines = new Map<string, Set<string>>();
-  constructor(private entities: Map<string, Entity>, public links: [string, string][], private index: EntityIndex) {}
+  private readonly index: EntityIndex;
+  constructor(private entities: Map<string, Entity>, private world: World, public links: [string, string][] = []) {
+    this.index = EntityIndex.of(world.module.entities);
+  }
   // With whom the company last spoke at each place (recall), when the company's story is to hand.
   // Kept from one world to the next while the ways it read and the names it asked are as they were, and the company
   // stands where it stood, knowing the same ways out and walks about the town and having been where it had been (see
@@ -46,7 +51,7 @@ export class TownPlan {
     // A building of a room or two is better shown as where it stands in the town (the guest-hall and its door out
     // had been a plan of two cells).
     for (const enclosure of within) {
-      const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
+      const plan = new TownPlan(entities, world);
       // Only the ways with an end in the town or the building: a drawn country has thousands.
       plan.links = this.linked(world, enclosure.id);
       const drawn = plan.draw(enclosure, here, known, { visited });
@@ -69,7 +74,7 @@ export class TownPlan {
     const within = Spatial.ancestry(entities, here).slice(1)
       .filter(e => ['level', 'site', 'building', 'settlement'].includes(e.space?.kind ?? ''));
     for (const enclosure of within) {
-      const plan = new TownPlan(entities, [], EntityIndex.of(world.module.entities));
+      const plan = new TownPlan(entities, world);
       plan.links = this.linked(world, enclosure.id);
       const drawn = plan.draw(enclosure, here, known, { visited, under: true });
       if (drawn.cells.filter(c => !c.door).length > 1) { return { plan: { ...drawn, kind: 'under' } }; }
@@ -106,7 +111,7 @@ export class TownPlan {
       }
     }
     const lanes = this.lanes(cells, within);
-    this.settle(cells, lanes);
+    this.settle(cells, lanes, this.laid(within.id, kids, under));
     return { name: within.name, kind: within.space!.kind as Plan['kind'], cells, lanes };
   }
   // A building's door is the room of it a place outside leads into, the first the company knows.
@@ -120,9 +125,9 @@ export class TownPlan {
   }
   private cell(id: string, name: string, e: Entity | undefined, o: Partial<Cell>): Cell {
     // A room of a building that says nothing of its shelter is indoors.
-    const grid = e?.space?.grid, shelter = e?.space?.shelter
+    const shelter = e?.space?.shelter
       ?? (e && Spatial.ancestry(this.entities, e.id).slice(1).some(a => a.space?.kind === 'building') ? 'indoors' : '');
-    return { id, name, x: grid?.[0] ?? NaN, y: grid?.[1] ?? NaN, indoors: shelter === 'indoors',
+    return { id, name, x: NaN, y: NaN, indoors: shelter === 'indoors',
       here: false, been: false, ...o };
   }
   // The ways with an end in an enclosure, in the world's order: found among the places it holds, not by walking up from
@@ -153,34 +158,34 @@ export class TownPlan {
       ?? cells.find(c => c.building && this.inside(id, this.stands.get(c)!))
       ?? (this.inside(id, within.id) ? undefined : cells.find(c => c.id === id));
   }
-  // Every cell to a cell of its own: where its grid sets it if that is free, else the nearest free cell to that; one
-  // with no grid beside the first placed cell it has a way to; else on the row below all the rest.
-  private settle(cells: Cell[], lanes: Plan['lanes']) {
+  // Where the plan of the whole enclosure sets each of its rooms, and each building as one, known yet or not.
+  private laid(within: string, kids: Entity[], under: boolean) {
+    const { module } = this.world, index = EntityIndex.of(module.entities);
+    return PlanPlaces.of(module, `town ${within} ${under}`, () => new Map(kids.flatMap(k =>
+      [...k.space!.kind === 'building' ? index.held(k.id) : [k.id]].map(id => [id, k.id] as const))));
+  }
+  // Every cell to a place of its own: where the plan sets it, or, for a door out and anywhere made since the world
+  // began, the nearest free one beside the first placed cell it has a way to; else on the row below all the rest.
+  private settle(cells: Cell[], lanes: Plan['lanes'], laid: ReadonlyMap<string, readonly [number, number]>) {
     const taken = new Set<string>(), placed = new Set<Cell>();
-    for (const c of cells.filter(c => !isNaN(c.x)).sort((a, b) => Number(b.here) - Number(a.here))) {
-      if (!taken.has(`${c.x},${c.y}`)) { this.put(c, [c.x, c.y], taken, placed); }
+    for (const c of cells) {
+      const at = c.door ? undefined : laid.get(this.stands.get(c) ?? c.id);
+      if (at) { this.put(c, at, taken, placed); }
     }
+    const sum = [...placed].reduce((n, c) => [n[0] + c.x, n[1] + c.y] as const, [0, 0] as readonly [number, number]);
+    const [x, y] = [sum[0] / placed.size, sum[1] / placed.size];
     for (let left = cells.filter(c => !placed.has(c)), pass = 0; left.length && pass < 3; pass++) {
       for (const c of left) {
-        const by = !isNaN(c.x) ? c : lanes.flatMap(l => l.from === c.id ? [l.to] : l.to === c.id ? [l.from] : [])
+        const by = lanes.flatMap(l => l.from === c.id ? [l.to] : l.to === c.id ? [l.from] : [])
           .map(id => cells.find(o => o.id === id && placed.has(o))).find(Boolean);
-        if (by) { this.put(c, this.free(taken, by.x, by.y), taken, placed); }
+        if (by) { this.put(c, PlanLayout.beside([by.x, by.y], taken, [by.x - x || 0.01, by.y - y]), taken, placed); }
       }
       left = cells.filter(c => !placed.has(c));
     }
     const bottom = Math.max(0, ...[...placed].map(c => c.y)) + 1;
     cells.filter(c => !placed.has(c)).forEach((c, i) => this.put(c, [i, bottom], taken, placed));
   }
-  private put(c: Cell, [x, y]: [number, number], taken: Set<string>, placed: Set<Cell>) {
+  private put(c: Cell, [x, y]: readonly [number, number], taken: Set<string>, placed: Set<Cell>) {
     c.x = x; c.y = y; taken.add(`${x},${y}`); placed.add(c);
-  }
-  private free(taken: Set<string>, x: number, y: number): [number, number] {
-    for (let r = 1; r < 8; r++) {
-      const ring: [number, number][] = [[x + r, y], [x, y + r], [x - r, y], [x, y - r], [x + r, y + r],
-        [x - r, y + r], [x + r, y - r], [x - r, y - r]];
-      const open = ring.find(([a, b]) => !taken.has(`${a},${b}`));
-      if (open) { return open; }
-    }
-    return [x, y + 8];
   }
 }

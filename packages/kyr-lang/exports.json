@@ -1,5 +1,5 @@
 {
- "version": "0.13.3",
+ "version": "0.13.4",
  "world": {
   "ActFinds": "class { static bound, static found, static of, static said, static unclear, static written }",
   "Arithmetic": "interface { kind, left, op, right }",
@@ -199,7 +199,7 @@
   "ParseStorage": "interface { copies?, edition?, get, root?, set }",
   "ParsedUnit": "type Brand<ParsedFields, 'parsed'>",
   "Parts": "interface { fields, id, name, sources }",
-  "PassageSpec": "interface { hidden?, id, into?, kind?, minutes?, name, needs?, oneWay, openings?, sides, ticks? }",
+  "PassageSpec": "interface { hidden?, id, into?, kind?, minutes?, name, needs?, oneWay, openings?, runs?, sides, ticks? }",
   "PeopleMade": "interface { name }",
   "PerkCondition": "interface { compare?, kind, n?, values }",
   "PerkDeclaration": "interface { each?, effects, glyph?, id, kind, line, name, offered?, says?, tier }",
@@ -346,7 +346,7 @@
  },
  "both": {
   "Entity": {
-   "is": "interface { alias?, creatureId?, effect?, exit?, id, law?, lines?, name, role?, roles?, space?, type }",
+   "is": "interface { alias?, creatureId?, effect?, exit?, id, law?, lines?, name, role?, roles?, runs?, space?, type }",
    "why": "a thing of the world by its id, type and name, and what an author declared of it (a place's kind and grid, a way, its words and roles)"
   },
   "Instance": {

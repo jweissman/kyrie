@@ -48,7 +48,7 @@ export class ModuleActions {
       RuleSays: PersonParser.RuleSays, Seen: M.Seen, Perceived: M.Perceived, TopicOnce: PersonParser.TopicPut,
       TopicTravelling: PersonParser.TopicOnce, RuleOnce: PersonParser.TopicOnce, PersonAgain: PersonParser.PersonAgain,
       Company: M.Company, ItemDecl: M.ItemDecl, PassageKind: M.ThingKind,
-      PassagePart_taking: M.Taking, PassagePart_opening: M.Opening,
+      PassagePart_taking: M.Taking, PassagePart_opening: M.Opening, WayRuns: M.Runs,
       PersonProfession: PersonParser.PersonProfession, Meanwhile: StatementParser.Meanwhile,
       PersonBackground: PersonParser.PersonBackground, OffersPart: M.OffersPart,
       SellsPart: M.SellsPart, BuysPart: M.BuysPart, Time_fixed: StatementParser.Time,

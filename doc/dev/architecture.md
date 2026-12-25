@@ -51,7 +51,7 @@ Four units, each importing only from those beneath it, with the clients over all
 | Unit | Rank | Directories (as `Layers.of` reads them) | May import |
 |---|---|---|---|
 | **lang** | 0 | `packages/kyr-lang/src` | ohm-js and Deem only, nothing of Kyrie |
-| **runtime** | 1 | `src/campaign`, `src/process`, `src/record`, `src/time`, `src/rules`, `src/blows`, `src/ports`, `src/kept`, `src/topology` (places and the ways between them, with no position), and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
+| **runtime** | 1 | `src/campaign`, `src/process`, `src/record`, `src/time`, `src/rules`, `src/blows`, `src/ports`, `src/kept`, `src/topology` (places, the ways between them and how deep they lie; and the plan worked out from those, for drawing alone: `PlanLayout`), and every file directly in `src/` (`battle.ts`, `creature-store.ts`, `costs.ts`…) | lang |
 | **player** | 2 | `src/session`, `src/presentation`, `src/ui`, `src/frame`, `src/narrative`, `src/creation` | lang, runtime |
 | **setting** | 3 | `src/world`, `src/canon`, `src/paintings`, `src/registry`, `data/` | lang, runtime (never the player) |
 | **client** | 4 | `src/cli`, `src/autoplay`, `src/handbook`, `src/composition`, `src/boot`, `src/Kyrie.ts`, `web/` | anything |

@@ -8,7 +8,7 @@ import type { ToldPart } from '../../../src/frame/scene-told';
 import { Words } from '../../../src/presentation/words';
 import { Toasts } from '../../../src/presentation/toasts';
 import { Scenery } from '../../../src/ui/scenery';
-import { Depth } from '../../../src/presentation/depth';
+import { Depth } from '../../../src/topology/depth';
 import { Guidance } from '../guidance';
 import { Shell } from '../shell';
 import { Grave } from '../../../src/presentation/grave';

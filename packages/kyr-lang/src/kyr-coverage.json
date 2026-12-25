@@ -170,15 +170,16 @@
     "effect": {"tier": "host-only", "by": ["src/campaign/items.ts", "src/presentation/choice-wording.ts"]},
     "alias": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
     "law": {"tier": "lowered", "by": ["packages/kyr-lang/src/way-laws.ts"], "note": "what a law says of the ways of its places, made each way's own once a module's files are joined, then dropped"},
+    "runs": {"tier": "host-only", "by": ["src/topology/plan-places.ts", "src/topology/hex-bounds.ts"]},
     "role": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]},
     "roles": {"tier": "reference", "by": ["packages/kyr-lang/src/observation-text.ts"]}
   },
   "PlaceDefinition": {
     "kind": {"tier": "host-only", "by": ["src/campaign/environment.ts", "src/world/compose/geography.ts"]},
     "parent": {"tier": "reference", "by": ["packages/kyr-lang/src/computed-relations.ts"]},
-    "grid": {"tier": "host-only", "by": ["src/world/authored-land.ts", "src/presentation/chart-model.ts"]},
+    "grid": {"tier": "tooling", "by": ["packages/kyr-lang/src/module-writer.ts"], "note": "read by nothing: a plan is worked out from the ways (PlanLayout; OR-9202)"},
     "shelter": {"tier": "host-only", "by": ["src/campaign/module-drafts.ts", "src/presentation/quarters.ts"]},
-    "depth": {"tier": "host-only", "by": ["src/presentation/depth.ts", "src/presentation/passages.ts"]}
+    "depth": {"tier": "host-only", "by": ["src/topology/depth.ts", "src/presentation/passages.ts"]}
   },
   "ExitDefinition": {
     "passage": {"tier": "host-only", "by": ["src/ui/choice-grouping.ts", "src/presentation/player-view.ts"]},

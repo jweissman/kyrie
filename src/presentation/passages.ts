@@ -4,7 +4,7 @@ import type { SpatialScene } from './player-view';
 import type { Act, ExitRow, Passage, PlaceRef, Transition } from './screen-types';
 import { Ways } from '../process';
 import { ModuleCanon } from '../campaign/module-canon';
-import { Depth } from './depth';
+import { Depth } from '../topology/depth';
 import { HexBoundary } from '../hex-boundary';
 import { HexBounds } from '../topology/hex-bounds';
 

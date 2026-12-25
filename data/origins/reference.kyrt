@@ -93,8 +93,8 @@
 --- bounds_side
   Place {b}_half "{half}" is room within {t}_bounds at {hx}, {hy} outdoors.
   Place {b} "the {side} bounds of {town}" is room within {t}_bounds at {ex}, {ey} outdoors.
-  Passage {b}_out "the walk {side}" is path between {from} and {b}_half taking 10 hours.
-  Passage {b}_on "the walk {side}" is path between {b}_half and {b} taking 10 hours.
+  Passage {b}_out "the walk {side}" is path between {from} and {b}_half taking 10 hours running {side}.
+  Passage {b}_on "the walk {side}" is path between {b}_half and {b} taking 10 hours running {side}.
   Initially Assert edgeward({b}_out, {b}). Initially Assert edgeward({b}_on, {b}).
   Milestone {b}_walked "walked out to the {side} bounds" worth 20 when been(party, {b}).
   Observe {b}_half_scene at {b}_half as fixture when true "Dry, and nobody else sleeping here.".

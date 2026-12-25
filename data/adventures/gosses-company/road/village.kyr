@@ -16,7 +16,7 @@ Module wending "Wending Cross" {
   Passage sheaf_door "the Wheatsheaf's door" is door between sheaf_taproom and cross_green.
   Passage chapel_door "the chapel door" is doorway between chapel_room and cross_green.
   Passage shop_door "Cobbet's door" is door between cobbet_room and cross_green.
-  Passage west_lane "the west lane" is road between cross_green and road_out taking 1 hour.
+  Passage west_lane "the west lane" is road between cross_green and road_out running west taking 1 hour.
   Observe green_day at cross_green when not dark() "A triangle of rough grass where the west road crosses a brook by a stone bridge, with a pump, a horse-trough, a chapel with a squat bell-cote, the Wheatsheaf, and Cobbet's shop, which sells everything badly.".
   Observe green_night at cross_green when dark() "The green at Wending Cross in the dark: the brook loud under the bridge, a light in the Wheatsheaf, a dog barking somewhere and then thinking better of it.".
   Observe sheaf_scene at sheaf_taproom when true "A low taproom with a sanded floor, a settle by the fire and a sheaf of last year's wheat nailed up over the door for luck.".

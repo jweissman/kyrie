@@ -19,7 +19,7 @@ Module corrow "Let One Remember" {
   Place socket_north "the north shore of the Socket" is room within socket_country at 2, 0.
   Passage furrow_road "the furrow road" is track between furrow_end and askew_gate taking 40 minutes.
   Passage drove_to_hesk "the drove road past Hesk Dene" is track between askew_gate and hesk_yard taking 90 minutes.
-  Passage hesk_to_furrow "the furrow north of Hesk Dene" is track between hesk_yard and furrow taking 30 minutes.
+  Passage hesk_to_furrow "the furrow north of Hesk Dene" is track between hesk_yard and furrow running north taking 30 minutes.
   Passage toppled_way "the line of the Drag" is path between hesk_yard and toppled taking 30 minutes.
   Passage furrow_to_town "the end of the furrow" is track between furrow and tail taking 30 minutes.
   Passage tail_way "the tail" is path between tail and horn_foot.
@@ -28,7 +28,7 @@ Module corrow "Let One Remember" {
   Passage cook_door "the cookhouse door" is door between wagons and cook_room.
   Passage watch_door "the Horn Watch door" is door between hoist_feet and watch_hut.
   Passage pavilion_flap "the pavilion flap" is doorway between wagons and pavilion.
-  Passage socket_track "the track north to the Socket" is track between horn_foot and socket_south taking 1 hour.
+  Passage socket_track "the track north to the Socket" is track between horn_foot and socket_south running north taking 1 hour.
   Passage station_path "the shore path" is path between socket_south and survey_station taking 20 minutes.
   Passage shelf_path "the granite shelf" is path between socket_south and socket_shelf taking 20 minutes.
   Passage north_path "the north shore" is path between socket_shelf and socket_north taking 40 minutes.

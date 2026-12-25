@@ -1,4 +1,5 @@
 import { type Entity, EntityIndex, type Module, Spatial } from 'kyr-lang';
+import { HexBoundary } from '../hex-boundary';
 
 interface Way { passage: string; from: string; to: string }
 
@@ -11,11 +12,8 @@ interface Way { passage: string; from: string; to: string }
 // what has come to pass in the world.
 export class Depth {
   private static readonly down = new Set(['way_stair', 'way_steps', 'way_ladder', 'way_shaft']);
-  // Reckoned once for a module's places: the ways between them do not change from one command to the next. Kept by the
-  // module's own entities, not the company's names for them (ObservationText.presented, made again whenever it learns
-  // a name), which differ only in their names: reckoned again in the crypt for every act it learned anything (OR-91).
-  private static readonly cache = new WeakMap<readonly Entity[], { storeys?: Map<string, number>;
-    numbers?: Map<string, number> }>();
+  // Whether a way of a kind goes from one storey to another.
+  static stair(kind: string): boolean { return this.down.has(`way_${kind}`); }
   private constructor(private readonly entities: Map<string, Entity>, private readonly module: Module) {}
   // How deep, as every client says it: in levels, by their number (the owner, 29 November: "4 levels down", where
   // "4 storeys down" had been read as a building's: "down 4 what, stories?").
@@ -59,10 +57,11 @@ export class Depth {
     kept.numbers = numbers;
     return numbers;
   }
+  // Reckoned once for a module's places: the ways between them do not change from one command to the next. Kept with
+  // the module, not by the company's names for its places (ObservationText.presented, made again whenever it learns a
+  // name), which differ only in their names: reckoned again in the crypt for every act it learned anything (OR-91).
   private static kept(module: Module): { storeys?: Map<string, number>; numbers?: Map<string, number> } {
-    const kept = this.cache.get(module.entities) ?? {};
-    this.cache.set(module.entities, kept);
-    return kept;
+    return HexBoundary.kept(module, 'depths', () => ({}));
   }
   static of(entities: Map<string, Entity>, module: Module, id: string): number | undefined {
     if (entities.get(id)?.space?.shelter !== 'underground') { return undefined; }

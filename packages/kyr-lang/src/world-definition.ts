@@ -58,6 +58,9 @@ export interface ExitDefinition {
 export interface Entity {
   creatureId?: string; id: string; type: string; name: string; space?: PlaceDefinition; exit?: ExitDefinition;
   effect?: string;
+  // Which side a passage's second place lies on from its first (north, north-east), where the way itself says one: how
+  // a plan is drawn, and nothing of play.
+  runs?: string;
   // What a law says of every way of the places under it, in a Passage's own words (OR-10605): lowered into those ways
   // once a module's files are joined (WayLaws), and gone from then on. falls: one way down, but while `unless` holds.
   law?: { falls?: { unless?: Predicate }; needs?: string[]; openings?: { when: Predicate; shut?: string }[];

@@ -128,6 +128,8 @@ export class ModuleGrammar {
     return { openings: [{ when: ModuleGrammar.ast(predicate) as Predicate,
       ...shut.children.length ? { shut: ModuleGrammar.ast(shut.children[0]!) as string } : {} }] };
   }
+  // "running north": which side its second place lies on from its first.
+  static Runs(_running: Node, side: Node) { return { runs: side.sourceString }; }
   static Hidden(_hidden: Node, _until: Node, fact: Node) { return { hidden: fact.sourceString }; }
   // "needing rope or climbing": any one of them will do; "… going to whelm" or "… from whelm", that way only.
   static Needs(_needing: Node, kind: Node, _ors: Node, more: Node, end: Node) {
@@ -354,9 +356,9 @@ export class ModuleGrammar {
     return { field: 'verb', value: { name: name.sourceString, parameters: ModuleGrammar.list(parameters),
      phrase: ModuleGrammar.ast(phrase), lowering: ModuleGrammar.ast(change) } };
   }
-  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, passage: Node, binding: Node, law: Node,
-    _dot: Node): Field {
-    return InformationParser.entity(id, type, passage, { binding, law });
+  static Entity(_entity: Node, id: Node, _colon: Node, type: Node, passage: Node, binding: Node, runs: Node,
+    law: Node, _dot: Node): Field {
+    return InformationParser.entity(id, type, passage, { binding, runs, law });
   }
   static Action(_action: Node, id: Node, parameters: Node, name: Node, once: Node, place: Node, along: Node,
     price: Node, _open: Node, parts: Node, _close: Node): Field {

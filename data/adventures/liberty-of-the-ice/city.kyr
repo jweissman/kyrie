@@ -154,5 +154,5 @@ Module pellam "The Liberty of the Ice" {
   Passage reach_ice "the grey ice of the Reach" is path between reach_head and black_reach taking 10 minutes.
   Passage hulk_walk "the ice out to the hulk" is path between black_reach and patience_deck taking 5 minutes.
   Passage hulk_hatch "the Patience's hatch" is ladder between patience_deck and patience_hold.
-  Passage sledge_way "the sledge marks south" is path between black_reach and sledge_road taking 30 minutes.
+  Passage sledge_way "the sledge marks south" is path between black_reach and sledge_road running south taking 30 minutes.
 }

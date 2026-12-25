@@ -8,7 +8,7 @@ import { ChoiceRow } from '../../../web/reader/stage/choice-row';
 import { Notices } from '../../../web/reader/notices';
 import { SecondLook } from '../../../web/reader/stage/second-look';
 import { RowDepth } from '../../../src/frame/row-depth';
-import { Depth } from '../../../src/presentation/depth';
+import { Depth } from '../../../src/topology/depth';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Interface › The Spectrum's lessons on the painted

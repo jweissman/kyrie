@@ -1970,7 +1970,7 @@ calling: a commoner who has learned brawn is no warrior, and `capable(party, bra
 A place under the ground can say how many storeys down it is, after `underground`: the page's head says it there
 ("Two storeys down"), so that a company far into an undertown knows how far it has come. Where it is not said, it is
 reckoned: from the open air, or from a place whose depth is said, one more for each `stair`, `steps`, `ladder` or
-`shaft` taken and for each level of a site below the one before (`src/ui/depth.ts`; `test/depth.test.ts`). Say it
+`shaft` taken and for each level of a site below the one before (`src/topology/depth.ts`; `test/depth.test.ts`). Say it
 where a crawl or a culvert goes down, which the reckoning cannot know.
 
 ```text

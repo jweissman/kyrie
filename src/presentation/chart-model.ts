@@ -1,5 +1,6 @@
 import { PresentationResources } from '../ports/presentation-resources';
 import { Spatial, EntityIndex, WorldMemo, ObservationText, type Entity, type LandChart, type World } from 'kyr-lang';
+import { HexBoundary } from '../hex-boundary';
 import { WaysInto } from './ways-into';
 import { ActionTime } from '../time';
 import { Ways, type WayInfo } from '../process';
@@ -7,6 +8,7 @@ import { KnownCountry } from './known-country';
 import { LandModel, type Surveys, type Walked } from './land-model';
 import type { Chart, RegionChart } from './screen-types';
 import { ChartHere, type Standing } from './chart-here';
+import { RoomsPlan } from './rooms-plan';
 import { PresenterNode } from './presenter-graph';
 
 type WaysAt = { actor: string; dark?: boolean };
@@ -25,8 +27,8 @@ export class ChartModel {
   area(id: string): Entity | undefined {
     return Spatial.ancestry(this.entities, id).find(e => ChartModel.areaKinds.includes(e.space!.kind));
   }
-  // What the local chart draws: the level of a site the company is on (each level has its own grid), else its area.
-  private floor(id: string): Entity | undefined {
+  // What the local chart draws: the level of a site the company is on (each with a plan of its own), else its area.
+  floor(id: string): Entity | undefined {
     const line = Spatial.ancestry(this.entities, id), area = this.area(id);
     const level = line.find(e => e.space!.kind === 'level');
     return level && (!area || line.indexOf(level) < line.indexOf(area)) ? level : area;
@@ -268,74 +270,16 @@ export class ChartModel {
   // The plan of the rooms about where the company stands, and the ways out of it (see plan).
   private rooms(visited: Set<string>, stands: Standing): { chart?: Chart } {
     if (!this.connected()) { return {}; }
-    const ways = this.ways(visited, false, { home: stands.across, dark: stands.dark }), home = stands.home;
-    const known = new Set([...visited, ...ways.map(w => w.to), ...ways.map(w => w.from)]);
-    // Below ground in no level of a site (a cellar, a crypt under a town), the plan is of what is below: the ways up
-    // are ways out of it (the owner's checklist, interior orientation and a route to safety).
-    const below = stands.below;
-    const local = [...known].map(id => this.entities.get(id)!)
-      .filter(e => e?.space?.grid && this.floor(e.id)?.id === home?.id && (!below || this.under(e.id)));
-    const places: Chart['places'] = local.map(e => ({ id: e.id, name: e.name, x: e.space!.grid![0], y: e.space!.grid![1],
-      visited: visited.has(e.id), here: false, area: this.entities.get(e.space!.parent ?? '')?.name ?? '' }));
-    const edges: Chart['edges'] = [], seen = new Set<string>();
-    for (const w of ways) {
-      const key = [w.passage, ...[w.from, w.to].sort()].join('|');
-      const a = places.find(p => p.id === w.from), b = places.find(p => p.id === w.to);
-      if (seen.has(key) || (!a && !b)) { continue; }
-      seen.add(key);
-      if (a && b) { edges.push(this.edge(w, visited)); continue; }
-      const inside = (a ?? b)!, outside = a ? w.to : w.from, there = this.floor(outside);
-      const id = `beyond:${outside}`;
-      if (!places.some(p => p.id === id)) {
-        const up = below && !this.under(outside), [dx, dy] = up ? [0, -1] : this.direction(home, there);
-        let step = 1;
-        while (places.some(p => p.x === inside.x + dx * step && p.y === inside.y + dy * step)) { step++; }
-        // A way out to a settlement is named for it; one out into open country or into a site, for the place it
-        // reaches (the crypt, the bailey), since a site has more than one door.
-        const open = !there || ['wilderness', 'region', 'site', 'level'].includes(there.space?.kind ?? '');
-        const name = (open || up ? this.entities.get(outside)?.name : there.name) ?? outside;
-        const rise = up ? 'up' as const : this.rise(home, there);
-        places.push({ id, name, x: inside.x + dx * step,
-          y: inside.y + dy * step, visited: false, here: false, area: '', external: true, ...rise ? { rise } : {} });
-      }
-      edges.push({ ...this.edge(w, visited), from: inside.id, to: id });
-    }
-    const level = home?.space?.kind === 'level' ? { level: home.name, levels: this.levels(home, visited) } : {};
-    return places.length ? { chart: { places, edges, ...level } } : {};
+    return new RoomsPlan(this.world, this.entities, this)
+      .drawn(this.ways(visited, false, { home: stands.across, dark: stands.dark }), visited, stands);
   }
   private under(id: string): boolean { return this.entities.get(id)?.space?.shelter === 'underground'; }
-  // A site's levels, top to bottom, as the company knows them: each it has stood on.
-  private levels(home: Entity, visited: Set<string>): NonNullable<Chart['levels']> {
-    const on = new Set([...visited].map(id => this.floor(id)?.id));
-    return this.stack(home).filter(l => on.has(l.id) || l.id === home.id)
-      .map(l => ({ name: l.name, here: l.id === home.id }));
-  }
-  private stack(level: Entity): Entity[] {
-    return [...this.entities.values()].filter(e => e.space?.kind === 'level' && e.space.parent === level.space?.parent);
-  }
-  // Whether a way out of one level of a site goes up or down: to a level above it in the site, or below.
-  private rise(home: Entity | undefined, there: Entity | undefined): 'up' | 'down' | undefined {
-    if (home?.space?.kind !== 'level' || there?.space?.kind !== 'level' || there.space.parent !== home.space.parent) {
-      return undefined;
-    }
-    const stack = this.stack(home);
-    return stack.indexOf(there) > stack.indexOf(home) ? 'down' : 'up';
-  }
-  private edge(w: WayInfo, visited: Set<string>) {
-    return { id: w.passage, name: w.name, from: w.from, to: w.to, status: w.status, oneWay: w.oneWay,
-      explored: visited.has(w.from) && visited.has(w.to) };
-  }
-  private direction(from?: Entity, to?: Entity): [number, number] {
-    const a = from?.space?.grid ?? [0, 0], b = to?.space?.grid ?? [a[0] + 1, a[1]];
-    const dx = Math.sign(b[0] - a[0]), dy = Math.sign(b[1] - a[1]);
-    return dx || dy ? [dx, dy] : [1, 0];
-  }
   // Records the area containing a place on the region chart; returns the area's id when it can be drawn.
   private mark(areas: Map<string, RegionChart['areas'][number]>, id: string, visited: Set<string>) {
     const a = this.regionalArea(id);
-    if (!a?.space?.grid) { return undefined; }
-    const row = areas.get(a.id) ?? { id: a.id, name: a.name, kind: a.space.kind, x: a.space.grid[0],
-      y: a.space.grid[1], visited: false, here: false, ...this.form(a.id, 'landform') };
+    if (!a) { return undefined; }
+    const row = areas.get(a.id) ?? { id: a.id, name: a.name, kind: a.space!.kind, x: 0, y: 0, visited: false,
+      here: false, ...this.form(a.id, 'landform') };
     row.visited ||= visited.has(id);
     areas.set(a.id, row);
     this.within.set(id, a.id);
@@ -350,7 +294,7 @@ export class ChartModel {
   // The region a place lies in (or the plane, for a place in one with no region): one region is drawn at a time.
   // The country a place lies in, for its map: the outermost region over it (a province's places, an adventure's
   // valley installed within a country, are drawn on that country's land: Mission 18's Gate B).
-  private regionOf(id: string | undefined): string | undefined {
+  regionOf(id: string | undefined): string | undefined {
     if (!id) { return undefined; }
     const line = Spatial.ancestry(this.entities, id);
     return (line.findLast(e => e.space!.kind === 'region') ?? line.find(e => e.space!.kind === 'plane'))?.id;
@@ -390,7 +334,10 @@ export class ChartModel {
     const areas = new Map<string, RegionChart['areas'][number]>(), edges = new Map<string, RegionChart['edges'][number]>();
     const home = stands.region;
     const chart = home ? PresentationResources.readings().chart(this.world.module, home) : undefined;
-    const land = chart ? new LandModel(chart, this.entities, this.joined()) : undefined;
+    // A country with no land of its own (the space between two worlds) is not charted. A world that says no country has
+    // no map either, but which areas there are and the ways between them are known of it all the same.
+    if (home && !chart) { return {}; }
+    const land = chart && new LandModel(chart, this.entities, this.joined());
     for (const v of [...visited].filter(v => this.regionOf(v) === home)) { this.mark(areas, v, visited); }
     // What the company has been told of (a site named to it, leadsTo) is on its map too, before it has been there.
     const told = this.leads().filter(p => this.regionOf(p) === home), routes = this.routes();
@@ -410,11 +357,11 @@ export class ChartModel {
           ...land?.course(w.from, w.to, w.passage), ...w.reason ? { reason: w.reason } : {} });
       }
     }
-    // Each area where it stands on the land, where the land is drawn (an authored region's grid is not its land's); one
-    // with no cell of its own, where what it lies in stands: a province's towns at its way in (Cobble Ring and Lowmere
-    // had been drawn by their own grid, in the far corner of the country: the navigation review).
+    // Each area where it stands on the land; one with no cell of its own, where what it lies in stands: a province's
+    // towns at its way in (Cobble Ring and Lowmere had been drawn in the far corner of the country: the navigation
+    // review).
     for (const a of areas.values()) {
-      const cell = chart?.places[a.id] ?? land?.cell(a.id);
+      const cell = chart && (land?.cell(a.id) ?? this.held(a.id, chart));
       if (chart && cell !== undefined) { a.x = cell % chart.width; a.y = Math.floor(cell / chart.width); }
     }
     const terrain = home ? this.form(home, 'terrain').form : undefined;
@@ -422,6 +369,14 @@ export class ChartModel {
       within: Object.fromEntries(this.within), ...terrain ? { terrain } : {},
       ...land ? { land: this.glossed(land.land({ visited, told, sighted: this.sighted(), routes,
         surveys: this.surveys(), walked: this.walked(visited) }, drawn, [...areas.values()])) } : {} } } : {};
+  }
+  // Where an area the land sets nowhere stands: at its door, or with the first place in it that the land does set (the
+  // edge of a province, at its way in), or half way along its road.
+  private held(area: string, chart: LandChart): number | undefined {
+    const { module } = this.world, rooms = [...EntityIndex.of(module.entities).held(area)];
+    const road = rooms.map(r => chart.roads[r]).find(r => r?.length);
+    return HexBoundary.cell(module, area) ?? rooms.map(r => chart.places[r]).find(c => c !== undefined)
+      ?? road?.[Math.floor(road.length / 2)];
   }
   // The ways the map draws, of those the company knows (see ways): each it has stood at either end of, and each whose
   // course it was told or knows as from a map (see routes). The country's roads, which a journey may follow, are not

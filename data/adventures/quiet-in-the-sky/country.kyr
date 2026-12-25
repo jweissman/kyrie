@@ -71,9 +71,9 @@ Module larum "The Quiet in the Sky" {
   Place field_north "the northern Field" is room within field at 2, 0 outdoors.
   Passage down_from_gate "the track down from the Coming-in" is track between snow_gate and field_south taking 30 minutes.
   Passage lathe_way "the way to the Lathe" is path between lathe_ford and the_clear taking 20 minutes.
-  Passage clear_north "the long slope north" is path between the_clear and field_north taking 40 minutes.
-  Passage east_way "the battle-line east" is path between the_clear and east_slope taking 30 minutes.
-  Passage west_way "the battle-line west" is path between lathe_ford and west_slope taking 30 minutes.
+  Passage clear_north "the long slope north" is path between the_clear and field_north running north taking 40 minutes.
+  Passage east_way "the battle-line east" is path between the_clear and east_slope running east taking 30 minutes.
+  Passage west_way "the battle-line west" is path between lathe_ford and west_slope running west taking 30 minutes.
 
   // ── Ysgard: Halt ──────────────────────────────────────────────────────────────────────────────────────────────────
   Place oven_b "the Oven" is building within halt.
@@ -83,13 +83,13 @@ Module larum "The Quiet in the Sky" {
   Place banner_lanes "the banner lanes" is room within halt at 2, 1 outdoors.
   Place oven "the Oven" is room within oven_b at 0, 1.
   Place truce "the Truce" is room within truce_b at 1, 2.
-  Passage south_lane "the lane in from the south" is path between field_south and halt_cross taking 30 minutes.
+  Passage south_lane "the lane in from the south" is path between field_south and halt_cross running north taking 30 minutes.
   Passage ford_lane "the lane down to the Lathe" is path between halt_cross and lathe_ford taking 20 minutes.
   Passage ring_lane "the way to the ring" is path between halt_cross and the_ring taking 2 minutes.
   Passage banner_way "the banner lanes" is path between halt_cross and banner_lanes taking 3 minutes.
   Passage oven_mouth "the Oven's mouth" is doorway between halt_cross and oven.
   Passage truce_hatch "the Truce's hatch" is crawl between halt_cross and truce.
-  Passage halt_east "the road east out of Halt" is path between banner_lanes and east_slope taking 40 minutes.
+  Passage halt_east "the road east out of Halt" is path between banner_lanes and east_slope running east taking 40 minutes.
 
   // ── Ysgard: the halls ─────────────────────────────────────────────────────────────────────────────────────────────
   Place morrowhall_b "Morrowhall" is building within morrow_height.

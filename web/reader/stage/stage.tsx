@@ -15,7 +15,7 @@ import { BookStage } from './book-stage';
 import { HeroPage } from '../hero-page';
 import { Held } from './held';
 import { PrologueStage } from './prologue-stage';
-import { Depth } from '../../../src/presentation/depth';
+import { Depth } from '../../../src/topology/depth';
 import { Glyphs } from '../creation/glyphs';
 
 export type Mode = 'prologue' | 'explore' | 'talk' | 'combat' | 'book' | 'fallen';

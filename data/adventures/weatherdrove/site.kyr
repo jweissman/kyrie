@@ -30,7 +30,7 @@ Module weatherdrove "The Weather Drove" {
   Passage gallery_arch "the gallery arch" is doorway between hall and gallery.
   Passage flats_road "the road down to the pans" is road between cistern and pan_house taking 30 minutes.
   Passage heap_yard "the pan-house yard" is path between pan_house and heaps taking 5 minutes.
-  Passage ridge_path "the path up the east ridge" is path between heaps and east_ridge taking 20 minutes.
+  Passage ridge_path "the path up the east ridge" is path between heaps and east_ridge running east taking 20 minutes.
   Observe gun_line at gun_ground as sign when true "A chalked line runs from the muzzle over the wall and up the slope. At the far end, on the ridge, forty panes of glass take the light." teaches gun_line.
   Observe terrace_shale at terrace as sign when true "Shale. The drove-mistress at Wickering is a Shale." teaches thea_was_shale.
   Observe terrace_smoke at terrace as sign when state(fires, blazing) "To the south-east, along the flats, a yellow thread of smoke goes straight up from the east ridge, and then leans away from the glasshouse." teaches smoke_known.

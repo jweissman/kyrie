@@ -34,6 +34,8 @@ export interface PassageSpec {
   // Needed only going one way: into the place `to`, or out of the place `id` (Anchor's from).
   into?: { needs: string[]; to?: string; kind?: string; id?: string };
   kind?: string; ticks?: number; minutes?: number;
+  // Which side its second place lies on from its first, where the way itself says one (Entity.runs).
+  runs?: string;
   // Crossed only while this holds, and how the way looks while it does not.
   openings?: { when: Predicate; shut?: string }[];
 }
@@ -83,9 +85,14 @@ export class WorldConstructs {
   }
   static readonly quick: Record<string, number> = { door: 1, doorway: 1, arch: 1, gate: 1, stair: 2, steps: 2,
     ladder: 2 };
+  // The sides a way may run to.
+  private static readonly compass = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
   static passage(module: Module, p: PassageSpec) {
     if (p.sides[0] === p.sides[1]) { throw new Error(`Passage ${p.id} must join two different places`); }
-    module.entities.push({ id: p.id, type: 'passage', name: p.name });
+    if (p.runs && !this.compass.includes(p.runs)) {
+      throw new Error(`Passage ${p.id} runs ${p.runs}: say which side (${this.compass.join(', ')})`);
+    }
+    module.entities.push({ id: p.id, type: 'passage', name: p.name, ...p.runs ? { runs: p.runs } : {} });
     this.assert(module, 'connects', p.id, p.sides[0], p.sides[1]);
     if (!p.oneWay) { this.assert(module, 'connects', p.id, p.sides[1], p.sides[0]); }
     if (p.hidden) { this.assert(module, 'revealedBy', p.id, p.hidden); }

@@ -116,7 +116,7 @@ export class ModuleWriter {
       return `  Hazard ${entity.id} ${JSON.stringify(entity.name)} means ${JSON.stringify(entity.effect)}.`;
     }
     const name = entity.lines ? this.passage(entity.lines) : JSON.stringify(entity.name);
-    return `  Entity ${entity.id}: ${entity.type} ${name}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}${this.law(entity.law)}.`;
+    return `  Entity ${entity.id}: ${entity.type} ${name}${entity.creatureId ? ` bound to ${entity.creatureId}` : ''}${entity.runs ? ` running ${entity.runs}` : ''}${this.law(entity.law)}.`;
   }
   // What a law says of the ways of its places, as it is written (LawPart).
   private static law(law: Module['entities'][number]['law']): string {

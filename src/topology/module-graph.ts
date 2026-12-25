@@ -1,4 +1,4 @@
-import type { Module } from 'kyr-lang';
+import { EntityIndex, type Module } from 'kyr-lang';
 import type { GraphPlace, GraphWay, PlaceGraph } from './place-graph';
 
 // The places of a module and the ways between them, read from what its source declares (the facts its Place and
@@ -10,7 +10,7 @@ export class ModuleGraph {
   static of(module: Module, entry: string): PlaceGraph {
     const gone = new Set(module.initial.flatMap(c => c.kind === 'assert' && c.call.name === 'connects'
       ? c.call.args.slice(1) : []));
-    const places: GraphPlace[] = module.entities.filter(e => e.space?.kind === 'room'
+    const places: GraphPlace[] = EntityIndex.of(module.entities).typed('place').filter(e => e.space?.kind === 'room'
       || e.space?.kind === 'wilderness' && gone.has(e.id)).map(e => ({ id: e.id, depth: e.space!.depth ?? 0 }));
     return { entry, places, ways: this.ways(module, new Set(places.map(p => p.id))) };
   }

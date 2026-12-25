@@ -29,7 +29,7 @@ Module stillhours "The Still Hours" {
   Passage hollow_lane "the lane down to the Hollow" is path between green and hollow_step taking 5 minutes.
   Passage bake_door "the bakehouse door" is door between fender_step and oven.
   Passage hollow_door "the Hollow's door" is doorway between hollow_step and stump.
-  Passage bare_path "the cleared Way going west" is path between notler_step and bare hidden until way_open taking 30 minutes.
-  Passage mere_road "the trampled Way going east" is road between hollow_step and shore hidden until way_open taking 3 hours.
+  Passage bare_path "the cleared Way going west" is path between notler_step and bare running west hidden until way_open taking 30 minutes.
+  Passage mere_road "the trampled Way going east" is road between hollow_step and shore running east hidden until way_open taking 3 hours.
   Discovery way_open "The Sellow has gone by. Its Way lies east and west of Haywad, trampled flat and a mile wide, and walkable.".
 }

@@ -120,7 +120,7 @@ Module wrayford "The Third Night" {
   Passage ferry_inn_door "the Ferry Inn's door" is door between overbridge_street and ferry_taproom.
   Passage tan_lane "Tanners' Lane" is path between overbridge_street and tanyards taking 5 minutes.
   Passage bear_lane "the bear-garden lane" is path between tanyards and bear_garden taking 5 minutes.
-  Passage south_way "the south road" is road between overbridge_street and south_road taking 30 minutes.
+  Passage south_way "the south road" is road between overbridge_street and south_road running south taking 30 minutes.
 
   // The pier face, from the bank under the first arch up to the gatehouse rail: a climb for a climber, or a rope's
   // work for anyone who can get one fixed. Boys have done it for a dare since the bridge was built.

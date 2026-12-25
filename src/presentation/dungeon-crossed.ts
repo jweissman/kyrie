@@ -1,6 +1,6 @@
 import { Delta, type Module, type WorldDelta } from 'kyr-lang';
 import type { CampaignEvent } from '../record';
-import { Depth } from './depth';
+import { Depth } from '../topology/depth';
 import type { Toast } from './toasts';
 
 // That the company has crossed into the dungeon proper, from one of its levels to another, or out of it, said where an

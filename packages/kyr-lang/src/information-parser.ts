@@ -24,13 +24,18 @@ export class InformationParser {
   static told(passage: Node) {
     return InformationParser.ast(passage) as ReturnType<typeof InformationParser.passage>;
   }
-  static entity(id: Node, type: Node, passage: Node, { binding, law }: { binding: Node; law: Node }): Field {
+  static entity(id: Node, type: Node, passage: Node, { binding, runs, law }: { binding: Node; runs: Node;
+    law: Node }): Field {
     const { text, lines } = InformationParser.told(passage);
     if (type.sourceString !== 'fact' && (lines || passage.children[2]!.children.length)) {
       throw new Error('Only a fact can carry a passage');
     }
+    if (runs.children.length && type.sourceString !== 'passage') {
+      throw new Error(`${id.sourceString} is a ${type.sourceString}: only a passage runs to a side`);
+    }
     return { field: 'entity', value: { id: id.sourceString, type: type.sourceString, name: text, ...lines ? { lines } : {},
       ...(binding.children.length ? { creatureId: InformationParser.ast(binding.children[0]!) } : {}),
+      ...(runs.children.length ? InformationParser.ast(runs.children[0]!) as object : {}),
       ...InformationParser.law(id.sourceString, type.sourceString, law) } };
   }
   // What a law says of the ways of its places (WayLaws), each opening one more thing they wait on, as a Passage's are.

@@ -60,7 +60,7 @@ Module sallowfield "Three Nights at Sallowfield" {
   Passage low_lane "the lower lane" is road between green and lower_farm taking 20 minutes.
   Passage marsh_path "the reed track" is path between lower_farm and reed_marsh taking 20 minutes needing wayfinding or woodcraft.
   Passage marsh_meadow "the marsh edge" is path between reed_marsh and ford_meadow taking 25 minutes.
-  Passage south_lane "the south road" is road between lower_farm and south_road taking 30 minutes.
+  Passage south_lane "the south road" is road between lower_farm and south_road running south taking 30 minutes.
   Passage parley_way "the road to the parley stone" is road between east_road and parley_stone taking 20 minutes.
   Passage lookout_east "the Scar path down to the east road" is path between lookout and parley_stone taking 40 minutes.
   Passage ford_race "the ford stones to the race" is path between ford_stones and race taking 10 minutes.

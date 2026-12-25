@@ -62,7 +62,7 @@ Module season "The Patient Star" {
   // Deep time, where there are no landmarks: without the Tally or a guide, years of wandering.
   Passage to_descent "inland, into deep time" is path between kept_fall and descent_k taking 30 hours needing tally_kind or wayfinding.
   Passage to_separation "inland, to the Separation" is path between descent_k and separation taking 2 hours.
-  Passage to_absence "across, far to the east" is path between descent_k and absence taking 2 days needing tally_kind or wayfinding.
+  Passage to_absence "across, far to the east" is path between descent_k and absence running east taking 2 days needing tally_kind or wayfinding.
   Passage to_wall "inland, before the beginning" is path between separation and outer_wall taking 4 hours.
   Initially Assert keepingWay(to_collar_years). Initially Assert keepingWay(to_year_zero). Initially Assert keepingWay(to_covering).
   Initially Assert keepingWay(to_murder). Initially Assert keepingWay(to_moons). Initially Assert keepingWay(walk_moons).

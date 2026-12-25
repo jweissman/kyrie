@@ -1,17 +1,19 @@
-import type { Call, Entity, LandChart, Module } from 'kyr-lang';
+import { EntityIndex, type Call, type Entity, type LandChart, type Module } from 'kyr-lang';
+import { PlanLayout } from '../topology/plan-layout';
+import { PlanPlaces } from '../topology/plan-places';
 import { Draw } from './land/draw';
 
 type Pt = [number, number];
-// Where the author's grid lies on the land: its first column and row, and the land's width and height in cells.
-interface Frame { x0: number; y0: number; width: number; height: number }
+// Where each of the author's areas lies on the land, by the block; and the land's width and height in cells.
+interface Frame { plan: ReadonlyMap<string, readonly [number, number]>; width: number; height: number }
 
 // The land of an authored region, for its map (Mission 18, the owner's review: an adventure's map was five icons
-// joined by dashed lines, with no river under a fair held on one). Its author set each of its stretches of country,
-// settlements and sites at a place on a grid, said of some what land they are (a river, a lake, a wood, a peak, a
-// pass) and of the region what country it is (frost, hills, marsh, forest, mountain); that is enough to draw it. Each
-// square of the author's grid is a block of the land; a river runs through the stretches that are river, from one
-// edge of the map to the other, two cells wide; a lake, a wood, a peak lies where it is said to; the rest is the
-// region's own country, higher toward its edges; and the ways between its places run over the land as roads.
+// joined by dashed lines, with no river under a fair held on one). Its author said which of its stretches of country,
+// settlements and sites the ways join, of some what land they are (a river, a lake, a wood, a peak, a pass) and of the
+// region what country it is (frost, hills, marsh, forest, mountain); that is enough to draw it. Each area is a block of
+// the land, beside those its ways go to (PlanPlaces); a river runs through the stretches that are river, from one edge
+// of the map to the other, two cells wide; a lake, a wood, a peak lies where its area does; the rest is the region's
+// own country, higher toward its edges; and the ways between its places run over the land as roads.
 export class AuthoredLand {
   static readonly block = 6;
   static readonly margin = 3;
@@ -20,8 +22,8 @@ export class AuthoredLand {
     marsh: [',', ',', '.', 'w'], forest: ['.', 'w', 'w', 'h'], mountain: ['.', 'h', 'f', 'p'], desert: ['.', 'h', 'h', 'f'],
     volcanic: ['.', 'h', 'f', 'p'], jungle: ['w', 'w', '.', 'h'], saltflat: ['.', '.', ',', 'h'], reef: ['.', ',', '.', 'h'],
     archipelago: ['~'] };
-  // A region's land: its own, where it was drawn with it (a generated country's), else drawn from where its author
-  // set its places, once for the world as assembled (a region holds the places other modules set in it too).
+  // A region's land: its own, where it was drawn with it (a generated country's), else drawn from the ways between its
+  // places, once for the world as assembled (a region holds the places other modules set in it too).
   private static readonly drawn = new WeakMap<Module, Map<string, LandChart | undefined>>();
   static of(module: Module, region: string): LandChart | undefined {
     if (module.charts?.[region]) { return module.charts[region]; }
@@ -30,13 +32,14 @@ export class AuthoredLand {
     return known.get(region);
   }
   static chart(module: Module, region: string): LandChart | undefined {
-    const areas = module.entities.filter(e => e.space?.parent === region && e.space.grid
-      && ['settlement', 'site', 'wilderness'].includes(e.space.kind));
-    if (areas.length < 2) { return undefined; }
-    const xs = areas.map(a => a.space!.grid![0]), ys = areas.map(a => a.space!.grid![1]), B = this.block;
-    const [x0, y0] = [Math.min(...xs), Math.min(...ys)];
-    const f: Frame = { x0, y0, width: (Math.max(...xs) - x0 + 1) * B + 2 * this.margin,
-      height: (Math.max(...ys) - y0 + 1) * B + 2 * this.margin };
+    const index = EntityIndex.of(module.entities), areas = index.within(region)
+      .filter(e => ['settlement', 'site', 'wilderness'].includes(e.space!.kind));
+    if (areas.length < 2 || !this.one(module, region, areas)) { return undefined; }
+    const plan = PlanPlaces.of(module, `land ${region}`, () =>
+      new Map(areas.flatMap(a => [...index.held(a.id)].map(id => [id, a.id] as const))));
+    const [across, down] = [PlanLayout.farthest(plan, 0) + 1, PlanLayout.farthest(plan, 1) + 1];
+    const f: Frame = { plan, width: across * this.block + 2 * this.margin,
+      height: down * this.block + 2 * this.margin };
     const forms = this.forms(module), draw = new Draw(`land:${region}`);
     const terrain = this.terrain(module, region), cover = this.ground(f, terrain, draw);
     for (const a of areas) {
@@ -55,6 +58,18 @@ export class AuthoredLand {
     return { width: f.width, height: f.height, cover: cover.join(''), rivers, roads: this.roads(module, areas, f),
       parts, places: Object.fromEntries(areas.map(a => [a.id, this.centre(a, f)])),
       blocks: Object.fromEntries(areas.map(a => [a.id, this.cells(a, f)])), signs: this.signs(areas, forms) };
+  }
+  // Whether its areas are one country: of a terrain its author says, or not held together by bare passages alone (two
+  // worlds a ship goes between are no country, and have no map).
+  private static one(module: Module, region: string, areas: Entity[]): boolean {
+    const ids = new Set(areas.map(a => a.id)), { byId } = EntityIndex.of(module.entities);
+    const between = new Set(this.calls(module, 'connects').filter(c => {
+      const [a, b] = [1, 2].map(i => this.area(c.args[i]!, byId, ids));
+      return a && b && a !== b;
+    }).map(c => c.args[0]!));
+    const kinds = this.calls(module, 'passageKind').filter(c => between.has(c.args[0]!)).map(c => c.args[1]);
+    return !kinds.length || kinds.some(k => k !== 'way_passage')
+      || this.calls(module, 'terrain').some(c => c.args[0] === region);
   }
   // What each site is on the land, for the map's sign, as its author said (landform(tower, land_tower)); a site that
   // is a stretch of river is its crossing. Never read from its name ("the Warden's gate" had been a cave, for the den
@@ -76,11 +91,11 @@ export class AuthoredLand {
     if (a.space!.kind === 'settlement') { for (const c of this.blob(mid, f.width, 1.6)) { cover[c] = '.'; } }
   }
   // A sea region (terrain archipelago): the water is the country and each area is an island of it, a block of three
-  // by three with, now and then, a spit one cell further east or south, so that however the author sets two areas on
-  // the grid (a block is six cells) at least two cells of open water lie between their islands. A peak is a cone in
-  // a ring of rock, a wood stands, a lake is a lagoon in the middle; anywhere else the island is open ground. A stretch
-  // that is open water (a ship's station out of sight of land) is the sea itself, no island; a reef is a line of rocks
-  // north and south across the block, with a gap at its middle, where the stretch's own cell is (the way through).
+  // by three with, now and then, a spit one cell further east or south, so that at least two cells of open water lie
+  // between two areas set beside each other (a block is six cells). A peak is a cone in a ring of rock, a wood stands,
+  // a lake is a lagoon in the middle; anywhere else the island is open ground. A stretch that is open water (a ship's
+  // station out of sight of land) is the sea itself, no island; a reef is a line of rocks north and south across the
+  // block, with a gap at its middle, where the stretch's own cell is (the way through).
   private static isle(cover: string[], a: Entity, at: { form?: string; f: Frame; draw: Draw }) {
     const { form, f, draw } = at, mid = this.centre(a, f), W = f.width;
     if (form === 'sea') { return; }
@@ -138,8 +153,8 @@ export class AuthoredLand {
     return Array.from({ length: B * B }, (_, i) => (gy + Math.floor(i / B)) * f.width + gx + i % B);
   }
   private static corner(a: Entity, f: Frame): Pt {
-    const [gx, gy] = a.space!.grid!;
-    return [this.margin + (gx - f.x0) * this.block, this.margin + (gy - f.y0) * this.block];
+    const [x, y] = f.plan.get(a.id)!;
+    return [this.margin + x * this.block, this.margin + y * this.block];
   }
   private static blob(c: number, width: number, r: number): number[] {
     const x = c % width, y = Math.floor(c / width), out: number[] = [], k = Math.ceil(r);

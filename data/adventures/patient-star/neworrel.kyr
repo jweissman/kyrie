@@ -43,7 +43,7 @@ Module season "The Patient Star" {
   Passage coverers_stair "the Coverers' Stair" is stair between storehouse and watch_room taking 30 minutes.
   // Across the dark glass from the Breach, and from Quell by the north-east, without dose: it carries no light.
   Passage dark_way "the dark glass" is path between breach and dark_glass taking 30 minutes.
-  Passage quell_dark "the north-east margin" is path between old_quell and dark_glass taking 3 hours.
+  Passage quell_dark "the north-east margin" is path between old_quell and dark_glass running north-east taking 3 hours.
   Passage quarry_way "the quarry track" is track between dark_glass and quarry taking 10 minutes.
   Passage wells_way "the way to the wells" is path between dark_glass and tovash_wells taking 20 minutes.
   Passage camp_way "the camp path" is path between tovash_wells and split_ear_camp taking 15 minutes.

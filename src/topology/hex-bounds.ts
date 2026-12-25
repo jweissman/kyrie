@@ -44,10 +44,12 @@ export class HexBounds {
       return { edge, walk, turn: this.turn(module, walk) };
     });
   }
-  // Which way a side lies: from the last place slept at to it, as its writer set the two.
+  // Which way a side lies: as the last way out to it says it runs, by sixths of a turn, as a hex's sides are.
+  private static readonly turns: Record<string, number> = { east: 0, 'south-east': 1, south: 1.5, 'south-west': 2,
+    west: 3, 'north-west': -2, north: -1.5, 'north-east': -1 };
   private static turn(module: Module, walk: readonly Leg[]): number {
-    const byId = EntityIndex.of(module.entities).byId, last = walk.at(-1);
-    const [a, b] = [last && byId.get(last.from)?.space?.grid, last && byId.get(last.to)?.space?.grid];
-    return a && b ? Math.atan2(b[1] - a[1], b[0] - a[0]) : 0;
+    const last = walk.at(-1), runs = last && EntityIndex.of(module.entities).byId.get(last.way.id)?.runs;
+    const sixth = this.turns[runs ?? ''] ?? 0, back = last && last.way.a !== last.from;
+    return (back ? sixth > 0 ? sixth - 3 : sixth + 3 : sixth) * Math.PI / 3;
   }
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Toasts } from '../../src/presentation/toasts';
-import { Depth } from '../../src/presentation/depth';
+import { Depth } from '../../src/topology/depth';
 import { Emblems } from '../../src/presentation/emblems';
 
 // Where one stands is plain at a glance (OR-11134; the owner's play, 28 December: "it's not obvious where you really

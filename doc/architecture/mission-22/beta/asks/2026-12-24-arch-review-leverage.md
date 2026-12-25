@@ -41,7 +41,7 @@ The distinction matters. The latest work has changed aspects of the product with
 Three changes are particularly relevant.
 
 - **Individual actions on objects now appear directly in the scene.** [ThingAsked](../../../../../src/frame/thing-asked.ts) and [PlaceQuestion](../../../../../src/frame/place-question.ts#L189) have acquired more responsibility for turning semantic opportunities into final selectable rows. This simplifies play and increases the importance of carrying grounded action identities through projection.
-- **Dungeon depth now belongs to the structure of the site.** [Depth.numbered](../../../../../src/presentation/depth.ts#L39) recognizes the site's levels independently of the route taken into them. This is a good correction, although it introduces an interesting future constraint on deferred realization.
+- **Dungeon depth now belongs to the structure of the site.** [Depth.numbered](../../../../../src/topology/depth.ts#L39) recognizes the site's levels independently of the route taken into them. This is a good correction, although it introduces an interesting future constraint on deferred realization.
 - **DR-403 explicitly adopts the dungeon planning initiative.** This is a sound change in sequencing. The [decision](../../../../../doc/DECISIONS.md#L2049) and [OR-11186](../../../../../doc/features/II-world/dungeons.feature#L705) have landed. The implementation remains outstanding.
 
 I agree with DR-403's change to the critical path. I would strengthen its implementation criteria in several places.
@@ -399,7 +399,7 @@ This gives a real performance result sooner and reduces the risk of introducing 
 
 ### A new risk introduced by the latest depth work
 
-[Depth.numbered](../../../../../src/presentation/depth.ts#L41) currently determines underground level numbers using the order of entities in the installed module and the presence of underground rooms.
+[Depth.numbered](../../../../../src/topology/depth.ts#L41) currently determines underground level numbers using the order of entities in the installed module and the presence of underground rooms.
 
 With deferred realization, a player entering through a lower shortcut could encounter a level before its predecessors are installed.
 

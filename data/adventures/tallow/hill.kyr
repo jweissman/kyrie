@@ -101,7 +101,7 @@ Module tallow "Tallow Deep" {
   Passage scrub_path "the track through the scrub" is path between upland_track and scrub taking 30 minutes.
   Passage rim_path "the track to the Swallow" is path between scrub and swallow_rim taking 20 minutes
     opening when tolerates(owlbear, party) or not able(owlbear) "The she-owlbear stands across the track to the Swallow, broad as the heather, and does not intend to be passed.".
-  Passage west_track "the west road" is road between lane and west_end taking 1 hour.
+  Passage west_track "the west road" is road between lane and west_end running west taking 1 hour.
   Passage buried_way "the scree below the ridge's end" is path between west_end and calx_portal taking 20 minutes.
 
   // The Day-Level.
@@ -133,7 +133,7 @@ Module tallow "Tallow Deep" {
   Passage sump_walk "the Foreman's ledge" is passage between sump and north_walk taking 10 minutes.
   Passage walk_office "the office stair" is steps between north_walk and foremans_office.
   Passage walk_hall "the Cistern Hall's north shore" is passage between north_walk and cistern_hall taking 10 minutes.
-  Passage hall_landing "the south shore" is passage between cistern_hall and south_landing taking 10 minutes.
+  Passage hall_landing "the south shore" is passage between cistern_hall and south_landing running south taking 10 minutes.
   Passage hall_wall "the way along the west wall" is passage between south_landing and tally_wall taking 20 minutes.
   Passage hall_cap "the causeway to the Cap" is passage between cistern_hall and the_cap taking 10 minutes
     opening when state(sluice, wound) or been(party, the_cap) "The causeway to the Cap lies a hand under black water, and the water is deep on either side. Nothing crosses it while the river runs."

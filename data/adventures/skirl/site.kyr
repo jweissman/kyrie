@@ -20,7 +20,7 @@ Module skirl "The Skirl" {
   Passage hole_path "the shingle under the cliff" is path between stage_east and sounding taking 30 minutes.
   Passage rope_ferry "Haldo's rope ferry" is ferry between stage_east and stage_west taking 1 hour
     opening when ferryRuns(party) "The ferry is hauled up on the stage with its rope slack. Haldo Ebbet runs it for six crowns and not before.".
-  Passage west_steps "the western steps" is steps between stage_west and west_lip taking 40 minutes.
+  Passage west_steps "the western steps" is steps between stage_west and west_lip running west taking 40 minutes.
   Passage the_span "the Span" is bridge between east_lip and west_lip taking 20 minutes.
   Passage west_lane "the lane to Hallamsey" is path between west_lip and hall_green taking 10 minutes.
 }
