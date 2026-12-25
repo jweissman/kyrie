@@ -24,10 +24,15 @@ export class Summoning {
   static mayCall(actor: Fighter, fighters: readonly Fighter[]): boolean {
     return !actor.summoner && !fighters.some(f => f.team === actor.team && f.summoner);
   }
-  // Whether one would: before any blow, where those standing with it are fewer than the other side.
+  // Whether one would: before any blow, where its side is the fewer, and at least this many of it stand, itself among
+  // them. One alone gathers its blow instead: whoever called was struck, as they would have been anyway, so that its
+  // call changed what there was to do on one turn in a hundred, and a blow gathered, on one in two; the call of one of
+  // three, against four, on nine in ten: whether to leave a hurt foe for the one who calls (measured with
+  // scripts/fight-asks.ts's reading, 25 December).
+  static readonly band = 3;
   static wouldCall(actor: Fighter, fighters: readonly Fighter[]): boolean {
     const standing = fighters.filter(f => f.hp > 0), own = standing.filter(f => f.team === actor.team).length;
-    return own < standing.length - own;
+    return own >= this.band && own < standing.length - own;
   }
   static limit(owner: Fighter): number {
     const { base, perLevels } = RuleConstants.combat.summons;
