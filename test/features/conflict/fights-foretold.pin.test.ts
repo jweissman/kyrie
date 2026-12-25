@@ -85,9 +85,12 @@ describe('Conflict › One fact, one reckoning', async () => {
     expect(ImpatientWalk.glance(j).continuance?.said ?? '').not.toMatch(/Nothing more of .* is open/);
     Company.set(c, n => /Wenna/.test(n) ? 13 : 16);
   });
-  it('says why the goblins\' forecast changed, on every surface that names them, from one reckoning', async () => {
-    await j.play('To the adit');
-    const contract = new ReckonedContract(), band = 'region__s1_ud_adit_adit_dwellers';
+  it('says why a band\'s forecast changed, on every surface that names them, from one reckoning', async () => {
+    // The first band of the workings' first level it could talk to: who that is, and where, is the world's own draw.
+    const contract = new ReckonedContract(), adits = c.module.entities.filter(e => e.type === 'group'
+      && /^region__s1_ud_adit_\w+_dwellers$/.test(e.id));
+    const talks = () => [...ToldContract.acts(ScreenModel.build(c)).values()].some(a => a.reckoned?.failed);
+    const band = adits.find(g => { j.put('party', c.world.one('at', g.id)!); return talks(); })!.id;
     const read = () => {
       const screen = ScreenModel.build(c), row = screen.people.find(p => p.id === band)!.reckoning!;
       const parley = [...ToldContract.acts(screen).values()].filter(a => a.reckoned?.failed).map(a => a.reckoned!);
@@ -155,12 +158,13 @@ const nearLevel = async () => {
 };
 it('tells a level earned in a command\'s first fight where the command is told, and counts both fights\' cost', async () => {
   const j = await nearLevel(), c = j.campaign;
-  j.put('party', 'region__s1_ud_haulage_chute_foot');
-  // Whoever keeps the way in come down on it after: the charge that had is a thing now, and no foe (OR-10873).
-  const after = 'region__s1_ud_adit_mouth_dwellers';
-  j.put(after, 'region__s1_ud_haulage_chute_foot');
+  const foot = 'region__s1_ud_haulage_chute_foot';
+  j.put('party', foot);
+  // The first band of the level above come down on it after: the charge that had is a thing now, and no foe (OR-10873).
+  const after = c.module.entities.find(e => /^region__s1_ud_adit_\w+_dwellers$/.test(e.id))!.id;
+  j.put(after, foot);
   j.assert('assails', after, c.playerActor!);
-  const walk = new ToldWalk(j), slump = j.choices().find(o => /dwellers/.test(o.command))!;
+  const walk = new ToldWalk(j), slump = j.choices().find(o => o.command === `attack(${foot}_dwellers)`)!;
   let last: Battle | undefined;
   const how = (b: Battle) => { last = b; return PlaySession.auto(b); };
   await walk.turn(() => j.perform(slump.command, slump.label, undefined, how), slump.label);
