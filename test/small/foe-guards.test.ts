@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { AbilityUse } from '../../src/ability-use';
 import { Battle } from '../../src/arena';
 import { CombatProjection } from '../../src/combat-projection';
 import { Content } from '../../src/content';
@@ -51,6 +52,16 @@ describe('one who stands in front of another that gathers', () => {
     while (!b.playerControls(b.state.actor)) { b.step(b.chosen()); }
     expect(b.state.intents!.outlaw).toMatchObject({ ability: 'guard', target: 'captain' });
     expect(FoeIntents.lines(b).join(' ')).toContain('The outlaw steps toward the captain, to stand in front.');
+  });
+  // A necromancer's ray at a zombie that a living man stood in front of found nobody it could harm, and the fight ended
+  // in an error (CI, 25 December).
+  it('is gone by, by what could not touch them', () => {
+    const content = new Content('ray'), mage = content.character('mage', 'mage', 'fighters', 'human');
+    const living = content.character('warrior', 'living', 'goblins', 'human');
+    const dead = { ...content.creature('zombie', 'dead', 'goblins', 1),
+      statuses: [{ id: 'guarded', duration: 2, remaining: 2, by: 'living' }] };
+    const meets = (id: string) => AbilityUse.guard(Content.ability(id)!, mage, 'dead', [mage, living, dead])?.id;
+    expect([meets('melee'), meets('disrupt_undead')]).toEqual(['living', undefined]);
   });
   it('is found by a blow aimed at the other', () => {
     for (const seed of seeds) {

@@ -186,7 +186,8 @@ export class AbilityUse {
     }
   }
   // A blow aimed at one enemy who is guarded strikes the guard instead, while the guard stands and can act: who, if
-  // anyone, stands in its way.
+  // anyone, stands in its way. What cannot touch the guard goes by them (a ray that harms the dead alone, past a living
+  // guard, to the corpse behind).
   static guard(ability: ArenaAbility, actor: Fighter, targetId: string, fighters: readonly Fighter[]):
     Fighter | undefined {
     const target = ability.effects.some(e => e.target === 'enemy') ? fighters.find(f => f.id === targetId) : undefined;
@@ -194,7 +195,8 @@ export class AbilityUse {
     return target.statuses.filter(s => Conditions.of(s.id)?.guard && s.by)
       .map(s => fighters.find(f => f.id === s.by))
       .find(g => g && g.id !== target.id && g.hp > 0 && g.team === target.team
-        && !g.statuses.some(s => Effects.skips(s.id)));
+        && !g.statuses.some(s => Effects.skips(s.id))
+        && ability.effects.some(e => e.target === 'enemy' && Targeting.eligible(e, g)));
   }
   // One effect on one target (Ability.handleSingleEffect): whether it took hold fully, partly (halved by a save or a
   // resisted spell), or not at all.
