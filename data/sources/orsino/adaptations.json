@@ -2,6 +2,15 @@
   "about": "Which Kyr definitions represent each Orsino registry entry, and how far. support: represented (typed Kyr equivalent, some mechanics omitted), executable (every source mechanic runs through canonical Kyr systems or has a declared adaptation), play-validated (exercised in real play; evidence is file#text that must appear in that file). Every feature Kyr judges unsupported must be listed under omits or adapts. Checked by test/orsino-registry.test.ts.",
   "records": [
     {
+      "orsino": "arcaneSpell:plane_shift",
+      "kyr": ["ability:plane_shift"],
+      "support": "play-validated",
+      "fidelity": "adapted",
+      "note": "Plane Shift carries the company to a plane's threshold.",
+      "adapts": {"effect:planeshift": "Travel to a named plane through the world's thresholdOf relation."},
+      "evidence": ["test/small/planar-laws.test.ts#carries the company by Plane Shift"]
+    },
+    {
       "orsino": "gear:rations",
       "kyr": [],
       "support": "represented",

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { BookRepetition } from '../../scripts/book-repetition';
+import worked from '../../data/catalog/items/implements.generated.json';
 import wonders from '../../data/catalog/items/wonders.json';
 import arcana from '../../data/catalog/items/arcana.json';
 import { BookPeek } from '../../src/presentation/book-peek';
@@ -18,7 +19,7 @@ const walk = (sections: readonly BookSection[], path: string[]) => {
   }
 };
 for (const c of BookRepetition.data().chapters) { walk(c.sections, [c.title]); }
-const items = { ...wonders.items, ...arcana.items } as unknown as Record<string, ItemKind>;
+const items = { ...wonders.items, ...worked.items, ...arcana.items } as unknown as Record<string, ItemKind>;
 const anchor = (id: string) => `item-${id.replace(/_/g, '-')}`;
 
 describe('what the encyclopedia says a thing does', () => {

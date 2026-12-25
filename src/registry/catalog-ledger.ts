@@ -1,4 +1,5 @@
-import abilities from '../../data/catalog/orsino/abilities.json';
+import { Abilities } from '../ports/abilities';
+import authored from '../../data/catalog/abilities.json';
 import conditions from '../../data/catalog/orsino/conditions.json';
 import traits from '../../data/catalog/orsino/traits.json';
 import blessings from '../../data/catalog/orsino/blessings.json';
@@ -14,7 +15,8 @@ import { ItemOverlays } from '../canon/item-overlays';
 import { CanonRuntime } from '../canon/canon-runtime';
 
 interface Generated {
-  source?: { orsino?: string; fidelity?: 'faithful' | 'adapted' }; unsupported?: object; omits?: Record<string, string>;
+  source?: { orsino?: string; notes?: string; fidelity?: 'faithful' | 'adapted' };
+  unsupported?: object; omits?: Record<string, string>;
 }
 
 // Adaptation records for the generated Orsino catalogs, derived rather than written: an entry is executable unless its
@@ -22,7 +24,6 @@ interface Generated {
 // records (play validation with evidence, Kyr's own adaptations) take precedence for the same Orsino entry.
 export class CatalogLedger {
   private static readonly families: [string, Record<string, Generated>][] = [
-    ['ability', abilities.abilities as Record<string, Generated>],
     ['condition', conditions.conditions as Record<string, Generated>],
     // Orsino's items are authored records now (data/catalog/items/), by their provenance.
     ['item', { ...Object.fromEntries(Object.entries(Canon.items).filter(([, i]) => i.source?.orsino)),
@@ -44,14 +45,18 @@ export class CatalogLedger {
   }
   static records(): AdaptationRecord[] {
     // Backgrounds are compiled from Orsino's rows and Kyr's kind tables at load; the compiled catalog is the record.
-    const families = [...this.families, ['background', Canon.backgrounds as Record<string, Generated>] as const];
+    const families = [...this.families,
+      ['ability', Object.fromEntries(Abilities.all()) as Record<string, Generated>] as const,
+      ['background', Canon.backgrounds as Record<string, Generated>] as const];
     return families.flatMap(([family, entries]) => Object.entries(entries).flatMap(([id, e]) => {
       const orsino = e.source?.orsino;
       if (!orsino) { return []; }
       const gaps = Object.keys(e.unsupported ?? {});
       return [{ orsino, kyr: [`${family}:${id}`], support: gaps.length ? 'represented' as const : 'executable' as const,
         fidelity: e.source?.fidelity ?? (Object.keys(e.omits ?? {}).length ? 'adapted' : 'faithful'),
-        note: CatalogLedger.noted(family, gaps),
+        note: family === 'ability' && Object.hasOwn(authored.abilities, id)
+          ? `Adapted in data/catalog/abilities.json. ${e.source?.notes ?? ''}`.trim()
+          : CatalogLedger.noted(family, gaps),
         ...e.omits ? { omits: Object.fromEntries(Object.entries(e.omits)
           .map(([k, v]) => [k.includes(':') ? k : `modifier:${k}`, v])) } : {},
         generated: true as const }];

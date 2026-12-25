@@ -93,3 +93,5 @@ assets/bg/old
 
 # Generated from the three handbook books' current entries (scripts/encyclopedia-names.ts).
 /data/rules/encyclopedia-names.json
+
+/data/catalog/items/implements.generated.json

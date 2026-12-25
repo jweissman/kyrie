@@ -2291,6 +2291,12 @@ Weighed and left: a check at authoring time for a rule whose changes touch nothi
 
 Source: asks/2026-12-25-watch-every-press.md. Adds to: DR-428. Capability: IV-experience/narration.feature. Rows: OR-11504.
 
+### DR-437 · An item cycle meets its test in play · 2026-12-25 · active
+
+The builder's calls, reversible by table. The old dark draws a warning and a ring with each dragon. It costs a detour to find the ring and a slot to wear it. The old fire ring now turns ten points per attack, stronger against sparks and weaker against a great flame. Wands put low spells in any hand for a few charges. Count the gear a life carries, wears and uses separately. Enjoyment remains a question for the player.
+
+Source: asks/2026-12-25-content-cycles.md.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

@@ -17,7 +17,8 @@ import armour from '../../data/catalog/items/armour.json';
 import naturalArms from '../../data/catalog/items/natural.json';
 import gear from '../../data/catalog/items/gear.json';
 import consumables from '../../data/catalog/items/consumables.json';
-import wonders from '../../data/catalog/items/wonders.json';
+import individual from '../../data/catalog/items/wonders.json';
+import worked from '../../data/catalog/items/implements.generated.json';
 import valuables from '../../data/catalog/items/valuables.json';
 import gems from '../../data/catalog/items/gems.json';
 import arcana from '../../data/catalog/items/arcana.json';
@@ -145,9 +146,9 @@ export class Canon {
   // valuables, gems, the arcana's cards, and the natural weapons of bodies): Orsino's among them by provenance
   // (source.orsino), none generated beside them (the owner, 6 November: one authoritative, authorable item system).
   static readonly items = Canon.gathered(Canon.fine(Canon.shelved([arms, armour, naturalArms, gear, consumables,
-    wonders, valuables, gems, arcana].map(f => f.items as unknown as Record<string, ItemKind>))));
+    individual, valuables, gems, arcana, worked].map(f => f.items as unknown as Record<string, ItemKind>))));
   // What is a wonder: what the wonders' file holds (a ring of power, a wand), which a dealer in rare things buys.
-  static readonly wonders = new Set(Object.keys(wonders.items));
+  static readonly wonders = new Set([...Object.keys(individual.items), ...Object.keys(worked.items)]);
   // The catalog's files as one, each kind once.
   private static shelved(files: Record<string, ItemKind>[]): Record<string, ItemKind> {
     const out: Record<string, ItemKind> = {};

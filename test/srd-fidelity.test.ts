@@ -64,7 +64,7 @@ describe('the SRD fidelity census', () => {
     expect(records.length).toBeGreaterThan(0);
     expect(readFileSync('doc/architecture/mission-21/rules/srd-manifest.md', 'utf8')).toContain('# The SRD spell manifest');
     expect(records.find(r => r.id === 'dispel-magic'))
-      .toMatchObject({ grade: 'E1', mapped: 'dispel_magic', missing: [] });
+      .toMatchObject({ grade: 'E2', mapped: 'dispel_magic', missing: [] });
     expect(records.find(r => r.id === 'protection-from-evil'))
       .toMatchObject({ grade: 'E3', mapped: 'protection_from_evil' });
     expect(records.find(r => r.id === 'color-spray'))
@@ -213,7 +213,7 @@ describe('SRD fidelity rows', () => {
       'burning_hands',
       'calm_emotions', 'centipede/long', 'chain_lightning', 'color_spray', 'command', 'comprehend_languages', 'comprehend_languages_divine', 'cone_of_cold', 'cure', 'cure_critical', 'cure_disease', 'cure_moderate', 'cure_serious', 'daze', 'deep_slumber', 'delayed_blast_fireball', 'detect_secret_doors', 'displacement', 'disrupt_undead', 'divine_favor', 'doom',
       'enlarge_person', 'entangle', 'entropic_shield', 'fireball', 'flesh_to_stone', 'haste', 'hold_animal', 'hold_person', 'horrid_wilting',
-      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
+      'horrid_wilting_ocean', 'invisibility_greater', 'life_drain', 'lightning_bolt', 'magic_circle_chaos', 'magic_missile', 'mass_curse', 'mirror_image', 'obscuring_mist_divine', 'paralyzing_touch', 'polar_ray', 'protection_from_chaos', 'protection_from_chaos_arcane', 'protection_from_evil', 'protection_from_evil_arcane', 'protection_from_good', 'protection_from_good_arcane', 'protection_from_law', 'protection_from_law_arcane', 'rat/cellar', 'rat/great', 'rat/midden', 'ray_of_frost', 'remove_blindness_deafness', 'remove_fear', 'resist_fire',
       'scorching_ray', 'shield', 'shocking_grasp', 'silent_image', 'sleep', 'sound_burst', 'terror', 'true_resurrection', 'true_strike', 'wail_of_the_banshee',
       'wail_of_the_banshee_death', 'weakness']);
     expect(SpellFidelity.row('cloudkill', 'cloudkill').grades).toEqual({ structural: 'fail', resolution: 'fail',

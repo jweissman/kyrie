@@ -2,7 +2,8 @@ import arms from '../../data/catalog/items/arms.json';
 import armour from '../../data/catalog/items/armour.json';
 import gear from '../../data/catalog/items/gear.json';
 import consumables from '../../data/catalog/items/consumables.json';
-import wonders from '../../data/catalog/items/wonders.json';
+import individual from '../../data/catalog/items/wonders.json';
+import worked from '../../data/catalog/items/implements.generated.json';
 import valuables from '../../data/catalog/items/valuables.json';
 import gems from '../../data/catalog/items/gems.json';
 import treasure from '../../data/generation/tables/treasure.json';
@@ -19,7 +20,7 @@ export class LootTables {
   // about 12, minor to 100, major to 600, grand to 1,500, legendary above).
   static readonly bands: [string, number][] = [['basic', 2], ['negligible', 12], ['minor', 100], ['major', 600],
     ['grand', 1500], ['legendary', Infinity]];
-  static readonly files = [arms, armour, gear, consumables, wonders, valuables, gems]
+  static readonly files = [arms, armour, gear, consumables, individual, valuables, gems, worked]
     .map(f => f.items as unknown as Record<string, Lootable>);
   static tier(kind: Lootable): string {
     return kind.tier ?? LootTables.bands.find(([, most]) => (kind.value ?? 0) <= most)![0];

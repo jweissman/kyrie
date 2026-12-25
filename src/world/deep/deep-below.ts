@@ -4,6 +4,7 @@ import { KyrTemplates } from '../kyr-template';
 import { Draw } from '../land/draw';
 import type { DeepLayout, DeepLevel, DeepRoom } from './deep-layout';
 import type { DeepConnector, DeepGroup, DeepLevelSpec, DeepPurpose, DeepRole } from './deep-purposes';
+import { DeepRooms } from './deep-rooms';
 import { DeepCarried } from './deep-carried';
 import { DeepSounds } from './deep-sounds';
 
@@ -19,7 +20,9 @@ import { DeepSounds } from './deep-sounds';
 // heard from it (the reason to go on); off its spine, a camp no band keeps, with a climb back up to the first stair.
 // Drawn by keys of their own, apart from the levels above, so that they are as they were.
 // A warden: its kind of creature said with it (the sound it makes), as the deep's sounds read it.
-export interface Warden extends DeepGroup { level: number; kind: string }
+export interface Warden extends DeepGroup {
+  level: number; kind: string; weight?: number; precaution?: { at: string; item: string; sign: string };
+}
 type Spec = DeepLevelSpec & { warden: string };
 interface Floor extends Spec {
   way: { kind: string; minutes: number; names: string[] }; climb: string[]; heard: string;
@@ -88,7 +91,8 @@ export class DeepBelow {
     return specs.flatMap(({ spec, wardens, salt }, n) => {
       const level = this.level(layout, spec), den = level?.rooms.find(r => r.role === spec.warden);
       if (!level || !den) { return []; }
-      const warden = new Draw(`${key}:${salt}:warden`).pick(wardens);
+      // The five dragons share the two chances in three the old dark gave its first two lineages.
+      const warden = new Draw(`${key}:${salt}:warden`).weighted(wardens.map(w => [w, w.weight ?? 1] as const));
       return [{ spec, salt, level, den, warden, id: this.keeper(level), rank: warden.level + Math.max(0, n - 1) }];
     });
   }
@@ -104,9 +108,19 @@ export class DeepBelow {
       species: String(w.species), varied, count: String(w.count),
       rank: String(kept.rank),
       temperament: w.temperament, hoard, within: level.id, seen: this.file.hoard.seen }, 'deep below'),
+    ...this.precaution(kept, at.purpose),
     ...DeepSounds.lines(layout, { id, room: den.id, temperament: w.temperament, elite: true, kind: w.kind }),
     ...DeepCarried.lines({ id, beyond: hoard, purpose: at.purpose,
       key: `${key}:${salt}:hoard`, kind: 'hoard', depth: level.index, said: this.file.hoard.said })];
+  }
+  // The sign and the find follow the same draw as the warden. Taking the find retires the directions to it.
+  private static precaution({ warden, level, spec, id }: Kept, purpose: DeepPurpose): string[] {
+    const clue = warden.precaution;
+    if (!clue) { return []; }
+    const entry = level.rooms.find(r => r.role === spec.spine[0]), side = level.rooms.find(r => r.role === clue.at);
+    if (!entry || !side) { throw new Error(`Missing room for ${id}'s precaution`); }
+    return KyrTemplates.group(this.template, 'precaution', { id, entry: entry.id, room: side.id,
+      sign: this.q(clue.sign), name: this.q(DeepRooms.called(clue.item, purpose)), kind: clue.item }, 'deep below');
   }
   // What is seen and heard at a level's way down once its warden is fallen: the floor below calling.
   private static lead(layout: DeepLayout, spec: Spec, heard: string): string[] {

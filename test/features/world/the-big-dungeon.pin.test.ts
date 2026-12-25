@@ -61,6 +61,26 @@ describe('World › The Big Dungeon under the old woods', () => {
       }
     }
   });
+  it('offers a detour for the ring against the dragon drawn below the works', () => {
+    const kinds = new Set<string>();
+    for (let n = 0; n < 64 && kinds.size < 5; n++) {
+      const key = `ward-${n}`, purpose = DeepBelow.extend(DeepPurposes.of(DeepPurposes.order[0]!)!, key);
+      const layout = DeepLayouts.make(purpose, 'bd', key), kept = DeepBelow.wardens(purpose, layout, key)[0]!;
+      if (kept.warden.species !== 'dragon') { continue; }
+      const lineage = kept.warden.variations![0]!, id = kept.id;
+      const energy = { red_lineage: 'fire', white_lineage: 'cold', blue_lineage: 'lightning',
+        black_lineage: 'acid', bronze_lineage: 'sonic' }[lineage];
+      const pool = kept.level.rooms.find(r => r.role === 'pool')!;
+      const entry = kept.level.rooms.find(r => r.role === 'fissure')!;
+      const lines = DeepBelow.lines(purpose, layout, key).join('\n');
+      expect(lines).toContain(`Observe ${id}_warning at ${entry.id} as sign when able(${id}) and at(${id}_ward, ${pool.id})`);
+      expect(lines).toContain(`is ring_of_${energy}_resistance at ${pool.id}.`);
+      const links = layout.links.filter(l => l.a !== kept.den.id && l.b !== kept.den.id);
+      expect(walk({ ...layout, links }).has(pool.id)).toBe(true);
+      kinds.add(lineage);
+    }
+    expect(kinds.size).toBe(5);
+  });
   it('is more dangerous floor by floor below the makers\', each warden a level stronger than the one above', () => {
     for (const { layout, lines, makers } of drawn) {
       const ranks = layout.levels.slice(makers).map(l => Number(new RegExp(`Person ${l.id}_warden [^{]*\\{[^}]*Level (\\d+)\\.`)

@@ -41,3 +41,25 @@ describe('Ray of Frost, by the SRD\'s numbers', () => {
     expect(misses).toBeGreaterThan(0);
   });
 });
+
+describe('Polar Ray', () => {
+  it('strikes by ranged touch for one cold die per caster level up to twenty-five, without a save', () => {
+    const spell = Content.abilities.find(a => a.id === 'polar_ray')!;
+    expect(spell.spell).toEqual({ tradition: 'arcane', level: 8, school: 'evocation', resistance: true });
+    expect(spell.effects[0]).toMatchObject({ amount: { expression: 'roll(cappedLevel(25), 6)' }, triggers: false });
+    for (const level of [15, 25, 30]) {
+      const mage = { ...hardy(c.character('mage', 'mage', 'fighters')), level, abilities: [spell.id],
+        innate: [spell.id] };
+      mage.equipment.modifiers.initiative = 100;
+      mage.equipment.modifiers.toHit = 100;
+      const b = new Battle({ id: 'polar', combatants: [mage, hardy(c.character('warrior', 'foe', 'goblins'))],
+        abilities: Content.abilities }, 'polar');
+      const events = b.step({ actor: 'mage', ability: spell.id, target: 'foe' });
+      expect(events.find(e => e.type === 'attack')).toMatchObject({ touch: 'ranged', success: true });
+      expect(events.some(e => e.type === 'save')).toBe(false);
+      const hit = cold(events)[0]!;
+      expect(hit.rolled).toBeGreaterThanOrEqual(Math.min(level, 25));
+      expect(hit.rolled).toBeLessThanOrEqual(6 * Math.min(level, 25));
+    }
+  });
+});

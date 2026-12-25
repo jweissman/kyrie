@@ -14,11 +14,13 @@
 //   bun scripts/census/item-pipeline.ts [--items] [--file gear]
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { LootTables } from '../../src/canon/loot-tables';
 import { Corpus } from './corpus';
 import { Pipeline, type Flow, type Staged } from './pipeline';
 
 export type Stage = 'defined' | 'usable' | 'aligned' | 'placed' | 'useful' | 'integrated';
-export interface ItemReading extends Staged<Stage> { file: string; asked: string[]; named: string[]; promise?: string }
+export interface ItemReading extends Staged<Stage> { file: string; asked: string[]; named: string[];
+  tiers: string[]; promise?: string }
 export class ItemPipeline {
   static readonly root = Corpus.root;
   static readonly stages: Stage[] = ['defined', 'usable', 'aligned', 'placed', 'useful', 'integrated'];
@@ -45,6 +47,11 @@ export class ItemPipeline {
   }
   static read(): ItemReading[] {
     const { namedIn, askedIn } = Corpus.index(Corpus.texts(this.own));
+    // A room can draw the same kind at several tiers. Its weight never adds another story to the count.
+    const loot = new Map<string, Set<string>>();
+    for (const [tier, ids] of Object.entries(LootTables.tiers)) {
+      for (const id of ids) { if (!LootTables.unnamable.has(id)) { Corpus.note(loot, id, tier); } }
+    }
     return this.records().map(({ id, file, record }) => {
       const named = [...namedIn.get(id) ?? []], asked = [...askedIn.get(id) ?? []];
       // A treasure's use is its price: a gem or a valuable is for selling.
@@ -56,11 +63,12 @@ export class ItemPipeline {
       // A promise kept: a mechanic that tells, or the world asking for it by name; a thing that promises nothing and
       // works is aligned too (a sword is for nothing but its weapon).
       const aligned = usable && (!promise || tells || asked.length > 0);
-      const placed = named.length > 0, useful = placed && (tells || asked.length > 0);
+      const tiers = [...loot.get(id) ?? []];
+      const placed = named.length > 0 || tiers.length > 0, useful = placed && (tells || asked.length > 0);
       const stages: Stage[] = ['defined', ...usable ? ['usable' as const] : [], ...aligned ? ['aligned' as const] : [],
         ...placed ? ['placed' as const] : [], ...useful ? ['useful' as const] : [],
         ...useful && named.length >= 3 ? ['integrated' as const] : []];
-      return { id, file, group: file, name: String(record.name ?? id), stages, asked, named,
+      return { id, file, group: file, name: String(record.name ?? id), stages, asked, named, tiers,
         ...promise ? { promise } : {}, why: this.why(promise, named.length) };
     });
   }
@@ -78,7 +86,9 @@ export class ItemPipeline {
     return Pipeline.rising('item-pipeline', this.counts());
   }
   static table(readings: ItemReading[]): string {
-    return Pipeline.table(readings, this.stages, [], (r, stage) => r.stages.includes(stage as Stage));
+    return Pipeline.table(readings, this.stages, ['loot', 'only loot'], (r, stage) =>
+      stage === 'loot' ? !!r.tiers.length : stage === 'only loot' ? !!r.tiers.length && !r.named.length
+        : r.stages.includes(stage as Stage));
   }
 }
 
@@ -90,7 +100,8 @@ if (import.meta.main) {
     for (const r of readings.filter(r => !only || r.file === only)) {
       const last = r.stages.at(-1)!;
       console.log(`${r.file.padEnd(12)} ${r.id.padEnd(24)} ${last.padEnd(10)} named ${String(r.named.length).padStart(3)}`
-        + ` asked ${String(r.asked.length).padStart(2)}${r.promise ? `  promises "${r.promise}"` : ''}`);
+        + ` asked ${String(r.asked.length).padStart(2)} loot ${r.tiers.join(',') || '-'}`
+        + `${r.promise ? `  promises "${r.promise}"` : ''}`);
     }
   }
 }

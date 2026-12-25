@@ -47,6 +47,24 @@ class Field {
 }
 
 describe('summoning', () => {
+  it('keeps the two summons of elementals distinct and calls a living ally from each', () => {
+    for (const [id, calling, tradition, level] of [['summon_elemental_arcane', 'mage', 'arcane', 4],
+      ['summon_elemental', 'cleric', 'divine', 6]] as const) {
+      const spell = Canon.abilities[id]!;
+      expect(spell.spell).toMatchObject({ tradition, level });
+      const effect = spell.effects![0]!;
+      if (effect.kind !== 'summon') { throw new Error(id); }
+      const pool = effect.from!;
+      expect(pool.includes('elemental/ice_element')).toBe(tradition === 'arcane');
+      expect(pool).toContain('elemental/air_element');
+      const b = Field.battle([Field.caster(id, 13, 'human', calling), ...Field.foes(1)], id);
+      Field.until(b, 'caster');
+      Field.cast(b, id);
+      const ally = b.state.combatants.find(f => f.summoner === 'caster')!;
+      expect(ally.team).toBe('fighters');
+      expect(pool).toContain(ally.raceId);
+    }
+  });
   it('calls vermin that fight for their summoner, as many as the dice say', () => {
     const battle = Field.battle([Field.caster('summon_vermin', 3), ...Field.foes(1)], 'vermin');
     Field.until(battle, 'caster');

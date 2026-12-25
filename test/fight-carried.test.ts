@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import table from '../data/catalog/implements.json';
 import { Content } from '../src/content';
 import { CreatureStore } from '../src/creature-store';
 import { Battle } from '../src/battle';
@@ -74,6 +75,26 @@ describe('a thing that casts a spell', () => {
     const read = battle.step({ actor: 'hero', ability: 'item-scroll_of_fireball', target: 'foe' });
     expect(read.some(e => e.type === 'damage' && e.target === 'foe' && e.damageType === 'fire')).toBe(true);
     expect(store.get('hero').state.inventory).toEqual([]);
+  });
+  it('lets a warrior cast each worked wand on its intended side and spends one charge', () => {
+    for (const [spell, wand] of Object.entries(table.wands)) {
+      const content = new Content('worked'), definition = `wand_of_${spell}`;
+      const hero = content.createCreature(ItemCatalog.canon, 'hero', { raceId: 'human', classId: 'warrior' });
+      hero.state.inventory = [{ id: 'rod', definition }];
+      hero.state.hp = hero.base.maxHp = 100;
+      const foe = content.createCreature(ItemCatalog.canon, 'foe', { raceId: 'human', classId: 'warrior' });
+      const store = new CreatureStore(ItemCatalog.canon, [hero, foe]);
+      const b = Battle.encounter(store, [{ creatureId: 'hero', team: 'fighters' },
+        { creatureId: 'foe', team: 'goblins' }], { seed: 'worked' });
+      Carried.toHero(b);
+      const cast = b.legalCommands().find(c => c.ability === `item-${definition}`)!;
+      expect(cast?.target, spell).toBe(wand.target === 'enemy' ? 'foe' : 'hero');
+      const events = b.step(cast);
+      expect(events.some(e => (e.type === 'damage' || e.type === 'status' || e.type === 'attack')
+        && e.actor === 'hero' && e.target === cast.target), spell).toBe(true);
+      b.close();
+      expect(store.get('hero').state.inventory!.find(i => i.id === 'rod')?.charges, spell).toBe(wand.charges - 1);
+    }
   });
   it('a wand is a charge spent at each use, and comes out of the fight with what it has left', () => {
     expect(ItemCatalog.canon.get('wand_of_magic_missile').charges).toBe(20);

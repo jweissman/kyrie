@@ -41,7 +41,8 @@ export class Targeting {
   // for one who asks of ability after ability (FightOptions), so that each is worked out once for them all.
   static reach(effects: ArenaAbility['effects'], actor: Fighter, fighters: Fighter[],
     known: Reached = new Map()): Map<ArenaAbility['effects'][number], ReadonlySet<string>> | undefined {
-    const kind = effects.every(effect => effect.targetTrait), reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
+    const kind = effects.every(e => e.targetTrait || e.targetWithoutTrait);
+    const reach = new Map<ArenaAbility['effects'][number], ReadonlySet<string>>();
     for (const effect of effects) {
       let whom = known.get(effect.target);
       if (!whom) {
@@ -49,7 +50,7 @@ export class Targeting {
         known.set(effect.target, whom = { all, ids: new Set(all.map(f => f.id)) });
       }
       const ids = !kind ? whom.ids
-        : new Set(whom.all.filter(f => Targeting.bears(f, effect.targetTrait!)).map(f => f.id));
+        : new Set(whom.all.filter(f => Targeting.matches(effect, f)).map(f => f.id));
       if (!ids.size) { return undefined; }
       reach.set(effect, ids);
     }
@@ -72,8 +73,12 @@ export class Targeting {
     const dice = ActorValues.hitDice(fighter);
     return dice >= (range.min ?? 0) && dice <= (range.max ?? Infinity);
   }
+  private static matches(effect: Effect, fighter: Fighter): boolean {
+    return (!effect.targetTrait || this.bears(fighter, effect.targetTrait))
+      && (!effect.targetWithoutTrait || !this.bears(fighter, effect.targetWithoutTrait));
+  }
   static eligible(effect: Effect, fighter: Fighter): boolean {
-    return (!effect.targetTrait || this.bears(fighter, effect.targetTrait)) && this.withinHitDice(effect, fighter)
+    return this.matches(effect, fighter) && this.withinHitDice(effect, fighter)
       && (!effect.targetWithoutStatus || !fighter.statuses.some(status =>
         Conditions.resolve(status.id) === Conditions.resolve(effect.targetWithoutStatus!)));
   }

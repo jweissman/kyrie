@@ -1,4 +1,5 @@
 import type { CampaignView } from '../../src/campaign-view';
+import { ItemCatalog } from '../../src/item-catalog';
 import { Canon } from '../../src/canon/canon';
 import { SkillReading } from '../../src/presentation/skill-reading';
 import { FirstHour } from '../../test/support/first-hour';
@@ -21,6 +22,8 @@ import { HonestPlayer } from '../../test/support/honest-player';
 //   bun scripts/census/met.ts [--moves=120] [--callings=warrior,mage] [s0 s1 s4 …]   (a life to a line, as JSON)
 export interface Life {
   life: string; moves: number; stopped?: string; fell?: true;
+  // Observed in the pack, equipped, and spent in combat. Older kept lives have none of these readings.
+  carried?: string[]; equipped?: string[]; usedInCombat?: string[];
   foes: string[]; beside?: string[]; things: string[]; places: number; back: number;
   crossed: Record<string, number>; trail: string[];
   sites: string[]; deeds: Record<string, number>; known: string[]; field: string[]; cast: string[]; fieldCast: string[];
@@ -37,6 +40,7 @@ export class Met {
     const { s } = await FirstHour.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const foes = new Set<string>(), things = new Set<string>(), places = new Set<string>(), field = new Set<string>();
     const cast = new Set<string>(), fieldCast = new Set<string>(), deeds: Record<string, number> = {};
+    const carried = new Set<string>(), equipped = new Set<string>(), usedInCombat = new Set<string>();
     const beside = new Set<string>();
     const asked = new Map<string, Set<string>>(), crossed: Record<string, number> = {}, trail: string[] = [];
     const unled: Record<string, number> = {};
@@ -63,7 +67,10 @@ export class Met {
       for (const [, id] of JSON.stringify(h.glanced.screen).matchAll(/"command":"([^"]+)"/g)) {
         for (const x of Met.named(c, id!)) { (Canon.abilities[x]?.spell ? field : things).add(x); }
       }
-      for (const i of h.glanced.screen.items) { things.add(i.kind); }
+      for (const i of screen.items) {
+        things.add(i.kind); carried.add(i.kind);
+        if (i.equipped) { equipped.add(i.kind); }
+      }
       for (const kind of Met.beside(c, h.glanced.screen.people.map(p => p.id))) { beside.add(kind); }
       const from = c.history.length;
       try { if (!await h.step()) { stopped = 'nothing led'; break; } } catch (e) { stopped = String(e).slice(0, 160); break; }
@@ -72,23 +79,32 @@ export class Met {
         deeds[deed] = (deeds[deed] ?? 0) + 1;
         for (const x of Met.named(c, e.action)) { if (Canon.abilities[x]?.spell) { fieldCast.add(x); } }
         Met.fought(c, e.combat, foes, cast);
+        for (const kind of Met.used(c.readout.partyIds, e.combat)) { usedInCombat.add(kind); }
       }
     }
-    const known = c.readout.partyIds.flatMap(id => {
-      const x = c.readout.creatures.find(k => k.id === id);
-      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
-    }).filter(a => Canon.abilities[a]?.spell);
     return { life: `${seed} ${calling}`, moves: n, ...stopped ? { stopped } : {}, ...c.running ? {} : { fell: true as const },
       foes: [...foes], beside: [...beside], things: [...things],
+      carried: [...carried], equipped: [...equipped], usedInCombat: [...usedInCombat],
       places: places.size, back, crossed, trail, unled, aimless,
       sites: [...new Set([...places].map(p => /^region__s\d+/.exec(p)?.[0] ?? p))], deeds,
-      known: [...new Set(known)], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
+      known: [...new Set(Met.known(c))], field: [...field], cast: [...cast], fieldCast: [...fieldCast],
       asked: Object.fromEntries([...asked].map(([k, at]) => [k, at.size])) };
   }
   // The catalogue's ids among an act's arguments: a thing's own id ends in its kind.
   static named(c: Pick<CampaignView, 'catalog'>, id: string): string[] {
     return id.split(/[(),]/).slice(1).flatMap(a => [a, a.split('__').at(-1)!])
       .filter(a => !!c.catalog.definition(a) || !!Canon.abilities[a]?.spell);
+  }
+  private static known(c: Pick<CampaignView, 'readout'>) {
+    return c.readout.partyIds.flatMap(id => {
+      const x = c.readout.creatures.find(k => k.id === id);
+      return [...x?.base.abilities ?? [], ...x?.state.learnedAbilities ?? []];
+    }).filter(a => Canon.abilities[a]?.spell);
+  }
+  static used(party: readonly string[],
+    events: readonly { type: string; command?: { actor: string; ability: string } }[]) {
+    return events.flatMap(({ type, command }) => type === 'action' && command && party.includes(command.actor)
+      && ItemCatalog.carried(command.ability) ? [command.ability.slice('item-'.length)] : []);
   }
   static fought(c: Pick<CampaignView, 'readout'>, events: readonly { type: string }[], foes: Set<string>,
     cast: Set<string>): void {

@@ -57,8 +57,7 @@ export class MechanicsText {
         : e.target === 'random enemies' ? before
           : before && e.target === 'enemy' ? 'it' : before && e.target === 'ally' ? 'that ally' : false, told);
     });
-    const elsewhere = told?.elsewhere ?? {};
-    const level = ability.spell?.level ?? 0;
+    const elsewhere = told?.elsewhere ?? {}, level = ability.spell?.level ?? 0;
     const costs = [elsewhere.kind ? '' : level ? `Takes ${level === 8 ? 'an' : 'a'} ${Spellcasting.ordinal(level)}-level slot.`
       : ability.spell ? DreamText.cantrip(ability) : ability.cost ? `Costs ${MechanicsText.points(ability.cost)}.` : '',
     this.waits(ability) && !elsewhere.again ? `${this.capitalize(this.waits(ability))}.` : '',
@@ -147,7 +146,8 @@ export class MechanicsText {
         case 'try': return `try ${e.verb} on ${to}`;
       }
     })();
-    const qualifiers = [e.when ? 'when its condition holds' : '', e.targetTrait ? `only ${e.targetTrait} creatures` : '',
+    const qualifiers = [e.when ? 'when its condition holds' : '',
+      e.targetTrait ? `only ${e.targetTrait} creatures` : '', e.targetWithoutTrait ? `except ${e.targetWithoutTrait} creatures` : '',
       e.targetWithoutStatus ? `not those ${this.conditionName(e.targetWithoutStatus)}` : '',
       e.hitDice !== undefined ? `${e.hitDice} Hit Dice of them, the fewest first, and none of more` : '',
       e.targetHitDice ? `only creatures with ${e.targetHitDice.min && e.targetHitDice.max
@@ -308,7 +308,7 @@ export class MechanicsText {
       out.push(r >= 1 ? `immune to ${type}` : r > 0 ? `resists ${Math.round(r * 100)}% of ${type}`
         : `takes ${Math.round(-r * 100)}% more ${type}`);
     }
-    for (const [type, n] of Object.entries(m.resist ?? {})) { out.push(`${n} less ${type} from each blow`); }
+    for (const [type, n] of Object.entries(m.resist ?? {})) { out.push(`−${n} ${type} per blow`); }
     for (const type of m.immune ?? []) { out.push(`immune to ${type}`); }
     if (m.noActions) { out.push('cannot act'); }
     if (m.noSpellcasting) { out.push('cannot cast spells'); }

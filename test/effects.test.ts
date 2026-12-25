@@ -196,6 +196,57 @@ describe('controlled English effect resolution', () => {
   });
 });
 
+describe('Orsino spell effects', () => {
+  it('spares inanimate targets both on the menu for Maze and when an effect falls on a group', () => {
+    const scenario = Fixture.scenario('Deal 4 physical damage to enemies; not on inanimate.');
+    const [caster, , foe, device] = scenario.combatants as [Fighter, Fighter, Fighter, Fighter];
+    device.traits = ['inanimate'];
+    caster.level = 17;
+    caster.abilities.push('maze');
+    caster.slots = caster.maxSlots = [0, 0, 0, 0, 0, 0, 0, 1];
+    caster.ready = caster.prepared = [[], [], [], [], [], [], [], ['maze']];
+    const battle = new Battle(scenario, 'maze');
+    expect(battle.legalCommands().filter(c => c.ability === 'maze').map(c => c.target)).toEqual([foe.id]);
+    const events = battle.step({ actor: caster.id, ability: 'maze', target: foe.id });
+    expect(events.some(e => e.type === 'status' && e.detail === 'mazed' && e.amount === 100)).toBe(true);
+    const group = new Battle(scenario, 'spared');
+    Fixture.use(group);
+    expect(Fixture.hp(group, 'goblins')).toEqual([26, 30]);
+  });
+  it('adds poison to each hit for ten turns, subject to poison resistance', () => {
+    for (const [id, level, ward, dice] of [['toxicity', 4, 3, '1d6'], ['greater_toxicity', 8, 5, '2d8']] as const) {
+      for (const trial of ['hit', 'miss', 'immune']) {
+        const s = Fixture.scenario('Defend.'), hero = s.combatants[0]!, foe = s.combatants[2]!;
+        hero.level = 16;
+        hero.abilities.push(id, 'melee');
+        hero.maxSlots = hero.slots = Array.from({ length: level }, () => 1);
+        hero.prepared = hero.ready = Array.from({ length: level }, () => [id]);
+        hero.equipment.modifiers.toHit = trial === 'miss' ? -100 : 100;
+        foe.hp = foe.maxHp = 300;
+        if (trial === 'immune') { foe.equipment.modifiers.resistances = { poison: 1 }; }
+        const b = new Battle(s, 'venom');
+        b.step({ actor: hero.id, ability: id, target: hero.id });
+        const bearer = b.state.combatants.find(f => f.id === hero.id)!;
+        expect(Effects.modifiers(bearer).resistances?.poison).toBe(ward);
+        expect(Effects.hooks(bearer, 'onAttackHit')).toContainEqual(expect.objectContaining({
+          kind: 'damage', damageType: 'poison', amount: { kind: 'deem', expression: dice } }));
+        expect(Content.abilities.find(a => a.id === id)!.effects[0]).toMatchObject({ duration: 10 });
+        for (let n = 0; n < 2; n++) {
+          Fixture.nextHero(b);
+          const events = b.step({ actor: hero.id, ability: 'melee', target: foe.id });
+          const poison = events.filter(e => e.type === 'damage' && e.damageType === 'poison');
+          expect(poison.length, trial).toBe(trial === 'miss' ? 0 : 1);
+          for (const hit of poison) {
+            if (hit.type !== 'damage') { throw new Error('Expected poison damage'); }
+            expect([hit.actor, hit.target]).toEqual([hero.id, foe.id]);
+            if (trial === 'immune') { expect(hit.amount).toBe(0); } else { expect(hit.amount).toBeGreaterThan(0); }
+          }
+        }
+      }
+    }
+  });
+});
+
 describe('SRD ability-score enhancement spells', () => {
   it('casts the ability-score enhancement family at SRD values and durations', () => {
     const family = [

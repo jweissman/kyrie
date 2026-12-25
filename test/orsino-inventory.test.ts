@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { Canon } from '../src/canon/canon';
 import { OrsinoRegistry } from '../src/registry/orsino-registry';
 import { CatalogLedger } from '../src/registry/catalog-ledger';
 import { OrsinoInventory } from '../src/registry/orsino-inventory';
@@ -25,6 +26,17 @@ class Inventoried {
 describe('the Orsino inventory', () => {
   const registry = Inventoried.registry(), inventory = new OrsinoInventory(registry).build();
 
+  it('reads the installed spells, including hand adaptations and both traditions of summoning', () => {
+    for (const id of ['arcaneSpell:maze', 'arcaneSpell:plane_shift', 'arcaneSpell:dispel_magic',
+      'arcaneSpell:summon_elemental', 'divineSpell:summon_elemental']) {
+      expect(inventory.entries.find(e => e.id === id)?.status, id).toBe('integrated');
+    }
+    for (const a of Object.values(Canon.abilities)) {
+      if (a.source?.orsino && a.unsupported && Object.keys(a.unsupported).length) {
+        expect(inventory.entries.find(e => e.id === a.source?.orsino)?.status, a.name).not.toBe('integrated');
+      }
+    }
+  });
   it('decides every family of the corpus, and no family it does not have', () => {
     expect(Object.keys(OrsinoInventory.families).sort()).toEqual(Object.keys(registry.snapshot.families).sort());
     expect(inventory.entries.length).toBe(registry.snapshot.entries.length);

@@ -12,6 +12,7 @@ KyrEffect <: KyrCore {
   Outcome = ";" "a" ident "save" "against" Amount Verdict "it"  -- saved
           | ";" "resisting" Verdict "it"                         -- resisted
           | ";" "only" "on" ident ("or" ident)*                  -- only
+          | ";" "not" "on" ident                                -- excluded
   Verdict = "halves" | "negates"
   Defend = "Defend"
   Apply = "Apply" ident "to" Target "for" integer Span

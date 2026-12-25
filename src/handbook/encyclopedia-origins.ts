@@ -43,6 +43,14 @@ export class EncyclopediaOrigins {
     // A key as a record holds it: a god's by its name before its epithet (Veyra, Keeper of the Returning Path: veyra).
     const family = id.slice(0, cut), key = id.slice(cut + 1);
     if (!(family in EncyclopediaOrigins.families)) { return undefined; }
+    if (family === 'item') {
+      const table = 'data/catalog/implements.json';
+      const worked = /^wand_of_(.+)$/.exec(key) ?? /^ring_of_(?:major_|greater_)?([a-z]+)_resistance$/.exec(key);
+      if (worked && this.within(['data/catalog/items/implements.generated.json']).some(f => this.keys(f).has(key))) {
+        const line = this.keys(table).get(worked[1]!);
+        if (line) { return { file: table, line }; }
+      }
+    }
     const files = this.within([...EncyclopediaOrigins.families[family]!, ...EncyclopediaOrigins.fallback]);
     const named = key.replace(/,.*$/, '').replace(/[^a-zA-Z0-9]+/g, '_').toLowerCase();
     return this.found(files, key.split('_'), family === 'item') ?? this.template(files, key)

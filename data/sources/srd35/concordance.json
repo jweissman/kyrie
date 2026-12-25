@@ -484,6 +484,7 @@
   "silent_image": "test/small/first-hour-spells.test.ts",
   "acid_splash": "test/acid-splash.test.ts",
   "disrupt_undead": "test/disrupt-undead.test.ts",
+  "polar_ray": "test/ray-of-frost.test.ts",
   "ray_of_frost": "test/ray-of-frost.test.ts",
   "paralyzing_touch": "test/ghoul-touch.test.ts",
   "resist_fire": "test/resist-energy.test.ts",

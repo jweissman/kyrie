@@ -40,7 +40,8 @@ export class ContentCycles {
       .map(f => this.json('data', 'catalog', 'items', f).items)) as Record<string, Row>;
   }
   static abilities(): Record<string, Row> {
-    return this.json('data', 'catalog', 'abilities.json').abilities as Record<string, Row>;
+    return { ...this.json('data', 'catalog', 'orsino', 'abilities.json').abilities as Record<string, Row>,
+      ...this.json('data', 'catalog', 'abilities.json').abilities as Record<string, Row> };
   }
   static variations(): Record<string, Row> {
     return this.json('data', 'catalog', 'variations.json').variations as Record<string, Row>;
@@ -77,6 +78,7 @@ export class ContentCycles {
   static stands(cycle: Cycle, id: string, axis: string[]): string[] | undefined {
     const row = this.catalog(cycle.of)[id], abilities = this.abilities();
     switch (cycle.by) {
+      case 'resistance': return Object.keys((row?.modifiers as { resist?: Row } | undefined)?.resist ?? {});
       case 'held': return [this.school(abilities[this.spellOf(row ?? {}) ?? '']) ?? 'no spell'];
       case 'breath': return ((row?.abilities ?? []) as string[]).flatMap(a => this.effects(abilities[a]))
         .flatMap(e => this.energy(e.damageType, axis) ?? []);

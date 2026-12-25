@@ -1,6 +1,7 @@
 import kinds from '../../data/rules/encyclopedia-kinds.json';
 import met from '../../data/generation/scenes/wonders.json';
-import catalogWonders from '../../data/catalog/items/wonders.json';
+import individual from '../../data/catalog/items/wonders.json';
+import worked from '../../data/catalog/items/implements.generated.json';
 import type { CanonItemReader } from './catalog';
 import type { Entry, Section } from './model';
 import { CompanyChapters } from './phb-company';
@@ -15,7 +16,8 @@ export class EncyclopediaKinds {
   static readonly relics: ReadonlySet<string> = new Set(kinds.relics);
   static readonly peoples: Readonly<Record<string, string>> = kinds.peoples;
   // Every thing of power in the catalog's wonders file: treasure, unless marked a relic.
-  static readonly powers: ReadonlySet<string> = new Set(Object.keys(catalogWonders.items));
+  static readonly powers: ReadonlySet<string> = new Set(
+    [...Object.keys(individual.items), ...Object.keys(worked.items)]);
   private static readonly titles: Record<WonderKind, [string, string]> = {
     instrument: ['Instruments', 'an instrument'], engine: ['Engines', 'an engine'],
     phenomenon: ['Phenomena', 'a phenomenon'] };
@@ -41,7 +43,7 @@ export class EncyclopediaKinds {
   // The things of power: treasure, worn and wielded or used up, the relics among them (the owner, 28 December: "I
   // couldn't find staff of power under magic items").
   static treasure(items: CanonItemReader): Section[] {
-    const all = Object.keys(catalogWonders.items).flatMap(id => {
+    const all = [...this.powers].flatMap(id => {
       const i = items.definition(id);
       return i ? [CompanyChapters.item(id, i)] : [];
     }).sort((a, b) => a.title.localeCompare(b.title));

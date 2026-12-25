@@ -47,6 +47,17 @@ describe('what led lives meet, read every night', () => {
     expect(said).toContain('Led back over their own ground by: out 18, advance gold 12.');
     expect(said).toContain('- a warrior: 100 moves, 10 in a hundred of them back, fell');
   });
+  it('tells a wand used in combat from gear carried or seen, excluding enemy acts and old logs', () => {
+    const command = { actor: 'hero', ability: 'item-wand_of_blur' };
+    const used = Met.used(['hero'], [{ type: 'action', command }, { type: 'action', command: { actor: 'foe',
+      ability: 'item-wand_of_pain' } }, { type: 'action', command: { actor: 'hero', ability: 'blur' } }]);
+    expect(used).toEqual(['wand_of_blur']);
+    const life = Lives.of('a thief', { things: ['wand_of_blur', 'cloak', 'rope'], carried: ['wand_of_blur', 'cloak'],
+      equipped: ['cloak'], usedInCombat: used });
+    expect(MetNight.gear(Lives.three)).toEqual([]);
+    expect(MetNight.gear([...Lives.three, life])[0])
+      .toBe('In 1 measured life, companies carried 2 kinds of gear, equipped 1 and used 1 in combat (wand_of_blur).');
+  });
   it('names what is placed in the world and met by none of them', () => {
     const { things } = MetNight.unmet(Lives.three);
     expect(things.length).toBeGreaterThan(100);

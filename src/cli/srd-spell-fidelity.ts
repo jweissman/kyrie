@@ -2,6 +2,7 @@ import srd from '../../data/sources/srd35/spells.json';
 import concordance from '../../data/sources/srd35/concordance.json';
 import { Amounts } from '../rules/amounts';
 import { Lasting } from '../rules/lasting';
+import { CanonRuntime } from '../canon/canon-runtime';
 import { Canon } from '../canon/canon';
 import type { Ability } from '../rules/catalog-schema';
 import type { Effect } from 'kyr-lang';
@@ -42,6 +43,10 @@ export class SpellFidelity {
     return Object.entries(this.map).filter(([id]) => Canon.abilities[id]?.spell).map(([id, key]) => this.row(id, key));
   }
   static row(id: string, key: string, ability: Ability = Canon.abilities[id]!): SpellRow {
+    // The authored effect language and the typed spelling have the same resolution in a fight.
+    if (ability.effect && !ability.effects) {
+      ability = { ...ability, effects: CanonRuntime.ability(id, ability).effects };
+    }
     const s = this.spells[key]!, level = this.listed(s, ability.spell!.tradition), r = SpellResolution;
     const difficulty = r.dc(ability, s, level ?? ability.spell!.level);
     const fields = { level: this.level(ability, s), school: this.same(ability.spell!.school ?? '', s.school),

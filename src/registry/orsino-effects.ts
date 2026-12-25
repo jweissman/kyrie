@@ -1,4 +1,5 @@
 import type { Amount, Effect, Target } from 'kyr-lang';
+import type { Ability } from '../rules/catalog-schema';
 import type { Periodic } from '../rules/modifiers';
 
 type Raw = Record<string, unknown>;
@@ -13,6 +14,21 @@ export interface Vocabulary { saveKinds: string[]; damageTypes: string[]; bestia
 export class OrsinoEffects {
   constructor(private vocabulary: Vocabulary, private status: (s: unknown, from: string) => string | undefined,
     private saveKindOf: (id: string) => string | undefined) {}
+  static named(effects: Effect[]): string[] {
+    return effects.flatMap(e => e.kind === 'cast' ? [e.ability]
+      : e.kind === 'random' || e.kind === 'cycle' ? OrsinoEffects.named(e.effects) : []);
+  }
+  // An ability that casts another plays only if the other does.
+  static casts(abilities: Record<string, Ability>) {
+    for (const a of Object.values(abilities)) {
+      const missing = OrsinoEffects.named(a.effects ?? []).filter(id => !abilities[id] || abilities[id]!.unsupported);
+      for (const id of missing) {
+        const name = abilities[id]?.name;
+        (a.unsupported ??= {})[`cast:${id}`] = name ? `Casts ${name}, which Kyr cannot execute.`
+          : `Casts ${id}, which Kyr does not have.`;
+      }
+    }
+  }
   // Orsino amounts are Deem expressions over the acting creature's record (#str, #level); Kyr names scores in full.
   static expression(value: unknown): string {
     const names: Record<string, string> = { str: 'strength', dex: 'dexterity', con: 'constitution',
@@ -73,7 +89,8 @@ export class OrsinoEffects {
       case 'buff': case 'debuff': {
         const status = this.status(raw.status, from);
         if (!status) { return `Unknown status ${JSON.stringify(raw.status)}.`; }
-        const duration = typeof raw.duration === 'number' ? raw.duration : 3;
+        const turns = raw.duration ?? (raw.status as Raw | undefined)?.duration;
+        const duration = typeof turns === 'number' ? turns : 3;
         const save = raw.type === 'debuff' ? { save: { kind: String(raw.saveKind ?? this.saveKindOf(status) ?? 'magic'),
           difficulty: { kind: 'deem' as const, expression: `${Number(raw.saveDC ?? 15)} + #level + #bonusSpellDC` } } } : {};
         if (save.save && !this.vocabulary.saveKinds.includes(save.save.kind)) { return `Unknown save ${save.save.kind}.`; }

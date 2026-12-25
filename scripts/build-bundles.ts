@@ -4,6 +4,8 @@
 // The reports are made when they are asked for (scripts/reports.ts): made here too, they had been most of the sixteen
 // seconds each tree, rebase and page build paid (28 December).
 const root = process.cwd();
+const { GenerationImplements } = await import('./generation-implements');
+await GenerationImplements.write(root);
 const { OrsinoCatalog } = await import('../src/cli/orsino-catalog');
 await OrsinoCatalog.write(root);
 const { PerkReading } = await import('./perk-reading');

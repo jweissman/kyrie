@@ -108,13 +108,17 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Status: open (24 Dec)
     When: M22-gamma, Game
 
+  Scenario: Toxicity and Greater Toxicity poison each weapon hit
+    Spec: test/effects.test.ts
+    In: Orsino spell effects
+    Test: adds poison to each hit for ten turns, subject to poison resistance
+    Sources: OR-9880, divineSpell:toxicity and divineSpell:greater_toxicity
+
   @OR-9880 @P3 @requirement
-  Scenario: Riders on every blow, and auras
-    Wanted: Toxicity (divine 4) and Greater Toxicity (divine 8) add poison damage to every blow the holder lands
-      (bonusPoisonDamage), and Electrostatic Field (divine 7) strikes whoever comes near (onEnemyEnter). Kyr's bonus
-      damage is untyped, and it has no moment for an enemy coming near. Wanted: typed bonus damage and that moment, the
-      three brought over by them | spells-1224 (spells-orsino.md)
-    Status: open (24 Dec)
+  Scenario: Electrostatic Field strikes a foe on approach
+    Wanted: Electrostatic Field (divine 7) strikes whoever comes near (onEnemyEnter). A fight needs a moment for
+      entering reach to trigger the aura | spells-1224 (spells-orsino.md)
+    Status: open (25 Dec)
     When: M22-gamma, Game
 
   @OR-9881 @P3 @requirement
@@ -130,7 +134,10 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Wanted: Dispel Magic (arcane 2; the SRD's third) ends every condition on one, friend or foe; Kyr's targets are a
       side's, never any one. Wanted: a target at any one, and the SRD's dispel (a caster-level check against each
       spell's), the spell brought over at the SRD's level | spells-1224 (spells-orsino.md)
-    Status: open (24 Dec)
+    Spec: test/effects.test.ts
+    In: controlled English effect resolution
+    Test: casts Dispel Magic at a selected ally or foe and spends a spell slot
+    Status: closed (25 Dec). The ledger now reads the installed third-level spell and its dispel check.
     When: M22-beta, Game
 
   @OR-9883 @P3 @requirement
@@ -147,7 +154,10 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
       (Orsino's notTrait); the effect language names the creatures an effect touches ("only on undead"), never those it
       spares. Wanted: an effect barred by a trait ("not on inanimate"), and Maze brought over by it: the cheapest of the
       missing | spells-1224 (spells-orsino.md)
-    Status: open (24 Dec)
+    Spec: test/effects.test.ts
+    In: Orsino spell effects
+    Test: spares inanimate targets both on the menu for Maze and when an effect falls on a group
+    Status: closed (25 Dec). Maze uses Orsino's Will save and hundred rounds, sparing inanimate foes.
     When: M22-beta, Game
 
   @OR-9885 @P3 @requirement
@@ -176,3 +186,15 @@ Feature: Spells and rites with targets, needs, costs, durations and consequences
     Spec: test/srd-spell-structure.test.ts
     In: the spells' structure, as the SRD has it
     Test: stands each spell of the pass at the SRD's school, and at its level where that moves no draw
+
+  Scenario: The mage can call the wider family of elementals beside the cleric's four
+    Spec: test/summoning.test.ts
+    In: summoning
+    Test: keeps the two summons of elementals distinct and calls a living ally from each
+    Sources: OR-8666, arcaneSpell:summon_elemental
+
+  Scenario: Polar Ray answers armour with a ranged touch
+    Spec: test/ray-of-frost.test.ts
+    In: Polar Ray
+    Test: strikes by ranged touch for one cold die per caster level up to twenty-five, without a save
+    Sources: OR-9887, spell:polar-ray
