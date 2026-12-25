@@ -13,7 +13,7 @@ Module figments "Figments: illusions, by the senses they fool" {
     Assert probeable(?t). Assert suits(?t, ?w). Assert answers(?t, ?w). }
   // Tried by a sense it does not fool, it is seen through.
   Rule seen_through when tried(?t, ?w) and senseOf(?w, ?s) and fools(?t, ?f) and not fools(?t, ?s)
-    and not seenThrough(?t) says "It is not there: what fooled one sense could not fool this one." {
+    and not seenThrough(?t) says "It is not there. This sense was never fooled." {
     Assert seenThrough(?t). }
   // Seen through, it is nothing to try: what was there is not.
   Rule nothing_there when seenThrough(?t) and suits(?t, ?w) and senseOf(?w, ?s) { Retract suits(?t, ?w). }

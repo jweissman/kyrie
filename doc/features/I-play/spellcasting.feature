@@ -621,7 +621,25 @@ Feature: Spellcasting
       catalog holds only silence and command of sound; its first spells sound
       burst and shatter, on deafened mended to the SRD and objects as targets (shatter's broken things); ghost sound is a
       figment (OR-8585)
+    Note: 25 December (content-1225): the family's first law is met, sound breaks what is brittle (the two scenarios
+      below; data/rules/elements.kyr's shattering). Open still: ghost sound, the tones, shout, the Resonant start, and
+      silence ending the family
     When: M23, Game
+
+  Scenario: Sound breaks what is brittle: a sonic spell cast at a sealed glass thing breaks it, and fire does not
+    Spec: test/small/sound-breaks.test.ts
+    In: sound breaks what is brittle
+    Test: breaks a sealed glass case by Thunderclap cast at it, from its own row
+
+  Scenario: Every sonic spell of the catalog is offered at what suits the try, by one rule
+    Spec: test/small/sound-breaks.test.ts
+    In: sound breaks what is brittle
+    Test: offers every sonic spell of the catalog at a thing that suits the try, by one rule
+
+  Scenario: The king-barrow keeps a gold pin behind a pane of old glass, and the singing halls a note in a niche sung shut
+    Spec: test/small/sound-breaks.test.ts
+    In: what sound breaks in a deep site
+    Test: keeps what is in it until a sonic spell is cast at it, and then gives it up: bone
 
   @OR-8349 @P3 @direction
   Scenario: The Bellwright: bells that ring by turns, the Chandler's counterpart

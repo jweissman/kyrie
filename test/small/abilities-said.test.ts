@@ -53,8 +53,10 @@ describe('abilities and the world', () => {
   });
   it('counts those that enable, or write a fact of the world its authors answer', () => {
     // 2 on 26 November; 13 once fire puts what it reaches to the flame (tried(thing, burning): OR-1100); Knock among
-    // them as a verb (tried(door, opening): OR-1103).
-    expect(AbilityCensus.changing().length).toBeGreaterThanOrEqual(13);
-    expect(AbilityCensus.changing()).toEqual(expect.arrayContaining(['firebolt', 'fireball', 'knock']));
+    // them as a verb (tried(door, opening): OR-1103); 22 once thunder breaks what is brittle (tried(pane, shattering):
+    // OR-8348).
+    expect(AbilityCensus.changing().length).toBeGreaterThanOrEqual(22);
+    expect(AbilityCensus.changing()).toEqual(expect.arrayContaining(['firebolt', 'fireball', 'knock', 'thunderclap',
+      'sound_burst']));
   });
 });

@@ -2787,6 +2787,7 @@
     "test/small/families.test.ts": 789,
     "test/small/whim.test.ts": 2030,
     "test/small/content-cycles.test.ts": 774,
-    "test/small/staff-spells.test.ts": 1286
+    "test/small/staff-spells.test.ts": 1286,
+    "test/small/sound-breaks.test.ts": 4040
   }
 }

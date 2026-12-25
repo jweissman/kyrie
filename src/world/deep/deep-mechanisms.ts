@@ -5,7 +5,8 @@ import type { MechanismWords } from './deep-purposes';
 
 // What the makers cut where they sealed the way down: the site's old name, their fate, what the keeper cannot bear,
 // and the fact reading it teaches.
-interface Words { fate: string; oldup: string; bane?: string; taught?: string }
+// kept: what its brittle thing keeps, by the name the site gives it.
+interface Words { fate: string; oldup: string; bane?: string; taught?: string; kept?: string }
 
 // The working parts of a deep site, as Kyr: each a thing with states and the changes that move it, and the ways and
 // rules that follow from it, in the words its purpose gives them (a mine's cage on a winding wheel, a barrow's portal
@@ -20,7 +21,8 @@ export class DeepMechanisms {
       : l.mechanism === 'seal' && said.seal ? this.seal(l, words, said.seal) : []),
     ...said.drowned ? layout.levels.filter(l => l.flooded).flatMap(l => this.drowned(layout, l, said.drowned!)) : [],
     ...said.vent ? this.vent(layout, said.vent) : [],
-    ...said.kindling ? this.kindling(layout, said.kindling, words.taught) : []];
+    ...said.kindling ? this.kindling(layout, said.kindling, words.taught) : [],
+    ...said.brittle && words.kept ? this.brittle(layout, said.brittle, words.kept) : []];
   }
   static readonly template = KyrTemplates.parse(text);
   private static kyr(group: string, values: Record<string, string>): string[] {
@@ -33,6 +35,12 @@ export class DeepMechanisms {
     const shows = taught && k.told ? { text: `${k.catches} ${k.told}`, taught } : undefined;
     return this.kyr('kindling', { id: `${room.id}_kindling`, room: room.id, thing: k.thing, whole: k.whole,
       burnt: k.burnt, catches: shows?.text ?? k.catches, teaches: shows ? ` teaches ${shows.taught}` : '' });
+  }
+  // What sound breaks, and what it keeps until it is broken.
+  private static brittle(layout: DeepLayout, b: NonNullable<MechanismWords['brittle']>, kept: string): string[] {
+    const room = this.room(layout, b.role), q = this.q;
+    return room ? this.kyr('brittle', { id: `${room.id}_brittle`, room: room.id, thing: q(b.thing), sealed: q(b.sealed),
+      broken: q(b.broken), breaks: q(b.breaks), name: q(kept), kind: b.keeps }) : [];
   }
   static room(layout: DeepLayout, role: string): DeepRoom | undefined {
     return layout.levels.flatMap(l => l.rooms).find(r => r.role === role);

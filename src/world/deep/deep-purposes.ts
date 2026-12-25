@@ -89,6 +89,9 @@ export interface MechanismWords {
   // light keeps the room lit.
   // What its light shows of the keeper's bane, where the site has one (told).
   kindling?: { role: string; thing: string; whole: string; burnt: string; catches: string; told?: string };
+  // Something sealed in a room that sound breaks (OR-8348): what it is, sealed and broken, what is told as it breaks,
+  // and the valuable of the purpose's own that it keeps until then.
+  brittle?: { role: string; thing: string; sealed: string; broken: string; breaks: string; keeps: string };
 }
 // A way down to a level already reached, made from below where the company first comes down to it: the level and
 // the role of the room it serves; the thing there that is made to serve (its states, and the act that makes it, at
