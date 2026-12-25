@@ -49,6 +49,9 @@ export class BoardGround {
       : 0.1 + Math.round(MathUtils.clamp((eased[c]! - 0.12) / 0.75, 0,
         1) * 5) / 5 * 0.22 + (land.cover[c] === 'p' ? 0.04 : 0));
   }
+  // Whether a point of a hex seen near is in a river, where no house stands (over the whole country a town's houses are
+  // drawn close about it, on the river too).
+  under(x: number, z: number): boolean { return this.grid.near !== undefined && !!this.ways?.rivers.near(x, z, 0.08); }
   wet(c: number): boolean { const k = this.land.cover[c]; return k === '~' || k === 'o'; }
   cover(c: number): string { return this.land.cover[c] ?? '.'; }
   // How much a point of a hex's top stands above its terrace (or below it, in a river's bed).

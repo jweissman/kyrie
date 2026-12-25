@@ -10,6 +10,9 @@ import type { BoardLook } from './board-look';
 import type { BoardMark } from './board-types';
 import { Noise } from './noise';
 
+// Where something stands: its hex, and, of a hex seen near, its own point of it.
+type Standing = Pick<BoardMark, 'cell' | 'at'>;
+
 // Each place known stands on its hex in its own form, half again as large as life so that it reads from the height
 // of the map: a tower with its battlements, a lit window and a pennant; broken walls about an arch; a cave's mouth in
 // its rocks; stepping-stones; a standing stone; a camp's tent and fire; a cairn where wild country is entered. You are
@@ -36,7 +39,7 @@ export class BoardPlaces {
       g.add(this.put(new ConeGeometry(0.08, 0.12, 5), [0, 0.06, 0], new MeshStandardMaterial({ color: '#8a7550' })),
         this.look.glow(new Vector3(0.1, 0.05, 0.06), 0.4, 0.6));
     } else { this.lesser(g, kind, m.cell); }
-    return this.stand(g, m.cell);
+    return this.stand(g, m);
   }
   // A shrine under its roof, a barrow with its door, a tarn, a crag, a grove; else a cairn where a way goes in.
   private lesser(g: Group, kind: string, cell: number): void {
@@ -97,23 +100,36 @@ export class BoardPlaces {
     mouth.castShadow = false; g.add(mouth);
   }
   // Where you are: on a hex a town or a place stands on, set toward the near side of it, so as not to be lost in it.
-  lantern(cell: number, aside: number): Group {
+  lantern(at: Standing, aside: number): Group {
     const g = new Group(),
       gem = this.put(new CylinderGeometry(0, 0.045, 0.06, 4), [0, 0.26, 0],
         new MeshBasicMaterial({ color: '#fff1d0' }));
     g.add(gem, this.put(new CylinderGeometry(0.006, 0.006, 0.24, 6), [0, 0.12, 0], this.timber),
       this.look.glow(new Vector3(0, 0.25, 0), 0.7, 0.85));
-    this.stand(g, cell).position.z += aside;
+    this.stand(g, at).position.z += aside;
     return g;
   }
-  // A way over the land as it is drawn (at): where you are bound, or to what is chosen. The way shown before is taken
+  // A way over the land as it is drawn (at): where you are bound, or to what is chosen; of one point alone, no way, and
+  // the pennant where it is. The way shown before is taken
   // away, and its shapes given back (what they are made of is kept for the next).
   way(which: 'bound' | 'chosen', points: Vector2[], at: (x: number, z: number) => number, aimed = false): void {
     this.scene.remove(...this.ways[which]);
     for (const o of this.ways[which]) { o.traverse(x => BoardPlaces.free(x)); }
     this.ways[which] = [];
-    if (points.length < 2) { return; }
-    const end = points.at(-1)!, curve = new CatmullRomCurve3(points.map(p => new Vector3(p.x, 0, p.y)), false, 'centripetal');
+    if (!points.length) { return; }
+    const end = points.at(-1)!;
+    if (points.length > 1) { this.dots(which, points, at, aimed); }
+    if (which === 'bound') {
+      const flag = new Group();
+      flag.add(this.put(new CylinderGeometry(0.006, 0.006, 0.5, 6), [0, 0.25, 0], this.timber),
+        this.put(new PlaneGeometry(0.15, 0.09), [0.075, 0.45, 0], aimed ? this.gold : this.ivory));
+      flag.position.set(end.x, at(end.x, end.y), end.y); flag.scale.setScalar(this.ground.grid.stature);
+      this.ways.bound.push(flag);
+    }
+    this.scene.add(...this.ways[which]);
+  }
+  private dots(which: 'bound' | 'chosen', points: Vector2[], at: (x: number, z: number) => number, aimed: boolean): void {
+    const curve = new CatmullRomCurve3(points.map(p => new Vector3(p.x, 0, p.y)), false, 'centripetal');
     const n = Math.round(curve.getLength() / 0.15), o = new Object3D(),
       dots = new InstancedMesh(new CircleGeometry(0.028, 10), which === 'bound' ? aimed ? this.gold : this.ivory : this.pale, n);
     for (let i = 0; i < n; i++) {
@@ -122,21 +138,14 @@ export class BoardPlaces {
       o.updateMatrix(); dots.setMatrixAt(i, o.matrix);
     }
     dots.renderOrder = 5; this.ways[which] = [dots];
-    if (which === 'bound') {
-      const flag = new Group();
-      flag.add(this.put(new CylinderGeometry(0.006, 0.006, 0.5, 6), [0, 0.25, 0], this.timber),
-        this.put(new PlaneGeometry(0.15, 0.09), [0.075, 0.45, 0], aimed ? this.gold : this.ivory));
-      flag.position.set(end.x, at(end.x, end.y), end.y); this.ways.bound.push(flag);
-    }
-    this.scene.add(...this.ways[which]);
   }
   private static free(o: Object3D): void {
     (o as Partial<Mesh>).geometry?.dispose();
     if (o instanceof InstancedMesh) { o.dispose(); }
   }
-  private stand(g: Group, cell: number): Group {
-    const p = this.ground.grid.centres[cell]!; g.position.set(p.x, this.ground.levels[cell]!, p.y);
-    g.userData.cell = cell;
+  private stand(g: Group, m: Standing): Group {
+    const p = this.ground.grid.of(m); g.position.set(p.x, this.ground.levels[m.cell]!, p.y);
+    g.scale.setScalar(this.ground.grid.stature); g.userData.cell = m.cell;
     return g;
   }
   private put(g: BufferGeometry, [x, y, z]: [number, number, number], m: Material = this.stone): Mesh {

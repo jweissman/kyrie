@@ -39,6 +39,12 @@
 .aside-in { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 18px; overflow: hidden auto;
   overscroll-behavior: contain; scrollbar-width: none; padding: 4px 24px calc(14px + env(safe-area-inset-bottom)); }
 .aside-in::-webkit-scrollbar { display: none; }
+/* More of it below what is shown, or above: its edge there fades into the glass (Scrolled.useCue); in the Spectrum, no
+   line of it is drawn in part. */
+.aside-in:is([data-more], [data-above]) { --foot: 0px; --head: 0px;
+  mask-image: linear-gradient(180deg, transparent, #000 var(--head), #000 calc(100% - var(--foot)), transparent); }
+.aside-in[data-more] { --foot: 48px; }
+.aside-in[data-above] { --head: 28px; }
 .aside-in > * { flex: none; }
 .aside :is(p, dl, dd, ul, ol) { margin: 0; padding: 0; list-style: none; }
 .aside-when { font: var(--type-note); color: var(--dim); }
@@ -78,6 +84,38 @@
 .aside-other .aside-ring .left { stroke-width: 4.4; }
 .aside-other .aside-name { font: var(--t-choice); overflow-wrap: anywhere; }
 .aside-other .aside-how { max-width: 150px; text-align: right; }
+
+/* The hex they are in: the world map near, the width of the column and past its margins to the aside's own edges, its
+   own edges gone into the dark; what is on it named small. No drag or wheel is its: a finger on it scrolls the aside. */
+.aside-hex { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.aside-hex .field-land.board.near { position: relative; inset: auto; box-sizing: border-box;
+  height: clamp(224px, 30vh, 268px);
+  width: calc(100% + 48px); touch-action: pan-y; overflow: hidden; }
+.aside-hex .field-land.board.near canvas { touch-action: pan-y;
+  -webkit-mask: radial-gradient(closest-side, #000 74%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 74%, transparent 100%); }
+.aside-hex :is(.board-town, .board-sign) { cursor: default; }
+.aside-hex .found::after, .aside-hex .found i::after { content: none !important; }
+.aside-hex .board-sign { font: 400 12.5px/1 var(--do); gap: 5px; }
+.aside-hex .board-labels .board-sign i { width: 20px; height: 20px; margin: 0; }
+.aside-hex .board-sign .name { max-width: 96px; white-space: normal; text-wrap: balance; line-height: 1.15; }
+.aside-hex .board-sign.left .name { text-align: right; }
+.aside-hex .board-labels .board-sign.mine i { display: none; }
+.aside-hex .board-sign.mine .name { text-align: center; }
+.aside-hex .mine { text-shadow: 0 1px 2px #000, 0 0 5px rgba(5, 6, 9, .95), 0 0 9px rgba(5, 6, 9, .9); }
+.aside-hex .board-sign.left { flex-direction: row-reverse; }
+.aside-hex .board-sign svg { width: 12px; height: 12px; }
+.aside-hex .board-town { font-size: 11.5px; letter-spacing: .12em; }
+.aside-hex figcaption { font: var(--type-note); color: var(--dim); text-align: center; }
+.aside-hex-said { font: var(--type-note); color: var(--dim); }
+.aside-hex.told { justify-items: start; }
+.aside-hex.told figcaption { color: var(--ivory); text-align: left; }
+.aside .aside-hex.told :is(.aside-map, .aside-map.act-glyph) { justify-items: start; }
+.aside :is(.aside-map, .aside-map.act-glyph) { all: unset; box-sizing: border-box; display: grid; gap: 2px;
+  justify-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.aside-map .aside-map-of { color: var(--ivory); }
+.aside .aside-map:is(:hover, :focus-visible) .aside-map-of { text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 4px; }
 
 .aside-facts { display: grid; gap: 7px; padding-top: 16px !important; border-top: 1px solid var(--edge); }
 .aside-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); font: var(--type-note); }
@@ -123,12 +161,16 @@
   font-family: 'Unscii', monospace; -webkit-font-smoothing: none; }
 :root[data-render="spectrum"][data-aside="over"] .aside { border: 0; }
 :root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text,
-  .row-label) {
+  .aside-hex-name, .aside-map-of, .row-label) {
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
 :root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);
   font-size: var(--zx-aside); }
+:root[data-render="spectrum"] .aside-in:is([data-more], [data-above]) {
+  mask-image: linear-gradient(180deg, transparent var(--head), #000 0, #000 calc(100% - var(--foot)), transparent 0); }
+:root[data-render="spectrum"] .aside-in[data-more] { --foot: var(--cut-foot, 0px); }
+:root[data-render="spectrum"] .aside-in[data-above] { --head: var(--cut-head, 0px); }
 :root[data-render="spectrum"] .aside-foot ul { grid-template-columns: minmax(0, 1fr); }
 :root[data-render="spectrum"] .aside-other .aside-how { max-width: calc(10.5 * var(--zx-aside)); }
 :root[data-render="spectrum"] .aside.aside.aside .choice-row.choice-row { min-height: 32px; padding: 4px 8px 4px 24px;

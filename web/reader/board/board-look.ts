@@ -67,21 +67,24 @@ void main() {
   private readonly glowMap = BoardLook.glowTexture();
   constructor(private readonly scene: Scene, private readonly grid: HexGrid, private readonly knowing: BoardKnowing) {
     scene.background = new Color(BoardLook.HAZE); scene.fog = new FogExp2(BoardLook.HAZE, 0.03);
-    scene.add(new HemisphereLight('#b3bfd3', '#3a3024', 0.85));
-    const sun = new DirectionalLight('#ffd09a', 2.2), mid = new Vector3(grid.across / 2, 0, grid.down / 2);
-    sun.position.copy(mid).addScaledVector(BoardLook.toSun, Math.hypot(grid.across, grid.down) / 2 + 6);
+    // Near, a little more of the sky's light: seen from above and small, its ground read as black under its trees.
+    scene.add(new HemisphereLight('#b3bfd3', '#3a3024', grid.near === undefined ? 0.85 : 1.5));
+    const sun = new DirectionalLight('#ffd09a', 2.2), room = grid.room,
+      mid = new Vector3(room.mid.x, 0, room.mid.y);
+    sun.position.copy(mid).addScaledVector(BoardLook.toSun, Math.hypot(room.across, room.down) / 2 + 6);
     sun.target.position.copy(mid);
-    sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02; this.shadow(sun);
+    sun.castShadow = true; sun.shadow.mapSize.setScalar(grid.near === undefined ? 2048 : 1024);
+    sun.shadow.normalBias = 0.02; this.shadow(sun);
     scene.add(sun, sun.target, this.sky(mid));
   }
   // The sun's shadow cast over the whole land and no more, however large the land: as the sun sees it, the room the
   // land takes from below its lowest tiles (even as they rise) to above its tallest towers, half a hex about; its bias
   // kept as deep into the land however deep that room is.
   private shadow(sun: DirectionalLight): void {
-    const cam = sun.shadow.camera, room = new Box3(), p = new Vector3();
+    const cam = sun.shadow.camera, room = new Box3(), p = new Vector3(), { mid, across, down } = this.grid.room;
     cam.position.copy(sun.position); cam.lookAt(sun.target.position); cam.updateMatrixWorld();
-    for (const x of [-0.5, this.grid.across + 0.5]) {
-      for (const z of [-0.5, this.grid.down + 0.5]) {
+    for (const x of [mid.x - across / 2 - 0.5, mid.x + across / 2 + 0.5]) {
+      for (const z of [mid.y - down / 2 - 0.5, mid.y + down / 2 + 0.5]) {
         for (const y of [-0.8, 1.6]) { room.expandByPoint(p.set(x, y, z).applyMatrix4(cam.matrixWorldInverse)); }
       }
     }

@@ -23,7 +23,7 @@ export class BoardUnder {
     const grid = ground.grid, n = BoardUnder.REACH, spots: [number, number][] = [];
     this.known = new Set(ground.land.known);
     for (let row = -n; row < grid.height + n; row++) {
-      for (let col = -n; col < grid.width + n; col++) { spots.push([col, row]); }
+      for (let col = -n; col < grid.width + n; col++) { if (grid.sees(col, row)) { spots.push([col, row]); } }
     }
     const material = new MeshLambertMaterial({ vertexColors: true });
     material.onBeforeCompile = BoardUnder.faded;

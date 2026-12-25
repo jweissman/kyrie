@@ -34,14 +34,16 @@ export class HexView {
   private static read(campaign: CampaignView, here: string, names: ReadonlyMap<string, Entity>): HexDrawn | undefined {
     const m = campaign.module, actor = campaign.playerActor, stands = this.standing(m, here);
     const hex = stands && HexBoundary.hex(m, stands), laid = hex ? this.laid(m, hex) : undefined;
-    if (!actor || !hex || !laid) { return undefined; }
+    const cell = hex ? HexBoundary.cell(m, stands!) : undefined;
+    if (!actor || !hex || !laid || cell === undefined) { return undefined; }
     const been = new Set([...VisitedPlaces.of(campaign, actor)].flatMap(p => laid.of.get(p) ?? []));
     const ways = this.ways(campaign, laid), mine = laid.of.get(stands), aim = this.aim(campaign, here, laid);
     const known = new Set([...been, ...ways.flatMap(w => [w.from, w.to]), ...mine ? [mine] : []]);
-    return { id: hex, name: this.named(m, laid, names), ways,
+    const land = m.charts?.[hex.slice(0, hex.indexOf(':'))];
+    return { id: hex, name: this.named(m, laid, names), cell, ways,
       places: [...known].filter(id => laid.at.has(id)).sort().map(id => {
-        const [x, y] = laid.at.get(id)!;
-        return { id, name: names.get(id)?.name ?? id, kind: this.kind(m, laid, id), x, y,
+        const [x, y] = laid.at.get(id)!, sign = land?.kinds?.[id] ?? land?.signs?.[id];
+        return { id, name: names.get(id)?.name ?? id, kind: this.kind(m, laid, id), x, y, ...sign ? { sign } : {},
           ...id === mine ? { here: true as const } : {}, ...been.has(id) ? { been: true as const } : {},
           ...id === aim ? { aim: true as const } : {} };
       }) };

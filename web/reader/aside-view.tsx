@@ -1,4 +1,4 @@
-import { useState, type MouseEvent, type ReactNode } from 'react';
+import { useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ReaderApp } from './reader-app';
 import { PartyAside, type AsideAim, type AsideFact, type AsideMember, type AsideShown } from '../../src/creation/party-aside';
 import type { PageRow } from '../../src/creation/opening-pages';
@@ -7,9 +7,11 @@ import { AsideStands } from './aside-stands';
 import { BeginMenu } from './begin-menu';
 import { CharacterPage } from './character-page';
 import { GameMark } from './game-mark';
+import { HexGlance } from './hex-glance';
 import { News } from './news';
 import { SaidLine } from './said-line';
 import { Act, type Draw } from './stage/act';
+import { Scrolled } from './stage/scrolled';
 
 // The party's aside, unfolded by the frame's mark (GameMark) and put away by it (DR-382; the owner, 28 December: "a
 // hamburger that activates a thin aside (phone-width; on desktop you can leave it up as a separate viewport)"): the
@@ -21,10 +23,12 @@ export class AsideView {
     const s = app.state;
     return PartyAside.of(s.phase === 'play' ? s.frame : undefined);
   }
+  private static zx(): boolean {
+    return typeof document !== 'undefined' && document.documentElement.dataset.render === 'spectrum';
+  }
   // Words as the page's dress draws them: the Spectrum's face has no curled quote.
   static words(this: void, s: string): string {
-    const zx = typeof document !== 'undefined' && document.documentElement.dataset.render === 'spectrum';
-    return zx ? Typography.plain(s).replace(/[\u2018\u2019]/g, '\'') : Typography.curl(s);
+    return AsideView.zx() ? Typography.plain(s).replace(/[\u2018\u2019]/g, '\'') : Typography.curl(s);
   }
   static View({ app }: { app: ReaderApp }) {
     const over = AsideStands.use(app) === 'over';
@@ -37,17 +41,26 @@ export class AsideView {
       <GameMark.View app={app} within />
       <header className="aside-head">
         {shown.when && <p className="aside-when"><b>{shown.when.hour}</b>{AsideView.words(shown.when.day)}</p>}</header>
-      <div className="aside-in">
+      <AsideView.In parts={`${shown.members.length}:${shown.facts.length}:${!!shown.hex}:${!!shown.aim}`}>
         {lead && <div onClick={taken}>
           <AsideView.Lead m={lead} draw={draw} />
           {others.length > 0 && <ul className="aside-company">{others.map(m => <li key={m.id}>
             <AsideView.Other m={m} draw={draw} /></li>)}</ul>}
         </div>}
+        {shown.hex && <div onClick={taken}><HexGlance.View app={app} hex={shown.hex}
+          words={AsideView.words} told={AsideView.zx()} /></div>}
         {shown.facts.length > 0 && <dl className="aside-facts">{shown.facts.map(f => <AsideView.Fact key={f.id} f={f} />)}</dl>}
         {shown.aim && <div onClick={taken}><AsideView.Aim app={app} aim={shown.aim} draw={draw} /></div>}
         <AsideView.Foot app={app} rows={shown.foot} over={over} />
-      </div>
+      </AsideView.In>
     </aside>;
+  }
+  // What is under the head, scrolled where it is longer than the window, and saying so (aside.css): since the hex
+  // stands in it, a window 800 px high holds it all for nobody. parts: which of them stand in it.
+  private static In({ parts, children }: { parts: string; children: ReactNode }) {
+    const at = useRef<HTMLDivElement>(null);
+    Scrolled.useCue(at, parts);
+    return <div className="aside-in" ref={at}>{children}</div>;
   }
   // Someone's page opened by their likeness and their name together; in a fight only read.
   private static Opens({ m, draw, className, children }: { m: AsideMember; draw: Draw; className: string; children: ReactNode }) {
