@@ -2,12 +2,6 @@ Module goingbank "The Going Bank" {
   Relation gbCoinFound(group). Relation gbRedhandRead(group). Relation gbEvidence(group).
   Relation gbGift(group). Relation gbRejected(group). Relation gbBoardRead(group).
   Discovery gb_cord_known "Sabra's old cord records the Plait's changing gap before the Ash's riders came to the Gape.".
-  Action gb_find_coin "Pull the loose peg from the newest knot-board" at loft {
-    Requires not gbCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert gbCoinFound(actor). Give count_coin to actor. }
-    Result "A coin falls from the peg-hole. Its face shows a man holding a plaited rope. The first plaiters put it there after the bank moved a pace east and they had to weave the bridge longer.".
-  }
   Initially Assert serves(gb_riders, gb_redhand).
   Action gb_hold_join "Hold the west stub against Redhand's riders" at plait_west {
     Requires able(gb_redhand) and not befell(redhand_broken).

@@ -4,6 +4,9 @@ title: The Long Muster's Road
 ---
 SITUATION mu-coin-hint at causeway2
 [unless muCoinFound] *Under the milestone marked XLI, the stone has a shallow square worn into it. A bronze edge shows below the lichen.*
+* Lift the loose stone under the XLI milestone [id mu_find_coin; when not muCoinFound(actor); 10 minutes]
+    *A thin coin lies in the hollow. A man with a stylus looks down from its face. The road-menders struck it for the first cohort that crossed the causeway; the unnumbered mile was already their grave.*
+    (muCoinFound) (Give count_coin to actor.)
 ---
 SITUATION mu-count-square at green
 [id mu_count_square] [when befell(ash_count_begun) and not befell(ash_broken)] *Grey boards arrive at Kell with the supply carts. The reeve has put one under the bench, where the children chalk over its columns.*

@@ -3,12 +3,6 @@ Module pellam "The Liberty of the Ice" {
   Discovery ice_pellow_letter "Wystan Pellow's letters sent wool west as a public gift and the proceeds east under the Ash's mark.".
   Discovery ice_ri_word "Harker will weigh the Rì's wool on the public scale and charge no fee.".
   Discovery ice_ash_word "Harker will not weigh wool for a company sworn to the Ash.".
-  Action ice_find_coin "Lift the loose brick behind the Starling cellar shelf" at starling_cellar {
-    Requires not iceCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert iceCoinFound(actor). Give count_coin to actor. }
-    Result "A bronze disc lies in the gap, a man with a stylus on its face. The cellar keeper says it was set there when the Starling first served the bridge crews; the old brick still tastes of salt.".
-  }
   Initially Assert serves(ice_pellow_guards, ice_pellow).
   Action ice_find_letter "Search Pellow's counting-house for the second wool ledger" at counting_house {
     Requires at(ice_pellow, exchange_floor) and not icePellowGone(actor).

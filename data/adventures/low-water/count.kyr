@@ -7,14 +7,6 @@ Module lowwater "Low Water" {
   Relation lwCoinFound(group). Relation lwGateTaken(group). Relation lwReaderGone(group). Relation lwFought(group).
   Relation lwShown(group). Relation lwSawed(group). Relation lwRuanPie(group). Relation lwFennShut(group).
   Relation lwIsauraBoard(group).
-  Action lw_find_coin "Look inside the oldest pot on Ruan Tell's shelf" at taproom {
-    Requires not lwCoinFound(actor).
-    Time 10 minutes.
-    Resolve check(actor, insight, dc_fair).
-    On success { Assert lwCoinFound(actor). Give count_coin to actor. }
-    Result "The oldest pot is pewter gone black, and its brass line is riveted through a washer that is not a washer: a bronze disc with eleven strokes on it. Ruan Tell watches you prise it out. 'Grandfather put that line in,' he says. 'He said it was the only honest money he ever had.'".
-    Otherwise "Pots, lines, cards behind the taps. Ruan Tell asks if you are with the Office, and stops smiling until you say no.".
-  }
   Initially Assert serves(lw_sappers, lw_reader).
   // On the third morning the gate is through. The count shakes, and the approach comes on faster.
   Rule lw_gate_taken when at(lw_reader, w_aeneans) and watch(clock) >= 324 and not lwGateTaken(party) and not lwReaderGone(party) {

@@ -1,12 +1,6 @@
 Module hessel "The Banns at Hessel" {
   Relation hsCoinFound(group). Relation hsPyneHolds(group). Relation hsPyneBinds(group).
   Relation hsRiBread(group). Relation hsAshRefusal(group). Relation hsBoardFiled(group).
-  Action hs_find_coin "Ease the loose stone behind the Sham Castle" at sham_castle {
-    Requires not hsCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert hsCoinFound(actor). Give count_coin to actor. }
-    Result "A thin bronze coin drops into the grass. Its face is worn smooth. Lovers have carved names behind the false battlements for years; one pair left this there in place of a wedding gift.".
-  }
   Initially Assert serves(hs_press, hs_reader).
   Action hs_refuse_reader "Refuse Thatch's claim on the banns register" at vestry before hs_reader {
     Requires not hsPyneHolds(actor).

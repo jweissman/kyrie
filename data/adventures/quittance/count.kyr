@@ -2,12 +2,6 @@ Module quittance "Quittance" {
   Relation quCoinFound(group). Relation quQuornRead(group). Relation quEvidence(group).
   Relation quGift(group). Relation quRejected(group). Relation quBoardRead(group).
   Discovery qu_claim_known "The Old Exchange's first roll records the names its later clerks called unclaimed.".
-  Action qu_find_coin "Turn the loose queue-stone in the Old Exchange" at cellar_arcade {
-    Requires not quCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert quCoinFound(actor). Give count_coin to actor. }
-    Result "A worn coin rolls into the dust. Its face once showed a clerk with a stylus; only the hand remains. Tenants used to put it beneath the Exchange queue-stone as surety for the next winter's coal.".
-  }
   Person qu_mother "Mother Quorn" nowhere {
     Role "the Ash's salvage valuer, who makes the Phoenix's old claims answer for the city's dead". Ancestry human. Calling thief. Level 5. Manner stoic. Carries dagger.
     Arrives at cellar_arcade when befell(ash_count_begun) and not befell(quorn_broken) and not befell(quorn_served).

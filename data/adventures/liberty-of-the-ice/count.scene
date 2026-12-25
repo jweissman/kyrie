@@ -4,6 +4,9 @@ title: The Liberty of the Ice
 ---
 SITUATION ice-coin-hint at starling_cellar
 [unless iceCoinFound] *A loose brick behind the old cellar shelf has a narrow notch cut into its back.*
+* Lift the loose brick behind the Starling cellar shelf [id ice_find_coin; when not iceCoinFound(actor); 10 minutes]
+    *A bronze disc lies in the gap, a man with a stylus on its face. The cellar keeper says it was set there when the Starling first served the bridge crews; the old brick still tastes of salt.*
+    (iceCoinFound) (Give count_coin to actor.)
 ---
 SITUATION ice-count-exchange at exchange_floor
 [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board sits on the public scale. Wystan Pellow's name is written above the wool tallies.*

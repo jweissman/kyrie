@@ -4,14 +4,6 @@ Module raingourd "The Rain-Gourd" {
   // rains end his trade; the gourd brings them, or comes with them. A First Count coin sits where the fall comes over.
   Relation rgCoinFound(group). Relation rgSeized(group). Relation rgFactorGone(group).
   Relation rgSanneFish(group). Relation rgSanneShut(group). Relation rgTurtleBoard(group).
-  Action rg_find_coin "Reach back in behind the fall for the green glint in the lip" at pool {
-    Requires firstWater(actor) and not rgCoinFound(actor).
-    Time 10 minutes.
-    Resolve check(actor, climbing, dc_fair).
-    On success { Assert rgCoinFound(actor). Give count_coin to actor. }
-    Result "You come out of the roar with a bronze disc in your fist, green as weed. One face has eleven strokes; the other was worn blank by water long before Palla had a name.".
-    Otherwise "Your fingers close on wet moss. The glint is still there, a hand further in than you can reach.".
-  }
   Initially Assert serves(rg_hands, rg_factor). Initially Assert tolerates(rg_hands, party).
   Action rg_fight "Keep the gourd out of Coss's casks" at waterfront before rg_factor {
     Requires not rgSeized(actor).

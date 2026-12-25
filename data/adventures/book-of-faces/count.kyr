@@ -1,12 +1,6 @@
 Module ombra "The Book of Faces" {
   Relation bfCoinFound(group). Relation bfTibbShelter(group). Relation bfProvoked(group).
   Relation bfRiBread(group). Relation bfAshRefusal(group). Relation bfBoardFiled(group).
-  Action bf_find_coin "Lift the loose board beneath cot nine" at hospice_dorm {
-    Requires not bfCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert bfCoinFound(actor). Give count_coin to actor. }
-    Result "A green bronze disc rests beneath the board. A woman with a sickle is worn down to one curved stroke. The first keeper used it to mark a Bare who died before there was room in the ledger for a name.".
-  }
   Person bf_assessor "Clerk Arbel Sorn" nowhere {
     Role "an Ash assessor sent to list the Bare at the Gate of Strangers". Ancestry human. Calling thief. Level 4. Manner stoic. Carries dagger.
     Arrives at hospice_hall when befell(ash_count_begun) and not bfTibbShelter(party).

@@ -4,6 +4,9 @@ title: Behind the Wainscot
 ---
 SITUATION hl-coin-hint at waiting_stone
 [unless hlCoinFound] *At the Waiting Stone, moss has been rubbed from a narrow seam under the giant's bent hand. Three tiny bootprints end at it.*
+* Feel under the Waiting Stone's bent hand [id hl_find_coin; when not hlCoinFound(actor); 10 minutes]
+    *A green disc comes away, worn at the rim. A man with a stylus is barely visible. Bootscrape's first carter left it here for the giant who never rose, a token for the long wait before the letterbox opened.*
+    (hlCoinFound) (Give count_coin to actor.)
 ---
 SITUATION hl-ii-road at march_road
 [id hl_ii_road] [when befell(ash_count_begun)] *The first smoke from Hollins has a grey board beneath it. Someone has written RATCATCHERS on the top and the names of the house's small folk underneath.*

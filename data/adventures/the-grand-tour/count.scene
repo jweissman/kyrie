@@ -5,6 +5,9 @@ title: The Grand Tour
 ---
 SITUATION tour-coin-hint at pumphrey_office
 [unless tourCoinFound] *A ledger shelf has been nailed shut. One nail is new; the other three are green with harbour damp.*
+* Lift the new nail from the Harbourmaster's ledger shelf [id tour_find_coin; when not tourCoinFound(actor); 10 minutes]
+    *A bronze disc sits behind the shelf, a man with a stylus on its face. Pumphrey says the first harbour clerk kept one for every ship measured at Sennet's quay.*
+    (tourCoinFound) (Give count_coin to actor.)
 ---
 SITUATION tour-count-quay at quay
 [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands by the sounding line. The Ash is counting ships by their crews.*

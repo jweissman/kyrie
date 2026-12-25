@@ -1,12 +1,6 @@
 Module hume "Half the Hive" {
   Relation hhCoinFound(group). Relation hhSheltered(group). Relation hhRefused(group).
   Relation hhRiWax(group). Relation hhAshRefusal(group). Relation hhBoardSold(group).
-  Action hh_find_coin "Lift the wax seal in the Gallowtree's hollow" at gallow_hollow {
-    Requires not hhCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert hhCoinFound(actor). Give count_coin to actor. }
-    Result "A bronze disc drops into your hand. A man with a stylus is stamped on one face. The shepherds used it to mark a keeper who had counted the combs before the last swarm, when half the Wold went and half stayed.".
-  }
   Person hh_factor "Captain Marret Duskfell" nowhere {
     Role "an Ash tithe-taker sent to levy the Leavers' candles and wax". Ancestry human. Calling warrior. Level 4. Manner acerbic. Carries spear.
     Arrives at leavers_yard when befell(ash_count_begun) and not hhSheltered(party).

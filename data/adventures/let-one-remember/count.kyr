@@ -2,12 +2,6 @@ Module corrow "Let One Remember" {
   Relation lrCoinFound(group). Relation lrBrannRead(group). Relation lrEvidence(group).
   Relation lrGift(group). Relation lrRejected(group). Relation lrBoardRead(group).
   Discovery lr_chain_known "The first chain survey says the tail was not built to hold a town, but to return a weight to its old place.".
-  Action lr_find_coin "Ease the old bolt out of the hoist-house beam" at hoist_house {
-    Requires not lrCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert lrCoinFound(actor). Give count_coin to actor. }
-    Result "A coin drops from the beam. The face is worn smooth, but twelve tiny weights are still cut around the rim. It was laid here by the first chain-crew, who paid each winter's keeper from a common bowl.".
-  }
   Person lr_engineer "Master Iselt Brann" nowhere {
     Role "the Ash's engineer, here to put a winch on a chain already under strain". Ancestry human. Calling mage. Level 6. Manner grim. Carries battleaxe.
     Arrives at chain when befell(ash_count_begun) and not befell(engineer_broken) and not befell(engineer_served).

@@ -1,12 +1,6 @@
 Module eelbell "The Eel Bell" {
   Relation elCoinFound(group). Relation elSmokeTurn(group). Relation elRefused(group).
   Relation elRiGift(group). Relation elAshWarden(group). Relation elBoardFed(group).
-  Action el_find_coin "Probe the old tide-mark under the tower wall" at gate_foot {
-    Requires not elCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert elCoinFound(actor). Give count_coin to actor. }
-    Result "A worn bronze disc comes free. A woman with a sickle is faint on its face. The old Wardens kept one under the tower after the Candlemas flood, for each boat that came home to Quillet.".
-  }
   Initially Assert serves(el_levy, el_factor).
   Action el_refuse "Refuse Captain Brice's charcoal levy" at clearing before el_factor {
     Requires not elSmokeTurn(actor).

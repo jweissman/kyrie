@@ -2,6 +2,12 @@
 id: sallowfield
 title: Three Nights at Sallowfield
 ---
+// The First Count coin, for whoever looks.
+SCENE sf-coin at bell_loft
+* Feel along the oldest beam of the bell-frame [id sf_find_coin; when not sfCoinFound(actor); perception against the fair; 10 minutes]
+    success: *Under a century of pigeon-lime, the beam has a peg that is not oak. You work it out with a knife point: a bronze disc folded once, like a coin a carpenter was paid with and thought too good to spend. Eleven strokes on its face.* (sfCoinFound) (Give count_coin to actor.)
+    failure: *Lime, splinters, a nest of last year's straw. The bell hums when your elbow touches it, and you stop.*
+---
 PERSON sf_purser: Purser Ebbel Thewlis, nowhere
 Role "the Ash's purser on the Brimble road, who buys companies whose masters have stopped paying".
 Ancestry human. Calling bard. Level 3. Manner compassionate. Carries dagger.

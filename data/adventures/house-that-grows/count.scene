@@ -5,6 +5,9 @@ title: The House That Grows
 ---
 SITUATION htg-coin-hint at haddo_well
 [unless htgCoinFound] *A stone beside Haddo's well has been reset with pale mortar. The old cut on its underside points toward the barley.*
+* Lift the reset stone beside Haddo's well [id htg_find_coin; when not htgCoinFound(actor); 10 minutes]
+    *A bronze disc lies in the damp earth, its face blank from wear. Haddo says his grandfather found it in the first bucket drawn from the well, cut through the old ring's midden.*
+    (htgCoinFound) (Give count_coin to actor.)
 ---
 SITUATION htg-count-barley at barley
 [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands against the annex. Twelve panes are ruled on it; the last has no name.*

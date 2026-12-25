@@ -5,6 +5,9 @@ title: The Book of Faces
 ---
 SITUATION bf-coin-hint at hospice_dorm
 [unless bfCoinFound] *Under cot nine, a floorboard has lifted at one end. A knot from Mother Tibb's death-string has caught in the crack.*
+* Lift the loose board beneath cot nine [id bf_find_coin; when not bfCoinFound(actor); 10 minutes]
+    *A green bronze disc rests beneath the board. A woman with a sickle is worn down to one curved stroke. The first keeper used it to mark a Bare who died before there was room in the ledger for a name.*
+    (bfCoinFound) (Give count_coin to actor.)
 ---
 SITUATION bf-ii-road at road_end
 [id bf_ii_road] [when befell(ash_count_begun)] *The board at the end of the delta road has a fresh sheet beneath the request for the Customs Steps. The Ash has added a column for every stranger entering Ombra.*

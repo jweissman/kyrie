@@ -5,6 +5,9 @@ title: The Rose of Orlane
 SITUATION rl-coin-hint at tower
 [id rl_coin_hint] [unless rlCoinFound] [when dead(avarrax)] *With the dragon still, the pilgrim coin on the floor can be looked at. Most of it is gold. One disc is green.*
 [id rl_dragon_board] [when befell(ash_count_begun) and not dead(avarrax)] *A grey board lies in the hoard, scorched black along one edge. Avarrax sees you look. 'They offered me a column,' it says. 'I asked what a column was worth, and they are still counting.'*
+* Pick the green disc out of the pilgrim coin [id rl_find_coin; when dead(avarrax) and not rlCoinFound(actor); 10 minutes]
+    *Bronze, not gold, with eleven strokes on one face. Some pilgrim carried it up the hill as an offering, six hundred years after it was struck, and the dragon kept it with the rest because it was round.*
+    (rlCoinFound) (Give count_coin to actor.)
 ---
 SITUATION rl-stripping at bridge
 [if rl_sergeant is at bridge] *Grey-coated men work along the parapet with crowbars. A cart behind them holds a dozen swords prised out of the stone, with the mortar still on them.*

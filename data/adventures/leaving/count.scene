@@ -4,6 +4,9 @@ title: The Leaving Supper
 ---
 SITUATION lea-coin-hint at weir
 [unless leaCoinFound] *The lowest plank of the eel-smokehouse has a nail driven through its head, not its point.*
+* Pull the reversed nail from the eel-smokehouse plank [id lea_find_coin; when not leaCoinFound(actor); 10 minutes]
+    *A bronze disc is wedged behind the plank, a woman with a sickle on its face. Josiah says his grandfather found it when the first weir was cut; it has been listening to eels ever since.*
+    (leaCoinFound) (Give count_coin to actor.)
 ---
 SITUATION lea-count-square at square
 [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the long table. The Ash has put sixty names in the first eleven columns.*

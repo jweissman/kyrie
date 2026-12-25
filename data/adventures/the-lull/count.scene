@@ -4,6 +4,9 @@ title: The Lull
 ---
 SITUATION lul-coin-hint at wheel_pit
 [unless lulCoinFound] *Under the wheel's lowest spoke, a patch of mortar is pale against the old black stones.*
+* Pry up the pale mortar under the wheel's lowest spoke [id lul_find_coin; when not lulCoinFound(actor); 10 minutes]
+    *A green bronze disc rests in the grit, a man with a stylus worn down to one eye. The miller says the first shift at the Lull mill was counted on this stone; nobody agrees when the wheel began.*
+    (lulCoinFound) (Give count_coin to actor.)
 ---
 SITUATION lul-count-green at green
 [when befell(ash_count_begun) and not befell(ash_broken)] *Grey boards stand beside the Tump. The Ash has made a place for each striker and left the last one blank.*

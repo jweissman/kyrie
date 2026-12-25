@@ -5,12 +5,6 @@ Module romance "The Rose of Orlane" {
   Relation rlCoinFound(group). Relation rlBridgeKept(group). Relation rlFought(group).
   Relation rlSwordGiven(group). Relation rlRopeDropped(group). Relation rlTallyBurnt(group).
   Kind rl_arda_sword "a sword off Saint Arda's bridge" like longsword described "A plain knight's sword, the blade dark from three hundred years in mortar. The cross-guard is worn smooth where pilgrims touched it going over.".
-  Action rl_find_coin "Pick the green disc out of the pilgrim coin" at tower {
-    Requires dead(avarrax) and not rlCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert rlCoinFound(actor). Give count_coin to actor. }
-    Result "Bronze, not gold, with eleven strokes on one face. Some pilgrim carried it up the hill as an offering, six hundred years after it was struck, and the dragon kept it with the rest because it was round.".
-  }
   Initially Assert serves(rl_prisers, rl_sergeant).
   Action rl_fight "Stop Galt's men stripping the bridge" at bridge before rl_sergeant {
     Requires not rlFought(actor).

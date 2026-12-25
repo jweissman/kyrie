@@ -5,6 +5,9 @@ title: A Parliament of Books
 ---
 SITUATION pb-coin-hint at gutter_lane
 [unless pbCoinFound] *At the dead end of Gutter Lane, one paving brick is a printer's type, face-down. Its green edge shows.*
+* Lift the printer's type at the end of Gutter Lane [id pb_find_coin; when not pbCoinFound(actor); 10 minutes]
+    *The coin has a woman with an open book on one face. The first binders used it to pay the widow who kept their type dry through the flood at Stitchgate.*
+    (pbCoinFound) (Give count_coin to actor.)
 ---
 SITUATION pb-count-parliament at chamber
 [id pb_count_parliament] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the Great Roll. Doctor Fell has copied the names of the books into twelve columns, and left the authors for last.*

@@ -7,14 +7,6 @@ Module season "The Patient Star" {
   Relation psCoinFound(group). Relation psFactorGone(group). Relation psExposed(group). Relation psCrowded(group).
   Relation psFought(group). Relation psShowTried(group). Relation psSold(group). Relation psHoney(group).
   Relation psWendaShut(group). Relation psRunner(group).
-  Action ps_find_coin "Dig under the loose step in Old Quell" at old_quell {
-    Requires not psCoinFound(actor).
-    Time 20 minutes.
-    Resolve check(actor, digging, dc_fair).
-    On success { Assert psCoinFound(actor). Give count_coin to actor. }
-    Result "The step lifts on its third rocking. Under it, packed in grey clay, is a bronze disc with eleven strokes on it, and beside it a mason's mark: a star with one long ray, pointing east.".
-    Otherwise "Under the step is older step, and under that, rock. Your hands come up red with the plateau's dust.".
-  }
   Person ps_factor "Factor Wendel Orrage" nowhere {
     Role "the Ash's glass-factor, who buys stillglass for engines that must never tire". Ancestry human. Calling thief. Level 4. Manner cheerful. Carries dagger.
     Arrives at weighing when befell(ash_count_begun) and not psFactorGone(party).

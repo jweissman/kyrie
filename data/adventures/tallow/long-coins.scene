@@ -4,6 +4,9 @@ title: Tallow Deep
 ---
 SITUATION lc-trough-hint at green
 [unless lcTroughCoin] *A boy at the trough keeps pushing his thumb up under the stone lip and looking at it. The thumb comes out green.*
+* Feel along the underside of the trough's lip [id lc_trough_coin; when not lcTroughCoin(actor); 5 minutes]
+    *Under the lip, pressed into a seam of old lead, is a green bronze disc the size of a thumbnail. Eleven strokes round the edge, and a gap. The boy watches you take it and says nothing, with great dignity.*
+    (lcTroughCoin) (Give count_coin to actor.)
 ---
 SITUATION lc-weigh-coin
 > [id lc_weigh_coin] [when at(orpe, site) and lcCoinsWeighed(actor) < 11] Ask Mistress Orpe to weigh a counting-coin

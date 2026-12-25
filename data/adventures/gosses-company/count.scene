@@ -4,6 +4,9 @@ title: Gosse's Company
 ---
 SITUATION gc-coin-hint at press_room
 [unless gcCoinFound] *On Inchbald's imposing-stone, a screw has worked loose beside a blank space in the forme. The wood beneath it is green at one edge.*
+* Lift the loose screw beside the blank forme [id gc_find_coin; when not gcCoinFound(actor); 10 minutes]
+    *A thin bronze disc slips out. Its man with a stylus has been worn to a hand. When Pentrice first licensed every line on a stage, printers kept a coin under the stone for the sheets they dared not print.*
+    (gcCoinFound) (Give count_coin to actor.)
 ---
 SITUATION gc-ii-road at road_end
 [id gc_ii_road] [when befell(ash_count_begun)] *A grey board has been nailed over the Trial of the Wheel bills. The newest cast list is copied into its first column before the company reaches the Westgate.*

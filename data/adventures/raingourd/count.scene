@@ -4,6 +4,9 @@ title: The Rain-Gourd
 ---
 SITUATION rg-coin-glint at pool
 [if firstWater] [unless rgCoinFound] *Up where the water first comes over, a green glint is caught in a crack of the lip.*
+* Reach back in behind the fall for the green glint in the lip [id rg_find_coin; when firstWater(actor) and not rgCoinFound(actor); climbing against the fair; 10 minutes]
+    success: *You come out of the roar with a bronze disc in your fist, green as weed. One face has eleven strokes; the other was worn blank by water long before Palla had a name.* (rgCoinFound) (Give count_coin to actor.)
+    failure: *Your fingers close on wet moss. The glint is still there, a hand further in than you can reach.*
 ---
 SITUATION rg-pennant at headland
 [unless rgFactorGone] [when befell(ash_count_begun)] *The coaster off the point flies a grey pennant with twelve stripes. Her boat goes in and out of the bay all day, and comes back low in the water.*

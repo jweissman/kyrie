@@ -12,12 +12,6 @@ Module tallow "Tallow Deep" {
   Discovery lc_fc_faces "The coins' faces disagree: the stylus-man coins say Hiel was hanged for her blank column; the sickle-woman coins say she was pardoned; the blank coins say nothing, and weigh more.".
   Discovery lc_first_count "By Lucan Vey's decree, every count since the First has left its twelfth place empty for those it will not count. The Ash means to fill it.".
   Kind lc_twelfth_coin "The coin from the drawer marked NOT BLACK" is treasure worth 12 described "A counting-coin with no strokes on either face. It is warm. Mistress Orpe found it in her own drawer, where she says it has always been.".
-  Action lc_trough_coin "Feel along the underside of the trough's lip" at green {
-    Requires not lcTroughCoin(actor).
-    Time 5 minutes.
-    On success { Assert lcTroughCoin(actor). Give count_coin to actor. }
-    Result "Under the lip, pressed into a seam of old lead, is a green bronze disc the size of a thumbnail. Eleven strokes round the edge, and a gap. The boy watches you take it and says nothing, with great dignity.".
-  }
   Rule lc_coin_one when lcCoinsWeighed(party) >= 1 once
     says "'This is not money,' says Mistress Orpe. 'Money is struck to be spent, and wears at the face. This has worn at the edge, from being counted out of a bowl and into a bowl. Aenean. The First Count. One for each soul.' She looks at the bowl as if it were full." teaches lc_fc_counter {
   }

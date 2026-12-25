@@ -2,12 +2,6 @@ Module muster "The Long Muster's Road" {
   Relation muCoinFound(group). Relation muHaskRead(group). Relation muEvidence(group).
   Relation muGift(group). Relation muRejected(group). Relation muBoardRead(group).
   Discovery mu_order_known "The First Count's sealed order named every road-company but left the sapper mile blank.".
-  Action mu_find_coin "Lift the loose stone under the XLI milestone" at causeway2 {
-    Requires not muCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert muCoinFound(actor). Give count_coin to actor. }
-    Result "A thin coin lies in the hollow. A man with a stylus looks down from its face. The road-menders struck it for the first cohort that crossed the causeway; the unnumbered mile was already their grave.".
-  }
   Initially Assert serves(mu_column, mu_general).
   Action mu_open_roads "Order Hask's column off the Kell road" at green {
     Requires able(mu_general) and not befell(general_broken).

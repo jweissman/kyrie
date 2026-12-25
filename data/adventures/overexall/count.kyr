@@ -5,12 +5,6 @@ Module overexall "Over Exall" {
   // a company on the Ash's board can take his silver to see it struck, and Exall will know. A coin muffles the bell.
   Relation oxCoinFound(group). Relation oxSold(group). Relation oxSleatGone(group). Relation oxFought(group).
   Relation oxPaid(group). Relation oxMossGiven(group). Relation oxFotherShut(group). Relation oxPerch(group).
-  Action ox_find_coin "Unwind the fleece from the bell's clapper" at bell_chamber {
-    Requires not oxCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert oxCoinFound(actor). Give count_coin to actor. }
-    Result "A green bronze disc drops out of the wool into your palm. Some ringer long ago bound it to the clapper's tongue to stop its knock. Eleven strokes on one face; the other is smooth where it struck the bell.".
-  }
   Initially Assert serves(ox_winch, ox_sleat).
   Action ox_fight "Cut the cable on Sleat's winch-sled" at field before ox_sleat {
     Requires not oxFought(actor).

@@ -1,12 +1,6 @@
 Module hollins "Behind the Wainscot" {
   Relation hlCoinFound(group). Relation hlJoryDiversion(group). Relation hlProvoked(group).
   Relation hlRiBread(group). Relation hlAshRefusal(group). Relation hlBoardScrap(group).
-  Action hl_find_coin "Feel under the Waiting Stone's bent hand" at waiting_stone {
-    Requires not hlCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert hlCoinFound(actor). Give count_coin to actor. }
-    Result "A green disc comes away, worn at the rim. A man with a stylus is barely visible. Bootscrape's first carter left it here for the giant who never rose, a token for the long wait before the letterbox opened.".
-  }
   Initially Assert serves(hl_hunters, hl_scout).
   Action hl_refuse "Refuse Mottle's demand for the Wainscot's names" at mat_tap before hl_scout {
     Requires not hlJoryDiversion(actor).

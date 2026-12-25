@@ -7,14 +7,6 @@ Module larum "The Quiet in the Sky" {
   Relation lqCoinFound(group). Relation lqHeraldGone(group). Relation lqMarched(group). Relation lqFought(group).
   Relation lqToldTokens(group). Relation lqHelped(group). Relation lqSheepskin(group). Relation lqNanceShut(group).
   Relation lqSaltashCounter(group).
-  Action lq_find_coin "Lift the top stones of the cairn, one by one" at high_cairn {
-    Requires not lqCoinFound(actor).
-    Time 20 minutes.
-    Resolve check(actor, perception, dc_fair).
-    On success { Assert lqCoinFound(actor). Give count_coin to actor. }
-    Result "Under the third stone, in a hollow pressed into frozen moss, a bronze disc lies face up where somebody laid it: eleven strokes, and a twelfth scratched across them all, as if someone had tried to close the count and could not.".
-    Otherwise "Stones, frost, a wind that wants your fingers. If anything was left here, the cairn is keeping it.".
-  }
   Person lq_herald "Ulpian Sarre" nowhere {
     Role "a herald of the Ash, the only other breather on the Field, who has come up the Pass to recruit the dead". Ancestry human. Calling bard. Level 4. Manner stoic. Carries dagger.
     Arrives at banner_lanes when befell(ash_count_begun) and cameUp(party) and day(clock) > upDay(clock) and not lqHeraldGone(party).

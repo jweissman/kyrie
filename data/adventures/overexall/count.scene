@@ -4,6 +4,9 @@ title: Over Exall
 ---
 SITUATION ox-coin-hint at bell_chamber
 [unless oxCoinFound] *The fleece on the clapper is lumpy on one side, as if something flat were bound in with it.*
+* Unwind the fleece from the bell's clapper [id ox_find_coin; when not oxCoinFound(actor); 10 minutes]
+    *A green bronze disc drops out of the wool into your palm. Some ringer long ago bound it to the clapper's tongue to stop its knock. Eleven strokes on one face; the other is smooth where it struck the bell.*
+    (oxCoinFound) (Give count_coin to actor.)
 ---
 PERSON ox_sleat: Engineer Corwen Sleat, nowhere
 Role "an Ash engineer of sky-engines, come to buy a whale's lift by the bladder". Ancestry human.

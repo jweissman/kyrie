@@ -3,6 +3,12 @@ cast: lq_herald (Ulpian Sarre), lq_lancers (Sarre's lancers)
 id: larum
 title: The Quiet in the Sky
 ---
+// The First Count coin, for whoever looks.
+SCENE lq-coin at high_cairn
+* Lift the top stones of the cairn, one by one [id lq_find_coin; when not lqCoinFound(actor); perception against the fair; 20 minutes]
+    success: *Under the third stone, in a hollow pressed into frozen moss, a bronze disc lies face up where somebody laid it: eleven strokes, and a twelfth scratched across them all, as if someone had tried to close the count and could not.* (lqCoinFound) (Give count_coin to actor.)
+    failure: *Stones, frost, a wind that wants your fingers. If anything was left here, the cairn is keeping it.*
+---
 SITUATION lq-tokens at halt_cross
 [if lq_herald is at banner_lanes] [when haltStands()] *On Trophy Row the swapping has changed. Nobody will trade the little notched tokens. They are carried in fists, and looked at, and put away again.*
 ---

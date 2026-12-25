@@ -5,6 +5,9 @@ title: Let One Remember
 ---
 SITUATION lr-coin-hint at hoist_house
 [unless lrCoinFound] *Under the hoist-house's oldest bolt, a scrap of green bronze is caught in the frozen grease.*
+* Ease the old bolt out of the hoist-house beam [id lr_find_coin; when not lrCoinFound(actor); 10 minutes]
+    *A coin drops from the beam. The face is worn smooth, but twelve tiny weights are still cut around the rim. It was laid here by the first chain-crew, who paid each winter's keeper from a common bowl.*
+    (lrCoinFound) (Give count_coin to actor.)
 ---
 SITUATION lr-count-chain at chain
 [id lr_count_chain] [when befell(ash_count_begun) and not befell(ash_broken)] *The Ash's grey board is fastened to a Chain link. Its columns record each town that has held the mountain down.*

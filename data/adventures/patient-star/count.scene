@@ -3,6 +3,12 @@ cast: ps_factor (Factor Wendel Orrage), honey_seller (Ezh's aunt), wenda (Sister
 id: season
 title: The Patient Star
 ---
+// The First Count coin, for whoever looks.
+SCENE ps-coin at old_quell
+* Dig under the loose step in Old Quell [id ps_find_coin; when not psCoinFound(actor); digging against the fair; 20 minutes]
+    success: *The step lifts on its third rocking. Under it, packed in grey clay, is a bronze disc with eleven strokes on it, and beside it a mason's mark: a star with one long ray, pointing east.* (psCoinFound) (Give count_coin to actor.)
+    failure: *Under the step is older step, and under that, rock. Your hands come up red with the plateau's dust.*
+---
 SITUATION ps-crowded-yard at weighing
 [if psCrowded] *The licence board at the weighing-yard gate has twelve names for the month, all in one hand. Pike will not look at it.*
 ---

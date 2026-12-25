@@ -8,6 +8,9 @@ SITUATION qu-coin-hint at cellar_arcade
 [id qu_count_exchange] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board has been set beside the old Exchange queue. The clerk now asks for a name before he asks what is owed.*
 [id qu_ash_broken] [when befell(ash_broken)] *The board is gone. The queue has become a queue again, with all its usual arguments.*
 [id qu_ash_triumphs] [when befell(ash_triumphs)] *The Exchange has shut its doors. A clerk reads its debtors into the street from a grey board.*
+* Turn the loose queue-stone in the Old Exchange [id qu_find_coin; when not quCoinFound(actor); 10 minutes]
+    *A worn coin rolls into the dust. Its face once showed a clerk with a stylus; only the hand remains. Tenants used to put it beneath the Exchange queue-stone as surety for the next winter's coal.*
+    (quCoinFound) (Give count_coin to actor.)
 ---
 EVENT qu_mother_falls when at(qu_mother, cellar_arcade) and not able(qu_mother) and (not able(qu_fence) or routed(qu_fence)) and assails(qu_fence, party)
 *The salvage men drop their hooks. Quorn takes one last look at the queue-stone and goes up the steps alone.*

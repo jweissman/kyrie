@@ -1,12 +1,6 @@
 Module cleave "The Cradle Across the Cleave" {
   Relation clCoinFound(group). Relation clDiversion(group). Relation clProvoked(group).
   Relation clOathGift(group). Relation clAshToll(group). Relation clTallyRefused(group).
-  Action cl_find_coin "Lift the old anchor-stone at the Stub" at stub {
-    Requires not clCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert clCoinFound(actor). Give count_coin to actor. }
-    Result "A green bronze disc lies in the hollow. Eleven strokes circle a blank face. The old bridge was free, and the people who kept it left a coin under each anchor so a crossing would be remembered without a toll.".
-  }
   Initially Assert serves(cl_collectors, cl_counter).
   Action cl_refuse "Refuse Pell Durn's count at the haulers' shed" at shed before cl_counter {
     Requires not clDiversion(actor).

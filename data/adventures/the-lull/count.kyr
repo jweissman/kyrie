@@ -3,12 +3,6 @@ Module lull "The Lull" {
   Discovery lul_stone_record "The oldest marks on the Tump count the strikers' turns, not the people who slept beneath it.".
   Discovery lul_ri_word "Piran will set the mill wheel to the west road's measure for a company sworn to the Rì.".
   Discovery lul_ash_word "Piran will not mend a wheel for a company carrying the Ash's count.".
-  Action lul_find_coin "Pry up the pale mortar under the wheel's lowest spoke" at wheel_pit {
-    Requires not lulCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert lulCoinFound(actor). Give count_coin to actor. }
-    Result "A green bronze disc rests in the grit, a man with a stylus worn down to one eye. The miller says the first shift at the Lull mill was counted on this stone; nobody agrees when the wheel began.".
-  }
   Initially Assert serves(lul_stone_guard, lul_aeleth).
   Action lul_read_stone "Trace the old turn-marks on the striker stone" at strike_post before lul_aeleth {
     Requires not lulAelethGone(actor).

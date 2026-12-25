@@ -3,12 +3,6 @@ Module leaving "The Leaving Supper" {
   Discovery lea_old_colour "The Gannick Company never gave Hollis Drey its colours; he sold a false set from the Skellet stores.".
   Discovery lea_ri_word "Gannick will set a place at the table for the Rì's runners and send them with the Company's meal.".
   Discovery lea_ash_word "Gannick will not share her supper with a company sworn to the Ash.".
-  Action lea_find_coin "Pull the reversed nail from the eel-smokehouse plank" at weir {
-    Requires not leaCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert leaCoinFound(actor). Give count_coin to actor. }
-    Result "A bronze disc is wedged behind the plank, a woman with a sickle on its face. Josiah says his grandfather found it when the first weir was cut; it has been listening to eels ever since.".
-  }
   Initially Assert serves(lea_drey_guards, lea_drey).
   Action lea_find_colour "Search under the Bell and Barrow's old table for the real colours" at kitchen {
     Requires at(lea_drey, camp) and not leaDreyGone(actor).

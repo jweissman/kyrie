@@ -4,6 +4,9 @@ title: The Weather Drove
 ---
 SITUATION wd-coin-hint at pen
 [unless wdCoinFound] *The empty pen's green hollow has a hard rim beneath the grass. One corner of bronze catches the light.*
+* Cut the turf at the rim of the empty pen [id wd_find_coin; when not wdCoinFound(actor); 10 minutes]
+    *The disc is green and cold. A woman with a sickle is on its face. The salt wives used to leave it at the pen when the drove brought its cloud home; the cloud stopped coming, but the coin stayed.*
+    (wdCoinFound) (Give count_coin to actor.)
 ---
 SITUATION wd-count-cistern at cistern
 [id wd_count_cistern] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board stands beside the cistern's falling water-line. The chalk count goes up as the water goes down.*

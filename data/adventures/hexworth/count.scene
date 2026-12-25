@@ -5,6 +5,9 @@ title: A Voice for Hexworth
 // ── A coin, under the drowned ──────────────────────────────────────────────────────────────────────────────
 SITUATION hx-coin-hint at nave
 [unless hxCoinFound] *Under the lowest of the drowned tablets the floor has been patched, a hand's width, with a different mortar.*
+* Pick out the patch of new mortar under the lowest tablet [id hx_coin_dig; when not hxCoinFound(actor); 15 minutes]
+    *Behind the patch is a hollow the size of an egg, and in it a green bronze disc on a bed of sheep's wool. Eleven strokes round the rim, and a gap. On its face a woman with a sickle, worn almost away. Father Culver, watching over your shoulder, says that someone wanted it kept dry, and was not a mason.*
+    (hxCoinFound) (Give count_coin to actor.)
 ---
 // ── When the Ash begins to count ───────────────────────────────────────────────────────────────────────────
 SITUATION hx-count-square at square

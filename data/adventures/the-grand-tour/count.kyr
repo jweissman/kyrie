@@ -3,12 +3,6 @@ Module sennet "The Grand Tour" {
   Discovery tour_blue_letter "The Blue Cords copied a letter from the Harbourmaster's book and altered its tide mark.".
   Discovery tour_ri_word "Pumphrey will clear one berth for a Rì ship without the usual harbour fee.".
   Discovery tour_ash_word "Pumphrey will not clear a berth for a company sworn to the Ash.".
-  Action tour_find_coin "Lift the new nail from the Harbourmaster's ledger shelf" at pumphrey_office {
-    Requires not tourCoinFound(actor).
-    Time 10 minutes.
-    On success { Assert tourCoinFound(actor). Give count_coin to actor. }
-    Result "A bronze disc sits behind the shelf, a man with a stylus on its face. Pumphrey says the first harbour clerk kept one for every ship measured at Sennet's quay.".
-  }
   Person tour_spymaster "the Spymaster of the Blue Cords" nowhere {
     Role "the Ash's master of letters at Sennet". Ancestry human. Calling thief. Level 8. Peaceable. Pronouns they.
     Manner acerbic. Carries dagger.

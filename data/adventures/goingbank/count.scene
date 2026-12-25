@@ -4,6 +4,9 @@ title: The Going Bank
 ---
 SITUATION gb-coin-hint at loft
 [unless gbCoinFound] *The newest knot-board has a loose peg at the bottom. Green bronze shines in the hole behind it.*
+* Pull the loose peg from the newest knot-board [id gb_find_coin; when not gbCoinFound(actor); 10 minutes]
+    *A coin falls from the peg-hole. Its face shows a man holding a plaited rope. The first plaiters put it there after the bank moved a pace east and they had to weave the bridge longer.*
+    (gbCoinFound) (Give count_coin to actor.)
 ---
 SITUATION gb-count-lip at lip_end
 [id gb_count_lip] [when befell(ash_count_begun) and not befell(ash_broken)] *A grey board is nailed to the windlass. The riders count the village by the rope lengths it still owes.*
