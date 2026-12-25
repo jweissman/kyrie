@@ -1172,7 +1172,16 @@
       {
        "id": "pleasures-not-errands",
        "title": "Pleasures taken without becoming an undertaking or a sale",
-       "feature": "scene"
+       "feature": "scene",
+       "pins": [
+        "a taproom by day",
+        "a taproom after dark",
+        "a town's green",
+        "the shrine's garden and the merchant's clock",
+        "the lanes and the fields by day",
+        "the water, the hill and the wild",
+        "what a town's green has of its own"
+       ]
       },
       {
        "id": "art-memory",
