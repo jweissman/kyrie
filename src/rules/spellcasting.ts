@@ -64,9 +64,9 @@ export class Spellcasting {
       if (!slots.length) { return creature; }
       creature.base.maxSlots = slots; creature.state.slots = [...slots];
     }
-    // Its own spells first, and what every one of its calling may say after them: a cleric's two prayers of letters and
-    // of fog had taken both her slots, her cure in neither (OR-11120).
-    const calling = Creation.classOf(creature.classId)?.abilities ?? [], shared = new Set(calling);
+    // Its own spells first, and what every one of its calling knows besides after them: a cleric's two prayers of
+    // letters and of fog had taken both her slots, her cure in neither (OR-11120).
+    const shared = new Set(Creation.classOf(creature.classId)?.besides);
     const all = this.known(creature);
     const known = [...all.filter(id => !shared.has(id)), ...all.filter(id => shared.has(id))];
     const most = creature.base.maxSlots;

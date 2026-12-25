@@ -301,6 +301,9 @@ export interface CharacterClass {
   // Spell slots by spell level for each character level (row 0 is level 1); a high casting attribute adds the SRD's
   // bonus slots (Spellcasting.bonus). Cantrips need no slot.
   spellcasting?: { attribute: Attribute; slots: number[][] };
+  // Of its abilities, the spells everyone of the calling knows beside their own, which name a slot only after those: a
+  // cleric's prayers of letters and of fog (OR-11120).
+  besides?: string[];
   // A psion's power points for each character level (row 0 is level 1), the attribute's modifier added: the one pool
   // (mana) its powers spend, every point back on a long rest (the 3.5 SRD's Psion, OR-2440).
   powers?: { attribute: Attribute; points: number[] };

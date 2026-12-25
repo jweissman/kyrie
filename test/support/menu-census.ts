@@ -188,7 +188,9 @@ export class MenuCensus {
         const turning = q.rows.filter((r, i) => !(r.id === q.back?.id && i === q.rows.length - 1)
           && !(!n && ([DangerRows.id, OnwardRows.id].includes(r.id) || dark && r.id === PlaceQuestion.more))
           && !(n && r === turns && (own || led))
-          && (/^(Back|Leave|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')));
+          && (/^(Back|Something else|More)\b/.test(r.label) || /^focus:page:/.test(r.command ?? '')
+            // An act that begins with the word (Leave an offering, at a shrine) leaves nothing.
+            || /^Leave\b/.test(r.label) && !/^make_offering\(/.test(r.command ?? '')));
         const items = q.rows.length + (n && led ? q.controls.length : 0);
         return [...items > 4 ? [`page ${n}: ${items} rows`] : [],
           ...turning.map(r => `page ${n}: a row "${r.label}"`)];

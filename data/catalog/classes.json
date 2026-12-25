@@ -559,6 +559,10 @@
         "comprehend_languages_divine",
         "obscuring_mist_divine"
       ],
+      "besides": [
+        "comprehend_languages_divine",
+        "obscuring_mist_divine"
+      ],
       "playable": true,
       "skills": [
         "mending",

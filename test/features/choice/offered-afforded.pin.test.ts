@@ -17,12 +17,11 @@ describe('Choice & Consequence › Nothing offered that cannot be paid for', () 
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Oakhythe is Streamhold).
     for (const step of ['To the landing at Streamhold', 'To Levan\'s store']) { await j.step(step); }
     const r = new Runner(j.session), talk = () => r.ask(JSON.stringify({ act: 'talk:region__s1_merchant' }));
-    // A torch, a candle and two rations carried, and nothing found to sell: what Levan says leads, and Trade waits a
-    // page down.
-    const first = said(await talk());
-    expect(labels(first)).not.toContain('Trade');
-    const next = first.offer.primary.find(o => o.label === 'Something else…')!;
-    expect(labels(said(await r.ask(JSON.stringify({ act: next.id }))))).toContain('Trade');
+    // A torch, a candle and two rations carried, and nothing found to sell: what Levan says leads, and Trade, bearing
+    // no colour, stands after it where there is room (DR-405; until 24 December it had waited a page down).
+    const first = said(await talk()), trade = first.offer.primary.find(o => o.label === 'Trade');
+    expect(labels(first).at(-2)).toBe('Trade');
+    expect(trade?.aspects).toEqual([]);
     // Without a light (the torch and the candle set down), the cheapest light stands in Trade's place, one row, the
     // purchase itself; and the place leads Levan's row with it.
     for (const step of ['a torch: Set down here', 'a candle: Set down here']) { await j.step(step); }
