@@ -61,6 +61,32 @@ describe('an aim met', () => {
     };
     expect([await after(' within streamhold'), await after('')]).toEqual([undefined, 'region__bring']);
   });
+  // Said by which aim the act met, and why, on the act's own record (OR-11280, a review the owner passed on, 24
+  // December): any aim gone in the same act as any milestone's experience had been said met.
+  it('is kept on the record with the milestone it was met by, and one that lapses beside another\'s is not met', async () => {
+    const met = (t: Tiny) => (t.campaign.history.at(-1)!.consequences ?? []).flatMap(c => c.kind === 'aim'
+      ? [[c.aim, c.by]] : []);
+    expect(met(await taken())).toEqual([['t__gone', 't__m_pin']]);
+    // To ask after her on the lane is wanted no more once the pin's story is read, and was never done.
+    const lapsed = await taken(shaft.replace('Objective gone when not carries(party, pin) toward top "Search {top} for any sign of her."',
+      'Objective gone when not knows(party, story) toward lane "Ask on {lane} after her."'));
+    expect([Undertakings.held(lapsed.campaign).some(o => o.id === 't__gone'), met(lapsed)]).toEqual([false, []]);
+    expect(told(lapsed).filter(l => l.startsWith('Your aim is met'))).toEqual([]);
+  });
+  // And an aim met by arriving, which earns nothing (OR-11209; the gold follower of 24 December, P80, P126, P137: three
+  // leads followed to the way into another country, the aim gone there and nothing said).
+  it('is said to be met by the first coming to the place it was for, and by no other', async () => {
+    const walk = async (when: string) => {
+      const t = await Tiny.start(shaft.replace('not carries(party, pin) toward top', `${when} toward foot`),
+        { horizon: ['belongings'] });
+      t.follow('gone');
+      await t.perform('go(t__rungs,t__foot)');
+      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t)];
+    };
+    expect(await walk('not been(party, foot)')).toEqual([[{ kind: 'aim', aim: 't__gone', by: 't__foot',
+      handled: 'covered', witness: 'at:t__foot' }], ['Your aim is met.']]);
+    expect(await walk('at(party, top)')).toEqual([[], []]);
+  });
   it('is not said where none was followed, nor of one that ends with nothing seen through', async () => {
     expect(told(await taken(shaft, false))).toEqual([]);
     expect(told(await taken(shaft.replace(/ {2}Milestone.*\n/, ''))).filter(l => l.startsWith('Your aim is met'))).toEqual([]);

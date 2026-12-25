@@ -91,8 +91,9 @@ export class ToldConsequences {
     return out;
   }
   // The covered consequences a line of the telling owes: what the place come to, the fight's end and the journal tell
-  // are their own (at, fight:end, note), and what is the log's (experience, mana) is the log's.
-  private static readonly own: ReadonlySet<ActConsequence['kind']> = new Set(['moved', 'fight-ended', 'experience', 'mana']);
+  // are their own (at, fight:end, note), an aim met is AimMet's, and what is the log's (experience, mana) is the log's.
+  private static readonly own: ReadonlySet<ActConsequence['kind']> = new Set(['moved', 'fight-ended', 'aim',
+    'experience', 'mana']);
   static owed(event: Pick<CampaignEvent, 'consequences' | 'prelude'>): ActConsequence[] {
     return this.all(event).filter(c => c.handled === 'covered'
       && !this.own.has(c.kind) && !c.witness.startsWith('note:'));

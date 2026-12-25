@@ -1,5 +1,6 @@
 import { ModuleWriter, ObservationText, type Change, type Module, type Operator, type World, type WorldDelta } from 'kyr-lang';
 import type { CombatEvent } from '../model';
+import { AimsConcluded, type Concluding } from './aims-concluded';
 import { LedOut } from './led-out';
 import { PutBy } from './put-by';
 import { RegardConsequences } from './regard-consequences';
@@ -12,8 +13,9 @@ import { ToldWitness, type Witness } from '../record/told-witness';
 // regarded: whose regard for the company its own changes wrote (RegardConsequences), its words said or not.
 // delta: the command's own (World.delta, OR-9505), carried live with it: what the act did is read from it, never from
 // a second comparison of the two worlds (OR-9912).
+// goals: the installed modules' goals, which an aim may be met by (AimsConcluded).
 export interface Act { combat?: readonly CombatEvent[]; id?: string; said?: readonly string[];
-  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta }
+  wrote?: readonly string[]; regarded?: readonly string[]; delta?: WorldDelta; goals?: Concluding['goals'] }
 // A measure's value before the act and after it, as the delta holds them (its fact gone, its fact come).
 type Measured = Map<string, { before: number; after: number }>;
 // What an act did to the company, read from its delta and its events: the consequences its record keeps
@@ -35,7 +37,8 @@ export class ActConsequences {
       ...this.conditions(changes, members, before, after),
       ...this.learned(changes, members, after, { combat, said, words }),
       ...RegardConsequences.of(delta, company, { before, after, done: act.regarded }),
-      ...this.moved(changes, company), ...this.ended(combat)];
+      ...this.moved(changes, company), ...this.ended(combat),
+      ...AimsConcluded.of(company, before, after, { delta, combat, goals: act.goals })];
   }
   static covered<C extends ActConsequence>(c: C, witness: Witness): C { return { ...c, handled: 'covered', witness }; }
   // Things in the order they were given, where a gain says so (the lantern, then the flasks: "You take a lantern and
@@ -54,12 +57,12 @@ export class ActConsequences {
   // they are among what is told of it (none, broken off, the shelter unsafe or the company down: others in their
   // place): what they name (ActionParts.account), and what the act wrote, which they tell of (whoever joins or leaves,
   // the author's: see people).
-  static done(host: { playerActor: string | undefined; world: World }, by: { before: World; delta: WorldDelta;
+  static done(host: { playerActor: string | undefined; world: World; installations?: Concluding['goals'] }, by: { before: World; delta: WorldDelta;
     seen: { noted: WorldDelta }; combat: readonly CombatEvent[]; action: Operator; success: boolean;
     words: false | { names: readonly string[] } }): ActConsequence[] {
     const { before, combat, action, success, words } = by, world = host.world;
     const written = success ? action.success : action.failure;
-    return this.of(host.playerActor, before, world, { combat, id: action.id,
+    return this.of(host.playerActor, before, world, { combat, id: action.id, goals: host.installations,
       regarded: written.flatMap(c => RegardConsequences.relations.has(c.call.name) ? [c.call.args[0]!] : []),
       delta: by.seen.noted.changes.length ? world.delta(before) : by.delta, ...words ? { said: words.names,
         wrote: written.map(c => c.call.name) } : {} });
