@@ -2786,6 +2786,7 @@
     "test/small/harm-ahead.test.ts": 4800,
     "test/resting-grounds-browser.test.ts": 60000,
     "test/small/resting-need.test.ts": 1300,
-    "test/small/book-anatomy.test.ts": 1360
+    "test/small/book-anatomy.test.ts": 1360,
+    "test/small/talk-lens-put-away.test.ts": 520
   }
 }
