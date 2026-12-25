@@ -24,7 +24,7 @@ Read by nightly run 51541802343, written 24 Dec 08:48 UTC; what the tree holds r
 
 - Fun: not measured since 29 Nov (doc/architecture/owner-verdicts.jsonl).
 - Cold play: cold rounds: 34 kept, 27 counting (reference-loop v2, the terminal runner, headless: 29 to 48, the median 39); 0 above 60 of 100. Another 12 failed without a score in the same period (the tree at 2ebebcdde, 24 Dec 08:48).
-- Rendered play: careful-reader (3 runs) 6.7 findings per 100 inputs (previous three 5.4) [telling 0.5, reckoning 1.5, acts 0.5, world 0.7, other 0.5, unclassified 3.0], reached town, town, unknown, no scores through c44f3b41. impatient-presser (3 runs) 11.1 findings per 100 inputs [telling 2.6, reckoning 1.9, acts 0.4, world 1.5, other 1.5, unclassified 3.2], reached level 2, level 3, unknown, no scores through c44f3b41 (rendered v3 logs, the tree at 2ebebcdde, 24 Dec 08:48).
+- Rendered play: careful-reader (3 runs) 6.7 findings per 100 inputs (previous three 5.4) [telling 0.5, reckoning 1.5, acts 0.5, world 0.7, other 0.5, unclassified 3.0], reached town, town, unknown, no scores through c44f3b41. impatient-presser (3 runs) 10.5 findings per 100 inputs [telling 2.6, reckoning 1.9, acts 0.4, world 1.5, other 1.5, unclassified 2.6], reached level 2, level 3, unknown, no scores through c44f3b41 (rendered v3 logs, the tree at 2ebebcdde, 24 Dec 08:48).
 
 **Is play trustworthy?**
 
