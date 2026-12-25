@@ -46,7 +46,9 @@ describe('the way out to whoever would go along', () => {
       await t.perform(step);
     }
     expect(t.glance.continuance?.said).toBe('Your aim\'s fight is beyond you alone: ask Hob, at the green, to go with you.');
-    expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Out to the ford']);
+    expect(t.glance.acts.map(a => a.label)).toEqual(['Out to the ford']);
+    // The way there is the step, gold (OR-11544): in a deep's far hall it had stood plain, the fourth of the four.
+    expect(t.gold.map(a => a.label)).toEqual(['Out to the ford']);
   }, 60000);
   // For a fight the company could win as it stands, the help is said to better it, never that it is beyond them: the
   // page had said "beyond" of foes whose own row said that they could be beaten.
@@ -70,7 +72,8 @@ describe('the way out to whoever would go along', () => {
     for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
       'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait']) { await t.perform(step); }
     expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
-    expect(t.glance.acts.map(a => `${a.why} ${a.label}`)).toEqual(['out Up to the adit mouth']);
+    expect(t.glance.acts.map(a => a.label)).toEqual(['Up to the adit mouth']);
+    expect(t.gold.map(a => a.label)).toEqual(['Up to the adit mouth']);
   }, 60000);
   // One alone goes in with whoever stands at the way in and would go along, asked before and not after (OR-11319): four
   // led lives of sixteen had gone down past them, met what was there, come straight back up and asked.

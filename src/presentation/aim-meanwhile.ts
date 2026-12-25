@@ -94,18 +94,22 @@ export class AimMeanwhile {
       && c.whys.some(w => w === 'companion' || w === 'help')) : undefined;
     return step && { step, name: CompanySenses.label(campaign, help!.who) };
   }
-  // Someone it knows of elsewhere, by the way to them, who and where said: the walk there, where the page offers it as
-  // one; else home, where they are in the first town; else the first step of the way there.
+  // Someone it knows of elsewhere, by the way to them, who and where said (to): the walk there, where the page offers
+  // it as one; else home, where they are in the first town; else the first step of the way there.
   private static known(aim: AimCase): { step: Candidate; said: string } | undefined {
-    const { campaign, screen } = aim, help = Outmatched.helper(campaign), here = screen.place.id;
+    const help = Outmatched.helper(aim.campaign), step = this.to(aim, help);
+    const at = help && (EntityIndex.of(aim.campaign.module.entities).byId.get(help.at)?.name ?? help.at);
+    return step && help ? { step, said: `${CompanySenses.label(aim.campaign, help.who)}, at ${at}, ${
+      help.paid ? 'is looking for work' : 'might come along'}.` } : undefined;
+  }
+  // The step of the way to them from here; none where they are here.
+  static to(aim: AimCase, help = Outmatched.helper(aim.campaign)): Candidate | undefined {
+    const { campaign, screen } = aim, here = screen.place.id;
     if (!help || help.at === here) { return undefined; }
     const open = aim.open.filter(c => !c.barred && !c.marks.some(m => !!m.ask));
-    const step = open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
+    return open.find(c => c.choice === `travel:${help.at}` || aim.to(c) === help.at)
       ?? (WayPast.townly(campaign)(help.at) ? this.home(aim)?.step : undefined)
       ?? this.toward(aim, open, WayPast.first(campaign, here, id => id === help.at));
-    const at = EntityIndex.of(campaign.module.entities).byId.get(help.at)?.name ?? help.at;
-    return step && { step, said: `${CompanySenses.label(campaign, help.who)}, at ${at}, ${
-      help.paid ? 'is looking for work' : 'might come along'}.` };
   }
   private static toward(aim: AimCase, open: Candidate[], first?: string): Candidate | undefined {
     return first ? open.find(c => !!c.exit && aim.to(c) === first) : undefined;

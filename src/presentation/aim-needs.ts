@@ -7,6 +7,7 @@ import { AimFriend } from './aim-friend';
 import { AimGrown } from './aim-grown';
 import { AimHurt } from './aim-hurt';
 import { AimInstead } from './aim-instead';
+import { AimMeanwhile } from './aim-meanwhile';
 import { AimStandoff } from './aim-standoff';
 import { AimStride } from './aim-stride';
 import { AimWaits } from './aim-waits';
@@ -60,8 +61,12 @@ export class AimNeeds {
     // own sake, else the way toward the town, where the help is (as besides). The monk's first level had led down to
     // the foot of the stair, the bone hounds beyond it, and straight back up, by its two ways, round (OR-10310's
     // reckoning, the hounds deadly).
-    return { ...AimInstead.said(c, said),
+    const told = { ...AimInstead.said(c, said),
       ...AimFriend.out(c.acts, AimInstead.nearer(c.acts), () => WayPast.townward(c.campaign, c.at)) };
+    // And the way to them is the step, gold, wherever one is known, before any other aim (OR-11544): told in the bone
+    // hall to ask Dharash, at Fargrim's house, s22's warrior was led to take up another's fall, and never asked him.
+    const way = AimMeanwhile.to(c, help);
+    return way ? { ...told, ...AimGrown.led(told.acts, way, said) } : told;
   }
   private static helper(c: AimCase): Promoted | undefined {
     const led = c.acts.find(a => a.why === 'help' || c.cands.some(x => x.choice === a.choice && x.whys.includes('help')));
