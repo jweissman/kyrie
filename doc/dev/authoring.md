@@ -612,9 +612,10 @@ repeats, tests, traces and reach, and keeps each kind of evidence apart ([checkl
   the world underneath without changing where play goes is re-pinned with `bun scripts/trace-repin.ts <trace>`; it
   refuses where play goes elsewhere.
 - **Led lives** ([workflow.md](workflow.md#led-lives)): `bun scripts/census/met.ts [--moves=n] [seed…]` plays lives led
-  by the page alone and lists the foes, things, sites and spells they came upon; the nightly holds it. `bun
-  scripts/census/item-pipeline.ts --items` says how far each kind of thing has come: defined, usable, aligned, placed,
-  useful, integrated.
+  by the page alone and lists the foes, things, sites and spells they came upon; the nightly holds it.
+- **The content flow** ([content-flow.md](content-flow.md)): `scripts/support content` reads the things, spells and
+  kinds of creature through their stages (defined, usable, aligned, placed, useful, integrated) and lists the kinds
+  stuck before each. Pick a slice from those lists, and read that page before adding to a catalog.
 - **The world gate** (`bun run quantity`) and **the experience gate** (`bun run quality`, from one replay of the golden
   walk) read the world's numbers; never widen a band to pass.
 - **Write properties, not transcripts.** Assert the phase, the fact, that an act is offered or not, that a line

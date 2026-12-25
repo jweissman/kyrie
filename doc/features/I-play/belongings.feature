@@ -505,11 +505,46 @@ Feature: Belongings with a history
     Status: open (24 Dec)
     When: M22-beta, World
 
+  Scenario: the spells' stages are each held at their count or above
+    Spec: test/small/spell-pipeline.test.ts
+    In: the spells of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Sources: OR-9865 (the owner, 24 December); scripts/census/spell-pipeline.ts
+
+  Scenario: a spell is read by an ability's place in the data, never by a word
+    Spec: test/small/spell-pipeline.test.ts
+    In: the spells of the catalog, defined to integrated
+    Test: reads a spell where an ability stands, never where its name is a common word
+    Sources: OR-9865; scripts/census/spell-ways.ts
+
+  Scenario: the creatures' stages are each held at their count or above
+    Spec: test/small/creature-pipeline.test.ts
+    In: the kinds of creature of the catalog, defined to integrated
+    Test: holds each stage at its count or above
+    Sources: OR-9865 (the owner, 24 December); scripts/census/creature-pipeline.ts, over the likeness census (OR-9726)
+
+  Scenario: a kind of creature is placed by a story or a table that fields it as a species
+    Spec: test/small/creature-pipeline.test.ts
+    In: the kinds of creature of the catalog, defined to integrated
+    Test: reads a kind as placed where a story or a table fields it as a species
+    Sources: OR-9865; scripts/census/creature-pipeline.ts
+
+  Scenario: the kinds stuck before each stage are listed, each with its reason
+    Spec: test/small/content-flow.test.ts
+    In: the content flow's negative space
+    Test: says each stage's count and the first kinds stuck before it, each with its reason
+    Sources: OR-9865; the owner, 25 December ("bootstrap a content creation flow. But part of this has to be
+      pipeline"); `scripts/support content`, doc/dev/content-flow.md
+
   @OR-9865 @P2 @direction
   Scenario: Spells, creatures and abilities read through the same pipeline
     Wanted: Spells, creatures and abilities read through the same pipeline as things (defined, usable, aligned,
       placed, useful, integrated), each stage a ratchet that only rises: a spell castable and cast somewhere it
       matters, a creature placed and met, an ability that changes a fight or a check; the encyclopedia's likeness
       census (OR-9726) is the creatures' first reading | the owner, 24 December (asks/2026-12-17-gear.md)
-    Status: open (24 Dec)
+    Status: open (25 Dec, content-1225): spells and creatures are read, each stage a ratchet (the five scenarios
+      above; scripts/census/spell-pipeline.ts, creature-pipeline.ts, `scripts/support content`). Left: abilities
+      that are no spell (techniques, feats, traits) are read by no pipeline; "cast" and "met" are counted over the
+      night's led lives as totals (scripts/census/met-night.ts) and joined to no spell's or kind's row; a spell
+      with no SRD entry named (169 of 337) is not read for aligned · before: open (24 Dec)
     When: M22-beta, Instruments
