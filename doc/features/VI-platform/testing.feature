@@ -876,3 +876,21 @@ Feature: Testing instruments
     Status: open (25 Dec): the gate's own rebase and its measured ratchets make the tree another one most times, so the
       gain waits on their being made before CI's run
     When: M22-beta, Instruments
+
+  @OR-11327 @P2 @requirement
+  Scenario: A landing shows which of the register's rows and pins it takes away
+    Wanted: A row closed, a pin retired and the pin that takes its place are three things, and the census of them is one
+      list, so a loss by accident reads like a retirement. At landing the rows and the pins each show their own
+      difference from main: "OR-7281 closed and kept, its old pin retired, OR-11254 its replacement" | a review the owner
+      passed on, 25 December (asks/2026-12-25-haystack-98.md; DR-421)
+    Status: open (25 Dec)
+    How: ratchets/haystack-census.json read at the two shas by scripts/haystack.ts, printed by scripts/landing/gate.sh
+    When: M22-beta, Instruments
+
+  @OR-11328 @P3 @requirement
+  Scenario: The haystack CI runs is the one a builder has, and says how old a reading is
+    Wanted: CI's shadow run is pinned to 0.3.20 where a builder's own is 0.5.4. The newer one is pinned in a change of its
+      own, its boundary coverage read, and the health measure shown with the hour it was taken | a review the owner passed
+      on, 25 December (asks/2026-12-25-haystack-98.md; DR-421)
+    Status: open (25 Dec)
+    When: M22-beta, Instruments
