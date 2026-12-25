@@ -53,6 +53,24 @@ describe('an aim that has come to a stop', () => {
     await t.play('Ask the smith about iron');
     expect(t.gold.map(a => a.exit)).toEqual(['exit:t__green']);
   });
+  // A wheel nothing opened had been gone back to after each thing looked at in the next room, fourteen times in forty
+  // moves (talirawe's mage).
+  it('is led back to less soon each time it comes to the same stop there', async () => {
+    const words = ['tin', 'lead', 'brass'], heard = words.map(w => `  Relation ${w}_told(group).
+  Topic ${w} with smith "Ask {smith} about ${w}" when true once { Says "'None,' says {smith}.".
+    On discuss { Assert ${w}_told(actor). } }
+`).join('');
+    const t = (await Tiny.start(town.replace('  Company party', `${heard}  Company party`),
+      { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('levy');
+    const back: boolean[] = [];
+    await t.perform('go(t__forgedoor,t__forge)');
+    for (const word of ['iron', ...words]) {
+      await t.play(`Ask the smith about ${word}`);
+      back.push(t.gold.length > 0);
+      if (t.gold.length) { for (const to of ['green', 'forge']) { await t.perform(`go(t__forgedoor,t__${to})`); } }
+    }
+    expect(back).toEqual([true, false, true, false]);
+  });
   // The page of the aim taken up had stood for both: s7's commoner took up another at the barrow's mouth, went out by
   // it, and was led back in for the first, twice over.
   it('is not led back to after another aim was taken up there', async () => {
