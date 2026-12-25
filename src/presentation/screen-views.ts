@@ -31,9 +31,8 @@ export class ScreenViews {
   // The views by name.
   // chart: the plan of the rooms about the company, which the page draws for a site's rooms and a level's plan
   //   (web/compositions: folio, inhabited; the reader's plan view), and nothing else reads.
-  // hex: the hex the company is in, as it knows it (HexView), which the party's aside holds (PartyAside); read only,
-  //   and no row of any page's. Laid where a client draws it (the terminal's aside), never on the page's every frame:
-  //   the whole hex laid out held a life's first page 200 ms longer, and nothing on the page drew it (OR-11323).
+  // hex: the hex the company is in, as it knows it (HexView), which the party's aside holds (PartyAside) beside every
+  //   place's page; read only, and no row of any page's.
   // trade: every counter where the company stands (TradeModel), drawn by a talk (TalkQuestion's wares, the page's
   //   talk), never by the place's own page: a still turn in a town had read every merchant's shelf for nothing.
   // services: where in the town food, light, gear and remedies are found (Services), which no step draws now (the
@@ -45,8 +44,9 @@ export class ScreenViews {
     trade: { lay: ScreenViews.trade.bind(ScreenViews, false), whole: ScreenViews.trade.bind(ScreenViews, true) },
     services: { lay: ScreenViews.services, whole: ScreenViews.services } };
   static readonly names = Object.keys(this.views) as ViewName[];
-  // The screen with the views the page draws on every frame it is given laid on it (the page's host:
-  // EngineHost.frame), whatever its step: the rooms' plan.
+  // The screen with the view the page draws on every frame it is given laid on it (the page's host:
+  // EngineHost.frame), whatever its step: the rooms' plan. The hex is the party's aside's alone, laid while that is
+  // open and after the frame has gone (EngineHex).
   static paged(campaign: CampaignView, screen: Screen): Screen { return this.drawn(campaign, screen, ['chart']); }
   // The views the step asked draws, for every client (the engine's, never a client's own): a talk, the counters
   // where it is held (the wares bought and sold in it); the place's page, none.

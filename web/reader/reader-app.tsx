@@ -57,6 +57,7 @@ import { SheetRows } from './sheet-rows';
 import { GlanceStage } from './stage/glance';
 import { Folds } from './folds';
 import { FlightRecorder } from './flight-recorder';
+import { HexHeld } from './hex-held';
 import type { Stall } from './engine-watchdog';
 import { AuthorLink } from './author-link';
 import { SerialSet, type SerialOn } from './serial-set';
@@ -248,6 +249,7 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
       // Kept in order: a world going into the vault is waited on before the states after it (see WorldVault).
       this.keeping = this.keeping.then(() => this.keep(message)).catch(() => undefined);
     } else if (message.kind === 'unkept') { if (!this.state.unkept) { this.setState({ unkept: message.said }); } }
+    else if (message.kind === 'hex') { HexHeld.take(message); }
     else if (message.kind === 'progress') { this.setState({ stage: message.stage, step: message.step }); }
     else if (message.kind === 'frame' && this.state.frame && FightRefresh.is(this.state.frame, message.frame)) {
       // Only its standing reckoned again: the keyboard's place kept (OR-1351).

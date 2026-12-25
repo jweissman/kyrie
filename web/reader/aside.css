@@ -87,9 +87,10 @@
 
 /* The hex they are in: the world map near, the width of the column and past its margins to the aside's own edges, its
    own edges gone into the dark; what is on it named small. No drag or wheel is its: a finger on it scrolls the aside. */
-.aside-hex { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.aside-hex { --hex-h: clamp(224px, 30vh, 268px); margin: 0; display: grid; gap: 6px; justify-items: center; }
+.aside-hex.awaited:not(.told) { font: var(--type-note); height: calc(var(--hex-h) + 6px + 1lh); }
 .aside-hex .field-land.board.near { position: relative; inset: auto; box-sizing: border-box;
-  height: clamp(224px, 30vh, 268px);
+  height: var(--hex-h);
   width: calc(100% + 48px); touch-action: pan-y; overflow: hidden; }
 .aside-hex .field-land.board.near canvas { touch-action: pan-y;
   -webkit-mask: radial-gradient(closest-side, #000 74%, transparent 100%);
@@ -163,6 +164,9 @@
 :root[data-render="spectrum"] .aside :is(p, b, dt, dd, dd span, .aside-name, .aside-line, .aside-aim-of, .aside-aim-text,
   .aside-hex-name, .aside-map-of, .row-label) {
   font: 400 var(--zx-aside)/1.35 'Unscii', monospace !important; letter-spacing: 0; }
+/* Room for the hex's name and a few of its places before their words come, so that what is under them seldom moves. */
+:root[data-render="spectrum"] .aside-hex.told { font: 400 var(--zx-aside)/1.35 'Unscii', monospace; min-height: 6lh;
+  align-content: start; }
 :root[data-render="spectrum"] .aside-likeness img { filter: grayscale(1) contrast(1.6); image-rendering: pixelated; }
 :root[data-render="spectrum"] .aside-ring { stroke: #9A9A9A; shape-rendering: crispEdges; }
 :root[data-render="spectrum"] .aside-facts > div { grid-template-columns: 6em minmax(0, 1fr);

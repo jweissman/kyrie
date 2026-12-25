@@ -1,7 +1,8 @@
 import type { SessionCheckpoint } from '../../src/session/play-session';
 import type { CampaignSave } from '../../src/campaign/campaign-types';
 import type { Call, Entity, WorldState, World } from 'kyr-lang';
-import type { Entry, SaveSummary } from '../../src/creation/protocol';
+import type { Entry, Leaf, SaveSummary } from '../../src/creation/protocol';
+import type { Screen } from '../../src/presentation/screen-types';
 import type { Campaign } from '../../src/campaign/campaign';
 import { FictionalTime } from '../../src/time/fictional-time';
 import { BuildStamp } from '../../src/session/build-stamp';
@@ -230,4 +231,10 @@ export class KeptGame {
     return [a, b];
   }
   static named([a, b]: [number, number]): string { return `${a.toString(36)}${b.toString(36)}`; }
+  // Taken up again, what the company is about and the last thing it did (a game continued after a reload gave no word
+  // of either: the play-structure investigation's PT-36).
+  static recap(log: readonly Entry[], screen: Screen): Leaf['recap'] {
+    const aim = screen.objectives[0], last = log.findLast(e => e.said);
+    return { ...aim ? { aim } : {}, ...last ? { last: { said: last.said!, told: last.lines[0] ?? '', at: last.at } } : {} };
+  }
 }
