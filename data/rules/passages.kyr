@@ -12,6 +12,9 @@ Module world_passages "Passages, obstacles and the condition of things" {
   // A way that does not say where it goes, until the company has been there: the decoy of two, said by its own
   // name, "By the left-hand way", not by the room it leads to (Let One Remember's F6, LOR-11).
   Relation unmarked(passage).
+  // From a place where the ways part, the place beside it that is nearer the way down, as the makers' own sign there
+  // says (the deep sites': DeepTold): the way's row says so, to whoever has light to see the sign by.
+  Relation leadsDeeper(place, place).
   Relation connects(passage, place, place).
   Relation on(entity, passage).
   Relation guards(group, passage).

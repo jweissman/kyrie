@@ -190,6 +190,7 @@ export class Passages {
       ...k.oneWay ? { oneWay: true } : {}, ...k.unmarked && !visited.has(k.destination) ? { unmarked: true } : {},
       ...k.keyed ? { keyed: true } : {},
       ...Ways.lurking(this.world, this.actor, here, k.destination) ? { lurks: true } : {},
+      ...Ways.deeper(this.world, this.actor, here, k.destination) ? { deeper: true } : {},
       visited: visited.has(k.destination), acts };
   }
   // Whether a way goes from the hex of the country the company stands in to another (see HexBoundary): the map's to
