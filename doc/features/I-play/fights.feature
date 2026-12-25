@@ -1034,6 +1034,59 @@ Feature: Fights that cost
       where it could end someone (Provocation.arrival, test/small/aim-continuity): s4's thief and her friend had been
       led in gold into the spider's ore bin. Each of s4's four lives now enters an adventure
 
+  @OR-11154 @P1 @defect @met
+  Scenario: The hand leads with the fighter's own moves, and the way out never stands above them
+    Wanted: "Why is 'flee' ever ranked above abilities?" The hand of a grave fight read Strike, Fight on, Flee, More…, and
+      an ordinary one Strike, Abilities, Other, Fight this turn: no move of the fighter's own was named on it, though
+      the tactics score every one each turn | the owner's play, 24 December (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
+    Spec: test/small/fight-pace.test.ts
+    In: the fight's pace
+    Test: stands under the blow and a move of the fighter's own, the way out after them all
+
+  @OR-11158 @P1 @requirement
+  Scenario: A round is seen blow by blow
+    Wanted: "We really need to explore ways to make it more active and engaging. It's very flat and boring … it just needs
+      a lot more energy. We should think about how the Spectrum theme does this". A round's blows fall one after
+      another on the page: who strikes leans to it, who is struck is knocked back, what it cost rises off them and their
+      bar falls then, a miss is seen to miss; a press goes straight to the end of it, and stillness is kept where motion
+      is unwanted. Nothing flashes a colour (DR-035) | the owner's play, 24 December (asks/2026-12-24-crunch-dungeons-active-fights.md, DR-401)
+    How: the exchanges the frame already holds (CombatScreen.exchanges: actor, struck, heavy), played by the page in
+      their order; then the same on the Spectrum; then sound; and the active time of OR-10930 read against it
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-11181 @P1 @requirement
+  Scenario: A barrier, temporary hit points and absorption are told apart
+    Wanted: "Defend should give you some clear positive bonus, or +5 to a very visible shield that absorbs damage … we
+      should carefully differentiate temp hp from barrier from absorb-like effects etc". Every one of them is a status's
+      tempHp today, spent in the order the statuses came. Acceptance: a barrier is put up by Defend, stands before the
+      rest, is seen on the card as its own bar and is gone when its holder's turn comes round; temporary hit points do
+      not add, the better holds; an absorption takes one kind of harm only; and the log names which took a blow | the
+      owner, 24 December (asks/2026-12-24-cards-realtime-combat.md, DR-402)
+    How: Defenses for what turns each blow, one pool type with a kind beside Effects' soak; design/fight-from-a-deck.md
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-11182 @P1 @requirement
+  Scenario: What a blow will do, and what a foe means to do, is said before the choice
+    Wanted: "You could get a projection of how much damage an attack is likely to cause". Acceptance: a row that strikes
+      says the harm it will likely do to the foe it is aimed at, as a range and against that foe's own protections; and
+      each foe's card shows the act it has declared, at whom, and when it falls | the owner, 24 December
+      (asks/2026-12-24-cards-realtime-combat.md, DR-402)
+    How: BattleState.intents and Telegraph hold the foe's half already; the range from the act's dice through Defenses
+    Status: open (24 Dec)
+    When: M22-beta, Game
+
+  @OR-11183 @P2 @direction
+  Scenario: A fight is played from a deck
+    Wanted: "a realtime combat flow dispensing with most of the options. You just control your character. Actions are
+      drawn from a deck, wildfrost style … The idea would be enemies are playing cards too", with every spell a card,
+      artifacts awake in a place of their own on the table, and the whole a part a story includes or leaves out | the
+      owner, 24 December (asks/2026-12-24-cards-realtime-combat.md, DR-402)
+    How: design/fight-from-a-deck.md: read first without a page, over the reference fights; a page only if the choices
+      matter there
+    Status: open (24 Dec); an experiment, no part of beta's close
+
   @OR-11133 @P1 @requirement
   Scenario: A life meets ten times the fights, and they are harder
     Wanted: A led life of a hundred moves fights ten times where it fought once, whatever its calling, on the road, in the

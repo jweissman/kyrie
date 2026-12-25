@@ -55,9 +55,9 @@ describe('whom to strike', () => {
     // hand's menu, where its rows stood (OR-1563: they had been drawn in the details column, at a wide screen's left),
     // the question and Not now beside them in the details region.
     expect(asked.match(/role="toolbar"/g)).toHaveLength(1);
-    // The hand's height kept: room for its two rows (Attack and Spells), whatever the number of targets.
+    // The hand's height kept: room for its four rows (Strike, two spells and More…), whatever the number of targets.
     const menu = new RegExp('^<div class="hand aiming"><div class="hand-menu whom" role="toolbar" '
-      + 'aria-label="Whom" style="grid-template-rows:repeat\\(2, var\\(--choice-h\\)\\)"');
+      + 'aria-label="Whom" style="grid-template-rows:repeat\\(4, var\\(--choice-h\\)\\)"');
     expect(asked).toMatch(menu);
     // No question said over them (the owner's playtest, 5 December: the form implies it); Not now beside them.
     const beside = /<div class="hand-detail"[^>]*><div class="aiming" role="status" aria-label="[^"]*whom\?">/;

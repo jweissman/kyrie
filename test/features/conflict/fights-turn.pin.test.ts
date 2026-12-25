@@ -48,7 +48,7 @@ describe('Conflict › A fight blows cannot win has a turn in it', () => {
       // That it could fall back, only where the fight's own standing is hard or worse (OR-3302, below).
       expect(screen.grind).toBe(`Your blows barely bite them, and they keep most of their strength${
         dire(screen.danger) ? ': you could fall back.' : '.'}`);
-      const away = ChoiceList.combat(screen).find(s => s.id === 'away');
+      const away = ChoiceList.combat(screen).find(s => s.id === 'out');
       expect(away?.choices.map(c => c.id)).toEqual(['ability:flee']);
       expect(away?.choices[0]?.about).toContain(screen.grind);
     }

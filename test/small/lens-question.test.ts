@@ -84,10 +84,12 @@ describe('a fight\'s hand', () => {
     const hand = FightHand.of(sections), pages = Object.values(hand.levels).flat();
     expect(pages.every(p => p.rows.length <= 4)).toBe(true);
     const top = hand.levels[FightHand.top]![0]!;
-    expect(top.rows.map(r => r.id)).toEqual(['strike', 'flee', FightHand.kindId('abilities'), FightHand.more]);
+    expect(top.rows.map(r => r.id)).toEqual(['strike', 'a1', 'a2', FightHand.more]);
     // More… holds the rest, and every kind opens on a level of its own whose Back goes where it came from.
-    expect(hand.levels[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('spells'),
-      FightHand.kindId('other'), 'fight:auto', FightHand.back]);
+    expect(hand.levels[FightHand.rest]![0]!.rows.map(r => r.id)).toEqual([FightHand.kindId('abilities'),
+      FightHand.kindId('spells'), FightHand.more, FightHand.back]);
+    expect(hand.levels[FightHand.rest]![1]!.rows.map(r => r.id)).toEqual(['flee', FightHand.kindId('other'),
+      FightHand.more, FightHand.back]);
     expect(hand.levels.other![0]!.rows.map(r => r.id)).toEqual(['shoot', 'defend', 'wait', FightHand.back]);
     expect(hand.levels.other![0]!.to[FightHand.back]).toBe(FightHand.rest);
     // Five abilities two at a time, More… and Back counted.
@@ -99,8 +101,7 @@ describe('a fight\'s hand', () => {
   it('is the blow, the kinds and the pace as they are where they fit', () => {
     const hand = FightHand.of([section('strike', [move('strike')]), section('abilities', [move('a1')]),
       section('pace', [move('fight:auto')])]);
-    expect(hand.levels[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', FightHand.kindId('abilities'),
-      'fight:auto']);
+    expect(hand.levels[FightHand.top]![0]!.rows.map(r => r.id)).toEqual(['strike', 'a1', 'fight:auto']);
     expect(FightHand.whom([1, 2, 3], 0).shown).toEqual([1, 2, 3]);
     expect(FightHand.whom([1, 2, 3, 4, 5], 0).shown).toEqual([1, 2]);
   });
