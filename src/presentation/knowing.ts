@@ -2,6 +2,7 @@ import { PresenterNode } from './presenter-graph';
 import { HexBoundary } from '../hex-boundary';
 import type { ItemCatalog } from '../item-catalog';
 import { ItemKnown } from './item-known';
+import { Beliefs } from '../narrative/beliefs';
 import { Valuable } from '../narrative/valuable';
 import type { CampaignView } from '../campaign-view';
 import { DeclaredReads, type Predicate, type Call, type Operator, ModuleWriter, ObservationText, WorldReceipts, type World } from 'kyr-lang';
@@ -167,11 +168,7 @@ export class Knowing {
   moved(action: Operator): Moved | undefined { return Telling.moved(this.world, action, this); }
   sways(action: Operator): boolean { return !!this.moved(action); }
   // News an act brings whoever it is said to: something the company knows, that they are told and have not heard.
-  brings(action: Operator): boolean {
-    return this.world.relates('heardOf') && (action.success ?? []).some(c => c.kind === 'assert'
-      && c.call.name === 'heardOf' && c.call.args[0] === action.speaker && this.knows(c.call.args[1]!)
-      && !this.world.test(c.call));
-  }
+  brings(action: Operator): boolean { return Beliefs.news(this.world, action).some(f => this.knows(f)); }
   // Both, as the screen's grouping reads them (ChoiceGrouping: Choice.teaches, Choice.sways).
   get foresight(): { teaches: (a: Operator) => boolean; sways: (a: Operator) => boolean } {
     return { teaches: this.teaches.bind(this), sways: this.sways.bind(this) };

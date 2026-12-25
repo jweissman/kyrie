@@ -1,5 +1,5 @@
-import { type Call, type Change, type Module, ModuleWriter, type Operator, type Predicate, World, WorldMemo,
-  type WorldRule } from 'kyr-lang';
+import { type Call, type Change, type Module, type Operator, type Predicate, World, WorldMemo, type WorldRule } from 'kyr-lang';
+import { Beliefs } from '../narrative/beliefs';
 import { Outcome, type Foreseeing } from './outcome';
 
 // What a telling would move someone to do (CL-31; the critical path's third gate, causal telling): a thing the company
@@ -40,14 +40,10 @@ export class Telling {
   // belief.kyr's refuted_heard, a rule for anyone and any claim, which the plain conditions read above are not).
   private static shaken(world: World, action: Operator, at: { actor: string; listener: string; company: Foreseeing }):
     Moved | undefined {
-    if (!world.relates('refutes')) { return undefined; }
-    const call = ModuleWriter.call.bind(ModuleWriter), evidence = this.evidence(world, action, at.actor);
-    const told = evidence.filter(f => (action.success ?? []).some(c => c.kind === 'assert' && c.call.name === 'heardOf'
-      && c.call.args[0] === at.listener && c.call.args[1] === f) && !world.test(call('heardOf', at.listener, f)));
-    const held = told.flatMap(f => world.related('refutes', f)).map(r => call('believes', at.listener, r.args[1]!))
-      .some(c => world.test(c) && at.company.foresees(c));
-    return held ? { kind: 'influence', evidence, telling: action.id.replace(/\(.*$/, ''), listener: at.listener,
-      act: 'refuted_heard' } : undefined;
+    const evidence = this.evidence(world, action, at.actor);
+    const told = Beliefs.news(world, action).filter(f => evidence.includes(f));
+    return Beliefs.against(world, at.listener, told).some(c => at.company.foresees(c)) ? { kind: 'influence', evidence,
+      telling: action.id.replace(/\(.*$/, ''), listener: at.listener, act: 'refuted_heard' } : undefined;
   }
   private static read(world: World, action: Operator, at: { actor: string; listener: string; company: Foreseeing }):
     Moved | undefined {
