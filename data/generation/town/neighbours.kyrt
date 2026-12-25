@@ -365,7 +365,7 @@
     On success { Assert state({t}_cards, dealt). Set tricksMine({t}_cards) to 0. Set tricksHers({t}_cards) to 0. Retract {t}_cards_watched(actor). Retract {t}_cards_slipped(actor). Retract {t}_cards_walked(actor). Decrease quantity(actor, gold) by 1. Set {t}_eye(actor) to dice({t}_morwen). Assert engaged_in(actor, {t}_cards). Assert engaged_in(actor, {t}_morwen). }
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. She looks at you a long while. 'I don't know that face.'" when leads(actor, masked_heart).
     Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. Her thumb taps the pack twice, as it did before the queen came up last time." when {t}_tell_seen(actor).
-    Result "She sweeps the patience up and deals three cards each. 'A penny,' she says, and takes yours. 'Win, and you take both. Best of three tricks. I cheat. Catch me at it, and the trick is yours. If I catch you, you drink somewhere else.'".
+    Result "She deals three cards each. 'A penny,' she says, and takes yours. 'Win, and you take both. Best of three tricks. I cheat. Catch me at it, and the trick is yours. If I catch you, you drink somewhere else.'".
   }
   // Her tell (Fun Friday, 24 December: a second sitting with something new, archaeology I06): one who has sat a hand
   // out has seen her thumb tap the pack before the queen comes up from the bottom. At the next sitting her hands are

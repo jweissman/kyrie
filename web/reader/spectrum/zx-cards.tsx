@@ -44,7 +44,7 @@ export class ZxCards {
   static draws(app: ReaderApp): boolean {
     return !!app.state.frame?.screen.engaged?.table && Stage.mode(app) === 'explore';
   }
-  // The table drawn over the whole screen, the spread its picture: what was said last, the tricks and the leaders, the
+  // The table drawn over the whole screen, the spread its picture: the tricks and the leaders, what was said last, the
   // spread; and the rows the engine's, the hand's moves among them (under the cards it is played at), and the rest it
   // offers while the hand is dealt (the way out, which walks out on it).
   static View({ app }: { app: ReaderApp }) {
@@ -53,8 +53,9 @@ export class ZxCards {
     // The hand's moves are the engine's four while it is dealt (Offers.moves, OR-6160), drawn as the place's question.
     const rows = (asked?.rows ?? app.menu.choices).map(c => ZxPlay.row(app, c, { ...asked ? { marks: asked.marks } : {},
       depths }));
-    const lines: ZxLine[] = [...ZxCards.said(scene.lines), { text: ZxCards.tricks(table), kind: 'tricks' },
-      { text: ZxCards.leaders(table), kind: 'leaders' }];
+    // How the hand stands first, never under the sign that there is more, however long the dealer talks.
+    const lines: ZxLine[] = [{ text: ZxCards.tricks(table), kind: 'tricks' },
+      { text: ZxCards.leaders(table), kind: 'leaders' }, ...ZxCards.said(scene.lines)];
     const unpictured = { ...scene };
     delete unpictured.picture;
     // The engine's pages, drawn as they are, never paged again.
@@ -64,11 +65,12 @@ export class ZxCards {
         : `${frame.screen.purse.coin} ${(frame.screen.purse.currency ?? 'coin').toUpperCase()}`,
       title: 'The window table', lines, body: <ZxCards.Spread cards={ZxCards.table(table)} label="the table" /> }} />;
   }
-  // What was said last: all that the last press came to, else the place's last line (OR-11572: the dealer's own words,
-  // which say what is staked and how it is played, had been said over by how the cards lie).
+  // What was said last: the telling of the last press, else all it came to, else the place's last line (OR-11572: the
+  // dealer's own words, which say what is staked and how it is played, had been said over by how the cards lie, which
+  // the table draws).
   static said(lines: readonly ZxLine[]): ZxLine[] {
-    const now = lines.filter(l => l.now);
-    return now.length ? now : lines.slice(-1);
+    const now = lines.filter(l => l.now), told = now.filter(l => l.kind === 'telling');
+    return told.length ? told : now.length ? now : lines.slice(-1);
   }
   // The tricks as pips: two to win, filled for each taken.
   static tricks(t: CardTable): string {

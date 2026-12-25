@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { ZxCards } from '../../../web/reader/spectrum/zx-cards';
+import type { ZxLine } from '../../../web/reader/spectrum/zx-screen';
 import { ZxTemplates } from '../../../web/reader/spectrum/zx-templates';
 import { CreationFlow } from '../../../src/creation/creation-flow';
 import { Creation } from '../../../web/engine/creation';
@@ -38,9 +39,13 @@ describe('Interface › The cards in the Spectrum', () => {
     expect(ZxCards.tricks(table)).toBe('YOU ■□   HER □□');
     expect(ZxCards.leaders(table)).toBe('Her leader: the Magician. Yours: the Masked Heart.');
     expect(ZxCards.leaders({ mine: 0, hers: 0, carried: [] })).toBe('You have no leader.');
-    // The dealer's words stand over how the cards lie, and until something is said the cards alone do (OR-11572).
-    expect(ZxCards.said([{ text: 'A fire burns.' }, { text: 'I cheat.', now: true }, { text: 'Two hands lie dealt.' }]).map(l => l.text)).toEqual(['I cheat.']);
-    expect(ZxCards.said([{ text: 'A fire burns.' }, { text: 'Two hands lie dealt.' }]).map(l => l.text)).toEqual(['Two hands lie dealt.']);
+    // The dealer's words are shown, not how the cards lie, which the table draws; until something is said, the place's
+    // last line (OR-11572).
+    const said = (...ls: ZxLine[]) => ZxCards.said(ls).map(l => l.text), fire = { text: 'A fire burns.' };
+    const dealt = { text: 'Two hands lie dealt.', kind: 'change' };
+    expect(said(fire, { text: 'I cheat.', kind: 'telling', now: true }, { ...dealt, now: true })).toEqual(['I cheat.']);
+    expect(said(fire, { ...dealt, now: true })).toEqual(['Two hands lie dealt.']);
+    expect(said(fire, dealt)).toEqual(['Two hands lie dealt.']);
     const html = renderToStaticMarkup(createElement(ZxCards.Spread, { cards: ZxCards.table(table), label: 'the table' }));
     expect(html).toContain('data-region="cards"');
     expect(html).toContain('data-cards="4"');

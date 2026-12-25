@@ -6,6 +6,7 @@ import type { Menu } from './menu-model';
 import type { PlaceAsked } from './place-question';
 import type { Question, TalkAsked } from './talk-question';
 import { RowDepth, type Depth } from './row-depth';
+import { RowStakes } from './row-stakes';
 
 // The three depths of every row a question asks (OR-2223, RowDepth), by the row's id: worked out here once a question
 // for every client, the page drawing a row's intent where it has no room for its title, the terminal printing it,
@@ -18,10 +19,10 @@ export class RowDepths {
     const g = frame.leaf.glance, primary = place.page.at ? [] : g?.offer?.primary ?? [];
     const titles = primary.length ? FourWords.titles({ ...g ? { glance: g } : {}, screen: frame.screen, menu })
       : new Map<string, string>();
-    const depths: Record<string, Depth> = {};
+    const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
     place.rows.forEach((r, i) => {
       const led = i < place.promoted ? primary[i]?.choice : undefined;
-      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press, r);
+      const depth = RowDepth.of((led && titles.get(led)) || r.label, place.marks[r.id], r.press, stakes.of(r));
       depths[r.id] = depth;
       if (led && led !== r.id) { depths[led] = depth; }
     });

@@ -75,4 +75,18 @@ describe('a check tried once', () => {
       ['Plead with Wat to open the gate', 'one try', expect.stringMatching(/^[^·]+$/)],
       ['Sit down across from Wat Underwood', '1 coin', 'And let him deal you in, a penny a hand']]);
   });
+  // The same of a row made anew for a page or a lens, which had held the act's words and command alone.
+  it('says what a press takes on a page and in a lens too, where the act is a thing\'s', async () => {
+    const t = await Tiny.start(yard(true).replace(/}\s*$/, `}
+      Thing cards "the cards" at yard is scenery { State laid "Cards are laid out on a board.". State dealt "Two hands lie dealt.". }
+      Action sit "Sit down across from Wat Underwood and let him deal you in, a penny a hand" at yard {
+        Requires not state(cards, dealt) and quantity(actor, gold) >= 1.
+        On success { Decrease quantity(actor, gold) by 1. Assert state(cards, dealt). } }
+      Initially Set quantity(party, gold) to 3.`), { party, horizon: [], pages: true });
+    const q = MenuTree.question({ screen: t.screen, leaf: t.leaf } as unknown as Frame, { kind: 'place' });
+    const sits = [q.place!, ...Object.values(q.lenses ?? {})].flatMap(x => Object.values(x.depths ?? {}))
+      .filter(d => d.title.startsWith('Sit'));
+    expect(sits.length).toBeGreaterThan(1);
+    expect(sits.map(d => d.stake)).toEqual(sits.map(() => '1 coin'));
+  });
 });

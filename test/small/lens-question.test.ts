@@ -13,7 +13,7 @@ import type { Choice, Section } from '../../src/presentation/choice-list';
 const act = (subject: string, n: number): LensAct => ({ choice: `${subject}/${n}`, label: `Do ${subject} ${n}`,
   command: `do(${subject},${n})`, subject });
 const at = (lensed: Lensed): FourAt => ({ glance: { lenses: { things: lensed } } as unknown as FourAt['glance'],
-  menu: { choices: [], sections: [], scene: { subjects: [{ id: 'chest', name: 'the chest' }] } } as unknown as
+  menu: { choices: [], sections: [], scene: { subjects: [{ id: 'chest', name: 'the chest', choices: [] }] } } as unknown as
     FourAt['menu'] });
 describe('a lens\'s question', () => {
   it('is one page of every act where they fit the four', () => {

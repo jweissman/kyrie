@@ -5,7 +5,9 @@ import { LensDrawn, type Drawn } from './lens-drawn';
 import { LensFocus, type Row } from './lens-focus';
 import { Paging } from './paging';
 import { ThingAsked } from './thing-asked';
+import type { Menu } from './menu-model';
 import { RowDepth, type Depth } from './row-depth';
+import { RowStakes } from './row-stakes';
 
 // A lens over the place at rest as the engine's question (OR-8098, doc/design/menu-items.md rule 6: "A lens filters
 // … Its page is still at most four … Where a lens holds more than four, its fourth is a counted More…"): every page a
@@ -57,17 +59,17 @@ export class LensQuestion {
     if (!LensDrawn.focused(drawn)) {
       levels[this.first] = { rows: [...kept, ...drawn.all.map(a => this.act(a, lens))], focused: [],
         page: { at: 0, of: 1 }, to: {} };
-      return this.deep(levels);
+      return this.deep(levels, at.menu);
     }
     this.walk({ lens, drawn, named, part, kept, levels }, [], undefined);
-    return this.deep(levels);
+    return this.deep(levels, at.menu);
   }
   // The lens's pages with the depths of the acts on them (a row that turns the lens is the lens's own words, short).
-  private static deep(levels: Record<string, LensLevel>): LensAsked {
-    const depths: Record<string, Depth> = {};
+  private static deep(levels: Record<string, LensLevel>, menu: Menu): LensAsked {
+    const depths: Record<string, Depth> = {}, stakes = new RowStakes(menu);
     for (const l of Object.values(levels)) {
       for (const r of l.rows.filter(x => !l.to[x.id] && !depths[x.id])) {
-        depths[r.id] = RowDepth.of(r.label, [], undefined, r);
+        depths[r.id] = RowDepth.of(r.label, [], undefined, stakes.of(r));
       }
     }
     return { levels, depths };
