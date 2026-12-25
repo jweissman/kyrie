@@ -114,3 +114,16 @@ Feature: Journeys over known ways
   Scenario: never draws a retreat as worth a look
     Wanted: never draws a retreat as worth a look
     Toward: test/small/frontier.test.ts (the laboratory walked straight at its aim: it.failing)
+
+  @OR-11511 @P3 @requirement
+  Scenario: A small pleasure on a road is gone by without a word
+    Wanted: A journey stops where something is staged only if what is there asks something of the player
+      (ArrivalAttention.asks: a threat, an answer owed, a payoff, a companion, a sign), and an offer of a scene is none of
+      them; so a duck with nine ducklings on a road is begun only once the company has stopped there for something else.
+      A journey should say that it is there as it goes by, or stop the first time | pleasure-1225, 25 December
+      (OR-11379)
+    Status: open (25 Dec)
+    How: a line told with the leg, as a word called across is (OR-11113), or a reason of its own in
+      ArrivalAttention, measured against the journeys' stops (the owner's trust contract G); then the lane's pleasures
+      may stand on the roads too (src/world/region-pastimes.ts)
+    When: M22-beta, Game

@@ -12,6 +12,7 @@ import { RegionGeography } from './region-geography';
 import { RegionGrowth } from './region-growth';
 import { RegionMarvels } from './region-marvels';
 import { RegionMeetings } from './region-meetings';
+import { RegionPastimes } from './region-pastimes';
 import { RegionRoads } from './region-roads';
 import { RegionRovers } from './region-rovers';
 import { RegionSights } from './region-sights';
@@ -69,6 +70,8 @@ export class CountryLines {
     yield RegionAnimals.lines(region);
     yield RegionRovers.lines(region);
     yield RegionElements.lines(region); yield RegionWord.lines(region);
+    // The small pleasures met about it, by day and by night (OR-11379).
+    yield RegionPastimes.lines(region);
     yield StrategicAtlas.lines(region); yield region.settlements.flatMap(s => this.economy(s, region));
     // Where its ordinary gear and clothing are bought, kept by people named apart from everyone the country has.
     yield GeneralStores.lines(region, new Set(StoryPeople.country(region)));
