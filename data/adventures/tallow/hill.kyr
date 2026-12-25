@@ -137,7 +137,7 @@ Module tallow "Tallow Deep" {
   Passage hall_wall "the way along the west wall" is passage between south_landing and tally_wall taking 20 minutes.
   Passage hall_cap "the causeway to the Cap" is passage between cistern_hall and the_cap taking 10 minutes
     opening when state(sluice, wound) or been(party, the_cap) "The causeway to the Cap lies a hand under black water, and the water is deep on either side. Nothing crosses it while the river runs."
-    opening when tolerates(slump, party) or not able(slump) "The black water along the causeway stands up in a smooth wall, between you and the Cap.".
+    opening when tolerates(mud, party) or not able(mud) "The black water along the causeway stands up in a smooth wall, between you and the Cap.".
   Passage landing_settling "the siphon-house stair" is stair between south_landing and settling taking 20 minutes.
 
   // The Bore.

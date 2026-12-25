@@ -2,7 +2,7 @@ Module tallow "Tallow Deep" {
   // ---------------------------------------------------------------------------------------------------------------
   // Who lives where, and what each does to the others. Read from the top of the hill down:
   // bats roost and the spiders eat them; the rats eat the Tallymen's leavings and the spiders eat the rats; the
-  // slump eats what the bats drop; the ghouls eat the Company's dead and raid the rats; the stalkers eat the ghouls
+  // mud elemental eats what the bats drop; the ghouls eat the Company's dead and raid the rats; the stalkers eat the ghouls
   // and any Tallyman who goes below alone; the custodians eat nothing, and keep the measure.
   Relation scattered(group). Relation baited(group). Relation collarRung(group).
   Measure scatteredAt(group). Measure baitedAt(group).
@@ -48,11 +48,11 @@ Module tallow "Tallow Deep" {
   Item guano_a "a sack of guano" is guano_sack at bat_chimney.
   Item guano_b "a sack of guano" is guano_sack at bat_chimney.
   Item guano_c "a sack of guano" is guano_sack at bat_chimney.
-  Action feed_slump "Heap guano on the shore for the slump" at cistern_hall before slump {
-    Requires able(slump)
-      and holding(actor, guano_sack) and not tolerates(slump, actor).
+  Action feed_mud "Heap guano on the shore for the mud elemental" at cistern_hall before mud {
+    Requires able(mud)
+      and holding(actor, guano_sack) and not tolerates(mud, actor).
     Time 0.
-    On success { Spend guano_sack from actor. Assert tolerates(slump, actor). }
+    On success { Spend guano_sack from actor. Assert tolerates(mud, actor). }
     Result "You tip the sack out on the white shore. The water reaches up the stone and takes it, all of it, and the shore is clean. The hall has gone quiet. Whatever is in the water has turned away.".
   }
   Action lay_dead "Say the Company's burial words over the stacked dead" at ossuary before ghouls {

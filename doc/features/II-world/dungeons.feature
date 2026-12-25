@@ -663,7 +663,7 @@ Feature: Dungeons and sites
       of 18 kinds where they had been of 15 (the country's crocodile, crag eagles and wolves among them), the first two
       levels' together 36 where the world gate's ratchet kept 34, raised to 36. The
       first find, the census (shapes2-1219): the second level led by the deep's own two leaders of that depth, or a band
-      of its creatures (15 kinds across the hundred starts: spirits 16, tide-callers 12, mud elementals 11)
+      of its creatures (15 kinds across the hundred starts: spirits 16, mud elementals 11)
     When: M22-beta, World
 
   @OR-9696 @P2 @direction

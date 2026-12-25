@@ -99,10 +99,10 @@
       { "species": "eel", "count": 2, "label": "the eels", "role": "eels thick as an arm, in the race below the gate", "temperament": "territorial" }
     ] },
     { "depth": 1, "groups": [
-      { "species": "elemental/mud_element", "count": 2, "label": "the mud", "role": "silt that has learned to move", "temperament": "territorial" },
+      { "species": "elemental/mud_element", "count": 2, "label": "the mud elementals", "role": "silt that has learned to move", "temperament": "territorial" },
       { "species": "spirit", "count": 3, "label": "the drowned", "role": "Wardens who drowned at their posts, and keep them", "temperament": "savage" },
       { "species": "locatah", "count": 2, "label": "the fish-folk", "role": "fish-folk come up the pipes out of the deep water", "temperament": "territorial" },
-      { "species": "tide_caller", "count": 1, "label": "the tide-caller", "role": "a thing in the deep water that calls it up over whoever comes near", "temperament": "ambush" }
+      { "species": "crocodile", "count": 1, "label": "the white crocodile", "role": "a crocodile gone white in the dark, that lies in the deep water by the gate", "temperament": "ambush" }
     ] },
     { "depth": 2, "groups": [
       { "species": "elemental/water_element", "count": 1, "label": "the cistern-water", "role": "water that has stood too long in the dark and wants something", "temperament": "territorial" },

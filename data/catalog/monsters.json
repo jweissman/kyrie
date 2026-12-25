@@ -1726,45 +1726,6 @@
         "notes": "Composed by OrsinoMonsters (fey class, Satyr type, wildtype aspect, any terrain, level 1); attributes rise by round(level / 8) and hit points by three a level, as the template."
       }
     },
-    "slump": {
-      "name": "Slump",
-      "type": "elemental",
-      "kind": "monster",
-      "description": "Clay that water has worked loose and set moving: slow, heavy, and hard to hurt with a blunt blow. It holds its ground, and falls back into mud when the water leaves it.",
-      "looks": "A bank of wet grey mud that heaves up into a shape like a man and slumps forward.",
-      "portrait": "monsters/slump",
-      "statistics": {
-        "attributes": {
-          "strength": 18,
-          "dexterity": 6,
-          "constitution": 18,
-          "intelligence": 3,
-          "wisdom": 8,
-          "charisma": 3
-        },
-        "hitDie": 12,
-        "primary": "strength",
-        "weapon": "slam",
-        "armor": "hide_armor",
-        "actions": 2
-      },
-      "abilities": [
-        "slow"
-      ],
-      "traits": [
-        "earth_affinity"
-      ],
-      "temperament": "territorial",
-      "habitats": [
-        "fen",
-        "river",
-        "cave"
-      ],
-      "source": {
-        "kyr": true,
-        "notes": "Kyr's own: the Wet under the Long Man. Orsino's mud elemental is as quick as all its elementals (dexterity 19), which made a mass of wet clay nimbler than a cat and nearly impossible for a new company to strike."
-      }
-    },
     "solar": {
       "name": "Solar",
       "tongues": ["common"],
@@ -2352,35 +2313,6 @@
       "source": {
         "kyr": true,
         "notes": "An author's own kind, added by its record alone (the owner, 6 November: the authoring experiment): it lives in caves and is fairly common there, an aberration (so it lies in wait), and nothing else is written for it anywhere."
-      }
-    },
-    "tide_caller": {
-      "name": "Tide-caller",
-      "type": "aberration",
-      "kind": "monster",
-      "portrait": "monsters/tide_caller",
-      "description": "A thing that lives in the sea under certain shores and calls, in the voices of the drowned, to whoever is listening, and takes the ones who answer.",
-      "looks": "Seen low in the water: a long grey back like a wet rope-coil, a ring of pale hands along it that open and close, and no face at all. Heard, it is anyone you have lost.",
-      "statistics": {
-        "attributes": "rolled",
-        "hitDie": 10,
-        "primary": "wisdom",
-        "weapon": "tentacles",
-        "armor": "hide_armor"
-      },
-      "abilities": [
-        "closing_coils",
-        "fear",
-        "charm"
-      ],
-      "traits": [],
-      "worth": {
-        "base": 150,
-        "perLevel": 50
-      },
-      "source": {
-        "kyr": true,
-        "notes": "An author's own kind, for the Light on Skerrow Holm (doc/adventures/anthology/skerrow.md (archived: docs-prune-2026-12-28)): no habitats (no generated den draws it); temperament from its type (an aberration lies in wait). Its painting is not yet made (portrait unset; data/paintings/monsters.json would take monsters/tide_caller)."
       }
     },
     "grey_render": {

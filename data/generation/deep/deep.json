@@ -599,7 +599,7 @@
         {
           "species": "elemental/mud_element",
           "count": 2,
-          "label": "the mud",
+          "label": "the mud elementals",
           "role": "mud that moves where the pump-shaft overflows",
           "temperament": "savage"
         },

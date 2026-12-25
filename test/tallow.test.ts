@@ -9,9 +9,9 @@ import steps from './fixtures/tallow/journey.json';
 // way round it, and `bin/kyrie arena` and test/fixtures hold the rest); where a die has to fall a certain way the spec
 // plays another seed's dice, not the dice.
 //   The first expedition goes in by the Tallymen's adit and comes home with what was found, sold and slept on.
-//   The second goes in by the Rising, up the Conduit past the spiders, across the Cistern Hall by what the slump eats,
-//   down the Bore past the custodians and the stalkers, restores one grey thing to the Dial, and comes home by a road
-//   that had been shut, with a mason who has been promised something.
+//   The second goes in by the Rising, up the Conduit past the spiders, across the Cistern Hall by what the mud
+//   elemental eats, down the Bore past the custodians and the stalkers, restores one grey thing to the Dial, and comes
+//   home by a road that had been shut, with a mason who has been promised something.
 //   The rest play what the module owes its players: the toll lapsing and being paid again, the cage, hunger, the spate,
 //   the river returning into the Hall, the Cap's ring, the way out of the Bore, the informer's letter.
 const campaign = 'data/campaigns/tallow.campaign.json';
@@ -73,13 +73,13 @@ describe('Tallow Deep: two expeditions', () => {
       'Bran: light a torch', 'To the long drift', 'To the Tally-Room', ...steps.stores, ...steps.counting, ...steps.shaft, ...steps.home,
       ...steps.sell, ...steps.second_shop, ...steps.osk, 'Out to Swallet green');
     expect(j.holds('travelsWith', 'osk', 'party')).toBe(true);
-    // By the Rising this time: the bat chimney's guano is what the slump eats; the Settling Cistern's rats are
+    // By the Rising this time: the bat chimney's guano is what the mud elemental eats; the Settling Cistern's rats are
     // poisoned, the spiders' webs burned; the sluice shut, the causeway to the Cap is dry for four hours.
     await j.play(...steps.rising);
     expect(j.holds('baited', 'settling_rats')).toBe(true);
     expect(j.at('tallow__spiders')).toBe('tallow__spider_vault');
     await j.play(...steps.conduit);
-    expect(j.holds('tolerates', 'slump', 'party')).toBe(true);
+    expect(j.holds('tolerates', 'mud', 'party')).toBe(true);
     await j.play(...steps.wall);
     expect(j.holds('knows', 'party', 'period_known')).toBe(true);
     expect(j.at('party')).toBe('tallow__the_cap');
@@ -221,7 +221,8 @@ describe('Tallow Deep: the hill\'s own clocks', () => {
   it('tells of the river before it comes back into the Hall, and then it comes; the Cap seals nobody in', async () => {
     const j = await Journey.start(campaign, 'tallow');
     await j.play(...steps.lore, ...steps.hall_shop, ...steps.rising.slice(0, 11));
-    // The webs bar the way on, and nothing slips past them; nor past the slump with the causeway dry and no guano fed.
+    // The webs bar the way on, and nothing slips past them; nor past the mud elemental with the causeway dry and no
+    // guano fed.
     expect(j.at('party')).toBe('tallow__spider_gallery');
     expect(j.takes('To the Upper Conduit')).toBe(false);
     expect(j.offers('slip past')).toBe(false);

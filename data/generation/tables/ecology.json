@@ -76,10 +76,10 @@
           "nature": "stubborn"
         },
         {
-          "_key": "slump",
+          "_key": "elemental/mud_element",
           "count": 1,
-          "label": "the slump",
-          "role": "a slump",
+          "label": "the mud elemental",
+          "role": "a mud elemental",
           "nature": "stubborn"
         }
       ],
@@ -100,20 +100,20 @@
           "nature": "stubborn"
         },
         {
-          "_key": "slump",
+          "_key": "elemental/mud_element",
           "count": 1,
-          "label": "the slump",
-          "role": "a slump",
+          "label": "the mud elemental",
+          "role": "a mud elemental",
           "nature": "stubborn"
         }
       ],
       "fen": [
         {
-          "_key": "slump",
+          "_key": "elemental/mud_element",
           "__weight": 2,
           "count": 1,
-          "label": "the slump",
-          "role": "a slump",
+          "label": "the mud elemental",
+          "role": "a mud elemental",
           "nature": "stubborn"
         },
         {
