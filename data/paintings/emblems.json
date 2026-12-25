@@ -480,6 +480,8 @@
           "concealed",
           "displaced",
           "mirror_images",
+          "minor_figment",
+          "major_figment",
           "misted",
           "unremarked"
         ],
@@ -538,10 +540,14 @@
           "major_splendor",
           "enlightened",
           "inspired",
+          "heroic",
+          "great_heroism",
           "major_inspired",
           "vigor",
           "vital_boost",
           "false_life",
+          "borrowed_life",
+          "lesser_false_life",
           "major_false_life",
           "srd_agile",
           "srd_splendid",
@@ -551,6 +557,7 @@
         ],
         "worn_blessed": [
           "blessed",
+          "aided",
           "anointed",
           "chanting",
           "praying",
@@ -581,6 +588,7 @@
           "enlarged",
           "grown_tall",
           "polymorphed",
+          "sheep_form",
           "shapechanged"
         ],
         "worn_quick": [
@@ -662,6 +670,7 @@
         ],
         "sight": [
           "augured",
+          "foresight_ward",
           "major_augured",
           "clarity",
           "major_clarity",
@@ -726,6 +735,7 @@
           "protected",
           "reflect",
           "resistant",
+          "resistant_to_spells",
           "scaleskin",
           "shielded",
           "shield_of_faith",
