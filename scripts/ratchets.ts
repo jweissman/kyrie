@@ -34,6 +34,7 @@ import { KyrCensus } from './kyr-modern/census';
 import { KyrPrice } from './kyr-price';
 import { GeneratedKyr } from './census/generated-kyr';
 import { ItemPipeline } from './census/item-pipeline';
+import { SpellPipeline } from './census/spell-pipeline';
 import { ScriptKyr } from './census/script-kyr';
 
 if (import.meta.main) {
@@ -78,7 +79,7 @@ if (import.meta.main) {
       ...Ratchets.falling('cycles', RatchetEdges.measure(Ratchets.group('cycles'), Cycles.edges())),
       ...Ratchets.falling('generated-kyr', GeneratedKyr.readBack()),
       ...Ratchets.falling('script-kyr', ScriptKyr.census()),
-      ...ItemPipeline.rising(),
+      ...ItemPipeline.rising(), ...SpellPipeline.rising(),
       ...KnowledgeRatchets.improvements(Ratchets.read('ratchets.json'), KnowledgeDoor.count()),
       ...Ratchets.falling('engine-word-reads', EngineWordReads.limits()),
       'spec-horizons.horizon': { direction: 'max' as const, value: counts.horizon },

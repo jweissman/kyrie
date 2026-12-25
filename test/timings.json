@@ -1717,6 +1717,7 @@
     "test/small/inventory.test.ts": 756,
     "test/small/item-overlays.test.ts": 467,
     "test/small/item-pipeline.test.ts": 820,
+    "test/small/spell-pipeline.test.ts": 3530,
     "test/small/item-uses-known.test.ts": 977,
     "test/small/item-variation-says.test.ts": 295,
     "test/small/join-beside-a-warning.test.ts": 1200,
