@@ -335,6 +335,12 @@ Feature: Companions and hirelings
     Spec: test/small/favours.test.ts
     In: a companion asks a favour of the company
     Test: is asked where the company stops, once it has been an hour along, and no second within six hours
+    Status: closed (25 Dec, favours-1224). What it costs, read on fifteen lives of five trips each without the hire (s0
+      to s16, but s8 and s12, on which no expedition is made): 5,184 coin brought home with favours asked against 5,352 with
+      them withheld, three in a hundred less; four lives brought home more, six less and five the same, the middle life
+      differs by nothing, and the three large gaps are one rich trip each, met or missed. Nobody fell with them, and the
+      company once without. Fifteen lives, on which one trip moves a life by 200 coin and more, cannot rule out a cost of
+      some tens of coin a life
 
   Scenario: A favour asked leads the page, each answer a row, over the aim's own way on and under a danger here (OR-11135)
     Spec: test/small/favours.test.ts
