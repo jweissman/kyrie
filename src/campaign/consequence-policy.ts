@@ -73,6 +73,9 @@ const silent = ['canTrain', 'relieves', 'untilTurn', 'dice', 'watch', 'untilDark
   // A haggle's once-only marks (services.kyr, OR-9563): the price moved by it is told by the haggle's words, and the
   // mark only keeps it from moving again, as tried keeps a try.
   'haggled', 'haggledItem', 'eased', 'easedItem',
+  // Who brings up a trouble as the company comes in, and when the next may be (bonds.kyr, OR-11113): the trouble's own
+  // rule answers it in their words, which are its telling.
+  'bringingUp', 'broughtUpNext',
   // Marks taken off once what they waited on is done (OR-9563): a pile gathered to its last (belongings.kyr), a rest's
   // meal reckoned (care.kyr's rested), and a band's waiting or forewarning ended with the band or the company's going
   // (inhabitants.kyr's awaits, core.kyr's forewarned), each told by what ended it.

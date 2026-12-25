@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
+import { SceneModules } from 'kyr-lang';
 import picayunes from '../../data/generation/wild/picayunes.json';
 import { ReferenceSettlement } from '../../src/world/reference-settlement';
 import { RegionElements } from '../../src/world/region-elements';
 import { RegionWord } from '../../src/world/region-word';
+import { NodeBundleSource } from '../../src/campaign/node-bundle-source';
 import { WorldAssembler } from '../../src/world/world-assembler';
 import { Tiny } from '../support/tiny';
 
@@ -23,6 +25,11 @@ class Milled {
   Company party "You" of 1 at mill.`, { horizon: [], seed: 'word-goes' });
   }
   static readonly looked = ['Talk to Abel', 'Ask Abel why the yard', 'Look over the toll-dish'];
+  // A situation's Kyr, as written, or as its script lowers to.
+  static async kyr(id: string): Promise<string> {
+    const path = `data/situations/${id}/situation`, scene = existsSync(`${path}.scene`);
+    return (await SceneModules.texts([`${path}.${scene ? 'scene' : 'kyr'}`], NodeBundleSource.shared))[0]!;
+  }
   static heard(t: Tiny, who: string): boolean { return !!t.session.campaign.world.related('heardOf', `t__${who}`).length; }
 }
 
@@ -64,9 +71,9 @@ describe('word of a thing done', () => {
       expect(homes.filter(id => !goes.has(id) && !places.some(p => id.startsWith(p)))).toEqual([]);
     }
   });
-  it('is news of every ending a story of the land\'s has, but its being left', () => {
+  it('is news of every ending a story of the land\'s has, but its being left', async () => {
     for (const id of Object.keys(picayunes.stages)) {
-      const kyr = readFileSync(`data/situations/${id}/situation.kyr`, 'utf8');
+      const kyr = await Milled.kyr(id);
       const facts = [...kyr.matchAll(/Assert noised\((\w+), home, \w+\)/g)].map(m => m[1]!);
       expect([id, facts.length > 0, facts.filter(f => !kyr.includes(`Entity ${f}: fact`))]).toEqual([id, true, []]);
     }

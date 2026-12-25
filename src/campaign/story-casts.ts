@@ -1,6 +1,7 @@
 import type { DeemValue } from 'deem';
 import type { BundleSource } from './bundle-source';
 import { ModuleAssembly, type AdventureManifest } from './module-assembly';
+import { BundleManifests } from './bundle-manifests';
 import { ModuleBundle, type BundleManifest, type BundleRequest } from './module-bundle';
 
 // The names a story's generated people are drawn apart from, and the names they are given, by its identity alone
@@ -32,7 +33,7 @@ export class StoryCasts {
   static async cast(request: BundleRequest, at: { seed: string; source: BundleSource; now?: number }):
     Promise<string[]> {
     const path = at.source.resolve(request.bundle);
-    const manifest = JSON.parse(await at.source.read(path)) as BundleManifest, g = manifest.generation;
+    const manifest = await BundleManifests.read(path, at.source), g = manifest.generation;
     if (!g) { return []; }
     const first = typeof manifest.source === 'string' ? manifest.source : manifest.source[0]!;
     const [text, tables, templates] = await Promise.all([first, g.tables, g.templates].map(p =>

@@ -1,19 +1,18 @@
 Module quittance "Quittance" {
   // ══ The hunt, and who is behind which plate ═══════════════════════════════════════════════════════════════
   // The Phoenix's hunter, Mr Dabney, finds the shop on the evening of the second day (watch 336) unless the company
-  // has done something about him or her. Everything the company writes about it is by name for the Hearing and the
-  // endings: fg_network (a web of marked doors in the Wards, fg_doors of them), fg_informed (reported), fg_turned
-  // (the hunter turned), fg_extorted.
+  // has warned her or named her. Everything the company writes about it is by name for the Hearing and the endings:
+  // fg_network (a web of marked doors in the Wards, fg_doors of them), fg_informed (reported). The hunter's sister, and
+  // what he would pay to have her forgotten, are the library's now (data/situations/own-kin, OR-11111).
   Entity fg_shop: group "Ma Gedge's back-shop".
   Measure fg_doors(group).
-  Relation fg_network(group). Relation fg_better(group). Relation fg_informed(group). Relation fg_turned(group).
-  Relation fg_extorted(group). Relation fg_trusted(group). Relation fg_warned(group). Relation fg_bailed(group).
-  Relation fg_raided(group). Relation fg_raid_done(group). Relation fg_protected(group). Relation fg_hostile(group).
-  Relation fg_plate_taken(group). Relation fg_sister_asked(group). Relation fg_read_dabney(group).
+  Relation fg_network(group). Relation fg_better(group). Relation fg_informed(group).
+  Relation fg_trusted(group). Relation fg_warned(group). Relation fg_bailed(group).
+  Relation fg_raided(group). Relation fg_raid_done(group).
+  Relation fg_plate_taken(group).
   Discovery fg_claim "The Slate has a claim chalked on it: the Phoenix wants the founder of false plates.".
   Discovery fg_plates "False Phoenix plates, nailed up by the unmarked, are going up on doors in the Bare Wards, and a Phoenix hunter is looking for who casts them.".
   Discovery fg_forger "The plates are cast by Ma Gedge, in the back-shop in Dyers' Alley, who was die-sinker to the Phoenix itself for thirty-one years.".
-  Discovery fg_sister "Mr Dabney, the Phoenix's hunter, has a sister in Salt Lane, and she has a bird over her door that Ma Gedge cast.".
   Discovery fg_hunter_known "A man called Dabney is hunting the founder of the false plates, and he is nearer than the founder knows.".
   Kind fg_plate_kind "a plate of Ma Gedge's" is treasure worth 2 weighing 0 described "A gilt bird on an iron backing with a nail-hole at each corner, correct to the last feather. It is not quite round. It looks, you think, very slightly more tired than the real ones.".
   Item fg_plate "a plate of Ma Gedge's" is fg_plate_kind at nowhere.
@@ -28,8 +27,7 @@ Module quittance "Quittance" {
   Observe fg_slate at slip_room when watch(clock) < 384 and not fg_raided(fg_shop) "CLAIMS OPEN: PHOENIX MARK OFFICE. A plate cast in no foundry of the Office's has been seen nailed up in the Bare Wards, correct to the last feather. The Office will pay twelve coin to any adjuster who can name the founder." teaches fg_claim.
   Observe fg_wards_plate at salt_lane when true "Beside a doorway on the Lane a gilt bird is nailed up over a hearth-stone, and a small boy is polishing it with his sleeve. It is a very good bird. It is not quite round." teaches fg_plates.
   Observe fg_shop_scene at gedge_back when true "The bench is covered with moulds and sand and file-dust, and a fire-pot ticks at the back with the sound of a clock in a coffin. A tray of fresh-cast birds cools on a rack. One of them, you notice, is still wet." teaches fg_forger.
-  Observe fg_network_scene at salt_lane when fg_network(party) "Over every fourth door in Salt Lane, now, a bird; over every fifth a hand. The woman at the pump touches two fingers to her forehead as you pass. Nobody says anything. It is a very quiet city.".
-  Observe fg_dabney_after near fg_dabney when fg_turned(party) "Mr Dabney tips his hat to you and goes on turning the plate over and over, with his glass in his pocket.".
+  Observe fg_network_scene at salt_lane when fg_network(party) "Over every fourth door in Salt Lane, now, a bird; over every fifth a hand. The woman at the pump touches two fingers to her forehead as you pass.".
   Objective fg_obj when (knows(party, fg_claim) or knows(party, fg_plates)) and not fg_raid_done(fg_shop) toward dyers_alley "Someone is casting false Phoenix plates for the doors of the Bare Wards, and a mark-hunter will have the founder by the evening of the second day.".
   Objective fg_obj_after when fg_raided(fg_shop) and not fg_bailed(party) and at(fg_gedge, engine_room) "Ma Gedge is in the fire-house cell for a nuisance, with her dies in a drawer. The fine is ten coin.".
 }

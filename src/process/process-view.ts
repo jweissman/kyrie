@@ -81,6 +81,8 @@ export interface ProcessView {
   // What it is about, whoever, whatever and wherever, at its most particular; the same apart; and all its words name.
   readonly about: ReadonlySet<string>;
   readonly participants: readonly string[]; readonly places: readonly string[]; readonly words: ProcessNames;
+  // What installed a situation (its story's staging), or none.
+  readonly installation?: string | undefined;
   readonly target: ProcessTarget;
   readonly waitsOn: ProcessWaits;
   // The acts, by their schemas' ids, any of which could bring about what it waits on; and whether one of them, as it

@@ -27,9 +27,13 @@ class Lakes {
     return had;
   }
   static said(e: Element): string { return `${e.id}:${e.option.name}@${e.cell}`; }
+  // What the land grows, but for the one small story by the first town, which is drawn last, of what nobody else has.
+  static land(region: Region, by?: ElementTemplate): Element[] {
+    return RegionElements.of(region, by).filter(e => !e.home);
+  }
   static stories(region: Region, by?: ElementTemplate): Map<string, string> {
     const stories = RegionElements.stories(region, RegionElements.of(region, by), by);
-    return new Map([...stories].map(([id, s]) => [id, s.name]));
+    return new Map([...stories].filter(([id]) => !id.startsWith('home_')).map(([id, s]) => [id, s.name]));
   }
   static without(region: Region, lake: number): Region {
     const atlas = RegionGeography.atlas(region);
@@ -63,7 +67,7 @@ class Lakes {
   // Everything a country has of the chains but one, as its files say it.
   static whole(region: Region, but: string, by = RegionElements.template) {
     const all = RegionElements.of(region, by), stories = RegionElements.stories(region, all, by);
-    const people = RegionElements.people(region, all), kept = all.filter(e => e.root !== but);
+    const people = RegionElements.people(region, all), kept = all.filter(e => e.root !== but && !e.home);
     return { elements: kept.map(e => [Lakes.said(e), e.values, stories.get(e.id)?.name, people.get(e.id)] as const),
       seen: RegionElements.views(region, by).flat().filter(s => kept.some(e => e.id === s.room)) };
   }
@@ -105,15 +109,15 @@ describe('what a country\'s lakes grow', () => {
     const other = RegionElements.read(`${text}\n--- fisherman hermit 1\n${hermit}\n>> storied 75\n`);
     let jetties = 0, hermits = 0;
     for (const s of Lakes.seeds) {
-      const region = Lakes.region(s), was = RegionElements.of(region), said = was.map(e => Lakes.said(e));
-      const grown = RegionElements.of(region, more), again = RegionElements.of(region, other);
+      const region = Lakes.region(s), was = Lakes.land(region), said = was.map(e => Lakes.said(e));
+      const grown = Lakes.land(region, more), again = Lakes.land(region, other);
       jetties += grown.filter(e => e.kind === 'jetty').length;
       hermits += again.filter(e => e.option.name === 'hermit').length;
       expect(grown.filter(e => e.kind !== 'jetty').map(e => Lakes.said(e))).toEqual(said);
       expect(Lakes.stories(region, more)).toEqual(Lakes.stories(region));
       expect(again.flatMap((e, i) => e.option.name === 'hermit' ? [] : [Lakes.said(e) === said[i]])).not.toContain(false);
       // One lake fewer: what the others grew, where they stand and who lives by them is as it was.
-      const fewer = Lakes.without(region, 0), kept = RegionElements.of(fewer);
+      const fewer = Lakes.without(region, 0), kept = Lakes.land(fewer);
       expect(kept.map(e => Lakes.said(e))).toEqual(said.filter(x => kept.some(e => x.startsWith(`${e.id}:`))));
       expect(kept.length).toBeLessThan(was.length + 1);
     }
@@ -152,7 +156,8 @@ describe('what a country\'s lakes grow', () => {
         signs: Record<string, string> };
       const ways = new Map<string, Set<string>>();
       const known = new Set(StoryPeople.country(region)), people = RegionElements.people(region, all);
-      for (const e of all.filter(x => x.option.is === 'place')) {
+      // (The first town's own has its track shown to whoever is told of it, and is on no map: the next scenario.)
+      for (const e of all.filter(x => x.option.is === 'place' && !x.home)) {
         const town = region.settlements.filter(t => t.cell !== undefined)
           .sort((a, b) => Terrain.distance(land, a.cell!, e.cell) - Terrain.distance(land, b.cell!, e.cell))[0]!;
         const reached = ways.get(town.id) ?? Lakes.reached(region, `${town.id}_green`);
@@ -164,19 +169,20 @@ describe('what a country\'s lakes grow', () => {
       expect(new Set([...people.values()].map(p => p.name)).size).toBe(people.size);
     }
   }, 20000);
-  // Heard in the town (OR-8127): a story within a day's walk of a town is asked after there of one of its people, who
-  // is told how it ended; one with no town so near is nobody's news, and the first town hears of none.
+  // Heard in the town (OR-8127): a story within a day's walk of a town is brought up there by one of its people
+  // (OR-11113), who is told how it ended; one with no town so near is nobody's news, and the first town hears of none
+  // but its own.
   it('is heard of in the nearest town, by one of its people and nowhere else, and not where no town is near', () => {
     let heard = 0, unheard = 0;
     for (const s of Lakes.seeds) {
       const region = Lakes.region(s), all = RegionElements.of(region), land = RegionGeography.atlas(region).land;
       const kyr = ModuleSource.text(RegionElements.lines(region)).join('\n');
-      for (const id of RegionElements.stories(region).keys()) {
+      for (const id of Lakes.stories(region).keys()) {
         const { cell } = all.find(e => e.id === id)!;
         const far = (t: { cell?: number }) => Terrain.distance(land, t.cell!, cell);
         const [near] = ReferenceSettlement.others(region).filter(t => t.cell !== undefined)
           .sort((a, b) => far(a) - far(b));
-        const who = new RegExp(`Topic ${id}_word with (s\\d+)_\\w+ `).exec(kyr)?.[1];
+        const who = new RegExp(`bringsUp\\((s\\d+)_\\w+, ${id}_told\\)`).exec(kyr)?.[1];
         const told = new RegExp(`Stage ${id}_\\w+ [^}]*near bound to (s\\d+)_`).exec(kyr)?.[1];
         const town = far(near!) <= RegionElements.heard ? near!.id : undefined;
         expect([s, id, who, told, kyr.includes(`${id}_told`)]).toEqual([s, id, town, town, !!town]);
@@ -184,6 +190,27 @@ describe('what a country\'s lakes grow', () => {
       }
     }
     expect([heard > unheard, unheard > 0]).toEqual([true, true]);
+  });
+  // The first town's own (OR-11113): one small story in its hex, off the edge of its wild by a track shown to whoever
+  // has been told, brought up by one of its people; on no map, and of nothing else the country tells.
+  it('has one by the reference game\'s town, of a story nobody else in the country has, by a track from its wild', () => {
+    const kinds = new Set<string>();
+    for (const s of Lakes.seeds) {
+      const region = Lakes.region(s), own = RegionElements.of(region).filter(e => e.home);
+      const town = ReferenceSettlement.of(region);
+      if (!town) { expect([s, own]).toEqual([s, []]); continue; }
+      const stories = RegionElements.stories(region), told = own.filter(e => stories.has(e.id));
+      const kyr = ModuleSource.text(RegionElements.lines(region)).join('\n');
+      expect([s, told.length]).toEqual([s, 1]);
+      const [{ id }] = told as [Element], story = stories.get(id)!;
+      expect([...stories.values()].filter(x => x === story).length).toBe(1);
+      expect(kyr).toMatch(new RegExp(`bringsUp\\(${town.id}_\\w+, ${id}_told\\)`));
+      const door = own.find(e => e.option.is === 'place')!;
+      expect(kyr).toContain(`Passage ${door.id}_track`);
+      expect(RegionElements.views(region).flat().some(v => own.some(e => e.id === v.room))).toBe(false);
+      kinds.add(story.name);
+    }
+    expect(kinds.size).toBeGreaterThan(4);
   });
   it('asks a start for no more stories than it can carry', () => {
     const most = Math.max(...Lakes.seeds.map(s => Lakes.stories(Lakes.region(s)).size));
@@ -207,7 +234,7 @@ describe('the chains the land grows', () => {
   it('are each on the land in some countries of the pool and not in others, and each of its kinds is met', () => {
     expect(Lakes.roots.length).toBeGreaterThan(1);
     for (const root of Lakes.roots) {
-      const met = Lakes.seeds.map(s => RegionElements.of(Lakes.region(s)).filter(e => e.root === root));
+      const met = Lakes.seeds.map(s => Lakes.land(Lakes.region(s)).filter(e => e.root === root));
       const { on, odds } = RegionElements.template.roots().find(r => r.kind === root)!.stands;
       expect([root, met.filter(m => m.length).length > 5]).toEqual([root, true]);
       if (odds < 100) { expect([root, met.some(m => !m.length)]).toEqual([root, true]); }

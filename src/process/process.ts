@@ -30,6 +30,7 @@ export class Process implements ProcessView {
   private get own(): SemanticRecord | undefined {
     return this.record ?? ProcessRecords.own(this.at.module, this.of.id);
   }
+  get installation(): string | undefined { return this.record?.names?.installation; }
   get kind(): ProcessKind { return this.own?.kind ?? 'undertaking'; }
   get phase(): string {
     const own = this.own;

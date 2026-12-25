@@ -176,6 +176,12 @@ describe('every page of the census walks, by its kind', () => {
         if (n > most) { over.push(`${kind}.${measure} ${n} (kept ${most})`); }
       }
     }
+    // The pages where a second row of one intention stood because nothing of another had a reason to be offered (rule
+    // 5's own exception, PageCensus.another): printed, and held by a ratchet of their own, so that it cannot grow
+    // unseen. The orrery's gear, the aim's step, and a topaz beside it, at the adit's mouth.
+    const allowed = PageCensus.kinds.flatMap(k => t[k].allowed);
+    console.log(`let by, nothing of another intention there to offer: ${allowed.length} pages`, allowed);
+    expect(allowed.length).toBeLessThanOrEqual(kept['menu-exceptions.repeats'].value);
     // Every kind the walks are to reach, reached.
     expect((['rest', 'self', 'lens', 'talk', 'trade', 'fight'] as Kind[]).filter(k => !t[k].pages)).toEqual([]);
     expect(over).toEqual([]);

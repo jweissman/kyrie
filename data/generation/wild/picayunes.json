@@ -1,8 +1,9 @@
 {
-  "about": "The situations of the library that an element of a chain may have for a story (chains.kyrt): each one's roles and the role its place is, as its data/situations/<id>/module.json has them (test/small/element-template holds the two to one another; the company, party, is bound for it). near is somebody of the nearest town, told how it ended: a story does without where no town is near enough to know of it.",
+  "about": "The situations of the library that an element of a chain may have for a story (chains.kyrt): each one's roles and the role its place is, as its data/situations/<id>/module.json has them, or the front matter of its .scene (test/small/element-template holds the two to one another; the company, party, is bound for it). near is somebody of the nearest town, told how it ended: a story does without where no town is near enough to know of it.",
   "stages": {
     "lent-lamp": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place", "near": "group" }, "optional": ["near"] },
     "cats-bell": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place", "near": "group" }, "optional": ["near"] },
+    "false-tokens": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },
     "crossed-lines": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place", "near": "group" }, "optional": ["near"] },
     "toll-dish": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },
     "peat-man": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },

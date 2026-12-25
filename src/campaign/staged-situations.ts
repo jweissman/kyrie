@@ -1,5 +1,7 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { BundleSource } from './bundle-source';
+import { Bricks } from './bricks';
+import { BundleManifests } from './bundle-manifests';
 import { StagingRoles, Stagings, type Module, type SituationRoles, type SourceFile, type StagingSpec } from 'kyr-lang';
 
 // A staging read with the manifest of the situation it stages, and where that manifest is.
@@ -14,28 +16,46 @@ export interface Staged { spec: StagingSpec; path: string; manifest: BundleManif
 // keyed by the installation and the staging's id (randomIdentity), never by the order of installing.
 // The company is bound for it: the module's own `party`, as every situation imports the company.
 export class StagedSituations {
-  // Where a situation of the library is: data/situations/<id>/module.json.
+  // Where a situation of the library is: data/situations/<id>/module.json; or, a brick, the script it is written as.
   static path(id: string): string { return `data/situations/${id}/module.json`; }
+  static script(id: string): string { return `data/situations/${id}/situation.scene`; }
+  // A situation's manifest, and where it is; none where the library has none of that id.
+  static async manifest(id: string, source: BundleSource): Promise<Omit<Staged, 'spec'> | undefined> {
+    for (const path of [this.path(id), this.script(id)].map(p => source.resolve(p))) {
+      let text: string;
+      try { text = await source.read(path); } catch { continue; }
+      return { path, manifest: BundleManifests.of(text, path) };
+    }
+    return undefined;
+  }
   // Each of a module's stagings with its situation's manifest; a situation not in the library is said at its line. And
   // the module's own roles first, each checked at the line that declares it (StagingRoles.misdeclared).
-  static async read(module: Module, source: BundleSource, files: SourceFile[],
-    own: { manifest: BundleManifest; rules: Module }): Promise<Staged[]> {
+  static async read(module: Module, source: BundleSource, files: SourceFile[], own: { manifest: BundleManifest;
+    rules: Module; seed: string; id: string }): Promise<Staged[]> {
     const found = StagingRoles.misdeclared(module, this.roles(own.manifest), own.rules);
     if (found) { throw new Error(this.at(files, `(?:Relation|Measure|Query)\\s+${found.role}`, found.wrong)); }
     const staged: Staged[] = [];
-    for (const spec of module.stagings ?? []) {
-      const path = source.resolve(this.path(spec.of));
-      let text: string;
-      try { text = await source.read(path); } catch {
-        throw new Error(this.at(files, `Stage\\s+${spec.id}`, `Stage ${spec.id} stages ${spec.of}, which is no situation `
-          + `of the library (${this.path(spec.of)})`));
-      }
-      staged.push({ spec, path, manifest: JSON.parse(text) as BundleManifest });
+    for (const asked of module.stagings ?? []) {
+      const one = await this.one(asked, module, source, own);
+      if (typeof one === 'string') { throw new Error(this.at(files, `Stage\\s+${asked.id}`, `Stage ${asked.id} ${one}`)); }
+      staged.push(one);
     }
     return staged;
   }
+  // A staging and the situation it is of, drawn where it asks for any (Bricks); or what is wrong with it.
+  private static async one(asked: StagingSpec, module: Module, source: BundleSource, own: { manifest: BundleManifest;
+    seed: string; id: string }): Promise<Staged | string> {
+    const spec = asked.any ? await Bricks.fill(asked, { module, source, seed: own.seed,
+      identity: this.identity(own.id, asked) }) : asked;
+    if (typeof spec === 'string') { return spec; }
+    const situation = await this.manifest(spec.of, source);
+    if (!situation) { return `stages ${spec.of}, which is no situation of the library (${this.path(spec.of)})`; }
+    return Bricks.above(spec, own.manifest, situation.manifest) ?? { spec, ...situation };
+  }
+  // What a staging's draws are keyed by: the installation that stages it, and the staging's id.
+  private static identity(host: string, spec: StagingSpec): string { return `${host}/${spec.id}`; }
   // The role the place a staging is at binds: the situation's own `at`, or its one place-typed role besides.
-  static atRole(manifest: BundleManifest & { at?: string }): string | undefined {
+  static atRole(manifest: BundleManifest): string | undefined {
     if (manifest.at) { return manifest.at; }
     const places = Object.entries(manifest.roles ?? {}).filter(([, r]) => r.type === 'place').map(([n]) => n);
     return places.length === 1 ? places[0] : undefined;
@@ -75,7 +95,8 @@ export class StagedSituations {
       imports: Object.fromEntries(Object.keys(this.bindings(spec, manifest))
         .map(role => [role, `${request.id}.${this.export(spec, role)}`])), ...this.found(spec, manifest),
       ...Object.keys(spec.given).length ? { context: { ...spec.given } } : {},
-      randomIdentity: `${request.randomIdentity ?? request.id}/${spec.id}`, stagedBy: request.stagedBy ?? request.id,
+      randomIdentity: this.identity(request.randomIdentity ?? request.id, spec),
+      stagedBy: request.stagedBy ?? request.id,
       ...request.chapter ? { chapter: true } : {},
       // One that waits for something to happen begins then: its time counts from when it comes.
       ...spec.when ? { awaits: `${request.id}__${Stagings.begins(spec)}` }

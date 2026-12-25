@@ -1,3 +1,4 @@
+import { SceneSockets } from './scene-sockets';
 import type { SceneFile } from './scene-types';
 // What comes before a name and is none itself.
 const titles = new Set(['Mr', 'Mrs', 'Miss', 'Ms', 'Dr', 'Doctor', 'Master', 'Mistress', 'Lord', 'Lady', 'Sir', 'Dame', 'Old',
@@ -48,9 +49,10 @@ export class SceneNames {
     // `bound: merchant (the store-keeper)`: someone of the world around the script, bound to it by its installation
     // (an opening's binds), found by their role, and called by the name the world gives them ({merchant}, filled in
     // as the world tells it), as the cast is (OR-9160: whom Morrow answers to).
-    for (const entry of SceneNames.list(f.front.bound ?? '')) {
-      const m = /^([\w-]+)\s*\(([^)]*)\)$/.exec(entry);
-      if (m) { this.add(this.cast, m[1]!, `{${m[1]!}}`, { roles: [m[2]!.trim()] }); }
+    // A place or a thing it is bound to is one of its sets, or its things.
+    for (const { id, name, type } of SceneSockets.of(f.front.bound)) {
+      const to = type === 'group' ? this.cast : type === 'place' ? this.sets : type === 'thing' ? this.things : undefined;
+      if (to) { this.add(to, id, `{${id}}`, { roles: [name] }); }
     }
     // `things: bellrope (the alarm-bell rope)`: what the script's things are called, as its cast is.
     for (const entry of SceneNames.list(f.front.things ?? '')) {

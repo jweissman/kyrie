@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
 import { Processes } from '../../src/process';
+import { HonestPlayer } from '../support/honest-player';
 
 // The small stories a generated element may have (data/generation/wild/chains.kyrt; OR-10375), each staged in a tiny
 // world on somebody by some water and played to its end, where it is found: what was done is there to see after.
@@ -170,6 +171,26 @@ describe('a picayune', () => {
       await t.play('To the lakeside');
       if (back) { await t.play('To the hut', back); } else { expect(t.gold.length).toBeGreaterThan(0); }
       expect([of, Processes.situations(t.campaign)[0]!.phase]).toEqual([of, 'left']);
+    }
+  });
+});
+
+// OR-11113: told of it, the page has what is wanted next as an aim, before anything of elsewhere, and whoever keeps to
+// the page brings it to an end: down to the water and back again, where a life had been led off to the town.
+describe('a picayune kept to by the page alone', () => {
+  it('is brought to its end, there and back', async () => {
+    const both = 'keeper bound to fisher. water bound to shore.';
+    for (const [of, roles, asked, next, over] of [
+      ['lent-lamp', both, 'Ask Abel about the empty ring', 'look for the lamp in the water', 'the lamp burns green'],
+      ['cats-bell', both, 'Ask Abel about the cat', 'look for the bell in the shallows', 'wears a brass bell'],
+      ['crossed-lines', both, 'Ask Abel about the fishing', 'settle the two boats', '']] as const) {
+      const t = await Picayune.start(of, roles);
+      await t.play('Talk to Abel', asked);
+      expect([of, t.glance.acts[0]!.label]).toEqual([of, expect.stringContaining(`Resolve to ${next}`)]);
+      const life = new HonestPlayer(t.session), done = () => Processes.situations(t.campaign)[0]!.phase === 'done';
+      for (let i = 0; i < 12 && !done(); i++) { await life.step(); }
+      expect([of, done()]).toEqual([of, true]);
+      if (over) { expect(t.journey.seen()).toContain(over); }
     }
   });
 });

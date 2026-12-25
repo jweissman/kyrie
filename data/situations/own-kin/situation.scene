@@ -1,0 +1,31 @@
+---
+id: own-kin
+title: The other scarf
+order: complication
+stakes: belonging
+unclocked: the scarf hangs there until somebody speaks of it
+bound: home (the house, a place), against (whoever stands in the way), aside (stands aside, a mark)
+flags: shown, burnt
+facts: scarves hung (On market days {against} walks out to {home} to see {their against} sister.), scarf burnt (Strangers took five coins from {against} to say nothing of {their against} sister.)
+---
+// From Quittance's Mark-Forger, whose hunter had a sister with a false plate over her own door: whoever stands in the
+// way has kin on the other side of it.
+## Glossary
+nobody has spoken of it: at(against, home) and not aside(against)
+the scarves hang together: shown(against)
+the scarf is burnt: burnt(against)
+the way is clear: aside(against)
+---
+SCENE THE NAIL at home
+[as feature] [when nobody has spoken of it] *A red scarf hangs on a nail by the door. {against} wears one of the same wool, with the same dropped stitch.*
+[as feature] [when the scarves hang together] *Two red scarves hang on one nail by the door.*
+[as feature] [when the scarf is burnt] *The nail by the door is bare, and the ash smells of wool.*
+---
+SCENE THE OTHER SCARF with against at home
+> [when nobody has spoken of it] Show {against} the scarf on the nail
+*{They against} hangs {their against} own beside it.*
+AGAINST. My sister drops a stitch in every one. Tell her I never came.
+(the scarves hang together) (the way is clear) (the inns hear of scarves hung)
+> [when nobody has spoken of it] Ask {against} for five coins to forget the scarf
+*{They against} pays, takes the scarf off the nail, puts it on the fire and goes.*
+(+5 gold) (the scarf is burnt) (the way is clear) (the inns hear of scarf burnt)

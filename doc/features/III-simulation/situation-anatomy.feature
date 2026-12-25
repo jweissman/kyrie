@@ -56,3 +56,62 @@ Feature: Situations of participants, circumstances, interests, tensions and ways
     How: DR-396; Stage and its roles (OR-2152), the land's stories (OR-10375); a table of stakes as its index
       (OR-9689)
     When: M22-beta, World
+
+  @OR-11110
+  Scenario: A brick is staged by name or by asking for any that fits, and its socket filled by a lesser one (OR-11110)
+    Spec: test/small/bricks.test.ts
+    In: a brick
+    Test: has its socket filled by a complication, which ends it another way and leaves its own mark
+
+  @OR-11111
+  Scenario: A brick distilled from an adventure is heard of in a generated country, come to, and ended (OR-11111)
+    Spec: test/wild-meetings.test.ts
+    In: somebody living by a lake
+    Test: is come to, asked, and helped: the false tokens
+
+  @OR-11112
+  Scenario: Where a story may end one way or another, every end stands as a row and none is gold (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: has every end led to, and none in gold nor what a talk is led to for: false-tokens
+
+  Scenario: An aim that comes to a choice of ends says that how it ends is the player's to choose (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: says so where its aim is followed and nothing here is its one step
+
+  Scenario: Come back to for the aim it left, a story's ends are led before any way on (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: leads its ends before any way on, come back to for the aim it left
+
+  Scenario: Two who keep to the page and take different rows of it bring one story to different ends (OR-11112)
+    Spec: test/small/story-ends.test.ts
+    In: a story that may end one way or another
+    Test: comes to different ends for two who keep to the page and take a different row of those it leads with: peat-man
+
+  @OR-11113
+  Scenario: A trouble somebody of a town knows of is brought up to a company that has not asked, with the row that takes it up (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is called across the green to a company that comes in, unasked, with the row that takes it up
+
+  Scenario: Troubles are brought up one at a time, a second no sooner than two days after (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is one at a time: a second no sooner than two days after
+
+  Scenario: A trouble just told of is offered before the company's own errand, in the town that told it (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is offered before the company's own errand in the town that told it, and after it once gone from there
+
+  Scenario: A trouble called out as the company goes by is told on the way, and stops no journey (OR-11113)
+    Spec: test/small/trouble-brought-up.test.ts
+    In: a trouble somebody knows of
+    Test: is told on the way, and stops no journey
+
+  Scenario: Whoever keeps to the page brings a small story to its end, there and back (OR-11113)
+    Spec: test/small/picayunes.test.ts
+    In: a picayune kept to by the page alone
+    Test: is brought to its end, there and back

@@ -214,7 +214,13 @@ Kyr <: KyrEffect {
   // A situation of the library staged at a place, its roles bound, its tables drawn by its identity (see Stagings).
   Stage = "Stage" StageHead StageBody
   StageHead = ident string StageOf
-  StageOf = "of" ident StageAt
+  StageOf = "of" StageWhich StageAt
+  // A situation of the library by its name, or whichever brick fits (of any complication about belonging on lake):
+  // of its order, about one of its stakes, for the ground it stands on (see Bricks).
+  StageWhich = "any" ident StageAbout? StageOn? -- any
+             | ident -- named
+  StageAbout = "about" ident
+  StageOn = "on" ident
   StageAt = "at" ident StageWhen?
   // What brings it into the world, where it is not there from the start.
   StageWhen = "when" Predicate

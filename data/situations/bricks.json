@@ -1,0 +1,17 @@
+{
+  "situation": {
+    "about": "The situations that may be staged where one is asked for (Stage … of any situation about livelihood), by what is at stake. A row is a situation's id, and stands anywhere; { \"brick\": id, \"on\": [\"lake\"] } stands on those grounds alone, and \"__weight\": 3 is drawn three times as often.",
+    "discriminator": "stakes",
+    "groups": {
+      "livelihood": ["false-tokens", "toll-dish"],
+      "legitimacy": ["false-tokens"]
+    }
+  },
+  "complication": {
+    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake.",
+    "discriminator": "stakes",
+    "groups": {
+      "belonging": ["own-kin"]
+    }
+  }
+}

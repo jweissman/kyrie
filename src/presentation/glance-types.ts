@@ -61,6 +61,9 @@ export type Why =
   // Someone who would act on what the company tells them, a thing it can say only because it learned it (the reeve,
   // told how Mardle counts the droves: CL-31; see Telling).
   | 'sways'
+  // What would bring a story here to one of the ends it may come to, where it has others: the player's to choose, so
+  // led beside the others and marked by no more than what each is (OR-11112).
+  | 'ends'
   // Someone who could join the company: willing now, or with something to be asked that would make them so.
   | 'companion'
   // A way about a settlement or site not yet taken.

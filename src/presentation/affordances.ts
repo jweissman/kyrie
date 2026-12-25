@@ -29,8 +29,9 @@ export interface Reading {
   // What each choice's success changes the standing of: the entities its effects name (the rite of rest, the raiser).
   touches?: Map<string, Set<string>>;
   // What the module's author wrote to be done with something here (Change follow "Follow the ruts"): its own act.
-  // bars: the acts that would bar a way; tries: those that write only that they were tried (RowSets).
-  authored: Set<string>; bars?: ReadonlySet<string>; tries?: ReadonlySet<string>;
+  // bars: the acts that would bar a way; tries: those that write only that they were tried;
+  // ends: those that would each bring a story here to an end, where it has others, the player's to choose (RowSets).
+  authored: Set<string>; bars?: ReadonlySet<string>; tries?: ReadonlySet<string>; ends?: ReadonlySet<string>;
   // The ids the aim shown names (its people, places and things, and the places of a site it names), those the other
   // aims held name, and the ways from here that lead toward a place they name (by exit id, and for which).
   named: Set<string>; held: Set<string>; toward: Map<string, 'toward' | 'held'>;
@@ -102,7 +103,7 @@ export class Affordances {
       ...[...scene.near, ...scene.far].flatMap(c => this.way(c, screen, { r, back, lightless })),
       ...this.around(screen, r), ...this.journeys(screen, r),
       ...scene.you.flatMap(c => this.yours(c, screen, { r, threat, lightless, threats }))]
-      .map((c, order, all) => ({ ...this.unled(c, all), order }))));
+      .map((c, order, all) => ({ ...Leaves.sided(this.unled(c, all), all), order }))));
   }
   // Where the aim's fight would end the one who goes alone and someone to take along is led from here (Outmatched's
   // help), the ways toward the fight lead no more, and stay plain rows (OR-412). So too where a ward is to be raised
@@ -151,7 +152,7 @@ export class Affordances {
     const whys: Why[] = [...Leaves.advance(gentle, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
       ...r.life === s.id ? ['life' as const] : [], ...this.about([gentle], r) ? ['about' as const] : [],
       ...this.ownWhy([gentle], r), ...this.joins(s.id, r, joining)];
-    return [this.candidate(gentle, { subject: s.id, kind: 'act', whys, r })];
+    return Leaves.ends(s, { gentle, whys, r }, (c, at) => this.candidate(c, at));
   }
   // An opener, or the ways of a choice within it led in its place (see Alternatives); an occasion engaged in, its own
   // moves (Leaves' moves, OR-6160).
@@ -167,7 +168,7 @@ export class Affordances {
     // twice in the four, the talk for it and the deed: cold play 7, T25).
     return s.choices.filter(c => c !== opener && c.deed && c.command && !c.disabled && !r.advances?.has(c.command))
       .map(c => this.candidate(c, { subject: s.id, kind: 'act', r,
-        whys: [...!r.done.has(c.command!) ? ['own' as const] : [], ...this.about([c], r) ? ['about' as const] : []] }));
+        whys: [...Leaves.deed(c, r), ...this.about([c], r) ? ['about' as const] : []] }));
   }
   // Who lies dead or down: only what the aim followed waits on done about them (Marsh Howe's den cleared, the search
   // among the zombies' bones for the coin they dragged in, had been only under `all`: PL-25).
@@ -218,7 +219,8 @@ export class Affordances {
   // Someone to talk to, or something to look at: one choice that opens what can be done; it is led with for anything
   // nested in it, said beside it (an answer owed, the aim, a bed for the night).
   private static opened(s: SceneSubject, opener: Choice, screen: Screen, r: Reading): Candidate[] {
-    const leaves = Attending.all(opener.children ?? []).filter(c => c.command && !c.disabled);
+    // all: with what would end a story here one way of several, there to be said and never what they are led for.
+    const { all, leaves } = Leaves.within(opener, r);
     // What is new to be said to them: not a question asked once more (its action the first's, "_again"), nor what
     // they sell; the page had led with "Talk to Adrik — your aim" for as long as he had an answer to repeat.
     // Nor a ware: a talk led for the debt had been led for a ten-foot pole, and one who followed the page bought the
@@ -284,8 +286,8 @@ export class Affordances {
         || (!person && take && r.coin) ? ['advance' as const] : [],
       ...take ? ['spoils' as const] : [], ...person && this.owes(s, leaves, screen) ? ['owed' as const] : [],
       ...this.about(fresh, r) ? ['about' as const] : [],
-      ...person && r.life === s.id && !talked ? ['life' as const] : [],
-      ...this.ownWhy(leaves, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
+      ...person && r.life === s.id && !talked && all.length === leaves.length ? ['life' as const] : [],
+      ...this.ownWhy(all, r), ...r.signs.has(s.id) ? ['sign' as const] : [],
       // So with a thing to read that would tell the company something (the eel-wife's notice on Tessary's Landgate
       // board, the adventure's hook, had been only under `all`: M21's playability list, PL-16).
       ...this.spokenWhys({ learned, next, unmet: person ? !!s.asked && !talked : true }),

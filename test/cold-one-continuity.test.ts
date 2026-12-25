@@ -67,8 +67,11 @@ describe('the first cold play\'s continuity', () => {
     j.put('party', 'region__s2_green');
     expect(labels(j, /coin on the cord/)[0]).toMatch(/round his neck/);
     await j.play('Ask Lindal about the coin on the cord');
-    expect(j.latest).toMatch(/says Lindal/);
-    expect(j.latest).not.toMatch(/\bThey\b|\btheir\b/);
+    // The answer's own words, not the page's: Lindal, stood before with nobody having come in, brings up a trouble of
+    // the farms' in the same breath (OR-11113), whose "their corn" is the farms' own.
+    const answer = j.campaign.history.at(-1)!.response ?? '';
+    expect(answer).toMatch(/says Lindal/);
+    expect(answer).not.toMatch(/\bThey\b|\btheir\b/);
   }, 120000);
   // Re-pinned on purpose: OR-8722's rename in the library's Common (Black Howe is Black Mound).
   it('notes Dreg as telling of Black Mound only in his own words (OR-254)', async () => {

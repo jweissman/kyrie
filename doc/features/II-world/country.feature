@@ -490,7 +490,12 @@ Feature: Countries and regions
     In: the chains the land grows
     Test: are added to by writing one, on another ground, with nothing else touched
 
-  Scenario: A story the land grew is heard of in the nearest town, by one of its people, and not where no town is near (OR-8127)
+  Scenario: The first town has a small story near by, of nothing else the country tells, off the edge of its wild (OR-11113)
+    Spec: test/lake-elements.test.ts
+    In: what a country's lakes grow
+    Test: has one by the reference game's town, of a story nobody else in the country has, by a track from its wild
+
+  Scenario: A story the land grew is brought up in the nearest town, unasked, by one of its people, and not where no town is near (OR-8127, OR-11113)
     Spec: test/lake-elements.test.ts
     In: what a country's lakes grow
     Test: is heard of in the nearest town, by one of its people and nowhere else, and not where no town is near

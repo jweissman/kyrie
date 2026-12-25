@@ -8,6 +8,7 @@ import type { Promoted } from './glance-types';
 import type { Screen } from './screen-types';
 import type { Candidate } from './promotion';
 import { HeldActs, type Held } from './held-acts';
+import { Processes } from '../process';
 import { Stories } from './stories';
 import { PlayerView } from './player-view'; import { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
@@ -58,7 +59,9 @@ export class HeldLead {
   // nothing more of it was open to him, the way to the Lull told and held all the while, and then was led nothing
   // (OR-8125). Never while one of the company is down, whose care comes first.
   private static other(campaign: CampaignView, screen: Screen, at: Waiting): Promoted | undefined {
-    const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down;
+    // Nor where it may be ended here one way or another, which is no waiting (OR-11112).
+    const followed = screen.aims?.find(a => a.followed), waits = at.continuance?.kind === 'frontier' && !at.s.down
+      && at.continuance.said !== AimAside.forked;
     if (!followed || !waits || this.open(campaign, screen, followed.id)) { return undefined; }
     // Never one set aside for the aim that waits now: the spiders' nest to be burnt, with nothing to burn it, and the
     // finding of one's feet had been taken up in turn, from the brood-chamber to the green and back, for thirty acts.
@@ -71,7 +74,9 @@ export class HeldLead {
   private static open(campaign: CampaignView, screen: Screen, id: string): boolean {
     const as = Undertakings.as(campaign, id), lead = AimLeading.at(as, screen);
     if (!lead?.next.length || this.stands(campaign, screen.place.id, id)) { return false; }
-    return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, PlayerFrame.of(campaign).rows).size > 0;
+    const rows = PlayerFrame.of(campaign).rows;
+    return !['here', 'beyond', 'deeper'].includes(lead.source) || AimAdvances.of(as, rows).size > 0
+      || AimAdvances.forked(as, rows);
   }
   // Whether a row's words say the aim's act: the same words, or those words said further, as an aim's act is cut to
   // its title (AimSaid.short). "Ask Finnan, woodwright at Oakhythe, about the old woods: …" is said "Ask Finnan", and
@@ -111,8 +116,14 @@ export class HeldLead {
   static fold(campaign: CampaignView, at: Waiting & { acts: Promoted[]; cands: Candidate[] }, screen: Screen): Held {
     const first = this.pull(campaign, screen), pull = first ?? this.other(campaign, screen, at);
     const story = Stories.at(campaign, screen.place.id), of = pull?.aim && Undertakings.story(pull.aim);
-    const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story) : at.acts;
-    const before = story && of && of !== story ? HeldActs.bare : first ? undefined : HeldActs.idle;
+    // So too at an open story of the country's own (Processes.troubles): come out to somebody about their trouble, a
+    // life had been led off from their door to the town's next errand, and nobody spoken to (OR-11113).
+    const { places: open } = Processes.troubles(campaign, screen.place.id, story);
+    const acts = story ? HeldActs.within(at.acts, to => Stories.at(campaign, to) === story)
+      : open.size ? HeldActs.within(at.acts, to => open.has(to)) : at.acts;
+    const elsewhere = story ? !!of && of !== story
+      : !!open.size && !!pull && screen.aims?.find(a => a.id === pull.aim)?.near !== 'here';
+    const before = elsewhere ? HeldActs.bare : first ? undefined : HeldActs.idle;
     return { ...this.folded(campaign, { ...at, acts }, screen, pull), ...before ? { before } : {} };
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,

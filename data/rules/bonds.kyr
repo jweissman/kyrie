@@ -53,6 +53,23 @@ Module world_bonds "Standing with people, and what each of them values" {
     says "{?g} comes over before you have said a word. {?w}" {
     Assert toldMatter(?g, ?c). Assert acquainted(?g, ?c). Increase standingWith(?g, ?c) by 1.
   }
+  // A trouble somebody knows of (bringsUp): they bring it up unasked, once, to a company that comes in where they are or
+  // crosses the green by their door (OR-11113): bringingUp, which the trouble's own rule answers in their words, teaching
+  // it (`Rule … when bringingUp(?who, trouble) says "…" teaches trouble`). A second is brought up no sooner than two days
+  // after (broughtUpNext, the clock's); and nobody brings up anything whose tongue is held. The day, and whether anybody
+  // with a trouble is near at all, are asked first, of no variable, so that a move elsewhere asks the rest of nothing.
+  Relation bringsUp(group, fact). Relation bringingUp(group, fact). Relation holdsTongue(group).
+  Measure broughtUpNext(clock).
+  Query inCall(g: group, q: place) means at(g, q)
+    or (settled(q) and not indoors(q) and at(g, ?p) and connects(?way, q, ?p)).
+  Query wouldBringUp(g: group, f: fact, c: group) means alert(g) and not holdsTongue(g) and not hostile(g, c)
+    and not knows(c, f) and leadsTo(f, ?there) and not been(c, ?there).
+  Query troubleNear() means company(?c) and at(?c, ?q) and bringsUp(?g, ?f) and inCall(?g, ?q).
+  Rule brings_up when day(clock) >= broughtUpNext(clock) and troubleNear() and company(?c) and at(?c, ?q)
+    and bringsUp(?g, ?f) and inCall(?g, ?q) and wouldBringUp(?g, ?f, ?c)
+    says "{?g} calls you over." {
+    Assert bringingUp(?g, ?f). Set broughtUpNext(clock) to day(clock) + 2.
+  }
   // What each role esteems (eco's sixteen): the guardians what keeps a house going, the artisans what is made and
   // shown, the rationals what is found out and carried through, the idealists what is cared for and held to.
   Initially Assert esteems(role_provider, deed_provision). Initially Assert esteems(role_provider, deed_gift).

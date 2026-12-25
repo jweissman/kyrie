@@ -248,7 +248,9 @@ one part's forms; `data/openings/oubliette/opening.scene` is the fullest example
    ```
 
    Each line is an incident: its words; `of` whom; `after` which other incidents; `resolved when`. `core` marks the
-   incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up.
+   incident that must be resolved; `turn:` and `done when` close it; `left:` says what stands where it is given up. A
+   core `resolved when` one thing `or` another, each of them some act's doing, is a choice of ends: the page has a row
+   for each, and none of them in the aim's gold (OR-11112).
 4. **`## Aims`**: `id: what the company is told; when <words>; toward <place or thing>`. Each lowers to an
    `Objective`.
 5. **`## Places`, `## Ways`, `## Things`, `## Cast`**: the sets and the people. A way is `<its words>: a stair from the
@@ -305,6 +307,15 @@ Stage call "a caller at the house" of caller at hall {
   identity, and it waits until somebody fits. The company is never chosen, nor anyone who has another part in it; say
   whatever else matters in the condition (`able(?who)`, or it may be the dead). Its `when` must find the variable, by a
   relation or a query and on both sides of an `or` (test/small/found-roles).
+- **A brick** (DR-396) is a situation of the library in one file, `data/situations/<id>/situation.scene`, with no
+  `module.json`: its front matter says its `order:` (a complication, a situation or a frame), its `stakes:`, and its
+  sockets on the `bound:` line, `keeper (the keeper)` a person, `home (the house, a place)`, `(…, a way)`, `(…, a
+  thing)`, `(…, a mark)` a relation it makes so, `(somebody in the town, or nobody)` one that may be left empty, and
+  `snag (a complication of belonging)` a lesser brick. `data/situations/false-tokens` holds `own-kin`; read the two.
+- **Any that fits:** `Stage trouble "a trouble" of any situation about livelihood on river at hut { keeper bound to nell.
+  }` draws one from `data/situations/bricks.json`, whose rows are ids by order and by stake (or `{ "brick": id, "on":
+  ["lake"] }`), of those whose every role it can fill, keyed by the staging: a row added moves only the draws it wins.
+  A socket for a brick is filled by the same rule. A brick holds only bricks of a lower order (test/small/bricks).
 - **Speaking of a role:** `{guest}` is their name, `{they guest}`, `{them guest}` and `{their guest}` their pronoun,
   and `{calling guest}` what their Role says they are ("a carter"). A capital is kept (`{Their guest}`).
 - **A role needs a name of its own.** A relation, measure or query named as one of the shared rules' (`settled`) is

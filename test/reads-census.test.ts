@@ -158,6 +158,9 @@ import kept from '../ratchets.json';
 // across it, asked first whether the company has been to any landmark of it, and so no longer at every move elsewhere:
 // groundings 2,498 -> 2,457 and nothing 2,053 -> 2,012. Its two rules likewise, by one rule for every rover's coming
 // where each had asked at every move whether the company was on its ground: rules 3,840 -> 3,645, the same rover come.
+// bricks-1228 (OR-11113): a trouble is brought up to the walk as it crosses the green, once: held 582 -> 584, the
+// calling over (brings_up) and the turf-cutter's own words for it, one each. Whether anybody with a trouble is near is
+// asked first, of no variable (troubleNear), or the rule was solved again at every move: rules 3,659 -> 3,619.
 // What is held of them is now what is grounded whole, the groundings asked again less those settled unmet: 799, and
 // no more. Settled unmet had been held from below, and fell whenever a question was no longer asked at all, which is
 // less work and not more (2,439 -> 2,438, 2,438 -> 2,363, 2,388 -> 1,993, 1,888 -> 1,701 and four more above, each

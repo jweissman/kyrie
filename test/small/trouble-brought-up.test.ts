@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'bun:test';
+import { Tiny } from '../support/tiny';
+
+// A trouble somebody of a town knows of is brought up to a company that has not asked (OR-11113; data/rules/bonds.kyr:
+// bringsUp): said once, in their own words, where they are or across the green from their door; and the page has the
+// row that takes it up as an aim.
+class Troubled {
+  // A green with a shrine off it, a mill and a hut on the road; the priest knows of the mill, the seller of the hut.
+  static start(more = '', at = 'road'): Promise<Tiny> {
+    return Tiny.start(`Place ley "Ley" is settlement. Place green "the green" is room within ley at 0, 0 outdoors.
+  Place shrine "the shrine" is room within ley at 0, 1.
+  Place road "the road" is room at 1, 0 outdoors.
+  Place mill "the mill" is room at 2, 0 outdoors. Place hut "the hut" is room at 3, 0 outdoors.
+  Passage door "the shrine door" is path between green and shrine taking 1 minutes.
+  Passage lane "the lane" is path between green and road taking 5 minutes.
+  Passage beck "the beck path" is path between road and mill taking 5 minutes.
+  Passage shore "the shore path" is path between mill and hut taking 5 minutes.
+  Person ned "Ned" at shrine { Role "a priest". Peaceable. Pronouns he. }
+  Entity mill_told: fact "Nobody grinds at the mill.". Entity hut_told: fact "The lamp is gone from the hut.".
+  Initially Assert leadsTo(mill_told, mill). Initially Assert leadsTo(hut_told, hut).
+  Initially Assert bringsUp(ned, mill_told).
+  Rule mill_said when bringingUp(?who, mill_told) says "'Nobody grinds at the mill,' says {?who}." teaches mill_told { Assert toldBy(party, ?who, mill_told). Retract bringingUp(?who, mill_told). }
+  Rule hut_said when bringingUp(?who, hut_told) says "'The lamp is gone from the hut,' says {?who}." teaches hut_told { Assert toldBy(party, ?who, hut_told). Retract bringingUp(?who, hut_told). }
+  Objective mill_go when knows(party, mill_told) and not been(party, mill) toward mill "Go out to the mill about the grinding.".
+  Objective hut_go when knows(party, hut_told) and not been(party, hut) toward hut "Go out to the hut about the lamp.".
+  ${more}
+  Company party "You" of 1 at ${at}.`, { horizon: ['bonds'], seed: 'troubled' });
+  }
+  static readonly both = 'Initially Assert bringsUp(ned, hut_told).';
+  static knows(t: Tiny): string[] {
+    return ['mill', 'hut'].filter(x => t.campaign.world.related('knows', 'party').some(r => r.args[1] === `t__${x}_told`));
+  }
+  static rows(t: Tiny): string[] { return t.glance.acts.map(a => a.label); }
+}
+
+describe('a trouble somebody knows of', () => {
+  it('is called across the green to a company that comes in, unasked, with the row that takes it up', async () => {
+    const t = await Troubled.start();
+    expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the grinding'))]).toEqual([[], false]);
+    await t.play('To the green');
+    expect(Troubled.knows(t)).toEqual(['mill']);
+    expect(t.journey.latest).toContain('Ned calls you over');
+    expect(t.journey.latest).toContain('Nobody grinds at the mill');
+    expect(Troubled.rows(t)).toContain('Resolve to go out to the mill about the grinding');
+  });
+  // It is what the page offers to take up while the company is in the town that told it, and its own errand after.
+  it('is offered before the company\'s own errand in the town that told it, and after it once gone from there', async () => {
+    const t = await Troubled.start(`Person gil "Gil" at hut { Role "a carter". Peaceable. }
+      Initially Assert expects(gil, party).
+      Objective bread when expects(gil, party) toward hut "Carry the bread to Gil.".`);
+    const offered = () => Troubled.rows(t).filter(r => r.startsWith('Resolve to'));
+    expect(offered()).toEqual(['Resolve to carry the bread to Gil']);
+    await t.play('To the green');
+    expect(offered()).toEqual(['Resolve to go out to the mill about the grinding']);
+    await t.play('To the road');
+    expect(offered()).toEqual(['Resolve to carry the bread to Gil']);
+  });
+  it('is said where they are too, and once', async () => {
+    const t = await Troubled.start('', 'shrine');
+    await t.play('Wait a while');
+    expect(t.journey.latest).toContain('says Ned');
+    await t.play('Wait a while');
+    expect(t.journey.latest).not.toContain('Nobody grinds');
+  });
+  it('is one at a time: a second no sooner than two days after', async () => {
+    const t = await Troubled.start(Troubled.both);
+    await t.play('To the green');
+    expect(Troubled.knows(t).length).toBe(1);
+    await t.play('==day 2 12:00');
+    expect(Troubled.knows(t).length).toBe(1);
+    await t.play('==day 3 12:00');
+    expect(Troubled.knows(t)).toEqual(['mill', 'hut']);
+  });
+  // A journey set out on is not stopped to be called to (Travel.aside): the trouble is told of the green gone by, and
+  // is there to be taken up where the journey ends.
+  it('is told on the way, and stops no journey', async () => {
+    const t = await Troubled.start(`Place hill "the hill" is room at 0, 2 outdoors.
+      Passage climb "the hill path" is path between green and hill taking 5 minutes.
+      Initially Assert been(party, mill).`);
+    await t.play('To the green', 'To the hill', 'To the green', 'To the road');
+    t.journey.assert('bringsUp', 't__ned', 't__hut_told');
+    await t.play('map:the hill');
+    expect([t.where(), t.session.journeyed?.legs.length]).toEqual(['t__hill', 2]);
+    expect([Troubled.knows(t), Troubled.rows(t).some(r => r.includes('the lamp'))]).toEqual([['hut'], true]);
+  });
+  it('is said by nobody asleep, nor whose tongue is held, nor of where the company has been', async () => {
+    for (const more of ['Initially Assert asleep(ned).', 'Initially Assert holdsTongue(ned).', 'Initially Assert been(party, mill).']) {
+      const t = await Troubled.start(more);
+      await t.play('To the green', 'Wait a while');
+      expect([more, Troubled.knows(t)]).toEqual([more, []]);
+    }
+  });
+  // It is known of them (Perceptions.how), as anything told is: never as a thing the company saw for itself.
+  it('is known by whoever told of it, never as a thing seen', async () => {
+    const t = await Troubled.start(), facts = (relation: string) => t.campaign.world.related(relation, 'party')
+      .filter(r => r.args.includes('t__mill_told')).map(r => r.args);
+    await t.play('To the green');
+    expect([facts('toldBy'), facts('witnessed')]).toEqual([[['party', 't__ned', 't__mill_told']], []]);
+  });
+});

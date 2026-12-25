@@ -347,6 +347,8 @@ export class AimAside {
   }
   // At a place the aim names, with nothing to do for it: who it waits for there, else that nothing here will do now.
   static readonly idled = 'This is where your aim is, but nothing that would further it can be done here now.';
+  // At a place where the aim may be ended one way or another (OR-11112): no act is gold, and none is recommended.
+  static readonly forked = 'This is where your aim is. How it ends is yours to choose.';
   private static idle(campaign: CampaignView, here: string, def: Objective): string | undefined {
     const away = AimWaits.away(campaign, def, here);
     if (away) { return `Your aim waits for ${CompanySenses.label(campaign, away)}, who is not here now.`; }

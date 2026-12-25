@@ -56,6 +56,9 @@ export class AimActing {
     // Where the step is to stand here until the day (AimPlaced), the wait for first light acts on it.
     const dawn = lead.source === 'placed' && lead.next[0] === screen.place.id;
     return cands.filter(c => {
+      // One of the ends a story here may come to is the player's to choose (OR-11112): the page leads to whoever it is
+      // to be said to, and no further.
+      if (c.kind !== 'talk' && c.whys.includes('ends')) { return false; }
       // Someone the aim names, spoken with already and with nothing new to say or be asked, is no step of it: the
       // collector whose library is sought had held the gold with every question put to him (OR-10721). One an act of
       // the place's own is done with still is (she who has come for the measure, to be paid off or talked round).

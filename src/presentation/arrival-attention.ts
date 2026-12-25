@@ -26,7 +26,8 @@ export type AttentionReason =
   // What is said to the company where it comes, or going on there and newly seen: the player's only where something
   // here asks (below); else told with the leg as passed.
   | 'said' | 'staged'
-  // Heard or met, and asking nothing: a word from whoever goes with the company, something staged seen before, a
+  // Heard or met, and asking nothing: a word from whoever goes with the company, a trouble somebody calls across to it
+  // (kept in the Notes, and offered where the journey ends: OR-11113), something staged seen before, a
   // creature that lets the company be (tolerates it, or a beast at home with no temper to meet a company with).
   | 'aside' | 'seen' | 'tolerated'
   // What here asks of the player (the glance's material aspects and its noticed reasons): a danger with something to

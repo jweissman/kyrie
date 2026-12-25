@@ -1,0 +1,60 @@
+---
+id: toll-dish
+title: The toll-dish
+order: situation
+stakes: livelihood
+unclocked: the farms have ground elsewhere for years, and will until somebody looks at the dish
+bound: home (the house, a place), keeper (the keeper), near (somebody in the town, or nobody)
+flags: rimFound, rimCut, dishPraised, dishLeft
+facts: dish told ({keeper} keeps one dish from every sack ground. The farms say it is too much.), rim off ({keeper}'s dish had a second rim on it. It is off, and the carts are going back.), dish fair (Strangers looked over {keeper}'s dish and called it fair. No cart has gone there since.)
+---
+// The farms bring no corn to a mill whose toll-dish takes too much, and the one who keeps it does not know that a
+// second rim was soldered on (OR-10482). Shown it, they cut it off; told the dish is fair, they pay for the lie.
+## Glossary
+you know of the dish: knows(you, dish_told)
+the rim is hidden: not rimFound(keeper)
+the rim is found: rimFound(keeper)
+the rim is off: rimCut(keeper)
+the dish is praised: dishPraised(keeper)
+it is settled: rimCut(keeper) or dishPraised(keeper)
+it is open: not rimCut(keeper) and not dishPraised(keeper)
+you have gone: knows(you, dish_told) and not at(you, home)
+it is left open: dishLeft(keeper)
+---
+## Stakes
+THE DISH: The toll-dish (at home)
+    rim: the second rim; of keeper; resolved when the rim is found
+    core word: word about the dish; of keeper; after rim; resolved when it is settled
+    turn: the rim is found; when the rim is found
+    done when it is settled or it is left open
+    left: {keeper}'s wheel still stands idle.; toward home
+---
+SCENE THE YARD at home
+[as feature] [when it is open] *The wheel stands still, and grass has come up in the yard.*
+[as feature] [when the rim is off] *The wheel turns, and a cart has come into the yard.*
+[as feature] [when the dish is praised] *The wheel stands still. A new board on the door says FULL MEASURE.*
+* Look over the toll-dish [when you know of the dish and the rim is hidden; 10 minutes]
+    *Under the flour your thumb finds a seam. Someone has soldered on a second rim, two fingers deep.*
+    (the rim is found)
+---
+SCENE THE DISH with keeper at home
+> [once] [when it is open] Ask {keeper} why the yard is empty
+KEEPER. They say my toll-dish is greedy. One dish from each sack, as my grandfather took. Look at it yourself.
+(you know of the dish)
+> [when the rim is found and it is open] Show {keeper} the second rim
+*'My grandfather said the farms were mean,' says {keeper}, and files the rim off, then gives you two loaves.*
+(the rim is off) (+2 rations) (the shops hear of rim off) (near will hear of rim off from you)
+> [when the rim is found and it is open] Tell {keeper} the dish is fair
+*'I knew it,' says {keeper}, and counts four coins into your hand. 'Let them grind elsewhere.'*
+(the dish is praised) (+4 gold) (the shops hear of dish fair) (near will hear of dish fair from you)
+---
+SCENE IN TOWN with near
+> [when the rim is off] [if you have yet to tell near of rim off] Tell {near} the second rim is off
+*'Then I can sell {keeper}'s flour again,' says {near}, and gives you a loaf of the old.*
+(you tell near of rim off) (+1 rations)
+> [when the dish is praised] [if you have yet to tell near of dish fair] Tell {near} the dish is fair
+*'I weigh for a living,' says {near}. 'What did {keeper} pay you to say so?'*
+(you tell near of dish fair)
+---
+EVENT gone when you have gone and it is open
+(it is left open)

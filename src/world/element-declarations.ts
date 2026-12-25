@@ -24,20 +24,22 @@ export interface SightDeclared { is: 'sight'; id: string; place: string; as: str
 // Somebody peaceable who lives at a place.
 export interface PersonDeclared { is: 'person'; id: string; name: string; at: string; role: string; folk: string;
   background: string; pronouns: string; manner: string }
-// What somebody is asked, once, and answers: always, or while something is so (when); and the fact it tells (teaches).
-export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string; when?: object;
-  teaches?: string }
-// What can be heard of an element; the place it leads to, on the map of whoever has heard it (id: the fact's own); and
-// what it gives them to do while something is so.
+// What somebody is asked, once, and answers: always, or while something is so (when).
+export interface AnswerDeclared { is: 'answer'; id: string; of: string; asked: string; says: string; when?: object }
+// What can be heard of an element; the place it leads to, on the map of whoever has heard it (id: the fact's own); who
+// of a town brings it up, and in what words of theirs ({?who} says them); and what it gives them to do while something
+// is so.
 export interface FactDeclared { is: 'fact'; id: string; says: string }
 export interface LeadDeclared { is: 'lead'; id: string; to: string }
+export interface TellerDeclared { is: 'teller'; id: string; by: string }
+export interface WordDeclared { is: 'word'; id: string; says: string; teaches: string }
 export interface AimDeclared { is: 'aim'; id: string; when: object; text: string; toward: string }
 // A situation of the library staged at a place, each of its other roles bound to one of the elements; when: what
 // brings it into the world, as its reader has it, where it is not there from the start.
 export interface StagingDeclared { is: 'staging'; id: string; title: string; situation: string; at: string;
   when?: object; roles: Readonly<Record<string, string>> }
 export type ElementDeclaration = PlaceDeclared | WayDeclared | SightDeclared | PersonDeclared | AnswerDeclared
-  | FactDeclared | LeadDeclared | AimDeclared | StagingDeclared;
+  | FactDeclared | LeadDeclared | TellerDeclared | WordDeclared | AimDeclared | StagingDeclared;
 
 // A line of a template as it is written, where it is in its file, whose it is ("a hut") and the holes it may have.
 export interface HoledLine { line: number; text: string; of: string; holes: Holes }
@@ -47,8 +49,9 @@ export interface Hole { name: string; type: HoleType; line: number; alone: boole
 export interface Written { line: number; says: ElementDeclaration; lines: readonly HoledLine[]; holes: readonly Hole[] }
 
 // Where on the land a root stands (a ground of the country's: a lake, a river, a kind of wild country), how often of a
-// hundred, and what the ground's name is called in the chain that grows from it.
-export interface Stands { on: string; odds: number; named: string; line: number }
+// hundred, and what the ground's name is called in the chain that grows from it; and what such a ground is called after
+// the reference game's town, where one of them may stand in the town's own hex (home: Mere, for the Brookland Mere).
+export interface Stands { on: string; odds: number; named: string; line: number; home?: string }
 export interface Root { kind: string; stands: Stands }
 // The situations of the library an element's story may stage: each one's roles by their types, and its place's role.
 // (optional: the roles it may go without.)

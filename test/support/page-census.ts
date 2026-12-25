@@ -26,9 +26,11 @@ import { FightMoves } from '../../web/reader/stage/fight-moves';
 // had four, and none the worse.
 export type Kind = 'opening' | 'rest' | 'self' | 'lens' | 'talk' | 'trade' | 'fight';
 export interface Item { id: string; label: string; list?: string }
-export interface Page { kind: Kind; items: Item[]; over: number; phantoms: Item[]; repeats: string[]; list: boolean }
+export interface Page { kind: Kind; items: Item[]; over: number; phantoms: Item[]; repeats: string[]; list: boolean;
+  // The repeats rule 5's own exception lets by (PageCensus.another).
+  allowed?: string[] }
 export interface Tally { pages: number; over: number; phantoms: number; repeats: number; lists: number; most: number;
-  examples: string[] }
+  examples: string[]; allowed: string[] }
 export class PageCensus {
   static readonly kinds: Kind[] = ['opening', 'rest', 'self', 'lens', 'talk', 'trade', 'fight'];
   // The page's own app over a frame, as the page holds it: the place's lenses closed unless one is asked open.
@@ -131,12 +133,20 @@ export class PageCensus {
     const phantoms = kind === 'lens' ? items.filter(i => !this.lensed(frame, i))
       : items.filter(i => !i.list && !this.engine(frame, i));
     const four = kind === 'rest' ? (frame.question?.place?.rows ?? []).slice(0, 4) : [];
-    const seen = new Set<string>(), repeats = four.flatMap(c => {
+    const seen = new Set<string>(), again = four.flatMap(c => {
       const i = this.intention(c);
       return seen.has(i) || !seen.add(i) ? [`${i} (${c.label})`] : [];
     });
-    return { kind, items, over: Math.max(0, items.length - 4), phantoms, repeats,
+    const [repeats, allowed] = this.another(frame, seen) ? [again, []] : [[], again];
+    return { kind, items, over: Math.max(0, items.length - 4), phantoms, repeats, allowed,
       list: items.some(i => i.list) };
+  }
+  // Whether something of another intention than the four's is there to be offered, for a reason: only then is a second
+  // row of one intention a repeat (rule 5's own exception: the orrery's gear, the aim's step, and a topaz beside it,
+  // with the two ways out and nothing else of any account).
+  private static another(frame: Frame, held: ReadonlySet<string>): boolean {
+    return (frame.leaf?.glance?.offer?.rest ?? []).some(o => !!o.whys?.length
+      && !held.has(this.intention({ id: o.choice, ...o.command ? { command: o.command } : {} })));
   }
   // An item of a lens drawn is the engine's where it is a row of the lens's question (Question.lenses: LensQuestion,
   // rule 6), on any of its pages, or a row of the place's question it keeps (Lensed.kept).
@@ -188,11 +198,12 @@ export class PageCensus {
     { talking: true }];
   static tally(pages: Page[]): Record<Kind, Tally> {
     const out = Object.fromEntries(this.kinds.map(k => [k, { pages: 0, over: 0, phantoms: 0, repeats: 0, lists: 0,
-      most: 0, examples: [] as string[] }])) as Record<Kind, Tally>;
+      most: 0, examples: [] as string[], allowed: [] as string[] }])) as Record<Kind, Tally>;
     for (const p of pages) {
       const t = out[p.kind];
       t.pages++; t.over += p.over; t.phantoms += p.phantoms.length; t.repeats += p.repeats.length;
       t.lists += p.list && p.kind !== 'trade' ? 1 : 0; t.most = Math.max(t.most, p.items.length);
+      if (p.allowed?.length) { t.allowed.push(p.allowed.join(', ')); }
       const why = [p.over ? `${p.items.length} items` : '', p.phantoms.length
         ? `phantoms ${p.phantoms.map(x => `${x.id} «${x.label}»`).join(', ')}` : '',
       p.repeats.length ? `repeated ${p.repeats.join(', ')}` : ''].filter(Boolean).join('; ');

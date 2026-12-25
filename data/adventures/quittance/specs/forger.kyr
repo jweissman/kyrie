@@ -52,55 +52,6 @@ Module quittance_forger_specs "The Mark-Forger" {
     Expect fg_better(party).
   }
 
-  Spec extortion_pays_fifteen_coin "extortion pays fifteen coin and ends any friendship, a bluff called ends it too (the first life)" seed a with warrior, warrior, warrior {
-    Play alley, "^Into the die-works".
-    Mark quantity(party, gold).
-    Play "Tell Ma Gedge that Mr Dabney would pay".
-    Expect measure quantity(party, gold) = 15 more.
-    Expect fg_extorted(party).
-    Expect fg_hostile(party).
-    Expect no choice "Ask Ma Gedge to show you how a plate is cast".
-  }
-
-  Spec extortion_pays_fifteen_coin_2 "extortion pays fifteen coin and ends any friendship, a bluff called ends it too (the second life)" seed quittance with warrior, warrior, warrior {
-    Play alley, "^Into the die-works".
-    Mark quantity(party, gold).
-    Play "Tell Ma Gedge that Mr Dabney would pay".
-    Expect measure quantity(party, gold) = 0 more.
-    Expect not fg_extorted(party).
-    Expect fg_hostile(party).
-    Expect not fg_network(party).
-    Expect no choice "Warn Ma Gedge".
-  }
-
-  Spec turning_hunter_read_his "turning the hunter: read his face, or ask her ledger, then ask about his sister's door, no raid comes, and he will testify (the first life)" seed c with cleric, cleric, cleric {
-    Play hunt, "Watch Mr Dabney's face".
-    Expect knows(party, fg_sister).
-    Play "Ask Mr Dabney whether the door of his sister's house".
-    Expect fg_turned(party).
-    Expect fg_protected(fg_shop).
-    Expect witness(fg_dabney).
-    Play "=340".
-    Expect not fg_raided(fg_shop).
-    Expect at(fg_gedge, gedge_back).
-    Play "Ask Mr Dabney how the hunt is going".
-    Expect told "three new tinsmiths".
-    Expect no choice "Tell Mr Dabney where the plates are cast".
-  }
-
-  Spec turning_hunter_read_his_2 "turning the hunter: read his face, or ask her ledger, then ask about his sister's door, no raid comes, and he will testify (the second life)" seed quittance with cleric, cleric, cleric {
-    Play hunt, "Watch Mr Dabney's face".
-    Expect not knows(party, fg_sister).
-    Expect no choice "Ask Mr Dabney whether the door of his sister's house".
-  }
-
-  Spec ledger_friend_gives_away "or the ledger of a friend gives away the sister: warned, trusted, shown the Ds" seed quittance {
-    Play warned, "Ask Ma Gedge who her best customers are", "^Out to Dyers. Alley", "Ask Mr Dabney whether the door of his sister's house".
-    Expect fg_turned(party).
-    Expect witness(fg_dabney).
-    Expect at(fg_gedge, gedge_back).
-  }
-
   Spec warned_left_alone_raid "warned and left alone, the raid at four finds door-knockers and Ma Gedge stays where she is" seed quittance {
     Play warned, "=340".
     Expect fg_raid_done(fg_shop).

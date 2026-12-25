@@ -92,7 +92,8 @@ export class Promotion {
     means: [3, -1], life: [3, 0], own: [3, 1], sign: [3, 2],
     // Whoever is spoken to leads after one who would come along, a payment, what was won (CL-49).
     talking: [3, -1.5], asked: [3, 3],
-    unlooked: [3, 4], wonder: [3, 0],
+    // The ends a story here may come to: after who may yet tell of it, before any way on.
+    unlooked: [3, 4], wonder: [3, 0], ends: [3, 3.5],
     // Whom the place is about: after what the place offers, so that the fill never leads them over a marked act, and
     // kept among the four by obligation in a way's place (see Obligations.yielding).
     keeper: [4, 3],

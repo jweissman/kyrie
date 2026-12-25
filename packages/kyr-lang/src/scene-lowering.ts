@@ -18,6 +18,7 @@ import { SceneCounters } from './scene-counters';
 import { SceneHeads } from './scene-heads';
 import { SceneCast } from './scene-cast';
 import { SceneSets } from './scene-sets';
+import { SceneSockets } from './scene-sockets';
 import { SceneSources } from './scene-sources';
 
 // The scene script lowered to World Kyr (OR-5630;
@@ -78,11 +79,14 @@ export class SceneLowering {
       // opening's own slot ({held}: StockOpenings.write).
       if (f.front.gear) { declared.set('held', '{held}'); }
       // `company: You`: the company the script's you is, where the script stands alone (the oubliette, OR-8097): its
-      // module's party, as an opening's module is bound to it.
-      if (f.front.company) { declared.set('company', SceneValues.entity('party', 'group', f.front.company.trim())); }
+      // module's party, as an opening's module is bound to it. A brick's is always its host's.
+      const company = f.front.company?.trim() ?? (f.front.order && 'You');
+      if (company) { declared.set('company', SceneValues.entity('party', 'group', company)); }
       // `bound: merchant (the store-keeper)`: whoever of the world around it the script names, declared as its
-      // installation binds them (an opening's binds), never a Person of its own: who they are is the world's.
-      for (const b of SceneValues.bound(f.front.bound)) { declared.set(`bound_${b.id}`, SceneValues.entity(b.id, 'group', b.role)); }
+      // installation binds them (an opening's binds), never a Person of its own: who they are is the world's. A brick
+      // says what else it needs of where it stands (SceneSockets: a place, a mark, another brick).
+      this.sockets(f, texts[i]!.text);
+      for (const b of SceneValues.bound(f.front.bound)) { declared.set(`bound_${b.id}`, b.kyr); }
       // `claims:` and `facts:`: what its people hold true, and what tells for or against it (belief.kyr).
       for (const d of SceneClaims.lower(f.front, names, f.file)) { declared.set(`claim_${declared.size}`, d); }
       // `flags:`: the facts the script keeps for itself, declared by the glossary that names them.
@@ -127,6 +131,13 @@ export class SceneLowering {
     });
     this.linked(files);
     return { modules, seams, counts, origins };
+  }
+  // What a front matter says wrongly of its brick or its sockets, said at the line that says it.
+  private static sockets(f: SceneFile, text: string): void {
+    const wrong = SceneSockets.wrong(f.front);
+    if (!wrong) { return; }
+    const line = text.split('\n').findIndex(l => l.trimStart().startsWith(`${wrong.key}:`)) + 1;
+    throw new Error(`${f.file}:${line}: ${wrong.said}`);
   }
   // A person's own file (.persona) joins the module its folder's scripts are (their id and title), unless it names one.
   private static joined(files: SceneFile[]): SceneFile[] {

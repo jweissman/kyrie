@@ -1,6 +1,7 @@
 import { relative } from 'node:path';
 import type { BundleSource } from '../campaign/bundle-source';
-import { ModuleBundle, type BundleManifest, type CampaignManifest } from '../campaign/module-bundle';
+import { ModuleBundle, type CampaignManifest } from '../campaign/module-bundle';
+import { BundleManifests } from '../campaign/bundle-manifests';
 import { Diagnostics, ModuleSource } from 'kyr-lang';
 import { NodeBundleSource } from '../campaign/node-bundle-source';
 import { CanonVocabulary } from '../canon/canon-vocabulary';
@@ -44,7 +45,7 @@ export class WhySources {
     if (this.files) { return this.files; }
     const files = new Map<string, SourceLine[][]>(), seen = new Set<string>();
     for (const request of (await this.manifest()).modules) {
-      const bundle = JSON.parse(await this.source.read(request.bundle)) as BundleManifest;
+      const bundle = await BundleManifests.read(request.bundle, this.source);
       const own: SourceLine[][] = [], values = await ModuleSource.sources(bundle, request.bundle, this.source);
       for (const [n, file] of [bundle.source].flat().map(f => this.source.resolve(f, request.bundle)).entries()) {
         if (seen.has(`${request.id} ${file}`)) { continue; }

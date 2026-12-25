@@ -30,20 +30,24 @@ import { Played } from './support/played';
 class Wild {
   static readonly seeds = Array.from({ length: 30 }, (_, i) => `lake${i}`);
   // What is done of each story of somebody the land grew, and what is seen or said after it.
-  // heard: what somebody of the nearest town is asked to be told of them, and what that one is told of how it ended.
-  static readonly plays: Record<string, { heard: [string, string]; acts: string[]; after: RegExp; left: RegExp }> = {
-    lamp: { heard: ['where the perch comes from', 'the lamp is hung'], acts: ['Ask {who} about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the fishing-hut',
+  // tell: what the one of the nearest town who brought it up is told of how it ended.
+  static readonly plays: Record<string, { tell: string; acts: string[]; after: RegExp; left: RegExp }> = {
+    lamp: { tell: 'the lamp is hung', acts: ['Ask {who} about the empty ring', 'To the lakeside', 'Dive for the lamp', 'To the fishing-hut',
       'Hang the lamp'], after: /the lamp burns green/, left: /door still hangs empty/ },
-    bell: { heard: ['who is prayed for here', 'the bell is found'], acts: ['Ask {who} about the cat', 'To the lakeside', 'Feel along the shallows',
+    bell: { tell: 'the bell is found', acts: ['Ask {who} about the cat', 'To the lakeside', 'Feel along the shallows',
       'To the fishing-hut', 'Give {who} the bell'], after: /wears a brass bell/, left: /goes without its bell/ },
-    lines: { heard: ['who brings in the fish', 'the lines are parted'], acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
+    lines: { tell: 'the lines are parted', acts: ['Ask {who} about the fishing', 'To the lakeside', 'Talk to the woman in the other boat',
       'Ask the woman in the other boat about the lines', 'Drive a stake', 'To the fishing-hut', 'Talk to {who}',
       'Tell {who} about the stake'], after: /I was too angry/, left: /waits for word of the fishing lines/ },
-    dish: { heard: ['where the flour comes from', 'the second rim is off'], acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
+    // What turns the market's man is the brick his staging drew: of those there are, the scarf (OR-11110).
+    tokens: { tell: 'the market\'s man found nobody', acts: ['Ask {who} what the market\'s man wants',
+      'Talk to the market\'s man', 'Show the market\'s man the scarf'],
+      after: /Lead tokens hang by the door/, left: /market's man still sits at/ },
+    dish: { tell: 'the second rim is off', acts: ['Ask {who} why the yard is empty', 'Look over the toll-dish', 'Show {who} the second rim'],
       after: /a cart has come into the yard/, left: /wheel still stands idle/ },
-    peat: { heard: ['whether anyone is missing', 'the man in the peat is a stranger'], acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
+    peat: { tell: 'the man in the peat is a stranger', acts: ['Ask {who} about the lamp in the window', 'Lift the sack', 'Tell {who} this man died'],
       after: /trench behind the hut is filled in/, left: /does not know who lies in the peat/ },
-    heifer: { heard: ['what is out on the heath', 'the heifer is out'], acts: ['Ask the girl about the heifer', 'Pay the heifer'], after: /The gate is tied back/,
+    heifer: { tell: 'the heifer is out', acts: ['Ask the girl about the heifer', 'Pay the heifer'], after: /The gate is tied back/,
       left: /waits by the pound/ } };
   // The first of the seeds whose country has the story, near enough to a town to be heard of there, and who has it.
   static first(story: string): { seed: string; keeper: string; home: string } {
@@ -52,21 +56,20 @@ class Wild {
       const [keeper] = [...RegionElements.stories(region)].find(([, s]) => s.name === story) ?? [];
       const at = RegionElements.of(region).find(e => e.id === keeper);
       // They are at home: what they grew from.
-      if (keeper && at?.values.town) { return { seed, keeper, home: keeper.replace(/_[a-z]+$/, '') }; }
+      if (keeper && at && !at.home && RegionElements.town(region, at).town) { return { seed, keeper, home: keeper.replace(/_[a-z]+$/, '') }; }
     }
     throw new Error(`No country of the pool has the ${story}`);
   }
-  // In the town, with whoever there has heard of the keeper: asked what the matter is there, or whether they would come
-  // along, as a stranger may.
+  // In the town, where whoever there has heard of the keeper is: they say so, unasked (OR-11113).
   static async inTown(t: Journey, keeper: string): Promise<string> {
-    const { module, world } = t.session.campaign, teller = module.actions.find(a => a.id === `region__${keeper}_word`)!.speaker!;
+    const { module, world } = t.session.campaign;
+    const teller = world.related('bringsUp').find(r => r.args[1] === `region__${keeper}_told`)!.args[0]!;
     GeneratedWorld.put(t.session, world.one('at', teller)!.replace(/^region__/, ''));
-    const name = module.entities.find(e => e.id === teller)!.name.split(',')[0]!;
-    await t.play('Wait a while', `Talk to ${name}`);
-    return name;
+    await t.play('Wait a while');
+    return module.entities.find(e => e.id === teller)!.name.split(',')[0]!;
   }
-  // Heard of in the nearest town, come to from the open country by the ways to it, asked, helped, and told of there
-  // again, in the first country to have the story.
+  // Heard of in the nearest town, unasked, come to from the open country by the ways to it, asked, helped, and told of
+  // there again, in the first country to have the story.
   static async helped(story: string, ways: string[], life = 'living out here'): Promise<void> {
     const { seed, keeper, home } = Wild.first(story), play = Wild.plays[story]!;
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared, { origin: 'wanderer' });
@@ -74,17 +77,23 @@ class Wild {
     // (Its scenarios placed, a country may have moved the hut along its shore.)
     const { cell } = RegionElements.of(w.report.region).find(e => e.id === keeper)!;
     // What the town says of them is an aim, and on the map, with nothing of the story in the world yet (OR-8127).
-    const near = await Wild.inTown(t, keeper), heard = `Ask ${near} ${play.heard[0]}`;
-    expect(t.offers(heard)).toBe(false);
-    await t.play(t.offers(`Ask ${near} what the matter`) ? `Ask ${near} what the matter` : `Ask ${near} whether`, heard);
-    const told = s.campaign.module.entities.find(e => e.id === `region__${keeper}_told`)!.name;
-    const aims = () => ScreenModel.build(s.campaign).aims?.map(a => a.text) ?? [];
-    expect(aims()).toContain(told);
+    const told = `region__${keeper}_told`, name = s.campaign.module.entities.find(e => e.id === `region__${keeper}`)!.name;
+    const who = name.split(',')[0]!;
+    const knows = () => s.campaign.world.test(ModuleWriter.call('knows', s.campaign.playerActor!, told));
+    const go = () => (ScreenModel.build(s.campaign).aims ?? []).filter(a => a.id === `region__${keeper}_go`).map(a => a.text);
+    expect([knows(), go()]).toEqual([false, []]);
+    const near = await Wild.inTown(t, keeper);
+    // (One of them may know of two such: the second is said two days after the first.)
+    if (!knows()) { await t.play('==day 3 12:00'); }
+    expect([knows(), go().join(' ').includes(who)]).toEqual([true, true]);
+    expect(t.latest).toContain(near);
     expect(EventDelta.of(s.campaign.history.at(-1)!).installed ?? []).toEqual([]);
     GeneratedWorld.put(s, RegionTracts.id(cell));
     await t.play('Wait a while', ways[0]!);
     // The story is no part of the world until they come to it, and the command that comes there says it came in.
-    expect(EventDelta.of(s.campaign.history.at(-1)!).installed).toEqual([expect.stringMatching(new RegExp(`${story}$`))]);
+    // (With it comes the brick its staging drew for a socket, the staging's own name first: OR-11110.)
+    const [came, ...held] = EventDelta.of(s.campaign.history.at(-1)!).installed!;
+    expect([came!.endsWith(story), held.filter(x => !x.startsWith(came!))]).toEqual([true, []]);
     await t.play(...ways.slice(1));
     expect(s.campaign.world.one('at', 'party')).toBe(`region__${home}`);
     // Painted out of doors, by a painting its sky does not deny; and on the map as itself.
@@ -93,7 +102,6 @@ class Wild {
     expect(PaintedSky.judge(screen).fault).toBeUndefined();
     expect(screen.region!.land!.marks.find(m => m.id === `region__${home}`)).toMatchObject({ sign: 'camp', state: 'visited' });
     // Asked by name, of the life there and of what is the matter.
-    const who = s.campaign.module.entities.find(e => e.id === `region__${keeper}`)!.name.split(',')[0]!;
     await t.play(`Talk to ${who}`, `Ask ${who} about ${life}`);
     const [ask, ...acts] = play.acts.map(a => a.replace('{who}', who));
     await t.play(ask!);
@@ -103,11 +111,11 @@ class Wild {
     expect(ScreenModel.build(s.campaign).aims?.map(a => a.text).join(' ')).toMatch(play.left);
     await t.play(...ways, ...acts);
     expect(`${t.latest} ${t.seen()}`).toMatch(play.after);
-    // And the one who spoke of them is told how it ended, once, and is asked of them no more.
+    // And the one who spoke of them is told how it ended, once, and says it no more.
     expect(await Wild.inTown(t, keeper)).toBe(near);
-    expect([t.offers(heard), aims().includes(told)]).toEqual([false, false]);
-    await t.play(`Tell ${near} ${play.heard[1]}`);
-    expect(t.offers(`Tell ${near} ${play.heard[1]}`)).toBe(false);
+    expect([t.latest.includes(who), go()]).toEqual([false, []]);
+    await t.play(`Talk to ${near}`, `Tell ${near} ${play.tell}`);
+    expect(t.offers(`Tell ${near} ${play.tell}`)).toBe(false);
   }
   // kite, or thorn where a cache is wanted: jade's assembled country no longer draws one (7 November), nor kite's
   // since the adventure branch's integration (12 November).
@@ -225,6 +233,7 @@ describe('somebody living by a lake', () => {
   it('is come to, asked, and helped: the lamp', () => Wild.helped('lamp', hut), 30000);
   it('is come to, asked, and helped: the bell', () => Wild.helped('bell', hut), 30000);
   it('is come to, asked, and helped: the lines', () => Wild.helped('lines', hut), 30000);
+  it('is come to, asked, and helped: the false tokens', () => Wild.helped('tokens', hut), 30000);
 });
 
 // The land's second chain, written as data alone (OR-10482): a mill on a river, come to the same way.
@@ -236,5 +245,6 @@ describe('somebody living at a mill', () => {
 describe('somebody living at a turf-hut, or keeping a pinfold', () => {
   it('is come to, asked, and answered: the man in the peat',
     () => Wild.helped('peat', ['the turf-hut on'], 'cutting turf'), 30000);
-  it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 30000);
+  // (The heifer's country is the furthest on in the pool: 21 seconds of CI's, every country before it drawn.)
+  it('is come to, asked, and helped: the heifer', () => Wild.helped('heifer', ['the pinfold on'], 'the pinfold'), 60000);
 });
