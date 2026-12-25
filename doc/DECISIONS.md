@@ -2177,6 +2177,28 @@ Source: asks/2026-12-25-feats.md. Adds to: DR-087, DR-022, DR-417. Capability: I
 "A set of perks around starting equipment … we should name each one … we should also roll on a table; and certain classes should always get simple gear: monks, mages." A cloud builder's calls, which can be taken back. **A loadout is a perk of Mercy's** whose effects are the things it carries (`Carry plate/plus3.`), each a kind of the item catalog with what varies it; nineteen are written, each named, as the owner listed them. **One is drawn for a life at its making,** keyed by its country, its name and each loadout's id, and asked on the perk's page as one row beside the gifts, third, so that the first page shows it: a life takes a gift or its lot, never both, and a life begun at once is dealt a gift as before. The lot is the life's own: a name or a calling changed draws again, and a lot already taken follows the draw. **Simple gear is read, never declared:** a loadout with no armour heavier than cloth and no shield is simple, and a calling whose own armour is cloth alone (a mage, a monk, a mystic) draws among the simple. **The things are taken up from the start** (the armour worn, the shield borne, the first weapon in hand) but for arms and armour the calling has no training in, which are carried: a monk's hands stay free. **Each thing is written as far as the rules run it and says where it stops:** a round shield is a base the enchantments are laid over; bracers of defence guard as a coat and do not add to one (of two armours worn the better counts, the SRD's armor bonus); arrows and bolts are not counted, so their enchantment is the bow's; levitation and flight are the fight's high ground and open no way in the world; the wand of magic detection warns of a spell, the game having no spell of detecting magic; the potion of polymorph is thrown, the game's Polymorph being laid on a foe. **The trade-off:** a +3 harness at a life's first step is far more than a gift's two points; it is the owner's list, kept as given, and nothing is yet taken from a life that draws it.
 Source: asks/2026-12-25-loadouts.md. Adds to: DR-087, DR-383, DR-417. Capability: I-play/perks-unlock.feature, IV-experience/creation.feature.
 
+### DR-420 · The next milestone: an intention formed, pursued and understood · 2026-12-25 · active
+
+"Here's some arch feedback if it helps our sequencing --" The review it passed on: the lives are led and busy, and may have let go of what they set out for; the mechanisms are there, and are not yet used everywhere. The lead's calls, which can be taken back:
+
+- **A life is read by the aim it took up,** seen through, lost or let go, before the gold is ranked again (OR-11282, OR-11283). Trade-off: rows of the gold's order wait, though each is small.
+- **An act does what it says it did, or is refused as it is read** (OR-11240, now P1); a condition has one meaning by its name and written out (OR-11288).
+- **What is not found, not known and not made are said apart:** a search, a thing heard, a country not yet written (OR-11205, OR-8009, OR-11295), one proof each and no new system.
+- **Work is not made until it is wanted,** rather than moved past the first page: the start is read with a first press at once, and with the heap it keeps (OR-7850, OR-11174, OR-11296).
+- **The bell has a second of its kind** written in Kyr and scenes alone, or it has shown nothing about authoring.
+- **Held** until that is so: another package out, a broad change of the language, a large growth of the catalogue.
+
+Source: asks/2026-12-25-keep-an-intention.md. Adds to: DR-416, DR-411, DR-388. Capability: I-play/gold-thread.feature, VI-platform/testing.feature, VI-platform/startup.feature. Rows: OR-11106, OR-11240, OR-11288, OR-11282, OR-11283, OR-11295, OR-11296, OR-11174, OR-7850, OR-11205, OR-8009.
+
+### DR-421 · Haystack answers a builder's questions from Kyrie's own files, and is held to them · 2026-12-25 · active
+
+"it sounds like we should at least consider integrating 98." The lead's calls, which can be taken back:
+
+- **#98 is taken as it stands, in shadow:** the five layers, the plan's next row, the health reading and what a task cost are asked through `hs`. Kyrie's own gates still decide. Trade-off: the layers are written down twice.
+- **The two are held to one another path by path** by a small spec, so a folder added to one and not the other is red here and not found by a reader later. When they have agreed for a mission, one of them goes.
+- **A pin retired on purpose is shown as one** beside its replacement at landing (OR-11327); the newer haystack is pinned in a change of its own (OR-11328).
+Source: asks/2026-12-25-haystack-98.md. Adds to: DR-011, DR-380. Capability: VI-platform/architecture.feature. Rows: OR-11327, OR-11328, OR-11254, OR-7281.
+
 ## Done
 
 Met and closed; kept as one line each for the record.

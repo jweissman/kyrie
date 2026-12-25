@@ -9,6 +9,11 @@ Feature: Architecture and layers
     In: the layers
     Test: gain no import that goes the wrong way
 
+  Scenario: The layers haystack is told are the ones the lint holds, path by path
+    Spec: test/small/layers.test.ts
+    In: the layers
+    Test: are the same to haystack, path by path
+
   Scenario: An act whose frame cannot be told is no act: a throw in its feedback, its screen or its telling, after the session ended the command, commits nothing, and the next command works
     Spec: test/small/fault-boundary.test.ts
     In: a command that throws partway, at the page's engine
