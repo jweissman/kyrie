@@ -43,3 +43,8 @@ Feature: Ancestry, upbringing, background, education, calling and variation as r
     Spec: test/small/a-callings-way-past.test.ts
     In: a calling's own way past a band
     Test: is offered to that calling alone, by the kind of band it is, one row and in the lie's place
+
+  Scenario: A calling notices what others do not, and is the better for it (OR-11385)
+    Spec: test/small/noticed-by-a-calling.test.ts
+    In: what a calling notices
+    Test: is one thing wrong in one kind of house, shown to its keeper for what that house gives
