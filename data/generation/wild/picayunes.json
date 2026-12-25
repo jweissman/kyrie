@@ -7,6 +7,7 @@
     "crossed-lines": { "at": "home", "roles": { "home": "place", "keeper": "group", "water": "place", "near": "group" }, "optional": ["near"] },
     "toll-dish": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },
     "peat-man": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },
-    "pound-heifer": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] }
+    "pound-heifer": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] },
+    "open-lock": { "at": "home", "roles": { "home": "place", "keeper": "group", "near": "group" }, "optional": ["near"] }
   }
 }

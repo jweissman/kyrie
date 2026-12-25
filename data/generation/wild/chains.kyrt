@@ -207,3 +207,14 @@
   Initially Assert bringsUp({merchant}, {e}_told).
   Rule {e}_said when bringingUp(?who, {e}_told) says "'{name} has penned a girl's heifer on {heath}, and wants a fine for it,' says {?who}. 'The girl sits there on the wall, and will not go home.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "Go out to {name} about the girl's heifer.".
+--- pinder_story lock
+  // A lock is gone from the gate, and a boy pays for it.
+  Stage {e}_lock "the lock on the pound" of open-lock at {pinfold} when been(party, {pinfold}) {
+    keeper bound to {e}.
+    near bound to {merchant}.
+  }
+  Entity {e}_told: fact "{name} keeps a boy's boots at the pinfold on {heath}.".
+  Initially Assert leadsTo({e}_told, {pinfold}).
+  Initially Assert bringsUp({merchant}, {e}_told).
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'A boy came in barefoot and asked what boots cost,' says {?who}. '{name} has his, at the pinfold on {heath}.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Objective {e}_go when knows(party, {e}_told) and not been(party, {pinfold}) toward {pinfold} "Go out to {name} about the boy's boots.".

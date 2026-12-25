@@ -18,7 +18,7 @@
   Observe {w}_cut at {w} when true "The arch carries the name and office: {oldup}. Below it, the Posts mark a wheel with a wing." teaches {w}_named.
   Thing {w}_milestone "the numbered post by the road" at {w} {
     State unread "A squat stone post stands by the kerb with a count cut in it in the old numerals. The dish worn into its top holds rainwater, and in the water, three small coins.".
-    State read "The numerals count the miles from the sea-port the road starts from, and under the count: a stage's distance to the next post, and the next, down the road in both directions. The Posts counted every mile they laid, and told you the count at every one. In the dish are three coins, left by whoever last passed: the folk of {townname} still pay the stone before they go on.".
+    State read "The numerals count the miles from the sea-port the road starts from, and the distance to the next post each way. In the dish are three coins: the folk of {townname} still pay the stone before they go on.".
     Change read "Read the numbers cut in the post" from unread to read needing lore.
   }
   Thing {w}_dish "the dish on the post" at {w} {
@@ -67,7 +67,7 @@
   }
   Observe {w}_gate_scene at {w}_gate when true "A vaulted passage wide enough for a post-wagon, its floor paved in stone and grooved by two hundred years of wheels. A guard's niche on either side. Chalked in the plaster of one, in a crowd of hands, are the distances to places that have no names now.".
   Observe {w}_yard_scene at {w}_yard when true "A cobbled yard, ringed by low buildings with their doors to the middle: the stables, the granary, the hall. A stone trough, a well-head with a carved lip, a mounting-block at each door. The surface is lifting wherever a root has found it.".
-  Observe {w}_stable_scene at {w}_stable when true "Forty stalls in two rows, each with a stone manger and a halter-ring. A hay-loft runs the length of the roof. On the lintel of every stall a number is cut. The stable at Posts' stages was the most numerous thing on the road, the most expensive, and the first to be stripped.".
+  Observe {w}_stable_scene at {w}_stable when true "Forty stalls in two rows, each with a stone manger, a halter-ring and a number cut in its lintel. A hay-loft runs the length of the roof.".
   Observe {w}_granary_scene at {w}_granary when true "A long store with a floor raised on rows of stone piers to keep the damp and the vermin out. The vermin, long since, have been in. Bins of stone, a measure cut in the lip of each, run down both sides.".
   Observe {w}_hall_scene at {w}_hall when true "The posting-hall is a long room with a hearth at each end, benches round the walls and a low platform for the clerk. On the wall facing the door a road is painted the length of the room, between towns, rivers and hills, each with a name and a number.".
   Observe {w}_office_scene at {w}_office when true "A small square room, shelved to the ceiling in pigeonholes, each with a numbered lead tag. There is a sloped desk, a balance with two bronze pans, and a stair going up. A smell of old wax and dry dust.".
@@ -79,18 +79,18 @@
   Observe {w}_roof_scene at {w}_roof when true "A flat roof of stone slabs, with a bronze brazier on a swivelling stand at one end: the Posts' signal-fire, for words that could not wait for a rider. The road runs ruler-straight both ways as far as the eye goes, the wild country close on either side.".
   Observe {w}_road_view at {w}_roof when not dark() "From up here the road runs a long way to the {sightside}, and at the end of its line there is {sightseen}. The Posts built it to see that." teaches {sight}_found.
   Thing {w}_map "the painted road on the hall wall" at {w}_hall {
-    State bare "Along one wall a road runs from end to end of the room, painted on the plaster, with towns and rivers and the little pictures of posts along it: a wheel with a wing at every stage. Names are lettered beside each, in the old script, and a number.".
-    State studied "You have traced the painted road along the wall with a finger: the stage you stand in is the fourth from the sea-port; the nearest place marked on it that is not a stage is set down in a different hand, with a note: OLDER THAN THE ROAD. Farther along, the ruled line of the painted road bends once, sharply, round a grey blank on the plaster, with no stage and no toll drawn, and one word in the margin in the old script: THE WORKS.".
+    State bare "Along one wall a road is painted from end to end of the room, with towns and rivers, and a wheel with a wing at every stage. Beside each is a name in the old script, and a number.".
+    State studied "This stage is the fourth from the sea-port. The nearest place on the painted road that is not a stage is set down in a different hand: OLDER THAN THE ROAD. Farther along the ruled line bends once, sharply, round a grey blank, with two words in the margin: THE WORKS.".
     Change study "Follow the painted road along the wall" from bare to studied.
   }
-  Observe {w}_map_learned at {w}_hall of {w}_map as reading when state({w}_map, studied) "On the painted road the Posts also marked, in red, places beside it that they had found and had not made: the Empire's surveyors set them down and gave them names in their own tongue, as they did everything. One lies {sightside} of here, where the road ends: {sightseen}." teaches {sight}_named.
+  Observe {w}_map_learned at {w}_hall of {w}_map as reading when state({w}_map, studied) "On the painted road the Posts also marked, in red, places beside it that they had found and had not made. One lies {sightside} of here, where the road ends: {sightseen}." teaches {sight}_named.
   Observe {w}_map_found at {w}_hall of {w}_map as reading when state({w}_map, studied) "A line in the plaster's margin gives its distance from this stage, and the turning off the road." teaches {sight}_found.
   Thing {w}_tariff "the notice on the hall door" at {w}_hall {
     State unread "A tall panel of plaster by the door is painted with a notice in the old script, in columns, with figures. The red of the headings is still red.".
-    State read "The tariff of the stage: so much for a horse, so much for a cart, so much for a letter, so much for a head of cattle; letters of the Emperor's service carried free; no beast changed without the stationmaster's seal; no traveller housed more than three nights without a pass. At the foot, smaller, in a different paint: DISPUTES OF THE ROAD TO THE PREFECT OF THE DISTRICT, AND NOT TO THE COUNTRYMEN.".
+    State read "The tariff of the stage: so much for a horse, a cart, a letter; no beast changed without the stationmaster's seal; no traveller housed more than three nights without a pass. At the foot, in a different paint: DISPUTES OF THE ROAD TO THE PREFECT, AND NOT TO THE COUNTRYMEN.".
     Change read "Read the notice on the door" from unread to read needing lore.
   }
-  Discovery {w}_posts "What the Posts were: the Empire's carriers, whose stages on the road gave horses, beds and a clerk to anyone with the right paper, and counted every mile and coin on the way. A traveller on the Posts was the Emperor's business or nobody's.".
+  Discovery {w}_posts "The Posts were the Empire's carriers. Their stages gave horses, beds and a clerk to anyone with the right paper, and counted every mile and coin on the way.".
   Observe {w}_tariff_learned at {w}_hall of {w}_tariff as reading when state({w}_tariff, read) "A road that was kept: its toll counted, its stages a day apart, its disputes sent upward to an officer who was not a local. People were governed by paper here, and the paper was good." teaches {w}_posts.
   Thing {w}_pigeonholes "the pigeonholes" at {w}_office {
     State sealed "Hundreds of little wooden cells, each with a lead tag, each stuffed with tablets of wax gone grey or slips of thin wood, tied in threes.".
@@ -121,7 +121,7 @@
   }
   Item {w}_takings "{richname}" is {rich} in {w}_fisc.
   Item {w}_late_coin "a late coin of the Empire" is {w}_late_coin_kind in {w}_fisc.
-  Kind {w}_late_coin_kind "a late coin of the Empire" is treasure worth 25 weighing 1 described "A thin bright coin of the Emperor's mint, crisp as if struck yesterday, though the chest it lay in was sealed for centuries. The portrait is of the reigning house, and the legend names a regnal year that is higher than any the stationmaster's own list reaches. Either the chest was topped up after the last entry in the day-book, or somebody counted wrongly. Nothing else in the chest is as bright.".
+  Kind {w}_late_coin_kind "a late coin of the Empire" is treasure worth 25 weighing 1 described "A thin bright coin of the Emperor's mint, crisp as the day it was struck, though the chest was sealed for centuries. The legend names a regnal year higher than any on the stationmaster's own list.".
   Item {w}_left "{commonname}" is {common} at {w}_yard.
   Thing {w}_wheel "the valve-wheel on the wall" at {w}_stoke {
     State shut "A bronze wheel on a spindle is set in the wall above the pipes. It has not been turned in a thousand years, and the pipes below it are cold.".
@@ -145,8 +145,8 @@
     State given "Your offering lies among the others in the bowl.".
     Change give "Leave a coin in the bowl before the figure" from full to given.
   }
-  Observe {w}_shrine_learned at {w}_shrine of {w}_shrine_bowl as reading when state({w}_shrine_bowl, given) "The offering seems to settle something; the lamp in its bracket gutters and steadies. A cold finger of air touches the back of your neck and goes. Nothing else happens, and you find that you are glad of it." teaches {w}_wayfarer.
-  Entity {w}_wayfarer: fact "The way-shrine's figure is of the Lady of Wayfarers, who is waved on, not worshipped: she is every traveller's tired friend, asked only that the road be kind. The folk who leave a coin at the numbered post do so in her name, though few remember it.".
+  Observe {w}_shrine_learned at {w}_shrine of {w}_shrine_bowl as reading when state({w}_shrine_bowl, given) "The lamp in its bracket gutters and steadies. A cold air touches the back of your neck and goes." teaches {w}_wayfarer.
+  Entity {w}_wayfarer: fact "The way-shrine's figure is of the Lady of Wayfarers, asked only that the road be kind. The folk who leave a coin at the numbered post do so in her name, though few remember it.".
   Objective {w}_sought when knows(party, {w}_named) and not been(party, {w}_office) "Open the Posts' office at {{w}}, beside the old road: nobody has since the last clerk shut it on their papers.".
 --- entry gated 2 if shape0
   Passage {w}_front "the great gate" is gate between {w} and {w}_gate.
@@ -184,7 +184,7 @@
     State read "The last entry: ORDERS RECEIVED FROM THE PREFECT'S OFFICE, TO CLOSE THE STAGE AND REPORT TO THE DISTRICT. FISC SEALED. HORSES SENT DOWN THE ROAD IN THREE TRAINS. KEYS GIVEN TO THE LADY. WILL RETURN WHEN THE ROAD IS OPEN. There is no date. Under it, in a different pen, someone has added: GOOD LUCK TO WHOEVER COMES NEXT, AND PLEASE DO NOT STEAL THE HAY.".
     Change read "Read the last page of the day-book" from shut to read needing lore.
   }
-  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "Whatever happened to the Empire, it did not reach this stage in the shape of a disaster. A message came, and the people obeyed it, carefully, and left the place in order for their return." teaches {w}_last.
+  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "No disaster reached this stage. A message came, and the people obeyed it, and left the place in order for their return." teaches {w}_last.
   Discovery {w}_last "The last page of the day-book at the posting-house records an orderly closing on the Prefect's orders. The keys were left with the shrine's figure. It does not say why the stage was closed, or whether anyone came back.".
   Observe {w}_last_scene at {w}_office when true "The stools are drawn square to the desk. The ink has dried in the well. Everything is put away, everything is clean, and the dust lies on all of it as evenly as snow.".
   Observe {w}_last_keys at {w}_shrine when true "A ring of keys hangs from the figure's raised hand, tagged FOR THE NEXT. The tag is in the day-book's hand.".
@@ -195,7 +195,7 @@
     State read "The last entry, in a shaking hand: NO ONE HAS COME FOR EIGHT DAYS. THE ROAD IS EMPTY BOTH WAYS AND I HAVE SENT THE GROOMS HOME. I WILL KEEP THE LAMP. IF THE POSTS COME AGAIN THERE WILL BE A STAGE AT FOURTH FROM THE SEA, AND THE LAMP LIT. I HAVE NOT BEEN AFRAID, UNTIL NOW OF THE QUIET.".
     Change read "Read the last page of the day-book" from shut to read needing lore.
   }
-  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "The people of the stage went home when the riders stopped. The stationmaster did not. There is a person's whole faithfulness in the last line, and nothing in it of an enemy, a plague, or a command: the road simply emptied." teaches {w}_last.
+  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "The people of the stage went home when the riders stopped. The stationmaster did not. The last line has no enemy in it, no plague and no command: the road emptied." teaches {w}_last.
   Discovery {w}_last "The posting-house's stationmaster stayed at the desk after the road emptied, waiting for riders who did not come; the day-book gives no cause. Nothing in it speaks of an enemy.".
   Observe {w}_last_scene at {w}_office when true "The stationmaster still sits in the chair at the desk, in a robe gone the colour of dust. The head is on the breast, one hand flat on the day-book. A cup is by the other hand. The finger where a ring was worn is bare.".
   Observe {w}_last_lamp at {w}_shrine when true "The bronze lamp in its bracket is trimmed and filled, its wick fresh. The stationmaster who sat down at the desk meant it to be lit.".
@@ -206,7 +206,7 @@
     State read "DISPATCH SENT TO THE NEXT STAGE DOWN, FOR THE PREFECT. NO RIDER RETURNED. DISPATCH SENT. NO RIDER RETURNED. DISPATCH SENT. And then, the last: I HAVE NOW SENT TO THE NEXT STAGE UP AS WELL. IF THE NEXT STAGE UP DOES NOT ANSWER THEN I SHALL KNOW THAT THE LAST WAS NOT MY ERROR.".
     Change read "Read the last pages of the day-book" from shut to read needing lore.
   }
-  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "A stage that sent and sent, up and down the road, and heard nothing from either end. Either the road had been cut, or the world beyond it had stopped answering. The stationmaster, of all things, worried that it was his own fault." teaches {w}_last.
+  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "A stage that sent up and down the road and heard nothing from either end. The stationmaster worried that it was his own fault." teaches {w}_last.
   Discovery {w}_last "The last pages of the posting-house's day-book repeat a single dispatch, sent up and down the road, that no rider answered. The stationmaster feared it was his own mistake.".
   Observe {w}_last_scene at {w}_office when true "A dozen dispatch tubes lie in a row on the desk, sealed and addressed, never sent. The thirteenth is empty and its lid is off.".
   Observe {w}_last_yard at {w}_yard when true "In the middle of the yard the cobbles are worn into a shallow ring, where a horse was led round and round. The ring is much fresher than the stone around it. Someone waited here, walking a horse, for a very long time.".
@@ -214,30 +214,30 @@
   // Cups on the table, lamps trimmed, nobody; no explanation.
   Thing {w}_lastpage "the last page of the day-book" at {w}_office {
     State shut "The day-book lies open on the desk at the last page. It has been written to the middle of a line.".
-    State read "The last entry is an ordinary one: FOUR HORSES CHANGED FOR A CART OF OIL. CLERK AT HIS MEAL. WIND IN THE EAST. and then, in the same hand, in the middle of a stroke, the pen leaves the page in a long line, as if lifted. There is nothing more.".
+    State read "The last entry is an ordinary one: FOUR HORSES CHANGED FOR A CART OF OIL. CLERK AT HIS MEAL. WIND IN THE EAST. Then, in the middle of a stroke, the pen leaves the page in a long line.".
     Change read "Read the last page of the day-book" from shut to read needing lore.
   }
-  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "An ordinary hour, then nothing. There is no struggle, no letter, no hurry. Whoever was in the hall at their meal did not finish it; and there are no bones anywhere in the stage, though there are forty stalls and a hall for sixty." teaches {w}_last.
+  Observe {w}_last_learned at {w}_office of {w}_lastpage as reading when state({w}_lastpage, read) "An ordinary hour, then nothing. Whoever was at their meal did not finish it, and there are no bones anywhere in the stage." teaches {w}_last.
   Discovery {w}_last "The posting-house's day-book stops in the middle of an ordinary line on an ordinary day. The meals in the hall were left uneaten; there are no bones anywhere in the stage.".
   Observe {w}_last_scene at {w}_hall when true "Cups stand on the benches, set down, and bowls with a skin of dust. One bowl has a spoon laid carefully across it, as though to say: I'm not done.".
 --- master pedant 1
   Thing {w}_daybook "the stationmaster's day-book" at {w}_office {
     State unread "A thick ledger of grey wooden leaves, tied with a cord, lies on the sloped desk. Every page is ruled and every line used, in a tiny, regular hand.".
-    State read "The stationmaster complains of everything, with relish: the grooms' wages, the mules, the state of the privy, the visiting inspector who was sick on the stair, a post-rider who 'thought himself a poet' and left verses in the stable; a prefect who asks for a return of straw, and then a return of the return. Between the complaints is a tender thing: The Prefect's detour round the Works costs him nine miles of paving and he has views on it, at length. THE ROAD HAS BEEN KEPT, he writes, with a hundred neat marks beneath, one for every day. THE ROAD WAS KEPT, AND NO ONE CAN SAY I DID NOT KEEP IT.".
+    State read "The stationmaster complains of everything: the grooms' wages, the mules, the inspector who was sick on the stair, a prefect who asks for a return of straw, and then a return of the return. The detour round the Works costs him nine miles of paving. THE ROAD WAS KEPT, he writes at the end, AND NO ONE CAN SAY I DID NOT KEEP IT.".
     Change read "Read the stationmaster's day-book" from unread to read needing lore.
   }
-  Observe {w}_daybook_learned at {w}_office of {w}_daybook as reading when state({w}_daybook, read) "A fussy man with a good heart, who loved the road more than he loved his own comfort, and told it to a ledger. In the margin, one careless day, he draws a little horse." teaches {w}_posts.
+  Observe {w}_daybook_learned at {w}_office of {w}_daybook as reading when state({w}_daybook, read) "A fussy man, who loved the road and told it to a ledger. In the margin, one careless day, he draws a little horse." teaches {w}_posts.
 --- master widow 1
   Thing {w}_daybook "the stationmaster's day-book" at {w}_office {
     State unread "A narrow ledger of grey wooden leaves lies on the sloped desk, tied with a cord of undyed wool. The hand is small and upright and does not waste a stroke.".
-    State read "The stationmaster is a woman who took the stage on after her husband died in the chair, and ran it for thirty years by never raising her voice. The entries are terse and exact: horses changed, coin counted, letters carried. Once a month, a different entry: THE LAMP FILLED. THE LADY'S BOWL EMPTIED INTO THE POOR-BOX AT THE FOURTH STONE. That is all. That is all, for thirty years. You come away oddly moved.".
+    State read "The stationmaster is a woman who took the stage on when her husband died in the chair, and ran it for thirty years. Horses changed, coin counted, letters carried. Once a month, another entry: THE LAMP FILLED. THE LADY'S BOWL EMPTIED INTO THE POOR-BOX AT THE FOURTH STONE.".
     Change read "Read the stationmaster's day-book" from unread to read needing lore.
   }
   Observe {w}_daybook_learned at {w}_office of {w}_daybook as reading when state({w}_daybook, read) "A road kept by quiet people, month on month, entry on entry, with no ambition to be remembered. The coin from the Lady's bowl went to the poor. Nobody told her to." teaches {w}_posts.
 --- master clerk 1
   Thing {w}_daybook "the clerk's day-book" at {w}_office {
     State unread "A scruffy ledger of grey wooden leaves lies on the sloped desk with a pen in it. The hand is quick, careless, and amused at its own expense.".
-    State read "The clerk who kept this was not meant for the Posts and knew it. He writes about the horses by temperament; he gives the mules names. He is in love with a baker's daughter in the nearest village, and his love is conducted through the post-bag, and the stationmaster knows and does not interfere. In the margin he draws a map of the road to her door. The last three letters are the shortest: SHE SAYS YES. SHE SAYS YES. WE ARE TO BE MARRIED AT THE FOURTH STONE, ON THE FIRST DAY OF THE NEXT MONTH.".
+    State read "The clerk who kept this gives the mules names. He is in love with a baker's daughter in the nearest village, and writes to her by the post-bag. In the margin he draws a map of the road to her door. The last entry is the shortest: SHE SAYS YES. WE ARE TO BE MARRIED AT THE FOURTH STONE.".
     Change read "Read the clerk's day-book" from unread to read needing lore.
   }
   Observe {w}_daybook_learned at {w}_office of {w}_daybook as reading when state({w}_daybook, read) "A young man's happiness, written down in the Empire's own ledger, where nobody was ever meant to see it. You hope he got to the Fourth Stone." teaches {w}_posts.
@@ -303,7 +303,7 @@
   Observe {w}_toll_seen at {w}_gate when true "A rougher board is nailed over the Posts' painted tariff in the arch, lettered by the kingdom of {successors}. It sets a toll on every cart, beast and traveller, and below, smaller: NO PAPER, NO PASSAGE. Someone has scratched the second part out.".
   Observe {w}_toll_post at {w}_yard when true "In the middle of the yard a post of black oak has been driven into the cobbles, with a ring on it for a chain. The kingdom used the yard to hold what it took from people on the road.".
 --- successors chapel 2
-  Observe {w}_chapel_seen at {w}_shrine when true "The kingdom of {successors} did not clear out the Lady. They hung the sign of {deity} over her, and a small bell, and called her by another name; but the folk who came to leave their coins went on leaving them, and the bell has gathered dust and the Lady has not.".
+  Observe {w}_chapel_seen at {w}_shrine when true "The kingdom of {successors} did not clear out the Lady. They hung the sign of {deity} over her, and a small bell. The bell has gathered dust and the Lady has not.".
 --- successors lodge 1
   Observe {w}_lodge_seen at {w}_hall when true "The kingdom's lords made the hall a hunting-lodge. Antlers hang on every beam, the hearth is walled down to half its size, and a table stands where the clerk's platform was. The painted road is still on the wall, with a hound drawn in the margin by an idle clerk.".
 --- successors forgotten 1
