@@ -4,7 +4,8 @@ import type { SceneNames } from './scene-names';
 // Measured on the corpus's own passages
 // (doc/design/direction-2026-12-01-authoring.md (archived: docs-prune-2026-12-28)), each default is the commonest.
 //   - A line is tagged at the end of its first sentence, or where the author writes `(beat)` in it
-//     (`YSMAY. Passengers, (beat) pay.` is `'Passengers,' she says, 'pay.'`).
+//     (`YSMAY. Passengers, (beat) pay.` is `'Passengers,' she says, 'pay.'`; between two sentences the tag closes the
+//     first: `YSMAY. Pay. (beat) Or swim.` is `'Pay,' she says. 'Or swim.'`).
 //   - Its tag is its speaker's pronoun where the narration just before it named them first (`*Ysmay weighs the coin.*`
 //     then `YSMAY. There's a hammock.` is "she says"); anywhere else their name (`says Ysmay`). The player's line is
 //     "you say".
@@ -60,13 +61,16 @@ export class SceneVoice {
     const plain = words.replace(SceneVoice.beat, ' ').trim();
     if (!tag) { return `'${plain}'`; }
     const after = `${tag}${how.map(h => `, ${h}`).join('')}`;
-    const beat = SceneVoice.beat.exec(words);
-    if (beat) {
-      return `'${words.slice(0, beat.index).trim()}' ${after}, '${words.slice(beat.index + beat[0].length).trim()}'`;
-    }
-    const [first = '', ...rest] = SceneVoice.sentences(plain);
-    const head = /[?!]$/.test(first) ? first : `${first.replace(/[.,;:]$/, '')},`;
-    return `'${head}' ${after}.${rest.length ? ` '${rest.join(' ')}'` : ''}`;
+    const beat = SceneVoice.beat.exec(words), [first = '', ...rest] = SceneVoice.sentences(plain);
+    if (!beat) { return SceneVoice.closed(first, after, rest.join(' ')); }
+    const before = words.slice(0, beat.index).trim(), then = words.slice(beat.index + beat[0].length).trim();
+    return /[.?!]$/.test(before) && /^[A-Z]/.test(then) ? SceneVoice.closed(before, after, then)
+      : `'${before}' ${after}, '${then}'`;
+  }
+  // Words that end a sentence, the tag closing it, and what is said after.
+  private static closed(words: string, after: string, then: string): string {
+    const head = /[?!]$/.test(words) ? words : `${words.replace(/[.,;:]$/, '')},`;
+    return `'${head}' ${after}.${then ? ` '${then}'` : ''}`;
   }
   static sentences(words: string): string[] {
     return words.split(/(?<=[.?!])\s+(?=['"(A-Z])/).map(s => s.trim()).filter(Boolean);

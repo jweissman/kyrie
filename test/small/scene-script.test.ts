@@ -135,6 +135,9 @@ AMA. Stand back.
     // A tag in the middle of a sentence is a (beat); narration that leads in with a comma is the line's tag.
     expect(said(['*Bo sits.*', 'BO. Passengers, (beat) pay.', '*Then Ama says,*', 'AMA. Thank you.']))
       .toBe("Bo sits. 'Passengers,' he says, 'pay.' Then Ama says, 'Thank you.'");
+    // Between two sentences the beat's tag closes the first (it had read "'A spoon.' says Bo, 'It is not for you.'").
+    expect(said(['BO. A spoon. (beat) It is not for you.', 'AMA. Is it not? (beat) No.']))
+      .toBe("'A spoon,' says Bo. 'It is not for you.' 'Is it not?' says Ama. 'No.'");
   });
   // OR-11086: the sluice wound shut had left the company on the page it wound it from, its `-> back` dropped unsaid.
   it('keeps where a direction goes on to', () => {
