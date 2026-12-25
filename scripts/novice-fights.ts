@@ -2,7 +2,10 @@ import type { ItemCatalog } from '../src/item-catalog';
 import { Battle } from '../src/battle';
 import { CreatureStore } from '../src/creature-store';
 import type { Creature } from '../src/creature';
-import type { CombatEvent, Command, Moment } from '../src/model';
+import type { CombatEvent, Command, Fighter, Moment } from '../src/model';
+import { Content } from '../src/content';
+import { HarmAhead } from '../src/harm-ahead';
+import { Reckoned } from '../src/reckoned';
 import { DangerSense, type Danger, type Reckoning } from '../src/presentation/danger-sense';
 import { PlainBlows } from '../src/presentation/plain-blows';
 
@@ -28,8 +31,10 @@ export type Policy = 'stand' | 'careful' | 'plain';
 //   stand: fights every band to the end, as PT-11's investigation and the page's reckoning (DangerSense) did;
 //   careful: a novice who does what the page tells it to stay alive. Given a turn (a warning, or a band that holds
 //     off), it takes on no fight the page reckons grave or deadly. In a fight, it runs on its own turn in the moment
-//     before one that came at it closes (sure, PT-10) if the page's word then is grave or deadly, and whenever the one
-//     who plays is at half their hit points or fewer;
+//     before one that came at it closes (sure, PT-10) if the page's word then is grave or deadly, whenever the one who
+//     plays is at half their hit points or fewer, and whenever a blow is gathered against them that could put them
+//     down, as its card says a turn ahead (OR-11142: a leap for 11 to 26 at a thief of seven, which had come at her
+//     whole, so that the half was never reached);
 //   plain: to the end too, every turn the plain blow of a player who only presses Attack (PlainBlows).
 export class NoviceFights {
   static readonly maxTurns = 150;
@@ -91,7 +96,13 @@ export class NoviceFights {
   }
   private static backs(battle: Battle, setup: Setup): boolean {
     if (battle.opening && this.beyond.has(DangerSense.of(battle).danger)) { return true; }
-    const lead = battle.state.combatants.find(f => f.id === setup.lead);
-    return !!lead && lead.hp * 2 <= lead.maxHp;
+    const { combatants } = battle.view, lead = combatants.find(f => f.id === setup.lead);
+    return !!lead && (lead.hp * 2 <= lead.maxHp || combatants.some(f => this.fells(f, lead)));
+  }
+  // Whether a blow gathered could put them down: the most its card says it will cost them (HarmAhead).
+  private static fells(f: Fighter, lead: Fighter): boolean {
+    const blow = f.hp > 0 && f.windup?.target === lead.id
+      && Content.abilities.find(a => a.id === f.windup?.ability);
+    return !!blow && (HarmAhead.of(blow, new Reckoned(f), lead)?.[1] ?? 0) >= lead.hp;
   }
 }
