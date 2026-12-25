@@ -63,7 +63,7 @@ describe('arena', () => {
     control.step(command);
     expect(battle.events).toEqual(control.events);
   });
-  it('defends by lowering armour class until the next round, heals without exceeding max HP, and skips dead actors', () => {
+  it('defends by lowering armour class behind a barrier until the next round, heals without exceeding max HP, and skips dead actors', () => {
     const scenario = createArena('rules');
     scenario.combatants = scenario.combatants.slice(0, 1).concat(scenario.combatants.slice(2, 3));
     const [fighter, goblin] = scenario.combatants;
@@ -78,7 +78,8 @@ describe('arena', () => {
     const ac = () => Fighting.armorClass(Effects.combatant(battle.state.combatants[0]!));
     const open = ac();
     battle.step({ actor: fighter!.id, ability: 'defend', target: fighter!.id });
-    expect(battle.state.combatants[0]!.statuses).toEqual([{ id: 'defending', remaining: 1, by: fighter!.id }]);
+    expect(battle.state.combatants[0]!.statuses).toEqual([{ id: 'defending', remaining: 1, by: fighter!.id,
+      barrier: 5 }]);
     expect(ac()).toBe(open - 2);
     battle.step({ actor: goblin!.id, ability: 'wait', target: goblin!.id });
     // A new round: defending ticks out before the fighter's next turn (Orsino's duration 1).

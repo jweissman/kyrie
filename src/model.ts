@@ -1,4 +1,5 @@
 import type { Guarded } from './rules/defenses';
+import type { Kept } from './rules/pools';
 import type { Companion, ConditionInstance } from './creature';
 export type { Creature } from './creature';
 
@@ -80,7 +81,9 @@ export type CombatEvent = (
   | { type: 'action'; turn: number; command: Command; source?: { id: string; kind: 'ability' | 'trap' | 'item' | 'shrine'; name?: string } }
   | { type: 'damage' | 'heal'; turn: number; actor: string; target: string;
     rolled: number; amount: number; hp: number; damageType?: string;
-    modifiers?: { bonus: number; resistance: number; reduction: number; absorbed?: number;
+    modifiers?: { bonus: number; resistance: number; reduction: number;
+      // What each thing before its hit points took of it (see Pools).
+      kept?: Kept;
       critical?: number; halfSave?: boolean;
       // What its defenses kept off the blow, and a defense a tag of the blow passed (see Defenses).
       guarded?: Guarded[]; bypassed?: Guarded[] };

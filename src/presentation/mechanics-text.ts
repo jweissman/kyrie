@@ -11,6 +11,7 @@ import { Deem } from 'deem';
 import { Bestiary } from '../ports/bestiary';
 import type { Amount, Area, ArenaAbility, Effect, Save, Target } from 'kyr-lang';
 import { Positions } from '../rules/positions';
+import { PoolsTold } from './pools-told';
 import type { Modifiers } from '../rules/modifiers';
 import type { Hooks } from '../rules/catalog-schema';
 
@@ -292,11 +293,7 @@ export class MechanicsText {
       out.push(this.harms[kind] ? `${signed(n)} against ${this.harms[kind]}` : `${signed(n)} to ${kind} saves`);
     }
     for (const [a, n] of Object.entries(m.attributes ?? {})) { out.push(`${this.capitalize(a)} ${signed(n)}`); }
-    if (m.tempHp) {
-      const hp = /^\d+$/.test(String(m.tempHp)) ? String(m.tempHp)
-        : this.amount({ kind: 'deem', expression: String(m.tempHp) }, actor);
-      out.push(`${hp} more hit points (spent first)`);
-    }
+    out.push(...PoolsTold.laid(m, text => this.amount({ kind: 'deem', expression: text }, actor), !!actor));
     // How many is the spell's to say (its description: 1d4 and one each three levels); its formula reads badly.
     if (m.images) { out.push('images of them, each as likely as they to take a blow or a touch, one struck gone'); }
     for (const line of this.seen(m)) { out.push(line); }
