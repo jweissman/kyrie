@@ -580,10 +580,11 @@
         },
         {
           "species": "wolf",
-          "count": 2,
-          "label": "the wolves",
-          "role": "a pair of wolves that have made the old workings their den",
-          "temperament": "territorial"
+          "count": 1,
+          "label": "the old wolf",
+          "role": "an old wolf that has made the old workings its den",
+          "temperament": "territorial",
+          "variations": ["elder"]
         }
       ]
     },

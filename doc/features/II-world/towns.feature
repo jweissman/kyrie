@@ -156,10 +156,10 @@ Feature: Towns and their frames
     How: one archetype first, beside the first-town archetypes (OR-7590)
     When: M23, World
 
-  Scenario: is found by asking, and the secret kept once the wolves are down pays and shows on the green
+  Scenario: is found by asking, and the secret kept once the wolf is down pays and shows on the green
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: World › The fading folk hero
-    Test: is found by asking, and the secret kept once the wolves are down pays and shows on the green
+    Test: is found by asking, and the secret kept once the wolf is down pays and shows on the green
 
   Scenario: is found by the wax under his door, and cleaning his waxworks gives the Wick, which lends augury
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts

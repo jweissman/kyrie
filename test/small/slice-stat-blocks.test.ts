@@ -29,7 +29,7 @@ class Slice {
   static kinds(): string[] {
     const outside = [
       this.cast('data/openings/oubliette/opening.scene', /THE RACE RATS:.*\n\s+two (?:(?<breed>\w+) )?(?<kind>rat)s of/),
-      this.cast('data/generation/town/uneasy.kyrt', /grey wolves come down.*Species (?<kind>wolf)\. Variant (?<breed>\w+)\./),
+      this.cast('data/generation/town/uneasy.kyrt', /grey wolf come down.*Species (?<kind>wolf)\. Variant (?<breed>\w+)\./),
       this.cast('data/generation/town/woods.kyrt', /Species (?<kind>boar)\. Variant (?<breed>\w+)\./)];
     return [...new Set([...outside, ...this.deep(barrow as Table), ...this.deep(mine as Table)])].sort();
   }
@@ -57,7 +57,7 @@ const owed: Record<string, string> = {
 };
 describe('the reference slice\'s fights, by the SRD\'s stat blocks', () => {
   const kinds = Slice.kinds();
-  it('fields the SRD\'s breeds in the woods: the wolves of the hollow and the old boar', () => {
+  it('fields the SRD\'s breeds in the woods: the wolf of the hollow and the old boar', () => {
     expect(kinds).toEqual(expect.arrayContaining(['wolf/grey', 'boar/wild']));
   });
   // The first dungeons' rats too: five plain rats of a hit point each cost a first-level company 7 to 11% (OR-8129).
