@@ -28,18 +28,18 @@ export class Families {
     return new Map(Object.entries(Canon.abilities).filter(([id, a]) => a.spell && Creation.executable(id))
       .map(([id, a]) => [id, a.spell!.level]));
   }
-  // What is its own beside its spells, by where each kind is kept.
+  // A family's own things beside its spells, each read from its kind's catalog.
   private static kept(kind: string, id: string): boolean {
     if (kind === 'perk') { return Canon.traits[id]?.category === 'perk'; }
     if (kind === 'profession') { return !!Canon.backgrounds[id]; }
     if (kind === 'condition') { return !!Canon.conditions[id]; }
     return kind === 'item' && !!Canon.item(id);
   }
-  // Where the map and the catalog part, a line each; none where it is honest.
+  // The map's faults against the catalog, a line each; none where it is honest.
   static problems(map: FamilyMap = this.read()): string[] {
     const playable = this.playable(), stands = new Map<string, string>();
     return Object.entries(map).flatMap(([id, f]) => [
-      ...!f.law.trim() || !f.holds.trim() ? ['names no law, or not what of it holds'] : [],
+      ...!f.law.trim() || !f.holds.trim() ? ['names no law, or not the part of it that holds'] : [],
       ...f.rungs.at(-1)?.spell !== f.summit || !f.rungs.length ? ['its last rung is not its summit'] : [],
       ...f.rungs.flatMap((r, i) => this.rung(r, f.rungs[i - 1]?.level ?? 0, { id, playable, stands })),
       ...(f.also ?? []).filter(a => !this.kept(a.kind, a.id)).map(a => `no ${a.kind} ${a.id}`),
@@ -53,7 +53,7 @@ export class Families {
     if (r.level < below || r.level > 9) { out.push(`level ${r.level} does not rise up the ladder`); }
     if (r.srd35 && !sources[r.srd35.replace(/^spell:/, '')]) { out.push(`${r.srd35} is not in the SRD's spells`); }
     if (r.spell === null) {
-      return !!r.gap?.trim() === !!r.excluded?.trim() ? [...out, `an empty rung at level ${r.level} says no one why`] : out;
+      return !!r.gap?.trim() === !!r.excluded?.trim() ? [...out, `an empty rung at level ${r.level} gives no reason`] : out;
     }
     if (r.gap || r.excluded) { out.push(`${r.spell} stands on a rung said to be empty`); }
     const level = at.playable.get(r.spell), other = at.stands.get(r.spell);
@@ -75,7 +75,7 @@ export class Families {
     const holes = Object.values(map).reduce((n, f) => n + f.rungs.filter(r => r.spell === null && r.gap).length, 0);
     return { playable: of.length, mapped, none: of.length - mapped, holes };
   }
-  // A family's ladder as lines: each level's spells, and each hole with why.
+  // A family's ladder as lines: each level's spells, and each hole with its reason.
   static ladder(id: string, f: Family): string[] {
     const filled = f.rungs.filter(r => r.spell).length, gaps = f.rungs.filter(r => r.gap).length;
     const lines = [`${f.name} (${id}): summit ${f.summit ? Canon.abilities[f.summit]?.name : 'not written'}; `

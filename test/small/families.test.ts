@@ -3,8 +3,8 @@ import { Families, type FamilyMap } from '../../scripts/census/families';
 
 // The families' map held to the catalog (the owner, 23 December, OR-9691: "the families' map over the catalogue (each
 // spell's family or none, said)"; data/sources/families.json, read by scripts/census/families.ts with no world): every
-// spell a rung names is a playable spell of that level, in one family; an empty rung says why; levels rise to the
-// summit; what else a family calls its own is in the catalog. And a fault put into the map is seen.
+// spell a rung names is a playable spell of that level, in one family; an empty rung gives its reason; levels rise
+// to the summit; a family's other things are in the catalog. And a fault put into the map is seen.
 const map = Families.read();
 const broken = (change: (m: FamilyMap) => void): string[] => {
   const copy = structuredClone(map);
@@ -22,7 +22,7 @@ describe('the families of spells', () => {
     expect(counts.mapped + counts.none).toBe(counts.playable);
     expect(counts.none).toBeGreaterThan(counts.mapped);
   });
-  it('read a ladder from its cantrip to its summit, a hole with why', () => {
+  it('read a ladder from its cantrip to its summit, a hole with its reason', () => {
     const lines = Families.ladder('sound', map.sound!);
     expect(lines[0]).toStartWith('Sound (sound): summit Wail of the Banshee; ');
     expect(lines.some(l => l.startsWith('  4  GAP The SRD\'s Shout') && l.endsWith('(spell:shout)'))).toBe(true);
@@ -32,7 +32,7 @@ describe('the families of spells', () => {
     expect(broken(m => { m.lights!.rungs[0]!.spell = 'no_such_light'; })).toEqual(['lights: no_such_light is no playable spell of the catalog']);
     expect(broken(m => { m.sound!.rungs[1]!.level = 0; })).toEqual(['sound: thunderclap is of level 1, not 0']);
     expect(broken(m => { m.dominion!.rungs[0] = { level: 0, spell: 'daze' }; })).toEqual(['dominion: daze stands in oneiromancy too']);
-    expect(broken(m => { delete m.fire!.rungs[5]!.gap; })).toEqual(['fire: an empty rung at level 4 says no one why']);
+    expect(broken(m => { delete m.fire!.rungs[5]!.gap; })).toEqual(['fire: an empty rung at level 4 gives no reason']);
     expect(broken(m => { m.cures!.rungs.reverse(); }).some(p => p.includes('does not rise'))).toBe(true);
     expect(broken(m => { m.cures!.summit = 'cure'; })).toEqual(['cures: its last rung is not its summit']);
     expect(broken(m => { m.sound!.rungs[5]!.srd35 = 'spell:bellow'; })).toEqual(['sound: spell:bellow is not in the SRD\'s spells']);

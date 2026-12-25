@@ -1,10 +1,10 @@
 {
-  "about": "The families' map (the owner, 23 December, OR-9691: spells as traditions worked back from their summits): a family is a tradition of practice that crosses schools, domains and callings. Each names its summit, the law its spells share in the simulation (law) and how much of that law the rules run today (holds), its rungs by spell level (the catalog's spell at each, or null with why: a gap is a rung not yet written, an exclusion one left out on purpose; srd35 names the SRD's spell that would stand there), and what else is its own (a perk, a profession, a condition, a thing). A spell stands in one family or in none; none is the usual case and is said by scripts/census/families.ts, which reads this file with the catalog and no world. Nothing in play reads it. test/small/families holds it to the catalog.",
+  "about": "The families' map (the owner, 23 December, OR-9691: spells as traditions worked back from their summits): a family is a tradition of practice that crosses schools, domains and callings. Each names its summit, the law its spells share in the simulation (law) and the part of that law the rules run today (holds), its rungs by spell level (the catalog's spell at each, or null with its reason: a gap is a rung not yet written, an exclusion one left out on purpose; srd35 names the SRD's spell that would stand there), and its other things (a perk, a profession, a condition, a thing). A spell stands in one family or in none; none is the usual case and is said by scripts/census/families.ts, which reads this file with the catalog and no world. Nothing in play reads it. test/small/families holds it to the catalog.",
   "families": {
     "lights": {
       "name": "The lights",
       "summit": "sunsphere",
-      "law": "light is shed where it is cast and works on sight: it shows what the dark hid and dazzles or blinds the eye that meets it",
+      "law": "light is shed where it is cast and works on sight: it shows the things the dark hid and dazzles or blinds the eye that meets it",
       "holds": "A conjured light lets the company see in an unlit place (lit grants light); Flare dazzles, Solar Flare blinds, Daylight strips the hidden. From the first level up most rungs are radiant harm that reads no light level, and no light contests a darkness by spell level.",
       "rungs": [
         { "level": 0, "spell": "dancing_lights" },
@@ -53,8 +53,8 @@
     "oneiromancy": {
       "name": "Oneiromancy",
       "summit": null,
-      "law": "a dream is laid on one awake and comes when they sleep; what it spends comes back only with a night slept",
-      "holds": "Sleep and Deep Slumber lay a band asleep in a fight or outside one, and a blow wakes a sleeper. A rest is six hours asleep, and what recharges by the night comes back at an inn's bed or a camp and at no shorter rest. No spell yet lays a dream that waits for its bearer's sleep.",
+      "law": "the night's sleep is its clock: a dream laid on one awake comes in their next night's sleep, and a power spent comes back with a night slept and with no shorter rest",
+      "holds": "Sleep and Deep Slumber lay a band asleep in a fight or outside one, and a blow wakes a sleeper. A rest is six hours asleep, and a power that recharges by the night comes back at an inn's bed or a camp and at no shorter rest. No spell yet lays a dream that waits for its bearer's sleep.",
       "rungs": [
         { "level": 0, "spell": "daze", "step": "attention" },
         { "level": 0, "spell": null, "step": "whims", "gap": "A whim, the smallest wish: not written." },
@@ -64,10 +64,10 @@
         { "level": 3, "spell": "deep_slumber", "step": "sleep" },
         { "level": 4, "spell": "nightmare", "step": "shared dreams" },
         { "level": 5, "spell": null, "step": "shared dreams", "gap": "The SRD's Dream, a message carried to a sleeper anywhere: nothing carries a word to one who is not in the room.", "srd35": "spell:dream" },
-        { "level": 6, "spell": null, "step": "dreamwalking", "gap": "Going bodily to a place the dreamer has slept in: a spell can carry the company (Plane Shift), but no rule keeps where it has slept." },
+        { "level": 6, "spell": null, "step": "dreamwalking", "gap": "Going bodily to a place the dreamer has slept in: a spell can carry the company (Plane Shift), but no rule keeps the places it has slept in." },
         { "level": 7, "spell": null, "step": "whims", "gap": "The SRD's Limited Wish, any spell of the sixth level or lower unlearned: a drawn one runs today, a chosen one has no row to choose it on.", "srd35": "spell:limited-wish" },
         { "level": 8, "spell": null, "step": "dream voyages", "gap": "The company carried asleep to another plane and back by morning: the planes are places, and nothing moves a company in its sleep." },
-        { "level": 9, "spell": null, "step": "the navigation of possibility", "gap": "The SRD's Wish, any spell of the eighth level or lower, chosen: the choosing is what the engine lacks.", "srd35": "spell:wish" }
+        { "level": 9, "spell": null, "step": "the navigation of possibility", "gap": "The SRD's Wish, any spell of the eighth level or lower, chosen: no row chooses among spells not known.", "srd35": "spell:wish" }
       ],
       "also": [
         { "kind": "profession", "id": "oneiromancer" },
@@ -78,8 +78,8 @@
     "fire": {
       "name": "Fire",
       "summit": "meteor_swarm",
-      "law": "fire burns what it lands on, a thing in the world as a body in a fight",
-      "holds": "A spell whose harm is fire may be cast at a thing between fights, where the world says what fire does to it (the webs under the woods): one rule for every rung. In a fight it spreads to nothing and leaves nothing alight.",
+      "law": "fire burns the thing it lands on, in the world as in a fight",
+      "holds": "A spell whose harm is fire may be cast at a thing between fights, where the world gives fire an effect on it (the webs under the woods): one rule for every rung. In a fight it spreads to nothing and leaves nothing alight.",
       "rungs": [
         { "level": 0, "spell": "scald" },
         { "level": 1, "spell": "firebolt" },
@@ -110,8 +110,8 @@
         { "level": 2, "spell": "augury" },
         { "level": 3, "spell": null, "gap": "Nothing foretells at the third level: Mind Reading stands there and Kyr cannot run it." },
         { "level": 4, "spell": "foretelling" },
-        { "level": 5, "spell": null, "excluded": "Revelation and True Sight, at the fifth and sixth levels, uncover what is hidden now; they foretell nothing." },
-        { "level": 6, "spell": null, "gap": "The SRD's Legend Lore, what is told of a person, place or thing.", "srd35": "spell:legend-lore" },
+        { "level": 5, "spell": null, "excluded": "Revelation and True Sight, at the fifth and sixth levels, uncover the hidden as it is now; they foretell nothing." },
+        { "level": 6, "spell": null, "gap": "The SRD's Legend Lore, the tales told of a person, place or thing.", "srd35": "spell:legend-lore" },
         { "level": 7, "spell": "greater_augury" },
         { "level": 8, "spell": null, "gap": "The SRD's Moment of Prescience.", "srd35": "spell:moment-of-prescience" },
         { "level": 9, "spell": "foresight" }
