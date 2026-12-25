@@ -59,6 +59,20 @@
 .zx-title { font: inherit; color: var(--zx-bright); margin: 0 0 1em; text-transform: uppercase; }
 .zx-line { margin: 0 0 1em; line-height: 1.25; overflow-wrap: anywhere; }
 .zx-line:last-child { margin-bottom: 0; }
+/* What the last press was answered by, held together (ZxTold). */
+.zx-now { margin: 0 0 1em; }
+.zx-now:last-child { margin-bottom: 0; }
+/* A line is drawn whole or not at all (Scrolled.whole), and where more is told above what is shown or below it, a
+   small arrow in the dim ink says so, on the paper over the line it covers (OR-11203; the painted page's: rest.css).
+   The one at the foot lies over the words' own end and adds nothing to them: laid under them, its own height was more
+   to read, and it stood on over the last line of words that had room (Morrow's question at 390 by 664). */
+.zx-text[data-above]::before, .zx-text[data-more]::after { position: sticky; z-index: 1; display: block;
+  box-sizing: border-box; pointer-events: none; text-align: center; line-height: 1; color: var(--zx-dim);
+  background: var(--zx-paper); }
+.zx-text[data-above]::before { content: '▲'; top: 0; height: var(--cut-head, 1.25em);
+  margin: 0 0 calc(-1 * var(--cut-head, 1.25em)); }
+.zx-text[data-more]::after { content: '▼'; bottom: 0; height: var(--cut-foot, 1.25em); padding-top: calc(var(--cut-foot, 1.25em) - 1em);
+  margin: calc(-1 * var(--cut-foot, 1.25em)) 0 0; }
 /* What the last act came to, over the rows (ZxParts.toast): the bright ink, still, wrapped and never cut; with nothing
    to say, no room of its own. */
 .zx-toast { flex: none; margin: 0; line-height: 1.25; color: var(--zx-bright); overflow-wrap: anywhere; }

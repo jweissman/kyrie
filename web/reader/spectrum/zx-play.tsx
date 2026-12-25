@@ -18,6 +18,7 @@ import { PlaceQuestion } from '../../../src/frame/place-question';
 import { RailMarks } from '../../../src/frame/rail-marks';
 import { ZxPages } from './zx-pages';
 import { ZxPainting } from './zx-painting';
+import { ZxTold } from './zx-told';
 
 // Play in the Spectrum's templates (OR-2222): the scene (the place's painting, what came of the last act and the place
 // in a few sentences, the engine's four and Something else…: the place's question, PlaceQuestion), and talk (the one
@@ -72,7 +73,8 @@ export class ZxPlay {
     return { kind: 'scene', id: `scene:${frame.screen.elapsed}:${frame.screen.place.id}:${asked?.page.at ?? 0}:${asking}`,
       ...asked ? { paged: true } : {},
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), ...ZxPlay.picture(frame), rows, lit, ...ZxPlay.rail(app, frame),
-      lines: [...ZxPlay.told(app, frame), ...ZxPlay.lines('says', asked?.says ? [asked.says] : [])], ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
+      lines: [...ZxPlay.told(app, frame), ...ZxPlay.now(ZxPlay.lines('says', asked?.says ? [asked.says] : []))],
+      ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   // The person lens (RailMarks), the one lens the Spectrum turns to by a mark: the others' acts are the diamond's to say.
   static rail(app: ReaderApp, frame: Frame): Pick<ZxParts, 'rail'> {
@@ -86,7 +88,7 @@ export class ZxPlay {
   // the company stands, what came of it, the place only looked about. An act's telling within the budget's sentences
   // (ToldLines), the dice behind a look the Spectrum does not draw.
   static told(app: ReaderApp, frame: Frame): ZxLine[] {
-    const error = app.state.error ? [{ text: app.state.error, kind: 'error' }] : [];
+    const error = ZxPlay.now(app.state.error ? [{ text: app.state.error, kind: 'error' }] : []);
     return [...error, ...(frame.question?.told ?? []).flatMap(p => ZxPlay.part(p))];
   }
   // Each line as said, marked where the engine's telling names it sure (ToldPart's sure: the Atlas's deep blue beside
@@ -94,6 +96,8 @@ export class ZxPlay {
   private static lines(this: void, kind: string, ls: readonly string[], sure?: readonly string[]): ZxLine[] {
     return ls.map(t => ({ text: ZxPages.plain(t), kind, ...sure?.includes(t) ? { sure: true as const } : {} }));
   }
+  // What the last press was answered by (ZxTold).
+  private static now(ls: ZxLine[]): ZxLine[] { return ls.map(l => ({ ...l, now: true as const })); }
   static part(p: ToldPart): ZxLine[] {
     const lines = ZxPlay.lines;
     switch (p.kind) {
@@ -101,7 +105,7 @@ export class ZxPlay {
       case 'journey': return lines('journey', p.lines);
       case 'came': return lines('journey', [p.text]);
       case 'dark': return lines('dark', [p.text]);
-      case 'happened': return p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind }));
+      case 'happened': return ZxPlay.now(p.lines.map(l => ({ text: ZxPages.plain(l.text), kind: l.kind })));
       case 'life': return lines('presence', [p.text], p.sure);
       case 'setting': return p.look ? [] : [...lines('place', p.lines, p.sure), ...lines('presence', p.presence)];
       case 'place': return lines('place', p.lines, p.sure);
@@ -116,8 +120,7 @@ export class ZxPlay {
   static talk(app: ReaderApp): ZxParts {
     const s = app.state, frame = s.frame!, t = frame.question!.talk!, subject = t.talk.subject, face = subject.portrait;
     const depths = (t as { depths?: Depths }).depths;
-    const lines = t.lines.slice(-ZxPlay.heard).map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
-      kind: l.kind }));
+    const lines = ZxPlay.said(t.lines, ZxPlay.heard);
     return { kind: 'talk', id: `talk:${subject.id}:${frame.screen.elapsed}:${t.page.at}:${t.trading}:${t.lines.length}`,
       ...ZxPlay.head(app, frame), ...ZxPlay.toast(frame), title: ZxPages.plain(subject.name),
       ...face ? { picture: ZxPainting.sitter(ZxPainting.sitting(subject.id, face.large, s.seed), face) } : ZxPlay.picture(frame),
@@ -125,4 +128,9 @@ export class ZxPlay {
       ...s.pending ? { busy: ZxPlay.busy(s.pending.said) } : {} };
   }
   static readonly heard = 6;
+  // The exchange's last lines, those since the company last spoke its answer.
+  static said(lines: readonly { text: string; kind: string }[], heard: number): ZxLine[] {
+    return ZxTold.answered(lines.map(l => ({ text: ZxPages.plain(l.kind === 'you' ? `> ${l.text}` : l.text),
+      kind: l.kind })), heard);
+  }
 }

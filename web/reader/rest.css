@@ -692,7 +692,7 @@
   content: ''; position: sticky; z-index: 1; display: block; pointer-events: none;
   background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-more]::after {
-  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: 0 0 calc(-1 * var(--cut-foot, 14px)); }
+  bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px); margin: calc(-1 * var(--cut-foot, 14px)) 0 0; }
 .shell.scene-full .world-page.scale-scene .focus > .glance > .told-col[data-above]::before {
   top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px); margin: 0 0 calc(-1 * var(--cut-head, 14px));
   transform: scaleY(-1); }

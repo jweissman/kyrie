@@ -32,15 +32,16 @@ describe('what the player just did', () => {
     Box.reveal(new Box(500, 300, col));
     expect([col.scrollTop, page.scrollTop]).toEqual([100 + Scrolled.fade, 0]);
   });
+  // Its beginning stands clear of the sign that more is told above it, which had covered its first line (OR-11203).
   it('never past its own beginning', () => {
     const col = Box.column(100, 600, 1000);
     Box.reveal(new Box(120, 590, col));
-    expect(col.scrollTop).toBe(20);
+    expect(col.scrollTop).toBe(20 - Scrolled.sign);
   });
   it('from its beginning where it is longer than the column', () => {
     const col = Box.column(100, 600, 2000);
     Box.reveal(new Box(400, 900, col));
-    expect(col.scrollTop).toBe(300);
+    expect(col.scrollTop).toBe(300 - Scrolled.sign);
   });
   it('is left as it is when it is in view already', () => {
     const col = Box.column(100, 600, 1000, 40);
