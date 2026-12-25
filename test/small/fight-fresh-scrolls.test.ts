@@ -81,9 +81,10 @@ describe('the newest lines in the turn\'s own room, never under the telling\'s h
     expect(narrow).toContain('.fight .turn .fresh { flex: 0 1 auto; min-height: 0; overflow-y: auto;');
     expect(narrow).toContain('.fight .turn .fresh[data-above] { mask-image: linear-gradient(180deg, transparent, #000 8px); }');
     expect(narrow).toContain('.fight .turn .fresh[data-more]:not([data-above]) { mask-image: linear-gradient(0deg, transparent, #000 8px); }');
-    // On a wide screen the telling over the rows fades where it goes on, as the field does.
-    expect(css).toContain('.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }');
-    expect(css).toContain('.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }');
-    expect(css).toContain('linear-gradient(180deg, #000d, #000 36px, #000 calc(100% - 36px), #000d)');
+    // On a wide screen the telling over the rows cuts no line where it goes on: a band of its own dark, as tall as the
+    // line it would cut (Scrolled.whole), and no mask, which had faded its backing with it (OR-11491, OR-10332).
+    expect(css).toMatch(/\.telling > \.beat\[data-more\]::after \{ bottom: [^}]*height: var\(--cut-foot, 14px\);/);
+    expect(css).toMatch(/\.telling > \.beat\[data-above\]::before \{ top: [^}]*height: var\(--cut-head, 14px\);/);
+    expect(css).not.toMatch(/\.telling > \.beat\[[^{]*\{[^}]*mask-image/);
   });
 });

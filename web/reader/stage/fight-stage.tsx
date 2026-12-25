@@ -58,7 +58,8 @@ export class FightStage {
     // Ended, the fight says how, once, above (the owner, 11 November late: "The fight is won" over "The fight is
     // over").
     const turn = Typography.curl(combat.whose ?? '');
-    Scrolled.useCue(moves, asked); Scrolled.useCue(sides, asked); Scrolled.useCue(told, combat); Scrolled.useCue(field, combat);
+    Scrolled.useCue(moves, asked); Scrolled.useCue(sides, asked); Scrolled.useCue(field, combat);
+    Scrolled.useCue(told, combat); Scrolled.useCue(told, log);
     // The log at its newest: where the telling scrolls on its own (the field on a wide screen), each blow told and the
     // fight's end bring its foot into view (the owner's fight of 2 December, looked at to its end: the log had stayed
     // at round 1, the last blows and what the fight cost under its fold). Before the first blow it stands at its head,
@@ -73,13 +74,14 @@ export class FightStage {
         // lines, and the fight told only that someone fell (the owner's playtest, 13 December, OR-8422).
         // At its foot, but never past the newest line's head: what is coming, said under it, may run under the fold
         // (OR-7360: in the field's narrower column the coming lines had pushed the newest blow above the log's top).
-        // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh).
+        // The first drawn: on an upright screen the newest are Fresh's, not the log's (data-fresh). Clear of the sign that
+        // more stands above it or below (Scrolled.sign), which covers whatever line it would cut.
         const latest = [...el.querySelectorAll<HTMLElement>('.told.latest')].find(e => e.getClientRects().length);
-        const top = el.getBoundingClientRect().top - el.scrollTop;
-        const head = latest ? latest.getBoundingClientRect().top - top - 8 : Infinity;
+        const top = el.getBoundingClientRect().top - el.scrollTop, clear = Scrolled.sign + 2;
+        const head = latest ? latest.getBoundingClientRect().top - top - clear : Infinity;
         // Before the company has first acted, the telling from as near its head as keeps the newest line whole in view:
         // the reckoning, its first line since OR-8024, had been cut at the top of the shorter log over the rows.
-        const foot = latest && FightStage.unacted(combat) ? latest.getBoundingClientRect().bottom - top + 8 - el.clientHeight : head;
+        const foot = latest && FightStage.unacted(combat) ? latest.getBoundingClientRect().bottom - top + clear - el.clientHeight : head;
         el.scrollTop = Math.min(el.scrollHeight, head, Math.max(0, foot));
       }
     }, [combat.exchanges.length, combat.outcome, log, !beat]);

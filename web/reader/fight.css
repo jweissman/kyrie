@@ -397,13 +397,16 @@
 @media (max-width: 899px), (orientation: portrait) { .fight .sides > .field { display: contents; } }
 /* More of the field or the telling below than is in view: its foot fades (see Scrolled). */
 .fight .sides > :is(.field, .beat)[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent); }
-/* The telling over the rows (OR-8024) says so too: more below, its foot fades; more above, its head; both, both.
-   The mask fades the backing too. Keep enough of it under the older blows for the words to stay legible over
-   a bright sky (OR-10332, the bailey at the end of the fight). */
-.fight .telling > .beat[data-more] { mask-image: linear-gradient(180deg, #000 calc(100% - 36px), #000d); }
-.fight .telling > .beat[data-above] { mask-image: linear-gradient(180deg, #000d, #000 36px); }
-.fight .telling > .beat[data-above][data-more] {
-  mask-image: linear-gradient(180deg, #000d, #000 36px, #000 calc(100% - 36px), #000d); }
+/* The telling over the rows (OR-8024) says so as a told column does (rest.css; Scrolled.whole), never by a mask, which
+   fades its backing too and had let a bright sky under the older blows (OR-10332): a line is shown whole or not at all,
+   under a band of the telling's own dark as tall as the line it would cut, with the sign that it goes on, at its foot
+   and at its head (OR-11491: the newest blow's second line had stood half cut at 1280 by 800). */
+.fight .telling > .beat[data-more]::after, .fight .telling > .beat[data-above]::before { content: ''; position: sticky;
+  z-index: 1; display: block; pointer-events: none; background: var(--sign) no-repeat 50% calc(100% - 3px) var(--ground); }
+.fight .telling > .beat[data-more]::after { bottom: calc(-1 * var(--pad-foot, 0px)); height: var(--cut-foot, 14px);
+  margin: calc(-1 * var(--cut-foot, 14px)) 0 0; }
+.fight .telling > .beat[data-above]::before { top: calc(-1 * var(--pad-head, 0px)); height: var(--cut-head, 14px);
+  margin: 0 0 calc(-1 * var(--cut-head, 14px)); transform: scaleY(-1); }
 @media (min-width: 900px) and (orientation: landscape) {
   /* The field is as wide as its cards, a column of them or two (two where either side has two or more), each card at
      most --card-w; the column beside it takes the rest, the telling from the field's edge and the hand's rows in the
