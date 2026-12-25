@@ -29,8 +29,9 @@ export class LitPlace {
     const seen = this.seen(at, lines), scene = seen.find(s => this.scene(s.def, at.here));
     if (!scene || at.recall.saw(scene.def.id)) { return lines; }
     const text = GlanceLines.trim(scene.line.text), others = seen.filter(s => s !== scene);
-    // A trap set harms as it stands: said, as a clue is.
-    const whole = others.filter(s => this.bears(at, s) || (!!s.def.about && at.traps.get(s.def.about)));
+    // A trap set harms as it stands, and a band's leavings warn of it: said, as a clue is.
+    const whole = others.filter(s => this.bears(at, s) || at.warns(s.def)
+      || (!!s.def.about && at.traps.get(s.def.about)));
     let room = [text, ...whole.map(s => s.line.text)]
       .reduce((n, t) => n - SceneBudget.count(t), SceneBudget.sentences);
     const held = new Set(others.filter(s => !whole.includes(s) && (room -= SceneBudget.count(s.line.text)) < 0)

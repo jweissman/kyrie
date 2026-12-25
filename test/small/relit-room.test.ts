@@ -46,6 +46,24 @@ describe('a room first seen by a light lit in it', () => {
     for (const held of ['Far down, water lies still.', 'Its makers cut their name in it.']) { expect(whole).toContain(held); }
   });
 });
+// And what warns of a band is told, whatever else waits for a look: a candle lit in the old quarry's adit had shown the
+// company the gallery and the stones over it, and not the husks hung in the web ahead (test/placements-a1).
+describe('a room lit where a band has left its signs', () => {
+  it('tells what warns of them while they live, and nothing of it once they are dead', async () => {
+    const spun = (more = '') => vault.replace('  Goal false.', `  Place loft "the loft" is room at 2, 0 indoors.
+      Person spiders "the spiders" at loft { Role "a brood". Level 6. Species troll. }
+      Observe husks at vault when able(spiders) "Husks hang in the web ahead. Something here takes prey that big.".
+      ${more} Goal false.`);
+    const lit = async (more?: string) => {
+      const t = await Tiny.start(spun(more), { horizon: ['belongings', 'conflict'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });
+      await t.perform('go(t__door,t__vault)');
+      await t.perform('light_item(t__party_1__torch)');
+      return told(t).join(' ');
+    };
+    expect(await lit()).toContain('Husks hang in the web ahead. Something here takes prey that big.');
+    expect(await lit('Initially Assert dead(spiders).')).not.toContain('Husks');
+  });
+});
 describe('a room seen again by a light lit again', () => {
   it('is recalled by its first sentence, what is new told whole, and the room whole on a look', async () => {
     const t = await Tiny.start(hall, { horizon: ['belongings'], party: [{ name: 'Hild', raceId: 'human', classId: 'warrior' }] });

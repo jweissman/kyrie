@@ -4,7 +4,7 @@ import type { CampaignView } from '../campaign-view';
 import { type Module, type Observation, type Predicate, ModuleWriter, EntityIndex, ObservationText, Senses, Delta,
   type WorldDelta } from 'kyr-lang';
 import { FictionalTime } from '../time';
-import { WayBars } from '../process';
+import { Keepers, WayBars } from '../process';
 import type { Screen, TargetRow } from './screen-types';
 import { Typography } from './typography';
 import { Charge } from './charge';
@@ -17,7 +17,7 @@ import { SceneBudget } from './scene-budget';
 type Line = { id: string; text: string };
 // What a place newly lit is told by (LitPlace).
 export interface Lighting { here: string; module: Module; defs: Map<string, Observation>; traps: Map<string, boolean>;
-  recall: CompanyRecall; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'] }
+  recall: CompanyRecall; warns: (def: Observation) => boolean; contents: (at: { defs: Map<string, Observation>; told: (string | undefined)[] }) => Glance['contents'] }
 // lived: who the life is of, read whether or not its words are said (Lines.life is what is said).
 export interface Lines { sight?: Glance['sight']; life?: Glance['life']; contents?: Glance['contents']; changed: string[];
   pointed: Set<string>; lived?: string }
@@ -112,6 +112,7 @@ export class GlanceLines {
     if (!told?.feedback.lit) { return undefined; }
     return { here: screen.place.id, module: campaign.module, defs: CompanySenses.observations(campaign),
       traps: CompanySenses.traps(campaign), recall: CompanyRecall.of(campaign),
+      warns: Keepers.warns.bind(Keepers, campaign),
       contents: this.contents.bind(this, campaign, screen) };
   }
   // What the company itself left changed here (a chest it opened), as it stands now: come back to, the place had been

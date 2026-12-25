@@ -123,7 +123,8 @@ export class EscapeWalks {
       const here = r.session.campaign.world.one('at', r.session.campaign.playerActor ?? 'party') ?? '';
       trail.push(`${here}: ${pick.id}`);
       if (player === 'gold' && pick.aspects.includes('undertaking')) {
-        const key = `${here}|${pick.id}`;
+        // The same act by the same words: a talk's questions, each a new one, are all acts of the talk.
+        const key = `${here}|${pick.id}|${pick.label}`;
         led.set(key, (led.get(key) ?? 0) + 1);
         if (led.get(key)! >= 3) {
           found.push(`turn ${n}: the same lead round: ${pick.id} three times (${trail.slice(-8).join(' → ')})`);
