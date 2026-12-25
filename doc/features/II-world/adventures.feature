@@ -992,6 +992,10 @@ Feature: Adventures and their endings
     Spec: data/adventures/leftoff/specs/mended.kyr
     Test: the clerk led up the hill is met there, counting, and takes back his scarf
 
+  Scenario: one question opens the next: the boy before what he would know, the clerk's errand before his form
+    Spec: data/adventures/leftoff/specs/mended.kyr
+    Test: one question opens the next: the boy before what he would know, the clerk's errand before his form
+
   Scenario: Nest, her sister known to her again, will take the second cup to Dun Rì
     Spec: data/adventures/leftoff/specs/mended.kyr
     Test: Nest, her sister known to her again, will take the second cup to Dun Rì

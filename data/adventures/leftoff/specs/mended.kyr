@@ -5,8 +5,8 @@ Module leftoff_mended "A Hill Left Off, mended at integration" {
     Play nest, stile.
     Expect no choice "Ask Cai what he is making".
     Expect no choice "Ask Hettie about the boy".
+    Play "Ask Hettie about the spoons".
     Expect choice "Ask Cai whether he will go up the hill".
-    Expect choice "Ask Hettie about the spoons".
     Play ">taproom".
     Expect no choice "Ask Nest who the second cup is for".
     Expect no choice "Ask Nest about the woman".
@@ -27,17 +27,29 @@ Module leftoff_mended "A Hill Left Off, mended at integration" {
 
   Spec met_counting "the clerk led up the hill is met there, counting, and takes back his scarf" seed leftoff from arrive {
     Roll pass.
-    Play nest, ">stile", "Ask Dunmore about the scarf", "Tell Dunmore how the stile is passed", ">crugwen".
+    Play nest, ">stile", "Ask Dunmore what he wants with a hill", "Ask Dunmore about the scarf", "Tell Dunmore how the stile is passed", ">crugwen".
     Expect at(dunmore, crugwen).
     Play "Ask Dunmore how far he has got", ">bell_barn", "Show Hywel the scarf", ">crugwen", "Give Dunmore his scarf".
     Expect not holding(party, lo_scarf) and not dunmoreSees(party).
+  }
+
+  Spec led_on "one question opens the next: the boy before what he would know, the clerk's errand before his form" seed
+    leftoff from arrive {
+    Play ">stile".
+    Expect no choice "Ask Hettie what you could say".
+    Expect no choice "Ask Dunmore what his form asks".
+    Expect no choice "Ask Hettie about the boy".
+    Play "Ask Cai what he is making", "Ask Hettie about the boy", "Ask Dunmore what he wants with a hill".
+    Expect choice "Ask Hettie what you could say".
+    Expect choice "Ask Dunmore what his form asks".
   }
 
   Spec king "Nest, her sister known to her again, will take the second cup to Dun Rì" seed leftoff from arrive {
     Roll pass.
     Play "Into the Two Cups".
     Expect no choice "Ask Nest what the second cup teaches a king".
-    Play "Out to Aberdoon green", nest, "Into the Two Cups", "Ask Nest what the second cup teaches a king".
+    Play "Out to Aberdoon green", nest, "Into the Two Cups", "Ask Nest how long it has been".
+    Play "Ask Nest what the second cup teaches a king".
     Expect knows(party, seat_witness).
   }
 }

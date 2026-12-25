@@ -14,8 +14,11 @@
   ],
   "stile": [
     ">stile",
+    "Ask Dunmore what he wants with a hill",
     "Ask Dunmore what his form asks",
+    "Ask Cai what he is making",
     "Ask Cai if you can see",
+    "Ask Hettie about the boy",
     "Ask Hettie what you could say",
     "Put the spoon back"
   ],
@@ -40,7 +43,9 @@
     "Tell Hywel why Eluned scraped",
     ">chart_room",
     "Ask Eluned about the Sheet",
+    "Ask Eluned what became",
     "Tell Eluned you know what the clerk wrote",
+    "Ask Eluned whether a cord",
     "Lay Hywel's cord on the Sheet"
   ],
   "bell": [
@@ -51,6 +56,7 @@
   ],
   "reads": [
     ">stile",
+    "Ask Dunmore what he wants with a hill",
     "Ask Dunmore what his form asks",
     ">chart_room",
     "Ask Eluned about the Sheet",
