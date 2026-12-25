@@ -195,7 +195,8 @@ export class ModuleInstallations {
       entities, kinds: [...new Set([...(base?.kinds ?? []), ...incoming.kinds])],
       relations: keyed.relations.union(base?.relations ?? [], incoming.relations),
       measures: keyed.measures.union(base?.measures ?? [], incoming.measures),
-      queries: keyed.queries.union(base?.queries ?? [], incoming.queries.filter(q => !imports.has(q.name))),
+      queries: keyed.queries.union(this.said(base?.queries ?? [], incoming.queries, draft),
+        incoming.queries.filter(q => !imports.has(q.name))),
       pursuits: [...(base?.pursuits ?? []), ...(incoming.pursuits ?? [])],
       rules: keyed.rules.union(base?.rules ?? [], incoming.rules ?? []),
       observations: ModuleExtension.superseding(base?.observations ?? [], incoming.observations ?? []),
@@ -206,6 +207,14 @@ export class ModuleInstallations {
       ...ModuleKinds.merge(base?.catalog, incoming.catalog),
       ...base?.seen || incoming.seen ? { seen: { ...base?.seen, ...incoming.seen } } : {},
       goal: { kind: 'boolean', value: false }, budget: ModuleWriter.number(0) };
+  }
+  // The world's queries, those a head had brought (what a passage of its country opens by) said by the whole that takes
+  // its place: the head's read the world's own days, and the whole's its own, counted from when it is come to
+  // (ClockShift). The Skelling Shore's funeral, kept by the head's, was over at the first midnight (OR-11360).
+  private static said(had: Module['queries'], own: Module['queries'], draft: ModuleDraft): Module['queries'] {
+    if (!draft.whole) { return had; }
+    const by = new Map(own.filter(q => q.name.startsWith(`${draft.id}__`)).map(q => [q.name, q]));
+    return had.some(q => by.has(q.name)) ? had.map(q => by.get(q.name) ?? q) : had;
   }
   // checked: whether to check the joined module now. A campaign assembled from many modules at once checks the whole
   // once, when the last is in (see Campaign.assemble), not again after each.
