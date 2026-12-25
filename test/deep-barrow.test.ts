@@ -99,21 +99,26 @@ describe('a king-barrow from the same generator as the mine', () => {
     expect(seen()).toContain('A breath of night air comes along the floor of the passage');
     expect(seen()).not.toContain('daylight');
   }, 90000);
-  // Played in cov13: a recess whose burned bones had "a bead or two among them" gave a search nothing.
+  // Played in cov13: a recess whose burned bones had "a bead or two among them" gave a search nothing. Which recess of
+  // the chamber has the bones is each world's own draw (OR-11175), so it is found by its look.
   it('gives a search what a room\'s look promises', async () => {
     const { s, room } = await Barrow.world('cov13');
-    Barrow.enter(s, room('barrow_recess2'));
-    expect(await Barrow.take(s, /^Search the north recess$/)).toContain('a string of amber beads');
+    const seen = () => PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ');
+    const bones = ['barrow_recess', 'barrow_recess2'].some(r => {
+      Barrow.enter(s, room(r)); return seen().includes('a bead or two among them'); });
+    expect(bones).toBe(true);
+    expect(await Barrow.take(s, /^Search (a side|the \w+) recess$/)).toContain('a string of amber beads');
     expect(Barrow.names(s).some(n => /^Collect a string of amber beads/.test(n))).toBe(true);
     // Taken, they are no longer said to lie among the bones.
     await Barrow.take(s, /^Collect a string of amber beads/);
-    expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).not.toContain('a string of amber beads');
+    expect(seen()).not.toContain('a string of amber beads');
   }, 60000);
   // Played in cov13: the robbers' captain "stands its ground", and "it is more than the company can take". One alone
   // is spoken of by name, and to one who has come alone, as you.
   it('speaks of one who is someone, not something, without "it"', async () => {
     const { s } = await Barrow.world('cov13');
-    // Wherever the first level's elite stands (a branch's end since SI-01; the back-stone when this was written).
+    // Wherever the first level's elite stands (a branch's end since SI-01; the back-stone when this was written). How
+    // hard he is follows from his level (OR-11176); that he is named, and never "it", is what is held.
     const band = s.campaign.module.entities.find(e => e.type === 'group' && e.name.startsWith('the robbers\' captain'))!;
     const lair = s.campaign.world.one('at', band.id)!;
     Barrow.set(s, [{ kind: 'retract', call: ModuleWriter.call('unlit', lair) },
@@ -121,7 +126,8 @@ describe('a king-barrow from the same generator as the mine', () => {
     const said = await Barrow.take(s, /^Wait a while$/);
     expect(said).toContain('captain stands and watches you, and will not wait long');
     const captain = ScreenModel.build(s.campaign).people.find(p => p.name.startsWith('the robbers\' captain'))!;
-    expect(captain.reckoning?.text).toBe('The robbers\' captain is more than you can take.');
+    expect(captain.reckoning?.text).toMatch(/^(A fight with the|The) robbers' captain /);
+    expect(captain.reckoning?.text).not.toMatch(/\bit\b|\bcompany\b/);
   }, 60000);
   // Played in cov13: "Vines erupt to entangle" under a chalk mound where nothing grows.
   it('tells a trap under rock by what is there: roots, not vines', async () => {
