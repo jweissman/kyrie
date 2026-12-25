@@ -108,7 +108,7 @@ export class FightCard {
     if (down || !intent) { return <p className="intent" aria-hidden="true">{'\u00a0'}</p>; }
     const [what, at] = intent.split(' → ');
     return <p className="intent">{at && <span className="at">→ {Typography.curl(at)}</span>}
-      {harm && <span className="harm">{at && ', '}<span className="for">for </span>{harm}</span>}
+      {harm && <>{at && ', '}<span className="harm"><span className="for">for </span>{harm}</span></>}
       <span className="what">{(at || harm) && <span className="sep"> · </span>}{Typography.curl(what!.toLowerCase())}</span></p>;
   }
   // A target's chance of being struck and what it then costs them, the engine's words (Choice.odds, Choice.harm): "Hits 3
