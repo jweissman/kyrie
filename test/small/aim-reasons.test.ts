@@ -51,6 +51,9 @@ describe('work to be had at certain hours', () => {
     await t.play('To the yard', 'To the inn');
     expect(gold(t)).toEqual([expect.stringMatching(/Split wood|Branwen/)]);
     expect(breach(t)).toBeUndefined();
+    // The aim's place known, where nothing leads there now its line says so, never that it is still to be found.
+    expect(AimAside.frontier(t.campaign, 't__inn', { aim: 't__living', source: 'toward', next: ['t__shop'] }, false))
+      .toBe('The way toward the store is known, but nothing here goes on along it now.');
   }, 30000);
   it('waits for the light where no work is to be had till then, and leads to a bed, never to the store', async () => {
     const t = change(await living(), 'assert', 't__stacked', 'party');

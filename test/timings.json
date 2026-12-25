@@ -2782,6 +2782,7 @@
     "test/small/company-past-a-band.test.ts": 3400,
     "test/small/snare-beset.test.ts": 1100,
     "test/small/pools.test.ts": 2220,
-    "test/small/harm-ahead.test.ts": 4800
+    "test/small/harm-ahead.test.ts": 4800,
+    "test/small/gold-rests-grown.test.ts": 2700
   }
 }

@@ -9,6 +9,19 @@ Feature: Lodging and rest
     In: an aim weariness does not bar
     Test: leads to a bed, weary, before the way out, and says to rest first
 
+  Scenario: A company with a level earned is led to a bed before it sets out
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: leads to a bed before the company sets out, says why, and once it is taken the way on leads
+    Sources: OR-11141 (24 December: kite's warrior, the second level earned by move 33, went by the inn twice and was told
+      at Joygate that she wanted more seasoning, till the page led nowhere)
+
+  Scenario: Before what is beyond it, a company with a level earned is told it wants a night under a roof
+    Spec: test/small/gold-rests-grown.test.ts
+    In: a level earned and not yet taken
+    Test: is what the company is told it wants before what is beyond it, in place of more seasoning
+    Sources: OR-11141
+
   Scenario: is rented, keeps what is left in its chest two days, greets the company back, and gives the room's night
     Spec: test/features/world/a-room-of-ones-own.pin.test.ts
     In: a room of one's own at the inn
