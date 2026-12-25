@@ -8,6 +8,8 @@ import { Promotion, type Candidate } from './promotion';
 // past the hour it is wanted by does not lead before it is answered: a life led by the page, asked to have a bite cut
 // out within eight hours, was led on for two of them and then to a rest of six, and whoever had asked died of it while
 // the company slept. Till then the answers are no row of the page's own away from where they were asked (Leaves).
+// One whose own words ask a fight again, that could be lost, is led first and plain: the gold never carries one, nor
+// goes to the refusal in its stead (Thea asked along to an aim's hands, and what followed her up the road to be faced).
 export class AimAsked {
   static before<T extends { acts: Promoted[]; continuance?: Continuance }>(
     asks: ReadonlyMap<string, Asking> | undefined, cands: readonly Candidate[], led: T): T {
@@ -17,8 +19,10 @@ export class AimAsked {
     if (!late.length) { return led; }
     const rest = AimBesides.of(led.acts).filter(a => !late.some(c => c.choice === a.choice));
     const [answer, ...others] = late, plain = others.map(c => AimBesides.plain(Promotion.gild(c)));
-    return { ...led, acts: Promotion.continued([Promotion.gild(answer!), ...plain, ...rest].slice(0, Promotion.all)),
-      continuance: { kind: 'gilded', witness: answer!.choice, need: true, said: this.said } };
+    const grave = answer!.marks.some(m => !!m.ask), top = Promotion.gild(answer!);
+    const acts = [grave ? AimBesides.plain(top) : top, ...plain, ...rest].slice(0, Promotion.all);
+    return { ...led, acts: grave ? acts : Promotion.continued(acts),
+      continuance: { kind: grave ? 'led' : 'gilded', witness: answer!.choice, need: true, said: this.said } };
   }
   private static readonly said = 'What is asked of you will not wait that long.';
 }
