@@ -66,8 +66,20 @@ export class Exposure {
   private static tries(world: World, at: { place: string; target?: string; abilities: ArenaAbility[] }): Change[] {
     return at.abilities.flatMap(a => a.effects.flatMap(e => {
       const change = EffectShadows.lowered(e, { here: at.place, ...at.target ? { it: at.target } : {} });
-      return change?.kind === 'assert' && world.relates(change.call.name) && !world.test(change.call) ? [change] : [];
+      return change?.kind === 'assert' && world.relates(change.call.name) && !world.test(change.call)
+        ? [change, ...this.loosed(world, at.place, change.call)] : [];
     }));
+  }
+  // A verb tried by art that is an element's try lets the element loose where it is tried (Shatter's shattering is
+  // thunder's: heard as any sonic spell is), as a harm of the element does.
+  private static loosed(world: World, place: string, tried: Change['call']): Change[] {
+    return tried.name !== 'tried' ? [] : this.elementsOf(world, tried.args[1]!)
+      .map(element => ModuleWriter.call('exposedTo', place, element)).filter(call => !world.test(call))
+      .map(call => ({ kind: 'assert' as const, call }));
+  }
+  private static elementsOf(world: World, verb: string): string[] {
+    return world.relates('elementVerb') ? world.related('elementVerb').filter(r => r.args[1] === verb)
+      .map(r => r.args[0]!) : [];
   }
   private static verbs(world: World, element: string): string[] {
     return world.relates('elementVerb') ? world.related('elementVerb').filter(r => r.args[0] === element)

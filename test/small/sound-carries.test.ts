@@ -32,7 +32,8 @@ const start = async (spell: string) => {
     party: [{ name: 'Aud', raceId: 'human', classId: 'mage', level: 5 }] as never });
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['t__party_1']);
   try {
-    lease.creatures[0]!.state.learnedAbilities.push(spell);
+    const own = lease.creatures[0]!;
+    if (!own.base.abilities.includes(spell)) { own.state.learnedAbilities.push(spell); }
     lease.commit(lease.creatures);
   } finally { lease.release(); }
   await t.perform('wait');
@@ -49,6 +50,11 @@ describe('sound is heard beyond its place', () => {
     expect(JSON.stringify(t.leaf)).toContain('The sound carries.');
     // Rung and gone: the next sound is heard afresh.
     expect(loud(t)).toBe(false);
+  });
+  it('brings them to Shatter, which harms no one: its try is thunder\'s, let loose where it is cast', async () => {
+    const t = await start('shatter');
+    await cast(t, 'shatter');
+    expect([t.where('dogs'), t.world.one('state', 't__glass')]).toEqual(['t__cellar', 't__broken']);
   });
   it('leaves them where they were at a spell that makes no great sound', async () => {
     const t = await start('firebolt');

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { Tiny } from '../support/tiny';
+import { Content } from '../../src/content';
 import type { CreatureStore } from '../../src/creature-store';
 import { DeepMechanisms } from '../../src/world/deep/deep-mechanisms';
 import { DeepPurposes } from '../../src/world/deep/deep-purposes';
@@ -28,13 +29,14 @@ const company = async (classId: string, spell?: string, kyr = vault) => {
     party: [{ name: 'Aud', raceId: 'human', classId, level: 5 }] as never });
   const lease = (t.campaign as unknown as { creatures: CreatureStore }).creatures.acquire(['t__party_1']);
   try {
-    if (spell) { lease.creatures[0]!.state.learnedAbilities.push(spell); }
+    const own = lease.creatures[0]!;
+    if (spell && !own.base.abilities.includes(spell)) { own.state.learnedAbilities.push(spell); }
     lease.commit(lease.creatures);
   } finally { lease.release(); }
   // A while waited: the world's rules have read what the company can cast.
   return t.perform('wait');
 };
-const sonic = ['sound_burst', 'sound_lance', 'thunderclap', 'thunderstorm'];
+const sonic = ['shatter', 'sound_burst', 'sound_lance', 'thunderclap', 'thunderstorm'];
 describe('sound breaks what is brittle', () => {
   it('offers every sonic spell of the catalog at a thing that suits the try, by one rule', async () => {
     const t = await company('warrior');
@@ -92,5 +94,19 @@ describe('what sound breaks in a deep site', () => {
     const t = await company('warrior', undefined, site('bone').kyr);
     expect(t.journey.choices().map(c => c.command).filter(c => /brittle/.test(c))).toEqual([]);
     expect(t.world.one('state', 't__room_brittle')).toBe('t__sealed');
+  });
+});
+// Shatter (the SRD's, Sor/Wiz 2), the spell made for it: it harms no one, and tries thunder's verb on what it is cast
+// at (`Try shattering on it.`), so the pane breaks to it as to any sonic spell. That it is heard as they are is
+// test/small/sound-carries'.
+describe('Shatter', () => {
+  it('is a second-level evocation that harms no one, and breaks the pane it is cast at', async () => {
+    const t = await company('mage', 'shatter', site('bone').kyr);
+    const shatter = Content.abilities.find(a => a.id === 'shatter')!;
+    expect([shatter.spell, shatter.effects.map(e => e.kind)]).toEqual([
+      { tradition: 'arcane', level: 2, school: 'evocation' }, ['try']]);
+    expect(cast(t, 'shatter')).toEqual(['loose_at(t__member_party_1,shatter,t__room_brittle)']);
+    await t.perform(cast(t, 'shatter')[0]!);
+    expect(t.world.one('state', 't__room_brittle')).toBe('t__broken');
   });
 });

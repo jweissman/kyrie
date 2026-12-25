@@ -623,8 +623,9 @@ Feature: Spellcasting
       figment (OR-8585)
     Note: 25 December (content-1225): the family's two laws are met, each by one rule for every sonic spell (the
       scenarios below; data/rules/elements.kyr): sound breaks what is brittle, and a sonic spell cast in the cellar is
-      heard in the yard, the row's own acceptance. Open still: ghost sound, the tones, shout, the Resonant start,
-      silence ending the family, and a spell's row saying beforehand that it will be heard (OR-11460)
+      heard in the yard, the row's own acceptance; and Shatter is cast at things. Open still: ghost sound, the tones,
+      shout, the Resonant start, silence ending the family, Shatter at creatures and weapons (OR-11461), and a spell's
+      row saying beforehand that it will be heard (OR-11460)
     When: M23, Game
 
   Scenario: A sonic spell cast in the cellar is heard in the yard, and whoever there comes to a noise comes down
@@ -636,6 +637,22 @@ Feature: Spellcasting
     Spec: test/small/sound-carries.test.ts
     In: sound is heard beyond its place
     Test: is heard alike from a sonic spell used in a fight there, which breaks what is brittle beside it
+
+  Scenario: Shatter, the SRD's, breaks the pane it is cast at and is heard as every sonic spell is
+    Spec: test/small/sound-breaks.test.ts
+    In: Shatter
+    Test: is a second-level evocation that harms no one, and breaks the pane it is cast at
+
+  @OR-11461 @P3 @requirement
+  Scenario: Shatter harms a creature of crystal and breaks a thing in a foe's hand
+    Wanted: The SRD's Shatter has three uses and one is built (a brittle thing where the caster stands). The others:
+      1d6 a caster level (ten dice at most, Fortitude half) to a crystalline creature, and one solid thing of any
+      stuff, ten pounds a level, a weapon in a foe's hand among them (Will negates). Blocked by what a creature and a
+      carried thing are made of, which a fight cannot ask (src/rules/targeting.ts's bears reads traits and kinds, no
+      stuff), and by a fight's having no broken or dropped weapon. Acceptance: in a fragment's fight, Shatter harms a
+      creature its catalog says is of glass or crystal and not one of flesh | content-1225, 25 December, from Shatter
+    Status: open (25 Dec)
+    When: M24, Game
 
   @OR-11460 @P2 @requirement
   Scenario: A sonic spell's row says beforehand that it will be heard

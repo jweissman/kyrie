@@ -1594,6 +1594,20 @@
         "notes": "The SRD's Flare: an evocation cantrip with the light descriptor, one foe, Fortitude negates, spell resistance, dazzled for one minute. Kyr keeps the dazzled attack penalty; sight-based checks are omitted until checks carry their senses. Close range is abstracted, and cantrips are cast at will."
       }
     },
+    "shatter": {
+      "name": "Shatter",
+      "kind": "spell",
+      "description": "One hard note where the caster points breaks glass, crystal and whatever else there is brittle, and is heard in the next rooms.",
+      "effect": "Try shattering on it.",
+      "spell": { "tradition": "arcane", "level": 2, "school": "evocation" },
+      "source": {
+        "kyr": true,
+        "srd35": "spell:shatter",
+        "conversion": "srd35-westernesse-v1",
+        "fidelity": "adapted",
+        "notes": "The SRD's Shatter (Sor/Wiz 2, evocation, sonic) as it breaks things: a verb tried on what it is cast at (data/rules/elements.kyr's shattering, thunder's try), answered by the thing's author, and thunder let loose where it is cast, so it is heard as every sonic spell is. Kept: its level, school and descriptor. Converted: the five-foot burst and the one object are whatever within reach suits the try. Omitted: the object's Will save and spell resistance, the ten pounds a level of a solid thing of any stuff, and the 1d6 a level to a crystalline creature, which waits on creatures knowing what they are made of (OR-11461). The Bard, Cleric, Chaos and Destruction lists are not distinct."
+      }
+    },
     "daze": {
       "name": "Daze",
       "kind": "spell",
